@@ -1,0 +1,303 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "carlo-scarpa",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Carlo Scarpa",
+    "name_zh": "卡洛·斯卡帕",
+    "aliases": [
+      "Scarpa",
+      "Carlo Scarpa",
+      "斯卡帕",
+      "卡罗·斯卡帕"
+    ],
+    "period": "1950-1978",
+    "region": "Veneto, Italy",
+    "summary": "Fine concrete walls with stepped edges, every joint and junction made a small event, brass, Istrian stone and coloured plaster set into old buildings, water channels and corner glass.",
+    "summary_zh": "精细的混凝土墙，边缘做成阶梯状线脚，每个交接处都是一件小作品，铜、伊斯特拉石和彩色灰泥嵌进老建筑里，有水渠和转角玻璃。",
+    "principles": [
+      "The joint is where meaning lives: every junction of two materials is drawn and made by hand.",
+      "Stepped edges (a ziggurat profile) finish concrete walls and openings so light catches them in lines.",
+      "Old and new are kept visibly apart, the new inserted as distinct pieces in the old fabric.",
+      "Water, paths and frames guide the eye through a sequence of small views."
+    ],
+    "architects": [
+      "Carlo Scarpa"
+    ],
+    "keywords": [
+      "scarpa",
+      "carlo scarpa",
+      "stepped moulding",
+      "brion tomb",
+      "castelvecchio",
+      "querini stampalia",
+      "斯卡帕",
+      "阶梯线脚",
+      "布里昂墓园",
+      "古堡博物馆"
+    ],
+    "related": [
+      "critical-regionalism",
+      "minimalism",
+      "neo-rationalism",
+      "modernist"
+    ],
+    "works": [
+      {
+        "name": "Gipsoteca Canoviana extension",
+        "year": "1957",
+        "place": "Possagno",
+        "features": [
+          "A tall white hall for plaster casts lit by glass cubes set into its upper corners, a low pool at the end"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "composition": {
+            "corners": "window",
+            "window_ratio": 0.15
+          },
+          "materials": {
+            "wall": {
+              "name": "white plaster",
+              "colour": "#f0eee8"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "round and interlocking openings",
+                "shape": "round",
+                "size": 3,
+                "offset": 1.5,
+                "thickness": 0.4
+              },
+              {
+                "op": "light_slits",
+                "name": "horizontal slits",
+                "mode": "horizontal",
+                "count": 2,
+                "width": 0.25
+              },
+              {
+                "op": "terraces",
+                "name": "stepped profiles on every edge",
+                "every": 1,
+                "depth": 0.8,
+                "on": "all"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Olivetti Showroom",
+        "year": "1958",
+        "place": "Venice",
+        "features": [
+          "A narrow shop in an arcade with a floating stone stair, mosaic floors of coloured glass tiles, teak and polished stone"
+        ]
+      },
+      {
+        "name": "Castelvecchio Museum",
+        "year": "1964",
+        "place": "Verona",
+        "features": [
+          "A castle turned museum by cutting it open: new steel, concrete and stone pieces inserted, an equestrian statue on a cantilevered platform at the cut"
+        ]
+      },
+      {
+        "name": "Brion Tomb",
+        "year": "1978",
+        "place": "San Vito d'Altivole",
+        "features": [
+          "An L-shaped garden of concrete pavilions with stepped edges, two interlocking circles as a window, a water channel and an arched bridge over the graves"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "plan": {
+            "type": "free"
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.3
+          },
+          "site": {
+            "grounding": "flush",
+            "terrain": "flat"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "round and interlocking openings",
+                "shape": "round",
+                "size": 3,
+                "offset": 1.5,
+                "thickness": 0.4
+              },
+              {
+                "op": "light_slits",
+                "name": "horizontal slits",
+                "mode": "horizontal",
+                "count": 2,
+                "width": 0.25
+              },
+              {
+                "op": "terraces",
+                "name": "stepped profiles on every edge",
+                "every": 1,
+                "depth": 0.8,
+                "on": "all"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs on Scarpa and his drawings (principles only)",
+      "Studies of tectonic culture in modern architecture (principles only)"
+    ],
+    "differs": "Every edge stepped and layered, round and interlocking openings, long horizontal slits, board-marked concrete set with stone and brass; Siza's white planes are smooth and turn on the slant with one long window, Herzog & de Meuron repeat one thin patterned skin.",
+    "differs_zh": "每条边都层层退、层层叠，圆的和套在一起的洞，长的水平缝，木纹混凝土配石头和铜；西扎是光滑的白面斜着转、开一条长窗，赫尔佐格和德梅隆是一层薄的图案表皮重复到底。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "window_shape": 1.2
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "free"
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.18,
+    "corners": "window",
+    "base_storeys": 0
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "board-marked-concrete",
+      "light-slot"
+    ],
+    "_gaps": [
+      "stepped ziggurat moulding at wall edges and openings",
+      "interlocking-circles opening",
+      "water channels",
+      "inlaid brass and coloured plaster panels"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.4
+  },
+  "materials": {
+    "wall": {
+      "name": "fine board-marked concrete",
+      "colour": "#b3ada2"
+    },
+    "trim": {
+      "name": "brass",
+      "colour": "#a8873f"
+    },
+    "base": {
+      "name": "Istrian stone",
+      "colour": "#e2dccf"
+    },
+    "plinth": {
+      "name": "Istrian stone",
+      "colour": "#e2dccf"
+    },
+    "frame": {
+      "name": "dark steel and teak",
+      "colour": "#3a2d22"
+    },
+    "roof": {
+      "name": "concrete roof slab",
+      "colour": "#9e998f"
+    },
+    "prompt": "fine concrete walls with stepped ziggurat edges, brass and pale Istrian stone inlays, a narrow water channel, cypress, soft Veneto light"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "terraces",
+        "min": 2,
+        "what": "stepped profiles",
+        "what_zh": "层层退的轮廓"
+      },
+      {
+        "measure": "round_openings",
+        "min": 1,
+        "what": "round openings",
+        "what_zh": "圆洞"
+      },
+      {
+        "measure": "slit_share",
+        "min": 0.2,
+        "what": "long horizontal slits",
+        "what_zh": "长的水平缝"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "concrete and stone more than glass",
+        "what_zh": "混凝土和石头多于玻璃"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat roofs on top",
+        "what_zh": "平顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "size_min": 6,
+    "size_max": 50,
+    "what": "low buildings and gardens of one to three storeys",
+    "what_zh": "一到三层的低矮房子和园子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "big_holes",
+        "name": "round and interlocking openings",
+        "shape": "round",
+        "size": 3,
+        "offset": 1.5,
+        "thickness": 0.4
+      },
+      {
+        "op": "light_slits",
+        "name": "horizontal slits",
+        "mode": "horizontal",
+        "count": 2,
+        "width": 0.25
+      },
+      {
+        "op": "terraces",
+        "name": "stepped profiles on every edge",
+        "every": 1,
+        "depth": 0.8,
+        "on": "all"
+      }
+    ]
+  }
+}

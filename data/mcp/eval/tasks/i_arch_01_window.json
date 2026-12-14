@@ -1,0 +1,114 @@
+{
+ "id": "i_arch_01_window",
+ "category": "architecture",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The wall in the model runs along X (5000 long, 200 thick, 2700 high, from the origin). Cut a window opening through it 1200 wide and 1000 tall, centred along the wall's length, its sill 900 above the floor. One solid.",
+ "setup": [
+  "Box 0,0,0 5000,200,0 2700",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     5000,
+     200,
+     2700
+    ],
+    "tol": 0.5,
+    "volume": {
+     "value": 2460000000,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "center": [
+       1900,
+       100,
+       1400
+      ],
+      "tol": 0.5,
+      "label": "opening's left jamb at x 1900, z 900..1900"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "center": [
+       3100,
+       100,
+       1400
+      ],
+      "tol": 0.5,
+      "label": "opening's right jamb at x 3100"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       2500,
+       100,
+       900
+      ],
+      "tol": 0.5,
+      "label": "sill at z 900"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 1900,-10,900 3100,210,900 1000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

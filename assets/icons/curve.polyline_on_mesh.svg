@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PolylineOnMesh: a light grey mesh (ink grid of faces seen at a slant); a blue polyline across it, bending at the face edges -->
+  <path d="M2 17 L6 5 L22 5 L18 17 Z" fill="#D9DCE1" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M7.33 17 L11.33 5 M12.67 17 L16.67 5 M4 11 L20 11" fill="none" stroke="#2B2F36" stroke-width="0.9"/>
+  <path d="M4.5 15 L9.2 11.4 L11.4 11 L15 8 L18.3 6.6" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,110 @@
+{
+  "_note": "Card 65C (docs/commands/batch65_arch_style_quality.md): a style defined by its type (ranges round a cloister garth). Principles and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "monastery-cloister",
+  "parent": "romanesque",
+  "about": {
+    "name": "Monastery cloister",
+    "name_zh": "修道院回廊",
+    "period": "c. 800 - 1500",
+    "region": "Western Europe",
+    "summary": "Two-storey stone ranges (church, chapter house, refectory, dormitory) round a square garden garth, with a covered arcaded walk on all four sides.",
+    "summary_zh": "两层的石砌房屋（教堂、会堂、食堂、宿舍）围着方形的院子，四边一圈带顶的拱廊。",
+    "principles": [
+      "A square court, the garth, is the centre of the house; every range opens onto it, not onto the outside world.",
+      "A covered walk runs round all four sides, open to the garth through arcades on short columns or piers, roofed by a lean-to against the ranges.",
+      "The church closes one side; the other ranges hold the chapter house, refectory and, above, the dormitory.",
+      "Thick masonry, small windows outward, a plain silhouette; the richness is in the arcades' capitals and rhythm.",
+      "Proportions are kept simple: a square garth, equal bays round it."
+    ],
+    "architects": [],
+    "keywords": ["cloister", "monastery", "abbey", "garth", "arcade", "claustro", "修道院", "回廊", "隐修院", "拱廊", "方院"],
+    "related": ["romanesque", "gothic", "byzantine"],
+    "works": [
+      {
+        "name": "Le Thoronet Abbey",
+        "year": "12th century",
+        "place": "Provence, France",
+        "features": ["a plain stone cloister with heavy round-arched openings", "the walk stepping down with the slope"]
+      },
+      {
+        "name": "Cloister of Santo Domingo de Silos",
+        "year": "11th - 12th century",
+        "place": "Castile, Spain",
+        "features": ["two storeys of arcades round the garth", "paired columns with carved capitals"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 5.2,
+    "typical_height": 4.0,
+    "top_height": 4.0,
+    "wall": 1.0,
+    "window_shape": 2.0
+  },
+  "elements": {
+    "colonnade": "none",
+    "colonnade_depth": 3.5,
+    "colonnade_storeys": 1,
+    "column": 0.45,
+    "_gaps": ["round arches between the cloister's columns (straight beams stand in)", "the church closing one side, taller than the ranges"]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 30,
+    "overhang": 0.4,
+    "fascia": 0.2
+  },
+  "materials": {
+    "prompt": "Romanesque cloister, sunlit square garth, arcaded walk on short columns with carved capitals, thick pale stone walls, quiet"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_gallery",
+        "min": 8,
+        "what": "an arcaded walk round the court",
+        "what_zh": "院子四周一圈拱廊"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.2,
+        "what": "a large square garth",
+        "what_zh": "一个大的方院"
+      },
+      {
+        "measure": "storeys",
+        "min": 2,
+        "what": "ranges two storeys or more",
+        "what_zh": "四周房屋两层或更高"
+      },
+      {
+        "measure": "ring_plan",
+        "max": 0.8,
+        "what": "a square ring",
+        "what_zh": "方形的围合"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "thick walls with small openings",
+        "what_zh": "厚墙小窗"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "gallery",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "court_share": 0.35,
+    "ring_depth": 8,
+    "gallery": 3.5,
+    "courts": 1,
+    "size_min": 24,
+    "size_max": 60,
+    "what": "two-storey ranges round a square garth with an arcaded walk",
+    "what_zh": "两层的房屋围着方院，院边一圈拱廊"
+  }
+}

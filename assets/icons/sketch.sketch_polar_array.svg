@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- sketch.sketch_polar_array (DNURBS's own, sketch_1001 cards): six light squares round a blue centre point, a blue dashed circle through them -->
+  <path d="M12 4 A8 8 0 1 1 11.99 4" fill="none" stroke="#1E78D2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.4 1.4"/>
+  <path d="M18.0 10.0 h4 v4 h-4 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M14.0 16.928203230275507 h4 v4 h-4 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M6.000000000000002 16.92820323027551 h4 v4 h-4 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M2.0 10.000000000000002 h4 v4 h-4 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M5.9999999999999964 3.071796769724493 h4 v4 h-4 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M14.0 3.0717967697244912 h4 v4 h-4 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="12" cy="12" r="1.8" fill="#1E78D2"/>
+</svg>

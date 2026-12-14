@@ -1,0 +1,23 @@
+{
+  "_note": "Card 66F (docs/commands/batch66_jewelry_language.md, \"66F\"): Chain (links along a curve, laid as a necklace loop or hung between two points, with its clasp), Clasp (lobster, spring ring, toggle, box; on a chain's ends, in place of a piece's clasp, on a ring), NamePendant and NameRing (lettering grown to solids, with the stroke check). One menu item each at the end of the Jewelry menu (after a separator) and one button each at the end of the Jewelry tab, own icons (docs/commands/ui_placement.md).",
+  "commands": [
+    {"id": "jewelry.chain", "name": "Chain", "status": "done"},
+    {"id": "jewelry.clasp", "name": "Clasp", "status": "done"},
+    {"id": "jewelry.name_pendant", "name": "NamePendant", "status": "done"},
+    {"id": "jewelry.name_ring", "name": "NameRing", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.jewelry", "name": "Chain", "label": "Chain", "separator_before": true},
+    {"menu": "menu.jewelry", "name": "Clasp", "label": "Clasp", "after": "jewelry.chain"},
+    {"menu": "menu.jewelry", "name": "NamePendant", "label": "Name Pendant", "after": "jewelry.clasp"},
+    {"menu": "menu.jewelry", "name": "NameRing", "label": "Name Ring", "after": "jewelry.name_pendant"}
+  ],
+  "buttons": {
+    "tb.jewelry": [
+      {"left": "jewelry.chain", "right": null, "label": "Chain: links along a curve, counted from the length, closed or with its clasp", "right_label": null},
+      {"left": "jewelry.clasp", "right": null, "label": "Clasp: lobster, spring ring, toggle or box, sized by the chain", "right_label": null},
+      {"left": "jewelry.name_pendant", "right": null, "label": "Name pendant: letters joined into one solid, strokes checked", "right_label": null},
+      {"left": "jewelry.name_ring", "right": null, "label": "Name ring: letters engraved or raised on a band", "right_label": null}
+    ]
+  }
+}

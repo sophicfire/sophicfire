@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MatchCrvDir: two ink curves, each with a blue arrow; the lower one's arrow has been turned to run the same way as the upper one's, a small curved arrow by it -->
+  <path d="M3 7 C8 3.5 14 9.5 21 6" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M15.5 6.9 L19 6.4 M19 6.4 L16.6 4.6 M19 6.4 L17.3 8.9" fill="none" stroke="#1F6FEB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3 18 C8 14.5 14 20.5 21 17" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M15.5 17.9 L19 17.4 M19 17.4 L16.6 15.6 M19 17.4 L17.3 19.9" fill="none" stroke="#1F6FEB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.5 13.6 A3 3 0 0 1 11 12.2 M11 12.2 L9.4 11.2 M11 12.2 L10.4 13.9" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

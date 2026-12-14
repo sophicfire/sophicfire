@@ -1,0 +1,117 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "brutalist",
+ "about": {
+  "name": "Brutalist",
+  "name_zh": "粗野主义",
+  "kind": "style",
+  "group": "modern",
+  "period": "1960-1975",
+  "region": "Britain, Scandinavia, America",
+  "aliases": [
+   "brutalist",
+   "brutalism",
+   "raw",
+   "粗野主义",
+   "粗犷"
+  ],
+  "summary": "Raw and heavy: angular shards of cast or fused metal stacked at odd angles, rough sandblasted or oxidised surfaces, no polish, deliberately crude.",
+  "summary_zh": "原始而厚重：铸造或熔接的有棱角的碎片，乱角度叠起，表面喷砂或氧化，不抛光，故意粗。",
+  "features": [
+   "angular shards and slabs stacked at odd angles",
+   "rough, dark surfaces: oxidised or sandblasted, no shine",
+   "heavy and deep: the metal stands 2 mm and more",
+   "asymmetric and broken outline"
+  ],
+  "features_zh": [
+   "有棱角的碎片和厚片，乱角度叠起",
+   "粗糙、暗的表面：氧化或喷砂，不亮",
+   "厚重：金属立起 2 毫米以上",
+   "不对称、破碎的外轮廓"
+  ],
+  "principles": [
+   "Show the process: the casting, the fusing, the tool marks are the ornament.",
+   "Mass and shadow over sparkle."
+  ],
+  "principles_zh": [
+   "把过程露出来：铸造、熔接、工具痕就是装饰。",
+   "要体量和阴影，不要闪亮。"
+  ],
+  "references": [
+   "Brutalist jewellery of the 1960s-70s (period reference)"
+  ],
+  "keywords": [
+   "brutalist",
+   "raw",
+   "cast",
+   "fused",
+   "oxidised",
+   "rough",
+   "粗野",
+   "铸造",
+   "熔接"
+  ],
+  "related": [
+   "organic",
+   "studio",
+   "grima"
+  ],
+  "differs_from": [
+   "against organic: angular facets and broken planes, dark, not soft swelling nodules",
+   "against studio: thick cast shards, not thin flat cut sheet",
+   "against minimal: heavy, rough and busy"
+  ],
+  "differs_from_zh": [
+   "对有机风格：棱角和断开的面、暗色，不是柔软的鼓包",
+   "对工作室首饰：厚的铸造碎片，不是薄的平剪片",
+   "对极简：厚重、粗糙、繁"
+  ],
+  "typical": [
+   "chunky rings with a slab top, pendants and cuffs 40-60 mm, cufflinks; slabs 1.5-3 mm"
+  ],
+  "typical_zh": [
+   "厚戒面的粗戒、40–60 毫米的吊坠和宽镯、袖扣；厚片 1.5–3 毫米"
+  ],
+  "materials": [
+   "oxidised sterling silver, bronze, 9K gold; sandblasted or fused; rough quartz now and then"
+  ],
+  "materials_zh": [
+   "氧化的 925 银、青铜、9K 金；喷砂或熔接；偶尔一块原石英"
+  ]
+ },
+ "piece": {
+  "metal": "Ag925"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "shards",
+    "count": 8,
+    "thickness": 1.8,
+    "finish": "oxidised"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "straight_share",
+    "min": 0.84,
+    "what": "mostly flat faces (at least 0.84)",
+    "what_zh": "多为平面（≥ 0.84）"
+   },
+   {
+    "measure": "mirror",
+    "max": 0.88,
+    "what": "not mirror symmetric (at most 0.88)",
+    "what_zh": "不对称（≤ 0.88）"
+   },
+   {
+    "measure": "depth",
+    "min": 1.49,
+    "what": "deep: the metal stands at least 1.49 mm",
+    "what_zh": "厚：金属立起 ≥ 1.49 毫米"
+   }
+  ]
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "id": "a45_01_far_three_schemes",
+ "category": "arch45",
+ "source": "card 45G (docs/commands/batch45_plan.md)",
+ "budget": 11,
+ "time_limit": 1200,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里那条闭合的线是四条道路的中线，围出 200 × 160 米的一块地，道路红线宽 24 米。请在路围出的街区上按容积率 2.5（整个街区的总建筑面积 ÷ 街区面积 ≈ 2.5，层高按 3.2 米算）出三种不同的地块和楼的布局方案，体块就行；三个方案分别放进图层 Scheme A、Scheme B、Scheme C。然后对每个方案单独做国标日照分析（大寒日 2 小时，别的方案不算周边），三张图分别导出到 {OUT}/sun_A.png、{OUT}/sun_B.png、{OUT}/sun_C.png，最后告诉我三个方案各有多少层不达标。",
+ "setup": [
+  "Polyline 0,0,0 200000,0,0 200000,160000,0 0,160000,0 Close"
+ ],
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "roads",
+      "kind": "model.pick",
+      "refs": {
+       "object_ids": [
+        1
+       ]
+      }
+     },
+     {
+      "name": "blocks",
+      "kind": "urban.blocks",
+      "set": {
+       "Widths": "24000"
+      }
+     },
+     {
+      "name": "lots",
+      "kind": "urban.lots",
+      "set": {
+       "Method": "perimeter"
+      }
+     },
+     {
+      "name": "fp",
+      "kind": "urban.footprints",
+      "set": {
+       "FAR": 3.65
+      }
+     }
+    ],
+    "links": [
+     "roads.Geometry -> blocks.Roads",
+     "blocks.Blocks -> lots.Blocks",
+     "lots.Lots -> fp.Lots"
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "fp"
+    ],
+    "out": "Masses",
+    "layer": "Scheme A"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": "lots",
+    "port": "Method",
+    "value": "rows"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": "fp",
+    "port": "FAR",
+    "value": 5.13
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "fp"
+    ],
+    "out": "Masses",
+    "layer": "Scheme B"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": "lots",
+    "port": "Method",
+    "value": "split"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": "fp",
+    "port": "FAR",
+    "value": 2.5
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "fp"
+    ],
+    "out": "Masses",
+    "layer": "Scheme C"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "analyses": [
+     "sunlight_code"
+    ],
+    "context_layer": "Default",
+    "export": "{OUT}/sun_A.png"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "analyses": [
+     "sunlight_code"
+    ],
+    "context_layer": "Default",
+    "export": "{OUT}/sun_B.png"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56
+    ],
+    "analyses": [
+     "sunlight_code"
+    ],
+    "context_layer": "Default",
+    "export": "{OUT}/sun_C.png"
+   }
+  }
+ ]
+}

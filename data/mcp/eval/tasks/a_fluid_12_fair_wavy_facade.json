@@ -1,0 +1,74 @@
+{
+ "id": "a_fluid_12_fair_wavy_facade",
+ "judgement": true,
+ "setup": [
+  "InterpCrv 0,0,0 4000,700,0 8000,0,0 12000,700,0 16000,0,0 20000,700,0 24000,0,0 28000,700,0 32000,0,0 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=No DeleteInput=Yes 15000"
+ ],
+ "prompt": "The model holds a rippled facade surface, 32000 long (along X) and 15000 high, rippling in and out by about 700. Fair it into a calm surface: one single surface in its place spanning the same 32000 x 15000, at most 800 deep (in Y), with no more than 2 inflections in any section through it (the ripples taken out). Only the faired surface stays.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "one calm facade surface",
+    "kind": "Brep",
+    "faces": 1,
+    "closed": false,
+    "size_range": [
+     [
+      31900,
+      32100
+     ],
+     [
+      0,
+      800
+     ],
+     [
+      14990,
+      15010
+     ]
+    ],
+    "fairness": {
+     "most_in_one_section": [
+      0,
+      2
+     ]
+    }
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Rebuild UPointCount=4 VPointCount=4 UDegree=3 VDegree=3 DeleteInput=Yes",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder curved-architecture tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

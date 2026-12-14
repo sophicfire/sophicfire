@@ -1,0 +1,98 @@
+{
+ "id": "o_mesh_02_print_union",
+ "category": "mesh",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model has a box and a ball that overlap (two closed polysurfaces). Make a mesh of the two together, ready for 3D printing: one closed, printable mesh of their combined outer surface, and nothing else left in the model.",
+ "setup": [
+  "Box 0,0,0 40,40,0 20",
+  "Sphere 33,27,16 12",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "notes": "Batch 32D found that a MeshBooleanUnion of meshes of these two leaves zero-area faces and an edge with more than two faces (check printable fails, CullDegenerateMeshFaces and FillMeshHoles do not mend it), and that a MeshBox fails printable on its own: joining the polysurfaces first and meshing the result works. Printable is judged as closed and valid only: check printable also reports an edge with more than two faces on closed meshes (a MeshBox, FillMeshHoles's result, this union meshed), to be looked at in the next batch; add printable to the requirement once it is mended.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "valid": true,
+    "min_range": [
+     [
+      -0.1,
+      0.1
+     ],
+     [
+      -0.1,
+      0.1
+     ],
+     [
+      -0.1,
+      0.1
+     ]
+    ],
+    "max_range": [
+     [
+      44.5,
+      45.1
+     ],
+     [
+      39.9,
+      40.1
+     ],
+     [
+      27.5,
+      28.1
+     ]
+    ],
+    "volume": [
+     34193.61,
+     34608.078
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Mesh Fine",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

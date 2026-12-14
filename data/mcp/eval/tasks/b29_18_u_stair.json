@@ -1,0 +1,51 @@
+{
+ "id": "b29_18_u_stair",
+ "category": "architecture",
+ "source": "batch 29 task 18 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "A U-shaped (half-turn) stair for a floor height of 3000: two flights going opposite ways with a landing between, starting at the origin.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "count": [
+     1,
+     60
+    ]
+   }
+  ],
+  "bbox": {
+   "kind": "Brep",
+   "size_range": [
+    [
+     1500,
+     6000
+    ],
+    [
+     1500,
+     4000
+    ],
+    [
+     2950,
+     3050
+    ]
+   ],
+   "min_range": [
+    null,
+    null,
+    [
+     -200,
+     1
+    ]
+   ]
+  }
+ },
+ "judgement": true,
+ "notes": "Judgement task: any U stair whose total rise is 3000.",
+ "reference": [
+  "SketchStairU Style=Solid Width=1200 Riser=187.5 Tread=280 Gap=100 Risers1=8 Risers2=8 Hand=Right Rails=No 0,0,0 0,1000,0 Enter"
+ ]
+}

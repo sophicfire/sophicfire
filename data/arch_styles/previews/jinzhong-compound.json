@@ -1,0 +1,18 @@
+{
+ "id": "jinzhong-compound",
+ "hash": "972a8f65c6fa6b5c",
+ "name": "Jinzhong merchant compounds",
+ "name_zh": "晋中大院",
+ "mass": "slab",
+ "made": true,
+ "passed": 1,
+ "total": 5,
+ "misses": [
+  "court_share: 0.112, needs at least 0.25 (0.138 short)",
+  "storeys: 4, allows at most 1 (3 over)",
+  "eave_height: 14.1, allows at most 5 (9.12 over)",
+  "roof_pitch: 18.7, needs at least 20 (1.25 short)"
+ ],
+ "fit": "style_fit jinzhong-compound: 1 of 5 pass\n  FAIL court_share 0.112 (at least 0.25) - rooms round a large central court; 0.112, needs at least 0.25 (0.138 short)\n  pass court_count 1 (at least 1) - at least one court open to the sky inside the halls\n  FAIL storeys 4 (at most 1) - one storey only; 4, allows at most 1 (3 over)\n  FAIL eave_height 14.1 (at most 5) - low eaves, a single storey's height; 14.1, allows at most 5 (9.12 over)\n  FAIL roof_pitch 18.7 (at least 20, at most 35) - grey tiled pitched roofs; 18.7, needs at least 20 (1.25 short)\n",
+ "seconds": 0.01
+}

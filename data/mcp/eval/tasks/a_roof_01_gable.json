@@ -1,0 +1,141 @@
+{
+ "id": "a_roof_01_gable",
+ "judgement": true,
+ "prompt": "A house as one closed solid 10000 (X) x 7000 (Y) x 3000 high from the origin (+Y is north), with a gable roof as one closed solid sitting on it (its underside at z 3000): the ridge runs along X, both roof planes pitched 35 degrees, the eaves overhanging the walls by 600 on the long sides (north and south) and the roof reaching 300 past the gable ends (east and west).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "size": [
+     10000,
+     7000,
+     3000
+    ],
+    "tol": 1,
+    "label": "house",
+    "min": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "kind": "Brep",
+    "min_range": [
+     null,
+     null,
+     [
+      2999.5,
+      3000.5
+     ]
+    ],
+    "label": "roof planes at 35 degrees, facing north and south",
+    "has_faces": [
+     {
+      "type": "plane",
+      "pitch": [
+       34.8,
+       35.2
+      ],
+      "facing": "N"
+     },
+     {
+      "type": "plane",
+      "pitch": [
+       34.8,
+       35.2
+      ],
+      "facing": "S"
+     }
+    ]
+   }
+  ],
+  "overhang": [
+   {
+    "label": "eaves 600 north and south",
+    "over": {
+     "kind": "Brep",
+     "min_range": [
+      null,
+      null,
+      [
+       2999.5,
+       3000.5
+      ]
+     ]
+    },
+    "under": {
+     "kind": "Brep",
+     "size": [
+      10000,
+      7000,
+      3000
+     ],
+     "tol": 1
+    },
+    "sides": [
+     "N",
+     "S"
+    ],
+    "depth": [
+     595,
+     605
+    ]
+   },
+   {
+    "label": "300 past the gables",
+    "over": {
+     "kind": "Brep",
+     "min_range": [
+      null,
+      null,
+      [
+       2999.5,
+       3000.5
+      ]
+     ]
+    },
+    "under": {
+     "kind": "Brep",
+     "size": [
+      10000,
+      7000,
+      3000
+     ],
+     "tol": 1
+    },
+    "sides": [
+     "E",
+     "W"
+    ],
+    "depth": [
+     295,
+     305
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 10000,7000,0 3000",
+  "Polyline -300,-600,3000 -300,7600,3000 -300,3500,5870.8509 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 10600"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

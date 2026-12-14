@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ShowEndsOff: an ink curve with a magenta dot at each end, a red slash across it all (the marks turned off) -->
+  <path d="M3 17 Q8 5 13 10 Q17 14 21 6" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="3" cy="17" r="2" fill="#E6008C" stroke="#FFFFFF" stroke-width="0.7"/>
+  <circle cx="21" cy="6" r="2" fill="#E6008C" stroke="#FFFFFF" stroke-width="0.7"/>
+  <path d="M4 21 L20 3" stroke="#D64545" stroke-width="2" stroke-linecap="round"/>
+</svg>

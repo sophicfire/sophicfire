@@ -1,0 +1,14 @@
+{
+ "id": "c50_02_curved_facade",
+ "category": "comp50",
+ "source": "card 50D (docs/commands/batch50_components.md)",
+ "budget": 1,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": ["run_script", "run_code"],
+ "prompt": "模型是毫米。模型里有一个半径 10 米、15 米高的圆柱形塔楼（id 1）。在二层（层高 3.5 米，窗台 0.9 米）沿着它的曲面外墙每隔 4 米（沿弧长量，中到中）放一扇 1.2 × 1.6 米的窗，绕一整圈；窗要贴着曲面弯，不要平板。",
+ "setup": ["Cylinder 0,0,0 10000 15000"],
+ "reference": [
+  {"tool": "intent", "args": {"op": "openings", "host": 1, "say": "second floor, one every 4 m along this curved wall", "storey_height": 3500, "sill": 900, "width": 1200, "height": 1600, "panel": "follow"}}
+ ]
+}

@@ -1,0 +1,238 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "frei-otto",
+  "parent": "high-tech",
+  "about": {
+    "name": "Frei Otto",
+    "name_zh": "弗雷·奥托",
+    "aliases": [
+      "Otto",
+      "Frei Paul Otto",
+      "奥托",
+      "弗赖·奥托"
+    ],
+    "period": "1955-2015",
+    "region": "Germany, worldwide",
+    "summary": "Low light buildings under great cable nets, membranes and timber gridshells found by models of soap film and hanging chains; the roof is the building.",
+    "summary_zh": "低矮轻盈的房子，罩在用肥皂膜和悬链模型找出来的大索网、膜和木网壳下面；屋顶就是建筑。",
+    "differs": "The roof is the building: a tent-like membrane of rising and falling folds on masts, laid low over glass walls, or a timber gridshell. Against Calatrava the structure is tensile and light, not white bone; against Fuller it hangs and spans in soft folds, not a rigid dome.",
+    "differs_zh": "屋顶就是建筑：桅杆上一张起伏的帐篷膜，低低地盖在玻璃墙上，或者一个木网壳。和卡拉特拉瓦比，结构是受拉的、轻的，不是白骨；和富勒比，它是悬挂的软折面，不是刚性的穹顶。",
+    "principles": [
+      "Form finding: let soap films, hanging chains and nets find the shape with the least material.",
+      "Lightweight: a structure is good when it carries much with little.",
+      "Nets, membranes and gridshells span wide; columns are masts and cables.",
+      "Learn from natural constructions (spider webs, bubbles, bones) and build adaptable, temporary structures."
+    ],
+    "architects": [
+      "Frei Otto"
+    ],
+    "keywords": [
+      "frei otto",
+      "弗雷·奥托",
+      "form finding",
+      "找形",
+      "cable net",
+      "索网",
+      "soap film",
+      "肥皂膜",
+      "gridshell",
+      "网壳",
+      "Munich Olympic Stadium",
+      "慕尼黑奥林匹克体育场"
+    ],
+    "related": [
+      "high-tech",
+      "shigeru-ban",
+      "organic"
+    ],
+    "works": [
+      {
+        "name": "German Pavilion, Expo 67",
+        "year": "1967",
+        "place": "Montreal",
+        "features": [
+          "A free tent of cable net and fabric pulled up on tall masts and anchored to the ground at low points"
+        ]
+      },
+      {
+        "name": "Munich Olympic Park roofs",
+        "year": "1972",
+        "place": "Munich",
+        "features": [
+          "Transparent acrylic panels on a sweeping cable net hung from masts over the stands and paths"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "cable-net tents over the stands",
+                "folds": 6,
+                "rise": 6.0,
+                "skew": 0.8,
+                "overhang": 6.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Multihalle",
+        "year": "1975",
+        "place": "Mannheim",
+        "features": [
+          "A large timber gridshell of thin laths, bent into a free domed hall"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "a timber gridshell",
+                "folds": 3,
+                "rise": 5.0,
+                "skew": 0.5,
+                "overhang": 1.0
+              },
+              {
+                "op": "stick_lattice",
+                "name": "the lattice of timber laths",
+                "orientation": "crossed",
+                "spacing": 0.5,
+                "size": 0.05,
+                "offset": 0.2,
+                "roof": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Japan Pavilion, Expo 2000 (with Shigeru Ban)",
+        "year": "2000",
+        "place": "Hanover",
+        "features": [
+          "A long paper-tube gridshell covered with paper membrane"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 4.5,
+    "typical_height": 3.6,
+    "top_height": 3.6
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.75
+  },
+  "elements": {
+    "canopy": 8.0,
+    "column": 0.4,
+    "list": [
+      "membrane-canopy"
+    ],
+    "_gaps": [
+      "cable nets and membranes over the whole building",
+      "timber gridshells",
+      "masts and stay cables"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "glass and light steel",
+      "colour": "#c3c8ca"
+    },
+    "canopy": {
+      "name": "translucent membrane",
+      "colour": "#efefea"
+    },
+    "metal": {
+      "name": "steel masts and cables",
+      "colour": "#8e9396"
+    },
+    "frame": {
+      "name": "light steel",
+      "colour": "#9ea3a6"
+    },
+    "roof": {
+      "name": "translucent membrane",
+      "colour": "#e8e8e2"
+    },
+    "prompt": "a low glass hall under a vast sweeping translucent cable-net and membrane roof hung from tall masts, park and lake, summer light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_folds",
+        "min": 3,
+        "what": "a roof of many rising and falling folds",
+        "what_zh": "起伏的多折屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1.5,
+        "what": "the membrane far over the walls",
+        "what_zh": "膜远远盖过墙"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.5,
+        "what": "light glass walls under the roof",
+        "what_zh": "屋顶下轻的玻璃墙"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 10,
+        "what": "a pitched, tented roof",
+        "what_zh": "有坡度的帐篷顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 4,
+    "size_min": 15,
+    "size_max": 150,
+    "what": "a low hall or pavilion under one great roof",
+    "what_zh": "一张大屋顶下的低矮大厅或展馆"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "folded_roof",
+        "name": "a membrane of rising and falling folds",
+        "folds": 4,
+        "rise": 4.0,
+        "skew": 0.7,
+        "overhang": 3.0
+      },
+      {
+        "op": "stick_lattice",
+        "name": "a cable net over the roof",
+        "orientation": "crossed",
+        "spacing": 1.0,
+        "size": 0.04,
+        "offset": 0.3,
+        "roof": true,
+        "levels": "top",
+        "on": "S"
+      },
+      {
+        "op": "service_towers",
+        "name": "masts holding the cables",
+        "placement": "corners",
+        "count": 4,
+        "size": 2.0,
+        "rise": 8
+      }
+    ]
+  }
+}

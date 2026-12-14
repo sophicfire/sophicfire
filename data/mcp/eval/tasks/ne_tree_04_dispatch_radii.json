@@ -1,0 +1,237 @@
+{
+ "id": "ne_tree_04_dispatch_radii",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: ten circles on the XY plane, centred at x = 0, 25, 50 ... 225 (y 0), with the radii 3, 7, 2, 9, 5, 8, 1, 6, 4, 10 in that order. Bake only the circles whose radius is more than 6 (the others stay in the graph).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 4,
+  "objects": [
+   {
+    "label": "r 7 at x 25",
+    "kind": "curve",
+    "min": [
+     18,
+     -7,
+     0
+    ],
+    "size": [
+     14,
+     14,
+     0
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "r 9 at x 75",
+    "kind": "curve",
+    "min": [
+     66,
+     -9,
+     0
+    ],
+    "size": [
+     18,
+     18,
+     0
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "r 8 at x 125",
+    "kind": "curve",
+    "min": [
+     117,
+     -8,
+     0
+    ],
+    "size": [
+     16,
+     16,
+     0
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "r 10 at x 225",
+    "kind": "curve",
+    "min": [
+     215,
+     -10,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     0
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "25"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "number"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Value",
+    "value": "3;7;2;9;5;8;1;6;4;10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.circle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "math.compare"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "B",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.dispatch"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 2,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Point",
+    "to": 4,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Value",
+    "to": 4,
+    "in": "Radius"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Value",
+    "to": 5,
+    "in": "A"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Circle",
+    "to": 6,
+    "in": "List"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Larger",
+    "to": 6,
+    "in": "Pattern"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     6
+    ],
+    "out": "A"
+   }
+  }
+ ]
+}

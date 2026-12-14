@@ -1,0 +1,26 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "component",
+ "id": "punched-window",
+ "name": "Punched window",
+ "name_zh": "洞口窗",
+ "category": "Windows",
+ "category_zh": "窗",
+ "tags": [
+  "window",
+  "窗",
+  "窗户",
+  "洞口窗",
+  "facade",
+  "立面"
+ ],
+ "description": "A window set into the wall as a punched opening, with a frame and glass. Drop it on a wall: it is placed by real lengths (50B) and the wall is cut.",
+ "description_zh": "开在墙上的洞口窗，有框和玻璃。拖到墙上：按真实长度落位（50B），墙会被切开。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: component type facade-punched (card 50A, data/arch_components)",
+ "payload": {
+  "type": "facade-punched"
+ }
+}

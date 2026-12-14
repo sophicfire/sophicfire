@@ -1,0 +1,450 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "tadao-ando",
+  "parent": "minimalism",
+  "about": {
+    "name": "Tadao Ando",
+    "name_zh": "安藤忠雄",
+    "aliases": [
+      "Ando",
+      "安藤",
+      "Andō Tadao",
+      "Ando Tadao"
+    ],
+    "period": "1975-present",
+    "region": "Japan, worldwide",
+    "summary": "Silky fair-faced concrete walls with a grid of tie holes, closed to the street and open to a court, cut by slots and crosses of light, often with still water.",
+    "summary_zh": "丝滑的清水混凝土墙，上面是规整的模板孔网格；对街封闭、对院开放，被光缝和光十字切开，常伴着静水。",
+    "principles": [
+      "Close the building to the city and open it to light, sky and wind inside a walled court.",
+      "Concrete as smooth as silk, poured in panels sized to a tatami; the tie holes are the only ornament.",
+      "Light is cut in by slots and crosses so the solid wall and the light make each other.",
+      "Pure geometry (square, circle, long straight wall) against nature: water, trees, sky.",
+      "A long indirect approach: walls turn you away before you arrive."
+    ],
+    "architects": [
+      "Tadao Ando"
+    ],
+    "keywords": [
+      "tadao ando",
+      "ando",
+      "安藤忠雄",
+      "安藤",
+      "church of the light",
+      "光之教堂",
+      "water temple",
+      "tie holes",
+      "模板孔",
+      "住吉长屋",
+      "清水混凝土墙"
+    ],
+    "related": [
+      "minimalism",
+      "brutalism",
+      "sukiya",
+      "peter-zumthor",
+      "sanaa"
+    ],
+    "works": [
+      {
+        "name": "Church of the Light",
+        "year": "1989",
+        "place": "Ibaraki, Osaka",
+        "features": [
+          "A concrete box cut by a cross-shaped slot of light behind the altar, a free-standing wall slicing through at an angle"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "none",
+            "window_ratio": 0.05
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slits of light",
+                "mode": "vertical",
+                "width": 0.25,
+                "wall": 0.35
+              },
+              {
+                "op": "courtyard",
+                "name": "a court cut into the box",
+                "size": 0.35
+              },
+              {
+                "op": "formwork_grid",
+                "name": "formwork joints and tie holes",
+                "panel_size": [
+                  3.6,
+                  1.8
+                ],
+                "ties": true,
+                "count": 2
+              },
+              {
+                "op": "wall_plates",
+                "name": "concrete walls running past the box",
+                "mode": "extend",
+                "beyond": 5,
+                "height": 1.0,
+                "thickness": 0.35,
+                "count": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Row House in Sumiyoshi",
+        "year": "1976",
+        "place": "Osaka",
+        "features": [
+          "A blank concrete box between old houses, only a door on the street, an open court in the middle you must cross in the rain"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 3
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 3
+          },
+          "composition": {
+            "window": "none",
+            "window_ratio": 0.05
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slits of light",
+                "mode": "vertical",
+                "width": 0.25,
+                "wall": 0.35
+              },
+              {
+                "op": "courtyard",
+                "name": "a court cut into the box",
+                "size": 0.35
+              },
+              {
+                "op": "formwork_grid",
+                "name": "formwork joints and tie holes",
+                "panel_size": [
+                  3.6,
+                  1.8
+                ],
+                "ties": true,
+                "count": 2
+              },
+              {
+                "op": "wall_plates",
+                "name": "concrete walls running past the box",
+                "mode": "extend",
+                "beyond": 5,
+                "height": 1.0,
+                "thickness": 0.35,
+                "count": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Church on the Water",
+        "year": "1988",
+        "place": "Tomamu, Hokkaido",
+        "features": [
+          "A concrete chapel opening fully with a sliding glass wall onto a shallow pond with a steel cross standing in the water"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "composition": {
+            "window": "S=curtain N=none E=none W=none"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slits of light",
+                "mode": "vertical",
+                "width": 0.25,
+                "wall": 0.35
+              },
+              {
+                "op": "courtyard",
+                "name": "a court cut into the box",
+                "size": 0.35
+              },
+              {
+                "op": "formwork_grid",
+                "name": "formwork joints and tie holes",
+                "panel_size": [
+                  3.6,
+                  1.8
+                ],
+                "ties": true,
+                "count": 2
+              },
+              {
+                "op": "wall_plates",
+                "name": "concrete walls running past the box",
+                "mode": "extend",
+                "beyond": 5,
+                "height": 1.0,
+                "thickness": 0.35,
+                "count": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Chichu Art Museum",
+        "year": "2004",
+        "place": "Naoshima",
+        "features": [
+          "Galleries buried in a hill, only geometric courts and slots open to the sky"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slits of light",
+                "mode": "vertical",
+                "width": 0.25,
+                "wall": 0.35
+              },
+              {
+                "op": "courtyard",
+                "name": "a court cut into the box",
+                "size": 0.35
+              },
+              {
+                "op": "formwork_grid",
+                "name": "formwork joints and tie holes",
+                "panel_size": [
+                  3.6,
+                  1.8
+                ],
+                "ties": true,
+                "count": 2
+              },
+              {
+                "op": "wall_plates",
+                "name": "concrete walls running past the box",
+                "mode": "extend",
+                "beyond": 5,
+                "height": 1.0,
+                "thickness": 0.35,
+                "count": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Water Temple",
+        "year": "1991",
+        "place": "Awaji Island",
+        "features": [
+          "A stair descends through the middle of an oval lotus pond to a red-lit hall below"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slits of light",
+                "mode": "vertical",
+                "width": 0.25,
+                "wall": 0.35
+              },
+              {
+                "op": "courtyard",
+                "name": "a court cut into the box",
+                "size": 0.35
+              },
+              {
+                "op": "formwork_grid",
+                "name": "formwork joints and tie holes",
+                "panel_size": [
+                  3.6,
+                  1.8
+                ],
+                "ties": true,
+                "count": 2
+              },
+              {
+                "op": "wall_plates",
+                "name": "concrete walls running past the box",
+                "mode": "extend",
+                "beyond": 5,
+                "height": 1.0,
+                "thickness": 0.35,
+                "count": 3
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "The architect's own published lectures and essays (principles only)",
+      "Monographs on Japanese contemporary architecture"
+    ],
+    "differs": "Closed fair-faced concrete with formwork joints and tie holes, walls that run on past the box, a court cut in and slits of light; Dong Gong opens one side in glass under floating plates, Peter Zumthor uses thick layered stone with few big deep windows and no walls running out.",
+    "differs_zh": "封闭的清水混凝土，看得见模板缝和螺栓孔，墙片伸出体块，体块里挖院子，开光缝；董功是一面整玻璃、上面浮着平板，卒姆托是厚的层叠石墙、几个大深窗、没有伸出去的墙。"
+  },
+  "proportion": {
+    "module": 0.9,
+    "bay": 5.4,
+    "ratios": [
+      "tatami",
+      "1:1",
+      "golden"
+    ],
+    "bay_rule": "module"
+  },
+  "composition": {
+    "entry": "recess",
+    "entry_width": 3.0,
+    "entry_depth": 3.0,
+    "window": "S=curtain N=none E=none W=none",
+    "window_ratio": 0.14
+  },
+  "elements": {
+    "list": [
+      "light-slot",
+      "board-marked-concrete"
+    ],
+    "_gaps": [
+      "cross-shaped light slot",
+      "regular grid of form-tie holes on the concrete",
+      "free-standing walls slicing past the box",
+      "shallow reflecting pool"
+    ]
+  },
+  "roof": {"edge": "flush"},
+  "materials": {
+    "wall": {
+      "name": "silky fair-faced concrete",
+      "colour": "#c6c3bd"
+    },
+    "slab": {
+      "name": "fair-faced concrete",
+      "colour": "#c1beb8"
+    },
+    "core": {
+      "name": "fair-faced concrete",
+      "colour": "#c1beb8"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2a2b2d"
+    },
+    "plinth": {
+      "name": "still water over stone",
+      "colour": "#5f7480"
+    },
+    "prompt": "silky fair-faced concrete walls with a regular grid of tie holes, a slot of light cutting the wall, a still reflecting pool, soft Japanese light"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_beyond_mass",
+        "min": 1,
+        "what": "bare concrete wall plates run on past the box",
+        "what_zh": "清水混凝土墙片伸出体块"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.2,
+        "what": "closed to the street: little glass",
+        "what_zh": "对街封闭，玻璃很少"
+      },
+      {
+        "measure": "slit_share",
+        "min": 0.3,
+        "what": "light comes in through long slits",
+        "what_zh": "光从细长的光缝进来"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat concrete top",
+        "what_zh": "平的混凝土屋顶"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.08,
+        "what": "an open court held inside the walls",
+        "what_zh": "墙内围出一个露天院子"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 5,
+    "size_min": 8,
+    "size_max": 60,
+    "what": "low concrete buildings of one to five storeys",
+    "what_zh": "一到五层的低矮混凝土房子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "light_slits",
+        "name": "slits of light",
+        "mode": "vertical",
+        "width": 0.25,
+        "wall": 0.35
+      },
+      {
+        "op": "courtyard",
+        "name": "a court cut into the box",
+        "size": 0.35
+      },
+      {
+        "op": "formwork_grid",
+        "name": "formwork joints and tie holes",
+        "panel_size": [
+          3.6,
+          1.8
+        ],
+        "ties": true,
+        "count": 2
+      },
+      {
+        "op": "wall_plates",
+        "name": "concrete walls running past the box",
+        "mode": "extend",
+        "beyond": 5,
+        "height": 1.0,
+        "thickness": 0.35,
+        "count": 3
+      }
+    ]
+  }
+}

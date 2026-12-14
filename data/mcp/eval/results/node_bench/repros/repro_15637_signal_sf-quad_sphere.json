@@ -1,0 +1,228 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "sf.quad_sphere"
+ ],
+ "case_global": 15637,
+ "seed": 1,
+ "shrink_tries": 9,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "sf.quad_sphere",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "mods": {
+      "in": {
+       "Radius": [
+        "simplify"
+       ]
+      }
+     }
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "Radius",
+    "v": "inf"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "sf.quad_sphere",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "mods": {
+      "in": {
+       "Radius": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 2,
+     "kind": "colour.rgb",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Red": [
+       {
+        "i": 1000
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "curve.blend",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Bulge A": [
+       {
+        "n": 2.5
+       }
+      ],
+      "Continuity": [
+       {
+        "i": 100000
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "morph.sporph",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "mods": {
+      "in": {
+       "Constrain": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 5,
+     "kind": "sf.shape_in_brep",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "mods": {
+      "in": {
+       "Shape": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 6,
+     "kind": "mesh.quadtree",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Square": [
+       {
+        "b": true
+       }
+      ],
+      "Group": [
+       {
+        "i": 0
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Sphere",
+     "to": 2,
+     "in": "Alpha"
+    },
+    {
+     "from": 1,
+     "out": "Sphere",
+     "to": 2,
+     "in": "Green"
+    },
+    {
+     "from": 1,
+     "out": "Sphere",
+     "to": 2,
+     "in": "Blue"
+    },
+    {
+     "from": 1,
+     "out": "Sphere",
+     "to": 3,
+     "in": "Curve A"
+    },
+    {
+     "from": 1,
+     "out": "Sphere",
+     "to": 3,
+     "in": "Curve B"
+    },
+    {
+     "from": 2,
+     "out": "Colour",
+     "to": 3,
+     "in": "Bulge B"
+    },
+    {
+     "from": 3,
+     "out": "Blend",
+     "to": 4,
+     "in": "Geometry"
+    },
+    {
+     "from": 1,
+     "out": "Sphere",
+     "to": 4,
+     "in": "Base"
+    },
+    {
+     "from": 1,
+     "out": "Sphere",
+     "to": 4,
+     "in": "Rigid"
+    },
+    {
+     "from": 3,
+     "out": "Blend",
+     "to": 5,
+     "in": "Solid"
+    },
+    {
+     "from": 4,
+     "out": "Geometry",
+     "to": 6,
+     "in": "Plane"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "Radius",
+    "v": "inf"
+   },
+   {
+    "node": 4,
+    "input": "Geometry",
+    "v": "inf"
+   },
+   {
+    "node": 4,
+    "input": "Constrain",
+    "v": "empty"
+   }
+  ]
+ }
+}

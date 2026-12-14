@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelChain: a run of blue curves joined end to end, white joint dots, an ink arrow on the one picked -->
+  <path d="M2.5 18 Q4.5 11 8.5 12" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M8.5 12 L14 8" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M14 8 Q18.5 4 21.5 8.5" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M21.5 8.5 L20 15" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="8.5" cy="12" r="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <circle cx="14" cy="8" r="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <circle cx="21.5" cy="8.5" r="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <path d="M10.5 16 V22 L12.2 20.4 L13.4 22.8 L14.5 22.3 L13.3 19.9 L15.6 19.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

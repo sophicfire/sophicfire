@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Language (DNURBS's own): a globe at the upper left, a speech card at the lower right with 文 and A side by side -->
+  <circle cx="8.5" cy="8.5" r="6.25" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <ellipse cx="8.5" cy="8.5" rx="2.6" ry="6.25" fill="none" stroke="#2B2F36" stroke-width="1"/>
+  <path d="M2.4 8.5 H14.6 M3.6 5 H13.4 M3.6 12 H13.4" fill="none" stroke="#2B2F36" stroke-width="1" stroke-linecap="round"/>
+  <rect x="10.5" y="11.5" width="12" height="10" rx="2" fill="#1F6FEB" stroke="#2B2F36" stroke-width="1.25"/>
+  <text x="13.9" y="19.3" font-family="PingFang SC" font-size="6" font-weight="bold" fill="#FFFFFF" text-anchor="middle">文</text>
+  <text x="19.3" y="19.3" font-family="Helvetica" font-size="6.4" font-weight="bold" fill="#FFFFFF" text-anchor="middle">A</text>
+</svg>

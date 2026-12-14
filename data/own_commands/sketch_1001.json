@@ -1,0 +1,167 @@
+{
+ "_note": "docs/commands/sketch_1001_*.md: DNURBS's own architectural Sketch tools after the free 1001bit tools' list. Submenus at the end of the Sketch menu, one flyout button per group on the Sketch tab (tools/registry/build_registry.py: menus with \"parent\", \"toolbars\").",
+ "commands": [
+  {"id": "sketch.sketch_point_on_face", "name": "SketchPointOnFace", "status": "done"},
+  {"id": "sketch.sketch_divide", "name": "SketchDivide", "status": "done"},
+  {"id": "sketch.sketch_align", "name": "SketchAlign", "status": "done"},
+  {"id": "sketch.sketch_perp_line", "name": "SketchPerpLine", "status": "done"},
+  {"id": "sketch.sketch_face_on_plane", "name": "SketchFaceOnPlane", "status": "done"},
+  {"id": "sketch.sketch_best_fit_face", "name": "SketchBestFitFace", "status": "done"},
+  {"id": "sketch.sketch_extrude_along", "name": "SketchExtrudeAlong", "status": "done"},
+  {"id": "sketch.sketch_extrude_taper", "name": "SketchExtrudeTaper", "status": "done"},
+  {"id": "sketch.sketch_revolve", "name": "SketchRevolve", "status": "done"},
+  {"id": "sketch.sketch_move_vertex", "name": "SketchMoveVertex", "status": "done"},
+  {"id": "sketch.sketch_fillet", "name": "SketchFillet", "status": "done"},
+  {"id": "sketch.sketch_chamfer", "name": "SketchChamfer", "status": "done"},
+  {"id": "sketch.sketch_fillet_edge", "name": "SketchFilletEdge", "status": "done"},
+  {"id": "sketch.sketch_chamfer_edge", "name": "SketchChamferEdge", "status": "done"},
+  {"id": "sketch.sketch_extend", "name": "SketchExtend", "status": "done"},
+  {"id": "sketch.sketch_offset_edge", "name": "SketchOffsetEdge", "status": "done"},
+  {"id": "sketch.sketch_slice_faces", "name": "SketchSliceFaces", "status": "done"},
+  {"id": "sketch.sketch_slope_edges", "name": "SketchSlopeEdges", "status": "done"},
+  {"id": "sketch.sketch_linear_array", "name": "SketchLinearArray", "status": "done"},
+  {"id": "sketch.sketch_rect_array", "name": "SketchRectArray", "status": "done"},
+  {"id": "sketch.sketch_polar_array", "name": "SketchPolarArray", "status": "done"},
+  {"id": "sketch.sketch_wall", "name": "SketchWall", "status": "done"},
+  {"id": "sketch.sketch_opening", "name": "SketchOpening", "status": "done"},
+  {"id": "sketch.sketch_window", "name": "SketchWindow", "status": "done"},
+  {"id": "sketch.sketch_door", "name": "SketchDoor", "status": "done"},
+  {"id": "sketch.sketch_groove", "name": "SketchGroove", "status": "done"},
+  {"id": "sketch.sketch_stair", "name": "SketchStair", "status": "done"},
+  {"id": "sketch.sketch_stair_u", "name": "SketchStairU", "status": "done"},
+  {"id": "sketch.sketch_spiral_stair", "name": "SketchSpiralStair", "status": "done"},
+  {"id": "sketch.sketch_escalator", "name": "SketchEscalator", "status": "done"},
+  {"id": "sketch.sketch_window_frame", "name": "SketchWindowFrame", "status": "done"},
+  {"id": "sketch.sketch_door_frame", "name": "SketchDoorFrame", "status": "done"},
+  {"id": "sketch.sketch_panel_divide", "name": "SketchPanelDivide", "status": "done"},
+  {"id": "sketch.sketch_screen", "name": "SketchScreen", "status": "done"},
+  {"id": "sketch.sketch_louvres", "name": "SketchLouvres", "status": "done"},
+  {"id": "sketch.sketch_grille", "name": "SketchGrille", "status": "done"},
+  {"id": "sketch.sketch_rafters", "name": "SketchRafters", "status": "done"},
+  {"id": "sketch.sketch_roof_frame", "name": "SketchRoofFrame", "status": "done"},
+  {"id": "sketch.sketch_hip_roof", "name": "SketchHipRoof", "status": "done"},
+  {"id": "sketch.sketch_roof", "name": "SketchRoof", "status": "done"}
+ ],
+ "menus": [
+  {"id": "menu.sketch_1001_setout", "label": "Setting Out", "parent": "menu.sketch", "separator_before": true, "items": [
+   {"name": "SketchPointOnFace", "label": "Point on Face"},
+   {"name": "SketchDivide", "label": "Divide Edge"},
+   {"name": "SketchAlign", "label": "Align"},
+   {"name": "SketchPerpLine", "label": "Perpendicular Line"},
+   {"name": "SketchFaceOnPlane", "label": "Face on Plane"},
+   {"name": "SketchBestFitFace", "label": "Best-Fit Face"}
+  ]},
+  {"id": "menu.sketch_1001_draw", "label": "Draw", "parent": "menu.sketch", "separator_before": false, "items": [
+   {"name": "SketchExtrudeAlong", "label": "Extrude Along Path"},
+   {"name": "SketchExtrudeTaper", "label": "Extrude Taper"},
+   {"name": "SketchRevolve", "label": "Revolve"}
+  ]},
+  {"id": "menu.sketch_1001_edit", "label": "Edit", "parent": "menu.sketch", "separator_before": false, "items": [
+   {"name": "SketchMoveVertex", "label": "Move Vertex"},
+   {"name": "SketchFillet", "label": "Fillet Corner"},
+   {"name": "SketchChamfer", "label": "Chamfer Corner"},
+   {"name": "SketchFilletEdge", "label": "Fillet Edge (Solid)"},
+   {"name": "SketchChamferEdge", "label": "Chamfer Edge (Solid)"},
+   {"name": "SketchExtend", "label": "Extend"},
+   {"name": "SketchOffsetEdge", "label": "Offset Edges"},
+   {"name": "SketchSliceFaces", "label": "Level Lines on Faces"},
+   {"name": "SketchSlopeEdges", "label": "Slope Edges"}
+  ]},
+  {"id": "menu.sketch_1001_arrays", "label": "Arrays", "parent": "menu.sketch", "separator_before": false, "items": [
+   {"name": "SketchLinearArray", "label": "Linear Array"},
+   {"name": "SketchRectArray", "label": "Rectangular Array"},
+   {"name": "SketchPolarArray", "label": "Polar Array"}
+  ]},
+  {"id": "menu.sketch_1001_walls", "label": "Walls", "parent": "menu.sketch", "separator_before": false, "items": [
+   {"name": "SketchWall", "label": "Wall from Lines"},
+   {"name": "SketchOpening", "label": "Opening"},
+   {"name": "SketchGroove", "label": "Grooves"}
+  ]},
+  {"id": "menu.sketch_1001_stairs", "label": "Stairs", "parent": "menu.sketch", "separator_before": false, "items": [
+   {"name": "SketchStair", "label": "Straight Stair"},
+   {"name": "SketchStairU", "label": "U-Turn Stair"},
+   {"name": "SketchSpiralStair", "label": "Spiral Stair"},
+   {"name": "SketchEscalator", "label": "Escalator"}
+  ]},
+  {"id": "menu.sketch_1001_windows", "label": "Windows & Doors", "parent": "menu.sketch", "separator_before": false, "items": [{"name": "SketchWindow", "label": "Window (through the wall)"}, {"name": "SketchDoor", "label": "Door (through the wall)"}, 
+   {"name": "SketchWindowFrame", "label": "Window Frame"},
+   {"name": "SketchDoorFrame", "label": "Door Frame"},
+   {"name": "SketchPanelDivide", "label": "Panel Divider"},
+   {"name": "SketchScreen", "label": "Screen"},
+   {"name": "SketchLouvres", "label": "Louvres"},
+   {"name": "SketchGrille", "label": "Grille"}
+  ]},
+  {"id": "menu.sketch_1001_roofs", "label": "Roofs", "parent": "menu.sketch", "separator_before": false, "items": [
+   {"name": "SketchRoof", "label": "Roof (Any Plan)"},
+   {"name": "SketchRafters", "label": "Rafters"},
+   {"name": "SketchRoofFrame", "label": "Rafters and Purlins"},
+   {"name": "SketchHipRoof", "label": "Hip Roof"}
+  ]}
+ ],
+ "toolbars": [
+  {"id": "tb.sketch_1001_setout", "label": "Setting Out", "buttons": [
+   {"name": "SketchPointOnFace", "label": "Point on Face"},
+   {"name": "SketchDivide", "label": "Divide Edge"},
+   {"name": "SketchAlign", "label": "Align"},
+   {"name": "SketchPerpLine", "label": "Perpendicular Line"},
+   {"name": "SketchFaceOnPlane", "label": "Face on Plane"},
+   {"name": "SketchBestFitFace", "label": "Best-Fit Face"}
+  ]},
+  {"id": "tb.sketch_1001_draw", "label": "Draw", "buttons": [
+   {"name": "SketchExtrudeAlong", "label": "Extrude Along Path"},
+   {"name": "SketchExtrudeTaper", "label": "Extrude Taper"},
+   {"name": "SketchRevolve", "label": "Revolve"}
+  ]},
+  {"id": "tb.sketch_1001_edit", "label": "Edit", "buttons": [
+   {"name": "SketchMoveVertex", "label": "Move Vertex"},
+   {"name": "SketchFillet", "label": "Fillet Corner"},
+   {"name": "SketchChamfer", "label": "Chamfer Corner"},
+   {"name": "SketchFilletEdge", "label": "Fillet Edge (Solid)"},
+   {"name": "SketchChamferEdge", "label": "Chamfer Edge (Solid)"},
+   {"name": "SketchExtend", "label": "Extend"},
+   {"name": "SketchOffsetEdge", "label": "Offset Edges"},
+   {"name": "SketchSliceFaces", "label": "Level Lines on Faces"},
+   {"name": "SketchSlopeEdges", "label": "Slope Edges"}
+  ]},
+  {"id": "tb.sketch_1001_arrays", "label": "Arrays", "buttons": [
+   {"name": "SketchLinearArray", "label": "Linear Array"},
+   {"name": "SketchRectArray", "label": "Rectangular Array"},
+   {"name": "SketchPolarArray", "label": "Polar Array"}
+  ]},
+  {"id": "tb.sketch_1001_walls", "label": "Walls", "buttons": [
+   {"name": "SketchWall", "label": "Wall from Lines"},
+   {"name": "SketchOpening", "label": "Opening"},
+   {"name": "SketchGroove", "label": "Grooves"}
+  ]},
+  {"id": "tb.sketch_1001_stairs", "label": "Stairs", "buttons": [
+   {"name": "SketchStair", "label": "Straight Stair"},
+   {"name": "SketchStairU", "label": "U-Turn Stair"},
+   {"name": "SketchSpiralStair", "label": "Spiral Stair"},
+   {"name": "SketchEscalator", "label": "Escalator"}
+  ]},
+  {"id": "tb.sketch_1001_windows", "label": "Windows & Doors", "buttons": [{"name": "SketchWindow", "label": "Window through the wall"}, {"name": "SketchDoor", "label": "Door through the wall"}, 
+   {"name": "SketchWindowFrame", "label": "Window Frame"},
+   {"name": "SketchDoorFrame", "label": "Door Frame"},
+   {"name": "SketchPanelDivide", "label": "Panel Divider"},
+   {"name": "SketchScreen", "label": "Screen"},
+   {"name": "SketchLouvres", "label": "Louvres"},
+   {"name": "SketchGrille", "label": "Grille"}
+  ]},
+  {"id": "tb.sketch_1001_roofs", "label": "Roofs", "buttons": [
+   {"name": "SketchRoof", "label": "Roof (Any Plan)"},
+   {"name": "SketchRafters", "label": "Rafters"},
+   {"name": "SketchRoofFrame", "label": "Rafters and Purlins"},
+   {"name": "SketchHipRoof", "label": "Hip Roof"}
+  ]}
+ ],
+ "buttons": {"tb.sketch": [
+  {"left": "sketch.sketch_point_on_face", "right": null, "label": "Setting Out", "right_label": null, "flyout": "tb.sketch_1001_setout"},
+  {"left": "sketch.sketch_extrude_along", "right": null, "label": "Draw", "right_label": null, "flyout": "tb.sketch_1001_draw"},
+  {"left": "sketch.sketch_move_vertex", "right": null, "label": "Edit", "right_label": null, "flyout": "tb.sketch_1001_edit"},
+  {"left": "sketch.sketch_linear_array", "right": null, "label": "Arrays", "right_label": null, "flyout": "tb.sketch_1001_arrays"},
+  {"left": "sketch.sketch_wall", "right": null, "label": "Walls", "right_label": null, "flyout": "tb.sketch_1001_walls"},
+  {"left": "sketch.sketch_stair", "right": null, "label": "Stairs", "right_label": null, "flyout": "tb.sketch_1001_stairs"},
+  {"left": "sketch.sketch_window_frame", "right": null, "label": "Windows & Doors", "right_label": null, "flyout": "tb.sketch_1001_windows"},
+  {"left": "sketch.sketch_rafters", "right": null, "label": "Roofs", "right_label": null, "flyout": "tb.sketch_1001_roofs"}
+ ]}
+}

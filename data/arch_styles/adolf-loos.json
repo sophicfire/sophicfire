@@ -1,0 +1,263 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "adolf-loos",
+  "parent": "modernist",
+  "about": {
+    "name": "Adolf Loos",
+    "name_zh": "阿道夫·路斯",
+    "aliases": [
+      "Loos",
+      "Adolf Franz Karl Viktor Maria Loos",
+      "路斯",
+      "卢斯"
+    ],
+    "period": "1899-1932",
+    "region": "Vienna, Austria; Prague, Czechia",
+    "summary": "A plain white cube with no ornament, small square windows placed by the rooms behind them, stepped roof terraces; inside, rooms at different levels clad in rich marble and wood.",
+    "summary_zh": "毫无装饰的白色立方体，按房间位置开小方窗，屋顶层层退台；室内房间高低错落，用名贵的大理石和木材饰面。",
+    "differs": "A plain white cube with no ornament, small square windows placed by the rooms at different heights, the top stepping back in roof terraces. Against Hoffmann the windows are off any grid; against modernism in general there are no ribbon windows and no pilotis.",
+    "differs_zh": "朴素的白立方体，没有装饰，小方窗按房间放在不同高度，顶部退成屋顶平台。和霍夫曼比，窗不在任何网格上；和一般现代主义比，没有带形窗，不架空。",
+    "principles": [
+      "Ornament is a waste of work and material: the outside of a house should be silent.",
+      "Plan in volume, not in floors: each room gets the height it needs, joined by short stairs (Raumplan).",
+      "Material is the only luxury: fine marble, wood and cloth used inside, never imitated.",
+      "Windows are placed by the rooms, often symmetrical, never as long bands."
+    ],
+    "architects": [
+      "Adolf Loos"
+    ],
+    "keywords": [
+      "adolf loos",
+      "loos",
+      "raumplan",
+      "ornament and crime",
+      "villa muller",
+      "looshaus",
+      "路斯",
+      "空间体量设计",
+      "装饰与罪恶",
+      "穆勒别墅"
+    ],
+    "related": [
+      "modernist",
+      "vienna-secession",
+      "otto-wagner",
+      "minimalism"
+    ],
+    "works": [
+      {
+        "name": "Looshaus (Goldman and Salatsch)",
+        "year": "1911",
+        "place": "Vienna",
+        "features": [
+          "A city building with a base of green-veined marble and Tuscan columns for the shop, plain white render above with unframed windows"
+        ],
+        "overrides": {
+          "composition": {
+            "tripartite": true,
+            "base_storeys": 2,
+            "base_window": "shopfront"
+          },
+          "elements": {
+            "colonnade": "entrance",
+            "colonnade_storeys": 1,
+            "list": [
+              "tuscan"
+            ]
+          },
+          "materials": {
+            "base": {
+              "name": "green cipollino marble",
+              "colour": "#6f8370"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "plain windows above",
+                "shape": "tall",
+                "size": 1.4,
+                "spacing": 3.0,
+                "wall": 0.4,
+                "levels": "upper"
+              },
+              {
+                "op": "layered_courses",
+                "name": "green marble on the lower storeys",
+                "spacings": [
+                  0.5,
+                  1.0
+                ],
+                "depth": 0.02,
+                "levels": "1-2"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Villa Müller",
+        "year": "1930",
+        "place": "Prague",
+        "features": [
+          "A cream rendered cube on a slope, windows of different sizes where the rooms need them, rooms inside stepping up around a marble-lined hall"
+        ]
+      },
+      {
+        "name": "Steiner House",
+        "year": "1910",
+        "place": "Vienna",
+        "features": [
+          "A white house with a half-round metal roof to the street and a flat, severely symmetrical garden front"
+        ]
+      },
+      {
+        "name": "Scheu House",
+        "year": "1913",
+        "place": "Vienna",
+        "features": [
+          "A white house stepping back in terraces storey by storey, each flat roof a terrace for the room behind"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": 1,
+                "depth": 3.0,
+                "sides": "S"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "terraces",
+                "name": "terraces stepping back each floor",
+                "every": 1,
+                "depth": 3.0,
+                "on": "S",
+                "count": 2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Loos's own essays (principles only)",
+      "Histories of Viennese modern architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.0,
+    "typical_height": 3.0,
+    "window_shape": 1.1
+  },
+  "massing": {
+    "section": "split",
+    "ops": []
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.18,
+    "corners": "solid",
+    "symmetry": true,
+    "vertical_align": false
+  },
+  "elements": {
+    "column": 0.4,
+    "list": [
+      "roof-terrace"
+    ],
+    "_gaps": [
+      "Raumplan with more than two interlocking levels (card 65F's split section gives two halves half a storey apart)"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "smooth white render",
+      "colour": "#f2f0ea"
+    },
+    "frame": {
+      "name": "dark painted timber",
+      "colour": "#3a3632"
+    },
+    "prompt": "Adolf Loos house, silent white cube, small square windows placed irregularly, stepped roof terraces, no ornament, cool light"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.2,
+        "what": "small windows in plain walls",
+        "what_zh": "平墙上的小窗"
+      },
+      {
+        "measure": "opening_variety",
+        "min": 0.3,
+        "what": "windows of different sizes and heights",
+        "what_zh": "大小高低不同的窗"
+      },
+      {
+        "measure": "terraces",
+        "min": 1,
+        "what": "stepped roof terraces",
+        "what_zh": "退台屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.2,
+        "what": "no cornice",
+        "what_zh": "没有檐口"
+      },
+      {
+        "measure": "pilotis",
+        "max": 0.2,
+        "what": "on the ground",
+        "what_zh": "落地"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "terraces",
+        "name": "roof terraces stepping back",
+        "every": 1,
+        "depth": 3.0,
+        "on": "S",
+        "count": 2
+      },
+      {
+        "op": "scattered_openings",
+        "name": "windows placed by the rooms at different heights",
+        "density": 1.2,
+        "sizes": [
+          0.8,
+          1.6
+        ],
+        "wall": 0.4
+      },
+      {
+        "op": "tall_parapet",
+        "name": "a plain parapet hiding the roof",
+        "height": 1.2,
+        "openings": 0,
+        "thickness": 0.3
+      }
+    ]
+  }
+}

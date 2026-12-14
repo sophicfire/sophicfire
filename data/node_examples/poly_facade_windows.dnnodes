@@ -1,0 +1,246 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.plane",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 18
+     }
+    ],
+    "Height Count": [
+     {
+      "i": 6
+     }
+    ],
+    "Plane": [
+     {
+      "pl": [0, 0, 9, 1, 0, 0, -0, 0, 1]
+     }
+    ],
+    "Width": [
+     {
+      "n": 30
+     }
+    ],
+    "Width Count": [
+     {
+      "i": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "facade"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "group.expr",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Domain": [
+     {
+      "t": "face"
+     }
+    ],
+    "Expression": [
+     {
+      "t": "z > 3"
+     }
+    ],
+    "Group": [
+     {
+      "t": "win"
+     }
+    ]
+   },
+   "props": {
+    "name": "win"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "poly.inset",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Group": [
+     {
+      "t": "win"
+     }
+    ],
+    "Inner Group": [
+     {
+      "t": "glass"
+     }
+    ],
+    "Ring Group": [
+     {
+      "t": "frame"
+     }
+    ],
+    "Width": [
+     {
+      "n": 0.40000000000000002
+     }
+    ]
+   },
+   "props": {
+    "name": "frame"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.29999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "depth"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "poly.extrude",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Direction": [
+     {
+      "v": [0, 1, 0]
+     }
+    ],
+    "Group": [
+     {
+      "t": "glass"
+     }
+    ],
+    "Side Group": [
+     {
+      "t": "reveal"
+     }
+    ],
+    "Top Group": [
+     {
+      "t": "pane"
+     }
+    ]
+   },
+   "props": {
+    "name": "recess"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "poly.bevel",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Group": [
+     {
+      "t": "reveal"
+     }
+    ],
+    "Width": [
+     {
+      "n": 0.050000000000000003
+     }
+    ]
+   },
+   "props": {
+    "name": "chamfer"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "group.colour",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Groups": [
+     {
+      "t": "frame, reveal, bevel, pane"
+     }
+    ]
+   },
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 2,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Geometry",
+   "to": 3,
+   "in": "Geometry"
+  },
+  {
+   "from": 3,
+   "out": "Geometry",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 5,
+   "in": "Distance"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 6,
+   "out": "Geometry",
+   "to": 7,
+   "in": "Geometry"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Facade and windows",
+   "members": [1, 2],
+   "note": "Panels above the ground floor go into the group win.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Frame, recess, chamfer",
+   "members": [3, 4, 5, 6, 7],
+   "note": "Each edit picks the group the last one made: glass, then reveal.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

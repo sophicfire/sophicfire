@@ -1,0 +1,87 @@
+{
+ "id": "i_edit_06_place_flush",
+ "category": "editing",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has a cabinet (200 x 120 x 80 at the origin) and a small block (60 x 30 x 40) standing elsewhere. Put the small block on the cabinet's top, its back side flush with the cabinet's back side (y 120) and centred left-right (in X) on the cabinet. Neither changes size.",
+ "setup": [
+  "Box 0,0,0 200,120,0 80",
+  "Box 300,300,0 360,330,0 40",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cabinet unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     200,
+     120,
+     80
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "block on top, flush at the back, centred",
+    "min": [
+     70,
+     90,
+     80
+    ],
+    "size": [
+     60,
+     30,
+     40
+    ],
+    "tol": 0.01
+   }
+  ],
+  "gaps": [
+   {
+    "a": {
+     "size": [
+      200,
+      120,
+      80
+     ],
+     "tol": 0.01
+    },
+    "b": {
+     "size": [
+      60,
+      30,
+      40
+     ],
+     "tol": 0.01
+    },
+    "state": "touch"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 300,300,0 70,90,80"
+ ]
+}

@@ -1,0 +1,1021 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 50
+     }
+    ]
+   },
+   "props": {
+    "name": "width"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 50
+     }
+    ]
+   },
+   "props": {
+    "name": "depth"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 1000
+     }
+    ],
+    "Min": [
+     {
+      "n": 10
+     }
+    ],
+    "Value": [
+     {
+      "n": 200
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "point",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "X": [
+     {
+      "n": 25
+     }
+    ],
+    "Y": [
+     {
+      "n": 25
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "middle"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "curve.rect",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "region"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "pop.2d",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Seed": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "scatter"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "mesh.voronoi",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "cells"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "curve.polygon.center",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "cell_centre"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "point",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "X": [
+     {
+      "n": 12.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 30.600000000000001
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "near_a"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "point",
+   "x": 0,
+   "y": 1508,
+   "values": {
+    "X": [
+     {
+      "n": 38.399999999999999
+     }
+    ],
+    "Y": [
+     {
+      "n": 14.199999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "near_b"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "vec.distance",
+   "x": 1300,
+   "y": 758,
+   "props": {
+    "name": "near_da"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.distance",
+   "x": 1300,
+   "y": 908,
+   "props": {
+    "name": "near_db"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "math.min",
+   "x": 1560,
+   "y": 758,
+   "props": {
+    "name": "near_near"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "slider",
+   "x": 0,
+   "y": 1658,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.037999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "falloff"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "slider",
+   "x": 0,
+   "y": 1808,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.90000000000000002
+     }
+    ]
+   },
+   "props": {
+    "name": "max_factor"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "slider",
+   "x": 0,
+   "y": 1958,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.10000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "min_factor"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "math.multiply",
+   "x": 1820,
+   "y": 758,
+   "props": {
+    "name": "raw"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "math.min",
+   "x": 2080,
+   "y": 758,
+   "props": {
+    "name": "cap_hi"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "math.max",
+   "x": 2340,
+   "y": 758,
+   "props": {
+    "name": "factor"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "xf.scale",
+   "x": 2600,
+   "y": 758,
+   "props": {
+    "name": "shrink"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "sf.boundary",
+   "x": 520,
+   "y": 2416,
+   "props": {
+    "name": "source"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "point",
+   "x": 0,
+   "y": 5882,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_x"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "point",
+   "x": 0,
+   "y": 6032,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_y"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 4682,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_x"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 4832,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_y"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 4832,
+   "props": {
+    "name": "surface"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "number",
+   "x": 0,
+   "y": 7840,
+   "values": {
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "lift"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 6640,
+   "props": {
+    "name": "up"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "xf.move",
+   "x": 780,
+   "y": 6340,
+   "props": {
+    "name": "surface_2"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "slider",
+   "x": 0,
+   "y": 4066,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 4.1500000000000004
+     }
+    ]
+   },
+   "props": {
+    "name": "middle_gap"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 2866,
+   "props": {
+    "name": "inward"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "vec.reverse",
+   "x": 520,
+   "y": 2716,
+   "props": {
+    "name": "outward"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "morph.maptosrf",
+   "x": 1040,
+   "y": 2416,
+   "props": {
+    "name": "outer_1"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "morph.maptosrf",
+   "x": 1040,
+   "y": 2566,
+   "props": {
+    "name": "outer_2"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "morph.maptosrf",
+   "x": 2860,
+   "y": 2266,
+   "props": {
+    "name": "mapped_in_1"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "morph.maptosrf",
+   "x": 2860,
+   "y": 2416,
+   "props": {
+    "name": "mapped_in_2"
+   }
+  },
+  {
+   "id": 37,
+   "kind": "xf.move",
+   "x": 3120,
+   "y": 2266,
+   "props": {
+    "name": "inner_1"
+   }
+  },
+  {
+   "id": 38,
+   "kind": "xf.move",
+   "x": 3120,
+   "y": 2416,
+   "props": {
+    "name": "inner_2"
+   }
+  },
+  {
+   "id": 39,
+   "kind": "tree.merge",
+   "x": 3380,
+   "y": 4374,
+   "mods": {
+    "in": {
+     "A": [
+      "graft"
+     ],
+     "B": [
+      "graft"
+     ],
+     "C": [
+      "graft"
+     ],
+     "D": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "sections"
+   }
+  },
+  {
+   "id": 40,
+   "kind": "sf.loft",
+   "x": 3640,
+   "y": 4374,
+   "props": {
+    "name": "loft"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 4,
+   "out": "Point",
+   "to": 5,
+   "in": "Plane"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 5,
+   "in": "X Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 5,
+   "in": "Y Size"
+  },
+  {
+   "from": 5,
+   "out": "Rectangle",
+   "to": 6,
+   "in": "Region"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 6,
+   "in": "Count"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 7,
+   "in": "Points"
+  },
+  {
+   "from": 5,
+   "out": "Rectangle",
+   "to": 7,
+   "in": "Boundary"
+  },
+  {
+   "from": 7,
+   "out": "Cells",
+   "to": 8,
+   "in": "Polyline"
+  },
+  {
+   "from": 8,
+   "out": "Area Center",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 9,
+   "out": "Point",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "Area Center",
+   "to": 12,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Point",
+   "to": 12,
+   "in": "B"
+  },
+  {
+   "from": 11,
+   "out": "Distance",
+   "to": 13,
+   "in": "A"
+  },
+  {
+   "from": 12,
+   "out": "Distance",
+   "to": 13,
+   "in": "B"
+  },
+  {
+   "from": 13,
+   "out": "Result",
+   "to": 17,
+   "in": "A"
+  },
+  {
+   "from": 14,
+   "out": "Value",
+   "to": 17,
+   "in": "B"
+  },
+  {
+   "from": 17,
+   "out": "Result",
+   "to": 18,
+   "in": "A"
+  },
+  {
+   "from": 15,
+   "out": "Value",
+   "to": 18,
+   "in": "B"
+  },
+  {
+   "from": 18,
+   "out": "Result",
+   "to": 19,
+   "in": "A"
+  },
+  {
+   "from": 16,
+   "out": "Value",
+   "to": 19,
+   "in": "B"
+  },
+  {
+   "from": 7,
+   "out": "Cells",
+   "to": 20,
+   "in": "Geometry"
+  },
+  {
+   "from": 8,
+   "out": "Area Center",
+   "to": 20,
+   "in": "Center"
+  },
+  {
+   "from": 19,
+   "out": "Result",
+   "to": 20,
+   "in": "Factor"
+  },
+  {
+   "from": 5,
+   "out": "Rectangle",
+   "to": 21,
+   "in": "Curves"
+  },
+  {
+   "from": 22,
+   "out": "Point",
+   "to": 24,
+   "in": "Points"
+  },
+  {
+   "from": 23,
+   "out": "Point",
+   "to": 25,
+   "in": "Points"
+  },
+  {
+   "from": 24,
+   "out": "Curve",
+   "to": 26,
+   "in": "A"
+  },
+  {
+   "from": 25,
+   "out": "Curve",
+   "to": 26,
+   "in": "B"
+  },
+  {
+   "from": 27,
+   "out": "Value",
+   "to": 28,
+   "in": "Factor"
+  },
+  {
+   "from": 26,
+   "out": "Surface",
+   "to": 29,
+   "in": "Geometry"
+  },
+  {
+   "from": 28,
+   "out": "Vector",
+   "to": 29,
+   "in": "Motion"
+  },
+  {
+   "from": 7,
+   "out": "Cells",
+   "to": 33,
+   "in": "Curve"
+  },
+  {
+   "from": 21,
+   "out": "Surfaces",
+   "to": 33,
+   "in": "Source"
+  },
+  {
+   "from": 26,
+   "out": "Surface",
+   "to": 33,
+   "in": "Target"
+  },
+  {
+   "from": 7,
+   "out": "Cells",
+   "to": 34,
+   "in": "Curve"
+  },
+  {
+   "from": 21,
+   "out": "Surfaces",
+   "to": 34,
+   "in": "Source"
+  },
+  {
+   "from": 29,
+   "out": "Geometry",
+   "to": 34,
+   "in": "Target"
+  },
+  {
+   "from": 20,
+   "out": "Geometry",
+   "to": 35,
+   "in": "Curve"
+  },
+  {
+   "from": 21,
+   "out": "Surfaces",
+   "to": 35,
+   "in": "Source"
+  },
+  {
+   "from": 26,
+   "out": "Surface",
+   "to": 35,
+   "in": "Target"
+  },
+  {
+   "from": 20,
+   "out": "Geometry",
+   "to": 36,
+   "in": "Curve"
+  },
+  {
+   "from": 21,
+   "out": "Surfaces",
+   "to": 36,
+   "in": "Source"
+  },
+  {
+   "from": 29,
+   "out": "Geometry",
+   "to": 36,
+   "in": "Target"
+  },
+  {
+   "from": 30,
+   "out": "Value",
+   "to": 31,
+   "in": "Factor"
+  },
+  {
+   "from": 31,
+   "out": "Vector",
+   "to": 32,
+   "in": "Vector"
+  },
+  {
+   "from": 35,
+   "out": "Curve",
+   "to": 37,
+   "in": "Geometry"
+  },
+  {
+   "from": 31,
+   "out": "Vector",
+   "to": 37,
+   "in": "Motion"
+  },
+  {
+   "from": 36,
+   "out": "Curve",
+   "to": 38,
+   "in": "Geometry"
+  },
+  {
+   "from": 32,
+   "out": "Vector",
+   "to": 38,
+   "in": "Motion"
+  },
+  {
+   "from": 33,
+   "out": "Curve",
+   "to": 39,
+   "in": "A"
+  },
+  {
+   "from": 37,
+   "out": "Geometry",
+   "to": 39,
+   "in": "B"
+  },
+  {
+   "from": 38,
+   "out": "Geometry",
+   "to": 39,
+   "in": "C"
+  },
+  {
+   "from": 34,
+   "out": "Curve",
+   "to": 39,
+   "in": "D"
+  },
+  {
+   "from": 39,
+   "out": "Tree",
+   "to": 40,
+   "in": "Curves"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Random points and cells",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8],
+   "note": "200 points in a 50 x 50 square (seed 1), their Voronoi cells and centres.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Openings by two attractors",
+   "members": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+   "note": "Distance to the nearer attractor x 0.038, held between the min and max factor: how much each cell shrinks.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Surface (stand-in)",
+   "members": [22, 23, 24, 25, 26],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Second surface",
+   "members": [27, 28, 29],
+   "note": "The first surface lifted 12 (stand-in for your second surface).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Sections",
+   "members": [21, 30, 31, 32, 33, 34, 35, 36, 37, 38],
+   "note": "Each cell mapped onto both surfaces; its shrunk copy mapped too and pushed 4.15 inward from each.",
+   "colour": "#e0d0b0"
+  },
+  {
+   "name": "Loft",
+   "members": [39, 40],
+   "note": "Per cell (each list grafted, then merged): outer 1, inner 1, inner 2, outer 2 lofted into a tube.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

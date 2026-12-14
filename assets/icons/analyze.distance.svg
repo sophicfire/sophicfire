@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Distance: two ink points, a blue double arrow straight between them -->
+  <path d="M7 16.2 L17 7.8 M7 16.2 L10.6 15.8 M7 16.2 L7.9 12.7 M17 7.8 L13.4 8.2 M17 7.8 L16.1 11.3" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="4.5" cy="18.3" r="2.4" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="19.5" cy="5.7" r="2.4" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+</svg>

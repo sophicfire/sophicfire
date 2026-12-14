@@ -1,0 +1,48 @@
+{
+ "_note": "Card 51C (docs/commands/batch51_light_bim.md, 51C 设计选项): design options, several schemes kept in one file. AddToOption puts the selected objects into an option of a group (made when missing; each option a sublayer of Design Options), SwitchOption makes another option primary (shown and counted, the others hidden and kept), TakeOutOfOption makes objects shared again, AcceptOption keeps one option and deletes the others (asked first). At the end of the Architecture Objects submenu of the Sketch menu, after FloorsFromMass. The Design Options panel (Window > Panels and the panel strip) is the window's own.",
+ "commands": [
+  {
+   "id": "arch.add_to_option",
+   "name": "AddToOption",
+   "status": "done"
+  },
+  {
+   "id": "arch.switch_option",
+   "name": "SwitchOption",
+   "status": "done"
+  },
+  {
+   "id": "arch.take_out_of_option",
+   "name": "TakeOutOfOption",
+   "status": "done"
+  },
+  {
+   "id": "arch.accept_option",
+   "name": "AcceptOption",
+   "status": "done"
+  }
+ ],
+ "menu_items": [
+  {
+   "menu": "menu.arch_objects",
+   "name": "AddToOption",
+   "label": "Add To Design Option",
+   "separator_before": true
+  },
+  {
+   "menu": "menu.arch_objects",
+   "name": "SwitchOption",
+   "label": "Switch Design Option"
+  },
+  {
+   "menu": "menu.arch_objects",
+   "name": "TakeOutOfOption",
+   "label": "Take Out Of Design Option"
+  },
+  {
+   "menu": "menu.arch_objects",
+   "name": "AcceptOption",
+   "label": "Accept Design Option"
+  }
+ ]
+}

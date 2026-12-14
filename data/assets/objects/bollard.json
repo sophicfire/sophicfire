@@ -1,0 +1,48 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "object",
+ "id": "bollard",
+ "name": "Bollard",
+ "name_zh": "路桩",
+ "category": "Street furniture",
+ "category_zh": "街道设施",
+ "tags": [
+  "bollard",
+  "post",
+  "路桩",
+  "隔离桩",
+  "街道"
+ ],
+ "description": "A concrete bollard, 900 high and 200 across, with a rounded top.",
+ "description_zh": "一根混凝土路桩，高 900、直径 200，顶上是圆的。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own simple design (card 71E), made from boxes, cylinders, spheres and cones",
+ "payload": {
+  "units": "mm",
+  "recipe": [
+   {
+    "cylinder": [
+     0,
+     0,
+     0,
+     100,
+     800
+    ],
+    "colour": "#a7a6a2",
+    "name": "post"
+   },
+   {
+    "sphere": [
+     0,
+     0,
+     800,
+     100
+    ],
+    "colour": "#a7a6a2",
+    "name": "cap"
+   }
+  ]
+ }
+}

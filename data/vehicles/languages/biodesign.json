@@ -1,0 +1,138 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "biodesign",
+ "about": {
+  "name": "Biodesign",
+  "name_zh": "仿生设计",
+  "family": "language",
+  "group": "car-round",
+  "aliases": [
+   "bio-design",
+   "organic",
+   "有机"
+  ],
+  "period": "1990s",
+  "region": "Europe and Japan",
+  "summary": "Soft, swelling volumes as if grown: round sections, a bowed roof from the nose, oval lamps, no hard line anywhere.",
+  "summary_zh": "像长出来的柔软饱满的体积：截面圆，车顶从车头一弓到底，椭圆的灯，哪里都没有硬线。",
+  "principles": [
+   "shapes taken from living forms: muscle, shell, water",
+   "the body is one continuous skin without creases",
+   "the cabin and the bonnet in one bow"
+  ],
+  "principles_zh": [
+   "形取自生物：肌肉、贝壳、水",
+   "车身是一张连续的皮，没有折线",
+   "座舱和引擎盖一弓连成"
+  ],
+  "features": [
+   "round, full sections",
+   "no shoulder crease",
+   "the windscreen's foot pulled forward (one bow)",
+   "round lamps",
+   "a slight waist between full wings"
+  ],
+  "features_zh": [
+   "截面圆而饱满",
+   "没有肩线折",
+   "风挡底点往前拉（一弓）",
+   "圆灯",
+   "饱满的翼子板之间微微收腰"
+  ],
+  "differs_from": [
+   "against streamline: a full tail and open wheels, no speed lines",
+   "against japanese: no crease or floating roof; one soft skin"
+  ],
+  "differs_from_zh": [
+   "对流线型：尾部饱满、轮子露着、没有速度线",
+   "对日本：没有折线、没有悬浮车顶；一张软皮"
+  ],
+  "keywords": [
+   "biodesign",
+   "organic",
+   "bio",
+   "1990s",
+   "soft",
+   "仿生",
+   "有机"
+  ],
+  "references": [
+   "Luigi Colani: forms grown from nature and from the airflow, no straight line (reference only; no vehicle reproduced)"
+  ],
+  "test": "hatchback, sedan",
+  "test_zh": "hatchback、sedan"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "hatchback",
+   "sedan"
+  ],
+  "signature": "soft_volumes",
+  "moves": [
+   {
+    "move": "soft_volumes"
+   },
+   {
+    "move": "arc_roof",
+    "amount": 0.6
+   },
+   {
+    "move": "cab_forward",
+    "amount": 0.8
+   },
+   {
+    "move": "round_lamps"
+   },
+   {
+    "move": "coke_bottle",
+    "amount": 0.5
+   },
+   {
+    "move": "fender_flares",
+    "amount": 1.2
+   },
+   {
+    "move": "teardrop_plan",
+    "amount": 0.3
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "section_fullness",
+    "max": 0.95,
+    "what": "round, full sections",
+    "what_zh": "截面圆而饱满"
+   },
+   {
+    "measure": "strakes",
+    "max": 0,
+    "what": "no trim or crease lines",
+    "what_zh": "没有饰条和折线"
+   },
+   {
+    "measure": "skirted_wheels",
+    "max": 0,
+    "what": "the wheels show",
+    "what_zh": "轮子露着"
+   },
+   {
+    "measure": "lamp_aspect",
+    "max": 2.2,
+    "what": "round lamps",
+    "what_zh": "圆灯"
+   }
+  ]
+ }
+}

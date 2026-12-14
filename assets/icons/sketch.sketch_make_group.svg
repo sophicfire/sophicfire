@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchMakeGroup (DNURBS's own, sketch_groups_paint.md decision 4): two light blocks inside a blue dashed frame -->
+  <rect x="1.5" y="3.5" width="21" height="17" rx="1.5" fill="none" stroke="#1E78D2" stroke-width="1.3" stroke-dasharray="2 1.6"/>
+  <path d="M4 10 L8 8 L12 10 V16 L8 18 L4 16 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M4 10 L8 12 L12 10 M8 12 V18" fill="none" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M12 12 L16 10 L20 12 V17 L16 19 L12 17 Z" fill="#E4E2DC" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M12 12 L16 14 L20 12 M16 14 V19" fill="none" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,323 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "sheet_plane"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "srf.plane",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 20
+     }
+    ],
+    "Width": [
+     {
+      "n": 30
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "mesh.from_brep",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Density": [
+     {
+      "i": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet_mesh"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "mesh.catmull_clark",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Level": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "fine"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "mesh.weld",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Tolerance": [
+     {
+      "n": 0.01
+     }
+    ]
+   },
+   "props": {
+    "name": "welded"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 458,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.02
+     }
+    ]
+   },
+   "props": {
+    "name": "pressure"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "phys.pressure",
+   "x": 1560,
+   "y": 308,
+   "props": {
+    "name": "inflate"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "phys.meshsprings",
+   "x": 1560,
+   "y": 458,
+   "values": {
+    "Factor": [
+     {
+      "n": 1
+     }
+    ],
+    "Strength": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "springs"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "phys.anchor",
+   "x": 1820,
+   "y": 308,
+   "values": {
+    "Strength": [
+     {
+      "n": 10000
+     }
+    ]
+   },
+   "props": {
+    "name": "hold"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "phys.solver",
+   "x": 2080,
+   "y": 766,
+   "mods": {
+    "in": {
+     "Goals": [
+      "flatten"
+     ],
+     "Goals 2": [
+      "flatten"
+     ],
+     "Goals 3": [
+      "flatten"
+     ],
+     "Goals 4": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "solver"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "phys.show",
+   "x": 1560,
+   "y": 1066,
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Surface",
+   "to": 4,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Mesh",
+   "to": 5,
+   "in": "Mesh"
+  },
+  {
+   "from": 5,
+   "out": "Mesh",
+   "to": 6,
+   "in": "Mesh"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 8,
+   "in": "Mesh"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "Pressure"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 9,
+   "in": "Mesh"
+  },
+  {
+   "from": 9,
+   "out": "Naked",
+   "to": 10,
+   "in": "Point"
+  },
+  {
+   "from": 8,
+   "out": "Goals",
+   "to": 11,
+   "in": "Goals"
+  },
+  {
+   "from": 9,
+   "out": "Goals",
+   "to": 11,
+   "in": "Goals 2"
+  },
+  {
+   "from": 10,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 3"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 12,
+   "in": "Geometry"
+  },
+  {
+   "from": 12,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 4"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Mesh",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "A surface (a 30 x 20 sheet stands in) meshed, quad-subdivided 3 times, welded.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Goals",
+   "members": [7, 8, 9, 10],
+   "note": "Pressure 0.02 on every face, every edge a spring of strength 10, the open edge held.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Solve",
+   "members": [12, 11],
+   "note": "The sheet inflates like a cushion.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

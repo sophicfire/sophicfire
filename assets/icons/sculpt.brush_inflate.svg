@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Inflate brush: a round bubble of clay, short arrows pointing out all round it -->
+  <circle cx="12" cy="12" r="5.2" fill="#C77A4E" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M12 4.8 V2.5 M12 19.2 V21.5 M4.8 12 H2.5 M19.2 12 H21.5 M6.9 6.9 L5.3 5.3 M17.1 6.9 L18.7 5.3 M6.9 17.1 L5.3 18.7 M17.1 17.1 L18.7 18.7" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

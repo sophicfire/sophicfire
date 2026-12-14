@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelShortCrv: an ink arrow; two short yellow strokes above a small ruler -->
+  <path d="M12 4.5 L14.5 3 M17 6 L20.5 4.5" stroke="#F2C200" stroke-width="2.25" stroke-linecap="round"/><rect x="11.5" y="9" width="11" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/><path d="M14 9 V10.8 M16.5 9 V11.6 M19 9 V10.8 M21.2 9 V11.6" stroke="#2B2F36" stroke-width="0.9"/>
+  <path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

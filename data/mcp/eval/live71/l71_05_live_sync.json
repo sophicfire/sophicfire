@@ -1,0 +1,50 @@
+{
+ "id": "l71_05_live_sync",
+ "category": "live71",
+ "source": "card 71G (docs/commands/batch71_blender_unreal.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。把模型里所有的物体实时同步到文件夹 {OUT}/sync（USD 格式，给 Unreal 看）。打开同步以后，把盒子 2 往上抬 3 米，确认同步文件夹里已经是新位置，最后告诉我同步的状态（几个物体、上一轮写了什么）。同步保持开着。",
+ "setup": [
+  "Box 0,0,0 4000,4000,0 3000",
+  "Box 6000,0,0 10000,4000,0 3000",
+  "Cylinder 15000,2000,0 2000 6000",
+  "SelNone"
+ ],
+ "reference": [
+  {
+   "tool": "export",
+   "args": {
+    "op": "live",
+    "path": "{OUT}/sync",
+    "format": "usd",
+    "selection": "all"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Move 0,0,0 0,0,3000"
+   }
+  },
+  {
+   "tool": "export",
+   "args": {
+    "op": "live_status"
+   }
+  }
+ ]
+}

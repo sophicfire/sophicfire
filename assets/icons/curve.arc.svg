@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Arc: a blue arc over an ink center; thin dashed radii to control points at both ends -->
+  <path d="M12 15 L4.27 17.07 M12 15 L19.73 17.07" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1.6 1.6"/>
+  <path d="M4.27 17.07 A8 8 0 1 1 19.73 17.07" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="12" cy="15" r="1.5" fill="#2B2F36"/>
+  <rect x="2.37" y="15.17" width="3.8" height="3.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="17.83" y="15.17" width="3.8" height="3.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

@@ -1,0 +1,49 @@
+{
+ "id": "cn-fine-filigree",
+ "hash": "78eecc8dcfeef449",
+ "name": "Chinese fine filigree (leisi)",
+ "name_zh": "累丝",
+ "kind": "style",
+ "metal": "Fine gold 24K",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 4.6699999999999999,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 0.64000000000000001,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 0.84999999999999998,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 44.130000000000003,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 568.70000000000005
+}

@@ -1,0 +1,300 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "aldo-rossi",
+  "parent": "neo-rationalism",
+  "about": {
+    "name": "Aldo Rossi",
+    "name_zh": "阿尔多·罗西",
+    "aliases": [
+      "Rossi",
+      "罗西",
+      "阿·罗西"
+    ],
+    "period": "1965-1997",
+    "region": "Italy, Europe",
+    "summary": "Elementary types repeated: square windows in a strict grid, long galleries on thin blade piers, a cone, a cylinder or a gabled hut, strong colour and long shadows.",
+    "summary_zh": "重复的基本类型：严格方格中的方窗，薄片墙柱撑起的长廊，圆锥、圆柱或带山墙的小屋，强烈的颜色和长长的影子。",
+    "differs": "Elementary types repeated: a strict grid of identical square windows and a gallery of thin blade piers along the front, nothing else. Against Botta the walls are plain render, not striped brick, and there is no central slot; against Graves the grid is neutral and endless, not a face.",
+    "differs_zh": "重复基本类型：一张由相同方窗组成的严格网格，沿正面一排细刀片墙柱的廊，别无其他。和博塔比，墙是平的抹灰，不是条纹砖，也没有中缝；和格雷夫斯比，网格中性、无尽，不是一张脸。",
+    "principles": [
+      "The city is made of types (house, gallery, tower, cemetery) that last longer than their uses; design by choosing and repeating a type.",
+      "Memory over invention: forms that look already known, like objects from childhood and from the old city.",
+      "Repeat one element many times (a square window, a thin pier) until it becomes a rhythm and an atmosphere.",
+      "Simple solids with few joints; colour is flat and strong (red, yellow, green, blue).",
+      "The building is a piece of the city and an analogue of it: an analogous city."
+    ],
+    "architects": [
+      "Aldo Rossi"
+    ],
+    "keywords": [
+      "aldo rossi",
+      "rossi",
+      "analogous city",
+      "architecture of the city",
+      "san cataldo",
+      "teatro del mondo",
+      "gallaratese",
+      "罗西",
+      "阿尔多·罗西",
+      "城市建筑学",
+      "类似性城市",
+      "圣卡塔尔多公墓"
+    ],
+    "related": [
+      "neo-rationalism",
+      "postmodern",
+      "mario-botta",
+      "classical"
+    ],
+    "works": [
+      {
+        "name": "San Cataldo Cemetery",
+        "year": "1971-1984",
+        "place": "Modena",
+        "features": [
+          "A great ochre-red cube pierced by an even grid of open square windows and no roof or floors, long ochre ossuary wings with blue roofs, a cone"
+        ],
+        "overrides": {
+          "composition": {
+            "window_ratio": 0.3,
+            "cornice": 0
+          },
+          "elements": {
+            "colonnade": "none"
+          },
+          "materials": {
+            "wall": {
+              "name": "ochre-red render",
+              "colour": "#c0644a"
+            },
+            "roof": {
+              "name": "blue metal",
+              "colour": "#4f6f8f"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "a cube pierced by a grid of square holes",
+                "shape": "square",
+                "size": 1.2,
+                "spacing": 2.4,
+                "wall": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Gallaratese housing",
+        "year": "1970",
+        "place": "Milan",
+        "features": [
+          "A long white slab on a ground gallery of thin blade walls and a few fat round columns, rows of square windows above"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 3.0
+              }
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "white render",
+              "colour": "#efece5"
+            }
+          },
+          "site": {
+            "grounding": "pilotis"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "arcade",
+                "name": "a long gallery on blade walls",
+                "on": "front",
+                "depth": 3.0,
+                "spacing": 1.8,
+                "arch": false
+              },
+              {
+                "op": "deep_openings",
+                "name": "square windows",
+                "shape": "square",
+                "size": 1.0,
+                "spacing": 1.8,
+                "wall": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Teatro del Mondo",
+        "year": "1979",
+        "place": "Venice",
+        "features": [
+          "A floating timber theatre: a square box under an octagonal drum and a lead cone, set on a barge"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "materials": {
+            "wall": {
+              "name": "timber boards",
+              "colour": "#a37a52"
+            },
+            "roof": {
+              "name": "lead blue-grey",
+              "colour": "#6a7b8c"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "dome",
+                "name": "an octagonal drum with a pointed cap",
+                "size": 0.5,
+                "drum": 3,
+                "lantern": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Bonnefanten Museum",
+        "year": "1995",
+        "place": "Maastricht",
+        "features": [
+          "Long brick wings in an E-shape and a zinc-clad tower with a dome over the river"
+        ]
+      }
+    ],
+    "sources": [
+      "Rossi's own writings on the city and on his work (principles only)",
+      "Histories of Italian architecture after the war"
+    ]
+  },
+  "proportion": {
+    "bay": 2.4,
+    "window_shape": 1.0,
+    "ratios": [
+      "1:1"
+    ]
+  },
+  "composition": {
+    "window_ratio": 0.2,
+    "cornice": 0,
+    "corners": "solid"
+  },
+  "elements": {
+    "colonnade": "front",
+    "colonnade_depth": 3.5,
+    "column": 0.3,
+    "_gaps": [
+      "blade-wall piers instead of round columns",
+      "cone and cylinder volumes (chimney cone, drum)",
+      "gabled cabin volumes on the roof"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "ochre-red render",
+      "colour": "#c46c50"
+    },
+    "column": {
+      "name": "white render",
+      "colour": "#eee9df"
+    },
+    "trim": {
+      "name": "white render",
+      "colour": "#eee9df"
+    },
+    "frame": {
+      "name": "green painted steel",
+      "colour": "#3f6b52"
+    },
+    "roof": {
+      "name": "blue-grey metal",
+      "colour": "#5d7488"
+    },
+    "prompt": "an ochre-red block with an even grid of deep square windows, a gallery of thin white piers, long metaphysical shadows, an empty piazza, late sun"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_tall",
+        "max": 1.25,
+        "what": "square windows",
+        "what_zh": "方窗"
+      },
+      {
+        "measure": "opening_density",
+        "min": 2.0,
+        "what": "a dense regular grid",
+        "what_zh": "密而规则的网格"
+      },
+      {
+        "measure": "opening_variety",
+        "max": 0.2,
+        "what": "every window the same",
+        "what_zh": "每个窗都一样"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "blade piers along the front",
+        "what_zh": "正面一排刀片墙柱"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "arcade",
+        "name": "a long gallery on thin blade piers",
+        "on": "front",
+        "depth": 3.5,
+        "spacing": 2.4,
+        "arch": false
+      },
+      {
+        "op": "deep_openings",
+        "name": "a strict grid of square windows",
+        "shape": "square",
+        "size": 1.0,
+        "spacing": 2.4,
+        "wall": 0.35,
+        "reveal": 0.2
+      },
+      {
+        "op": "dome",
+        "name": "a drum or cone as a single figure",
+        "size": 0.3,
+        "drum": 6,
+        "lantern": false,
+        "optional": true
+      }
+    ]
+  }
+}

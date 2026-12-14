@@ -1,0 +1,179 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "de-stijl",
+  "parent": "modernist",
+  "about": {
+    "name": "De Stijl (planes and primary colours)",
+    "name_zh": "风格派（板片和三原色）",
+    "period": "1917-1931",
+    "region": "Netherlands",
+    "summary": "The box taken apart into floating planes and lines: white and grey walls, slabs and balconies sliding past the corners, black frames, a few planes in red, yellow and blue.",
+    "summary_zh": "把盒子拆成漂浮的板片和线：白墙灰墙，楼板和阳台滑出转角，黑色窗框，几块红、黄、蓝的面。",
+    "principles": [
+      "No closed box: walls, roofs and balconies read as separate planes that slide past each other and past the corners.",
+      "Only straight lines and right angles; horizontal and vertical held in balance, never symmetric.",
+      "Colour belongs to the planes: white, grey and black for most, the three primaries on a few chosen ones.",
+      "Corners opened with glass so the planes seem to float apart."
+    ],
+    "architects": [
+      "Gerrit Rietveld",
+      "J. J. P. Oud",
+      "Theo van Doesburg",
+      "Cornelis van Eesteren",
+      "Jan Wils"
+    ],
+    "keywords": [
+      "de stijl",
+      "stijl",
+      "neoplasticism",
+      "neo-plasticism",
+      "planes",
+      "primary colours",
+      "primary colors",
+      "mondrian",
+      "rietveld",
+      "风格派",
+      "新造型主义",
+      "三原色",
+      "板片"
+    ],
+    "related": [
+      "bauhaus",
+      "constructivism",
+      "modernist"
+    ],
+    "works": [
+      {
+        "name": "Rietveld Schröder House",
+        "year": "1924",
+        "place": "Utrecht",
+        "features": [
+          "Walls and roof slabs as loose planes, edges overrunning the corners",
+          "Small parts in red, yellow and blue, frames black",
+          "Corner windows that open the box completely"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "carve",
+                "corner": "NE",
+                "width": 3,
+                "depth": 2,
+                "from": 1,
+                "to": -1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Café De Unie (facade)",
+        "year": "1925",
+        "place": "Rotterdam",
+        "features": [
+          "A flat front composed as a painting of coloured panels and lettering"
+        ]
+      },
+      {
+        "name": "Workers' housing, Hook of Holland",
+        "year": "1927",
+        "place": "Hook of Holland",
+        "features": [
+          "Long white terraces with rounded ends, a continuous ribbon of glass and a yellow-brick base"
+        ]
+      }
+    ],
+    "sources": [
+      "General histories of modern architecture on De Stijl and neoplasticism (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.2,
+    "ground_height": 3.0,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "slab": 0.22,
+    "ratios": [
+      "1:2",
+      "golden"
+    ]
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "SE",
+        "width": 4,
+        "depth": 3,
+        "from": 1,
+        "to": -1
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=french E=ribbon W=ribbon N=punched",
+    "window_ratio": 0.45,
+    "corners": "window",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "staggered",
+    "balcony_depth": 1.4,
+    "canopy": 1.6,
+    "list": [
+      "cantilever-slab"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.25
+  },
+  "materials": {
+    "wall": {
+      "name": "white render",
+      "colour": "#f2f1ec"
+    },
+    "base": {
+      "name": "blue-grey render",
+      "colour": "#3d5a8c"
+    },
+    "slab": {
+      "name": "white slab edges",
+      "colour": "#f7f6f2"
+    },
+    "balcony": {
+      "name": "yellow panel",
+      "colour": "#e7bd22"
+    },
+    "canopy": {
+      "name": "red panel",
+      "colour": "#c5302a"
+    },
+    "core": {
+      "name": "blue panel",
+      "colour": "#1f4ea1"
+    },
+    "frame": {
+      "name": "black steel",
+      "colour": "#16171a"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#2a3a46",
+      "transparency": 0.3
+    },
+    "column": {
+      "name": "black steel",
+      "colour": "#16171a"
+    },
+    "roof": {
+      "name": "grey roof",
+      "colour": "#9a9b9c"
+    },
+    "prompt": "white and grey planes, slabs sliding past the corners, black frames, small red yellow and blue panels, crisp daylight"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

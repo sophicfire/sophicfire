@@ -1,0 +1,160 @@
+{
+ "id": "ne_mesh_03_stellated_box",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a 30 x 30 x 30 box mesh centred on the origin with 3 x 3 quads on each side (54 faces). Raise a pyramid 4 high on every face, pointing outward. Bake only the result: one closed mesh of 216 triangles.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "label": "closed spiky mesh, 216 faces, 38 across",
+    "kind": "Mesh",
+    "faces": 216,
+    "closed": true,
+    "min": [
+     -19,
+     -19,
+     -19
+    ],
+    "size": [
+     38,
+     38,
+     38
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Origin",
+    "value": "-15,-15,-15"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.box"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Y",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Z",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X Count",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Y Count",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Z Count",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.stellate"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Height",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Plane",
+    "to": 2,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Mesh",
+    "to": 3,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Mesh"
+   }
+  }
+ ]
+}

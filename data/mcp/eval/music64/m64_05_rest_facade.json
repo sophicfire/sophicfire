@@ -1,0 +1,25 @@
+{
+ "id": "m64_05_rest_facade",
+ "category": "music64",
+ "source": "card 64E (docs/commands/batch64_music_space.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里已经读进一份乐谱 bwv846（巴赫 C 大调前奏曲，32 小节）。只用它的第 1–8 小节做一面立面墙：在 XZ 面上沿 x 轴从原点起，每拍 500 毫米；乐谱里每个休止是墙上的一个洞（穿透），一个声线一条横带，有声音的地方是实墙。做成一整块墙。",
+ "setup": [
+  "ReadMusic Name=bwv846 \"{OUT}/bwv846.musicxml\""
+ ],
+ "reference": [
+  {"tool": "read_music", "args": {"op": "summary", "name": "bwv846"}},
+  {"tool": "nodes", "args": {"op": "build", "clear": true,
+   "nodes": [{"name": "rd", "kind": "music.read", "set": {"Name": "bwv846"}},
+             {"name": "ev", "kind": "music.events", "set": {"Bar From": 1, "Bar To": 8}},
+             {"name": "sv", "kind": "music.map_solid_void", "set": {"Beat Length": 500}}],
+   "links": ["rd.Events -> ev.Events", "ev.Events -> sv.Events"]}},
+  {"tool": "nodes", "args": {"op": "bake", "ids": ["sv"], "out": "Wall"}}
+ ]
+}

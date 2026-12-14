@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DrawingSheet (Sophicfire's own): a landscape sheet with its border and a title block at the bottom right; a small plan (black walls) and a section (a slab over a ground line) placed on it -->
+  <rect x="1.5" y="4" width="21" height="16" fill="#FFFFFF" stroke="#17191C" stroke-width="1"/>
+  <rect x="3" y="5.5" width="18" height="13" fill="none" stroke="#17191C" stroke-width="0.6"/>
+  <path d="M15 15.2 H21 M15 15.2 V18.5 M15 16.9 H21" stroke="#17191C" stroke-width="0.6"/>
+  <path d="M4.5 7 H10.5 V12.5 H4.5 Z M5.5 8 V11.5 H9.5 V8 Z" fill="#17191C" fill-rule="evenodd"/>
+  <path d="M12 9.5 H19 V10.6 H12 Z" fill="#17191C"/>
+  <path d="M12.6 10.6 V13 M18.4 10.6 V13" stroke="#17191C" stroke-width="0.9"/>
+  <path d="M11.4 13.2 H19.6" stroke="#17191C" stroke-width="1.3"/>
+  <path d="M4.5 14.8 H9" stroke="#17191C" stroke-width="1"/>
+</svg>

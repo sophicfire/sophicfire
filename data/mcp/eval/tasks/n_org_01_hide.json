@@ -1,0 +1,46 @@
+{
+ "id": "n_org_01_hide",
+ "category": "organising",
+ "source": "new (batch 30)",
+ "prompt": "The model has three boxes in a row (ids from get_scene; the middle one is at x 20..30). Hide the middle box; leave the other two shown.",
+ "setup": [
+  "Box 0,0,0 10,10,0 10",
+  "Box 20,0,0 30,10,0 10",
+  "Box 40,0,0 50,10,0 10",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 3,
+  "objects": [
+   {
+    "kind": "Brep",
+    "min": [
+     20,
+     0,
+     0
+    ],
+    "hidden": true,
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "hidden": false,
+    "count": 2
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Hide"
+ ]
+}

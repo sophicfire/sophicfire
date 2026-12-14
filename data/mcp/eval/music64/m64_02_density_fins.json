@@ -1,0 +1,22 @@
+{
+ "id": "m64_02_density_fins",
+ "category": "music64",
+ "source": "card 64E (docs/commands/batch64_music_space.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。{OUT}/rondo.musicxml 是一首短曲。给它做一面立面：在 XZ 面上沿 x 轴从原点起，每拍 1000 毫米，整首曲子一直排到头；立面上是 3 米高的竖向鳍片，鳍片的疏密跟着乐曲的音符密度走——音符越密的小节鳍片越密（间距在 150 到 900 毫米之间）。",
+ "setup": [],
+ "reference": [
+  {"tool": "read_music", "args": {"op": "read", "path": "{OUT}/rondo.musicxml", "name": "rondo"}},
+  {"tool": "nodes", "args": {"op": "build", "clear": true,
+   "nodes": [{"name": "rd", "kind": "music.read", "set": {"Name": "rondo"}},
+             {"name": "md", "kind": "music.map_density", "set": {"Beat Length": 1000, "Min Spacing": 150, "Max Spacing": 900, "Height": 3000, "Member Width": 80}}],
+   "links": ["rd.Events -> md.Events", "rd.Bars -> md.Bars"]}},
+  {"tool": "nodes", "args": {"op": "bake", "ids": ["md"], "out": "Members"}}
+ ]
+}

@@ -1,0 +1,148 @@
+{
+  "_note": "Card 61A (docs/commands/batch61_form_styles.md): the format of a form language (hard surface, organic hard surface, abstract sculpture). One file per language in data/form_styles/ (this file is the format, not a language). A language is a way of treating any shape: rules and an ordered list of operations (sequence.ops) run with the existing commands (core/FormMoves.h), plus 3-5 checkable criteria (recognition.criteria) measured on the result (check style_fit, core/StyleFit.h). Never a template of one object. Written the same way as data/arch_styles/schema.json: a parent and only the differences; checked when read, each mistake named with what may go there. Lengths are shares of the shape's own size (scale-free): a size of 0.1 is a tenth of the shape's smallest dimension; angles in degrees. Designers and sculptors are references only, in our own words: methods, never a work's outline, proportions or dimensions.",
+  "version": 1,
+  "top": {
+    "id": {"type": "string", "what": "the language's key: lower case words with - (\"restrained-industrial\")"},
+    "parent": {"type": "string", "what": "the language this one inherits; only the differences are written"},
+    "about": {"type": "layer"},
+    "massing": {"type": "layer"},
+    "sequence": {"type": "layer"},
+    "edges": {"type": "layer"},
+    "seams": {"type": "layer"},
+    "surface": {"type": "layer"},
+    "grounding": {"type": "layer"},
+    "recognition": {"type": "layer"}
+  },
+  "layers": {
+    "about": {
+      "_zh": "说明",
+      "name": {"type": "string", "what": "English name"},
+      "name_zh": {"type": "string", "what": "Chinese name"},
+      "aliases": {"type": "array", "items": {"type": "string"}, "what": "other names it is known by, both languages"},
+      "family": {"type": "enum", "values": ["neutral", "hard-surface", "organic-hard-surface", "sculpture"], "what": "which library it belongs to"},
+      "period": {"type": "string", "what": "when: \"1950s-\", \"contemporary\""},
+      "region": {"type": "string"},
+      "summary": {"type": "string", "what": "one sentence: what it looks like"},
+      "summary_zh": {"type": "string"},
+      "features": {"type": "array", "items": {"type": "string"}, "what": "card 61F: the 3-5 features without which it is not itself (proportion, edges, surface, its signature detail, rhythm), each its own and not shared with its near relatives"},
+      "features_zh": {"type": "array", "items": {"type": "string"}},
+      "principles": {"type": "array", "items": {"type": "string"}, "what": "a few rules in our own words, for an AI to read"},
+      "references": {"type": "array", "items": {"type": "string"}, "what": "designers and sculptors whose methods it draws on (references only)"},
+      "keywords": {"type": "array", "items": {"type": "string"}, "what": "words find_styles kind=form matches"},
+      "related": {"type": "array", "items": {"type": "string"}, "what": "ids of languages near it"},
+      "differs_from": {"type": "array", "items": {"type": "string"}, "what": "how it differs from its near relatives, one line each (\"against X: ...\")"},
+      "works": {"type": "array", "items": {"type": "object", "fields": {
+        "name": {"type": "string"},
+        "year": {"type": "string"},
+        "by": {"type": "string"},
+        "features": {"type": "array", "items": {"type": "string"}, "what": "the method only, in our own words (never the work's outline, proportions or dimensions)"},
+        "overrides": {"type": "object", "what": "layers this reference changes on the language, in the language's format"}
+      }}, "what": "works referred to, by their method"},
+      "sources": {"type": "array", "items": {"type": "string"}, "what": "public books and texts the principles come from"}
+    },
+    "massing": {
+      "_zh": "体量和比例",
+      "base": {"type": "enum", "values": ["any", "box", "cylinder", "blob", "curve", "blocks"], "what": "what the main body comes from (any: the shape given)"},
+      "proportion": {"type": "array", "items": {"type": "number", "min": 0.05, "max": 20}, "what": "the body's three sides, longest first, as ratios (3, 1, 0.6): the proportion op scales toward them"},
+      "strength": {"type": "number", "min": 0, "max": 1, "what": "how far the proportion op goes toward the ratios (0: not at all, 1: all the way)"},
+      "tiers": {"type": "array", "items": {"type": "number", "min": 0, "max": 1}, "what": "big, medium and small parts as shares of the whole (0.7, 0.2, 0.1)"},
+      "direction": {"type": "enum", "values": ["long", "vertical", "none"], "what": "the main direction the form reads along"},
+      "symmetry": {"type": "enum", "values": ["mirror", "radial", "none"], "what": "radial: the proportion op keeps the plan round"},
+      "ratio": {"type": "string", "what": "61B: a named proportion (48D roots and 48B systems: golden, phi, root2, 3:2, a number): the sides r^2 : r : 1 when proportion is not given; ops with divide=massing place their lines by it"}
+    },
+    "sequence": {
+      "_zh": "操作序列",
+      "ops": {"type": "array", "items": {"type": "object", "fields": {
+        "op": {"type": "enum", "values": ["proportion", "fillet", "chamfer", "cut", "bevel_cut", "hole", "recess", "groove", "twist", "taper", "bend", "shell", "slice_stack", "stack", "fold_plate", "emboss", "bridge", "grow", "soften", "boss", "rib", "stand", "lean", "carve", "strings", "dent", "terrace", "segment", "net", "band", "voxelize", "lattice", "plates", "crumple", "perforate", "body"], "what": "the operation (describe_style kind=form name=moves lists what each does and which are not made yet)"},
+        "name": {"type": "string", "what": "a name for the step (params and Steps= may use it)"},
+        "on": {"type": "enum", "values": ["all", "sharp", "long", "short", "vertical", "horizontal", "top", "bottom", "outline", "largest", "ends", "end", "rim", "corners", "remaining", "around", "across", "front", "back", "side", "outer"], "what": "where it acts: edges (all sharp ones; along the long or short side; vertical; the top or bottom outline; the remaining sharp ones; 61F outer: the body's own edges, not the rims of small holes, slots and bosses), faces (the largest flat face, the ends), the rims of holes, corners; boss, emboss, recess, rib: top (the upper half), bottom, around (all round); across: every sharp edge but those along the length"},
+        "tier": {"type": "integer", "min": 1, "max": 3, "what": "fillet, chamfer: the size from edges.first and edges.ratio (tier 1 the biggest)"},
+        "size": {"type": "number", "min": 0, "max": 2, "what": "share of the smallest dimension: a fillet's radius, a chamfer's distance, a hole's diameter, a shell's wall"},
+        "size_range": {"type": "array", "items": {"type": "number", "min": 0, "max": 2}, "what": "[least, most]: the sizes a variation may take"},
+        "depth": {"type": "number", "min": 0, "max": 1, "what": "share of the smallest dimension: a recess's or a groove's depth"},
+        "width": {"type": "number", "min": 0, "max": 1, "what": "share of the smallest dimension: a groove's width"},
+        "margin": {"type": "number", "min": 0, "max": 0.45, "what": "recess: the border kept round it, a share of the face's smaller side"},
+        "count": {"type": "integer", "min": 1, "max": 64, "what": "groove: lines; hole: holes; slice_stack: slices; stack: units; segment: pieces; strings, dent, terrace, net (rings), band, plates: how many; voxelize: the most cells a block runs"},
+        "at": {"type": "number", "min": 0, "max": 1, "what": "where along the main direction (0 one end, 1 the other); groove: the first line, the rest spread to 1 - at"},
+        "angle": {"type": "number", "min": -720, "max": 720, "what": "degrees: twist (end against start), bend (the turn), cut / bevel_cut (the cut's slope)"},
+        "scale": {"type": "number", "min": 0.05, "max": 4, "what": "taper (61F body too): the far end's size against the near end"},
+        "axis": {"type": "enum", "values": ["long", "mid", "short", "x", "y", "z"], "what": "the axis an op works along (long: the longest side)"},
+        "keep": {"type": "enum", "values": ["big", "small"], "what": "cut: which piece is kept"},
+        "finish": {"type": "enum", "values": ["none", "fillet", "chamfer", "blend"], "what": "groove, recess: the lips"},
+        "optional": {"type": "boolean", "what": "a step that may be left out: a gap is noted, not counted against the language"},
+        "note": {"type": "string", "what": "why the step is there, for an AI to read"},
+        "span": {"type": "number", "min": 0, "max": 1, "what": "61B: the share of the main direction count lines or parts take, from at (detail gathered in one place)"},
+        "divide": {"type": "string", "what": "61B: a named proportion (golden, phi, root2, 3:2 ...; massing: massing.ratio): the first line at the minor part, 1 / (1 + r)"},
+        "pattern": {"type": "enum", "values": ["row", "pairs", "corners", "grid"], "what": "61B boss (61F perforate too): one row along the main direction, two rows, the four corners, or a strict grid (count columns by rows)"},
+        "rows": {"type": "integer", "min": 1, "max": 24, "what": "card 61F: boss, perforate with pattern=grid: the rows across the main direction"},
+        "shape": {"type": "enum", "values": ["round", "rect", "slot"], "what": "61B boss: round or square; 61F perforate: round holes or slots running across"},
+        "round": {"type": "number", "min": 0, "max": 1, "what": "card 61F: body: the sections' roundness (1 an ellipse, 0 nearly square)"},
+        "nose": {"type": "number", "min": 0, "max": 0.5, "what": "card 61F: body: the share of the length the near end rounds off over (0: a flat end)"},
+        "tail": {"type": "number", "min": 0, "max": 0.5, "what": "card 61F: body: the same at the far end (the nose's when not given)"},
+        "flat": {"type": "number", "min": 0, "max": 1, "what": "card 61F: body: how flat the underside is, set on the ground (0: round all round)"},
+        "segments": {"type": "integer", "min": 1, "max": 16, "what": "card 61F: body: made of this many plates along its length, each lapping over the next (gap: apart)"},
+        "swell": {"type": "number", "min": -1, "max": 2, "what": "card 61C: slice_stack: how much the middle slices swell (0.2: a fifth); crumple: billows; 61F body: the middle swelling (below 0 a waist)"},
+        "morph": {"type": "number", "min": -2, "max": 2, "what": "card 61C: slice_stack: how the section's proportion changes from one end to the other"},
+        "shift": {"type": "number", "min": -2, "max": 2, "what": "card 61C: slice_stack: sideways sway at the middle, a share of the smallest side; 61F body: the far end's sway"},
+        "gap": {"type": "number", "min": 0, "max": 4, "what": "card 61C: stack: the gap over the unit (1: equal to it); segment: share of the smallest side; slice_stack: share of a slab left open; band: bands apart over the width; voxelize: between blocks, share of a cell"},
+        "rhythm": {"type": "string", "what": "card 61C: spacing by a proportion system (48D, data/proportion_systems): golden, root2, root3, whole ... or a ratio (\"1.5\"); even when not given"},
+        "smooth": {"type": "boolean", "what": "card 61C: slice_stack: one lofted face through the turned sections instead of slabs"},
+        "height": {"type": "number", "min": 0, "max": 4, "what": "card 61C: band, fold_plate: the height at least this times the band's length"},
+        "bend": {"type": "number", "min": -4, "max": 4, "what": "card 61C: band: how far the plan curve bows (a share of the width); fold_plate: the zigzag's width; crumple: the warp a plate may be cold bent to (lower folds more)"},
+        "waves": {"type": "integer", "min": 1, "max": 6, "what": "card 61C: band: 1 an arc, 2 an S ..."},
+        "folds": {"type": "integer", "min": 1, "max": 12, "what": "card 61C: fold_plate: fold lines"},
+        "loops": {"type": "integer", "min": 0, "max": 60, "what": "card 61C: net: loops across the long side"},
+        "lift": {"type": "number", "min": -2, "max": 2, "what": "card 61C: bridge: how far the limb arches up, a share of the smallest side; 61F body: how far the far end rises"},
+        "seed": {"type": "integer", "min": 0, "max": 100000, "what": "card 61C: dent, plates, crumple: the same seed gives the same result"},
+        "amount": {"type": "number", "min": 0, "max": 1, "what": "card 61C: crumple: how crumpled"},
+        "fold": {"type": "number", "min": 0, "max": 1, "what": "card 61C: crumple: long creases (0 none, 1 deep)"},
+        "weld": {"type": "boolean", "what": "card 61C: lattice, plates: join the parts into one solid (false: kept as touching pieces)"},
+        "follow": {"type": "enum", "values": ["loops", "no"], "what": "card FORMUSE: groove on a base: loops (default) follows the base's named loops, no cuts across the main direction as on a plain shape"},
+        "on_base": {"type": "boolean", "what": "card FORMUSE: run this step on a base too (proportion, body, bend, twist, taper, crumple, stand and the steps that make a body of their own are skipped there by default: the base's big form stands)"}
+      }}, "what": "the operations in order, big before small"}
+    },
+    "edges": {
+      "_zh": "边和面",
+      "hard_share": {"type": "number", "min": 0, "max": 1, "what": "share of the edges (by length) left hard (not rounded tangent)"},
+      "kind": {"type": "enum", "values": ["fillet", "chamfer", "mixed", "sharp"], "what": "how edges are softened"},
+      "tiers": {"type": "integer", "min": 0, "max": 4, "what": "how many sizes of rounding"},
+      "first": {"type": "number", "min": 0, "max": 1, "what": "tier 1's radius, a share of the smallest dimension"},
+      "ratio": {"type": "number", "min": 0.05, "max": 1, "what": "each tier's radius against the tier above"},
+      "min_radius": {"type": "number", "min": 0, "max": 1, "what": "the smallest radius allowed, a share of the smallest dimension"},
+      "continuity": {"type": "enum", "values": ["G0", "G1", "G2"], "what": "what the roundings must reach (34A check continuity)"},
+      "crease": {"type": "boolean", "what": "SubD: hard lines kept as creases"}
+    },
+    "seams": {
+      "_zh": "分缝和细节",
+      "density": {"type": "enum", "values": ["none", "sparse", "medium", "dense"]},
+      "direction": {"type": "enum", "values": ["curvature", "orthogonal", "outline", "across", "along"], "what": "how split lines run"},
+      "width": {"type": "number", "min": 0, "max": 0.5, "what": "a split line's width, a share of the smallest dimension"},
+      "depth": {"type": "number", "min": 0, "max": 0.5},
+      "zone": {"type": "enum", "values": ["one", "spread", "none"], "what": "details gathered in one place (the rest left plain) or spread"},
+      "details": {"type": "array", "items": {"type": "enum", "values": ["recess", "boss", "hole", "rib", "vent", "panel"]}}
+    },
+    "surface": {
+      "_zh": "表面",
+      "tension": {"type": "enum", "values": ["taut", "relaxed", "flat"]},
+      "finish": {"type": "enum", "values": ["mirror", "satin", "matte"]},
+      "texture": {"type": "enum", "values": ["smooth", "brushed", "forged", "cast", "rough", "carved"]},
+      "colour": {"type": "colour", "what": "#rrggbb, the result's colour"},
+      "prompt": {"type": "string", "what": "words for an AI picture from a fixed view (material, light, finish)"}
+    },
+    "grounding": {
+      "_zh": "落地和尺度",
+      "ground": {"type": "enum", "values": ["none", "base", "point", "hanging", "embedded", "standing"]},
+      "scale": {"type": "enum", "values": ["hand", "furniture", "body", "walk-in", "landscape"], "what": "its relation to a person"}
+    },
+    "recognition": {
+      "_zh": "判据",
+      "criteria": {"type": "array", "items": {"type": "object", "fields": {
+        "measure": {"type": "enum", "values": ["elongation", "flatness", "fillet_tiers", "min_radius", "max_radius", "fillet_share", "hard_edge_share", "seam_lines", "symmetry_planes", "through_holes", "planar_share", "fill", "face_count", "chamfers", "recesses", "bosses", "bands", "dips", "end_taper", "feature_lines", "detail_zone", "pieces", "repeat", "slab_levels", "twist", "developable_share", "concave_share", "axis_aligned_share", "thickness_share", "upright", "creases", "pits"], "what": "what is measured on the result (describe_style kind=form name=criteria lists each)"},
+        "min": {"type": "number", "what": "at least"},
+        "max": {"type": "number", "what": "at most"},
+        "what": {"type": "string", "what": "the trait in our words (\"one generous radius, all edges soft\")"},
+        "what_zh": {"type": "string"}
+      }}, "what": "3-5 traits one sees at a glance, each checkable on the model"}
+    }
+  }
+}

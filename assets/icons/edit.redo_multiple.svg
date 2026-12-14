@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RedoMultiple: the redo arrow turning on to the right, a small "N" box of steps at the lower left -->
+  <path d="M17 7.5 H11 A4.5 4.5 0 0 0 11 16.5 H15" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 3.5 L21 7.5 L17 11.5" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1.5" y="15" width="7.5" height="7.5" rx="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M3.4 21 V16.6 L7.1 21 V16.6" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

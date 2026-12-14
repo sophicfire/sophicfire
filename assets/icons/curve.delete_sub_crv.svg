@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DeleteSubCrv: a curve's two ends in ink, its middle piece a red dashed line (taken out) -->
+  <path d="M2 17 C5 8, 8 7, 9 9" stroke="#2B2F36" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <path d="M15 13 C17 16, 20 14, 22 7" stroke="#2B2F36" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <path d="M9 9 C11 12, 13 12, 15 13" stroke="#D64045" stroke-width="1.8" stroke-dasharray="1.8 1.6" fill="none"/>
+  <circle cx="9" cy="9" r="1.5" fill="#2B2F36"/><circle cx="15" cy="13" r="1.5" fill="#2B2F36"/>
+</svg>

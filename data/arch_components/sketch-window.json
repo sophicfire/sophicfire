@@ -1,0 +1,71 @@
+{
+  "id": "sketch-window",
+  "kind": "window",
+  "name": "Window through a wall (Sketch)",
+  "name_zh": "穿墙窗（草图）",
+  "describe": "A window cut straight through a Sketch wall with its frame in the middle of the wall's thickness; SketchWindow places it by the click or by Left / Right / Sill.",
+  "describe_zh": "草图墙上穿透的窗洞，框在墙厚中间；SketchWindow 按点击或 Left / Right / Sill 放。",
+  "params": {
+    "width": {
+      "type": "length",
+      "default": 1200,
+      "what": "opening width",
+      "what_zh": "洞宽",
+      "min": 1
+    },
+    "height": {
+      "type": "length",
+      "default": 1500,
+      "what": "opening height",
+      "what_zh": "洞高",
+      "min": 1
+    },
+    "frame": {
+      "type": "boolean",
+      "default": true,
+      "what": "with a frame in the middle of the wall",
+      "what_zh": "墙厚中间放框"
+    },
+    "style": {
+      "type": "choice",
+      "choices": [
+        "Plain",
+        "Bevel",
+        "Step"
+      ],
+      "default": "Plain",
+      "what": "the frame's section",
+      "what_zh": "框的断面"
+    },
+    "frame_width": {
+      "type": "length",
+      "default": 50,
+      "what": "frame width",
+      "what_zh": "框宽",
+      "min": 1
+    },
+    "frame_depth": {
+      "type": "length",
+      "default": 100,
+      "what": "frame depth",
+      "what_zh": "框深",
+      "min": 1
+    }
+  },
+  "instance": [
+    "width",
+    "height"
+  ],
+  "recipe": {
+    "builder": "sketch.through_wall",
+    "args": {
+      "door": false,
+      "width": "$width",
+      "height": "$height",
+      "frame": "$frame",
+      "frame_style": "$style",
+      "frame_width": "$frame_width",
+      "frame_depth": "$frame_depth"
+    }
+  }
+}

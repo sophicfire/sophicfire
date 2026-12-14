@@ -1,0 +1,22 @@
+{
+ "id": "signet",
+ "hash": "60ea381d33cd2057",
+ "name": "Signet ring",
+ "name_zh": "印章戒",
+ "kind": "type",
+ "metal": "Gold 18K yellow",
+ "passed": 4,
+ "total": 4,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 12.23,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 0.040000000000000001
+}

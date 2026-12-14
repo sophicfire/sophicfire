@@ -1,0 +1,15 @@
+{
+ "id": "zhang-lei",
+ "hash": "f19000f6d56c82f5",
+ "name": "Zhang Lei (AZL Architects)",
+ "name_zh": "张雷（张雷联合建筑事务所）",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "opening_density: 1.39, needs at least 3 (1.61 short)"
+ ],
+ "fit": "style_fit zhang-lei: 4 of 5 pass\n  FAIL opening_density 1.39 (at least 3) - many small deep openings; 1.39, needs at least 3 (1.61 short)\n  pass terraces 1 (at most 1) - one compact box that does not step\n  pass wall_thickness 0.5 (at least 0.35) - thick brick or concrete walls\n  pass window_ratio 0.0128 (at most 0.3) - solid more than open\n  pass roof_pitch 0 (at most 10) - a flat or barely sloping top\n",
+ "seconds": 0.02
+}

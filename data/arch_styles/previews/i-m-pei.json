@@ -1,0 +1,13 @@
+{
+ "id": "i-m-pei",
+ "hash": "a5070f62af0ab509",
+ "name": "I. M. Pei",
+ "name_zh": "贝聿铭",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit i-m-pei: 4 of 4 pass\n  pass window_ratio 0.0581 (at most 0.25) - smooth stone solids\n  pass reveal_depth 2.21 (at least 0.3) - a few openings set deep\n  pass opening_variety 0 (at most 0.1) - openings all alike\n  pass roof_pitch 0 (at most 3) - flat tops\n",
+ "seconds": 0
+}

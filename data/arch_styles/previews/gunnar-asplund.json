@@ -1,0 +1,13 @@
+{
+ "id": "gunnar-asplund",
+ "hash": "f0d25e6c8db9a347",
+ "name": "Gunnar Asplund",
+ "name_zh": "冈纳·阿斯普朗德",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit gunnar-asplund: 5 of 5 pass\n  pass window_ratio 0.0529 (at most 0.22) - small windows in big plain walls\n  pass window_tall 2.22 (at least 1.3) - upright windows\n  pass wall_thickness 0.45 (at least 0.4) - thick plain walls\n  pass columns 8 (at least 2) - a slim colonnade at the door\n  pass lattice_share 0 (at most 0.05) - no pilasters or fins\n",
+ "seconds": 0.01
+}

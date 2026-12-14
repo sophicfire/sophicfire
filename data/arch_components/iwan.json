@@ -1,0 +1,75 @@
+{
+  "id": "iwan",
+  "kind": "iwan",
+  "family": "islamic",
+  "name": "Iwan",
+  "name_zh": "伊旺（拱龛）",
+  "describe": "An iwan: a tall rectangular frame (pishtaq) round a pointed arch with a band round it, a vaulted hall behind open to the front.",
+  "describe_zh": "伊旺：高大的矩形门框（pishtaq）围着尖拱，外框一圈带饰，后面一个一面敞开的拱顶厅。",
+  "aliases": [
+    "iwan",
+    "ivan",
+    "拱龛",
+    "伊旺"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 30,
+      "what": "the frame's width"
+    },
+    "height": {
+      "type": "number",
+      "default": 50,
+      "what": "its height"
+    },
+    "depth": {
+      "type": "number",
+      "default": 20,
+      "what": "the hall's depth"
+    },
+    "frame": {
+      "type": "number",
+      "default": 4,
+      "what": "the frame's width round the arch"
+    },
+    "arch": {
+      "type": "choice",
+      "choices": [
+        "semicircular",
+        "equilateral",
+        "lancet",
+        "drop",
+        "segmental",
+        "three-centred",
+        "five-centred",
+        "ogee",
+        "tudor",
+        "horseshoe"
+      ],
+      "default": "drop",
+      "what": "the arch"
+    }
+  },
+  "instance": [
+    "width",
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.iwan",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "depth": "$depth",
+      "frame": "$frame",
+      "arch": "$arch"
+    }
+  }
+}

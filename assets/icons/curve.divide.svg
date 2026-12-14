@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Divide: an ink curve with four blue points at equal lengths along it (drawn as the viewports draw points) -->
+  <path d="M3.00 17.00 C8.00 3.00 16.00 21.00 21.00 7.00" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="3.00" cy="17.00" r="2.3" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="8.78" cy="11.30" r="2.3" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="15.22" cy="12.70" r="2.3" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="21.00" cy="7.00" r="2.3" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="1"/>
+</svg>

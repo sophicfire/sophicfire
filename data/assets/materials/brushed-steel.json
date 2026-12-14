@@ -1,0 +1,30 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "material",
+ "id": "brushed-steel",
+ "name": "Brushed steel",
+ "name_zh": "拉丝钢",
+ "category": "Materials",
+ "category_zh": "材质",
+ "tags": [
+  "material",
+  "材质",
+  "steel",
+  "metal",
+  "钢",
+  "金属",
+  "不锈钢"
+ ],
+ "description": "Brushed steel.",
+ "description_zh": "拉丝的钢。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own material record (card 71E)",
+ "payload": {
+  "colour": "#9aa0a6",
+  "metallic": 1,
+  "roughness": 0.35,
+  "opacity": 1
+ }
+}

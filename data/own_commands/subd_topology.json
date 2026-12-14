@@ -1,0 +1,14 @@
+{
+ "commands": [
+  {"id": "subd.sub_dcap", "name": "SubDCap", "status": "done"},
+  {"id": "subd.sub_dsplit", "name": "SubDSplit", "status": "done"},
+  {"id": "subd.sub_dloop_cut", "name": "SubDLoopCut", "status": "done"}
+ ],
+ "buttons": {
+  "tb.sub_d_tools": [
+   {"left": "subd.sub_dcap", "right": null, "label": "Cap an opening with one face", "right_label": null},
+   {"left": "subd.sub_dsplit", "right": null, "label": "Split SubD faces, edges or two points at the middle", "right_label": null},
+   {"left": "subd.sub_dloop_cut", "right": null, "label": "Loop cut round a ring of SubD faces", "right_label": null}
+  ]
+ }
+}

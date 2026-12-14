@@ -1,0 +1,173 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "van",
+ "about": {
+  "name": "Van",
+  "name_zh": "面包车",
+  "family": "car",
+  "group": "car",
+  "aliases": [
+   "minivan",
+   "MPV",
+   "people carrier",
+   "面包车",
+   "商务车"
+  ],
+  "summary": "A one-box car: a short sloping nose, then one tall box to the tail; three rows or a load space.",
+  "summary_zh": "单厢车：短的斜鼻子，后面一个高箱子直到车尾；三排座或者装货。",
+  "features": [
+   "almost no hood",
+   "a tall box as high as it is wide",
+   "the roof runs flat to the tail",
+   "three rows"
+  ],
+  "features_zh": [
+   "几乎没有引擎盖",
+   "高箱子，高接近宽",
+   "车顶平直到车尾",
+   "三排座"
+  ],
+  "differs_from": [
+   "against SUV: no hood to speak of, taller, the box starts at the windscreen",
+   "against bus: a car's length"
+  ],
+  "keywords": [
+   "van",
+   "minivan",
+   "mpv",
+   "面包车"
+  ],
+  "references": [],
+  "test": "wheelbase 3.20 m, length 5.10 m",
+  "test_zh": "轴距 3.20 米，车长 5.10 米"
+ },
+ "package": {
+  "form": "van",
+  "length": 5.1,
+  "width": 1.93,
+  "height": 1.98,
+  "wheelbase": 3.2,
+  "track": 1.64,
+  "wheel_d": 0.68,
+  "wheel_w": 0.215,
+  "front_overhang": 0.86,
+  "rear_overhang": 1.04,
+  "ground_clearance": 0.17,
+  "front_lip": 0.32,
+  "rear_lip": 0.42,
+  "axles": 2,
+  "max_steer": 38,
+  "arch_gap": 0.05,
+  "arch_width": 0.2,
+  "rows": 3,
+  "seats": [
+   2,
+   2,
+   3
+  ],
+  "posture": "upright",
+  "h_point": 0.8,
+  "h30": 0.36,
+  "back_angle": 18,
+  "first_row": 0.8,
+  "row_pitch": 0.95,
+  "cowl": -0.3,
+  "roof_front": 0.55,
+  "roof_rear": 4.18,
+  "rear_glass_base": 4.22,
+  "belt": 1.08,
+  "roof": 1.98,
+  "nose": 0.95,
+  "deck": 1.05,
+  "tumblehome": 0.06,
+  "power_place": "front",
+  "power": [
+   0.55,
+   0.7,
+   0.5
+  ],
+  "luggage_place": "rear",
+  "luggage": [
+   0.55,
+   1.4,
+   0.9
+  ],
+  "a_pillar": 0.09,
+  "b_pillar": 0.09,
+  "c_pillar": 0.1,
+  "d_pillar": 0.14,
+  "screen_bow": 0.1,
+  "rail": 0.07
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.05,
+  "rear_follows": 0.15,
+  "glass_follows": 1.0,
+  "min_front": 0.5,
+  "min_rear": 0.4
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "hood_share",
+    "max": 0.13,
+    "what": "almost no hood",
+    "what_zh": "几乎没有引擎盖"
+   },
+   {
+    "measure": "height_width",
+    "min": 0.98,
+    "what": "as tall as wide",
+    "what_zh": "高 ≈ 宽"
+   },
+   {
+    "measure": "roof_share",
+    "min": 0.6,
+    "what": "the roof runs most of the length",
+    "what_zh": "车顶占车长大半"
+   },
+   {
+    "measure": "rows",
+    "min": 3,
+    "what": "three rows",
+    "what_zh": "三排"
+   }
+  ]
+ },
+ "anatomy": {
+  "pillars": "ABCD",
+  "screen_rake": [
+   32,
+   55
+  ],
+  "a_pillar": [
+   0.06,
+   0.14
+  ],
+  "b_pillar": [
+   0.06,
+   0.14
+  ],
+  "c_pillar": [
+   0.06,
+   0.2
+  ],
+  "d_pillar": [
+   0.08,
+   0.35
+  ],
+  "dlo_share": [
+   0.28,
+   0.48
+  ],
+  "cowl_height": [
+   0.55,
+   0.95
+  ],
+  "dash_to_axle": [
+   -0.6,
+   0.1
+  ]
+ }
+}

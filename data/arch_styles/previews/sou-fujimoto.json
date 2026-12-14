@@ -1,0 +1,15 @@
+{
+ "id": "sou-fujimoto",
+ "hash": "06086c2f3fa0e505",
+ "name": "Sou Fujimoto",
+ "name_zh": "藤本壮介",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "cantilever: 0, needs at least 1 (1 short)"
+ ],
+ "fit": "style_fit sou-fujimoto: 3 of 4 pass\n  pass lattice_share 0.636 (at least 0.4) - a fine white frame or grid veils the volume\n  FAIL cantilever 0 (at least 1) - small boxes stacked and shifted; 0, needs at least 1 (1 short)\n  pass terraces 2 (at least 2) - many levels stepping like a hill\n  pass window_ratio 0.682 (at least 0.5) - open and transparent\n",
+ "seconds": 0.01
+}

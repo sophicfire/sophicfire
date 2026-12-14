@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Pave (DNURBS's own, batch 18): a gold square face seen from above, round gems packed over it in staggered rows, one row smaller at the edge -->
+  <rect x="1.5" y="1.5" width="21" height="21" rx="1.5" fill="#E7C95A" stroke="#2B2F36" stroke-width="1.2"/>
+  <g fill="#D8ECFF" stroke="#2B2F36" stroke-width="0.9">
+    <circle cx="6" cy="6" r="2.7"/><circle cx="12" cy="6" r="2.7"/><circle cx="18" cy="6" r="2.7"/>
+    <circle cx="9" cy="11.3" r="2.7"/><circle cx="15" cy="11.3" r="2.7"/>
+    <circle cx="6" cy="16.6" r="2.7"/><circle cx="12" cy="16.6" r="2.7"/><circle cx="18" cy="16.6" r="2.7"/>
+    <circle cx="4" cy="11.3" r="1.5"/><circle cx="20" cy="11.3" r="1.5"/>
+  </g>
+</svg>

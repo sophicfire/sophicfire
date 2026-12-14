@@ -1,0 +1,43 @@
+{
+ "id": "n_arch_03_spiral_stair",
+ "category": "architecture",
+ "source": "new (batch 30)",
+ "prompt": "A spiral stair: 12 risers of 180, 900 wide, each step turning 30 degrees, rising from the origin.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "count": [
+     1,
+     40
+    ]
+   }
+  ],
+  "bbox": {
+   "kind": "Brep",
+   "size_range": [
+    [
+     1500,
+     3000
+    ],
+    [
+     1500,
+     3000
+    ],
+    [
+     2150,
+     3070
+    ]
+   ]
+  }
+ },
+ "judgement": true,
+ "notes": "Judgement task: the total rise is 12 x 180 = 2160 (3060 with the default handrail 900 above the top step); the plan size depends on the centre column.",
+ "reference": [
+  "SketchSpiralStair Width=900 Riser=180 Angle=30 Risers=12 Turn=Right 0,0,0 1000,0,0 Enter"
+ ]
+}

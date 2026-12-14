@@ -1,0 +1,189 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "steel_gridshell",
+  "name": "Single-layer steel grid shell (triangular or quad)",
+  "name_zh": "单层钢网壳（三角网格 / 四边形网格）",
+  "family": "gridshell",
+  "always": false,
+  "summary": "A curved grid of steel members, usually with glass; triangles are stiff by themselves, quads need flat panels and bracing.",
+  "summary_zh": "钢杆件组成的曲面网格，常配玻璃；三角网格自身稳定，四边形网格要平板嵌板和拉索。",
+  "why": "a smooth doubly curved form carries load as a grid shell, and the grid gives light and panels.",
+  "why_zh": "光顺的双曲形态可以做网壳，网格同时带来采光和嵌板。",
+  "fit": {
+    "curvature": {
+      "positive": 1.0,
+      "negative": 0.8,
+      "single": 0.5,
+      "flat": -0.8
+    },
+    "span_m": {
+      "min": 8,
+      "best": [
+        20,
+        100
+      ],
+      "max": 150
+    },
+    "rise_span": {
+      "min": 0.06,
+      "best": [
+        0.1,
+        0.5
+      ],
+      "max": 0.8
+    },
+    "support": {
+      "edge": 1.0,
+      "points": 0.3,
+      "little": -0.6,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.3
+    },
+    "floors": -0.4,
+    "central_opening": -0.2,
+    "deviation": -0.7,
+    "mixed": -0.2,
+    "fragmented": -0.4
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "rise_span",
+        "op": "<",
+        "value": 0.08
+      },
+      "text": "Rise/span {rise_span} is shallow for a single-layer grid: it may snap through; a double layer or a deeper grid is safer.",
+      "text_zh": "矢跨比 {rise_span} 对单层网壳偏平，可能失稳：换双层或加大杆高。"
+    },
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 5
+      },
+      "text": "The {cantilever} cantilever bends the grid: stiffen it with a ring truss.",
+      "text_zh": "悬挑 {cantilever} 让网格受弯：用环桁架加强。"
+    },
+    {
+      "if": {
+        "feature": "share_negative",
+        "op": ">",
+        "value": 0.3
+      },
+      "text": "Saddle parts ({negative}) give warped quads: use triangles there or accept cold-bent glass.",
+      "text_zh": "马鞍部分（{negative}）四边形嵌板会翘：那里用三角网格或接受冷弯玻璃。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Flat roofs and forms that are mostly in bending.",
+      "text_zh": "平屋面和主要受弯的形态。"
+    },
+    {
+      "text": "Long cantilevers without a supporting truss.",
+      "text_zh": "没有桁架托着的长悬挑。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "steel",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Member depth",
+          "member_zh": "杆件高",
+          "of": "span",
+          "divisor": [
+            50,
+            100
+          ],
+          "min_mm": 100,
+          "by": "curvature"
+        },
+        {
+          "member": "Grid size",
+          "member_zh": "网格尺寸",
+          "of": "fixed",
+          "mm": [
+            1500,
+            3000
+          ]
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Member depth"
+        ],
+        "what": "the grid members' depth in the roof build-up",
+        "what_zh": "屋面构造里网壳杆件的高度"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.3
+      },
+      "support_spacing_m": {
+        "max": 30
+      },
+      "span_m": {
+        "max": 100
+      },
+      "rise_span": {
+        "min": 0.1
+      },
+      "panel_m": {
+        "min": 1.2,
+        "max": 3.5
+      },
+      "member_m": {
+        "max": 12
+      }
+    },
+    "panels": "glass"
+  },
+  "draw": {
+    "grid": "triangles",
+    "alternatives": [
+      "planar_quads",
+      "principal_curvature"
+    ],
+    "members": "rectangular hollow sections",
+    "supports": "edge ring beam",
+    "note": "one layer of members on the surface; nodes at the grid points"
+  },
+  "references": [
+    {
+      "name": "Great Court, British Museum",
+      "author": "Foster + Partners, Buro Happold",
+      "year": 2000,
+      "note": "Triangulated steel and glass roof over a courtyard.",
+      "note_zh": "庭院上的三角钢玻璃网壳。",
+      "why": "A triangulated grid fits a lopsided courtyard; every glass panel differs and all are flat.",
+      "why_zh": "三角网格适应不对称的院子；每块玻璃都不一样，但都是平的。"
+    },
+    {
+      "name": "Hippo House, Berlin Zoo",
+      "author": "Gribl, Schlaich Bergermann",
+      "year": 1997,
+      "note": "Quad grid shell with cable bracing.",
+      "note_zh": "带拉索的四边形网壳。",
+      "why": "A quad grid made stiff by thin cable diagonals, so the glass can be four-sided.",
+      "why_zh": "四边形网格用细拉索做斜撑来加劲，玻璃可以是四边形。"
+    },
+    {
+      "name": "Fiera Milano trade fair roof, Rho",
+      "author": "Massimiliano Fuksas",
+      "year": 2005,
+      "note": "A long freeform steel and glass grid shell over the central walk.",
+      "note_zh": "中央步道上方很长的自由曲面钢和玻璃网壳。",
+      "why": "Triangulated steel and glass whose dips and funnels come down to the ground as its own supports.",
+      "why_zh": "三角网格的钢和玻璃，起伏和漏斗状的部分落到地上就是它自己的支座。"
+    }
+  ]
+}

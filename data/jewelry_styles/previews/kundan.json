@@ -1,0 +1,49 @@
+{
+ "id": "kundan",
+ "hash": "2b787dad2b15b107",
+ "name": "Kundan",
+ "name_zh": "Kundan 镶",
+ "kind": "style",
+ "metal": "Gold 22K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 5.5599999999999996,
+   "carats": 0.021000000000000001,
+   "stones": 9
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 4.3399999999999999,
+   "carats": 0.124,
+   "stones": 28
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 4.46,
+   "carats": 0.11899999999999999,
+   "stones": 52
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 44.68,
+   "carats": 0.124,
+   "stones": 28
+  }
+ ],
+ "seconds": 2.1499999999999999
+}

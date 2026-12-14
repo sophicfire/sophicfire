@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RemovePerFaceColors: a box with two faces coloured, a red cross over the colours -->
+  <path d="M3 8 L11 4 L19 8 L11 12 Z" fill="#E8762B" fill-opacity="0.55" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M3 8 V17 L11 21 V12 Z" fill="#1E9E5A" fill-opacity="0.5" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M11 12 V21 L19 17 V8 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M15.5 14.5 L21.5 20.5 M21.5 14.5 L15.5 20.5" stroke="#D64545" stroke-width="2" stroke-linecap="round"/>
+</svg>

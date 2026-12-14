@@ -1,0 +1,127 @@
+{
+ "id": "n43_06_setback_loop",
+ "budget": 4,
+ "time_limit": 900,
+ "prompt": "只用节点（MCP 的 nodes 工具）做，单位按米。用循环（上一层的结果喂给下一层）做一个退台的塔：最底层是 30 × 30 米、3 米高的盒子，放在原点上（中心在 x=0,y=0，从 z=0 起）；往上每层四边各收进 1.5 米、高 3 米，叠在下一层上面，一共 8 层；输出这 8 个盒子。",
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "tower",
+      "kind": "loop",
+      "set": {
+       "Max Iterations": 8,
+       "Size": 30
+      },
+      "inside": {
+       "nodes": [
+        {
+         "name": "s_in",
+         "kind": "subnet.in",
+         "port": "Size",
+         "type": "Number"
+        },
+        {
+         "name": "i",
+         "kind": "loop.index"
+        },
+        {
+         "name": "z0",
+         "kind": "maths.evaluate",
+         "set": {
+          "Expression": "i * 3"
+         }
+        },
+        {
+         "name": "a",
+         "kind": "maths.evaluate",
+         "set": {
+          "Expression": "-s / 2"
+         }
+        },
+        {
+         "name": "bb",
+         "kind": "maths.evaluate",
+         "set": {
+          "Expression": "s / 2"
+         }
+        },
+        {
+         "name": "z1",
+         "kind": "maths.evaluate",
+         "set": {
+          "Expression": "i * 3 + 3"
+         }
+        },
+        {
+         "name": "pa",
+         "kind": "point"
+        },
+        {
+         "name": "pb",
+         "kind": "point"
+        },
+        {
+         "name": "box",
+         "kind": "sf.box_2pt"
+        },
+        {
+         "name": "next",
+         "kind": "maths.evaluate",
+         "set": {
+          "Expression": "s - 3"
+         }
+        },
+        {
+         "name": "s_out",
+         "kind": "subnet.out",
+         "port": "Size"
+        },
+        {
+         "name": "boxes",
+         "kind": "subnet.out",
+         "port": "Boxes"
+        }
+       ],
+       "links": [
+        "s_in.Value -> a.s",
+        "s_in.Value -> bb.s",
+        "i.Index -> z0.i",
+        "i.Index -> z1.i",
+        "a.Result -> pa.X",
+        "a.Result -> pa.Y",
+        "z0.Result -> pa.Z",
+        "bb.Result -> pb.X",
+        "bb.Result -> pb.Y",
+        "z1.Result -> pb.Z",
+        "pa.Point -> box.A",
+        "pb.Point -> box.B",
+        "s_in.Value -> next.s",
+        "next.Result -> s_out.Value",
+        "box.Box -> boxes.Value"
+       ]
+      }
+     },
+     {
+      "name": "all",
+      "kind": "tree.flatten"
+     }
+    ],
+    "links": [
+     "tower.Boxes -> all.Tree"
+    ]
+   }
+  }
+ ],
+ "category": "nodes43",
+ "source": "card 43D (docs/commands/batch43_plan.md)",
+ "setup": [],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ]
+}

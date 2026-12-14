@@ -1,0 +1,146 @@
+{
+ "id": "h_edit_09_shorter_shaft",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a stepped shaft (one solid on the Z axis): radius 10 from z 0 to 40, then radius 6 from z 40 to 70. Make the thick part 10 shorter (z 0..30); the thin part keeps its length of 30 and moves down with the shoulder, so the shaft now ends at z 60.",
+ "setup": [
+  "Cylinder 0,0,0 10 40",
+  "Cylinder 0,0,40 6 30",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -10,
+     -10,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     60
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 12817.698,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 10,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       15
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       30
+      ],
+      "label": "thick part r10 z 0..30"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 6,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       45
+      ],
+      "min": [
+       null,
+       null,
+       30
+      ],
+      "max": [
+       null,
+       null,
+       60
+      ],
+      "label": "thin part r6 z 30..60"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "list_faces",
+   "args": {
+    "id": 3
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 3,
+    "faces": [
+     1
+    ],
+    "distance": -10
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "list_faces",
+   "args": {
+    "id": 3
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 3,
+    "faces": [
+     3
+    ],
+    "distance": -10
+   }
+  }
+ ]
+}

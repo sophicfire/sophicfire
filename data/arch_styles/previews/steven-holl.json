@@ -1,0 +1,15 @@
+{
+ "id": "steven-holl",
+ "hash": "bac205d5d389e115",
+ "name": "Steven Holl",
+ "name_zh": "斯蒂芬·霍尔",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "window_ratio: 0.198, needs at least 0.2 (0.00152 short)"
+ ],
+ "fit": "style_fit steven-holl: 3 of 4 pass\n  pass opening_density 3.91 (at least 2) - many small openings\n  pass opening_variety 0.88 (at least 0.3) - openings of many sizes\n  FAIL window_ratio 0.198 (at least 0.2, at most 0.6) - glass and solid in balance; 0.198, needs at least 0.2 (0.00152 short)\n  pass curved_share 0 (at most 0.1) - straight-edged volumes\n",
+ "seconds": 0.050000000000000003
+}

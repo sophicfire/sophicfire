@@ -1,0 +1,59 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "cape-cod",
+  "parent": "american-colonial",
+  "about": {
+    "name": "Cape Cod",
+    "name_zh": "科德角",
+    "period": "c. 1690 - 1850 (revival 1930 - 1960)",
+    "region": "New England, United States",
+    "summary": "A low one-and-a-half-storey cottage, steep side-gabled roof, central door between windows, a big central chimney, cedar shingles weathered grey.",
+    "summary_zh": "低矮的一层半小屋，陡的侧向山墙坡顶，门在正中两侧是窗，中间一个大烟囱，雪松木瓦晒成灰色。",
+    "principles": [
+      "Low and compact against Atlantic wind: one storey with rooms in the roof.",
+      "A steep side gable, little overhang; dormers added later for the upper rooms.",
+      "Symmetrical front: door in the middle, two windows each side.",
+      "Shingles left to weather silver; white trim."
+    ],
+    "architects": ["Royal Barry Wills (revival)"],
+    "keywords": ["cape cod", "cottage", "shingle", "new england", "half cape", "科德角", "小屋", "木瓦"],
+    "related": ["american-colonial", "farmhouse"],
+    "works": [
+      {
+        "name": "Atwood House",
+        "year": "1752",
+        "place": "Chatham, Massachusetts, USA",
+        "features": ["a gambrel-roofed cottage of the Cape type"]
+      },
+      {
+        "name": "Levittown houses",
+        "year": "1947-1951",
+        "place": "New York, USA",
+        "features": ["the Cape Cod reduced for mass suburban building"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "ground_height": 2.7,
+    "typical_height": 2.4,
+    "top_height": 2.4
+  },
+  "composition": {
+    "cornice": 0,
+    "window_ratio": 0.18
+  },
+  "elements": {
+    "list": ["window-surround"]
+  },
+  "roof": {
+    "edge": "gutter",
+    "type": "gable",
+    "pitch": 48,
+    "overhang": 0.2
+  },
+  "materials": {
+    "wall": {"name": "weathered cedar shingle", "colour": "#8d8a82"},
+    "roof": {"name": "cedar shingle", "colour": "#6a655e"}
+  }
+}

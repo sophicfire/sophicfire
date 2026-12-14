@@ -1,0 +1,1091 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 7.5
+     },
+     {
+      "n": 15
+     },
+     {
+      "n": 22.5
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 1.5
+     },
+     {
+      "n": -1
+     },
+     {
+      "n": 2
+     },
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_1_pts"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_1"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 7.5
+     },
+     {
+      "n": 15
+     },
+     {
+      "n": 22.5
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 6
+     },
+     {
+      "n": 7.5
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 8
+     },
+     {
+      "n": 6
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_2_pts"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_2"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 7.5
+     },
+     {
+      "n": 15
+     },
+     {
+      "n": 22.5
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 14
+     },
+     {
+      "n": 15.5
+     },
+     {
+      "n": 13
+     },
+     {
+      "n": 16
+     },
+     {
+      "n": 14
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_3_pts"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 300,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_3"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "point",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 7.5
+     },
+     {
+      "n": 15
+     },
+     {
+      "n": 22.5
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 20
+     },
+     {
+      "n": 21.5
+     },
+     {
+      "n": 19
+     },
+     {
+      "n": 22
+     },
+     {
+      "n": 20
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_4_pts"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 450,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_4"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "point",
+   "x": 0,
+   "y": 600,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 7.5
+     },
+     {
+      "n": 15
+     },
+     {
+      "n": 22.5
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 28
+     },
+     {
+      "n": 29.5
+     },
+     {
+      "n": 27
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 28
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_5_pts"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 600,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_5"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "point",
+   "x": 0,
+   "y": 750,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 7.5
+     },
+     {
+      "n": 15
+     },
+     {
+      "n": 22.5
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 34
+     },
+     {
+      "n": 35.5
+     },
+     {
+      "n": 33
+     },
+     {
+      "n": 36
+     },
+     {
+      "n": 34
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_6_pts"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 750,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_6"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "slider",
+   "x": 0,
+   "y": 1958,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_1_count"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "crv.divide",
+   "x": 520,
+   "y": 1058,
+   "props": {
+    "name": "curve_1_div"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "slider",
+   "x": 0,
+   "y": 2108,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_2_count"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "crv.divide",
+   "x": 520,
+   "y": 1208,
+   "props": {
+    "name": "curve_2_div"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "slider",
+   "x": 0,
+   "y": 2258,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_3_count"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "crv.divide",
+   "x": 520,
+   "y": 1358,
+   "props": {
+    "name": "curve_3_div"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "slider",
+   "x": 0,
+   "y": 2408,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_4_count"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "crv.divide",
+   "x": 520,
+   "y": 1508,
+   "props": {
+    "name": "curve_4_div"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "slider",
+   "x": 0,
+   "y": 2558,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_5_count"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "crv.divide",
+   "x": 520,
+   "y": 1658,
+   "props": {
+    "name": "curve_5_div"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "slider",
+   "x": 0,
+   "y": 2708,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_6_count"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "crv.divide",
+   "x": 520,
+   "y": 1808,
+   "props": {
+    "name": "curve_6_div"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "crv.line",
+   "x": 780,
+   "y": 7382,
+   "props": {
+    "name": "straight"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "slider",
+   "x": 0,
+   "y": 4816,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": -5
+     }
+    ],
+    "Value": [
+     {
+      "n": -1
+     }
+    ]
+   },
+   "props": {
+    "name": "shift"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "math.negate",
+   "x": 260,
+   "y": 3916,
+   "props": {
+    "name": "shift_back"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "list.shift",
+   "x": 780,
+   "y": 3166,
+   "values": {
+    "Wrap": [
+     {
+      "b": false
+     }
+    ]
+   },
+   "props": {
+    "name": "shifted_3"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "list.shift",
+   "x": 780,
+   "y": 3316,
+   "values": {
+    "Wrap": [
+     {
+      "b": false
+     }
+    ]
+   },
+   "props": {
+    "name": "shifted_4"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "crv.line",
+   "x": 1040,
+   "y": 3016,
+   "props": {
+    "name": "across"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "list.length",
+   "x": 780,
+   "y": 5574,
+   "props": {
+    "name": "length_5"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "math.subtract",
+   "x": 1040,
+   "y": 5274,
+   "values": {
+    "B": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "last_5"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "slider",
+   "x": 0,
+   "y": 7074,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": -5
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "skip"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "list.length",
+   "x": 780,
+   "y": 5724,
+   "props": {
+    "name": "length_6"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "math.subtract",
+   "x": 1040,
+   "y": 5424,
+   "values": {
+    "B": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "last_6"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "math.subtract",
+   "x": 1300,
+   "y": 5124,
+   "props": {
+    "name": "last_6b"
+   }
+  },
+  {
+   "id": 37,
+   "kind": "list.sub",
+   "x": 1300,
+   "y": 5274,
+   "props": {
+    "name": "part_5"
+   }
+  },
+  {
+   "id": 38,
+   "kind": "list.sub",
+   "x": 1560,
+   "y": 5124,
+   "values": {
+    "Start": [
+     {
+      "i": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "part_6"
+   }
+  },
+  {
+   "id": 39,
+   "kind": "crv.line",
+   "x": 1820,
+   "y": 5124,
+   "props": {
+    "name": "offset"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 6,
+   "in": "Points"
+  },
+  {
+   "from": 7,
+   "out": "Point",
+   "to": 8,
+   "in": "Points"
+  },
+  {
+   "from": 9,
+   "out": "Point",
+   "to": 10,
+   "in": "Points"
+  },
+  {
+   "from": 11,
+   "out": "Point",
+   "to": 12,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Curve",
+   "to": 14,
+   "in": "Curve"
+  },
+  {
+   "from": 13,
+   "out": "Value",
+   "to": 14,
+   "in": "Count"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 16,
+   "in": "Curve"
+  },
+  {
+   "from": 15,
+   "out": "Value",
+   "to": 16,
+   "in": "Count"
+  },
+  {
+   "from": 6,
+   "out": "Curve",
+   "to": 18,
+   "in": "Curve"
+  },
+  {
+   "from": 17,
+   "out": "Value",
+   "to": 18,
+   "in": "Count"
+  },
+  {
+   "from": 8,
+   "out": "Curve",
+   "to": 20,
+   "in": "Curve"
+  },
+  {
+   "from": 19,
+   "out": "Value",
+   "to": 20,
+   "in": "Count"
+  },
+  {
+   "from": 10,
+   "out": "Curve",
+   "to": 22,
+   "in": "Curve"
+  },
+  {
+   "from": 21,
+   "out": "Value",
+   "to": 22,
+   "in": "Count"
+  },
+  {
+   "from": 12,
+   "out": "Curve",
+   "to": 24,
+   "in": "Curve"
+  },
+  {
+   "from": 23,
+   "out": "Value",
+   "to": 24,
+   "in": "Count"
+  },
+  {
+   "from": 14,
+   "out": "Points",
+   "to": 25,
+   "in": "Start"
+  },
+  {
+   "from": 16,
+   "out": "Points",
+   "to": 25,
+   "in": "End"
+  },
+  {
+   "from": 26,
+   "out": "Value",
+   "to": 27,
+   "in": "Value"
+  },
+  {
+   "from": 18,
+   "out": "Points",
+   "to": 28,
+   "in": "List"
+  },
+  {
+   "from": 26,
+   "out": "Value",
+   "to": 28,
+   "in": "Shift"
+  },
+  {
+   "from": 20,
+   "out": "Points",
+   "to": 29,
+   "in": "List"
+  },
+  {
+   "from": 27,
+   "out": "Result",
+   "to": 29,
+   "in": "Shift"
+  },
+  {
+   "from": 28,
+   "out": "List",
+   "to": 30,
+   "in": "Start"
+  },
+  {
+   "from": 29,
+   "out": "List",
+   "to": 30,
+   "in": "End"
+  },
+  {
+   "from": 22,
+   "out": "Points",
+   "to": 31,
+   "in": "List"
+  },
+  {
+   "from": 31,
+   "out": "Length",
+   "to": 32,
+   "in": "A"
+  },
+  {
+   "from": 24,
+   "out": "Points",
+   "to": 34,
+   "in": "List"
+  },
+  {
+   "from": 34,
+   "out": "Length",
+   "to": 35,
+   "in": "A"
+  },
+  {
+   "from": 35,
+   "out": "Result",
+   "to": 36,
+   "in": "A"
+  },
+  {
+   "from": 33,
+   "out": "Value",
+   "to": 36,
+   "in": "B"
+  },
+  {
+   "from": 22,
+   "out": "Points",
+   "to": 37,
+   "in": "List"
+  },
+  {
+   "from": 33,
+   "out": "Value",
+   "to": 37,
+   "in": "Start"
+  },
+  {
+   "from": 32,
+   "out": "Result",
+   "to": 37,
+   "in": "End"
+  },
+  {
+   "from": 24,
+   "out": "Points",
+   "to": 38,
+   "in": "List"
+  },
+  {
+   "from": 36,
+   "out": "Result",
+   "to": 38,
+   "in": "End"
+  },
+  {
+   "from": 37,
+   "out": "List",
+   "to": 39,
+   "in": "Start"
+  },
+  {
+   "from": 38,
+   "out": "List",
+   "to": 39,
+   "in": "End"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Curves (stand-ins)",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+   "note": "Six curves: pick your own in their place.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Divide",
+   "members": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+   "note": "Each curve divided into 10 (11 points).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Point to point",
+   "members": [25],
+   "note": "Line between the points of curves 1 and 2, item by item.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Shift",
+   "members": [26, 27, 28, 29, 30],
+   "note": "Curve 3's points shifted by -1, curve 4's by +1, no wrap; then lines.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Sub list",
+   "members": [31, 32, 33, 34, 35, 36, 37, 38, 39],
+   "note": "Curve 5 from item 1 to the last, curve 6 from 0 to one before the last; then lines.",
+   "colour": "#c0b0e0"
+  }
+ ]
+}

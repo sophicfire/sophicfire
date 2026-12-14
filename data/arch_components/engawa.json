@@ -1,0 +1,50 @@
+{
+  "id": "engawa",
+  "kind": "veranda",
+  "family": "japanese",
+  "name": "Engawa",
+  "name_zh": "缘侧",
+  "describe": "An engawa (缘侧): a raised timber veranda of boards on short posts along the wall, an edge beam, a step stone; the module is a shaku (303 mm).",
+  "describe_zh": "缘侧：沿墙架高的木板走廊，短柱支着，边梁，一块踏石；模数 = 1 尺（303 毫米）。",
+  "aliases": [
+    "engawa",
+    "veranda",
+    "缘侧",
+    "縁側"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 303,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "length": {
+      "type": "number",
+      "default": 24,
+      "what": "its length"
+    },
+    "depth": {
+      "type": "number",
+      "default": 3,
+      "what": "its depth"
+    },
+    "height": {
+      "type": "number",
+      "default": 1.6,
+      "what": "the deck's height"
+    }
+  },
+  "instance": [
+    "length"
+  ],
+  "recipe": {
+    "builder": "style.engawa",
+    "args": {
+      "length": "$length",
+      "depth": "$depth",
+      "height": "$height"
+    }
+  }
+}

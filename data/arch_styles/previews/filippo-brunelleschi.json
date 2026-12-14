@@ -1,0 +1,13 @@
+{
+ "id": "filippo-brunelleschi",
+ "hash": "2575851af52be0a8",
+ "name": "Filippo Brunelleschi",
+ "name_zh": "菲利波·布鲁内莱斯基",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit filippo-brunelleschi: 5 of 5 pass\n  pass columns 14 (at least 4) - slender columns of an arcade\n  pass eave_overhang 0.706 (at least 0.3) - a classical cornice\n  pass plinth_height 0.9 (at least 0.6) - raised on steps\n  pass lattice_share 0.179 (at least 0.1) - thin stone lines drawn on the wall\n  pass window_ratio 0.302 (at most 0.33) - calm plain walls\n",
+ "seconds": 0.040000000000000001
+}

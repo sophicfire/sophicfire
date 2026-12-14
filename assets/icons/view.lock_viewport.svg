@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- LockViewport: an ink viewport frame with a blue padlock on it -->
+  <rect x="2.5" y="3.5" width="15" height="12" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/><path d="M2.5 6.5 H17.5" stroke="#2B2F36" stroke-width="1"/><path d="M14 13.5 V11.5 A3 3 0 0 1 20 11.5 V13.5" stroke="#1F6FEB" stroke-width="1.6" fill="none"/><rect x="12.5" y="13.5" width="9" height="7.5" rx="1" fill="#1F6FEB"/><circle cx="17" cy="17" r="1.1" fill="#FFFFFF"/>
+</svg>

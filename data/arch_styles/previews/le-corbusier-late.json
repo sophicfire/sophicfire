@@ -1,0 +1,13 @@
+{
+ "id": "le-corbusier-late",
+ "hash": "b0c6dc544bcd6309",
+ "name": "Le Corbusier, late period (raw concrete)",
+ "name_zh": "勒·柯布西耶后期（粗混凝土）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit le-corbusier-late: 5 of 5 pass\n  pass pilotis 0.311 (at least 0.3) - the ground storey open between fat columns\n  pass lattice_share 0.606 (at least 0.25) - the facade a deep grid of sun breakers\n  pass columns 90 (at least 4) - free-standing columns under the block\n  pass window_wide 0.566 (at most 2.5) - no ribbon windows\n  pass roof_pitch 0 (at most 3) - a flat roof with objects on it\n",
+ "seconds": 0.02
+}

@@ -1,0 +1,105 @@
+{
+ "id": "n43_01_windows_short_sun",
+ "budget": 4,
+ "time_limit": 900,
+ "prompt": "只用节点（MCP 的 nodes 工具）做，单位按米。上海两栋住宅板楼：南楼从 (-20,-6,0) 到 (20,6,24)，北楼从 (-20,22,0) 到 (20,34,45)（两个盒子）。按国标日照（大寒日）算每层窗位的日照时数；不足 2 小时的窗位换成 2.4 米宽 × 2.0 米高的窗，达标的用 1.5 米宽 × 1.6 米高；每个窗画成贴着立面、竖着的矩形（一个窗位一个）。不用烘焙。",
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "south",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "-20,-6,0",
+       "B": "20,6,24"
+      }
+     },
+     {
+      "name": "north",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "-20,22,0",
+       "B": "20,34,45"
+      }
+     },
+     {
+      "name": "sun",
+      "kind": "env.sunlight_code"
+     },
+     {
+      "name": "type",
+      "kind": "attr.code",
+      "set": {
+       "Domain": "point",
+       "Code": "@w = 1.5\n@h = 1.6\nif @sun_hours < 2 {\n @w = 2.4\n @h = 2.0\n}\n@c:vector = P + @facing * 0.05\n@x:vector = normalize(cross(vec(0,0,1), @facing))"
+      }
+     },
+     {
+      "name": "c",
+      "kind": "attr.get",
+      "set": {
+       "Name": "c"
+      }
+     },
+     {
+      "name": "x",
+      "kind": "attr.get",
+      "set": {
+       "Name": "x"
+      }
+     },
+     {
+      "name": "w",
+      "kind": "attr.get",
+      "set": {
+       "Name": "w"
+      }
+     },
+     {
+      "name": "h",
+      "kind": "attr.get",
+      "set": {
+       "Name": "h"
+      }
+     },
+     {
+      "name": "pl",
+      "kind": "plane",
+      "set": {
+       "Y Axis": "0,0,1"
+      }
+     },
+     {
+      "name": "win",
+      "kind": "curve.rect"
+     }
+    ],
+    "links": [
+     "south.Box -> sun.Buildings",
+     "north.Box -> sun.Buildings",
+     "sun.Windows -> type.Geometry",
+     "type.Geometry -> c.Geometry",
+     "type.Geometry -> x.Geometry",
+     "type.Geometry -> w.Geometry",
+     "type.Geometry -> h.Geometry",
+     "c.Values -> pl.Origin",
+     "x.Values -> pl.X Axis",
+     "pl.Plane -> win.Plane",
+     "w.Values -> win.X Size",
+     "h.Values -> win.Y Size"
+    ]
+   }
+  }
+ ],
+ "category": "nodes43",
+ "source": "card 43D (docs/commands/batch43_plan.md)",
+ "setup": [],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ]
+}

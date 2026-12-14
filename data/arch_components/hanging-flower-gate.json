@@ -1,0 +1,50 @@
+{
+  "id": "hanging-flower-gate",
+  "kind": "gate",
+  "family": "chinese",
+  "name": "Hanging-flower gate",
+  "name_zh": "垂花门",
+  "describe": "A hanging-flower gate (垂花门): two posts, short posts hanging from cantilevered beams with lotus buds, a tiled gable roof, doors, steps.",
+  "describe_zh": "垂花门：两根主柱，悬挑梁头吊着带莲花垂头的垂柱，瓦顶，门扇，台阶。",
+  "aliases": [
+    "chuihuamen",
+    "hanging-gate",
+    "垂花门"
+  ],
+  "params": {
+    "grade": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "what": "the cai-fen grade: one module is a fen of it",
+      "what_zh": "材等：一个模数是这一等材的一分"
+    },
+    "span": {
+      "type": "number",
+      "default": 260,
+      "what": "between the posts"
+    },
+    "height": {
+      "type": "number",
+      "default": 300,
+      "what": "to the beams"
+    },
+    "reach": {
+      "type": "number",
+      "default": 70,
+      "what": "how far the beams reach out"
+    }
+  },
+  "instance": [
+    "span"
+  ],
+  "recipe": {
+    "builder": "style.hanging_gate",
+    "args": {
+      "span": "$span",
+      "height": "$height",
+      "reach": "$reach"
+    }
+  }
+}

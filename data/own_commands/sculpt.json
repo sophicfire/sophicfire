@@ -1,0 +1,45 @@
+{
+  "_note": "docs/commands/sculpt.md (batch 18): Sculpt mode with its brushes and mask. A Sculpt tab after Terrain (its remesh and retopology tools after a gap; the user, 2026-11-17), Mesh > Sculpt and SubD > Sculpt.",
+  "commands": [
+    {"id": "sculpt.sculpt", "name": "Sculpt", "status": "done"},
+    {"id": "sculpt.mask_clear", "name": "MaskClear", "status": "done"},
+    {"id": "sculpt.mask_invert", "name": "MaskInvert", "status": "done"},
+    {"id": "sculpt.mask_by_cavity", "name": "MaskByCavity", "status": "done"},
+    {"id": "sculpt.subdivide_patch", "name": "SculptSubdividePatch", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.sculpt", "label": "Sculpt", "parent": "menu.mesh", "separator_before": true, "items": [
+      {"name": "Sculpt", "label": "Sculpt"},
+      {"separator": true},
+      {"name": "MaskClear", "label": "Clear Mask"},
+      {"name": "MaskInvert", "label": "Invert Mask"},
+      {"name": "MaskByCavity", "label": "Mask by Cavity"},
+      {"separator": true},
+      {"name": "SculptSubdividePatch", "label": "Subdivide Patch"}
+    ]},
+    {"id": "menu.sculpt_subd", "label": "Sculpt", "parent": "menu.sub_d", "separator_before": true, "items": [
+      {"name": "Sculpt", "label": "Sculpt"},
+      {"separator": true},
+      {"name": "MaskClear", "label": "Clear Mask"},
+      {"name": "MaskInvert", "label": "Invert Mask"},
+      {"name": "MaskByCavity", "label": "Mask by Cavity"},
+      {"separator": true},
+      {"name": "SculptSubdividePatch", "label": "Subdivide Patch"}
+    ]}
+  ],
+  "toolbar_tabs": [
+    {"id": "tb.sculpt", "label": "Sculpt", "after": "tb.terrain", "buttons": [
+      {"name": "Sculpt", "label": "Sculpt meshes, SubDs and surfaces with brushes (1-0 pick a brush, [ ] radius, Shift smooths, Option inverts)"},
+      {"name": "MaskClear", "label": "Clear the sculpt mask"},
+      {"name": "MaskInvert", "label": "Invert the sculpt mask"},
+      {"name": "MaskByCavity", "label": "Mask the hollows (protects detail while sculpting)"},
+      {"name": "SculptSubdividePatch", "label": "Add points where the brush is (mesh edges cut, SubD faces subdivided)"},
+      {"name": "VoxelRemesh", "separator_before": true, "label": "Voxel remesh: one closed mesh of even triangles (overlaps merge, holes close)"},
+      {"name": "QuadRemesh", "label": "Quad remesh into a SubD or mesh of quads (guides, density, polygroups)"},
+      {"name": "RetopoDraw", "label": "Draw retopology on an object: crossing lines become quads (Strip, Fill)"},
+      {"name": "ProjectToTarget", "label": "Project a SubD or mesh onto a target, refining as it goes"},
+      {"name": "Polygroups", "label": "Polygroups: group faces by angle, connection or selection"},
+      {"name": "GroupsToCreases", "label": "Crease the borders between polygroups"}
+    ]}
+  ]
+}

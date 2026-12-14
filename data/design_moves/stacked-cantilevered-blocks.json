@@ -1,0 +1,115 @@
+{
+  "id": "stacked-cantilevered-blocks",
+  "name": "Stacked blocks cantilevering",
+  "name_zh": "体块错叠悬挑",
+  "what": "Stacks the storeys in blocks slid along or across one another, each cantilevering over the one below.",
+  "what_zh": "按几层一组把体块错开叠起，每一块都悬挑在下一块之上。",
+  "found_by": {
+    "effect": [
+      "一摞错开的盒子，每块都悬挑出去",
+      "像叠起来的积木",
+      "a stack of boxes slid over each other, each cantilevering out",
+      "like a stack of blocks pushed askew"
+    ],
+    "situation": [
+      "城市里的标志性住宅或展馆",
+      "要从远处认出来的楼",
+      "a landmark housing block or gallery in a city",
+      "a building that must read from afar"
+    ],
+    "problem": [
+      "普通的直上直下太平淡",
+      "想给每层或每组住户一个露台",
+      "a straight extrusion is bland",
+      "roof terraces for every few floors"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "tower"
+    ],
+    "storeys": [
+      4,
+      40
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "urban",
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "stacked_cantilevers",
+      "mode": {
+        "one_of": [
+          "shift",
+          "cross"
+        ]
+      },
+      "every": [
+        1,
+        2
+      ],
+      "shift": [
+        1.5,
+        3
+      ],
+      "fit": {
+        "shift": {
+          "of": "long",
+          "share": [
+            0.12,
+            0.18
+          ],
+          "min": 1.5,
+          "max": 8
+        }
+      }
+    }
+  ],
+  "fixed": [
+    "每块的高度和深度一样，只有位置变",
+    "blocks of one height and depth, only their places shift"
+  ],
+  "pairs_with": [
+    "planted-roof-terrace",
+    "expressed-brick-bond"
+  ],
+  "conflicts_with": [
+    "twisting-tower",
+    "stepped-terraces"
+  ],
+  "check": [
+    {
+      "measure": "cantilever",
+      "min": 1,
+      "fit": {
+        "of": "long",
+        "share": 0.08,
+        "min": 1
+      },
+      "what": "upper blocks reach out past the ones below",
+      "what_zh": "上面的体块悬挑出下面的"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "VitraHaus",
+      "architects": "Herzog & de Meuron",
+      "year": 2010,
+      "learned": "House-shaped blocks piled crosswise, each overhanging the one below: the stack itself is the sign."
+    },
+    {
+      "name": "Seashore Library",
+      "architects": "Dong Gong",
+      "year": 2015,
+      "learned": "A plain mass reads stronger when its blocks are slid and cross over each other."
+    }
+  ]
+}

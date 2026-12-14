@@ -1,0 +1,71 @@
+{
+  "id": "gable-wall-stepped",
+  "kind": "gable",
+  "family": "chinese",
+  "name": "Stepped gable wall (horse-head wall)",
+  "name_zh": "马头墙",
+  "describe": "A stepped gable wall (马头墙 / 封火山墙): level steps rising over the roof, a little tiled roof on each, the outer ends turned up; the module is a decimetre.",
+  "describe_zh": "马头墙（封火山墙）：高出屋面的阶梯状山墙，每级一道小瓦顶，外端起翘的座头；模数 = 1 分米。",
+  "aliases": [
+    "matouqiang",
+    "horse-head-wall",
+    "firewall-gable",
+    "stepped-gable",
+    "马头墙",
+    "封火山墙"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "length": {
+      "type": "number",
+      "default": 90,
+      "what": "along the wall"
+    },
+    "height": {
+      "type": "number",
+      "default": 55,
+      "what": "at its ends"
+    },
+    "tiers": {
+      "type": "integer",
+      "default": 3,
+      "what": "levels each side (with the top)"
+    },
+    "pitch": {
+      "type": "angle",
+      "default": 28,
+      "what": "the roof it stands over"
+    },
+    "thickness": {
+      "type": "number",
+      "default": 3.6,
+      "what": "the wall's thickness"
+    },
+    "above": {
+      "type": "number",
+      "default": 6,
+      "what": "how far it stands over the roof"
+    }
+  },
+  "instance": [
+    "length",
+    "tiers"
+  ],
+  "recipe": {
+    "builder": "style.gable_wall",
+    "args": {
+      "length": "$length",
+      "height": "$height",
+      "tiers": "$tiers",
+      "pitch": "$pitch",
+      "thickness": "$thickness",
+      "above": "$above"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BringToFront: two overlapping squares, the blue one drawn over the grey one -->
+  <rect x="2.75" y="8.75" width="11" height="11" rx="1" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5"/>
+  <rect x="9.25" y="2.75" width="11" height="11" rx="1" fill="#1F6FEB" stroke="#1F6FEB" stroke-width="1.5"/>
+</svg>

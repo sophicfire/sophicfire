@@ -1,0 +1,60 @@
+{
+ "id": "b29_04_mesh_boolean",
+ "category": "mesh",
+ "source": "batch 29 task 4 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "Two mesh boxes: A from 0,0,0 to 20,20,20 and B from 10,10,10 to 30,30,30. Subtract B from A, leaving one closed mesh.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     20
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 7000,
+     "rel": 0.001
+    }
+   }
+  ]
+ },
+ "reference": [
+  "MeshBox 0,0,0 20,20,0 20",
+  "MeshBox 10,10,10 30,30,10 20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "MeshBooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

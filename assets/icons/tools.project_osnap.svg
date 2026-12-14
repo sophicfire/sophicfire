@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ProjectOsnap (docs/commands/osnap_more.md): a point high up, dashed straight down onto a flat plane -->
+  <path d="M2.5 17.5 L7.5 13.5 H21.5 L16.5 21.5 H2.5 Z" fill="#EEF1F4" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M12 6 V15" stroke="#2B2F36" stroke-width="1.5" stroke-dasharray="2 1.6" stroke-linecap="round"/>
+  <path d="M9.8 13 L12 15.6 L14.2 13" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="10" y="2.5" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <circle cx="12" cy="17.5" r="1.4" fill="#2B2F36"/>
+</svg>

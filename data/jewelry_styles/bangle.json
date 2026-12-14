@@ -1,0 +1,71 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "bangle",
+ "about": {
+  "name": "Bangle",
+  "name_zh": "手镯",
+  "kind": "type",
+  "group": "other-types",
+  "aliases": [
+   "bangle",
+   "cuff",
+   "手镯",
+   "镯子"
+  ],
+  "summary": "A rigid closed band large enough to slip over the hand.",
+  "summary_zh": "一圈硬的闭合金属，大得能从手上套过去。",
+  "features": [
+   "a closed rigid band",
+   "about 60 mm inside",
+   "plain: no stones"
+  ],
+  "features_zh": [
+   "闭合的硬圈",
+   "内径约 60 毫米",
+   "素的：没有石头"
+  ],
+  "keywords": [
+   "bangle",
+   "bracelet",
+   "手镯"
+  ],
+  "related": [
+   "hoop"
+  ],
+  "differs_from": [
+   "against hoop: one, large, worn on the wrist"
+  ]
+ },
+ "piece": {
+  "on": "bangle",
+  "profile": "D",
+  "width": 6,
+  "thickness": 2.4,
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": []
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "inner_diameter",
+    "min": 55,
+    "what": "at least 55 mm inside",
+    "what_zh": "内径 ≥ 55 毫米"
+   },
+   {
+    "measure": "units",
+    "max": 1,
+    "what": "one piece",
+    "what_zh": "单件"
+   },
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "no stones",
+    "what_zh": "没有石头"
+   }
+  ]
+ }
+}

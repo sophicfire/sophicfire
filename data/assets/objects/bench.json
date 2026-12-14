@@ -1,0 +1,65 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "object",
+ "id": "bench",
+ "name": "Bench",
+ "name_zh": "长凳",
+ "category": "Furniture",
+ "category_zh": "家具",
+ "tags": [
+  "bench",
+  "seat",
+  "长凳",
+  "座椅",
+  "家具",
+  "outdoor",
+  "室外"
+ ],
+ "description": "A plain timber bench, 1800 long and 450 high, on two steel legs.",
+ "description_zh": "一条木长凳，长 1800、高 450，两条钢腿。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own simple design (card 71E), made from boxes, cylinders, spheres and cones",
+ "payload": {
+  "units": "mm",
+  "recipe": [
+   {
+    "box": [
+     -900,
+     -200,
+     400,
+     900,
+     200,
+     450
+    ],
+    "colour": "#b8875a",
+    "name": "seat"
+   },
+   {
+    "box": [
+     -750,
+     -180,
+     0,
+     -690,
+     180,
+     400
+    ],
+    "colour": "#5c6168",
+    "name": "leg"
+   },
+   {
+    "box": [
+     690,
+     -180,
+     0,
+     750,
+     180,
+     400
+    ],
+    "colour": "#5c6168",
+    "name": "leg"
+   }
+  ]
+ }
+}

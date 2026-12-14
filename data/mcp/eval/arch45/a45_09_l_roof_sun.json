@@ -1,0 +1,108 @@
+{
+ "id": "a45_09_l_roof_sun",
+ "category": "arch45",
+ "source": "card 45G (docs/commands/batch45_plan.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里有一个 L 形平面（闭合多段线，在地面上）。把它做成 9 米高的墙体（一个实体），上面加一个歇山屋顶：坡度 30°，四周出檐 0.6 米；放进模型。然后算上海冬至日屋顶每个坡面的日照小时数，告诉我朝南的坡面大约几小时。",
+ "setup": [
+  "Polyline 0,0,0 30000,0,0 30000,10000,0 10000,10000,0 10000,24000,0 0,24000,0 Close"
+ ],
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "clear": true,
+    "nodes": [
+     {
+      "name": "plan",
+      "kind": "model.pick",
+      "refs": {
+       "object_ids": [
+        1
+       ]
+      }
+     },
+     {
+      "name": "face",
+      "kind": "sf.boundary"
+     },
+     {
+      "name": "walls",
+      "kind": "sf.extrude",
+      "set": {
+       "Direction": "0,0,9000"
+      }
+     },
+     {
+      "name": "top",
+      "kind": "xf.move",
+      "set": {
+       "Motion": "0,0,9000"
+      }
+     },
+     {
+      "name": "roof",
+      "kind": "arch.roof",
+      "set": {
+       "Type": "hip-and-gable",
+       "Pitch": 30,
+       "Overhang": 600
+      }
+     },
+     {
+      "name": "path",
+      "kind": "native:Environment/sun.path",
+      "set": {
+       "Latitude": 31.2,
+       "Longitude": 121.5,
+       "Time Zone": 8,
+       "Start Month": 12,
+       "Start Day": 21,
+       "End Month": 12,
+       "End Day": 21
+      }
+     },
+     {
+      "name": "hours",
+      "kind": "env.sun_hours_faces"
+     }
+    ],
+    "links": [
+     "plan.Geometry -> face.Curves",
+     "face.Surfaces -> walls.Base",
+     "plan.Geometry -> top.Geometry",
+     "top.Geometry -> roof.Outline",
+     "roof.Mesh -> hours.Mesh",
+     "path.Vectors -> hours.Sun"
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "walls"
+    ],
+    "out": "Extrusion"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "roof"
+    ],
+    "out": "Roof"
+   }
+  }
+ ]
+}

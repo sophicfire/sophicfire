@@ -1,0 +1,338 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "urbanus",
+  "parent": "neo-modern",
+  "about": {
+    "name": "URBANUS",
+    "name_zh": "都市实践",
+    "aliases": [
+      "URBANUS",
+      "都市实践",
+      "URBANUS 都市实践",
+      "Liu Xiaodu",
+      "刘晓都",
+      "Meng Yan",
+      "孟岩",
+      "Wang Hui",
+      "王辉"
+    ],
+    "period": "1999-present",
+    "region": "China (Shenzhen, Beijing)",
+    "summary": "Urban research turned into buildings: boxes cut and folded to make public ground, skins of perforated and slatted panels, low-cost housing rings that remake old types.",
+    "summary_zh": "把城市研究做成建筑：切开、折起的盒子让出公共地面，穿孔板和格栅的表皮，用低造价重做老类型的环形住宅。",
+    "principles": [
+      "Start from the city: research the urban village, the block and the street, then let the building answer it.",
+      "Give ground back: lift, cut and fold the volume so a square or a path runs through it.",
+      "Remake old types for new needs: the round earth house as low-cost housing, the village as a model of density.",
+      "A modest palette of concrete, perforated metal and slats, light enough to change."
+    ],
+    "architects": [
+      "Liu Xiaodu",
+      "Meng Yan",
+      "Wang Hui"
+    ],
+    "keywords": [
+      "urbanus",
+      "都市实践",
+      "liu xiaodu",
+      "刘晓都",
+      "meng yan",
+      "孟岩",
+      "urban village",
+      "城中村",
+      "Tulou Collective Housing",
+      "土楼公舍",
+      "Dafen Art Museum",
+      "大芬美术馆",
+      "Nanshan Marriage Registry",
+      "南山婚姻登记中心"
+    ],
+    "related": [
+      "neo-modern",
+      "hakka-tulou",
+      "ma-qingyun"
+    ],
+    "works": [
+      {
+        "name": "Tulou Collective Housing",
+        "year": "2008",
+        "place": "Guangzhou",
+        "features": [
+          "Low-cost housing as a ring of small flats round a court, after the Hakka earth house, a slatted timber screen on the outer face"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 6
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 6
+          },
+          "composition": {
+            "window": "lattice",
+            "window_ratio": 0.3
+          },
+          "materials": {
+            "wall": {
+              "name": "grey concrete block",
+              "colour": "#8c8983"
+            },
+            "timber": {
+              "name": "timber slats",
+              "colour": "#8a6a4a"
+            }
+          },
+          "elements": {
+            "list": [
+              "timber-battens"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a perforated metal veil",
+                "shape": "round",
+                "hole": 0.3,
+                "spacing": 0.6,
+                "panel": 3,
+                "offset": 0.4,
+                "on": "S W"
+              },
+              {
+                "op": "stick_lattice",
+                "name": "a slatted timber screen outside",
+                "orientation": "vertical",
+                "spacing": 0.4,
+                "size": 0.08,
+                "offset": 0.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Dafen Art Museum",
+        "year": "2007",
+        "place": "Shenzhen",
+        "features": [
+          "A big box set among painters' workshops in an urban village, its walls punched with an irregular scatter of openings, a public route over the roof"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.2,
+            "vertical_align": false
+          },
+          "elements": {
+            "list": [
+              "roof-terrace"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "scattered_openings",
+                "name": "an irregular scatter of openings",
+                "density": 1.6,
+                "sizes": [
+                  0.6,
+                  2.4
+                ],
+                "wall": 0.3,
+                "seed": 5,
+                "on": "all"
+              },
+              {
+                "op": "pierced_void",
+                "name": "the ground cut open for a public route",
+                "width": 0.3,
+                "levels": "ground",
+                "back": 0.9
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Nanshan Marriage Registry",
+        "year": "2012",
+        "place": "Shenzhen",
+        "features": [
+          "A light white pavilion of perforated screens and glass by a pond, a spiral route through it"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "materials": {
+            "wall": {
+              "name": "white perforated aluminium",
+              "colour": "#efefed"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pierced_void",
+                "name": "the ground cut open for a public route",
+                "width": 0.3,
+                "levels": "ground",
+                "back": 0.9
+              },
+              {
+                "op": "perforated_panels",
+                "name": "a perforated metal veil",
+                "shape": "round",
+                "hole": 0.3,
+                "spacing": 0.6,
+                "panel": 3,
+                "offset": 0.4,
+                "on": "all"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "URBANUS's own published urban research and statements (principles only)",
+      "Monographs and articles on URBANUS",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "Urban first: the ground floor is cut through for a public route and the box is part veiled in perforated metal, part punched with an irregular scatter; Ma Qingyun's grid stays whole and closed at the street, OPEN cuts very large single openings and plants the roofs.",
+    "differs_zh": "先是城市：首层切穿让出公共通道，盒子一部分罩穿孔金属、一部分随意散开洞口；马清运的格子是完整的、沿街封闭的，OPEN 是开几个很大的洞、屋顶种满。"
+  },
+  "proportion": {
+    "bay": 4.2
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "SW",
+        "width": 8,
+        "depth": 5,
+        "from": 0,
+        "to": 0
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=curtain N=punched E=punched W=punched",
+    "window_ratio": 0.4,
+    "corners": "solid",
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 1.0,
+    "list": [],
+    "_gaps": [
+      "volumes folded up to make public ramps",
+      "round courtyard housing ring"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "grey concrete and perforated aluminium",
+      "colour": "#9a9893"
+    },
+    "metal": {
+      "name": "perforated aluminium",
+      "colour": "#b8b8b5"
+    },
+    "frame": {
+      "name": "grey aluminium",
+      "colour": "#6e6f70"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#a9a6a0"
+    },
+    "roof": {
+      "name": "concrete roof slab",
+      "colour": "#9b9993"
+    },
+    "prompt": "a grey concrete box wrapped in perforated metal screens, the ground floor cut open to a public square, dense Shenzhen urban village around, humid subtropical light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "opening_variety",
+        "min": 0.4,
+        "what": "an irregular scatter of openings",
+        "what_zh": "洞口随意散开"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.15,
+        "what": "part veiled in perforated metal",
+        "what_zh": "一部分罩着穿孔金属"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof slab on top",
+        "what_zh": "平顶"
+      },
+      {
+        "measure": "pilotis",
+        "min": 0.08,
+        "what": "the ground floor cut through for the public",
+        "what_zh": "首层切穿给公众"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 4,
+    "storeys_min": 2,
+    "storeys_max": 20,
+    "size_min": 12,
+    "size_max": 100,
+    "what": "urban buildings of two to twenty storeys giving ground back",
+    "what_zh": "两到二十层、让出地面的城市楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "scattered_openings",
+        "name": "an irregular scatter of openings",
+        "density": 1.2,
+        "sizes": [
+          0.6,
+          2.4
+        ],
+        "wall": 0.3,
+        "seed": 5,
+        "on": "N E"
+      },
+      {
+        "op": "pierced_void",
+        "name": "the ground cut open for a public route",
+        "width": 0.3,
+        "levels": "ground",
+        "back": 0.9
+      },
+      {
+        "op": "perforated_panels",
+        "name": "a perforated metal veil",
+        "shape": "round",
+        "hole": 0.3,
+        "spacing": 0.6,
+        "panel": 3,
+        "offset": 0.4,
+        "on": "S W"
+      }
+    ]
+  }
+}

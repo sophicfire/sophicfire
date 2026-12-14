@@ -1,0 +1,95 @@
+{
+  "id": "walled-roof-terrace",
+  "name": "A roof terrace behind tall walls",
+  "name_zh": "高女儿墙（屋顶院墙）",
+  "what": "Raises the walls well over the roof to enclose a roof terrace, a few square openings in them.",
+  "what_zh": "外墙高出屋面很多，围出一个屋顶院子，墙上开几个方洞。",
+  "found_by": {
+    "effect": [
+      "屋顶上围着高墙的院子",
+      "墙上几个方洞看天",
+      "a roof terrace enclosed by tall walls",
+      "a few square openings framing the sky"
+    ],
+    "situation": [
+      "炎热地区的住宅",
+      "城市里要私密的屋顶",
+      "a house in a hot place",
+      "a private roof in a city"
+    ],
+    "problem": [
+      "屋顶被邻居看到",
+      "想要一个看天的房间",
+      "the roof is overlooked",
+      "a room open to the sky"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "low",
+      "slab",
+      "point"
+    ],
+    "storeys": [
+      1,
+      6
+    ],
+    "climate": [
+      "hot",
+      "hot-dry",
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "tall_parapet",
+      "height": [
+        2,
+        3
+      ],
+      "openings": [
+        1,
+        2
+      ],
+      "thickness": [
+        0.25,
+        0.35
+      ]
+    }
+  ],
+  "fixed": [
+    "墙面一种颜色",
+    "one wall colour"
+  ],
+  "pairs_with": [
+    "thick-walls-deep-windows",
+    "screen-wall-with-big-holes"
+  ],
+  "conflicts_with": [
+    "umbrella-roof",
+    "deep-floating-eaves",
+    "thin-roof-on-slim-columns"
+  ],
+  "check": [
+    {
+      "measure": "rise_over_roof",
+      "kind": "parapet wall",
+      "min": 1.5,
+      "what": "the walls rise well over the roof",
+      "what_zh": "外墙高出屋面很多"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Casa Barragán",
+      "architects": "Luis Barragán",
+      "year": 1948,
+      "learned": "Tall coloured walls round the roof leave only the sky: a room without a ceiling."
+    }
+  ]
+}

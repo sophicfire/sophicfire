@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MoveExtractedIsocurve: a teal surface outline, a faint isocurve where it was, the blue isocurve moved right, an ink arrow between -->
+  <path d="M3 5 C9 3 15 3 21 5 L21 20 C15 18 9 18 3 20 Z" stroke="#0E9AA7" stroke-width="1.25" fill="#0E9AA7" fill-opacity="0.12"/><path d="M7.5 4 C7 9 8 14 7.5 18.8" stroke="#2B2F36" stroke-width="1.1" stroke-dasharray="1.6 1.4" fill="none"/><path d="M16 3.6 C15.5 9 16.5 14 16 18.4" stroke="#1F6FEB" stroke-width="1.75" fill="none"/><path d="M9.5 11.5 h4.5 M12.5 10 l1.5 1.5 l-1.5 1.5" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

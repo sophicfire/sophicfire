@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Symmetry: a dashed mirror line between two matching blocks; the left one blue (the side picked), the right one
+       following; a double arrow across -->
+  <path d="M12 2 V22" stroke="#26313B" stroke-width="1.2" stroke-dasharray="2 1.6"/>
+  <rect x="2.5" y="8" width="7" height="9" rx="2" fill="#CFE3FF" stroke="#1F6FEB" stroke-width="1.5"/>
+  <rect x="14.5" y="8" width="7" height="9" rx="2" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.5"/>
+  <path d="M5 4.5 H19 M5 4.5 L6.8 3.2 M5 4.5 L6.8 5.8 M19 4.5 L17.2 3.2 M19 4.5 L17.2 5.8" fill="none" stroke="#26313B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

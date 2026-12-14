@@ -1,0 +1,112 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "cluster",
+ "family": "ring",
+ "group": "close-relatives",
+ "about": {
+  "name": "Cluster ring",
+  "name_zh": "群镶戒",
+  "summary": "A round flower of stones: a centre stone ringed by seven or eight stones nearly its size, each in its own cup.",
+  "summary_zh": "一朵石头的花：主石周围一圈七八颗和它差不多大的石头，各自一个杯镶。",
+  "features": [
+   "a centre ringed by 7-8 stones",
+   "the ring stones two-thirds the centre or more",
+   "a round head, as long as it is wide"
+  ],
+  "features_zh": [
+   "主石周围一圈七八颗",
+   "外圈的石头有主石的三分之二以上",
+   "戒头圆，长宽一样"
+  ],
+  "aliases": [
+   "flower cluster",
+   "群镶",
+   "花形戒"
+  ],
+  "differs_from": [
+   "against a halo: the ring stones are large, nearly the centre's size, and fewer",
+   "against a three-stone: stones all round the centre, not only beside it"
+  ]
+ },
+ "params": {
+  "ring_size": "US:7",
+  "metal": "18KY",
+  "centre": 4.0,
+  "cut": "Round",
+  "ring_ratio": 0.72,
+  "count": 8,
+  "profile": "D",
+  "band_width": 2.2,
+  "band_thickness": 1.6,
+  "top_width": 2.6,
+  "top_thickness": 1.8
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "shank",
+   "made_by": "RingSize, RingShank",
+   "relation": "a D band"
+  },
+  {
+   "part": "centre",
+   "kind": "move",
+   "made_by": "Gem, Bezel",
+   "move": {
+    "move": "centre",
+    "size": "$centre",
+    "cut": "$cut",
+    "setting": "collet",
+    "rise": 0.38
+   },
+   "relation": "the centre in a cup, a little higher than the ring"
+  },
+  {
+   "part": "ring",
+   "kind": "move",
+   "made_by": "Gem, Bezel (one cup each)",
+   "move": {
+    "move": "cluster",
+    "count": "$count",
+    "ratio": "$ring_ratio"
+   },
+   "relation": "eight stones 0.72 of the centre, each in a cup, touching round it"
+  },
+  {
+   "part": "gallery",
+   "kind": "gallery",
+   "made_by": "(a tube) under the head",
+   "share": 0.8,
+   "relation": "a round wall 0.6 thick from inside the band up under the cups, so the outer stones stand on metal"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 7,
+    "max": 10,
+    "what": "a centre and seven to nine round it",
+    "what_zh": "主石加一圈七到九颗"
+   },
+   {
+    "measure": "side_stones",
+    "min": 6,
+    "what": "six or more stones at least 0.4 of the centre",
+    "what_zh": "六颗以上 ≥ 主石 0.4 的石头"
+   },
+   {
+    "measure": "halo_stones",
+    "max": 0,
+    "what": "no ring of small stones",
+    "what_zh": "没有一圈小石"
+   },
+   {
+    "measure": "front_ratio",
+    "max": 1.4,
+    "what": "the head round, not a row",
+    "what_zh": "戒头圆，不是一排"
+   }
+  ]
+ }
+}

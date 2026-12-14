@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ConvertToSingleSpans: a surface cut by blue lines into small cells (one span each), still joined -->
+  <path d="M3 17 L8 5 L21 7 L17 19 Z" fill="#E4E7EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M7.3 17.7 L12.3 5.8 M12.3 18.4 L16.5 6.4 M5.5 11 L19 13" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+</svg>

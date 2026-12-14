@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshCylinder: the Cylinder shape in light grey, ink lines along and round its side, a grid on the top -->
+  <path d="M5.5 6 V17.5 A6.5 2.5 0 0 0 18.5 17.5 V6" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M5.5 9.83 A6.5 2.5 0 0 0 18.5 9.83 M5.5 13.67 A6.5 2.5 0 0 0 18.5 13.67 M6.37 7.25 L6.37 18.75 M9.25 8.27 L9.25 19.77 M14.75 8.27 L14.75 19.77 M17.63 7.25 L17.63 18.75" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <ellipse cx="12" cy="6" rx="6.5" ry="2.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M5.5 6 H18.5 M12 3.5 V8.5" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+</svg>

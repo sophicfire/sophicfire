@@ -1,0 +1,8 @@
+# Card 71G example: a 45C rule building (ArchStyle builds it with Building Rules) on a 30 x 18 m mass, 24 m tall.
+# Millimetre model. Run with ReadCommandFile, then select the building and export:
+#   SelAll
+#   ExportUsd /a/folder/of/yours/tower.usda
+Box 0,0,0 30000,18000,0 24000
+SelLast
+ArchStyle Style=modernist
+SelNone

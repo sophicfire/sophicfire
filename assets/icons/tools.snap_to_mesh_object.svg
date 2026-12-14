@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SnapToMeshObject (docs/commands/osnap_more.md): a purple triangle mesh with a small magnet above its corner -->
+  <path d="M2.5 21.5 L8.5 11.5 L15.5 13.5 L13.5 21.5 Z M8.5 11.5 L13.5 21.5" fill="#EFE8FB" stroke="#7C4DDB" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M2.5 21.5 L15.5 13.5" fill="none" stroke="#7C4DDB" stroke-width="1.25"/>
+  <circle cx="15.5" cy="13.5" r="1.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M15.5 2.5 V7 A3 3 0 0 0 21.5 7 V2.5" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+  <path d="M14.4 2.5 H16.6 M20.4 2.5 H22.6" stroke="#C9CDD3" stroke-width="2"/>
+</svg>

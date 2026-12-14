@@ -1,0 +1,143 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "nx"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "ny"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "grid.hex",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "hex"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "list.length",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "cells"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent X"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent Y"
+  },
+  {
+   "from": 4,
+   "out": "Cells",
+   "to": 5,
+   "in": "List"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Size and extent",
+   "members": [1, 2, 3],
+   "note": "Cell size, cells across and up.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Cells",
+   "members": [4, 5],
+   "note": "The cells are closed polylines; List Length counts them.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

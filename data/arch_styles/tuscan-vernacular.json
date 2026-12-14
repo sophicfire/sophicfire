@@ -1,0 +1,69 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "tuscan-vernacular",
+  "parent": "mediterranean",
+  "about": {
+    "name": "Tuscan farmhouse",
+    "name_zh": "托斯卡纳",
+    "period": "traditional (15th - 19th century)",
+    "region": "Tuscany, central Italy",
+    "summary": "Solid stone or ochre-stuccoed farmhouses with low-pitched terracotta hip roofs, a dovecote tower, small shuttered windows, an outside stair and loggia.",
+    "summary_zh": "石砌或赭黄抹灰的农舍，低坡的陶瓦四坡顶，鸽子塔，带百叶的小窗，外挂楼梯和敞廊。",
+    "principles": [
+      "Built of what the hill gives: rough stone, brick, lime stucco in warm ochres.",
+      "Low hipped roofs of terracotta tile (coppi), barely overhanging; a small tower for doves or lookout.",
+      "Ground floor for animals and storage, living above, reached by an outside stair under a loggia.",
+      "Windows small with green or brown shutters; cypress avenues lead to the house."
+    ],
+    "architects": [],
+    "keywords": ["tuscan", "tuscany", "casale", "podere", "farmhouse", "terracotta", "cypress", "托斯卡纳", "意大利农舍", "陶瓦"],
+    "related": ["mediterranean", "renaissance", "farmhouse"],
+    "works": [
+      {
+        "name": "Val d'Orcia farmsteads",
+        "year": "15th - 19th century",
+        "place": "Tuscany, Italy",
+        "features": ["isolated stone farmhouses on hilltops with cypress avenues"]
+      },
+      {
+        "name": "Medici villas (Poggio a Caiano, Cafaggiolo)",
+        "year": "15th century",
+        "place": "Tuscany, Italy",
+        "features": ["fortified farmhouse roots turned into villas with loggias and low roofs"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.3,
+    "ground_height": 3.4,
+    "typical_height": 3.1,
+    "wall": 0.6,
+    "window_shape": 1.4
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "symmetry": false,
+    "window_ratio": 0.12
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "_gaps": ["dovecote tower", "outside stair with loggia"]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 20,
+    "overhang": 0.45,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "ochre lime stucco and stone", "colour": "#d3a96f"},
+    "base": {"name": "rough stone", "colour": "#a58c6b"},
+    "frame": {"name": "green shutters", "colour": "#4b5e3e"},
+    "roof": {"name": "terracotta coppi", "colour": "#b7653f"},
+    "prompt": "Tuscan stone farmhouse on a hill, ochre walls, terracotta hip roof, green shutters, cypress avenue, golden evening"
+  }
+}

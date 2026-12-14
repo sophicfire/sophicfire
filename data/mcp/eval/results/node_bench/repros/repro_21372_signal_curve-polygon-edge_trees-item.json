@@ -1,0 +1,220 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "curve.polygon.edge",
+  "trees.item"
+ ],
+ "case_global": 21372,
+ "seed": 1,
+ "shrink_tries": 14,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 2,
+     "kind": "curve.polygon.edge",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Segments": [
+       {
+        "i": -100000
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "trees.item",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Edge Radius",
+     "to": 5,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "sf.from_points",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         2.5,
+         1e-300,
+         0
+        ]
+       }
+      ],
+      "Interpolate": [
+       {
+        "b": true
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Points": [
+        "graft"
+       ]
+      }
+     }
+    },
+    {
+     "id": 2,
+     "kind": "curve.polygon.edge",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Start": [
+       {
+        "p": [
+         3.0,
+         10.0,
+         0
+        ]
+       }
+      ],
+      "Segments": [
+       {
+        "i": -100000
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "xform.array.rect",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Geometry": [
+       {
+        "n": 1.0
+       }
+      ],
+      "X Spacing": [
+       {
+        "n": -1.0
+       }
+      ],
+      "Y Spacing": [
+       {
+        "n": 10.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "mesh.colours",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Colours": [
+       {
+        "n": -1.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "trees.item",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "curve.closed",
+     "x": 1100,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Surface",
+     "to": 2,
+     "in": "Start"
+    },
+    {
+     "from": 1,
+     "out": "Surface",
+     "to": 2,
+     "in": "End"
+    },
+    {
+     "from": 2,
+     "out": "Center",
+     "to": 3,
+     "in": "Plane"
+    },
+    {
+     "from": 2,
+     "out": "Edge Radius",
+     "to": 3,
+     "in": "Y Count"
+    },
+    {
+     "from": 3,
+     "out": "Geometry",
+     "to": 4,
+     "in": "Mesh"
+    },
+    {
+     "from": 2,
+     "out": "Center",
+     "to": 4,
+     "in": "Colours"
+    },
+    {
+     "from": 2,
+     "out": "Edge Radius",
+     "to": 5,
+     "in": "Path"
+    },
+    {
+     "from": 4,
+     "out": "Mesh",
+     "to": 6,
+     "in": "Curve"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 5,
+    "input": "Wrap",
+    "v": "-inf"
+   }
+  ]
+ }
+}

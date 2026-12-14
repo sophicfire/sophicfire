@@ -1,0 +1,94 @@
+{
+ "id": "i_parts_02_face_centre_hole",
+ "category": "parts",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model is a T-shaped bracket: a base 80 x 60 x 8 from the origin with an upright 8 thick standing across its middle (y 26..34, up to z 58). Drill a through hole of diameter 6.6 at the centre of the upright's face that looks towards -Y, straight through the upright (along Y). It stays one solid.",
+ "setup": [
+  "Box 0,0,0 80,60,0 8",
+  "Box 0,26,8 80,34,8 50",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     80,
+     60,
+     58
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 70126.3044,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       1,
+       0
+      ],
+      "center": [
+       40,
+       30,
+       33
+      ],
+      "count": 1,
+      "tol": 0.05,
+      "label": "d6.6 hole along Y at x 40, z 33 (the face's centre)"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "RoundHole Diameter=6.6 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     40,
+     26,
+     33
+    ],
+    "view": "Front"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

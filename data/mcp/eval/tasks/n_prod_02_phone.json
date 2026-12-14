@@ -1,0 +1,64 @@
+{
+ "id": "n_prod_02_phone",
+ "category": "product",
+ "source": "new (batch 30)",
+ "prompt": "A phone body: a slab 150 x 70 x 8 from the origin with all twelve edges rounded R3.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     150,
+     70,
+     8
+    ],
+    "tol": 0.02,
+    "faces": 26,
+    "volume": [
+     82188.54812516626,
+     82338.54812516626
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 150,70,0 8",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "FilletEdge Radius=3",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

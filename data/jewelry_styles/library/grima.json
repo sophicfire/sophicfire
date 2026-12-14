@@ -1,0 +1,113 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "grima",
+ "parent": "brutalist",
+ "about": {
+  "name": "After Andrew Grima (principles)",
+  "name_zh": "参考 Andrew Grima（原则）",
+  "kind": "style",
+  "group": "designers",
+  "period": "1960-1990",
+  "region": "Britain",
+  "aliases": [
+   "grima",
+   "andrew grima",
+   "格里马"
+  ],
+  "summary": "The principles Andrew Grima spoke for, not his pieces: a rough crystal or a sliced stone shown as nature made it, held in a nest of textured gold twigs and fused wires that crawl over its edges.",
+  "summary_zh": "取 Andrew Grima 公开说过的原则，不取他的作品：一块原晶或切片按自然的样子露出来，被有肌理的金枝和熔接的丝做的巢托住，丝爬过石头的边。",
+  "features": [
+   "one big rough crystal or slice, irregular, as found",
+   "a nest of short textured gold twigs and fused wires round it",
+   "the gold crawls over the stone's edges instead of claws",
+   "yellow gold with a bark or lava texture"
+  ],
+  "features_zh": [
+   "一大块不规则的原晶或切片，照原样",
+   "四周是短的、有肌理的金枝和熔接丝做的巢",
+   "金爬过石头的边，代替爪",
+   "黄金，树皮或熔岩纹"
+  ],
+  "principles": [
+   "Let the stone be as nature made it: crystals and slices, not only polished cuts.",
+   "Gold should look modelled and alive, never smooth and machined."
+  ],
+  "principles_zh": [
+   "让石头保持自然的样子：原晶和切片，不只是抛光的切工。",
+   "金要像塑出来的、有生气，不要光滑得像机器做的。"
+  ],
+  "references": [
+   "Andrew Grima (1921-2007), British jewellery designer: his stated principles (reference only; no piece reproduced)"
+  ],
+  "keywords": [
+   "grima",
+   "rough crystal",
+   "textured gold",
+   "twigs",
+   "1960s",
+   "格里马",
+   "原晶",
+   "肌理金"
+  ],
+  "related": [
+   "brutalist",
+   "schlumberger",
+   "mid-century"
+  ],
+  "differs_from": [
+   "against brutalist: yellow gold twigs round a big rough crystal; not dark stacked shards with no stone",
+   "against schlumberger: a rough crystal and a nest of short twigs; not a smooth cabochon on long curling branches with paved leaves"
+  ],
+  "differs_from_zh": [
+   "对粗野主义：黄金枝围着一大块原晶；不是没有石头的暗色叠片",
+   "对 Schlumberger：原晶加短枝做的巢；不是长卷枝托着光滑蛋面和铺石的叶"
+  ],
+  "typical": [
+   "brooches 35-60 mm, large cocktail rings, pendants; crystal 8-20 mm, twigs 0.7-1.2 mm"
+  ],
+  "typical_zh": [
+   "35–60 毫米的胸针、大鸡尾酒戒、吊坠；原晶 8–20 毫米，金枝 0.7–1.2 毫米"
+  ],
+  "materials": [
+   "18K yellow gold, textured (cast from wax twigs); rough tourmaline, citrine, rutilated quartz, agate slices; small diamonds"
+  ],
+  "materials_zh": [
+   "18K 黄金，肌理（蜡枝铸造）；碧玺原晶、黄晶、发晶、玛瑙切片；小钻"
+  ]
+ },
+ "piece": {
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "crystal",
+    "twigs": 26,
+    "wire": 0.9,
+    "stone": "Tourmaline"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "gem_share",
+    "min": 0.31,
+    "what": "stones cover at least 0.31 of the front",
+    "what_zh": "石头占正面 ≥ 0.31"
+   },
+   {
+    "measure": "fancy_share",
+    "min": 0.88,
+    "what": "most stones not round brilliants (at least 0.88)",
+    "what_zh": "多数不是圆钻（≥ 0.88）"
+   },
+   {
+    "measure": "depth",
+    "max": 0.96,
+    "what": "flat: under 0.96 mm of depth",
+    "what_zh": "平：深度 ≤ 0.96 毫米"
+   }
+  ]
+ }
+}

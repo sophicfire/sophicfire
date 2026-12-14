@@ -1,0 +1,245 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [174, 0, 0]
+     }
+    ],
+    "Start": [
+     {
+      "p": [0, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Start,End",
+    "name": "south"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [174, 134, 0]
+     }
+    ],
+    "Start": [
+     {
+      "p": [174, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Start,End",
+    "name": "east"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [0, 134, 0]
+     }
+    ],
+    "Start": [
+     {
+      "p": [174, 134, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Start,End",
+    "name": "north"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [0, 0, 0]
+     }
+    ],
+    "Start": [
+     {
+      "p": [0, 134, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Start,End",
+    "name": "west"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "list",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "roads"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "urban.blocks",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Widths": [
+     {
+      "n": 24
+     }
+    ]
+   },
+   "props": {
+    "metres": "Widths",
+    "name": "blocks"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "urban.lots",
+   "x": 780,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Method": [
+     {
+      "t": "perimeter"
+     }
+    ]
+   },
+   "props": {
+    "name": "lots"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "urban.footprints",
+   "x": 1040,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "masses"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "arch.building",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Setback Above": [
+     {
+      "i": -1
+     }
+    ],
+    "Setback Depth": [
+     {
+      "n": 2
+     }
+    ],
+    "Setback Sides": [
+     {
+      "t": "front"
+     }
+    ]
+   },
+   "props": {
+    "metres": "Setback Depth",
+    "name": "block"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Line",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Line",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 3,
+   "out": "Line",
+   "to": 5,
+   "in": "C"
+  },
+  {
+   "from": 4,
+   "out": "Line",
+   "to": 5,
+   "in": "D"
+  },
+  {
+   "from": 5,
+   "out": "List",
+   "to": 6,
+   "in": "Roads"
+  },
+  {
+   "from": 6,
+   "out": "Blocks",
+   "to": 7,
+   "in": "Blocks"
+  },
+  {
+   "from": 7,
+   "out": "Lots",
+   "to": 8,
+   "in": "Lots"
+  },
+  {
+   "from": 8,
+   "out": "Masses",
+   "to": 9,
+   "in": "Masses"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Streets, lots, masses (45B)",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8],
+   "note": "Four 24 m streets; lots along every street; footprints by rule with storeys from FAR 2.5.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Building Rules",
+   "members": [9],
+   "note": "Function auto: shops below, homes above (45B's slabs, L corners and perimeter blocks). The whole block at once, each building numbered.",
+   "colour": "#c9a7d8"
+  }
+ ]
+}

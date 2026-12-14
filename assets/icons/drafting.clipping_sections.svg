@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ClippingSections: an ink cube whose front is the cut: filled light blue with blue diagonal hatch lines inside a thick blue outline -->
+  <path d="M3 10 L9 4 L20 4 L14 10 M14 21 L20 15 L20 4" fill="none" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M3 10 H14 V21 H3 Z" fill="#1F6FEB" fill-opacity="0.22"/>
+  <clipPath id="c"><path d="M3 10 H14 V21 H3 Z"/></clipPath>
+  <path d="M0 14 L7 7 M0 19 L12 7 M2 22 L15 9 M7 22 L16 13 M12 22 L17 17" fill="none" stroke="#1F6FEB" stroke-width="1.1" clip-path="url(#c)"/>
+  <path d="M3 10 H14 V21 H3 Z" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/>
+</svg>

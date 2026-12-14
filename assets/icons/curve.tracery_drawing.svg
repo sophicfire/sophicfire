@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Tracery Drawing (card 58E): the construction on a sheet: two grey dashed compass circles crossing, the pointed arc they make drawn in ink, a red compass point on its centre (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <rect x="1.8" y="1.6" width="20.4" height="21" rx="1" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1"/><circle cx="9" cy="15.6" r="6" fill="none" stroke="#8A8F94" stroke-width="0.8" stroke-dasharray="1.2 1"/><circle cx="15" cy="15.6" r="6" fill="none" stroke="#8A8F94" stroke-width="0.8" stroke-dasharray="1.2 1"/><path d="M4.6 15.6 H19.4" fill="none" stroke="#17191C" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15.6 A6 6 0 0 1 12 10.4 A6 6 0 0 1 15 15.6" fill="none" stroke="#17191C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="15.6" r="1.2" fill="#E8472B" stroke="#17191C" stroke-width="0.6"/><path d="M15 15.6 L12 10.4" fill="none" stroke="#E8472B" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

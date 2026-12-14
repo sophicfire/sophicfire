@@ -1,0 +1,176 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "sedan",
+ "about": {
+  "name": "Sedan",
+  "name_zh": "轿车",
+  "family": "car",
+  "group": "car-rear",
+  "aliases": [
+   "saloon",
+   "three-box",
+   "四门轿车",
+   "三厢车"
+  ],
+  "summary": "A three-box car: a hood, a cabin with its own roof, and a separate boot whose lid sits below the rear glass.",
+  "summary_zh": "三厢车：发动机舱、座舱、行李厢分开，行李厢盖低于后窗。",
+  "features": [
+   "a flat boot deck behind a sloping rear glass",
+   "the roof ends well before the tail",
+   "two rows, five seats",
+   "low and longer than wide by about 2.6"
+  ],
+  "features_zh": [
+   "后窗之后有一段平的行李厢盖",
+   "车顶在车尾之前就结束",
+   "两排五座",
+   "低矮，长约为宽的 2.6 倍"
+  ],
+  "differs_from": [
+   "against hatchback: a boot deck of its own; the rear glass is not a door",
+   "against fastback: the rear glass stops at a deck instead of running to the tail"
+  ],
+  "keywords": [
+   "sedan",
+   "saloon",
+   "three box",
+   "轿车",
+   "三厢"
+  ],
+  "references": [],
+  "test": "wheelbase 2.82 m, length 4.85 m",
+  "test_zh": "轴距 2.82 米，车长 4.85 米"
+ },
+ "package": {
+  "form": "sedan",
+  "length": 4.85,
+  "width": 1.84,
+  "height": 1.45,
+  "wheelbase": 2.82,
+  "track": 1.58,
+  "wheel_d": 0.66,
+  "wheel_w": 0.225,
+  "front_overhang": 0.95,
+  "rear_overhang": 1.08,
+  "ground_clearance": 0.14,
+  "front_lip": 0.28,
+  "rear_lip": 0.36,
+  "axles": 2,
+  "max_steer": 36,
+  "arch_gap": 0.05,
+  "arch_width": 0.19,
+  "rows": 2,
+  "seats": [
+   2,
+   3
+  ],
+  "posture": "seated",
+  "h_point": 0.53,
+  "h30": 0.27,
+  "back_angle": 25,
+  "first_row": 1.42,
+  "row_pitch": 0.86,
+  "cowl": 0.42,
+  "roof_front": 1.22,
+  "roof_rear": 2.62,
+  "rear_glass_base": 3.18,
+  "belt": 0.95,
+  "roof": 1.45,
+  "nose": 0.7,
+  "deck": 1.02,
+  "tumblehome": 0.11,
+  "power_place": "front",
+  "power": [
+   0.6,
+   0.7,
+   0.55
+  ],
+  "luggage_place": "rear",
+  "luggage": [
+   0.95,
+   1.1,
+   0.42
+  ],
+  "a_pillar": 0.085,
+  "b_pillar": 0.09,
+  "c_pillar": 0.3,
+  "screen_bow": 0.13,
+  "rail": 0.07
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.1,
+  "rear_follows": 0.2,
+  "glass_follows": 0.7,
+  "min_front": 0.5,
+  "min_rear": 0.4
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "rear_deck_share",
+    "min": 0.12,
+    "what": "a boot deck behind the rear glass, an eighth of the length or more",
+    "what_zh": "后窗后的行李厢盖 ≥ 车长的 1/8"
+   },
+   {
+    "measure": "rear_glass_slope",
+    "min": 22,
+    "max": 45,
+    "what": "the rear glass slopes, neither upright nor flat",
+    "what_zh": "后窗是斜的：不竖也不平"
+   },
+   {
+    "measure": "roof_share",
+    "min": 0.24,
+    "max": 0.36,
+    "what": "a cabin roof of a quarter to a third of the length",
+    "what_zh": "车顶长占车长 1/4 到 1/3"
+   },
+   {
+    "measure": "rows",
+    "min": 2,
+    "max": 2,
+    "what": "two rows",
+    "what_zh": "两排座"
+   },
+   {
+    "measure": "height_width",
+    "max": 0.84,
+    "what": "lower than wide",
+    "what_zh": "高小于宽"
+   }
+  ]
+ },
+ "anatomy": {
+  "pillars": "ABC",
+  "screen_rake": [
+   52,
+   66
+  ],
+  "a_pillar": [
+   0.06,
+   0.13
+  ],
+  "b_pillar": [
+   0.06,
+   0.14
+  ],
+  "c_pillar": [
+   0.18,
+   0.6
+  ],
+  "dlo_share": [
+   0.2,
+   0.34
+  ],
+  "cowl_height": [
+   0.5,
+   0.78
+  ],
+  "dash_to_axle": [
+   0.3,
+   0.75
+  ]
+ }
+}

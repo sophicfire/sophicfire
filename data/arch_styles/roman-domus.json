@@ -1,0 +1,132 @@
+{
+  "_note": "Card 65C (docs/commands/batch65_arch_style_quality.md): a style defined by its type (a town house turned inward round its courts). Principles and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "roman-domus",
+  "parent": "ancient-roman",
+  "about": {
+    "name": "Roman atrium house (domus)",
+    "name_zh": "罗马中庭住宅",
+    "period": "c. 300 BC - AD 300",
+    "region": "Roman Italy and the Mediterranean towns",
+    "summary": "A one-storey town house turned inward: blank walls and shops to the street, a narrow entrance into a small top-lit atrium, then a larger garden court ringed by columns.",
+    "summary_zh": "朝内的一层城市住宅：临街是实墙和铺面，窄门进到顶上开口的小中庭，再往里是一圈柱廊围着的花园大院。",
+    "principles": [
+      "The house turns its back to the street: outer walls are nearly blank, sometimes let as shops; light and air come from the courts.",
+      "Rooms follow one axis from the door: entrance passage, the atrium with its roof opening and basin, the main reception room, then the garden.",
+      "The atrium is small and roofed round a central opening; the garden court behind is larger, ringed by a colonnade (the peristyle).",
+      "One storey for the main rooms, sometimes a few rooms above; tiled roofs pitched toward the courts.",
+      "Walls are rendered and painted inside; the richness is within, not on the street front."
+    ],
+    "architects": [],
+    "keywords": ["domus", "atrium house", "peristyle", "impluvium", "roman house", "pompeii", "罗马住宅", "中庭", "列柱中庭", "天井", "庞贝"],
+    "related": ["ancient-roman", "ancient-greek", "maghreb-courtyard", "mediterranean"],
+    "works": [
+      {
+        "name": "House of the Vettii",
+        "year": "1st century AD",
+        "place": "Pompeii, Italy",
+        "features": ["a compact atrium opening onto a large colonnaded garden", "painted rooms facing the garden"]
+      },
+      {
+        "name": "House of the Faun",
+        "year": "2nd century BC",
+        "place": "Pompeii, Italy",
+        "features": ["two atria side by side", "two colonnaded gardens one behind the other"]
+      }
+    ],
+    "sources": [
+      "General architectural history surveys and encyclopaedias (principles only, in our own words).",
+      "Vitruvius, De architectura, book VI (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 4.2,
+    "typical_height": 3.4,
+    "top_height": 3.4,
+    "wall": 0.5,
+    "window_shape": 1.4
+  },
+  "composition": {
+    "tripartite": false,
+    "base_storeys": 0,
+    "string_course": false,
+    "cornice": 0.3,
+    "cornice_height": 0.3,
+    "window": "punched",
+    "window_ratio": 0.06,
+    "sill": 1.6
+  },
+  "elements": {
+    "colonnade": "none",
+    "colonnade_depth": 2.5,
+    "colonnade_storeys": 1,
+    "column": 0.45,
+    "_gaps": ["the atrium's roof opening and basin", "shops let into the street wall"]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 22,
+    "overhang": 0.5,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "painted lime render", "colour": "#d9c7a6"},
+    "base": {"name": "tufa", "colour": "#b9a689"},
+    "roof": {"name": "terracotta tile", "colour": "#a45a3c"},
+    "column": {"name": "stuccoed brick", "colour": "#e6dccb"},
+    "prompt": "Roman town house, blank rendered street wall, a sunlit garden court ringed by stuccoed columns, terracotta roofs, warm Mediterranean light"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.3,
+    "plinth_margin": 0.2
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "storeys",
+        "max": 1,
+        "what": "one storey to the street",
+        "what_zh": "临街只有一层"
+      },
+      {
+        "measure": "court_count",
+        "min": 2,
+        "what": "two courts on the axis: a small atrium, then a garden",
+        "what_zh": "轴线上两进院：前面小中庭，后面花园"
+      },
+      {
+        "measure": "court_gallery",
+        "min": 8,
+        "what": "columns round the garden court",
+        "what_zh": "花园四周一圈柱子"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.1,
+        "what": "blank walls to the street, life facing in",
+        "what_zh": "临街是实墙，生活朝向院内"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.15,
+        "what": "courts take a good share of the plan",
+        "what_zh": "院子占平面不小的份额"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "gallery",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "court_share": 0.32,
+    "ring_depth": 5,
+    "gallery": 2.5,
+    "courts": 2,
+    "size_min": 16,
+    "size_max": 45,
+    "what": "one storey of rooms round a small atrium and a larger colonnaded garden behind it",
+    "what_zh": "一层的房间围着前面的小中庭和后面带柱廊的大院"
+  }
+}

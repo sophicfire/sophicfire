@@ -1,0 +1,32 @@
+{
+ "id": "s49_02_mix",
+ "category": "style49",
+ "source": "card 49F (docs/commands/batch49_styles.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里有一个 24 × 14 米、15 米高的体块（id 1）。把它做成一栋楼：七分现代主义、三分中式合院，屋顶整个用徽派的。",
+ "setup": [
+  "Box 0,0,0 24000,14000,0 15000"
+ ],
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ArchStyle Style=modernist Mix=chinese-courtyard:0.3;roof=huizhou"
+   }
+  }
+ ]
+}

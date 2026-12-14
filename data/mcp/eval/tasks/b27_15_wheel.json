@@ -1,0 +1,85 @@
+{
+ "id": "b27_15_wheel",
+ "category": "product",
+ "source": "batch 27/28 task 15 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A wheel made of separate solids: a rim (torus centred at the origin in the XY plane, major radius 100, tube radius 8), a hub (cylinder radius 15 on the Z axis from z -15 to 15) and 8 spokes (round bars of radius 4 in the XY plane, from the hub to the rim), evenly spaced round. Keep the 10 parts as separate solids.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve"
+  ],
+  "count": 10,
+  "objects": [
+   {
+    "label": "rim",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     216,
+     216,
+     16
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "hub",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     30,
+     30,
+     30
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "spoke",
+    "kind": "Brep",
+    "closed": true,
+    "volume": [
+     3518.583772020568,
+     4775.220833456486
+    ],
+    "count": 8
+   }
+  ],
+  "bbox": {
+   "min": [
+    -108,
+    -108,
+    -15
+   ],
+   "max": [
+    108,
+    108,
+    15
+   ],
+   "tol": 0.5
+  }
+ },
+ "reference": [
+  "Torus 0,0,0 100 8",
+  "Cylinder 0,0,-15 15 30",
+  "Line 12,0,0 95,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Pipe Flat 4 4 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "ArrayPolar 0,0,0 8 360 Enter"
+ ]
+}

@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Expand along Y: a box with two blue arrows pulling out along Y -->
+  <rect x="8.6" y="8.6" width="6.8" height="6.8" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M8.04 15.96 L4.36 19.64 M4.36 15.96 L4.36 19.64 L8.04 19.64" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.96 8.04 L19.64 4.36 M19.64 8.04 L19.64 4.36 L15.96 4.36" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2 2 L4 4.5 L6 2 M4 4.5 V7" fill="none" stroke="#1E9E5A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,207 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): the schema every candidate structural system in this folder is checked against when Sophicfire starts (a subset of JSON Schema: type, required, properties, additionalProperties, items, enum, minimum, maximum, minItems, $ref to $defs). A file that fails is left out and the problem names its field. Fields starting with _ are notes. Lengths are metres; fit weights run from -1 (does not suit) to 1 (suits).",
+  "type": "object",
+  "required": ["id", "name", "name_zh", "family", "summary", "summary_zh", "why", "why_zh", "fit", "materials", "draw", "references"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "name_zh": {"type": "string", "minLength": 1},
+    "family": {"type": "string", "enum": ["shell", "gridshell", "tension", "arch", "ribs", "truss", "frame", "plate"]},
+    "always": {"type": "boolean"},
+    "summary": {"type": "string"},
+    "summary_zh": {"type": "string"},
+    "why": {"type": "string"},
+    "why_zh": {"type": "string"},
+    "fit": {
+      "type": "object",
+      "required": ["curvature", "support"],
+      "additionalProperties": false,
+      "properties": {
+        "curvature": {
+          "type": "object",
+          "required": ["positive", "negative", "single", "flat"],
+          "additionalProperties": false,
+          "properties": {
+            "positive": {"$ref": "#/$defs/weight"},
+            "negative": {"$ref": "#/$defs/weight"},
+            "single": {"$ref": "#/$defs/weight"},
+            "flat": {"$ref": "#/$defs/weight"}
+          }
+        },
+        "span_m": {"$ref": "#/$defs/range"},
+        "rise_span": {"$ref": "#/$defs/range"},
+        "support": {
+          "type": "object",
+          "required": ["edge", "points", "little", "none"],
+          "additionalProperties": false,
+          "properties": {
+            "edge": {"$ref": "#/$defs/weight"},
+            "points": {"$ref": "#/$defs/weight"},
+            "little": {"$ref": "#/$defs/weight"},
+            "none": {"$ref": "#/$defs/weight"}
+          }
+        },
+        "cantilever_ratio": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"max": {"type": "number", "minimum": 0}, "min": {"type": "number", "minimum": 0}}
+        },
+        "floors": {"$ref": "#/$defs/weight"},
+        "central_opening": {"$ref": "#/$defs/weight"},
+        "deviation": {"$ref": "#/$defs/weight"},
+        "mixed": {"$ref": "#/$defs/weight"},
+        "fragmented": {"$ref": "#/$defs/weight"}
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["if", "text", "text_zh"],
+        "additionalProperties": false,
+        "properties": {
+          "if": {
+            "type": "object",
+            "required": ["feature", "op", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "feature": {"type": "string", "enum": ["share_positive", "share_negative", "share_single", "share_flat", "span_m", "rise_m", "height_m", "rise_span", "cantilever_m", "cantilever_ratio", "support", "support_count", "support_spacing_m", "opening_share", "central_opening", "floors", "fragmented", "open", "deviation", "mixed"]},
+              "op": {"type": "string", "enum": [">", ">=", "<", "<=", "==", "!="]},
+              "value": {"type": ["number", "string"]}
+            }
+          },
+          "text": {"type": "string", "minLength": 1},
+          "text_zh": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "unsuited": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "text_zh"],
+        "additionalProperties": false,
+        "properties": {"text": {"type": "string"}, "text_zh": {"type": "string"}}
+      }
+    },
+    "materials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["material", "sizes"],
+        "additionalProperties": false,
+        "properties": {
+          "material": {"type": "string", "enum": ["steel", "timber", "concrete", "membrane", "cable", "glass"]},
+          "default": {"type": "boolean"},
+          "sizes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["member", "member_zh", "of"],
+              "additionalProperties": false,
+              "properties": {
+                "member": {"type": "string", "minLength": 1},
+                "member_zh": {"type": "string", "minLength": 1},
+                "of": {"type": "string", "enum": ["span", "cantilever", "rise", "fixed"]},
+                "divisor": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 1}},
+                "mm": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+                "min_mm": {"type": "number", "minimum": 0},
+                "by": {"type": "string", "enum": ["curvature"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "quick": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zone": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["sizes", "what", "what_zh"],
+            "additionalProperties": false,
+            "properties": {
+              "sizes": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+              "of": {"type": "string", "enum": ["grid"]},
+              "what": {"type": "string", "minLength": 1},
+              "what_zh": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cantilever_ratio": {"$ref": "#/$defs/bounds"},
+            "cantilever_m": {"$ref": "#/$defs/bounds"},
+            "support_spacing_m": {"$ref": "#/$defs/bounds"},
+            "span_m": {"$ref": "#/$defs/bounds"},
+            "rise_span": {"$ref": "#/$defs/bounds"},
+            "panel_m": {"$ref": "#/$defs/bounds"},
+            "member_m": {"$ref": "#/$defs/bounds"},
+            "bracket_m": {"$ref": "#/$defs/bounds"}
+          }
+        },
+        "panels": {"type": "string", "enum": ["glass", "cladding", "membrane", "none"]},
+        "continuous": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "draw": {
+      "type": "object",
+      "required": ["grid", "members", "supports"],
+      "properties": {
+        "grid": {"type": "string"},
+        "alternatives": {"type": "array", "items": {"type": "string"}},
+        "members": {"type": "string"},
+        "thickness": {"type": "string"},
+        "supports": {"type": "string"},
+        "spacing_m": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "author", "year"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "author": {"type": "string"},
+          "year": {"type": "integer", "minimum": 1800, "maximum": 2100},
+          "note": {"type": "string"},
+          "note_zh": {"type": "string"},
+          "why": {"type": "string"},
+          "why_zh": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "weight": {"type": "number", "minimum": -1, "maximum": 1},
+    "range": {
+      "type": "object",
+      "required": ["min", "best", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "min": {"type": "number", "minimum": 0},
+        "best": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+        "max": {"type": "number", "minimum": 0}
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {"type": "number", "minimum": 0},
+        "max": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

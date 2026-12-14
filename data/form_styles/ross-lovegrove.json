@@ -1,0 +1,79 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): Ross Lovegrove as a reference only. His publicly stated principles and the method of a few well-known works, in our own words; never a product's shape, dimensions, brand or logo.",
+  "id": "ross-lovegrove",
+  "parent": "organic-essentialism",
+  "about": {
+    "name": "Ross Lovegrove",
+    "name_zh": "罗斯·洛夫格罗夫",
+    "aliases": ["Lovegrove", "Captain Organic", "洛夫格罗夫"],
+    "family": "organic-hard-surface",
+    "period": "1990s-",
+    "summary": "A grown length thinning clearly from a thick root to a thin end, opened by a series of holes shrinking from large to small along it, their rims grown soft into the skin.",
+    "summary_zh": "从粗根明显变细到薄端的生长长形，一串由大到小的开口沿着它排开，口沿柔和地长进皮里。",
+    "features": [
+      "a grown length, thick at the root and thinning clearly to one end",
+      "a series of openings shrinking from large to small along it, like cells",
+      "the openings' rims grown soft into the skin, the rest crisp and thin",
+      "a wedge in side view: the growth has a direction",
+      "pale, light"
+    ],
+    "features_zh": [
+      "从粗到细生长的长形，一端明显变细",
+      "一串由大到小的开口沿着它排开，像细胞",
+      "开口的口沿柔和地长进皮里，其余薄而利落",
+      "侧面看是一个楔：生长有方向",
+      "浅色、轻"
+    ],
+    "principles": [
+      "Organic essentialism: as much as needed and no more; material follows the loads, and where there is none the form opens.",
+      "Learn from nature's structures (bone, shell, seed) and from new materials and processes that let such forms be made.",
+      "Openings come in families graded in size, as cells and pores do, not one clean hole.",
+      "One surface flows through the openings from outside to inside.",
+      "Light, translucency and a sense of growth over mass."
+    ],
+    "references": ["Ross Lovegrove"],
+    "keywords": ["Lovegrove", "organic essentialism", "bone", "graded openings", "grown", "structure", "洛夫格罗夫", "有机本质", "骨", "渐变开口"],
+    "related": ["organic-essentialism", "hadid-objects", "henry-moore"],
+    "differs_from": [
+      "against organic-essentialism: the parent is an even symmetric pebble with one opening and one bowl; here a wedge thinning hard to one end, opened by a graded run of holes from large to small.",
+      "against hadid-objects: Hadid's blades are twisted and keep their sharp edges with no openings; here the form is straight and opened like bone.",
+      "against henry-moore: Moore's holes go through a reclining mass from the side and are few; here a run of shrinking holes goes down through a thinning wedge."
+    ],
+    "works": [
+      {"name": "A chair grown from structural studies (2000s)", "by": "Ross Lovegrove", "features": ["the seat and legs one bone-like surface", "material removed where no load runs, leaving graded openings"]},
+      {"name": "A water bottle (1990s-2000s)", "by": "Ross Lovegrove", "features": ["a skin rippled as if water had shaped it", "light read through the material"]},
+      {"name": "Solar and lighting objects (2000s)", "by": "Ross Lovegrove", "features": ["thin branching forms carrying cells, the structure and the function one surface"]}
+    ],
+    "sources": ["Ross Lovegrove's public talks and texts on organic essentialism", "public exhibition catalogues of his work"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [3, 1.2, 0.75],
+    "direction": "long",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "grown length"},
+      {"op": "taper", "name": "thinning", "scale": 0.4, "note": "thick at the root, thinning clearly to one end"},
+      {"op": "hole", "name": "large opening", "axis": "short", "at": 0.22, "size": 0.5},
+      {"op": "hole", "name": "middle opening", "axis": "short", "at": 0.45, "size": 0.38},
+      {"op": "hole", "name": "small opening", "axis": "short", "at": 0.64, "size": 0.27},
+      {"op": "hole", "name": "least opening", "axis": "short", "at": 0.8, "size": 0.18},
+      {"op": "fillet", "name": "grown rims", "on": "rim", "size": 0.3, "note": "the openings' rims grown soft into the skin"},
+      {"op": "fillet", "name": "one skin", "on": "remaining", "size": 0.05, "optional": true}
+    ]
+  },
+  "surface": {
+    "colour": "#dfe6e2",
+    "prompt": "translucent milky polymer or white sintered material, light glowing through graded openings, soft natural light, a sense of growth"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "through_holes", "min": 3, "what": "a series of openings", "what_zh": "一串开口"},
+      {"measure": "end_taper", "max": 0.6, "what": "thinning to one end", "what_zh": "往一端变细"},
+      {"measure": "fillet_share", "min": 0.02, "what": "the rims rounded (at most 0.45 of a hole's radius)", "what_zh": "口沿倒圆（最多洞半径的 0.45）"},
+      {"measure": "seam_lines", "max": 0, "what": "no seams", "what_zh": "没有缝"}
+    ]
+  }
+}

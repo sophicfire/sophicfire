@@ -1,0 +1,277 @@
+{
+ "id": "ne_wd_01_twisting_floors",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a twisting tower of 20 floor slabs, each 30 x 20 x 0.5 centred on the Z axis; slab i (i = 0 ... 19) sits at z = 4i and is turned 3i degrees about the Z axis (the top one 57 degrees). Bake the 20 slabs only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 20,
+  "objects": [
+   {
+    "label": "ground slab",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -15,
+     -10,
+     0
+    ],
+    "size": [
+     30,
+     20,
+     0.5
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "slab 10, turned 30 degrees",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -17.9904,
+     -16.1603,
+     40
+    ],
+    "size": [
+     35.9808,
+     32.3205,
+     0.5
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "top slab, turned 57 degrees",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -16.5563,
+     -18.0264,
+     76
+    ],
+    "size": [
+     33.1126,
+     36.0529,
+     0.5
+    ],
+    "tol": 0.01
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "closed": true,
+     "volume": [
+      299.9,
+      300.1
+     ]
+    },
+    "count": 20,
+    "label": "slabs of 300"
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Expression",
+    "value": "3*x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Expression",
+    "value": "4*x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "vector"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.box_2pt"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "A",
+    "value": "-15,-10,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "B",
+    "value": "15,10,0.5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "xf.rotate"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "xf.move"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 2,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 3,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Result",
+    "to": 4,
+    "in": "Z"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Box",
+    "to": 6,
+    "in": "Geometry"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Result",
+    "to": 6,
+    "in": "Angle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 6,
+    "out": "Geometry",
+    "to": 7,
+    "in": "Geometry"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Vector",
+    "to": 7,
+    "in": "Motion"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     7
+    ],
+    "out": "Geometry"
+   }
+  }
+ ]
+}

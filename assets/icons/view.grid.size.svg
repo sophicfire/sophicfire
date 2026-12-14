@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Grid, Size (batch 17): the grid square with a blue dimension across one cell above it -->
+  <rect x="3.5" y="7.5" width="17" height="13" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M9.17 7.5 V20.5 M14.83 7.5 V20.5 M3.5 14 H20.5" fill="none" stroke="#2B2F36" stroke-width="0.75" opacity="0.55"/>
+  <path d="M9.17 4 H14.83 M9.17 2.5 V5.5 M14.83 2.5 V5.5" fill="none" stroke="#1F6FEB" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

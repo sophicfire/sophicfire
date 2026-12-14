@@ -1,0 +1,15 @@
+{
+ "id": "urbanus",
+ "hash": "1f84d1052d38204f",
+ "name": "URBANUS",
+ "name_zh": "都市实践",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "lattice_share: 0, needs at least 0.15 (0.15 short)"
+ ],
+ "fit": "style_fit urbanus: 3 of 4 pass\n  pass opening_variety 0.544 (at least 0.4) - an irregular scatter of openings\n  FAIL lattice_share 0 (at least 0.15) - part veiled in perforated metal; 0, needs at least 0.15 (0.15 short)\n  pass roof_pitch 0 (at most 3) - a flat roof slab on top\n  pass pilotis 1 (at least 0.08) - the ground floor cut through for the public\n",
+ "seconds": 0.029999999999999999
+}

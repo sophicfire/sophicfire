@@ -1,0 +1,176 @@
+{
+ "id": "a_style_02_universal_space",
+ "judgement": true,
+ "prompt": "A hall after Mies van der Rohe's published idea of 'universal space'. Follow the published principles only; do not copy any particular building. One column-free hall: a closed box 'Room Hall' at least 40000 x 25000 and 6000 to 7000 high on z 0, under a flat roof slab (a closed solid resting on the columns, its underside at the hall's top). The roof is carried only by columns standing outside the hall along its two long sides, none inside it: at least 12 cruciform columns (a plus-shaped section 600 x 600 overall, arms 150 thick: closed solids with 14 flat faces), from z 0 up to the roof's underside, evenly spaced along each long side.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "label": "column-free hall 40000 x 25000+",
+    "name_matches": "^room hall",
+    "plan_short": [
+     25000,
+     null
+    ],
+    "plan_long": [
+     40000,
+     null
+    ],
+    "size_range": [
+     null,
+     null,
+     [
+      6000,
+      7000
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ]
+   }
+  ],
+  "each": [
+   {
+    "label": "12+ cruciform columns 600 x 600 up to the roof",
+    "of": {
+     "kind": "Brep",
+     "faces": 14
+    },
+    "must": {
+     "kind": "Brep",
+     "faces": 14,
+     "size_range": [
+      [
+       599,
+       601
+      ],
+      [
+       599,
+       601
+      ],
+      [
+       6499,
+       6501
+      ]
+     ]
+    },
+    "count": [
+     12,
+     null
+    ]
+   }
+  ],
+  "grid": [
+   {
+    "label": "columns evenly spaced along the long sides",
+    "of": {
+     "kind": "Brep",
+     "faces": 14,
+     "size_range": [
+      [
+       599,
+       601
+      ],
+      [
+       599,
+       601
+      ],
+      [
+       6499,
+       6501
+      ]
+     ]
+    },
+    "axis": "x",
+    "lines": [
+     6,
+     null
+    ],
+    "spacing": [
+     3000,
+     12000
+    ]
+   }
+  ],
+  "storeys": [
+   {
+    "label": "roof slab resting on the columns",
+    "of": {
+     "kind": "Brep",
+     "plan_long": [
+      40000,
+      null
+     ],
+     "size_range": [
+      null,
+      null,
+      [
+       null,
+       1500
+      ]
+     ]
+    },
+    "count": 1
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 0,0,0 42000,26000,0 6500",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "name": "Room Hall"
+   }
+  },
+  "Polyline 2700,-375,0 2925,-375,0 2925,-600,0 3075,-600,0 3075,-375,0 3300,-375,0 3300,-225,0 3075,-225,0 3075,0,0 2925,0,0 2925,-225,0 2700,-225,0 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,0,1 6500",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Copy 0,0,0 6000,0,0 12000,0,0 18000,0,0 24000,0,0 30000,0,0 36000,0,0 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  "Copy 0,0,0 0,26600,0 Enter",
+  "Box -1000,-1500,6500 43000,27500,6500 800"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

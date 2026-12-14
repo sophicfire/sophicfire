@@ -1,0 +1,312 @@
+{
+ "id": "a_param_03_change_floor_count",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes, build a twisting tower whose number of floors is one value in the graph: square floor plates 24000 x 24000 x 300 centred on the Z axis, bottoms 4000 apart from z 0, each turned 3 degrees more than the one below (the first not turned). Set the number of floors to 10 and bake; then change only that value to 14 in the graph, bake again, and delete the 10 plates baked first, so the model holds the 14-floor tower only.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 14,
+  "storeys": [
+   {
+    "label": "14 plates 4000 apart from z 0",
+    "of": {
+     "kind": "Brep",
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ],
+     "volume": {
+      "value": 172800000000.0,
+      "rel": 0.001
+     }
+    },
+    "count": 14,
+    "height": [
+     3999,
+     4001
+    ]
+   }
+  ],
+  "twist": [
+   {
+    "label": "each turned 3 degrees from the one below",
+    "of": {
+     "kind": "Brep",
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ],
+     "volume": {
+      "value": 172800000000.0,
+      "rel": 0.001
+     }
+    },
+    "step": [
+     2.95,
+     3.05
+    ],
+    "count": 14
+   }
+  ],
+  "objects": [
+   {
+    "label": "top plate at 52000, turned 39 degrees",
+    "kind": "Brep",
+    "min_range": [
+     null,
+     null,
+     [
+      51999,
+      52001
+     ]
+    ],
+    "size_range": [
+     [
+      33700,
+      33800
+     ],
+     [
+      33700,
+      33800
+     ],
+     [
+      299,
+      301
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "150"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "4000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 2,
+    "in": "Z"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.center_box"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "X",
+    "value": "12000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Y",
+    "value": "12000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Z",
+    "value": "150"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Point",
+    "to": 3,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Step",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Count",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "xf.rotate"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Box",
+    "to": 5,
+    "in": "Geometry"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Series",
+    "to": 5,
+    "in": "Angle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     5
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "14"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Count",
+    "value": "14"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     5
+    ]
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "Delete"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

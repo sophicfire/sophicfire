@@ -1,0 +1,112 @@
+{
+ "id": "h_layout_04_gapped_row",
+ "category": "product",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "Five boxes in a row along +X, all 10 deep (y 0..10) and 10 high (z 0..10), of widths 10, 20, 30, 40 and 50 in that order; the first starts at x 0 and there is a gap of exactly 5 between each box and the next.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 5,
+  "objects": [
+   {
+    "label": "box 10 wide from x 0",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "box 20 wide from x 15",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     15,
+     0,
+     0
+    ],
+    "size": [
+     20,
+     10,
+     10
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "box 30 wide from x 40",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     40,
+     0,
+     0
+    ],
+    "size": [
+     30,
+     10,
+     10
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "box 40 wide from x 75",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     75,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     10,
+     10
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "box 50 wide from x 120",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     120,
+     0,
+     0
+    ],
+    "size": [
+     50,
+     10,
+     10
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 10,10,0 10",
+  "Box 15,0,0 35,10,0 10",
+  "Box 40,0,0 70,10,0 10",
+  "Box 75,0,0 115,10,0 10",
+  "Box 120,0,0 170,10,0 10"
+ ],
+ "wrong": [
+  "Box 0,0,0 10,10,0 10",
+  "Box 25,0,0 45,10,0 10",
+  "Box 50,0,0 80,10,0 10",
+  "Box 75,0,0 115,10,0 10",
+  "Box 100,0,0 150,10,0 10"
+ ]
+}

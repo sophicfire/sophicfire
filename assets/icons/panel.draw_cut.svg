@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- panel.draw_cut (card DCUT-3): the DrawCut panel: a panel of icon buttons, the first row's chosen one red (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <rect x="3.5" y="3" width="17" height="18" rx="2" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><rect x="5.5" y="5.5" width="4" height="4" rx="0.8" fill="#FBD3C8" stroke="#E8472B" stroke-width="1.1" stroke-linejoin="round"/><rect x="10.5" y="5.5" width="4" height="4" rx="0.8" fill="#EEF0EE" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><rect x="15.5" y="5.5" width="3" height="4" rx="0.8" fill="#EEF0EE" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><rect x="5.5" y="11" width="4" height="4" rx="0.8" fill="#EEF0EE" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><rect x="10.5" y="11" width="4" height="4" rx="0.8" fill="#EEF0EE" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><path d="M5.5 18 H18.5" fill="none" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18" r="1.2" fill="#E8472B"/>
+</svg>

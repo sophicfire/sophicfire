@@ -1,0 +1,218 @@
+{
+ "id": "im_13_wheel",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: b27_15_wheel",
+ "prompt": "The image {IMAGES}/im_13_wheel.png shows an object, rendered by DNURBS. It is 216 across. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the diameter you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; its symmetry; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [293.658, -469.853, 264.293], target [0, 0, 0], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "b27_15_wheel",
+  "view": "Perspective",
+  "known": {
+   "what": "diameter",
+   "axis": "x",
+   "value": 216
+  },
+  "original": {
+   "size": [
+    216,
+    216,
+    30
+   ],
+   "masses": 10,
+   "holes": 1,
+   "openings": 0
+  },
+  "points": "im_13_wheel.points.json",
+  "file": "im_13_wheel.png",
+  "camera": {
+   "eye": [
+    293.658,
+    -469.853,
+    264.293
+   ],
+   "target": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "rim",
+     "methods": [
+      "primitive",
+      "revolve",
+      "sweep"
+     ]
+    },
+    {
+     "label": "hub",
+     "methods": [
+      "primitive",
+      "extrude",
+      "revolve"
+     ]
+    },
+    {
+     "label": "spokes",
+     "methods": [
+      "sweep",
+      "primitive",
+      "extrude",
+      "array"
+     ]
+    }
+   ]
+  },
+  "image_model": {
+   "masses": [
+    10,
+    10
+   ],
+   "holes": [
+    1,
+    1
+   ],
+   "symmetry": {
+    "plane": "x",
+    "max": 0.01
+   },
+   "deviation": {
+    "mean": 0.02,
+    "p90": 0.05
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a flat wheel: a round rim, a short hub at the centre, eight straight spokes evenly round between them",
+      "ratios": {
+       "whole.w/whole.h": 7.0
+      }
+     },
+     {
+      "level": "masses",
+      "what": "a torus",
+      "name": "rim",
+      "params": {
+       "★radius": 100,
+       "tube": 8
+      }
+     },
+     {
+      "level": "masses",
+      "what": "a short cylinder on the axis",
+      "name": "hub"
+     },
+     {
+      "level": "masses",
+      "what": "one spoke piped along a line from hub to rim, arrayed round",
+      "name": "spokes",
+      "params": {
+       "★count": 8
+      },
+      "depends": [
+       "hub",
+       "rim"
+      ]
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "Torus, Cylinder, Line + Pipe, ArrayPolar"
+     }
+    ]
+   }
+  },
+  "Torus 0,0,0 100 8",
+  "Cylinder 0,0,-15 15 30",
+  "Line 12,0,0 95,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Pipe Flat 4 4 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "ArrayPolar 0,0,0 8 360 Enter"
+ ],
+ "change": {
+  "prompt": "Twelve spokes instead of eight, evenly round. Change the model you built; keep everything else as it is.",
+  "reference": [
+   {
+    "tool": "select",
+    "args": {
+     "ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "Delete",
+   {
+    "tool": "select",
+    "args": {
+     "ids": [
+      4
+     ]
+    }
+   },
+   "ArrayPolar 0,0,0 12 360 Enter"
+  ],
+  "expect": {
+   "changed": [
+    {
+     "path": "whole.count",
+     "by": [
+      4,
+      4
+     ],
+     "label": "four more spokes"
+    }
+   ],
+   "unchanged": [
+    {
+     "path": "whole.size.x",
+     "rel": 0.01
+    },
+    {
+     "path": "whole.size.z",
+     "rel": 0.01
+    },
+    {
+     "path": "holes",
+     "label": "the rim still one ring"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,336 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied. Sub-styles: gunnar-asplund-classical, gunnar-asplund-functionalist.",
+  "id": "gunnar-asplund",
+  "parent": "neoclassical",
+  "about": {
+    "name": "Gunnar Asplund",
+    "name_zh": "冈纳·阿斯普朗德",
+    "aliases": [
+      "Asplund",
+      "Erik Gunnar Asplund",
+      "E. G. Asplund",
+      "阿斯普朗德",
+      "阿斯普伦德",
+      "贡纳尔·阿斯普朗德"
+    ],
+    "period": "1915-1940",
+    "region": "Sweden",
+    "summary": "Stripped classical blocks in coloured render with plain regular windows, a thin cornice, slender columns and a simple cylinder or pyramid roof; later light functionalist frames and great open loggias.",
+    "summary_zh": "去掉了装饰的古典体块，彩色抹灰，规整的窗，薄檐口，细柱，简单的圆筒或金字塔屋顶；后期是轻盈的功能主义框架和开敞的大柱廊。",
+    "differs": "Classical order made thin: a plain rendered block with regular deep windows and one elementary figure, a drum rising from it, a slim entrance colonnade. Against neoclassicism in general there are no giant pilasters, no wings and no pediment; his classical sub-style keeps steep pyramid roofs, his functionalist one turns to light steel and glass.",
+    "differs_zh": "把古典秩序做薄：抹灰的平整体块，规则的深窗，加一个基本形（体块里升起一个圆鼓），一排细的入口柱廊。和一般新古典比，没有巨柱式壁柱，没有两翼，没有山花；他的古典子风格保留陡的金字塔屋顶，功能主义子风格转向轻钢和玻璃。",
+    "principles": [
+      "Classical order made thin and quiet: the column, the cornice and the axis kept, the carving dropped.",
+      "Simple elementary shapes (cube, cylinder, pyramid) read clearly against the northern sky.",
+      "The building and the landscape are one walk: a path, a lawn, a hill lead to the door.",
+      "Old and new can stand side by side when the new one keeps the old one's lines and rhythm."
+    ],
+    "architects": [
+      "Gunnar Asplund",
+      "Sigurd Lewerentz (Woodland Cemetery)"
+    ],
+    "keywords": [
+      "asplund",
+      "gunnar asplund",
+      "nordic classicism",
+      "swedish grace",
+      "woodland cemetery",
+      "stockholm library",
+      "阿斯普朗德",
+      "北欧古典主义",
+      "瑞典优雅",
+      "林地公墓",
+      "斯德哥尔摩图书馆"
+    ],
+    "related": [
+      "gunnar-asplund-classical",
+      "gunnar-asplund-functionalist",
+      "neoclassical",
+      "scandinavian",
+      "sigurd-lewerentz"
+    ],
+    "works": [
+      {
+        "name": "Woodland Chapel",
+        "year": "1920",
+        "place": "Stockholm",
+        "features": [
+          "A small chapel under a steep dark shingled pyramid roof, a low portico of slender white Tuscan columns in front, set among pines"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "hip",
+            "pitch": 45,
+            "overhang": 0.3
+          },
+          "materials": {
+            "roof": {
+              "name": "dark timber shingles",
+              "colour": "#3c3a35"
+            },
+            "wall": {
+              "name": "white render",
+              "colour": "#efece4"
+            }
+          },
+          "elements": {
+            "colonnade": "front",
+            "colonnade_storeys": 1
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "few small windows",
+                "shape": "square",
+                "size": 1.0,
+                "spacing": 6,
+                "wall": 0.45
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Stockholm Public Library",
+        "year": "1928",
+        "place": "Stockholm",
+        "features": [
+          "A tall plain cylinder rising out of a low cubic block of orange render, a tall narrow entrance in the middle, small regular windows and a stripped band of ornament"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.15
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "rows of small windows",
+                "shape": "tall",
+                "size": 1.2,
+                "spacing": 3.0,
+                "wall": 0.5
+              },
+              {
+                "op": "dome",
+                "name": "a tall drum over the block",
+                "size": 0.7,
+                "drum": 8,
+                "lantern": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Stockholm Exhibition",
+        "year": "1930",
+        "place": "Stockholm",
+        "features": [
+          "Light steel and glass pavilions, open frames, flagpoles and signs, the first full statement of functionalism in Sweden"
+        ]
+      },
+      {
+        "name": "Gothenburg Law Courts extension",
+        "year": "1937",
+        "place": "Gothenburg",
+        "features": [
+          "A new wing beside an old classical court house matching its cornice and bay rhythm with a plain grid of windows, a glazed hall with timber galleries inside"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.35,
+            "symmetry": false
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a calm modern frame",
+                "mode": "fins",
+                "spacing": 3.6,
+                "depth": 0.15,
+                "width": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Woodland Crematorium",
+        "year": "1940",
+        "place": "Stockholm",
+        "features": [
+          "A great open loggia of plain square columns under a flat roof beside a granite cross, the chapels low and stone-faced, approached across a long rising lawn"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "front",
+            "colonnade_storeys": 1,
+            "column": 0.6
+          },
+          "materials": {
+            "wall": {
+              "name": "pale granite",
+              "colour": "#c4beb2"
+            },
+            "column": {
+              "name": "white stone",
+              "colour": "#e9e6de"
+            }
+          },
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 0.6,
+            "plinth_margin": 6.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a great loggia of square columns",
+                "overhang": 4,
+                "thickness": 0.6,
+                "spacing": 4.5,
+                "column": 0.6
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs on Asplund and on Nordic classicism (principles only)",
+      "General histories of modern architecture (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "window_shape": 1.6,
+    "ratios": [
+      "1:1",
+      "golden"
+    ]
+  },
+  "composition": {
+    "cornice": 0.35,
+    "cornice_height": 0.5,
+    "ends": "none",
+    "base_projection": 0.05,
+    "window_ratio": 0.18,
+    "string_course": false,
+    "symmetry": true,
+    "entrance": "middle"
+  },
+  "elements": {
+    "colonnade": "entrance",
+    "colonnade_storeys": 1,
+    "column": 0.45,
+    "list": [
+      "tuscan",
+      "entablature",
+      "cornice",
+      "window-surround"
+    ],
+    "_gaps": [
+      "cylindrical drum rising from the block",
+      "pyramid roof over a square plan",
+      "stripped square-column loggia"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {
+      "name": "warm ochre render",
+      "colour": "#d6a764"
+    },
+    "base": {
+      "name": "pale render",
+      "colour": "#e3d6bd"
+    },
+    "trim": {
+      "name": "white render",
+      "colour": "#f1ece1"
+    },
+    "frame": {
+      "name": "dark green painted timber",
+      "colour": "#33463c"
+    },
+    "column": {
+      "name": "white render",
+      "colour": "#efebe2"
+    },
+    "roof": {
+      "name": "copper",
+      "colour": "#5e7a6c"
+    },
+    "prompt": "a stripped classical block in warm ochre render, plain regular windows, a thin white cornice, slender columns at the door, birch and pine, pale northern light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.22,
+        "what": "small windows in big plain walls",
+        "what_zh": "大片平墙上的小窗"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.3,
+        "what": "upright windows",
+        "what_zh": "竖窗"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.4,
+        "what": "thick plain walls",
+        "what_zh": "厚而平的墙"
+      },
+      {
+        "measure": "columns",
+        "min": 2,
+        "what": "a slim colonnade at the door",
+        "what_zh": "入口一排细柱"
+      },
+      {
+        "measure": "lattice_share",
+        "max": 0.05,
+        "what": "no pilasters or fins",
+        "what_zh": "没有壁柱和翼片"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "plain regular windows set deep",
+        "shape": "tall",
+        "size": 1.4,
+        "spacing": 3.6,
+        "wall": 0.45,
+        "reveal": 0.3
+      },
+      {
+        "op": "dome",
+        "name": "a plain drum rising from the block",
+        "size": 0.55,
+        "drum": 5,
+        "lantern": false
+      },
+      {
+        "op": "floor_ledges",
+        "name": "a thin cornice line",
+        "depth": 0.35,
+        "thickness": 0.25,
+        "levels": "top"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "craftsman",
+ "hash": "ccd3cfe99846d41c",
+ "name": "Craftsman (American bungalow)",
+ "name_zh": "工匠式（美国平房）",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0
+}

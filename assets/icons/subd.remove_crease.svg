@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RemoveCrease (sharpness group): the grey shape rounded over the top, the old sharp ridge an orange dashed line struck through -->
+  <path d="M2.5 20 C3 8, 7 3.5, 12 3.5 C17 3.5, 21 8, 21.5 20 Z" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/><path d="M12 4 V20" fill="none" stroke="#F08C00" stroke-width="1.6" stroke-dasharray="1.8 1.4"/><path d="M8 15 L16 9" fill="none" stroke="#F08C00" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

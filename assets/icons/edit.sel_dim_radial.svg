@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelDimRadial: an ink arrow; an ink circle, a yellow radius line with an arrow and a yellow R -->
+  <circle cx="16.5" cy="7" r="5.5" fill="none" stroke="#2B2F36" stroke-width="1.1"/><path d="M16.5 7 L20.2 3.3" stroke="#F2C200" stroke-width="1.6"/><path d="M20.9 2.6 L18.4 3.3 L20.2 5.1 Z" fill="#F2C200"/><circle cx="16.5" cy="7" r="0.9" fill="#2B2F36"/><path d="M10 6 V1.5 H11.6 C12.9 1.5 12.9 3.6 11.6 3.6 H10 M11.4 3.6 L12.9 6" fill="none" stroke="#F2C200" stroke-width="1.1" stroke-linejoin="round"/><path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

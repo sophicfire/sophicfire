@@ -1,0 +1,57 @@
+{
+ "id": "n_subd_03_thick_plate",
+ "category": "subd",
+ "source": "new (batch 30)",
+ "prompt": "A SubD plane 40 x 40 from the origin with 4 x 4 faces, given a thickness of 3 so it becomes one closed SubD.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "count": 1,
+    "size_range": [
+     [
+      39,
+      41
+     ],
+     [
+      39,
+      41
+     ],
+     [
+      2.9,
+      3.1
+     ]
+    ]
+   }
+  ],
+  "count": [
+   1,
+   2
+  ]
+ },
+ "reference": [
+  "SubDPlane XFaces=4 YFaces=4 0,0,0 40,40,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "OffsetSubD Solid=Yes 3",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

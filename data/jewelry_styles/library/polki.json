@@ -1,0 +1,121 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "polki",
+ "parent": "kundan",
+ "about": {
+  "name": "Polki",
+  "name_zh": "Polki（原钻片）",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "world",
+  "period": "Mughal to today",
+  "region": "India",
+  "aliases": [
+   "polki",
+   "uncut diamond",
+   "原钻",
+   "原钻片"
+  ],
+  "summary": "Large uncut diamonds: flat irregular slices with natural outlines, foil-backed and closed in, each sunk in a broad raised gold collar, a few of them round a big centre slice.",
+  "summary_zh": "大的未切钻石：不规则的平片保留天然轮廓，背面垫箔封闭，每片埋在一圈宽而凸起的金领里，几片围着一块大的中心片。",
+  "features": [
+   "flat diamond slices with irregular natural outlines",
+   "few and large: a big centre slice and a ring of lesser ones",
+   "each sunk in a broad raised gold collar, closed behind",
+   "white stones, little colour"
+  ],
+  "features_zh": [
+   "平的钻石片，不规则的天然轮廓",
+   "少而大：一块大中心片加一圈小一些的",
+   "每片埋在一圈宽而凸起的金领里，背面封闭",
+   "白石，颜色少"
+  ],
+  "principles": [
+   "The diamond is shown as it came from the ground, flat and uncut, its outline its own.",
+   "Foil behind and gold round it bring up its light."
+  ],
+  "principles_zh": [
+   "钻石保持从地下出来的样子，平的、不切，轮廓是它自己的。",
+   "背后的箔和周围的金把它的光托出来。"
+  ],
+  "references": [
+   "Polki (uncut diamond) jewellery of Mughal and later Indian courts (tradition reference)"
+  ],
+  "keywords": [
+   "polki",
+   "uncut diamond",
+   "flat diamond",
+   "foil",
+   "collar",
+   "原钻",
+   "未切钻"
+  ],
+  "related": [
+   "kundan",
+   "georgian"
+  ],
+  "differs_from": [
+   "against kundan: a few large irregular diamond slices each in a broad raised collar; not many small coloured stones packed level into a mosaic",
+   "against georgian: flat irregular slices in broad collars; not round rose cuts in crimped cups on stems"
+  ],
+  "differs_from_zh": [
+   "对 kundan：几块大的不规则钻石片，各有一圈宽的凸起金领；不是很多小彩石平拼的马赛克",
+   "对乔治时期：不规则的平片在宽金领里；不是枝上压齿杯里的圆玫瑰切"
+  ],
+  "typical": [
+   "rings with a single big slice, chokers, earrings 15-40 mm; slices 5-15 mm, collars 0.8-1.2 mm"
+  ],
+  "typical_zh": [
+   "一大片的戒指、颈链、15–40 毫米的耳饰；钻片 5–15 毫米，金领 0.8–1.2 毫米"
+  ],
+  "materials": [
+   "22K gold, foil-backed uncut diamonds, enamel on the back"
+  ],
+  "materials_zh": [
+   "22K 金，垫箔的未切钻石，背面珐琅"
+  ]
+ },
+ "piece": {
+  "metal": "22K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "cushion",
+    "thickness": 1.0,
+    "size": 0.95
+   },
+   {
+    "move": "foil_set",
+    "pattern": "slices",
+    "count": 6,
+    "rim": 0.9,
+    "raised": 0.35,
+    "stone": "Diamond"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "fancy_share",
+    "min": 0.88,
+    "what": "most stones not round brilliants (at least 0.88)",
+    "what_zh": "多数不是圆钻（≥ 0.88）"
+   },
+   {
+    "measure": "stone_count",
+    "max": 7,
+    "what": "at most 7 stones",
+    "what_zh": "最多 7 颗石头"
+   },
+   {
+    "measure": "straight_share",
+    "min": 0.6,
+    "what": "mostly flat faces (at least 0.6)",
+    "what_zh": "多为平面（≥ 0.6）"
+   }
+  ]
+ }
+}

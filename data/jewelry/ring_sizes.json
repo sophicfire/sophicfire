@@ -1,0 +1,1217 @@
+{
+ "_note": "docs/commands/jewelry.md (batch 18): ring sizes for RingSize and RingShank, written by DNURBS from the public sizing rules (each standard's rule is given). Diameters and circumferences are of the inside of the ring, in millimetres. Edit freely; a copy in <settings>/jewelry/ring_sizes.json is read instead of this one.",
+ "standards": [
+  {
+   "id": "US",
+   "name": "United States and Canada",
+   "rule": "Inside diameter = 11.63 mm + 0.8128 mm per size (a whole size is 0.032 inch); quarter sizes.",
+   "sizes": [
+    {
+     "size": "1",
+     "diameter": 12.44,
+     "circumference": 39.09
+    },
+    {
+     "size": "1.25",
+     "diameter": 12.65,
+     "circumference": 39.73
+    },
+    {
+     "size": "1.5",
+     "diameter": 12.85,
+     "circumference": 40.37
+    },
+    {
+     "size": "1.75",
+     "diameter": 13.05,
+     "circumference": 41.01
+    },
+    {
+     "size": "2",
+     "diameter": 13.26,
+     "circumference": 41.64
+    },
+    {
+     "size": "2.25",
+     "diameter": 13.46,
+     "circumference": 42.28
+    },
+    {
+     "size": "2.5",
+     "diameter": 13.66,
+     "circumference": 42.92
+    },
+    {
+     "size": "2.75",
+     "diameter": 13.87,
+     "circumference": 43.56
+    },
+    {
+     "size": "3",
+     "diameter": 14.07,
+     "circumference": 44.2
+    },
+    {
+     "size": "3.25",
+     "diameter": 14.27,
+     "circumference": 44.84
+    },
+    {
+     "size": "3.5",
+     "diameter": 14.47,
+     "circumference": 45.47
+    },
+    {
+     "size": "3.75",
+     "diameter": 14.68,
+     "circumference": 46.11
+    },
+    {
+     "size": "4",
+     "diameter": 14.88,
+     "circumference": 46.75
+    },
+    {
+     "size": "4.25",
+     "diameter": 15.08,
+     "circumference": 47.39
+    },
+    {
+     "size": "4.5",
+     "diameter": 15.29,
+     "circumference": 48.03
+    },
+    {
+     "size": "4.75",
+     "diameter": 15.49,
+     "circumference": 48.67
+    },
+    {
+     "size": "5",
+     "diameter": 15.69,
+     "circumference": 49.3
+    },
+    {
+     "size": "5.25",
+     "diameter": 15.9,
+     "circumference": 49.94
+    },
+    {
+     "size": "5.5",
+     "diameter": 16.1,
+     "circumference": 50.58
+    },
+    {
+     "size": "5.75",
+     "diameter": 16.3,
+     "circumference": 51.22
+    },
+    {
+     "size": "6",
+     "diameter": 16.51,
+     "circumference": 51.86
+    },
+    {
+     "size": "6.25",
+     "diameter": 16.71,
+     "circumference": 52.5
+    },
+    {
+     "size": "6.5",
+     "diameter": 16.91,
+     "circumference": 53.13
+    },
+    {
+     "size": "6.75",
+     "diameter": 17.12,
+     "circumference": 53.77
+    },
+    {
+     "size": "7",
+     "diameter": 17.32,
+     "circumference": 54.41
+    },
+    {
+     "size": "7.25",
+     "diameter": 17.52,
+     "circumference": 55.05
+    },
+    {
+     "size": "7.5",
+     "diameter": 17.73,
+     "circumference": 55.69
+    },
+    {
+     "size": "7.75",
+     "diameter": 17.93,
+     "circumference": 56.33
+    },
+    {
+     "size": "8",
+     "diameter": 18.13,
+     "circumference": 56.96
+    },
+    {
+     "size": "8.25",
+     "diameter": 18.34,
+     "circumference": 57.6
+    },
+    {
+     "size": "8.5",
+     "diameter": 18.54,
+     "circumference": 58.24
+    },
+    {
+     "size": "8.75",
+     "diameter": 18.74,
+     "circumference": 58.88
+    },
+    {
+     "size": "9",
+     "diameter": 18.95,
+     "circumference": 59.52
+    },
+    {
+     "size": "9.25",
+     "diameter": 19.15,
+     "circumference": 60.16
+    },
+    {
+     "size": "9.5",
+     "diameter": 19.35,
+     "circumference": 60.79
+    },
+    {
+     "size": "9.75",
+     "diameter": 19.55,
+     "circumference": 61.43
+    },
+    {
+     "size": "10",
+     "diameter": 19.76,
+     "circumference": 62.07
+    },
+    {
+     "size": "10.25",
+     "diameter": 19.96,
+     "circumference": 62.71
+    },
+    {
+     "size": "10.5",
+     "diameter": 20.16,
+     "circumference": 63.35
+    },
+    {
+     "size": "10.75",
+     "diameter": 20.37,
+     "circumference": 63.99
+    },
+    {
+     "size": "11",
+     "diameter": 20.57,
+     "circumference": 64.63
+    },
+    {
+     "size": "11.25",
+     "diameter": 20.77,
+     "circumference": 65.26
+    },
+    {
+     "size": "11.5",
+     "diameter": 20.98,
+     "circumference": 65.9
+    },
+    {
+     "size": "11.75",
+     "diameter": 21.18,
+     "circumference": 66.54
+    },
+    {
+     "size": "12",
+     "diameter": 21.38,
+     "circumference": 67.18
+    },
+    {
+     "size": "12.25",
+     "diameter": 21.59,
+     "circumference": 67.82
+    },
+    {
+     "size": "12.5",
+     "diameter": 21.79,
+     "circumference": 68.46
+    },
+    {
+     "size": "12.75",
+     "diameter": 21.99,
+     "circumference": 69.09
+    },
+    {
+     "size": "13",
+     "diameter": 22.2,
+     "circumference": 69.73
+    },
+    {
+     "size": "13.25",
+     "diameter": 22.4,
+     "circumference": 70.37
+    },
+    {
+     "size": "13.5",
+     "diameter": 22.6,
+     "circumference": 71.01
+    },
+    {
+     "size": "13.75",
+     "diameter": 22.81,
+     "circumference": 71.65
+    },
+    {
+     "size": "14",
+     "diameter": 23.01,
+     "circumference": 72.29
+    },
+    {
+     "size": "14.25",
+     "diameter": 23.21,
+     "circumference": 72.92
+    },
+    {
+     "size": "14.5",
+     "diameter": 23.42,
+     "circumference": 73.56
+    },
+    {
+     "size": "14.75",
+     "diameter": 23.62,
+     "circumference": 74.2
+    },
+    {
+     "size": "15",
+     "diameter": 23.82,
+     "circumference": 74.84
+    },
+    {
+     "size": "15.25",
+     "diameter": 24.03,
+     "circumference": 75.48
+    },
+    {
+     "size": "15.5",
+     "diameter": 24.23,
+     "circumference": 76.12
+    },
+    {
+     "size": "15.75",
+     "diameter": 24.43,
+     "circumference": 76.75
+    },
+    {
+     "size": "16",
+     "diameter": 24.63,
+     "circumference": 77.39
+    }
+   ]
+  },
+  {
+   "id": "EU",
+   "name": "Europe (ISO 8653)",
+   "rule": "The size is the inside circumference in millimetres.",
+   "sizes": [
+    {
+     "size": "41",
+     "diameter": 13.05,
+     "circumference": 41.0
+    },
+    {
+     "size": "42",
+     "diameter": 13.37,
+     "circumference": 42.0
+    },
+    {
+     "size": "43",
+     "diameter": 13.69,
+     "circumference": 43.0
+    },
+    {
+     "size": "44",
+     "diameter": 14.01,
+     "circumference": 44.0
+    },
+    {
+     "size": "45",
+     "diameter": 14.32,
+     "circumference": 45.0
+    },
+    {
+     "size": "46",
+     "diameter": 14.64,
+     "circumference": 46.0
+    },
+    {
+     "size": "47",
+     "diameter": 14.96,
+     "circumference": 47.0
+    },
+    {
+     "size": "48",
+     "diameter": 15.28,
+     "circumference": 48.0
+    },
+    {
+     "size": "49",
+     "diameter": 15.6,
+     "circumference": 49.0
+    },
+    {
+     "size": "50",
+     "diameter": 15.92,
+     "circumference": 50.0
+    },
+    {
+     "size": "51",
+     "diameter": 16.23,
+     "circumference": 51.0
+    },
+    {
+     "size": "52",
+     "diameter": 16.55,
+     "circumference": 52.0
+    },
+    {
+     "size": "53",
+     "diameter": 16.87,
+     "circumference": 53.0
+    },
+    {
+     "size": "54",
+     "diameter": 17.19,
+     "circumference": 54.0
+    },
+    {
+     "size": "55",
+     "diameter": 17.51,
+     "circumference": 55.0
+    },
+    {
+     "size": "56",
+     "diameter": 17.83,
+     "circumference": 56.0
+    },
+    {
+     "size": "57",
+     "diameter": 18.14,
+     "circumference": 57.0
+    },
+    {
+     "size": "58",
+     "diameter": 18.46,
+     "circumference": 58.0
+    },
+    {
+     "size": "59",
+     "diameter": 18.78,
+     "circumference": 59.0
+    },
+    {
+     "size": "60",
+     "diameter": 19.1,
+     "circumference": 60.0
+    },
+    {
+     "size": "61",
+     "diameter": 19.42,
+     "circumference": 61.0
+    },
+    {
+     "size": "62",
+     "diameter": 19.74,
+     "circumference": 62.0
+    },
+    {
+     "size": "63",
+     "diameter": 20.05,
+     "circumference": 63.0
+    },
+    {
+     "size": "64",
+     "diameter": 20.37,
+     "circumference": 64.0
+    },
+    {
+     "size": "65",
+     "diameter": 20.69,
+     "circumference": 65.0
+    },
+    {
+     "size": "66",
+     "diameter": 21.01,
+     "circumference": 66.0
+    },
+    {
+     "size": "67",
+     "diameter": 21.33,
+     "circumference": 67.0
+    },
+    {
+     "size": "68",
+     "diameter": 21.65,
+     "circumference": 68.0
+    },
+    {
+     "size": "69",
+     "diameter": 21.96,
+     "circumference": 69.0
+    },
+    {
+     "size": "70",
+     "diameter": 22.28,
+     "circumference": 70.0
+    },
+    {
+     "size": "71",
+     "diameter": 22.6,
+     "circumference": 71.0
+    },
+    {
+     "size": "72",
+     "diameter": 22.92,
+     "circumference": 72.0
+    },
+    {
+     "size": "73",
+     "diameter": 23.24,
+     "circumference": 73.0
+    },
+    {
+     "size": "74",
+     "diameter": 23.55,
+     "circumference": 74.0
+    },
+    {
+     "size": "75",
+     "diameter": 23.87,
+     "circumference": 75.0
+    },
+    {
+     "size": "76",
+     "diameter": 24.19,
+     "circumference": 76.0
+    }
+   ]
+  },
+  {
+   "id": "UK",
+   "name": "United Kingdom, Ireland and Australia",
+   "rule": "Letters: A is 37.8 mm round the inside, each letter 1.25 mm more, half letters between; Z+1 to Z+4 go on in whole steps.",
+   "sizes": [
+    {
+     "size": "A",
+     "diameter": 12.03,
+     "circumference": 37.8
+    },
+    {
+     "size": "A1/2",
+     "diameter": 12.23,
+     "circumference": 38.42
+    },
+    {
+     "size": "B",
+     "diameter": 12.43,
+     "circumference": 39.05
+    },
+    {
+     "size": "B1/2",
+     "diameter": 12.63,
+     "circumference": 39.67
+    },
+    {
+     "size": "C",
+     "diameter": 12.83,
+     "circumference": 40.3
+    },
+    {
+     "size": "C1/2",
+     "diameter": 13.03,
+     "circumference": 40.92
+    },
+    {
+     "size": "D",
+     "diameter": 13.23,
+     "circumference": 41.55
+    },
+    {
+     "size": "D1/2",
+     "diameter": 13.42,
+     "circumference": 42.17
+    },
+    {
+     "size": "E",
+     "diameter": 13.62,
+     "circumference": 42.8
+    },
+    {
+     "size": "E1/2",
+     "diameter": 13.82,
+     "circumference": 43.42
+    },
+    {
+     "size": "F",
+     "diameter": 14.02,
+     "circumference": 44.05
+    },
+    {
+     "size": "F1/2",
+     "diameter": 14.22,
+     "circumference": 44.67
+    },
+    {
+     "size": "G",
+     "diameter": 14.42,
+     "circumference": 45.3
+    },
+    {
+     "size": "G1/2",
+     "diameter": 14.62,
+     "circumference": 45.92
+    },
+    {
+     "size": "H",
+     "diameter": 14.82,
+     "circumference": 46.55
+    },
+    {
+     "size": "H1/2",
+     "diameter": 15.02,
+     "circumference": 47.17
+    },
+    {
+     "size": "I",
+     "diameter": 15.22,
+     "circumference": 47.8
+    },
+    {
+     "size": "I1/2",
+     "diameter": 15.41,
+     "circumference": 48.42
+    },
+    {
+     "size": "J",
+     "diameter": 15.61,
+     "circumference": 49.05
+    },
+    {
+     "size": "J1/2",
+     "diameter": 15.81,
+     "circumference": 49.67
+    },
+    {
+     "size": "K",
+     "diameter": 16.01,
+     "circumference": 50.3
+    },
+    {
+     "size": "K1/2",
+     "diameter": 16.21,
+     "circumference": 50.92
+    },
+    {
+     "size": "L",
+     "diameter": 16.41,
+     "circumference": 51.55
+    },
+    {
+     "size": "L1/2",
+     "diameter": 16.61,
+     "circumference": 52.17
+    },
+    {
+     "size": "M",
+     "diameter": 16.81,
+     "circumference": 52.8
+    },
+    {
+     "size": "M1/2",
+     "diameter": 17.01,
+     "circumference": 53.42
+    },
+    {
+     "size": "N",
+     "diameter": 17.2,
+     "circumference": 54.05
+    },
+    {
+     "size": "N1/2",
+     "diameter": 17.4,
+     "circumference": 54.67
+    },
+    {
+     "size": "O",
+     "diameter": 17.6,
+     "circumference": 55.3
+    },
+    {
+     "size": "O1/2",
+     "diameter": 17.8,
+     "circumference": 55.92
+    },
+    {
+     "size": "P",
+     "diameter": 18.0,
+     "circumference": 56.55
+    },
+    {
+     "size": "P1/2",
+     "diameter": 18.2,
+     "circumference": 57.17
+    },
+    {
+     "size": "Q",
+     "diameter": 18.4,
+     "circumference": 57.8
+    },
+    {
+     "size": "Q1/2",
+     "diameter": 18.6,
+     "circumference": 58.42
+    },
+    {
+     "size": "R",
+     "diameter": 18.8,
+     "circumference": 59.05
+    },
+    {
+     "size": "R1/2",
+     "diameter": 19.0,
+     "circumference": 59.67
+    },
+    {
+     "size": "S",
+     "diameter": 19.19,
+     "circumference": 60.3
+    },
+    {
+     "size": "S1/2",
+     "diameter": 19.39,
+     "circumference": 60.92
+    },
+    {
+     "size": "T",
+     "diameter": 19.59,
+     "circumference": 61.55
+    },
+    {
+     "size": "T1/2",
+     "diameter": 19.79,
+     "circumference": 62.17
+    },
+    {
+     "size": "U",
+     "diameter": 19.99,
+     "circumference": 62.8
+    },
+    {
+     "size": "U1/2",
+     "diameter": 20.19,
+     "circumference": 63.42
+    },
+    {
+     "size": "V",
+     "diameter": 20.39,
+     "circumference": 64.05
+    },
+    {
+     "size": "V1/2",
+     "diameter": 20.59,
+     "circumference": 64.67
+    },
+    {
+     "size": "W",
+     "diameter": 20.79,
+     "circumference": 65.3
+    },
+    {
+     "size": "W1/2",
+     "diameter": 20.98,
+     "circumference": 65.92
+    },
+    {
+     "size": "X",
+     "diameter": 21.18,
+     "circumference": 66.55
+    },
+    {
+     "size": "X1/2",
+     "diameter": 21.38,
+     "circumference": 67.17
+    },
+    {
+     "size": "Y",
+     "diameter": 21.58,
+     "circumference": 67.8
+    },
+    {
+     "size": "Y1/2",
+     "diameter": 21.78,
+     "circumference": 68.42
+    },
+    {
+     "size": "Z",
+     "diameter": 21.98,
+     "circumference": 69.05
+    },
+    {
+     "size": "Z+1",
+     "diameter": 22.38,
+     "circumference": 70.3
+    },
+    {
+     "size": "Z+2",
+     "diameter": 22.78,
+     "circumference": 71.55
+    },
+    {
+     "size": "Z+3",
+     "diameter": 23.17,
+     "circumference": 72.8
+    },
+    {
+     "size": "Z+4",
+     "diameter": 23.57,
+     "circumference": 74.05
+    }
+   ]
+  },
+  {
+   "id": "JP",
+   "name": "Japan",
+   "rule": "Inside diameter = 13 mm for size 1, one third of a millimetre more for each size.",
+   "sizes": [
+    {
+     "size": "1",
+     "diameter": 13.0,
+     "circumference": 40.84
+    },
+    {
+     "size": "2",
+     "diameter": 13.33,
+     "circumference": 41.89
+    },
+    {
+     "size": "3",
+     "diameter": 13.67,
+     "circumference": 42.94
+    },
+    {
+     "size": "4",
+     "diameter": 14.0,
+     "circumference": 43.98
+    },
+    {
+     "size": "5",
+     "diameter": 14.33,
+     "circumference": 45.03
+    },
+    {
+     "size": "6",
+     "diameter": 14.67,
+     "circumference": 46.08
+    },
+    {
+     "size": "7",
+     "diameter": 15.0,
+     "circumference": 47.12
+    },
+    {
+     "size": "8",
+     "diameter": 15.33,
+     "circumference": 48.17
+    },
+    {
+     "size": "9",
+     "diameter": 15.67,
+     "circumference": 49.22
+    },
+    {
+     "size": "10",
+     "diameter": 16.0,
+     "circumference": 50.27
+    },
+    {
+     "size": "11",
+     "diameter": 16.33,
+     "circumference": 51.31
+    },
+    {
+     "size": "12",
+     "diameter": 16.67,
+     "circumference": 52.36
+    },
+    {
+     "size": "13",
+     "diameter": 17.0,
+     "circumference": 53.41
+    },
+    {
+     "size": "14",
+     "diameter": 17.33,
+     "circumference": 54.45
+    },
+    {
+     "size": "15",
+     "diameter": 17.67,
+     "circumference": 55.5
+    },
+    {
+     "size": "16",
+     "diameter": 18.0,
+     "circumference": 56.55
+    },
+    {
+     "size": "17",
+     "diameter": 18.33,
+     "circumference": 57.6
+    },
+    {
+     "size": "18",
+     "diameter": 18.67,
+     "circumference": 58.64
+    },
+    {
+     "size": "19",
+     "diameter": 19.0,
+     "circumference": 59.69
+    },
+    {
+     "size": "20",
+     "diameter": 19.33,
+     "circumference": 60.74
+    },
+    {
+     "size": "21",
+     "diameter": 19.67,
+     "circumference": 61.78
+    },
+    {
+     "size": "22",
+     "diameter": 20.0,
+     "circumference": 62.83
+    },
+    {
+     "size": "23",
+     "diameter": 20.33,
+     "circumference": 63.88
+    },
+    {
+     "size": "24",
+     "diameter": 20.67,
+     "circumference": 64.93
+    },
+    {
+     "size": "25",
+     "diameter": 21.0,
+     "circumference": 65.97
+    },
+    {
+     "size": "26",
+     "diameter": 21.33,
+     "circumference": 67.02
+    },
+    {
+     "size": "27",
+     "diameter": 21.67,
+     "circumference": 68.07
+    },
+    {
+     "size": "28",
+     "diameter": 22.0,
+     "circumference": 69.12
+    },
+    {
+     "size": "29",
+     "diameter": 22.33,
+     "circumference": 70.16
+    },
+    {
+     "size": "30",
+     "diameter": 22.67,
+     "circumference": 71.21
+    }
+   ]
+  },
+  {
+   "id": "HK",
+   "name": "Hong Kong",
+   "rule": "Inside circumference = size + 40 mm. Mandrels in use differ a little: check against your own.",
+   "sizes": [
+    {
+     "size": "5",
+     "diameter": 14.32,
+     "circumference": 45.0
+    },
+    {
+     "size": "6",
+     "diameter": 14.64,
+     "circumference": 46.0
+    },
+    {
+     "size": "7",
+     "diameter": 14.96,
+     "circumference": 47.0
+    },
+    {
+     "size": "8",
+     "diameter": 15.28,
+     "circumference": 48.0
+    },
+    {
+     "size": "9",
+     "diameter": 15.6,
+     "circumference": 49.0
+    },
+    {
+     "size": "10",
+     "diameter": 15.92,
+     "circumference": 50.0
+    },
+    {
+     "size": "11",
+     "diameter": 16.23,
+     "circumference": 51.0
+    },
+    {
+     "size": "12",
+     "diameter": 16.55,
+     "circumference": 52.0
+    },
+    {
+     "size": "13",
+     "diameter": 16.87,
+     "circumference": 53.0
+    },
+    {
+     "size": "14",
+     "diameter": 17.19,
+     "circumference": 54.0
+    },
+    {
+     "size": "15",
+     "diameter": 17.51,
+     "circumference": 55.0
+    },
+    {
+     "size": "16",
+     "diameter": 17.83,
+     "circumference": 56.0
+    },
+    {
+     "size": "17",
+     "diameter": 18.14,
+     "circumference": 57.0
+    },
+    {
+     "size": "18",
+     "diameter": 18.46,
+     "circumference": 58.0
+    },
+    {
+     "size": "19",
+     "diameter": 18.78,
+     "circumference": 59.0
+    },
+    {
+     "size": "20",
+     "diameter": 19.1,
+     "circumference": 60.0
+    },
+    {
+     "size": "21",
+     "diameter": 19.42,
+     "circumference": 61.0
+    },
+    {
+     "size": "22",
+     "diameter": 19.74,
+     "circumference": 62.0
+    },
+    {
+     "size": "23",
+     "diameter": 20.05,
+     "circumference": 63.0
+    },
+    {
+     "size": "24",
+     "diameter": 20.37,
+     "circumference": 64.0
+    },
+    {
+     "size": "25",
+     "diameter": 20.69,
+     "circumference": 65.0
+    },
+    {
+     "size": "26",
+     "diameter": 21.01,
+     "circumference": 66.0
+    },
+    {
+     "size": "27",
+     "diameter": 21.33,
+     "circumference": 67.0
+    },
+    {
+     "size": "28",
+     "diameter": 21.65,
+     "circumference": 68.0
+    },
+    {
+     "size": "29",
+     "diameter": 21.96,
+     "circumference": 69.0
+    },
+    {
+     "size": "30",
+     "diameter": 22.28,
+     "circumference": 70.0
+    }
+   ]
+  },
+  {
+   "id": "CN",
+   "name": "Mainland China",
+   "rule": "Inside circumference = size + 40 mm. Mandrels in use differ a little: check against your own.",
+   "sizes": [
+    {
+     "size": "5",
+     "diameter": 14.32,
+     "circumference": 45.0
+    },
+    {
+     "size": "6",
+     "diameter": 14.64,
+     "circumference": 46.0
+    },
+    {
+     "size": "7",
+     "diameter": 14.96,
+     "circumference": 47.0
+    },
+    {
+     "size": "8",
+     "diameter": 15.28,
+     "circumference": 48.0
+    },
+    {
+     "size": "9",
+     "diameter": 15.6,
+     "circumference": 49.0
+    },
+    {
+     "size": "10",
+     "diameter": 15.92,
+     "circumference": 50.0
+    },
+    {
+     "size": "11",
+     "diameter": 16.23,
+     "circumference": 51.0
+    },
+    {
+     "size": "12",
+     "diameter": 16.55,
+     "circumference": 52.0
+    },
+    {
+     "size": "13",
+     "diameter": 16.87,
+     "circumference": 53.0
+    },
+    {
+     "size": "14",
+     "diameter": 17.19,
+     "circumference": 54.0
+    },
+    {
+     "size": "15",
+     "diameter": 17.51,
+     "circumference": 55.0
+    },
+    {
+     "size": "16",
+     "diameter": 17.83,
+     "circumference": 56.0
+    },
+    {
+     "size": "17",
+     "diameter": 18.14,
+     "circumference": 57.0
+    },
+    {
+     "size": "18",
+     "diameter": 18.46,
+     "circumference": 58.0
+    },
+    {
+     "size": "19",
+     "diameter": 18.78,
+     "circumference": 59.0
+    },
+    {
+     "size": "20",
+     "diameter": 19.1,
+     "circumference": 60.0
+    },
+    {
+     "size": "21",
+     "diameter": 19.42,
+     "circumference": 61.0
+    },
+    {
+     "size": "22",
+     "diameter": 19.74,
+     "circumference": 62.0
+    },
+    {
+     "size": "23",
+     "diameter": 20.05,
+     "circumference": 63.0
+    },
+    {
+     "size": "24",
+     "diameter": 20.37,
+     "circumference": 64.0
+    },
+    {
+     "size": "25",
+     "diameter": 20.69,
+     "circumference": 65.0
+    },
+    {
+     "size": "26",
+     "diameter": 21.01,
+     "circumference": 66.0
+    },
+    {
+     "size": "27",
+     "diameter": 21.33,
+     "circumference": 67.0
+    },
+    {
+     "size": "28",
+     "diameter": 21.65,
+     "circumference": 68.0
+    },
+    {
+     "size": "29",
+     "diameter": 21.96,
+     "circumference": 69.0
+    },
+    {
+     "size": "30",
+     "diameter": 22.28,
+     "circumference": 70.0
+    }
+   ]
+  }
+ ]
+}

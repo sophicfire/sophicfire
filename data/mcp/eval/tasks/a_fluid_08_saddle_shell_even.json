@@ -1,0 +1,84 @@
+{
+ "id": "a_fluid_08_saddle_shell_even",
+ "judgement": true,
+ "prompt": "A saddle (hyperbolic paraboloid) roof shell over a 24000 x 24000 square plan from the origin: the corners at 0,0 and 24000,24000 sit at z 3000, the other two at z 9000, the roof straight between corners along each side. Make it one closed solid shell an even 250 thick (the roof surface thickened along its normal), saddle-shaped (negative Gaussian curvature) on its top and on its underside. Keep only the solid.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "closed saddle shell 250 thick",
+    "kind": "Brep",
+    "closed": true,
+    "mean_thickness": [
+     230,
+     262
+    ],
+    "size_range": [
+     [
+      23900,
+      24400
+     ],
+     [
+      23900,
+      24400
+     ],
+     [
+      6000,
+      6500
+     ]
+    ],
+    "has_faces": [
+     {
+      "label": "top and underside (and the thin edges) saddle-shaped",
+      "shape": "saddle",
+      "gaussian_sign": "negative",
+      "count": [
+       2,
+       null
+      ]
+     }
+    ],
+    "wall": {
+     "min": [
+      230,
+      262
+     ],
+     "max": [
+      240,
+      275
+     ]
+    }
+   }
+  ]
+ },
+ "reference": [
+  "SrfPt 0,0,3000 24000,0,9000 24000,24000,3000 0,24000,9000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "OffsetSrf Solid=Yes 250",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder curved-architecture tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AddGuide: a teal dashed line running corner to corner past the canvas, two control points on it, a small blue plus -->
+  <path d="M1 21 L21 1" stroke="#0E9AA7" stroke-width="1.5" stroke-dasharray="2.5 2" stroke-linecap="round" fill="none"/><rect x="5.5" y="15.5" width="3" height="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><rect x="13.5" y="7.5" width="3" height="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><path d="M18 16 v6 M15 19 h6" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round"/>
+</svg>

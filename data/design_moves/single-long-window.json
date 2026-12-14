@@ -1,0 +1,93 @@
+{
+  "id": "single-long-window",
+  "name": "One long window in a solid wall",
+  "name_zh": "整面实墙加一条长窗",
+  "what": "Makes the walls solid but for one long window at one level.",
+  "what_zh": "墙面整片是实的，只在一层开一条长长的窗。",
+  "found_by": {
+    "effect": [
+      "一整面白墙上一条长长的水平窗",
+      "横向的窗带",
+      "one long strip window in a blank wall",
+      "a single horizontal band of glass"
+    ],
+    "situation": [
+      "住宅、小型展馆",
+      "看风景的房间",
+      "a house or a small gallery",
+      "a room for a view"
+    ],
+    "problem": [
+      "窗多了立面就乱",
+      "想把景框成一幅横画",
+      "many windows make a busy facade",
+      "the view framed like a wide picture"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "low",
+      "slab"
+    ],
+    "storeys": [
+      1,
+      6
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "long_window",
+      "width": [
+        0.6,
+        0.85
+      ],
+      "height": [
+        0.6,
+        1.0
+      ],
+      "at": "middle"
+    }
+  ],
+  "fixed": [
+    "墙面大而干净",
+    "large clean wall surfaces"
+  ],
+  "pairs_with": [
+    "lifted-on-columns",
+    "carved-corner"
+  ],
+  "conflicts_with": [
+    "scattered-windows",
+    "thick-walls-deep-windows"
+  ],
+  "check": [
+    {
+      "measure": "window_wide",
+      "min": 3,
+      "what": "the window is long and low",
+      "what_zh": "窗又长又矮"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Villa Le Lac",
+      "architects": "Le Corbusier",
+      "year": 1924,
+      "learned": "One window eleven metres long turns a small house toward the whole lake."
+    },
+    {
+      "name": "Leça Swimming Pools",
+      "architects": "Álvaro Siza",
+      "year": 1966,
+      "learned": "A low long opening in a plain wall frames the sea."
+    }
+  ]
+}

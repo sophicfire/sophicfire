@@ -1,0 +1,13 @@
+{
+ "id": "jorn-utzon",
+ "hash": "bceb84176e39b4af",
+ "name": "Jørn Utzon",
+ "name_zh": "约恩·伍重",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit jorn-utzon: 4 of 4 pass\n  pass plinth_height 1.78 (at least 1) - a heavy platform below\n  pass roof_folds 4 (at least 2) - light roofs floating like sails\n  pass roof_pitch 45.2 (at least 8) - sloping roofs\n  pass window_ratio 0.171 (at most 0.35) - brick walls more than glass\n",
+ "seconds": 0
+}

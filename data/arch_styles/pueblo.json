@@ -1,0 +1,142 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "pueblo",
+  "parent": "neutral",
+  "about": {
+    "name": "Pueblo (adobe)",
+    "name_zh": "普韦布洛（生土）",
+    "period": "c. 900 onward; Pueblo Revival 1900 onward",
+    "region": "American Southwest (New Mexico, Arizona)",
+    "summary": "Earth-coloured adobe masses with soft rounded edges, stepped back in terraces, flat roofs on projecting timber beams (vigas), ladders and small deep windows.",
+    "summary_zh": "土色的生土体块，边角圆润，层层退台，平屋顶下伸出木梁头，梯子和小而深的窗。",
+    "principles": [
+      "Adobe (sun-dried earth) walls, thick and plastered by hand, so edges round off.",
+      "Rooms stack in stepped terraces; each roof is the terrace of the level above.",
+      "Flat roofs carried by round log beams whose ends project through the wall (vigas).",
+      "Small deep openings; earth colours; the building looks grown from the ground."
+    ],
+    "architects": ["John Gaw Meem (Pueblo Revival)", "Isaac Hamilton Rapp (Pueblo Revival)"],
+    "keywords": ["pueblo", "adobe", "taos", "santa fe", "viga", "earth", "terraced", "普韦布洛", "生土", "土坯", "陶斯"],
+    "related": ["spanish-colonial", "african-earth", "mediterranean"],
+    "works": [
+      {
+        "name": "Taos Pueblo",
+        "year": "c. 1000-1450",
+        "place": "New Mexico, USA",
+        "features": ["multi-storey adobe houses stepping back in terraces", "ladders between levels"]
+      },
+      {
+        "name": "Acoma Pueblo (Sky City)",
+        "year": "c. 1150 onward",
+        "place": "New Mexico, USA",
+        "features": ["adobe rows on a mesa top", "a great adobe mission church"]
+      },
+      {
+        "name": "La Fonda hotel",
+        "year": "1922, enlarged 1927-1929",
+        "place": "Santa Fe, USA",
+        "features": ["Pueblo Revival: stepped stuccoed masses with vigas and portales"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.0,
+    "typical_height": 2.8,
+    "top_height": 2.8,
+    "wall": 0.6,
+    "window_shape": 1.0
+  },
+  "massing": {
+    "ops": [{"op": "setback", "from": 1, "depth": 3.5, "sides": "S E"}]
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": false,
+    "ends": "none",
+    "vertical_align": false,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.08,
+    "sill": 0.9
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": [],
+    "_gaps": ["projecting vigas", "rounded edges", "ladders", "canales (roof spouts)"]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {"name": "adobe with earth plaster", "colour": "#b9875e"},
+    "base": {"name": "adobe", "colour": "#b07f57"},
+    "trim": {"name": "adobe", "colour": "#b9875e"},
+    "frame": {"name": "turquoise painted timber", "colour": "#3f8c8a"},
+    "roof": {"name": "earth roof", "colour": "#a77b55"},
+    "prompt": "terraced adobe pueblo, soft rounded earth walls, projecting log beams, turquoise doors, desert sky at sunset"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "terraces",
+        "min": 2,
+        "what": "stepped back in terraces",
+        "what_zh": "一级级退台"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.1,
+        "what": "small deep windows",
+        "what_zh": "小而深的窗"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat earth roofs",
+        "what_zh": "平的土屋顶"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.5,
+        "what": "thick adobe walls",
+        "what_zh": "厚土坯墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 4,
+    "storeys_min": 3,
+    "storeys_max": 5,
+    "size_min": 15,
+    "size_max": 45,
+    "what": "terraced earth blocks of two to five storeys",
+    "what_zh": "两到五层、一级级退台的土楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "small deep windows",
+        "shape": "square",
+        "size": 0.8,
+        "spacing": 4,
+        "wall": 0.6
+      },
+      {
+        "op": "terraces",
+        "name": "terraces stepping back",
+        "every": 1,
+        "depth": 3,
+        "on": "S E"
+      }
+    ]
+  }
+}

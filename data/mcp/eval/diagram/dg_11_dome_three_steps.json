@@ -1,0 +1,143 @@
+{
+ "id": "dg_11_dome_three_steps",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "从空模型做一组三步图解（不是方盒子）：“三步：圆形展厅 / 盖上穹顶 / 南边切开入口”。展厅直径 40 m、高 8 m，穹顶落在展厅顶上、高 12 m，入口宽 8 m。导出 {OUT}/dome.png，检查全过。",
+ "setup": [],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 1200,
+ "budget": 22,
+ "expect": {
+  "storyboard": {
+   "frames": [
+    3,
+    3
+   ],
+   "built": [
+    3,
+    3
+   ]
+  },
+  "draw": {
+   "args": {
+    "source": "storyboard"
+   },
+   "tiles": [
+    3,
+    3
+   ],
+   "checks_pass": true
+  },
+  "files": [
+   {
+    "path": "{OUT}/dome.png",
+    "kind": "png"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "sequence",
+    "show": false,
+    "sentence": "三步：圆形展厅 / 盖上穹顶 / 南边切开入口",
+    "steps": [
+     {
+      "title": "HALL  圆形展厅",
+      "caption": "直径 40 m、高 8 m 的圆形展厅"
+     },
+     {
+      "title": "DOME  盖上穹顶",
+      "caption": "展厅顶上落一个 12 m 高的穹顶"
+     },
+     {
+      "title": "ENTRANCE  切开入口",
+      "caption": "南边切开一个 8 m 宽的入口"
+     }
+    ]
+   }
+  },
+  "Cylinder 0,0,0 20000 8000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 0
+   }
+  },
+  "Ellipsoid 0,0,8000 20000,0,8000 0,20000,8000 12000",
+  "Box -21000,-21000,-6000 21000,21000,-6000 14000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 3
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 1
+   }
+  },
+  "Box -4000,-22000,-1000 4000,-15000,-1000 6000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 5
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 2
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "source": "storyboard",
+    "export": "{OUT}/dome.png"
+   }
+  }
+ ]
+}

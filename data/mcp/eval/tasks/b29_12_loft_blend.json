@@ -1,0 +1,86 @@
+{
+ "id": "b29_12_loft_blend",
+ "category": "curves_surfaces",
+ "source": "batch 29 task 12 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "Loft a surface between two curves: an arc-like curve through 0,0,0 / 10,0,3 / 20,0,0 and a straight line from 0,20,0 to 20,20,0. Make a flat surface (Plane) from 0,30,5 to 20,50,5, and join the loft's far edge to the near edge of the plane with a blend surface (BlendSrf).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "count": [
+     3,
+     3
+    ]
+   }
+  ],
+  "bbox": {
+   "kind": "Brep",
+   "min_range": [
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ]
+   ],
+   "max_range": [
+    [
+     19.5,
+     20.5
+    ],
+    [
+     49.5,
+     50.5
+    ],
+    [
+     4.9,
+     6
+    ]
+   ]
+  }
+ },
+ "reference": [
+  "InterpCrv 0,0,0 10,0,3 20,0,0 Enter",
+  "Line 0,20,0 20,20,0",
+  "SelAll",
+  "Loft Enter",
+  "Plane 0,30,5 20,50,5",
+  "BlendSrf",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 3,
+     "edge": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 4,
+     "edge": 0
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

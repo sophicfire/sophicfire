@@ -1,0 +1,56 @@
+{
+  "id": "queti",
+  "kind": "bracket",
+  "family": "chinese",
+  "name": "Que-ti brackets",
+  "name_zh": "雀替",
+  "describe": "A pair of que-ti brackets under a beam, either side of a column, their undersides curving up.",
+  "describe_zh": "柱两侧梁下的一对雀替，下沿向上弯。",
+  "aliases": [
+    "que-ti",
+    "queti",
+    "雀替"
+  ],
+  "params": {
+    "grade": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "what": "the cai-fen grade: one module is a fen of it",
+      "what_zh": "材等：一个模数是这一等材的一分"
+    },
+    "length": {
+      "type": "number",
+      "default": 90,
+      "what": "each bracket's length"
+    },
+    "height": {
+      "type": "number",
+      "default": 36,
+      "what": "its height"
+    },
+    "thickness": {
+      "type": "number",
+      "default": 12,
+      "what": "its thickness"
+    },
+    "gap": {
+      "type": "number",
+      "default": 36,
+      "what": "the column between them"
+    }
+  },
+  "instance": [
+    "length"
+  ],
+  "recipe": {
+    "builder": "style.queti",
+    "args": {
+      "length": "$length",
+      "height": "$height",
+      "thickness": "$thickness",
+      "gap": "$gap"
+    }
+  }
+}

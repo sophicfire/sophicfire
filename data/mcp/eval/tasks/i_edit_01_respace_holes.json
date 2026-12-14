@@ -1,0 +1,187 @@
+{
+ "id": "i_edit_01_respace_holes",
+ "category": "editing",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The plate in the model (120 x 40 x 6) has a row of four through holes of diameter 6 along y 20, 20 apart from x 20. Respace them 25 apart: the first (at x 20) stays, the others move along +X; the plate keeps its size and stays one solid.",
+ "setup": [
+  "Rectangle 0,0,0 120,40,0",
+  "Circle 20,20,0 3",
+  "Circle 40,20,0 3",
+  "Circle 60,20,0 3",
+  "Circle 80,20,0 3",
+  "SelAll",
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 6",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     120,
+     40,
+     6
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 28121.416,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       null,
+       20,
+       null
+      ],
+      "count": 4,
+      "tol": 0.05,
+      "row": {
+       "spacing": {
+        "value": 25,
+        "tol": 0.05
+       },
+       "axis": "x"
+      },
+      "label": "four d6 holes on y 20, 25 apart"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       20,
+       20,
+       3
+      ],
+      "tol": 0.05,
+      "label": "the first stays at x 20"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "MoveHole Copy=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     83,
+     20,
+     6
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "80,20,6"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "95,20,6"
+   }
+  },
+  "MoveHole Copy=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     63,
+     20,
+     6
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "60,20,6"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "70,20,6"
+   }
+  },
+  "MoveHole Copy=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     43,
+     20,
+     6
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "40,20,6"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "45,20,6"
+   }
+  }
+ ]
+}

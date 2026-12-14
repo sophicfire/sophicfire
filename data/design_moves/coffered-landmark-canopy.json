@@ -1,0 +1,177 @@
+{
+  "id": "coffered-landmark-canopy",
+  "index": 12,
+  "name": "A landmark canopy with a coffered underside",
+  "name_zh": "底面带格子的标志性雨棚",
+  "what": "A wide dark canopy floats over a tiny enclosed box, its underside a grid of inverted pyramids with lit seams and a few skylights.",
+  "what_zh": "一块很大的深色雨棚浮在小盒子上，底面一格格倒金字塔，格缝里有灯带，零星几格是天窗。",
+  "found_by": {
+    "effect": [
+      "一块很大的雨棚浮在小盒子上",
+      "底面是一格格倒金字塔，零星几格是天窗",
+      "a wide canopy over a tiny box",
+      "an underside of inverted pyramids with glowing seams and a few skylights"
+    ],
+    "situation": [
+      "公交站、换乘站、广场遮蔽、入口门廊",
+      "小建筑要做出城市标志",
+      "a bus station, a square's shelter or an entrance porch",
+      "a small building that must be a landmark"
+    ],
+    "problem": [
+      "封闭面积很小却要遮一大片",
+      "人抬头看到的底面要好看，晚上要有标识",
+      "a small enclosure sheltering a large area",
+      "an underside worth looking up at, a sign at night"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion",
+      "low",
+      "public"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "urban",
+      "street"
+    ]
+  },
+  "steps": [
+    {
+      "op": "thin_roof_slab",
+      "overhang": [
+        6,
+        8
+      ],
+      "thickness": [
+        0.5,
+        0.6
+      ],
+      "spacing": [
+        8,
+        12
+      ],
+      "column": [
+        0.3,
+        0.45
+      ],
+      "lift": [
+        1.5,
+        2.5
+      ],
+      "fit": {
+        "overhang": {
+          "of": "short",
+          "share": [
+            0.45,
+            0.65
+          ],
+          "min": 1.2,
+          "max": 8
+        },
+        "lift": {
+          "of": "height",
+          "share": [
+            0.12,
+            0.25
+          ],
+          "max": 2.5
+        },
+        "spacing": {
+          "of": "long",
+          "share": [
+            0.45,
+            0.6
+          ],
+          "min": 3,
+          "max": 12
+        },
+        "column": {
+          "of": "short",
+          "share": [
+            0.05,
+            0.07
+          ],
+          "min": 0.12,
+          "max": 0.45
+        },
+        "thickness": {
+          "of": "height",
+          "share": [
+            0.07,
+            0.1
+          ],
+          "min": 0.18,
+          "max": 0.6
+        }
+      }
+    },
+    {
+      "set": {
+        "elements.canopy": 0
+      }
+    }
+  ],
+  "fixed": [
+    "封闭部分很小、很简单",
+    "the enclosed part small and plain"
+  ],
+  "pairs_with": [
+    "thin-roof-on-slim-columns"
+  ],
+  "conflicts_with": [
+    "folded-plate-roof",
+    "central-dome"
+  ],
+  "check": [
+    {
+      "measure": "reach_out",
+      "kind": "roof slab",
+      "min": 5,
+      "fit": {
+        "of": "short",
+        "share": 0.4,
+        "min": 1.0,
+        "max": 5
+      },
+      "what": "the canopy reaches far past the box",
+      "what_zh": "雨棚远远伸出封闭部分"
+    }
+  ],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "coffered_canopy",
+      "what": "a coffered underside of inverted pyramids, lit seams and scattered skylights (cell, depth, shape, seams, skylights)",
+      "cases": 1
+    },
+    {
+      "op": "thin_roof_slab.supports",
+      "what": "carried from the core, a wall and a strut, or the perimeter instead of a ring of columns (also raked-piers)",
+      "cases": 3
+    },
+    {
+      "op": "thin_roof_slab.overhang",
+      "what": "an overhang up to about 12 m (now 8)",
+      "cases": 1
+    }
+  ],
+  "workaround": "The thin slab on slim columns runs now; the coffers and the core-carried support cannot be made yet.",
+  "workaround_zh": "现在能做细柱上的薄板雨棚；底面格子和核心筒悬挑还做不了。",
+  "cases": [
+    {
+      "name": "Intermodal Hub of Lousada",
+      "architects": "spaceworkers",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1035818/intermodal-hub-of-lousada-spaceworkers",
+      "learned": "A canopy 6-10 times the enclosed area at about 5.5 m, carried mostly from the core; 3 m inverted-pyramid coffers, one in six a skylight."
+    }
+  ]
+}

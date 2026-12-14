@@ -1,0 +1,56 @@
+{
+ "id": "b27_04_vase",
+ "category": "product",
+ "source": "batch 27/28 task 4 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A vase as a revolved surface about the Z axis: a smooth profile through radius 30 at z 0, 45 at z 60, 25 at z 140 and 35 at z 180, revolved a full turn, closed at the bottom (a flat base) and open at the top.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": false,
+    "min_range": [
+     [
+      -50,
+      -44
+     ],
+     [
+      -50,
+      -44
+     ],
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "max_range": [
+     [
+      44,
+      50
+     ],
+     [
+      44,
+      50
+     ],
+     [
+      179.5,
+      180.5
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "InterpCrv 30,0,0 45,0,60 25,0,140 35,0,180 Enter",
+  "Line 0,0,0 30,0,0",
+  "SelAll",
+  "Join",
+  "Revolve 0,0,0 0,0,10 360"
+ ]
+}

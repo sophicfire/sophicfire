@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- UntrimAll: the whole sheet again; everything the trims had cut away (a big corner and a hole) filled back in blue, the old trim lines dashed -->
+  <path d="M3 8 L17 4 L21 16 L7 20 Z" fill="#DCE7F7"/>
+  <path d="M18.3 7.9 L21 16 L13.2 18.2 Z" fill="#8DB7F2"/>
+  <ellipse cx="10" cy="12" rx="3" ry="2.1" fill="#8DB7F2"/>
+  <path d="M3 8 L17 4 L21 16 L7 20 Z" fill="none" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M18.3 7.9 L13.2 18.2" stroke="#1F6FEB" stroke-width="1.5" stroke-dasharray="2 1.3"/>
+  <ellipse cx="10" cy="12" rx="3" ry="2.1" fill="none" stroke="#1F6FEB" stroke-width="1.5" stroke-dasharray="2 1.3"/>
+</svg>

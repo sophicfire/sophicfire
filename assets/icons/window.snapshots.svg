@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Snapshots: a camera in front of two stacked photos -->
+  <rect x="8" y="2.5" width="13.5" height="9.5" fill="#FFFFFF" stroke="#8A9099" stroke-width="1.1"/>
+  <rect x="5.5" y="4.5" width="13.5" height="9.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <path d="M7 12.5 L10.5 8.5 L13 11 L15 9.5 L17.5 12.5 Z" fill="#7FB77E"/>
+  <rect x="2.5" y="12.5" width="12" height="9" rx="1.5" fill="#2B2F36"/>
+  <rect x="5" y="11" width="4" height="2" fill="#2B2F36"/>
+  <circle cx="8.5" cy="17" r="2.8" fill="#FFFFFF"/>
+  <circle cx="8.5" cy="17" r="1.6" fill="#1F6FEB"/>
+</svg>

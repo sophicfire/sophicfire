@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MoveTargetToObjects: an ink box with a blue target in its middle, an arrow coming in -->
+  <rect x="8" y="6" width="13" height="13" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/><circle cx="14.5" cy="12.5" r="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.4"/><path d="M10.8 12.5 H18.2 M14.5 8.8 V16.2" stroke="#1F6FEB" stroke-width="1.1"/><path d="M2 3 L7.5 8.5 M7.5 8.5 v-3 M7.5 8.5 h-3" stroke="#2B2F36" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</svg>

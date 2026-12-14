@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Universal CPlanes: three small viewports, dashed lines from each down to one shared blue grid -->
+  <rect x="1.5" y="2" width="6" height="4.5" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><rect x="9" y="2" width="6" height="4.5" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><rect x="16.5" y="2" width="6" height="4.5" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><path d="M4.5 6.5 L9 14 M12 6.5 V14 M19.5 6.5 L15 14" fill="none" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.4 1.2"/><path d="M8.5 14 L21.5 14 L17 21.5 L4 21.5 Z" fill="none" stroke="#1F6FEB" stroke-width="1.25" stroke-linejoin="round"/><path d="M12.8333 14 L8.33333 21.5 M7 16.5 L20 16.5 M17.1667 14 L12.6667 21.5 M5.5 19 L18.5 19" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-opacity="0.7"/>
+</svg>

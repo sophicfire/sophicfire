@@ -1,0 +1,136 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "andean-sheet-gold",
+ "about": {
+  "name": "Andean sheet goldwork",
+  "name_zh": "安第斯金片工艺",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "world",
+  "period": "first millennium BCE to 1500 CE",
+  "region": "the Andes (Peru, Colombia, Ecuador)",
+  "aliases": [
+   "andean gold",
+   "pre-columbian sheet gold",
+   "hammered sheet gold",
+   "安第斯金片",
+   "前哥伦布金片"
+  ],
+  "summary": "Gold hammered into thin sheet: a large flat disc or plaque with rows of dots pushed up from behind along its edge and in bands, and small spangles hanging on wire loops that move and flash.",
+  "summary_zh": "捶成薄片的金：一块大的平圆片或牌，背面顶出一排排小点沿着边和成带，下面用丝圈挂着小亮片，能动、能闪。",
+  "features": [
+   "thin flat hammered sheet, large in area",
+   "rows of small dots raised from behind along the edge and in bands",
+   "small discs (spangles) hanging on wire loops",
+   "no stones, no soldered wire ornament"
+  ],
+  "features_zh": [
+   "薄而平的捶打金片，面积大",
+   "背面顶起的小点沿边成排、成带",
+   "丝圈上挂的小圆片（亮片）",
+   "没有宝石，没有焊上去的丝饰"
+  ],
+  "principles": [
+   "Hammer the gold thin and let it move: the sheet catches light, the spangles shimmer.",
+   "Decoration is pushed into the sheet, not added to it."
+  ],
+  "principles_zh": [
+   "把金捶薄，让它会动：片接光，亮片闪烁。",
+   "装饰是顶进片里的，不是加上去的。"
+  ],
+  "references": [
+   "Hammered sheet goldwork of the ancient Andes (tradition reference; no ritual or sacred object reproduced)"
+  ],
+  "keywords": [
+   "andean",
+   "sheet gold",
+   "hammered",
+   "repousse dots",
+   "spangles",
+   "安第斯",
+   "金片",
+   "亮片"
+  ],
+  "related": [
+   "akan-cast-gold",
+   "repousse"
+  ],
+  "differs_from": [
+   "against akan-cast-gold: thin flat hammered sheet with pushed dots and hanging spangles; not a thick cast boss covered in thread spirals",
+   "against repousse: rows of tiny dots and moving spangles on a flat sheet, not big domes"
+  ],
+  "differs_from_zh": [
+   "对阿坎铸金：薄平的捶片、顶出的点和挂的亮片；不是满是线螺旋的厚铸鼓",
+   "对锤揲：平片上成排的小点和会动的亮片，不是大鼓包"
+  ],
+  "typical": [
+   "large ear discs, breast plaques and pendants 30-80 mm, beads; sheet 0.3-0.5 mm, dots 0.6-1 mm, spangles 3-5 mm"
+  ],
+  "typical_zh": [
+   "大的耳圆片、胸牌和吊坠 30–80 毫米、珠；片厚 0.3–0.5 毫米，点 0.6–1 毫米，亮片 3–5 毫米"
+  ],
+  "materials": [
+   "high-carat gold and gold-copper alloy (tumbaga), hammered and burnished"
+  ],
+  "materials_zh": [
+   "高成色金和金铜合金（tumbaga），捶打抛亮"
+  ]
+ },
+ "piece": {
+  "metal": "22K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 0.4,
+    "size": 1.0
+   },
+   {
+    "move": "dots",
+    "size": 0.9,
+    "rows": 2,
+    "height": 0.35
+   },
+   {
+    "move": "fringe",
+    "hang": "disc",
+    "count": 9,
+    "size": 3.0,
+    "across": 0.85,
+    "on": [
+     "pendant",
+     "earrings",
+     "bangle"
+    ]
+   },
+   {
+    "move": "hammered",
+    "parts": "plate"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "relief_share",
+    "min": 0.2,
+    "what": "raised relief covers at least 0.2 of the front",
+    "what_zh": "浮雕占正面 ≥ 0.2"
+   },
+   {
+    "measure": "wire_share",
+    "max": 0,
+    "what": "little wire (at most 0 of the front)",
+    "what_zh": "丝少（≤ 0）"
+   },
+   {
+    "measure": "depth",
+    "max": 0.87,
+    "what": "flat: under 0.87 mm of depth",
+    "what_zh": "平：深度 ≤ 0.87 毫米"
+   }
+  ]
+ }
+}

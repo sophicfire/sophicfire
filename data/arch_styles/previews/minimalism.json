@@ -1,0 +1,13 @@
+{
+ "id": "minimalism",
+ "hash": "ffcc2180be2f7360",
+ "name": "Minimalism (few openings, silence, light)",
+ "name_zh": "极简主义（少开口、安静、光）",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit minimalism: 4 of 4 pass\n  pass window_ratio 0.0591 (at most 0.3) - few openings in plain walls\n  pass opening_density 0.347 (at most 1.5) - fewer, larger, quieter openings\n  pass eave_overhang 0.04 (at most 0.1) - no eaves, no ornament\n  pass roof_pitch 0 (at most 2) - a flat roof\n",
+ "seconds": 0
+}

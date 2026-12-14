@@ -1,0 +1,16 @@
+{
+ "id": "peter-zumthor",
+ "hash": "84baf2c85970b035",
+ "name": "Peter Zumthor",
+ "name_zh": "彼得·卒姆托",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "reveal_depth: 0.12, needs at least 0.6 (0.48 short)",
+  "opening_density: 1.22, allows at most 0.6 (0.615 over)"
+ ],
+ "fit": "style_fit peter-zumthor: 3 of 5 pass\n  pass window_ratio 0.0258 (at most 0.15) - a closed monolith\n  pass wall_thickness 1 (at least 0.8) - very thick walls of one material\n  FAIL reveal_depth 0.12 (at least 0.6) - few openings set very deep; 0.12, needs at least 0.6 (0.48 short)\n  FAIL opening_density 1.22 (at most 0.6) - only a few openings; 1.22, allows at most 0.6 (0.615 over)\n  pass roof_pitch 0 (at most 3) - a flat roof slab on top\n",
+ "seconds": 0
+}

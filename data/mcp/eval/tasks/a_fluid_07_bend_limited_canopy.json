@@ -1,0 +1,120 @@
+{
+ "id": "a_fluid_07_bend_limited_canopy",
+ "judgement": true,
+ "setup": [
+  "InterpCrv 0,0,6000 15000,4000,6000 30000,0,6000 45000,-4000,6000 60000,0,6000 Enter"
+ ],
+ "prompt": "The curve in the model is the plan path of a glass canopy at z 6000 (an S running 60000 along X). Make the canopy one single surface swept along the whole path, about 6000 wide (3000 each side of the path), its cross-section a shallow arc rising about 200 at the middle (the edges at z 6000). The glass is cold-bent, so no part of the surface may bend tighter than a radius of 10000: measure the surface's curvature before you hand in. Keep the path curve.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "one canopy surface, nowhere tighter than radius 10000",
+    "kind": "Brep",
+    "closed": false,
+    "faces": 1,
+    "size_range": [
+     [
+      59000,
+      63500
+     ],
+     [
+      8000,
+      20000
+     ],
+     [
+      150,
+      450
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      5900,
+      6010
+     ]
+    ],
+    "curvature": {
+     "radius_min": [
+      10000,
+      null
+     ]
+    }
+   }
+  ]
+ },
+ "reference": [
+  "InterpCrv 0,-3000,6000 0,0,6200 0,3000,6000 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Sweep1",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "InterpCrv 0,-3000,6000 0,0,6440 0,3000,6000 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Sweep1",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder curved-architecture tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

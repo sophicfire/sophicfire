@@ -1,0 +1,125 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "tibetan",
+  "parent": "neutral",
+  "about": {
+    "name": "Tibetan (diaofang)",
+    "name_zh": "藏式碉房",
+    "period": "7th century onward",
+    "region": "Tibet, Qinghai, western Sichuan, Ladakh",
+    "summary": "Thick whitewashed stone walls leaning inward, flat roofs, black trapezoid window frames with small coloured eaves, a dark red band of twigs under the parapet on important buildings.",
+    "summary_zh": "刷白的厚石墙向内收分，平屋顶，梯形的黑窗套上有小的彩色窗楣，重要建筑的女儿墙下有一道深红的边玛草墙。",
+    "principles": [
+      "Massive stone or rammed earth walls battered inward, thick at the foot; small openings, fewer at the bottom.",
+      "Flat earth roofs on timber beams, parapets; the building often steps up a hillside.",
+      "Windows framed by black trapezoidal surrounds, with a small timber eave of coloured layers above.",
+      "A band of dark red tamarisk twigs (bianma) under the parapet marks monasteries and palaces; gilded ornaments on the roof.",
+      "Whitewash renewed every year; red for sacred halls, white for dwellings."
+    ],
+    "architects": [],
+    "keywords": [
+      "tibetan",
+      "tibet",
+      "diaofang",
+      "potala",
+      "lhasa",
+      "monastery",
+      "bianma",
+      "battered wall",
+      "藏式",
+      "西藏",
+      "碉房",
+      "布达拉宫",
+      "边玛墙",
+      "梯形窗"
+    ],
+    "related": ["aiwang", "yaodong"],
+    "works": [
+      {
+        "name": "Potala Palace",
+        "year": "1645-1694",
+        "place": "Lhasa, Tibet",
+        "features": [
+          "white and red palaces stepping up a ridge",
+          "a sea of trapezoid windows",
+          "the red band and gilded roofs on top"
+        ],
+        "overrides": {"materials": {"wall": {"name": "white and red wash", "colour": "#efece5"}}}
+      },
+      {
+        "name": "Jokhang Temple",
+        "year": "7th century onward",
+        "place": "Lhasa, Tibet",
+        "features": ["a courtyard temple with gilded roofs", "the red twig band and golden deer on the roof"]
+      },
+      {
+        "name": "Palcho Monastery Kumbum",
+        "year": "1427-1436",
+        "place": "Gyantse, Tibet",
+        "features": ["a stepped round stupa of many chapels"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.0,
+    "typical_height": 2.9,
+    "top_height": 2.9,
+    "wall": 0.9,
+    "window_shape": 1.1,
+    "ratios": ["1:1"]
+  },
+  "massing": {
+    "ops": [{"op": "setback", "from": -1, "depth": 1.5, "sides": "S E"}]
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "punched",
+    "base_projection": 0.25,
+    "string_course": false,
+    "cornice": 0.15,
+    "cornice_height": 0.9,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.12,
+    "sill": 1.0
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0.6,
+    "list": [],
+    "_gaps": [
+      "battered (leaning) walls",
+      "black trapezoid window surrounds",
+      "bianma twig band (the cornice stands in for it, in dark red)",
+      "gilded roof ornaments"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.6
+  },
+  "materials": {
+    "wall": {"name": "whitewashed stone", "colour": "#f0ede4"},
+    "base": {"name": "whitewashed stone", "colour": "#e6e2d7"},
+    "trim": {"name": "bianma twig band", "colour": "#6e2622"},
+    "frame": {"name": "black painted surround", "colour": "#1f1d1c"},
+    "glass": {"name": "dark window", "colour": "#2a2523", "transparency": 0.2},
+    "roof": {"name": "arga earth roof", "colour": "#b39a7b"},
+    "canopy": {"name": "coloured timber eave", "colour": "#8a3a2b"},
+    "plinth": {"name": "stone", "colour": "#8d867b"},
+    "prompt": "Tibetan whitewashed stone building, black trapezoid windows, dark red band under the parapet, thin air, deep blue sky"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "slope"
+  }
+}

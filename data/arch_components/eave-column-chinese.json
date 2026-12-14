@@ -1,0 +1,50 @@
+{
+  "id": "eave-column-chinese",
+  "kind": "column",
+  "family": "chinese",
+  "name": "Eave column",
+  "name_zh": "檐柱",
+  "describe": "An eave column (檐柱) on a stone base, 36 fen across (a tingtang hall's), narrowing a little, its top rounded back.",
+  "describe_zh": "檐柱：柱础上，径 36 分（厅堂），略有收分，柱头卷杀。",
+  "aliases": [
+    "eave-columns",
+    "eave-column",
+    "檐柱"
+  ],
+  "params": {
+    "grade": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "what": "the cai-fen grade: one module is a fen of it",
+      "what_zh": "材等：一个模数是这一等材的一分"
+    },
+    "diameter": {
+      "type": "number",
+      "default": 36,
+      "what": "across"
+    },
+    "height": {
+      "type": "number",
+      "default": 280,
+      "what": "its height"
+    },
+    "base": {
+      "type": "boolean",
+      "default": true,
+      "what": "a stone base"
+    }
+  },
+  "instance": [
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.eave_column",
+    "args": {
+      "diameter": "$diameter",
+      "height": "$height",
+      "base": "$base"
+    }
+  }
+}

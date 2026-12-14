@@ -1,0 +1,37 @@
+{
+  "_note": "docs/commands/remesh_retopo.md (batch 18): VoxelRemesh, RetopoDraw, ProjectToTarget, Polygroups, GroupsToCreases (QuadRemesh's new options need no entry). Mesh > Remesh and SubD > Retopology submenus; buttons at the end of Mesh Tools and SubD Tools. Retopo (retopology in levels, the user 2026-11-17) leads the Retopology submenu and the SubD Tools buttons; the Sculpt panel's Retopology button starts it.",
+  "commands": [
+    {"id": "mesh.voxel_remesh", "name": "VoxelRemesh", "status": "done"},
+    {"id": "subd.retopo", "name": "Retopo", "status": "done"},
+    {"id": "subd.retopo_draw", "name": "RetopoDraw", "status": "done"},
+    {"id": "subd.project_to_target", "name": "ProjectToTarget", "status": "done"},
+    {"id": "subd.polygroups", "name": "Polygroups", "status": "done"},
+    {"id": "subd.groups_to_creases", "name": "GroupsToCreases", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.mesh_remesh", "label": "Remesh", "parent": "menu.mesh", "separator_before": true, "items": [
+      {"name": "VoxelRemesh", "label": "Voxel Remesh"},
+      {"name": "Polygroups", "label": "Polygroups"}
+    ]},
+    {"id": "menu.subd_retopology", "label": "Retopology", "parent": "menu.sub_d", "separator_before": true, "items": [
+      {"name": "Retopo", "label": "Retopology in Levels"},
+      {"name": "RetopoDraw", "label": "Draw Retopology"},
+      {"name": "ProjectToTarget", "label": "Project to Target"},
+      {"separator": true},
+      {"name": "Polygroups", "label": "Polygroups"},
+      {"name": "GroupsToCreases", "label": "Groups to Creases"}
+    ]}
+  ],
+  "buttons": {
+    "tb.mesh_tools": [
+      {"left": "mesh.voxel_remesh", "right": null, "label": "Voxel remesh: one closed mesh of even triangles (overlaps merge, holes close)", "right_label": null}
+    ],
+    "tb.sub_d_tools": [
+      {"left": "subd.retopo", "right": null, "label": "Retopology in levels: a coarse quad cage of the object, refined and fitted a level at a time (NextLevel, Back, Done)", "right_label": null},
+      {"left": "subd.retopo_draw", "right": null, "label": "Draw retopology on an object: crossing lines become quads (Strip, Fill)", "right_label": null},
+      {"left": "subd.project_to_target", "right": null, "label": "Project a SubD or mesh onto a target, refining as it goes", "right_label": null},
+      {"left": "subd.polygroups", "right": null, "label": "Polygroups: group faces by angle, connection or selection", "right_label": null},
+      {"left": "subd.groups_to_creases", "right": null, "label": "Crease the borders between polygroups", "right_label": null}
+    ]
+  }
+}

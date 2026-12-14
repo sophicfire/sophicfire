@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FlowAlongSrf: a block on a flat sheet, and the same block lying on a curved sheet, bent with it -->
+  <path d="M1.75 18.5 L8 15.5 L13.5 18 L7.25 21.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M5 18.3 L8 16.9 L10.5 18.1 L7.5 19.6 Z" fill="#2B2F36" fill-opacity="0.45"/>
+  <path d="M9.5 13.5 C9.5 6.5 14 2.5 22 2.5 L22 9.5 C17 9.5 15 11.5 15 16 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M12.6 12.2 C12.9 8.3 15.4 6.3 19.6 5.9 L19.8 8.6 C16.9 8.8 15.4 10.2 15.2 12.9 Z" fill="#1E9E5A" stroke="#1E9E5A" stroke-width="1" stroke-linejoin="round"/>
+</svg>

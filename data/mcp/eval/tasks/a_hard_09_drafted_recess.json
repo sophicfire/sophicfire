@@ -1,0 +1,94 @@
+{
+ "id": "a_hard_09_drafted_recess",
+ "judgement": true,
+ "setup": [
+  "Box 0,0,0 20000,4000,0 12000"
+ ],
+ "prompt": "The model holds a facade block 20000 x 4000 x 12000 from the origin. Press a recessed panel into its south face (the face at y 0): 600 deep, its border inset 1500 from that face's edges, its four side walls drafted 10 degrees (the recess wider at the face than at its floor), and the rim where the walls meet the face chamfered 100.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "block with a drafted recess",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     20000,
+     4000,
+     12000
+    ],
+    "tol": 1,
+    "volume": [
+     855000000000.0,
+     875000000000.0
+    ],
+    "has_faces": [
+     {
+      "label": "the recess floor 600 in",
+      "type": "plane",
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "center_range": [
+       null,
+       [
+        599,
+        601
+       ],
+       null
+      ],
+      "size_range": [
+       [
+        16000,
+        17000
+       ],
+       null,
+       [
+        8000,
+        9000
+       ]
+      ]
+     },
+     {
+      "label": "top and bottom walls drafted 10 degrees",
+      "type": "plane",
+      "pitch": [
+       9.5,
+       10.5
+      ],
+      "count": [
+       2,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "recess",
+    "id": 1,
+    "face": 2,
+    "depth": 600,
+    "margin": 1500,
+    "draft": 10,
+    "finish": "chamfer",
+    "finish_size": 100
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "gunnar-asplund-classical",
+ "hash": "d9121496be9ee7db",
+ "name": "Gunnar Asplund, classical period (Nordic classicism)",
+ "name_zh": "冈纳·阿斯普朗德古典时期（北欧古典主义）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "columns: 0, needs at least 2 (2 short)"
+ ],
+ "fit": "style_fit gunnar-asplund-classical: 3 of 4 pass\n  pass roof_pitch 35.5 (at least 25) - a steep pyramid or hip roof\n  pass window_ratio 0.0572 (at most 0.15) - few small windows\n  FAIL columns 0 (at least 2) - a small portico of thin columns; 0, needs at least 2 (2 short)\n  pass wall_thickness 0.5 (at least 0.4) - thick rendered walls\n",
+ "seconds": 0.01
+}

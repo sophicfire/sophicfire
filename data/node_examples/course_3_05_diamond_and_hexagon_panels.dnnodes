@@ -1,0 +1,599 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_a_wave_x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_a_wave_y"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_a_curve_x"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_a_curve_y"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "surface_a"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_b_wave_x"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "point",
+   "x": 0,
+   "y": 908,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_b_wave_y"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 758,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_b_curve_x"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 908,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_b_curve_y"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 608,
+   "props": {
+    "name": "surface_b"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "number",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "Value": [
+     {
+      "n": 45
+     }
+    ]
+   },
+   "props": {
+    "name": "apart"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.x",
+   "x": 260,
+   "y": 1058,
+   "props": {
+    "name": "aside"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "xf.move",
+   "x": 780,
+   "y": 458,
+   "props": {
+    "name": "surface_b_moved"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "slider",
+   "x": 0,
+   "y": 3474,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "a_u"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "slider",
+   "x": 0,
+   "y": 3624,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "a_v"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "panel.diamond",
+   "x": 780,
+   "y": 2874,
+   "values": {
+    "Make": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "a_panels"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "slider",
+   "x": 0,
+   "y": 2416,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "b_u"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "slider",
+   "x": 0,
+   "y": 2566,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "b_v"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "panel.hexagon",
+   "x": 1040,
+   "y": 1366,
+   "values": {
+    "Make": [
+     {
+      "i": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "b_panels"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "panel.planarize",
+   "x": 1300,
+   "y": 1366,
+   "values": {
+    "Fix Borders": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "b_flat"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 8,
+   "in": "Points"
+  },
+  {
+   "from": 7,
+   "out": "Point",
+   "to": 9,
+   "in": "Points"
+  },
+  {
+   "from": 8,
+   "out": "Curve",
+   "to": 10,
+   "in": "A"
+  },
+  {
+   "from": 9,
+   "out": "Curve",
+   "to": 10,
+   "in": "B"
+  },
+  {
+   "from": 11,
+   "out": "Value",
+   "to": 12,
+   "in": "Factor"
+  },
+  {
+   "from": 10,
+   "out": "Surface",
+   "to": 13,
+   "in": "Geometry"
+  },
+  {
+   "from": 12,
+   "out": "Vector",
+   "to": 13,
+   "in": "Motion"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 16,
+   "in": "Surface"
+  },
+  {
+   "from": 14,
+   "out": "Value",
+   "to": 16,
+   "in": "U Count"
+  },
+  {
+   "from": 15,
+   "out": "Value",
+   "to": 16,
+   "in": "V Count"
+  },
+  {
+   "from": 13,
+   "out": "Geometry",
+   "to": 19,
+   "in": "Surface"
+  },
+  {
+   "from": 17,
+   "out": "Value",
+   "to": 19,
+   "in": "U Count"
+  },
+  {
+   "from": 18,
+   "out": "Value",
+   "to": 19,
+   "in": "V Count"
+  },
+  {
+   "from": 19,
+   "out": "Panels",
+   "to": 20,
+   "in": "Panels"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Surface (stand-in)",
+   "members": [6, 7, 8, 9, 10, 11, 12, 13],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Panels A",
+   "members": [14, 15, 16],
+   "note": "Panels on the surface.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Panels B",
+   "members": [17, 18, 19, 20],
+   "note": "Hexagon outlines on the surface, then made flat together (Planarize Panels): the corners on the surface's edges kept, the shared corners inside moved until every panel is flat, each filled as a flat surface. This surface is nearly developable (close to a cylinder), and on such a surface flat hexagons that share their corners cannot keep their shape: they narrow into strips. Flat hexagons hold their shape on a doubly curved, dome-like surface.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "n_parts_02_washer",
+ "category": "parts",
+ "source": "new (batch 30)",
+ "prompt": "A flat washer: outer diameter 20, inner diameter 10.5, thickness 2, lying on the XY plane centred at the origin.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -10,
+     -10,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     2
+    ],
+    "tol": 0.02,
+    "volume": {
+     "value": 455.1382356888213,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Tube 0,0,0 10 5.25 2"
+ ]
+}

@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExtractSubCrv: an ink curve kept whole, a thick blue copy of its middle piece lifted above it -->
+  <path d="M2 20 C5 11, 8 10, 9 12 C11 15, 13 15, 15 16 C17 19, 20 17, 22 10" stroke="#2B2F36" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M9 6 C11 9, 13 9, 15 10" stroke="#1F6FEB" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M12 9.5 V12.5" stroke="#1F6FEB" stroke-width="1" stroke-dasharray="1.2 1"/>
+</svg>

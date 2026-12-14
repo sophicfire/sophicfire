@@ -1,0 +1,89 @@
+{
+ "id": "n_edit_07_split",
+ "category": "editing",
+ "source": "new (batch 30)",
+ "prompt": "The model has a box 0,0,0 to 40,20,10. Split it into two closed solids at x = 10.",
+ "setup": [
+  "Box 0,0,0 40,20,0 10",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     10,
+     20,
+     10
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     10,
+     0,
+     0
+    ],
+    "size": [
+     30,
+     20,
+     10
+    ],
+    "tol": 0.01
+   }
+  ],
+  "kinds": {
+   "Brep": 2
+  }
+ },
+ "reference": [
+  "Box 10,-5,-5 50,25,-5 20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanSplit",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

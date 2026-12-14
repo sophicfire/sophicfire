@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ArchMove (Style Moves): a building block with a wall plate pulled out past its corner, a red slit of light cut in its face and a red arrow showing the plate pushed out (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M3 8.6 L10.4 12.3 L10.4 21.9 L3 18.2 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.4 12.3 L17.8 8.6 L17.8 18.2 L10.4 21.9 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M3 8.6 L10.4 4.9 L17.8 8.6 L10.4 12.3 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M14.6 9.4 L21.6 5.9 L21.6 17.2 L14.6 20.7 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M7.2 11.8 V18.6" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.4 3.4 L20.26 5.76 L18.82 2.9 Z" fill="#E8472B"/><path d="M17.6 5.3 L20.2 4" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

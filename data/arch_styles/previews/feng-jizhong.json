@@ -1,0 +1,16 @@
+{
+ "id": "feng-jizhong",
+ "hash": "d9bdabc1adbfcba1",
+ "name": "Feng Jizhong",
+ "name_zh": "冯纪忠",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "eave_overhang: 0.1, needs at least 1.2 (1.1 short)",
+  "storeys: 4, allows at most 2 (2 over)"
+ ],
+ "fit": "style_fit feng-jizhong: 2 of 4 pass\n  pass wall_beyond_mass 10.4 (at least 1) - free garden walls guide the walk\n  FAIL eave_overhang 0.1 (at least 1.2) - a broad floating roof; 0.1, needs at least 1.2 (1.1 short)\n  pass roof_pitch 21.4 (at least 20, at most 35) - pitched tile roofs\n  FAIL storeys 4 (at most 2) - low pavilions; 4, allows at most 2 (2 over)\n",
+ "seconds": 0.01
+}

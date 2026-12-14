@@ -1,0 +1,80 @@
+{
+ "id": "a_hard_13_shelled_pavilion",
+ "judgement": true,
+ "setup": [
+  "Box 0,0,0 8000,5000,0 3500"
+ ],
+ "prompt": "The model holds a pavilion block 8000 x 5000 x 3500 from the origin. Hollow it into a shell with walls, roof and floor an even 250 thick, open on its south face (y 0); it stays one closed solid.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "shell open to the south, 250 walls",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     8000,
+     5000,
+     3500
+    ],
+    "tol": 1,
+    "volume": {
+     "value": 33125000000,
+     "rel": 0.005
+    },
+    "wall": {
+     "min": [
+      240,
+      260
+     ]
+    },
+    "has_faces": [
+     {
+      "label": "the inside back wall 250 in",
+      "type": "plane",
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "center_range": [
+       null,
+       [
+        4749,
+        4751
+       ],
+       null
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Shell Thickness=250",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

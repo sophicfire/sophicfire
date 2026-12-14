@@ -1,0 +1,55 @@
+{
+  "id": "deep-eave",
+  "kind": "eave",
+  "family": "japanese",
+  "name": "Deep eave",
+  "name_zh": "深檐",
+  "describe": "A deep eave: a thin roof plate reaching far out, exposed rafters under it, a fascia.",
+  "describe_zh": "深檐：很深的薄屋檐，下面露出椽子，封檐板。",
+  "aliases": [
+    "deep-eave",
+    "deep-eaves",
+    "深檐"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 303,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "length": {
+      "type": "number",
+      "default": 24,
+      "what": "along the wall"
+    },
+    "depth": {
+      "type": "number",
+      "default": 4,
+      "what": "how far it reaches"
+    },
+    "pitch": {
+      "type": "angle",
+      "default": 22,
+      "what": "its slope"
+    },
+    "rafters": {
+      "type": "number",
+      "default": 1.5,
+      "what": "between rafters"
+    }
+  },
+  "instance": [
+    "depth"
+  ],
+  "recipe": {
+    "builder": "style.deep_eave",
+    "args": {
+      "length": "$length",
+      "depth": "$depth",
+      "pitch": "$pitch",
+      "rafters": "$rafters"
+    }
+  }
+}

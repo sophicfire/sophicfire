@@ -1,0 +1,69 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "wide-cuff",
+ "family": "bracelet",
+ "group": "close-relatives",
+ "about": {
+  "name": "Wide cuff",
+  "name_zh": "宽镯",
+  "summary": "A broad sheet of metal bent to an oval, open at the back; as wide as a third of the forearm's span.",
+  "summary_zh": "一块宽的金属片弯成椭圆，后面开口；宽到小臂的三分之一。",
+  "features": [
+   "wide: 25 or more",
+   "open at the back",
+   "plain cut ends"
+  ],
+  "features_zh": [
+   "宽：25 以上",
+   "后面开口",
+   "两头平切"
+  ],
+  "aliases": [
+   "broad cuff",
+   "宽手镯"
+  ],
+  "differs_from": [
+   "against an open cuff: five times as wide, no balls",
+   "against a bangle: open, flat"
+  ]
+ },
+ "params": {
+  "metal": "Ag925",
+  "inner": 60.0,
+  "oval": 0.82,
+  "profile": "Flat",
+  "band_width": 30.0,
+  "band_thickness": 1.6,
+  "gap": 30.0
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "cuff",
+   "made_by": "RingShank (flat), Scale, BooleanDifference",
+   "relation": "a flat band 30 wide, 1.6 thick, oval, open 30 at the back"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "band_open",
+    "min": 0.06,
+    "what": "open at the back",
+    "what_zh": "后面开口"
+   },
+   {
+    "measure": "band_width",
+    "min": 20,
+    "what": "wide",
+    "what_zh": "宽"
+   },
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "no stones",
+    "what_zh": "没有石头"
+   }
+  ]
+ }
+}

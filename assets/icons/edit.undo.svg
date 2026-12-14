@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Undo: an arrow turning back to the left -->
+  <path d="M8.5 9.5 H15 A5 5 0 0 1 15 19.5 H10" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.5 5 L4 9.5 L8.5 14" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

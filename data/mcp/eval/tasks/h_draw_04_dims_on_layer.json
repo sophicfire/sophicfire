@@ -1,0 +1,110 @@
+{
+ "id": "h_draw_04_dims_on_layer",
+ "category": "drawings",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a flat drawing of a slot: two semicircles of radius 10 joined by two straight lines, 80 long from end to end along X and 20 wide. Dimension its overall length (80) and its width (20) with linear dimensions, and the radius of one of its round ends; put the three dimensions on a new layer named Dims (the drawing stays on Default).",
+ "setup": [
+  "Arc 10,10,0 10,0,0 -180",
+  "Arc 70,10,0 70,0,0 180",
+  "Line 10,0,0 70,0,0",
+  "Line 10,20,0 70,20,0",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "length 80 on Dims",
+    "kind": "dimension",
+    "value": {
+     "value": 80,
+     "tol": 0.01
+    },
+    "layer": "Dims"
+   },
+   {
+    "label": "width 20 on Dims",
+    "kind": "dimension",
+    "value": {
+     "value": 20,
+     "tol": 0.01
+    },
+    "layer": "Dims"
+   },
+   {
+    "label": "radius 10 on Dims",
+    "kind": "dimension",
+    "value": {
+     "value": 10,
+     "tol": 0.01
+    },
+    "layer": "Dims"
+   },
+   {
+    "label": "slot curves on Default",
+    "kind": "curve",
+    "layer": "Default",
+    "count": [
+     1,
+     4
+    ]
+   }
+  ],
+  "kinds": {
+   "dimension": 3
+  },
+  "layers": {
+   "Dims": {
+    "objects": 3
+   }
+  }
+ },
+ "reference": [
+  "Dim 0,10,0 80,10,0 40,-10,0",
+  "Dim 40,0,0 40,20,0 55,10,0",
+  "DimRadius",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     5,
+     18.6603,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -15,
+     25,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "ChangeLayer New Dims"
+ ]
+}

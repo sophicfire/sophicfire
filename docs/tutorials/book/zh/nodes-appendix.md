@@ -1,0 +1,2110 @@
+---
+book: Sophicfire 节点教程
+chapter: 附录
+title: 节点索引、资源
+kicker: 每种节点在哪一类、哪一章用到；书外还能去哪里学
+---
+
+::lead
+这份索引由程序从 Sophicfire 的节点注册表生成，列出节点库和 AI 客户端能找到的每一种节点（共 1927 种，分 48 类），按类排列；后面的“第几章”是本书哪几章的图用到了它。没有章号的节点，本书没有专门讲，但用法和同类节点相通：放下它，把鼠标停在端口上，或者点设置里的“这个节点的帮助”。
+::
+
+## 资源
+
+::step
+**节点编辑器里**
+
+- **这个节点的帮助**：选中节点，设置面板里的这个按钮打开它的说明：每个输入输出是什么，配一个能跑的小例子。
+- **节点示例**：“模板”菜单最后一项（第 15 章），按类排好的小图，每张都有注释框。
+- **按键**：工具栏上的这个按钮列出线的颜色和快捷键。
+- **我的节点**：自己存的脚本节点和子网（第 14、15 章），在用户节点文件夹里，“节点包…”窗口能打开它。
+::
+
+::step
+**给 AI 客户端**
+
+- `nodes_kinds query="..."`：按词找节点种类，回答里有输入输出；
+- `describe_node kind=...`：一种节点的完整说明和例子；
+- `nodes op=explain`、`problems`、`data`、`profile`：读图、查错、看数据、看用时（第 17 章）。
+::
+
+::step
+**书外**
+
+- 本系列的另一本书《Sophicfire 教程》讲建模命令：曲线、曲面、实体、切割和出图。节点图里的很多节点和那里的命令同名，做的事也一样。
+- 环境分析用到的公开资料（第 16 章）：EPW 是 EnergyPlus 使用的逐时气象文件格式，各地的 EPW 文件可以从 EnergyPlus 网站和各国气象数据机构获得；太阳位置的公式来自美国 NOAA 公布的太阳位置计算方法。
+::
+
+## 节点索引
+
+### 注释 (Annotation)
+
+- **对齐尺寸 Aligned Dimension** `annot.aligned`
+- **角度尺寸 Angle Dimension** `annot.angle`
+- **点注 Annotation Dot** `annot.dot`
+- **注释样式 Annotation Style** `annot.style`
+- **注释样式覆盖 Annotation Style Overrides** `annot.override`
+- **注释文字 Annotation Text** `annot.read`
+- **圆弧角度尺寸 Arc Angle Dimension** `annot.angle.arc`
+- **中心标记 Centermark** `annot.centermark`
+- **制图比例 Drafting Scale** `draft.scale`
+- **导出剖面线图案 Export Hatch Patterns** `draft.pattern.export`
+- **剖面线线族 Hatch Line** `draft.hatchline`
+- **导入剖面线图案 Import Hatch Patterns** `draft.pattern.import`
+- **引线 Leader** `annot.leader`
+- **线性尺寸 Linear Dimension** `annot.linear`
+- **Lines Angle Dimension** `annot.angle.lines`
+- **模型字体 Model Font** `annot.font`
+- **模型剖面线 Model Hatch** `draft.hatch`
+- **模型剖面线图案 Model Hatch Pattern** `draft.hatchpattern`
+- **模型线型 Model Linetype** `draft.linetype`
+- **坐标尺寸 Ordinate Dimension** `annot.ordinate`
+- **查询注释样式 Query Annotation Styles** `annot.styles`
+- **查询剖面线图案 Query Hatch Patterns** `draft.hatchpatterns`
+- **查询已装字体 Query Installed Fonts** `annot.fonts`
+- **查询线型 Query Linetypes** `draft.linetypes`
+- **半径尺寸 Radial Dimension** `annot.radial`
+- **改注释文字 Set Annotation Text** `annot.settext`
+- **文字 Text Entity** `annot.text`
+
+### 建筑 (Architecture)
+
+- **建筑手法 Architectural Move** `arch.move`
+- **建筑风格 Architectural Style** `arch.style`
+- **建筑规则 Building Rules** `arch.building`
+- **构件类型 Component Type** `arch.component`
+- **控制线 Control Lines** `proportion.lines`
+- **放到地形上 Drape on Terrain** `terrain.drape`
+- **形体切楼层 Floors From Mass** `arch.floors`
+- **平整台地 Grade Pads** `terrain.grade`
+- **导入 OSM 地图 Import OSM** `arch.osm`
+- **充气亭 Inflatable Pavilion** `recipe.pillow`
+- **动态立面 Kinetic Facade** `recipe.kinetic`
+- **地块建筑轮廓 Lot Footprints** `urban.footprints`
+- **体块形 Mass Form** `arch.mass`
+- **中线 Middle Lines** `arch.medial`
+- **偏移轮廓 Offset Outline** `arch.offset`
+- **放置构件（节点） Place Components** `arch.place`
+- **比例分析 Proportion Analysis** `proportion.analyze`
+- **道路路面 Road Surfaces** `urban.roads`
+- **屋顶 Roof** `arch.roof`
+- **空间关系图 Space Graph** `space.graph`
+- **空间查询 Space Query** `space.query`
+- **直骨架 Straight Skeleton** `arch.skeleton`
+- **街区 Street Blocks** `urban.blocks`
+- **地块细分 Subdivide Lots** `urban.lots`
+- **张拉膜 Tensile Canopy** `recipe.canopy`
+- **地形等高线 Terrain Contours** `terrain.contours`
+- **地形侵蚀 Terrain Erode** `terrain.erode`
+- **等高线生成地形 Terrain from Contours** `terrain.from_contours`
+- **网格生成地形 Terrain from Mesh** `terrain.from_mesh`
+- **测点生成地形 Terrain from Points** `terrain.from_points`
+- **地形遮罩 Terrain Mask** `terrain.mask`
+- **地形噪声 Terrain Noise** `terrain.noise`
+- **地形平面 Terrain Plane** `terrain.plane`
+- **地形预设 Terrain Preset** `terrain.preset`
+- **地形平滑 Terrain Smooth** `terrain.smooth`
+- **地形台地化 Terrain Terrace** `terrain.terrace`
+- **按规则拼块 Tile by Rules** `tile.wfc`
+
+### 属性 (Attributes)
+
+- **属性表达式 Attribute Expression** `attr.expr`
+- **属性列表 Attribute List** `attr.names`
+- **按属性上色 Colour by Attribute** `attr.colour`
+- **按组上色 Colour by Group** `group.colour`
+- **组运算 Combine Groups** `group.combine`
+- **曲率场 Curvature Field** `measure.curvature`
+- **按组删除 Delete by Group** `group.delete`
+- **沿表面的距离 Distance Along Surface** `measure.geodesic`
+- **距离场 Distance Field** `measure.distance`
+- **逐元素代码 Element Code** `attr.code`
+- **逐元素 Python Element Python** `attr.python`
+- **元素大小 Element Size** `measure.size`
+- **朝向场 Facing Field** `measure.facing`
+- **场转属性 Field to Attribute** `attr.from_field`
+- **取属性 Get Attribute** `attr.get`
+- **边界组 Group Boundary** `group.boundary`
+- **按盒子建组 Group by Box** `group.box`
+- **按表达式建组 Group by Expression** `group.expr`
+- **按法线建组 Group by Normal** `group.normal`
+- **按范围建组 Group by Range** `group.range`
+- **随机组 Group Random** `group.random`
+- **扩组 Grow Group** `group.grow`
+- **移属性 Move Attribute** `attr.promote`
+- **随机属性 Random Attribute** `attr.random`
+- **重映射属性 Remap Attribute** `attr.remap`
+- **去掉属性 Remove Attribute** `attr.remove`
+- **设属性 Set Attribute** `attr.set`
+- **平滑属性 Smooth Attribute** `attr.blur`
+- **按组拆开 Split by Group** `group.split`
+- **按值拆开 Split by Value** `attr.split_value`
+- **厚度场 Thickness Field** `measure.thickness`
+- **传属性 Transfer Attribute** `attr.transfer`
+- **可见性场 Visibility Field** `measure.visibility`
+
+### Canvas
+
+- **转折点 Reroute** `reroute` · 第 2 章
+
+### 命令 (Command)
+
+- **3DFace** `cmd:subd.3_dface`
+- **AcceptOption** `cmd:arch.accept_option`
+- **AddGuide** `cmd:curve.add_guide`
+- **AddNgonsToMesh** `cmd:mesh.add_ngons_to_mesh`
+- **AddToOption** `cmd:arch.add_to_option`
+- **对齐 Align** `cmd:transform.align`
+- **AlignReference** `cmd:mesh.align_reference`
+- **AlignVertices** `cmd:subd.align_vertices`
+- **角度 Angle** `cmd:analyze.angle`
+- **Annotationstyles** `cmd:drafting.annotationstyles`
+- **Appendtomesh** `cmd:mesh.appendtomesh`
+- **AppendtoSubD** `cmd:subd.appendto_sub_d`
+- **ApplyCrv** `cmd:curve.apply_crv`
+- **ApplyCutters** `cmd:solid.apply_cutters`
+- **ApplyMesh** `cmd:mesh.apply_mesh`
+- **ApplyMeshUVN** `cmd:mesh.apply_mesh_uvn`
+- **圆弧 Arc** `cmd:curve.arc`
+- **ArcBlend** `cmd:curve.arc_blend`
+- **Arch** `cmd:curve.arch`
+- **ArchBeam** `cmd:arch.arch_beam`
+- **ArchColumn** `cmd:arch.arch_column`
+- **ArchCurtainWall** `cmd:arch.arch_curtain_wall`
+- **ArchDoor** `cmd:arch.arch_door`
+- **ArchFromBuilding** `cmd:arch.arch_from_building`
+- **ArchGrid** `cmd:arch.arch_grid`
+- **ArchLevel** `cmd:arch.arch_level`
+- **ArchRailing** `cmd:arch.arch_railing`
+- **ArchRelease** `cmd:arch.arch_release`
+- **ArchRoof** `cmd:arch.arch_roof`
+- **ArchRoom** `cmd:arch.arch_room`
+- **ArchSet** `cmd:arch.arch_set`
+- **ArchSlab** `cmd:arch.arch_slab`
+- **ArchStair** `cmd:arch.arch_stair`
+- **ArchWall** `cmd:arch.arch_wall`
+- **ArchWindow** `cmd:arch.arch_window`
+- **范围 Area** `cmd:analyze.area`
+- **AreaCentroid** `cmd:analyze.area_centroid`
+- **AreaMoments** `cmd:analyze.area_moments`
+- **平行复制 Array** `cmd:transform.array`
+- **ArrayCrv** `cmd:transform.array_crv`
+- **ArrayCrvOnSrf** `cmd:transform.array_crv_on_srf`
+- **ArrayHole** `cmd:solid.array_hole`
+- **ArrayHolePolar** `cmd:solid.array_hole_polar`
+- **ArrayLinear** `cmd:transform.array_linear`
+- **ArrayPolar** `cmd:transform.array_polar`
+- **ArraySrf** `cmd:transform.array_srf`
+- **箭头曲线 Arrowhead** `cmd:drafting.arrowhead`
+- **Audit** `cmd:analyze.audit`
+- **BalloonArray** `cmd:subd.balloon_array`
+- **BalloonBreak** `cmd:subd.balloon_break`
+- **BalloonColor** `cmd:subd.balloon_color`
+- **BalloonJoin** `cmd:subd.balloon_join`
+- **BalloonMirror** `cmd:subd.balloon_mirror`
+- **BalloonTube** `cmd:subd.balloon_tube`
+- **BalloonTween** `cmd:subd.balloon_tween`
+- **弯曲 Bend** `cmd:transform.bend`
+- **倒角 Bevel** `cmd:subd.bevel`
+- **包边 Bezel** `cmd:jewelry.bezel`
+- **过渡 Blend** `cmd:curve.blend`
+- **BlendCrv** `cmd:curve.blend_crv`
+- **BlendCurves** `cmd:curve.blend_curves`
+- **BlendEdge** `cmd:solid.blend_edge`
+- **BlendSrf** `cmd:surface.blend_srf`
+- **Boolean2Objects** `cmd:solid.boolean2_objects`
+- **BooleanDifference** `cmd:solid.boolean_difference`
+- **BooleanIntersection** `cmd:solid.boolean_intersection`
+- **BooleanSplit** `cmd:solid.boolean_split`
+- **BooleanUnion** `cmd:solid.boolean_union`
+- **Boss** `cmd:solid.boss`
+- **Bounce** `cmd:analyze.bounce`
+- **BoundingBox** `cmd:analyze.bounding_box`
+- **框 Box** `cmd:solid.box`
+- **积木 Bricks** `cmd:bricks.bricks`
+- **BricksParts** `cmd:bricks.bricks_parts`
+- **BricksSteps** `cmd:bricks.bricks_steps`
+- **桥接 Bridge** `cmd:subd.bridge`
+- **BuildingFromMass** `cmd:arch.building_from_mass`
+- **ByArc** `cmd:curve.by_arc`
+- **ByArcToPoint** `cmd:curve.by_arc_to_point`
+- **ByArcWithCenter** `cmd:curve.by_arc_with_center`
+- **ByLine** `cmd:curve.by_line`
+- **笼形 Cage** `cmd:transform.cage`
+- **CageEdit** `cmd:transform.cage_edit`
+- **取消 Cancel** `cmd:curve.cancel`
+- **加底 Cap** `cmd:solid.cap`
+- **悬链线 Catenary** `cmd:curve.catenary`
+- **中心标记 Centermark** `cmd:drafting.centermark`
+- **链条 Chain** `cmd:jewelry.chain`
+- **斜角 Chamfer** `cmd:curve.chamfer`
+- **ChamferEdge** `cmd:solid.chamfer_edge`
+- **ChamferSrf** `cmd:surface.chamfer_srf`
+- **ChangeDegree** `cmd:edit.change_degree`
+- **ChangeSpace** `cmd:drafting.change_space`
+- **自查 Check** `cmd:analyze.check`
+- **圈 Circle** `cmd:curve.circle`
+- **冲突 Clash** `cmd:analyze.clash`
+- **扣件 Clasp** `cmd:jewelry.clasp`
+- **ClearClippingSections** `cmd:drafting.clear_clipping_sections`
+- **ClippingDrawings** `cmd:drafting.clipping_drawings`
+- **ClippingSections** `cmd:drafting.clipping_sections`
+- **CloseCrv** `cmd:curve.close_crv`
+- **ClosestPt** `cmd:curve.closest_pt`
+- **CollapseMeshEdge** `cmd:mesh.collapse_mesh_edge`
+- **CollapseMeshFace** `cmd:mesh.collapse_mesh_face`
+- **CollapseMeshFacesByArea** `cmd:mesh.collapse_mesh_faces_by_area`
+- **CollapseMeshFacesByAspectRatio** `cmd:mesh.collapse_mesh_faces_by_aspect_ratio`
+- **CollapseMeshFacesByEdgeLength** `cmd:mesh.collapse_mesh_faces_by_edge_length`
+- **CollapseMeshVertex** `cmd:mesh.collapse_mesh_vertex`
+- **CompressalongWorldX** `cmd:transform.compressalong_world_x`
+- **CompressalongWorldY** `cmd:transform.compressalong_world_y`
+- **CompressalongWorldZ** `cmd:transform.compressalong_world_z`
+- **CompressalongX** `cmd:transform.compressalong_x`
+- **CompressalongY** `cmd:transform.compressalong_y`
+- **CompressalongZ** `cmd:transform.compressalong_z`
+- **圆锥 Cone** `cmd:solid.cone`
+- **Conic** `cmd:curve.conic`
+- **连接 Connect** `cmd:curve.connect`
+- **ConnectSrf** `cmd:surface.connect_srf`
+- **ContinueCurve** `cmd:curve.continue_curve`
+- **ContinueInterpCrv** `cmd:curve.continue_interp_crv`
+- **等高线 Contour** `cmd:curve.contour`
+- **Convert** `cmd:curve.convert`
+- **ConvertDots** `cmd:drafting.convert_dots`
+- **Converttoarcs** `cmd:curve.converttoarcs`
+- **ConvertToSingleSpans** `cmd:surface.convert_to_single_spans`
+- **复制 Copy** `cmd:transform.copy`
+- **CopyHole** `cmd:solid.copy_hole`
+- **折边 Crease** `cmd:mesh.crease`
+- **CreateSolid** `cmd:solid.create_solid`
+- **CreateUVCrv** `cmd:curve.create_uvcrv`
+- **揉皱板 Crumple** `cmd:surface.crumple`
+- **Crv2View** `cmd:curve.crv2_view`
+- **CrvDeviation** `cmd:analyze.crv_deviation`
+- **CrvEnd** `cmd:curve.crv_end`
+- **CrvSeam** `cmd:curve.crv_seam`
+- **CrvStart** `cmd:curve.crv_start`
+- **CSec** `cmd:curve.csec`
+- **CullControlPolygon** `cmd:curve.cull_control_polygon`
+- **CullDegenerateMeshFaces** `cmd:mesh.cull_degenerate_mesh_faces`
+- **曲率 Curvature** `cmd:analyze.curvature`
+- **CurvatureAnalysisOff** `cmd:surface.curvature_analysis_off`
+- **CurvatureLines** `cmd:analyze.curvature_lines`
+- **曲线 Curve** `cmd:curve.curve`
+- **CurveBoolean** `cmd:curve.curve_boolean`
+- **CurveBooleanDeleteinputs** `cmd:curve.curve_boolean_deleteinputs`
+- **CurveThroughPolyline** `cmd:curve.curve_through_polyline`
+- **CurveThroughPt** `cmd:curve.curve_through_pt`
+- **CurveThroughPtConvert** `cmd:curve.curve_through_pt_convert`
+- **CutPlane** `cmd:surface.cut_plane`
+- **圆柱 Cylinder** `cmd:solid.cylinder`
+- **DeleteFaces** `cmd:solid.delete_faces`
+- **DeleteMeshFaces** `cmd:mesh.delete_mesh_faces`
+- **DeleteMeshNgons** `cmd:mesh.delete_mesh_ngons`
+- **DeleteSubCrv** `cmd:curve.delete_sub_crv`
+- **DeviationMap** `cmd:analyze.deviation_map`
+- **DevLoft** `cmd:surface.dev_loft`
+- **直径 Diameter** `cmd:analyze.diameter`
+- **Dim** `cmd:drafting.dim`
+- **DimAligned** `cmd:drafting.dim_aligned`
+- **DimAngle** `cmd:drafting.dim_angle`
+- **DimArea** `cmd:drafting.dim_area`
+- **DimCreaseAngle** `cmd:drafting.dim_crease_angle`
+- **DimCurveLength** `cmd:drafting.dim_curve_length`
+- **DimDiameter** `cmd:drafting.dim_diameter`
+- **尺寸标注 Dimension** `cmd:drafting.dimension`
+- **DimOrdinate** `cmd:drafting.dim_ordinate`
+- **DimRadius** `cmd:drafting.dim_radius`
+- **DimRecenterText** `cmd:drafting.dim_recenter_text`
+- **DimRotated** `cmd:drafting.dim_rotated`
+- **DimVolume** `cmd:drafting.dim_volume`
+- **距离 Distance** `cmd:analyze.distance`
+- **Distribute** `cmd:transform.distribute`
+- **等分 Divide** `cmd:curve.divide`
+- **DivideAlongCreases** `cmd:surface.divide_along_creases`
+- **定义域 Domain** `cmd:analyze.domain`
+- **圆点 Dot** `cmd:drafting.dot`
+- **Dot0** `cmd:drafting.dot0`
+- **Dot1** `cmd:drafting.dot1`
+- **Dot2** `cmd:drafting.dot2`
+- **Dot3** `cmd:drafting.dot3`
+- **Dot4** `cmd:drafting.dot4`
+- **Dot5** `cmd:drafting.dot5`
+- **Dot6** `cmd:drafting.dot6`
+- **Dot7** `cmd:drafting.dot7`
+- **Dot8** `cmd:drafting.dot8`
+- **Dot9** `cmd:drafting.dot9`
+- **DraftFace** `cmd:solid.draft_face`
+- **DragStrength** `cmd:transform.drag_strength`
+- **Drape** `cmd:surface.drape`
+- **DrapePt** `cmd:curve.drape_pt`
+- **DrawCut** `cmd:solid.draw_cut`
+- **DrawingSheet** `cmd:drafting.drawing_sheet`
+- **DrawingView** `cmd:drafting.drawing_view`
+- **DrawOrder** `cmd:drafting.draw_order`
+- **DupAnnotationStyle** `cmd:drafting.dup_annotation_style`
+- **DupBorder** `cmd:curve.dup_border`
+- **DupEdge** `cmd:curve.dup_edge`
+- **DupFaceBorder** `cmd:curve.dup_face_border`
+- **DupMeshEdge** `cmd:curve.dup_mesh_edge`
+- **DupMeshHoleBoundary** `cmd:mesh.dup_mesh_hole_boundary`
+- **EdgeSrf** `cmd:surface.edge_srf`
+- **EdgeTools** `cmd:surface.edge_tools`
+- **EditAnnotationStyles** `cmd:drafting.edit_annotation_styles`
+- **EditClippingDrawings** `cmd:drafting.edit_clipping_drawings`
+- **EditCutters** `cmd:solid.edit_cutters`
+- **EditText** `cmd:drafting.edit_text`
+- **椭圆 Ellipse** `cmd:curve.ellipse`
+- **Ellipsoid** `cmd:solid.ellipsoid`
+- **EndBulge** `cmd:edit.end_bulge`
+- **EvaluatePt** `cmd:analyze.evaluate_pt`
+- **EvaluateUVPt** `cmd:analyze.evaluate_uvpt`
+- **ExpandalongWorldX** `cmd:transform.expandalong_world_x`
+- **ExpandalongWorldY** `cmd:transform.expandalong_world_y`
+- **ExpandalongWorldZ** `cmd:transform.expandalong_world_z`
+- **ExpandalongX** `cmd:transform.expandalong_x`
+- **ExpandalongY** `cmd:transform.expandalong_y`
+- **ExpandalongZ** `cmd:transform.expandalong_z`
+- **拆开 Explode** `cmd:edit.explode`
+- **ExportClippingDrawings** `cmd:drafting.export_clipping_drawings`
+- **ExportClippingSectionInfo** `cmd:drafting.export_clipping_section_info`
+- **ExportSheets** `cmd:drafting.export_sheets`
+- **伸出 Extend** `cmd:curve.extend`
+- **ExtendCrvOnSrf** `cmd:curve.extend_crv_on_srf`
+- **ExtendDynamic** `cmd:curve.extend_dynamic`
+- **ExtendSrf** `cmd:surface.extend_srf`
+- **ExtractBadSrf** `cmd:analyze.extract_bad_srf`
+- **ExtractClippingSections** `cmd:drafting.extract_clipping_sections`
+- **ExtractClippingSlices** `cmd:drafting.extract_clipping_slices`
+- **ExtractConnectedMeshFaces** `cmd:mesh.extract_connected_mesh_faces`
+- **ExtractControlPolygon** `cmd:mesh.extract_control_polygon`
+- **ExtractCutter** `cmd:solid.extract_cutter`
+- **ExtractDuplicateMeshFaces** `cmd:mesh.extract_duplicate_mesh_faces`
+- **ExtractFeatureLines** `cmd:mesh.extract_feature_lines`
+- **ExtractIsocurve** `cmd:curve.extract_isocurve`
+- **ExtractLineTypeSegments** `cmd:curve.extract_line_type_segments`
+- **ExtractMeshEdges** `cmd:mesh.extract_mesh_edges`
+- **ExtractMeshFaces** `cmd:mesh.extract_mesh_faces`
+- **ExtractMeshFacesByArea** `cmd:mesh.extract_mesh_faces_by_area`
+- **ExtractMeshFacesByAspectRatio** `cmd:mesh.extract_mesh_faces_by_aspect_ratio`
+- **ExtractMeshFacesByDraftAngle** `cmd:mesh.extract_mesh_faces_by_draft_angle`
+- **ExtractMeshPart** `cmd:mesh.extract_mesh_part`
+- **ExtractOriginalCaptives** `cmd:transform.extract_original_captives`
+- **ExtractPt** `cmd:curve.extract_pt`
+- **ExtractSrf** `cmd:solid.extract_srf`
+- **ExtractSubCrv** `cmd:curve.extract_sub_crv`
+- **ExtractSubDFaces** `cmd:subd.extract_sub_d_faces`
+- **ExtractWireframe** `cmd:curve.extract_wireframe`
+- **ExtrudeCrv** `cmd:surface.extrude_crv`
+- **ExtrudeCrvAlongCrv** `cmd:surface.extrude_crv_along_crv`
+- **ExtrudeCrvTapered** `cmd:surface.extrude_crv_tapered`
+- **ExtrudeCrvToPoint** `cmd:surface.extrude_crv_to_point`
+- **ExtrudeMesh** `cmd:mesh.extrude_mesh`
+- **ExtrudeSrf** `cmd:solid.extrude_srf`
+- **ExtrudeSrfAlongCrv** `cmd:solid.extrude_srf_along_crv`
+- **ExtrudeSrfTapered** `cmd:solid.extrude_srf_tapered`
+- **ExtrudeSrfToPoint** `cmd:solid.extrude_srf_to_point`
+- **ExtrudeSubD** `cmd:subd.extrude_sub_d`
+- **Fair** `cmd:curve.fair`
+- **填实 Fill** `cmd:subd.fill`
+- **圆角 Fillet** `cmd:curve.fillet`
+- **FilletChain** `cmd:solid.fillet_chain`
+- **FilletCorners** `cmd:curve.fillet_corners`
+- **FilletEdge** `cmd:solid.fillet_edge`
+- **FilletSrf** `cmd:surface.fillet_srf`
+- **FilletSrfCrv** `cmd:surface.fillet_srf_crv`
+- **FilletSrfToRail** `cmd:surface.fillet_srf_to_rail`
+- **FillMeshHole** `cmd:mesh.fill_mesh_hole`
+- **FillMeshHoles** `cmd:mesh.fill_mesh_holes`
+- **Fin** `cmd:surface.fin`
+- **FindText** `cmd:drafting.find_text`
+- **FitCrv** `cmd:curve.fit_crv`
+- **FitCurveToSurface** `cmd:curve.fit_curve_to_surface`
+- **FitSrf** `cmd:surface.fit_srf`
+- **FixedLengthCrvEdit** `cmd:transform.fixed_length_crv_edit`
+- **FlattenSrf** `cmd:surface.flatten_srf`
+- **翻转 Flip** `cmd:surface.flip`
+- **FloorsFromMass** `cmd:arch.floors_from_mass`
+- **沿曲线流动 Flow** `cmd:transform.flow`
+- **FlowAlongSrf** `cmd:transform.flow_along_srf`
+- **FlowBlob** `cmd:subd.flow_blob`
+- **FlowCheck** `cmd:analyze.flow_check`
+- **FlowLoft** `cmd:surface.flow_loft`
+- **FlowRibbon** `cmd:surface.flow_ribbon`
+- **FoldFace** `cmd:solid.fold_face`
+- **GCon** `cmd:analyze.gcon`
+- **宝石 Gem** `cmd:jewelry.gem`
+- **GemCutter** `cmd:jewelry.cutter`
+- **GemOnSurface** `cmd:jewelry.gem_on_surface`
+- **GemReport** `cmd:jewelry.gem_report`
+- **GemsOnCurve** `cmd:jewelry.gems_on_curve`
+- **形式语法 Grammar** `cmd:curve.grammar`
+- **开槽 Groove** `cmd:solid.groove`
+- **GroupsToCreases** `cmd:subd.groups_to_creases`
+- **GrowthRibbon** `cmd:surface.growth_ribbon`
+- **Gumball** `cmd:transform.gumball`
+- **HandleCurve** `cmd:curve.handle_curve`
+- **填充图案 Hatch** `cmd:drafting.hatch`
+- **HatchBase** `cmd:drafting.hatch_base`
+- **HatchScale** `cmd:drafting.hatch_scale`
+- **Helix** `cmd:curve.helix`
+- **Hydrostatics** `cmd:analyze.hydrostatics`
+- **Hyperbola** `cmd:curve.hyperbola`
+- **冰裂纹 IceRay** `cmd:curve.ice_ray`
+- **ImportAnnotationStyles** `cmd:drafting.import_annotation_styles`
+- **膨胀 Inflate** `cmd:subd.inflate`
+- **InsertEdge** `cmd:subd.insert_edge`
+- **InsertEdgeloop** `cmd:subd.insert_edgeloop`
+- **InsertEdgering** `cmd:subd.insert_edgering`
+- **InsertKink** `cmd:edit.insert_kink`
+- **InsertKnot** `cmd:edit.insert_knot`
+- **InsertLineIntoCrv** `cmd:curve.insert_line_into_crv`
+- **InsertPoint** `cmd:subd.insert_point`
+- **内移 Inset** `cmd:solid.inset`
+- **InterpCrv** `cmd:curve.interp_crv`
+- **InterpCrvOnSrf** `cmd:curve.interp_crv_on_srf`
+- **交 Intersect** `cmd:curve.intersect`
+- **IntersectSelf** `cmd:curve.intersect_self`
+- **IntersectTwoSets** `cmd:curve.intersect_two_sets`
+- **JewelryPiece** `cmd:jewelry.piece`
+- **JewelryStyle** `cmd:jewelry.style`
+- **连接 Join** `cmd:edit.join`
+- **JoinCopy** `cmd:edit.join_copy`
+- **JoinEdge** `cmd:analyze.join_edge`
+- **Knife** `cmd:subd.knife`
+- **KnifeProject** `cmd:subd.knife_project`
+- **LayoutProperties** `cmd:drafting.layout_properties`
+- **引线 Leader** `cmd:drafting.leader`
+- **长度 Length** `cmd:analyze.length`
+- **直线 Line** `cmd:curve.line`
+- **线 Lines** `cmd:curve.lines`
+- **LineThroughPt** `cmd:curve.line_through_pt`
+- **LinetypeDisplay** `cmd:drafting.linetype_display`
+- **列表 List** `cmd:analyze.list`
+- **放样 Loft** `cmd:surface.loft`
+- **漩涡 Maelstrom** `cmd:transform.maelstrom`
+- **MakeHole** `cmd:solid.make_hole`
+- **MakeNonPeriodic** `cmd:curve.make_non_periodic`
+- **MakePeriodic** `cmd:edit.make_periodic`
+- **MakeSubDFriendly** `cmd:curve.make_sub_dfriendly`
+- **MakeUniform** `cmd:curve.make_uniform`
+- **MakeUniformUV** `cmd:surface.make_uniform_uv`
+- **MarkFoci** `cmd:curve.mark_foci`
+- **MassForm** `cmd:arch.mass_form`
+- **匹配 Match** `cmd:curve.match`
+- **MatchCrvDir** `cmd:curve.match_crv_dir`
+- **MatchMeshEdge** `cmd:mesh.match_mesh_edge`
+- **MatchSrf** `cmd:surface.match_srf`
+- **MergeAllCoplanarFaces** `cmd:solid.merge_all_coplanar_faces`
+- **MergeAllEdges** `cmd:analyze.merge_all_edges`
+- **MergeCoplanarFace** `cmd:solid.merge_coplanar_face`
+- **MergeEdge** `cmd:analyze.merge_edge`
+- **MergeFaces** `cmd:subd.merge_faces`
+- **MergeSrf** `cmd:surface.merge_srf`
+- **网格 Mesh** `cmd:mesh.mesh`
+- **MeshBevel** `cmd:mesh.mesh_bevel`
+- **MeshBooleanDifference** `cmd:mesh.mesh_boolean_difference`
+- **MeshBooleanIntersection** `cmd:mesh.mesh_boolean_intersection`
+- **MeshBooleanSplit** `cmd:mesh.mesh_boolean_split`
+- **MeshBooleanUnion** `cmd:mesh.mesh_boolean_union`
+- **MeshBox** `cmd:mesh.mesh_box`
+- **MeshCone** `cmd:mesh.mesh_cone`
+- **MeshCylinder** `cmd:mesh.mesh_cylinder`
+- **MeshEllipsoid** `cmd:mesh.mesh_ellipsoid`
+- **MeshFit** `cmd:mesh.mesh_fit`
+- **MeshFromLines** `cmd:mesh.mesh_from_lines`
+- **MeshFromPoints** `cmd:mesh.mesh_from_points`
+- **MeshIntersect** `cmd:curve.mesh_intersect`
+- **MeshOutline** `cmd:curve.mesh_outline`
+- **MeshPatch** `cmd:mesh.mesh_patch`
+- **MeshPlane** `cmd:mesh.mesh_plane`
+- **MeshPolyline** `cmd:mesh.mesh_polyline`
+- **MeshRegions** `cmd:mesh.mesh_regions`
+- **MeshSections** `cmd:mesh.mesh_sections`
+- **MeshSkeleton** `cmd:mesh.mesh_skeleton`
+- **MeshSphere** `cmd:mesh.mesh_sphere`
+- **MeshSplit** `cmd:mesh.mesh_split`
+- **MeshToNURB** `cmd:mesh.mesh_to_nurb`
+- **MeshTorus** `cmd:mesh.mesh_torus`
+- **MeshTrim** `cmd:mesh.mesh_trim`
+- **MeshTruncatedCone** `cmd:mesh.mesh_truncated_cone`
+- **MetalWeight** `cmd:jewelry.metal_weight`
+- **镜像 Mirror** `cmd:transform.mirror`
+- **MirrorFeature** `cmd:solid.mirror_feature`
+- **MirrorHole** `cmd:solid.mirror_hole`
+- **Moulding** `cmd:curve.moulding`
+- **移动 Move** `cmd:transform.move`
+- **MoveCrv** `cmd:curve.move_crv`
+- **MoveEdge** `cmd:solid.move_edge`
+- **MoveExtractedIsocurve** `cmd:curve.move_extracted_isocurve`
+- **MoveFace** `cmd:solid.move_face`
+- **MoveHole** `cmd:solid.move_hole`
+- **MoveUntrimmedEdge** `cmd:solid.move_untrimmed_edge`
+- **MoveUntrimmedFace** `cmd:solid.move_untrimmed_face`
+- **MoveUVN** `cmd:transform.move_uvn`
+- **MoveWorldX** `cmd:transform.move_world_x`
+- **MoveWorldX-** `cmd:transform.move_world_x_`
+- **MoveWorldY** `cmd:transform.move_world_y`
+- **MoveWorldY-** `cmd:transform.move_world_y_`
+- **MoveWorldZ** `cmd:transform.move_world_z`
+- **MoveWorldZ-** `cmd:transform.move_world_z_`
+- **MoveX** `cmd:transform.move_x`
+- **MoveX-** `cmd:transform.move_x_`
+- **MoveY** `cmd:transform.move_y`
+- **MoveY-** `cmd:transform.move_y_`
+- **MoveZ** `cmd:transform.move_z`
+- **MoveZ-** `cmd:transform.move_z_`
+- **MultiPipe** `cmd:subd.multi_pipe`
+- **NamePendant** `cmd:jewelry.name_pendant`
+- **NameRing** `cmd:jewelry.name_ring`
+- **NestedClippingDrawing** `cmd:drafting.nested_clipping_drawing`
+- **NetworkSrf** `cmd:surface.network_srf`
+- **NudgeCPlane** `cmd:transform.nudge_cplane`
+- **NudgeUVN** `cmd:transform.nudge_uvn`
+- **偏移 Offset** `cmd:curve.offset`
+- **OffsetCrvOnSrf** `cmd:curve.offset_crv_on_srf`
+- **OffsetFace** `cmd:solid.offset_face`
+- **OffsetMesh** `cmd:mesh.offset_mesh`
+- **OffsetMultiple** `cmd:curve.offset_multiple`
+- **OffsetNormal** `cmd:curve.offset_normal`
+- **OffsetSrf** `cmd:surface.offset_srf`
+- **OffsetSubD** `cmd:subd.offset_sub_d`
+- **定位 Orient** `cmd:transform.orient`
+- **Orient3Pt** `cmd:transform.orient3_pt`
+- **OrientCrvToEdge** `cmd:transform.orient_crv_to_edge`
+- **OrientOnCrv** `cmd:transform.orient_on_crv`
+- **OrientOnSrf** `cmd:transform.orient_on_srf`
+- **PackSubDFaces** `cmd:subd.pack_sub_dfaces`
+- **Panelize** `cmd:surface.panelize`
+- **Parabola** `cmd:curve.parabola`
+- **Parabola3Pt** `cmd:curve.parabola3_pt`
+- **Paraboloid** `cmd:solid.paraboloid`
+- **嵌面 Patch** `cmd:surface.patch`
+- **PatchSingleFace** `cmd:mesh.patch_single_face`
+- **密钉 Pave** `cmd:jewelry.pave`
+- **圆管 Pipe** `cmd:subd.pipe`
+- **PlaceHole** `cmd:solid.place_hole`
+- **PlanarBoolean** `cmd:surface.planar_boolean`
+- **平面化 Planarize** `cmd:surface.planarize`
+- **PlanarSrf** `cmd:surface.planar_srf`
+- **平面 Plane** `cmd:surface.plane`
+- **PlaneThroughPt** `cmd:surface.plane_through_pt`
+- **点 Point** `cmd:curve.point`
+- **PointCloud** `cmd:curve.point_cloud`
+- **PointCloudContour** `cmd:curve.point_cloud_contour`
+- **PointCloudSection** `cmd:curve.point_cloud_section`
+- **PointDeviation** `cmd:analyze.point_deviation`
+- **PointGrid** `cmd:curve.point_grid`
+- **点 Points** `cmd:curve.points`
+- **PointsFromUV** `cmd:analyze.points_from_uv`
+- **多边形 Polygon** `cmd:curve.polygon`
+- **PolygonCount** `cmd:mesh.polygon_count`
+- **分组 Polygroups** `cmd:subd.polygroups`
+- **多重直线 Polyline** `cmd:curve.polyline`
+- **PolylineOnMesh** `cmd:curve.polyline_on_mesh`
+- **Project** `cmd:curve.project`
+- **ProjectToCPlane** `cmd:transform.project_to_cplane`
+- **ProjectToTarget** `cmd:subd.project_to_target`
+- **爪 Prongs** `cmd:jewelry.prongs`
+- **比例分析 Proportions** `cmd:analyze.proportions`
+- **PtOffSelected** `cmd:curve.pt_off_selected`
+- **拉回 Pull** `cmd:curve.pull`
+- **PushPull** `cmd:solid.push_pull`
+- **四棱锥 Pyramid** `cmd:solid.pyramid`
+- **QuadrangulateMesh** `cmd:mesh.quadrangulate_mesh`
+- **QuadRemesh** `cmd:subd.quad_remesh`
+- **Radiate** `cmd:subd.radiate`
+- **RadiateFind** `cmd:subd.radiate_find`
+- **半径 Radius** `cmd:analyze.radius`
+- **RailRevolve** `cmd:surface.rail_revolve`
+- **重建 Rebuild** `cmd:edit.rebuild`
+- **RebuildCrvNonUniform** `cmd:curve.rebuild_crv_non_uniform`
+- **RebuildEdges** `cmd:analyze.rebuild_edges`
+- **RebuildMesh** `cmd:mesh.rebuild_mesh`
+- **RebuildMeshNormals** `cmd:mesh.rebuild_mesh_normals`
+- **RebuildUV** `cmd:surface.rebuild_uv`
+- **Recess** `cmd:solid.recess`
+- **矩形 Rectangle** `cmd:curve.rectangle`
+- **ReduceMesh** `cmd:mesh.reduce_mesh`
+- **ReducePointCloud** `cmd:curve.reduce_point_cloud`
+- **RefitTrim** `cmd:surface.refit_trim`
+- **Reflect** `cmd:subd.reflect`
+- **ReleaseFromCage** `cmd:transform.release_from_cage`
+- **RemapCPlane** `cmd:transform.remap_cplane`
+- **RemoveAllNakedMicroEdges** `cmd:surface.remove_all_naked_micro_edges`
+- **RemoveCrease** `cmd:subd.remove_crease`
+- **RemoveFeature** `cmd:solid.remove_feature`
+- **RemoveGuide** `cmd:curve.remove_guide`
+- **RemoveMultiKnot** `cmd:curve.remove_multi_knot`
+- **RemoveSymmetry** `cmd:subd.remove_symmetry`
+- **RenderMeshProperties** `cmd:mesh.render_mesh_properties`
+- **RepairSubD** `cmd:subd.repair_sub_d`
+- **ReplaceEdge** `cmd:surface.replace_edge`
+- **Retopo** `cmd:subd.retopo`
+- **RetopoDraw** `cmd:subd.retopo_draw`
+- **RevCloud** `cmd:drafting.rev_cloud`
+- **旋转 Revolve** `cmd:surface.revolve`
+- **RevolvedHole** `cmd:solid.revolved_hole`
+- **Rib** `cmd:solid.rib`
+- **带壳 Ribbon** `cmd:surface.ribbon`
+- **RibbonOffset** `cmd:curve.ribbon_offset`
+- **RingShank** `cmd:jewelry.ring_shank`
+- **手寸 RingSize** `cmd:jewelry.ring_size`
+- **旋转 Rotate** `cmd:transform.rotate`
+- **Rotate3D** `cmd:transform.rotate3_d`
+- **RotateHole** `cmd:solid.rotate_hole`
+- **RoundHole** `cmd:solid.round_hole`
+- **RuledSrf** `cmd:surface.ruled_srf`
+- **SaveClippingSectionCPlanes** `cmd:drafting.save_clipping_section_cplanes`
+- **SaveClippingSectionViews** `cmd:drafting.save_clipping_section_views`
+- **SaveTile** `cmd:subd.save_tile`
+- **比例 Scale** `cmd:transform.scale`
+- **Scale1D** `cmd:transform.scale1_d`
+- **Scale2D** `cmd:transform.scale2_d`
+- **ScaleByPlane** `cmd:transform.scale_by_plane`
+- **ScaleNU** `cmd:transform.scale_nu`
+- **ScalePositions** `cmd:transform.scale_positions`
+- **ScaleTextHeight** `cmd:drafting.scale_text_height`
+- **ScatterBrush** `cmd:mesh.scatter_brush`
+- **SDFAdd** `cmd:sdf.sdf_add`
+- **SDFEdit** `cmd:sdf.sdf_edit`
+- **SDFFromObjects** `cmd:sdf.sdf_from_objects`
+- **SDFNew** `cmd:sdf.sdf_new`
+- **SDFPushPull** `cmd:sdf.sdf_push_pull`
+- **SDFRegion** `cmd:sdf.sdf_region`
+- **SDFToMesh** `cmd:sdf.sdf_to_mesh`
+- **SDFToNURBS** `cmd:sdf.sdf_to_nurbs`
+- **截面 Section** `cmd:curve.section`
+- **SelCaptives** `cmd:transform.sel_captives`
+- **SelectionFilterEdges** `cmd:subd.selection_filter_edges`
+- **SelectionFilterFaces** `cmd:subd.selection_filter_faces`
+- **SelectionFilterVertices** `cmd:subd.selection_filter_vertices`
+- **SelEdgeLoop** `cmd:subd.sel_edge_loop`
+- **SelEdgeRing** `cmd:subd.sel_edge_ring`
+- **SelFaceLoop** `cmd:subd.sel_face_loop`
+- **SelSubDEdges** `cmd:subd.sel_sub_dedges`
+- **SetCurrentAnnotationStyle** `cmd:drafting.set_current_annotation_style`
+- **SetDimensionLayer** `cmd:drafting.set_dimension_layer`
+- **SetLinetype** `cmd:drafting.set_linetype`
+- **SetPt** `cmd:transform.set_pt`
+- **SetReference** `cmd:mesh.set_reference`
+- **SetSurfaceTangent** `cmd:surface.set_surface_tangent`
+- **剪切 Shear** `cmd:transform.shear`
+- **抽壳 Shell** `cmd:solid.shell`
+- **ShellRoof** `cmd:surface.shell_roof`
+- **ShortPath** `cmd:curve.short_path`
+- **ShowDir** `cmd:surface.show_dir`
+- **ShowDirOff** `cmd:surface.show_dir_off`
+- **ShowEdgesOff** `cmd:surface.show_edges_off`
+- **ShowEndsOff** `cmd:curve.show_ends_off`
+- **ShrinkTrimmedSrf** `cmd:surface.shrink_trimmed_srf`
+- **ShrinkTrimmedSrfToEdge** `cmd:surface.shrink_trimmed_srf_to_edge`
+- **ShrinkWrap** `cmd:mesh.shrink_wrap`
+- **Silhouette** `cmd:curve.silhouette`
+- **SimplifyCrv** `cmd:curve.simplify_crv`
+- **SingleSubDface** `cmd:subd.single_sub_dface`
+- **楼板厚 Slab** `cmd:solid.slab`
+- **拖动滑块 Slide** `cmd:transform.slide`
+- **Slot** `cmd:solid.slot`
+- **Smash** `cmd:surface.smash`
+- **平滑 Smooth** `cmd:transform.smooth`
+- **SnapLoopToCurve** `cmd:subd.snap_loop_to_curve`
+- **SoftEditCrv** `cmd:curve.soft_edit_crv`
+- **SoftEditSrf** `cmd:surface.soft_edit_srf`
+- **SoftMove** `cmd:transform.soft_move`
+- **SoftTransform** `cmd:transform.soft_transform`
+- **SolidPtOn** `cmd:solid.solid_pt_on`
+- **球 Sphere** `cmd:solid.sphere`
+- **Spiral** `cmd:curve.spiral`
+- **Split** `cmd:edit.split`
+- **SplitDisjointMesh** `cmd:mesh.split_disjoint_mesh`
+- **SplitEdge** `cmd:analyze.split_edge`
+- **SplitFace** `cmd:solid.split_face`
+- **SplitMeshEdge** `cmd:mesh.split_mesh_edge`
+- **SplitRefitSurface** `cmd:surface.split_refit_surface`
+- **放到曲面上 Splop** `cmd:transform.splop`
+- **Squish** `cmd:surface.squish`
+- **SquishBack** `cmd:surface.squish_back`
+- **SrfPt** `cmd:surface.srf_pt`
+- **SrfPtGrid** `cmd:surface.srf_pt_grid`
+- **SrfSeam** `cmd:surface.srf_seam`
+- **Stitch** `cmd:subd.stitch`
+- **拉伸 Stretch** `cmd:transform.stretch`
+- **StructureFunicular** `cmd:analyze.structure_funicular`
+- **StructureLayout** `cmd:analyze.structure_layout`
+- **StructureSuggest** `cmd:analyze.structure_suggest`
+- **SubCrv** `cmd:curve.sub_crv`
+- **SubDApplyLevel** `cmd:subd.sub_dapply_level`
+- **SubDBox** `cmd:subd.sub_dbox`
+- **SubDCap** `cmd:subd.sub_dcap`
+- **SubDCone** `cmd:subd.sub_dcone`
+- **SubDCylinder** `cmd:subd.sub_dcylinder`
+- **SubDEllipsoid** `cmd:subd.sub_dellipsoid`
+- **SubDExpandEdges** `cmd:subd.sub_dexpand_edges`
+- **递归细分 Subdivide** `cmd:subd.subdivide`
+- **SubDLoft** `cmd:subd.sub_dloft`
+- **SubDLoopCut** `cmd:subd.sub_dloop_cut`
+- **SubDMirrorCopy** `cmd:subd.sub_dmirror_copy`
+- **SubDModeEdge** `cmd:subd.mode_edge`
+- **SubDModeFace** `cmd:subd.mode_face`
+- **SubDModeObject** `cmd:subd.mode_object`
+- **SubDModeVertex** `cmd:subd.mode_vertex`
+- **SubDPlane** `cmd:subd.sub_dplane`
+- **SubDRelax** `cmd:subd.sub_drelax`
+- **SubDSphere** `cmd:subd.sub_dsphere`
+- **SubDSplit** `cmd:subd.sub_dsplit`
+- **SubDSweep1** `cmd:subd.sub_dsweep1`
+- **SubDSweep2** `cmd:subd.sub_dsweep2`
+- **SubDTorus** `cmd:subd.sub_dtorus`
+- **SubDTruncatedCone** `cmd:subd.sub_dtruncated_cone`
+- **SubDUnfriend** `cmd:curve.sub_dunfriend`
+- **SwapMeshEdge** `cmd:mesh.swap_mesh_edge`
+- **Sweep1** `cmd:surface.sweep1`
+- **Sweep2** `cmd:surface.sweep2`
+- **SwitchOption** `cmd:arch.switch_option`
+- **对称 Symmetry** `cmd:transform.symmetry`
+- **TakeOutOfOption** `cmd:arch.take_out_of_option`
+- **锥化 Taper** `cmd:transform.taper`
+- **地形 Terrain** `cmd:terrain.terrain`
+- **TerrainFlatten** `cmd:terrain.flatten_to_curve`
+- **TerrainFromContours** `cmd:terrain.from_contours`
+- **TerrainFromPoints** `cmd:terrain.from_points`
+- **TerrainToMesh** `cmd:terrain.to_mesh`
+- **文字 Text** `cmd:drafting.text`
+- **TextObject** `cmd:solid.text_object`
+- **Thicken** `cmd:solid.thicken`
+- **TileFaces** `cmd:subd.tile_faces`
+- **Togglehatchscaling** `cmd:drafting.togglehatchscaling`
+- **Togglelinetypedisplay** `cmd:drafting.togglelinetypedisplay`
+- **ToggleSoftTransform** `cmd:transform.toggle_soft_transform`
+- **ToNURBS** `cmd:subd.to_nurbs`
+- **圆环 Torus** `cmd:solid.torus`
+- **ToSubD** `cmd:subd.to_sub_d`
+- **花窗格 Tracery** `cmd:curve.tracery`
+- **TraceryCheck** `cmd:curve.tracery_check`
+- **TraceryCut** `cmd:curve.tracery_cut`
+- **TraceryDrawing** `cmd:curve.tracery_drawing`
+- **TraceryField** `cmd:curve.tracery_field`
+- **TraceryGraph** `cmd:curve.tracery_graph`
+- **TraceryMap** `cmd:curve.tracery_map`
+- **TracerySolid** `cmd:curve.tracery_solid`
+- **TriangulateMesh** `cmd:mesh.triangulate_mesh`
+- **TriangulateNonPlanarQuads** `cmd:mesh.triangulate_non_planar_quads`
+- **修剪 Trim** `cmd:edit.trim`
+- **TruncatedCone** `cmd:solid.truncated_cone`
+- **TruncatedPyramid** `cmd:solid.truncated_pyramid`
+- **气球管 Tube** `cmd:solid.tube`
+- **TweenCurves** `cmd:curve.tween_curves`
+- **TweenSurfaces** `cmd:surface.tween_surfaces`
+- **扭转 Twist** `cmd:transform.twist`
+- **UnifyMeshNormals** `cmd:mesh.unify_mesh_normals`
+- **UnjoinEdge** `cmd:solid.unjoin_edge`
+- **UnrollSrf** `cmd:surface.unroll_srf`
+- **UnrollSrfUV** `cmd:surface.unroll_srf_uv`
+- **取消修剪 Untrim** `cmd:surface.untrim`
+- **UntrimAll** `cmd:surface.untrim_all`
+- **Untrimallholes** `cmd:solid.untrimallholes`
+- **UntrimBorder** `cmd:surface.untrim_border`
+- **UntrimHoles** `cmd:surface.untrim_holes`
+- **Unweld** `cmd:mesh.unweld`
+- **UnweldEdge** `cmd:mesh.unweld_edge`
+- **UnweldVertex** `cmd:mesh.unweld_vertex`
+- **UpdateClippingDrawings** `cmd:drafting.update_clipping_drawings`
+- **VariableBlendSrf** `cmd:surface.variable_blend_srf`
+- **VariableChamferSrf** `cmd:surface.variable_chamfer_srf`
+- **VariableFilletSrf** `cmd:surface.variable_fillet_srf`
+- **VariableOffsetSrf** `cmd:surface.variable_offset_srf`
+- **ViewClippingSections** `cmd:drafting.view_clipping_sections`
+- **体积 Volume** `cmd:analyze.volume`
+- **VolumeCentroid** `cmd:analyze.volume_centroid`
+- **VolumeMoments** `cmd:analyze.volume_moments`
+- **Volute** `cmd:curve.volute`
+- **VoxelFill** `cmd:voxel.voxel_fill`
+- **VoxelFromObjects** `cmd:voxel.voxel_from_objects`
+- **VoxelHollow** `cmd:voxel.voxel_hollow`
+- **VoxelRemesh** `cmd:mesh.voxel_remesh`
+- **VoxelToMesh** `cmd:voxel.voxel_to_mesh`
+- **焊接 Weld** `cmd:mesh.weld`
+- **WeldEdge** `cmd:mesh.weld_edge`
+- **WeldVertices** `cmd:mesh.weld_vertices`
+- **What** `cmd:analyze.what`
+- **WireCut** `cmd:solid.wire_cut`
+- **ZoomNaked** `cmd:surface.zoom_naked`
+
+### 曲线 (Curve)
+
+- **圆弧 Arc** `curve.arc` · 第 8 章
+- **三点圆弧 Arc 3 Points** `curve.arc.3pt`
+- **圆弧中心 Arc Center** `curve.center`
+- **起点终点方向圆弧 Arc Start End Direction** `curve.arc.sed`
+- **贝塞尔段 Bezier Span** `curve.bezier`
+- **双圆弧 Biarc** `curve.biarc`
+- **混接曲线 Blend Curves** `curve.blend`
+- **过点混接曲线 Blend Curves through Point** `curve.blend.pt`
+- **悬链线 Catenary** `curve.catenary`
+- **Circle 3 Points** `curve.circle.3pt`
+- **中心法向圆 Circle Center Normal** `curve.circle.cnr`
+- **平面上的圆 Circle on Plane** `crv.circle` · 第 1、2、3、4、6、7、8、9、11、14、17、18、19、20 章
+- **与两条曲线相切的圆 Circle Tangent to 2** `curve.circle.tt`
+- **与三条曲线相切的圆 Circle Tangent to 3** `curve.circle.ttt`
+- **曲线上最近点 Closest Point on Curve** `crv.closest` · 第 8 章
+- **合并多段线短边 Collapse Polyline** `curve.polyline.collapse`
+- **连接曲线 Connect Curves** `curve.connect`
+- **控制点 Control Points** `curve.cpoints` · 第 19 章
+- **控制多边形 Control Polygon** `curve.cpolygon`
+- **曲率 Curvature** `curve.curvature`
+- **曲率图 Curvature Graph** `curve.curvature.graph`
+- **曲线面积 Curve Area** `crv.area`
+- **曲线等高点 Curve Contour** `curve.contour`
+- **按偏移的曲线等高点 Curve Contour by Offsets** `curve.contour.ex`
+- **曲线深度 Curve Depth** `curve.depth`
+- **曲线定义域 Curve Domain** `crv.domain`
+- **曲线标架 Curve Frame** `curve.frame`
+- **沿曲线的曲率标架 Curve Frames** `curve.frames`
+- **曲线长度 Curve Length** `crv.length` · 第 2、8、9 章
+- **曲线中点 Curve Middle** `curve.middle`
+- **曲面上的曲线 Curve on Surface** `curve.on.surface`
+- **曲线最近点对 Curve Proximity** `curve.proximity`
+- **曲线哪一侧 Curve Side** `curve.side`
+- **过点曲线 Curve through Points** `crv.interp` · 第 3、5、8、9、11、12、13 章
+- **过切向的曲线 Curve through Tangents** `curve.tangent.curve`
+- **曲线转多段线 Curve to Polyline** `curve.to.polyline`
+- **虚线图案 Dash Pattern** `curve.dash`
+- **拆解圆弧 Deconstruct Arc** `curve.arc.parts`
+- **拆解矩形 Deconstruct Rectangle** `curve.rect.parts`
+- **导数 Derivatives** `curve.derivatives`
+- **不连续处 Discontinuities** `curve.discontinuity`
+- **按偏差等分 Divide by Deviation** `curve.divide.deviation`
+- **按直线距离等分 Divide by Distance** `curve.divide.distance`
+- **按长度等分 Divide by Length** `crv.divide.length` · 第 8 章
+- **等分曲线 Divide Curve** `crv.divide` · 第 1、3、8、9、11、13、20 章
+- **椭圆 Ellipse** `curve.ellipse` · 第 19 章
+- **定面积椭圆 Ellipse of Area** `shape.ellipse_area`
+- **端点 End Points** `crv.ends` · 第 8 章
+- **曲线求值 Evaluate Curve** `crv.eval`
+- **炸开曲线 Explode Curve** `curve.explode`
+- **延长曲线 Extend Curve** `curve.extend`
+- **最高最低点 Extremes** `curve.extremes`
+- **在参数处倒圆 Fillet at Parameter** `curve.fillet`
+- **按距离倒圆 Fillet by Distance** `curve.fillet.distance`
+- **所有角倒圆 Fillet Corners** `curve.fillet.all`
+- **拟合圆 Fit Circle** `curve.circle.fit`
+- **拟合曲线 Fit Curve** `curve.fit`
+- **拟合直线 Fit Line** `curve.line.fit`
+- **反转曲线 Flip Curve** `crv.flip`
+- **测地线 Geodesic** `curve.geodesic`
+- **水平标架 Horizontal Frame** `curve.frame.horizontal`
+- **沿曲线的水平标架 Horizontal Frames** `curve.frames.horizontal`
+- **In Circle** `curve.incircle`
+- **内切椭圆 In Ellipse** `curve.inellipse`
+- **带尖角的插值曲线 Interpolate with Kinks** `curve.interp.kinky`
+- **带端点切向的插值曲线 Interpolate with Tangents** `curve.interp.ends`
+- **是否封闭 Is Closed** `curve.closed`
+- **是否平面 Is Planar** `curve.planar`
+- **组合曲线 Join Curves** `crv.join`
+- **节点向量 Knot Vector** `curve.knots`
+- **参数处的长度 Length at Parameter** `curve.length.param`
+- **部分长度 Length of Part** `curve.length.domain`
+- **直线 Line** `crv.line` · 第 2、8、9、11、19、20 章
+- **两平面间的直线 Line between Planes** `curve.line.2plane`
+- **方向线 Line from Direction** `crv.line.dir` · 第 3、12 章
+- **直线上的直线 Line on Line** `curve.line.4pt`
+- **匹配曲线 Match Curve** `curve.match`
+- **修改圆弧 Modified Arc** `curve.arc.modify`
+- **最近的物体 Nearest Object** `curve.nearest`
+- **NURBS 曲线 NURBS Curve** `curve.nurbs` · 第 19、23 章
+- **点、权重、节点做 NURBS NURBS from Points Weights Knots** `curve.nurbs.pwk`
+- **偏移曲线 Offset Curve** `crv.offset` · 第 8、19 章
+- **松散偏移 Offset Loose** `curve.offset.loose`
+- **空间松散偏移 Offset Loose 3D** `curve.offset.loose3d`
+- **曲面上偏移 Offset on Surface** `curve.offset.srf`
+- **垂直标架 Perp Frame** `curve.frame.perp`
+- **沿曲线的垂直标架 Perp Frames** `curve.frames.perp`
+- **曲线上的点 Point along Curve** `crv.eval.length` · 第 8、23 章
+- **点在曲线内 Point in Curve** `curve.contains`
+- **点在哪条曲线内 Point in Curves** `curve.contains.many`
+- **连续圆弧 Poly Arc** `curve.polyarc`
+- **多边形 Polygon** `curve.polygon` · 第 7、8 章
+- **多边形中心 Polygon Center** `curve.polygon.center`
+- **由边做多边形 Polygon from Edge** `curve.polygon.edge`
+- **多重直线 Polyline** `crv.polyline` · 第 2、5、8、9、11、13、14、19 章
+- **投影曲线 Project Curve** `curve.project`
+- **Pull Curve** `curve.pull`
+- **重建曲线 Rebuild Curve** `curve.rebuild`
+- **矩形 Rectangle** `curve.rect` · 第 6、7、8、15、17、19、20 章
+- **两点矩形 Rectangle 2 Points** `curve.rect.2pt`
+- **三点矩形 Rectangle 3 Points** `curve.rect.3pt`
+- **定面积矩形 Rectangle of Area** `shape.rect_area`
+- **简化多段线顶点 Reduce Polyline** `curve.polyline.reduce`
+- **重新参数化 Reparameterize** `crv.reparam`
+- **接缝 Seam** `curve.seam`
+- **段长 Segment Lengths** `curve.segments`
+- **Shatter** `curve.shatter`
+- **简化曲线 Simplify Curve** `curve.simplify`
+- **平滑多段线 Smooth Polyline** `curve.polyline.smooth`
+- **子曲线 Sub Curve** `curve.sub`
+- **摆动圆弧 Swing Arcs** `curve.swing`
+- **相切圆弧 Tangent Arcs** `curve.arcs.tangent`
+- **过点的切线 Tangent Lines from Point** `curve.tangent.point`
+- **内公切线 Tangent Lines Inner** `curve.tangent.in`
+- **外公切线 Tangent Lines Outer** `curve.tangent.ex`
+- **挠率 Torsion** `curve.torsion`
+- **中间曲线 Tween Curve** `curve.tween`
+- **去掉重复的线 Unique Lines** `lines.unique`
+
+### 数据 (Data)
+
+- **读 CSV Read CSV** `data.csv.read`
+- **写 CSV Write CSV** `data.csv.write`
+
+### 显示 (Display)
+
+- **对齐尺寸 Aligned Dimension** `disp.dim_aligned`
+- **角度标注 Angular Dimension** `disp.dim_angular`
+- **圆弧角度标注 Arc Dimension** `disp.dim_arc`
+- **圆上角度标注 Circular Dimension** `disp.dim_circular`
+- **点云显示 Cloud Display** `disp.cloud`
+- **颜色 CMYK Colour CMYK** `colour.cmyk`
+- **颜色 HSL Colour HSL** `colour.hsl`
+- **颜色 HSV Colour HSV** `colour.hsv` · 第 6 章
+- **颜色 Lab Colour Lab** `colour.lab`
+- **颜色 LCH Colour LCH** `colour.lch`
+- **颜色 RGB Colour RGB** `colour.rgb`
+- **颜色 RGB（0-1） Colour RGB (0-1)** `colour.rgb_f`
+- **颜色 Colour Swatch** `colour.swatch` · 第 6 章
+- **颜色 XYZ Colour XYZ** `colour.xyz`
+- **自定义曲线预览 Custom Curve Preview** `disp.curve_preview`
+- **自定义预览 Custom Preview** `disp.custom_preview` · 第 6 章
+- **Dot Display** `disp.dot`
+- **渐变 Gradient** `colour.gradient` · 第 6 章
+- **渐变填充 Gradient Hatch** `disp.hatch_gradient`
+- **图例 Legend** `disp.legend`
+- **直线尺寸标注 Line Dimension** `disp.dim_line`
+- **建立 2D 图面 Make2D** `disp.make2d`
+- **标记注释 Marker Dimension** `disp.dim_marker`
+- **网格角点角度 Mesh Corner Angles** `disp.dim_mesh_angles`
+- **Pattern Hatch** `disp.hatch_pattern`
+- **点序号 Point List** `disp.point_list` · 第 10 章
+- **点顺序 Point Order** `disp.point_order` · 第 10 章
+- **连续尺寸标注 Serial Dimension** `disp.dim_serial`
+- **拆分 AHSL Split AHSL** `colour.split_ahsl`
+- **拆分 AHSV Split AHSV** `colour.split_ahsv`
+- **拆分 ARGB Split ARGB** `colour.split_argb`
+- **符号显示 Symbol Display** `disp.symbol`
+- **向量显示 Vector Display** `disp.vector` · 第 3、12 章
+
+### 环境 (Environment)
+
+- **窗位国标日照 Code Sunlight on Windows** `env.sunlight_code`
+- **分布图解 Field Diagram** `native:Environment/diagram.field`
+- **面上的辐射 Radiation on Faces** `env.radiation_faces`
+- **读 EPW Read EPW** `native:Environment/epw.read` · 第 16 章
+- **阴影 Shadow** `native:Environment/sun.shadow` · 第 16 章
+- **视线图解 Sight Diagram** `native:Environment/diagram.sight`
+- **视线 Sight Lines** `native:Environment/view.lines` · 第 16 章
+- **太阳辐射 Solar Radiation** `native:Environment/solar.radiation` · 第 16 章
+- **流线 Streamlines** `native:Environment/wind.streamlines`
+- **日照图解 Sun Diagram** `native:Environment/diagram.sun`
+- **面上的日照时数 Sun Hours on Faces** `env.sun_hours_faces`
+- **日照路径 Sun Path** `native:Environment/sun.path` · 第 16 章
+- **太阳位置 Sun Position** `native:Environment/sun.position` · 第 16 章
+- **日照时数 Sunlight Hours** `native:Environment/sun.hours` · 第 16 章
+- **风舒适度 Wind Comfort** `native:Environment/wind.comfort`
+- **风图解 Wind Diagram** `native:Environment/diagram.wind`
+- **风场 Wind Field** `native:Environment/wind.field`
+- **点上的风 Wind on Points** `env.wind_points`
+
+### 距离场 (Field)
+
+- **拆开场 Break Field** `field.break`
+- **方向显示 Direction Display** `field.direction`
+- **求场的值 Evaluate Field** `field.eval`
+- **Field Line** `field.streamline`
+- **线电荷 Line Charge** `field.line`
+- **合并场 Merge Fields** `field.merge`
+- **垂直度显示 Perpendicular Display** `field.perp`
+- **点电荷 Point Charge** `field.point`
+- **强度显示 Scalar Display** `field.scalar`
+- **旋转力 Spin Force** `field.spin`
+- **向量显示 Tensor Display** `field.tensor`
+- **矢量力 Vector Force** `field.force`
+
+### 沿曲线流动 (Flow)
+
+- **揉皱板 Crumple** `flow.crumple`
+- **团块体 Flow Blob** `flow.blob`
+- **曲面自查 Flow Check** `flow.check`
+- **流动放样 Flow Loft** `flow.loft`
+- **连续带壳 Flow Ribbon** `flow.ribbon`
+- **平面化 Planarize** `flow.planarize`
+- **直纹板 Ruled Sheet** `flow.ruled`
+- **薄壳屋面 Shell Roof** `flow.shell_roof`
+
+### 形体 (Form)
+
+- **套用造型语言 Apply Form Style** `form.apply`
+- **造型语言 Form Style** `form.style`
+
+### 生成 (Generative)
+
+- **零件聚合 Aggregate Parts** `agg.aggregate`
+- **线束捆扎 Bundle Lines** `agent.bundle`
+- **鸟群 Flock** `agent.flock`
+- **迭代函数系统 Iterated Function System** `gen.ifs`
+- **叶序 Phyllotaxis** `gen.phyllotaxis`
+- **奇异吸引子 Strange Attractor** `gen.attractor`
+- **等距划分 Equal Distance** `gen.equal_distance`
+- **膜 Membrane** `gen.membrane`
+- **平板化 Flat Panels** `gen.flat_panels`
+- **留痕爬行体 Trail Crawlers** `agent.crawl`
+
+### 网格 (Grid)
+
+- **六边形栅格 Hexagonal Grid** `grid.hex`
+- **平面撒点 Populate 2D** `pop.2d` · 第 19、20 章
+- **空间撒点 Populate 3D** `pop.3d`
+- **几何上撒点 Populate Geometry** `pop.geo`
+- **放射栅格 Radial Grid** `grid.radial`
+- **随机点云 Random Cloud** `cloud.random`
+- **矩形栅格 Rectangular Grid** `grid.rect`
+- **球面点云 Spherical Cloud** `cloud.sphere`
+- **正方形栅格 Square Grid** `grid.square` · 第 4、5、6、7、11、15 章
+- **三角形栅格 Triangular Grid** `grid.tri`
+
+### 导入 (Import)
+
+- **导入 3DM Import 3DM** `import.3dm`
+- **导入内容 Import Content** `import.content`
+- **导入坐标 Import Coordinates** `import.coords`
+- **导入图片 Import Image** `import.image`
+- **导入 PDB Import PDB** `import.pdb`
+- **导入 SHP Import SHP** `import.shp`
+- **物体详情 Object Details** `import.details`
+- **读文件 Read File** `import.readfile`
+
+### 输入 (Input)
+
+- **按钮 Button** `input.button`
+- **颜色 Colour Swatch** `input.colour`
+- **Context Bake 结尾加入 Context Bake** `ctx.bake`
+- **Context Print 结尾打印 Context Print** `ctx.print`
+- **数据闸 Data Dam** `input.dam`
+- **数据输入 Data Input** `data.input`
+- **数据输出 Data Output** `data.output`
+- **进化求解器 Evolutionary Solver** `solver.evolve`
+- **适应度地形 Fitness Landscape** `solver.landscape`
+- **基因池 Gene Pool** `input.genepool`
+- **渐变 Gradient** `input.gradient`
+- **函数曲线 Graph Mapper** `input.graphmapper`
+- **图片预览 Image Preview** `input.imagepreview`
+- **图片取样 Image Sampler** `input.imagesampler`
+- **二维滑块 MD Slider** `input.mdslider`
+- **时间轴 Timeline** `input.timeline`
+- **计时器 Timer** `input.timer`
+- **值列表 Value List** `input.valuelist`
+- **批量组合 Wedge** `wedge`
+
+### 交 (Intersect)
+
+- **边界体积 Boundary Volume** `x.boundary_volume`
+- **冲突 Clash** `x.clash`
+- **多对多碰撞 Collision Many to Many** `x.collision_many`
+- **一对多碰撞 Collision One to Many** `x.collision_one`
+- **等高线 Contour** `x.contour`
+- **曲线自交 Curve Self Intersections** `x.curve_self`
+- **曲线 | 曲线 Curve | Curve** `x.curve_curve`
+- **曲线 | 平面 Curve | Plane** `x.curve_plane`
+- **视域 Isovist** `x.isovist`
+- **视线 Isovist Ray** `x.isovist_ray`
+- **直线 | 直线 Line | Line** `x.line_line`
+- **直线 | 平面 Line | Plane** `x.line_plane`
+- **网格差集 Mesh Difference** `x.mesh_difference`
+- **网格交集 Mesh Intersection** `x.mesh_intersection`
+- **网格切分 Mesh Split** `x.mesh_split`
+- **网格并集 Mesh Union** `x.mesh_union`
+- **网格 | 曲线 Mesh | Curve** `x.mesh_curve`
+- **网格 | 网格 Mesh | Mesh** `x.mesh_mesh`
+- **网格 | 平面 Mesh | Plane** `x.mesh_plane`
+- **网格 | 射线 Mesh | Ray** `x.mesh_ray`
+- **多曲线相交 Multiple Curves** `x.multi_curves`
+- **平面区域 Plane Region** `x.plane_region`
+- **平面 | 平面 Plane | Plane** `x.plane_plane`
+- **点云等高线 Point Cloud Contour** `x.cloud_contour`
+- **点云截面 Point Cloud Section** `x.cloud_section`
+- **多重曲面 | 曲线 Polysurface | Curve** `x.brep_curve`
+- **多重曲面 | 直线 Polysurface | Line** `x.brep_line`
+- **多重曲面 | 平面 Polysurface | Plane** `x.brep_plane`
+- **多重曲面 | 多重曲面 Polysurface | Polysurface** `x.brep_brep`
+- **Region Difference** `x.region_difference`
+- **区域交集 Region Intersection** `x.region_intersection`
+- **区域开槽 Region Slits** `x.region_slits`
+- **区域并集 Region Union** `x.region_union` · 第 20 章
+- **实体差集 Solid Difference** `x.solid_difference`
+- **实体交集 Solid Intersection** `x.solid_intersection`
+- **实体并集 Solid Union** `x.solid_union`
+- **曲面切曲线 Split Curve with Polysurfaces** `x.split_curve_brep`
+- **切分多重曲面 Split Polysurface** `x.split_brep`
+- **曲面切分 Surface Split** `x.surface_split`
+- **曲面 | 曲线 Surface | Curve** `x.surface_curve`
+- **三平面 Three Planes** `x.plane3`
+- **区域修剪 Trim with Regions** `x.trim_region`
+- **实体修剪 Trim with Solids** `x.trim_solid`
+
+### 首饰 (Jewelry)
+
+- **篮式托 Basket Setting** `hold.basket`
+- **沿线排珠 Beads Along** `beads.along`
+- **包边 Bezel** `jewelry.bezel`
+- **包镶镶口 Bezel Setting** `hold.bezel`
+- **铸造树 Casting Tree** `make.tree`
+- **链条 Chain** `chain`
+- **扣件 Clasp** `clasp`
+- **花丝 Filigree** `filigree`
+- **底托 Gallery** `hold.gallery`
+- **宝石 Gem** `jewelry.gem`
+- **石位刀具 Gem Cutter** `jewelry.gem_cutter`
+- **曲面生成异形石 Gem From Surface** `gem.from_srf`
+- **面上放石 Gem On Surface** `jewelry.gem_on_surface`
+- **宝石报表 Gem Report** `jewelry.gem_report`
+- **宝石工具 Gem Tools** `gem.tools`
+- **沿线排石 Gems On Curve** `jewelry.gems_on_curve`
+- **开槽 Groove** `cut.groove`
+- **开孔 Holes** `cut.hole`
+- **整件首饰 Jewelry Piece** `jewelry.piece`
+- **金属重量 Metal Weight** `jewelry.metal_weight`
+- **名字吊坠 Name Pendant** `name.pendant`
+- **刻字戒 Name Ring** `name.ring`
+- **密钉 Pave** `jewelry.pave`
+- **底板排布 Plate Layout** `make.layout`
+- **爪 Prongs** `jewelry.prongs`
+- **爪（任何件） Prongs on Pieces** `hold.prongs`
+- **戒臂 Ring Shank** `jewelry.ring_shank`
+- **手寸 Ring Size** `jewelry.ring_size`
+- **扭绳 Rope** `rope`
+- **笔画检查 Stroke Check** `stroke.check`
+- **整条链 Whole Chain** `chain.whole`
+
+### 机器学习 (Learn)
+
+- **高斯混合 Gaussian Mixture** `learn.gmm`
+- **K 均值聚类 K-Means** `learn.kmeans`
+- **线性回归 Linear Regression** `learn.linear`
+- **最近邻分类 Nearest Neighbour Classify** `learn.knn`
+- **多项式回归 Polynomial Regression** `learn.polynomial`
+
+### 列表 (List)
+
+- **字符序列 Character Sequence** `sets.charseq`
+- **合并数据 Combine Data** `sets.combine`
+- **交叉配对 Cross Reference** `list.cross` · 第 9 章
+- **按索引剔除 Cull Index** `list.cull.index` · 第 11 章
+- **每 N 个去一 Cull Nth** `sets.cullnth`
+- **按模式剔除 Cull Pattern** `list.cull.pattern` · 第 7、11、20 章
+- **分派 Dispatch** `list.dispatch` · 第 7 章
+- **复制列表 Duplicate List** `list.duplicate` · 第 10 章
+- **斐波那契 Fibonacci** `sets.fibonacci`
+- **填补空项 Fill Gaps** `list.fill`
+- **查找项 Find Item** `list.find`
+- **首尾项 First and Last** `list.first`
+- **插入项 Insert Items** `list.insert`
+- **抖动 Jitter** `sets.jitter`
+- **列表 List** `list`
+- **列表项 List Item** `list.item` · 第 9 章
+- **列表长度 List Length** `list.length` · 第 9、10、13 章
+- **最长列表 Longest List** `sets.longest`
+- **空项 Null Item** `sets.null`
+- **分段列表 Partition List** `list.partition`
+- **分块成树 Partition to Tree** `sets.partition` · 第 11 章
+- **按模式挑选 Pick and Choose** `sets.pickchoose`
+- **按模式挑选 Pick by Pattern** `list.pick`
+- **随机去除 Random Reduce** `sets.randomreduce`
+- **范围 Range** `list.range` · 第 6、10、12、17、19 章
+- **去掉空项 Remove Empty** `list.clean`
+- **重复列表 Repeat List** `list.repeat` · 第 10 章
+- **替换项 Replace Items** `list.replace`
+- **反转列表 Reverse List** `list.reverse`
+- **数列 Sequence** `sets.sequence`
+- **数列 Series** `list.series` · 第 2、3、5、8、9、10、13、14、16、23 章
+- **移位列表 Shift List** `list.shift` · 第 11 章
+- **最短列表 Shortest List** `sets.shortest`
+- **打乱列表 Shuffle List** `list.shuffle`
+- **按模式筛分 Sift Pattern** `sets.sift`
+- **排序列表 Sort List** `list.sort` · 第 11 章
+- **拆分列表 Split List** `list.split`
+- **叠放数据 Stack Data** `sets.stack`
+- **子列表 Sub List** `list.sub` · 第 11 章
+- **去重 Unique Items** `list.unique`
+- **编织 Weave** `list.weave` · 第 11 章
+
+### 逻辑 (Logic)
+
+- **与 And** `logic.and` · 第 7 章
+- **三项与 And 3** `gate.and3`
+- **选择 Choose** `logic.filter` · 第 7 章
+- **选择列表 Choose List** `logic.stream`
+- **相等 Equality** `logic.equal`
+- **异或 Exclusive Or** `logic.xor`
+- **开关选择 Gate** `logic.gate` · 第 5 章
+- **多数 Majority** `gate.majority`
+- **非 Not** `logic.not` · 第 2、7 章
+- **与非 Not And** `gate.nand`
+- **或非 Not Or** `gate.nor`
+- **或 Or** `logic.or`
+- **三项或 Or 3** `gate.or3`
+- **分流列表 Route List** `logic.route`
+- **同或 Same** `gate.xnor`
+
+### 数学 (Math)
+
+- **绝对值 Absolute** `math.absolute`
+- **加法 Addition** `math.add` · 第 5、23 章
+- **反余弦 Arccosine** `math.acos`
+- **反正弦 Arcsine** `math.asin`
+- **反正切 Arctangent** `math.atan2`
+- **平均值 Average** `math.average`
+- **模糊数列 Blur Numbers** `maths.blur`
+- **范围界限 Bounds** `math.bounds` · 第 4、6、12、15 章
+- **二维范围 Bounds 2D** `maths.bounds2d`
+- **质心 Centroid** `maths.tri.centroid`
+- **外心 Circumcentre** `maths.tri.circumcentre`
+- **夹紧 Clamp** `math.clamp`
+- **比较 Compare** `math.compare`
+- **复数反余弦 Complex Arccosine** `maths.complex.acos`
+- **复数反正弦 Complex Arcsine** `maths.complex.asin`
+- **复数反正切 Complex Arctangent** `maths.complex.atan`
+- **复数运算 Complex Arithmetic** `maths.complex.op`
+- **共轭复数 Complex Conjugate** `maths.complex.conjugate`
+- **复数余割 Complex Cosecant** `maths.complex.csc`
+- **复数余弦 Complex Cosine** `maths.complex.cos`
+- **复数余切 Complex Cotangent** `maths.complex.cot`
+- **复数指数 Complex Exponential** `maths.complex.exp`
+- **由极坐标得复数 Complex from Polar** `maths.complex.fromPolar`
+- **复数对数 Complex Logarithm** `maths.complex.log`
+- **复数模和辐角 Complex Modulus** `maths.complex.polar`
+- **复数正割 Complex Secant** `maths.complex.sec`
+- **复数正弦 Complex Sine** `maths.complex.sin`
+- **复数平方根 Complex Square Root** `maths.complex.sqrt`
+- **复数正切 Complex Tangent** `maths.complex.tan`
+- **连续定义域 Consecutive Domains** `maths.domain.consecutive`
+- **构建矩阵 Construct Matrix** `maths.matrix.construct`
+- **余割 Cosecant** `maths.csc`
+- **余弦 Cosine** `math.cos`
+- **余切 Cotangent** `maths.cot`
+- **立方 Cube** `maths.cube`
+- **立方根 Cube Root** `maths.cbrt`
+- **拆解矩阵 Deconstruct Matrix** `maths.matrix.deconstruct`
+- **度 Degrees** `math.degrees`
+- **按函数出数 Distribute Numbers** `numbers.distribute`
+- **等分定义域 Divide Domain** `maths.domain.divide`
+- **等分二维定义域 Divide Domain 2D** `maths.domain.divide2`
+- **除法 Division** `math.divide`
+- **定义域 Domain** `math.domain` · 第 6 章
+- **定义域取值 Domain Value** `math.domain.at`
+- **机器精度 Epsilon** `maths.epsilon`
+- **自然常数 e Euler Number** `math.e`
+- **求值 Evaluate** `maths.evaluate`
+- **表达式 Expression** `expression` · 第 5、13、23 章
+- **阶乘 Factorial** `maths.factorial`
+- **查找定义域 Find Domain** `maths.domain.find`
+- **按总和缩放 Fit Sum** `numbers.fit_sum`
+- **黄金比 Golden Ratio** `math.golden`
+- **内心 Incentre** `maths.tri.incentre`
+- **包含 Includes** `maths.domain.includes`
+- **整除 Integer Division** `maths.intdiv`
+- **插值数据 Interpolate Data** `maths.interpolate`
+- **逆矩阵 Invert Matrix** `maths.matrix.invert`
+- **大于 Larger Than** `maths.larger` · 第 5 章
+- **对数 Logarithm** `math.log`
+- **常用对数 Logarithm 10** `maths.log10`
+- **任意底对数 Logarithm N** `maths.logn`
+- **全部相加 Mass Addition** `maths.massadd`
+- **全部相乘 Mass Multiplication** `maths.massmul`
+- **最大值 Maximum** `math.max`
+- **平均数 Mean** `maths.mean`
+- **最小值 Minimum** `math.min`
+- **取余 Modulus** `math.modulo`
+- **乘法 Multiplication** `math.multiply` · 第 2、4、5、17、18、19、23 章
+- **矩阵相乘 Multiply Matrices** `maths.matrix.multiply`
+- **取负 Negative** `math.negate`
+- **倒数 One Over X** `maths.inverse`
+- **垂心 Orthocentre** `maths.tri.orthocentre`
+- **圆周率 Pi** `math.pi`
+- **乘方 Power** `math.power`
+- **10 的幂 Power of 10** `maths.pow10`
+- **2 的幂 Power of 2** `maths.pow2`
+- **e 的幂 Power of E** `maths.exp`
+- **乘积 Product** `math.product`
+- **弧度 Radians** `math.radians`
+- **随机数 Random** `math.random` · 第 2、10、11、20 章
+- **相邻差 Relative Differences** `maths.reldiff`
+- **重映射 Remap** `math.remap` · 第 4、6、12、15 章
+- **直角三角形求解 Right Trigonometry** `maths.tri.right`
+- **取整 Round** `math.round`
+- **取整到倍数 Round to Multiple** `numbers.round_to` · 第 5 章
+- **正割 Secant** `maths.sec`
+- **累加到目标 Series Addition** `maths.seriesadd`
+- **按权重分配 Share by Weights** `numbers.share`
+- **相近 Similarity** `maths.similar`
+- **Sinc 函数 Sinc** `maths.sinc`
+- **正弦 Sine** `math.sin`
+- **小于 Smaller Than** `maths.smaller` · 第 7 章
+- **平滑数值 Smooth Numbers** `maths.smooth`
+- **取允许值 Snap Numbers** `numbers.snap`
+- **平方根 Square Root** `math.sqrt`
+- **减法 Subtraction** `math.subtract`
+- **求和 Sum** `math.sum`
+- **交换列 Swap Columns** `maths.matrix.swapcols`
+- **交换行 Swap Rows** `maths.matrix.swaprows`
+- **对称数列 Symmetric Numbers** `numbers.symmetric`
+- **正切 Tangent of Angle** `math.tan`
+- **转置矩阵 Transpose Matrix** `maths.matrix.transpose`
+- **三角形求解 Triangle Trigonometry** `maths.tri.solve`
+- **截去两端 Truncate** `maths.truncate`
+- **加权平均 Weighted Average** `maths.wavg`
+
+### 网格 (Mesh)
+
+- **对齐网格点 Align Vertices** `mesh.align_vertices`
+- **倒角 Bevel** `poly.bevel`
+- **网格倒边 Bevel Edges** `mesh.bevel_edges`
+- **网格倒点 Bevel Points** `mesh.bevel_points`
+- **模糊网格颜色 Blur Mesh** `mesh.blur`
+- **桥接 Bridge Groups** `poly.bridge`
+- **蝶形细分 Butterfly Subdivision** `mesh.butterfly`
+- **Catmull-Clark 细分 Catmull-Clark Subdivision** `mesh.catmull_clark` · 第 20 章
+- **凿面 Chisel Facets** `mesh.facet`
+- **构建网格 Construct Mesh** `mesh.construct`
+- **凸包 Convex Hull** `mesh.convex_hull_2d`
+- **三维凸包 Convex Hull 3D** `mesh.convex_hull_3d`
+- **结晶 Crystallise** `mesh.crystallise`
+- **按模式删面 Cull Faces** `mesh.cull_faces`
+- **按模式删点 Cull Vertices** `mesh.cull_vertices`
+- **拆解面 Deconstruct Face** `mesh.deconstruct_face`
+- **拆解网格 Deconstruct Mesh** `mesh.deconstruct`
+- **德洛内边 Delaunay Edges** `mesh.delaunay_edges`
+- **德洛内网格 Delaunay Mesh** `mesh.delaunay`
+- **删除面 Delete Faces** `mesh.delete_faces`
+- **删除网格点 Delete Vertices** `mesh.delete_vertices`
+- **拆开网格 Disjoint Mesh** `mesh.disjoint`
+- **三角形等分 Divide Triangles** `mesh.divide_triangles`
+- **Doo-Sabin 细分 Doo-Sabin Subdivision** `mesh.doo_sabin`
+- **对偶网格 Dual Mesh** `mesh.dual`
+- **均匀三角网格 Even Triangles** `mesh.tri_remesh` · 第 20 章
+- **受光量 Exposure** `mesh.exposure`
+- **挤出面 Extrude Faces** `poly.extrude`
+- **面边界 Face Boundaries** `mesh.face_boundaries`
+- **面外接圆 Face Circles** `mesh.face_circles`
+- **面开窗 Face Frames** `mesh.frame` · 第 20 章
+- **面属性 Face Properties** `mesh.face_props` · 第 20 章
+- **多面穹顶 Facet Dome** `mesh.facet_dome`
+- **特征线 Feature Lines** `mesh.feature_lines`
+- **翻转网格 Flip Mesh** `mesh.flip`
+- **毛发 Hair** `mesh.hair`
+- **内插面 Inset Faces** `poly.inset`
+- **合并网格 Join Meshes** `mesh.join`
+- **夹层晶格 Lattice Between** `mesh.lattice_between`
+- **Loop 细分 Loop Subdivision** `mesh.loop` · 第 20 章
+- **Mesh Box** `mesh.box` · 第 16、20 章
+- **多重曲面转网格 Mesh Brep** `mesh.from_brep` · 第 20、23 章
+- **网格最近点 Mesh Closest Point** `mesh.closest_point`
+- **网格颜色 Mesh Colours** `mesh.colours`
+- **网格边分类 Mesh Edge Kinds** `mesh.edge_kinds`
+- **网格边 Mesh Edges** `mesh.edges`
+- **网格求值 Mesh Eval** `mesh.eval`
+- **线围成网格 Mesh from Lines** `mesh.from_lines`
+- **多段线成网格 Mesh from Polylines** `mesh.from_polylines`
+- **点在网格内 Mesh Inclusion** `mesh.inclusion`
+- **网格平面 Mesh Plane** `mesh.plane`
+- **网格棱锥 Mesh Pyramid** `mesh.pyramid` · 第 20 章
+- **网格四边面 Mesh Quad** `mesh.quad_face`
+- **网格阴影 Mesh Shadow** `mesh.shadow`
+- **网格球 Mesh Sphere** `mesh.sphere`
+- **网格喷色 Mesh Spray** `mesh.spray`
+- **曲面网格 Mesh Surface** `mesh.surface_uv`
+- **网格三角面 Mesh Triangle** `mesh.triangle_face`
+- **网格点颜色 Mesh Vertex Colours** `mesh.vertex_colours`
+- **变形球 MetaBall** `mesh.metaball`
+- **过点变形球 MetaBall through Point** `mesh.metaball_point`
+- **遮挡率 Occlusion** `mesh.occlusion`
+- **八叉树 OcTree** `mesh.octree`
+- **偏移网格 Offset Mesh** `mesh.offset`
+- **面平面化 Planarize Faces** `mesh.planarize`
+- **毛孔 Pores** `mesh.pores`
+- **二维邻近 Proximity 2D** `mesh.proximity_2d`
+- **三维邻近 Proximity 3D** `mesh.proximity_3d`
+- **四边形重网格 Quad Remesh** `mesh.quad_remesh`
+- **四边形球 Quad Sphere** `mesh.sphere_quad`
+- **四边形拆分 Quad Split** `mesh.quad_split`
+- **四边形化 Quadrangulate Mesh** `mesh.quadrangulate`
+- **四叉树 QuadTree** `mesh.quadtree`
+- **修复网格 Repair Mesh** `poly.repair`
+- **网格最短路径 Shortest Path on Mesh** `mesh.shortest_path`
+- **谢尔宾斯基三角 Sierpinski Triangles** `mesh.sierpinski`
+- **简单网格 Simple Mesh** `mesh.simple`
+- **Smooth Mesh** `mesh.smooth`
+- **分割面 Split Faces** `poly.split`
+- **用平面切分网格 Split Mesh by Plane** `mesh.split_plane`
+- **星形化 Stellate** `mesh.stellate` · 第 20 章
+- **最直测地线 Straightest Geodesics** `mesh.geodesic_rays`
+- **裂纹生长 Substrate** `mesh.substrate`
+- **加厚网格 Thicken Mesh** `mesh.thicken` · 第 20、23 章
+- **三角形拆分 Triangle Split** `mesh.triangle_split`
+- **三角化网格 Triangulate Mesh** `mesh.triangulate`
+- **展开制作 Unfold for Making** `mesh.unfold`
+- **统一法线 Unify Normals** `mesh.unify`
+- **解除焊接 Unweld Mesh** `mesh.unweld`
+- **泰森多边形 Voronoi** `mesh.voronoi` · 第 19 章
+- **三维泰森单元 Voronoi 3D** `mesh.voronoi_3d`
+- **泰森单元 Voronoi Cell** `mesh.voronoi_cell`
+- **泰森多代 Voronoi Groups** `mesh.voronoi_groups`
+- **编织 Weave** `mesh.weave`
+- **焊接网格 Weld Mesh** `mesh.weld`
+
+### 模型 (Model)
+
+- **与筛选器 And Filter** `content.filter.and`
+- **按图层群组烘焙 Bake Layer Group** `bake.layer_group`
+- **烘焙到文件 Bake to File** `model.bake_file`
+- **块定义 Block Definition** `model.block`
+- **块实例 Block Instance** `model.block.instance`
+- **积木 Bricks** `model.bricks`
+- **含文字筛选器 Contains Text Filter** `content.filter.contains`
+- **内容身份 Content Identity** `content.identity`
+- **换算单位 Convert Units** `model.convertunits`
+- **显示属性 Display Attributes** `model.attr.display`
+- **显示颜色 Display Colour** `model.attr.colour`
+- **复制内容 Duplicate Content** `content.duplicate`
+- **地理位置 Earth Location** `model.location.set`
+- **相等筛选器 Equality Filter** `content.filter.eq`
+- **炸开物体 Explode Object** `model.explode`
+- **导出块定义 Export Block Definition** `model.block.export`
+- **筛选内容 Filter Content** `content.filter`
+- **按范围筛选 Filter Range** `filter.range`
+- **大于筛选器 Greater Than Filter** `content.filter.gt`
+- **按键分组 Group Content** `content.group`
+- **隐藏模型图层 Hide Model Layer** `model.layer.hide`
+- **导入块定义 Import Block Definition** `model.block.import`
+- **交集筛选器 Intersection Filter** `content.filter.intersection`
+- **小于筛选器 Less Than Filter** `content.filter.lt`
+- **文字样式筛选器 Match Text Filter** `content.filter.match`
+- **模型图层 Model Layer** `model.layer`
+- **模型物体 Model Object** `model.object`
+- **模型视图 Model View** `view.model`
+- **模型视口 Model Viewport** `view.viewport`
+- **非筛选器 Not Filter** `content.filter.not`
+- **物体线型 Object Linetype** `model.attr.linetype`
+- **或筛选器 Or Filter** `content.filter.or`
+- **排序内容 Order Content** `content.order`
+- **从模型拾取 Pick from Model** `model.pick`
+- **打印颜色 Print Colour** `model.attr.printcolour`
+- **打印线宽 Print Width** `model.attr.printwidth`
+- **查询块定义 Query Block Definitions** `model.blocks`
+- **查询文件夹 Query Directory** `content.dir`
+- **查询布局 Query Layouts** `view.layouts`
+- **查询模型图层 Query Model Layers** `model.layers`
+- **查询模型地理位置 Query Model Location** `model.location`
+- **查询模型物体 Query Model Objects** `model.objects`
+- **查询命名视图 Query Named Views** `view.named`
+- **按键值查物件 Query Objects by Key** `model.objects_by_key`
+- **查询视口 Query Viewports** `view.viewports`
+- **并集筛选器 Union Filter** `content.filter.union`
+- **单位 Unit System** `model.units`
+- **用户文字 User Text** `model.usertext`
+- **可见性属性 Visibility Attributes** `model.attr.visibility`
+- **缩放到全部 Zoom Extents** `view.zoom`
+
+### 变形 (Morph)
+
+- **弯曲变形 Bend Deform** `morph.bend`
+- **混接盒子 Blend Box** `morph.blendbox`
+- **盒子变形 Box Morph** `morph.box`
+- **小孔成像 Camera Obscura** `morph.camera`
+- **贴合 Conform** `morph.conform`
+- **沿曲线流动 Flow** `morph.flow`
+- **漩涡 Maelstrom** `morph.maelstrom`
+- **映射到曲面 Map to Surface** `morph.maptosrf`
+- **对曲线镜像 Mirror in Curve** `morph.mirror.curve`
+- **对曲面镜像 Mirror in Surface** `morph.mirror.surface`
+- **变形到网格面 Morph to Mesh** `morph.tomesh`
+- **控制点变形 Point Deform** `morph.pointdeform`
+- **空间变形 Spatial Deform** `morph.spatial`
+- **放到曲面上 Splop** `morph.splop`
+- **拉伸 Stretch** `morph.stretch`
+- **曲面盒子 Surface Box** `morph.surfacebox`
+- **沿曲面流动 Surface Flow** `morph.sporph`
+- **曲面变形 Surface Morph** `morph.surface`
+- **锥化 Taper** `morph.taper`
+- **网格补间 Tween Meshes** `tween.meshes`
+- **多曲线补间 Tween through Curves** `tween.curves`
+- **数值补间 Tween Values** `tween.values`
+- **扭转 Twist** `morph.twist`
+- **扭曲盒子 Twisted Box** `morph.twistedbox`
+
+### 音乐 (Music)
+
+- **小节和拍 Bars and Beats** `music.bars`
+- **小节转开间 Bars to Bays** `music.map_bays`
+- **密度 Density** `music.density`
+- **密度转疏密 Density to Spacing** `music.map_density`
+- **形体 Form** `music.form`
+- **曲式转序列 Form to Sequence** `music.map_form`
+- **音程比例 Interval Ratios** `music.intervals`
+- **音程转比例 Intervals to Ratios** `music.map_ratio`
+- **母题变换 Motif Transforms** `music.map_motif`
+- **母题 Motifs** `music.motifs`
+- **乐谱事件 Music Events** `music.events`
+- **音符与休止 Notes and Rests** `music.map_solid_void`
+- **乐句 Phrases** `music.phrases`
+- **音高转尺寸 Pitch to Size** `music.map_pitch`
+- **读乐谱 Read Music** `music.read`
+- **结构摘要 Structure Summary** `music.summary`
+- **时间排布 Time Layout** `music.map_time`
+- **力度转厚度 Velocity to Thickness** `music.map_velocity`
+- **声部转层次 Voices to Layers** `music.map_voice`
+
+### 折纸 (Origami)
+
+- **折痕铰链 Crease Hinges** `fold.hinge`
+- **折痕网格 Crease Mesh** `fold.crease`
+- **对角网格 Diagonal Grid** `fold.diagrid`
+- **折叠 Fold** `fold.fold`
+- **三浦折 Miura-ori** `fold.miura`
+- **厚板 Thick Panels** `fold.thick`
+- **展开图 Unfold Drawing** `fold.unfold`
+- **水弹纹 Waterbomb** `fold.waterbomb`
+- **吉村纹 Yoshimura** `fold.yoshimura`
+
+### 嵌板 (Panels)
+
+- **建筑面板 Building Panels** `facade.panels`
+- **格子角点 Cell Corners** `cells.corners` · 第 18、19 章
+- **菱形嵌板 Diamond Panels** `panel.diamond` · 第 12、18 章
+- **六边形嵌板 Hexagon Cells** `panel.hexagon` · 第 18 章
+- **平面化面板 Planarize Panels** `panel.planarize` · 第 18 章
+- **四边形嵌板 Quad Panels** `panel.quad`
+- **随机四边形分板 Random Quad Panels** `cells.random_quads`
+- **错缝嵌板 Staggered Panels** `panel.staggered`
+- **曲面结构线 Surface Structure** `cells.structure` · 第 18、19 章
+- **三角形嵌板 A Triangle Panels A** `panel.tri.a`
+- **三角形嵌板 B Triangle Panels B** `panel.tri.b`
+
+### 参数 (Params)
+
+- **开关 Boolean** `boolean` · 第 2 章
+- **几何 Geometry** `geometry`
+- **整数 Integer** `integer`
+- **数字 Number** `number` · 第 2 章
+- **面板 Panel** `panel` · 第 2、4、5、6、7、8、9、10、11、12、13、14、16 章
+- **滑块 Slider** `slider` · 第 1、2、3、4、5、6、7、8、9、10、11、12、14、15、16、17、18、19、20、23 章
+- **文字 Text** `text`
+
+### 物理 (Physics)
+
+- **面对齐 Align Faces** `phys.align`
+- **锚点 Anchor** `phys.anchor` · 第 20 章
+- **坐标锚点 Anchor XYZ** `phys.anchor.xyz`
+- **角度 Angle** `phys.angle`
+- **限制角度 Angle Clamp** `phys.angle.clamp`
+- **共圆 Co-circular** `phys.cocircular`
+- **共线 Co-linear** `phys.colinear`
+- **共面 Co-planar** `phys.coplanar`
+- **同心 Concentric** `phys.concentric`
+- **锥面化 Conical** `phys.conical`
+- **点和曲线碰撞 Curve Collide** `phys.collide.curve`
+- **可展 Developable** `phys.developable`
+- **等长 Equal Length** `phys.length.equal`
+- **G2 接头 G2 Joint** `phys.g2`
+- **地面 Ground** `phys.ground`
+- **铰 Hinge** `phys.hinge`
+- **等温化 Isothermal** `phys.isothermal`
+- **长度 Length** `phys.length`
+- **长度吸附 Length Snap** `phys.length.snap`
+- **实时求解器 Live Solver** `phys.live`
+- **载荷 Load** `phys.load` · 第 20 章
+- **网格检查 Mesh Check** `phys.mesh.check`
+- **网格铰 Mesh Hinges** `phys.hinges`
+- **网格弹簧 Mesh Springs** `phys.meshsprings` · 第 20 章
+- **不折穿 No Fold** `phys.nofold`
+- **在曲线上 On Curve** `phys.oncurve`
+- **在网格上 On Mesh** `phys.onmesh`
+- **在平面上 On Plane** `phys.onplane`
+- **在曲面上 On Surface** `phys.onsurface`
+- **平面内碰撞 Planar Collide** `phys.collide.plane`
+- **平面化 Planarize** `phys.planarize`
+- **多边形面积 Polygon Area** `phys.area`
+- **压力 Pressure** `phys.pressure`
+- **刚体 Rigid Body** `phys.rigid`
+- **杆 Rod** `phys.rod`
+- **显示 Show** `phys.show` · 第 20 章
+- **平滑 Smooth** `phys.smooth`
+- **吸附到点 Snap to Points** `phys.snap`
+- **肥皂膜 Soap Film** `phys.soapfilm`
+- **点和实体碰撞 Solid Collide** `phys.collide.solid`
+- **求解器 Solver** `phys.solver` · 第 20 章
+- **球碰撞 Sphere Collide** `phys.collide`
+- **体积 Volume** `phys.volume`
+- **风力 Wind** `phys.wind`
+
+### 排布与纹样 (Placing)
+
+- **平衡 Balance** `balance`
+- **基础截面 Basic Profile** `profile.basic`
+- **留隙开洞 Cut For** `cut.for`
+- **穹顶 Dome** `dome`
+- **流动到环和面上 Flow Onto** `wrap.onto`
+- **铰 Hinge** `hinge`
+- **托件 Hold** `hold`
+- **挖空 Hollow** `solid.hollow`
+- **人体参照 Human Reference** `ref.human`
+- **镂空格 Lattice** `lattice`
+- **生产准备 Make Ready** `make.ready`
+- **沿线装饰 Ornament** `ornament`
+- **轮廓取点 Outline Points** `outline.points`
+- **密排 Pack** `pack`
+- **纹样库 Pattern Library** `pattern.library`
+- **沿线排件 Place Along** `place.along`
+- **浮雕 Relief** `relief`
+- **保部件缩放 Scale Keep** `scale.keep`
+- **按目标缩放 Scale To** `scale.to`
+- **表面肌理 Surface Texture** `texture.surface`
+- **贴面文字 Text On** `text_on`
+- **两视图出形 Two Views** `form.two_views`
+
+### 平面 (Plane)
+
+- **调整平面 Adjust Plane** `pl.adjust`
+- **对齐平面 Align Plane** `pl.align`
+- **对齐多个平面 Align Planes** `pl.align.many`
+- **翻转平面 Flip Plane** `pl.flip`
+- **偏移平面 Offset Plane** `pl.offset`
+- **三点平面 Plane 3Pt** `pl.3pt` · 第 18 章
+- **平面最近点 Plane Closest Point** `pl.closest`
+- **平面坐标 Plane Coordinates** `pl.coords`
+- **拟合平面 Plane Fit** `pl.fit`
+- **线和点定平面 Plane from Line and Point** `pl.linept`
+- **两线定平面 Plane from Two Lines** `pl.2lines`
+- **平面原点 Plane Origin** `pl.origin`
+- **旋转平面 Rotate Plane** `pl.rotate`
+
+### 点 (Point)
+
+- **重心坐标点 Barycentric Point** `pt.barycentric`
+- **最近的几个点 Closest Points** `pt.closest.n`
+- **点云最近点 Cloud Closest Point** `pt.cloud.closest`
+- **去掉重复点 Cull Duplicates** `pt.cull.dup`
+- **拆解点云 Deconstruct Point Cloud** `pt.cloud.deconstruct`
+- **数转点 Numbers to Points** `pt.from.numbers`
+- **点选 Pick Points** `pt.pick`
+- **点云 Point Cloud** `pt.cloud`
+- **柱坐标点 Point Cylindrical** `pt.cylindrical` · 第 3 章
+- **点分组 Point Groups** `pt.groups`
+- **平面坐标点 Point Oriented** `pt.oriented`
+- **极坐标点 Point Polar** `pt.polar`
+- **按区域选点 Points by Region** `pt.pick.region`
+- **区域内的点 Points in Region** `pt.in.region`
+- **点转数 Points to Numbers** `pt.to.numbers`
+- **点重参数化到 0–1 Points to Unit Square** `uv.unit_square`
+- **投影点 Project Point** `pt.project`
+- **拉点到几何 Pull Point** `pt.pull`
+- **精简点云 Reduce Point Cloud** `pt.cloud.reduce`
+- **沿曲线排序 Sort along Curve** `pt.sort.curve`
+- **点排序 Sort Points** `pt.sort`
+- **文字标签 Text Tag** `pt.tag`
+- **三维文字标签 Text Tag 3D** `pt.tag3d`
+- **转为极坐标 To Polar** `pt.to.polar`
+
+### 撒点与拷贝 (Scatter)
+
+- **克隆器（沿曲线） Cloner (Curve)** `cloner.curve`
+- **克隆器（方格） Cloner (Grid)** `cloner.grid`
+- **克隆器（蜂窝） Cloner (Honeycomb)** `cloner.honeycomb`
+- **克隆器（直线） Cloner (Linear)** `cloner.linear`
+- **克隆器（在物体上） Cloner (Object)** `cloner.object`
+- **克隆器（环形） Cloner (Radial)** `cloner.radial`
+- **克隆器（在曲面上） Cloner (Surface)** `cloner.surface`
+- **拷贝到点 Copy to Points** `scatter.copy`
+- **效果器（朝向） Effector (Aim)** `effector.aim`
+- **效果器（按场） Effector (Field)** `effector.field`
+- **效果器（按序号） Effector (Index)** `effector.index`
+- **效果器（推开） Effector (Push)** `effector.push`
+- **效果器（随机） Effector (Random)** `effector.random`
+- **效果器（吸附） Effector (Snap)** `effector.snap`
+- **沿曲线取点 Points along Curve** `scatter.curve`
+- **在体积里撒点 Scatter in Volume** `scatter.volume`
+- **在曲面上撒点 Scatter on Surface** `scatter.surface`
+
+### 脚本 (Script)
+
+- **JavaScript 脚本 JavaScript Script** `script.js` · 第 14 章
+- **Python 脚本 Python Script** `script` · 第 14 章
+
+### SDF
+
+- **SDF 弯曲 SDF Bend** `sdf.bend`
+- **SDF 插值 SDF Blend** `sdf.blend`
+- **SDF 方块 SDF Box** `sdf.box`
+- **SDF 胶囊 SDF Capsule** `sdf.capsule`
+- **SDF 组合 SDF Combine** `sdf.combine`
+- **SDF 圆锥 SDF Cone** `sdf.cone`
+- **SDF 圆柱 SDF Cylinder** `sdf.cylinder`
+- **SDF 表达式 SDF Expression** `sdf.expression`
+- **SDF 挤出 SDF Extrude** `sdf.extrude`
+- **曲线变 SDF SDF from Curve** `sdf.curve`
+- **网格变 SDF SDF from Mesh** `sdf.from_mesh`
+- **SDF 信息 SDF Info** `sdf.info`
+- **SDF 交 SDF Intersect** `sdf.intersect`
+- **SDF 镜像 SDF Mirror** `sdf.mirror`
+- **SDF 噪波 SDF Noise** `sdf.noise`
+- **SDF 偏移 SDF Offset** `sdf.offset`
+- **SDF 开闭 SDF Open Close** `sdf.morph`
+- **SDF 平面 SDF Plane** `sdf.plane`
+- **SDF 环形阵列 SDF Radial Repeat** `sdf.radial`
+- **SDF 区域 SDF Region** `sdf.region`
+- **SDF 阵列 SDF Repeat** `sdf.repeat`
+- **SDF 旋转 SDF Revolve** `sdf.revolve`
+- **SDF 圆润 SDF Round** `sdf.round`
+- **SDF 采样 SDF Sample** `sdf.sample`
+- **SDF 抽壳 SDF Shell** `sdf.shell`
+- **SDF 平滑 SDF Smooth** `sdf.smooth`
+- **SDF 全部圆滑并 SDF Smooth Union All** `sdf.union_all`
+- **SDF 球 SDF Sphere** `sdf.sphere`
+- **SDF 差 SDF Subtract** `sdf.subtract`
+- **SDF 锥化 SDF Taper** `sdf.taper`
+- **SDF 转网格 SDF To Mesh** `sdf.mesh`
+- **SDF 圆环 SDF Torus** `sdf.torus`
+- **SDF 三周期极小曲面 SDF TPMS** `sdf.tpms`
+- **SDF TPMS 填充 SDF TPMS Infill** `sdf.tpms_infill`
+- **SDF 扭转 SDF Twist** `sdf.twist`
+- **SDF 并 SDF Union** `sdf.union`
+
+### 集合 (Sets)
+
+- **笛卡尔积 Cartesian Product** `sets.cartesian`
+- **建集合 Create Set** `sets.create`
+- **删除连续重复 Delete Consecutive** `sets.delconsec`
+- **不相交 Disjoint** `sets.disjoint`
+- **查找相近成员 Find Similar Member** `sets.similar`
+- **键值查找 Key Value Search** `sets.keyvalue`
+- **成员位置 Member Index** `sets.memberindex`
+- **替换成员 Replace Members** `sets.replacemembers`
+- **集合差 Set Difference** `sets.difference`
+- **集合交 Set Intersection** `sets.intersection`
+- **集合多数 Set Majority** `sets.majority`
+- **集合并 Set Union** `sets.union`
+- **子集 Subset** `sets.subset`
+- **对称差 Symmetric Difference** `sets.symdiff`
+
+### 数学曲面 (Shapes)
+
+- **博伊曲面 Boy Surface** `shape.boy`
+- **悬链面 Catenoid** `shape.catenoid`
+- **迪尼曲面 Dini Surface** `shape.dini`
+- **恩内佩尔曲面 Enneper Surface** `shape.enneper`
+- **螺旋面 Helicoid** `shape.helicoid`
+- **双曲抛物面 Hyperbolic Paraboloid** `shape.hypar`
+- **克莱因瓶 Klein Bottle** `shape.klein`
+- **莫比乌斯带 Moebius Strip** `shape.mobius`
+- **参数球面 Parametric Sphere** `shape.sphere`
+- **参数圆环面 Parametric Torus** `shape.torus`
+- **舍尔克曲面 Scherk Surface** `shape.scherk`
+- **环面纽结 Torus Knot** `shape.torusknot`
+
+### 结构 (Structure)
+
+- **切比雪夫网 Chebyshev Net** `struct.chebyshev`
+- **随形格构 Conformal Lattice** `lattice.conformal`
+- **斜交网格 Diagrid** `struct.diagrid` · 第 19 章
+- **方形桁架 Quad Truss** `struct.quadtruss`
+- **互承结构 Reciprocal Frame** `struct.reciprocal`
+- **双层网架 Space Truss** `struct.spacetruss` · 第 19 章
+- **应力线 Stress Lines** `struct.stress_lines`
+- **找形偏差 Structure Funicular** `struct.funicular`
+- **结构布置 Structure Layout** `struct.layout`
+- **结构选型 Structure Suggest** `struct.suggest`
+
+### 细分 (SubD)
+
+- **构造细分 Construct SubD** `subd.construct`
+- **拆开细分 Deconstruct SubD** `subd.deconstruct`
+- **删除细分面 Delete SubD Faces** `subd.delete`
+- **挤出细分面 Extrude SubD Faces** `subd.extrude`
+- **内插细分面 Inset SubD Faces** `subd.inset`
+- **网格转细分 Mesh to SubD** `subd.from_mesh`
+- **移动细分点 Move SubD Vertices** `subd.move`
+- **Section Cage** `subd.section_cage`
+- **设细分折边 Set SubD Creases** `subd.crease`
+- **按面积选细分面 SubD Faces by Area** `subd.faces_area`
+- **按序号选细分面 SubD Faces by Index** `subd.faces_index`
+- **按法线选细分面 SubD Faces by Normal** `subd.faces_normal`
+- **盒内的细分部件 SubD Parts in Box** `subd.in_box`
+- **细分转网格 SubD to Mesh** `subd.to_mesh`
+- **再细分 Subdivide SubD** `subd.subdivide`
+- **面贴片 Tile Faces** `subd.tile_faces`
+- **贴片单元 Tile Unit** `subd.tile_unit`
+
+### 子网 (Subnet)
+
+- **分支 Branch** `branch`
+- **缓存到磁盘 Cache to Disk** `cache`
+- **选择 Choose** `branch.choose`
+- **逐块循环 For Each** `foreach`
+- **循环 Loop** `loop`
+- **循环结束 Loop End** `loop.end`
+- **循环序号 Loop Index** `loop.index`
+- **循环某一轮 Loop Round** `loop.round`
+- **循环开始 Loop Start** `loop.start`
+- **循环停止 Loop Stop** `loop.stop`
+- **这一块 Piece** `loop.piece`
+- **子网 Subnet** `subnet`
+- **子网输入 Subnet Input** `subnet.in`
+- **子网输出 Subnet Output** `subnet.out`
+
+### 曲面 (Surface)
+
+- **范围 Area** `srf.area`
+- **面积矩 Area Moments** `sf.area_moments`
+- **混接曲面 Blend Surfaces** `hs.blendsrf`
+- **边界曲面 Boundary Surfaces** `sf.boundary` · 第 18、19、20、22 章
+- **边框 Bounding Box** `srf.bbox`
+- **平面包围盒 Bounding Box on Plane** `sf.bbox_plane`
+- **盒子角点 Box Corners** `sf.box_corners`
+- **矩形盒子 Box from Rectangle** `sf.box_rect`
+- **两点盒子 Box from Two Points** `sf.box_2pt`
+- **盒子属性 Box Properties** `sf.box_props`
+- **加盖 Cap Holes** `sf.cap`
+- **Center Box** `sf.center_box` · 第 16、23 章
+- **边缘斜角 Chamfer Edges** `hs.chamfer`
+- **封闭边 Closed Edges** `sf.edges_closed`
+- **曲面上最近点 Closest Point on Surface** `srf.closest`
+- **圆锥 Cone** `sf.cone`
+- **控制点放样 Control Point Loft** `sf.cp_loft`
+- **凸凹边 Convex Edges** `sf.edges_convex`
+- **复制修剪 Copy Trim** `sf.copy_trim`
+- **曲率着色 Curvature Colours** `sf.curvature_colours`
+- **圆柱 Cylinder** `sf.cylinder`
+- **拆盒子 Deconstruct Box** `sf.box_deconstruct`
+- **拆解多重曲面 Deconstruct Polysurface** `srf.deconstruct`
+- **分割曲面 Divide Surface** `srf.divide` · 第 12 章
+- **区间盒子 Domain Box** `sf.domain_box`
+- **拔模面 Draft Faces** `hs.draft`
+- **边缘曲面 Edge Surface** `sf.edge`
+- **按方向选边 Edges by Direction** `sf.edges_direction`
+- **按面选边 Edges by Faces** `sf.edges_faces`
+- **按长度选边 Edges by Length** `sf.edges_length`
+- **按点选边 Edges by Points** `sf.edges_points`
+- **按直度选边 Edges by Straightness** `sf.edges_linearity`
+- **盒子上取点 Evaluate Box** `sf.box_eval`
+- **曲面求值 Evaluate Surface** `srf.eval` · 第 12、19、21 章
+- **挤出 Extrude** `sf.extrude` · 第 4、6、8、15、19 章
+- **沿曲线挤出 Extrude Along** `sf.extrude_along`
+- **斜面挤出 Extrude Angled** `sf.extrude_angled`
+- **平面间挤出 Extrude between Planes** `sf.extrude_linear`
+- **挤出到点 Extrude to Point** `sf.extrude_point`
+- **边圆角 Fillet Edges** `sf.fillet_edges`
+- **拟合放样 Fit Loft** `sf.fit_loft`
+- **翻转曲面 Flip Surface** `sf.flip`
+- **四点曲面 Four Point Surface** `sf.four_point` · 第 18 章
+- **分片嵌面 Fragment Patch** `sf.fragment_patch`
+- **是否平面 Is Planar** `sf.is_planar`
+- **结构线 Iso Curve** `srf.iso` · 第 12 章
+- **等参裁切 Isotrim** `sf.isotrim`
+- **组合多重曲面 Join Polysurfaces** `sf.join`
+- **放样 Loft** `sf.loft` · 第 2、3、12、17、19 章
+- **衔接曲面 Match Surface** `hs.matchsrf`
+- **合并共面 Merge Faces** `sf.merge_faces`
+- **网络曲面 Network Surface** `sf.network`
+- **偏移曲面 Offset Surface** `sf.offset`
+- **松弛偏移曲面 Offset Surface Loose** `sf.offset_loose`
+- **密切圆 Osculating Circles** `sf.osculating`
+- **总包围盒 Overall Bounds** `flat.bounds`
+- **部件名称 Part Names** `hs.names`
+- **嵌面 Patch** `sf.patch`
+- **圆管 Pipe** `sf.pipe` · 第 8、12、18、19、20 章
+- **变径圆管 Pipe Variable** `sf.pipe_variable`
+- **平面曲面 Plane Surface** `srf.plane`
+- **穿过盒子的平面 Plane through Box** `sf.plane_box`
+- **盖住形体的平面 Plane through Shape** `sf.plane_shape`
+- **点在实体内 Point in Solid** `sf.point_in_brep`
+- **点在修剪内 Point in Trim** `sf.point_in_trim`
+- **多重曲面的边 Polysurface Edges** `sf.edges`
+- **多重曲面拓扑 Polysurface Topology** `sf.topology`
+- **主曲率 Principal Curvature** `sf.principal`
+- **四边形球 Quad Sphere** `sf.quad_sphere`
+- **沿轨道旋转 Rail Revolve** `sf.rail_revolve`
+- **重新修剪 Retrim** `sf.retrim`
+- **反转曲面 Reverse Surface** `sf.reverse`
+- **旋转 Revolve** `sf.revolve`
+- **直纹曲面 Ruled Surface** `sf.ruled`
+- **形体在实体内 Shape in Solid** `sf.shape_in_brep`
+- **抽壳 Shell** `hs.shell`
+- **球 Sphere** `sf.sphere` · 第 1 章
+- **拟合球 Sphere Fit** `sf.sphere_fit`
+- **四点球 Sphere through Four Points** `sf.sphere_4pt`
+- **和曲面 Sum Surface** `sf.sum`
+- **曲面控制点 Surface Control Points** `sf.control_points`
+- **曲面曲率 Surface Curvature** `sf.curvature`
+- **曲面尺寸 Surface Dimensions** `sf.dimensions`
+- **曲面定义域 Surface Domain** `srf.domain`
+- **曲面标架 Surface Frames** `sf.frames`
+- **点阵曲面 Surface from Points** `sf.from_points`
+- **曲面拐线 Surface Inflection** `sf.inflection`
+- **单轨扫掠 Sweep One Rail** `sf.sweep1`
+- **双轨扫掠 Sweep Two Rails** `sf.sweep2`
+- **转置曲面 Transpose Surface** `sf.transpose`
+- **展开曲面 Unroll Surface** `flat.unroll`
+- **取消修剪 Untrim** `sf.untrim`
+- **变半径圆角 Variable Fillet** `hs.fillet.variable`
+- **体积 Volume** `srf.volume`
+- **体积矩 Volume Moments** `sf.volume_moments`
+- **线框 Wireframe** `sf.wireframe`
+
+### 文字 (Text)
+
+- **字符 Characters** `sets.text.chars`
+- **连接文字 Concatenate** `text.concat`
+- **格式化 Format** `text.format`
+- **合并文字 Join Text** `text.join`
+- **匹配文字 Match Text** `sets.text.match`
+- **数字转文字 Number to Text** `text.number` · 第 2 章
+- **替换文字 Replace Text** `text.replace`
+- **分段编号 Segment Labels** `label.segments`
+- **文字排序 Sort Text** `sets.text.sort`
+- **按字符拆分 Split at Characters** `sets.text.splitany`
+- **拆分文字 Split Text** `text.split` · 第 10 章
+- **沿曲线文字 Text Along Curve** `label.along_curve`
+- **大小写 Text Case** `text.case`
+- **文字包含 Text Contains** `text.contains`
+- **文字曲线 Text Curves** `sets.text.curves`
+- **文字距离 Text Distance** `sets.text.distance`
+- **文字片段 Text Fragment** `sets.text.fragment`
+- **文字长度 Text Length** `text.length` · 第 2 章
+- **去掉首尾空白 Trim Text** `sets.text.trim`
+
+### 时间 (Time)
+
+- **加时长 Add Time** `time.add`
+- **合并日期和时间 Combine Date and Time** `time.combine`
+- **构建日期 Construct Date** `time.date`
+- **构建连续时长 Construct Smooth Time** `time.smooth`
+- **构建时长 Construct Time** `time.time`
+- **日期范围 Date Range** `time.range`
+- **拆解日期 Deconstruct Date** `time.deconstruct`
+- **插值日期 Interpolate Date** `time.interpolate`
+- **时间间隔 Time Between** `time.between`
+
+### 花窗格 (Tracery)
+
+- **相切弧链 Arc Chain** `tracery.arcChain`
+- **窗棂偏移 Bar Offset** `tracery.barOffset`
+- **等分圆 Circle Divide** `tracery.circleDivide`
+- **尖角 Cusp** `tracery.cusp`
+- **叶饰圈 Foil Ring** `tracery.foilRing`
+- **鱼泡 Mouchette** `tracery.mouchette`
+- **递归细分 Subdivide** `tracery.subdivide`
+- **相切圆 Tangent Circle** `tracery.tangentCircle`
+- **花窗格核对 Tracery Check** `tracery.check`
+- **花窗格截取 Tracery Cut** `tracery.cut`
+- **花窗格映射 Tracery Map** `tracery.map`
+- **花窗格实体 Tracery Solid** `tracery.solid`
+
+### 变换 (Transform)
+
+- **立体阵列 Box Array** `xform.array.box`
+- **盒子映射 Box Mapping** `xform.map.box`
+- **合成变换 Compound** `xform.compound`
+- **沿曲线阵列 Curve Array** `xform.array.curve`
+- **分组 Group** `grp.make`
+- **逆变换 Inverse Transform** `xform.inverse`
+- **万花筒 Kaleidoscope** `xform.kaleidoscope`
+- **平铺排板 Lay Out Flat** `flat.layout`
+- **Linear Array** `xf.array.linear`
+- **合并组 Merge Group** `grp.merge`
+- **镜像 Mirror** `xf.mirror`
+- **移动 Move** `xf.move` · 第 3、13、14、16、17、18、19、20、23 章
+- **Move Away From** `xform.move.away`
+- **移到平面 Move to Plane** `xform.move.plane`
+- **命名组 Named Group** `grp.named`
+- **定位 Orient** `xf.orient`
+- **按方向定向 Orient Direction** `xform.orient.dir`
+- **环形阵列 Polar Array** `xf.array.polar`
+- **沿方向投影 Project Along** `xform.project.along`
+- **投影到平面 Project to Plane** `xform.project` · 第 18、20 章
+- **矩形映射 Rectangle Mapping** `xform.map.rect`
+- **矩形阵列 Rectangular Array** `xform.array.rect`
+- **旋转 Rotate** `xf.rotate` · 第 17、19 章
+- **绕轴旋转 Rotate about Axis** `xf.rotate.axis` · 第 18 章
+- **绕直线旋转 Rotate about Line** `xform.rotate.line`
+- **按方向旋转 Rotate Direction** `xform.rotate.dir`
+- **比例 Scale** `xf.scale` · 第 18 章
+- **不等比缩放 Scale Non-Uniform** `xf.scale.nu`
+- **剪切 Shear** `xform.shear`
+- **按角度剪切 Shear Angle** `xform.shear.angle`
+- **拆分组 Split Group** `grp.split`
+- **拆分变换 Split Transform** `xform.split`
+- **变换 Transform** `xform.apply`
+- **三角形映射 Triangle Mapping** `xform.map.tri`
+- **解散组 Ungroup** `grp.ungroup`
+
+### 树 (Tree)
+
+- **清理树 Clean Tree** `trees.clean`
+- **构建路径 Construct Path** `trees.path.construct`
+- **拆解路径 Deconstruct Path** `trees.path.deconstruct`
+- **各成分支 Entwine** `tree.entwine`
+- **拆树 Explode Tree** `tree.explode`
+- **Flatten Tree** `tree.flatten` · 第 13 章
+- **翻转矩阵 Flip Matrix** `tree.flip` · 第 13 章
+- **嫁接树 Graft Tree** `tree.graft`
+- **匹配树 Match Tree** `trees.match`
+- **合并 Merge** `tree.merge` · 第 18、19、22 章
+- **空项检查 Null Check** `trees.nullcheck`
+- **路径比较 Path Compare** `trees.path.compare`
+- **路径映射 Path Mapper** `tree.pathmapper`
+- **修剪分支 Prune Tree** `trees.prune`
+- **相对项 Relative Item** `trees.relative`
+- **两树相对项 Relative Items** `trees.relative2`
+- **替换路径 Replace Paths** `trees.replacepaths`
+- **移位路径 Shift Paths** `trees.shiftpaths`
+- **简化树 Simplify Tree** `tree.simplify`
+- **拆分树 Split Tree** `trees.split`
+- **取分支 Tree Branch** `tree.branch`
+- **树的项 Tree Item** `trees.item`
+- **树统计 Tree Statistics** `tree.stats` · 第 13 章
+- **修剪树 Trim Tree** `tree.trim`
+- **还原树结构 Unflatten Tree** `trees.unflatten`
+
+### 向量 (Vector)
+
+- **夹角 Angle Between** `vec.angle` · 第 3 章
+- **吸引点 Attractor** `attractor.value` · 第 4、18、19、20 章
+- **平均点 Average Point** `vec.average`
+- **混合颜色 Blend Colours** `col.blend`
+- **最近点 Closest Point** `vec.closest` · 第 19 章
+- **叉积 Cross Product** `vec.cross` · 第 3 章
+- **拆解平面 Deconstruct Plane** `vec.plane.deconstruct`
+- **拆解点 Deconstruct Point** `vec.deconstruct` · 第 3、5、13、19 章
+- **距离 Distance** `vec.distance` · 第 4、6、7、11、12、15、19 章
+- **向量除法 Divide Vector** `vector.divide`
+- **点积 Dot Product** `vec.dot`
+- **中点 Mid Point** `vec.mid` · 第 2、18 章
+- **平面 Plane** `plane` · 第 23 章
+- **法线平面 Plane from Normal** `vec.plane.normal` · 第 3、8、19 章
+- **点 Point** `point` · 第 2、3、4、5、6、7、8、9、10、11、12、13、15、16、17、18、19、20、23 章
+- **反向向量 Reverse Vector** `vec.reverse`
+- **缩放向量 Scale Vector** `vec.scale`
+- **设定长度 Set Length** `vec.amplitude` · 第 12、18 章
+- **太阳入射方向 Solar Incidence** `vector.solar`
+- **单位向量 Unit Vector** `vec.unit`
+- **单位 X Unit X** `vec.x`
+- **单位 Y Unit Y** `vec.y`
+- **单位 Z Unit Z** `vec.z` · 第 3、4、6、8、13、14、15、17、23 章
+- **向量 Vector** `vector` · 第 16 章
+- **向量相减 Vector Difference** `vec.subtract`
+- **两点向量 Vector from Points** `vec.2pt` · 第 3、18 章
+- **向量长度 Vector Length** `vec.length`
+- **向量相加 Vector Sum** `vec.add`
+- **XY 平面 XY Plane** `vec.plane.xy` · 第 2、4、6、7、8、9、11、14、15、16、17、19 章
+- **XZ 平面 XZ Plane** `vec.plane.xz`
+- **YZ 平面 YZ Plane** `vec.plane.yz`
+

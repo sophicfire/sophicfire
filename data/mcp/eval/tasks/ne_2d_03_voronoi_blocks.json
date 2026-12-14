@@ -1,0 +1,215 @@
+{
+ "id": "ne_2d_03_voronoi_blocks",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: the Voronoi cells of these 12 points, clipped to the rectangle from (0,0) to (120,80): (15,10) (40,25) (70,12) (100,20) (20,45) (55,50) (85,40) (110,55) (10,70) (45,72) (75,68) (105,75). Make every cell a closed block 3 tall standing on z 0. Bake the 12 blocks only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 12,
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "closed": true,
+     "min_range": [
+      null,
+      null,
+      [
+       -0.01,
+       0.01
+      ]
+     ],
+     "size_range": [
+      null,
+      null,
+      [
+       2.99,
+       3.01
+      ]
+     ]
+    },
+    "count": 12,
+    "label": "closed blocks 3 tall on z 0"
+   }
+  ],
+  "bbox": {
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    120,
+    80,
+    3
+   ],
+   "tol": 0.01
+  },
+  "no_overlap": true
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "X",
+    "value": "15;40;70;100;20;55;85;110;10;45;75;105"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Y",
+    "value": "10;25;12;20;45;50;40;55;70;72;68;75"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Origin",
+    "value": "60,40,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "X Size",
+    "value": "120"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Y Size",
+    "value": "80"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.voronoi"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.extrude"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "Direction",
+    "value": "0,0,3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.cap"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Plane",
+    "to": 3,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Point",
+    "to": 4,
+    "in": "Points"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Rectangle",
+    "to": 4,
+    "in": "Boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Cells",
+    "to": 5,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Extrusion",
+    "to": 6,
+    "in": "Polysurface"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     6
+    ]
+   }
+  }
+ ]
+}

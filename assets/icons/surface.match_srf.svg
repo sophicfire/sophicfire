@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MatchSrf: a teal surface whose edge a blue arrow pulls onto the edge of an ink-outlined surface -->
+  <path d="M15 4 L21.5 3 L21.5 21 L15 20 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M2.5 5 L9.5 4 C9 9 10 15 9.5 20 L2.5 21 Z" fill="#0E9AA7" fill-opacity="0.35" stroke="#2B2F36" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M10.5 12 H14.5 M14.5 12 L12.5 10.2 M14.5 12 L12.5 13.8" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,197 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "props": {
+    "name": "a"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "b"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "point",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Y": [
+     {
+      "n": 6
+     }
+    ],
+    "Z": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "c"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "pl.3pt",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "plane"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 5
+     }
+    ]
+   },
+   "props": {
+    "name": "offset"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "pl.offset",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "moved"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "srf.plane",
+   "x": 520,
+   "y": 150,
+   "values": {
+    "Height": [
+     {
+      "n": 8
+     }
+    ],
+    "Width": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "srf_a"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "srf.plane",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 8
+     }
+    ],
+    "Width": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "srf_b"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 4,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "B"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 4,
+   "in": "C"
+  },
+  {
+   "from": 4,
+   "out": "Plane",
+   "to": 6,
+   "in": "Plane"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "Offset"
+  },
+  {
+   "from": 4,
+   "out": "Plane",
+   "to": 7,
+   "in": "Plane"
+  },
+  {
+   "from": 6,
+   "out": "Plane",
+   "to": 8,
+   "in": "Plane"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Three points",
+   "members": [1, 2, 3, 4],
+   "note": "A is the origin of the plane, B sets its X direction, C its tilt.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Using planes",
+   "members": [5, 6, 7, 8],
+   "note": "A plane is a place to build on: both surfaces are made on planes.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

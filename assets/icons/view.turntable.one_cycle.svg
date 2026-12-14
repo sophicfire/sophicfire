@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Turntable, one cycle: a box on a turntable, one full-circle arrow round it with a 1 -->
+  <ellipse cx="12" cy="17" rx="9" ry="3.2" fill="none" stroke="#2B2F36" stroke-width="1.25"/><path d="M9 16 L12 17.5 L15 16 V12 L12 10.5 L9 12 Z M9 12 L12 13.5 L15 12 M12 13.5 V17.5" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M5 7 A8 4 0 1 1 19 7" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.2 4.6 L19.3 7.1 L16.3 7.6" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="5.6" font-family="Helvetica, Arial, sans-serif" font-size="6" font-weight="bold" fill="#1F6FEB" text-anchor="middle">1</text>
+</svg>

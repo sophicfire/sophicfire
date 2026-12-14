@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDModeFace (key 3): a SubD panel of four faces, the top left face picked (filled yellow), a 3 key -->
+  <rect x="3" y="3" width="15" height="15" rx="1" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.2"/><rect x="3.6" y="3.6" width="6.3" height="6.3" fill="#F2C200" opacity="0.85"/><path d="M10.5 3 V18 M3 10.5 H18" fill="none" stroke="#0E9AA7" stroke-width="0.9" stroke-linecap="round"/><rect x="15" y="15" width="7.5" height="7.5" rx="1.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/><path d="M17.4 16.8 H20.1 L18.6 18.5 C20.4 18.5 20.6 21.1 18.8 21.1 C18.1 21.1 17.6 20.8 17.3 20.4" fill="none" stroke="#2B2F36" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

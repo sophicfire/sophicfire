@@ -1,0 +1,342 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "cui-kai",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Cui Kai",
+    "name_zh": "崔愷",
+    "aliases": [
+      "Cui Kai",
+      "崔愷",
+      "崔恺",
+      "Kai Cui",
+      "本土设计研究中心",
+      "Land-based Rationalism D.R.C"
+    ],
+    "period": "1990s-present",
+    "region": "China (Beijing)",
+    "summary": "Large public buildings grounded in their place: terracotta and grey brick, courtyards and terraces at city scale, some sunk into the ground beside a ruin.",
+    "summary_zh": "扎根在地方的大型公共建筑：红砖和灰砖，城市尺度的院子和台地，有的在遗址边上埋进地里。",
+    "principles": [
+      "Land-based design: the place, its ground, climate and history come before the building's own image.",
+      "Courtyards, terraces and streets inside large buildings, so they read as a piece of town.",
+      "Brick and earth colours that belong to the city around; a modern frame behind them.",
+      "Beside ruins and old fabric, step back: sink, lower or quiet the new building."
+    ],
+    "architects": [
+      "Cui Kai"
+    ],
+    "keywords": [
+      "cui kai",
+      "崔愷",
+      "崔恺",
+      "land-based",
+      "本土设计",
+      "Foreign Language Teaching and Research Press",
+      "外研社",
+      "Yinxu Museum",
+      "殷墟博物馆",
+      "Desheng Shangcheng",
+      "德胜尚城",
+      "Danfeng Gate",
+      "丹凤门"
+    ],
+    "related": [
+      "critical-regionalism",
+      "new-vernacular",
+      "beijing-siheyuan"
+    ],
+    "works": [
+      {
+        "name": "Foreign Language Teaching and Research Press Office",
+        "year": "1997-2004",
+        "place": "Haidian, Beijing",
+        "features": [
+          "Red brick blocks stepping around courts and roof terraces, deep punched windows, a city block made of linked courts"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "red brick",
+              "colour": "#9b5139"
+            },
+            "brick": {
+              "name": "red brick",
+              "colour": "#9b5139"
+            }
+          },
+          "elements": {
+            "list": [
+              "roof-terrace"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "regular deep punched windows",
+                "shape": "tall",
+                "size": 1.8,
+                "spacing": 4.2,
+                "wall": 0.45,
+                "on": "long"
+              },
+              {
+                "op": "courtyard",
+                "name": "courts at city scale",
+                "size": 0.3
+              },
+              {
+                "op": "terraces",
+                "name": "roof terraces stepping back",
+                "every": 2,
+                "depth": 3,
+                "on": "S W"
+              },
+              {
+                "op": "brick_bond",
+                "name": "terracotta brick",
+                "bond": "stretcher",
+                "course": 0.45,
+                "on": "short"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Desheng Shangcheng Offices",
+        "year": "2005",
+        "place": "Xicheng, Beijing",
+        "features": [
+          "Grey brick office buildings broken into hutong-scale pieces with lanes between, keeping the old street lines"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "grey brick",
+              "colour": "#76767a"
+            },
+            "brick": {
+              "name": "grey brick",
+              "colour": "#76767a"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "regular deep punched windows",
+                "shape": "tall",
+                "size": 1.8,
+                "spacing": 4.2,
+                "wall": 0.45,
+                "on": "long"
+              },
+              {
+                "op": "courtyard",
+                "name": "courts at city scale",
+                "size": 0.3
+              },
+              {
+                "op": "brick_bond",
+                "name": "terracotta brick",
+                "bond": "stretcher",
+                "course": 0.45,
+                "on": "short"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Yinxu Museum",
+        "year": "2005",
+        "place": "Anyang, Henan",
+        "features": [
+          "A museum sunk into the ground beside the ruins, only low earth-coloured walls and a sunken court show above the field"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "none"
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.2
+          },
+          "site": {
+            "grounding": "flush",
+            "terrain": "flat"
+          },
+          "materials": {
+            "wall": {
+              "name": "earth-coloured concrete",
+              "colour": "#8d7559"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "courts at city scale",
+                "size": 0.4
+              },
+              {
+                "op": "brick_bond",
+                "name": "terracotta brick",
+                "bond": "stretcher",
+                "course": 0.45,
+                "on": "short"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Danfeng Gate Site Museum",
+        "year": "2010",
+        "place": "Daming Palace, Xi'an",
+        "features": [
+          "A light shelter over the excavated gate, its long silhouette recalling the lost gate in one plain earth colour"
+        ]
+      }
+    ],
+    "sources": [
+      "Cui Kai's own published writings on land-based design (principles only)",
+      "Monographs on China Architecture Design and Research Group work",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "Large public buildings as a piece of town: terracotta or grey brick blocks round courts, stepping in roof terraces, regular deep windows; Liu Jiakun rings one big court with a rough frame and a roof ramp, Zhu Pei repeats long kiln ridges.",
+    "differs_zh": "把大的公共建筑做成一片城：赤陶砖或灰砖的楼围着院子，屋顶一层层退成平台，深窗规整；刘家琨是粗框架围一个大院、屋顶有坡道，朱锫是一排窑一样的长脊。"
+  },
+  "proportion": {
+    "bay": 4.2,
+    "wall": 0.4,
+    "window_shape": 1.6
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.25,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0
+  },
+  "elements": {
+    "canopy": 0.6,
+    "list": [
+      "roof-terrace"
+    ],
+    "_gaps": [
+      "buildings sunk into the ground with sunken courts",
+      "a shelter over a ruin"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.6
+  },
+  "materials": {
+    "wall": {
+      "name": "terracotta brick",
+      "colour": "#93573f"
+    },
+    "brick": {
+      "name": "terracotta brick",
+      "colour": "#93573f"
+    },
+    "base": {
+      "name": "grey stone",
+      "colour": "#7f7b74"
+    },
+    "plinth": {
+      "name": "grey stone",
+      "colour": "#7f7b74"
+    },
+    "frame": {
+      "name": "dark aluminium",
+      "colour": "#3b3c3e"
+    },
+    "roof": {
+      "name": "roof terrace paving",
+      "colour": "#8f8b84"
+    },
+    "prompt": "terracotta brick blocks stepping around courtyards and roof terraces in a Chinese city, deep square windows, trees in the courts, soft hazy daylight"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_share",
+        "min": 0.08,
+        "what": "courts inside the block",
+        "what_zh": "楼里有院子"
+      },
+      {
+        "measure": "terraces",
+        "min": 1,
+        "what": "roof terraces stepping back",
+        "what_zh": "屋顶平台一层层退"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "brick more than glass",
+        "what_zh": "砖多于玻璃"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.35,
+        "what": "deep brick walls",
+        "what_zh": "厚砖墙"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.3,
+        "what": "tall punched windows",
+        "what_zh": "竖向的洞口窗"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 5,
+    "storeys_min": 3,
+    "storeys_max": 10,
+    "court_share": 0.25,
+    "size_min": 30,
+    "size_max": 150,
+    "what": "large blocks of three to ten storeys round courts",
+    "what_zh": "三到十层、围着院子的大楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "regular deep punched windows",
+        "shape": "tall",
+        "size": 1.8,
+        "spacing": 4.2,
+        "wall": 0.45,
+        "on": "long"
+      },
+      {
+        "op": "courtyard",
+        "name": "courts at city scale",
+        "size": 0.3
+      },
+      {
+        "op": "terraces",
+        "name": "roof terraces stepping back",
+        "every": 2,
+        "depth": 3,
+        "on": "S W"
+      },
+      {
+        "op": "brick_bond",
+        "name": "terracotta brick",
+        "bond": "stretcher",
+        "course": 0.45,
+        "on": "short"
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "order-doric",
+  "kind": "order",
+  "family": "classical",
+  "name": "Doric order (column)",
+  "name_zh": "多立克柱式（柱）",
+  "describe": "A Doric column, 8 lower diameters high (the module is the lower diameter): base, shaft with entasis and flutes, capital.",
+  "describe_zh": "多立克柱，高 8 个下径（模数 = 柱下径）：柱础、收分带凹槽的柱身、柱头。",
+  "aliases": [
+    "doric",
+    "多立克",
+    "doric-order",
+    "多立克柱式"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 600,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "order": {
+      "type": "choice",
+      "choices": [
+        "tuscan",
+        "doric",
+        "ionic",
+        "corinthian",
+        "composite"
+      ],
+      "default": "doric",
+      "what": "the order"
+    },
+    "height": {
+      "type": "number",
+      "default": 0,
+      "what": "the column's height in diameters (0: the order's: 7, 8, 9, 10, 10)"
+    },
+    "base": {
+      "type": "choice",
+      "choices": [
+        "auto",
+        "attic",
+        "tuscan",
+        "none"
+      ],
+      "default": "auto",
+      "what": "the base"
+    },
+    "flutes": {
+      "type": "integer",
+      "default": -1,
+      "what": "flutes (-1: the order's)"
+    },
+    "pilaster": {
+      "type": "boolean",
+      "default": false,
+      "what": "a flat pilaster against the wall"
+    }
+  },
+  "instance": [
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.order",
+    "args": {
+      "order": "$order",
+      "height": "$height",
+      "base": "$base",
+      "flutes": "$flutes",
+      "pilaster": "$pilaster"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "crossover",
+ "family": "ring",
+ "group": "close-relatives",
+ "about": {
+  "name": "Crossover ring",
+  "name_zh": "交叉戒",
+  "summary": "The band's two ends pass each other side by side over the finger, each ending in a stone, so the two stones sit on a diagonal.",
+  "summary_zh": "戒臂的两头在手指上方错开并排走过，各自顶着一颗石头，两颗石头斜对着。",
+  "features": [
+   "the band's ends overlap side by side over the top",
+   "a stone at each end, on a diagonal",
+   "turned, not mirror, symmetric"
+  ],
+  "features_zh": [
+   "戒臂两头在顶上并排错开",
+   "两头各一颗石头，斜对着",
+   "转一圈对称，不是左右镜像"
+  ],
+  "aliases": [
+   "bypass ring",
+   "two-stone",
+   "交叉",
+   "错臂戒"
+  ],
+  "differs_from": [
+   "against a three-stone: two stones, not in one row",
+   "against a split shank: the strands are the band's two ends, not a split under one head"
+  ]
+ },
+ "params": {
+  "ring_size": "US:7",
+  "metal": "18KR",
+  "end_stone": 4.6,
+  "wire": 1.9,
+  "overlap": 0.38,
+  "offset": 1.25
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "crossover",
+   "made_by": "RingSize, Pipe along the band's path",
+   "relation": "a round wire 1.9 thick; its ends pass each other 2.5 apart (centres), each 0.38 rad past the top"
+  },
+  {
+   "part": "end stones",
+   "kind": "end_stones",
+   "made_by": "Gem, Prongs",
+   "setting": "prongs",
+   "relation": "a 4.6 mm stone on four claws at each end, on the diagonal"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 2,
+    "max": 2,
+    "what": "two stones",
+    "what_zh": "两颗石头"
+   },
+   {
+    "measure": "side_stones",
+    "min": 1,
+    "max": 1,
+    "what": "the two the same size",
+    "what_zh": "两颗一样大"
+   },
+   {
+    "measure": "band_strands",
+    "min": 2,
+    "what": "two strands side by side over the top",
+    "what_zh": "顶上两股并排"
+   },
+   {
+    "measure": "mirror",
+    "max": 0.85,
+    "what": "not mirror symmetric (turned symmetric)",
+    "what_zh": "不是左右镜像（转着对称）"
+   }
+  ]
+ }
+}

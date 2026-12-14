@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDCone: a pale teal cone with a rounded tip, a blue dashed net line up each side -->
+  <path d="M5 18 Q12 1 19 18" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.75"/>
+  <ellipse cx="12" cy="18" rx="7" ry="2.3" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.75"/>
+  <polyline points="3.5,20 12,2.5 20.5,20" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <rect x="10.9" y="1.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="2.4" y="18.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="19.4" y="18.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+</svg>

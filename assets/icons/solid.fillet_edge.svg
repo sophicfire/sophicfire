@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FilletEdge: an ink-outlined box whose near vertical edge is replaced by an orange rounded face -->
+  <path d="M3 7 L12 3.5 L21 7 V18 L12 21.5 L3 18 Z" fill="#FFFFFF" fill-opacity="0.6" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M3 7 L9.5 9.6 M14.5 9.6 L21 7" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M9.5 9.6 Q12 11.2 14.5 9.6 V20.4 Q12 22 9.5 20.4 Z" fill="#E8762B" fill-opacity="0.85" stroke="#E8762B" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M9.5 9.6 Q12 11.2 14.5 9.6" fill="none" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

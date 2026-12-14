@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SwapMeshEdge: a grey fan of mesh triangles; one edge dashed (the old diagonal), the other diagonal of its two triangles blue -->
+  <polygon points="3,12 7.5,4 16.5,4 21,12 16.5,20 7.5,20" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M12 12 L3 12 M12 12 L7.5 4 M12 12 L16.5 4 M12 12 L16.5 20 M12 12 L7.5 20" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M12 12 H21" fill="none" stroke="#2B2F36" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.4 1.2"/>
+  <path d="M16.5 4 V20" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

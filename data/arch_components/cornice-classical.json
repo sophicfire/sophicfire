@@ -1,0 +1,62 @@
+{
+  "id": "cornice-classical",
+  "kind": "cornice",
+  "family": "classical",
+  "name": "Cornice",
+  "name_zh": "檐口",
+  "describe": "A classical cornice (the entablature's top member) run along a wall; round a building's roof edge.",
+  "describe_zh": "古典檐口（檐部的最上一段），沿墙走；楼的屋顶边一圈。",
+  "aliases": [
+    "cornice",
+    "檐口"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 600,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "order": {
+      "type": "choice",
+      "choices": [
+        "tuscan",
+        "doric",
+        "ionic",
+        "corinthian",
+        "composite"
+      ],
+      "default": "tuscan",
+      "what": "the order"
+    },
+    "length": {
+      "type": "number",
+      "default": 8,
+      "what": "its run"
+    },
+    "height": {
+      "type": "number",
+      "default": 0.7,
+      "what": "its height"
+    },
+    "depth": {
+      "type": "number",
+      "default": 0.5,
+      "what": "how far back"
+    }
+  },
+  "instance": [
+    "height",
+    "length"
+  ],
+  "recipe": {
+    "builder": "style.cornice",
+    "args": {
+      "order": "$order",
+      "length": "$length",
+      "height": "$height",
+      "depth": "$depth"
+    }
+  }
+}

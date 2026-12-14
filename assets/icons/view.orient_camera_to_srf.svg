@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OrientCameraToSrf: a curved ink surface with a blue normal arrow up to a small camera looking down -->
+  <path d="M2 19 Q12 13 22 19" stroke="#2B2F36" stroke-width="1.6" fill="none"/><path d="M12 16 V8" stroke="#1F6FEB" stroke-width="1.4"/><circle cx="12" cy="16" r="1.4" fill="#1F6FEB"/><rect x="8.5" y="1.5" width="7" height="5" rx="1" fill="#2B2F36"/><path d="M10 6.5 L9 9 H15 L14 6.5 Z" fill="#1F6FEB"/>
+</svg>

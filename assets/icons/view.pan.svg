@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Pan: arrows four ways from a dot -->
+  <path d="M12 12 L12.0 5.0" stroke="#1F6FEB" stroke-width="1.6"/><path d="M12 2 L14.2 5.0 L9.8 5.0 Z" fill="#1F6FEB"/><path d="M12 12 L12.0 19.0" stroke="#1F6FEB" stroke-width="1.6"/><path d="M12 22 L9.8 19.0 L14.2 19.0 Z" fill="#1F6FEB"/><path d="M12 12 L5.0 12.0" stroke="#1F6FEB" stroke-width="1.6"/><path d="M2 12 L5.0 9.8 L5.0 14.2 Z" fill="#1F6FEB"/><path d="M12 12 L19.0 12.0" stroke="#1F6FEB" stroke-width="1.6"/><path d="M22 12 L19.0 14.2 L19.0 9.8 Z" fill="#1F6FEB"/><circle cx="12" cy="12" r="2.4" fill="#2B2F36"/>
+</svg>

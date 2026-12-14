@@ -1,0 +1,324 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "mesh_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "mesh_plane"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "mesh.plane",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 30
+     }
+    ],
+    "Height Count": [
+     {
+      "i": 10
+     }
+    ],
+    "Width": [
+     {
+      "n": 30
+     }
+    ],
+    "Width Count": [
+     {
+      "i": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "mesh"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "phys.meshsprings",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "corners"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 458,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "length_ratio"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "phys.meshsprings",
+   "x": 780,
+   "y": 458,
+   "values": {
+    "Strength": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "springs"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 608,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": -2
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "load"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 458,
+   "props": {
+    "name": "force"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "phys.load",
+   "x": 780,
+   "y": 608,
+   "props": {
+    "name": "weight"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "phys.anchor",
+   "x": 1040,
+   "y": 308,
+   "values": {
+    "Strength": [
+     {
+      "n": 10000
+     }
+    ]
+   },
+   "props": {
+    "name": "hold"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "phys.solver",
+   "x": 1300,
+   "y": 916,
+   "mods": {
+    "in": {
+     "Goals": [
+      "flatten"
+     ],
+     "Goals 2": [
+      "flatten"
+     ],
+     "Goals 3": [
+      "flatten"
+     ],
+     "Goals 4": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "solver"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "phys.show",
+   "x": 780,
+   "y": 1366,
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Mesh",
+   "to": 4,
+   "in": "Mesh"
+  },
+  {
+   "from": 3,
+   "out": "Mesh",
+   "to": 6,
+   "in": "Mesh"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "Factor"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "Factor"
+  },
+  {
+   "from": 3,
+   "out": "Mesh",
+   "to": 9,
+   "in": "Points"
+  },
+  {
+   "from": 8,
+   "out": "Vector",
+   "to": 9,
+   "in": "Force"
+  },
+  {
+   "from": 4,
+   "out": "Corners",
+   "to": 10,
+   "in": "Point"
+  },
+  {
+   "from": 6,
+   "out": "Goals",
+   "to": 11,
+   "in": "Goals"
+  },
+  {
+   "from": 9,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 2"
+  },
+  {
+   "from": 10,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 3"
+  },
+  {
+   "from": 3,
+   "out": "Mesh",
+   "to": 12,
+   "in": "Geometry"
+  },
+  {
+   "from": 12,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 4"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Mesh",
+   "members": [1, 2, 3, 4],
+   "note": "Your mesh (a flat 30 x 30 grid of 10 x 10 quads stands in) and its corners as anchor points.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Goals",
+   "members": [5, 6, 7, 8, 9, 10],
+   "note": "Every mesh edge a spring (rest = its length x the ratio), a load along Z on every point, the anchor points held.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Solve",
+   "members": [12, 11],
+   "note": "The mesh handed in with Show comes out of the solver in its found form.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

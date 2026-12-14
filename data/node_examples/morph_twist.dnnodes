@@ -1,0 +1,170 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 6
+     }
+    ],
+    "X Count": [
+     {
+      "i": 3
+     }
+    ],
+    "Y": [
+     {
+      "n": 6
+     }
+    ],
+    "Y Count": [
+     {
+      "i": 3
+     }
+    ],
+    "Z": [
+     {
+      "n": 30
+     }
+    ],
+    "Z Count": [
+     {
+      "i": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "block"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Z": [
+     {
+      "n": -15
+     }
+    ]
+   },
+   "props": {
+    "name": "bottom"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "point",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Z": [
+     {
+      "n": 15
+     }
+    ]
+   },
+   "props": {
+    "name": "top"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "crv.line",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "axis"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 180
+     }
+    ],
+    "Min": [
+     {
+      "n": -180
+     }
+    ],
+    "Value": [
+     {
+      "n": 90
+     }
+    ]
+   },
+   "props": {
+    "name": "angle"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "morph.twist",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "twist"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Start"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 4,
+   "in": "End"
+  },
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Line",
+   "to": 6,
+   "in": "Axis"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "Angle"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Block and axis",
+   "members": [1, 2, 3, 4],
+   "note": "Mesh Box is centred on the origin; the axis runs through it.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Twist",
+   "members": [5, 6],
+   "note": "Angle in degrees from one end of the axis to the other.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

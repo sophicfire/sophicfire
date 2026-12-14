@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PrintDisplay: a viewport frame showing three lines of different print widths, thin, middle and thick -->
+  <rect x="2" y="3.5" width="20" height="17" rx="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M5 8 H19" stroke="#2B2F36" stroke-width="0.75" stroke-linecap="round"/>
+  <path d="M5 12 H19" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M5 16.5 H19" stroke="#1F6FEB" stroke-width="3" stroke-linecap="round"/>
+</svg>

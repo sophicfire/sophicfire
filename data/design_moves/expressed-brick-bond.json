@@ -1,0 +1,93 @@
+{
+  "id": "expressed-brick-bond",
+  "name": "Expressed brick bond",
+  "name_zh": "砖的砌法（顺砌、丁砌、花砌）",
+  "what": "Shows the brick's bond on the solid walls: stretcher courses, a header grid, or a decorative screen with bricks left out.",
+  "what_zh": "在实墙上表现砖的砌法：顺砌的横纹、丁砌的格子，或留空的花砌。",
+  "found_by": {
+    "effect": [
+      "看得出砌法的砖墙",
+      "花砌的透空砖墙",
+      "brick walls whose bond you can read",
+      "a brick screen with gaps"
+    ],
+    "situation": [
+      "住宅、学校、社区建筑",
+      "有砖的传统的地方",
+      "housing, a school or a community building",
+      "a place with a brick tradition"
+    ],
+    "problem": [
+      "大面积砖墙太平",
+      "想要手工感和温度",
+      "a big brick wall looks flat",
+      "a hand-made, warm feel"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "house",
+      "low"
+    ],
+    "storeys": [
+      1,
+      12
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "brick_bond",
+      "bond": {
+        "one_of": [
+          "stretcher",
+          "decorative"
+        ]
+      },
+      "course": [
+        0.3,
+        0.45
+      ],
+      "cell": [
+        0.4,
+        0.6
+      ]
+    }
+  ],
+  "fixed": [
+    "一种砖色",
+    "one brick colour"
+  ],
+  "pairs_with": [
+    "served-and-servant-towers",
+    "thick-walls-deep-windows"
+  ],
+  "conflicts_with": [
+    "second-glass-skin"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "brick",
+      "min": 1,
+      "what": "the bond shows on the walls",
+      "what_zh": "墙上看得出砌法"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Muuratsalo Experimental House",
+      "architects": "Alvar Aalto",
+      "year": 1953,
+      "learned": "Panels of many brick bonds side by side make the court wall a catalogue of craft."
+    }
+  ]
+}

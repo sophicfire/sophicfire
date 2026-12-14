@@ -1,0 +1,15 @@
+{
+ "id": "southeast-asian-stilt",
+ "hash": "68b12607a3313057",
+ "name": "South-East Asian stilt houses",
+ "name_zh": "东南亚高脚屋",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "storeys: 4, allows at most 2 (2 over)"
+ ],
+ "fit": "style_fit southeast-asian-stilt: 3 of 4 pass\n  pass pilotis 1 (at least 0.3) - raised on posts\n  pass roof_pitch 39.2 (at least 35) - a steep roof\n  pass eave_overhang 1.4 (at least 1) - a big overhanging roof\n  FAIL storeys 4 (at most 2) - one living floor over the posts; 4, allows at most 2 (2 over)\n",
+ "seconds": 0.02
+}

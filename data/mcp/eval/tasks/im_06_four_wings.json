@@ -1,0 +1,155 @@
+{
+ "id": "im_06_four_wings",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: a_org_04_subd_four_wings",
+ "prompt": "The image {IMAGES}/im_06_four_wings.png shows an object, rendered by DNURBS. It is about 4000 high. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the height you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [18068.258, -28267.377, 18039.258], target [246.86, 246.86, 2000], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "a_org_04_subd_four_wings",
+  "view": "Perspective",
+  "known": {
+   "what": "height",
+   "axis": "z",
+   "value": 4000
+  },
+  "original": {
+   "size": [
+    12864.3,
+    12864.3,
+    4000
+   ],
+   "masses": 1,
+   "holes": 0,
+   "openings": 0
+  },
+  "points": "im_06_four_wings.points.json",
+  "file": "im_06_four_wings.png",
+  "camera": {
+   "eye": [
+    18068.258,
+    -28267.377,
+    18039.258
+   ],
+   "target": [
+    246.86,
+    246.86,
+    2000.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "pavilion",
+     "methods": [
+      "subd"
+     ]
+    }
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    1
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "deviation": {
+    "mean": 0.04,
+    "p90": 0.1
+   },
+   "known_tol": 0.1,
+   "proportions_tol": 0.15
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "one soft form: a square-ish body with four wings growing sideways from its upper half, one each way, each off-centre on its side (a pinwheel), about 3.5 times as wide as high",
+      "ratios": {
+       "whole.w/whole.h": 3.5
+      }
+     },
+     {
+      "level": "masses",
+      "what": "a SubD box; the four upper side faces extruded outward as wings",
+      "name": "pavilion",
+      "params": {
+       "★wing reach": 4000
+      },
+      "why": "one cage: the wings stay part of the smooth surface"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "SubDBox, ExtrudeSubD with the four faces"
+     }
+    ]
+   }
+  },
+  "SubDBox -3000,-3000,0 3000,3000,0 4000",
+  "ExtrudeSubD",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 22
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 18
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 14
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 10
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "4000"
+   }
+  }
+ ],
+ "notes": "The wings sit off-centre on each side (a pinwheel): turned, not mirrored, so no mirror symmetry is judged."
+}

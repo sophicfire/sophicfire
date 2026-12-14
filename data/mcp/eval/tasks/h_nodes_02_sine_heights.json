@@ -1,0 +1,254 @@
+{
+ "id": "h_nodes_02_sine_heights",
+ "category": "nodes",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "With nodes: 20 cylinders of radius 4 standing on the XY plane at x = 0, 10, 20 ... 190 (y 0), the height of each 20 + 10*sin(x/20) (x in millimetres, the sine in radians). Bake the cylinders only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "expect": {
+  "count": 20,
+  "objects": [
+   {
+    "label": "cylinder at x 0, height 20.000",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -4,
+     -4,
+     0
+    ],
+    "size": [
+     8,
+     8,
+     20.0
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "cylinder at x 30, height 29.975",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     26,
+     -4,
+     0
+    ],
+    "size": [
+     8,
+     8,
+     29.974949866040546
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "cylinder at x 60, height 21.411",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     56,
+     -4,
+     0
+    ],
+    "size": [
+     8,
+     8,
+     21.41120008059867
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "cylinder at x 110, height 12.945",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     106,
+     -4,
+     0
+    ],
+    "size": [
+     8,
+     8,
+     12.944596744296081
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "cylinder at x 190, height 19.248",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     186,
+     -4,
+     0
+    ],
+    "size": [
+     8,
+     8,
+     19.248488795381906
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "the others",
+    "kind": "Brep",
+    "closed": true,
+    "count": 15,
+    "size_range": [
+     [
+      7.99,
+      8.01
+     ],
+     [
+      7.99,
+      8.01
+     ],
+     [
+      9.99,
+      30.01
+     ]
+    ]
+   }
+  ],
+  "bbox": {
+   "min": [
+    -4,
+    -4,
+    0
+   ],
+   "max": [
+    194,
+    4,
+    29.9749
+   ],
+   "tol": 0.01
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Expression",
+    "value": "20+10*sin(x/20)"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 2,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 3,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.cylinder"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Radius",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Point",
+    "to": 4,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Result",
+    "to": 4,
+    "in": "Length"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     4
+    ]
+   }
+  }
+ ]
+}

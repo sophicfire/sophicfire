@@ -1,0 +1,25 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "component",
+ "id": "door",
+ "name": "Door",
+ "name_zh": "门",
+ "category": "Doors",
+ "category_zh": "门",
+ "tags": [
+  "door",
+  "门",
+  "单扇门",
+  "entrance",
+  "入口"
+ ],
+ "description": "A single door through the wall. Drop it onto a wall.",
+ "description_zh": "穿墙的单扇门。拖到墙上。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: component type arch-door (card 50A, data/arch_components)",
+ "payload": {
+  "type": "arch-door"
+ }
+}

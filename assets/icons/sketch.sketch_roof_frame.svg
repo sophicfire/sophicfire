@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- sketch.sketch_roof_frame (DNURBS's own, sketch_1001 cards): light rafters down the slope with blue purlins laid across them -->
+  <path d="M3 21 L10 10 L12 11 L5 22 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M11 21 L18 10 L20 11 L13 22 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M4.5 17.5 H18 M7 13.5 H20.5" fill="none" stroke="#1E78D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

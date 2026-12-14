@@ -1,0 +1,39 @@
+{
+ "id": "n_parts_04_stepped_shaft",
+ "category": "parts",
+ "source": "new (batch 30)",
+ "prompt": "A stepped shaft as one solid along the Z axis: radius 10 from z 0 to 40, then radius 6 from z 40 to 70.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -10,
+     -10,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     70
+    ],
+    "tol": 0.02,
+    "volume": {
+     "value": 15959.290680236149,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 10 40",
+  "Cylinder 0,0,40 6 30",
+  "SelAll",
+  "BooleanUnion"
+ ]
+}

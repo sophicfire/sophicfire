@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Hide A: a dashed (hidden) square, a closed eye and the set's letter -->
+  <rect x="2.5" y="9.5" width="10" height="10" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-dasharray="2 1.6"/><path d="M12.5 6 Q17 10.5 21.5 6" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/><path d="M14 8.2 L13 9.6 M17 9.4 V11 M20 8.2 L21 9.6" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><text x="17.5" y="20.2" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#2B2F36" text-anchor="middle">A</text>
+</svg>

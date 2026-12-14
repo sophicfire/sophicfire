@@ -1,0 +1,250 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "paul-rudolph",
+  "parent": "brutalism",
+  "about": {
+    "name": "Paul Rudolph",
+    "name_zh": "保罗·鲁道夫",
+    "aliases": [
+      "Rudolph",
+      "Paul Marvin Rudolph",
+      "鲁道夫",
+      "保罗·鲁道尔夫"
+    ],
+    "period": "1948-1997",
+    "region": "United States, Southeast Asia",
+    "summary": "Tall ribbed and bush-hammered concrete towers in a pinwheel, interlocking floors at many levels, trays and boxes cantilevering out; early on light timber houses in Florida.",
+    "summary_zh": "带竖向肋纹、凿毛的混凝土高塔呈风车形排开，楼层在多个标高上交错，托盘和盒子向外悬挑；早期在佛罗里达做轻盈的木构住宅。",
+    "differs": "Corduroy concrete: close upright ribs over solid walls, and trays that cantilever and pinwheel across each other. Against Breuer the texture is upright ribs, not a grid of frames; against Kahn the masses spin and interlock rather than stand still and symmetrical.",
+    "differs_zh": "灯芯绒混凝土：实墙上密密的竖肋，平台交错悬挑、风车状转开。和布劳耶比，质感是竖肋，不是窗框网格；和康比，体块转动、穿插，不是静止对称。",
+    "principles": [
+      "Space in section: many floor levels interlock, some spaces rise through several storeys.",
+      "Corduroy concrete: vertical ribs cast and then hammered, so the wall has a rough striped texture and the corners are blunt.",
+      "Pinwheeling towers and cantilevered trays make the mass climb and spin.",
+      "Modular units can be stacked like bricks into a megastructure."
+    ],
+    "architects": [
+      "Paul Rudolph"
+    ],
+    "keywords": [
+      "paul rudolph",
+      "corduroy concrete",
+      "yale art and architecture",
+      "sarasota school",
+      "保罗·鲁道夫",
+      "灯芯绒混凝土",
+      "耶鲁艺术与建筑系馆",
+      "萨拉索塔学派"
+    ],
+    "related": [
+      "brutalism",
+      "mid-century-modern",
+      "metabolism",
+      "modernist"
+    ],
+    "works": [
+      {
+        "name": "Walker Guest House",
+        "year": "1953",
+        "place": "Sanibel Island",
+        "features": [
+          "A small square timber pavilion on the beach, its walls hinged flaps raised and lowered by red counterweights"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.7
+          },
+          "materials": {
+            "wall": {
+              "name": "white painted timber",
+              "colour": "#efede6"
+            },
+            "frame": {
+              "name": "white timber",
+              "colour": "#efede6"
+            }
+          },
+          "site": {
+            "grounding": "pilotis",
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a light timber roof on slim posts",
+                "overhang": 1.0,
+                "thickness": 0.2,
+                "spacing": 3,
+                "column": 0.1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Yale Art and Architecture Building",
+        "year": "1963",
+        "place": "New Haven",
+        "features": [
+          "A pinwheel of corduroy concrete towers and slabs, dozens of floor levels interlocking inside, deep recessed glazing"
+        ]
+      },
+      {
+        "name": "Government Service Center",
+        "year": "1971",
+        "place": "Boston",
+        "features": [
+          "Corduroy concrete buildings curving around a plaza, a spiral stair tower and sculpted ends"
+        ]
+      },
+      {
+        "name": "Lippo Centre",
+        "year": "1988",
+        "place": "Hong Kong",
+        "features": [
+          "Twin faceted towers of dark glass with boxed bays clinging to the corners, said to look like koalas on a tree"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.85
+          },
+          "materials": {
+            "wall": {
+              "name": "dark reflective glass",
+              "colour": "#2d3a42"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stacked_cantilevers",
+                "name": "boxes clamped to the towers",
+                "mode": "shift",
+                "every": 4,
+                "shift": 2.0
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Paul Rudolph's own published writings and interviews (principles only)",
+      "Monographs on Rudolph (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "typical_height": 3.4
+  },
+  "massing": {
+    "top": "overhang",
+    "top_depth": 2.5,
+    "ops": [
+      {
+        "op": "cantilever",
+        "storeys": 2,
+        "depth": 2.0,
+        "sides": "E W"
+      },
+      {
+        "op": "carve",
+        "corner": "NE",
+        "width": 6,
+        "depth": 4,
+        "from": 0,
+        "to": 1
+      }
+    ]
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.32,
+    "vertical_align": false
+  },
+  "elements": {
+    "list": [
+      "board-marked-concrete"
+    ],
+    "_gaps": [
+      "corduroy ribbed bush-hammered concrete texture",
+      "interlocking split levels in section",
+      "pinwheel tower cluster"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "ribbed bush-hammered concrete",
+      "colour": "#9b968c"
+    },
+    "prompt": "tall towers of ribbed bush-hammered concrete in a pinwheel, interlocking cantilevered floors, deep recessed glazing, raking light on the corduroy texture"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.3,
+        "what": "close upright ribs",
+        "what_zh": "密的竖肋"
+      },
+      {
+        "measure": "cantilever",
+        "min": 1.5,
+        "what": "trays cantilevering out",
+        "what_zh": "平台悬挑"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.35,
+        "what": "mostly solid",
+        "what_zh": "以实墙为主"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.05,
+        "what": "orthogonal blocks",
+        "what_zh": "正交的体块"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "stacked_cantilevers",
+        "name": "trays cantilevering across each other",
+        "mode": "cross",
+        "every": 2,
+        "shift": 3.0
+      },
+      {
+        "op": "deep_openings",
+        "name": "deep windows between the ribs",
+        "shape": "tall",
+        "size": 1.6,
+        "spacing": 4,
+        "wall": 0.5
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "corduroy ribs, cast and hammered",
+        "mode": "fins",
+        "spacing": 0.6,
+        "depth": 0.12,
+        "width": 0.1
+      }
+    ]
+  }
+}

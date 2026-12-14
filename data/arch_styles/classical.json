@@ -1,0 +1,127 @@
+{
+  "_note": "Card 49A seed style. Principles in our own words, from how classical facades are commonly described; no building copied.",
+  "id": "classical",
+  "parent": "neutral",
+  "about": {
+    "name": "Classical (three-part facade)",
+    "name_zh": "古典三段式",
+    "period": "Renaissance to 19th century",
+    "region": "Europe",
+    "summary": "A heavy base, a body of tall windows stacked in straight columns, a crowning cornice; one axis with the door in the middle.",
+    "summary_zh": "厚重的基座、竖向对齐的高窗组成的墙身、压顶的檐口；一条中轴，门在正中。",
+    "principles": [
+      "The facade has three parts: a heavier base, a regular body, a cornice that ends it against the sky.",
+      "One axis: an odd number of equal bays, the entrance in the middle bay, a portico in front of it.",
+      "Windows are taller than wide and stand exactly above each other storey by storey.",
+      "Corners and ends are held by solid piers or pilasters; the wall reads as masonry with openings cut in it.",
+      "The building stands on a low plinth; a band marks where the base ends."
+    ],
+    "architects": ["Andrea Palladio", "Karl Friedrich Schinkel", "Christopher Wren"],
+    "keywords": ["classical", "classic", "neoclassical", "palazzo", "symmetry", "tripartite", "cornice", "portico", "古典", "新古典", "三段式", "对称", "檐口", "柱廊"],
+    "related": ["beaux-arts"],
+    "sources": ["Common descriptions of the classical orders and the palazzo facade in architectural history books (principles only)."]
+  },
+  "proportion": {
+    "bay": 3.9,
+    "ground_height": 4.5,
+    "typical_height": 3.6,
+    "top_height": 3.4,
+    "wall": 0.5,
+    "window_shape": 2.0,
+    "ratios": ["golden", "1:2"],
+    "bay_rule": "odd"
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "punched",
+    "base_projection": 0.15,
+    "string_course": true,
+    "cornice": 0.9,
+    "cornice_height": 0.8,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.3,
+    "sill": 0.8
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "entrance",
+    "colonnade_depth": 2.8,
+    "colonnade_storeys": 2,
+    "column": 0.75,
+    "list": ["ionic", "entablature", "pediment", "cornice", "string-course", "balustrade", "pilaster", "window-surround"]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.9
+  },
+  "materials": {
+    "wall": {"name": "limestone", "colour": "#e4d9c2"},
+    "base": {"name": "rusticated stone", "colour": "#c7b99d"},
+    "trim": {"name": "carved stone", "colour": "#f0e9da"},
+    "frame": {"name": "painted timber", "colour": "#3d4a40"},
+    "glass": {"name": "glass", "colour": "#56636d", "transparency": 0.35},
+    "roof": {"name": "lead", "colour": "#8c9094"},
+    "column": {"name": "stone", "colour": "#efe8d8"},
+    "slab": {"name": "stone", "colour": "#dcd2bf"},
+    "plinth": {"name": "granite", "colour": "#a99d88"},
+    "core": {"name": "masonry", "colour": "#cfc6b4"},
+    "prompt": "pale limestone, rusticated base, crisp cornice shadow, tall sash windows, soft afternoon light"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.6,
+    "plinth_margin": 1.2
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "a colonnade or portico",
+        "what_zh": "柱廊或门廊"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.5,
+        "what": "upright windows",
+        "what_zh": "竖向的窗"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.3,
+        "what": "a projecting cornice",
+        "what_zh": "挑出的檐口"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.5,
+        "what": "a raised base under the walls",
+        "what_zh": "抬高的基座"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.35,
+        "what": "more wall than window",
+        "what_zh": "墙多于窗"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pediment",
+        "name": "temple fronts at both ends",
+        "width": 1.0,
+        "pitch": 14,
+        "on": "front back"
+      }
+    ]
+  }
+}

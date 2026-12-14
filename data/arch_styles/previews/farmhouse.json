@@ -1,0 +1,13 @@
+{
+ "id": "farmhouse",
+ "hash": "329bcd550df01f7b",
+ "name": "American farmhouse",
+ "name_zh": "农舍",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0
+}

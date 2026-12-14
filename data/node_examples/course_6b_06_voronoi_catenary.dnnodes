@@ -1,0 +1,467 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 20
+     }
+    ],
+    "Y": [
+     {
+      "n": 20
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "middle"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 40
+     }
+    ]
+   },
+   "props": {
+    "name": "width"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 40
+     }
+    ]
+   },
+   "props": {
+    "name": "depth"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.rect",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "region"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 1000
+     }
+    ],
+    "Min": [
+     {
+      "n": 3
+     }
+    ],
+    "Value": [
+     {
+      "n": 200
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "pop.2d",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Seed": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "scatter"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "mesh.voronoi",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "cells"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "curve.explode",
+   "x": 1040,
+   "y": 0,
+   "mods": {
+    "in": {
+     "Curve": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "segments"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "curve.explode",
+   "x": 520,
+   "y": 908,
+   "props": {
+    "name": "corners"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "slider",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": -2
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "load"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 908,
+   "props": {
+    "name": "force"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "phys.load",
+   "x": 1300,
+   "y": 758,
+   "mods": {
+    "in": {
+     "Points": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "weight"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "phys.anchor",
+   "x": 780,
+   "y": 908,
+   "values": {
+    "Strength": [
+     {
+      "n": 10000
+     }
+    ]
+   },
+   "props": {
+    "name": "hold"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "phys.length",
+   "x": 1300,
+   "y": 908,
+   "values": {
+    "Strength": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "mods": {
+    "in": {
+     "Line": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "springs"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "phys.solver",
+   "x": 1560,
+   "y": 1666,
+   "mods": {
+    "in": {
+     "Goals": [
+      "flatten"
+     ],
+     "Goals 2": [
+      "flatten"
+     ],
+     "Goals 3": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "solver"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "slider",
+   "x": 0,
+   "y": 2416,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.20000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "radius"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "sf.pipe",
+   "x": 1820,
+   "y": 1666,
+   "values": {
+    "Caps": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "mods": {
+    "in": {
+     "Curve": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "tubes"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 4,
+   "in": "Plane"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "X Size"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Y Size"
+  },
+  {
+   "from": 4,
+   "out": "Rectangle",
+   "to": 6,
+   "in": "Region"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "Count"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 7,
+   "in": "Points"
+  },
+  {
+   "from": 4,
+   "out": "Rectangle",
+   "to": 7,
+   "in": "Boundary"
+  },
+  {
+   "from": 7,
+   "out": "Cells",
+   "to": 8,
+   "in": "Curve"
+  },
+  {
+   "from": 4,
+   "out": "Rectangle",
+   "to": 9,
+   "in": "Curve"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 11,
+   "in": "Factor"
+  },
+  {
+   "from": 8,
+   "out": "Vertices",
+   "to": 12,
+   "in": "Points"
+  },
+  {
+   "from": 11,
+   "out": "Vector",
+   "to": 12,
+   "in": "Force"
+  },
+  {
+   "from": 9,
+   "out": "Vertices",
+   "to": 13,
+   "in": "Point"
+  },
+  {
+   "from": 8,
+   "out": "Segments",
+   "to": 14,
+   "in": "Line"
+  },
+  {
+   "from": 14,
+   "out": "Goal",
+   "to": 15,
+   "in": "Goals"
+  },
+  {
+   "from": 12,
+   "out": "Goal",
+   "to": 15,
+   "in": "Goals 2"
+  },
+  {
+   "from": 13,
+   "out": "Goal",
+   "to": 15,
+   "in": "Goals 3"
+  },
+  {
+   "from": 15,
+   "out": "Geometry",
+   "to": 17,
+   "in": "Curve"
+  },
+  {
+   "from": 16,
+   "out": "Value",
+   "to": 17,
+   "in": "Radius"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Voronoi",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8],
+   "note": "200 points in a 40 x 40 square, their Voronoi cells cut into segments.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Goals",
+   "members": [9, 10, 11, 12, 13, 14],
+   "note": "Every segment a spring, a load on every cell corner, the square's corners held (your points in the original).",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Solve and pipe",
+   "members": [15, 16, 17],
+   "note": "The found net piped.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

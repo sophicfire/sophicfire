@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AI Render (DNURBS's own, docs/commands/ai_render.md): a picture frame holding a white model block, a blue spark at the
+       top right (an AI making the rendering from it) -->
+  <rect x="2.5" y="5" width="15" height="13.5" rx="1.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/>
+  <path d="M6.2 14.6 L6.2 10.6 L10 8.6 L13.8 10.6 L13.8 14.6 L10 16.6 Z" fill="#E9EBEE" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M6.2 10.6 L10 12.6 L13.8 10.6 M10 12.6 V16.6" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M19.2 2.2 L20.1 4.6 L22.5 5.5 L20.1 6.4 L19.2 8.8 L18.3 6.4 L15.9 5.5 L18.3 4.6 Z" fill="#1F6FEB"/>
+  <path d="M21.4 9.6 L21.8 10.7 L22.9 11.1 L21.8 11.5 L21.4 12.6 L21 11.5 L19.9 11.1 L21 10.7 Z" fill="#1F6FEB"/>
+</svg>

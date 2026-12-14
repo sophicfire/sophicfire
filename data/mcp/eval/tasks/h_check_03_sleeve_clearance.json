@@ -1,0 +1,104 @@
+{
+ "id": "h_check_03_sleeve_clearance",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A shaft of diameter 20 standing on the XY plane on the Z axis (z 0..50), and a separate sleeve round it of the same length (z 0..50) with 0.5 radial clearance to the shaft and a wall 3 thick. Two closed solids that do not touch.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "label": "shaft",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -10,
+     -10,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     50
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 15707.9633,
+     "rel": 0.002
+    }
+   },
+   {
+    "label": "sleeve",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -13.5,
+     -13.5,
+     0
+    ],
+    "size": [
+     27,
+     27,
+     50
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 11309.7336,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 10.5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       25
+      ],
+      "label": "bore r10.5 (0.5 clearance)"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 13.5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       25
+      ],
+      "label": "outside r13.5 (wall 3)"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 10 50",
+  "Tube 0,0,0 13.5 10.5 50"
+ ],
+ "wrong": [
+  "Cylinder 0,0,0 10 50",
+  "Tube 0,0,0 13 10 50"
+ ]
+}

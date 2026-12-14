@@ -1,0 +1,158 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "time.date",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Day": [
+     {
+      "i": 21
+     }
+    ],
+    "Hour": [
+     {
+      "i": 8
+     }
+    ],
+    "Minute": [
+     {
+      "i": 0
+     }
+    ],
+    "Month": [
+     {
+      "i": 6
+     }
+    ],
+    "Second": [
+     {
+      "n": 0
+     }
+    ],
+    "Year": [
+     {
+      "i": 2026
+     }
+    ]
+   },
+   "props": {
+    "name": "start"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "time.date",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Day": [
+     {
+      "i": 21
+     }
+    ],
+    "Hour": [
+     {
+      "i": 18
+     }
+    ],
+    "Minute": [
+     {
+      "i": 0
+     }
+    ],
+    "Month": [
+     {
+      "i": 6
+     }
+    ],
+    "Second": [
+     {
+      "n": 0
+     }
+    ],
+    "Year": [
+     {
+      "i": 2026
+     }
+    ]
+   },
+   "props": {
+    "name": "end"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 24
+     }
+    ],
+    "Min": [
+     {
+      "n": 2
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "time.range",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "range"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Date",
+   "to": 4,
+   "in": "Start"
+  },
+  {
+   "from": 2,
+   "out": "Date",
+   "to": 4,
+   "in": "End"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Count"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Start and end",
+   "members": [1, 2, 3],
+   "note": "8:00 and 18:00 on 21 June 2026.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Between",
+   "members": [4],
+   "note": "Date Range gives count times from start to end.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

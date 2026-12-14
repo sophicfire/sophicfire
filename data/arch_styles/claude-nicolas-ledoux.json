@@ -1,0 +1,233 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "claude-nicolas-ledoux",
+  "parent": "neoclassical",
+  "about": {
+    "name": "Claude-Nicolas Ledoux",
+    "name_zh": "克洛德-尼古拉·勒杜",
+    "aliases": [
+      "Ledoux",
+      "Claude Nicolas Ledoux",
+      "勒杜",
+      "勒都"
+    ],
+    "period": "1770-1790",
+    "region": "France",
+    "summary": "Heavy primary solids, banded rustication even on the columns, stocky Doric porticoes, small openings: buildings that tell their purpose by their shape.",
+    "summary_zh": "厚重的基本几何体，连柱子上都做成带状粗石，粗壮的多立克门廊，开口很小：建筑用形体说出自己的用途。",
+    "differs": "Heavy primary solids banded all over with rustication, small deep openings, a stocky Doric portico and a drum on top. Against Boullée the scale is a building's, the walls are banded and the openings small; against Soane the masses are heavy and rough, not fine lines.",
+    "differs_zh": "厚重的基本形体，全身是横带粗石，小而深的洞口，粗壮的多立克门廊，顶上一个圆鼓。和部雷比，尺度是一栋楼的，墙带横纹，洞口小；和索恩比，体块厚重粗犷，不是细线。",
+    "principles": [
+      "A building should speak its purpose through its form (architecture parlante).",
+      "Compose from simple solids: cube, cylinder, pyramid, sphere.",
+      "Mass and shadow over ornament: thick banded rustication, deep openings.",
+      "The order as a heavy, stubby Doric, its shaft cut by blocks."
+    ],
+    "architects": [
+      "Claude-Nicolas Ledoux"
+    ],
+    "keywords": [
+      "ledoux",
+      "architecture parlante",
+      "saltworks",
+      "arc-et-senans",
+      "barrieres",
+      "勒杜",
+      "会说话的建筑",
+      "阿尔克-塞南皇家盐场",
+      "城关"
+    ],
+    "related": [
+      "neoclassical",
+      "etienne-louis-boullee",
+      "greek-revival",
+      "classical"
+    ],
+    "works": [
+      {
+        "name": "Royal Saltworks",
+        "year": "1779",
+        "place": "Arc-et-Senans",
+        "features": [
+          "Buildings set on a half-circle round the director's house, whose portico has columns made of alternating round and square drums; a grotto-like entrance gate"
+        ]
+      },
+      {
+        "name": "Barrière de la Villette",
+        "year": "1788",
+        "place": "Paris",
+        "features": [
+          "A toll house: a cube with Tuscan porticoes of square piers on each side, a colonnaded cylinder rising from its middle"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "dome",
+                "name": "a drum over a square block",
+                "size": 0.6,
+                "drum": 5.0,
+                "lantern": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Théâtre de Besançon",
+        "year": "1784",
+        "place": "Besançon",
+        "features": [
+          "A plain block with a tall unpedimented Ionic portico, inside a semicircle of tiered seats for all classes"
+        ]
+      },
+      {
+        "name": "Hôtel Guimard",
+        "year": "1772",
+        "place": "Paris",
+        "features": [
+          "A town house whose front is a deep recessed screen of columns under a plain half-dome"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "entrance",
+            "colonnade_storeys": 1
+          },
+          "composition": {
+            "window_ratio": 0.2
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "a great half-round niche over the portico",
+                "shape": "round",
+                "size": 5.0,
+                "offset": 1.0,
+                "thickness": 0.6,
+                "on": "front"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Ledoux's own published book of projects and histories of French neoclassicism (principles only)"
+    ]
+  },
+  "proportion": {
+    "window_shape": 1.4,
+    "ratios": [
+      "1:1",
+      "1:2"
+    ]
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_projection": 0.25,
+    "cornice": 0.8,
+    "ends": "solid",
+    "corners": "solid",
+    "symmetry": true,
+    "entrance": "middle",
+    "window_ratio": 0.14
+  },
+  "elements": {
+    "colonnade": "entrance",
+    "colonnade_storeys": 1,
+    "column": 1.1,
+    "list": [
+      "doric",
+      "entablature",
+      "pediment",
+      "cornice"
+    ],
+    "_gaps": [
+      "banded (rusticated) column shafts",
+      "pure solids: cylinder on a cube, spheres",
+      "grotto doorways"
+    ]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 14,
+    "overhang": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "banded limestone",
+      "colour": "#d6ccb6"
+    },
+    "base": {
+      "name": "rusticated limestone",
+      "colour": "#bdb19a"
+    },
+    "prompt": "heavy banded limestone block, stubby Doric portico with rusticated drums, deep shadowed openings, low pyramidal roof, hard French light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_thickness",
+        "min": 0.6,
+        "what": "massive walls",
+        "what_zh": "厚重的墙"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.15,
+        "what": "small openings",
+        "what_zh": "小洞口"
+      },
+      {
+        "measure": "reveal_depth",
+        "min": 0.4,
+        "what": "openings deep in the wall",
+        "what_zh": "洞口深在墙里"
+      },
+      {
+        "measure": "columns",
+        "min": 2,
+        "what": "a stocky portico",
+        "what_zh": "粗壮的门廊"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "small deep openings",
+        "shape": "square",
+        "size": 1.4,
+        "spacing": 5.0,
+        "wall": 0.8,
+        "reveal": 0.6
+      },
+      {
+        "op": "layered_courses",
+        "name": "banded rustication all over",
+        "spacings": [
+          0.45,
+          0.45
+        ],
+        "depth": 0.06
+      },
+      {
+        "op": "dome",
+        "name": "a drum on the cube",
+        "size": 0.5,
+        "drum": 4.0,
+        "lantern": false
+      },
+      {
+        "op": "pediment",
+        "name": "a low pediment over the portico",
+        "on": "front",
+        "width": 0.4,
+        "pitch": 14
+      }
+    ]
+  }
+}

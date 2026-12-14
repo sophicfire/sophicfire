@@ -1,0 +1,164 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "metabolism",
+  "parent": "brutalism",
+  "about": {
+    "name": "Metabolism (cores and plug-in capsules)",
+    "name_zh": "新陈代谢派（核心筒和插入的舱体）",
+    "period": "1959-1975",
+    "region": "Japan",
+    "summary": "Concrete service cores with prefabricated units plugged on and shifting floor by floor, a megastructure frame over the roof, square ports for windows.",
+    "summary_zh": "混凝土的服务核心筒，预制的单元一层层错开插在上面，屋顶上是巨构的架子，窗是方形的舷窗。",
+    "principles": [
+      "The city and the building grow and change like living things: permanent cores and structure, replaceable units.",
+      "Plug-in capsules, stacked and shifted, read as many small parts on one big frame.",
+      "Megastructures: bridges and frames that can carry future growth.",
+      "Industrial prefabrication; services expressed in shafts and cores."
+    ],
+    "architects": [
+      "Kisho Kurokawa",
+      "Kiyonori Kikutake",
+      "Kenzo Tange",
+      "Fumihiko Maki",
+      "Masato Otaka",
+      "Arata Isozaki (associated)"
+    ],
+    "keywords": [
+      "metabolism",
+      "metabolist",
+      "capsule",
+      "plug-in",
+      "megastructure",
+      "nakagin",
+      "新陈代谢派",
+      "新陈代谢",
+      "舱体",
+      "巨构"
+    ],
+    "related": [
+      "brutalism",
+      "high-tech"
+    ],
+    "works": [
+      {
+        "name": "Nakagin Capsule Tower",
+        "year": "1972",
+        "place": "Tokyo (dismantled 2022)",
+        "features": [
+          "Two concrete cores carrying small prefabricated capsules at many angles, each with one round window"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 1,
+                "shift": 1.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Yamanashi Press and Broadcasting Centre",
+        "year": "1966",
+        "place": "Kofu",
+        "features": [
+          "Big cylindrical service shafts with office floors spanning between them and gaps left for growth"
+        ]
+      },
+      {
+        "name": "Sky House",
+        "year": "1958",
+        "place": "Tokyo",
+        "features": [
+          "A single raised concrete platform on four wall-columns, service pods attached to it"
+        ]
+      },
+      {
+        "name": "Expo 70 Festival Plaza roof",
+        "year": "1970",
+        "place": "Osaka (mostly gone)",
+        "features": [
+          "A huge space frame over the plaza with capsules hung in it"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of post-war Japanese architecture and the 1960 Metabolism manifesto as described in them (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "typical_height": 2.8,
+    "window_shape": 1.0
+  },
+  "massing": {
+    "top": "overhang",
+    "top_depth": 2.0,
+    "ops": [],
+    "form": {
+      "kind": "capsules",
+      "count": 6,
+      "variation": 0.4
+    }
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.18,
+    "corners": "solid",
+    "ends": "none",
+    "vertical_align": false
+  },
+  "elements": {
+    "balconies": "none",
+    "column": 0.9,
+    "list": [
+      "space-truss",
+      "board-marked-concrete"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.6
+  },
+  "materials": {
+    "wall": {
+      "name": "pale steel capsule panels",
+      "colour": "#c9ccce"
+    },
+    "core": {
+      "name": "raw concrete",
+      "colour": "#8b8882"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#9a978f"
+    },
+    "metal": {
+      "name": "dark steel",
+      "colour": "#34373b"
+    },
+    "trim": {
+      "name": "steel nodes",
+      "colour": "#5a5e63"
+    },
+    "glass": {
+      "name": "tinted glass",
+      "colour": "#283036",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "rubber gasket",
+      "colour": "#1e1f21"
+    },
+    "roof": {
+      "name": "concrete",
+      "colour": "#8a877f"
+    },
+    "prompt": "stacked pale steel capsules with square windows on raw concrete cores, a space frame over the roof, Tokyo daylight"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

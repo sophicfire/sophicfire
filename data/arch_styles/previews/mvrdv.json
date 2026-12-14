@@ -1,0 +1,15 @@
+{
+ "id": "mvrdv",
+ "hash": "c87d8af25362752c",
+ "name": "MVRDV",
+ "name_zh": "MVRDV",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "terraces: 0, needs at least 2 (2 short)"
+ ],
+ "fit": "style_fit mvrdv: 3 of 4 pass\n  FAIL terraces 0 (at least 2) - stepped terraces; 0, needs at least 2 (2 short)\n  pass window_ratio 0.612 (at least 0.35) - large glass\n  pass opening_variety 0.376 (at least 0.3) - cells of many sizes\n  pass roof_pitch 0 (at most 5) - walkable flat terraces\n",
+ "seconds": 0.01
+}

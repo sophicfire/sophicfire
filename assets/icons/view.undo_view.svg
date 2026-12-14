@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- UndoView: a small camera and a half-round arrow ending on the left (back) -->
+  <rect x="5" y="12" width="10" height="7" rx="1.2" fill="none" stroke="#2B2F36" stroke-width="1.4"/><path d="M15 14 L19 12 V19 L15 17" fill="none" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/><path d="M20 9 A6 5 0 0 0 8 9" stroke="#1F6FEB" stroke-width="1.6" fill="none"/><path d="M5.4 8 L10.6 8 L8 11.4 Z" fill="#1F6FEB"/>
+</svg>

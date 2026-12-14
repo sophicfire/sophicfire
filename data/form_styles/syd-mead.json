@@ -1,0 +1,73 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): Syd Mead as a reference only. His publicly stated principles and the method of a few well-known works, in our own words; never a film vehicle's or product's shape, dimensions, brand or logo.",
+  "id": "syd-mead",
+  "parent": "automotive-surface",
+  "about": {
+    "name": "Syd Mead",
+    "name_zh": "席德·米德",
+    "aliases": ["Mead", "visual futurist", "米德", "视觉未来主义"],
+    "family": "hard-surface",
+    "period": "1960s-2010s",
+    "summary": "Visual futurism: a very long, low wedge with crisp faces, one horizontal belt of plate running right round it, and the machinery gathered at the rear.",
+    "summary_zh": "视觉未来主义：很长很低的楔形，面利落，一道水平的板带绕体一周，机械部分都集中在尾部。",
+    "features": [
+      "a very long, very low wedge: pointed in front, high at the back",
+      "crisp faces and long feature lines",
+      "one belt band round the waist",
+      "machinery (bosses, vent slots) crowded at the tail",
+      "cold grey metal"
+    ],
+    "features_zh": [
+      "很长很低的楔形：前尖后高",
+      "利落的面和长特征线",
+      "腰上一道板带",
+      "机械（凸台、通风槽）挤在尾部",
+      "冷灰金属"
+    ],
+    "principles": [
+      "The future drawn as if real: every vehicle could be built, its parts make sense.",
+      "Long, low and level: horizontal lines dominate, the length many times the height.",
+      "A wedge: the front cut down low, the mass rising toward the rear.",
+      "One belt of contrasting plate runs right round at the waist, tying the body together.",
+      "Sleek surfaces with the working detail gathered where the machine is: at the rear, round the engines."
+    ],
+    "references": ["Syd Mead"],
+    "keywords": ["Mead", "visual futurist", "wedge", "long low", "belt line", "futuristic vehicle", "米德", "视觉未来", "楔形", "长低", "腰带"],
+    "related": ["automotive-surface", "scifi-panelling", "streamline"],
+    "differs_from": [
+      "against automotive-surface: the parent is softer, its ends rounded; here the body is a sharper, lower wedge with a plate belt round the waist and a cluster of machinery at the rear.",
+      "against scifi-panelling: there a faceted hull skinned in layered plates; here a sleek wedge, its detail limited to the belt and the rear."
+    ],
+    "works": [
+      {"name": "Concept vehicle illustrations for industry (1960s-70s)", "by": "Syd Mead", "features": ["long low wedges on reflective ground, horizontal lines throughout", "a contrasting belt along the side"]},
+      {"name": "Vehicles and cityscapes for films (1980s)", "by": "Syd Mead", "features": ["sleek bodies with dense believable machinery at the rear", "everything drawn as buildable"]}
+    ],
+    "sources": ["Syd Mead's published books of his work and public lectures"]
+  },
+  "massing": {
+    "proportion": [4.2, 1.6, 0.7],
+    "strength": 0.7
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "long and low", "note": "toward a very long, low body"},
+      {"op": "cut", "name": "wedge", "axis": "long", "at": 0.5, "angle": 84, "note": "a plane rising gently from the low front to the rear: a wedge"},
+      {"op": "chamfer", "name": "crisp faces", "on": "long", "size": 0.18, "note": "the long edges cut crisp"},
+      {"op": "rib", "name": "belt", "axis": "short", "count": 1, "at": 0.42, "width": 0.16, "depth": 0.05, "note": "one plate belt right round the waist"},
+      {"op": "boss", "name": "rear machinery", "on": "top", "pattern": "pairs", "count": 3, "at": 0.8, "span": 0.14, "margin": 0.25, "size": 0.16, "depth": 0.08, "note": "the machinery gathered at the rear"}
+    ]
+  },
+  "surface": {
+    "colour": "#d6d8dc",
+    "prompt": "brushed metal and gloss white paint, long horizontal reflections on a wet reflective ground, warm sunset light, believable future"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "elongation", "min": 4, "what": "very long and low", "what_zh": "很长很低"},
+      {"measure": "feature_lines", "min": 2, "what": "crisp horizontal lines", "what_zh": "利落的水平线"},
+      {"measure": "bosses", "min": 4, "what": "machinery gathered at the rear", "what_zh": "尾部集中的机械"},
+      {"measure": "fillet_share", "max": 0.05, "what": "crisp, not rounded", "what_zh": "利落，不倒圆"},
+      {"measure": "detail_zone", "min": 0.4, "what": "the detail at one end", "what_zh": "细节在一端"}
+    ]
+  }
+}

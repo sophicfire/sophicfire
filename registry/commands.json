@@ -1,0 +1,8312 @@
+{
+ "commands": [
+  {
+   "id": "analyze.angle",
+   "name": "Angle",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.area",
+   "name": "Area",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.area_centroid",
+   "name": "AreaCentroid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.area_moments",
+   "name": "AreaMoments",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.audit",
+   "name": "Audit",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.audit3dm_file",
+   "name": "Audit3dmFile",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.bounce",
+   "name": "Bounce",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "analyze.bounding_box",
+   "name": "BoundingBox",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.check",
+   "name": "Check",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.check_new_objects",
+   "name": "CheckNewObjects",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "analyze.clash",
+   "name": "Clash",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.clear_analysis_meshes",
+   "name": "ClearAnalysisMeshes",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.crv_deviation",
+   "name": "CrvDeviation",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.curvature",
+   "name": "Curvature",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.curvature_analysis",
+   "name": "CurvatureAnalysis",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.curvature_graph",
+   "name": "CurvatureGraph",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.curvature_graph_off",
+   "name": "CurvatureGraphOff",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.curvature_lines",
+   "name": "CurvatureLines",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "analyze.deviation_map",
+   "name": "DeviationMap",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "analyze.diameter",
+   "name": "Diameter",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.dir",
+   "name": "Dir",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.distance",
+   "name": "Distance",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.domain",
+   "name": "Domain",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "analyze.draft_angle_analysis",
+   "name": "DraftAngleAnalysis",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.draft_angle_analysis_off",
+   "name": "DraftAngleAnalysisOff",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "analyze.edge_continuity",
+   "name": "EdgeContinuity",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.emap",
+   "name": "EMap",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.emap_off",
+   "name": "EMapOff",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "analyze.evaluate_pt",
+   "name": "EvaluatePt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.evaluate_uvpt",
+   "name": "EvaluateUVPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.extract_bad_srf",
+   "name": "ExtractBadSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.flow_check",
+   "name": "FlowCheck",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "analyze.gcon",
+   "name": "GCon",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.hydrostatics",
+   "name": "Hydrostatics",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.invertand_hide",
+   "name": "InvertandHide",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "analyze.join_edge",
+   "name": "JoinEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.length",
+   "name": "Length",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.list",
+   "name": "List",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.merge_all_edges",
+   "name": "MergeAllEdges",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.merge_edge",
+   "name": "MergeEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.point_deviation",
+   "name": "PointDeviation",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.points_from_uv",
+   "name": "PointsFromUV",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.proportions",
+   "name": "Proportions",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "analyze.radius",
+   "name": "Radius",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.rebuild_edges",
+   "name": "RebuildEdges",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.sel_bad_objects",
+   "name": "SelBadObjects",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.sel_mirrored_blocks",
+   "name": "SelMirroredBlocks",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.show_edges",
+   "name": "ShowEdges",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.show_ends",
+   "name": "ShowEnds",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.split_edge",
+   "name": "SplitEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.structure_funicular",
+   "name": "StructureFunicular",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "analyze.structure_layout",
+   "name": "StructureLayout",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "analyze.structure_suggest",
+   "name": "StructureSuggest",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "analyze.thickness_analysis",
+   "name": "ThicknessAnalysis",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "analyze.thickness_analysis_off",
+   "name": "ThicknessAnalysisOff",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "analyze.volume",
+   "name": "Volume",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.volume_centroid",
+   "name": "VolumeCentroid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.volume_moments",
+   "name": "VolumeMoments",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.what",
+   "name": "What",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "analyze.zebra",
+   "name": "Zebra",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "analyze.zebra_off",
+   "name": "ZebraOff",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "arch.accept_option",
+   "name": "AcceptOption",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.add_to_option",
+   "name": "AddToOption",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_beam",
+   "name": "ArchBeam",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_column",
+   "name": "ArchColumn",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_curtain_wall",
+   "name": "ArchCurtainWall",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_door",
+   "name": "ArchDoor",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_from_building",
+   "name": "ArchFromBuilding",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_grid",
+   "name": "ArchGrid",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_level",
+   "name": "ArchLevel",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_railing",
+   "name": "ArchRailing",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_release",
+   "name": "ArchRelease",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_roof",
+   "name": "ArchRoof",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_room",
+   "name": "ArchRoom",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_set",
+   "name": "ArchSet",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_slab",
+   "name": "ArchSlab",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_stair",
+   "name": "ArchStair",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_wall",
+   "name": "ArchWall",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.arch_window",
+   "name": "ArchWindow",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.building_from_mass",
+   "name": "BuildingFromMass",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.floors_from_mass",
+   "name": "FloorsFromMass",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.mass_form",
+   "name": "MassForm",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.switch_option",
+   "name": "SwitchOption",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "arch.take_out_of_option",
+   "name": "TakeOutOfOption",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "bricks.bricks",
+   "name": "Bricks",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "bricks.bricks_parts",
+   "name": "BricksParts",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "bricks.bricks_steps",
+   "name": "BricksSteps",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "cplane.auto_align_cplane",
+   "name": "AutoAlignCPlane",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "cplane.redo_cplane",
+   "name": "RedoCPlane",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "cplane.undo_cplane",
+   "name": "UndoCPlane",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.add_guide",
+   "name": "AddGuide",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.apply_crv",
+   "name": "ApplyCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.arc",
+   "name": "Arc",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.arc_blend",
+   "name": "ArcBlend",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.arch",
+   "name": "Arch",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.blend",
+   "name": "Blend",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.blend_crv",
+   "name": "BlendCrv",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.blend_curves",
+   "name": "BlendCurves",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "curve.by_arc",
+   "name": "ByArc",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "curve.by_arc_to_point",
+   "name": "ByArcToPoint",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "curve.by_arc_with_center",
+   "name": "ByArcWithCenter",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "curve.by_line",
+   "name": "ByLine",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "curve.cancel",
+   "name": "Cancel",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.catenary",
+   "name": "Catenary",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.chamfer",
+   "name": "Chamfer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.circle",
+   "name": "Circle",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.close_crv",
+   "name": "CloseCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.closest_pt",
+   "name": "ClosestPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.conic",
+   "name": "Conic",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.connect",
+   "name": "Connect",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.continue_curve",
+   "name": "ContinueCurve",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.continue_interp_crv",
+   "name": "ContinueInterpCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.contour",
+   "name": "Contour",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.convert",
+   "name": "Convert",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.converttoarcs",
+   "name": "Converttoarcs",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.create_uvcrv",
+   "name": "CreateUVCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.crv2_view",
+   "name": "Crv2View",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.crv_end",
+   "name": "CrvEnd",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.crv_seam",
+   "name": "CrvSeam",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.crv_start",
+   "name": "CrvStart",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.csec",
+   "name": "CSec",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.cull_control_polygon",
+   "name": "CullControlPolygon",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.curve",
+   "name": "Curve",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.curve_boolean",
+   "name": "CurveBoolean",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.curve_boolean_deleteinputs",
+   "name": "CurveBooleanDeleteinputs",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.curve_through_polyline",
+   "name": "CurveThroughPolyline",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.curve_through_pt",
+   "name": "CurveThroughPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.curve_through_pt_convert",
+   "name": "CurveThroughPtConvert",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.delete_sub_crv",
+   "name": "DeleteSubCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.diff_growth",
+   "name": "DiffGrowth",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.divide",
+   "name": "Divide",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.drape_pt",
+   "name": "DrapePt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.dup_border",
+   "name": "DupBorder",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.dup_edge",
+   "name": "DupEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.dup_face_border",
+   "name": "DupFaceBorder",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.dup_mesh_edge",
+   "name": "DupMeshEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.ellipse",
+   "name": "Ellipse",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.extend",
+   "name": "Extend",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.extend_crv_on_srf",
+   "name": "ExtendCrvOnSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.extend_dynamic",
+   "name": "ExtendDynamic",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.extract_isocurve",
+   "name": "ExtractIsocurve",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.extract_line_type_segments",
+   "name": "ExtractLineTypeSegments",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.extract_pt",
+   "name": "ExtractPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.extract_sub_crv",
+   "name": "ExtractSubCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.extract_wireframe",
+   "name": "ExtractWireframe",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.fair",
+   "name": "Fair",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.fillet",
+   "name": "Fillet",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.fillet_corners",
+   "name": "FilletCorners",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.fit_crv",
+   "name": "FitCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.fit_curve_to_surface",
+   "name": "FitCurveToSurface",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.grammar",
+   "name": "Grammar",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.handle_curve",
+   "name": "HandleCurve",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.helix",
+   "name": "Helix",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.history",
+   "name": "History",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.history_purge",
+   "name": "HistoryPurge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.history_update",
+   "name": "HistoryUpdate",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.hyperbola",
+   "name": "Hyperbola",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.ice_ray",
+   "name": "IceRay",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.insert_line_into_crv",
+   "name": "InsertLineIntoCrv",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.interp_crv",
+   "name": "InterpCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.interp_crv_on_srf",
+   "name": "InterpCrvOnSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.intersect",
+   "name": "Intersect",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.intersect_self",
+   "name": "IntersectSelf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.intersect_two_sets",
+   "name": "IntersectTwoSets",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.line",
+   "name": "Line",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.line_through_pt",
+   "name": "LineThroughPt",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.lines",
+   "name": "Lines",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.make_non_periodic",
+   "name": "MakeNonPeriodic",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.make_sub_dfriendly",
+   "name": "MakeSubDFriendly",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.make_uniform",
+   "name": "MakeUniform",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.mark_foci",
+   "name": "MarkFoci",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.match",
+   "name": "Match",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.match_crv_dir",
+   "name": "MatchCrvDir",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.mesh_intersect",
+   "name": "MeshIntersect",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.mesh_outline",
+   "name": "MeshOutline",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.moulding",
+   "name": "Moulding",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.move_crv",
+   "name": "MoveCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.move_extracted_isocurve",
+   "name": "MoveExtractedIsocurve",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.offset",
+   "name": "Offset",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.offset_crv_on_srf",
+   "name": "OffsetCrvOnSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.offset_multiple",
+   "name": "OffsetMultiple",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.offset_normal",
+   "name": "OffsetNormal",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.parabola",
+   "name": "Parabola",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.parabola3_pt",
+   "name": "Parabola3Pt",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.point",
+   "name": "Point",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.point_cloud",
+   "name": "PointCloud",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.point_cloud_contour",
+   "name": "PointCloudContour",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.point_cloud_section",
+   "name": "PointCloudSection",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.point_grid",
+   "name": "PointGrid",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.points",
+   "name": "Points",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.polygon",
+   "name": "Polygon",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.polyline",
+   "name": "Polyline",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.polyline_on_mesh",
+   "name": "PolylineOnMesh",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.project",
+   "name": "Project",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.pt_off_selected",
+   "name": "PtOffSelected",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.pull",
+   "name": "Pull",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.rebuild_crv_non_uniform",
+   "name": "RebuildCrvNonUniform",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.rectangle",
+   "name": "Rectangle",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.reduce_point_cloud",
+   "name": "ReducePointCloud",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.remove_guide",
+   "name": "RemoveGuide",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.remove_multi_knot",
+   "name": "RemoveMultiKnot",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.ribbon_offset",
+   "name": "RibbonOffset",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.section",
+   "name": "Section",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.short_path",
+   "name": "ShortPath",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.show_ends_off",
+   "name": "ShowEndsOff",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "curve.silhouette",
+   "name": "Silhouette",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.simplify_crv",
+   "name": "SimplifyCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.sketch",
+   "name": "Sketch",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.sketch_on_polygon_mesh",
+   "name": "SketchOnPolygonMesh",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "curve.sketch_on_surface",
+   "name": "SketchOnSurface",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "curve.soft_edit_crv",
+   "name": "SoftEditCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.spiral",
+   "name": "Spiral",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.sub_crv",
+   "name": "SubCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.sub_dunfriend",
+   "name": "SubDUnfriend",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.tracery",
+   "name": "Tracery",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.tracery_check",
+   "name": "TraceryCheck",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.tracery_cut",
+   "name": "TraceryCut",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.tracery_drawing",
+   "name": "TraceryDrawing",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.tracery_field",
+   "name": "TraceryField",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.tracery_graph",
+   "name": "TraceryGraph",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.tracery_map",
+   "name": "TraceryMap",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.tracery_solid",
+   "name": "TracerySolid",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "curve.tween_curves",
+   "name": "TweenCurves",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "curve.volute",
+   "name": "Volute",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "display.arcticdisplaymode",
+   "name": "Arcticdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.artisticdisplaymode",
+   "name": "Artisticdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.disable_clipping_plane",
+   "name": "DisableClippingPlane",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.enable_clipping_plane",
+   "name": "EnableClippingPlane",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.ghostedviewportdisplaymode",
+   "name": "Ghostedviewportdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.meshdocumentproperties",
+   "name": "Meshdocumentproperties",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.monochromeviewportdisplaymode",
+   "name": "Monochromeviewportdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.pendisplaymode",
+   "name": "Pendisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.raytracedviewportdisplaymode",
+   "name": "Raytracedviewportdisplaymode",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.renderedviewportdisplaymode",
+   "name": "Renderedviewportdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.set_object_display_mode",
+   "name": "SetObjectDisplayMode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.set_per_face_color_by_face_pack",
+   "name": "SetPerFaceColorByFacePack",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_arcticdisplaymode",
+   "name": "SetallviewportstoArcticdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_artisticdisplaymode",
+   "name": "SetallviewportstoArtisticdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_ghosteddisplaymode",
+   "name": "SetallviewportstoGhosteddisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_monochromedisplaymode",
+   "name": "SetallviewportstoMonochromedisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_pendisplaymode",
+   "name": "SetallviewportstoPendisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_rendereddisplaymode",
+   "name": "SetallviewportstoRendereddisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_shadeddisplaymode",
+   "name": "SetallviewportstoShadeddisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_sketchdisplaymode",
+   "name": "SetallviewportstoSketchdisplaymode",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "display.setallviewportsto_technicaldisplaymode",
+   "name": "SetallviewportstoTechnicaldisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_wireframedisplaymode",
+   "name": "SetallviewportstoWireframedisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.setallviewportsto_x_raydisplaymode",
+   "name": "SetallviewportstoX-Raydisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.shadow_settings",
+   "name": "ShadowSettings",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "display.shadows",
+   "name": "Shadows",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "display.sketchdisplaymode",
+   "name": "Sketchdisplaymode",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "display.technicaldisplaymode",
+   "name": "Technicaldisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.toggledisplaypanel",
+   "name": "Toggledisplaypanel",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "display.x_rayviewportdisplaymode",
+   "name": "X-Rayviewportdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.analysis",
+   "name": "Analysis",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "drafting.annotationstyles",
+   "name": "Annotationstyles",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.arrowhead",
+   "name": "Arrowhead",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.centermark",
+   "name": "Centermark",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.change_space",
+   "name": "ChangeSpace",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.clear_clipping_sections",
+   "name": "ClearClippingSections",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.clipping_drawings",
+   "name": "ClippingDrawings",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.clipping_sections",
+   "name": "ClippingSections",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.convert_dots",
+   "name": "ConvertDots",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.diagram",
+   "name": "Diagram",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "drafting.diagram_views",
+   "name": "DiagramViews",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "drafting.dim",
+   "name": "Dim",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_aligned",
+   "name": "DimAligned",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_angle",
+   "name": "DimAngle",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_area",
+   "name": "DimArea",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_crease_angle",
+   "name": "DimCreaseAngle",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_curve_length",
+   "name": "DimCurveLength",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_diameter",
+   "name": "DimDiameter",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_ordinate",
+   "name": "DimOrdinate",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_radius",
+   "name": "DimRadius",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_recenter_text",
+   "name": "DimRecenterText",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_rotated",
+   "name": "DimRotated",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dim_volume",
+   "name": "DimVolume",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dimension",
+   "name": "Dimension",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.document_properties_page_linetypes",
+   "name": "DocumentPropertiesPageLinetypes",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot",
+   "name": "Dot",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.dot0",
+   "name": "Dot0",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot1",
+   "name": "Dot1",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot2",
+   "name": "Dot2",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot3",
+   "name": "Dot3",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot4",
+   "name": "Dot4",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot5",
+   "name": "Dot5",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot6",
+   "name": "Dot6",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot7",
+   "name": "Dot7",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot8",
+   "name": "Dot8",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.dot9",
+   "name": "Dot9",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.draw_order",
+   "name": "DrawOrder",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.drawing_sheet",
+   "name": "DrawingSheet",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "drafting.drawing_view",
+   "name": "DrawingView",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "drafting.dup_annotation_style",
+   "name": "DupAnnotationStyle",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.edit_annotation_styles",
+   "name": "EditAnnotationStyles",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "drafting.edit_clipping_drawings",
+   "name": "EditClippingDrawings",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.edit_text",
+   "name": "EditText",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.exploded_assembly",
+   "name": "ExplodedAssembly",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "drafting.export_clipping_drawings",
+   "name": "ExportClippingDrawings",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.export_clipping_section_info",
+   "name": "ExportClippingSectionInfo",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.export_sheets",
+   "name": "ExportSheets",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "drafting.extract_clipping_sections",
+   "name": "ExtractClippingSections",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.extract_clipping_slices",
+   "name": "ExtractClippingSlices",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.find_text",
+   "name": "FindText",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.hatch",
+   "name": "Hatch",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.hatch_base",
+   "name": "HatchBase",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.hatch_scale",
+   "name": "HatchScale",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.import_annotation_styles",
+   "name": "ImportAnnotationStyles",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.layout_properties",
+   "name": "LayoutProperties",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.leader",
+   "name": "Leader",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.linetype_display",
+   "name": "LinetypeDisplay",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.make2_d",
+   "name": "Make2D",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.nested_clipping_drawing",
+   "name": "NestedClippingDrawing",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.rev_cloud",
+   "name": "RevCloud",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.save_clipping_section_cplanes",
+   "name": "SaveClippingSectionCPlanes",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.save_clipping_section_views",
+   "name": "SaveClippingSectionViews",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.scale_text_height",
+   "name": "ScaleTextHeight",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.set_current_annotation_style",
+   "name": "SetCurrentAnnotationStyle",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.set_dimension_layer",
+   "name": "SetDimensionLayer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.set_linetype",
+   "name": "SetLinetype",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.text",
+   "name": "Text",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.togglehatchscaling",
+   "name": "Togglehatchscaling",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.togglelinetypedisplay",
+   "name": "Togglelinetypedisplay",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "drafting.update_clipping_drawings",
+   "name": "UpdateClippingDrawings",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "drafting.view_clipping_sections",
+   "name": "ViewClippingSections",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.add_missing_block_attribute_keys",
+   "name": "AddMissingBlockAttributeKeys",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.add_next_u",
+   "name": "AddNextU",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.add_next_v",
+   "name": "AddNextV",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.add_objects_to_block",
+   "name": "AddObjectsToBlock",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.add_prev_u",
+   "name": "AddPrevU",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.add_prev_v",
+   "name": "AddPrevV",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.add_to_group",
+   "name": "AddToGroup",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.block",
+   "name": "Block",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.block_edit",
+   "name": "BlockEdit",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.block_instances",
+   "name": "BlockInstances",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "edit.block_manager",
+   "name": "BlockManager",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.block_reset_scale",
+   "name": "BlockResetScale",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.bring_forward",
+   "name": "BringForward",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.bring_to_front",
+   "name": "BringToFront",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.change_degree",
+   "name": "ChangeDegree",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.change_layer",
+   "name": "ChangeLayer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.change_to_current_layer",
+   "name": "ChangeToCurrentLayer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.clear_draw_order",
+   "name": "ClearDrawOrder",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.convert_text_to_block_attribute",
+   "name": "ConvertTextToBlockAttribute",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.copy_to_clipboard",
+   "name": "CopyToClipboard",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.copy_to_layer",
+   "name": "CopyToLayer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.cut",
+   "name": "Cut",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.delete",
+   "name": "Delete",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.drag_mode",
+   "name": "DragMode",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.dup_layer",
+   "name": "DupLayer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.edit_pt_on",
+   "name": "EditPtOn",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.end_bulge",
+   "name": "EndBulge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.explode",
+   "name": "Explode",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.explode_block",
+   "name": "ExplodeBlock",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.export_linked_blocks",
+   "name": "ExportLinkedBlocks",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.group",
+   "name": "Group",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.hbar",
+   "name": "HBar",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.hide",
+   "name": "Hide",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.hide_in_detail",
+   "name": "HideInDetail",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "edit.hide_layers_in_detail",
+   "name": "HideLayersInDetail",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "edit.hide_pt",
+   "name": "HidePt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.hide_swap",
+   "name": "HideSwap",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.highlight_object_layers",
+   "name": "HighlightObjectLayers",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.insert_control_point",
+   "name": "InsertControlPoint",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.insert_edit_point",
+   "name": "InsertEditPoint",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.insert_kink",
+   "name": "InsertKink",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.insert_knot",
+   "name": "InsertKnot",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.invert",
+   "name": "Invert",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.invert_pt",
+   "name": "InvertPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.isolate",
+   "name": "Isolate",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "edit.isolate_lock",
+   "name": "IsolateLock",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "edit.join",
+   "name": "Join",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.join_copy",
+   "name": "JoinCopy",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.lasso",
+   "name": "Lasso",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "edit.layer",
+   "name": "Layer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.layer_book",
+   "name": "LayerBook",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.layer_state_manager",
+   "name": "LayerStateManager",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.lock",
+   "name": "Lock",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.lock_swap",
+   "name": "LockSwap",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.make_periodic",
+   "name": "MakePeriodic",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.match_layer",
+   "name": "MatchLayer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.mirrored_block_instances",
+   "name": "MirroredBlockInstances",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "edit.move_layer_down",
+   "name": "MoveLayerDown",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.move_layer_to_parent",
+   "name": "MoveLayerToParent",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.move_layer_up",
+   "name": "MoveLayerUp",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.new_sublayer",
+   "name": "NewSublayer",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.next_u",
+   "name": "NextU",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.next_v",
+   "name": "NextV",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.one_layer_off",
+   "name": "OneLayerOff",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.one_layer_on",
+   "name": "OneLayerOn",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.paste",
+   "name": "Paste",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.points_off",
+   "name": "PointsOff",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.points_on",
+   "name": "PointsOn",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.prev_u",
+   "name": "PrevU",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.prev_v",
+   "name": "PrevV",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.properties",
+   "name": "Properties",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.rebuild",
+   "name": "Rebuild",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.redo",
+   "name": "Redo",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.redo_multiple",
+   "name": "RedoMultiple",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.remove_control_point",
+   "name": "RemoveControlPoint",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.remove_from_group",
+   "name": "RemoveFromGroup",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.remove_knot",
+   "name": "RemoveKnot",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.remove_per_face_colors",
+   "name": "RemovePerFaceColors",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.save_as_asset",
+   "name": "SaveAsAsset",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.sel_all",
+   "name": "SelAll",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_annotation_style",
+   "name": "SelAnnotationStyle",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_block_instance_named",
+   "name": "SelBlockInstanceNamed",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_boundary",
+   "name": "SelBoundary",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_box",
+   "name": "SelBox",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_brush",
+   "name": "SelBrush",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_brush_points",
+   "name": "SelBrushPoints",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_chain",
+   "name": "SelChain",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_children",
+   "name": "SelChildren",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_circular",
+   "name": "SelCircular",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_clipping_plane",
+   "name": "SelClippingPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_clipping_plane_in_viewport",
+   "name": "SelClippingPlaneInViewport",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_color",
+   "name": "SelColor",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_connected",
+   "name": "SelConnected",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_crv",
+   "name": "SelCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_dim",
+   "name": "SelDim",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_dim_angular",
+   "name": "SelDimAngular",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_dim_centermark",
+   "name": "SelDimCentermark",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_dim_linear",
+   "name": "SelDimLinear",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_dim_ordinate",
+   "name": "SelDimOrdinate",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_dim_override",
+   "name": "SelDimOverride",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_dim_radial",
+   "name": "SelDimRadial",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_dim_text_override",
+   "name": "SelDimTextOverride",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_dup",
+   "name": "SelDup",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_extrusion",
+   "name": "SelExtrusion",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_faces_to_boundary",
+   "name": "SelFacesToBoundary",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_font_use",
+   "name": "SelFontUse",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_group",
+   "name": "SelGroup",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_hatch",
+   "name": "SelHatch",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_last",
+   "name": "SelLast",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_layer",
+   "name": "SelLayer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_leader",
+   "name": "SelLeader",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_light",
+   "name": "SelLight",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_line",
+   "name": "SelLine",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_mesh",
+   "name": "SelMesh",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_name",
+   "name": "SelName",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_none",
+   "name": "SelNone",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_objects_with_history",
+   "name": "SelObjectsWithHistory",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_parents",
+   "name": "SelParents",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_polyline",
+   "name": "SelPolyline",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_polysrf",
+   "name": "SelPolysrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_prev",
+   "name": "SelPrev",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_pt",
+   "name": "SelPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_rectangular",
+   "name": "SelRectangular",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_self_intersecting_crv",
+   "name": "SelSelfIntersectingCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_small",
+   "name": "SelSmall",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_solid",
+   "name": "SelSolid",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.sel_srf",
+   "name": "SelSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_sub_d",
+   "name": "SelSubD",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_sub_dfriendly_crv",
+   "name": "SelSubDFriendlyCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_subd_region",
+   "name": "SelSubDRegion",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.sel_text",
+   "name": "SelText",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_u",
+   "name": "SelU",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_uv",
+   "name": "SelUV",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_v",
+   "name": "SelV",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_visible",
+   "name": "SelVisible",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_volume_pipe",
+   "name": "SelVolumePipe",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.sel_volume_sphere",
+   "name": "SelVolumeSphere",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.selection_filter",
+   "name": "SelectionFilter",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.send_backward",
+   "name": "SendBackward",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.send_to_back",
+   "name": "SendToBack",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.set_group_name",
+   "name": "SetGroupName",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.set_layer_to_object",
+   "name": "SetLayerToObject",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.set_object_color",
+   "name": "SetObjectColor",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.set_object_name",
+   "name": "SetObjectName",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.set_user_text",
+   "name": "SetUserText",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "edit.show",
+   "name": "Show",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.show_in_detail",
+   "name": "ShowInDetail",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "edit.show_layers_in_detail",
+   "name": "ShowLayersInDetail",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "edit.show_pt",
+   "name": "ShowPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.show_selected",
+   "name": "ShowSelected",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.show_selected_in_detail",
+   "name": "ShowSelectedInDetail",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "edit.split",
+   "name": "Split",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.trim",
+   "name": "Trim",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.undo",
+   "name": "Undo",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.undo_multiple",
+   "name": "UndoMultiple",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.ungroup",
+   "name": "Ungroup",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.ungroup_all",
+   "name": "UngroupAll",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.unisolate",
+   "name": "Unisolate",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "edit.unisolate_lock",
+   "name": "UnisolateLock",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "edit.unlock",
+   "name": "Unlock",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.unlock_selected",
+   "name": "UnlockSelected",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "edit.weight",
+   "name": "Weight",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.close",
+   "name": "Close",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "file.close_all",
+   "name": "CloseAll",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "file.document_properties",
+   "name": "DocumentProperties",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.duplicate",
+   "name": "Duplicate",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "file.export",
+   "name": "Export",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.export_all",
+   "name": "ExportAll",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.export_gltf",
+   "name": "ExportGltf",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "file.export_usd",
+   "name": "ExportUsd",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "file.export_with_origin",
+   "name": "ExportWithOrigin",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.import",
+   "name": "Import",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.import_osm",
+   "name": "ImportOSM",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "file.insert",
+   "name": "Insert",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.live_export",
+   "name": "LiveExport",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "file.move_to",
+   "name": "MoveTo",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "file.new",
+   "name": "New",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.open",
+   "name": "Open",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.print",
+   "name": "Print",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.read_music",
+   "name": "ReadMusic",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "file.rename",
+   "name": "Rename",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "file.revert_to_saved",
+   "name": "RevertToSaved",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "file.save",
+   "name": "Save",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.save_as",
+   "name": "SaveAs",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.save_as_template",
+   "name": "SaveAsTemplate",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "file.save_small",
+   "name": "SaveSmall",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "help.help",
+   "name": "Help",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "help.plug_ins",
+   "name": "PlugIns",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "help.support",
+   "name": "Support",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "help.system_info",
+   "name": "SystemInfo",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "jewelry.bezel",
+   "name": "Bezel",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.chain",
+   "name": "Chain",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.clasp",
+   "name": "Clasp",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.cutter",
+   "name": "GemCutter",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.gem",
+   "name": "Gem",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.gem_on_surface",
+   "name": "GemOnSurface",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.gem_report",
+   "name": "GemReport",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.gems_on_curve",
+   "name": "GemsOnCurve",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.metal_weight",
+   "name": "MetalWeight",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.name_pendant",
+   "name": "NamePendant",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.name_ring",
+   "name": "NameRing",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.pave",
+   "name": "Pave",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.piece",
+   "name": "JewelryPiece",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.prongs",
+   "name": "Prongs",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.ring_shank",
+   "name": "RingShank",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.ring_size",
+   "name": "RingSize",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "jewelry.style",
+   "name": "JewelryStyle",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.add_ngons_to_mesh",
+   "name": "AddNgonsToMesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.align_reference",
+   "name": "AlignReference",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.appendtomesh",
+   "name": "Appendtomesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.apply_mesh",
+   "name": "ApplyMesh",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.apply_mesh_uvn",
+   "name": "ApplyMeshUVN",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.collapse_mesh_edge",
+   "name": "CollapseMeshEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.collapse_mesh_face",
+   "name": "CollapseMeshFace",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.collapse_mesh_faces_by_area",
+   "name": "CollapseMeshFacesByArea",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.collapse_mesh_faces_by_aspect_ratio",
+   "name": "CollapseMeshFacesByAspectRatio",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.collapse_mesh_faces_by_edge_length",
+   "name": "CollapseMeshFacesByEdgeLength",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.collapse_mesh_vertex",
+   "name": "CollapseMeshVertex",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.crease",
+   "name": "Crease",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.cull_degenerate_mesh_faces",
+   "name": "CullDegenerateMeshFaces",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.delete_mesh_faces",
+   "name": "DeleteMeshFaces",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.delete_mesh_ngons",
+   "name": "DeleteMeshNgons",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.dup_mesh_hole_boundary",
+   "name": "DupMeshHoleBoundary",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.extract_connected_mesh_faces",
+   "name": "ExtractConnectedMeshFaces",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.extract_control_polygon",
+   "name": "ExtractControlPolygon",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.extract_duplicate_mesh_faces",
+   "name": "ExtractDuplicateMeshFaces",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.extract_feature_lines",
+   "name": "ExtractFeatureLines",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.extract_mesh_edges",
+   "name": "ExtractMeshEdges",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.extract_mesh_faces",
+   "name": "ExtractMeshFaces",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.extract_mesh_faces_by_area",
+   "name": "ExtractMeshFacesByArea",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.extract_mesh_faces_by_aspect_ratio",
+   "name": "ExtractMeshFacesByAspectRatio",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.extract_mesh_faces_by_draft_angle",
+   "name": "ExtractMeshFacesByDraftAngle",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.extract_mesh_part",
+   "name": "ExtractMeshPart",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.extrude_mesh",
+   "name": "ExtrudeMesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.fill_mesh_hole",
+   "name": "FillMeshHole",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.fill_mesh_holes",
+   "name": "FillMeshHoles",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.match_mesh_edge",
+   "name": "MatchMeshEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.mesh",
+   "name": "Mesh",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_bevel",
+   "name": "MeshBevel",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.mesh_boolean_difference",
+   "name": "MeshBooleanDifference",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_boolean_intersection",
+   "name": "MeshBooleanIntersection",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_boolean_split",
+   "name": "MeshBooleanSplit",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_boolean_union",
+   "name": "MeshBooleanUnion",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_box",
+   "name": "MeshBox",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_cone",
+   "name": "MeshCone",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_cylinder",
+   "name": "MeshCylinder",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_ellipsoid",
+   "name": "MeshEllipsoid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_fit",
+   "name": "MeshFit",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.mesh_from_lines",
+   "name": "MeshFromLines",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.mesh_from_points",
+   "name": "MeshFromPoints",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.mesh_patch",
+   "name": "MeshPatch",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.mesh_plane",
+   "name": "MeshPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_polyline",
+   "name": "MeshPolyline",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_regions",
+   "name": "MeshRegions",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.mesh_sections",
+   "name": "MeshSections",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.mesh_skeleton",
+   "name": "MeshSkeleton",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.mesh_sphere",
+   "name": "MeshSphere",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_split",
+   "name": "MeshSplit",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.mesh_to_nurb",
+   "name": "MeshToNURB",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.mesh_torus",
+   "name": "MeshTorus",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.mesh_trim",
+   "name": "MeshTrim",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.mesh_truncated_cone",
+   "name": "MeshTruncatedCone",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.offset_mesh",
+   "name": "OffsetMesh",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.patch_single_face",
+   "name": "PatchSingleFace",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.polygon_count",
+   "name": "PolygonCount",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.quadrangulate_mesh",
+   "name": "QuadrangulateMesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.rebuild_mesh",
+   "name": "RebuildMesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.rebuild_mesh_normals",
+   "name": "RebuildMeshNormals",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.reduce_mesh",
+   "name": "ReduceMesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.render_mesh_properties",
+   "name": "RenderMeshProperties",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "mesh.repair_tools",
+   "name": "RepairTools",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "mesh.scatter_brush",
+   "name": "ScatterBrush",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.set_reference",
+   "name": "SetReference",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.shrink_wrap",
+   "name": "ShrinkWrap",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "mesh.split_disjoint_mesh",
+   "name": "SplitDisjointMesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.split_mesh_edge",
+   "name": "SplitMeshEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.swap_mesh_edge",
+   "name": "SwapMeshEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.triangulate_mesh",
+   "name": "TriangulateMesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.triangulate_non_planar_quads",
+   "name": "TriangulateNonPlanarQuads",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.unify_mesh_normals",
+   "name": "UnifyMeshNormals",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.unweld",
+   "name": "Unweld",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.unweld_edge",
+   "name": "UnweldEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.unweld_vertex",
+   "name": "UnweldVertex",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.voxel_remesh",
+   "name": "VoxelRemesh",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "mesh.weld",
+   "name": "Weld",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.weld_edge",
+   "name": "WeldEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "mesh.weld_vertices",
+   "name": "WeldVertices",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.animation_tools",
+   "name": "AnimationTools",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.apply_box_mapping",
+   "name": "ApplyBoxMapping",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.apply_custom_mapping",
+   "name": "ApplyCustomMapping",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.apply_cylindrical_mapping",
+   "name": "ApplyCylindricalMapping",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.apply_planar_mapping",
+   "name": "ApplyPlanarMapping",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.apply_spherical_mapping",
+   "name": "ApplySphericalMapping",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.apply_surface_mapping",
+   "name": "ApplySurfaceMapping",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.applycurvepiping",
+   "name": "Applycurvepiping",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.applydisplacement",
+   "name": "Applydisplacement",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.applyedgesoftening",
+   "name": "Applyedgesoftening",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.applyshutlining",
+   "name": "Applyshutlining",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.applythickness",
+   "name": "Applythickness",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.bake_mapping",
+   "name": "BakeMapping",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.batch_render_named_views",
+   "name": "BatchRenderNamedViews",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.directional_light",
+   "name": "DirectionalLight",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.disablebumpmap",
+   "name": "Disablebumpmap",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.disableenvironmentmap",
+   "name": "Disableenvironmentmap",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.disabletexturemap",
+   "name": "Disabletexturemap",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.disabletransparencymap",
+   "name": "Disabletransparencymap",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.edit_light_by_highlight",
+   "name": "EditLightByHighlight",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.edit_light_by_looking",
+   "name": "EditLightByLooking",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.enablebumpmap",
+   "name": "Enablebumpmap",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.enableenvironmentmap",
+   "name": "Enableenvironmentmap",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.enabletexturemap",
+   "name": "Enabletexturemap",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.enabletransparencymap",
+   "name": "Enabletransparencymap",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.environments",
+   "name": "Environments",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.extract_custom_mapping_object",
+   "name": "ExtractCustomMappingObject",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.ground_plane",
+   "name": "GroundPlane",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.libraries",
+   "name": "Libraries",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.lightproperties",
+   "name": "Lightproperties",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.lights",
+   "name": "Lights",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.linear_light",
+   "name": "LinearLight",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.mapping_widget",
+   "name": "MappingWidget",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.mapping_widget_off",
+   "name": "MappingWidgetOff",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.match_mapping",
+   "name": "MatchMapping",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.matchmaterialproperties",
+   "name": "Matchmaterialproperties",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.materials",
+   "name": "Materials",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.open_last_rendering",
+   "name": "OpenLastRendering",
+   "status": "skip",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "render.pack_textures",
+   "name": "PackTextures",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.play_animation",
+   "name": "PlayAnimation",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.point_light",
+   "name": "PointLight",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.record_animation",
+   "name": "RecordAnimation",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.rectangular_light",
+   "name": "RectangularLight",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.refresh_all_textures",
+   "name": "RefreshAllTextures",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.remove_mapping_channel",
+   "name": "RemoveMappingChannel",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.render",
+   "name": "Render",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.render_merge_identical_materials",
+   "name": "RenderMergeIdenticalMaterials",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.render_preview",
+   "name": "RenderPreview",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.render_properties",
+   "name": "RenderProperties",
+   "status": "skip",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "render.rendering",
+   "name": "Rendering",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.rhino_render",
+   "name": "SophicfireRender",
+   "status": "skip",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "render.save_render_window_as",
+   "name": "SaveRenderWindowAs",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.set_flythrough_animation",
+   "name": "SetFlythroughAnimation",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.set_one_day_sun_animation",
+   "name": "SetOneDaySunAnimation",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.set_path_animation",
+   "name": "SetPathAnimation",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.set_seasonal_sun_animation",
+   "name": "SetSeasonalSunAnimation",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.set_spotlight_to_view",
+   "name": "SetSpotlightToView",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.set_turntable_animation",
+   "name": "SetTurntableAnimation",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.set_view_to_spotlight",
+   "name": "SetViewToSpotlight",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.setmaterialsourcetolayer",
+   "name": "Setmaterialsourcetolayer",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.setrendercolor",
+   "name": "Setrendercolor",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.setrenderglosscolor",
+   "name": "Setrenderglosscolor",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.show_safe_frame",
+   "name": "ShowSafeFrame",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "render.spotlight",
+   "name": "Spotlight",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.sun",
+   "name": "Sun",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.synchronize_render_colors",
+   "name": "SynchronizeRenderColors",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.text_properties",
+   "name": "TextProperties",
+   "status": "skip",
+   "source": "menu"
+  },
+  {
+   "id": "render.textures",
+   "name": "Textures",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.togglerendersettings",
+   "name": "Togglerendersettings",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.unpack_textures",
+   "name": "UnpackTextures",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.unwrap",
+   "name": "Unwrap",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.uveditor",
+   "name": "UVEditor",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.view_first_frame",
+   "name": "ViewFirstFrame",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.view_frame_number",
+   "name": "ViewFrameNumber",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.view_last_frame",
+   "name": "ViewLastFrame",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.view_next_frame",
+   "name": "ViewNextFrame",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "render.view_previous_frame",
+   "name": "ViewPreviousFrame",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "sculpt.mask_by_cavity",
+   "name": "MaskByCavity",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_clear",
+   "name": "MaskClear",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_invert",
+   "name": "MaskInvert",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.sculpt",
+   "name": "Sculpt",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.subdivide_patch",
+   "name": "SculptSubdividePatch",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sdf.sdf_add",
+   "name": "SDFAdd",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sdf.sdf_edit",
+   "name": "SDFEdit",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sdf.sdf_from_objects",
+   "name": "SDFFromObjects",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sdf.sdf_new",
+   "name": "SDFNew",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sdf.sdf_push_pull",
+   "name": "SDFPushPull",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sdf.sdf_region",
+   "name": "SDFRegion",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sdf.sdf_to_mesh",
+   "name": "SDFToMesh",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sdf.sdf_to_nurbs",
+   "name": "SDFToNURBS",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "select.deselectconnectedpoints",
+   "name": "Deselectconnectedpoints",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_block_instance",
+   "name": "SelBlockInstance",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_closed_crv",
+   "name": "SelClosedCrv",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_closed_mesh",
+   "name": "SelClosedMesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_closed_polysrf",
+   "name": "SelClosedPolysrf",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_closed_srf",
+   "name": "SelClosedSrf",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_control_point",
+   "name": "SelControlPoint",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_control_point_region",
+   "name": "SelControlPointRegion",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_controls",
+   "name": "SelControls",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_dot",
+   "name": "SelDot",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_dup_all",
+   "name": "SelDupAll",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_fence",
+   "name": "SelFence",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_id",
+   "name": "SelID",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_key",
+   "name": "SelKey",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_key_value",
+   "name": "SelKeyValue",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_layer_number",
+   "name": "SelLayerNumber",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_linetype",
+   "name": "SelLinetype",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_non_manifold",
+   "name": "SelNonManifold",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_open_crv",
+   "name": "SelOpenCrv",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_open_mesh",
+   "name": "SelOpenMesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_open_polysrf",
+   "name": "SelOpenPolysrf",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_open_srf",
+   "name": "SelOpenSrf",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_picture",
+   "name": "SelPicture",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_planar_crv",
+   "name": "SelPlanarCrv",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_planar_srf",
+   "name": "SelPlanarSrf",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_pt_cloud",
+   "name": "SelPtCloud",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_short_crv",
+   "name": "SelShortCrv",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_trimmed_srf",
+   "name": "SelTrimmedSrf",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_untrimmed_srf",
+   "name": "SelUntrimmedSrf",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_value",
+   "name": "SelValue",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.sel_volume_object",
+   "name": "SelVolumeObject",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "select.selection_filter_none",
+   "name": "SelectionFilterNone",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "sketch.sketch_align",
+   "name": "SketchAlign",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_arc",
+   "name": "SketchArc",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_best_fit_face",
+   "name": "SketchBestFitFace",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_chamfer",
+   "name": "SketchChamfer",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_chamfer_edge",
+   "name": "SketchChamferEdge",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_circle",
+   "name": "SketchCircle",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_cut",
+   "name": "SketchCut",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_divide",
+   "name": "SketchDivide",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_door",
+   "name": "SketchDoor",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_door_frame",
+   "name": "SketchDoorFrame",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_edit_group",
+   "name": "SketchEditGroup",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_eraser",
+   "name": "SketchEraser",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_escalator",
+   "name": "SketchEscalator",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_explode",
+   "name": "SketchExplode",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_extend",
+   "name": "SketchExtend",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_extrude_along",
+   "name": "SketchExtrudeAlong",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_extrude_taper",
+   "name": "SketchExtrudeTaper",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_face_on_plane",
+   "name": "SketchFaceOnPlane",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_fillet",
+   "name": "SketchFillet",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_fillet_edge",
+   "name": "SketchFilletEdge",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_follow_me",
+   "name": "SketchFollowMe",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_from_polysurface",
+   "name": "SketchFromPolysurface",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_grille",
+   "name": "SketchGrille",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_groove",
+   "name": "SketchGroove",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_hip_roof",
+   "name": "SketchHipRoof",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_hole",
+   "name": "SketchHole",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_line",
+   "name": "SketchLine",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_linear_array",
+   "name": "SketchLinearArray",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_louvres",
+   "name": "SketchLouvres",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_make_component",
+   "name": "SketchMakeComponent",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_make_group",
+   "name": "SketchMakeGroup",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_mode",
+   "name": "SketchMode",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_move",
+   "name": "SketchMove",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_move_vertex",
+   "name": "SketchMoveVertex",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_offset",
+   "name": "SketchOffset",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_offset_edge",
+   "name": "SketchOffsetEdge",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_opening",
+   "name": "SketchOpening",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_paint",
+   "name": "SketchPaint",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_panel_divide",
+   "name": "SketchPanelDivide",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_perp_line",
+   "name": "SketchPerpLine",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_point_on_face",
+   "name": "SketchPointOnFace",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_polar_array",
+   "name": "SketchPolarArray",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_polygon",
+   "name": "SketchPolygon",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_projection",
+   "name": "SketchProjection",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_push_pull",
+   "name": "SketchPushPull",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_rafters",
+   "name": "SketchRafters",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_rect_array",
+   "name": "SketchRectArray",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_rectangle",
+   "name": "SketchRectangle",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_revolve",
+   "name": "SketchRevolve",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_roof",
+   "name": "SketchRoof",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_roof_frame",
+   "name": "SketchRoofFrame",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_rotate",
+   "name": "SketchRotate",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_screen",
+   "name": "SketchScreen",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_slice_faces",
+   "name": "SketchSliceFaces",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_slope_edges",
+   "name": "SketchSlopeEdges",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_spiral_stair",
+   "name": "SketchSpiralStair",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_stair",
+   "name": "SketchStair",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_stair_u",
+   "name": "SketchStairU",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_to_polysurface",
+   "name": "SketchToPolysurface",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_wall",
+   "name": "SketchWall",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_window",
+   "name": "SketchWindow",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sketch.sketch_window_frame",
+   "name": "SketchWindowFrame",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.apply_cutters",
+   "name": "ApplyCutters",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.array_hole",
+   "name": "ArrayHole",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.array_hole_polar",
+   "name": "ArrayHolePolar",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.blend_edge",
+   "name": "BlendEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.boolean2_objects",
+   "name": "Boolean2Objects",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.boolean_difference",
+   "name": "BooleanDifference",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.boolean_intersection",
+   "name": "BooleanIntersection",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.boolean_split",
+   "name": "BooleanSplit",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.boolean_union",
+   "name": "BooleanUnion",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.boss",
+   "name": "Boss",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.box",
+   "name": "Box",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.cap",
+   "name": "Cap",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.chamfer_edge",
+   "name": "ChamferEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.cone",
+   "name": "Cone",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.copy_hole",
+   "name": "CopyHole",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.create_solid",
+   "name": "CreateSolid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.cylinder",
+   "name": "Cylinder",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.delete_faces",
+   "name": "DeleteFaces",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.draft_face",
+   "name": "DraftFace",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.draw_cut",
+   "name": "DrawCut",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.edit_cutters",
+   "name": "EditCutters",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.ellipsoid",
+   "name": "Ellipsoid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.extract_cutter",
+   "name": "ExtractCutter",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.extract_srf",
+   "name": "ExtractSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.extrude_srf",
+   "name": "ExtrudeSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.extrude_srf_along_crv",
+   "name": "ExtrudeSrfAlongCrv",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "solid.extrude_srf_tapered",
+   "name": "ExtrudeSrfTapered",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "solid.extrude_srf_to_point",
+   "name": "ExtrudeSrfToPoint",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "solid.fillet_chain",
+   "name": "FilletChain",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.fillet_edge",
+   "name": "FilletEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.fold_face",
+   "name": "FoldFace",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.groove",
+   "name": "Groove",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.inset",
+   "name": "Inset",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "solid.make_hole",
+   "name": "MakeHole",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.merge_all_coplanar_faces",
+   "name": "MergeAllCoplanarFaces",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.merge_coplanar_face",
+   "name": "MergeCoplanarFace",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.mirror_feature",
+   "name": "MirrorFeature",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.mirror_hole",
+   "name": "MirrorHole",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.move_edge",
+   "name": "MoveEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.move_face",
+   "name": "MoveFace",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.move_hole",
+   "name": "MoveHole",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.move_untrimmed_edge",
+   "name": "MoveUntrimmedEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "solid.move_untrimmed_face",
+   "name": "MoveUntrimmedFace",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "solid.offset_face",
+   "name": "OffsetFace",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.paraboloid",
+   "name": "Paraboloid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.place_hole",
+   "name": "PlaceHole",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.push_pull",
+   "name": "PushPull",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "solid.pyramid",
+   "name": "Pyramid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.recess",
+   "name": "Recess",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.remove_feature",
+   "name": "RemoveFeature",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.revolved_hole",
+   "name": "RevolvedHole",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.rib",
+   "name": "Rib",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.rotate_hole",
+   "name": "RotateHole",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.round_hole",
+   "name": "RoundHole",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.shell",
+   "name": "Shell",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.slab",
+   "name": "Slab",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.slot",
+   "name": "Slot",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.solid_pt_on",
+   "name": "SolidPtOn",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.sphere",
+   "name": "Sphere",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.split_face",
+   "name": "SplitFace",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.text_object",
+   "name": "TextObject",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.thicken",
+   "name": "Thicken",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "solid.torus",
+   "name": "Torus",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.truncated_cone",
+   "name": "TruncatedCone",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "solid.truncated_pyramid",
+   "name": "TruncatedPyramid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.tube",
+   "name": "Tube",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "solid.unjoin_edge",
+   "name": "UnjoinEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "solid.untrimallholes",
+   "name": "Untrimallholes",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "solid.wire_cut",
+   "name": "WireCut",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.3_dface",
+   "name": "3DFace",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.align_vertices",
+   "name": "AlignVertices",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.appendto_sub_d",
+   "name": "AppendtoSubD",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.balloon_array",
+   "name": "BalloonArray",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.balloon_break",
+   "name": "BalloonBreak",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.balloon_color",
+   "name": "BalloonColor",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.balloon_join",
+   "name": "BalloonJoin",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.balloon_lab",
+   "name": "BalloonLab",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.balloon_mirror",
+   "name": "BalloonMirror",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.balloon_panel",
+   "name": "BalloonPanel",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.balloon_tube",
+   "name": "BalloonTube",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.balloon_tween",
+   "name": "BalloonTween",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.bevel",
+   "name": "Bevel",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.bevel_vertex",
+   "name": "BevelVertex",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.bridge",
+   "name": "Bridge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.extract_sub_d_faces",
+   "name": "ExtractSubDFaces",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.extrude_sub_d",
+   "name": "ExtrudeSubD",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.fill",
+   "name": "Fill",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.flow_blob",
+   "name": "FlowBlob",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.groups_to_creases",
+   "name": "GroupsToCreases",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.inflate",
+   "name": "Inflate",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.insert_edge",
+   "name": "InsertEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.insert_edgeloop",
+   "name": "InsertEdgeloop",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.insert_edgering",
+   "name": "InsertEdgering",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.insert_point",
+   "name": "InsertPoint",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.knife",
+   "name": "Knife",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.knife_project",
+   "name": "KnifeProject",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.merge_faces",
+   "name": "MergeFaces",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.mode_edge",
+   "name": "SubDModeEdge",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.mode_face",
+   "name": "SubDModeFace",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.mode_object",
+   "name": "SubDModeObject",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.mode_vertex",
+   "name": "SubDModeVertex",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.multi_pipe",
+   "name": "MultiPipe",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.offset_sub_d",
+   "name": "OffsetSubD",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.pack_sub_dfaces",
+   "name": "PackSubDFaces",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.pipe",
+   "name": "Pipe",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.polygroups",
+   "name": "Polygroups",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.project_to_target",
+   "name": "ProjectToTarget",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.quad_remesh",
+   "name": "QuadRemesh",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.radiate",
+   "name": "Radiate",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.radiate_find",
+   "name": "RadiateFind",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.reflect",
+   "name": "Reflect",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.remove_crease",
+   "name": "RemoveCrease",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.remove_symmetry",
+   "name": "RemoveSymmetry",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.repair_sub_d",
+   "name": "RepairSubD",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.retopo",
+   "name": "Retopo",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.retopo_draw",
+   "name": "RetopoDraw",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.save_tile",
+   "name": "SaveTile",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.sel_edge_loop",
+   "name": "SelEdgeLoop",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.sel_edge_ring",
+   "name": "SelEdgeRing",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.sel_face_loop",
+   "name": "SelFaceLoop",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.sel_sub_dedges",
+   "name": "SelSubDEdges",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.selection_filter_edges",
+   "name": "SelectionFilterEdges",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.selection_filter_faces",
+   "name": "SelectionFilterFaces",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.selection_filter_vertices",
+   "name": "SelectionFilterVertices",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.single_sub_dface",
+   "name": "SingleSubDface",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.snap_loop_to_curve",
+   "name": "SnapLoopToCurve",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.stitch",
+   "name": "Stitch",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.sub_dapply_level",
+   "name": "SubDApplyLevel",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.sub_dbox",
+   "name": "SubDBox",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dcap",
+   "name": "SubDCap",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.sub_dcone",
+   "name": "SubDCone",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dcylinder",
+   "name": "SubDCylinder",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dellipsoid",
+   "name": "SubDEllipsoid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dexpand_edges",
+   "name": "SubDExpandEdges",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dloft",
+   "name": "SubDLoft",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dloop_cut",
+   "name": "SubDLoopCut",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.sub_dmirror_copy",
+   "name": "SubDMirrorCopy",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.sub_dpanel",
+   "name": "SubDPanel",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.sub_dplane",
+   "name": "SubDPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_drelax",
+   "name": "SubDRelax",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.sub_dsphere",
+   "name": "SubDSphere",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dsplit",
+   "name": "SubDSplit",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.sub_dsweep1",
+   "name": "SubDSweep1",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dsweep2",
+   "name": "SubDSweep2",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dtorus",
+   "name": "SubDTorus",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.sub_dtruncated_cone",
+   "name": "SubDTruncatedCone",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "subd.subdivide",
+   "name": "Subdivide",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.tile_faces",
+   "name": "TileFaces",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "subd.to_nurbs",
+   "name": "ToNURBS",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "subd.to_sub_d",
+   "name": "ToSubD",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.blend_srf",
+   "name": "BlendSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.chamfer_srf",
+   "name": "ChamferSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.connect_srf",
+   "name": "ConnectSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.convert_to_single_spans",
+   "name": "ConvertToSingleSpans",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.crumple",
+   "name": "Crumple",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.curvature_analysis_off",
+   "name": "CurvatureAnalysisOff",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.cut_plane",
+   "name": "CutPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.dev_loft",
+   "name": "DevLoft",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.divide_along_creases",
+   "name": "DivideAlongCreases",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.drape",
+   "name": "Drape",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.edge_srf",
+   "name": "EdgeSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.edge_tools",
+   "name": "EdgeTools",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "surface.equal_distance",
+   "name": "EqualDistance",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.extend_srf",
+   "name": "ExtendSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.extrude_crv",
+   "name": "ExtrudeCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.extrude_crv_along_crv",
+   "name": "ExtrudeCrvAlongCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.extrude_crv_tapered",
+   "name": "ExtrudeCrvTapered",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.extrude_crv_to_point",
+   "name": "ExtrudeCrvToPoint",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.fillet_srf",
+   "name": "FilletSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.fillet_srf_crv",
+   "name": "FilletSrfCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.fillet_srf_to_rail",
+   "name": "FilletSrfToRail",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.fin",
+   "name": "Fin",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.fit_srf",
+   "name": "FitSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.flat_panels",
+   "name": "FlatPanels",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.flatten_srf",
+   "name": "FlattenSrf",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.flip",
+   "name": "Flip",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.flow_loft",
+   "name": "FlowLoft",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.flow_ribbon",
+   "name": "FlowRibbon",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.folded_shell",
+   "name": "FoldedShell",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.growth_ribbon",
+   "name": "GrowthRibbon",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.heightfield",
+   "name": "Heightfield",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.loft",
+   "name": "Loft",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.make_uniform_uv",
+   "name": "MakeUniformUV",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.match_srf",
+   "name": "MatchSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.membrane",
+   "name": "Membrane",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.merge_srf",
+   "name": "MergeSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.network_srf",
+   "name": "NetworkSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.offset_srf",
+   "name": "OffsetSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.panelize",
+   "name": "Panelize",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.patch",
+   "name": "Patch",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.picture",
+   "name": "Picture",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.planar_boolean",
+   "name": "PlanarBoolean",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "surface.planar_srf",
+   "name": "PlanarSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.planarize",
+   "name": "Planarize",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.plane",
+   "name": "Plane",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.plane_through_pt",
+   "name": "PlaneThroughPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.rail_revolve",
+   "name": "RailRevolve",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.rebuild_uv",
+   "name": "RebuildUV",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.refit_trim",
+   "name": "RefitTrim",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.remove_all_naked_micro_edges",
+   "name": "RemoveAllNakedMicroEdges",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.replace_edge",
+   "name": "ReplaceEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.revolve",
+   "name": "Revolve",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.ribbon",
+   "name": "Ribbon",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.ruled_srf",
+   "name": "RuledSrf",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.set_surface_tangent",
+   "name": "SetSurfaceTangent",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.shell_roof",
+   "name": "ShellRoof",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "surface.show_dir",
+   "name": "ShowDir",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.show_dir_off",
+   "name": "ShowDirOff",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.show_edges_off",
+   "name": "ShowEdgesOff",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.shrink_trimmed_srf",
+   "name": "ShrinkTrimmedSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.shrink_trimmed_srf_to_edge",
+   "name": "ShrinkTrimmedSrfToEdge",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.smash",
+   "name": "Smash",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.soft_edit_srf",
+   "name": "SoftEditSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.split_refit_surface",
+   "name": "SplitRefitSurface",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "surface.squish",
+   "name": "Squish",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.squish_back",
+   "name": "SquishBack",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.srf_pt",
+   "name": "SrfPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.srf_pt_grid",
+   "name": "SrfPtGrid",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.srf_seam",
+   "name": "SrfSeam",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.sweep1",
+   "name": "Sweep1",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.sweep2",
+   "name": "Sweep2",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.tween_surfaces",
+   "name": "TweenSurfaces",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.unroll_srf",
+   "name": "UnrollSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.unroll_srf_uv",
+   "name": "UnrollSrfUV",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.untrim",
+   "name": "Untrim",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.untrim_all",
+   "name": "UntrimAll",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.untrim_border",
+   "name": "UntrimBorder",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.untrim_holes",
+   "name": "UntrimHoles",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "surface.variable_blend_srf",
+   "name": "VariableBlendSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.variable_chamfer_srf",
+   "name": "VariableChamferSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.variable_fillet_srf",
+   "name": "VariableFilletSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.variable_offset_srf",
+   "name": "VariableOffsetSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "surface.zoom_naked",
+   "name": "ZoomNaked",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "terrain.flatten_to_curve",
+   "name": "TerrainFlatten",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "terrain.from_contours",
+   "name": "TerrainFromContours",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "terrain.from_heightmap",
+   "name": "TerrainFromHeightmap",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "terrain.from_points",
+   "name": "TerrainFromPoints",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "terrain.paint",
+   "name": "TerrainPaint",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "terrain.sculpt",
+   "name": "TerrainSculpt",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "terrain.terrain",
+   "name": "Terrain",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "terrain.to_mesh",
+   "name": "TerrainToMesh",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.add_field",
+   "name": "AddField",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.add_modifier",
+   "name": "AddModifier",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.arch_move",
+   "name": "ArchMove",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.arch_style",
+   "name": "ArchStyle",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.arch_style_sheet",
+   "name": "ArchStyleSheet",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.architecture_tools",
+   "name": "ArchitectureTools",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.arrange_pieces",
+   "name": "ArrangePieces",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.bake_cloner",
+   "name": "BakeCloner",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.balance",
+   "name": "Balance",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.callout",
+   "name": "Callout",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.cloner",
+   "name": "Cloner",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.cloth_bake",
+   "name": "ClothBake",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.cloth_sim",
+   "name": "ClothSim",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.cloth_stretch_map",
+   "name": "ClothStretchMap",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.collapse_modifiers",
+   "name": "CollapseModifiers",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.command_history",
+   "name": "CommandHistory",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.component_placement",
+   "name": "ComponentPlacement",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.component_type",
+   "name": "ComponentType",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.conform_to",
+   "name": "ConformTo",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.create_unique_block",
+   "name": "CreateUniqueBlock",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "tools.cut_for",
+   "name": "CutFor",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.delete_node_tool",
+   "name": "DeleteNodeTool",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.disable_osnap",
+   "name": "DisableOsnap",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.dome",
+   "name": "Dome",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.edit_cloner",
+   "name": "EditCloner",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.edit_field",
+   "name": "EditField",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.edit_modifiers",
+   "name": "EditModifiers",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.export_node_tool",
+   "name": "ExportNodeTool",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.export_rui_file",
+   "name": "ExportRuiFile",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.fabric",
+   "name": "Fabric",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.fit_base",
+   "name": "FitBase",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.form_handle",
+   "name": "FormHandle",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.form_style",
+   "name": "FormStyle",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.generator_sliders",
+   "name": "GeneratorSliders",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.grasshopper",
+   "name": "NodeEditor",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.grasshopper_player",
+   "name": "NodePlayer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.grasshopper_plugin_list",
+   "name": "NodePluginList",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.hinge",
+   "name": "Hinge",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.hold",
+   "name": "Hold",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.hyperlink",
+   "name": "Hyperlink",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.image_to_3d",
+   "name": "ImageTo3D",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.import_node_tool",
+   "name": "ImportNodeTool",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.language",
+   "name": "Language",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.lattice",
+   "name": "Lattice",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.make_node_tool",
+   "name": "MakeNodeTool",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.make_ready",
+   "name": "MakeReady",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.make_unique",
+   "name": "MakeUnique",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.mannequin",
+   "name": "Mannequin",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.mesh_from_data",
+   "name": "MeshFromData",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.move_component",
+   "name": "MoveComponent",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.node_examples",
+   "name": "NodeExamples",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.node_set",
+   "name": "NodeSet",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.node_tools",
+   "name": "NodeTools",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.node_ui",
+   "name": "NodeUI",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.options",
+   "name": "Options",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "tools.options_export",
+   "name": "OptionsExport",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.options_import",
+   "name": "OptionsImport",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.ornament",
+   "name": "Ornament",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.pack",
+   "name": "Pack",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.package_manager",
+   "name": "PackageManager",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.pattern",
+   "name": "Pattern",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.pattern_segment",
+   "name": "PatternSegment",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.patterns_out",
+   "name": "PatternsOut",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.percentage",
+   "name": "Percentage",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "tools.place_along",
+   "name": "PlaceAlong",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.place_component",
+   "name": "PlaceComponent",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.project_osnap",
+   "name": "ProjectOsnap",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.purge",
+   "name": "Purge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.read_command_file",
+   "name": "ReadCommandFile",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.relief",
+   "name": "Relief",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.repeat",
+   "name": "Repeat",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.rescue3dm_file",
+   "name": "Rescue3dmFile",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.reset",
+   "name": "Reset",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "tools.run_generator",
+   "name": "RunGenerator",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.save_acopy",
+   "name": "SaveACopy",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "tools.scale_keep",
+   "name": "ScaleKeep",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.scale_to",
+   "name": "ScaleTo",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.script_editor",
+   "name": "ScriptEditor",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.seam",
+   "name": "Seam",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.section_cage",
+   "name": "SectionCage",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.sel_references",
+   "name": "SelReferences",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.show_osnap",
+   "name": "ShowOsnap",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.smart_track",
+   "name": "SmartTrack",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.snap_to_locked",
+   "name": "SnapToLocked",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.snap_to_mesh_object",
+   "name": "SnapToMeshObject",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.snap_to_sub_dobject",
+   "name": "SnapToSubDObject",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "tools.text_on",
+   "name": "TextOn",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.tool_panel",
+   "name": "ToolPanel",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.units",
+   "name": "Units",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.vehicle",
+   "name": "Vehicle",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.vehicle_design",
+   "name": "VehicleDesign",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.vehicle_part",
+   "name": "VehiclePart",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "tools.vehicle_style",
+   "name": "VehicleStyle",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "transform.align",
+   "name": "Align",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.array",
+   "name": "Array",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.array_crv",
+   "name": "ArrayCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.array_crv_on_srf",
+   "name": "ArrayCrvOnSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.array_linear",
+   "name": "ArrayLinear",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.array_polar",
+   "name": "ArrayPolar",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.array_srf",
+   "name": "ArraySrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.bend",
+   "name": "Bend",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.cage",
+   "name": "Cage",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.cage_edit",
+   "name": "CageEdit",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.compressalong_world_x",
+   "name": "CompressalongWorldX",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.compressalong_world_y",
+   "name": "CompressalongWorldY",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.compressalong_world_z",
+   "name": "CompressalongWorldZ",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.compressalong_x",
+   "name": "CompressalongX",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.compressalong_y",
+   "name": "CompressalongY",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.compressalong_z",
+   "name": "CompressalongZ",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.copy",
+   "name": "Copy",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.distribute",
+   "name": "Distribute",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.drag_strength",
+   "name": "DragStrength",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.expandalong_world_x",
+   "name": "ExpandalongWorldX",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.expandalong_world_y",
+   "name": "ExpandalongWorldY",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.expandalong_world_z",
+   "name": "ExpandalongWorldZ",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.expandalong_x",
+   "name": "ExpandalongX",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.expandalong_y",
+   "name": "ExpandalongY",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.expandalong_z",
+   "name": "ExpandalongZ",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.extract_original_captives",
+   "name": "ExtractOriginalCaptives",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.fixed_length_crv_edit",
+   "name": "FixedLengthCrvEdit",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.flow",
+   "name": "Flow",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.flow_along_srf",
+   "name": "FlowAlongSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.gumball",
+   "name": "Gumball",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.maelstrom",
+   "name": "Maelstrom",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.mirror",
+   "name": "Mirror",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.move",
+   "name": "Move",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.move_uvn",
+   "name": "MoveUVN",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.move_world_x",
+   "name": "MoveWorldX",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_world_x_",
+   "name": "MoveWorldX-",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_world_y",
+   "name": "MoveWorldY",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_world_y_",
+   "name": "MoveWorldY-",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_world_z",
+   "name": "MoveWorldZ",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_world_z_",
+   "name": "MoveWorldZ-",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_x",
+   "name": "MoveX",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_x_",
+   "name": "MoveX-",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_y",
+   "name": "MoveY",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_y_",
+   "name": "MoveY-",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_z",
+   "name": "MoveZ",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.move_z_",
+   "name": "MoveZ-",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.nudge_cplane",
+   "name": "NudgeCPlane",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.nudge_uvn",
+   "name": "NudgeUVN",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.orient",
+   "name": "Orient",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.orient3_pt",
+   "name": "Orient3Pt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.orient_crv_to_edge",
+   "name": "OrientCrvToEdge",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.orient_on_crv",
+   "name": "OrientOnCrv",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.orient_on_srf",
+   "name": "OrientOnSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.project_to_cplane",
+   "name": "ProjectToCPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.release_from_cage",
+   "name": "ReleaseFromCage",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.remap_cplane",
+   "name": "RemapCPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.rotate",
+   "name": "Rotate",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.rotate3_d",
+   "name": "Rotate3D",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.scale",
+   "name": "Scale",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "transform.scale1_d",
+   "name": "Scale1D",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.scale2_d",
+   "name": "Scale2D",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.scale_by_plane",
+   "name": "ScaleByPlane",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.scale_nu",
+   "name": "ScaleNU",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.scale_positions",
+   "name": "ScalePositions",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.sel_captives",
+   "name": "SelCaptives",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.set_pt",
+   "name": "SetPt",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.shear",
+   "name": "Shear",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.slide",
+   "name": "Slide",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.smooth",
+   "name": "Smooth",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.soft_move",
+   "name": "SoftMove",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.soft_transform",
+   "name": "SoftTransform",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.splop",
+   "name": "Splop",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.stretch",
+   "name": "Stretch",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.symmetry",
+   "name": "Symmetry",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.taper",
+   "name": "Taper",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "transform.toggle_soft_transform",
+   "name": "ToggleSoftTransform",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "transform.twist",
+   "name": "Twist",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.4_view",
+   "name": "4View",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.4_view_zoom",
+   "name": "4ViewZoom",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.4_viewthen_zoom_all_extents",
+   "name": "4ViewthenZoomAllExtents",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.alertersettings",
+   "name": "Alertersettings",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.along_lineobjectsnap",
+   "name": "AlongLineobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.along_parallelobjectsnap",
+   "name": "AlongParallelobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.arctic",
+   "name": "Arctic",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.artistic",
+   "name": "Artistic",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.background_bitmap",
+   "name": "BackgroundBitmap",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.balloon",
+   "name": "BalloonDisplay",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "view.betweenobjectsnap",
+   "name": "Betweenobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.camera",
+   "name": "Camera",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.centerobjectsnap",
+   "name": "Centerobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.clear_all_meshes",
+   "name": "ClearAllMeshes",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.clear_undo",
+   "name": "ClearUndo",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.clipping_plane",
+   "name": "ClippingPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.close_viewport",
+   "name": "CloseViewport",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.commands",
+   "name": "Commands",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.cplane",
+   "name": "CPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.cplane_back",
+   "name": "CPlaneBack",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.cplane_bottom",
+   "name": "CPlaneBottom",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.cplane_front",
+   "name": "CPlaneFront",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.cplane_left",
+   "name": "CPlaneLeft",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.cplane_right",
+   "name": "CPlaneRight",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.cplane_top",
+   "name": "CPlaneTop",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.detail",
+   "name": "Detail",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.display_options",
+   "name": "DisplayOptions",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.dolly_zoom",
+   "name": "DollyZoom",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.earth_anchor_point",
+   "name": "EarthAnchorPoint",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.edit_python_script",
+   "name": "EditPythonScript",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.endobjectsnap",
+   "name": "Endobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.export_bitmaps",
+   "name": "ExportBitmaps",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.flat_shade",
+   "name": "FlatShade",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.fromobjectsnap",
+   "name": "Fromobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.ghosted",
+   "name": "Ghosted",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.grasshopper_help",
+   "name": "NodeEditorHelp",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.grid",
+   "name": "Grid",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.grid_options",
+   "name": "GridOptions",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.import_layout",
+   "name": "ImportLayout",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.intersectionobjectsnap",
+   "name": "Intersectionobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.invertand_lock",
+   "name": "InvertandLock",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.isometric",
+   "name": "Isometric",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.knotobjectsnap",
+   "name": "Knotobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.layout",
+   "name": "Layout",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.lens_length",
+   "name": "LensLength",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.linked_viewports",
+   "name": "LinkedViewports",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.lock_viewport",
+   "name": "LockViewport",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.max_viewport",
+   "name": "MaxViewport",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.midpointobjectsnap",
+   "name": "Midpointobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.monochrome",
+   "name": "Monochrome",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.move_target_to_objects",
+   "name": "MoveTargetToObjects",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.mplane",
+   "name": "MPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.multipleobjectsnaps",
+   "name": "Multipleobjectsnaps",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.named_cplane",
+   "name": "NamedCPlane",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.named_view",
+   "name": "NamedView",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.named_viewspanel",
+   "name": "NamedViewspanel",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.nearobjectsnap",
+   "name": "Nearobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.new_floating_viewport",
+   "name": "NewFloatingViewport",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.new_layout",
+   "name": "NewLayout",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.no_snapobjectsnap",
+   "name": "NoSnapobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.northeast_view",
+   "name": "NortheastView",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.northwest_view",
+   "name": "NorthwestView",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.on_crvobjectsnap",
+   "name": "OnCrvobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.on_polysurfaceobjectsnap",
+   "name": "OnPolysurfaceobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.on_surfaceobjectsnap",
+   "name": "OnSurfaceobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.one_view",
+   "name": "OneView",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.orient_camera_to_srf",
+   "name": "OrientCameraToSrf",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.ortho",
+   "name": "Ortho",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.ortho_angle",
+   "name": "OrthoAngle",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.pan",
+   "name": "Pan",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.paste_change_to_current_layer",
+   "name": "PasteChangeToCurrentLayer",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.pattern_view",
+   "name": "PatternView",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "view.pen",
+   "name": "Pen",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.perpendicular_fromobjectsnap",
+   "name": "PerpendicularFromobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.perpendicular_toobjectsnap",
+   "name": "PerpendicularToobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.perspective_angle",
+   "name": "PerspectiveAngle",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.perspective_match",
+   "name": "PerspectiveMatch",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.place_camera_and_target",
+   "name": "PlaceCameraAndTarget",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.place_target",
+   "name": "PlaceTarget",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.plan",
+   "name": "Plan",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.plug_in_manager",
+   "name": "PlugInManager",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.pointobjectsnap",
+   "name": "Pointobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.print_display",
+   "name": "PrintDisplay",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.properties_page",
+   "name": "PropertiesPage",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.quadrantobjectsnap",
+   "name": "Quadrantobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.raytraced",
+   "name": "Raytraced",
+   "status": "skip",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.redo_cplane_change",
+   "name": "RedoCPlaneChange",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.redo_view",
+   "name": "RedoView",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.refresh_shade",
+   "name": "RefreshShade",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.render_settings",
+   "name": "RenderSettings",
+   "status": "skip",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.rendered",
+   "name": "Rendered",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.rotate_camera",
+   "name": "RotateCamera",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.rotate_view",
+   "name": "RotateView",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.save_layout_template",
+   "name": "SaveLayoutTemplate",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "view.savegeometryonly",
+   "name": "Savegeometryonly",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.set2_point_perspective",
+   "name": "Set2-PointPerspective",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.set_redraw_off",
+   "name": "SetRedrawOff",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.set_redraw_on",
+   "name": "SetRedrawOn",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.set_view",
+   "name": "SetView",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.setlenslength",
+   "name": "Setlenslength",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.setrotateincrement",
+   "name": "Setrotateincrement",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.shade",
+   "name": "Shade",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.shade_selected",
+   "name": "ShadeSelected",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.shadeallviewports",
+   "name": "Shadeallviewports",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.shaded",
+   "name": "Shaded",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.shadedviewportdisplaymode",
+   "name": "Shadedviewportdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.snap",
+   "name": "Snap",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "view.snap_size",
+   "name": "SnapSize",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.southeast_view",
+   "name": "SoutheastView",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.southwestview",
+   "name": "Southwestview",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.step_size",
+   "name": "StepSize",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.sub_ddisplay_toggle",
+   "name": "SubDDisplayToggle",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.synchronize_views",
+   "name": "SynchronizeViews",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.tangent_fromobjectsnap",
+   "name": "TangentFromobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.tangent_toobjectsnap",
+   "name": "TangentToobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.technical",
+   "name": "Technical",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.tilt_view",
+   "name": "TiltView",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.togglelinkedviews",
+   "name": "Togglelinkedviews",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.toolbar",
+   "name": "Toolbar",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.turntable",
+   "name": "Turntable",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.undo_cplane_change",
+   "name": "UndoCPlaneChange",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.undo_selected",
+   "name": "UndoSelected",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.undo_view",
+   "name": "UndoView",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.vertexobjectsnap",
+   "name": "Vertexobjectsnap",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.view_capture_to_clipboard",
+   "name": "ViewCaptureToClipboard",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.view_capture_to_file",
+   "name": "ViewCaptureToFile",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.viewport_properties",
+   "name": "ViewportProperties",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.walk_about",
+   "name": "WalkAbout",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.wireframe",
+   "name": "Wireframe",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.wireframeviewportdisplaymode",
+   "name": "Wireframeviewportdisplaymode",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.xray",
+   "name": "XRay",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "view.zoom",
+   "name": "Zoom",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.zoom1_to1",
+   "name": "Zoom1To1",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.zoom1_to1_calibrate",
+   "name": "Zoom1To1Calibrate",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.zoom_all_selected",
+   "name": "ZoomAllSelected",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.zoom_dynamic",
+   "name": "ZoomDynamic",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.zoom_extents",
+   "name": "ZoomExtents",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.zoom_lens",
+   "name": "ZoomLens",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "view.zoom_selected",
+   "name": "ZoomSelected",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.zoom_target",
+   "name": "ZoomTarget",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "view.zoombyscalefactor",
+   "name": "Zoombyscalefactor",
+   "status": "done",
+   "source": "toolbar"
+  },
+  {
+   "id": "voxel.voxel_edit",
+   "name": "VoxelEdit",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "voxel.voxel_fill",
+   "name": "VoxelFill",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "voxel.voxel_from_image",
+   "name": "VoxelFromImage",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "voxel.voxel_from_objects",
+   "name": "VoxelFromObjects",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "voxel.voxel_hollow",
+   "name": "VoxelHollow",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "voxel.voxel_to_mesh",
+   "name": "VoxelToMesh",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "window.asset_library",
+   "name": "AssetLibrary",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "window.box_edit",
+   "name": "BoxEdit",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.command_help",
+   "name": "CommandHelp",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.containers",
+   "name": "Containers",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.display_properties",
+   "name": "DisplayProperties",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.document_text",
+   "name": "DocumentText",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.file_explorer",
+   "name": "FileExplorer",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.layouts",
+   "name": "Layouts",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.linetypes",
+   "name": "Linetypes",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.macro_editor",
+   "name": "MacroEditor",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.macros",
+   "name": "Macros",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.mesh_repair",
+   "name": "MeshRepair",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.named_position",
+   "name": "NamedPosition",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.named_selections",
+   "name": "NamedSelections",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.notes",
+   "name": "Notes",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.notifications",
+   "name": "Notifications",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.save_window_layout",
+   "name": "SaveWindowLayout",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.show_object_snaps_under_cursor",
+   "name": "ShowObjectSnapsUnderCursor",
+   "status": "done",
+   "source": "menu-label",
+   "provisional": true
+  },
+  {
+   "id": "window.show_toolbar",
+   "name": "ShowToolbar",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.snapshots",
+   "name": "Snapshots",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.tutorials",
+   "name": "Tutorials",
+   "status": "done",
+   "source": "menu"
+  },
+  {
+   "id": "window.window_layout",
+   "name": "WindowLayout",
+   "status": "done",
+   "source": "menu"
+  }
+ ]
+}

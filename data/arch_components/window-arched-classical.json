@@ -1,0 +1,100 @@
+{
+  "id": "window-arched-classical",
+  "kind": "surround",
+  "family": "classical",
+  "name": "Arched window",
+  "name_zh": "拱窗",
+  "describe": "A round-arched window opening with an archivolt band, a keystone and a sill.",
+  "describe_zh": "半圆拱窗：拱边线脚、拱心石、窗台。",
+  "aliases": [
+    "arched-window",
+    "arch-window",
+    "拱窗"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 200,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 6,
+      "what": "the opening's width"
+    },
+    "height": {
+      "type": "number",
+      "default": 12,
+      "what": "its height"
+    },
+    "band": {
+      "type": "number",
+      "default": 1,
+      "what": "the band's width"
+    },
+    "projection": {
+      "type": "number",
+      "default": 0.3,
+      "what": "how far it stands out"
+    },
+    "head": {
+      "type": "choice",
+      "choices": [
+        "none",
+        "cornice",
+        "triangular",
+        "segmental"
+      ],
+      "default": "none",
+      "what": "the head"
+    },
+    "arch": {
+      "type": "choice",
+      "choices": [
+        "none",
+        "semicircular",
+        "equilateral",
+        "lancet",
+        "drop",
+        "segmental",
+        "three-centred",
+        "five-centred",
+        "ogee",
+        "tudor",
+        "horseshoe"
+      ],
+      "default": "semicircular",
+      "what": "an arched opening"
+    },
+    "sill": {
+      "type": "boolean",
+      "default": true,
+      "what": "a sill"
+    },
+    "keystone": {
+      "type": "boolean",
+      "default": true,
+      "what": "a keystone (arched)"
+    }
+  },
+  "instance": [
+    "width",
+    "height",
+    "arch"
+  ],
+  "recipe": {
+    "builder": "style.window_surround",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "band": "$band",
+      "projection": "$projection",
+      "head": "$head",
+      "arch": "$arch",
+      "sill": "$sill",
+      "keystone": "$keystone"
+    }
+  }
+}

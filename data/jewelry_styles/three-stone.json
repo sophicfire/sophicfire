@@ -1,0 +1,97 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "three-stone",
+ "about": {
+  "name": "Three-stone ring",
+  "name_zh": "三石戒",
+  "kind": "type",
+  "group": "ring-types",
+  "aliases": [
+   "three stone",
+   "trilogy",
+   "三石",
+   "三颗石"
+  ],
+  "summary": "Three stones in a row across the finger, the middle one the largest, each on its own claws.",
+  "summary_zh": "三颗石头横排在手指上，中间最大，各自有爪。",
+  "features": [
+   "three stones in one row along the band",
+   "the side stones two-thirds the centre or so",
+   "mirror symmetric"
+  ],
+  "features_zh": [
+   "三颗石头沿戒臂排一行",
+   "两边的石头约为中间的三分之二",
+   "左右对称"
+  ],
+  "keywords": [
+   "three stone",
+   "trilogy",
+   "past present future",
+   "三石"
+  ],
+  "related": [
+   "solitaire",
+   "halo"
+  ],
+  "differs_from": [
+   "against solitaire: two stones beside the centre",
+   "against halo: two stones, large, not a ring of many small ones"
+  ]
+ },
+ "piece": {
+  "on": "ring",
+  "profile": "D",
+  "width": 2.4,
+  "thickness": 1.7,
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "centre",
+    "size": 6.5,
+    "setting": "prongs",
+    "prongs": 4,
+    "rise": 0.4,
+    "head": "basket"
+   },
+   {
+    "move": "side_stones",
+    "ratio": 0.68,
+    "count": 1,
+    "gap": 0.35
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 3,
+    "max": 3,
+    "what": "exactly three stones",
+    "what_zh": "正好三颗"
+   },
+   {
+    "measure": "side_stones",
+    "min": 2,
+    "max": 2,
+    "what": "two stones beside the centre at least 0.4 of its width",
+    "what_zh": "两颗 ≥ 主石 0.4 的边石"
+   },
+   {
+    "measure": "halo_stones",
+    "max": 0,
+    "what": "no small stones ringing the centre",
+    "what_zh": "主石周围没有小石"
+   },
+   {
+    "measure": "mirror",
+    "min": 0.9,
+    "what": "mirror symmetric",
+    "what_zh": "左右对称"
+   }
+  ]
+ }
+}

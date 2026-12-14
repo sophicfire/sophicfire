@@ -1,0 +1,69 @@
+{
+ "id": "l62_02_facade_field",
+ "category": "live62",
+ "source": "card 62F (docs/commands/batch62_live_modeling.md)",
+ "budget": 2,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。物体 1 是一个窗（1200 × 200 × 1600，中心在原点）。把它在 y=0 的立面上排成 8 列 4 行：列距 3000、行距 4000，左下第一个窗的中心在 (1500, 0, 2000)。窗从左到右逐渐变大：最左一列 0.6 倍、最右一列 1.2 倍，同一列一样大。以后我要能直接改大小的范围和排法，别一个一个画。",
+ "setup": [
+  "Box -600,-100,-800 600,100,-800 1600"
+ ],
+ "reference": [
+  {
+   "tool": "fields",
+   "args": {
+    "op": "add",
+    "kind": "Linear",
+    "params": {
+     "Start": [
+      1500,
+      0,
+      0
+     ],
+     "End": [
+      22500,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tool": "cloners",
+   "args": {
+    "op": "add",
+    "sources": [
+     1
+    ],
+    "mode": "Grid",
+    "params": {
+     "CountX": 8,
+     "CountY": 1,
+     "CountZ": 4,
+     "SpacingX": 3000,
+     "SpacingZ": 4000,
+     "Origin": [
+      1500,
+      0,
+      2000
+     ]
+    },
+    "effectors": [
+     {
+      "type": "Field",
+      "params": {
+       "Field": "#2",
+       "ScaleFrom": 0.6,
+       "ScaleTo": 1.2
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

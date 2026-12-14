@@ -1,0 +1,134 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "node_tool",
+ "id": "tool-galleryunder",
+ "name": "Gallery under pieces",
+ "name_zh": "底托",
+ "category": "Node tools",
+ "category_zh": "节点工具",
+ "tags": [
+  "tool",
+  "工具",
+  "GalleryUnder"
+ ],
+ "description": "A gallery under the picked pieces: posts, crosses, arches or a net.",
+ "description_zh": "",
+ "thumbnail": "",
+ "author": "Sophicfire (card 66N-1)",
+ "source": "saved from the node editor as a tool (card 71F)",
+ "payload": {
+  "tool": {
+   "format": "sophicfire-node-tool",
+   "version": 1,
+   "command": "GalleryUnder",
+   "name": "Gallery under pieces",
+   "name_zh": "底托",
+   "description": "A gallery under the picked pieces: posts, crosses, arches or a net.",
+   "description_zh": "",
+   "icon": "generated",
+   "menu": "",
+   "toolbar": false,
+   "live": false,
+   "author": "Sophicfire (card 66N-1)",
+   "inputs": [
+    {
+     "kind": "geometry",
+     "node": 2,
+     "name": "Pieces",
+     "label": "Pieces"
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Scale",
+     "name": "Scale",
+     "label": "Scale",
+     "default": "Auto",
+     "choices": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ],
+     "values": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Type",
+     "name": "Type",
+     "label": "Type",
+     "default": "Arches",
+     "choices": [
+      "Posts",
+      "Cross",
+      "Arches",
+      "Net"
+     ],
+     "values": [
+      "Posts",
+      "Cross",
+      "Arches",
+      "Net"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Pattern",
+     "name": "Pattern",
+     "label": "Pattern",
+     "default": "Voronoi",
+     "choices": [
+      "Voronoi",
+      "Hex"
+     ],
+     "values": [
+      "Voronoi",
+      "Hex"
+     ]
+    }
+   ],
+   "graph": {
+    "format": "dnurbs-nodes",
+    "version": 3,
+    "lengths": "model",
+    "nodes": [
+     {
+      "id": 1,
+      "kind": "hold.gallery",
+      "x": 600,
+      "y": 0
+     },
+     {
+      "id": 2,
+      "kind": "model.pick",
+      "x": 0,
+      "y": 0,
+      "preview": false,
+      "props": {
+       "name": "Pieces"
+      }
+     }
+    ],
+    "links": [
+     {
+      "from": 2,
+      "out": "Geometry",
+      "to": 1,
+      "in": "Placed"
+     }
+    ],
+    "groups": []
+   }
+  }
+ }
+}

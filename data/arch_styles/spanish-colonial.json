@@ -1,0 +1,102 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "spanish-colonial",
+  "parent": "mediterranean",
+  "about": {
+    "name": "Spanish Colonial and Mission",
+    "name_zh": "西班牙殖民式",
+    "period": "16th - 19th century (revivals 1900 - 1940)",
+    "region": "Spain's former colonies, the American Southwest, California",
+    "summary": "Thick white stucco walls, red clay tile roofs at low pitch, arcaded walkways round courtyards, carved timber balconies and doors, bell gables on missions.",
+    "summary_zh": "厚的白色抹灰墙，低坡的红陶瓦屋顶，围着院子的拱廊，雕花木阳台和门，教堂上的钟墙。",
+    "principles": [
+      "Massive adobe or masonry walls, stuccoed white; few, deep windows with iron grilles.",
+      "Courtyards (patios) surrounded by arcades (portales) on all sides.",
+      "Low-pitched red tile roofs; exposed timber beams and corbels.",
+      "On missions: a shaped gable or a pierced bell wall (espadana) over the entrance."
+    ],
+    "architects": ["Junipero Serra (mission founder, as patron)", "Bertram Goodhue (revival)", "George Washington Smith (revival)"],
+    "keywords": [
+      "spanish colonial",
+      "mission",
+      "mission revival",
+      "hacienda",
+      "california",
+      "red tile",
+      "patio",
+      "西班牙殖民",
+      "西班牙式",
+      "教会式",
+      "庄园"
+    ],
+    "related": ["mediterranean", "latin-american-colonial", "pueblo", "moorish"],
+    "works": [
+      {
+        "name": "Mission San Juan Capistrano",
+        "year": "1776 onward",
+        "place": "California, USA",
+        "features": ["arcaded courtyard", "adobe walls", "a pierced bell wall"]
+      },
+      {
+        "name": "Santa Barbara Mission",
+        "year": "1786, front 1820",
+        "place": "California, USA",
+        "features": ["a classical temple front between two bell towers in stucco"]
+      },
+      {
+        "name": "Casa del Herrero",
+        "year": "1922-1925",
+        "place": "Montecito, USA",
+        "features": ["a revival house with tiled courtyards and Moorish touches"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.6,
+    "typical_height": 3.2,
+    "wall": 0.7,
+    "window_shape": 1.5
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 8
+  },
+  "composition": {
+    "symmetry": true,
+    "entrance": "middle",
+    "window_ratio": 0.12
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "front",
+    "colonnade_depth": 2.6,
+    "colonnade_storeys": 1,
+    "column": 0.45,
+    "list": ["arcade"],
+    "_gaps": [
+      "arcade placed as the colonnade (columns stand without arches)",
+      "bell gable (espadana)",
+      "timber balconies and iron window grilles"
+    ]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 20,
+    "overhang": 0.6,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {"name": "white stucco over adobe", "colour": "#f2eee4"},
+    "roof": {"name": "red clay tile", "colour": "#ad5534"},
+    "frame": {"name": "dark carved timber", "colour": "#3e2c20"},
+    "column": {"name": "stucco", "colour": "#efe9dd"},
+    "canopy": {"name": "clay tile", "colour": "#ad5534"},
+    "prompt": "Spanish colonial mission, white stucco arcades, red clay tile roof, courtyard fountain, dry hills, hard sun"
+  }
+}

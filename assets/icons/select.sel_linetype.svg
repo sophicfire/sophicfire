@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelLinetype: an ink arrow; a yellow dashed line and a yellow dash-dot line -->
+  <path d="M11 4 H23" stroke="#F2C200" stroke-width="2" stroke-dasharray="3 2"/><path d="M11 9.5 H23" stroke="#F2C200" stroke-width="2" stroke-dasharray="4 1.6 1 1.6"/><path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

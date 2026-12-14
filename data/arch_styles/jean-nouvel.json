@@ -1,0 +1,290 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "jean-nouvel",
+  "parent": "neo-modern",
+  "about": {
+    "name": "Jean Nouvel",
+    "name_zh": "让·努维尔",
+    "aliases": [
+      "Nouvel",
+      "Ateliers Jean Nouvel",
+      "让·努维尔",
+      "努维尔",
+      "让·努韦尔"
+    ],
+    "period": "1976-present",
+    "region": "France, worldwide",
+    "summary": "A building as a play of light and screens: patterned metal diaphragms, layered glass that dissolves the edge, a great perforated dome casting rain of light.",
+    "summary_zh": "建筑是光与屏的游戏：带图案的金属光圈与格栅，层叠玻璃让边界消融，巨大的穿孔穹顶洒下光雨。",
+    "differs": "Light and screens: a second skin of layered glass and patterned perforated metal, and a large thin roof that throws dappled shade. Against Morphosis the screens are calm and whole, never torn; against Holl the openings are made by the screen, not by voids cut in the mass.",
+    "differs_zh": "光和屏：一层由叠层玻璃和带图案穿孔金属做的第二层皮，一块大而薄的屋面投下斑驳的影。和墨菲西斯比，屏平静完整，从不撕开；和霍尔比，开口靠的是屏，不是在体块上挖洞。",
+    "principles": [
+      "Each building is specific to its context, its story and its light; there is no house style.",
+      "Dematerialise the edge: layers of glass, screen and print so the building fades into the sky.",
+      "Patterned screens and diaphragms filter the light (often from Arab or local patterns).",
+      "Shadow and reflection are materials; colour comes from light more than paint.",
+      "Use cinema's ideas: framing, sequence, depth of field."
+    ],
+    "architects": [
+      "Jean Nouvel"
+    ],
+    "keywords": [
+      "jean nouvel",
+      "nouvel",
+      "让·努维尔",
+      "努维尔",
+      "institut du monde arabe",
+      "阿拉伯世界研究所",
+      "louvre abu dhabi",
+      "阿布扎比卢浮宫",
+      "diaphragms",
+      "rain of light",
+      "光之雨",
+      "torre glòries"
+    ],
+    "related": [
+      "neo-modern",
+      "high-tech",
+      "persian",
+      "steven-holl"
+    ],
+    "works": [
+      {
+        "name": "Institut du Monde Arabe",
+        "year": "1987",
+        "place": "Paris",
+        "features": [
+          "A south wall of hundreds of metal light-sensitive diaphragms like camera apertures in an Arab pattern, a glass north wall facing the river"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "S=curtain N=curtain E=curtain W=curtain"
+          },
+          "elements": {
+            "list": [
+              "double-skin",
+              "mashrabiya"
+            ]
+          },
+          "materials": {
+            "metal": {
+              "name": "aluminium diaphragms",
+              "colour": "#a7abae"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a wall of light-sensitive diaphragms",
+                "shape": "round",
+                "hole": 0.4,
+                "spacing": 0.8,
+                "panel": 3.6,
+                "offset": 0.2,
+                "vary": 0.5,
+                "on": "S"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Louvre Abu Dhabi",
+        "year": "2017",
+        "place": "Abu Dhabi",
+        "features": [
+          "A village of white galleries by the sea under a vast shallow dome of layered perforated stars making a rain of light"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "white concrete",
+              "colour": "#ecebe6"
+            }
+          },
+          "elements": {
+            "list": [
+              "perforated-panel"
+            ],
+            "canopy": 8.0
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a great perforated dome casting rain of light",
+                "overhang": 8.0,
+                "thickness": 0.8,
+                "spacing": 12,
+                "column": 0.5,
+                "lift": 2.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Fondation Cartier",
+        "year": "1994",
+        "place": "Paris",
+        "features": [
+          "Free-standing glass screens wider and taller than the glass building behind, trees seen through and reflected in all of them"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.95
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "double_skin",
+                "name": "free-standing glass screens beyond the box",
+                "offset": 2.0,
+                "module": 3.0,
+                "walkways": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Torre Glòries",
+        "year": "2005",
+        "place": "Barcelona",
+        "features": [
+          "A rounded bullet tower in red and blue cladding behind a skin of tilted glass louvres that fades to the sky"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "red and blue aluminium under glass louvres",
+              "colour": "#a8483d"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "louvres",
+                "name": "glass louvres over coloured panels",
+                "orientation": "horizontal",
+                "spacing": 0.6,
+                "depth": 0.3
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs and the architect's interviews and lectures (principles only)",
+      "Histories of French contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.2
+  },
+  "composition": {
+    "window": "S=curtain N=curtain E=punched W=punched",
+    "window_ratio": 0.6
+  },
+  "elements": {
+    "canopy": 3.0,
+    "list": [
+      "double-skin",
+      "perforated-panel"
+    ],
+    "_gaps": [
+      "light-sensitive metal diaphragms (aperture walls)",
+      "printed and fading glass toward the sky",
+      "free-standing glass screen walls"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "dark printed glass and aluminium",
+      "colour": "#4d5357"
+    },
+    "metal": {
+      "name": "perforated aluminium",
+      "colour": "#a5a9ac"
+    },
+    "glass": {
+      "name": "layered printed glass",
+      "colour": "#556068",
+      "transparency": 0.35
+    },
+    "frame": {
+      "name": "black steel",
+      "colour": "#1f2123"
+    },
+    "slab": {
+      "name": "dark concrete",
+      "colour": "#7d7c79"
+    },
+    "prompt": "a building of layered glass and patterned metal screens dissolving into the sky, light filtering through perforated patterns, reflections, dusk"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.5,
+        "what": "glass behind layered screens",
+        "what_zh": "叠层屏后面是玻璃"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1.5,
+        "what": "a thin roof far out",
+        "what_zh": "薄屋顶远挑"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.05,
+        "what": "a fine second layer",
+        "what_zh": "细的第二层"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.05,
+        "what": "an orthogonal box",
+        "what_zh": "正交的盒子"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "double_skin",
+        "name": "a layered glass outer skin",
+        "offset": 0.8,
+        "module": 1.2,
+        "walkways": false
+      },
+      {
+        "op": "perforated_panels",
+        "name": "patterned metal diaphragms on the sun side",
+        "shape": "square",
+        "hole": 0.35,
+        "spacing": 0.6,
+        "panel": 2.4,
+        "offset": 0.3,
+        "vary": 0.6,
+        "on": "S"
+      },
+      {
+        "op": "thin_roof_slab",
+        "name": "a thin roof throwing dappled shade",
+        "overhang": 4.0,
+        "thickness": 0.4,
+        "spacing": 8,
+        "column": 0.3,
+        "optional": true
+      }
+    ]
+  }
+}

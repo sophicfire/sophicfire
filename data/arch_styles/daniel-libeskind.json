@@ -1,0 +1,238 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "daniel-libeskind",
+  "parent": "deconstructivism",
+  "about": {
+    "name": "Daniel Libeskind",
+    "name_zh": "丹尼尔·里伯斯金",
+    "aliases": [
+      "Libeskind",
+      "Studio Libeskind",
+      "里伯斯金",
+      "李伯斯金"
+    ],
+    "period": "1989-present",
+    "region": "Germany, North America, worldwide",
+    "summary": "Zigzag and crystalline volumes in zinc or aluminium, cut by narrow slashed windows at odd angles, voids you cannot enter; memory made into form.",
+    "summary_zh": "锌板或铝板包裹的折线形、水晶状体量，被各个角度的细长切口窗划开，还有走不进去的虚空；把记忆变成形体。",
+    "differs": "A closed zinc or aluminium box slashed by narrow windows at odd angles, crossed by a void you cannot enter. Against early Hadid the planes do not fly outward and the cuts are slashes, not level slots; against Eisenman the order is broken by cuts, not by shifted grids.",
+    "differs_zh": "封闭的锌板或铝板盒子，被斜向的窄窗划开，中间穿过一个进不去的空缝。和早期哈迪德比，面不向外飞，开口是斜划口，不是水平缝；和埃森曼比，秩序是被切口打破的，而不是被错位的网格。",
+    "principles": [
+      "Draw lines between places and events on a map and let them cut the building.",
+      "Voids: empty shafts stand for what is missing.",
+      "Windows are slashes and scars, not rows of openings.",
+      "Crystalline prisms burst out of or lean against older buildings."
+    ],
+    "architects": [
+      "Daniel Libeskind"
+    ],
+    "keywords": [
+      "libeskind",
+      "里伯斯金",
+      "Jewish Museum Berlin",
+      "柏林犹太博物馆",
+      "void",
+      "虚空",
+      "slashed windows",
+      "切口窗",
+      "crystal",
+      "水晶体"
+    ],
+    "related": [
+      "deconstructivism",
+      "expressionism",
+      "peter-eisenman"
+    ],
+    "works": [
+      {
+        "name": "Jewish Museum Berlin",
+        "year": "2001",
+        "place": "Berlin",
+        "features": [
+          "A zigzag zinc-clad block slashed with narrow linear windows, cut through by empty concrete voids"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.08
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pierced_void",
+                "name": "a line of empty voids",
+                "width": 0.06,
+                "back": 0.6,
+                "position": 0.0
+              },
+              {
+                "op": "light_slits",
+                "name": "slashed windows across zinc walls",
+                "mode": "slash",
+                "width": 0.25,
+                "count": 6,
+                "angle": 30
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Imperial War Museum North",
+        "year": "2002",
+        "place": "Manchester",
+        "features": [
+          "Three curved aluminium shards, earth, air and water, locked together"
+        ]
+      },
+      {
+        "name": "Royal Ontario Museum, Michael Lee-Chin Crystal",
+        "year": "2007",
+        "place": "Toronto",
+        "features": [
+          "Leaning prisms of aluminium and glass bursting out of the old stone museum"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "silver aluminium",
+              "colour": "#bfc3c6"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "glass slashes between crystal faces",
+                "mode": "slash",
+                "width": 0.5,
+                "count": 3,
+                "angle": 45
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Reflections at Keppel Bay",
+        "year": "2011",
+        "place": "Singapore",
+        "features": [
+          "Curving glass towers with sky gardens bridging between them"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.2
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "NE",
+        "width": 6,
+        "depth": 4,
+        "from": 0,
+        "to": -1
+      },
+      {
+        "op": "cantilever",
+        "storeys": 2,
+        "depth": 4,
+        "sides": "W"
+      }
+    ]
+  },
+  "composition": {
+    "window": "ribbon",
+    "window_ratio": 0.15,
+    "corners": "solid",
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [],
+    "_gaps": [
+      "slashed diagonal window cuts",
+      "zigzag plan and crystalline leaning prisms",
+      "empty void shafts"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "pre-weathered zinc",
+      "colour": "#7f868b"
+    },
+    "frame": {
+      "name": "zinc",
+      "colour": "#6d7378"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#38464e",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "zinc",
+      "colour": "#7a8085"
+    },
+    "prompt": "a sharp zigzag zinc volume cut by narrow diagonal slashes of glass, grey sky, raking light on the metal"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "skew_share",
+        "min": 0.15,
+        "what": "parts at odd angles",
+        "what_zh": "部分成奇怪的角度"
+      },
+      {
+        "measure": "slit_share",
+        "min": 0.3,
+        "what": "light through narrow slashed windows",
+        "what_zh": "光从窄斜窗进来"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.2,
+        "what": "a closed metal skin",
+        "what_zh": "封闭的金属皮"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pierced_void",
+        "name": "a narrow void you cannot enter",
+        "width": 0.08,
+        "back": 0.5,
+        "position": 0.3,
+        "optional": true
+      },
+      {
+        "op": "light_slits",
+        "name": "narrow windows slashed at angles",
+        "mode": "slash",
+        "width": 0.3,
+        "count": 4,
+        "angle": 35
+      },
+      {
+        "op": "light_slits",
+        "name": "a second set of slashes crossing them",
+        "mode": "slash",
+        "width": 0.2,
+        "count": 3,
+        "angle": 55,
+        "on": "E W",
+        "after": "light_slits"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- History, Record off: the history clock and an empty record ring, struck through -->
+  <circle cx="10" cy="12" r="7.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/><path d="M10 7.5 V12 L13 14" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="18" r="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2"/><path d="M15.5 21 L21.5 15" stroke="#2B2F36" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

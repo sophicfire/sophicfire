@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SystemInfo: a screen on a stand with an "i" -->
+  <rect x="2.5" y="3.5" width="19" height="13" rx="1.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.6"/>
+  <path d="M9 20.5 H15 M12 16.5 V20.5" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="12" cy="7.2" r="1.1" fill="#1F6FEB"/>
+  <path d="M12 9.8 V13.8" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+</svg>

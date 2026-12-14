@@ -1,0 +1,16 @@
+{
+ "id": "arne-jacobsen",
+ "hash": "1dfe7c34309f2a52",
+ "name": "Arne Jacobsen",
+ "name_zh": "阿恩·雅各布森",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "window_ratio: 0.301, needs at least 0.6 (0.299 short)",
+  "pilotis: 0.245, allows at most 0.2 (0.0449 over)"
+ ],
+ "fit": "style_fit arne-jacobsen: 3 of 5 pass\n  FAIL window_ratio 0.301 (at least 0.6) - a fine glass curtain; 0.301, needs at least 0.6 (0.299 short)\n  pass lattice_share 0.355 (at least 0.08) - a fine grid in both directions\n  FAIL pilotis 0.245 (at most 0.2) - no pilotis; 0.245, allows at most 0.2 (0.0449 over)\n  pass eave_overhang 0 (at most 0.4) - cut clean at the top\n  pass roof_pitch 0 (at most 2) - a flat roof\n",
+ "seconds": 0.01
+}

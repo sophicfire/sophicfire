@@ -1,0 +1,153 @@
+{
+ "id": "b27_02_house",
+ "category": "architecture",
+ "source": "batch 27/28 task 2 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A small house in millimetres. Walls: one solid, 6000 x 4000 outside (corner at the origin, along +X and +Y), 200 thick, 3000 high. In the front wall (the one along y = 0): a door opening 900 wide x 2100 high centred at x = 3000, and two window openings 1200 x 1200 with the sill at 900, centred at x = 1200 and x = 4800. A gable roof as a separate solid: eaves at z = 3000 along the front and back, ridge along X at z = 4500 over y = 2000, covering the whole 6000 x 4000 plan.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "walls",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     6000,
+     4000,
+     3000
+    ],
+    "tol": 5,
+    "volume": {
+     "value": 10566000000,
+     "rel": 0.005
+    }
+   },
+   {
+    "label": "roof",
+    "kind": "Brep",
+    "closed": true,
+    "min_range": [
+     [
+      -600,
+      0
+     ],
+     [
+      -600,
+      0
+     ],
+     [
+      2700,
+      3050
+     ]
+    ],
+    "max_range": [
+     [
+      6000,
+      6600
+     ],
+     [
+      4000,
+      4600
+     ],
+     [
+      4400,
+      4800
+     ]
+    ]
+   }
+  ],
+  "kinds": {
+   "Brep": [
+    2,
+    6
+   ]
+  }
+ },
+ "notes": "Wrong build: no door or windows, and the standing roof profile extruded along Z (the batch 27 mistake).",
+ "reference": [
+  "Box 0,0,0 6000,4000,0 3000",
+  "Box 200,200,-10 5800,3800,-10 3020",
+  "Box 2550,-10,-10 3450,210,-10 2110",
+  "Box 600,-10,900 1800,210,900 1200",
+  "Box 4200,-10,900 5400,210,900 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Polyline 0,0,3000 0,2000,4500 0,4000,3000 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 6000"
+ ],
+ "wrong": [
+  "Box 0,0,0 6000,4000,0 3000",
+  "Box 200,200,-10 5800,3800,-10 3020",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Polyline 0,0,3000 0,2000,4500 0,4000,3000 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes 6000"
+ ]
+}

@@ -1,0 +1,102 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "mediterranean",
+  "parent": "neutral",
+  "about": {
+    "name": "Mediterranean vernacular",
+    "name_zh": "地中海",
+    "period": "traditional, still built",
+    "region": "Greek islands, southern Italy, Spain, North Africa coast",
+    "summary": "Whitewashed cubic houses with thick walls and small deep windows, flat roofs or low tiled roofs, shaded terraces and arcades, stairs outside, blue or bright painted doors.",
+    "summary_zh": "刷白的方盒子房子，厚墙上开小而深的窗，平屋顶或低坡瓦顶，遮阴的平台和拱廊，外挂楼梯，蓝色或鲜艳的门。",
+    "principles": [
+      "Thick masonry walls and small openings keep the heat out; whitewash reflects the sun.",
+      "Simple cubic volumes stacked and added over time, following the slope.",
+      "Life outside in the shade: terraces, pergolas, loggias and courtyards.",
+      "Colour on doors and shutters against white; terracotta or lime-washed roofs."
+    ],
+    "architects": [],
+    "keywords": [
+      "mediterranean",
+      "whitewash",
+      "greek island",
+      "santorini",
+      "cubic house",
+      "terrace",
+      "pergola",
+      "地中海",
+      "白房子",
+      "圣托里尼",
+      "希腊海岛"
+    ],
+    "related": ["tuscan-vernacular", "spanish-colonial", "maghreb-courtyard"],
+    "works": [
+      {
+        "name": "Oia village",
+        "year": "traditional",
+        "place": "Santorini, Greece",
+        "features": ["white cubic houses and blue domes cascading down a cliff", "houses partly dug into the rock"]
+      },
+      {
+        "name": "Trulli of Alberobello",
+        "year": "14th - 19th century",
+        "place": "Apulia, Italy",
+        "features": ["whitewashed drystone houses with conical stone roofs"]
+      },
+      {
+        "name": "Mykonos Chora",
+        "year": "traditional",
+        "place": "Mykonos, Greece",
+        "features": ["narrow lanes of white houses with painted wooden balconies and outside stairs"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.0,
+    "typical_height": 2.9,
+    "top_height": 2.9,
+    "wall": 0.6,
+    "window_shape": 1.2
+  },
+  "massing": {
+    "ops": [{"op": "stagger", "every": 1, "shift": 1.5}]
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": false,
+    "ends": "none",
+    "vertical_align": false,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.12,
+    "sill": 0.9
+  },
+  "elements": {
+    "balconies": "staggered",
+    "balcony_depth": 1.2,
+    "canopy": 1.5,
+    "list": [],
+    "_gaps": ["outside stairs", "pergolas", "rounded parapets and blue domes"]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {"name": "lime whitewash", "colour": "#f6f5f0"},
+    "base": {"name": "whitewash", "colour": "#efede6"},
+    "trim": {"name": "whitewash", "colour": "#f6f5f0"},
+    "frame": {"name": "blue painted timber", "colour": "#2f5e8e"},
+    "glass": {"name": "glass", "colour": "#33414b", "transparency": 0.3},
+    "roof": {"name": "lime-washed roof", "colour": "#ece9e1"},
+    "balcony": {"name": "painted timber", "colour": "#2f5e8e"},
+    "canopy": {"name": "cane and timber", "colour": "#b59a72"},
+    "prompt": "whitewashed cubic houses stepping down to a blue sea, blue doors and shutters, bougainvillea, strong noon sun"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "slope"
+  }
+}

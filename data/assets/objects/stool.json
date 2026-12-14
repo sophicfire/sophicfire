@@ -1,0 +1,71 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "object",
+ "id": "stool",
+ "name": "Stool",
+ "name_zh": "圆凳",
+ "category": "Furniture",
+ "category_zh": "家具",
+ "tags": [
+  "stool",
+  "seat",
+  "凳子",
+  "圆凳",
+  "家具"
+ ],
+ "description": "A round stool, 450 high, a timber seat on three legs.",
+ "description_zh": "一张圆凳，高 450，木座面，三条腿。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own simple design (card 71E), made from boxes, cylinders, spheres and cones",
+ "payload": {
+  "units": "mm",
+  "recipe": [
+   {
+    "cylinder": [
+     0,
+     0,
+     420,
+     180,
+     30
+    ],
+    "colour": "#b8875a",
+    "name": "seat"
+   },
+   {
+    "cylinder": [
+     120,
+     0,
+     0,
+     18,
+     420
+    ],
+    "colour": "#5c6168",
+    "name": "leg"
+   },
+   {
+    "cylinder": [
+     -60,
+     104,
+     0,
+     18,
+     420
+    ],
+    "colour": "#5c6168",
+    "name": "leg"
+   },
+   {
+    "cylinder": [
+     -60,
+     -104,
+     0,
+     18,
+     420
+    ],
+    "colour": "#5c6168",
+    "name": "leg"
+   }
+  ]
+ }
+}

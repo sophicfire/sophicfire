@@ -1,0 +1,119 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "art-smith",
+ "parent": "studio",
+ "about": {
+  "name": "After Art Smith (principles)",
+  "name_zh": "参考 Art Smith（原则）",
+  "kind": "style",
+  "group": "designers",
+  "period": "1946-1979",
+  "region": "America",
+  "aliases": [
+   "art smith",
+   "arthur smith",
+   "阿特·史密斯"
+  ],
+  "summary": "The principles Art Smith spoke for, not his pieces: jewellery as a form in space around the body, large biomorphic strips of metal sweeping well beyond the base, brass against silver.",
+  "summary_zh": "取 Art Smith 公开说过的原则，不取他的作品：首饰是身体周围空间里的形，大块生物形的金属带远远扫出底面，黄铜对银。",
+  "features": [
+   "broad flat strips sweeping out in big curves, well beyond the base",
+   "large scale: the piece is bigger than its mount",
+   "two metals side by side (brass and silver, copper)",
+   "open: the curves enclose air, not surfaces"
+  ],
+  "features_zh": [
+   "宽的平带扫成大弧，远远伸出底面",
+   "大尺度：件比它的底座大",
+   "两种金属并排（黄铜和银、紫铜）",
+   "通透：弧围起的是空气，不是面"
+  ],
+  "principles": [
+   "A jewel is a form in space that relates to the body; scale it to the body, not to the hand.",
+   "Modern art's biomorphic shapes belong on people, not only on walls."
+  ],
+  "principles_zh": [
+   "首饰是空间里的形，和身体发生关系；按身体定尺度，不按手。",
+   "现代艺术的生物形属于人身上，不只在墙上。"
+  ],
+  "references": [
+   "Art Smith (1917-1982), American modernist jeweller: his stated principles (reference only; no piece reproduced)"
+  ],
+  "keywords": [
+   "art smith",
+   "biomorphic",
+   "sweep",
+   "brass",
+   "modernist",
+   "生物形",
+   "现代主义",
+   "黄铜"
+  ],
+  "related": [
+   "studio",
+   "calder",
+   "organic"
+  ],
+  "differs_from": [
+   "against studio: broad sweeping strips that leave the base, two metals; not flat layered cut-outs inside an outline",
+   "against calder: flat broad strips, soldered; not round wire hammered into spirals"
+  ],
+  "differs_from_zh": [
+   "对工作室首饰：离开底面的宽扫带、两种金属；不是轮廓里叠起的平剪片",
+   "对 Calder：平而宽的带、焊接；不是捶扁成螺旋的圆丝"
+  ],
+  "typical": [
+   "neckpieces, cuffs and brooches 60-120 mm; strips 3-8 mm wide, 1-1.5 mm thick"
+  ],
+  "typical_zh": [
+   "60–120 毫米的颈饰、宽镯、胸针；带宽 3–8 毫米，厚 1–1.5 毫米"
+  ],
+  "materials": [
+   "brass, copper and sterling silver, often together; oxidised accents"
+  ],
+  "materials_zh": [
+   "黄铜、紫铜和 925 银，常常一起用；局部氧化"
+  ]
+ },
+ "piece": {
+  "metal": "Brass"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "sweep",
+    "thickness": 1.0,
+    "reach": 1.4,
+    "metal": "Ag925"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "mirror",
+    "max": 0.68,
+    "what": "not mirror symmetric (at most 0.68)",
+    "what_zh": "不对称（≤ 0.68）"
+   },
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "at most 0 stones",
+    "what_zh": "最多 0 颗石头"
+   },
+   {
+    "measure": "open_share",
+    "min": 0.4,
+    "what": "open: at least 0.4 of the outline seen through",
+    "what_zh": "通透：外轮廓里 ≥ 0.4 看得穿"
+   },
+   {
+    "measure": "wire_share",
+    "max": 0,
+    "what": "little wire (at most 0 of the front)",
+    "what_zh": "丝少（≤ 0）"
+   }
+  ]
+ }
+}

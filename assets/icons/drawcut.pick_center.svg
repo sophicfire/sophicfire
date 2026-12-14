@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.pick_center (card DCUT-4): Pick Center: click the middle the radial copies go round (a red target) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <circle cx="12" cy="12" r="7" fill="none" stroke="#17191C" stroke-width="1.2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#E8472B" stroke-width="1.4"/><path d="M12 2.5 V7 M12 17 V21.5 M2.5 12 H7 M17 12 H21.5" fill="none" stroke="#17191C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.2" fill="#E8472B"/>
+</svg>

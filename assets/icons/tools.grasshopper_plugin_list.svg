@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- NodePluginList (DNURBS's own): a list of three rows, each led by a small node box; the last box amber (a pack) -->
+  <rect x="2.5" y="3" width="5" height="4.2" rx="1.1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/>
+  <rect x="2.5" y="9.9" width="5" height="4.2" rx="1.1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/>
+  <rect x="2.5" y="16.8" width="5" height="4.2" rx="1.1" fill="#F2A33A" stroke="#2B2F36" stroke-width="1.4"/>
+  <circle cx="7.5" cy="5.1" r="0.9" fill="#1F6FEB"/>
+  <circle cx="7.5" cy="12" r="0.9" fill="#1F6FEB"/>
+  <circle cx="7.5" cy="18.9" r="0.9" fill="#1F6FEB"/>
+  <path d="M10.5 5.1 H21 M10.5 12 H19 M10.5 18.9 H17" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

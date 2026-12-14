@@ -1,0 +1,178 @@
+{
+ "id": "h_edit_02_largest_hole_m8",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The plate in the model has four through holes of different sizes. Turn the largest of them into a tapping hole for an M8 thread (a 6.8 mm drilled hole) in the same place; the other three holes stay as they are, and the plate stays one solid.",
+ "setup": [
+  "Rectangle 0,0,0 100,50,0",
+  "Circle 15,15,0 2.75",
+  "Circle 50,35,0 3.1",
+  "Circle 85,15,0 2.5",
+  "Circle 50,15,0 3.0",
+  "SelAll",
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 6",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     50,
+     6
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 29352.0936,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.4,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       50,
+       35,
+       3
+      ],
+      "label": "d6.8 where the d6.2 hole was (50,35)"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2.75,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       15,
+       15,
+       3
+      ],
+      "label": "d5.5 at 15,15 kept"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2.5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       85,
+       15,
+       3
+      ],
+      "label": "d5 at 85,15 kept"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       50,
+       15,
+       3
+      ],
+      "label": "d6 at 50,15 kept"
+     },
+     {
+      "type": "cylinder",
+      "count": 4,
+      "label": "four holes, no more"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 50,35,-1 3.4 8",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 50,15,-1 3.4 8",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

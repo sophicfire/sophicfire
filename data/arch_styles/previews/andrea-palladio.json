@@ -1,0 +1,13 @@
+{
+ "id": "andrea-palladio",
+ "hash": "def992076b2554fa",
+ "name": "Andrea Palladio",
+ "name_zh": "安德烈亚·帕拉第奥",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit andrea-palladio: 5 of 5 pass\n  pass roof_pitch 16.8 (at least 15, at most 30) - a low hipped roof\n  pass terraces 1 (at least 1) - a central block over lower wings\n  pass wall_beyond_mass 6.62 (at least 2) - a portico and stair standing out\n  pass window_ratio 0.206 (at most 0.27) - few windows in plain walls\n  pass window_tall 1.39 (at least 1.2) - upright windows\n",
+ "seconds": 0.040000000000000001
+}

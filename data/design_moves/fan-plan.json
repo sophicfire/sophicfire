@@ -1,0 +1,93 @@
+{
+  "id": "fan-plan",
+  "name": "A fan-shaped plan",
+  "name_zh": "扇形平面",
+  "what": "Makes the plan a fan, an annular sector fitted into the footprint, opening toward the view or the sun.",
+  "what_zh": "平面做成扇形（环形的一段），朝景观或阳光张开。",
+  "found_by": {
+    "effect": [
+      "平面像一把打开的扇子",
+      "一圈弧形的墙朝外张开",
+      "a plan like an open fan",
+      "a curved front opening toward the view"
+    ],
+    "situation": [
+      "图书馆、礼堂、教室",
+      "面向景观的住宅",
+      "a library, an auditorium or classrooms",
+      "a house turned to a view"
+    ],
+    "problem": [
+      "方平面看不到景",
+      "想让所有房间都朝向同一个焦点",
+      "a square plan misses the view",
+      "every room turned to one focus"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "public",
+      "low"
+    ],
+    "storeys": [
+      1,
+      12
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "fan_plan",
+      "angle": [
+        50,
+        80
+      ],
+      "inner": [
+        0.35,
+        0.5
+      ],
+      "toward": {
+        "one_of": [
+          "n",
+          "s"
+        ]
+      }
+    }
+  ],
+  "fixed": [
+    "弧线同心",
+    "curves sharing one centre"
+  ],
+  "pairs_with": [
+    "undulating-facade",
+    "sawtooth-north-lights"
+  ],
+  "conflicts_with": [
+    "carved-corner",
+    "open-courtyard"
+  ],
+  "check": [
+    {
+      "measure": "skew_share",
+      "min": 0.3,
+      "what": "much of the facade turns off the box's axes",
+      "what_zh": "相当一部分立面转离了方盒子的轴线"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Seinäjoki Library",
+      "architects": "Alvar Aalto",
+      "year": 1965,
+      "learned": "The reading room opens out like a fan toward the light: the plan follows the way people look."
+    }
+  ]
+}

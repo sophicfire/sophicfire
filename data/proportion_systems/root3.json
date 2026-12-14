@@ -1,0 +1,17 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data (schema.json).",
+  "id": "root3",
+  "name": "Root-3 rectangle",
+  "name_zh": "√3 矩形",
+  "aliases": ["√3", "sqrt3", "root-3", "1:√3"],
+  "family": "ratio",
+  "summary": "A rectangle whose long side is sqrt 3 times its short side (about 1.732): the diagonal of a root-2 rectangle swung down, or twice the height of an equilateral triangle on the short side.",
+  "summary_zh": "长边是短边的 √3 倍（约 1.732）：把 √2 矩形的对角线转下来得到，也等于以短边为边的等边三角形高的两倍。",
+  "principle": "Square; swing its diagonal (root 2); swing that rectangle's diagonal (root 3).",
+  "ratios": [
+    {"name": "√3", "value": 1.7320508076, "what": "root-3 rectangle"}
+  ],
+  "generate": {"kind": "root", "upto": 3},
+  "sources": ["the dynamic rectangles of Greek geometry, as commonly drawn"],
+  "notes": []
+}

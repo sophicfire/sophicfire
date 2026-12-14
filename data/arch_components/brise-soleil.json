@@ -1,0 +1,69 @@
+{
+  "id": "brise-soleil",
+  "kind": "shading",
+  "family": "modern",
+  "name": "Brise-soleil",
+  "name_zh": "遮阳格栅",
+  "describe": "A sun breaker: upright fins and level shelves crossing in front of the wall (an egg crate).",
+  "describe_zh": "遮阳格栅：墙前竖向肋板和水平隔板交叉成的蛋格。",
+  "aliases": [
+    "brise-soleil",
+    "sun-breaker",
+    "遮阳格栅",
+    "遮阳"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 36,
+      "what": "its width"
+    },
+    "height": {
+      "type": "number",
+      "default": 30,
+      "what": "its height"
+    },
+    "depth": {
+      "type": "number",
+      "default": 6,
+      "what": "how far it stands out"
+    },
+    "thickness": {
+      "type": "number",
+      "default": 1.2,
+      "what": "the fins' thickness"
+    },
+    "spacing_x": {
+      "type": "number",
+      "default": 9,
+      "what": "between fins"
+    },
+    "spacing_z": {
+      "type": "number",
+      "default": 10,
+      "what": "between shelves"
+    }
+  },
+  "instance": [
+    "width",
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.sun_breaker",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "depth": "$depth",
+      "thickness": "$thickness",
+      "spacing_x": "$spacing_x",
+      "spacing_z": "$spacing_z"
+    }
+  }
+}

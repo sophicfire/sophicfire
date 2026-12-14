@@ -1,0 +1,132 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "minimal",
+ "about": {
+  "name": "Contemporary minimal",
+  "name_zh": "当代极简",
+  "kind": "style",
+  "group": "modern",
+  "period": "1990-today",
+  "region": "worldwide",
+  "aliases": [
+   "minimal",
+   "minimalist",
+   "contemporary minimal",
+   "极简",
+   "极简主义"
+  ],
+  "summary": "One clean line: a thin open geometric outline in polished or brushed metal, a single small stone set flush or held in tension, most of it empty space.",
+  "summary_zh": "一条干净的线：细的开口几何轮廓，抛光或拉丝，一颗小石平镶或张力镶，大部分是空。",
+  "features": [
+   "a single thin line or open geometric outline",
+   "mostly empty: the outline encloses nothing",
+   "one small stone at most, flush or tension set",
+   "flat and light: about a millimetre deep"
+  ],
+  "features_zh": [
+   "一条细线或开口的几何轮廓",
+   "大部分是空的：轮廓里什么也没有",
+   "最多一颗小石，平镶或张力镶",
+   "平、轻：深约 1 毫米"
+  ],
+  "principles": [
+   "Remove until nothing more can be removed: one line, one stone, no ornament.",
+   "Proportion and finish carry the piece."
+  ],
+  "principles_zh": [
+   "减到不能再减：一条线、一颗石、没有装饰。",
+   "比例和表面撑起这一件。"
+  ],
+  "references": [
+   "Contemporary minimal jewellery since the 1990s (period reference)"
+  ],
+  "keywords": [
+   "minimal",
+   "minimalist",
+   "line",
+   "open",
+   "flush",
+   "clean",
+   "极简",
+   "线",
+   "平镶"
+  ],
+  "related": [
+   "studio",
+   "organic",
+   "brutalist"
+  ],
+  "differs_from": [
+   "against studio: one line, no layers or holes",
+   "against organic: a geometric line, not a soft swelling form",
+   "against brutalist: thin, smooth and empty, not heavy and rough"
+  ],
+  "differs_from_zh": [
+   "对工作室首饰：一条线，没有叠层和洞",
+   "对有机风格：几何的线，不是柔软鼓起的形",
+   "对粗野主义：细、光、空，不是厚重粗糙"
+  ],
+  "typical": [
+   "thin bands 1.2-2 mm, open circle or bar pendants 12-20 mm, small hoops; wire 0.8-1.2 mm"
+  ],
+  "typical_zh": [
+   "1.2–2 毫米的细戒、12–20 毫米的开口圆或横条吊坠、小耳圈；线径 0.8–1.2 毫米"
+  ],
+  "materials": [
+   "18K white or yellow gold, platinum or silver, brushed or polished; one small diamond"
+  ],
+  "materials_zh": [
+   "18K 白金或黄金、铂金或银，拉丝或抛光；一颗小钻"
+  ]
+ },
+ "piece": {
+  "metal": "18KW"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 1.0,
+    "holes": "open",
+    "width": 1.4,
+    "size": 0.85
+   },
+   {
+    "move": "star_set",
+    "where": "ring",
+    "count": 1,
+    "radius": 0.92,
+    "size": 1.2,
+    "rays": 0,
+    "note": "one small stone flush in the line"
+   },
+   {
+    "move": "brushed",
+    "parts": "plate"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "mirror",
+    "min": 0.87,
+    "what": "mirror symmetric (at least 0.87)",
+    "what_zh": "对称（≥ 0.87）"
+   },
+   {
+    "measure": "stone_count",
+    "min": 1,
+    "what": "at least 1 stones",
+    "what_zh": "至少 1 颗石头"
+   },
+   {
+    "measure": "bezels",
+    "min": 1,
+    "what": "at least 1 rims of metal round stones (cups, collars)",
+    "what_zh": "至少 1 个围住石头的金属边（杯、领）"
+   }
+  ]
+ }
+}

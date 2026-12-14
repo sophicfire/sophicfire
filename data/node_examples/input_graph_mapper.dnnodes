@@ -1,0 +1,135 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 11
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 0.10000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "t"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "input.graphmapper",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "map"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "expression",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Expression": [
+     {
+      "t": "x*10"
+     }
+    ]
+   },
+   "props": {
+    "name": "x10"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "expression",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Expression": [
+     {
+      "t": "x*10"
+     }
+    ]
+   },
+   "props": {
+    "name": "z10"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "pts"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 2,
+   "in": "Values"
+  },
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 3,
+   "in": "x"
+  },
+  {
+   "from": 2,
+   "out": "Mapped",
+   "to": 4,
+   "in": "x"
+  },
+  {
+   "from": 3,
+   "out": "Result",
+   "to": 5,
+   "in": "X"
+  },
+  {
+   "from": 4,
+   "out": "Result",
+   "to": 5,
+   "in": "Z"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Numbers",
+   "members": [1],
+   "note": "0, 0.1 ... 1.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Graph",
+   "members": [2],
+   "note": "Double-click Graph Mapper's curve in the side panel to change its shape.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Show it",
+   "members": [3, 4, 5],
+   "note": "X is the number, Z the mapped number, both times 10.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

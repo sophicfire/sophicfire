@@ -1,0 +1,34 @@
+{
+  "_note": "docs/commands/folded_shell.md (batch 18): FoldedShell, at the end of the Surface and SubD menus (tools/registry/build_registry.py: menu_items), and a button at the end of the Generative tab (tb.generative, defined in differential_growth.json; 修正 2026-11-17).",
+  "commands": [
+    {
+      "id": "surface.folded_shell",
+      "name": "FoldedShell",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.surface",
+      "name": "FoldedShell",
+      "label": "Folded Shell",
+      "separator_before": true
+    },
+    {
+      "menu": "menu.sub_d",
+      "name": "FoldedShell",
+      "label": "Folded Shell",
+      "separator_before": true
+    }
+  ],
+  "buttons": {
+    "tb.generative": [
+      {
+        "left": "surface.folded_shell",
+        "right": null,
+        "label": "Folded shell: centerlines to a shell of ridge and valley folds, shaped live (its panel shows while it runs)",
+        "right_label": null
+      }
+    ]
+  }
+}

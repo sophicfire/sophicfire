@@ -1,0 +1,95 @@
+{
+  "id": "post-field",
+  "index": 49,
+  "name": "A field of slim posts",
+  "name_zh": "立杆方阵",
+  "what_zh": "一片等距的细高立杆排成方阵：纪念时一杆一人，遮棚时立杆就是结构。",
+  "found_by": {
+    "effect": [
+      "一片细黑立杆像森林",
+      "几十根细杆撑着一片屋面",
+      "a grove of thin rods"
+    ],
+    "situation": [
+      "墓地、纪念园",
+      "热带公园遮棚",
+      "a burial ground",
+      "a tropical park shelter"
+    ],
+    "problem": [
+      "标出几百个无名的墓",
+      "屋面下不要墙",
+      "mark hundreds of unnamed graves"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion"
+    ],
+    "storeys": [
+      1,
+      1
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "post_field",
+      "spacing": [
+        1.2,
+        2
+      ],
+      "height": [
+        4,
+        7
+      ],
+      "diameter": [
+        0.05,
+        0.1
+      ],
+      "jitter": [
+        0,
+        0.1
+      ],
+      "rows": [
+        8,
+        14
+      ],
+      "cols": [
+        8,
+        14
+      ]
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Enslaved Burial Ground & Ancestral Memorial (Newton Plantation)",
+      "architects": "Adjaye Associates, FORMwork (architect of record)",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189464/enslaved-burial-ground-and-ancestral-memorial-adjaye-associates",
+      "learned": "A square of thin black rods, one for each of the dead."
+    },
+    {
+      "name": "People Pavilion, Elevated Ground",
+      "architects": "sp/n, nerd studio",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1017495/people-pavilion-elevated-ground-sp-n",
+      "learned": "Some fifty slim steel posts on a grid carrying a sagging mesh roof."
+    }
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "site_post",
+      "min": 1,
+      "what": "a field of posts",
+      "what_zh": "一片立杆"
+    }
+  ]
+}

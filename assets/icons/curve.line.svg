@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Line: a straight segment between two control points (curve family: blue result) -->
+  <line x1="5.5" y1="18.5" x2="18.5" y2="5.5" stroke="#1F6FEB" stroke-width="2.25" stroke-linecap="round"/>
+  <rect x="3.5" y="16.5" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="16.5" y="3.5" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

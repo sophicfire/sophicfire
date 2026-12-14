@@ -1,0 +1,43 @@
+{
+ "id": "n_edit_06_move",
+ "category": "editing",
+ "source": "new (batch 30)",
+ "prompt": "The model has a sphere of radius 5 centred at the origin. Move it so its centre is at 30,40,50.",
+ "setup": [
+  "Sphere 0,0,0 5",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "min": [
+     25,
+     35,
+     45
+    ],
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Move 0,0,0 30,40,50"
+ ]
+}

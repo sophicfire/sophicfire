@@ -1,0 +1,13 @@
+{
+ "id": "charles-correa",
+ "hash": "5c3635211d303a4d",
+ "name": "Charles Correa",
+ "name_zh": "查尔斯·柯里亚",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit charles-correa: 4 of 4 pass\n  pass court_share 0.117 (at least 0.1) - an open-to-sky court\n  pass window_ratio 0.237 (at most 0.25) - strong plain planes\n  pass roof_pitch 0 (at most 3) - flat terraces\n  pass wall_thickness 0.45 (at least 0.3) - thick walls\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,96 @@
+{
+ "id": "a_circ_03_ramp_landing",
+ "judgement": true,
+ "prompt": "An accessible ramp as one closed solid 1500 wide, standing on z 0 and rising to an entrance at z 900 (its top surface ends at 900): in a straight line, two sloping runs, each no steeper than 1 in 12 and no flatter than 1 in 15, with a level landing at least 1500 long between them, halfway up.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "ramp 1500 wide up to z 900",
+    "kind": "Brep",
+    "closed": true,
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "size_sorted_range": [
+     [
+      899.5,
+      900.5
+     ],
+     [
+      1499.5,
+      1500.5
+     ],
+     [
+      12300,
+      null
+     ]
+    ],
+    "has_faces": [
+     {
+      "label": "two runs sloping 1:15 to 1:12",
+      "type": "plane",
+      "slope": [
+       0.0666,
+       0.0834
+      ],
+      "count": 2
+     },
+     {
+      "label": "a level landing 1500+ long at z 450",
+      "type": "plane",
+      "pitch": [
+       0,
+       0.01
+      ],
+      "center_range": [
+       null,
+       null,
+       [
+        449.5,
+        450.5
+       ]
+      ],
+      "size_sorted_range": [
+       null,
+       [
+        1499.5,
+        null
+       ],
+       [
+        1499.5,
+        null
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 0,0,0 6000,0,450 7500,0,450 13500,0,900 13500,0,0 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 1500"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

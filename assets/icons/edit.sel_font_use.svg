@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelFontUse: the ink-outlined white arrow; a yellow serif F and a small a -->
+  <path d="M3 3 L3 14 L5.8 11.4 L7.8 15.6 L9.6 14.8 L7.6 10.6 L11.2 10.4 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/><text x="16.5" y="20" font-family="Georgia, Times" font-size="10.5" font-weight="bold" fill="#F2C200" stroke="#2B2F36" stroke-width="0.5" text-anchor="middle">Fa</text>
+</svg>

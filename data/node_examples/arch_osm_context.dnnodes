@@ -1,0 +1,137 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "arch.osm",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "File": [
+     {
+      "t": "<osm><node id='1' lat='31.2300000' lon='121.4691603'/><node id='2' lat='31.2300000' lon='121.4708397'/><node id='3' lat='31.2292785' lon='121.4700000'/><node id='4' lat='31.2307215' lon='121.4700000'/><node id='5' lat='31.2300902' lon='121.4693702'/><node id='6' lat='31.2300902' lon='121.4697901'/><node id='7' lat='31.2302706' lon='121.4697901'/><node id='8' lat='31.2302706' lon='121.4693702'/><node id='9' lat='31.2300902' lon='121.4701050'/><node id='10' lat='31.2300902' lon='121.4703149'/><node id='11' lat='31.2304510' lon='121.4703149'/><node id='12' lat='31.2304510' lon='121.4701050'/><node id='13' lat='31.2295490' lon='121.4693702'/><node id='14' lat='31.2295490' lon='121.4695802'/><node id='15' lat='31.2298647' lon='121.4695802'/><node id='16' lat='31.2298647' lon='121.4693702'/><node id='17' lat='31.2294588' lon='121.4701050'/><node id='18' lat='31.2294588' lon='121.4705248'/><node id='19' lat='31.2298647' lon='121.4705248'/><node id='20' lat='31.2298647' lon='121.4701050'/><node id='21' lat='31.2295671' lon='121.4702309'/><node id='22' lat='31.2295671' lon='121.4703988'/><node id='23' lat='31.2297565' lon='121.4703988'/><node id='24' lat='31.2297565' lon='121.4702309'/><node id='25' lat='31.2303608' lon='121.4692653'/><node id='26' lat='31.2303608' lon='121.4698426'/><node id='27' lat='31.2306764' lon='121.4698426'/><node id='28' lat='31.2306764' lon='121.4692653'/><way id='101'><nd ref='1'/><nd ref='2'/><tag k='highway' v='secondary'/><tag k='name' v='Main Street'/></way><way id='102'><nd ref='3'/><nd ref='4'/><tag k='highway' v='residential'/><tag k='name' v='Cross Lane'/></way><way id='103'><nd ref='5'/><nd ref='6'/><nd ref='7'/><nd ref='8'/><nd ref='5'/><tag k='building' v='apartments'/><tag k='building:levels' v='6'/></way><way id='104'><nd ref='9'/><nd ref='10'/><nd ref='11'/><nd ref='12'/><nd ref='9'/><tag k='building' v='office'/><tag k='height' v='30'/></way><way id='105'><nd ref='13'/><nd ref='14'/><nd ref='15'/><nd ref='16'/><nd ref='13'/><tag k='building' v='yes'/></way><way id='106'><nd ref='17'/><nd ref='18'/><nd ref='19'/><nd ref='20'/><nd ref='17'/></way><way id='107'><nd ref='21'/><nd ref='22'/><nd ref='23'/><nd ref='24'/><nd ref='21'/></way><way id='108'><nd ref='25'/><nd ref='26'/><nd ref='27'/><nd ref='28'/><nd ref='25'/><tag k='leisure' v='park'/><tag k='name' v='Corner Park'/></way><relation id='200'><member type='way' ref='106' role='outer'/><member type='way' ref='107' role='inner'/><tag k='type' v='multipolygon'/><tag k='building' v='residential'/><tag k='building:levels' v='4'/><tag k='name' v='Court'/></relation></osm>"
+     }
+    ]
+   },
+   "props": {
+    "name": "map"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "arch.offset",
+   "x": 320,
+   "y": 0,
+   "values": {
+    "Distance": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "metres": "Distance",
+    "name": "spacing"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "plane",
+   "x": 0,
+   "y": 460,
+   "preview": false,
+   "values": {
+    "Origin": [
+     {
+      "p": [-45, -55, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Origin",
+    "name": "corner"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.rect",
+   "x": 320,
+   "y": 460,
+   "values": {
+    "X Size": [
+     {
+      "n": 20
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 24
+     }
+    ]
+   },
+   "props": {
+    "metres": "X Size,Y Size",
+    "name": "plot"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.extrude",
+   "x": 640,
+   "y": 460,
+   "values": {
+    "Direction": [
+     {
+      "v": [0, 0, 21]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Direction",
+    "name": "new"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Footprints",
+   "to": 2,
+   "in": "Outline"
+  },
+  {
+   "from": 3,
+   "out": "Plane",
+   "to": 4,
+   "in": "Plane"
+  },
+  {
+   "from": 4,
+   "out": "Rectangle",
+   "to": 5,
+   "in": "Base"
+  }
+ ],
+ "groups": [
+  {
+   "name": "The map",
+   "members": [1],
+   "note": "Import OSM: buildings, road centre lines and surfaces, water and green from a .osm file (or OSM XML), metres round its middle; Latitude and Longitude give the origin used.",
+   "colour": "#b8c4cc"
+  },
+  {
+   "name": "Spacing",
+   "members": [2],
+   "note": "Offset Outline, 6 m out from every footprint (courtyards included): where a new building must keep away.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "The new building",
+   "members": [3, 4, 5],
+   "note": "A 20 x 24 m plan on the empty corner, extruded 21 m (seven storeys).",
+   "colour": "#e8a07a"
+  }
+ ]
+}

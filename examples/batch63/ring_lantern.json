@@ -1,0 +1,375 @@
+{
+ "what": "环形参考案例（WEINKLE 同样的结构，自己的数）：两个刚性方框一上一下，四片布围一圈，上边收到顶环、下边收到底环、侧边互相缝，向上的力",
+ "calls": [
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "顶环",
+    "rect": [
+     90,
+     90
+    ],
+    "at": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "底环",
+    "rect": [
+     90,
+     90
+    ],
+    "at": [
+     150,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "顶环",
+    "kind": "rigid",
+    "color": "#e9e2d4"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "底环",
+    "kind": "rigid",
+    "color": "#e9e2d4"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "顶环",
+    "at": [
+     0,
+     0,
+     660
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "底环",
+    "at": [
+     0,
+     0,
+     410
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "前片",
+    "rect": [
+     240,
+     300
+    ],
+    "at": [
+     320,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "前片",
+    "force": 200,
+    "color": "#e9e2d4"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "前片",
+    "at": [
+     0,
+     -190,
+     400
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "右片",
+    "rect": [
+     240,
+     300
+    ],
+    "at": [
+     600,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "右片",
+    "force": 200,
+    "color": "#e9e2d4"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "右片",
+    "at": [
+     190,
+     0,
+     400
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "后片",
+    "rect": [
+     240,
+     300
+    ],
+    "at": [
+     880,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "后片",
+    "force": 200,
+    "color": "#e9e2d4"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "后片",
+    "at": [
+     0,
+     190,
+     400
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "左片",
+    "rect": [
+     240,
+     300
+    ],
+    "at": [
+     1160,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "左片",
+    "force": 200,
+    "color": "#e9e2d4"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "左片",
+    "at": [
+     -190,
+     0,
+     400
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "前片.seg3",
+    "b": "顶环.seg1",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "前片.seg1",
+    "b": "底环.seg1"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "前片.seg2",
+    "b": "右片.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "右片.seg3",
+    "b": "顶环.seg2",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "右片.seg1",
+    "b": "底环.seg2"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "右片.seg2",
+    "b": "后片.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "后片.seg3",
+    "b": "顶环.seg3",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "后片.seg1",
+    "b": "底环.seg3"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "后片.seg2",
+    "b": "左片.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "左片.seg3",
+    "b": "顶环.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "左片.seg1",
+    "b": "底环.seg4"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "左片.seg2",
+    "b": "前片.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "params": {
+     "meshDensity": 22,
+     "seamStrength": 0.88,
+     "stiffness": 0.86,
+     "damping": 0.905
+    }
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "seconds": 75
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "bake"
+   }
+  }
+ ],
+ "expect": {
+  "pieces": 6,
+  "seams": 12,
+  "bake": true
+ }
+}

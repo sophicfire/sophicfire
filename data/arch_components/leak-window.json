@@ -1,0 +1,88 @@
+{
+  "id": "leak-window",
+  "kind": "screen",
+  "family": "chinese",
+  "name": "Leak window",
+  "name_zh": "漏窗",
+  "describe": "A leak window (漏窗): a wall panel with a round, hexagonal, octagonal or square opening filled with bars by rule, a frame, a tiled coping.",
+  "describe_zh": "漏窗：墙上圆形、六角、八角或方形的洞口，按规则填花格（斜方格、方格、套环、步步锦、直棂），一圈边框，墙头瓦顶。",
+  "aliases": [
+    "louchuang",
+    "leak-windows",
+    "漏窗",
+    "花窗"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "wall_width": {
+      "type": "number",
+      "default": 16,
+      "what": "the wall's width"
+    },
+    "wall_height": {
+      "type": "number",
+      "default": 20,
+      "what": "its height"
+    },
+    "thickness": {
+      "type": "number",
+      "default": 2.4,
+      "what": "its thickness"
+    },
+    "size": {
+      "type": "number",
+      "default": 10,
+      "what": "the opening's size"
+    },
+    "centre": {
+      "type": "number",
+      "default": 11,
+      "what": "the opening's middle above the foot"
+    },
+    "shape": {
+      "type": "choice",
+      "choices": [
+        "round",
+        "hexagon",
+        "octagon",
+        "square"
+      ],
+      "default": "round",
+      "what": "the opening's shape"
+    },
+    "pattern": {
+      "type": "choice",
+      "choices": [
+        "diamond",
+        "square",
+        "ring",
+        "stepped",
+        "vertical"
+      ],
+      "default": "diamond",
+      "what": "the bars' pattern"
+    }
+  },
+  "instance": [
+    "shape",
+    "pattern"
+  ],
+  "recipe": {
+    "builder": "style.leak_window",
+    "args": {
+      "wall_width": "$wall_width",
+      "wall_height": "$wall_height",
+      "thickness": "$thickness",
+      "size": "$size",
+      "centre": "$centre",
+      "shape": "$shape",
+      "pattern": "$pattern"
+    }
+  }
+}

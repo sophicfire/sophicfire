@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Shell: an orange box with its top taken off; the rim orange, the inside walls light, the far inside corner showing -->
+  <path d="M3 8 L12 3.5 L21 8 L12 12.5 Z M6.2 8 L12 5.1 L17.8 8 L12 10.9 Z" fill="#E8792B" fill-rule="evenodd"/>
+  <path d="M6.2 8 L12 5.1 L17.8 8 L12 10.9 Z" fill="#F7C9A3"/>
+  <path d="M6.2 8 L12 5.1 L12 8.6 L9.3 9.95 Z" fill="#F2AE78"/>
+  <path d="M12 5.1 V8.6 M12 8.6 L9.3 9.95 M12 8.6 L14.7 9.95" stroke="#C25E17" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.8"/>
+  <path d="M3 8 L12 3.5 L21 8 L21 17 L12 21.5 L3 17 Z M3 8 L12 12.5 L21 8 M12 12.5 V21.5 M6.2 8 L12 5.1 L17.8 8 L12 10.9 Z" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+</svg>

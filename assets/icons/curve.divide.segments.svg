@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Divide, Segments: the same curve cut into three pieces, alternately darker and lighter blue, with gaps at the cuts -->
+  <path d="M3.00 17.00 C4.37 13.17 5.96 11.74 7.65 11.39" fill="none" stroke="#1F6FEB" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M9.93 11.44 C11.30 11.71 12.70 12.29 14.07 12.56" fill="none" stroke="#7FA9F2" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M16.35 12.61 C18.04 12.26 19.63 10.83 21.00 7.00" fill="none" stroke="#1F6FEB" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

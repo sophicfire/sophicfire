@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OneView: one viewport filling the frame, its title bar blue -->
+  <rect x="3" y="3" width="18" height="18" rx="1.5" fill="none" stroke="#2B2F36" stroke-width="1.5"/>
+  <rect x="3.75" y="3.75" width="9" height="3.5" fill="#1F6FEB"/>
+</svg>

@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BalloonJoin (DNURBS's own, batch 18): two balloon tubes, pink and teal, joined by a smooth blue bridge that carries on their directions -->
+  <path d="M3 19 L7.5 14.5 M16.5 9.5 L21 5" fill="none" stroke="#2B2F36" stroke-width="6.6" stroke-linecap="round"/>
+  <path d="M3 19 L7.5 14.5" fill="none" stroke="#E5579B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M16.5 9.5 L21 5" fill="none" stroke="#2BA6A0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M7.5 14.5 C10 12 9.5 7.5 12 7.6 C14.5 7.7 13.5 12 16.5 9.5" fill="none" stroke="#2F7BEA" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.2 1.6"/>
+  <circle cx="7.5" cy="14.5" r="1.2" fill="#2F7BEA"/>
+  <circle cx="16.5" cy="9.5" r="1.2" fill="#2F7BEA"/>
+</svg>

@@ -1,0 +1,49 @@
+{
+ "id": "schlumberger",
+ "hash": "9c11568cf7e332d6",
+ "name": "After Jean Schlumberger (principles)",
+ "name_zh": "参考 Jean Schlumberger（原则）",
+ "kind": "style",
+ "metal": "Gold 18K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 4.1200000000000001,
+   "carats": 0.40500000000000003,
+   "stones": 7
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.3700000000000001,
+   "carats": 1.331,
+   "stones": 9
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 3.1099999999999999,
+   "carats": 1.377,
+   "stones": 15
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 36.450000000000003,
+   "carats": 1.331,
+   "stones": 9
+  }
+ ],
+ "seconds": 15.67
+}

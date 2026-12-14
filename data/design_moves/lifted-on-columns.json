@@ -1,0 +1,125 @@
+{
+  "id": "lifted-on-columns",
+  "name": "Lifted on columns",
+  "name_zh": "抬起架空",
+  "what": "Lifts the building on columns: the ground storey left open, its glass line set well back.",
+  "what_zh": "用柱子把楼抬起来：首层敞开，玻璃退到柱子后面。",
+  "found_by": {
+    "effect": [
+      "整栋楼浮在一排柱子上",
+      "首层空出来，地面穿过楼下",
+      "the whole building floating on a row of columns",
+      "the ground running on under the building",
+      "首层一排平行的墙柱",
+      "柱顶张开成圆盘的蘑菇柱",
+      "a row of blade walls instead of columns",
+      "mushroom columns under the building"
+    ],
+    "situation": [
+      "场地要保持通行或绿地",
+      "潮湿或会淹水的场地",
+      "a site that must stay open to walk through",
+      "damp or flooding ground",
+      "坡地上的工作室",
+      "热带的街坊清真寺，首层给街坊做广场",
+      "a studio on a slope",
+      "a neighbourhood mosque whose ground floor is a public square"
+    ],
+    "problem": [
+      "楼压在地面上太重",
+      "首层不想要房间，想要遮阴",
+      "the block sits too heavily on the ground",
+      "shade at the ground instead of rooms"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "house"
+    ],
+    "storeys": [
+      2,
+      30
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "pilotis",
+      "storeys": 1,
+      "depth": [
+        1.5,
+        3
+      ]
+    }
+  ],
+  "fixed": [
+    "柱子按柱网排，楼上部分完整",
+    "columns on the bay grid, the upper body whole"
+  ],
+  "pairs_with": [
+    "planted-roof-terrace",
+    "continuous-balcony-bands",
+    "single-long-window"
+  ],
+  "conflicts_with": [
+    "low-stilts",
+    "street-arcade"
+  ],
+  "check": [
+    {
+      "measure": "pilotis",
+      "min": 0.3,
+      "what": "much of the ground storey is open",
+      "what_zh": "首层大部分是敞开的"
+    }
+  ],
+  "status": "ready",
+  "variants_missing": [
+    {
+      "op": "pilotis.kind",
+      "what": "blade walls or mushroom columns (a flared cap) instead of round posts (kind: round | blades | mushroom)",
+      "cases": 2
+    },
+    {
+      "op": "pilotis.follow",
+      "what": "posts that follow a slope, each as long as the ground below it (follow: slope)",
+      "cases": 1
+    }
+  ],
+  "workaround": "An open ground storey on round columns runs; blade walls, mushroom caps and posts following a slope must be drawn by hand.",
+  "workaround_zh": "圆柱架空首层能做；墙柱、蘑菇柱、顺坡长短不同的柱子要手画。",
+  "cases": [
+    {
+      "name": "Villa Savoye",
+      "architects": "Le Corbusier",
+      "year": 1931,
+      "learned": "A white box held up on slim columns, the ground left to the garden and the car."
+    },
+    {
+      "name": "Unité d'Habitation",
+      "architects": "Le Corbusier",
+      "year": 1952,
+      "learned": "A long slab on heavy legs: the ground is a public space under the homes."
+    },
+    {
+      "name": "Kaloki Nyamai Studio",
+      "architects": "Adjaye Associates",
+      "url": "https://www.archdaily.com/1040273/kaloki-nyamai-studio-adjaye-associates",
+      "learned": "Parallel blade walls instead of round columns, longer or shorter as the slope falls."
+    },
+    {
+      "name": "Jami At-Taqwa Mosque Cibinong",
+      "architects": "Ismail Solehudin Architecture",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034505/jami-at-taqwa-mosque-cibinong-ismail-solehudin-architecture",
+      "learned": "Mushroom columns lift the brick prayer hall and leave the ground as a square for the neighbourhood."
+    }
+  ]
+}

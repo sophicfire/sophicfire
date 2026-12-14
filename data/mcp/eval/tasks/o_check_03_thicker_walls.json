@@ -1,0 +1,121 @@
+{
+ "id": "o_check_03_thicker_walls",
+ "category": "editing",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model is a printed box, open at the top, whose walls and floor are only 0.8 thick: too thin. Make them 1.6 thick by growing them outwards, so the inside stays exactly as it is and the rim stays at z 30. One closed printable solid.",
+ "setup": [
+  "Box 0,0,0 60,40,0 30",
+  "Shell Thickness=0.8",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box with 1.6 walls",
+    "min": [
+     -0.8,
+     -0.8,
+     -0.8
+    ],
+    "size": [
+     61.6,
+     41.6,
+     30.8
+    ],
+    "tol": 0.01,
+    "printable": true,
+    "min_wall": [
+     1.55,
+     1.65
+    ],
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "min": [
+       0.8,
+       0.8,
+       0.8
+      ],
+      "max": [
+       59.2,
+       39.2,
+       0.8
+      ],
+      "tol": 0.01,
+      "label": "inside floor unchanged"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 1,
+    "faces": [
+     0,
+     2,
+     3,
+     4,
+     5
+    ],
+    "distance": 0.8
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 1,
+    "faces": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "distance": 0.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "santiago-calatrava",
+ "hash": "ec482df37884800d",
+ "name": "Santiago Calatrava",
+ "name_zh": "圣地亚哥·卡拉特拉瓦",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit santiago-calatrava: 4 of 4 pass\n  pass roof_folds 4 (at least 2) - a winged, folded roof\n  pass roof_pitch 26.1 (at least 20) - the wing rises steeply\n  pass wall_beyond_mass 2.6 (at least 1.5) - ribs standing far out\n  pass window_ratio 0.996 (at least 0.6) - glass between the ribs\n",
+ "seconds": 0
+}

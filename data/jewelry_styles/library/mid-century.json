@@ -1,0 +1,124 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "mid-century",
+ "about": {
+  "name": "Mid-century modern",
+  "name_zh": "中世纪现代",
+  "kind": "style",
+  "group": "modern",
+  "period": "1945-1965",
+  "region": "America and Europe",
+  "aliases": [
+   "mid-century",
+   "mid century modern",
+   "atomic",
+   "1950s",
+   "五十年代",
+   "原子风格"
+  ],
+  "summary": "Post-war optimism in textured yellow gold: an asymmetric burst of straight rods and wires radiating from a clump of stones, ends tipped with small beads, the gold brushed or bark-textured.",
+  "summary_zh": "战后的乐观，用有肌理的黄金：一簇石头放射出长短不一的直杆和丝，不对称，杆头一颗小珠，金面拉丝或树皮纹。",
+  "features": [
+   "straight rods and wires radiating from a point, of unequal lengths (a starburst or an atom)",
+   "asymmetric: the burst leans to one side",
+   "textured yellow gold, little polish",
+   "small stones clustered at the hub and on the tips"
+  ],
+  "features_zh": [
+   "从一点放射出的直杆和丝，长短不一（星爆或原子）",
+   "不对称：放射偏向一边",
+   "有肌理的黄金，很少抛光",
+   "小石聚在中心和杆头"
+  ],
+  "principles": [
+   "Movement and energy in a fixed object: lines that shoot out rather than enclose.",
+   "Texture instead of shine: the gold is worked, the stones are small and scattered."
+  ],
+  "principles_zh": [
+   "让固定的东西有动感和能量：线往外射，不把东西围起来。",
+   "用肌理代替亮面：金是加工过的，石头小而散。"
+  ],
+  "references": [
+   "American and European jewellery of the late 1940s to the early 1960s (period reference)"
+  ],
+  "keywords": [
+   "mid-century",
+   "atomic",
+   "starburst",
+   "textured gold",
+   "asymmetric",
+   "中世纪现代",
+   "星爆",
+   "原子"
+  ],
+  "related": [
+   "studio",
+   "retro",
+   "brutalist"
+  ],
+  "differs_from": [
+   "against studio: yellow gold rods and stones in a burst, not flat cut-out sheet shapes",
+   "against minimal: many lines and stones, textured, restless",
+   "against brutalist: thin straight rods, light and open, not heavy rough shards"
+  ],
+  "differs_from_zh": [
+   "对工作室首饰：黄金杆和石头的放射，不是平的剪片形",
+   "对极简：线多石多、有肌理、不安静",
+   "对粗野主义：细直杆、轻而通透，不是厚重粗糙的碎片"
+  ],
+  "typical": [
+   "starburst and atomic brooches 35-60 mm, cocktail rings with a cluster and rays, ear clips; rods 0.8-1.5 mm"
+  ],
+  "typical_zh": [
+   "35–60 毫米的星爆和原子胸针、带一簇石和放射线的鸡尾酒戒、耳夹；杆 0.8–1.5 毫米"
+  ],
+  "materials": [
+   "18K and 14K yellow gold, brushed or florentined; small round diamonds, rubies, turquoise, cultured pearls"
+  ],
+  "materials_zh": [
+   "18K、14K 黄金，拉丝或佛罗伦萨刻纹；小圆钻、红宝石、绿松石、养殖珍珠"
+  ]
+ },
+ "piece": {
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "starburst",
+    "count": 12,
+    "wire": 0.8,
+    "spread": 250,
+    "tip": 1.3,
+    "stone": "Diamond",
+    "hub_stone": "Ruby"
+   },
+   {
+    "move": "brushed",
+    "parts": "rod head bead"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 12,
+    "what": "at least 12 stones",
+    "what_zh": "至少 12 颗石头"
+   },
+   {
+    "measure": "bead_share",
+    "min": 0.07,
+    "what": "beads cover at least 0.07 of the front",
+    "what_zh": "珠占正面 ≥ 0.07"
+   },
+   {
+    "measure": "depth",
+    "max": 0.83,
+    "what": "flat: under 0.83 mm of depth",
+    "what_zh": "平：深度 ≤ 0.83 毫米"
+   }
+  ]
+ }
+}

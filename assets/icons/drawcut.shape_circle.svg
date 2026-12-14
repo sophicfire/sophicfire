@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.shape_circle (card DCUT-3): Circle: a red circle on a face (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <rect x="3" y="3" width="18" height="18" rx="2" fill="#EEF0EE" stroke="#17191C" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#E8472B" stroke-width="1.75"/>
+</svg>

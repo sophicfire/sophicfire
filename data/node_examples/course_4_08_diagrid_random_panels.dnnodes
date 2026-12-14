@@ -1,0 +1,913 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": -1
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "structure_surface_x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": -2
+     },
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "structure_surface_y"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "structure_surface_cx"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "structure_surface_cy"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "structure_surface"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 1.5
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": -1
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "panel_surface_x"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "point",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": -2
+     },
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "panel_surface_y"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 300,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "panel_surface_cx"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 450,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "panel_surface_cy"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 150,
+   "props": {
+    "name": "panel_surface"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "number",
+   "x": 0,
+   "y": 600,
+   "values": {
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "lift"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 600,
+   "props": {
+    "name": "up"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "xf.move",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "panel_lifted"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "slider",
+   "x": 0,
+   "y": 1658,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "u_count"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "slider",
+   "x": 0,
+   "y": 1808,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "v_count"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "struct.diagrid",
+   "x": 780,
+   "y": 1058,
+   "values": {
+    "Rings": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "diagrid"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "slider",
+   "x": 0,
+   "y": 1958,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.20000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "member"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "sf.pipe",
+   "x": 1040,
+   "y": 908,
+   "props": {
+    "name": "members"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "slider",
+   "x": 0,
+   "y": 3466,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "cell_w"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "slider",
+   "x": 0,
+   "y": 3616,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "cell_d"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "point",
+   "x": 0,
+   "y": 3766,
+   "values": {
+    "X": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Y": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "unit_at"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "curve.rect",
+   "x": 260,
+   "y": 3016,
+   "props": {
+    "name": "unit"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "slider",
+   "x": 0,
+   "y": 3916,
+   "values": {
+    "Max": [
+     {
+      "n": 200
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 100
+     }
+    ]
+   },
+   "props": {
+    "name": "cells"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "pop.2d",
+   "x": 520,
+   "y": 2566,
+   "values": {
+    "Seed": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "scatter"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "mesh.voronoi",
+   "x": 780,
+   "y": 2566,
+   "props": {
+    "name": "cells_2d"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "curve.cpoints",
+   "x": 1040,
+   "y": 2416,
+   "props": {
+    "name": "corners"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "srf.eval",
+   "x": 1560,
+   "y": 2266,
+   "props": {
+    "name": "on_panel"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "vec.deconstruct",
+   "x": 1300,
+   "y": 2266,
+   "props": {
+    "name": "vec_uv"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "crv.polyline",
+   "x": 1820,
+   "y": 2266,
+   "props": {
+    "name": "panel_edge"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "curve.nurbs",
+   "x": 1820,
+   "y": 2416,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "panel_soft"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "tree.merge",
+   "x": 2080,
+   "y": 2266,
+   "props": {
+    "name": "both"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "sf.loft",
+   "x": 2340,
+   "y": 2266,
+   "props": {
+    "name": "panel"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "vec.closest",
+   "x": 1820,
+   "y": 4374,
+   "props": {
+    "name": "nearest"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "crv.line",
+   "x": 2080,
+   "y": 4224,
+   "props": {
+    "name": "ties"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "slider",
+   "x": 0,
+   "y": 5874,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.10000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "tie"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "sf.pipe",
+   "x": 2340,
+   "y": 4224,
+   "props": {
+    "name": "tie_pipes"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 8,
+   "in": "Points"
+  },
+  {
+   "from": 7,
+   "out": "Point",
+   "to": 9,
+   "in": "Points"
+  },
+  {
+   "from": 8,
+   "out": "Curve",
+   "to": 10,
+   "in": "A"
+  },
+  {
+   "from": 9,
+   "out": "Curve",
+   "to": 10,
+   "in": "B"
+  },
+  {
+   "from": 11,
+   "out": "Value",
+   "to": 12,
+   "in": "Factor"
+  },
+  {
+   "from": 10,
+   "out": "Surface",
+   "to": 13,
+   "in": "Geometry"
+  },
+  {
+   "from": 12,
+   "out": "Vector",
+   "to": 13,
+   "in": "Motion"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 16,
+   "in": "Surface"
+  },
+  {
+   "from": 14,
+   "out": "Value",
+   "to": 16,
+   "in": "U Count"
+  },
+  {
+   "from": 15,
+   "out": "Value",
+   "to": 16,
+   "in": "V Count"
+  },
+  {
+   "from": 16,
+   "out": "Diagonals",
+   "to": 18,
+   "in": "Curve"
+  },
+  {
+   "from": 17,
+   "out": "Value",
+   "to": 18,
+   "in": "Radius"
+  },
+  {
+   "from": 21,
+   "out": "Point",
+   "to": 22,
+   "in": "Plane"
+  },
+  {
+   "from": 19,
+   "out": "Value",
+   "to": 22,
+   "in": "X Size"
+  },
+  {
+   "from": 20,
+   "out": "Value",
+   "to": 22,
+   "in": "Y Size"
+  },
+  {
+   "from": 22,
+   "out": "Rectangle",
+   "to": 24,
+   "in": "Region"
+  },
+  {
+   "from": 23,
+   "out": "Value",
+   "to": 24,
+   "in": "Count"
+  },
+  {
+   "from": 24,
+   "out": "Population",
+   "to": 25,
+   "in": "Points"
+  },
+  {
+   "from": 22,
+   "out": "Rectangle",
+   "to": 25,
+   "in": "Boundary"
+  },
+  {
+   "from": 25,
+   "out": "Cells",
+   "to": 26,
+   "in": "Curve"
+  },
+  {
+   "from": 26,
+   "out": "Points",
+   "to": 28,
+   "in": "Point"
+  },
+  {
+   "from": 13,
+   "out": "Geometry",
+   "to": 27,
+   "in": "Surface"
+  },
+  {
+   "from": 28,
+   "out": "X",
+   "to": 27,
+   "in": "U"
+  },
+  {
+   "from": 28,
+   "out": "Y",
+   "to": 27,
+   "in": "V"
+  },
+  {
+   "from": 27,
+   "out": "Point",
+   "to": 29,
+   "in": "Points"
+  },
+  {
+   "from": 27,
+   "out": "Point",
+   "to": 30,
+   "in": "Points"
+  },
+  {
+   "from": 29,
+   "out": "Polyline",
+   "to": 31,
+   "in": "A"
+  },
+  {
+   "from": 30,
+   "out": "Curve",
+   "to": 31,
+   "in": "B"
+  },
+  {
+   "from": 31,
+   "out": "Tree",
+   "to": 32,
+   "in": "Curves"
+  },
+  {
+   "from": 27,
+   "out": "Point",
+   "to": 33,
+   "in": "Point"
+  },
+  {
+   "from": 16,
+   "out": "Nodes",
+   "to": 33,
+   "in": "Points"
+  },
+  {
+   "from": 27,
+   "out": "Point",
+   "to": 34,
+   "in": "Start"
+  },
+  {
+   "from": 33,
+   "out": "Point",
+   "to": 34,
+   "in": "End"
+  },
+  {
+   "from": 34,
+   "out": "Line",
+   "to": 36,
+   "in": "Curve"
+  },
+  {
+   "from": 35,
+   "out": "Value",
+   "to": 36,
+   "in": "Radius"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surfaces (stand-ins)",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+   "note": "Two curved surfaces, the panel one lifted 3: pick your own in their place.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Diagrid",
+   "members": [14, 15, 16, 17, 18],
+   "note": "Diamonds 12 x 20 on the structure surface, members piped 0.2.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Panels",
+   "members": [19, 20, 21, 22, 23, 24, 25, 26, 28, 27, 29, 30, 31, 32],
+   "note": "Voronoi cells in the unit square; their corners read as U, V on the panel surface; a polyline and a smooth curve through them lofted.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Ties",
+   "members": [33, 34, 35, 36],
+   "note": "Each corner to the nearest diagrid node, piped 0.1.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     }
+    ],
+    "X Count": [
+     {
+      "i": 2
+     }
+    ],
+    "Y": [
+     {
+      "n": 10
+     }
+    ],
+    "Y Count": [
+     {
+      "i": 2
+     }
+    ],
+    "Z": [
+     {
+      "n": 6
+     }
+    ],
+    "Z Count": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "box"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 3
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "level"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "mesh.catmull_clark",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "smooth"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "mesh.thicken",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Distance": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "wall"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 3,
+   "in": "Mesh"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "Level"
+  },
+  {
+   "from": 3,
+   "out": "Mesh",
+   "to": 4,
+   "in": "Mesh"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Cage",
+   "members": [1],
+   "note": "A coarse box mesh.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Smooth and thick",
+   "members": [2, 3, 4],
+   "note": "Each level splits every face in four and rounds the shape.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

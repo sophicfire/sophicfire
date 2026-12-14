@@ -1,0 +1,189 @@
+{
+ "id": "b29_10_nodes_spheres",
+ "category": "nodes",
+ "source": "batch 29 task 10 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "With nodes: place 20 spheres evenly along a line from 0,0,0 to 190,0,0 (one at each end), their radius growing evenly from 2 at the start to 6 at the end; bake the spheres.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 20,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -2,
+     -2,
+     -2
+    ],
+    "size": [
+     4,
+     4,
+     4
+    ],
+    "tol": 0.02
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     184,
+     -6,
+     -6
+    ],
+    "size": [
+     12,
+     12,
+     12
+    ],
+    "tol": 0.02
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "count": 18
+   }
+  ],
+  "bbox": {
+   "min": [
+    -2,
+    -6,
+    -6
+   ],
+   "max": [
+    196,
+    6,
+    6
+   ],
+   "tol": 0.05
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.line"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "End",
+    "value": "190,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.divide"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "19"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Line",
+    "to": 2,
+    "in": "Curve"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.range"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Start",
+    "value": "2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "End",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Count",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.sphere"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Points",
+    "to": 4,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Range",
+    "to": 4,
+    "in": "Radius"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     4
+    ]
+   }
+  }
+ ]
+}

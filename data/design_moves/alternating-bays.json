@@ -1,0 +1,118 @@
+{
+  "id": "alternating-bays",
+  "index": 42,
+  "name": "Bays that alternate glass and screen",
+  "name_zh": "开间交替：玻璃和格栅",
+  "what": "Fills the facade's bays in turn with glass and with a slat screen: the rooms get glass, the stairs and bathrooms the screen.",
+  "what_zh": "立面按开间轮换玻璃和格栅：房间给玻璃，楼梯、卫生间这些服务给格栅。",
+  "found_by": {
+    "effect": [
+      "一格玻璃客房、一格竖木条",
+      "白框里一半玻璃一半竹格栅",
+      "玻璃和木格栅一格一格交替",
+      "glass bays alternating with timber-slat bays",
+      "white frames filled half with glass, half with slats"
+    ],
+    "situation": [
+      "酒店客房楼",
+      "山地酒店改造",
+      "宿舍、养老院",
+      "a hotel room wing",
+      "a dormitory or care home"
+    ],
+    "problem": [
+      "服务部分在立面上显乱",
+      "要遮阳又要景",
+      "the stairs and bathrooms clutter the facade",
+      "shade and a view at once"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "long",
+      "low"
+    ],
+    "storeys": [
+      1,
+      4
+    ],
+    "climate": [
+      "hot",
+      "hot-humid",
+      "temperate"
+    ],
+    "site": [
+      "any",
+      "coast",
+      "slope"
+    ]
+  },
+  "steps": [
+    {
+      "op": "stick_lattice",
+      "orientation": "vertical",
+      "on": "long",
+      "spacing": [
+        0.16,
+        0.22
+      ],
+      "size": [
+        0.04,
+        0.06
+      ],
+      "offset": [
+        0.15,
+        0.3
+      ],
+      "note": "a whole facade until a screen can be given only some bays"
+    }
+  ],
+  "fixed": [
+    "上下层的开间对齐",
+    "the bays aligned floor to floor"
+  ],
+  "pairs_with": [
+    "thin-roof-on-slim-columns",
+    "deep-floating-eaves"
+  ],
+  "conflicts_with": [
+    "fine-stick-screen",
+    "pivoting-facade-units",
+    "swing-shutter-screen"
+  ],
+  "check": [
+    {
+      "measure": "lattice_share",
+      "min": 0.15,
+      "what": "part of the facade is screened",
+      "what_zh": "立面一部分有格栅"
+    }
+  ],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "region",
+      "what": "a facade op given only some bays (a pattern A B A B, their widths) or a part of a facade",
+      "cases": 6
+    }
+  ],
+  "workaround": "Runs now as a slat screen over whole facades (the long ones or the front), not bay by bay; to alternate, draw the screened bays' slats by hand (ArrayLinear a thin Box).",
+  "workaround_zh": "现在只能整面立面加格栅（长立面或正面），不能按开间；要交替的话，格栅开间手画（细盒子 ArrayLinear）。",
+  "cases": [
+    {
+      "name": "Finch Bay Hotel (new room wing)",
+      "architects": "Alfredo Ribadeneira Arquitectos",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1185929/finch-bay-hotel-alfredo-ribadeneira-arquitectos",
+      "learned": "Glass room bays alternate with slatted stair and bathroom bays, aligned floor to floor."
+    },
+    {
+      "name": "Clouhaus Hotel",
+      "architects": "RooMoo Design Studio",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1035841/clouhaus-hotel-roomoo-design-studio",
+      "learned": "White frames filled about half with glass, half with bamboo grilles."
+    }
+  ]
+}

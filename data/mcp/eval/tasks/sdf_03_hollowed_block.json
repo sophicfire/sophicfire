@@ -1,0 +1,37 @@
+{
+ "id": "sdf_03_hollowed_block",
+ "category": "sdf",
+ "source": "card 37C (docs/commands/batch37_plan.md): SDF tasks for the scoring round",
+ "prompt": "As one SDF object (keep it as SDF, nothing else in the model): a block 120 long in X, 80 deep in Y and 30 high, standing on the XY plane centred on the Z axis, its edges rounded with radius 6. Carve a shallow dish into its top: subtract an SDF sphere of radius 70 centred at 0,0,85 with a smooth blend of 5.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "the hollowed block",
+    "kind": "SDF",
+    "count": 1,
+    "closed": true,
+    "sdf_parts": [2, 2],
+    "size_range": [[119, 121], [79, 81], [29.5, 30.5]],
+    "min_range": [null, null, [-0.5, 0.5]],
+    "volume": [228000, 242000]
+   }
+  ],
+  "count": [1, 1]
+ },
+ "notes": "Block with rounded edges about 281000; the cap the sphere cuts (15 deep) about 45900, a little less with the blend.",
+ "reference": [
+  "SDFNew Shape=Box Op=Union Blend=0 0,0,15 120",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=0 SizeY=80 SizeZ=30 Rounding=6 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Sphere Op=Subtract Blend=5 0,0,85 70"
+ ],
+ "wrong": [
+  "SDFNew Shape=Box Op=Union Blend=0 0,0,15 120",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=0 SizeY=80 SizeZ=30 Rounding=6 Enter"
+ ]
+}

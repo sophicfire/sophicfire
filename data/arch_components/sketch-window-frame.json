@@ -1,0 +1,73 @@
+{
+  "id": "sketch-window-frame",
+  "kind": "frame",
+  "name": "Window frame (Plain)",
+  "name_zh": "窗框（方框）",
+  "describe": "A plain frame round a window opening's face in a Sketch model; SketchWindowFrame makes it (Style= picks the section).",
+  "describe_zh": "草图模型里围着窗洞面的一圈方框；SketchWindowFrame 用它（Style= 选断面）。",
+  "params": {
+    "style": {
+      "type": "choice",
+      "choices": [
+        "Plain",
+        "Bevel",
+        "Step"
+      ],
+      "default": "Plain",
+      "what": "the frame's section: Plain (a rectangle), Bevel (sloped inner edge), Step (a rebate)",
+      "what_zh": "框的断面：Plain 方框，Bevel 斜边，Step 企口"
+    },
+    "width": {
+      "type": "length",
+      "default": 50,
+      "what": "frame width",
+      "what_zh": "框宽",
+      "min": 1
+    },
+    "depth": {
+      "type": "length",
+      "default": 100,
+      "what": "frame depth",
+      "what_zh": "框深",
+      "min": 1
+    },
+    "width2": {
+      "type": "length",
+      "default": 15,
+      "what": "Bevel / Step: the second width",
+      "what_zh": "斜边 / 企口的第二宽度",
+      "min": 0
+    },
+    "depth2": {
+      "type": "length",
+      "default": 15,
+      "what": "Bevel / Step: the second depth",
+      "what_zh": "斜边 / 企口的第二深度",
+      "min": 0
+    },
+    "location": {
+      "type": "choice",
+      "choices": [
+        "Front",
+        "Middle",
+        "Back"
+      ],
+      "default": "Front",
+      "what": "where across the face's thickness: Front, Middle or Back",
+      "what_zh": "在面的哪一侧：前、中、后"
+    }
+  },
+  "instance": [],
+  "recipe": {
+    "builder": "sketch.frame",
+    "args": {
+      "door": false,
+      "style": "$style",
+      "width": "$width",
+      "depth": "$depth",
+      "width2": "$width2",
+      "depth2": "$depth2",
+      "location": "$location"
+    }
+  }
+}

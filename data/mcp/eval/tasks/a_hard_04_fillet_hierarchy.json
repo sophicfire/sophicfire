@@ -1,0 +1,231 @@
+{
+ "id": "a_hard_04_fillet_hierarchy",
+ "judgement": true,
+ "prompt": "A hard-surface pavilion massing with a fillet hierarchy: one closed solid 20000 x 12000 x 9000 from the origin whose four upright corners are rounded with a large radius of 3000 (primary), and whose whole top edge all round (including over the rounded corners) is rounded with a small radius of 800 (secondary), so every edge except the bottom outline is smooth (tangent). The bottom stays flat and sharp-edged.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "filleted massing",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     20000,
+     12000,
+     9000
+    ],
+    "tol": 1,
+    "naked_edges": [
+     0,
+     0
+    ],
+    "kinks": [
+     0,
+     0
+    ],
+    "sharp_edges": [
+     1,
+     12
+    ],
+    "has_faces": [
+     {
+      "label": "primary R3000 upright corners",
+      "type": "cylinder",
+      "radius": {
+       "value": 3000,
+       "tol": 1
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "count": 4
+     },
+     {
+      "label": "secondary R800 round-overs all round the top (free-form fillets of radius 800, read as one ring 800 high)",
+      "type": "fillet",
+      "radius": {
+       "value": 800,
+       "tol": 1
+      },
+      "size_sorted_range": [
+       [
+        799,
+        801
+       ],
+       [
+        11900,
+        null
+       ],
+       [
+        19900,
+        null
+       ]
+      ],
+      "count": [
+       1,
+       null
+      ]
+     },
+     {
+      "label": "a flat roof",
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center_range": [
+       null,
+       null,
+       [
+        8999.5,
+        9000.5
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 20000,12000,0 9000",
+  "FilletEdge 3000",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 8
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 9
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 10
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 11
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "FilletEdge 800",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 10
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 12
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 14
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 16
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 18
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 20
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 22
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 23
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

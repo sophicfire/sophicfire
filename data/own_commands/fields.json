@@ -1,0 +1,7 @@
+{
+ "_note": "Card 62D (docs/commands/batch62_live_modeling.md, 62D): field objects, layered falloffs giving every point a value 0..1 (Sphere, Box, Linear, Radial, Curve, Object, Noise, Image). AddField makes one (values not given suit the selected objects); EditField changes, adds, moves, turns off or removes its layers (Blend, Strength, Remap, ClampMin / ClampMax). A field masks a modifier layer with EditModifiers Layer=m1 Mask=#<field>. Typed or through MCP (run_command, the fields tool). Tools > Live Modeling and the Live tab (declared in modifiers.json) (docs/commands/ui_placement.md).",
+ "commands": [
+  {"id": "tools.add_field", "name": "AddField", "status": "done"},
+  {"id": "tools.edit_field", "name": "EditField", "status": "done"}
+ ]
+}

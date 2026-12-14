@@ -1,0 +1,128 @@
+{
+ "id": "h_parts_05_boss_fillets",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A base plate 80 x 80 x 10 centred on the origin in plan (x and y -40..40, z 0..10) with a round boss of radius 15 on it, centred, up to z 35, as one closed solid. Round the edge where the boss meets the plate with radius 4 (a concave fillet) and the boss's top edge with radius 2.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -40,
+     -40,
+     0
+    ],
+    "size": [
+     80,
+     80,
+     35
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 81935.8487,
+     "rel": 0.001
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 15,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       23.5
+      ],
+      "min": [
+       null,
+       null,
+       14
+      ],
+      "max": [
+       null,
+       null,
+       33
+      ],
+      "label": "boss r15 between the fillets (z 14..33)"
+     },
+     {
+      "fillet": true,
+      "count": [
+       2,
+       4
+      ],
+      "label": "fillet faces"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "Volume: plate + boss + the R4 fillet ring - the R2 round, by Pappus (342.88 added, 78.49 removed), and checked against the build.",
+ "reference": [
+  "Box -40,-40,0 40,40,0 10",
+  "Cylinder 0,0,10 15 25",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 3,
+    "edges": [
+     13
+    ]
+   }
+  },
+  "FilletEdge Radius=2",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "list_edges",
+   "args": {
+    "id": 3
+   }
+  },
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 3,
+    "edges": [
+     4
+    ]
+   }
+  },
+  "FilletEdge Radius=4",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

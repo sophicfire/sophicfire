@@ -1,0 +1,330 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "wang-shu",
+  "parent": "new-vernacular",
+  "about": {
+    "name": "Wang Shu (Amateur Architecture Studio)",
+    "name_zh": "王澍（业余建筑工作室）",
+    "aliases": [
+      "Wang Shu",
+      "王澍",
+      "Amateur Architecture Studio",
+      "业余建筑工作室",
+      "Lu Wenyu",
+      "陆文宇",
+      "Shu Wang"
+    ],
+    "period": "1997-present",
+    "region": "China (Zhejiang)",
+    "summary": "Walls of recycled bricks and tiles laid in mixed courses, big shallow tile roofs and sloping masses like hills, small irregular windows; a building made as a landscape by craftsmen.",
+    "summary_zh": "用回收砖瓦混砌的瓦爿墙，大而平缓的瓦屋顶和像山一样倾斜的体量，大小不一的小窗；由工匠营造、当作山水来做的建筑。",
+    "principles": [
+      "Build as one makes a landscape painting: masses like hills, routes like paths through mountains and water.",
+      "Wapan walls: recycled bricks and tiles from demolished villages, laid by local craftsmen, carry memory.",
+      "Amateur rather than professional: craft, experiment and the hand before the drawing office.",
+      "Large shallow roofs, courtyards and long walls that make a town rather than an object."
+    ],
+    "architects": [
+      "Wang Shu",
+      "Lu Wenyu"
+    ],
+    "keywords": [
+      "wang shu",
+      "王澍",
+      "amateur architecture",
+      "业余建筑",
+      "lu wenyu",
+      "陆文宇",
+      "wapan",
+      "瓦爿墙",
+      "Ningbo History Museum",
+      "宁波博物馆",
+      "Xiangshan Campus",
+      "象山校区"
+    ],
+    "related": [
+      "new-vernacular",
+      "critical-regionalism",
+      "jiangnan",
+      "liu-jiakun"
+    ],
+    "works": [
+      {
+        "name": "China Academy of Art, Xiangshan Campus",
+        "year": "2004-2007",
+        "place": "Hangzhou",
+        "features": [
+          "Long buildings with big shallow recycled-tile roofs and timber lattice walls set around a hill and fields"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 22,
+            "overhang": 2.5
+          },
+          "composition": {
+            "window": "S=lattice N=punched E=punched W=punched",
+            "window_ratio": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "scattered_openings",
+                "name": "small irregular windows",
+                "density": 1.6,
+                "sizes": [
+                  0.6,
+                  3.2
+                ],
+                "wall": 0.5,
+                "seed": 3
+              },
+              {
+                "op": "courtyard",
+                "name": "courts between long ranges",
+                "size": 0.4,
+                "note": "buildings round courts and long walls make a small town"
+              },
+              {
+                "op": "tile_wall",
+                "name": "recycled tile patches",
+                "density": 3,
+                "sizes": [
+                  1.2,
+                  3.5
+                ],
+                "spacing": 0.12
+              },
+              {
+                "op": "folded_roof",
+                "name": "big tilted roof planes",
+                "folds": 2,
+                "rise": 3.0,
+                "skew": 0.2,
+                "overhang": 2.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Ningbo History Museum",
+        "year": "2008",
+        "place": "Ningbo",
+        "features": [
+          "A mountain-like mass split at the top into tilted blocks, walls of recycled brick and tile and bamboo-board concrete, few small windows"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "carve",
+                "corner": "NW",
+                "width": 10,
+                "depth": 6,
+                "from": 2,
+                "to": -1
+              }
+            ]
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.1
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "scattered_openings",
+                "name": "small irregular windows",
+                "density": 0.8,
+                "sizes": [
+                  0.6,
+                  3.2
+                ],
+                "wall": 0.5,
+                "seed": 3
+              },
+              {
+                "op": "tile_wall",
+                "name": "recycled tile patches",
+                "density": 3,
+                "sizes": [
+                  1.2,
+                  3.5
+                ],
+                "spacing": 0.12
+              },
+              {
+                "op": "cut_corner",
+                "name": "the top split into tilted blocks",
+                "corner": "NW",
+                "size": 0.3,
+                "levels": "upper"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Wa Shan Guesthouse",
+        "year": "2013",
+        "place": "Hangzhou",
+        "features": [
+          "Rammed earth walls under a long undulating timber roof covered with tiles"
+        ]
+      },
+      {
+        "name": "Wencun Village",
+        "year": "2016",
+        "place": "Fuyang",
+        "features": [
+          "New village houses in rammed earth, stone and white render with tile roofs, mixed among the old ones"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "Heavier and more hand-made than Dong Gong: walls of mixed recycled tile and brick, big tilted roof planes and small windows scattered at random; Dong Gong floats flat concrete plates over glass. Unlike Li Xiaodong the mass itself is masonry, not a light box behind a stick screen; unlike Neri&Hu the roof folds and slants instead of a crisp gable.",
+    "differs_zh": "比董功更重、更手工：回收瓦爿和砖混砌的墙，大片斜折的屋面，小窗随意散布；董功是平的混凝土板浮在玻璃上。和李晓东不同，体量本身是砌筑的，不是细杆后面的轻盒子；和如恩不同，屋顶是折的、斜的，不是利落的双坡。"
+  },
+  "proportion": {
+    "window_shape": 1.0
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.15,
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0.8,
+    "list": [],
+    "_gaps": [
+      "mixed recycled brick and tile wapan wall texture",
+      "tilted roof planes and split mountain masses"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 22,
+    "overhang": 1.5,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "recycled brick and tile wapan wall",
+      "colour": "#6e6a64"
+    },
+    "brick": {
+      "name": "recycled grey and red brick",
+      "colour": "#77675d"
+    },
+    "base": {
+      "name": "bamboo-board concrete",
+      "colour": "#8b877e"
+    },
+    "roof": {
+      "name": "grey recycled tile",
+      "colour": "#4f5254"
+    },
+    "timber": {
+      "name": "fir lattice",
+      "colour": "#8b6a48"
+    },
+    "frame": {
+      "name": "dark timber",
+      "colour": "#4d3a2a"
+    },
+    "prompt": "a massive wall of mixed recycled grey and red bricks and tiles, small scattered windows, a shallow grey tile roof, misty Jiangnan hills"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_folds",
+        "min": 3,
+        "what": "the roof breaks into several sloping planes folded against each other",
+        "what_zh": "屋面折成几块坡向不同的斜面"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 12,
+        "max": 40,
+        "what": "pitched, not flat: the folds rise at a real slope",
+        "what_zh": "坡屋面，不是平顶"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.4,
+        "what": "thick masonry walls of reused tile and brick",
+        "what_zh": "回收瓦砖砌的厚墙"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "far more wall than glass",
+        "what_zh": "墙多窗少"
+      },
+      {
+        "measure": "opening_variety",
+        "min": 0.6,
+        "what": "openings of many sizes scattered over the wall",
+        "what_zh": "墙上的洞口大小不一、散落"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 3,
+    "storeys_min": 2,
+    "storeys_max": 5,
+    "court_share": 0.3,
+    "size_min": 24,
+    "size_max": 90,
+    "what": "long ranges of two to five storeys round courts, like a small hill town",
+    "what_zh": "两到五层的长条房围着院子，像一座小山城"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "scattered_openings",
+        "name": "small irregular windows",
+        "density": 1.6,
+        "sizes": [
+          0.6,
+          3.2
+        ],
+        "wall": 0.5,
+        "seed": 3
+      },
+      {
+        "op": "courtyard",
+        "name": "courts between long ranges",
+        "size": 0.3,
+        "note": "buildings round courts and long walls make a small town"
+      },
+      {
+        "op": "tile_wall",
+        "name": "recycled tile patches",
+        "density": 3,
+        "sizes": [
+          1.2,
+          3.5
+        ],
+        "spacing": 0.12
+      },
+      {
+        "op": "folded_roof",
+        "name": "big tilted roof planes",
+        "folds": 3,
+        "rise": 3.0,
+        "skew": 0.4,
+        "overhang": 1.2
+      }
+    ]
+  }
+}

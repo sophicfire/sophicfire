@@ -1,0 +1,77 @@
+{
+ "id": "h_check_04_pin_gap",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a block and a round pin standing beside it; the pin overlaps the block a little. Move the pin along +X only, so it no longer touches the block and the gap between them is exactly 0.5.",
+ "setup": [
+  "Box 0,0,0 40,20,0 20",
+  "Cylinder 43,10,0 5 30",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "label": "pin with a 0.5 gap",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     40.5,
+     5,
+     0
+    ],
+    "size": [
+     10,
+     10,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "block unchanged",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     20,
+     20
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,0 2.5,0,0"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,0 3,0,0"
+ ]
+}

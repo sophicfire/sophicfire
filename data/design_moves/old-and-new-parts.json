@@ -1,0 +1,179 @@
+{
+  "id": "old-and-new-parts",
+  "index": 19,
+  "name": "Old part kept, new part in its own way",
+  "name_zh": "新旧分角色：保留旧的，新的另成一套",
+  "what": "Keeps the old storeys or masses as they are and builds the new part in its own material and windows; one bold horizontal of the new part takes the old material's colour.",
+  "what_zh": "保留的旧部分（楼层或体块）不动，新加的部分另用一套材料和开窗；新部分最显眼的一道横向构件取旧材料的颜色。",
+  "found_by": {
+    "effect": [
+      "下面老砖房，上面整面玻璃",
+      "临街老宅不动，后面全新",
+      "旧楼上加一片新屋面",
+      "新旧一眼分得清",
+      "the old brick base kept, a new glass top added",
+      "an old shed wrapped in a new frame",
+      "old and new told apart at a glance"
+    ],
+    "situation": [
+      "旧场馆、旧厂房、旧小学改成文化馆、酒店、青旅",
+      "老住宅加层改商业",
+      "旧厂房改博物馆",
+      "a disused school or factory turned into a hostel or museum",
+      "adding storeys to an old shop house",
+      "converting an old factory into a museum"
+    ],
+    "problem": [
+      "结构还能用，要加层开大窗又留住老样子",
+      "新旧要一眼分清，不要做假古董",
+      "keep the old building and add to it without faking it",
+      "the old structure is sound but needs more space and light"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "house",
+      "public",
+      "long",
+      "slab"
+    ],
+    "storeys": [
+      2,
+      6
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any",
+      "urban",
+      "street",
+      "village"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "composition.base_storeys": 1,
+        "materials.base": {
+          "name": "old brick",
+          "colour": "#9a5a44"
+        }
+      }
+    },
+    {
+      "op": "floor_ledges",
+      "levels": "2",
+      "depth": [
+        0.5,
+        0.9
+      ],
+      "thickness": [
+        0.3,
+        0.45
+      ],
+      "ends": "run",
+      "rail": "none",
+      "note": "the one bold band over the old ground storey, where new meets old"
+    }
+  ],
+  "fixed": [
+    "旧的部分材料和开窗不动",
+    "新部分只用一种材料",
+    "the old part keeps its material and windows",
+    "the new part in one material"
+  ],
+  "pairs_with": [
+    "walled-roof-terrace",
+    "umbrella-roof",
+    "second-glass-skin"
+  ],
+  "conflicts_with": [
+    "resident-awnings"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "ledge",
+      "min": 1,
+      "what": "a band marks where the new part starts",
+      "what_zh": "新旧交接处有一道横带"
+    }
+  ],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "roles.existing_new",
+      "what": "masses or storeys tagged existing / new, a style for each, and how they meet: stack, front_back, wrap, face, roof, inside",
+      "cases": 9
+    }
+  ],
+  "workaround": "Only the stacked case runs: the old storeys as a base in their own material with a band over them. For the others (front and back, a frame wrapping the old, a new roof on the old), make the old and new parts separate masses and give each its own style (ArchStyle on each), or build the whole as new.",
+  "workaround_zh": "现在只能做上下叠：旧楼层当基座用自己的材料，上面一道横带。前后、新框套住旧房、旧房上加新屋面这些关系，把旧的和新的做成两个体块分别 ArchStyle，或者整栋当新的建。",
+  "cases": [
+    {
+      "name": "Seoul Children's Grand Park Art Center",
+      "architects": "1+A Architects",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189543/seoul-childrens-grand-park-art-center-1-plus-a-architects",
+      "learned": "The old ground floor kept, a new skin above; the old colour comes back, toned down, on the new brim."
+    },
+    {
+      "name": "Haebangchon's Red Alleys Neighborhood Commercial Building",
+      "architects": "TEXOD Architects, Naming Architects",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189340/haebangchons-red-alleys-neighborhood-commercial-building-texod-architects",
+      "learned": "Brick below, glass above; the slab edges take the old brick's colour."
+    },
+    {
+      "name": "Hotel Casa de las Abuelas",
+      "architects": "LANZA Atelier",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1183139/hotel-casa-de-las-abuelas-lanza-atelier",
+      "learned": "The street house left as it was, everything behind it new."
+    },
+    {
+      "name": "Qingyi Lodge",
+      "architects": "Hsu & Du Architects",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1037853/qingyi-lodge-hsu-and-du-architects",
+      "learned": "The old school block untouched; only a new roof and corridor laid over it."
+    },
+    {
+      "name": "Center for Art and Urbanistics (ZK/U)",
+      "architects": "Peter Grundmann Architekten",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034129/center-for-art-and-urbanistics-peter-grundmann-architekten",
+      "learned": "A new light frame wraps one end of the old shed and rises a storey above it."
+    },
+    {
+      "name": "Shu Brocade Culture Museum",
+      "architects": "ARCHSTUDIO",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1188820/shu-brocade-culture-museum-archstudio",
+      "learned": "The old factory kept; only the entrance gable rebuilt."
+    },
+    {
+      "name": "Clouhaus Hotel",
+      "architects": "RooMoo Design Studio",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1035841/clouhaus-hotel-roomoo-design-studio",
+      "learned": "The flat-roofed frame kept; a new pitched roof and skin put on it."
+    },
+    {
+      "name": "La Chapelle Renovation",
+      "architects": "PWA, AUMMA",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1038709/la-chapelle-renovation-pwa-plus-aumma",
+      "learned": "The shell left alone; the new work is inside and in a few openings."
+    },
+    {
+      "name": "Librairie Avant-garde in Shangri-La",
+      "architects": "Zhaoyang Architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1027841/librairie-avant-grade-in-shangri-la-zhaoyang-architects",
+      "learned": "Old walls and timber kept; each house gets a new roof."
+    }
+  ]
+}

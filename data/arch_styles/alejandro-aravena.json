@@ -1,0 +1,305 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "alejandro-aravena",
+  "parent": "new-vernacular",
+  "about": {
+    "name": "Alejandro Aravena (Elemental)",
+    "name_zh": "亚历杭德罗·阿拉维纳（Elemental）",
+    "aliases": [
+      "Aravena",
+      "Elemental",
+      "ELEMENTAL",
+      "Alejandro Aravena Mori",
+      "阿拉维纳",
+      "亚历杭德罗·阿拉维纳"
+    ],
+    "period": "2001-present",
+    "region": "Chile, Latin America",
+    "summary": "Plain concrete-block and concrete houses built as half a house, with empty bays between them left for owners to fill; elsewhere heavy concrete blocks with deep-set windows.",
+    "summary_zh": "朴素的混凝土砌块和混凝土住宅，先造半栋，两栋之间留出空的开间让住户自己补；其他作品是窗洞深陷的厚重混凝土体块。",
+    "principles": [
+      "Incremental housing: build the half a family cannot build themselves (structure, kitchen, bath, stair) and leave the rest for them.",
+      "Leave empty frames and gaps so self-built additions grow inside a planned order.",
+      "Design with the community; scarcity of means is a design constraint, not an excuse.",
+      "Climate through mass and shade: thick walls, deep windows, the heavy part on top."
+    ],
+    "architects": [
+      "Alejandro Aravena"
+    ],
+    "keywords": [
+      "aravena",
+      "阿拉维纳",
+      "elemental",
+      "incremental housing",
+      "渐进式住宅",
+      "half a good house",
+      "半栋好房子",
+      "Quinta Monroy",
+      "金塔蒙罗伊",
+      "participatory design",
+      "参与式设计"
+    ],
+    "related": [
+      "new-vernacular",
+      "critical-regionalism",
+      "brutalism"
+    ],
+    "works": [
+      {
+        "name": "Quinta Monroy housing",
+        "year": "2004",
+        "place": "Iquique",
+        "features": [
+          "A row of narrow concrete-block houses with full-height gaps between them that owners later filled with their own rooms"
+        ]
+      },
+      {
+        "name": "Villa Verde housing",
+        "year": "2013",
+        "place": "Constitución",
+        "features": [
+          "Half houses under pitched roofs, one half built in timber and the other half left as an empty frame"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 30,
+            "overhang": 0.3
+          },
+          "materials": {
+            "wall": {
+              "name": "painted timber boards",
+              "colour": "#d8d3c6"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "deep recessed windows",
+                "shape": "square",
+                "size": 1.5,
+                "spacing": 3,
+                "wall": 0.6,
+                "reveal": 0.8
+              },
+              {
+                "op": "long_window",
+                "name": "a horizontal band at the base",
+                "width": 0.6,
+                "height": 0.8,
+                "levels": "ground",
+                "optional": true
+              },
+              {
+                "op": "pierced_void",
+                "name": "an empty bay left for the owners",
+                "width": 0.25,
+                "levels": "upper",
+                "position": 0.3,
+                "back": 0.9
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "UC Innovation Center (Anacleto Angelini)",
+        "year": "2014",
+        "place": "Santiago",
+        "features": [
+          "A raw concrete tower with deep recessed windows and the solid mass on the outside, open atrium inside"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0.3
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.25
+          },
+          "materials": {
+            "wall": {
+              "name": "raw concrete",
+              "colour": "#a19d96"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "deep recessed windows",
+                "shape": "square",
+                "size": 1.5,
+                "spacing": 3,
+                "wall": 0.6,
+                "reveal": 0.8
+              },
+              {
+                "op": "long_window",
+                "name": "a horizontal band at the base",
+                "width": 0.6,
+                "height": 0.8,
+                "levels": "ground",
+                "optional": true
+              },
+              {
+                "op": "pierced_void",
+                "name": "an empty bay left for the owners",
+                "width": 0.25,
+                "levels": "upper",
+                "position": 0.3,
+                "back": 0.9
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "Half a house: plain block or concrete with an empty bay left for the owners to fill and deep recessed windows, the heavy part outside; Doshi and Correa shape for climate with roofs and courts, Kéré floats a roof over earth walls.",
+    "differs_zh": "半栋房子：素的砌块或混凝土，留一个空的开间让住户自己填，窗洞很深、退在墙里，重的在外面；多西和柯里亚是用屋顶和院子应对气候，凯雷是土墙上浮一片屋顶。"
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 2.6,
+    "typical_height": 2.6,
+    "top_height": 2.6,
+    "wall": 0.2,
+    "window_shape": 1.4
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "SE",
+        "width": 3,
+        "depth": 4,
+        "from": 1,
+        "to": -1
+      }
+    ]
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.22,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0,
+    "vertical_align": true
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [],
+    "_gaps": [
+      "empty frame bays between units left for owners to fill"
+    ]
+  },
+  "roof": {
+    "type": "shed",
+    "pitch": 8,
+    "overhang": 0.3,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "concrete block",
+      "colour": "#a9a59c"
+    },
+    "frame": {
+      "name": "timber",
+      "colour": "#7b5c3e"
+    },
+    "roof": {
+      "name": "corrugated steel sheet",
+      "colour": "#8d9193"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#a6a29a"
+    },
+    "base": {
+      "name": "concrete",
+      "colour": "#9e9a92"
+    },
+    "plinth": {
+      "name": "concrete",
+      "colour": "#9e9a92"
+    },
+    "prompt": "plain grey concrete-block row houses with empty gaps between them, some filled in with colourful self-built additions, dry Chilean light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "plain walls with few openings",
+        "what_zh": "素墙、开口少"
+      },
+      {
+        "measure": "reveal_depth",
+        "min": 0.4,
+        "what": "windows set deep",
+        "what_zh": "窗洞很深"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 10,
+        "what": "flat or low-pitched roofs",
+        "what_zh": "平或缓坡的屋顶"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.4,
+        "what": "the heavy part outside",
+        "what_zh": "重的在外面"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 2,
+    "storeys_max": 3,
+    "size_min": 5,
+    "size_max": 7,
+    "what": "narrow two- or three-storey half houses in a row with gaps",
+    "what_zh": "两三层、成排、留缝的窄的“半栋房子”"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "deep recessed windows",
+        "shape": "square",
+        "size": 1.5,
+        "spacing": 3,
+        "wall": 0.6,
+        "reveal": 0.8
+      },
+      {
+        "op": "long_window",
+        "name": "a horizontal band at the base",
+        "width": 0.6,
+        "height": 0.8,
+        "levels": "ground",
+        "optional": true
+      },
+      {
+        "op": "pierced_void",
+        "name": "an empty bay left for the owners",
+        "width": 0.25,
+        "levels": "upper",
+        "position": 0.3,
+        "back": 0.9
+      }
+    ]
+  }
+}

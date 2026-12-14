@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PlanarBoolean: two overlapping squares drawn as thin ink dashes, their union one light blue region with a blue outline -->
+  <path d="M2.5 2.5 H14.5 V8.5 H21.5 V21.5 H8.5 V14.5 H2.5 Z" fill="#1F6FEB" fill-opacity="0.25" stroke="#1F6FEB" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M8.5 8.5 H14.5 V14.5 H8.5 Z" fill="none" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.5 1.2"/>
+</svg>

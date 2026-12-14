@@ -1,0 +1,77 @@
+{
+ "id": "b27_18_moulding",
+ "category": "curves_surfaces",
+ "source": "batch 27/28 task 18 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A moulding: sweep a rectangular section 40 wide (along Y) and 60 high (along Z), standing at the rail's start with one corner on the rail: it lies on the +Y side of the rail and above it (y 0..40, z 0..60), along a straight rail from 0,0,0 to 2000,0,0.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "count": [
+     1,
+     1
+    ]
+   }
+  ],
+  "bbox": {
+   "kind": "Brep",
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    2000,
+    40,
+    60
+   ],
+   "tol": 0.5
+  }
+ },
+ "reference": [
+  "Line 0,0,0 2000,0,0",
+  "Polyline 0,0,0 0,40,0 0,40,60 0,0,60 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Sweep1",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [],
+    "mode": "none"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

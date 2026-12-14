@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshEllipsoid: the Ellipsoid shape in light grey, an ink net of latitudes and meridians -->
+  <ellipse cx="12" cy="12" rx="9.5" ry="6.5" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M7.25 17.63 A4.75 0.98 0 0 0 16.75 17.63 M3.77 15.25 A8.23 1.69 0 0 0 20.23 15.25 M2.5 12 A9.5 1.95 0 0 0 21.5 12 M3.77 8.75 A8.23 1.69 0 0 0 20.23 8.75 M7.25 6.37 A4.75 0.98 0 0 0 16.75 6.37 M12 5.5 A4.75 6.5 0 0 0 12 18.5 A4.75 6.5 0 0 0 12 5.5 M12 5.5 A8.23 6.5 0 0 0 12 18.5 A8.23 6.5 0 0 0 12 5.5 M12 5.5 V18.5" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+</svg>

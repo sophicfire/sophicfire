@@ -1,0 +1,58 @@
+{
+  "_note": "Card 52E (docs/commands/batch52_structure.md): how a structure is drawn in the Lineage grammar. It belongs to the style of the same id (data/diagram_styles/lineage.json) and uses its colour names. The form stays the grammar's white mass with black outlines; the structure is ink (primary thick, secondary thin), supports small solid triangles; in a step diagram the step's new part is the grammar's red ('this step'). The force flow has two colours of its own, neither red nor the sun's yellow: compression blue, tension teal. Members behind the form are a faint solid hairline, never black dashes (black dashes are the step before). Lengths in drawing units at 1x.",
+  "style": "lineage",
+  "members": {
+    "primary": {"color": "ink", "width": 1.6, "round": true},
+    "secondary": {"color": "ink", "width": 0.6, "opacity": 0.8, "round": true},
+    "edge": {"color": "ink", "width": 2.4, "round": true},
+    "support": {"color": "ink", "width": 2.2, "round": true},
+    "cantilever": {"color": "ink", "width": 2.2, "round": true},
+    "bracket": {"color": "ink2", "width": 0.4, "opacity": 0.45, "round": true},
+    "_behind": "A member (or force line) the form hides: a faint grey hairline, solid.",
+    "behind": {"color": "ink2", "width": 0.45, "opacity": 0.28, "round": true},
+    "this_step": "op"
+  },
+  "supports": {
+    "_note": "A support is a small solid triangle under the point it holds (side in drawing units); a line support is a heavy line along the ground with triangles every spacing units.",
+    "triangle": 6.5,
+    "spacing": 30,
+    "line": {"color": "ink", "width": 2.4, "round": true}
+  },
+  "flow": {
+    "_note": "52B's found form read as lines: compression (blue) runs from the top down to the supports, arrows at the supports; a saddle's hanging direction is tension (teal). spacing is of the form's larger plan side.",
+    "compression": "#2F5F98",
+    "tension": "#14968F",
+    "width": 0.95,
+    "opacity": 0.95,
+    "spacing": 0.06,
+    "arrow": 4.2
+  },
+  "regions": {
+    "_note": "52A's curvature regions as tints over the faces (smoothed borders): one colour per meaning, pale.",
+    "positive": {"color": "#E7A77F", "opacity": 0.55, "label": "Dome", "label_zh": "穹顶形"},
+    "negative": {"color": "#8FB0CF", "opacity": 0.6, "label": "Saddle", "label_zh": "马鞍形"},
+    "single": {"color": "#D9C27A", "opacity": 0.55, "label": "Vault", "label_zh": "单曲"},
+    "flat": {"color": "#C9CCCF", "opacity": 0.45, "label": "Flat", "label_zh": "近平"}
+  },
+  "deviation": {
+    "_note": "52B's bands (white to the grammar's deep red, its own ramp) laid over the faces; the zones over 5 % outlined; each value marked once.",
+    "opacity": 0.8,
+    "zone": {"color": "#9E2A17", "width": 0.7, "opacity": 0.9, "round": true},
+    "mark_size": 8.5
+  },
+  "section": {
+    "cut": {"color": "ink", "width": 2.6, "round": true},
+    "found": {"color": "#2F5F98", "width": 1.1, "opacity": 0.95, "round": true},
+    "member_dot": 2.2
+  },
+  "skin": {"color": "op", "opacity": 0.3},
+  "legend": {"size": 8.5, "swatch": 12, "band_extra": 14},
+  "steps": [
+    {"key": "form", "title": "FORM  形态"},
+    {"key": "supports", "title": "SUPPORTS  支座"},
+    {"key": "flow", "title": "FORCE FLOW  受力流线"},
+    {"key": "primary", "title": "PRIMARY  主结构"},
+    {"key": "secondary", "title": "SECONDARY  次结构"},
+    {"key": "skin", "title": "SKIN  表皮"}
+  ]
+}

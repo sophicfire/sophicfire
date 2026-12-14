@@ -1,0 +1,129 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "german-functional",
+ "about": {
+  "name": "German functionalism",
+  "name_zh": "德国功能主义",
+  "family": "language",
+  "group": "car-regions",
+  "aliases": [
+   "functionalism",
+   "功能主义"
+  ],
+  "period": "1960s-1990s",
+  "region": "Germany",
+  "summary": "Form from use: a tall upright glasshouse with thin pillars and a low belt for the view, short overhangs, plain flat flanks with one level line along the doors.",
+  "summary_zh": "形从用途来：高而直的玻璃房、细柱、低腰线，为了视野；短悬，平的侧面，车门上一条水平的线。",
+  "principles": [
+   "less, but better: nothing without a reason",
+   "the view out comes first: big glass, thin pillars",
+   "honest, durable, quiet surfaces"
+  ],
+  "principles_zh": [
+   "少，但更好：没有理由的东西不要",
+   "先保证视野：大玻璃、细柱子",
+   "诚实、耐用、安静的面"
+  ],
+  "features": [
+   "a big glass share",
+   "an upright windscreen",
+   "one level line along the doors",
+   "short overhangs",
+   "plain flanks"
+  ],
+  "features_zh": [
+   "车窗占比大",
+   "风挡立得陡",
+   "车门上一条水平的线",
+   "短悬",
+   "侧面平实"
+  ],
+  "differs_from": [
+   "against japanese: upright and plain, no floating roof or character line",
+   "against hard-edge: a deep glasshouse and restrained surfaces, not a high belt and creases"
+  ],
+  "differs_from_zh": [
+   "对日本：直立、平实，没有悬浮车顶和特征线",
+   "对硬边：玻璃深、面克制，不是高腰线和折线"
+  ],
+  "keywords": [
+   "german",
+   "functional",
+   "functionalism",
+   "rational",
+   "德国",
+   "功能主义"
+  ],
+  "references": [
+   "Dieter Rams: less, but better; good design is honest and unobtrusive (an industrial designer's principles) (reference only; no vehicle reproduced)",
+   "the Ulm school of design: form from use, method over styling (reference only; no vehicle reproduced)"
+  ],
+  "test": "sedan, hatchback",
+  "test_zh": "sedan、hatchback"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "sedan",
+   "hatchback"
+  ],
+  "signature": "upright_glasshouse",
+  "moves": [
+   {
+    "move": "upright_glasshouse",
+    "amount": 1.3
+   },
+   {
+    "move": "short_overhangs",
+    "amount": 0.6
+   },
+   {
+    "move": "crease",
+    "amount": 0.5
+   },
+   {
+    "move": "slim_lamps"
+   },
+   {
+    "move": "door_line"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "glass_share",
+    "min": 0.38,
+    "what": "a big glass share",
+    "what_zh": "车窗占比大"
+   },
+   {
+    "measure": "screen_rake",
+    "min": 32,
+    "what": "an upright windscreen",
+    "what_zh": "风挡立得陡"
+   },
+   {
+    "measure": "strake_rise",
+    "max": 0.02,
+    "what": "level lines only, no rising line",
+    "what_zh": "只有水平的线，没有向后升的线"
+   },
+   {
+    "measure": "c_pillar",
+    "min": 0.04,
+    "what": "a body-coloured rear pillar (no floating roof)",
+    "what_zh": "车身色的后柱（不是悬浮车顶）"
+   }
+  ]
+ }
+}

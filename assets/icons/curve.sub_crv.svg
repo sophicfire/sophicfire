@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubCrv: a curve whose middle piece is thick blue (kept), its two ends light grey (gone) -->
+  <path d="M2 17 C5 8, 8 7, 9 9" stroke="#B8BCC4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M15 13 C17 16, 20 14, 22 7" stroke="#B8BCC4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M9 9 C11 12, 13 12, 15 13" stroke="#1F6FEB" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <circle cx="9" cy="9" r="1.5" fill="#2B2F36"/><circle cx="15" cy="13" r="1.5" fill="#2B2F36"/>
+</svg>

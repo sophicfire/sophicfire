@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AddNgonsToMesh: a flat hexagon made of grey triangles meeting in its middle, its outline drawn as one purple polygon -->
+  <path d="M12 3 L20 7.5 L20 16.5 L12 21 L4 16.5 L4 7.5 Z" fill="#E6DDFB"/>
+  <path d="M12 3 L12 21 M4 7.5 L20 16.5 M20 7.5 L4 16.5" fill="none" stroke="#8A9099" stroke-width="0.9" stroke-dasharray="1.6 1.2"/>
+  <path d="M12 3 L20 7.5 L20 16.5 L12 21 L4 16.5 L4 7.5 Z" fill="none" stroke="#7C4DDB" stroke-width="1.75" stroke-linejoin="round"/>
+</svg>

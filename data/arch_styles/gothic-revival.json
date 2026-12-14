@@ -1,0 +1,87 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "gothic-revival",
+  "parent": "gothic",
+  "about": {
+    "name": "Gothic Revival",
+    "name_zh": "哥特复兴",
+    "period": "c. 1740 - 1900",
+    "region": "Britain, Europe, North America",
+    "summary": "Medieval Gothic remade for the 19th century: steep gables, pointed windows, towers and pinnacles on parliaments, churches, colleges and houses.",
+    "summary_zh": "为 19 世纪重做的中世纪哥特：陡的山墙、尖拱窗、塔和小尖塔，用在议会、教堂、学院和住宅上。",
+    "principles": [
+      "Gothic as the honest, national, Christian style: construction and ornament true to material.",
+      "Asymmetry allowed: the plan follows use, towers and gables placed where needed (picturesque).",
+      "Pointed windows with tracery, steep slate roofs, crockets and pinnacles, polychrome brick in the later phase."
+    ],
+    "architects": [
+      "Augustus Welby Northmore Pugin",
+      "Charles Barry",
+      "George Gilbert Scott",
+      "William Butterfield",
+      "George Edmund Street",
+      "Richard Upjohn",
+      "Eugene Viollet-le-Duc"
+    ],
+    "keywords": ["gothic revival", "neo-gothic", "victorian gothic", "polychrome", "parliament", "哥特复兴", "新哥特", "维多利亚哥特"],
+    "related": ["gothic", "victorian", "gothic-perpendicular"],
+    "works": [
+      {
+        "name": "Palace of Westminster",
+        "year": "1840-1870",
+        "place": "London, England",
+        "features": [
+          "a long symmetrical river front with Perpendicular panelling",
+          "asymmetrical towers at the ends",
+          "a clock tower"
+        ],
+        "overrides": {"roof": {"type": "flat", "parapet": 1.2}}
+      },
+      {
+        "name": "St Pancras station hotel (Midland Grand)",
+        "year": "1868-1876",
+        "place": "London, England",
+        "features": ["red brick with stone bands", "pointed windows in rows", "a skyline of towers and steep roofs"],
+        "overrides": {"materials": {"wall": {"name": "red brick", "colour": "#a24d38"}}}
+      },
+      {
+        "name": "Trinity Church",
+        "year": "1839-1846",
+        "place": "New York, USA",
+        "features": ["a brownstone church with a tall spire", "pointed windows and buttresses"]
+      }
+    ],
+    "sources": [
+      "General architectural history surveys and encyclopaedias (principles only, in our own words).",
+      "Pugin's published writings on the true principles of pointed architecture (as historical texts, principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 4.2,
+    "typical_height": 3.8,
+    "top_height": 3.6,
+    "wall": 0.6,
+    "window_shape": 2.6
+  },
+  "composition": {
+    "window_ratio": 0.3,
+    "symmetry": false,
+    "entrance": "auto"
+  },
+  "elements": {
+    "list": ["buttress", "pinnacle", "pointed-window"]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 50,
+    "overhang": 0.3
+  },
+  "materials": {
+    "wall": {"name": "sandstone", "colour": "#b9a382"},
+    "trim": {"name": "Bath stone", "colour": "#d7c7a3"},
+    "roof": {"name": "slate", "colour": "#4a5156"},
+    "glass": {"name": "leaded glass", "colour": "#3a4248", "transparency": 0.3},
+    "prompt": "Victorian Gothic stone building, steep slate roofs, pointed traceried windows, pinnacles, grey London sky"
+  }
+}

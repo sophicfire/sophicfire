@@ -1,0 +1,25 @@
+{
+  "_note": "docs/commands/remove_feature.md (batch 25 card C): RemoveFeature on the right click of every DeleteFaces button (tools/registry/build_registry.py: right_clicks), and at the end of Solid > Solid Edit Tools > Faces.",
+  "commands": [
+    {
+      "id": "solid.remove_feature",
+      "name": "RemoveFeature",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.solid_solid_edit_tools_faces",
+      "name": "RemoveFeature",
+      "label": "Remove Feature",
+      "separator_before": false
+    }
+  ],
+  "right_clicks": [
+    {
+      "left": "solid.delete_faces",
+      "right": "RemoveFeature",
+      "right_label": "Remove feature: delete faces and close the solid again"
+    }
+  ]
+}

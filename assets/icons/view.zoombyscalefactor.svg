@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Zoombyscalefactor: a magnifier with a blue times sign in it -->
+  <circle cx="10" cy="10" r="6.5" fill="none" stroke="#2B2F36" stroke-width="1.6"/><path d="M14.7 14.7 L20.7 20.7" stroke="#2B2F36" stroke-width="2.4" stroke-linecap="round"/><path d="M7.3 7.3 L12.7 12.7 M12.7 7.3 L7.3 12.7" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

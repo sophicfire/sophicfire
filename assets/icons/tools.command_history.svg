@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CommandHistory: a scroll of paper, rolled at top and bottom, with lines of text -->
+  <path d="M6 4.5 H17.5 A2 2 0 0 1 17.5 8.5 V17.5" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M6 4.5 A2 2 0 0 0 6 8.5 V19.5 H18 A2 2 0 0 0 18 15.5 H8.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M8.5 15.5 A2 2 0 0 1 8.5 19.5" fill="none" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M9 9.5 H15 M9 12 H14 M9 14 H12" stroke="#1F6FEB" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M6 4.5 H6.5" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

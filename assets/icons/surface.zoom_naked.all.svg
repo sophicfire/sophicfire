@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ZoomNaked All: the magnifier over a whole magenta outline (every naked edge in view) -->
+  <rect x="7.5" y="6.5" width="7" height="7" fill="none" stroke="#E6008C" stroke-width="1.8"/>
+  <circle cx="11" cy="10" r="6.5" fill="#FFFFFF" fill-opacity="0.75" stroke="#2B2F36" stroke-width="1.75"/>
+  <path d="M6.3 14.7 L2.5 18.5" stroke="#2B2F36" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M16 15.5 H21.5 V21 H16 Z" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="1.5 1.2"/>
+</svg>

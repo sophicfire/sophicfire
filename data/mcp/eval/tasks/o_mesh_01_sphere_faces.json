@@ -1,0 +1,92 @@
+{
+ "id": "o_mesh_01_sphere_faces",
+ "category": "mesh",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A sphere of radius 30 centred on the origin as one closed polygon mesh with between 1800 and 2200 faces, and nothing else in the model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "notes": "Its reference build uses Mesh TargetFaces= (batch 32D); the task can also be done without it.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "faces": [
+     1800,
+     2200
+    ],
+    "size": [
+     60,
+     60,
+     60
+    ],
+    "tol": 0.3,
+    "volume": [
+     109704.41546335556,
+     113210.43286476177
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Sphere 0,0,0 30",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Mesh TargetFaces=2000",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ],
+ "wrong": [
+  "Sphere 0,0,0 30",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Mesh Coarse",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

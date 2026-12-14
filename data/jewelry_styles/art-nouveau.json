@@ -1,0 +1,167 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "art-nouveau",
+ "about": {
+  "name": "Art Nouveau",
+  "name_zh": "新艺术",
+  "kind": "style",
+  "group": "periods",
+  "period": "1890-1910",
+  "region": "France, Belgium",
+  "aliases": [
+   "nouveau",
+   "jugendstil",
+   "新艺术运动",
+   "青年风格"
+  ],
+  "summary": "An organic outline with a smooth enamelled swell, thin whiplash lines sweeping out past its edge, a pear or cabochon in a rim, never symmetric. At a glance (Art Nouveau, not Lalique): a solid gold swell with gold whiplash lines over it and one soft stone; nothing to see through, no coloured windows.",
+  "summary_zh": "有机的外轮廓，表面光滑鼓起像珐琅，细的鞭线从里往外甩出边，一颗梨形或素面石包镶，从不对称。 一眼认（是新艺术，不是 Lalique）：实心的金鼓面，上面甩着金鞭线，一颗柔和的石头；看不穿，没有彩色的窗。",
+  "features": [
+   "an asymmetric organic outline (a leaf, a wing)",
+   "a smooth low swell over the face, like enamel",
+   "thin whiplash lines sweeping out past the edge",
+   "a pear or soft stone in a rim, off the axis of symmetry"
+  ],
+  "features_zh": [
+   "不对称的有机轮廓（叶子、翅膀）",
+   "表面低低地光滑鼓起，像珐琅",
+   "细鞭线甩出边外",
+   "梨形或素面石包镶"
+  ],
+  "principles": [
+   "Line first: the whiplash leads the eye out and back.",
+   "Colour and surface over sparkle: the face is a smooth swell.",
+   "Nature as a model, never a ruler."
+  ],
+  "references": [
+   "René Lalique (references only: his public principles, no piece)",
+   "French and Belgian jewellery around 1900 (period reference)"
+  ],
+  "keywords": [
+   "nouveau",
+   "whiplash",
+   "enamel",
+   "organic",
+   "dragonfly",
+   "新艺术",
+   "鞭线",
+   "珐琅"
+  ],
+  "related": [
+   "retro",
+   "victorian"
+  ],
+  "differs_from": [
+   "against retro: thin lines on a smooth face, not thick rolled tubes",
+   "against art-deco: organic and asymmetric",
+   "against victorian: one soft stone, a smooth swell, no cluster of collets",
+   "against lalique: gold whiplash tendrils over an enamelled swell; not windows of translucent enamel in a thin open frame"
+  ],
+  "differs_from_zh": [
+   "对复古：光滑面上的细线，不是粗的卷筒",
+   "对装饰艺术：有机、不对称",
+   "对维多利亚：一颗柔和的石头、一个光滑的鼓面，没有杯镶群",
+   "对 Lalique：珐琅鼓面上的金鞭线；不是细框里的透光珐琅窗"
+  ],
+  "principles_zh": [
+   "线优先：鞭线把眼光带出去再带回来。",
+   "颜色和表面胜过闪光：正面是一个光滑的鼓面。",
+   "以自然为榜样，不拿尺子。"
+  ],
+  "typical": [
+   "pendants and brooches 30-60 mm with a hanging pearl, hair combs, rings with a soft stone; tendrils 0.6-1.2 mm"
+  ],
+  "typical_zh": [
+   "30–60 毫米带垂珠的吊坠和胸针、发梳、柔和石头的戒指；鞭线 0.6–1.2 毫米"
+  ],
+  "materials": [
+   "18K yellow gold; enamel in greens and blues, opals, moonstones, baroque pearls; few diamonds"
+  ],
+  "materials_zh": [
+   "18K 黄金；绿蓝珐琅、欧泊、月光石、异形珍珠；少量钻石"
+  ]
+ },
+ "piece": {
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "whiplash",
+    "thickness": 0.7
+   },
+   {
+    "move": "domes",
+    "pattern": "single",
+    "height": 0.55,
+    "note": "a smooth enamel swell over the face"
+   },
+   {
+    "move": "centre",
+    "cut": "Pear",
+    "share": 0.34,
+    "setting": "bezel",
+    "rise": 0.05
+   },
+   {
+    "move": "tendrils",
+    "count": 3,
+    "radius": 0.5
+   },
+   {
+    "move": "enamel",
+    "mode": "tint",
+    "parts": "relief",
+    "colour": "#5d8f62",
+    "note": "the swell enamelled green"
+   },
+   {
+    "move": "fringe",
+    "hang": "pearl",
+    "count": 1,
+    "size": 3.2,
+    "on": [
+     "pendant",
+     "earrings",
+     "bangle"
+    ],
+    "note": "a baroque pearl hanging below"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "relief_share",
+    "min": 0.15,
+    "what": "a smooth swell shows round the stone",
+    "what_zh": "石头周围露出光滑鼓面"
+   },
+   {
+    "measure": "mirror",
+    "max": 0.85,
+    "what": "never symmetric",
+    "what_zh": "不对称"
+   },
+   {
+    "measure": "scroll_share",
+    "min": 0.05,
+    "what": "whiplash lines sweep over it",
+    "what_zh": "鞭线甩过表面"
+   },
+   {
+    "measure": "depth",
+    "max": 1.9,
+    "what": "slim, not heavy",
+    "what_zh": "纤薄，不厚重"
+   },
+   {
+    "measure": "fancy_share",
+    "min": 0.5,
+    "what": "the stone is a pear or soft cut",
+    "what_zh": "石头是梨形或素面"
+   }
+  ]
+ }
+}

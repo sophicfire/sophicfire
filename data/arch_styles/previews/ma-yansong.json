@@ -1,0 +1,17 @@
+{
+ "id": "ma-yansong",
+ "hash": "e0a50b9b0b0cd812",
+ "name": "Ma Yansong (MAD Architects)",
+ "name_zh": "马岩松（MAD建筑事务所）",
+ "mass": "slab",
+ "made": true,
+ "passed": 1,
+ "total": 4,
+ "misses": [
+  "cantilever: not measured: nothing stands on the ground",
+  "window_ratio: 0.00195, needs at least 0.4 (0.398 short)",
+  "skew_share: not measured: no upright facade"
+ ],
+ "fit": "style_fit ma-yansong: 1 of 4 pass\n  pass curved_share 0.57 (at least 0.3) - flowing curved faces\n  n/a  cantilever (at least 0.8) - balcony bands wrap every floor; not measured: nothing stands on the ground\n  FAIL window_ratio 0.00195 (at least 0.4) - glass between the bands; 0.00195, needs at least 0.4 (0.398 short)\n  n/a  skew_share (at least 0.1) - turning, not square; not measured: no upright facade\n",
+ "seconds": 0.56000000000000005
+}

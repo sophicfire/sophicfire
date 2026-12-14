@@ -1,0 +1,35 @@
+{
+  "_note": "Card 48C (docs/commands/grammar.md): the format of a shape grammar (data/grammars/<id>.json). Checked when the library is read (core/Grammar.cpp validateGrammar) and when a grammar is given as JSON (dn.grammar.check / start); a new grammar is a new file, rebuilt in. Keys starting with _ are notes. Lengths are in model units. Expressions: numbers, + - * / ^, parentheses, pi, sin cos tan asin acos atan atan2 sqrt abs min max pow floor round, deg() rad(); names of parameters (and in rules the shape attributes).",
+  "fields": {
+    "id": {"type": "string", "required": true, "what": "lower case letters, digits and -; the file's name"},
+    "name": {"type": "string", "required": true},
+    "name_zh": {"type": "string"},
+    "summary": {"type": "string"},
+    "summary_zh": {"type": "string"},
+    "params": {"type": "array", "items": {"name": "a word", "value": "number or expression (earlier parameters allowed)", "what": "string"},
+               "what": "what a user may change (Grammar Params=size:90,W:600; dn.grammar.start({params}))"},
+    "axiom": {"type": "array", "required": true, "items": {
+      "kind": "rectangle (x0 y0 x1 y1) | polygon (points [[x, y] ...]) | regular (n r cx cy angle) | circle (r cx cy container) | gap (sides: three earlier circles by name, \"foil[i+1]\" picks one of a repeated name, wrapping round)",
+      "label": "the label rules match (required)",
+      "name": "for gaps to refer to (a repeated shape: name[k])",
+      "repeat": "expression: this many copies, i = 0, 1, ... in the expressions",
+      "only_if": "expression: the shape is there only when it is 0 or more",
+      "street": "true: every edge faces a street (obb_split's frontage)",
+      "draw": "false: its outline is not drawn (gaps are never drawn)"}},
+    "order": {"type": "enum", "values": ["largest", "oldest", "newest"], "what": "which live shape is rewritten next: the largest area, the first made, the last made (ties: the lower id). Default largest"},
+    "rules": {"type": "array", "required": true, "items": {
+      "name": "unique word (required)",
+      "label": "the left side: the label it rewrites (required)",
+      "kind": "polygon | circle | gap (optional)",
+      "when": "array of comparisons (>= <= > < == !=) over parameters and the shape's attributes: area, width (least across), length (oriented box), perimeter, depth (applications above it), sides, r, u (a seeded number in [0, 1) of the shape's own), id",
+      "op": "the right side's operation: crack | obb_split | divide | fill | relabel (Grammar Ops lists them)",
+      "params": "the operation's parameters: numbers, expressions, arrays of them (axis for divide: long, short, x, y)",
+      "out": "the labels of what it makes (crack, obb_split: 2; fill: [circle, gap]; divide: any, in turn; relabel: 1)",
+      "weight": "number > 0: rules of the same priority on one shape are tried in a seeded draw by weight",
+      "priority": "number: higher first",
+      "note": "string"}},
+    "output": {"type": "object", "fields": {"bars": "expression: bar width (0 or missing: lines only)", "frame": "expression: a frame bar along the axiom's polygon outline, this wide (card 47D's Frame cut)", "layers": "moulding layers"}},
+    "sources": {"type": "array", "items": "string"},
+    "notes": {"type": "array", "items": "string"}
+  }
+}

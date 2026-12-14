@@ -1,0 +1,115 @@
+{
+  "id": "freestanding-dome",
+  "index": 23,
+  "name": "A dome that is the whole building",
+  "name_zh": "独立的小穹顶或壳",
+  "what": "Makes a small dome or egg-shaped shell the whole building, on the ground or half sunk, with a few round openings; its surface may be fluted.",
+  "what_zh": "穹顶或蛋形壳就是整个房子，不坐在屋顶上；落地或半埋，开几个圆洞，表面可以有竖向褶皱。",
+  "found_by": {
+    "effect": [
+      "一个半埋的红色小穹顶",
+      "一个竖向褶皱的蛋形壳，顶上一个圆洞",
+      "整个房子就是一个圆顶",
+      "a small dome that is the whole building",
+      "a fluted egg-shaped shell with one opening on top"
+    ],
+    "situation": [
+      "纪念园的接待亭",
+      "世博会、公园里的休息亭",
+      "冥想室",
+      "a reception pavilion in a memorial garden",
+      "a rest shelter in a park or an expo",
+      "a meditation room"
+    ],
+    "problem": [
+      "小建筑要有纯几何的识别性",
+      "a small building that must be recognised from afar",
+      "one pure shape, nothing else"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion"
+    ],
+    "storeys": [
+      1,
+      1
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "dome",
+      "size": 0.9,
+      "drum": 0,
+      "lantern": false,
+      "note": "on a very low mass until a dome can stand on the ground"
+    },
+    {
+      "set": {
+        "roof.parapet": 0,
+        "elements.canopy": 0,
+        "elements.balconies": "none"
+      }
+    }
+  ],
+  "fixed": [
+    "一个纯几何形",
+    "one pure shape"
+  ],
+  "pairs_with": [
+    "layered-stone-courses",
+    "slits-of-light"
+  ],
+  "conflicts_with": [
+    "central-dome",
+    "umbrella-roof",
+    "folded-plate-roof"
+  ],
+  "check": [
+    {
+      "measure": "rise_over_roof",
+      "kind": "dome",
+      "min": 2.5,
+      "fit": {
+        "of": "short",
+        "share": 0.3,
+        "min": 2.5,
+        "max": 8
+      },
+      "what": "the dome is most of the building's height",
+      "what_zh": "穹顶占了房子的大部分高度"
+    }
+  ],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "dome.as_building",
+      "what": "a dome or shell that is the building: standing on the ground or half sunk, round openings, its height over its width, flutes",
+      "cases": 2
+    }
+  ],
+  "workaround": "Runs now as a dome as wide as the roof with no drum on a low one-storey mass; for a dome on the ground, a Sphere (or a revolved profile) cut by a plane, round openings by BooleanDifference with cylinders.",
+  "workaround_zh": "现在做成很矮的一层体块上一个和屋面一样宽、没有鼓座的穹顶；要落地的穹顶，用 Sphere（或旋转一条轮廓）被平面切开，圆洞用圆柱 BooleanDifference。",
+  "cases": [
+    {
+      "name": "Foresting Architecture (Osaka Expo 2025 rest shelter)",
+      "architects": "Takenaka Corporation",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034719/osaka-expo-2025-foresting-architecture-pavilion-takenaka-corporation",
+      "learned": "An egg-shaped shell with upright flutes and one opening at the top."
+    },
+    {
+      "name": "Enslaved Burial Ground & Ancestral Memorial",
+      "architects": "Adjaye Associates",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189464/enslaved-burial-ground-and-ancestral-memorial-adjaye-associates",
+      "learned": "A half-sunk small dome with a few round openings is the whole reception building."
+    }
+  ]
+}

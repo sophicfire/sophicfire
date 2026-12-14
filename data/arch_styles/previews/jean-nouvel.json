@@ -1,0 +1,13 @@
+{
+ "id": "jean-nouvel",
+ "hash": "fdabf55937c6e015",
+ "name": "Jean Nouvel",
+ "name_zh": "让·努维尔",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit jean-nouvel: 4 of 4 pass\n  pass window_ratio 1 (at least 0.5) - glass behind layered screens\n  pass eave_overhang 3.17 (at least 1.5) - a thin roof far out\n  pass lattice_share 0.598 (at least 0.05) - a fine second layer\n  pass skew_share 0 (at most 0.05) - an orthogonal box\n",
+ "seconds": 0.01
+}

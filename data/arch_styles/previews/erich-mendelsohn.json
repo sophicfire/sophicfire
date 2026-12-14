@@ -1,0 +1,15 @@
+{
+ "id": "erich-mendelsohn",
+ "hash": "4e861d711625f244",
+ "name": "Erich Mendelsohn",
+ "name_zh": "埃里希·门德尔松",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "terraces: 0, needs at least 1 (1 short)"
+ ],
+ "fit": "style_fit erich-mendelsohn: 3 of 4 pass\n  pass window_wide 13.1 (at least 3) - long horizontal window bands\n  pass cantilever 1.2 (at least 0.3) - bands project at every floor\n  FAIL terraces 0 (at least 1) - the top bands stepping back; 0, needs at least 1 (1 short)\n  pass roof_pitch 0 (at most 2) - a flat roof\n",
+ "seconds": 0.20999999999999999
+}

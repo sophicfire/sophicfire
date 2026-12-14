@@ -1,0 +1,94 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): shell and carapace. Methods only, in our own words; no creature's, product's or prop's shape.",
+  "id": "shell-carapace",
+  "parent": "neutral",
+  "about": {
+    "name": "Shell and carapace",
+    "name_zh": "壳和甲",
+    "aliases": ["carapace", "armour plates", "segmented shell", "overlapping plates", "甲", "壳", "分片硬壳", "甲片"],
+    "family": "organic-hard-surface",
+    "period": "contemporary",
+    "summary": "A high domed back on a flat underside, short and wide, made of a few wide plates each lapping over the next like armour.",
+    "summary_zh": "底面平、背高拱，短而宽，由几片宽甲片组成，一片压着一片，像铠甲。",
+    "features": [
+      "a high domed back on a flat underside, like a beetle or a tortoise",
+      "short and wide",
+      "a few wide plates across the back, each lapping over the next like armour",
+      "a hard rim where each plate ends",
+      "symmetric left and right like an animal's back"
+    ],
+    "features_zh": [
+      "高拱的背，底面平，像甲虫或龟",
+      "短而宽",
+      "背上几片宽甲片，一片压着一片，像铠甲",
+      "每片的末端是一道硬边",
+      "像动物的背一样左右对称"
+    ],
+    "principles": [
+      "Hard plates over a soft body: the plates protect, the body moves.",
+      "Few, broad plates following the curve, not many small ones; each stands a little proud.",
+      "Narrow gaps between plates, even in width, running across the body so it could flex there.",
+      "The plates cover the back; the underside stays plain and soft.",
+      "Plates are smooth and hard-edged; the body between and under them is matte."
+    ],
+    "references": ["natural carapaces and shells (arthropods, armadillos, tortoises)", "protective sports equipment (public texts)"],
+    "keywords": ["shell", "carapace", "plates", "armour", "segmented", "gaps", "back", "壳", "甲", "甲片", "分片", "缝"],
+    "related": ["biomechanical", "marc-newson", "military-heavy"],
+    "differs_from": [
+      "against biomechanical: there a long body ringed by many narrow raised rings; here a short high dome made of a few wide plates, each lapping over the next.",
+      "against marc-newson: there a long waisted body, its panels told only by rows of rivets; here no fixings, the plates themselves lap.",
+      "against military-heavy: there flat chamfered plates and bolts on a hard box; here curved plates over a dome, no fixings."
+    ],
+    "works": [
+      {"name": "Natural carapaces", "by": "nature (arthropods, armadillos)", "features": ["broad hard plates over a soft body, gaps where it flexes", "the underside left soft"]}
+    ],
+    "sources": ["natural history texts on shells and carapaces"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [1.7, 1.3, 1],
+    "direction": "long",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "body"},
+      {"op": "body", "name": "plated dome", "round": 0.95, "nose": 0.45, "tail": 0.45, "flat": 1.0, "segments": 4, "note": "a high dome on a flat underside, made of four wide plates each lapping over the next"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0.3,
+    "kind": "mixed",
+    "tiers": 1,
+    "first": 0.42,
+    "ratio": 0.3,
+    "min_radius": 0.1,
+    "continuity": "G1"
+  },
+  "seams": {
+    "density": "medium",
+    "direction": "across",
+    "width": 0.07,
+    "zone": "spread",
+    "details": ["panel"]
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "satin",
+    "texture": "smooth",
+    "colour": "#7a5a3a",
+    "prompt": "glossy dark amber plates over a matte soft body, narrow dark gaps between the plates, natural daylight"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "hand"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "pieces", "min": 3, "what": "a few plates", "what_zh": "几片甲"},
+      {"measure": "elongation", "max": 2.2, "what": "short and wide", "what_zh": "短而宽"},
+      {"measure": "upright", "max": 0.9, "what": "low", "what_zh": "低"},
+      {"measure": "symmetry_planes", "min": 1, "what": "symmetric left and right", "what_zh": "左右对称"}
+    ]
+  }
+}

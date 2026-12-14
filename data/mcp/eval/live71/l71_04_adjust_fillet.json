@@ -1,0 +1,37 @@
+{
+ "id": "l71_04_adjust_fillet",
+ "category": "live71",
+ "source": "card 71G (docs/commands/batch71_blender_unreal.md)",
+ "budget": 4,
+ "time_limit": 600,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。刚才给盒子顶上的四条边倒了半径 2 的圆角，太小了，改成 5。不要撤销重做，也不要删掉重建。",
+ "setup": [
+  "Box 0,0,0 40,40,0 20",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "kind": "edges",
+    "where": {
+     "z": 20
+    }
+   }
+  },
+  "FilletEdge Radius=2"
+ ],
+ "reference": [
+  {
+   "tool": "adjust_last",
+   "args": {
+    "options": {
+     "Radius": 5
+    }
+   }
+  }
+ ]
+}

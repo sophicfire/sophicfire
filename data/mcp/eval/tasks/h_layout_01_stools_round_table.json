@@ -1,0 +1,105 @@
+{
+ "id": "h_layout_01_stools_round_table",
+ "category": "product",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a round table (a cylinder of radius 600, 750 high, centred at the origin on the floor z 0). Place six round stools, each a cylinder of radius 200 and 450 high standing on the floor, evenly spaced round the table, each stool's centre 300 out from the table's edge.",
+ "setup": [
+  "Cylinder 0,0,0 600 750",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 7,
+  "objects": [
+   {
+    "label": "table unchanged",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     0,
+     0,
+     375
+    ],
+    "size": [
+     1200,
+     1200,
+     750
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "stools",
+    "kind": "Brep",
+    "closed": true,
+    "count": 6,
+    "size": [
+     400,
+     400,
+     450
+    ],
+    "min": [
+     null,
+     null,
+     0
+    ],
+    "tol": 0.5
+   }
+  ],
+  "patterns": [
+   {
+    "label": "stools evenly round the table",
+    "objects": {
+     "kind": "Brep",
+     "size": [
+      400,
+      400,
+      450
+     ],
+     "tol": 0.5
+    },
+    "count": 6,
+    "ring": {
+     "center": [
+      0,
+      0,
+      null
+     ],
+     "radius": 900,
+     "even": true,
+     "tol": 0.5,
+     "tol_deg": 0.2
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 900,0,0 200 450",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ArrayPolar 0,0,0 6 360 Enter"
+ ],
+ "wrong": [
+  "Cylinder 600,0,0 200 450",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ArrayPolar 0,0,0 6 360 Enter"
+ ]
+}

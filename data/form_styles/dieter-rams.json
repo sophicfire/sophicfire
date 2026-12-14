@@ -1,0 +1,87 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): Dieter Rams as a reference only. His publicly stated principles and the method of a few well-known works, in our own words; never a product's shape, dimensions, brand or logo.",
+  "id": "dieter-rams",
+  "parent": "restrained-industrial",
+  "about": {
+    "name": "Dieter Rams",
+    "name_zh": "迪特·拉姆斯",
+    "aliases": ["Rams", "less but better", "weniger aber besser", "拉姆斯", "少而精"],
+    "family": "hard-surface",
+    "period": "1955-1995",
+    "summary": "As little design as possible: a quiet low box with one small radius on every edge, a strict grid of identical perforations over most of its top and the controls grouped apart in a small grid of identical round buttons.",
+    "summary_zh": "尽可能少的设计：一个安静的矮盒子，每条边同一个小圆角，顶面大部分是一块严格方格的穿孔阵列，控制件另成一区，一小方阵一样的圆钮。",
+    "features": [
+      "one quiet low box, every edge the same small radius: the box stays a box (one radius, no tiers)",
+      "a strict grid of identical small perforations over most of the top, rows and columns aligned to the edges",
+      "the controls grouped by function in a field of their own, a small grid of identical round buttons apart from the perforations",
+      "no split line, no tray, no ornament: order comes from the grids alone",
+      "neutral off-white with one accent colour on a control (said in the words; the shape is one colour)"
+    ],
+    "features_zh": [
+      "一个安静的矮盒子，每条边同一个小圆角：盒子还是盒子（一种半径，不分级）",
+      "顶面大部分是一块严格方格的穿孔阵列，孔一样大、行列对齐边",
+      "控制件按功能另成一区，一小方阵一样的圆钮，和穿孔分开",
+      "没有分缝线、没有托盘、没有装饰：秩序只来自方格",
+      "中性的米白，控制件上一处强调色（只写在说明里；形体是一种颜色）"
+    ],
+    "principles": [
+      "Good design is as little design as possible: back to the essential, nothing added for show.",
+      "Good design makes a product understandable: the controls say what they do by where they are and how they are grouped.",
+      "Good design is unobtrusive and honest: plain surfaces, neutral colours, the one accent colour on a control.",
+      "Order by a system: identical elements in rows and grids, spaced evenly, aligned to the body's edges.",
+      "Tight radii, the same on every corner: the box stays a box."
+    ],
+    "references": ["Dieter Rams"],
+    "keywords": ["Rams", "less but better", "ten principles", "functionalism", "grid", "controls", "buttons", "拉姆斯", "少而精", "功能主义", "按钮", "栅格"],
+    "related": ["restrained-industrial", "consumer-unibody", "scifi-panelling"],
+    "differs_from": [
+      "against restrained-industrial: the parent is a thick golden block with tiered radii, a split line and one plain recessed panel; here a low box with one small radius everywhere, no split line, no tray, and its top ordered by a strict grid of perforations and a field of identical buttons.",
+      "against consumer-unibody: there one big soft radius and a flush face with nothing on it; here a crisp box with small radii whose working parts can be counted.",
+      "against scifi-panelling: there detail is crowded into one end of a faceted shell as hatches, studs and plates; here every element is identical and in a grid, on a quiet rounded box."
+    ],
+    "works": [
+      {"name": "Radio-phonograph with a clear lid (1950s)", "by": "Dieter Rams", "features": ["a light box whose top is a single clear panel", "the controls in one strip on the face, the rest plain"]},
+      {"name": "Pocket calculator (1970s)", "by": "Dieter Rams", "features": ["a grid of identical round buttons, slightly domed, the function keys told by colour alone"]},
+      {"name": "Modular shelving system (1960)", "by": "Dieter Rams", "features": ["one profile and one fixing repeated, so the system grows without new parts"]}
+    ],
+    "sources": ["Dieter Rams, ten principles for good design (public talks and texts)", "Dieter Rams, Less but Better (public text)"]
+  },
+  "massing": {
+    "base": "box",
+    "proportion": [2.4, 1.5, 0.5],
+    "direction": "long",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "low box", "note": "a low box, wider than the golden block, half as high"},
+      {"op": "fillet", "name": "one radius", "on": "all", "size": 0.14, "note": "the same small radius on every edge: one tier, the box stays a box"},
+      {"op": "perforate", "name": "grille", "on": "top", "pattern": "grid", "count": 7, "rows": 4, "at": 0.08, "span": 0.5, "margin": 0.18, "size": 0.24, "depth": 0.25, "note": "a strict grid of identical small holes over most of the top, aligned to the edges"},
+      {"op": "boss", "name": "controls", "on": "top", "pattern": "grid", "count": 2, "rows": 2, "at": 0.76, "span": 0.12, "margin": 0.32, "size": 0.3, "depth": 0.1, "note": "the controls apart, grouped by function: a small grid of identical round buttons"}
+    ]
+  },
+  "edges": {
+    "tiers": 1,
+    "first": 0.14,
+    "ratio": 1,
+    "min_radius": 0.1
+  },
+  "seams": {
+    "density": "none",
+    "zone": "one",
+    "details": ["vent", "boss"]
+  },
+  "surface": {
+    "colour": "#e4e1da",
+    "prompt": "off-white and light grey plastic, one small accent colour on a control, plain even daylight, functional and calm"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "pits", "min": 20, "what": "a strict grid of identical small perforations", "what_zh": "严格方格的一片小孔"},
+      {"measure": "bosses", "min": 3, "what": "controls grouped as a small grid of identical round buttons", "what_zh": "一小方阵一样的圆钮"},
+      {"measure": "seam_lines", "max": 0, "what": "no split line", "what_zh": "没有分缝线"},
+      {"measure": "recesses", "max": 0, "what": "no recessed tray", "what_zh": "没有凹进的托盘"},
+      {"measure": "flatness", "min": 2.4, "what": "a low box", "what_zh": "矮盒子"}
+    ]
+  }
+}

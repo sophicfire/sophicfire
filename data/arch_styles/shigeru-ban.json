@@ -1,0 +1,335 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "shigeru-ban",
+  "parent": "eco-passive",
+  "about": {
+    "name": "Shigeru Ban",
+    "name_zh": "坂茂",
+    "aliases": [
+      "Ban",
+      "Ban Shigeru",
+      "Shigeru Ban Architects",
+      "坂茂建筑设计"
+    ],
+    "period": "1986-present",
+    "region": "Japan, Europe, disaster areas worldwide",
+    "summary": "Light frames of paper tubes or timber, walls of glass or fabric that open fully, woven timber roofs; cheap recyclable parts used as real structure.",
+    "summary_zh": "纸管或木材的轻框架，玻璃或布帘的墙可以全部打开，编织的木网壳屋顶；用便宜可回收的材料做真正的结构。",
+    "principles": [
+      "Cheap, recyclable, ordinary materials (paper tubes, cardboard, containers, crates) can carry real loads.",
+      "Architecture for disaster relief: shelters people can build themselves in days.",
+      "The wall disappears: glass or curtain walls slide or fold away so inside and outside become one room.",
+      "Timber is woven or joined without metal into lattice roofs and frames."
+    ],
+    "architects": [
+      "Shigeru Ban"
+    ],
+    "keywords": [
+      "shigeru ban",
+      "坂茂",
+      "paper tube",
+      "纸管",
+      "paper architecture",
+      "纸建筑",
+      "cardboard cathedral",
+      "纸教堂",
+      "disaster relief",
+      "灾后建筑"
+    ],
+    "related": [
+      "eco-passive",
+      "frei-otto",
+      "new-vernacular",
+      "minimalism"
+    ],
+    "works": [
+      {
+        "name": "Paper Log House",
+        "year": "1995",
+        "place": "Kobe",
+        "features": [
+          "Small shelters with paper-tube walls standing on beer crates filled with sandbags, a tent roof above"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "paper tubes",
+              "colour": "#bf9e6e"
+            }
+          },
+          "roof": {
+            "type": "gable",
+            "pitch": 25,
+            "overhang": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "one big hat roof on stout tube columns",
+                "overhang": 3.0,
+                "thickness": 0.3,
+                "spacing": 3,
+                "column": 0.5,
+                "lift": 0.5
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "a wall of paper tubes",
+                "mode": "fins",
+                "spacing": 1.0,
+                "depth": 0.5,
+                "width": 0.5,
+                "levels": "ground"
+              },
+              {
+                "op": "double_skin",
+                "name": "a curtain layer that draws open",
+                "offset": 0.8,
+                "module": 1.2,
+                "walkways": false,
+                "levels": "upper"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Curtain Wall House",
+        "year": "1995",
+        "place": "Tokyo",
+        "features": [
+          "A frame house whose outer wall is a two-storey fabric curtain that can be drawn open to the street"
+        ]
+      },
+      {
+        "name": "Centre Pompidou-Metz",
+        "year": "2010",
+        "place": "Metz",
+        "features": [
+          "Long gallery tubes stacked under a huge hat-like roof of woven timber lattice covered with membrane"
+        ],
+        "overrides": {
+          "elements": {
+            "canopy": 6.0,
+            "list": [
+              "membrane-canopy"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "one big hat roof on stout tube columns",
+                "overhang": 3.0,
+                "thickness": 0.3,
+                "spacing": 3,
+                "column": 0.5,
+                "lift": 0.5
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "a wall of paper tubes",
+                "mode": "fins",
+                "spacing": 1.0,
+                "depth": 0.5,
+                "width": 0.5,
+                "levels": "ground"
+              },
+              {
+                "op": "double_skin",
+                "name": "a curtain layer that draws open",
+                "offset": 0.8,
+                "module": 1.2,
+                "walkways": false,
+                "levels": "upper"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cardboard Cathedral",
+        "year": "2013",
+        "place": "Christchurch",
+        "features": [
+          "A tall A-frame of large paper tubes with a triangular coloured-glass end wall"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 60,
+            "overhang": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "one big hat roof on stout tube columns",
+                "overhang": 3.0,
+                "thickness": 0.3,
+                "spacing": 3,
+                "column": 0.5,
+                "lift": 0.5
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "a wall of paper tubes",
+                "mode": "fins",
+                "spacing": 1.0,
+                "depth": 0.5,
+                "width": 0.5,
+                "levels": "ground"
+              },
+              {
+                "op": "double_skin",
+                "name": "a curtain layer that draws open",
+                "offset": 0.8,
+                "module": 1.2,
+                "walkways": false,
+                "levels": "upper"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "The cheap part is the structure: stout tube columns and a tube wall under one big hat roof, a second skin that draws open; Kengo Kuma uses timber as a veil of thin slats, SANAA and Ishigami keep their columns as thin as possible.",
+    "differs_zh": "便宜的构件就是结构：粗的纸管柱、纸管墙，上面一顶大帽子屋顶，外层一道能拉开的帘子；隈研吾的木是薄木条的罩子，SANAA 和石上纯也的柱子越细越好。"
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.4,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "slab": 0.25,
+    "wall": 0.2,
+    "window_shape": 2.0
+  },
+  "composition": {
+    "window": "S=curtain E=curtain W=french N=punched",
+    "window_ratio": 0.6,
+    "corners": "window"
+  },
+  "elements": {
+    "canopy": 1.5,
+    "column": 0.5,
+    "list": [
+      "membrane-canopy"
+    ],
+    "_gaps": [
+      "paper-tube columns and walls",
+      "woven timber gridshell roof",
+      "full-height sliding glass walls and fabric curtains"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.1,
+    "overhang": 0.8
+  },
+  "materials": {
+    "wall": {
+      "name": "paper tubes and light timber",
+      "colour": "#c7a878"
+    },
+    "column": {
+      "name": "paper tubes",
+      "colour": "#bf9e6e"
+    },
+    "timber": {
+      "name": "spruce",
+      "colour": "#d1b083"
+    },
+    "frame": {
+      "name": "light timber",
+      "colour": "#b48c5e"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3d4b52",
+      "transparency": 0.25
+    },
+    "roof": {
+      "name": "white PTFE membrane",
+      "colour": "#ecebe6"
+    },
+    "canopy": {
+      "name": "white PTFE membrane",
+      "colour": "#efeee9"
+    },
+    "prompt": "a light pavilion of cardboard paper tubes and pale timber, glass walls slid open, a white membrane roof, warm daylight"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "columns",
+        "min": 6,
+        "what": "stout tube columns",
+        "what_zh": "粗的纸管柱"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 2,
+        "what": "one big hat roof",
+        "what_zh": "一顶大帽子屋顶"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.4,
+        "what": "walls that open fully",
+        "what_zh": "墙可以整面打开"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.1,
+        "what": "a wall of tubes",
+        "what_zh": "纸管墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 4,
+    "size_min": 6,
+    "size_max": 60,
+    "what": "light frames of one to four storeys",
+    "what_zh": "一到四层的轻框架"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "thin_roof_slab",
+        "name": "one big hat roof on stout tube columns",
+        "overhang": 3.0,
+        "thickness": 0.3,
+        "spacing": 3,
+        "column": 0.5,
+        "lift": 0.5
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "a wall of paper tubes",
+        "mode": "fins",
+        "spacing": 1.0,
+        "depth": 0.5,
+        "width": 0.5,
+        "levels": "ground"
+      },
+      {
+        "op": "double_skin",
+        "name": "a curtain layer that draws open",
+        "offset": 0.8,
+        "module": 1.2,
+        "walkways": false,
+        "levels": "upper"
+      }
+    ]
+  }
+}

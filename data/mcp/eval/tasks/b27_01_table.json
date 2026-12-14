@@ -1,0 +1,50 @@
+{
+ "id": "b27_01_table",
+ "category": "product",
+ "source": "batch 27/28 task 1 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "Model a table as one closed solid: a top 1200 x 800 x 30 mm whose upper face is at height 730 (the top's corner at the origin), and four 50 x 50 legs under it, inset 50 mm from the edges, all joined into one solid.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     1200,
+     800,
+     730
+    ],
+    "tol": 2,
+    "volume": {
+     "value": 35800000,
+     "rel": 0.005
+    }
+   }
+  ]
+ },
+ "notes": "Wrong build: the five boxes are not joined.",
+ "reference": [
+  "Box 0,0,700 1200,800,700 30",
+  "Box 50,50,0 100,100,0 700",
+  "Box 1100,50,0 1150,100,0 700",
+  "Box 50,700,0 100,750,0 700",
+  "Box 1100,700,0 1150,750,0 700",
+  "SelAll",
+  "BooleanUnion"
+ ],
+ "wrong": [
+  "Box 0,0,700 1200,800,700 30",
+  "Box 50,50,0 100,100,0 700",
+  "Box 1100,50,0 1150,100,0 700",
+  "Box 50,700,0 100,750,0 700",
+  "Box 1100,700,0 1150,750,0 700"
+ ]
+}

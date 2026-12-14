@@ -1,0 +1,187 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "waffle_ribs",
+  "name": "Sliced ribs (waffle, two ways)",
+  "name_zh": "切片肋（华夫格，双向）",
+  "family": "ribs",
+  "always": false,
+  "summary": "Two families of flat ribs cut from the form by parallel planes and slotted together.",
+  "summary_zh": "两组平行平面从形态上切出的平板肋，互相插接。",
+  "why": "any form, even an irregular one, can be sliced into flat ribs that are easy to cut and assemble.",
+  "why_zh": "再不规则的形态也能切成平板肋，好加工好拼装。",
+  "fit": {
+    "curvature": {
+      "positive": 0.6,
+      "negative": 0.6,
+      "single": 0.6,
+      "flat": 0.4
+    },
+    "span_m": {
+      "min": 2,
+      "best": [
+        4,
+        30
+      ],
+      "max": 50
+    },
+    "rise_span": {
+      "min": 0.0,
+      "best": [
+        0.05,
+        1.5
+      ],
+      "max": 3.0
+    },
+    "support": {
+      "edge": 0.7,
+      "points": 0.6,
+      "little": 0.2,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 1.0
+    },
+    "floors": 0.0,
+    "central_opening": 0.3,
+    "deviation": 0.3,
+    "mixed": 0.6,
+    "fragmented": 0.3
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "span_m",
+        "op": ">",
+        "value": 30
+      },
+      "text": "Waffle ribs over {span} get heavy: a primary structure inside may be needed.",
+      "text_zh": "跨度 {span} 时华夫格肋会很重：里面可能要主结构。"
+    },
+    {
+      "if": {
+        "feature": "share_flat",
+        "op": ">",
+        "value": 0.5
+      },
+      "text": "Mostly flat ({flat}): a waffle slab or a grid of beams is simpler.",
+      "text_zh": "大部分是平的（{flat}）：做华夫板或井字梁更简单。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Very long spans; forms that need to look light from inside (the ribs are deep).",
+      "text_zh": "超大跨度；要从里面看起来很轻的形态（肋很高）。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "timber",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Rib depth (CLT or LVL)",
+          "member_zh": "肋高（CLT 或 LVL）",
+          "of": "span",
+          "divisor": [
+            15,
+            25
+          ],
+          "min_mm": 200
+        },
+        {
+          "member": "Rib spacing",
+          "member_zh": "肋间距",
+          "of": "fixed",
+          "mm": [
+            600,
+            1500
+          ]
+        }
+      ]
+    },
+    {
+      "material": "steel",
+      "sizes": [
+        {
+          "member": "Plate rib depth",
+          "member_zh": "钢板肋高",
+          "of": "span",
+          "divisor": [
+            20,
+            30
+          ],
+          "min_mm": 150
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Rib depth (CLT or LVL)",
+          "Plate rib depth"
+        ],
+        "what": "the rib plates' depth",
+        "what_zh": "肋板高"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.5
+      },
+      "support_spacing_m": {
+        "max": 20
+      },
+      "span_m": {
+        "max": 30
+      },
+      "panel_m": {
+        "min": 0.5,
+        "max": 1.6
+      }
+    },
+    "continuous": [
+      "rib"
+    ],
+    "panels": "none"
+  },
+  "draw": {
+    "grid": "parallel slices in two directions",
+    "spacing_m": [
+      0.6,
+      1.5
+    ],
+    "members": "flat ribs, slotted",
+    "supports": "ribs to the ground"
+  },
+  "references": [
+    {
+      "name": "Metropol Parasol, Seville",
+      "author": "J. Mayer H., Arup",
+      "year": 2011,
+      "note": "Large timber waffle of slotted LVL ribs.",
+      "note_zh": "插接 LVL 肋组成的大型木华夫格。",
+      "why": "A huge waffle of slotted timber ribs, each one different, cut from one digital model.",
+      "why_zh": "巨大的开槽木肋华夫格，每片都不一样，按同一个数字模型切出来。"
+    },
+    {
+      "name": "Serpentine Gallery Pavilion 2005",
+      "author": "Álvaro Siza, Eduardo Souto de Moura, Cecil Balmond",
+      "year": 2005,
+      "note": "Timber grid of slotted beams.",
+      "note_zh": "插接木梁组成的网格。",
+      "why": "Slotted timber beams lock into one another; the pattern is the structure.",
+      "why_zh": "开槽木梁互相咬合；图案就是结构。"
+    },
+    {
+      "name": "Neue Nationalgalerie, Berlin",
+      "author": "Ludwig Mies van der Rohe",
+      "year": 1968,
+      "note": "A square grid of deep steel beams on eight columns.",
+      "note_zh": "八根柱子上一张方形的深钢梁网格。",
+      "why": "Ribs both ways in one deep grid span a column-free hall: the two-way waffle in steel.",
+      "why_zh": "双向的肋组成一张深网格，跨过没有柱子的大厅：钢做的双向华夫格。"
+    }
+  ]
+}

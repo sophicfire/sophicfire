@@ -1,0 +1,108 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 4
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 3.5
+     }
+    ]
+   },
+   "props": {
+    "name": "levels"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "text.format",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Format": [
+     {
+      "t": "Level at {0} m"
+     }
+    ]
+   },
+   "props": {
+    "name": "line"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "text.join",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Separator": [
+     {
+      "t": " | "
+     }
+    ]
+   },
+   "props": {
+    "name": "all"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "text.length",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "chars"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 2,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Text",
+   "to": 3,
+   "in": "Texts"
+  },
+  {
+   "from": 3,
+   "out": "Result",
+   "to": 4,
+   "in": "Text"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Numbers",
+   "members": [1],
+   "note": "Four floor levels, 3.5 apart.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Words",
+   "members": [2, 3, 4],
+   "note": "Format puts A where {0} is; Join takes the whole list; Text Length counts.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

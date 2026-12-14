@@ -1,0 +1,28 @@
+{
+  "_note": "Card BASE (docs/commands/base_surface.md): a clean base surface first, details on top. ConformTo (BASE-A) puts the selected details onto a guide (the base surface) as a Conform modifier layer, so they follow the base when it changes. SectionCage (card CAGE, docs/commands/section_cage.md) makes the base mesh / body cage from a table of sections planned up front: a car, product or organic base mesh with even loops end to end. FormHandle and FitBase (BASE-C) adjust the base as a whole: overall sizes, a section, taper/twist/lean/bow, named sets of points; and a lean cage fitted to a reference as a whole. In Tools > Live Modeling after Select References, and buttons on the Live tab with their own icons. GeneratorSliders (card GENSLIDER, docs/commands/code_generators.md §10) brings the Generator Sliders panel forward (panel column): the selected generator object's parameters as sliders; after Run Generator in the menu and on the Run Generator button's right click.",
+  "commands": [
+    {"id": "tools.conform_to", "name": "ConformTo", "status": "done"},
+    {"id": "tools.form_handle", "name": "FormHandle", "status": "done"},
+    {"id": "tools.fit_base", "name": "FitBase", "status": "done"},
+    {"id": "tools.section_cage", "name": "SectionCage", "status": "done"},
+    {"id": "tools.run_generator", "name": "RunGenerator", "status": "done"},
+    {"id": "tools.generator_sliders", "name": "GeneratorSliders", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.tools_live_modeling", "name": "ConformTo", "label": "Conform to Guide", "after": "tools.sel_references"},
+    {"menu": "menu.tools_live_modeling", "name": "FormHandle", "label": "Form Handle", "after": "tools.conform_to"},
+    {"menu": "menu.tools_live_modeling", "name": "FitBase", "label": "Fit Base to Reference", "after": "tools.form_handle"},
+    {"menu": "menu.tools_live_modeling", "name": "SectionCage", "label": "Section Cage", "after": "tools.fit_base"},
+    {"menu": "menu.tools_live_modeling", "name": "RunGenerator", "label": "Run Generator", "after": "tools.section_cage"},
+    {"menu": "menu.tools_live_modeling", "name": "GeneratorSliders", "label": "Generator Sliders", "after": "tools.run_generator"}
+  ],
+  "buttons": {
+    "tb.live": [
+      {"left": "tools.conform_to", "right": null, "label": "Conform the selected details to a guide (the base surface): they stay on it and follow it when it changes", "right_label": null},
+      {"left": "tools.form_handle", "right": null, "label": "Adjust the SubD base as a whole: sizes, a section, taper, twist, lean, bow, or a named set of points", "right_label": null},
+      {"left": "tools.fit_base", "right": null, "label": "Fit the lean SubD base to the reference as a whole (the cage moves together, kept fair)", "right_label": null},
+      {"left": "tools.section_cage", "right": null, "label": "Base mesh / body cage from a table of sections: a quad SubD cage for a product, a sculpture or an organic body (stations along it, a half mirrored, caps, creases and recesses by name)", "right_label": null},
+      {"left": "tools.run_generator", "right": "tools.generator_sliders", "label": "Run a code generator kept in the model: its parameters typed, what it makes re-made in place (ids kept) when a value changes", "right_label": "Generator Sliders: the selected generator object's parameters as sliders; a change runs it again in place"}
+    ]
+  }
+}

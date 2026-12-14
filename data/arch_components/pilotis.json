@@ -1,0 +1,57 @@
+{
+  "id": "pilotis",
+  "kind": "column",
+  "family": "modern",
+  "name": "Pilotis",
+  "name_zh": "底层柱",
+  "describe": "A slender round post lifting a building off the ground (pilotis); the module is a decimetre.",
+  "describe_zh": "把楼架离地面的细圆柱；模数 = 1 分米。",
+  "aliases": [
+    "pilotis",
+    "piloti",
+    "底层柱",
+    "架空柱"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "shape": {
+      "type": "choice",
+      "choices": [
+        "round",
+        "square",
+        "cross",
+        "h"
+      ],
+      "default": "round",
+      "what": "its section"
+    },
+    "size": {
+      "type": "number",
+      "default": 4,
+      "what": "across"
+    },
+    "height": {
+      "type": "number",
+      "default": 35,
+      "what": "its height"
+    }
+  },
+  "instance": [
+    "height",
+    "size"
+  ],
+  "recipe": {
+    "builder": "style.post",
+    "args": {
+      "shape": "$shape",
+      "size": "$size",
+      "height": "$height"
+    }
+  }
+}

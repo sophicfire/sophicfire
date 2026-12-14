@@ -1,0 +1,55 @@
+Sophicfire
+Copyright (c) 2026 Wendong Wang
+
+Sophicfire is free and open-source software, licensed under the Mozilla Public License, version 2.0 (MPL-2.0).
+The full text is in the file LICENSE, and at https://mozilla.org/MPL/2.0/.
+Its source code is kept in git; the project's first commit is dated 2026-11-06.
+
+Trademarks
+----------
+"Sophicfire" and the Sophicfire logo are trademarks of Wendong Wang.
+The MPL-2.0 grants no rights in the trademarks, service marks or logos of any contributor (section 2.3 of the licence).
+A modified version, or a version distributed by someone else, must use another name and another logo. It may say,
+truthfully, that it is based on Sophicfire, and it must keep this NOTICE and the copyright lines in the source files.
+
+Third-party components
+----------------------
+Sophicfire uses the components below, each under its own licence. Their licence texts ship with the program.
+
+openNURBS 8 (Robert McNeel & Associates)
+  Reading and writing .3dm files, NURBS geometry. Source in third_party/opennurbs (git submodule), linked statically.
+  Licence: the openNURBS licence, third_party/opennurbs/LICENSE (permissive; "as is", no warranty).
+  One file, opennurbs_revsurface.cpp, is compiled from a copy with one loop bound corrected (see CMakeLists.txt).
+  It contains:
+  - zlib 1.2.3 (Jean-loup Gailly and Mark Adler). Licence: the zlib licence (in the same LICENSE file).
+  - On Linux and Android builds only (not built on macOS): FreeType 2.6.3 (the FreeType Project; the FreeType
+    Project License, or GPL-2.0, at the user's choice) and a UUID library (Theodore Ts'o; a BSD-style licence,
+    third_party/opennurbs/android_uuid/COPYING).
+
+Qt 6 (The Qt Company Ltd. and other contributors)
+  Windows, widgets, OpenGL, SVG, network, printing, translations, and Qt Qml's JavaScript engine.
+  Licence: GNU LGPL 3.0 (only LGPL modules are used). Linked dynamically; the user may replace it with a Qt of their own.
+  Qt's own third-party notices: https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+Open CASCADE Technology 7.9 (Open Cascade SAS) - optional
+  Solid fillets, chamfers, Booleans and offsets.
+  Licence: GNU LGPL 2.1 with the Open CASCADE exception. Linked dynamically, unmodified; bundled in
+  Sophicfire.app/Contents/Frameworks with its licence and where to get its source.
+
+oneTBB 2022 (UXL Foundation, formerly Intel) - with Open CASCADE Technology
+  Licence: Apache License 2.0. Linked dynamically, unmodified.
+
+Noto Sans SC (Adobe, Google)
+  The diagrams' Chinese font. Licence: SIL Open Font License 1.1, assets/fonts/OFL-NotoSansSC.txt.
+  Subset to the characters used (about 7970); otherwise unmodified, file renamed.
+
+IBM Plex Mono (IBM Corp.)
+  The diagrams' monospaced font. Licence: SIL Open Font License 1.1, assets/fonts/OFL-IBMPlexMono.txt. Unmodified.
+
+Sparkle 2.11 (the Sparkle Project) - checking for updates, in packaged copies
+  Licence: MIT, with its external components' own permissive licences. Linked dynamically, unmodified; bundled in
+  Sophicfire.app/Contents/Frameworks, its licence in Contents/Resources/ThirdParty/Sparkle.
+
+THIRD_PARTY_NOTICES.md gives the same list in Chinese, with how each component is used.
+
+Rhinoceros is a registered trademark of Robert McNeel & Associates. Sophicfire is not affiliated with McNeel.

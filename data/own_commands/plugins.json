@@ -1,0 +1,11 @@
+{
+  "_note": "docs/commands/plugins.md (batch 23): PlugInManager (view.plug_in_manager, Rhino's name; batch 20 made it) is the Plugin Manager for plugins people install; it is also put at the end of the Tools menu (tools/registry/build_registry.py: menu_items).",
+  "menu_items": [
+    {
+      "menu": "menu.tools",
+      "name": "PlugInManager",
+      "label": "Plugin Manager",
+      "separator_before": true
+    }
+  ]
+}

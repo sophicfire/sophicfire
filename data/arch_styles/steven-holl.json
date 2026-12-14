@@ -1,0 +1,338 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "steven-holl",
+  "parent": "neo-modern",
+  "about": {
+    "name": "Steven Holl",
+    "name_zh": "斯蒂芬·霍尔",
+    "aliases": [
+      "Holl",
+      "Steven Holl Architects",
+      "霍尔",
+      "斯蒂芬·霍尔",
+      "史蒂芬·霍尔"
+    ],
+    "period": "1976-present",
+    "region": "United States, worldwide",
+    "summary": "Porous volumes of translucent glass planks or perforated metal, cut by voids, glowing like lanterns at night; light and the body's experience shape the form.",
+    "summary_zh": "多孔的体量，用半透明槽形玻璃或穿孔金属，被空洞切开，夜里像灯笼一样发光；光线和身体体验塑造形式。",
+    "differs": "A porous body: voids cut through the mass and walls pierced by many small openings, glowing like a lantern. Against Nouvel the porosity is cut into the volume itself, not hung in front as a screen; against MVRDV the voids are carved, not pixels pushed out.",
+    "differs_zh": "多孔的体：体块被空洞穿过，墙上开很多小口，像灯笼一样发光。和努维尔比，多孔是挖在体块里的，不是挂在前面的屏；和 MVRDV 比，空洞是挖出来的，不是推出的像素。",
+    "principles": [
+      "Phenomenology: design for how space, light, material and sound are felt by the moving body.",
+      "Each project starts from a concept drawn in small watercolours.",
+      "Porosity: perforate, sponge-like volumes with holes and voids for light and air.",
+      "Translucent channel glass and lantern-like volumes glow at night.",
+      "Intertwining: link building, landscape and the city with bridges and loops."
+    ],
+    "architects": [
+      "Steven Holl"
+    ],
+    "keywords": [
+      "steven holl",
+      "holl",
+      "霍尔",
+      "斯蒂芬·霍尔",
+      "phenomenology",
+      "现象学",
+      "channel glass",
+      "槽形玻璃",
+      "linked hybrid",
+      "当代MOMA",
+      "nelson-atkins",
+      "多孔性"
+    ],
+    "related": [
+      "neo-modern",
+      "minimalism",
+      "jean-nouvel",
+      "tadao-ando"
+    ],
+    "works": [
+      {
+        "name": "Bloch Building, Nelson-Atkins Museum",
+        "year": "2007",
+        "place": "Kansas City",
+        "features": [
+          "Five translucent glass lenses stepping down a lawn beside the old stone museum, glowing at night"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "translucent channel glass",
+              "colour": "#dfe5e3"
+            }
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.9
+          },
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "double_skin",
+                "name": "translucent channel-glass lanterns",
+                "offset": 0.6,
+                "module": 0.6,
+                "walkways": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Linked Hybrid",
+        "year": "2009",
+        "place": "Beijing",
+        "features": [
+          "Eight towers joined high up by a loop of glass skybridges, a punched-window grid with coloured window reveals"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.3
+          },
+          "materials": {
+            "wall": {
+              "name": "white panels with coloured reveals",
+              "colour": "#eae9e5"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pierced_void",
+                "name": "towers linked by bridges across a void",
+                "width": 0.3,
+                "back": 0.3
+              },
+              {
+                "op": "scattered_openings",
+                "name": "windows with coloured reveals",
+                "density": 4,
+                "sizes": [
+                  0.8,
+                  1.6
+                ],
+                "wall": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Simmons Hall, MIT",
+        "year": "2002",
+        "place": "Cambridge, Massachusetts",
+        "features": [
+          "A long sponge-like block with a dense grid of small square windows and big irregular cut-outs"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.35
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "carve",
+                "corner": "NE",
+                "width": 8,
+                "depth": 6,
+                "from": 3,
+                "to": 6
+              }
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "aluminium panels",
+              "colour": "#b4b7b9"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pierced_void",
+                "name": "large voids cut through the sponge",
+                "width": 0.15,
+                "back": 0.5
+              },
+              {
+                "op": "deep_openings",
+                "name": "a sponge of small square windows",
+                "shape": "square",
+                "size": 0.6,
+                "spacing": 1.0,
+                "wall": 0.6
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kiasma Museum",
+        "year": "1998",
+        "place": "Helsinki",
+        "features": [
+          "A curving zinc and glass body intertwining with a rectangular block, light entering from the curved roof"
+        ]
+      },
+      {
+        "name": "Chapel of St. Ignatius",
+        "year": "1997",
+        "place": "Seattle",
+        "features": [
+          "A low concrete box with several light bottles on the roof, each casting a differently coloured light inside"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "skylight",
+              "light-slot"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "scattered_openings",
+                "name": "light vessels of different sizes",
+                "density": 1.0,
+                "sizes": [
+                  0.8,
+                  2.5
+                ],
+                "wall": 0.4
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "The architect's own books on phenomenology and parallax (principles only)",
+      "Monographs on contemporary American architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.2
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "SW",
+        "width": 6,
+        "depth": 4,
+        "from": 2,
+        "to": 4
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=curtain N=punched E=punched W=curtain",
+    "window_ratio": 0.45,
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 1.0,
+    "list": [
+      "perforated-panel",
+      "skylight"
+    ],
+    "_gaps": [
+      "translucent channel glass lantern volumes",
+      "skybridges linking towers",
+      "coloured window reveals"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "translucent channel glass",
+      "colour": "#dde3e1"
+    },
+    "metal": {
+      "name": "perforated aluminium",
+      "colour": "#b2b5b7"
+    },
+    "glass": {
+      "name": "sand-blasted glass",
+      "colour": "#a9b6b8",
+      "transparency": 0.5
+    },
+    "frame": {
+      "name": "white aluminium",
+      "colour": "#e2e3e3"
+    },
+    "slab": {
+      "name": "white concrete",
+      "colour": "#e6e5e1"
+    },
+    "prompt": "porous volumes of translucent channel glass glowing like lanterns at dusk, cut-out voids, perforated metal, a lawn, soft evening light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "opening_density",
+        "min": 2,
+        "what": "many small openings",
+        "what_zh": "很多小洞口"
+      },
+      {
+        "measure": "opening_variety",
+        "min": 0.3,
+        "what": "openings of many sizes",
+        "what_zh": "大小不一的洞口"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.2,
+        "max": 0.6,
+        "what": "glass and solid in balance",
+        "what_zh": "玻璃和实墙平衡"
+      },
+      {
+        "measure": "curved_share",
+        "max": 0.1,
+        "what": "straight-edged volumes",
+        "what_zh": "直边体块"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pierced_void",
+        "name": "a void cut through the porous mass",
+        "width": 0.2,
+        "back": 0.4
+      },
+      {
+        "op": "scattered_openings",
+        "name": "many small openings across the walls",
+        "density": 3.0,
+        "sizes": [
+          0.6,
+          2.2
+        ],
+        "wall": 0.4,
+        "on": "N E W"
+      },
+      {
+        "op": "perforated_panels",
+        "name": "perforated metal on the sun side",
+        "shape": "round",
+        "hole": 0.3,
+        "spacing": 0.7,
+        "panel": 2.4,
+        "offset": 0.3,
+        "on": "S",
+        "levels": "upper",
+        "optional": true
+      }
+    ]
+  }
+}

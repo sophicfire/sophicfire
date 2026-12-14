@@ -1,0 +1,49 @@
+{
+ "id": "art-deco",
+ "hash": "240e2264f9205382",
+ "name": "Art Deco",
+ "name_zh": "装饰艺术",
+ "kind": "style",
+ "metal": "Platinum 950",
+ "passed": 20,
+ "total": 20,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 8.5399999999999991,
+   "carats": 0.85199999999999998,
+   "stones": 25
+  },
+  {
+   "piece": "pendant",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 9.3900000000000006,
+   "carats": 2.343,
+   "stones": 41
+  },
+  {
+   "piece": "earrings",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 7.9900000000000002,
+   "carats": 2.4380000000000002,
+   "stones": 46
+  },
+  {
+   "piece": "bangle",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 58.130000000000003,
+   "carats": 2.4460000000000002,
+   "stones": 49
+  }
+ ],
+ "seconds": 1.72
+}

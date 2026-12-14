@@ -1,0 +1,13 @@
+{
+ "id": "zaha-hadid-late",
+ "hash": "6f423220707b7bcf",
+ "name": "Zaha Hadid, late period (continuous flow)",
+ "name_zh": "扎哈·哈迪德后期（连续流动）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 3,
+ "misses": [],
+ "fit": "style_fit zaha-hadid-late: 3 of 3 pass\n  pass curved_share 0.943 (at least 0.5) - smooth continuous curved surfaces\n  pass window_ratio 0.145 (at most 0.6) - glass in long bands between solid strips\n  pass eave_overhang 3.08e-06 (at most 1) - no canopies: one surface\n",
+ "seconds": 0.17000000000000001
+}

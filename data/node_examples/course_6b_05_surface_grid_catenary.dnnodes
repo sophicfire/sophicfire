@@ -1,0 +1,422 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "sheet_plane"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "srf.plane",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 30
+     }
+    ],
+    "Width": [
+     {
+      "n": 30
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 40
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "u_count"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 40
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "v_count"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "cells.corners",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "mesh.from_polylines",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Tolerance": [
+     {
+      "n": 0.01
+     }
+    ]
+   },
+   "mods": {
+    "in": {
+     "Polylines": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "mesh"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "phys.meshsprings",
+   "x": 1300,
+   "y": 0,
+   "props": {
+    "name": "corners"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "slider",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.90000000000000002
+     }
+    ]
+   },
+   "props": {
+    "name": "length_ratio"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "phys.meshsprings",
+   "x": 1300,
+   "y": 758,
+   "values": {
+    "Strength": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "springs"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "slider",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": -2
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "load"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 758,
+   "props": {
+    "name": "force"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "phys.load",
+   "x": 1300,
+   "y": 908,
+   "props": {
+    "name": "weight"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "phys.anchor",
+   "x": 1560,
+   "y": 608,
+   "values": {
+    "Strength": [
+     {
+      "n": 10000
+     }
+    ]
+   },
+   "props": {
+    "name": "hold"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "phys.solver",
+   "x": 1820,
+   "y": 1516,
+   "mods": {
+    "in": {
+     "Goals": [
+      "flatten"
+     ],
+     "Goals 2": [
+      "flatten"
+     ],
+     "Goals 3": [
+      "flatten"
+     ],
+     "Goals 4": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "solver"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "phys.show",
+   "x": 1300,
+   "y": 1966,
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Surface",
+   "to": 6,
+   "in": "Surface"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 6,
+   "in": "U Count"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "V Count"
+  },
+  {
+   "from": 6,
+   "out": "Cells",
+   "to": 7,
+   "in": "Polylines"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 8,
+   "in": "Mesh"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 10,
+   "in": "Mesh"
+  },
+  {
+   "from": 9,
+   "out": "Value",
+   "to": 10,
+   "in": "Factor"
+  },
+  {
+   "from": 11,
+   "out": "Value",
+   "to": 12,
+   "in": "Factor"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 13,
+   "in": "Points"
+  },
+  {
+   "from": 12,
+   "out": "Vector",
+   "to": 13,
+   "in": "Force"
+  },
+  {
+   "from": 8,
+   "out": "Corners",
+   "to": 14,
+   "in": "Point"
+  },
+  {
+   "from": 10,
+   "out": "Goals",
+   "to": 15,
+   "in": "Goals"
+  },
+  {
+   "from": 13,
+   "out": "Goal",
+   "to": 15,
+   "in": "Goals 2"
+  },
+  {
+   "from": 14,
+   "out": "Goal",
+   "to": 15,
+   "in": "Goals 3"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 16,
+   "in": "Geometry"
+  },
+  {
+   "from": 16,
+   "out": "Goal",
+   "to": 15,
+   "in": "Goals 4"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Grid",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8],
+   "note": "Your surface (a 30 x 30 square stands in) divided 12 x 12; the cells joined into one quad mesh; its corners as anchors.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Goals",
+   "members": [9, 10, 11, 12, 13, 14],
+   "note": "Every mesh edge a spring (rest = its length x the ratio), a load along Z on every point, the anchor points held.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Solve",
+   "members": [16, 15],
+   "note": "The mesh handed in with Show comes out of the solver in its found form.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

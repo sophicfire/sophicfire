@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Clash: two ink-outlined squares overlapping at an angle, the part they share filled red -->
+  <defs><clipPath id="c"><path d="M3 9 L14 5 L18 16 L7 20 Z"/></clipPath></defs>
+  <path d="M3 9 L14 5 L18 16 L7 20 Z" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="10" y="3" width="11" height="11" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.4"/>
+  <rect x="10" y="3" width="11" height="11" fill="#DC1E1E" clip-path="url(#c)"/>
+  <path d="M3 9 L14 5 L18 16 L7 20 Z" fill="none" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>

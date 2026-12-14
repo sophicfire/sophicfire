@@ -1,0 +1,13 @@
+{
+ "id": "arts-and-crafts",
+ "hash": "b12879b9da30b8c0",
+ "name": "Arts and Crafts",
+ "name_zh": "工艺美术运动",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0
+}

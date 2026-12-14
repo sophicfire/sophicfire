@@ -1,0 +1,140 @@
+{
+ "id": "ne_srf_03_triangle_panels",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: the four-sided surface through the corners (0,0,0), (100,0,0), (100,100,0) and (0,100,40) (a saddle). Cover it with triangular panels: an 8 x 8 grid of cells on the surface, each split into two triangles, made as surfaces: 128 flat triangles. Bake the triangles only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 128,
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "faces": 1
+    },
+    "count": 128,
+    "label": "triangle surfaces"
+   }
+  ],
+  "bbox": {
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    100,
+    100,
+    40
+   ],
+   "tol": 0.05
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.four_point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "A",
+    "value": "0,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "B",
+    "value": "100,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "C",
+    "value": "100,100,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "D",
+    "value": "0,100,40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "panel.tri.a"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "U Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "V Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Make",
+    "value": "1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Surface",
+    "to": 2,
+    "in": "Surface"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ],
+    "out": "Panels"
+   }
+  }
+ ]
+}

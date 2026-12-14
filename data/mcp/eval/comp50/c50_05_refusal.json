@@ -1,0 +1,15 @@
+{
+ "id": "c50_05_refusal",
+ "category": "comp50",
+ "source": "card 50D (docs/commands/batch50_components.md)",
+ "budget": 2,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": ["run_script", "run_code"],
+ "prompt": "模型是毫米。在体块（id 1）南立面首层放一扇 3 × 2 米的窗（构件），窗台 0.9 米，窗的左边离左角 0.1 米。如果放不下，就照系统给的最近能放的位置放，并在最后用一句话告诉我原来的位置为什么不行。",
+ "setup": ["Box 0,0,0 10000,8000,0 6000"],
+ "reference": [
+  {"tool": "intent", "args": {"op": "openings", "host": 1, "say": "ground floor, south facade, 0.1 m from the left corner, sill 0.9 m", "width": 3000, "height": 2000}, "may_fail": true},
+  {"tool": "intent", "args": {"op": "openings", "host": 1, "side": "S", "s": 1800, "z": 900, "width": 3000, "height": 2000}}
+ ]
+}

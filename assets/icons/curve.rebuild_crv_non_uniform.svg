@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RebuildCrvNonUniform: an ink curve with a tight bend and a long straight run, blue knot dots close together on the bend and far apart on the straight -->
+  <path d="M2 20 L2 12 C2 4 10 4 10 12 L10 13 C10 17 14 18 22 18" stroke="#2B2F36" stroke-width="1.5" fill="none"/><g fill="#1F6FEB"><circle cx="2" cy="12" r="1.1"/><circle cx="2.9" cy="7.8" r="1.1"/><circle cx="6" cy="6" r="1.1"/><circle cx="9.1" cy="7.8" r="1.1"/><circle cx="10" cy="12" r="1.1"/><circle cx="16" cy="18" r="1.1"/><circle cx="22" cy="18" r="1.1"/><circle cx="2" cy="20" r="1.1"/></g>
+</svg>

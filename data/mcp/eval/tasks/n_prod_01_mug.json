@@ -1,0 +1,66 @@
+{
+ "id": "n_prod_01_mug",
+ "category": "product",
+ "source": "new (batch 30)",
+ "prompt": "A mug as one solid: a tube of outer radius 40 and inner radius 36 from z 0 to 100 on the Z axis, a 5 mm bottom inside it (z 0..5), and a handle: a ring with major radius 25 and tube radius 5 standing upright in the XZ plane, centred at 50,0,50, joined to the side.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min_range": [
+     [
+      -40.1,
+      -39.9
+     ],
+     [
+      -40.1,
+      -39.9
+     ],
+     [
+      -0.1,
+      0.1
+     ]
+    ],
+    "max_range": [
+     [
+      79.9,
+      80.1
+     ],
+     [
+      39.9,
+      40.1
+     ],
+     [
+      99.9,
+      100.1
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Tube 0,0,0 40 36 100",
+  "Cylinder 0,0,0 37 5",
+  "Torus 50,0,50 25 5",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Rotate3D 50,0,50 60,0,50 90",
+  "SelAll",
+  "BooleanUnion"
+ ]
+}

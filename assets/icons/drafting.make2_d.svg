@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Make2D: a small ink cube seen at a slant, a blue arrow, and its flat line drawing (a square) -->
+  <path d="M2 9 L6 7 L10 9 L10 14 L6 16 L2 14 Z M2 9 L6 11 L10 9 M6 11 L6 16" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+  <path d="M11.5 12 H15.2" stroke="#1F6FEB" stroke-width="1.4" fill="none"/><path d="M17 12 L14.6 10.4 L14.6 13.6 Z" fill="#1F6FEB"/>
+  <rect x="17.8" y="8.3" width="5" height="7.4" fill="none" stroke="#2B2F36" stroke-width="1.2"/>
+</svg>

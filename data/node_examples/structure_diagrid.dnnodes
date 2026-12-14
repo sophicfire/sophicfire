@@ -1,0 +1,130 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "srf.plane",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 30
+     }
+    ],
+    "Width": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "srf"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 16
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "u"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 16
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "v"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "struct.diagrid",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Rings": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "grid"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Surface",
+   "to": 4,
+   "in": "Surface"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "U Count"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "V Count"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface",
+   "members": [1, 2, 3],
+   "note": "A plane standing for a facade.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Members",
+   "members": [4],
+   "note": "Diagonals, rings and nodes as separate outputs.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

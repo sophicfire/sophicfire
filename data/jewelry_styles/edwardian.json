@@ -1,0 +1,165 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "edwardian",
+ "about": {
+  "name": "Edwardian",
+  "name_zh": "爱德华时期",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "periods",
+  "period": "1901-1915",
+  "region": "Britain, France",
+  "aliases": [
+   "belle epoque",
+   "garland style",
+   "爱德华",
+   "美好年代"
+  ],
+  "summary": "Light lace: a thin scalloped plate pierced with garlands of round holes, every edge beaded with milgrain, small round stones round a round centre.",
+  "summary_zh": "轻的蕾丝：薄的花边形片，镂出一圈圈花环形的圆孔，每条边都压一排米粒珠，圆形主石外围小圆钻。",
+  "features": [
+   "a thin plate pierced like lace with garlands of round holes",
+   "milgrain beading along every edge",
+   "only round stones: a round centre ringed with small ones",
+   "light: thin metal, symmetric"
+  ],
+  "features_zh": [
+   "薄片镂成蕾丝，花环形的圆孔",
+   "每条边一排米粒珠",
+   "只用圆钻：圆形主石外围一圈小钻",
+   "轻：金属薄，对称"
+  ],
+  "principles": [
+   "Metal as fine as it can be: the pierced plate is a lace, not a sheet.",
+   "Milgrain softens every edge.",
+   "Round stones only; garlands and bows are drawn by the holes."
+  ],
+  "references": [
+   "European fine jewellery of the 1900s-1910s in platinum (period reference)"
+  ],
+  "keywords": [
+   "edwardian",
+   "belle epoque",
+   "garland",
+   "milgrain",
+   "lace",
+   "platinum",
+   "爱德华",
+   "米粒边",
+   "蕾丝"
+  ],
+  "related": [
+   "art-deco",
+   "victorian"
+  ],
+  "differs_from": [
+   "against art-deco: round holes, beads and round stones, no straight steps or step cuts",
+   "against victorian: open and light, small stones round the centre, not a dense cluster of collets on a closed dome",
+   "against retro: thin and flat, no heavy rolled gold",
+   "against georgian: platinum lace, milgrain and garland swags, light and open; not closed silver cups on stems"
+  ],
+  "differs_from_zh": [
+   "对装饰艺术：圆孔、珠和圆石，没有直的台阶和阶梯切",
+   "对维多利亚：通透轻盈，主石周围是小石，不是封闭鼓面上挤满的杯镶",
+   "对复古：薄而平，没有厚重的卷金",
+   "对乔治时期：铂金蕾丝、珠边和花环垂饰，轻而通透；不是枝上封闭的银杯"
+  ],
+  "principles_zh": [
+   "金属细到不能再细：镂空的板是蕾丝，不是片。",
+   "珠边柔化每一道边。",
+   "只用圆石；花环和蝴蝶结由孔和细丝画出来。"
+  ],
+  "typical": [
+   "garland necklaces and pendants 25-45 mm, lace brooches, cluster and halo rings; milgrain beads 0.25-0.4 mm, pierced bars 0.5-0.7 mm"
+  ],
+  "typical_zh": [
+   "花环项链和 25–45 毫米的吊坠、蕾丝胸针、群镶和光环戒；珠边 0.25–0.4 毫米，镂空梁 0.5–0.7 毫米"
+  ],
+  "materials": [
+   "platinum (or platinum on gold), knife-edge wires; old European cut diamonds, pearls"
+  ],
+  "materials_zh": [
+   "铂金（或铂金面金底）、刀边丝；老欧洲切钻石、珍珠"
+  ]
+ },
+ "piece": {
+  "metal": "Pt950"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "scalloped",
+    "thickness": 0.7,
+    "holes": "lace",
+    "keep": 0.5
+   },
+   {
+    "move": "centre",
+    "share": 0.36,
+    "setting": "prongs",
+    "prongs": 6,
+    "rise": 0.12,
+    "head": "none"
+   },
+   {
+    "move": "halo",
+    "ratio": 0.16,
+    "gap": 0.1
+   },
+   {
+    "move": "milgrain",
+    "bead": 0.32,
+    "where": "edge"
+   },
+   {
+    "move": "festoon",
+    "count": 6,
+    "wire": 0.32,
+    "radius": 0.66,
+    "sag": 0.22,
+    "bead": 0.8,
+    "on": [
+     "ring",
+     "pendant",
+     "earrings"
+    ],
+    "note": "garland swags with a bow where they meet (the bangle's small plaque keeps its lace open)"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "open_share",
+    "min": 0.17,
+    "what": "pierced: about a fifth of the outline open",
+    "what_zh": "镂空：轮廓里约 1/5 是空的"
+   },
+   {
+    "measure": "bead_share",
+    "min": 0.05,
+    "what": "milgrain beads along the edges",
+    "what_zh": "边上有米粒珠"
+   },
+   {
+    "measure": "fancy_share",
+    "max": 0.0,
+    "what": "only round stones",
+    "what_zh": "只用圆钻"
+   },
+   {
+    "measure": "stone_count",
+    "min": 12,
+    "what": "many small stones round the centre",
+    "what_zh": "主石外很多小石"
+   },
+   {
+    "measure": "depth",
+    "max": 1.6,
+    "what": "light: thin metal",
+    "what_zh": "轻：金属薄"
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "african-earth",
+  "parent": "neutral",
+  "about": {
+    "name": "West African earth architecture",
+    "name_zh": "非洲生土建筑",
+    "period": "13th century onward, replastered every year",
+    "region": "Sahel: Mali, Burkina Faso, Niger, northern Ghana",
+    "summary": "Massive mud-brick walls rendered in smooth earth plaster, buttress pilasters rising into conical pinnacles, protruding timber poles (toron) for scaffolding, flat roofs, small openings.",
+    "summary_zh": "巨大的泥砖墙，外面抹平整的泥，扶壁一样的壁柱升成圆锥形的小尖顶，伸出墙外的木杆（脚手架），平屋顶，小开口。",
+    "principles": [
+      "Sun-dried mud brick (banco) plastered with earth, renewed each year by the whole community.",
+      "Walls thicken at the base; vertical pilasters and buttresses rise above the parapet as cones.",
+      "Rows of palm-wood poles stick out of the walls, a permanent scaffold for replastering.",
+      "Flat earth roofs on timber; small openings, cool dark interiors; courtyards for living."
+    ],
+    "architects": ["Ismaila Traore (master mason, Djenne)", "Abu Ishaq es-Saheli (attributed, Djinguereber)"],
+    "keywords": [
+      "african",
+      "sahel",
+      "mud brick",
+      "banco",
+      "djenne",
+      "timbuktu",
+      "sudano-sahelian",
+      "toron",
+      "earth",
+      "非洲",
+      "生土",
+      "泥砖",
+      "杰内",
+      "廷巴克图",
+      "萨赫勒"
+    ],
+    "related": ["pueblo", "maghreb-courtyard", "ancient-egyptian"],
+    "works": [
+      {
+        "name": "Great Mosque of Djenne",
+        "year": "1907 (on older foundations)",
+        "place": "Djenne, Mali",
+        "features": [
+          "the largest mud-brick building, on a raised platform",
+          "three towers of pilasters ending in cones",
+          "rows of protruding palm poles"
+        ]
+      },
+      {
+        "name": "Djinguereber Mosque",
+        "year": "1327",
+        "place": "Timbuktu, Mali",
+        "features": ["a low earth mosque with a pyramidal minaret bristling with poles"]
+      },
+      {
+        "name": "Tiebele painted houses (Kassena)",
+        "year": "traditional",
+        "place": "Burkina Faso",
+        "features": ["round and square earth houses painted with geometric patterns"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 2.4,
+    "ground_height": 3.4,
+    "typical_height": 3.2,
+    "top_height": 3.2,
+    "wall": 0.8,
+    "window_shape": 1.2
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.06,
+    "sill": 1.4,
+    "cornice": 0,
+    "base_storeys": 0
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": ["buttress", "pinnacle"],
+    "_gaps": [
+      "earth pilasters ending in cones above the parapet",
+      "protruding palm poles (toron)",
+      "battered walls and soft edges",
+      "raised platform"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.2
+  },
+  "materials": {
+    "wall": {"name": "earth plaster (banco)", "colour": "#a87a52"},
+    "base": {"name": "earth", "colour": "#9c6f4a"},
+    "trim": {"name": "palm wood", "colour": "#6a5136"},
+    "frame": {"name": "timber", "colour": "#4a3828"},
+    "roof": {"name": "earth roof", "colour": "#a17451"},
+    "plinth": {"name": "earth platform", "colour": "#9b6f4b"},
+    "stone": {"name": "earth", "colour": "#a87a52"},
+    "prompt": "Sahel mud-brick mosque, smooth earth walls, conical pinnacles, protruding wooden poles, dusty market square, harmattan haze"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 1.2,
+    "plinth_margin": 2.0
+  }
+}

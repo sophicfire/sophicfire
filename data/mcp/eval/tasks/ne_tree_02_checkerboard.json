@@ -1,0 +1,222 @@
+{
+ "id": "ne_tree_02_checkerboard",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: an 8 x 8 grid of points 10 apart from (0,0,0) to (70,70,0). Keep only the points in a checkerboard pattern: the corner (0,0) and every point whose column + row is even (32 points), and put a sphere of radius 3 on each. Bake the 32 spheres only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 32,
+  "objects": [
+   {
+    "label": "sphere at (0,0)",
+    "kind": "Brep",
+    "min": [
+     -3,
+     -3,
+     -3
+    ],
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "tol": 0.02
+   },
+   {
+    "label": "sphere at (10,10)",
+    "kind": "Brep",
+    "min": [
+     7,
+     7,
+     -3
+    ],
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "tol": 0.02
+   },
+   {
+    "label": "sphere at (70,70)",
+    "kind": "Brep",
+    "min": [
+     67,
+     67,
+     -3
+    ],
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "tol": 0.02
+   },
+   {
+    "label": "sphere at (60,0)",
+    "kind": "Brep",
+    "min": [
+     57,
+     -3,
+     -3
+    ],
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "tol": 0.02
+   },
+   {
+    "label": "sphere at (10,30)",
+    "kind": "Brep",
+    "min": [
+     7,
+     27,
+     -3
+    ],
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "tol": 0.02
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "closed": true,
+     "size": [
+      6,
+      6,
+      6
+     ],
+     "tol": 0.02
+    },
+    "count": 32,
+    "label": "spheres r 3"
+   }
+  ],
+  "bbox": {
+   "min": [
+    -3,
+    -3,
+    -3
+   ],
+   "max": [
+    73,
+    73,
+    3
+   ],
+   "tol": 0.02
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "grid.square"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent X",
+    "value": "7"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent Y",
+    "value": "7"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.cull.pattern"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Pattern",
+    "value": "Yes;No;Yes;No;Yes;No;Yes;No;No;Yes;No;Yes;No;Yes;No;Yes"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.sphere"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Radius",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Points",
+    "to": 2,
+    "in": "List",
+    "mods": "flatten"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "List",
+    "to": 3,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "id": "h_edit_08_line_up",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has three objects at different heights: a box, a sphere and a cylinder. Line them up: each standing on the XY plane (its lowest point at z 0) and centred on the X axis (its centre at y 0), each keeping its x position.",
+ "setup": [
+  "Box 0,0,5 10,10,5 10",
+  "Sphere 30,4,20 6",
+  "Cylinder 60,-3,-7 4 12",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 3,
+  "objects": [
+   {
+    "label": "box",
+    "kind": "Brep",
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "center": [
+     5,
+     0,
+     5
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "sphere",
+    "kind": "Brep",
+    "size": [
+     12,
+     12,
+     12
+    ],
+    "center": [
+     30,
+     0,
+     6
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "cylinder",
+    "kind": "Brep",
+    "size": [
+     8,
+     8,
+     12
+    ],
+    "center": [
+     60,
+     0,
+     6
+    ],
+    "tol": 0.05
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Move 0,0,0 0,-5,-5",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,0 0,-4,-14",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 0,0,0 0,3,7"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,-5",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,-14",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,7"
+ ]
+}

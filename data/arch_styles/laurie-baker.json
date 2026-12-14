@@ -1,0 +1,265 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "laurie-baker",
+  "parent": "new-vernacular",
+  "about": {
+    "name": "Laurie Baker",
+    "name_zh": "劳里·贝克",
+    "aliases": [
+      "Baker",
+      "Laurence Wilfred Baker",
+      "贝克",
+      "劳里·贝克"
+    ],
+    "period": "1945-2007",
+    "region": "India (Kerala)",
+    "summary": "Exposed brick walls with patterned jali screens of open brickwork, pitched tiled roofs, curving walls following the ground; cheap, cool and handmade.",
+    "summary_zh": "外露的砖墙，用镂空砌法砌出图案的花格墙，坡屋顶铺瓦，墙顺着地形弯曲；便宜、凉快、手工。",
+    "principles": [
+      "Cost-effective building: use local brick, lime and tile, avoid what is not needed (plaster, paint, excess concrete).",
+      "Jali walls of open brickwork bring air and broken light and cool the rooms.",
+      "Rat-trap bond and filler slabs save brick and concrete while showing how the wall is made.",
+      "Follow the site: keep trees, follow contours, curve walls where it saves material."
+    ],
+    "architects": [
+      "Laurie Baker"
+    ],
+    "keywords": [
+      "laurie baker",
+      "劳里·贝克",
+      "jali",
+      "花格砖墙",
+      "rat-trap bond",
+      "空斗砌法",
+      "filler slab",
+      "cost-effective",
+      "低造价建筑",
+      "Kerala",
+      "喀拉拉"
+    ],
+    "related": [
+      "new-vernacular",
+      "critical-regionalism",
+      "tropical-modernism"
+    ],
+    "works": [
+      {
+        "name": "Indian Coffee House",
+        "year": "1960s",
+        "place": "Thiruvananthapuram",
+        "features": [
+          "A round brick tower with a spiral ramp of tables winding up inside, jali walls letting air through"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "plan": {
+            "type": "auto"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "undulating_wall",
+                "name": "brick walls curving with the ground",
+                "amplitude": 0.8,
+                "waves": 1,
+                "wall": 0.23,
+                "on": "N"
+              },
+              {
+                "op": "brick_bond",
+                "name": "jali walls of open brickwork",
+                "bond": "decorative",
+                "cell": 0.25,
+                "on": "S E W"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "tiled roof eaves",
+                "depth": 0.9,
+                "thickness": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Loyola Chapel",
+        "year": "1971",
+        "place": "Thiruvananthapuram",
+        "features": [
+          "A brick church whose side walls are full of jali openings, a pitched roof over"
+        ]
+      },
+      {
+        "name": "Centre for Development Studies",
+        "year": "1975",
+        "place": "Thiruvananthapuram",
+        "features": [
+          "A campus of exposed brick buildings with curved walls, deep jali screens and courtyards stepping with the hill"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "undulating_wall",
+                "name": "brick walls curving with the ground",
+                "amplitude": 0.8,
+                "waves": 1,
+                "wall": 0.23,
+                "on": "N"
+              },
+              {
+                "op": "brick_bond",
+                "name": "jali walls of open brickwork",
+                "bond": "decorative",
+                "cell": 0.25,
+                "on": "S E W"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "tiled roof eaves",
+                "depth": 0.9,
+                "thickness": 0.12
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "Hand-made brick: whole walls pierced into jali, curving brick walls and pitched tiled roofs with eaves; Doshi uses sawtooth roofs and concrete, Correa plain planes open to the sky, Kéré floats a metal roof over earth walls.",
+    "differs_zh": "手工的砖：整面墙砌成镂空的花墙，砖墙随地形弯，坡瓦屋顶有出檐；多西是锯齿屋顶和混凝土，柯里亚是向天开敞的素墙面，凯雷是土墙上浮一片金属屋顶。"
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.0,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "wall": 0.23,
+    "window_shape": 1.2
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.25,
+    "corners": "solid",
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0.8,
+    "list": [],
+    "_gaps": [
+      "brick jali screens (patterned open brickwork)",
+      "curving brick walls",
+      "filler slab ceilings"
+    ]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 30,
+    "overhang": 0.9,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "exposed brick",
+      "colour": "#a4583c"
+    },
+    "brick": {
+      "name": "exposed brick",
+      "colour": "#a4583c"
+    },
+    "metal": {
+      "name": "brick jali",
+      "colour": "#9c5236"
+    },
+    "roof": {
+      "name": "Mangalore clay tile",
+      "colour": "#a8573a"
+    },
+    "frame": {
+      "name": "dark timber",
+      "colour": "#5a3f2a"
+    },
+    "base": {
+      "name": "laterite",
+      "colour": "#8f5a3e"
+    },
+    "plinth": {
+      "name": "laterite",
+      "colour": "#8f5a3e"
+    },
+    "prompt": "exposed red brick walls with patterned open jali brickwork, a pitched terracotta tile roof, coconut palms, dappled tropical light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 40,
+        "what": "pitched tiled roofs",
+        "what_zh": "坡瓦屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.6,
+        "what": "eaves of clay tile",
+        "what_zh": "瓦檐"
+      },
+      {
+        "measure": "curved_share",
+        "min": 0.05,
+        "what": "brick walls that curve",
+        "what_zh": "弯的砖墙"
+      },
+      {
+        "measure": "storeys",
+        "max": 3,
+        "what": "small: one to three storeys",
+        "what_zh": "小：一到三层"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "size_min": 6,
+    "size_max": 30,
+    "what": "small brick houses of one to three storeys",
+    "what_zh": "一到三层的小砖房"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "undulating_wall",
+        "name": "brick walls curving with the ground",
+        "amplitude": 0.8,
+        "waves": 1,
+        "wall": 0.23,
+        "on": "N"
+      },
+      {
+        "op": "brick_bond",
+        "name": "jali walls of open brickwork",
+        "bond": "decorative",
+        "cell": 0.25,
+        "on": "S E W"
+      },
+      {
+        "op": "deep_eaves",
+        "name": "tiled roof eaves",
+        "depth": 0.9,
+        "thickness": 0.12
+      }
+    ]
+  }
+}

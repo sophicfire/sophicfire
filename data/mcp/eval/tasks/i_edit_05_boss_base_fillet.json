@@ -1,0 +1,111 @@
+{
+ "id": "i_edit_05_boss_base_fillet",
+ "category": "editing",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model is a plate (80 x 60 x 8 from the origin) with a round boss 24 across and 15 tall in the middle of its top, one solid. Round the joint where the boss meets the plate with a radius 2 fillet; nothing else changes.",
+ "setup": [
+  "Box 0,0,0 80,60,0 8",
+  "Cylinder 40,30,8 12 15",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     80,
+     60,
+     23
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 45252.972,
+     "rel": 0.001
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 12,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       40,
+       30,
+       null
+      ],
+      "label": "the boss stays r 12"
+     },
+     {
+      "fillet": true,
+      "center": [
+       40,
+       30,
+       null
+      ],
+      "min": [
+       null,
+       null,
+       8
+      ],
+      "max": [
+       null,
+       null,
+       10
+      ],
+      "count": 1,
+      "tol": 0.05,
+      "label": "a round of r 2 at the boss's foot (z 8..10)"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 3,
+    "edges": [
+     8
+    ]
+   }
+  },
+  "FilletEdge Radius=2",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

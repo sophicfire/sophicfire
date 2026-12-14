@@ -1,0 +1,98 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): sport shoe and ergonomic objects. Methods only, in our own words; no shoe's, tool's or brand's shape or dimensions.",
+  "id": "ergonomic-sport",
+  "parent": "neutral",
+  "about": {
+    "name": "Sport shoe and ergonomic",
+    "name_zh": "运动鞋和人体工学件",
+    "aliases": ["ergonomic", "sport shoe", "grip", "hand-fitting", "运动鞋", "人体工学", "握把", "贴手"],
+    "family": "organic-hard-surface",
+    "period": "1980s-",
+    "summary": "A soft body bent to follow the hand or foot, one crisp line where it meets the ground, and a raised grip pad where the hand presses.",
+    "summary_zh": "软的体顺着手或脚弯过去，着地处一条利落的线，手按的地方一块凸起的握垫。",
+    "features": [
+      "a long form bent round the hand or foot: one strong curve, asymmetric",
+      "a hard sole line (a chamfer) under a soft upper",
+      "one raised grip pad",
+      "a small field of vent holes at the toe, apart from the pad",
+      "sporty colour"
+    ],
+    "features_zh": [
+      "顺着手或脚弯过去的长形：一条明显的弧，不对称",
+      "软的上身下面一条硬的鞋底线（斜角）",
+      "一块凸起的握垫",
+      "脚尖一小片透气孔，和握垫分开",
+      "运动感的颜色"
+    ],
+    "principles": [
+      "The body follows a hand or a foot: it bends and swells where the body presses, never straight and symmetric.",
+      "Soft where it is held, hard where it meets the ground: one crisp line, the rest rounded.",
+      "A grip pad stands proud where the pressure is, in a different material.",
+      "Parts look like layers of different materials (sole, upper, pad), each with its own edge.",
+      "Matte, tactile finishes; colour picks out the functional parts."
+    ],
+    "references": ["sports shoe design (public texts)", "ergonomic tool design (public texts)"],
+    "keywords": ["ergonomic", "grip", "hand", "sport shoe", "sole", "bent", "pad", "人体工学", "运动鞋", "握", "鞋底", "弯", "握垫"],
+    "related": ["streamline", "luigi-colani", "shell-carapace"],
+    "differs_from": [
+      "against streamline: there the body is straight, symmetric and soft all over; here it bends to the body and keeps one hard line at the base.",
+      "against luigi-colani: Colani's forms swell and bend with no hard line anywhere; here a crisp sole line and a raised pad mark how it is used."
+    ],
+    "works": [
+      {"name": "Running shoes (1980s-)", "by": "sports shoe design", "features": ["a crisp-edged sole under a soft upper", "layers of material stepping over one another"]},
+      {"name": "Hand tools with moulded grips", "by": "ergonomic tool design", "features": ["the grip bent and swelled to the closed hand", "a soft pad set where the palm presses"]}
+    ],
+    "sources": ["public books and articles on footwear and ergonomic product design"]
+  },
+  "massing": {
+    "base": "box",
+    "proportion": [2.6, 1.15, 1],
+    "strength": 0.55,
+    "direction": "long",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "length", "note": "toward a long form"},
+      {"op": "bend", "name": "follow the hand", "angle": 32, "note": "bent to follow the hand or foot (first: a filleted shape cannot be bent)"},
+      {"op": "chamfer", "name": "sole line", "on": "bottom", "size": 0.1, "note": "one crisp line where it meets the ground"},
+      {"op": "fillet", "name": "soft upper", "on": "top", "size": 0.3, "optional": true, "note": "the upper soft (on a bent face the kernel may refuse it)"},
+      {"op": "emboss", "name": "grip pad", "on": "top", "count": 1, "at": 0.42, "span": 0.36, "margin": 0.2, "depth": 0.05, "note": "one raised pad where the hand presses"},
+      {"op": "perforate", "name": "vents", "on": "top", "pattern": "grid", "count": 4, "rows": 2, "at": 0.76, "span": 0.14, "margin": 0.3, "size": 0.13, "depth": 0.25, "optional": true, "note": "a small field of vent holes at the toe, away from the pad"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0.2,
+    "kind": "mixed",
+    "tiers": 2,
+    "first": 0.45,
+    "ratio": 0.25,
+    "min_radius": 0.05,
+    "continuity": "G1"
+  },
+  "seams": {
+    "density": "sparse",
+    "direction": "outline",
+    "zone": "one",
+    "details": ["panel"]
+  },
+  "surface": {
+    "tension": "relaxed",
+    "finish": "matte",
+    "texture": "smooth",
+    "colour": "#3d6f8f",
+    "prompt": "soft-touch rubber and knitted textile over a crisp white foam sole, a contrasting grip pad, bright sporty studio light"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "hand"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "symmetry_planes", "max": 1, "what": "bent to the body: not symmetric end to end", "what_zh": "顺着人体弯：前后不对称"},
+      {"measure": "planar_share", "max": 0.6, "what": "curved more than flat", "what_zh": "曲面多于平面"},
+      {"measure": "fillet_share", "min": 0.03, "what": "soft where it is held", "what_zh": "握的地方是软的"},
+      {"measure": "face_count", "min": 10, "what": "a sole line and a raised pad on the body", "what_zh": "身上有鞋底线和一块凸起的握垫"}
+    ]
+  }
+}

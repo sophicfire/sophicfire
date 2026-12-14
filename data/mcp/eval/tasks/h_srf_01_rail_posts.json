@@ -1,0 +1,133 @@
+{
+ "id": "h_srf_01_rail_posts",
+ "category": "curves_surfaces",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A handrail with posts: a round rail of radius 20 along the polyline 0,0,900 -> 3000,0,900 -> 3000,2000,900, and three posts, cylinders of radius 25 standing on the floor (z 0) up to the rail's centre line (z 900), one under each corner point of the polyline (the two ends and the bend).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 4,
+  "objects": [
+   {
+    "label": "rail r20 along the polyline",
+    "kind": "Brep",
+    "closed": true,
+    "volume": [
+     6251769.380643689,
+     6408849.0133231785
+    ],
+    "min_range": [
+     [
+      -20.5,
+      0.5
+     ],
+     [
+      -20.5,
+      -19.5
+     ],
+     [
+      879.5,
+      880.5
+     ]
+    ],
+    "max_range": [
+     [
+      3019.5,
+      3020.5
+     ],
+     [
+      1999.5,
+      2020.5
+     ],
+     [
+      919.5,
+      920.5
+     ]
+    ]
+   },
+   {
+    "label": "post at 0,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     0,
+     0,
+     450
+    ],
+    "size": [
+     50,
+     50,
+     900
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "post at 3000,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     3000,
+     0,
+     450
+    ],
+    "size": [
+     50,
+     50,
+     900
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "post at 3000,2000",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     3000,
+     2000,
+     450
+    ],
+    "size": [
+     50,
+     50,
+     900
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 0,0,900 3000,0,900 3000,2000,900 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Pipe Flat 20 20 Enter",
+  "Cylinder 0,0,0 25 900",
+  "Cylinder 3000,0,0 25 900",
+  "Cylinder 3000,2000,0 25 900"
+ ],
+ "wrong": [
+  "Polyline 0,0,900 3000,0,900 3000,2000,900 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Pipe Flat 20 20 Enter",
+  "Cylinder 0,0,0 25 900",
+  "Cylinder 1500,0,0 25 900",
+  "Cylinder 3000,2000,0 25 900"
+ ]
+}

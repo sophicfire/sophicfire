@@ -1,0 +1,258 @@
+{
+ "id": "ne_2d_01_attractor_circles",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a 10 x 10 grid of points 10 apart on the XY plane, from (0,0) to (90,90). Put a circle on each point whose radius grows with the point's distance from an attractor point at (0,0,0): radius 1 at the attractor, rising in proportion to the distance up to 4.5 at the farthest point (90,90). Bake the 100 circles only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "Point"
+  ],
+  "count": 100,
+  "objects": [
+   {
+    "label": "circle at the attractor, r 1",
+    "kind": "curve",
+    "min": [
+     -1,
+     -1,
+     0
+    ],
+    "size": [
+     2,
+     2,
+     0
+    ],
+    "tol": 0.02
+   },
+   {
+    "label": "circle at (90,90), r 4.5",
+    "kind": "curve",
+    "min": [
+     85.5,
+     85.5,
+     0
+    ],
+    "size": [
+     9,
+     9,
+     0
+    ],
+    "tol": 0.02
+   },
+   {
+    "label": "circle at (90,0), r 3.475",
+    "kind": "curve",
+    "min": [
+     86.5251,
+     -3.4749,
+     0
+    ],
+    "size": [
+     6.9497,
+     6.9497,
+     0
+    ],
+    "tol": 0.02
+   },
+   {
+    "label": "circle at (0,90), r 3.475",
+    "kind": "curve",
+    "min": [
+     -3.4749,
+     86.5251,
+     0
+    ],
+    "size": [
+     6.9497,
+     6.9497,
+     0
+    ],
+    "tol": 0.02
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "curve"
+    },
+    "must": {
+     "closed": true,
+     "size_range": [
+      [
+       1.99,
+       9.01
+      ],
+      [
+       1.99,
+       9.01
+      ],
+      [
+       -0.01,
+       0.01
+      ]
+     ]
+    },
+    "count": 100,
+    "label": "closed circles between r 1 and 4.5"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "grid.square"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent X",
+    "value": "9"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent Y",
+    "value": "9"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "vec.distance"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "B",
+    "value": "0,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "math.remap"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Source Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Source End",
+    "value": "127.27922061357856"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Target Start",
+    "value": "1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Target End",
+    "value": "4.5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.circle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Points",
+    "to": 2,
+    "in": "A"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Distance",
+    "to": 3,
+    "in": "Value"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Points",
+    "to": 4,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Result",
+    "to": 4,
+    "in": "Radius"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     4
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "lalique",
+ "hash": "f0135d5f604cff8e",
+ "name": "After René Lalique (principles)",
+ "name_zh": "参考 René Lalique（原则）",
+ "kind": "style",
+ "metal": "Gold 18K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 3.7999999999999998,
+   "carats": 0.034000000000000002,
+   "stones": 1
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 0.70999999999999996,
+   "carats": 0.114,
+   "stones": 1
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 0.95999999999999996,
+   "carats": 0.11700000000000001,
+   "stones": 2
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 35.509999999999998,
+   "carats": 0.114,
+   "stones": 1
+  }
+ ],
+ "seconds": 36.609999999999999
+}

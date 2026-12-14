@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Connect: two ink line pieces, each lengthened by a blue dashed line to the same corner -->
+  <path d="M3 18 H11 M18 3 V10" stroke="#2B2F36" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+  <path d="M11 18 H18 V10" stroke="#1F6FEB" stroke-width="1.6" stroke-dasharray="2 1.6" fill="none"/>
+  <circle cx="18" cy="18" r="1.8" fill="#1F6FEB"/>
+</svg>

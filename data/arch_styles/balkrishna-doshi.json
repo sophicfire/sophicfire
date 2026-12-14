@@ -1,0 +1,374 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "balkrishna-doshi",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Balkrishna Doshi",
+    "name_zh": "巴克里希纳·多西",
+    "aliases": [
+      "Doshi",
+      "B. V. Doshi",
+      "BV Doshi",
+      "Balkrishna Vithaldas Doshi",
+      "多西",
+      "巴克里希纳·多什"
+    ],
+    "period": "1956-2023",
+    "region": "India",
+    "summary": "Brick and concrete buildings shaded by deep overhangs and pergolas, north-light roofs and vaults, sunken courts and terraces, some vaults clad in white broken china mosaic.",
+    "summary_zh": "砖和混凝土建筑，有很深的挑檐和花架遮阳，北向采光屋顶和拱顶，下沉院子和台地，有的拱顶贴白色碎瓷片。",
+    "principles": [
+      "Build for the climate: shade, breeze and thermal mass rather than machines.",
+      "Space between buildings matters as much as rooms: courts, steps and verandas for everyday life.",
+      "Indian ways of living and building (the street, the step-well, the temple path) read into modern construction.",
+      "Leave room for growth and for the user to add (incremental housing)."
+    ],
+    "architects": [
+      "Balkrishna Doshi",
+      "Vastushilpa Sangath"
+    ],
+    "keywords": [
+      "doshi",
+      "balkrishna doshi",
+      "b. v. doshi",
+      "sangath",
+      "aranya",
+      "amdavad ni gufa",
+      "多西",
+      "桑伽",
+      "阿兰若低收入住宅",
+      "侯赛因-多西画廊"
+    ],
+    "related": [
+      "critical-regionalism",
+      "tropical-modernism",
+      "le-corbusier-late",
+      "charles-correa",
+      "louis-kahn"
+    ],
+    "works": [
+      {
+        "name": "CEPT University",
+        "year": "1972",
+        "place": "Ahmedabad",
+        "features": [
+          "Brick and concrete studios under north-lit sawtooth roofs, open on the ends, the ground left as a shaded public space beneath"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 0
+              }
+            ]
+          },
+          "plan": {
+            "type": "free"
+          },
+          "site": {
+            "grounding": "pilotis"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "sawtooth_roof",
+                "name": "north-light roofs",
+                "toward": "N",
+                "teeth": 4,
+                "rise": 2
+              },
+              {
+                "op": "courtyard",
+                "name": "shaded courts and steps",
+                "size": 0.25
+              },
+              {
+                "op": "deep_eaves",
+                "name": "deep shading overhangs",
+                "depth": 2.0,
+                "thickness": 0.3
+              },
+              {
+                "op": "brick_bond",
+                "name": "exposed red brick",
+                "bond": "stretcher",
+                "course": 0.45
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sangath",
+        "year": "1981",
+        "place": "Ahmedabad",
+        "features": [
+          "Low vaults clad in white broken china mosaic half sunk into the ground, grass terraces, water channels and steps between them"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "plan": {
+            "type": "free"
+          },
+          "materials": {
+            "roof": {
+              "name": "white china mosaic",
+              "colour": "#efeeea"
+            }
+          },
+          "site": {
+            "grounding": "flush"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "sawtooth_roof",
+                "name": "north-light roofs",
+                "toward": "N",
+                "teeth": 4,
+                "rise": 2
+              },
+              {
+                "op": "courtyard",
+                "name": "shaded courts and steps",
+                "size": 0.25
+              },
+              {
+                "op": "deep_eaves",
+                "name": "deep shading overhangs",
+                "depth": 2.0,
+                "thickness": 0.3
+              },
+              {
+                "op": "brick_bond",
+                "name": "exposed red brick",
+                "bond": "stretcher",
+                "course": 0.45
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Indian Institute of Management Bangalore",
+        "year": "1983",
+        "place": "Bangalore",
+        "features": [
+          "Grey stone and concrete blocks linked by long shaded corridors, open pergolas over them, courtyards with trees"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "grey granite and concrete",
+              "colour": "#8d8a84"
+            }
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 10
+              }
+            ]
+          },
+          "elements": {
+            "list": [
+              "cantilever-slab"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "sawtooth_roof",
+                "name": "north-light roofs",
+                "toward": "N",
+                "teeth": 4,
+                "rise": 2
+              },
+              {
+                "op": "courtyard",
+                "name": "shaded courts and steps",
+                "size": 0.25
+              },
+              {
+                "op": "deep_eaves",
+                "name": "deep shading overhangs",
+                "depth": 2.0,
+                "thickness": 0.3
+              },
+              {
+                "op": "brick_bond",
+                "name": "exposed red brick",
+                "bond": "stretcher",
+                "course": 0.45
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Aranya Low Cost Housing",
+        "year": "1989",
+        "place": "Indore",
+        "features": [
+          "Plots with a basic service core and plinth that families build out over time, streets and courts in between"
+        ]
+      },
+      {
+        "name": "Amdavad ni Gufa",
+        "year": "1994",
+        "place": "Ahmedabad",
+        "features": [
+          "A cave-like gallery under domes and shells clad in white and coloured broken tile, rising from the ground like turtle backs"
+        ]
+      }
+    ],
+    "sources": [
+      "Balkrishna Doshi's own published writings and interviews (principles only)",
+      "Monographs on Doshi and Indian modern architecture (principles only)"
+    ],
+    "differs": "Climate made visible: north-light sawtooth roofs, deep shading overhangs and shaded courts in red brick and raw concrete; Charles Correa opens the roof to the sky and plays with nine squares, Laurie Baker pierces brick into jali under tiled roofs.",
+    "differs_zh": "把气候做出来：朝北采光的锯齿屋顶、深的遮阳出挑、遮阴的院子，红砖和素混凝土；柯里亚是把屋顶开向天空、玩九宫格，劳里·贝克是砖花墙加瓦屋顶。"
+  },
+  "proportion": {
+    "bay": 4.0,
+    "window_shape": 1.0
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "depth": 7
+      },
+      {
+        "op": "carve",
+        "corner": "SW",
+        "width": 5,
+        "depth": 3,
+        "from": 0,
+        "to": 0
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=french E=punched W=punched N=ribbon",
+    "window_ratio": 0.3,
+    "base_storeys": 0
+  },
+  "elements": {
+    "canopy": 2.0,
+    "list": [
+      "skylight",
+      "board-marked-concrete"
+    ],
+    "_gaps": [
+      "china mosaic vaults",
+      "pergolas over terraces",
+      "north-light sawtooth roofs",
+      "sunken courts and steps"
+    ]
+  },
+  "roof": {
+    "type": "shed",
+    "pitch": 18,
+    "overhang": 1.2,
+    "fascia": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "exposed red brick",
+      "colour": "#a0573a"
+    },
+    "brick": {
+      "name": "exposed red brick",
+      "colour": "#a0573a"
+    },
+    "slab": {
+      "name": "raw concrete",
+      "colour": "#a39d92"
+    },
+    "roof": {
+      "name": "raw concrete roof",
+      "colour": "#9e998f"
+    },
+    "plant": {
+      "name": "neem trees",
+      "colour": "#4f6b3a"
+    },
+    "prompt": "red brick and raw concrete under deep overhangs and pergolas, north-light roofs, a shaded court with neem trees and steps, white mosaic vault, hot Indian light"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_folds",
+        "min": 3,
+        "what": "north-light sawtooth roofs",
+        "what_zh": "朝北采光的锯齿屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1,
+        "what": "deep shading overhangs",
+        "what_zh": "深的遮阳出挑"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.05,
+        "what": "shaded courts",
+        "what_zh": "遮阴的院子"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.35,
+        "what": "brick more than glass",
+        "what_zh": "砖多于玻璃"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 4,
+    "size_min": 12,
+    "size_max": 80,
+    "what": "low brick and concrete buildings of one to four storeys",
+    "what_zh": "一到四层的砖和混凝土低楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "sawtooth_roof",
+        "name": "north-light roofs",
+        "toward": "N",
+        "teeth": 4,
+        "rise": 2
+      },
+      {
+        "op": "courtyard",
+        "name": "shaded courts and steps",
+        "size": 0.25
+      },
+      {
+        "op": "deep_eaves",
+        "name": "deep shading overhangs",
+        "depth": 2.0,
+        "thickness": 0.3
+      },
+      {
+        "op": "brick_bond",
+        "name": "exposed red brick",
+        "bond": "stretcher",
+        "course": 0.45
+      }
+    ]
+  }
+}

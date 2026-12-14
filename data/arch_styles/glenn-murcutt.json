@@ -1,0 +1,275 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "glenn-murcutt",
+  "parent": "eco-passive",
+  "about": {
+    "name": "Glenn Murcutt",
+    "name_zh": "格伦·马库特",
+    "aliases": [
+      "Murcutt",
+      "Glenn Marcus Murcutt",
+      "马库特",
+      "格伦·默科特"
+    ],
+    "period": "1969-present",
+    "region": "Australia",
+    "summary": "A long thin pavilion one room deep, raised lightly off the ground, corrugated iron walls and a single-pitch or curved metal roof, glass and adjustable louvres along the long side.",
+    "summary_zh": "一个进深只有一间的狭长单层亭子，轻轻离开地面，波纹铁皮墙，单坡或弧形金属屋顶，长边是玻璃和可调百叶。",
+    "principles": [
+      "Touch the earth lightly: small footprint, raised off the ground, easy to take away.",
+      "One room deep so every room has cross ventilation and sun control.",
+      "Read the sun, wind, water and landscape of the site; the roof catches rain and shades the glass.",
+      "Layers of glass, insect screens and adjustable louvres let the occupant tune the building like an instrument."
+    ],
+    "architects": [
+      "Glenn Murcutt"
+    ],
+    "keywords": [
+      "murcutt",
+      "马库特",
+      "touch the earth lightly",
+      "轻触大地",
+      "corrugated iron",
+      "波纹铁皮",
+      "Magney House",
+      "马格尼住宅",
+      "Australian pavilion house",
+      "澳大利亚"
+    ],
+    "related": [
+      "eco-passive",
+      "critical-regionalism",
+      "mid-century-modern"
+    ],
+    "works": [
+      {
+        "name": "Marie Short House",
+        "year": "1975",
+        "place": "Kempsey",
+        "features": [
+          "A long timber pavilion on stumps with curved corrugated iron roofs and slatted blinds along the sides"
+        ]
+      },
+      {
+        "name": "Magney House",
+        "year": "1984",
+        "place": "Bingie Point",
+        "features": [
+          "A long low house with an asymmetric curving roof that collects water, corrugated walls to the south, glass to the north"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "shed",
+            "pitch": 8,
+            "overhang": 1.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "louvres",
+                "name": "adjustable louvres along the long side",
+                "orientation": "horizontal",
+                "spacing": 0.4,
+                "depth": 0.3,
+                "on": "long"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a thin single-pitch metal eave",
+                "depth": 1.2,
+                "thickness": 0.08
+              },
+              {
+                "op": "pilotis",
+                "name": "raised just off the ground",
+                "storeys": 1,
+                "depth": 0,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Arthur and Yvonne Boyd Education Centre (with Reg Lark and Wendy Lewin)",
+        "year": "1999",
+        "place": "Riversdale",
+        "features": [
+          "A long building on a slope with deep concrete blade walls and timber louvres shading the bedrooms"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "materials": {
+            "wall": {
+              "name": "concrete and timber",
+              "colour": "#b9b3a7"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "louvres",
+                "name": "adjustable louvres along the long side",
+                "orientation": "horizontal",
+                "spacing": 0.4,
+                "depth": 0.3,
+                "on": "long"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a thin single-pitch metal eave",
+                "depth": 1.2,
+                "thickness": 0.08
+              },
+              {
+                "op": "pilotis",
+                "name": "raised just off the ground",
+                "storeys": 1,
+                "depth": 0,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Australian Islamic Centre (with Hakan Elevli)",
+        "year": "2016",
+        "place": "Newport",
+        "features": [
+          "A hall under coloured roof lanterns that pull light down into a calm room"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "A long thin pavilion one room deep, raised lightly, corrugated iron and a single-pitch or curved metal roof, louvres all along the long side; Kéré floats a separate roof over heavy earth walls, Shigeru Ban's hat roof sits on tubes.",
+    "differs_zh": "一间进深的长条薄亭子，轻轻抬离地面，波纹铁皮，单坡或弧形的金属屋顶，长边一整排可调百叶；凯雷是厚土墙上另浮一片屋顶，坂茂是纸管上一顶帽子。"
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.0,
+    "typical_height": 2.9,
+    "top_height": 2.9,
+    "slab": 0.2,
+    "wall": 0.2,
+    "window_shape": 1.8
+  },
+  "composition": {
+    "window": "N=french S=punched E=punched W=punched",
+    "window_ratio": 0.4,
+    "corners": "solid"
+  },
+  "elements": {
+    "canopy": 1.2,
+    "list": [
+      "timber-battens"
+    ],
+    "_gaps": [
+      "raised just off the ground on posts",
+      "adjustable external louvres"
+    ]
+  },
+  "roof": {
+    "type": "barrel",
+    "pitch": 20,
+    "overhang": 1.2,
+    "fascia": 0.1
+  },
+  "materials": {
+    "wall": {
+      "name": "corrugated galvanised iron",
+      "colour": "#a9aeb1"
+    },
+    "roof": {
+      "name": "corrugated galvanised iron",
+      "colour": "#9ea3a6"
+    },
+    "timber": {
+      "name": "aluminium louvres",
+      "colour": "#a3a8ab"
+    },
+    "frame": {
+      "name": "silver aluminium",
+      "colour": "#b8bcbf"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3b4a50",
+      "transparency": 0.3
+    },
+    "plant": {
+      "name": "eucalypt bush",
+      "colour": "#6f7f4f"
+    },
+    "prompt": "a long thin corrugated iron pavilion with a single-pitch metal roof and timber louvres, raised lightly over dry grass among eucalypts, strong Australian sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "storeys",
+        "max": 2,
+        "what": "one room high",
+        "what_zh": "一层或两层"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.8,
+        "what": "a thin metal eave",
+        "what_zh": "薄的金属檐"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.2,
+        "what": "louvres along the long side",
+        "what_zh": "长边一排百叶"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 3,
+        "max": 20,
+        "what": "a single-pitch roof",
+        "what_zh": "单坡屋顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 5,
+    "size_max": 9,
+    "what": "one-room-deep pavilions, one or two storeys",
+    "what_zh": "一两层、一间进深的长亭子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "louvres",
+        "name": "adjustable louvres along the long side",
+        "orientation": "horizontal",
+        "spacing": 0.4,
+        "depth": 0.3,
+        "on": "long"
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a thin single-pitch metal eave",
+        "depth": 1.2,
+        "thickness": 0.08
+      },
+      {
+        "op": "pilotis",
+        "name": "raised just off the ground",
+        "storeys": 1,
+        "depth": 0,
+        "optional": true
+      }
+    ]
+  }
+}

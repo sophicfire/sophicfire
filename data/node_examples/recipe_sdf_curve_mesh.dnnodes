@@ -1,0 +1,327 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "number",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Value": [
+     {
+      "n": -10
+     },
+     {
+      "n": -5
+     },
+     {
+      "n": 0
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "xs"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "number",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Value": [
+     {
+      "n": -4
+     },
+     {
+      "n": 1
+     },
+     {
+      "n": 0
+     },
+     {
+      "n": -1
+     },
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "ys"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "number",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Value": [
+     {
+      "n": 0.80000000000000004
+     },
+     {
+      "n": 3.6000000000000001
+     },
+     {
+      "n": 4.4000000000000004
+     },
+     {
+      "n": 3.6000000000000001
+     },
+     {
+      "n": 0.80000000000000004
+     }
+    ]
+   },
+   "props": {
+    "name": "zs"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "point",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "pts"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "crv.interp",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "spline"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "sdf.curve",
+   "x": 780,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Cells": [
+     {
+      "i": 96
+     }
+    ],
+    "End Radius": [
+     {
+      "n": 1.8
+     }
+    ],
+    "Radius": [
+     {
+      "n": 0.69999999999999996
+     }
+    ]
+   },
+   "props": {
+    "name": "tube"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [-3.5, -3.5, 0, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X": [
+     {
+      "n": 7
+     }
+    ],
+    "Y": [
+     {
+      "n": 7
+     }
+    ],
+    "Z": [
+     {
+      "n": 2.2000000000000002
+     }
+    ]
+   },
+   "props": {
+    "name": "rock"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "sdf.from_mesh",
+   "x": 260,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Cells": [
+     {
+      "i": 72
+     }
+    ],
+    "Offset": [
+     {
+      "n": 0.59999999999999998
+     }
+    ]
+   },
+   "props": {
+    "name": "solid"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "slider",
+   "x": 0,
+   "y": 600,
+   "values": {
+    "Max": [
+     {
+      "n": 4
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 2.5
+     }
+    ]
+   },
+   "props": {
+    "name": "blend"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "sdf.union",
+   "x": 1040,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "melt"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "sdf.mesh",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Keep SDF": [
+     {
+      "b": false
+     }
+    ],
+    "Resolution": [
+     {
+      "i": 128
+     }
+    ]
+   },
+   "props": {
+    "name": "mesh"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "X"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Y"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Z"
+  },
+  {
+   "from": 4,
+   "out": "Point",
+   "to": 5,
+   "in": "Points"
+  },
+  {
+   "from": 5,
+   "out": "Curve",
+   "to": 6,
+   "in": "Curves"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 8,
+   "in": "Mesh"
+  },
+  {
+   "from": 6,
+   "out": "SDF",
+   "to": 10,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "SDF",
+   "to": 10,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Value",
+   "to": 10,
+   "in": "Blend"
+  },
+  {
+   "from": 10,
+   "out": "SDF",
+   "to": 11,
+   "in": "SDF"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Curve to SDF",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "A spline through five points; a tube Radius thick at its start, End Radius at its end.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Mesh to SDF, melted",
+   "members": [7, 8, 9, 10, 11],
+   "note": "A mesh block as an SDF, grown by Offset (its edges round); Blend melts the two; SDF To Mesh gives the mesh.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

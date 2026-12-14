@@ -1,0 +1,155 @@
+{
+ "id": "h_edit_01_thicker_left_bracket",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has two L-shaped brackets standing side by side (two closed solids, each 40 deep along Y). Make the left bracket 2 mm thicker in both legs, its inside faces staying where they are (so it grows outwards: down under the base, out behind the upright). The right bracket stays as it is.",
+ "setup": [
+  "Polyline 0,0,0 60,0,0 60,0,6 6,0,6 6,0,40 0,0,40 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 40",
+  "Polyline 100,0,0 160,0,0 160,0,6 106,0,6 106,0,40 100,0,40 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 40",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "label": "left bracket, 2 thicker",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -2,
+     0,
+     -2
+    ],
+    "size": [
+     62,
+     40,
+     42
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 30720,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "min": [
+       6,
+       0,
+       6
+      ],
+      "max": [
+       60,
+       40,
+       6
+      ],
+      "count": 1,
+      "label": "base's inside face still at z 6 from x 6"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       6,
+       0,
+       6
+      ],
+      "max": [
+       6,
+       40,
+       40
+      ],
+      "count": 1,
+      "label": "upright's inside face still at x 6"
+     }
+    ]
+   },
+   {
+    "label": "right bracket unchanged",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     100,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     40
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 22560,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "list_faces",
+   "args": {
+    "id": 2
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 2,
+    "faces": [
+     2,
+     7
+    ],
+    "distance": 2
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 2,
+    "faces": [
+     4,
+     5
+    ],
+    "distance": 2
+   }
+  }
+ ]
+}

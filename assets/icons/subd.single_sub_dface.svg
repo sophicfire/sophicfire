@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SingleSubDface: one five-sided SubD face, pale teal, with white control points at its corners -->
+  <path d="M12 2.8 L21 9.5 L17.5 20.5 H6.5 L3 9.5 Z" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.5" stroke-linejoin="round"/><rect x="10.8" y="1.5999999999999999" width="2.4" height="2.4" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/><rect x="19.8" y="8.3" width="2.4" height="2.4" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/><rect x="16.3" y="19.3" width="2.4" height="2.4" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/><rect x="5.3" y="19.3" width="2.4" height="2.4" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/><rect x="1.8" y="8.3" width="2.4" height="2.4" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+</svg>

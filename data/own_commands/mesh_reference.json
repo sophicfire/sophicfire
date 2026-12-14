@@ -1,0 +1,23 @@
+{
+  "_note": "Card 39N (docs/commands/batch39_plan.md): a mesh as a reference mass. Card 39Y: MeshSkeleton and MeshSections (the MCP tool mesh_skeleton). Mesh > Reference Mesh (tools/registry/build_registry.py: menus with \"parent\"); the MCP tool reference_mesh runs the same commands. No toolbar buttons.",
+  "commands": [
+    {"id": "mesh.set_reference", "name": "SetReference", "status": "done"},
+    {"id": "mesh.align_reference", "name": "AlignReference", "status": "done"},
+    {"id": "mesh.mesh_fit", "name": "MeshFit", "status": "done"},
+    {"id": "mesh.mesh_regions", "name": "MeshRegions", "status": "done"},
+    {"id": "mesh.mesh_skeleton", "name": "MeshSkeleton", "status": "done"},
+    {"id": "mesh.mesh_sections", "name": "MeshSections", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.reference_mesh", "label": "Reference Mesh", "parent": "menu.mesh", "items": [
+      {"name": "SetReference", "label": "Mark as Reference"},
+      {"name": "AlignReference", "label": "Align and Size Reference"},
+      {"separator": true},
+      {"name": "MeshRegions", "label": "List Big Regions"},
+      {"name": "MeshFit", "label": "Fit Basic Shape"},
+      {"separator": true},
+      {"name": "MeshSkeleton", "label": "Centre Lines and Sections"},
+      {"name": "MeshSections", "label": "Sections at Planes"}
+    ]}
+  ]
+}

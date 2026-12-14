@@ -1,0 +1,198 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "minimalism",
+  "parent": "modernist",
+  "about": {
+    "name": "Minimalism (few openings, silence, light)",
+    "name_zh": "极简主义（少开口、安静、光）",
+    "period": "1980-present",
+    "region": "Japan, Switzerland, Portugal, international",
+    "summary": "A pure volume with almost nothing on it: smooth concrete or pale render, a few large carefully placed openings, slots of light, a thin edge for a roof.",
+    "summary_zh": "几乎什么都不加的纯粹体块：光滑的混凝土或浅色抹灰，几个仔细放的大洞口，光缝，屋顶只是一条细边。",
+    "principles": [
+      "Reduce to the essential: one or two materials, plain volumes, details hidden so edges are sharp.",
+      "Few openings, each placed for a reason: a view, a slot of light, an entrance.",
+      "Light, shadow, texture and silence as the material of the architecture.",
+      "Precision of making; joints aligned on a module (formwork panels, tiles)."
+    ],
+    "architects": [
+      "Tadao Ando",
+      "John Pawson",
+      "Peter Zumthor",
+      "Kazuyo Sejima (SANAA)",
+      "Eduardo Souto de Moura",
+      "Alberto Campo Baeza",
+      "Claudio Silvestrin",
+      "David Chipperfield"
+    ],
+    "keywords": [
+      "minimalism",
+      "minimalist",
+      "minimal",
+      "pure volume",
+      "light slot",
+      "silence",
+      "smooth concrete",
+      "极简主义",
+      "极简",
+      "光缝",
+      "纯粹"
+    ],
+    "related": [
+      "international-style",
+      "critical-regionalism",
+      "neo-modern"
+    ],
+    "works": [
+      {
+        "name": "Church of the Light",
+        "year": "1989",
+        "place": "Ibaraki, Osaka",
+        "features": [
+          "A smooth concrete box with a cross cut through the end wall, a single wall sliced in at an angle"
+        ],
+        "overrides": {
+          "composition": {
+            "window_ratio": 0.08
+          }
+        }
+      },
+      {
+        "name": "Therme Vals",
+        "year": "1996",
+        "place": "Vals",
+        "features": [
+          "Layered local stone slabs as blocks in the hillside, thin glazed slots between roof plates"
+        ]
+      },
+      {
+        "name": "Koshino House",
+        "year": "1984",
+        "place": "Ashiya",
+        "features": [
+          "Two parallel concrete bars half sunk into a slope, a curved wall, light slots"
+        ]
+      },
+      {
+        "name": "Casa Gaspar",
+        "year": "1992",
+        "place": "Cádiz",
+        "features": [
+          "A white walled square cut into a cross of courts and rooms, lemon trees in the courts"
+        ]
+      }
+    ],
+    "sources": [
+      "Writings by the architects on light, materials and reduction, and histories of contemporary architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 5.4,
+    "ground_height": 3.6,
+    "typical_height": 3.3,
+    "top_height": 3.3,
+    "slab": 0.3,
+    "window_shape": 1.0,
+    "ratios": [
+      "1:1",
+      "golden",
+      "1:2"
+    ]
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "entry": "recess",
+    "entry_width": 3.6,
+    "entry_depth": 1.8,
+    "window": "S=curtain N=none E=punched W=punched",
+    "window_ratio": 0.16,
+    "corners": "solid",
+    "ends": "solid",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": [
+      "light-slot",
+      "board-marked-concrete"
+    ]
+  },
+  "roof": {
+    "edge": "flush",
+    "type": "flat",
+    "parapet": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "smooth fair-faced concrete",
+      "colour": "#c3c0ba"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#2f3639",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2c2d2f"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#bdbab4"
+    },
+    "roof": {
+      "name": "concrete",
+      "colour": "#b3b0aa"
+    },
+    "core": {
+      "name": "concrete",
+      "colour": "#bdbab4"
+    },
+    "prompt": "a smooth pale concrete volume with very few sharp openings, a slot of light, still water, soft overcast light"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "few openings in plain walls",
+        "what_zh": "开口少"
+      },
+      {
+        "measure": "opening_density",
+        "max": 1.5,
+        "what": "fewer, larger, quieter openings",
+        "what_zh": "开口少而大、安静"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.1,
+        "what": "no eaves, no ornament",
+        "what_zh": "无出檐、无装饰"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "long_window",
+        "name": "solid walls, one long window",
+        "height": 0.9,
+        "width": 0.85,
+        "at": "middle"
+      }
+    ]
+  }
+}

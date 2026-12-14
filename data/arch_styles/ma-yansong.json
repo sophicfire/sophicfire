@@ -1,0 +1,354 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "ma-yansong",
+  "parent": "parametric",
+  "about": {
+    "name": "Ma Yansong (MAD Architects)",
+    "name_zh": "马岩松（MAD建筑事务所）",
+    "aliases": [
+      "Ma Yansong",
+      "马岩松",
+      "MAD",
+      "MAD Architects",
+      "MAD建筑事务所",
+      "Yansong Ma"
+    ],
+    "period": "2004-present",
+    "region": "China, North America, worldwide",
+    "summary": "Smooth flowing towers and shells like mountains, water and clouds: floors turning one over another with continuous balcony bands, white or dark metal skins, ponds and planted terraces.",
+    "summary_zh": "像山、水和云一样光滑流动的塔楼和壳体：楼层一层层转动，连续的阳台带，白色或深色金属表皮，水池和种植平台。",
+    "principles": [
+      "Shanshui city: bring the spirit of Chinese landscape painting (mountains and water) into the dense modern city.",
+      "Forms flow and turn rather than stand as boxes; balconies wrap floors in continuous bands.",
+      "Nature and emotion before function and technique.",
+      "Water, rocks and trees are part of the building's ground."
+    ],
+    "architects": [
+      "Ma Yansong",
+      "Dang Qun",
+      "Yosuke Hayano"
+    ],
+    "keywords": [
+      "ma yansong",
+      "马岩松",
+      "MAD",
+      "MAD建筑事务所",
+      "shanshui city",
+      "山水城市",
+      "Absolute Towers",
+      "梦露大厦",
+      "Harbin Opera House",
+      "哈尔滨大剧院",
+      "Chaoyang Park Plaza",
+      "朝阳公园广场"
+    ],
+    "related": [
+      "parametric",
+      "organic",
+      "expressionism"
+    ],
+    "works": [
+      {
+        "name": "Absolute Towers",
+        "year": "2012",
+        "place": "Mississauga",
+        "features": [
+          "Two curving towers whose floors turn a little each storey, wrapped by continuous balcony bands"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 1,
+                "shift": 1.5
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "continuous balcony bands",
+                "depth": 1.2,
+                "thickness": 0.3
+              },
+              {
+                "op": "roof_garden",
+                "name": "a planted top",
+                "share": 0.3,
+                "screen": false,
+                "optional": true
+              },
+              {
+                "op": "twist",
+                "name": "the mass turning as it rises",
+                "angle": 2,
+                "per": "storey",
+                "mode": "stepped",
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Harbin Opera House",
+        "year": "2015",
+        "place": "Harbin",
+        "features": [
+          "White aluminium-clad shells flowing like snow drifts and wind-carved landforms in a wetland"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "roof_garden",
+                "name": "a planted top",
+                "share": 0.3,
+                "screen": false,
+                "optional": true
+              },
+              {
+                "op": "twist",
+                "name": "the mass turning as it rises",
+                "angle": 20,
+                "per": "total",
+                "mode": "true",
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Chaoyang Park Plaza",
+        "year": "2017",
+        "place": "Beijing",
+        "features": [
+          "Dark glass towers rising like stone mountain peaks behind a pond and smaller rock-like buildings"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "dark glass and metal",
+              "colour": "#2e3236"
+            },
+            "slab": {
+              "name": "dark metal bands",
+              "colour": "#3a3e42"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "continuous balcony bands",
+                "depth": 0.6,
+                "thickness": 0.3
+              },
+              {
+                "op": "roof_garden",
+                "name": "a planted top",
+                "share": 0.3,
+                "screen": false,
+                "optional": true
+              },
+              {
+                "op": "twist",
+                "name": "the mass turning as it rises",
+                "angle": 20,
+                "per": "total",
+                "mode": "true",
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Huangshan Mountain Village",
+        "year": "2017",
+        "place": "Huangshan",
+        "features": [
+          "Curving stepped housing terraces following the contours of a forested hillside"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": 1,
+                "depth": 2.5,
+                "sides": "S"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "continuous balcony bands",
+                "depth": 1.2,
+                "thickness": 0.3
+              },
+              {
+                "op": "roof_garden",
+                "name": "a planted top",
+                "share": 0.3,
+                "screen": false,
+                "optional": true
+              },
+              {
+                "op": "twist",
+                "name": "the mass turning as it rises",
+                "angle": 20,
+                "per": "total",
+                "mode": "true",
+                "optional": true
+              },
+              {
+                "op": "terraces",
+                "name": "terraces along the contour",
+                "every": 1,
+                "depth": 2.5,
+                "on": "S"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "Flowing, turning forms like mountains and water, wrapped in continuous white balcony bands; OPEN cuts big openings in strong solids, Zaha Hadid's later forms sweep without the horizontal bands.",
+    "differs_zh": "流动、扭转的形，像山和水，外面绕一圈圈连续的白色阳台带；OPEN 是在强的实体上开大洞，哈迪德后期是没有这种水平带的流线形。"
+  },
+  "proportion": {
+    "typical_height": 3.2
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "round",
+        "shape": "ellipse"
+      }
+    ],
+    "form": {
+      "kind": "peak",
+      "sections": 8,
+      "round": 8,
+      "top": 0.22,
+      "sway": 6,
+      "twist": 30
+    }
+  },
+  "composition": {
+    "facade": "curtainwall",
+    "window": "ribbon",
+    "window_ratio": 0.6,
+    "corners": "window",
+    "vertical_align": false
+  },
+  "elements": {
+    "list": [
+      "cantilever-slab"
+    ],
+    "_gaps": [
+      "ponds and rock landscape at the base"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white aluminium cladding",
+      "colour": "#eeeeec"
+    },
+    "slab": {
+      "name": "white aluminium balcony bands",
+      "colour": "#f5f5f3"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3f5059",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "white aluminium",
+      "colour": "#e3e4e4"
+    },
+    "plant": {
+      "name": "pine and bamboo",
+      "colour": "#4f6f3e"
+    },
+    "prompt": "smooth white towers with continuous curving balcony bands turning floor by floor like a mountain, reflected in a still pond, misty landscape-painting light",
+    "roof": {
+      "name": "white aluminium roof",
+      "colour": "#ececea"
+    }
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "waterside"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "curved_share",
+        "min": 0.3,
+        "what": "flowing curved faces",
+        "what_zh": "流动的曲面"
+      },
+      {
+        "measure": "cantilever",
+        "min": 0.8,
+        "what": "balcony bands wrap every floor",
+        "what_zh": "阳台带绕着每一层"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.4,
+        "what": "glass between the bands",
+        "what_zh": "带与带之间是玻璃"
+      },
+      {
+        "measure": "skew_share",
+        "min": 0.1,
+        "what": "turning, not square",
+        "what_zh": "扭转，不是方的"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "floor_ledges",
+        "name": "continuous balcony bands",
+        "depth": 1.2,
+        "thickness": 0.3
+      },
+      {
+        "op": "roof_garden",
+        "name": "a planted top",
+        "share": 0.3,
+        "screen": false,
+        "optional": true
+      },
+      {
+        "op": "twist",
+        "name": "the mass turning as it rises",
+        "angle": 20,
+        "per": "total",
+        "mode": "true",
+        "optional": true
+      }
+    ]
+  }
+}

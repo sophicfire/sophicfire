@@ -1,0 +1,49 @@
+{
+ "id": "a_param_12_triangulated_roof",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a saddle roof surface 30000 x 18000 in plan, one corner rising 4000, divided into flat triangular panels on a 16 x 10 grid (two triangles a cell) with a 20 joint; bake the panels only.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 320,
+  "panels": [
+   {
+    "label": "320 flat triangles",
+    "of": {
+     "kind": "Brep"
+    },
+    "count": 320,
+    "corners": 3,
+    "warp": [
+     0,
+     0.01
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "template",
+    "name": "surface_panels",
+    "params": {
+     "u_count": 16,
+     "v_count": 10,
+     "mode": 2
+    },
+    "bake": true
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

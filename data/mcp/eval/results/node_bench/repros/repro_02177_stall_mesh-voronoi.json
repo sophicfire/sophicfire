@@ -1,0 +1,164 @@
+{
+ "why": "STALL",
+ "kinds": [
+  "mesh.voronoi"
+ ],
+ "case_global": 2177,
+ "seed": 1,
+ "shrink_tries": 8,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.voronoi",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         1e+300,
+         1.0,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Plane": [
+        "reverse"
+       ]
+      }
+     }
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.voronoi",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         1e+300,
+         1.0,
+         0
+        ]
+       }
+      ],
+      "Plane": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Plane": [
+        "reverse"
+       ]
+      }
+     }
+    },
+    {
+     "id": 2,
+     "kind": "shape.mobius",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Size": [
+       {
+        "t": "abc"
+       }
+      ],
+      "U Count": [],
+      "V Count": [
+       {
+        "i": 0
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Width": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 3,
+     "kind": "time.deconstruct",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Date": [
+       {
+        "t": "{A}"
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "math.multiply",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "n": 1000000000.0
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Cells",
+     "to": 2,
+     "in": "Width"
+    },
+    {
+     "from": 3,
+     "out": "Second",
+     "to": 4,
+     "in": "B"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ }
+}

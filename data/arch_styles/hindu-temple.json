@@ -1,0 +1,126 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "hindu-temple",
+  "parent": "neutral",
+  "about": {
+    "name": "Hindu temple (simplified)",
+    "name_zh": "印度教庙宇（简化）",
+    "period": "5th century onward",
+    "region": "India (Nagara north, Dravida south), South-East Asia",
+    "summary": "A small dark sanctum under a tall tower (shikhara or vimana), entered through pillared halls on a high moulded plinth; every surface stepped, projected and carved.",
+    "summary_zh": "一个小而暗的圣室，上面是高塔（北方的悉卡罗、南方的维摩那），前面是柱厅，坐在高的线脚台基上；每个面都层层凸凹，满是雕刻。",
+    "principles": [
+      "The temple is a cosmic mountain: the tower over the sanctum rises in many diminishing layers.",
+      "A sequence on one axis: porch, pillared hall (mandapa), vestibule, sanctum (garbhagriha) under the tower.",
+      "The plan is a mandala of squares; walls step out in many small projections so towers look ribbed.",
+      "North (Nagara): curvilinear tower topped by a ribbed disc; South (Dravida): stepped pyramidal tower and huge gate towers (gopuram).",
+      "Sculpture covers mouldings, pillars and towers."
+    ],
+    "architects": [],
+    "keywords": [
+      "hindu temple",
+      "shikhara",
+      "vimana",
+      "gopuram",
+      "mandapa",
+      "nagara",
+      "dravida",
+      "khajuraho",
+      "印度教",
+      "神庙",
+      "悉卡罗",
+      "维摩那",
+      "瞿布罗"
+    ],
+    "related": ["mughal", "stepwell"],
+    "works": [
+      {
+        "name": "Kandariya Mahadeva Temple",
+        "year": "c. 1030",
+        "place": "Khajuraho, India",
+        "features": ["a cluster of rising curved towers like mountain peaks", "a high moulded plinth"]
+      },
+      {
+        "name": "Brihadeeswarar Temple",
+        "year": "1003-1010",
+        "place": "Thanjavur, India",
+        "features": ["a very tall stepped pyramidal vimana capped by a single stone dome"]
+      },
+      {
+        "name": "Meenakshi Amman Temple",
+        "year": "rebuilt 16th - 17th century",
+        "place": "Madurai, India",
+        "features": ["many coloured gopurams covered with figures"]
+      },
+      {
+        "name": "Angkor Wat",
+        "year": "early 12th century",
+        "place": "Siem Reap, Cambodia",
+        "features": ["five lotus-bud towers on stepped galleries", "a moat and long causeway"]
+      }
+    ],
+    "sources": ["General surveys of East, South-East and South Asian architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 5.0,
+    "typical_height": 4.0,
+    "top_height": 4.0,
+    "wall": 1.0,
+    "window_shape": 1.0,
+    "ratios": ["1:1", "whole"],
+    "bay_rule": "odd"
+  },
+  "massing": {
+    "ops": [{"op": "setback", "from": 1, "depth": 1.6, "sides": "all"}]
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "none",
+    "base_projection": 0.4,
+    "string_course": true,
+    "cornice": 0.6,
+    "cornice_height": 0.5,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "none",
+    "window_ratio": 0.05
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "entrance",
+    "colonnade_depth": 4.0,
+    "colonnade_storeys": 1,
+    "column": 0.6,
+    "list": ["setback-spire"],
+    "_gaps": [
+      "curvilinear shikhara tower over the sanctum (the stepped mass and a setback spire stand in)",
+      "stepped wall projections (ratha)",
+      "carved pillars and figure sculpture",
+      "gopuram gates"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.4
+  },
+  "materials": {
+    "wall": {"name": "buff sandstone", "colour": "#c7a67e"},
+    "base": {"name": "carved sandstone", "colour": "#b5946d"},
+    "trim": {"name": "sandstone", "colour": "#d2b48d"},
+    "column": {"name": "carved granite", "colour": "#a69a88"},
+    "roof": {"name": "sandstone", "colour": "#c09f77"},
+    "plinth": {"name": "sandstone", "colour": "#ad8d68"},
+    "prompt": "Indian temple of carved sandstone, tower rising in many layers over a pillared hall, high moulded plinth, low golden sun"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 2.0,
+    "plinth_margin": 3.0
+  }
+}

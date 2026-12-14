@@ -1,0 +1,13 @@
+{
+ "id": "international-style",
+ "hash": "eddf0220351c332c",
+ "name": "International Style (glass box on a plaza)",
+ "name_zh": "国际式（广场上的玻璃盒子）",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit international-style: 4 of 4 pass\n  pass window_ratio 0.721 (at least 0.7) - a box of glass\n  pass roof_pitch 0 (at most 2) - a flat roof\n  pass eave_overhang 0 (at most 0.3) - a clean edge, no cornice\n  pass skew_share 0 (at most 0.05) - a strict rectangular block\n",
+ "seconds": 0
+}

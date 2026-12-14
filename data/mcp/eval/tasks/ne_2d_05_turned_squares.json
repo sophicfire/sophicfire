@@ -1,0 +1,476 @@
+{
+ "id": "ne_2d_05_turned_squares",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: ten 8 x 8 squares on the XY plane centred at (12i, 0, 0) for i = 0 ... 9, square i turned about its own centre by i*pi/36 radians (the angle is given in radians; the last one is turned pi/4). Bake the 10 squares only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "Point"
+  ],
+  "count": 10,
+  "objects": [
+   {
+    "label": "square 0, not turned",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     -4,
+     -4,
+     0
+    ],
+    "size": [
+     8,
+     8,
+     0
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "square 3, turned pi/12",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     31.101,
+     -4.899,
+     0
+    ],
+    "size": [
+     9.798,
+     9.798,
+     0
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "square 6, turned pi/6",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     66.5359,
+     -5.4641,
+     0
+    ],
+    "size": [
+     10.9282,
+     10.9282,
+     0
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "square 9, turned pi/4",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     102.3431,
+     -5.6569,
+     0
+    ],
+    "size": [
+     11.3137,
+     11.3137,
+     0
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Expression",
+    "value": "12*x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Expression",
+    "value": "x*pi/36"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "math.degrees"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "X Size",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "Y Size",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "xf.rotate"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 2,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 3,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Result",
+    "to": 4,
+    "in": "Value"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Result",
+    "to": 5,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Point",
+    "to": 6,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 6,
+    "out": "Rectangle",
+    "to": 7,
+    "in": "Geometry"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Result",
+    "to": 7,
+    "in": "Angle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Point",
+    "to": 7,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     7
+    ],
+    "out": "Geometry"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Expression",
+    "value": "12*x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Expression",
+    "value": "x*pi/36"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "X Size",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "Y Size",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "xf.rotate"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 2,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 3,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Result",
+    "to": 4,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Point",
+    "to": 5,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Rectangle",
+    "to": 6,
+    "in": "Geometry"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Result",
+    "to": 6,
+    "in": "Angle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Point",
+    "to": 6,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     6
+    ],
+    "out": "Geometry"
+   }
+  }
+ ]
+}

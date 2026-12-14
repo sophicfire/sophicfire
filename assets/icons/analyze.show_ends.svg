@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ShowEnds: an ink curve with a magenta dot at each end; beside it another curve whose end is red, a short red line
+       across the small gap between it and the first curve's end -->
+  <path d="M3 18 Q7 6 13 9" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M15.4 9.6 Q19 11 21 5" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M13 9 L15.4 9.6" stroke="#DC1E1E" stroke-width="1.6"/>
+  <circle cx="3" cy="18" r="2" fill="#E6008C" stroke="#FFFFFF" stroke-width="0.7"/>
+  <circle cx="21" cy="5" r="2" fill="#E6008C" stroke="#FFFFFF" stroke-width="0.7"/>
+  <circle cx="13" cy="9" r="2" fill="#DC1E1E" stroke="#FFFFFF" stroke-width="0.7"/>
+  <circle cx="15.6" cy="9.6" r="2" fill="#DC1E1E" stroke="#FFFFFF" stroke-width="0.7"/>
+</svg>

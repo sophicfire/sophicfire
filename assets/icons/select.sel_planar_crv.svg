@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelPlanarCrv: an ink arrow; a yellow curve lying on a light grey sheet -->
+  <path d="M11 12 L14.5 4 H23 L19.5 12 Z" fill="#D5D9E0" stroke="#8A919C" stroke-width="1" stroke-linejoin="round"/><path d="M13.6 9.6 C15 6 17 10.5 18.6 7.6 S20.6 5.6 21.2 6" fill="none" stroke="#F2C200" stroke-width="2" stroke-linecap="round"/>
+  <path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

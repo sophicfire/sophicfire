@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Annotationstyles: an ink dimension line with a big blue A above it -->
+  <text x="12" y="13" font-family="Helvetica, Arial" font-size="12" font-weight="bold" fill="#1F6FEB" text-anchor="middle">A</text><path d="M4 14 V21 M20 14 V21 M4 18 H20" stroke="#2B2F36" stroke-width="1.3" fill="none"/><path d="M4 18 l2.6 -1.2 v2.4 Z M20 18 l-2.6 -1.2 v2.4 Z" fill="#2B2F36"/>
+</svg>

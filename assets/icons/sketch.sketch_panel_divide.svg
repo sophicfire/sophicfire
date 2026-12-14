@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- sketch.sketch_panel_divide (DNURBS's own, sketch_1001 cards): a light frame divided into four panes by a blue cross -->
+  <path d="M3 3 H21 V21 H3 Z M6 6 V18 H18 V6 Z" fill="#FAF8F2" fill-rule="evenodd" stroke="#2B2F36" stroke-width="1.3"/>
+  <path d="M12 6 V18 M6 12 H18" fill="none" stroke="#1E78D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

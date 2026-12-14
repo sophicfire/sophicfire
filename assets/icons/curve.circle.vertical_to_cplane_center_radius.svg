@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Upright circle, centre and radius: an ink ground plane; a blue circle standing on edge across it,
+       its centre on the ground and a dashed radius up to a control point at the top -->
+  <path d="M1.5 16.5 L6.5 12.5 H22.5 L17.5 16.5 Z" fill="#FFFFFF" fill-opacity="0.6" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <ellipse cx="12" cy="14.5" rx="5" ry="8" fill="none" stroke="#1F6FEB" stroke-width="2"/>
+  <path d="M12 14.5 V7" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="1.6 1.6"/>
+  <circle cx="12" cy="14.5" r="1.4" fill="#2B2F36"/>
+  <rect x="10" y="4.5" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

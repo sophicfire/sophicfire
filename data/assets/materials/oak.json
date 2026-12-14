@@ -1,0 +1,31 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "material",
+ "id": "oak",
+ "name": "Oak",
+ "name_zh": "橡木",
+ "category": "Materials",
+ "category_zh": "材质",
+ "tags": [
+  "material",
+  "材质",
+  "wood",
+  "timber",
+  "oak",
+  "木",
+  "木头",
+  "橡木"
+ ],
+ "description": "Light oak timber.",
+ "description_zh": "浅色的橡木。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own material record (card 71E)",
+ "payload": {
+  "colour": "#b8875a",
+  "metallic": 0,
+  "roughness": 0.6,
+  "opacity": 1
+ }
+}

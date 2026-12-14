@@ -1,0 +1,98 @@
+{
+ "id": "a_fluid_13_waisted_tower",
+ "judgement": true,
+ "prompt": "A waisted round tower: one closed solid of revolution about the Z axis, 48000 high from z 0 with a flat top and bottom, its profile one smooth curve: radius 10000 at the base, swelling to about 12000 at z 12000, pinching in to a waist of about 7000 at z 30000 and opening out to about 9000 at the top. So its side is convex (bulging, positive Gaussian curvature) on the lower part and saddle-shaped (negative) round the waist, with no ripples (at most 2 inflections in any section).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "waisted tower of revolution",
+    "kind": "Brep",
+    "closed": true,
+    "size_range": [
+     [
+      22000,
+      26000
+     ],
+     [
+      22000,
+      26000
+     ],
+     [
+      47999,
+      48001
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "curvature": {
+     "saddle": [
+      0.15,
+      null
+     ],
+     "convex": [
+      0.08,
+      null
+     ]
+    },
+    "fairness": {
+     "most_in_one_section": [
+      0,
+      2
+     ]
+    },
+    "has_faces": [
+     {
+      "label": "flat top and bottom",
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "count": [
+       2,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "InterpCrv 10000,0,0 12000,0,12000 7000,0,30000 9000,0,48000 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Revolve 0,0,0 0,0,1 360",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Cap"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder curved-architecture tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

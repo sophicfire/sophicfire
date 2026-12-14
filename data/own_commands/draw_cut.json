@@ -1,0 +1,28 @@
+{
+ "_note": "Card DCUT (docs/commands/draw_cut.md): DrawCut draws a cutter on a face of a solid (Rect, Circle, Polygon, Polyline, Custom; Mode=Cut, Join, Slice, Intersect, Inset, Knife or Make; Array, Mirror, Fillet, Thickness, Taper, Wedge) and keeps it live: the cutter is an object on the Cutters layer, the target gets a Boolean layer in its modifier stack (core/DrawCut.h, core/Modifiers.h). EditCutters makes the selected cutters again from changed values; ApplyCutters bakes the cuts; ExtractCutter takes a cut's cutter (or faces' border) out to use again. Four commands: their own Cut tab after Solid Tools, and a group in the Solid menu after Boolean Split (docs/commands/ui_placement.md).",
+ "commands": [
+  {"id": "solid.draw_cut", "name": "DrawCut", "status": "done"},
+  {"id": "solid.edit_cutters", "name": "EditCutters", "status": "done"},
+  {"id": "solid.apply_cutters", "name": "ApplyCutters", "status": "done"},
+  {"id": "solid.extract_cutter", "name": "ExtractCutter", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.solid", "name": "DrawCut", "label": "Draw Cut", "after": "solid.create_solid", "separator_before": true},
+  {"menu": "menu.solid", "name": "EditCutters", "label": "Edit Cutters", "after": "solid.draw_cut"},
+  {"menu": "menu.solid", "name": "ApplyCutters", "label": "Apply Cutters", "after": "solid.edit_cutters"},
+  {"menu": "menu.solid", "name": "ExtractCutter", "label": "Extract Cutter", "after": "solid.apply_cutters"}
+ ],
+ "toolbar_tabs": [
+  {
+   "id": "tb.cut",
+   "label": "Cut",
+   "after": "tb.solid_tools",
+   "buttons": [
+    {"name": "DrawCut", "label": "Draw cut: a shape drawn on a face cuts, adds, slices or insets; stays live"},
+    {"name": "EditCutters", "label": "Edit cutters: depth, size, array, mode of the selected cutters; the cuts follow"},
+    {"name": "ApplyCutters", "label": "Apply cutters: the live cuts baked into the shape"},
+    {"name": "ExtractCutter", "label": "Extract cutter: a cut's cutter (or faces' border) taken out to use again"}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "filippo-brunelleschi",
+  "parent": "renaissance",
+  "about": {
+    "name": "Filippo Brunelleschi",
+    "name_zh": "菲利波·布鲁内莱斯基",
+    "aliases": [
+      "Brunelleschi",
+      "Filippo di ser Brunellesco",
+      "布鲁内莱斯基",
+      "布鲁乃列斯基"
+    ],
+    "period": "1418-1446",
+    "region": "Florence, Italy",
+    "summary": "Calm white walls drawn over with grey stone lines: light round-arched arcades on slender columns, every part measured from one module.",
+    "summary_zh": "白墙上勾出灰色石线：细柱托起轻盈的半圆拱廊，所有部分都由同一个模数量出来。",
+    "differs": "A light arcade of round arches on slender columns along a calm white wall drawn over with thin grey stone lines, and a ribbed dome on a drum. Against Alberti the order is a light arcade, not flat pilasters on the wall; against Michelangelo everything is thin and measured, nothing sculpted or heavy.",
+    "differs_zh": "沿着平静白墙的一排细柱圆拱券廊，墙上用细灰石线勾勒，加一个鼓座上的肋穹顶。和阿尔伯蒂比，秩序是轻的拱廊，不是墙上的扁壁柱；和米开朗基罗比，一切细而有度，没有雕塑感和厚重。",
+    "principles": [
+      "One module sets everything: the bay is a square, heights and spans are whole multiples of it.",
+      "Grey stone marks the structure (columns, arches, frames), white plaster fills between.",
+      "A light open arcade on thin columns fronts the building and gives the street shade.",
+      "Perspective as a tool: spaces are laid out so that their lines converge clearly from where you stand."
+    ],
+    "architects": [
+      "Filippo Brunelleschi"
+    ],
+    "keywords": [
+      "brunelleschi",
+      "ospedale degli innocenti",
+      "pietra serena",
+      "florence dome",
+      "布鲁内莱斯基",
+      "育婴堂",
+      "佛罗伦萨大教堂穹顶",
+      "灰石"
+    ],
+    "related": [
+      "renaissance",
+      "leon-battista-alberti",
+      "classical",
+      "palladian"
+    ],
+    "works": [
+      {
+        "name": "Ospedale degli Innocenti",
+        "year": "1445",
+        "place": "Florence",
+        "features": [
+          "A long loggia of round arches on slender columns raised on steps, roundels in the spandrels, a plain upper wall with small pedimented windows over each arch"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "front",
+            "colonnade_storeys": 1
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "arcade",
+                "name": "a long loggia of round arches",
+                "on": "front",
+                "depth": 3.6,
+                "spacing": 3.6,
+                "arch": true
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "grey stone lines",
+                "mode": "fins",
+                "spacing": 3.6,
+                "depth": 0.08,
+                "width": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Dome of Florence Cathedral",
+        "year": "1436",
+        "place": "Florence",
+        "features": [
+          "A ribbed double-shell dome on an octagonal drum, built without centring, with white ribs and a marble lantern on top"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "dome",
+                "name": "a great ribbed dome on an octagonal drum",
+                "size": 0.85,
+                "drum": 6.0,
+                "lantern": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Pazzi Chapel",
+        "year": "1440s",
+        "place": "Florence",
+        "features": [
+          "A small square chapel behind a columned porch, grey pilasters and arches drawn on white walls, a ribbed dome over the centre"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "arcade",
+                "name": "a porch of columns",
+                "on": "front",
+                "depth": 3.0,
+                "spacing": 3.0,
+                "arch": true
+              },
+              {
+                "op": "dome",
+                "name": "a small ribbed dome",
+                "size": 0.45,
+                "drum": 1.5,
+                "lantern": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Basilica of Santo Spirito",
+        "year": "1487",
+        "place": "Florence",
+        "features": [
+          "A basilica measured entirely in square bays, colonnades of grey columns running round every side"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "grey stone pilasters on white walls",
+                "mode": "fins",
+                "spacing": 3.6,
+                "depth": 0.15,
+                "width": 0.4
+              },
+              {
+                "op": "dome",
+                "name": "a dome over the crossing",
+                "size": 0.4,
+                "drum": 3.0,
+                "lantern": true
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Renaissance biographies and general histories of Italian architecture (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 5.4,
+    "typical_height": 4.2,
+    "window_shape": 1.7,
+    "ratios": [
+      "1:1",
+      "whole",
+      "1:2"
+    ],
+    "bay_rule": "equal"
+  },
+  "composition": {
+    "symmetry": true,
+    "entrance": "middle",
+    "cornice": 1.1,
+    "window_ratio": 0.18,
+    "vertical_align": true
+  },
+  "elements": {
+    "colonnade": "front",
+    "colonnade_depth": 3.6,
+    "colonnade_storeys": 1,
+    "column": 0.4,
+    "list": [
+      "arcade",
+      "corinthian",
+      "cornice",
+      "window-surround"
+    ],
+    "_gaps": [
+      "ribbed double-shell dome on an octagonal drum",
+      "roundels in the arcade spandrels"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white lime plaster",
+      "colour": "#f1ede3"
+    },
+    "base": {
+      "name": "pietra serena",
+      "colour": "#8f8c85"
+    },
+    "trim": {
+      "name": "pietra serena",
+      "colour": "#8a877f"
+    },
+    "column": {
+      "name": "pietra serena",
+      "colour": "#8f8c85"
+    },
+    "prompt": "white plaster walls drawn with grey pietra serena, a light arcade of slender columns and round arches, terracotta roof, calm Florentine light"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.9,
+    "plinth_margin": 1.0
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "slender columns of an arcade",
+        "what_zh": "拱廊的细柱"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.3,
+        "what": "a classical cornice",
+        "what_zh": "古典檐口"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.6,
+        "what": "raised on steps",
+        "what_zh": "坐在台阶上"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.1,
+        "what": "thin stone lines drawn on the wall",
+        "what_zh": "墙上细石线"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.33,
+        "what": "calm plain walls",
+        "what_zh": "平静的平墙"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "arcade",
+        "name": "a light arcade on slender columns",
+        "on": "front",
+        "depth": 3.6,
+        "spacing": 3.6,
+        "arch": true
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "thin grey stone lines on the wall",
+        "mode": "fins",
+        "spacing": 3.6,
+        "depth": 0.08,
+        "width": 0.3
+      },
+      {
+        "op": "dome",
+        "name": "a ribbed dome on a drum",
+        "size": 0.5,
+        "drum": 3.0,
+        "lantern": true
+      }
+    ]
+  }
+}

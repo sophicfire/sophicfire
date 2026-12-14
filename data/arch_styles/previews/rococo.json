@@ -1,0 +1,16 @@
+{
+ "id": "rococo",
+ "hash": "30111c420ea134f0",
+ "name": "Rococo",
+ "name_zh": "洛可可",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "curved_share: 0, needs at least 0.1 (0.1 short)",
+  "eave_overhang: 0.3, needs at least 0.4 (0.1 short)"
+ ],
+ "fit": "style_fit rococo: 2 of 4 pass\n  FAIL curved_share 0 (at least 0.1) - curving, swelling fronts; 0, needs at least 0.1 (0.1 short)\n  pass columns 8 (at least 4) - clustered columns and pilasters\n  pass window_tall 1.88 (at least 1.5) - tall windows\n  FAIL eave_overhang 0.3 (at least 0.4) - a heavy cornice; 0.3, needs at least 0.4 (0.1 short)\n",
+ "seconds": 0.01
+}

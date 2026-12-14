@@ -1,0 +1,140 @@
+{
+ "id": "im_09_chamfered_tower",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: a_hard_01_chamfered_tower",
+ "prompt": "The image {IMAGES}/im_09_chamfered_tower.png shows an object, rendered by DNURBS. It is 60000 high. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the height you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; its symmetry; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [77951.928, -93523.084, 89356.735], target [12000, 12000, 30000], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "a_hard_01_chamfered_tower",
+  "view": "Perspective",
+  "known": {
+   "what": "height",
+   "axis": "z",
+   "value": 60000
+  },
+  "original": {
+   "size": [
+    24000,
+    24000,
+    60000
+   ],
+   "masses": 1,
+   "holes": 0,
+   "openings": 0
+  },
+  "points": "im_09_chamfered_tower.points.json",
+  "file": "im_09_chamfered_tower.png",
+  "camera": {
+   "eye": [
+    77951.928,
+    -93523.084,
+    89356.735
+   ],
+   "target": [
+    12000.0,
+    12000.0,
+    30000.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "tower",
+     "methods": [
+      "loft",
+      "extrude",
+      "primitive"
+     ]
+    }
+   ],
+   "also": [
+    "cut"
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    1
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "symmetry": {
+    "plane": "x",
+    "max": 0.01
+   },
+   "deviation": {
+    "mean": 0.02,
+    "p90": 0.05
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a square tower about 2.5 times as high as wide, its four upright corners cut at 45 degrees, the top edge chamfered all round",
+      "ratios": {
+       "whole.w/whole.h": 0.4
+      }
+     },
+     {
+      "level": "masses",
+      "what": "a straight loft through three octagonal sections (the chamfers in the sections), capped",
+      "name": "tower",
+      "params": {
+       "★corner cut": 4000,
+       "★top chamfer": 2000
+      }
+     },
+     {
+      "level": "details",
+      "what": "the chamfers are in the sections; nothing else"
+     },
+     {
+      "level": "commands",
+      "what": "Polyline x3, Loft Style=Straight, Cap"
+     }
+    ]
+   }
+  },
+  "Polyline 4000,0,0 20000,0,0 24000,4000,0 24000,20000,0 20000,24000,0 4000,24000,0 0,20000,0 0,4000,0 Close",
+  "Polyline 4000,0,58000 20000,0,58000 24000,4000,58000 24000,20000,58000 20000,24000,58000 4000,24000,58000 0,20000,58000 0,4000,58000 Close",
+  "Polyline 5171.5729,2000,60000 18828.4271,2000,60000 22000,5171.5729,60000 22000,18828.4271,60000 18828.4271,22000,60000 5171.5729,22000,60000 2000,18828.4271,60000 2000,5171.5729,60000 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "Loft Style=Straight",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Cap"
+ ]
+}

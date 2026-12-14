@@ -1,0 +1,49 @@
+{
+ "id": "andean-sheet-gold",
+ "hash": "d368d6371b399cea",
+ "name": "Andean sheet goldwork",
+ "name_zh": "安第斯金片工艺",
+ "kind": "style",
+ "metal": "Gold 22K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 5.1500000000000004,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.8199999999999998,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 3.2799999999999998,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 43.25,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 6.1900000000000004
+}

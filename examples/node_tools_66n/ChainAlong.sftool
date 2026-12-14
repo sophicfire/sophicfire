@@ -1,0 +1,168 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "node_tool",
+ "id": "tool-chainalong",
+ "name": "Chain along a curve",
+ "name_zh": "链条",
+ "category": "Node tools",
+ "category_zh": "节点工具",
+ "tags": [
+  "tool",
+  "工具",
+  "ChainAlong"
+ ],
+ "description": "A chain along the picked curve.",
+ "description_zh": "",
+ "thumbnail": "",
+ "author": "Sophicfire (card 66N-1)",
+ "source": "saved from the node editor as a tool (card 71F)",
+ "payload": {
+  "tool": {
+   "format": "sophicfire-node-tool",
+   "version": 1,
+   "command": "ChainAlong",
+   "name": "Chain along a curve",
+   "name_zh": "链条",
+   "description": "A chain along the picked curve.",
+   "description_zh": "",
+   "icon": "generated",
+   "menu": "",
+   "toolbar": false,
+   "live": false,
+   "author": "Sophicfire (card 66N-1)",
+   "inputs": [
+    {
+     "kind": "geometry",
+     "node": 2,
+     "name": "Curve",
+     "label": "Curve"
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Scale",
+     "name": "Scale",
+     "label": "Scale",
+     "default": "Auto",
+     "choices": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ],
+     "values": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Link",
+     "name": "Link",
+     "label": "Link",
+     "default": "Cable",
+     "choices": [
+      "Cable",
+      "Oval",
+      "Box",
+      "Curb",
+      "Figaro"
+     ],
+     "values": [
+      "Cable",
+      "Oval",
+      "Box",
+      "Curb",
+      "Figaro"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Closed",
+     "name": "Closed",
+     "label": "Closed",
+     "default": "Auto",
+     "choices": [
+      "Auto",
+      "Yes",
+      "No"
+     ],
+     "values": [
+      "Auto",
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "kind": "number",
+     "node": 3,
+     "name": "Wire",
+     "label": "Wire",
+     "default": "0"
+    }
+   ],
+   "graph": {
+    "format": "dnurbs-nodes",
+    "version": 3,
+    "lengths": "model",
+    "nodes": [
+     {
+      "id": 1,
+      "kind": "chain",
+      "x": 600,
+      "y": 0
+     },
+     {
+      "id": 2,
+      "kind": "model.pick",
+      "x": 0,
+      "y": 0,
+      "preview": false,
+      "props": {
+       "name": "Curve"
+      }
+     },
+     {
+      "id": 3,
+      "kind": "number",
+      "x": 0,
+      "y": 100,
+      "preview": false,
+      "values": {
+       "Value": [
+        {
+         "n": 0
+        }
+       ]
+      },
+      "props": {
+       "name": "Wire"
+      }
+     }
+    ],
+    "links": [
+     {
+      "from": 2,
+      "out": "Geometry",
+      "to": 1,
+      "in": "Curve"
+     },
+     {
+      "from": 3,
+      "out": "Value",
+      "to": 1,
+      "in": "Wire"
+     }
+    ],
+    "groups": []
+   }
+  }
+ }
+}

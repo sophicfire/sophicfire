@@ -1,0 +1,191 @@
+{
+ "id": "i_parts_01_m5_corners",
+ "category": "parts",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The plate in the model (120 x 80 x 10, from the origin) needs four counterbored holes for M5 socket-head screws, going in from the top: one near each corner, centred 8 from both edges it is near. Each is a through hole of diameter 5.5 with a counterbore of diameter 10, 5.4 deep. The plate stays one solid.",
+ "setup": [
+  "Box 0,0,0 120,80,0 10",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     120,
+     80,
+     10
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 93866.3873,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2.75,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "count": 4,
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       4.6
+      ],
+      "inset": {
+       "x": {
+        "value": 8,
+        "tol": 0.05
+       },
+       "y": {
+        "value": 8,
+        "tol": 0.05
+       }
+      },
+      "label": "four d5.5 holes 8 from the edges, z 0..4.6"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "count": 4,
+      "min": [
+       null,
+       null,
+       4.6
+      ],
+      "max": [
+       null,
+       null,
+       10
+      ],
+      "inset": {
+       "x": {
+        "value": 8,
+        "tol": 0.05
+       },
+       "y": {
+        "value": 8,
+        "tol": 0.05
+       }
+      },
+      "label": "four counterbores d10 x 5.4 deep 8 from the edges"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 8,8,-1 2.75 12",
+  "Cylinder 112,8,-1 2.75 12",
+  "Cylinder 8,72,-1 2.75 12",
+  "Cylinder 112,72,-1 2.75 12",
+  "Cylinder 8,8,4.6 5 7",
+  "Cylinder 112,8,4.6 5 7",
+  "Cylinder 8,72,4.6 5 7",
+  "Cylinder 112,72,4.6 5 7",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 8,8,-1 2.75 12",
+  "Cylinder 112,8,-1 2.75 12",
+  "Cylinder 8,72,-1 2.75 12",
+  "Cylinder 112,72,-1 2.75 12",
+  "Cylinder 10,10,4.6 5 7",
+  "Cylinder 114,10,4.6 5 7",
+  "Cylinder 10,74,4.6 5 7",
+  "Cylinder 114,74,4.6 5 7",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

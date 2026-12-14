@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Sphere, tangent: the orange ball touched by two ink lines, a blue dot at each touch -->
+  <circle cx="12" cy="12" r="8.5" fill="#E8762B" stroke="#2B2F36" stroke-width="1.5"/><ellipse cx="9.5" cy="8.8" rx="3.3" ry="2.3" fill="#FFFFFF" fill-opacity="0.35"/><ellipse cx="12" cy="12" rx="8.5" ry="3" fill="none" stroke="#2B2F36" stroke-width="1" stroke-opacity="0.55"/><path d="M1.5 3.5 L22.5 3.5 M1.5 20.5 L22.5 20.5" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="3.5" r="1.4" fill="#1F6FEB"/><circle cx="12" cy="20.5" r="1.4" fill="#1F6FEB"/>
+</svg>

@@ -1,0 +1,134 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "bus",
+ "about": {
+  "name": "Bus",
+  "name_zh": "大客车",
+  "family": "heavy",
+  "group": "heavy",
+  "aliases": [
+   "coach",
+   "city bus",
+   "公交车",
+   "巴士",
+   "客车"
+  ],
+  "summary": "A long low-floor box with a band of tall windows from end to end, the front wheels far back, seats and standing room.",
+  "summary_zh": "长的低地板箱子，从头到尾一条高窗带，前轮很靠后，有座也有站位。",
+  "features": [
+   "a long box, 10 m or more",
+   "a low floor",
+   "tall windows the whole length",
+   "many seats and standing room"
+  ],
+  "features_zh": [
+   "长箱子，≥ 10 米",
+   "低地板",
+   "通长的高窗",
+   "座位多，还有站位"
+  ],
+  "differs_from": [
+   "against tram: on tyres, two axles, a driver's end only at the front",
+   "against truck: windows the whole length"
+  ],
+  "keywords": [
+   "bus",
+   "coach",
+   "公交",
+   "大巴"
+  ],
+  "references": [],
+  "test": "length 12.0 m, wheelbase 5.90 m",
+  "test_zh": "车长 12.0 米，轴距 5.90 米"
+ },
+ "package": {
+  "form": "bus",
+  "length": 12.0,
+  "width": 2.55,
+  "height": 3.1,
+  "wheelbase": 5.9,
+  "track": 2.1,
+  "wheel_d": 0.96,
+  "wheel_w": 0.28,
+  "front_overhang": 2.7,
+  "rear_overhang": 3.4,
+  "ground_clearance": 0.15,
+  "front_lip": 0.38,
+  "rear_lip": 0.72,
+  "axles": 2,
+  "max_steer": 50,
+  "arch_gap": 0.07,
+  "arch_width": 0.33,
+  "rows": 9,
+  "seats": [
+   4
+  ],
+  "posture": "upright",
+  "standing": 40,
+  "h_point": 0.8,
+  "h30": 0.42,
+  "back_angle": 10,
+  "first_row": -0.6,
+  "row_pitch": 0.8,
+  "cowl": -2.65,
+  "roof_front": -2.4,
+  "roof_rear": 9.2,
+  "rear_glass_base": 9.25,
+  "belt": 1.1,
+  "roof": 2.95,
+  "nose": 1.0,
+  "deck": 1.0,
+  "tumblehome": 0.02,
+  "floor": 0.34,
+  "power_place": "rear",
+  "power": [
+   1.6,
+   2.0,
+   1.1
+  ],
+  "luggage_place": "none"
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.0,
+  "rear_follows": 0.3,
+  "glass_follows": 1.0,
+  "min_front": 2.0,
+  "min_rear": 2.0
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "length",
+    "min": 10,
+    "what": "10 m long or more",
+    "what_zh": "长 ≥ 10 米"
+   },
+   {
+    "measure": "floor_height",
+    "max": 0.45,
+    "what": "a low floor",
+    "what_zh": "低地板"
+   },
+   {
+    "measure": "glass_share",
+    "min": 0.45,
+    "what": "tall windows",
+    "what_zh": "高窗"
+   },
+   {
+    "measure": "people",
+    "min": 30,
+    "what": "thirty people or more",
+    "what_zh": "≥ 30 人"
+   },
+   {
+    "measure": "axles",
+    "min": 2,
+    "max": 3,
+    "what": "on two or three axles",
+    "what_zh": "两到三轴"
+   }
+  ]
+ }
+}

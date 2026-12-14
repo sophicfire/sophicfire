@@ -1,0 +1,176 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "lingnan",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Lingnan",
+    "name_zh": "岭南",
+    "period": "Qing and Republic",
+    "region": "Guangdong, Guangxi, Hong Kong, Macau",
+    "summary": "Blue-grey brick houses with wok-ear gables, cool narrow alleys, tall rooms and high windows for airflow, colourful ceramic ridges, lattice and stained glass.",
+    "summary_zh": "青砖房子，镬耳山墙，凉爽的窄巷，为了通风的高房间和高窗，彩色陶塑屋脊，满洲窗和彩色玻璃。",
+    "principles": [
+      "Climate first: shade, through-draught and rain; tall rooms, small courts (light wells) and cold lanes between houses.",
+      "Blue-grey brick walls, granite door frames, grey tile; curved wok-ear gables on richer houses.",
+      "Ridges carry colourful ceramic and plaster figures; gables carry painted plaster.",
+      "Openings: tall sliding timber bar gates (tanglong) at the door, coloured glass in timber windows."
+    ],
+    "architects": [],
+    "keywords": [
+      "lingnan",
+      "cantonese",
+      "guangdong",
+      "wok-ear gable",
+      "xiguan",
+      "qing blue brick",
+      "岭南",
+      "广府",
+      "镬耳墙",
+      "青砖",
+      "西关大屋",
+      "满洲窗"
+    ],
+    "related": ["qilou", "minnan-red-brick", "jiangnan"],
+    "works": [
+      {
+        "name": "Chen Clan Ancestral Hall (Chen Jia Ci)",
+        "year": "1888-1894",
+        "place": "Guangzhou, Guangdong",
+        "features": ["nine halls round six courts", "richly carved ceramic ridges and brick friezes"]
+      },
+      {
+        "name": "Yuyin Shanfang garden",
+        "year": "1866",
+        "place": "Panyu, Guangdong",
+        "features": ["a compact garden of halls and pond", "coloured glass windows"]
+      },
+      {
+        "name": "Xiguan mansions",
+        "year": "late Qing",
+        "place": "Guangzhou, Guangdong",
+        "features": ["deep narrow plans with skylights", "sliding bar gates at the door"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.9,
+    "ground_height": 4.8,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "wall": 0.4,
+    "window_shape": 1.6
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 6
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.2,
+    "sill": 1.2,
+    "ends": "solid"
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["tile-rolls", "lattice-doors"],
+    "_gaps": [
+      "wok-ear (huo'er) curved gables",
+      "ceramic figure ridges",
+      "tanglong sliding bar gate",
+      "coloured glass lattice windows"
+    ]
+  },
+  "roof": {
+    "curve": 0.4,
+    "type": "gable",
+    "pitch": 27,
+    "overhang": 0.3,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "blue-grey brick", "colour": "#7d8386"},
+    "base": {"name": "granite", "colour": "#a7a59e"},
+    "trim": {"name": "painted plaster", "colour": "#5f8a7c"},
+    "roof": {"name": "grey tile", "colour": "#4c5052"},
+    "frame": {"name": "teak", "colour": "#5a3b26"},
+    "glass": {"name": "coloured glass", "colour": "#4f7b86", "transparency": 0.3},
+    "plinth": {"name": "granite", "colour": "#aaa79f"},
+    "prompt": "Lingnan blue-brick house with wok-ear gables, ceramic ridge figures, granite door frame, humid southern light"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.3,
+    "plinth_margin": 0.3
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_over_roof",
+        "min": 0.3,
+        "what": "gable walls rising over the roof",
+        "what_zh": "山墙高出屋面"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 15,
+        "max": 35,
+        "what": "pitched tile roofs",
+        "what_zh": "瓦坡屋面"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.03,
+        "what": "small sky-wells inside",
+        "what_zh": "里面有小天井"
+      },
+      {
+        "measure": "storeys",
+        "max": 1,
+        "what": "one tall storey",
+        "what_zh": "一层，层高很高"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "walls more solid than open",
+        "what_zh": "墙多窗少"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "skywell",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "court_share": 0.1,
+    "size_min": 9,
+    "size_max": 15,
+    "what": "tall one-storey houses in rows along lanes, each round a small sky-well",
+    "what_zh": "一层高敞的房子沿巷子成排，各有小天井"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "arcade",
+        "name": "an arcade on the street",
+        "on": "front",
+        "depth": 3,
+        "spacing": 3.6
+      },
+      {
+        "op": "gable_walls",
+        "name": "rounded wok-ear gables",
+        "shape": "wok",
+        "rise": 1.8
+      },
+      {
+        "op": "courtyard",
+        "name": "a small light well",
+        "size": 0.2
+      }
+    ]
+  }
+}

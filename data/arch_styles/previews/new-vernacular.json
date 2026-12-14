@@ -1,0 +1,13 @@
+{
+ "id": "new-vernacular",
+ "hash": "93031c7c519aa47a",
+ "name": "New vernacular (local roofs and materials, made new)",
+ "name_zh": "新乡土（当地的屋顶和材料，用新的方式做）",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.02
+}

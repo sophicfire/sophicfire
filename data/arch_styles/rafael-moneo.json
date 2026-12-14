@@ -1,0 +1,374 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "rafael-moneo",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Rafael Moneo",
+    "name_zh": "拉斐尔·莫内欧",
+    "aliases": [
+      "Moneo",
+      "José Rafael Moneo",
+      "莫内欧",
+      "莫尼奥",
+      "拉斐尔·莫尼奥"
+    ],
+    "period": "1965-present",
+    "region": "Spain, United States",
+    "summary": "Heavy long volumes of thin brick or stone, many parallel cross walls and arches, light from roof lanterns; each building takes the material and type of its city.",
+    "summary_zh": "细砖或石材做成的厚重长体量，许多平行横墙和拱，光从屋顶天窗进来；每栋楼都取用所在城市的材料与类型。",
+    "principles": [
+      "Each project answers its own place; there is no personal signature style.",
+      "Typology and the city: continue the old building types and the street wall.",
+      "Massive walls of thin Roman brick or stone; structure and material are the expression.",
+      "Rows of parallel walls and arches make the space; daylight comes from above.",
+      "Time and permanence: a building should look like it can last centuries."
+    ],
+    "architects": [
+      "Rafael Moneo"
+    ],
+    "keywords": [
+      "rafael moneo",
+      "moneo",
+      "merida",
+      "kursaal",
+      "roman brick",
+      "莫内欧",
+      "拉斐尔·莫内欧",
+      "梅里达国立古罗马艺术博物馆",
+      "库尔萨尔",
+      "罗马砖"
+    ],
+    "related": [
+      "critical-regionalism",
+      "neo-rationalism",
+      "alvaro-siza",
+      "ancient-roman"
+    ],
+    "works": [
+      {
+        "name": "National Museum of Roman Art",
+        "year": "1986",
+        "place": "Mérida",
+        "features": [
+          "A hall of tall parallel brick walls pierced by a row of great arches, lit from high windows, built of thin Roman-size brick"
+        ],
+        "overrides": {
+          "composition": {
+            "window_ratio": 0.08,
+            "window": "punched"
+          },
+          "elements": {
+            "list": [
+              "arched-window",
+              "skylight"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "tall openings between the walls",
+                "shape": "tall",
+                "size": 2.2,
+                "spacing": 4.5,
+                "wall": 0.6,
+                "on": "long"
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "parallel cross walls showing",
+                "mode": "buttress",
+                "spacing": 4.5,
+                "depth": 0.8,
+                "width": 0.6
+              },
+              {
+                "op": "brick_bond",
+                "name": "thin Roman-size brick",
+                "bond": "stretcher",
+                "course": 0.3,
+                "on": "short"
+              },
+              {
+                "op": "sawtooth_roof",
+                "name": "lanterns bringing light from above",
+                "toward": "N",
+                "teeth": 4,
+                "rise": 1.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kursaal Congress Centre",
+        "year": "1999",
+        "place": "San Sebastián",
+        "features": [
+          "Two leaning translucent glass prisms on a stone base by the sea, like rocks at the river mouth"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "translucent ribbed glass",
+              "colour": "#cfd8d6"
+            }
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.9
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.1,
+            "pitch": 5
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "tall openings between the walls",
+                "shape": "tall",
+                "size": 2.2,
+                "spacing": 4.5,
+                "wall": 0.6,
+                "on": "long"
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "parallel cross walls showing",
+                "mode": "buttress",
+                "spacing": 4.5,
+                "depth": 0.8,
+                "width": 0.6
+              },
+              {
+                "op": "brick_bond",
+                "name": "thin Roman-size brick",
+                "bond": "stretcher",
+                "course": 0.3,
+                "on": "short"
+              },
+              {
+                "op": "sawtooth_roof",
+                "name": "lanterns bringing light from above",
+                "toward": "N",
+                "teeth": 4,
+                "rise": 1.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cathedral of Our Lady of the Angels",
+        "year": "2002",
+        "place": "Los Angeles",
+        "features": [
+          "Ochre concrete walls at shifting angles, alabaster windows, no right angles in the nave"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "ochre concrete",
+              "colour": "#c7a77c"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "tall openings between the walls",
+                "shape": "tall",
+                "size": 2.2,
+                "spacing": 4.5,
+                "wall": 0.6,
+                "on": "long"
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "parallel cross walls showing",
+                "mode": "buttress",
+                "spacing": 4.5,
+                "depth": 0.8,
+                "width": 0.6
+              },
+              {
+                "op": "brick_bond",
+                "name": "thin Roman-size brick",
+                "bond": "stretcher",
+                "course": 0.3,
+                "on": "short"
+              },
+              {
+                "op": "sawtooth_roof",
+                "name": "lanterns bringing light from above",
+                "toward": "N",
+                "teeth": 4,
+                "rise": 1.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Prado Museum extension",
+        "year": "2007",
+        "place": "Madrid",
+        "features": [
+          "A brick cube round a restored cloister behind the old museum, bronze doors"
+        ]
+      }
+    ],
+    "sources": [
+      "The architect's own lectures and writings on typology (principles only)",
+      "Monographs on Spanish architecture"
+    ],
+    "differs": "A tall rhythm of parallel cross walls in thin pale brick or stone, tall openings between them and lanterns on the roof; Lewerentz is low and dark with almost no openings, Siza smooth and white.",
+    "differs_zh": "浅色薄砖或石头的一排平行横墙，节奏高而规整，墙间开高窗，屋顶有采光天窗；莱韦伦茨低而暗、几乎没有开口，西扎是光滑的白。"
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 4.5,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "window_shape": 1.8,
+    "wall": 0.6
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.18,
+    "corners": "solid",
+    "vertical_align": true,
+    "base_storeys": 0,
+    "base_projection": 0
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "arched-window",
+      "skylight"
+    ],
+    "_gaps": [
+      "parallel cross walls and rows of arches as the structure",
+      "roof lanterns"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {
+      "name": "thin Roman-size brick",
+      "colour": "#a9664a"
+    },
+    "brick": {
+      "name": "thin Roman-size brick",
+      "colour": "#a9664a"
+    },
+    "base": {
+      "name": "pale limestone",
+      "colour": "#d6cbb6"
+    },
+    "frame": {
+      "name": "bronze",
+      "colour": "#6b5537"
+    },
+    "roof": {
+      "name": "zinc roofing",
+      "colour": "#8a8d90"
+    },
+    "plinth": {
+      "name": "limestone",
+      "colour": "#cfc3ac"
+    },
+    "prompt": "a heavy long volume of thin warm brick, tall arched openings in parallel walls, light falling from roof lanterns, a Spanish town square"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_tall",
+        "min": 2,
+        "what": "tall openings between cross walls",
+        "what_zh": "横墙之间的高窗"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.5,
+        "what": "massive walls",
+        "what_zh": "厚重的墙"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "wall more than glass",
+        "what_zh": "墙多于玻璃"
+      },
+      {
+        "measure": "roof_folds",
+        "min": 2,
+        "what": "lanterns on the roof",
+        "what_zh": "屋顶有采光天窗"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 3,
+    "storeys_min": 1,
+    "storeys_max": 6,
+    "size_min": 12,
+    "size_max": 90,
+    "what": "heavy public buildings of one to six storeys",
+    "what_zh": "一到六层的厚重公共楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "tall openings between the walls",
+        "shape": "tall",
+        "size": 2.2,
+        "spacing": 4.5,
+        "wall": 0.6,
+        "on": "long"
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "parallel cross walls showing",
+        "mode": "buttress",
+        "spacing": 4.5,
+        "depth": 0.8,
+        "width": 0.6
+      },
+      {
+        "op": "brick_bond",
+        "name": "thin Roman-size brick",
+        "bond": "stretcher",
+        "course": 0.3,
+        "on": "short"
+      },
+      {
+        "op": "sawtooth_roof",
+        "name": "lanterns bringing light from above",
+        "toward": "N",
+        "teeth": 4,
+        "rise": 1.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "josef-hoffmann",
+  "parent": "vienna-secession",
+  "about": {
+    "name": "Josef Hoffmann",
+    "name_zh": "约瑟夫·霍夫曼",
+    "aliases": [
+      "Hoffmann",
+      "Josef Franz Maria Hoffmann",
+      "霍夫曼"
+    ],
+    "period": "1900-1932",
+    "region": "Vienna, Austria; Brussels",
+    "summary": "White cubic volumes whose edges and windows are framed by thin dark or metal bands, grids of small squares, a total work of art down to the cutlery.",
+    "summary_zh": "白色立方体量，边角和窗口用细细的深色或金属线条框住，小方格网，从建筑一直设计到餐具的整体艺术。",
+    "differs": "White cubes with grids of square windows, edges framed by thin dark bands and a chequer of small squares. Against Loos the windows form a square grid, not placed off any grid by the rooms; against Mackintosh the walls are smooth white and the roof flat.",
+    "differs_zh": "白色立方体，方窗排成网格，边缘用细的深色带框起来，加一道小方格的棋盘纹。和卢斯比，窗排成方格，而不是按房间离开网格放；和麦金托什比，墙是光滑的白，屋顶是平的。",
+    "principles": [
+      "The square is the basic unit: grids of squares in plans, facades, furniture and ornament.",
+      "Frame each plane: thin edge bands outline the walls so the volume looks made of panels.",
+      "Total work of art: building, interiors, furniture and objects designed together (Wiener Werkstätte).",
+      "Calm flat surfaces with few, precise openings."
+    ],
+    "architects": [
+      "Josef Hoffmann",
+      "Koloman Moser"
+    ],
+    "keywords": [
+      "hoffmann",
+      "palais stoclet",
+      "purkersdorf sanatorium",
+      "wiener werkstatte",
+      "gesamtkunstwerk",
+      "霍夫曼",
+      "斯托克莱宫",
+      "普克斯多夫疗养院",
+      "维也纳工坊"
+    ],
+    "related": [
+      "vienna-secession",
+      "otto-wagner",
+      "charles-rennie-mackintosh",
+      "art-deco"
+    ],
+    "works": [
+      {
+        "name": "Palais Stoclet",
+        "year": "1911",
+        "place": "Brussels",
+        "features": [
+          "A long house of white marble plates whose every edge is framed in bronze moulding, a stepped stair tower crowned by figures"
+        ],
+        "overrides": {
+          "composition": {
+            "symmetry": false
+          },
+          "materials": {
+            "wall": {
+              "name": "white marble plates",
+              "colour": "#ecebe6"
+            },
+            "trim": {
+              "name": "gilded bronze edging",
+              "colour": "#9a7d3e"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "service_towers",
+                "name": "a stepped stair tower",
+                "placement": "sides",
+                "count": 1,
+                "size": 4.0,
+                "rise": 6.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Purkersdorf Sanatorium",
+        "year": "1904",
+        "place": "Purkersdorf",
+        "features": [
+          "A flat-roofed white cube with grids of windows, its edges traced by a band of small blue and white squares"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "square windows in a white cube",
+                "shape": "square",
+                "size": 1.3,
+                "spacing": 2.6,
+                "wall": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Villa Skywa-Primavesi",
+        "year": "1915",
+        "place": "Vienna",
+        "features": [
+          "A classical villa reduced to flat fluted pilasters and a shallow pediment, figures standing between the piers"
+        ],
+        "overrides": {
+          "composition": {
+            "ends": "piers"
+          },
+          "elements": {
+            "list": [
+              "pilaster",
+              "pediment"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "square windows",
+                "shape": "square",
+                "size": 1.3,
+                "spacing": 3.0,
+                "wall": 0.4
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "fluted pilasters",
+                "mode": "fins",
+                "spacing": 3.0,
+                "depth": 0.25,
+                "width": 0.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Hoffmann's houses on the Hohe Warte",
+        "year": "1902",
+        "place": "Vienna",
+        "features": [
+          "Half-timbered and rendered villas with steep roofs, white walls and small-paned square windows"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of Viennese architecture and design around 1900 (principles only)"
+    ]
+  },
+  "proportion": {
+    "window_shape": 1.0,
+    "ratios": [
+      "1:1"
+    ]
+  },
+  "composition": {
+    "tripartite": false,
+    "base_storeys": 0,
+    "string_course": false,
+    "cornice": 0.15,
+    "cornice_height": 0.3,
+    "window_ratio": 0.28
+  },
+  "elements": {
+    "canopy": 0.8,
+    "list": [
+      "secession-grid"
+    ],
+    "_gaps": [
+      "thin metal or dark edge mouldings framing every wall panel",
+      "stepped stair tower with sculpture"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {
+      "name": "white render",
+      "colour": "#f3f2ee"
+    },
+    "trim": {
+      "name": "black and white checker band",
+      "colour": "#232628"
+    },
+    "frame": {
+      "name": "black painted timber",
+      "colour": "#1f2224"
+    },
+    "prompt": "Josef Hoffmann white cubic house, every edge outlined by a thin dark band, square windows in grids, black and white checker ornament, Vienna light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_tall",
+        "max": 1.25,
+        "what": "square windows",
+        "what_zh": "方窗"
+      },
+      {
+        "measure": "opening_density",
+        "min": 1.5,
+        "what": "a regular grid of windows",
+        "what_zh": "规则的窗格"
+      },
+      {
+        "measure": "opening_variety",
+        "max": 0.25,
+        "what": "windows alike",
+        "what_zh": "窗一样大"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.3,
+        "what": "flat-roofed cubes",
+        "what_zh": "平顶立方体"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "square windows in a grid",
+        "shape": "square",
+        "size": 1.3,
+        "spacing": 3.0,
+        "wall": 0.35,
+        "reveal": 0.1
+      },
+      {
+        "op": "brick_bond",
+        "name": "a chequer of small squares",
+        "bond": "decorative",
+        "cell": 0.35,
+        "levels": "top",
+        "on": "front"
+      },
+      {
+        "op": "floor_ledges",
+        "name": "thin dark bands framing the edges",
+        "depth": 0.08,
+        "thickness": 0.12,
+        "optional": true
+      }
+    ]
+  }
+}

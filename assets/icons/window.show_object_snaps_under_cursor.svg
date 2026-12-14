@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ShowObjectSnapsUnderCursor: an arrow cursor with a small magnet and a label box beside it -->
+  <path d="M3 2.5 L3 17 L6.8 13.6 L9.3 19.3 L11.6 18.3 L9.1 12.7 L14 12.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M15 4 V7.5 A2.5 2.5 0 0 0 20 7.5 V4" fill="none" stroke="#E5484D" stroke-width="2"/>
+  <path d="M14 4 H16 M19 4 H21" stroke="#C9CDD3" stroke-width="1.8"/>
+  <rect x="13" y="15" width="9.5" height="5.5" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <path d="M15 17.8 H20.5" stroke="#2B2F36" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

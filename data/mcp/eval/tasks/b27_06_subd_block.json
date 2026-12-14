@@ -1,0 +1,37 @@
+{
+ "id": "b27_06_subd_block",
+ "category": "subd",
+ "source": "batch 27/28 task 6 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A SubD box for a handle: 40 x 20 x 100 mm with 2 x 1 x 4 faces, standing on the XY plane with a corner at the origin.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "faces": 28,
+    "size_range": [
+     [
+      30,
+      41
+     ],
+     [
+      14,
+      21
+     ],
+     [
+      90,
+      101
+     ]
+    ]
+   }
+  ]
+ },
+ "notes": "get_scene gives a SubD's control-net box, larger than its limit surface (a SubD sphere of radius 20 reads 49.5 across); the range takes either, in case batch 30C changes it.",
+ "reference": [
+  "SubDBox XFaces=2 YFaces=1 ZFaces=4 0,0,0 40,20,0 100"
+ ]
+}

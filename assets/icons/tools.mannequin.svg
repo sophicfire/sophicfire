@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Mannequin (card 68A): a white dress-form body seen from the front, head, shoulders, waist and hips, on a pale stand, with a red bust line and a red waist line round it (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M12 21.6 V19.4 M8.6 21.6 H15.4" fill="none" stroke="#8A8F94" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="3.6" r="2" fill="#FFFFFF" stroke="#17191C" stroke-width="1"/><path d="M10.9 5.4 L10.9 6.6 C8.6 6.8 6.4 7.4 5.8 8.6 C6.2 10.6 7.4 11.8 7.8 13 C8 14 7.6 15 7.2 16.2 C7 17.4 7.8 19.2 12 19.4 C16.2 19.2 17 17.4 16.8 16.2 C16.4 15 16 14 16.2 13 C16.6 11.8 17.8 10.6 18.2 8.6 C17.6 7.4 15.4 6.8 13.1 6.6 L13.1 5.4 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.9 10.6 C9.6 11.4 14.4 11.4 17.1 10.6" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round"/><path d="M7.9 13.6 C10.2 14.2 13.8 14.2 16.1 13.6" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

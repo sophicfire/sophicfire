@@ -1,0 +1,605 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "levels"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "level_planes"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.ellipse",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Radius 1": [
+     {
+      "n": 20
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 14
+     }
+    ],
+    "Radius 2": [
+     {
+      "n": 12
+     },
+     {
+      "n": 14
+     },
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "ellipses"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sf.loft",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "skin"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.cap",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "shape"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 458,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "thickness"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 1366,
+   "values": {
+    "Max": [
+     {
+      "n": 60
+     }
+    ],
+    "Min": [
+     {
+      "n": 3
+     }
+    ],
+    "Value": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "spokes"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "point",
+   "x": 0,
+   "y": 1516,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "axis_at"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "list.range",
+   "x": 260,
+   "y": 1216,
+   "values": {
+    "End": [
+     {
+      "n": 1
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "spoke_angles"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "math.pi",
+   "x": 520,
+   "y": 1216,
+   "props": {
+    "name": "half_turn"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "vec.plane.xz",
+   "x": 260,
+   "y": 1366,
+   "props": {
+    "name": "base_plane"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "xf.rotate",
+   "x": 780,
+   "y": 1216,
+   "values": {
+    "Radians": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "spoke_planes"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "slider",
+   "x": 0,
+   "y": 1666,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "levels_n"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "list.range",
+   "x": 260,
+   "y": 1516,
+   "values": {
+    "End": [
+     {
+      "n": 18
+     }
+    ],
+    "Start": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "level_z"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "point",
+   "x": 520,
+   "y": 1366,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "ring_pts"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "vec.plane.xy",
+   "x": 780,
+   "y": 1366,
+   "props": {
+    "name": "ring_planes"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "x.brep_plane",
+   "x": 1300,
+   "y": 308,
+   "props": {
+    "name": "ribs_a_cut"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "sf.boundary",
+   "x": 1560,
+   "y": 308,
+   "mods": {
+    "in": {
+     "Curves": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "ribs_a_face"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "math.multiply",
+   "x": 260,
+   "y": 908,
+   "values": {
+    "B": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "ribs_a_half"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "sf.offset",
+   "x": 1820,
+   "y": 308,
+   "values": {
+    "Both Sides": [
+     {
+      "b": true
+     }
+    ],
+    "Solid": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "ribs_a"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "x.brep_plane",
+   "x": 1300,
+   "y": 1974,
+   "props": {
+    "name": "ribs_b_cut"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "sf.boundary",
+   "x": 1560,
+   "y": 1974,
+   "mods": {
+    "in": {
+     "Curves": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "ribs_b_face"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "math.multiply",
+   "x": 260,
+   "y": 2574,
+   "values": {
+    "B": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "ribs_b_half"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "sf.offset",
+   "x": 1820,
+   "y": 1974,
+   "values": {
+    "Both Sides": [
+     {
+      "b": true
+     }
+    ],
+    "Solid": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "ribs_b"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Ellipse",
+   "to": 4,
+   "in": "Curves"
+  },
+  {
+   "from": 4,
+   "out": "Surface",
+   "to": 5,
+   "in": "Polysurface"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 9,
+   "in": "Count"
+  },
+  {
+   "from": 9,
+   "out": "Range",
+   "to": 10,
+   "in": "Factor"
+  },
+  {
+   "from": 8,
+   "out": "Point",
+   "to": 11,
+   "in": "Origin"
+  },
+  {
+   "from": 11,
+   "out": "Plane",
+   "to": 12,
+   "in": "Geometry"
+  },
+  {
+   "from": 10,
+   "out": "Result",
+   "to": 12,
+   "in": "Angle"
+  },
+  {
+   "from": 13,
+   "out": "Value",
+   "to": 14,
+   "in": "Count"
+  },
+  {
+   "from": 14,
+   "out": "Range",
+   "to": 15,
+   "in": "Z"
+  },
+  {
+   "from": 15,
+   "out": "Point",
+   "to": 16,
+   "in": "Origin"
+  },
+  {
+   "from": 5,
+   "out": "Polysurface",
+   "to": 17,
+   "in": "Shape"
+  },
+  {
+   "from": 12,
+   "out": "Geometry",
+   "to": 17,
+   "in": "Plane"
+  },
+  {
+   "from": 17,
+   "out": "Curves",
+   "to": 18,
+   "in": "Curves"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 19,
+   "in": "A"
+  },
+  {
+   "from": 18,
+   "out": "Surfaces",
+   "to": 20,
+   "in": "Surface"
+  },
+  {
+   "from": 19,
+   "out": "Result",
+   "to": 20,
+   "in": "Distance"
+  },
+  {
+   "from": 5,
+   "out": "Polysurface",
+   "to": 21,
+   "in": "Shape"
+  },
+  {
+   "from": 16,
+   "out": "Plane",
+   "to": 21,
+   "in": "Plane"
+  },
+  {
+   "from": 21,
+   "out": "Curves",
+   "to": 22,
+   "in": "Curves"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 23,
+   "in": "A"
+  },
+  {
+   "from": 22,
+   "out": "Surfaces",
+   "to": 24,
+   "in": "Surface"
+  },
+  {
+   "from": 23,
+   "out": "Result",
+   "to": 24,
+   "in": "Distance"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Form (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A capped loft through three ellipses: pick your own solid in its place.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Radial planes",
+   "members": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   "note": "A vertical plane turned about the axis, pi x 0..1; level planes for the rings.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Radial ribs",
+   "members": [6, 17, 18, 19, 20],
+   "note": "Each section filled flat and thickened half the thickness to each side (a solid rib).",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Rings",
+   "members": [21, 22, 23, 24],
+   "note": "The same on the level planes.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

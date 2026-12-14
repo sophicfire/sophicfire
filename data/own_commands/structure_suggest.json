@@ -1,0 +1,15 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md, docs/commands/batch52_structure.md): StructureSuggest reads the selected form for a structure (curvature regions, supports, span, rise, cantilever, openings) and lists candidate structural systems from data/struct_systems/ with reasons, risks and rule-of-thumb sizes; concept only, to be confirmed by a structural engineer. At the end of the Analyze menu. Card 52B: StructureFunicular after it finds the compression-only form (for a saddle a tension net) on the same supports and draws how far the form is from it; also concept only. Card 52C: StructureLayout after them lays a candidate system (or 52A's candidates side by side) on the form; CurvatureLines draws the principal curvature lines of a surface (Analyze menu, after the curvature analyses would be as good; kept with the structure commands).",
+  "commands": [
+    {"id": "analyze.structure_suggest", "name": "StructureSuggest", "status": "done"},
+    {"id": "analyze.structure_funicular", "name": "StructureFunicular", "status": "done"},
+    {"id": "analyze.structure_layout", "name": "StructureLayout", "status": "done"},
+    {"id": "analyze.curvature_lines", "name": "CurvatureLines", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.analyze", "name": "StructureSuggest", "label": "Structure Suggest", "separator_before": true},
+    {"menu": "menu.analyze", "name": "StructureFunicular", "label": "Structure Funicular"},
+    {"menu": "menu.analyze", "name": "StructureLayout", "label": "Structure Layout"},
+    {"menu": "menu.analyze", "name": "CurvatureLines", "label": "Curvature Lines"}
+  ]
+}

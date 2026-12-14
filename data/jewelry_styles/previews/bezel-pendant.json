@@ -1,0 +1,22 @@
+{
+ "id": "bezel-pendant",
+ "hash": "fae2de6250c0edc3",
+ "name": "Bezel pendant",
+ "name_zh": "包镶吊坠",
+ "kind": "type",
+ "metal": "Gold 18K yellow",
+ "passed": 4,
+ "total": 4,
+ "pieces": [
+  {
+   "piece": "pendant",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 0.84999999999999998,
+   "carats": 2.5569999999999999,
+   "stones": 1
+  }
+ ],
+ "seconds": 0.029999999999999999
+}

@@ -1,0 +1,129 @@
+{
+  "id": "umbrella-roof",
+  "index": 5,
+  "name": "The roof as a wide umbrella",
+  "name_zh": "屋顶是一把独立的大伞",
+  "what": "A very shallow, wide pitched roof reaches well past the walls on its long sides to shelter a veranda, its ridge a little off the middle.",
+  "what_zh": "一个很缓、很大的坡屋顶罩着小房子，在一两侧伸出一大圈罩住外廊，屋脊可偏离中线。",
+  "found_by": {
+    "effect": [
+      "一个很缓、很大的坡屋顶罩着小木房子",
+      "屋顶比墙宽一大圈，下面是外廊",
+      "a wide shallow roof like an umbrella over a small timber house",
+      "the roof reaching far past the walls over a veranda"
+    ],
+    "situation": [
+      "热带、多雨、潮湿",
+      "林中小屋、度假屋",
+      "tropical, rainy, humid places",
+      "a forest cabin or holiday house",
+      "高原寒冷多雪地区的旧农房改造",
+      "an old farmhouse in a cold, snowy highland"
+    ],
+    "problem": [
+      "雨大日晒，墙要躲在屋檐下",
+      "想住在外廊上，和环境没有隔阂",
+      "heavy rain and sun: the walls must hide under the eaves",
+      "living out on the veranda"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "low",
+      "pavilion"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "hot-humid",
+      "hot",
+      "cold"
+    ],
+    "site": [
+      "forest",
+      "riverside",
+      "any",
+      "village"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "roof.type": {
+          "one_of": [
+            "gable",
+            "hip"
+          ]
+        },
+        "roof.pitch": [
+          10,
+          16
+        ],
+        "roof.overhang": [
+          1.0,
+          1.4
+        ],
+        "roof.cover": {
+          "one_of": [
+            "W=2.2 E=2.2",
+            "N=2.0 S=2.4",
+            "N=1.8 S=1.8 E=1.8 W=1.8"
+          ]
+        },
+        "roof.ridge_offset": [
+          0,
+          0.8
+        ]
+      }
+    }
+  ],
+  "fixed": [
+    "坡度缓，不陡",
+    "墙低矮，躲在檐下",
+    "a shallow pitch, never steep",
+    "low walls kept in the roof's shade"
+  ],
+  "pairs_with": [
+    "low-stilts",
+    "lattice-rail-veranda"
+  ],
+  "conflicts_with": [
+    "heavy-boxes-light-pavilion",
+    "walled-roof-terrace"
+  ],
+  "check": [
+    {
+      "measure": "eave_overhang",
+      "min": 1.2,
+      "what": "the roof reaches well past the walls",
+      "what_zh": "屋顶比墙宽出一大圈"
+    },
+    {
+      "measure": "roof_pitch",
+      "min": 8,
+      "max": 20,
+      "what": "a shallow pitch",
+      "what_zh": "坡度很缓"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Casa Pouso das Castanheiras",
+      "architects": "Dimitri Buriti",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1189433/casa-pouso-das-castanheiras-dimitri-buriti",
+      "learned": "The roof is its own thing: a 14-degree umbrella reaching about two metres past the walls over the veranda, unequal slopes."
+    },
+    {
+      "name": "Librairie Avant-garde in Shangri-La",
+      "architects": "Zhaoyang Architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1027841/librairie-avant-grade-in-shangri-la-zhaoyang-architects",
+      "learned": "A hipped roof only about 10 degrees steep reaching out the same way on all four sides over thick earth walls."
+    }
+  ]
+}

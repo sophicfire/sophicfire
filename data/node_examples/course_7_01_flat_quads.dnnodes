@@ -1,0 +1,411 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_y"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_x"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_y"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "surface"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "u_count"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 908,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "v_count"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "cells.corners",
+   "x": 780,
+   "y": 458,
+   "props": {
+    "name": "cells"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "vec.2pt",
+   "x": 1040,
+   "y": 1216,
+   "props": {
+    "name": "ab"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "vec.2pt",
+   "x": 1040,
+   "y": 1366,
+   "props": {
+    "name": "ad"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "vec.cross",
+   "x": 1300,
+   "y": 1216,
+   "props": {
+    "name": "n_abd"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.plane.normal",
+   "x": 1560,
+   "y": 1216,
+   "props": {
+    "name": "plane_abd"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "xform.project",
+   "x": 1820,
+   "y": 1216,
+   "props": {
+    "name": "c_flat"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "sf.four_point",
+   "x": 2080,
+   "y": 1674,
+   "props": {
+    "name": "panel"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 8,
+   "in": "Surface"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 8,
+   "in": "U Count"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "V Count"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 9,
+   "in": "Start"
+  },
+  {
+   "from": 8,
+   "out": "B",
+   "to": 9,
+   "in": "End"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 10,
+   "in": "Start"
+  },
+  {
+   "from": 8,
+   "out": "D",
+   "to": 10,
+   "in": "End"
+  },
+  {
+   "from": 9,
+   "out": "Vector",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Vector",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 12,
+   "in": "Origin"
+  },
+  {
+   "from": 11,
+   "out": "Cross",
+   "to": 12,
+   "in": "Normal"
+  },
+  {
+   "from": 8,
+   "out": "C",
+   "to": 13,
+   "in": "Geometry"
+  },
+  {
+   "from": 12,
+   "out": "Plane",
+   "to": 13,
+   "in": "Plane"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 14,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "B",
+   "to": 14,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "D",
+   "to": 14,
+   "in": "D"
+  },
+  {
+   "from": 13,
+   "out": "Geometry",
+   "to": 14,
+   "in": "C"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Cells",
+   "members": [6, 7, 8],
+   "note": "Quad cells of the surface: corners A, B, C, D.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Flat",
+   "members": [9, 10, 11, 12, 13],
+   "note": "C pulled into the plane through A, B and D: every panel flat.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Panels",
+   "members": [14],
+   "note": "A, B, C and D joined into a flat 4-point surface.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

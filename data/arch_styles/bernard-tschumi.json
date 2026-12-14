@@ -1,0 +1,279 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "bernard-tschumi",
+  "parent": "deconstructivism",
+  "about": {
+    "name": "Bernard Tschumi",
+    "name_zh": "伯纳德·屈米",
+    "aliases": [
+      "Tschumi",
+      "Bernard Tschumi Architects",
+      "屈米"
+    ],
+    "period": "1982-present",
+    "region": "France, USA, Greece",
+    "summary": "Points, lines and surfaces laid over one another: red follies on a grid, glass ramps and walkways crossing, a big roof over old buildings; architecture as event and movement.",
+    "summary_zh": "点、线、面层层叠加：网格上的红色小构筑物，交叉的玻璃坡道和廊桥，盖在旧房子上的大屋顶；建筑是事件和运动。",
+    "differs": "Points, lines and surfaces laid over each other: small cube follies at the corners, a ramp as a line across the front, a big roof plate hovering over the box. Against Koolhaas the boxes do not cantilever, a separate roof does; against Eisenman the grid is a field of points, not a shifted scaffold.",
+    "differs_zh": "点、线、面叠在一起：转角是小方块“点景”，一条坡道作为线斜过正面，一块大屋面板悬在盒子上方。和库哈斯比，悬挑的不是盒子，而是另一层屋顶；和埃森曼比，网格是一组点，不是错位的骨架。",
+    "principles": [
+      "There is no architecture without action, event and movement; space is defined by what happens in it.",
+      "Superimpose independent systems (points, lines, surfaces) and let their conflicts make events.",
+      "Use the in-between: the space under a roof, between old and new, on the ramps.",
+      "Follies: small red frames repeated on a grid, each open to any use."
+    ],
+    "architects": [
+      "Bernard Tschumi"
+    ],
+    "keywords": [
+      "tschumi",
+      "屈米",
+      "Parc de la Villette",
+      "拉维莱特公园",
+      "folie",
+      "疯狂物",
+      "space event movement",
+      "空间事件运动",
+      "Acropolis Museum",
+      "新卫城博物馆"
+    ],
+    "related": [
+      "deconstructivism",
+      "peter-eisenman",
+      "constructivism"
+    ],
+    "works": [
+      {
+        "name": "Parc de la Villette",
+        "year": "1987-1998",
+        "place": "Paris",
+        "features": [
+          "Red steel follies placed on a regular grid across a park, crossed by covered walkways and gardens"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "red enamelled steel",
+              "colour": "#c0302a"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "service_towers",
+                "name": "red cube follies on a grid",
+                "placement": "corners",
+                "count": 4,
+                "size": 3.5,
+                "rise": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Le Fresnoy Art Centre",
+        "year": "1997",
+        "place": "Tourcoing",
+        "features": [
+          "A huge new roof floating over old industrial halls, with catwalks and stairs in the space between"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a great roof over old buildings",
+                "overhang": 6.0,
+                "thickness": 0.8,
+                "spacing": 10,
+                "column": 0.5,
+                "lift": 3.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Lerner Hall",
+        "year": "1999",
+        "place": "New York",
+        "features": [
+          "A campus building with a glass hall of ramps between two masonry wings"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "ramp",
+                "name": "glass ramps across the hall",
+                "on": "front",
+                "width": 3.0,
+                "to": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "New Acropolis Museum",
+        "year": "2009",
+        "place": "Athens",
+        "features": [
+          "Lifted on columns over excavations; a glass top floor turned to face the Parthenon"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 2.0
+              },
+              {
+                "op": "setback",
+                "from": -1,
+                "depth": 3
+              }
+            ]
+          },
+          "site": {
+            "grounding": "pilotis"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "on columns over the ground",
+                "storeys": 1,
+                "depth": 2.0
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a glass top floor under its own roof",
+                "overhang": 2.0,
+                "thickness": 0.4,
+                "spacing": 8,
+                "column": 0.4
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 6.0
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "stagger",
+        "every": 3,
+        "shift": 3.0
+      }
+    ],
+    "form": {
+      "kind": "none"
+    }
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.6,
+    "corners": "window",
+    "vertical_align": true
+  },
+  "elements": {
+    "canopy": 4.0,
+    "list": [],
+    "_gaps": [
+      "red follies on a grid",
+      "glass ramps and walkways as lines",
+      "large roof over existing buildings"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "grey metal and glass",
+      "colour": "#8a9095"
+    },
+    "canopy": {
+      "name": "red steel",
+      "colour": "#c0302a"
+    },
+    "trim": {
+      "name": "red steel",
+      "colour": "#c0302a"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2b2d30"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3e4d56",
+      "transparency": 0.25
+    },
+    "prompt": "a glass and grey metal building crossed by glass ramps, small bright red steel follies around it on a grid, park lawn, clear day"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 2.0,
+        "what": "a roof far over the box",
+        "what_zh": "屋顶远远盖过盒子"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "the roof on its own columns",
+        "what_zh": "屋顶有自己的柱子"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.4,
+        "what": "glass walls",
+        "what_zh": "玻璃墙"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.1,
+        "what": "an orthogonal grid",
+        "what_zh": "正交网格"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "thin_roof_slab",
+        "name": "a big roof hovering over the box",
+        "overhang": 4.0,
+        "thickness": 0.5,
+        "spacing": 8,
+        "column": 0.4,
+        "lift": 2.0
+      },
+      {
+        "op": "service_towers",
+        "name": "cube follies at the corners",
+        "placement": "corners",
+        "count": 4,
+        "size": 3.0,
+        "rise": 3.0
+      },
+      {
+        "op": "ramp",
+        "name": "a ramp as a line across the front",
+        "on": "front",
+        "width": 2.4,
+        "to": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "pierced-void",
+  "name": "A void pierced through the building",
+  "name_zh": "挖洞贯通",
+  "what": "Cuts a large void right through the building's depth over some storeys, the back strip keeping it in one piece.",
+  "what_zh": "在几层高度上把楼挖穿一个大洞，后面留一条把楼连成一体。",
+  "found_by": {
+    "effect": [
+      "楼中间挖穿一个大洞，能看到后面",
+      "像一道门的楼",
+      "a big hole right through the building",
+      "a building shaped like a gate"
+    ],
+    "situation": [
+      "需要穿过楼的路或景观",
+      "城市门户",
+      "a path or view that must pass through the building",
+      "a city gateway"
+    ],
+    "problem": [
+      "长楼挡住了景观或通风",
+      "想让楼看起来更轻",
+      "a long block blocks views and wind",
+      "a lighter-looking mass"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "long",
+      "point"
+    ],
+    "storeys": [
+      3,
+      40
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "pierced_void",
+      "width": [
+        0.2,
+        0.3
+      ],
+      "position": [
+        -0.3,
+        0.3
+      ],
+      "back": [
+        0.2,
+        0.4
+      ],
+      "levels": "middle"
+    }
+  ],
+  "fixed": [
+    "洞口边缘干净，楼的外轮廓不变",
+    "the void's edges clean, the outline kept"
+  ],
+  "pairs_with": [
+    "lifted-on-columns",
+    "planted-roof-terrace"
+  ],
+  "conflicts_with": [
+    "open-courtyard"
+  ],
+  "check": [
+    {
+      "measure": "floor_spread",
+      "min": 0.08,
+      "what": "floors at the void are smaller",
+      "what_zh": "挖洞的楼层面积明显变小"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Grande Arche",
+      "architects": "Johan Otto von Spreckelsen",
+      "year": 1989,
+      "learned": "A whole building made a frame round one great void: the hole is the sign."
+    },
+    {
+      "name": "Quinta Monroy housing",
+      "architects": "Alejandro Aravena",
+      "year": 2004,
+      "learned": "Voids left in the row read as openings in one mass."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "i_edit_02_mirror_rib",
+ "category": "editing",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model is a plate (100 x 60 x 10 from the origin) with a rib standing on its top near the front edge (y 5..13, x 20..80, 20 tall), one solid. Mirror the rib to the other side of the plate, about the plate's middle (y 30), as part of the same one solid.",
+ "setup": [
+  "Box 0,0,0 100,60,0 10",
+  "Box 20,5,10 80,13,10 20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     60,
+     30
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 79200,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "center": [
+       50,
+       13,
+       20
+      ],
+      "tol": 0.05,
+      "label": "the rib's face at y 13 stays"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "center": [
+       50,
+       47,
+       20
+      ],
+      "tol": 0.05,
+      "label": "mirrored rib's face at y 47"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "center": [
+       50,
+       55,
+       20
+      ],
+      "tol": 0.05,
+      "label": "mirrored rib's face at y 55"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 20,47,10 80,55,10 20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     4
+    ]
+   }
+  },
+  "BooleanUnion"
+ ]
+}

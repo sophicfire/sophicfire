@@ -1,0 +1,552 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 50
+     }
+    ]
+   },
+   "props": {
+    "name": "count_x"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 40
+     }
+    ]
+   },
+   "props": {
+    "name": "count_y"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "grid.square",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "vec.deconstruct",
+   "x": 520,
+   "y": 2424,
+   "props": {
+    "name": "xy"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "math.bounds",
+   "x": 780,
+   "y": 2424,
+   "mods": {
+    "in": {
+     "Numbers": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "x_range"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "math.bounds",
+   "x": 780,
+   "y": 2574,
+   "mods": {
+    "in": {
+     "Numbers": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "y_range"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "math.remap",
+   "x": 1040,
+   "y": 2424,
+   "values": {
+    "Target End": [
+     {
+      "n": 1
+     }
+    ],
+    "Target Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "u"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "math.remap",
+   "x": 1040,
+   "y": 2574,
+   "values": {
+    "Target End": [
+     {
+      "n": 1
+     }
+    ],
+    "Target Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "v"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "point",
+   "x": 1300,
+   "y": 2424,
+   "props": {
+    "name": "uv"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "point",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "X": [
+     {
+      "n": 0.51300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 0.48699999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "centre"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.distance",
+   "x": 1560,
+   "y": 608,
+   "props": {
+    "name": "size_map"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "vec.deconstruct",
+   "x": 1560,
+   "y": 758,
+   "props": {
+    "name": "turn_map"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "slider",
+   "x": 0,
+   "y": 1966,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 1.2170000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "size_factor"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "slider",
+   "x": 0,
+   "y": 2116,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.499
+     }
+    ]
+   },
+   "props": {
+    "name": "turn_factor"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "math.multiply",
+   "x": 1820,
+   "y": 1366,
+   "props": {
+    "name": "side"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "math.multiply",
+   "x": 1820,
+   "y": 1516,
+   "props": {
+    "name": "turn_by"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "curve.rect",
+   "x": 2080,
+   "y": 1366,
+   "props": {
+    "name": "rect"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "math.pi",
+   "x": 2080,
+   "y": 1516,
+   "props": {
+    "name": "angle"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "xf.rotate",
+   "x": 2340,
+   "y": 1366,
+   "values": {
+    "Radians": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "turn"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "sf.boundary",
+   "x": 2600,
+   "y": 1366,
+   "mods": {
+    "in": {
+     "Curves": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "faces"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent X"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent Y"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 5,
+   "in": "Point"
+  },
+  {
+   "from": 5,
+   "out": "X",
+   "to": 6,
+   "in": "Numbers"
+  },
+  {
+   "from": 5,
+   "out": "Y",
+   "to": 7,
+   "in": "Numbers"
+  },
+  {
+   "from": 5,
+   "out": "X",
+   "to": 8,
+   "in": "Value"
+  },
+  {
+   "from": 6,
+   "out": "Start",
+   "to": 8,
+   "in": "Source Start"
+  },
+  {
+   "from": 6,
+   "out": "End",
+   "to": 8,
+   "in": "Source End"
+  },
+  {
+   "from": 5,
+   "out": "Y",
+   "to": 9,
+   "in": "Value"
+  },
+  {
+   "from": 7,
+   "out": "Start",
+   "to": 9,
+   "in": "Source Start"
+  },
+  {
+   "from": 7,
+   "out": "End",
+   "to": 9,
+   "in": "Source End"
+  },
+  {
+   "from": 8,
+   "out": "Result",
+   "to": 10,
+   "in": "X"
+  },
+  {
+   "from": 9,
+   "out": "Result",
+   "to": 10,
+   "in": "Y"
+  },
+  {
+   "from": 10,
+   "out": "Point",
+   "to": 12,
+   "in": "A"
+  },
+  {
+   "from": 11,
+   "out": "Point",
+   "to": 12,
+   "in": "B"
+  },
+  {
+   "from": 10,
+   "out": "Point",
+   "to": 13,
+   "in": "Point"
+  },
+  {
+   "from": 12,
+   "out": "Distance",
+   "to": 16,
+   "in": "A"
+  },
+  {
+   "from": 14,
+   "out": "Value",
+   "to": 16,
+   "in": "B"
+  },
+  {
+   "from": 13,
+   "out": "X",
+   "to": 17,
+   "in": "A"
+  },
+  {
+   "from": 15,
+   "out": "Value",
+   "to": 17,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 18,
+   "in": "Plane"
+  },
+  {
+   "from": 16,
+   "out": "Result",
+   "to": 18,
+   "in": "X Size"
+  },
+  {
+   "from": 16,
+   "out": "Result",
+   "to": 18,
+   "in": "Y Size"
+  },
+  {
+   "from": 17,
+   "out": "Result",
+   "to": 19,
+   "in": "Factor"
+  },
+  {
+   "from": 18,
+   "out": "Rectangle",
+   "to": 20,
+   "in": "Geometry"
+  },
+  {
+   "from": 19,
+   "out": "Result",
+   "to": 20,
+   "in": "Angle"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 20,
+   "in": "Plane"
+  },
+  {
+   "from": 20,
+   "out": "Geometry",
+   "to": 21,
+   "in": "Curves"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Grid",
+   "members": [1, 2, 3, 4],
+   "note": "50 x 40 cells of size 1.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Picture coordinates",
+   "members": [5, 6, 7, 8, 9, 10],
+   "note": "X and Y of each point remapped from the grid's bounds to 0..1: the UV to read a picture at.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Pictures (stand-ins)",
+   "members": [11, 12, 13],
+   "note": "Stand-ins for two pictures: distance from the middle (a radial picture) and U (a left-to-right ramp). Swap in Image Sampler nodes.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Rectangles",
+   "members": [14, 15, 16, 17, 18, 19, 20, 21],
+   "note": "Brightness x 1.217 is the side, x 0.499 x pi the turn; each square filled.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

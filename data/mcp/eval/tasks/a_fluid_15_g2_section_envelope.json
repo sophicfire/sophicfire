@@ -1,0 +1,173 @@
+{
+ "id": "a_fluid_15_g2_section_envelope",
+ "judgement": true,
+ "setup": [
+  "Rectangle -15000,-10000,0 15000,10000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "FilletCorners Continuity=Curvature 5000",
+  "Rectangle -13000,-9000,14000 13000,9000,14000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "FilletCorners Continuity=Curvature 4500",
+  "Rectangle -11000,-8000,28000 11000,8000,28000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "FilletCorners Continuity=Curvature 4000",
+  "Rectangle -8000,-6000,42000 8000,6000,42000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "FilletCorners Continuity=Curvature 3000"
+ ],
+ "prompt": "The model holds four plan sections of a tower: rounded rectangles with curvature-continuous (G2) corners at z 0, 14000, 28000 and 42000 (30000 x 20000 at the base, 16000 x 12000 at the top). Make the tower one closed solid through them: its side smooth and curvature-continuous (G2) everywhere (no seam on it merely tangent, no sharp edge on it), flat top and bottom. Then 10 floor slabs 300 thick with their tops at z 4000, 8000 ... 40000, each the tower's own outline at its height, as separate closed solids. Keep the tower; the section curves may stay.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 11,
+  "objects": [
+   {
+    "label": "the tower: closed, G2 side",
+    "kind": "Brep",
+    "closed": true,
+    "size_range": [
+     [
+      29900,
+      30100
+     ],
+     [
+      19900,
+      20100
+     ],
+     [
+      41999,
+      42001
+     ]
+    ],
+    "g1_seams": [
+     0,
+     0
+    ],
+    "kinks": [
+     0,
+     0
+    ],
+    "naked_edges": [
+     0,
+     0
+    ],
+    "has_faces": [
+     {
+      "label": "only top and bottom flat",
+      "type": "plane",
+      "count": [
+       2,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "storeys": [
+   {
+    "label": "10 slabs 4000 apart (tops 4000 .. 40000)",
+    "of": {
+     "kind": "Brep",
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "at": "max",
+    "count": 10,
+    "height": [
+     3999,
+     4001
+    ]
+   }
+  ],
+  "spread": [
+   {
+    "label": "slabs shrink with the tower (largest at least 1.5 x smallest)",
+    "of": {
+     "kind": "Brep",
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "value": "plan_area",
+    "ratio": [
+     1.5,
+     null
+    ],
+    "count": 10
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "envelope",
+    "sections": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "floors",
+    "id": 9,
+    "height": 4000,
+    "thickness": 300,
+    "first": 4000,
+    "last": 40000
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder curved-architecture tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "id": "im_12_stool",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: n_prod_05_stool",
+ "prompt": "The image {IMAGES}/im_12_stool.png shows an object, rendered by DNURBS. It is 450 high. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the height you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [650.084, -1040.134, 810.075], target [0, 0, 225], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "n_prod_05_stool",
+  "view": "Perspective",
+  "known": {
+   "what": "height",
+   "axis": "z",
+   "value": 450
+  },
+  "original": {
+   "size": [
+    360,
+    360,
+    450
+   ],
+   "masses": 1,
+   "holes": 0,
+   "openings": 0
+  },
+  "points": "im_12_stool.points.json",
+  "file": "im_12_stool.png",
+  "camera": {
+   "eye": [
+    650.084,
+    -1040.134,
+    810.075
+   ],
+   "target": [
+    0.0,
+    0.0,
+    225.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "seat",
+     "methods": [
+      "primitive",
+      "extrude",
+      "revolve"
+     ]
+    },
+    {
+     "label": "legs",
+     "methods": [
+      "primitive",
+      "array",
+      "extrude"
+     ]
+    }
+   ],
+   "also": [
+    "cut"
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    4
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "deviation": {
+    "mean": 0.02,
+    "p90": 0.06
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a three-legged stool: a round seat on three straight legs set evenly round, about as wide as 0.8 of its height",
+      "ratios": {
+       "whole.w/whole.h": 0.8
+      }
+     },
+     {
+      "level": "masses",
+      "what": "a disc (a cylinder)",
+      "name": "seat",
+      "params": {
+       "★seat radius": 180
+      }
+     },
+     {
+      "level": "masses",
+      "what": "one leg cylinder, arrayed round the axis",
+      "name": "legs",
+      "params": {
+       "★count": 3,
+       "leg radius": 15
+      },
+      "why": "the count is the array's number"
+     },
+     {
+      "level": "details",
+      "what": "join seat and legs into one solid"
+     },
+     {
+      "level": "commands",
+      "what": "Cylinder, Cylinder, ArrayPolar, BooleanUnion"
+     }
+    ]
+   }
+  },
+  "Cylinder 0,0,420 180 30",
+  "Cylinder 140,0,0 15 420",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ArrayPolar 0,0,0 3 360 Enter",
+  "SelAll",
+  "BooleanUnion"
+ ],
+ "change": {
+  "prompt": "Give the stool four legs instead of three, evenly round. Change the model you built; keep everything else as it is.",
+  "reference": [
+   {
+    "tool": "undo",
+    "args": {}
+   },
+   {
+    "tool": "undo",
+    "args": {}
+   },
+   {
+    "tool": "select",
+    "args": {
+     "ids": [
+      2
+     ]
+    }
+   },
+   "ArrayPolar 0,0,0 4 360 Enter",
+   "SelAll",
+   "BooleanUnion"
+  ],
+  "wrong": [
+   {
+    "tool": "select",
+    "args": {
+     "ids": [
+      5
+     ]
+    }
+   },
+   "Scale 0,0,0 1.1"
+  ],
+  "expect": {
+   "changed": [
+    {
+     "path": "round_up",
+     "by": [
+      1,
+      1
+     ],
+     "label": "one more upright round leg"
+    },
+    {
+     "path": "whole.volume",
+     "ratio": [
+      1.04,
+      1.12
+     ],
+     "label": "a leg's volume more"
+    }
+   ],
+   "unchanged": [
+    {
+     "path": "whole.size.z",
+     "rel": 0.01,
+     "label": "same height"
+    },
+    {
+     "path": "whole.size.x",
+     "rel": 0.02
+    }
+   ]
+  }
+ }
+}

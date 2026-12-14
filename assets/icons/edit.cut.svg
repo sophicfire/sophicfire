@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Cut: an ink square sheet split by a red dashed line, its right half lifted away up and to the right -->
+  <path d="M3.5 6.5 H10.5 V20.5 H3.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M14 4 H20.5 V17.5 H14 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round" transform="rotate(10 17.25 10.75)"/>
+  <path d="M12.2 2.5 V22" stroke="#D64545" stroke-width="1.5" stroke-dasharray="2 1.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,116 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "sf.sphere",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Radius": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "ball"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "list.series",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Count": [
+     {
+      "i": 9
+     }
+    ],
+    "Start": [
+     {
+      "n": -8
+     }
+    ],
+    "Step": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "heights"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "point",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "origin"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "pl.origin",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "planes"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "x.brep_plane",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "cut"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 2,
+   "out": "Series",
+   "to": 3,
+   "in": "Z"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 4,
+   "in": "Origin"
+  },
+  {
+   "from": 1,
+   "out": "Sphere",
+   "to": 5,
+   "in": "Shape"
+  },
+  {
+   "from": 4,
+   "out": "Plane",
+   "to": 5,
+   "in": "Plane"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Shape and planes",
+   "members": [1, 2, 3, 4],
+   "note": "A sphere of radius 10; planes at z -8 to 8 (Plane Origin moves the world XY plane to each point).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Contours",
+   "members": [5],
+   "note": "Brep | Plane runs once per plane: nine section curves.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

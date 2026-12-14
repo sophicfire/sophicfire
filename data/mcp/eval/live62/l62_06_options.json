@@ -1,0 +1,68 @@
+{
+ "id": "l62_06_options",
+ "category": "live62",
+ "source": "card 62F (docs/commands/batch62_live_modeling.md)",
+ "budget": 1,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。塔楼有两个设计方案，在设计选项组 Tower 里：A 是物体 1（现在显示的），B 是物体 2（藏着的、更高、扭过）。两个是同样拓扑的 SubD。我想要一个介于两者之间的方案：七成像 A、三成像 B，以后还要能调这个比例。",
+ "setup": [
+  "SubDBox 0,0,0 6000,6000,0 30000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "AddToOption Group=Tower Option=A",
+  "SubDBox 0,0,0 6000,6000,0 45000",
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "add",
+    "id": 2,
+    "type": "Twist",
+    "params": {
+     "Degrees": 60
+    }
+   }
+  },
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "collapse",
+    "id": 2
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "AddToOption Group=Tower Option=B Primary=No",
+  "SelNone"
+ ],
+ "reference": [
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "add",
+    "id": 1,
+    "type": "MorphBlend",
+    "params": {
+     "Option": "Tower/B",
+     "Weight": 0.3
+    }
+   }
+  }
+ ]
+}

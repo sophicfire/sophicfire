@@ -1,0 +1,15 @@
+{
+ "id": "alejandro-aravena",
+ "hash": "735c52ca2b2d00d5",
+ "name": "Alejandro Aravena (Elemental)",
+ "name_zh": "亚历杭德罗·阿拉维纳（Elemental）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "reveal_depth: not measured: no glass"
+ ],
+ "fit": "style_fit alejandro-aravena: 3 of 4 pass\n  pass window_ratio 0 (at most 0.25) - plain walls with few openings\n  n/a  reveal_depth (at least 0.4) - windows set deep; not measured: no glass\n  pass roof_pitch 7.95 (at most 10) - flat or low-pitched roofs\n  pass wall_thickness 0.6 (at least 0.4) - the heavy part outside\n",
+ "seconds": 0.01
+}

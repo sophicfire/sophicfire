@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Lines: the same chain drawn as separate blue segments, with small gaps at the joints -->
+  <path d="M5 18.5 L8.4 8.4" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10.4 9.4 L14 14.4" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <path d="M15.8 13.4 L19 5.5" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="4.5" cy="19.5" r="1.75" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <circle cx="9.3" cy="7.2" r="1.75" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <circle cx="15" cy="15.3" r="1.75" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <circle cx="19.5" cy="4.5" r="1.75" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

@@ -1,0 +1,54 @@
+{
+ "id": "sdf_06_dumbbell",
+ "category": "sdf",
+ "source": "card 37C (docs/commands/batch37_plan.md): SDF tasks for the scoring round",
+ "prompt": "A dumbbell-like form as one SDF object: two SDF spheres of radius 20 at -50,0,0 and 50,0,0, joined by a round bar of radius 8 lying along the X axis from one sphere's centre to the other's, the bar melted into both with a smooth blend of 6. Then make a NURBS polysurface copy (keep the SDF object) within 0.6 of the SDF's surface.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "the SDF dumbbell",
+    "kind": "SDF",
+    "count": 1,
+    "sdf_parts": [3, 3],
+    "size_range": [[139, 141], [39, 41], [39, 41]]
+   },
+   {
+    "label": "its NURBS copy",
+    "kind": "Brep",
+    "count": 1,
+    "closed": true,
+    "genus": [0, 0],
+    "sdf_deviation": [null, 0.6],
+    "size_range": [[139, 141], [39, 41], [39, 41]],
+    "volume": [79000, 86000]
+   }
+  ],
+  "count": [2, 2]
+ },
+ "notes": "Two balls 67021, the bar between them (63.3 long outside the balls) 12730, the blends a little more.",
+ "reference": [
+  "SDFNew Shape=Sphere Op=Union Blend=0 -50,0,0 20",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Sphere Op=Union Blend=0 50,0,0 20",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Cylinder Op=Union Blend=6 0,0,0 8",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=2 SizeZ=100 Rotate=y,90 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToNURBS Quads=600 Enter"
+ ],
+ "wrong": [
+  "SDFNew Shape=Sphere Op=Union Blend=0 -50,0,0 20",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Sphere Op=Union Blend=0 50,0,0 20",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Cylinder Op=Union Blend=6 0,0,0 8",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=2 SizeZ=100 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToNURBS Quads=600 Enter"
+ ]
+}

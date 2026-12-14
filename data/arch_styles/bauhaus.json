@@ -1,0 +1,168 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "bauhaus",
+  "parent": "modernist",
+  "about": {
+    "name": "Bauhaus (glass workshop and white blocks)",
+    "name_zh": "包豪斯（玻璃车间和白色体块）",
+    "period": "1919-1933",
+    "region": "Germany",
+    "summary": "White rendered blocks of different uses joined in a pinwheel, a full glass curtain on the workshop wing, small balconies, a dark base, flat roofs.",
+    "summary_zh": "不同用途的白色体块像风车一样连在一起，车间一翼整面玻璃幕墙，小阳台，深色勒脚，平屋顶。",
+    "principles": [
+      "Each use its own block, the blocks joined asymmetrically so the building is seen from all sides.",
+      "Where the work needs light the wall is all glass, hung in front of the frame; elsewhere horizontal windows in white walls.",
+      "Industrial means: steel windows, flat roofs, no ornament; the dark base sets the white blocks off the ground.",
+      "Design for standard parts and series production."
+    ],
+    "architects": [
+      "Walter Gropius",
+      "Hannes Meyer",
+      "Ludwig Mies van der Rohe (as director)",
+      "Marcel Breuer",
+      "Georg Muche"
+    ],
+    "keywords": [
+      "bauhaus",
+      "dessau",
+      "weimar",
+      "glass curtain",
+      "functionalism",
+      "neues bauen",
+      "包豪斯",
+      "功能主义",
+      "新建筑运动"
+    ],
+    "related": [
+      "modernist",
+      "international-style",
+      "de-stijl"
+    ],
+    "works": [
+      {
+        "name": "Bauhaus building",
+        "year": "1926",
+        "place": "Dessau",
+        "features": [
+          "A workshop wing wrapped in a glass curtain wall that runs past the corner",
+          "A studio block with small projecting balconies",
+          "A bridge wing over a road joining the parts"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain"
+          }
+        }
+      },
+      {
+        "name": "Masters' Houses",
+        "year": "1926",
+        "place": "Dessau",
+        "features": [
+          "Interlocking white cubes of different heights, large studio windows, roof terraces"
+        ]
+      },
+      {
+        "name": "Fagus Factory",
+        "year": "1911",
+        "place": "Alfeld",
+        "features": [
+          "Glass walls between brick piers, the corners left without columns"
+        ]
+      },
+      {
+        "name": "ADGB Trade Union School",
+        "year": "1930",
+        "place": "Bernau",
+        "features": [
+          "Brick wings stepping down a slope joined by a glazed corridor"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of the Bauhaus and of modern architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 5.0,
+    "ground_height": 3.6,
+    "typical_height": 3.4,
+    "top_height": 3.4,
+    "slab": 0.25,
+    "ratios": [
+      "golden"
+    ]
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "NW",
+        "width": 6,
+        "depth": 4,
+        "from": 2,
+        "to": -1
+      }
+    ]
+  },
+  "composition": {
+    "entry": "canopy",
+    "entry_reach": 2.4,
+    "window": "S=curtain E=curtain W=ribbon N=ribbon",
+    "base_storeys": 1,
+    "base_window": "ribbon",
+    "base_projection": 0.05,
+    "window_ratio": 0.5,
+    "corners": "window",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "alternate",
+    "balcony_depth": 0.9,
+    "canopy": 0.8,
+    "list": [
+      "ribbon-window",
+      "roof-terrace"
+    ]
+  },
+  "roof": {
+    "edge": "flush",
+    "type": "flat",
+    "parapet": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "white render",
+      "colour": "#f1f0eb"
+    },
+    "base": {
+      "name": "dark grey render",
+      "colour": "#4b4c4e"
+    },
+    "frame": {
+      "name": "black steel",
+      "colour": "#1d1e21"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#2d3c45",
+      "transparency": 0.25
+    },
+    "balcony": {
+      "name": "white concrete and steel rail",
+      "colour": "#e8e7e2"
+    },
+    "slab": {
+      "name": "white concrete",
+      "colour": "#e6e5e0"
+    },
+    "roof": {
+      "name": "roof terrace",
+      "colour": "#bdb9b2"
+    },
+    "prompt": "white rendered blocks, a glass curtain wall over a dark base, black steel windows, small balconies, clear sky"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

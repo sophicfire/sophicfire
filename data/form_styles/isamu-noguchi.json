@@ -1,0 +1,96 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes. A modern parent.",
+  "id": "isamu-noguchi",
+  "parent": "neutral",
+  "about": {
+    "name": "Isamu Noguchi: landscape and carved stone",
+    "name_zh": "野口勇：景观和刻挖的石头",
+    "aliases": ["Noguchi", "野口勇", "carved stone", "石刻", "Isamu Noguchi"],
+    "family": "sculpture",
+    "period": "1940s-1980s (modern)",
+    "region": "United States / Japan",
+    "summary": "A low stone sliced by a few flat cuts and hollowed by a basin, polished planes against rough faces, lying close to the ground like part of a garden.",
+    "summary_zh": "一块低矮的石头，被几刀平面切过，挖出一个水盆样的凹，磨光的平面对着粗面，贴着地面躺着，像庭园的一部分。",
+    "features": [
+      "a low stone lying on the ground",
+      "one clean sloping cut through an end",
+      "a shallow basin carved into the top",
+      "the rest left as the stone was: mostly hard edges",
+      "asymmetric"
+    ],
+    "features_zh": [
+      "贴地的低石块",
+      "一头一刀干净的斜切面",
+      "顶面挖一个浅水盆",
+      "其余保持石头的原样：大部分是硬边",
+      "不对称"
+    ],
+    "principles": [
+      "Sculpture as landscape: the work lies low and belongs to the ground and the space round it.",
+      "Few, decisive cuts: a flat plane sliced through the stone, its edge left crisp.",
+      "A hollow carved into the top, a basin that holds water or light.",
+      "Contrast of surfaces: cut planes polished, the rest left rough with the stone's skin.",
+      "Restraint: most of the stone is left as found; the cuts are few and placed with care."
+    ],
+    "references": ["Isamu Noguchi"],
+    "keywords": ["sculpture", "modern", "landscape", "garden", "stone", "carved", "basin", "cut", "雕塑", "现代", "景观", "庭园", "石", "刻挖", "水盆", "切面"],
+    "related": ["carved-landscape", "steel-band", "welded-plates", "pierced-mass"],
+    "differs_from": [
+      "against henry-moore: flat cuts with crisp edges and a blind basin, not soft openings right through; it lies lower and is mostly left as found.",
+      "against carved-landscape: one stone object you walk round; the carved landscape is the ground itself, terraced and stepped.",
+      "against mirror-void: the hollow is shallow and open to the sky, in rough stone; the mirror void is deep, polished and faces you."
+    ],
+    "works": [
+      {"name": "Basalt and granite stones (late series)", "by": "Isamu Noguchi", "features": ["a found stone cut by a few planes", "polished cuts against the natural skin"]},
+      {"name": "Gardens and playscapes", "by": "Isamu Noguchi", "features": ["the ground shaped as sculpture", "basins, mounds and steps"]}
+    ],
+    "sources": ["the sculptor's own published writing on sculpture as landscape (public texts)", "museum and garden guides describing the late stone works"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [2.2, 1.6, 0.7],
+    "strength": 0.7,
+    "direction": "long",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "low stone", "note": "low and broad, lying near the ground"},
+      {"op": "cut", "name": "sliced end", "at": 0.82, "angle": 28, "note": "one decisive plane sliced off an end, its edge left crisp"},
+      {"op": "carve", "name": "basin", "on": "top", "size": 0.42, "depth": 0.22, "at": 0.38, "note": "a shallow basin carved into the top"},
+      {"op": "fillet", "name": "worn edges", "on": "bottom", "tier": 3, "optional": true, "note": "only the foot softened, as if worn"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0.6,
+    "kind": "mixed",
+    "tiers": 1,
+    "first": 0.15,
+    "ratio": 0.5,
+    "min_radius": 0.02,
+    "continuity": "G0"
+  },
+  "seams": {
+    "density": "none",
+    "zone": "one"
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "matte",
+    "texture": "rough",
+    "colour": "#8e8a80",
+    "prompt": "dark basalt or granite, polished cut planes against rough natural skin, water in the basin, a raked gravel garden, overcast light"
+  },
+  "grounding": {
+    "ground": "embedded",
+    "scale": "landscape"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "concave_share", "min": 0.02, "what": "a hollow carved in", "what_zh": "刻挖出的凹"},
+      {"measure": "planar_share", "min": 0.08, "what": "flat cut planes", "what_zh": "平面切面"},
+      {"measure": "upright", "max": 0.7, "what": "low, near the ground", "what_zh": "低矮，贴地"},
+      {"measure": "through_holes", "max": 0, "what": "nothing pierced through", "what_zh": "不打穿"}
+    ]
+  }
+}

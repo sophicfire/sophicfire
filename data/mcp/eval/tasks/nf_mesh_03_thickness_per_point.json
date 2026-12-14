@@ -1,0 +1,271 @@
+{
+ "id": "nf_mesh_03_thickness_per_point",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a flat 40 x 40 mesh of 8 x 8 faces on the XY plane centred on the origin. Thicken it upward into one closed mesh whose thickness changes point by point: 6 at the centre, falling to 1 at 20 away and beyond (an attractor at the origin). Bake only the thick mesh.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "label": "closed mesh 40 x 40, 6 thick at the centre, 1 at the edges",
+    "kind": "Mesh",
+    "closed": true,
+    "min": [
+     -20,
+     -20,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     6
+    ],
+    "volume": [
+     3650,
+     3740
+    ],
+    "tol": 0.02
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Width",
+    "value": "40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Height",
+    "value": "40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Width Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Height Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.deconstruct"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "attractor.value"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Attractors",
+    "value": "0,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Range",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Min",
+    "value": "1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Max",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.thicken"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Mesh",
+    "to": 2,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Vertices",
+    "to": 3,
+    "in": "Point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Mesh",
+    "to": 4,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Value",
+    "to": 4,
+    "in": "Distances"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     4
+    ],
+    "out": "Mesh"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Width",
+    "value": "40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Height",
+    "value": "40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Width Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Height Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.thicken"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Distance",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Mesh",
+    "to": 2,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ],
+    "out": "Mesh"
+   }
+  }
+ ]
+}

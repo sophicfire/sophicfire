@@ -1,0 +1,154 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 5
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "xs"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "list.series",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Count": [
+     {
+      "i": 4
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "ys"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "point",
+   "x": 260,
+   "y": 0,
+   "mods": {
+    "in": {
+     "Y": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "crv.interp",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "rows"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "tree.flatten",
+   "x": 520,
+   "y": 150,
+   "props": {
+    "name": "flat"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "list.length",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "count"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 3,
+   "in": "X"
+  },
+  {
+   "from": 2,
+   "out": "Series",
+   "to": 3,
+   "in": "Y"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 5,
+   "in": "Tree"
+  },
+  {
+   "from": 5,
+   "out": "Tree",
+   "to": 6,
+   "in": "List"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Two series",
+   "members": [1, 2],
+   "note": "5 numbers along X, 4 along Y.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Graft makes branches",
+   "members": [3],
+   "note": "The Y input is grafted: each Y value is a branch of its own, and every branch gets all five X values. Look at the Point output's branches {0;0} to {0;3}.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Per branch, or all at once",
+   "members": [4, 5, 6],
+   "note": "Interpolate runs once per branch (four curves). Flatten makes one list again; List Length says 20.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

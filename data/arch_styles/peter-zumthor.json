@@ -1,0 +1,414 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "peter-zumthor",
+  "parent": "minimalism",
+  "about": {
+    "name": "Peter Zumthor",
+    "name_zh": "彼得·卒姆托",
+    "aliases": [
+      "Zumthor",
+      "卒姆托",
+      "彼得·祖姆托",
+      "祖姆托"
+    ],
+    "period": "1975-present",
+    "region": "Switzerland, Europe",
+    "summary": "A dense closed volume of one material (thin layered stone, timber, frosted glass or cast concrete), few openings, the material and its atmosphere doing all the work.",
+    "summary_zh": "单一材料构成的致密封闭体量（层叠薄石、木、磨砂玻璃或浇筑混凝土），开口很少，材料和氛围完成一切。",
+    "principles": [
+      "Atmosphere first: how the space smells, sounds, feels in warmth and touch.",
+      "One material for the whole body, layered and joined with care; the joint is the detail.",
+      "Closed, heavy volumes in the landscape, almost like found objects.",
+      "Few openings, each framing a view; light falls in from slits and the roof.",
+      "Buildings made for their place and for long time, without signs of fashion."
+    ],
+    "architects": [
+      "Peter Zumthor"
+    ],
+    "keywords": [
+      "peter zumthor",
+      "zumthor",
+      "卒姆托",
+      "therme vals",
+      "瓦尔斯温泉浴场",
+      "kolumba",
+      "bruder klaus",
+      "atmosphere",
+      "thinking architecture",
+      "layered stone",
+      "氛围",
+      "布鲁德·克劳斯"
+    ],
+    "related": [
+      "minimalism",
+      "critical-regionalism",
+      "alpine-chalet",
+      "tadao-ando"
+    ],
+    "works": [
+      {
+        "name": "Therme Vals",
+        "year": "1996",
+        "place": "Vals",
+        "features": [
+          "A bath set into the mountainside, built of thin layered local gneiss slabs, a grass roof, narrow slots of light between roof blocks"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "thin layered grey gneiss",
+              "colour": "#7f817b"
+            },
+            "roof": {
+              "name": "grass roof",
+              "colour": "#6f8a52"
+            }
+          },
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "few big openings set very deep",
+                "shape": "square",
+                "size": 3.0,
+                "spacing": 9,
+                "wall": 1.0,
+                "reveal": 0.7,
+                "on": "long"
+              },
+              {
+                "op": "light_slits",
+                "name": "slots of light between blocks",
+                "mode": "vertical",
+                "count": 1,
+                "width": 0.2,
+                "wall": 1.0,
+                "on": "long"
+              },
+              {
+                "op": "layered_courses",
+                "name": "thin layered stone on the closed ends",
+                "spacings": [
+                  0.25,
+                  0.6
+                ],
+                "depth": 0.05,
+                "on": "short"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kunsthaus Bregenz",
+        "year": "1997",
+        "place": "Bregenz",
+        "features": [
+          "A cube wrapped in overlapping panes of etched glass like scales, glowing from inside, concrete within"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "etched glass shingles",
+              "colour": "#d6dcd8"
+            }
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.9
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "few big openings set very deep",
+                "shape": "square",
+                "size": 3.0,
+                "spacing": 9,
+                "wall": 1.0,
+                "reveal": 0.7,
+                "on": "long"
+              },
+              {
+                "op": "light_slits",
+                "name": "slots of light between blocks",
+                "mode": "vertical",
+                "count": 1,
+                "width": 0.2,
+                "wall": 1.0,
+                "on": "long"
+              },
+              {
+                "op": "layered_courses",
+                "name": "thin layered stone on the closed ends",
+                "spacings": [
+                  0.25,
+                  0.6
+                ],
+                "depth": 0.05,
+                "on": "short"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Saint Benedict Chapel",
+        "year": "1988",
+        "place": "Sumvitg",
+        "features": [
+          "A small leaf-shaped chapel clad in silvering timber shingles on a hill"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "silvered timber shingles",
+              "colour": "#8f8a80"
+            }
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0,
+            "overhang": 0.4
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "few big openings set very deep",
+                "shape": "square",
+                "size": 3.0,
+                "spacing": 9,
+                "wall": 1.0,
+                "reveal": 0.7,
+                "on": "long"
+              },
+              {
+                "op": "light_slits",
+                "name": "slots of light between blocks",
+                "mode": "vertical",
+                "count": 1,
+                "width": 0.2,
+                "wall": 1.0,
+                "on": "long"
+              },
+              {
+                "op": "layered_courses",
+                "name": "thin layered stone on the closed ends",
+                "spacings": [
+                  0.25,
+                  0.6
+                ],
+                "depth": 0.05,
+                "on": "short"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kolumba Museum",
+        "year": "2007",
+        "place": "Cologne",
+        "features": [
+          "Pale grey brick walls rising over the ruins of a church, perforated with gaps that let filtered light in"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "pale grey thin brick",
+              "colour": "#b2ada4"
+            }
+          },
+          "elements": {
+            "list": [
+              "perforated-panel"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "few big openings set very deep",
+                "shape": "square",
+                "size": 3.0,
+                "spacing": 9,
+                "wall": 1.0,
+                "reveal": 0.7,
+                "on": "long"
+              },
+              {
+                "op": "light_slits",
+                "name": "slots of light between blocks",
+                "mode": "vertical",
+                "count": 1,
+                "width": 0.2,
+                "wall": 1.0,
+                "on": "long"
+              },
+              {
+                "op": "layered_courses",
+                "name": "thin layered stone on the closed ends",
+                "spacings": [
+                  0.25,
+                  0.6
+                ],
+                "depth": 0.05,
+                "on": "short"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Bruder Klaus Field Chapel",
+        "year": "2007",
+        "place": "Mechernich",
+        "features": [
+          "A tall rammed-concrete pentagon in a field, its inside made by burning out a tent of logs, a drop-shaped opening to the sky"
+        ]
+      }
+    ],
+    "sources": [
+      "The architect's own short books on atmosphere and thinking architecture (principles only)",
+      "Monographs and interviews"
+    ],
+    "differs": "A monolith of one material from ground to top: thin layered stone over the whole body, very thick walls, only a few big openings set very deep and a slot of light; minimalism is a smooth white box with one long window, Ando's concrete walls run out past the mass with slits and tie holes.",
+    "differs_zh": "一种材料从地面做到顶的整块：整个体量都是薄的层叠石，墙很厚，只有几个很深的大洞和一道光缝；极简主义是光滑的白盒子开一条长窗，安藤是混凝土墙片伸出体块、有光缝和螺栓孔。"
+  },
+  "proportion": {
+    "bay": 4.8,
+    "ground_height": 3.8,
+    "typical_height": 3.4,
+    "top_height": 3.4
+  },
+  "composition": {
+    "window": "S=punched N=none E=punched W=none",
+    "window_ratio": 0.1,
+    "vertical_align": false
+  },
+  "elements": {
+    "list": [
+      "light-slot"
+    ],
+    "_gaps": [
+      "thin layered stone coursing",
+      "glass shingle skin",
+      "timber shingle cladding"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0
+  },
+  "materials": {
+    "wall": {
+      "name": "thin layered grey stone",
+      "colour": "#8a8a84"
+    },
+    "slab": {
+      "name": "thin layered grey stone",
+      "colour": "#8a8a84"
+    },
+    "roof": {
+      "name": "grass roof",
+      "colour": "#6f8a52"
+    },
+    "frame": {
+      "name": "bronze",
+      "colour": "#5e4c38"
+    },
+    "core": {
+      "name": "cast concrete",
+      "colour": "#a8a49c"
+    },
+    "prompt": "a dense closed volume of thin layered grey stone, a few deep framed openings, slits of light, mountain meadow, mist, quiet"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "slope"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.15,
+        "what": "a closed monolith",
+        "what_zh": "封闭的整块"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.8,
+        "what": "very thick walls of one material",
+        "what_zh": "单一材料的很厚的墙"
+      },
+      {
+        "measure": "reveal_depth",
+        "min": 0.6,
+        "what": "few openings set very deep",
+        "what_zh": "少数洞口退得很深"
+      },
+      {
+        "measure": "opening_density",
+        "max": 0.6,
+        "what": "only a few openings",
+        "what_zh": "只有几个开口"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof slab on top",
+        "what_zh": "平顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 4,
+    "size_min": 8,
+    "size_max": 50,
+    "what": "dense closed volumes of one to four storeys",
+    "what_zh": "一到四层的密实的封闭体量"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "few big openings set very deep",
+        "shape": "square",
+        "size": 3.0,
+        "spacing": 9,
+        "wall": 1.0,
+        "reveal": 0.7,
+        "on": "long"
+      },
+      {
+        "op": "light_slits",
+        "name": "slots of light between blocks",
+        "mode": "vertical",
+        "count": 1,
+        "width": 0.2,
+        "wall": 1.0,
+        "on": "long"
+      },
+      {
+        "op": "layered_courses",
+        "name": "thin layered stone on the closed ends",
+        "spacings": [
+          0.25,
+          0.6
+        ],
+        "depth": 0.05,
+        "on": "short"
+      }
+    ]
+  }
+}

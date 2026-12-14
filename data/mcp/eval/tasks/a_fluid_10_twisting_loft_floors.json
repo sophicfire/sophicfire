@@ -1,0 +1,131 @@
+{
+ "id": "a_fluid_10_twisting_loft_floors",
+ "judgement": true,
+ "prompt": "A twisting free-form tower: one closed solid from z 0 to 42000 whose side is one smooth surface lofted through four elliptical plan sections centred on the Z axis, each 24000 x 14000, at z 0, 14000, 28000 and 42000, each turned 20 degrees anticlockwise from the one below (the lowest with its long axis along X); flat top and bottom. The side must be curvature-continuous throughout (no seam on it below G2) and fair (no ripples: at most 2 inflections in any one section through it). Then cut 10 floor slabs 300 thick with their tops at z 3800, 7600 ... 38000, each the tower's own outline at its height, as separate closed solids. Keep the tower.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 11,
+  "objects": [
+   {
+    "label": "the tower: closed, its side G2 and fair",
+    "kind": "Brep",
+    "closed": true,
+    "size_range": [
+     null,
+     null,
+     [
+      41999,
+      42001
+     ]
+    ],
+    "g1_seams": [
+     0,
+     0
+    ],
+    "kinks": [
+     0,
+     0
+    ],
+    "naked_edges": [
+     0,
+     0
+    ],
+    "fairness": {
+     "most_in_one_section": [
+      0,
+      2
+     ]
+    }
+   }
+  ],
+  "storeys": [
+   {
+    "label": "10 slabs 3800 apart (tops 3800 .. 38000)",
+    "of": {
+     "kind": "Brep",
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "at": "max",
+    "count": 10,
+    "height": [
+     3799,
+     3801
+    ]
+   }
+  ],
+  "each": [
+   {
+    "label": "slabs are slices of the tower (elliptical)",
+    "of": {
+     "kind": "Brep",
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "must": {
+     "closed": true,
+     "plan_fill": [
+      0.6,
+      0.85
+     ],
+     "plan_long": [
+      15000,
+      26000
+     ]
+    },
+    "count": 10
+   }
+  ]
+ },
+ "reference": [
+  "Ellipse Deformable=Yes 0,0,0 12000,0,0 0,7000,0",
+  "Ellipse Deformable=Yes 0,0,14000 11276.3,4104.2,14000 -2394.1,6577.8,14000",
+  "Ellipse Deformable=Yes 0,0,28000 9192.5,7713.5,28000 -4499.5,5362.3,28000",
+  "Ellipse Deformable=Yes 0,0,42000 6000,10392.3,42000 -6062.2,3500,42000",
+  {
+   "tool": "intent",
+   "args": {
+    "op": "envelope",
+    "sections": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "floors",
+    "id": 5,
+    "height": 3800,
+    "thickness": 300,
+    "first": 3800,
+    "last": 38000
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder curved-architecture tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

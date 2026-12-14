@@ -1,0 +1,69 @@
+{
+  "id": "arch-door",
+  "kind": "door",
+  "name": "Door (architecture object)",
+  "name_zh": "门（建筑物体）",
+  "describe": "A door object hanging in a 35A wall (ArchDoor): a three-sided frame and a leaf, made again when its wall moves or its type changes.",
+  "describe_zh": "挂在 35A 墙上的门物体（ArchDoor）：三边框加门扇，墙动了或类型改了就重建。",
+  "params": {
+    "width": {
+      "type": "length",
+      "default": 900,
+      "what": "width",
+      "what_zh": "宽",
+      "min": 1
+    },
+    "height": {
+      "type": "length",
+      "default": 2100,
+      "what": "height",
+      "what_zh": "高",
+      "min": 1
+    },
+    "swing": {
+      "type": "choice",
+      "choices": [
+        "left",
+        "right"
+      ],
+      "default": "left",
+      "what": "which side it is hung",
+      "what_zh": "开向"
+    },
+    "frame_width": {
+      "type": "length",
+      "default": 50,
+      "what": "frame width (at most a quarter of the width)",
+      "what_zh": "框宽（最多宽度的四分之一）",
+      "min": 1
+    },
+    "frame_depth": {
+      "type": "length",
+      "default": 100,
+      "what": "frame depth (at most the wall's thickness)",
+      "what_zh": "框深（最多墙厚）",
+      "min": 1
+    },
+    "leaf": {
+      "type": "length",
+      "default": 40,
+      "what": "leaf thickness",
+      "what_zh": "门扇厚",
+      "min": 1
+    }
+  },
+  "instance": [
+    "width",
+    "height",
+    "swing"
+  ],
+  "recipe": {
+    "builder": "arch.opening",
+    "args": {
+      "door": true,
+      "frame_width": "$frame_width",
+      "frame_depth": "$frame_depth",
+      "leaf": "$leaf"
+    }
+  }
+}

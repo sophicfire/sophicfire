@@ -1,0 +1,119 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "studio",
+ "about": {
+  "name": "Modernist studio jewelry",
+  "name_zh": "现代主义工作室首饰",
+  "kind": "style",
+  "group": "modern",
+  "period": "1940-1965",
+  "region": "America and Northern Europe",
+  "aliases": [
+   "studio jewelry",
+   "modernist jewelry",
+   "studio",
+   "工作室首饰",
+   "现代主义首饰"
+  ],
+  "summary": "Jewellery made by hand by artists: flat silver sheet cut into free biomorphic shapes, layered on short spacers so they cast shadows, pierced with holes, edges filed square, oxidised in the recesses.",
+  "summary_zh": "艺术家手做的首饰：平的银片剪成自由的生物形，用短垫柱一层叠一层，彼此投影，开洞，边锉成方，凹处氧化发黑。",
+  "features": [
+   "free biomorphic shapes cut from flat sheet, like a sculptor's cut-outs",
+   "two or three layers stacked with a gap between them",
+   "pierced holes as part of the drawing",
+   "silver, oxidised in the recesses, no or one stone"
+  ],
+  "features_zh": [
+   "从平片剪出的自由生物形，像雕塑家的剪纸",
+   "两三层叠起，层间留空",
+   "开的洞是图的一部分",
+   "银，凹处氧化，没有石头或只有一颗"
+  ],
+  "principles": [
+   "The jewel as small sculpture made by the person who designed it: the material honest, the hand visible.",
+   "Negative space and shadow are part of the form."
+  ],
+  "principles_zh": [
+   "首饰是设计者自己做出来的小雕塑：材料老实，手的痕迹看得见。",
+   "负空间和影子是形的一部分。"
+  ],
+  "references": [
+   "The modernist studio jewellers of the 1940s-60s in America and Scandinavia (period reference)"
+  ],
+  "keywords": [
+   "studio",
+   "modernist",
+   "biomorphic",
+   "cut sheet",
+   "oxidised",
+   "silver",
+   "工作室",
+   "现代主义",
+   "生物形"
+  ],
+  "related": [
+   "mid-century",
+   "art-smith",
+   "calder",
+   "organic"
+  ],
+  "differs_from": [
+   "against mid-century: flat cut-out sheet in layers, silver, no rays of rods",
+   "against organic: flat sheet with crisp filed edges, not cast swelling volumes",
+   "against minimal: several layered shapes and holes, a drawing, not one line"
+  ],
+  "differs_from_zh": [
+   "对中世纪现代：叠层的平剪片，银，没有放射的杆",
+   "对有机风格：平片、边锉得利落，不是铸造的鼓起体积",
+   "对极简：几层形加几个洞，是一幅画，不是一条线"
+  ],
+  "typical": [
+   "brooches 40-70 mm, cuffs, neckpieces, large earrings; sheet 0.8-1.2 mm, spacers 1-2 mm"
+  ],
+  "typical_zh": [
+   "40–70 毫米的胸针、宽镯、颈饰、大耳饰；片厚 0.8–1.2 毫米，垫柱 1–2 毫米"
+  ],
+  "materials": [
+   "sterling silver, oxidised; brass and copper; rarely a pebble or cabochon"
+  ],
+  "materials_zh": [
+   "925 银，氧化；黄铜和紫铜；偶尔一块卵石或蛋面"
+  ]
+ },
+ "piece": {
+  "metal": "Ag925"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "cutouts",
+    "count": 3,
+    "thickness": 0.9,
+    "gap": 1.0,
+    "dark": "oxidised"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "tiers",
+    "min": 3,
+    "what": "built in at least 3 flat levels",
+    "what_zh": "至少 3 层平台"
+   },
+   {
+    "measure": "open_share",
+    "max": 0.05,
+    "what": "closed: at most 0.05 of the outline open",
+    "what_zh": "封闭：外轮廓里开口 ≤ 0.05"
+   },
+   {
+    "measure": "straight_share",
+    "min": 0.68,
+    "what": "mostly flat faces (at least 0.68)",
+    "what_zh": "多为平面（≥ 0.68）"
+   }
+  ]
+ }
+}

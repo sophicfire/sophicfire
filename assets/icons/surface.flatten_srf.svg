@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FlattenSrf: on the left a light grey curved band outlined in ink, its top and bottom edges drawn heavy; on the right only a blue flat outline of it (a ring-sector, no fill); a small arrow between -->
+  <path d="M1.5 6.5 C3.5 4.5 7 4.5 9 6.5 L9 17.5 C7 15.5 3.5 15.5 1.5 17.5 Z" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M1.5 6.5 C3.5 4.5 7 4.5 9 6.5 M1.5 17.5 C3.5 15.5 7 15.5 9 17.5" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10.6 12 H13.4 M12.3 10.9 L13.4 12 L12.3 13.1" fill="none" stroke="#2B2F36" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 5.5 Q19 3.6 23 5.5 L21.4 18.5 Q19 17.4 16.6 18.5 Z" fill="none" stroke="#1F6FEB" stroke-width="1.7" stroke-linejoin="round"/>
+</svg>

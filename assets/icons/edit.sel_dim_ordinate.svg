@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelDimOrdinate: an ink arrow; an ink base corner and two yellow ordinate leaders with a jog -->
+  <path d="M11 12.5 H23 M11 12.5 V5" stroke="#2B2F36" stroke-width="1.1"/><path d="M14 11.5 V7 L15.5 5.5 V1.5 M19.5 11.5 V7 L21 5.5 V1.5" fill="none" stroke="#F2C200" stroke-width="1.5" stroke-linejoin="round"/><circle cx="14" cy="11.5" r="1" fill="#2B2F36"/><circle cx="19.5" cy="11.5" r="1" fill="#2B2F36"/><path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

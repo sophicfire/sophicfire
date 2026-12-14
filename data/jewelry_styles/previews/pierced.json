@@ -1,0 +1,49 @@
+{
+ "id": "pierced",
+ "hash": "bc38afdefb258252",
+ "name": "Pierced work",
+ "name_zh": "镂空（锯花）",
+ "kind": "style",
+ "metal": "Gold 18K yellow",
+ "passed": 16,
+ "total": 16,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 4.29,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 2.1000000000000001,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 1.7,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 37.350000000000001,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 0.84999999999999998
+}

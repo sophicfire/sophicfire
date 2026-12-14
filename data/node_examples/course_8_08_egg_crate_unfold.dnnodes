@@ -1,0 +1,631 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "levels"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "level_planes"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.ellipse",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Radius 1": [
+     {
+      "n": 20
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 14
+     }
+    ],
+    "Radius 2": [
+     {
+      "n": 12
+     },
+     {
+      "n": 14
+     },
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "ellipses"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sf.loft",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "skin"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.cap",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "shape"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 458,
+   "values": {
+    "X": [
+     {
+      "n": -16
+     },
+     {
+      "n": -6
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": 16
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "guide_a_pts"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 458,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "guide_a"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "point",
+   "x": 0,
+   "y": 608,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": -9
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 9
+     }
+    ],
+    "Z": [
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "guide_b_pts"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 608,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "guide_b"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "slider",
+   "x": 0,
+   "y": 1816,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.29999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "thickness"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "slider",
+   "x": 0,
+   "y": 908,
+   "values": {
+    "Max": [
+     {
+      "n": 40
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "count_a"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "slider",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "Max": [
+     {
+      "n": 40
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "count_b"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "curve.frames.perp",
+   "x": 520,
+   "y": 458,
+   "values": {
+    "Align": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "frames_a"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "curve.frames.perp",
+   "x": 520,
+   "y": 608,
+   "values": {
+    "Align": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "frames_b"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "x.brep_plane",
+   "x": 1300,
+   "y": 308,
+   "props": {
+    "name": "cut_a"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "x.brep_plane",
+   "x": 1300,
+   "y": 458,
+   "props": {
+    "name": "cut_b"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "x.region_slits",
+   "x": 1560,
+   "y": 1366,
+   "mods": {
+    "in": {
+     "Others": [
+      "flatten"
+     ],
+     "Regions": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "slotted"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "slider",
+   "x": 0,
+   "y": 3024,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "gap"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "slider",
+   "x": 0,
+   "y": 3174,
+   "values": {
+    "Max": [
+     {
+      "n": 400
+     }
+    ],
+    "Min": [
+     {
+      "n": 10
+     }
+    ],
+    "Value": [
+     {
+      "n": 120
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "tree.merge",
+   "x": 1820,
+   "y": 2124,
+   "mods": {
+    "in": {
+     "A": [
+      "flatten"
+     ],
+     "B": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "both"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "flat.layout",
+   "x": 2080,
+   "y": 2124,
+   "mods": {
+    "in": {
+     "Pieces": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "laid_out"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Ellipse",
+   "to": 4,
+   "in": "Curves"
+  },
+  {
+   "from": 4,
+   "out": "Surface",
+   "to": 5,
+   "in": "Polysurface"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 7,
+   "in": "Points"
+  },
+  {
+   "from": 8,
+   "out": "Point",
+   "to": 9,
+   "in": "Points"
+  },
+  {
+   "from": 7,
+   "out": "Curve",
+   "to": 13,
+   "in": "Curve"
+  },
+  {
+   "from": 11,
+   "out": "Value",
+   "to": 13,
+   "in": "Count"
+  },
+  {
+   "from": 9,
+   "out": "Curve",
+   "to": 14,
+   "in": "Curve"
+  },
+  {
+   "from": 12,
+   "out": "Value",
+   "to": 14,
+   "in": "Count"
+  },
+  {
+   "from": 5,
+   "out": "Polysurface",
+   "to": 15,
+   "in": "Shape"
+  },
+  {
+   "from": 13,
+   "out": "Frames",
+   "to": 15,
+   "in": "Plane"
+  },
+  {
+   "from": 5,
+   "out": "Polysurface",
+   "to": 16,
+   "in": "Shape"
+  },
+  {
+   "from": 14,
+   "out": "Frames",
+   "to": 16,
+   "in": "Plane"
+  },
+  {
+   "from": 15,
+   "out": "Curves",
+   "to": 17,
+   "in": "Regions"
+  },
+  {
+   "from": 16,
+   "out": "Curves",
+   "to": 17,
+   "in": "Others"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 17,
+   "in": "Width"
+  },
+  {
+   "from": 17,
+   "out": "Regions",
+   "to": 20,
+   "in": "A"
+  },
+  {
+   "from": 17,
+   "out": "Others",
+   "to": 20,
+   "in": "B"
+  },
+  {
+   "from": 20,
+   "out": "Tree",
+   "to": 21,
+   "in": "Pieces"
+  },
+  {
+   "from": 18,
+   "out": "Value",
+   "to": 21,
+   "in": "Spacing"
+  },
+  {
+   "from": 19,
+   "out": "Value",
+   "to": 21,
+   "in": "Sheet Width"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Form (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A capped loft through three ellipses: pick your own solid in its place.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Ribs",
+   "members": [6, 7, 8, 9, 11, 12, 13, 14, 15, 16],
+   "note": "Frames along two curved guides (pick your own curves) cut the form: two families of flat section outlines.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Notches",
+   "members": [10, 17],
+   "note": "Region Slits: matching slots, the material thickness wide, cut into both families where they cross.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Unfold",
+   "members": [18, 19, 20, 21],
+   "note": "Every slotted rib laid flat on the XY plane in rows up to the sheet width, with labels.",
+   "colour": "#b0c8e0"
+  }
+ ]
+}

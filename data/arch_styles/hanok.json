@@ -1,0 +1,132 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "hanok",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Hanok",
+    "name_zh": "韩屋",
+    "period": "Joseon dynasty (1392 - 1897), still built",
+    "region": "Korea",
+    "summary": "One-storey timber houses on a stone base: gently curved tiled roofs whose eaves lift lightly at the ends, white plaster between dark timber, a wooden floor hall (maru) and heated rooms (ondol).",
+    "summary_zh": "石基上的一层木构房子：曲线舒缓的瓦顶，檐角轻轻上扬，深色木构之间是白灰墙，木地板大厅（抹楼）和地炕房（温突）。",
+    "principles": [
+      "Harmony with the landscape: placed with a mountain behind and water in front, roofs echoing the hill lines.",
+      "Roof curves are soft and continuous: the eaves line dips in the middle and lifts gently at the corners.",
+      "Two floor types: open timber halls (maru) for summer, heated stone floors (ondol) for winter, both raised on a stone base.",
+      "Plain timber, white walls, paper doors in lattice frames; little colour on houses, painted brackets (dancheong) on palaces and temples.",
+      "Plans form L, U or square shapes round yards (madang)."
+    ],
+    "architects": [],
+    "keywords": ["hanok", "korean", "korea", "giwa", "ondol", "maru", "dancheong", "bukchon", "韩屋", "韩国", "朝鲜", "温突", "抹楼", "北村"],
+    "related": ["chinese-courtyard", "japanese-temple", "beijing-siheyuan"],
+    "works": [
+      {
+        "name": "Bukchon hanok village",
+        "year": "Joseon to 1930s",
+        "place": "Seoul",
+        "features": ["dense rows of tiled courtyard houses on a slope"]
+      },
+      {
+        "name": "Unhyeongung",
+        "year": "1860s",
+        "place": "Seoul",
+        "features": ["a royal residence of plain timber halls round yards"]
+      },
+      {
+        "name": "Yangdong Folk Village",
+        "year": "15th century onward",
+        "place": "Gyeongju",
+        "features": ["clan houses on hillsides, tiled for the gentry and thatched for others"]
+      },
+      {
+        "name": "Jongmyo Shrine main hall",
+        "year": "1395, rebuilt 1608",
+        "place": "Seoul",
+        "features": ["a very long low hall on a broad stone terrace", "a red-painted timber colonnade"]
+      }
+    ],
+    "sources": ["General surveys of East, South-East and South Asian architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 2.7,
+    "ground_height": 3.4,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "wall": 0.2
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 8
+  },
+  "composition": {
+    "window": "lattice",
+    "window_ratio": 0.45
+  },
+  "elements": {
+    "colonnade": "front",
+    "colonnade_depth": 1.0,
+    "column": 0.25,
+    "list": ["platform", "eave-columns", "tile-rolls", "flying-corners", "lattice-doors"],
+    "_gaps": ["softly curved eaves line along the whole length", "ondol chimneys", "paper-covered lattice doors (changhoji)"]
+  },
+  "roof": {
+    "curve": 0.8,
+    "type": "hip-and-gable",
+    "pitch": 30,
+    "overhang": 1.4,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "white lime plaster", "colour": "#f0ece3"},
+    "base": {"name": "granite", "colour": "#a9a59c"},
+    "trim": {"name": "pine", "colour": "#9a7550"},
+    "column": {"name": "unpainted pine", "colour": "#a07c55"},
+    "frame": {"name": "pine lattice", "colour": "#8a6a48"},
+    "glass": {"name": "hanji paper", "colour": "#f2ecdd", "transparency": 0.25},
+    "roof": {"name": "dark grey giwa clay tile", "colour": "#3e4244"},
+    "canopy": {"name": "giwa tile", "colour": "#3e4244"},
+    "plinth": {"name": "granite", "colour": "#a5a197"},
+    "prompt": "Korean hanok on a hillside, softly curved dark tile roofs, white walls with pine frames, stone base, autumn persimmon trees"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "storeys",
+        "max": 1,
+        "what": "a single storey",
+        "what_zh": "一层"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.15,
+        "what": "halls round a yard",
+        "what_zh": "房子围着院子"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 40,
+        "what": "curved tile roofs",
+        "what_zh": "弯曲的瓦屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1,
+        "what": "deep overhanging eaves",
+        "what_zh": "深出檐"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 1,
+    "court_share": 0.3,
+    "ring_depth": 5,
+    "size_min": 14,
+    "size_max": 28,
+    "what": "one storey of timber halls round a yard on a stone base",
+    "what_zh": "石台基上一层的木构房子围着院子"
+  }
+}

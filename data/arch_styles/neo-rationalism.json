@@ -1,0 +1,163 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "neo-rationalism",
+  "parent": "neutral",
+  "about": {
+    "name": "Neo-rationalism (types, grids and arcades)",
+    "name_zh": "新理性主义（类型、方格和柱廊）",
+    "period": "1966-1995",
+    "region": "Italy, Ticino, Europe",
+    "summary": "Elementary types repeated with calm: a long block of square windows in an even grid, a ground-floor portico of thin square piers, plain rendered walls in ochre or pink, symmetry.",
+    "summary_zh": "把最基本的类型平静地重复：长长的体块上均匀的方窗网格，首层细方柱的柱廊，抹灰的平墙，赭色或粉色，对称。",
+    "principles": [
+      "Architecture from types found in the city (the block, the arcade, the tower, the courtyard), not from functions.",
+      "Elementary geometry: squares, cylinders, triangles; repetition of the same opening.",
+      "Monumental calm and memory: axes, symmetry, porticoes, the building as part of the city's permanent fabric.",
+      "Plain surfaces, few materials, shadows doing the work."
+    ],
+    "architects": [
+      "Aldo Rossi",
+      "Giorgio Grassi",
+      "Oswald Mathias Ungers",
+      "Carlo Aymonino",
+      "Josef Paul Kleihues",
+      "Rob Krier",
+      "Mario Botta (associated)"
+    ],
+    "keywords": [
+      "neo-rationalism",
+      "rationalism",
+      "tendenza",
+      "typology",
+      "square windows",
+      "arcade",
+      "portico",
+      "新理性主义",
+      "理性主义",
+      "类型学",
+      "方窗",
+      "柱廊"
+    ],
+    "related": [
+      "postmodern",
+      "classical",
+      "minimalism"
+    ],
+    "works": [
+      {
+        "name": "Gallaratese housing (Monte Amiata block)",
+        "year": "1974",
+        "place": "Milan",
+        "features": [
+          "A long white slab over a ground-floor arcade of thin concrete wall-piers, square windows repeated"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "front"
+          }
+        }
+      },
+      {
+        "name": "San Cataldo Cemetery",
+        "year": "1971-1990s",
+        "place": "Modena",
+        "features": [
+          "A cube of square openings without floors or roof, a cone, long arcaded wings in pink-ochre render"
+        ]
+      },
+      {
+        "name": "Teatro del Mondo",
+        "year": "1979",
+        "place": "Venice (floating, gone)",
+        "features": [
+          "A timber tower of square and octagonal parts on a barge"
+        ]
+      },
+      {
+        "name": "Bonnefanten Museum",
+        "year": "1995",
+        "place": "Maastricht",
+        "features": [
+          "Brick wings in an E-plan, a zinc-clad dome tower on the axis"
+        ]
+      }
+    ],
+    "sources": [
+      "Writings on the architecture of the city and on typology, and histories of Italian architecture after 1960 (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 4.2,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "slab": 0.3,
+    "wall": 0.4,
+    "window_shape": 1.0,
+    "ratios": [
+      "1:1",
+      "whole"
+    ],
+    "bay_rule": "odd"
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "symmetry": true,
+    "entrance": "middle",
+    "vertical_align": true,
+    "window": "punched",
+    "window_ratio": 0.22,
+    "corners": "solid",
+    "cornice": 0.15,
+    "cornice_height": 0.3
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "front",
+    "colonnade_depth": 3.0,
+    "colonnade_storeys": 1,
+    "column": 0.5
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {
+      "name": "ochre-pink render",
+      "colour": "#d9a98b"
+    },
+    "column": {
+      "name": "white render",
+      "colour": "#efe9df"
+    },
+    "trim": {
+      "name": "white render",
+      "colour": "#efe9df"
+    },
+    "frame": {
+      "name": "green-grey steel",
+      "colour": "#4f5a52"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3a4245",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "zinc",
+      "colour": "#8f9396"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#c9c2b6"
+    },
+    "prompt": "a long block of identical square windows in ochre-pink render, a portico of thin white piers, long metaphysical shadows, empty square"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

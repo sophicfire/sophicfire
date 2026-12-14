@@ -1,0 +1,87 @@
+{
+ "id": "i_edit_07_centre_knob",
+ "category": "editing",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has a control panel lying flat (120 x 80 x 10 at the origin) and a knob (a cylinder 24 across and 15 tall) off to the side. Stand the knob on the panel's top face, centred on it.",
+ "setup": [
+  "Box 0,0,0 120,80,0 10",
+  "Cylinder 300,0,0 12 15",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "panel unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     120,
+     80,
+     10
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "knob centred on the top",
+    "center": [
+     60,
+     40,
+     17.5
+    ],
+    "size": [
+     24,
+     24,
+     15
+    ],
+    "tol": 0.01
+   }
+  ],
+  "gaps": [
+   {
+    "a": {
+     "size": [
+      120,
+      80,
+      10
+     ],
+     "tol": 0.01
+    },
+    "b": {
+     "size": [
+      24,
+      24,
+      15
+     ],
+     "tol": 0.01
+    },
+    "state": "touch"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 300,0,0 60,40,10"
+ ]
+}

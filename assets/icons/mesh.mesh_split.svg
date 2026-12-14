@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshSplit: a purple mesh in two halves moved slightly apart, an ink dashed cutting line between them -->
+  <rect x="2" y="6" width="8.5" height="12" fill="#E6DDFB" stroke="#7C4DDB" stroke-width="1.25"/>
+  <path d="M6.25 6 V18 M2 12.00 H10.5 M2.00 12.00 L6.25 6.00 M2.00 18.00 L6.25 12.00 M6.25 12.00 L10.50 6.00 M6.25 18.00 L10.50 12.00 " stroke="#7C4DDB" stroke-width="0.8" fill="none"/>
+  <rect x="13.5" y="6" width="8.5" height="12" fill="#E6DDFB" stroke="#7C4DDB" stroke-width="1.25"/>
+  <path d="M17.75 6 V18 M13.5 12.00 H22.0 M13.50 12.00 L17.75 6.00 M13.50 18.00 L17.75 12.00 M17.75 12.00 L22.00 6.00 M17.75 18.00 L22.00 12.00 " stroke="#7C4DDB" stroke-width="0.8" fill="none"/>
+  <path d="M12 3 V21" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="1.6 1.2"/>
+</svg>

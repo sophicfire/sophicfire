@@ -1,0 +1,286 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "robert-venturi",
+  "parent": "postmodern",
+  "about": {
+    "name": "Robert Venturi and Denise Scott Brown",
+    "name_zh": "罗伯特·文丘里与丹尼丝·斯科特·布朗",
+    "aliases": [
+      "Venturi",
+      "Robert Venturi",
+      "Denise Scott Brown",
+      "Scott Brown",
+      "Venturi Scott Brown",
+      "VSBA",
+      "Venturi, Rauch and Scott Brown",
+      "文丘里",
+      "斯科特·布朗",
+      "丹尼丝·斯科特·布朗"
+    ],
+    "period": "1960-2000",
+    "region": "United States, United Kingdom",
+    "summary": "An ordinary shed with a flat sign-like front: a big broken gable or a thin applied arch, ordinary windows of mixed sizes, an ornament that reads as a picture rather than a structure.",
+    "summary_zh": "普通的盒子加一张像招牌一样的平立面：大而断开的山墙或贴上去的薄拱，大小不一的普通窗，装饰像一幅图而不是结构。",
+    "differs": "A plain shed behind a flat front that stands up above the roof like a sign, a big gable drawn on it, brick with ordinary windows. Against Graves the classical pieces are thin and flat as a picture, not massive; against Moore the front is one flat sign, not layers of cutout screens.",
+    "differs_zh": "朴素的棚子，前面立着一块高出屋顶、像招牌一样的平立面，上面画一个大山花，砖墙开普通的窗。和格雷夫斯比，古典构件是薄的、平的，像一张画，不厚重；和摩尔比，正面是一块平招牌，不是几层镂空屏。",
+    "principles": [
+      "Complexity and contradiction over simple purity: let a building carry two readings at once.",
+      "The decorated shed: keep the building plain and put meaning on a flat front, like a roadside sign.",
+      "Learn from the ordinary and the commercial strip; the conventional window and the familiar gable are allowed.",
+      "Ornament is applied and admitted to be applied: thin, flat, sometimes split from the wall behind it.",
+      "Break the expected order on purpose (an off-centre window, a split gable) so the convention is seen."
+    ],
+    "architects": [
+      "Robert Venturi",
+      "Denise Scott Brown",
+      "John Rauch"
+    ],
+    "keywords": [
+      "venturi",
+      "scott brown",
+      "duck",
+      "guild house",
+      "complexity and contradiction",
+      "learning from las vegas",
+      "mother's house",
+      "文丘里",
+      "鸭子",
+      "建筑的复杂性与矛盾性",
+      "向拉斯维加斯学习"
+    ],
+    "related": [
+      "postmodern",
+      "michael-graves",
+      "charles-moore",
+      "classical"
+    ],
+    "works": [
+      {
+        "name": "Vanna Venturi House",
+        "year": "1964",
+        "place": "Philadelphia",
+        "features": [
+          "A small house behind a big flat gable front split down the middle over the door, a thin applied arch, windows of different sizes and an off-centre chimney"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 35,
+            "overhang": 0.3
+          },
+          "composition": {
+            "tripartite": false,
+            "cornice": 0,
+            "window_ratio": 0.18
+          },
+          "elements": {
+            "colonnade": "none",
+            "list": [
+              "string-course"
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "green-grey painted render",
+              "colour": "#a9ad9b"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pediment",
+                "name": "a broken gable split in the middle",
+                "on": "front",
+                "width": 1.0,
+                "pitch": 35,
+                "depth": 0.3
+              },
+              {
+                "op": "big_holes",
+                "name": "a thin arch drawn over the door",
+                "shape": "round",
+                "size": 3.0,
+                "offset": 0.3,
+                "thickness": 0.2,
+                "on": "front",
+                "levels": "ground"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Guild House",
+        "year": "1963",
+        "place": "Philadelphia",
+        "features": [
+          "A brick housing block for the elderly with a white-glazed base band, a big arched window at the top and a fake antenna as a sign"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "dark brown brick",
+              "colour": "#6e4433"
+            },
+            "base": {
+              "name": "white glazed brick",
+              "colour": "#ece9e1"
+            }
+          },
+          "composition": {
+            "cornice": 0,
+            "base_window": "shopfront"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "tall_parapet",
+                "name": "a centre front rising with a round window",
+                "on": "front",
+                "height": 2.5,
+                "openings": 1
+              },
+              {
+                "op": "brick_bond",
+                "name": "dark brick over a white glazed base",
+                "bond": "stretcher",
+                "course": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sainsbury Wing, National Gallery",
+        "year": "1991",
+        "place": "London",
+        "features": [
+          "A stone front that picks up the old gallery's pilasters and lets them thin out and bunch toward the corner, a plain glass side"
+        ]
+      },
+      {
+        "name": "Gordon Wu Hall",
+        "year": "1983",
+        "place": "Princeton",
+        "features": [
+          "A brick hall with a flat panel of grey and white stone patterning over the entrance, like a coat of arms"
+        ]
+      }
+    ],
+    "sources": [
+      "The architects' own books and essays on complexity and on the commercial strip (principles only)",
+      "Histories of postmodern architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "window_shape": 1.2
+  },
+  "composition": {
+    "tripartite": false,
+    "cornice": 0,
+    "string_course": true,
+    "base_projection": 0,
+    "ends": "none",
+    "vertical_align": false,
+    "window_ratio": 0.2
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": [
+      "string-course",
+      "arched-window"
+    ],
+    "_gaps": [
+      "flat sign-like false front standing above the roof",
+      "applied thin arch drawn on the wall",
+      "split or broken gable"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.6
+  },
+  "materials": {
+    "wall": {
+      "name": "red-brown brick",
+      "colour": "#8a5039"
+    },
+    "base": {
+      "name": "white glazed brick",
+      "colour": "#e9e6de"
+    },
+    "trim": {
+      "name": "white painted band",
+      "colour": "#f0ede6"
+    },
+    "column": {
+      "name": "white painted steel",
+      "colour": "#ecebe6"
+    },
+    "prompt": "an ordinary brick shed with a flat oversized sign-like front, a white band and one big arched window, ordinary windows of mixed sizes, flat afternoon light, a parking lot"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.35,
+        "what": "ordinary windows",
+        "what_zh": "普通的窗"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 8,
+        "what": "a flat shed behind the front",
+        "what_zh": "正面后面是平顶棚子"
+      },
+      {
+        "measure": "opening_density",
+        "min": 5,
+        "what": "many ordinary windows",
+        "what_zh": "很多普通的窗"
+      },
+      {
+        "measure": "roof_folds",
+        "min": 2,
+        "what": "a big gable drawn on the front",
+        "what_zh": "正面画一个大山花"
+      },
+      {
+        "measure": "plinth_height",
+        "max": 0.35,
+        "what": "on the ground like a shed",
+        "what_zh": "像棚子一样落地"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "tall_parapet",
+        "name": "a flat front standing up like a sign",
+        "on": "front",
+        "height": 3.5,
+        "openings": 0,
+        "thickness": 0.25
+      },
+      {
+        "op": "pediment",
+        "name": "a big gable drawn on the front",
+        "on": "front",
+        "width": 0.7,
+        "pitch": 28,
+        "depth": 0.3
+      },
+      {
+        "op": "brick_bond",
+        "name": "ordinary brick",
+        "bond": "stretcher",
+        "course": 0.3
+      }
+    ]
+  }
+}

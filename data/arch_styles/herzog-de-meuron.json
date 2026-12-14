@@ -1,0 +1,405 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "herzog-de-meuron",
+  "parent": "minimalism",
+  "about": {
+    "name": "Herzog & de Meuron",
+    "name_zh": "赫尔佐格和德梅隆",
+    "aliases": [
+      "Herzog de Meuron",
+      "Herzog and de Meuron",
+      "Jacques Herzog",
+      "Pierre de Meuron",
+      "HdM",
+      "H&dM",
+      "赫尔佐格",
+      "德梅隆",
+      "赫尔佐格与德梅隆",
+      "雅克·赫尔佐格",
+      "皮埃尔·德梅隆"
+    ],
+    "period": "1978-present",
+    "region": "Switzerland, worldwide",
+    "summary": "A simple shape wrapped in an unusual skin: printed glass, stone in wire baskets, perforated copper, a woven steel net; the surface is the idea.",
+    "summary_zh": "简单的形体包上不寻常的表皮：印花玻璃、铁丝笼装石块、穿孔铜板、编织般的钢网；表皮就是概念。",
+    "principles": [
+      "Keep the form simple (a box, a gabled house, a stack) and invest everything in the skin.",
+      "Test materials in new ways: stones in gabions, images printed on glass and concrete, perforated copper.",
+      "The skin filters light and view and changes with weather and time.",
+      "Later work stacks or twists simple volumes into a whole (stacked houses, a woven net).",
+      "Each project is a new experiment rather than a repeated signature."
+    ],
+    "architects": [
+      "Jacques Herzog",
+      "Pierre de Meuron"
+    ],
+    "keywords": [
+      "herzog de meuron",
+      "herzog",
+      "de meuron",
+      "赫尔佐格",
+      "德梅隆",
+      "bird's nest",
+      "鸟巢",
+      "gabion",
+      "dominus winery",
+      "tate modern",
+      "printed glass",
+      "印花玻璃"
+    ],
+    "related": [
+      "minimalism",
+      "neo-modern",
+      "deconstructivism",
+      "peter-zumthor"
+    ],
+    "works": [
+      {
+        "name": "Dominus Winery",
+        "year": "1998",
+        "place": "Yountville, California",
+        "features": [
+          "A long low box whose walls are wire baskets filled with local basalt stones, dense below and loose above so light comes through"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "basalt stones in wire gabions",
+              "colour": "#4f4b47"
+            }
+          },
+          "composition": {
+            "window": "none",
+            "window_ratio": 0.05
+          },
+          "elements": {
+            "list": [
+              "perforated-panel"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a patterned pierced skin",
+                "shape": "square",
+                "hole": 0.5,
+                "spacing": 0.8,
+                "vary": 0.7,
+                "offset": 0.2,
+                "levels": "below_top"
+              },
+              {
+                "op": "double_skin",
+                "name": "a glass skin on top",
+                "offset": 0.6,
+                "module": 1.2,
+                "walkways": false,
+                "levels": "top"
+              },
+              {
+                "op": "louvres",
+                "name": "metal strips wrapping the ends",
+                "orientation": "horizontal",
+                "count": 6,
+                "depth": 0.15,
+                "on": "ends",
+                "levels": "below_top"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Beijing National Stadium",
+        "year": "2008",
+        "place": "Beijing",
+        "features": [
+          "A saddle-shaped bowl wrapped in a seemingly random woven net of steel members"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "silver-grey steel net",
+              "colour": "#8c9094"
+            }
+          },
+          "elements": {
+            "list": [
+              "space-truss"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a patterned pierced skin",
+                "shape": "square",
+                "hole": 0.5,
+                "spacing": 0.8,
+                "vary": 0.7,
+                "offset": 0.2,
+                "levels": "below_top"
+              },
+              {
+                "op": "double_skin",
+                "name": "a glass skin on top",
+                "offset": 0.6,
+                "module": 1.2,
+                "walkways": false,
+                "levels": "top"
+              },
+              {
+                "op": "louvres",
+                "name": "metal strips wrapping the ends",
+                "orientation": "horizontal",
+                "count": 6,
+                "depth": 0.15,
+                "on": "ends",
+                "levels": "below_top"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Tate Modern",
+        "year": "2000",
+        "place": "London",
+        "features": [
+          "A brick power station kept whole, a glowing glass beam laid along the roof, the turbine hall a covered street"
+        ]
+      },
+      {
+        "name": "VitraHaus",
+        "year": "2010",
+        "place": "Weil am Rhein",
+        "features": [
+          "Simple dark gabled house shapes stacked and crossed at angles, glass gable ends"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 40,
+            "overhang": 0,
+            "parapet": 0
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 1,
+                "shift": 5.0
+              }
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "dark charcoal render",
+              "colour": "#3a3836"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a patterned pierced skin",
+                "shape": "square",
+                "hole": 0.5,
+                "spacing": 0.8,
+                "vary": 0.7,
+                "offset": 0.2,
+                "levels": "below_top"
+              },
+              {
+                "op": "double_skin",
+                "name": "a glass skin on top",
+                "offset": 0.6,
+                "module": 1.2,
+                "walkways": false,
+                "levels": "top"
+              },
+              {
+                "op": "louvres",
+                "name": "metal strips wrapping the ends",
+                "orientation": "horizontal",
+                "count": 6,
+                "depth": 0.15,
+                "on": "ends",
+                "levels": "below_top"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Signal Box auf dem Wolf",
+        "year": "1994",
+        "place": "Basel",
+        "features": [
+          "A concrete box wrapped in twisted copper strips that open in places to let light in"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "copper strips",
+              "colour": "#a8623f"
+            }
+          },
+          "elements": {
+            "list": [
+              "timber-battens"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a patterned pierced skin",
+                "shape": "square",
+                "hole": 0.5,
+                "spacing": 0.8,
+                "vary": 0.7,
+                "offset": 0.2,
+                "levels": "below_top"
+              },
+              {
+                "op": "double_skin",
+                "name": "a glass skin on top",
+                "offset": 0.6,
+                "module": 1.2,
+                "walkways": false,
+                "levels": "top"
+              },
+              {
+                "op": "louvres",
+                "name": "metal strips wrapping the ends",
+                "orientation": "horizontal",
+                "count": 6,
+                "depth": 0.15,
+                "on": "ends",
+                "levels": "below_top"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs and the architects' published essays and interviews (principles only)",
+      "Histories of Swiss contemporary architecture"
+    ],
+    "differs": "A simple shape with a thin patterned skin over everything, holes repeating as a pattern, a glass layer on top, no eaves and no depth; Zumthor's walls are thick with few deep openings, Scarpa layers and steps every edge.",
+    "differs_zh": "简单的形，外面一层薄而有图案的表皮包满，洞口重复成图案，顶上一层玻璃，没有檐，也没有深度；卒姆托是厚墙、少而深的洞，斯卡帕是每条边都层层退。"
+  },
+  "proportion": {
+    "bay": 4.8
+  },
+  "composition": {
+    "window": "S=punched N=punched E=punched W=punched",
+    "window_ratio": 0.2,
+    "vertical_align": false
+  },
+  "elements": {
+    "list": [],
+    "_gaps": [
+      "printed-image glass and concrete skins",
+      "gabion stone walls",
+      "stacked and crossed gabled volumes"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.1
+  },
+  "materials": {
+    "wall": {
+      "name": "perforated copper sheet skin",
+      "colour": "#9a6a4a"
+    },
+    "metal": {
+      "name": "perforated copper",
+      "colour": "#9a6a4a"
+    },
+    "glass": {
+      "name": "printed glass",
+      "colour": "#5b6b70",
+      "transparency": 0.35
+    },
+    "frame": {
+      "name": "dark bronze",
+      "colour": "#3c3329"
+    },
+    "prompt": "a simple box wrapped in an unusual perforated copper skin, light filtering through, printed glass, overcast Swiss light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.4,
+        "what": "a patterned skin wraps the whole",
+        "what_zh": "图案化的表皮包住整体"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.15,
+        "what": "no eaves: roof and wall one material",
+        "what_zh": "无出檐，屋面和墙同一种材料"
+      },
+      {
+        "measure": "opening_density",
+        "min": 2,
+        "what": "the openings repeat as a pattern",
+        "what_zh": "开口重复成图案"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.1,
+        "max": 0.5,
+        "what": "openings neither scarce nor all glass",
+        "what_zh": "开口适中"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 4,
+    "storeys_min": 1,
+    "storeys_max": 40,
+    "size_min": 10,
+    "size_max": 100,
+    "what": "simple shapes of one to forty storeys",
+    "what_zh": "一到四十层的简单形"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "perforated_panels",
+        "name": "a patterned pierced skin",
+        "shape": "square",
+        "hole": 0.5,
+        "spacing": 0.8,
+        "vary": 0.7,
+        "offset": 0.2,
+        "levels": "below_top"
+      },
+      {
+        "op": "double_skin",
+        "name": "a glass skin on top",
+        "offset": 0.6,
+        "module": 1.2,
+        "walkways": false,
+        "levels": "top"
+      },
+      {
+        "op": "louvres",
+        "name": "metal strips wrapping the ends",
+        "orientation": "horizontal",
+        "count": 6,
+        "depth": 0.15,
+        "on": "ends",
+        "levels": "below_top"
+      }
+    ]
+  }
+}

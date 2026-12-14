@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshTruncatedCone: the TruncatedCone shape in light grey, ink lines along and round its side -->
+  <path d="M8 6 L5 17.5 A7 2.6 0 0 0 19 17.5 L16 6" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M7 9.83 A5 2 0 0 0 17 9.83 M6 13.67 A6 2.4 0 0 0 18 13.67 M8.54 6.8 L5.94 18.9 M10.31 7.45 L9.04 20.04 M13.69 7.45 L14.96 20.04 M15.46 6.8 L18.06 18.9" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <ellipse cx="12" cy="6" rx="4" ry="1.7" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+</svg>

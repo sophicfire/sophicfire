@@ -1,0 +1,13 @@
+{
+ "id": "louis-sullivan",
+ "hash": "27656266a4bb1cea",
+ "name": "Louis Sullivan",
+ "name_zh": "路易斯·沙利文",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit louis-sullivan: 4 of 4 pass\n  pass eave_overhang 0.8 (at least 0.6) - a deep cornice slab\n  pass round_openings 104 (at least 1) - round windows in the attic\n  pass window_ratio 0.528 (at least 0.2) - glass between the piers\n  pass roof_pitch 0 (at most 3) - a flat top\n",
+ "seconds": 0.01
+}

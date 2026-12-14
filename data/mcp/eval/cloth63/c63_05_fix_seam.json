@@ -1,0 +1,175 @@
+{
+ "id": "c63_05_fix_seam",
+ "category": "cloth63",
+ "source": "card 63D (docs/commands/batch63_pattern_cloth.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。两片布（左片、右片）沿竖边缝成一幅帘子，上边钉住挂着，刚才跑过一次，结果不对。找出原因改好，再跑到静止。只改版片、缝线和参数，不要动布料网格，也不要删掉重做。",
+ "setup": [
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "左片",
+    "rect": [
+     300,
+     400
+    ],
+    "at": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "右片",
+    "rect": [
+     300,
+     400
+    ],
+    "at": [
+     400,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "左片",
+    "force": -120
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "右片",
+    "force": -120
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "左片",
+    "at": [
+     -155,
+     0,
+     600
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "右片",
+    "at": [
+     155,
+     0,
+     600
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "左片.seg2",
+    "b": "右片.seg4"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "pin",
+    "piece": "左片",
+    "at": [
+     -305,
+     0,
+     800
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "pin",
+    "piece": "左片",
+    "at": [
+     -155,
+     0,
+     800
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "pin",
+    "piece": "右片",
+    "at": [
+     155,
+     0,
+     800
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "pin",
+    "piece": "右片",
+    "at": [
+     305,
+     0,
+     800
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "seconds": 30
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "seam": "seam1",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "seconds": 60
+   }
+  }
+ ]
+}

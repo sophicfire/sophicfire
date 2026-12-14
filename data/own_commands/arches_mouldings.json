@@ -1,0 +1,8 @@
+{
+ "_note": "Card 48A (docs/commands/arches_mouldings.md, batch48_rule_geometry.md): the rule-geometry library on the construction step graph (47A): Arch (nine arch types by their constructions, exact span and rise, G1 joints, optional ring), Volute (the Ionic volute, quarter arcs chained tangent into the eye), Moulding (members in module units stacked into one closed section, swept along a curve into a solid).",
+ "commands": [
+  {"id": "curve.arch", "name": "Arch", "status": "done"},
+  {"id": "curve.volute", "name": "Volute", "status": "done"},
+  {"id": "curve.moulding", "name": "Moulding", "status": "done"}
+ ]
+}

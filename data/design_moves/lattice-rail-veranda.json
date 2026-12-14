@@ -1,0 +1,92 @@
+{
+  "id": "lattice-rail-veranda",
+  "index": 7,
+  "name": "A veranda with a diagonal lattice rail",
+  "name_zh": "斜格木栏杆的外廊",
+  "what": "Runs a deck round the house with a rail of diagonal timber slats, half see-through.",
+  "what_zh": "房子四周一圈外廊，栏杆是斜格木条，半透。",
+  "found_by": {
+    "effect": [
+      "房子四周一圈外廊，栏杆是斜格子木条",
+      "半透的木栏杆",
+      "a veranda all round with a diagonal timber lattice rail",
+      "a rail you half see through"
+    ],
+    "situation": [
+      "热带木屋、民宿",
+      "tropical timber houses and guesthouses"
+    ],
+    "problem": [
+      "外廊要安全，又要通风、透景",
+      "a safe veranda that still lets air and views through"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "low"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "hot-humid",
+      "hot"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "site.grounding": "pilotis",
+        "site.post_height": [
+          1.0,
+          1.4
+        ],
+        "site.deck": "1.8",
+        "elements.balcony_rail": "lattice",
+        "elements.balcony_rail_cell": [
+          0.15,
+          0.2
+        ]
+      }
+    }
+  ],
+  "fixed": [
+    "栏杆和墙板同木",
+    "rail and wall boards in one timber"
+  ],
+  "pairs_with": [
+    "low-stilts",
+    "umbrella-roof"
+  ],
+  "conflicts_with": [],
+  "check": [
+    {
+      "measure": "lattice_share",
+      "min": 0.05,
+      "what": "a slatted rail round the deck",
+      "what_zh": "外廊一圈斜格栏杆"
+    },
+    {
+      "measure": "kind_count",
+      "kind": "deck",
+      "min": 1,
+      "what": "a deck round the house",
+      "what_zh": "四周有一圈外廊平台"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Casa Pouso das Castanheiras",
+      "architects": "Dimitri Buriti",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1189433/casa-pouso-das-castanheiras-dimitri-buriti",
+      "learned": "A rail of diagonal slats about 0.15-0.2 m apart round the whole deck: safe, airy, half see-through."
+    }
+  ]
+}

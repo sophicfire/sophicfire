@@ -1,0 +1,17 @@
+{
+ "commands": [
+  {"id": "sketch.sketch_eraser", "name": "SketchEraser", "status": "done"},
+  {"id": "sketch.sketch_offset", "name": "SketchOffset", "status": "done"},
+  {"id": "sketch.sketch_follow_me", "name": "SketchFollowMe", "status": "done"},
+  {"id": "sketch.sketch_move", "name": "SketchMove", "status": "done"},
+  {"id": "sketch.sketch_rotate", "name": "SketchRotate", "status": "done"},
+  {"id": "sketch.sketch_cut", "name": "SketchCut", "status": "done"},
+  {"id": "sketch.sketch_hole", "name": "SketchHole", "status": "done"},
+  {"id": "sketch.sketch_make_group", "name": "SketchMakeGroup", "status": "done"},
+  {"id": "sketch.sketch_edit_group", "name": "SketchEditGroup", "status": "done"},
+  {"id": "sketch.sketch_make_component", "name": "SketchMakeComponent", "status": "done"},
+  {"id": "sketch.sketch_explode", "name": "SketchExplode", "status": "done"},
+  {"id": "sketch.sketch_paint", "name": "SketchPaint", "status": "done"}
+ ],
+ "buttons": {}
+}

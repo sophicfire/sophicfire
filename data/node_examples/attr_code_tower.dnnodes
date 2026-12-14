@@ -1,0 +1,145 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 12
+     }
+    ],
+    "X Count": [
+     {
+      "i": 4
+     }
+    ],
+    "Y": [
+     {
+      "n": 12
+     }
+    ],
+    "Y Count": [
+     {
+      "i": 4
+     }
+    ],
+    "Z": [
+     {
+      "n": 42
+     }
+    ],
+    "Z Count": [
+     {
+      "i": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "tower"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.29999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "random"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "attr.code",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Code": [
+     {
+      "t": "# once for every face\n@floor:integer = floor(P.z / 3.5)\n@roof:group = nz > 0.7\nif abs(nz) < 0.3 {\n    @open = clamp(fit(P.z, 0, 42, 0.25, 0.7) + (rand(1) - 0.5) * A, 0.1, 0.9)\n}\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "face"
+     }
+    ]
+   },
+   "props": {
+    "name": "code"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "attr.colour",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Name": [
+     {
+      "t": "open"
+     }
+    ]
+   },
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 3,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "A"
+  },
+  {
+   "from": 3,
+   "out": "Geometry",
+   "to": 4,
+   "in": "Geometry"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Mass",
+   "members": [1],
+   "note": "A box of 4 x 4 x 12 quads.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Per-face code",
+   "members": [2, 3, 4],
+   "note": "@floor, @roof and @open are written on each face; A is the slider.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

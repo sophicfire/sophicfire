@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Slab (seen from above): an ink L-shaped line, a light blue band of thickness beside it, its other side and ends blue -->
+  <path d="M3 21 L3 3 L21 3 L21 8 L8 8 L8 21 Z" fill="#CFE0FA"/>
+  <path d="M8 21 L8 8 L21 8 M3 21 L8 21 M21 3 L21 8" fill="none" stroke="#1F6FEB" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M3 21 L3 3 L21 3" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linejoin="round"/>
+</svg>

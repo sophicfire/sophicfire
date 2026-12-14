@@ -1,0 +1,91 @@
+{
+ "what": "布盖在桌子上：1200 × 800 的桌面（高 760）和四条腿，1700 × 1300 的布放在桌面上方、向下的力，落下后搭在桌面上、四边垂下",
+ "calls": [
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Box -600,-400,720 600,400,720 40"
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Box -585,-385,0 -535,-335,0 720"
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Box -585,335,0 -535,385,0 720"
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Box 535,-385,0 585,-335,0 720"
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Box 535,335,0 585,385,0 720"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "桌布",
+    "rect": [
+     1700,
+     1300
+    ],
+    "at": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "桌布",
+    "force": -150,
+    "color": "#f2efe6"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "桌布",
+    "at": [
+     0,
+     0,
+     800
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "params": {
+     "meshDensity": 34
+    }
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "seconds": 75
+   }
+  }
+ ],
+ "expect": {
+  "pieces": 1,
+  "table_top": 760
+ }
+}

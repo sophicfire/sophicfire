@@ -1,0 +1,64 @@
+{
+ "id": "a_param_06_history_height",
+ "judgement": true,
+ "prompt": "Parametric by construction history: with history recording on, make an elliptical tower: an ellipse 18000 x 12000 centred on the origin, extruded into a closed solid 30000 high (keep the ellipse). Then, without remaking it, change the extrusion's height to 45000 through its history, so the same object (same id) follows.",
+ "expect": {
+  "ignore_kinds": [
+   "Point"
+  ],
+  "kinds": {
+   "curve": 1,
+   "Brep": 1
+  },
+  "objects": [
+   {
+    "label": "the tower now 45000 high",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     18000,
+     12000,
+     45000
+    ],
+    "min": [
+     -9000,
+     -6000,
+     0
+    ],
+    "tol": 1
+   }
+  ]
+ },
+ "reference": [
+  "History Record=Yes",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Ellipse 0,0,0 9000,0,0 0,6000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes 30000",
+  {
+   "tool": "set_history_value",
+   "args": {
+    "id": 2,
+    "key": "distance",
+    "value": 45000
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

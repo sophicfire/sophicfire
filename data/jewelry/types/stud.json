@@ -1,0 +1,35 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "stud",
+ "family": "earrings",
+ "entry": "stud",
+ "group": "other-types",
+ "params": {
+  "metal": "Pt950",
+  "centre": 5.0,
+  "cut": "Round"
+ },
+ "parts": [
+  {
+   "part": "centre",
+   "kind": "move",
+   "made_by": "Gem, Prongs",
+   "move": {
+    "move": "centre",
+    "size": "$centre",
+    "cut": "$cut",
+    "setting": "prongs",
+    "prongs": 4,
+    "rise": 0.3,
+    "head": "basket"
+   },
+   "relation": "a stone on four claws in a basket"
+  },
+  {
+   "part": "post",
+   "kind": "post",
+   "made_by": "(cylinder) + butterfly back",
+   "relation": "a 0.8 post 10 long behind the basket; a butterfly back 6 behind the stone"
+  }
+ ]
+}

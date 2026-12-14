@@ -1,0 +1,78 @@
+{
+ "id": "n_arch_06_rooms",
+ "category": "architecture",
+ "source": "new (batch 30)",
+ "prompt": "Walls for a plan of six rooms, as one solid: outside 12000 x 6000 from the origin, 2800 high, all walls (outer and inner) 150 thick; the inside divided into 3 equal rooms along X and 2 equal rooms along Y.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     12000,
+     6000,
+     2800
+    ],
+    "tol": 1,
+    "volume": {
+     "value": 24444000000,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 12000,6000,0 2800",
+  "Box 150,150,-10 3950,2925,-10 2820",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Array 3 2 1 3950 2925 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

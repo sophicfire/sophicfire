@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DimRotated: two ink points; a blue dimension line turned to an angle of its own (not along the points), the number on it -->
+  <g transform="translate(0 2.6)"><path d="M6.6 16.4 L3.6 7.9" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round"/><path d="M19.9 12.7 L16.6 3.3" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round"/><circle cx="7.0" cy="17.5" r="1.4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/><circle cx="20.3" cy="13.8" r="1.4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/><path d="M4 9 L17 4.4" stroke="#1F6FEB" stroke-width="1.4"/><path d="M4 9 L6.65 8.70 L6.25 7.56 Z" fill="#1F6FEB"/><path d="M17 4.4 L14.75 5.84 L14.35 4.70 Z" fill="#1F6FEB"/></g><text x="9.0" y="6.9" font-family="Helvetica, Arial" font-size="6" font-weight="bold" fill="#2B2F36" text-anchor="middle" dominant-baseline="middle" transform="rotate(-19.5 9.0 6.9)">12</text>
+</svg>

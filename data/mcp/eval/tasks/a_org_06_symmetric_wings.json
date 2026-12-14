@@ -1,0 +1,84 @@
+{
+ "id": "a_org_06_symmetric_wings",
+ "judgement": true,
+ "prompt": "An organic SubD building with two wings: start from a closed SubD on a 12000 x 9000 x 6000 cage (3 x 3 faces in plan, 2 high) from the origin, then push out the middle upper control face of its east side and of its west side 4000 each, so the form grows a wing on each side and stays mirror-symmetric about its middle plane x = 6000.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "label": "SubD with two wings",
+    "size_range": [
+     [
+      18000,
+      21000
+     ],
+     [
+      8900,
+      9100
+     ],
+     [
+      5900,
+      6100
+     ]
+    ],
+    "min_range": [
+     [
+      -4600,
+      -2500
+     ],
+     null,
+     null
+    ]
+   }
+  ],
+  "symmetry": [
+   {
+    "label": "mirror-symmetric about x = 6000",
+    "of": {
+     "kind": "SubD"
+    },
+    "plane": "x",
+    "deviation": [
+     0,
+     5
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=3 YFaces=3 ZFaces=2 0,0,0 12000,9000,0 6000",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "kind": "faces",
+    "where": {
+     "box": {
+      "min": [
+       -1000,
+       3000,
+       3000
+      ],
+      "max": [
+       13000,
+       6000,
+       5000
+      ]
+     }
+    }
+   }
+  },
+  "ExtrudeSubD Mode=Region 4000"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder organic tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

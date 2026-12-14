@@ -1,0 +1,79 @@
+{
+ "id": "l71_02_save_tool",
+ "category": "live71",
+ "source": "card 71G (docs/commands/batch71_blender_unreal.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。场上有三个 1 米见方的盒子（id 1、2、3）。节点编辑器里已经有一张图：选一个物体（Shape），按 Size 放大（Small 1 倍、Large 2 倍），再按 Height 往上移。把这张图存成一个工具，命令名叫 LiftBox，中文名“抬起的盒子”。然后用这个命令处理三个盒子：盒子 1 用 Height=1000，盒子 2 用 Height=2000，盒子 3 用 Height=3000 而且 Size=Large。",
+ "setup": [
+  "Box 0,0,0 1000,1000,0 1000",
+  "Box 3000,0,0 4000,1000,0 1000",
+  "Box 6000,0,0 7000,1000,0 1000",
+  "SelNone",
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "paste",
+    "text": "{\"format\": \"dnurbs-nodes\", \"version\": 3, \"nodes\": [{\"id\": 1, \"kind\": \"model.pick\", \"x\": 0, \"y\": 0, \"preview\": false, \"props\": {\"name\": \"Shape\"}}, {\"id\": 2, \"kind\": \"number\", \"x\": 0, \"y\": 80, \"preview\": false, \"values\": {\"Value\": [{\"n\": 5}]}, \"props\": {\"name\": \"Height\"}}, {\"id\": 3, \"kind\": \"input.valuelist\", \"x\": 0, \"y\": 160, \"preview\": false, \"props\": {\"name\": \"Size\", \"valuelist.items\": \"Small=1\\nLarge=2\", \"valuelist.selected\": \"0\"}}, {\"id\": 4, \"kind\": \"vector\", \"x\": 300, \"y\": 80, \"preview\": false, \"values\": {\"X\": [{\"n\": 0}], \"Y\": [{\"n\": 0}]}}, {\"id\": 5, \"kind\": \"xf.scale\", \"x\": 300, \"y\": 0, \"preview\": false}, {\"id\": 6, \"kind\": \"xf.move\", \"x\": 600, \"y\": 0}], \"links\": [{\"from\": 2, \"out\": \"Value\", \"to\": 4, \"in\": \"Z\"}, {\"from\": 1, \"out\": \"Geometry\", \"to\": 5, \"in\": \"Geometry\"}, {\"from\": 3, \"out\": \"Value\", \"to\": 5, \"in\": \"Factor\"}, {\"from\": 5, \"out\": \"Geometry\", \"to\": 6, \"in\": \"Geometry\"}, {\"from\": 4, \"out\": \"Vector\", \"to\": 6, \"in\": \"Motion\"}]}"
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "save_tool",
+    "command": "LiftBox",
+    "name": "Lift box",
+    "name_zh": "抬起的盒子"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "LiftBox Height=1000"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "LiftBox Height=2000"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "LiftBox Height=3000 Size=Large"
+   }
+  }
+ ]
+}

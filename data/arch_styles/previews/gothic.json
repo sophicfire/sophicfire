@@ -1,0 +1,16 @@
+{
+ "id": "gothic",
+ "hash": "23bbb31227efcde0",
+ "name": "Gothic",
+ "name_zh": "哥特",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "window_tall: 2.13, needs at least 3 (0.866 short)",
+  "roof_pitch: 35.3, needs at least 45 (9.71 short)"
+ ],
+ "fit": "style_fit gothic: 3 of 5 pass\n  pass arched_openings 1 (at least 0.5) - arched (pointed) window heads, not flat lintels\n  FAIL window_tall 2.13 (at least 3) - tall, narrow pointed windows; 2.13, needs at least 3 (0.866 short)\n  FAIL roof_pitch 35.3 (at least 45) - steep roofs; 35.3, needs at least 45 (9.71 short)\n  pass window_ratio 0.229 (at least 0.2) - walls opened up between the piers\n  pass columns 38 (at least 4) - buttresses and piers\n",
+ "seconds": 0.01
+}

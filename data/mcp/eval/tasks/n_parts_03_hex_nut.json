@@ -1,0 +1,65 @@
+{
+ "id": "n_parts_03_hex_nut",
+ "category": "parts",
+ "source": "new (batch 30)",
+ "prompt": "A hex nut blank: a regular hexagon whose corners are 10 from its centre (two corners on the X axis), extruded 8 up from the XY plane at the origin, with a through hole of radius 5 in the middle.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -10,
+     -8.66,
+     0
+    ],
+    "size": [
+     20,
+     17.321,
+     8
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 1450.142438364694,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Polygon NumSides=6 0,0,0 10,0,0",
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 8",
+  "Cylinder 0,0,-1 5 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

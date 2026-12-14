@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- LinetypeDisplay: a blue dashed line above, a blue dash-dot line below, a small ink switch (on) at the right -->
+  <path d="M2.5 6.5 H6 M8.5 6.5 H12 M14.5 6.5 H18" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" fill="none"/>
+  <path d="M2.5 12.5 H7.5 M10 12.5 H10.2 M12.7 12.5 H17.7" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" fill="none"/>
+  <rect x="12.5" y="16.5" width="9" height="5" rx="2.5" fill="#2B2F36"/>
+  <circle cx="19" cy="19" r="1.7" fill="#FFFFFF"/>
+</svg>

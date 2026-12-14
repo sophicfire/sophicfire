@@ -1,0 +1,23 @@
+{
+  "_note": "docs/commands/bricks.md (batch 23): DNURBS's own brick commands. A Bricks tab after Voxel, and Mesh > Bricks (tools/registry/build_registry.py: toolbar_tabs, menus with \"parent\").",
+  "commands": [
+    {"id": "bricks.bricks", "name": "Bricks", "status": "done"},
+    {"id": "bricks.bricks_parts", "name": "BricksParts", "status": "done"},
+    {"id": "bricks.bricks_steps", "name": "BricksSteps", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.bricks", "label": "Bricks", "parent": "menu.mesh", "items": [
+      {"name": "Bricks", "label": "Build in Bricks"},
+      {"separator": true},
+      {"name": "BricksParts", "label": "Parts List..."},
+      {"name": "BricksSteps", "label": "Build Steps"}
+    ]}
+  ],
+  "toolbar_tabs": [
+    {"id": "tb.bricks", "label": "Bricks", "after": "tb.voxel", "buttons": [
+      {"name": "Bricks", "label": "Build objects in studded bricks or plates (staggered, coloured from the object)"},
+      {"name": "BricksParts", "label": "Parts list of the selected bricks (copy as CSV)"},
+      {"name": "BricksSteps", "label": "Build steps: one layer at a time, the layers below ghosted"}
+    ]}
+  ]
+}

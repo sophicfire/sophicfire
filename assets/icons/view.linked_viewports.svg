@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- LinkedViewports: two ink viewport frames joined by blue chain links -->
+  <rect x="2" y="4" width="8" height="7" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/><rect x="14" y="13" width="8" height="7" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/><rect x="7" y="11" width="6" height="3.6" rx="1.8" fill="none" stroke="#1F6FEB" stroke-width="1.4" transform="rotate(35 10 12.8)"/><rect x="11" y="9.5" width="6" height="3.6" rx="1.8" fill="none" stroke="#1F6FEB" stroke-width="1.4" transform="rotate(35 14 11.3)"/>
+</svg>

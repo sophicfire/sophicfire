@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.list_cut_off (card DCUT-LIST): Cut off: a grey switch slid off, struck through (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <rect x="2.5" y="7" width="19" height="10" rx="5" fill="#D3D6D2" stroke="#8A8F94" stroke-width="1.3"/><circle cx="7.5" cy="12" r="3.6" fill="#FFFFFF" stroke="#8A8F94" stroke-width="1.2"/><path d="M3 20.5 L21 3.5" fill="none" stroke="#8A8F94" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

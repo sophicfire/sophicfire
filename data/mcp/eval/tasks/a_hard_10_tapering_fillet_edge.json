@@ -1,0 +1,64 @@
+{
+ "id": "a_hard_10_tapering_fillet_edge",
+ "judgement": true,
+ "setup": [
+  "Box 0,0,0 30000,8000,0 600"
+ ],
+ "prompt": "The model holds a canopy slab 30000 x 8000 x 600 from the origin. Round its front top edge (the edge along X at y 0, z 600) with a fillet whose radius grows steadily along the edge from 100 at one end to 500 at the other.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "slab with a variable fillet 100 to 500",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     30000,
+     8000,
+     600
+    ],
+    "tol": 1,
+    "volume": [
+     140000000000.0,
+     144000000000.0
+    ],
+    "has_faces": [
+     {
+      "label": "a variable fillet from 100 to 500",
+      "radius_ends": [
+       [
+        95,
+        115
+       ],
+       [
+        480,
+        505
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "fillet_chain",
+    "id": 1,
+    "edge": 4,
+    "radius": 100,
+    "end_radius": 500
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

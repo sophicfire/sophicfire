@@ -1,0 +1,283 @@
+{
+ "id": "a_chg_05_gentler_stair",
+ "category": "architecture",
+ "aspect": "scale",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This two-storey house (10000 x 7000, storeys 3300, +Y is north) is modelled with DNURBS's architecture objects: levels, walls, rooms, doors, windows, a stair and the upper floor slab. Ground floor: Living (west) and Hall (east, with the front door and the stair); upper floor: Bedroom (west) and Landing (east). The stair is too steep for an elderly client: make its risers no higher than 160, keeping the floor levels and the rooms.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 2,
+    "storey_height": 3300
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      10000,
+      7000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside",
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      10000,
+      7000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside",
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      6000,
+      200
+     ],
+     [
+      6000,
+      6800
+     ]
+    ],
+    "thickness": 100,
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      6000,
+      200
+     ],
+     [
+      6000,
+      6800
+     ]
+    ],
+    "thickness": 100,
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     3000,
+     3500
+    ],
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Hall",
+    "use": "hall",
+    "at": [
+     8000,
+     3500
+    ],
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bedroom",
+    "use": "bedroom",
+    "at": [
+     3000,
+     3500
+    ],
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Landing",
+    "use": "hall",
+    "at": [
+     8000,
+     3500
+    ],
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Hall",
+    "side": "S",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Hall",
+     "Living"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Landing",
+     "Bedroom"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "stair",
+    "from": "Level 1",
+    "to": "Level 2",
+    "at": [
+     6500,
+     2500
+    ],
+    "direction": "N",
+    "width": 1000,
+    "shape": "u"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "slab",
+    "level": "Level 2",
+    "outline": [
+     [
+      0,
+      0
+     ],
+     [
+      10000,
+      0
+     ],
+     [
+      10000,
+      7000
+     ],
+     [
+      0,
+      7000
+     ]
+    ],
+    "thickness": 200
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "objects[kind=stair].facts.riser",
+    "range": [
+     140,
+     160
+    ]
+   },
+   {
+    "path": "stairs[*].rise",
+    "range": [
+     140,
+     160
+    ],
+    "label": "the stair as read from its treads: risers 160 at most"
+   },
+   {
+    "path": "stairs[*].rule_2r_g",
+    "range": [
+     600,
+     650
+    ],
+    "label": "2R + G still 600..650"
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "levels[*].z",
+    "label": "the levels"
+   },
+   {
+    "path": "rooms[*].area_m2",
+    "except": [],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup"
+   },
+   {
+    "path": "rooms#"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "kind": "stair",
+    "params": {
+     "max_riser": 160
+    }
+   }
+  }
+ ],
+ "reference_plain": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     20
+    ]
+   }
+  },
+  "ArchSet MaxRiser=160"
+ ]
+}

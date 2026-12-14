@@ -1,0 +1,281 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "rudolph-schindler",
+  "parent": "mid-century-modern",
+  "about": {
+    "name": "Rudolph Schindler",
+    "name_zh": "鲁道夫·辛德勒",
+    "aliases": [
+      "Schindler",
+      "R. M. Schindler",
+      "Rudolph Michael Schindler",
+      "辛德勒",
+      "鲁道夫·申德勒"
+    ],
+    "period": "1921-1953",
+    "region": "California, United States",
+    "summary": "Interlocking plaster and redwood volumes at many levels, flat roofs stepping past each other, narrow glass slits between tilt-up wall slabs, outdoor rooms.",
+    "summary_zh": "抹灰和红木的体块在多个标高上咬合，平屋顶前后错开，翻起来的墙板之间留窄玻璃缝，屋外有户外房间。",
+    "differs": "Interlocking volumes at many levels, solid tilt-up slabs with narrow glass slits between them, roofs stepping past each other. Against Neutra the volumes interlock in section rather than spreading as flat planes; against the Case Study houses the walls are solid slabs, not glass.",
+    "differs_zh": "体块在好几个标高上穿插，立起的实墙板之间夹着窄玻璃缝，屋顶彼此错开。和诺伊特拉比，体块在剖面上穿插，而不是平铺的水平面；和案例住宅比，墙是实板，不是玻璃。",
+    "principles": [
+      "Space architecture: design the volumes of space and their interlocking in section, not the walls.",
+      "Each room opens to its own outdoor room; the garden is part of the plan.",
+      "Cheap methods made expressive: tilt-up concrete slabs, plaster skin on a timber frame, a unit grid.",
+      "Roofs at several heights let clerestory light in between them."
+    ],
+    "architects": [
+      "Rudolph Schindler",
+      "Clyde Chace (Kings Road House)"
+    ],
+    "keywords": [
+      "schindler",
+      "rudolph schindler",
+      "space architecture",
+      "kings road house",
+      "tilt-slab",
+      "辛德勒",
+      "空间建筑",
+      "国王路住宅",
+      "翻转墙板"
+    ],
+    "related": [
+      "mid-century-modern",
+      "richard-neutra",
+      "de-stijl",
+      "organic"
+    ],
+    "works": [
+      {
+        "name": "Kings Road House",
+        "year": "1922",
+        "place": "West Hollywood",
+        "features": [
+          "Low tilt-up concrete wall slabs with glass slits between them, redwood frames and canvas sliding doors to garden rooms, sleeping baskets on the roof"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "S=french N=punched E=punched W=punched",
+            "window_ratio": 0.25
+          },
+          "materials": {
+            "wall": {
+              "name": "grey tilt-up concrete",
+              "colour": "#a39f96"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slits between tilt-up concrete slabs",
+                "mode": "vertical",
+                "width": 0.1,
+                "count": 8,
+                "wall": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Lovell Beach House",
+        "year": "1926",
+        "place": "Newport Beach",
+        "features": [
+          "The house carried on five sculpted concrete frames, the living floor lifted over the beach, plaster and glass between the frames"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 1.0
+              }
+            ]
+          },
+          "site": {
+            "grounding": "pilotis",
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "five concrete frames lifting the house",
+                "mode": "buttress",
+                "spacing": 5.0,
+                "depth": 0.8,
+                "width": 0.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "How House",
+        "year": "1925",
+        "place": "Los Angeles",
+        "features": [
+          "Concrete and redwood boards in a unit grid, volumes turning and stepping down the hill"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stacked_cantilevers",
+                "name": "volumes interlocking down the slope",
+                "mode": "cross",
+                "every": 1,
+                "shift": 2.0
+              },
+              {
+                "op": "light_slits",
+                "name": "slits between redwood and concrete",
+                "mode": "vertical",
+                "width": 0.15,
+                "count": 5,
+                "wall": 0.25
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Buck House",
+        "year": "1934",
+        "place": "Los Angeles",
+        "features": [
+          "White plaster volumes at several heights around a garden, roofs and walls sliding past one another, long windows under the roof planes"
+        ]
+      }
+    ],
+    "sources": [
+      "Rudolph Schindler's own published writings and interviews (principles only)",
+      "Monographs on Schindler (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "module": 1.2,
+    "bay_rule": "module"
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "stagger",
+        "every": 1,
+        "shift": 1.2
+      },
+      {
+        "op": "carve",
+        "corner": "SE",
+        "width": 4,
+        "depth": 3,
+        "from": 1,
+        "to": -1
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=curtain N=ribbon E=ribbon W=ribbon",
+    "window_ratio": 0.45,
+    "vertical_align": false
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.2,
+    "list": [
+      "ribbon-window"
+    ],
+    "_gaps": [
+      "glass slits between tilt-up wall slabs",
+      "clerestory between stepped roofs",
+      "sleeping baskets on the roof"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "overhang": 0.8,
+    "fascia": 0.25,
+    "parapet": 0
+  },
+  "materials": {
+    "wall": {
+      "name": "warm grey plaster",
+      "colour": "#ddd4c4"
+    },
+    "frame": {
+      "name": "redwood",
+      "colour": "#7a4329"
+    },
+    "timber": {
+      "name": "redwood",
+      "colour": "#7a4329"
+    },
+    "roof": {
+      "name": "roof deck",
+      "colour": "#b9b2a6"
+    },
+    "prompt": "interlocking plaster and redwood volumes at several levels, flat roofs stepping past each other, narrow glass slits, garden rooms, California sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "slit_share",
+        "min": 0.2,
+        "what": "narrow glass slits",
+        "what_zh": "窄玻璃缝"
+      },
+      {
+        "measure": "cantilever",
+        "min": 0.8,
+        "what": "volumes stepping over each other",
+        "what_zh": "体块彼此错出"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.15,
+        "max": 0.5,
+        "what": "solid slabs and glass",
+        "what_zh": "实墙板和玻璃"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat roofs",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "stacked_cantilevers",
+        "name": "volumes interlocking at many levels",
+        "mode": "cross",
+        "every": 1,
+        "shift": 1.5
+      },
+      {
+        "op": "light_slits",
+        "name": "glass slits between tilt-up slabs",
+        "mode": "vertical",
+        "width": 0.15,
+        "count": 6,
+        "wall": 0.25,
+        "on": "N E W"
+      },
+      {
+        "op": "deep_eaves",
+        "name": "roofs stepping past each other",
+        "depth": 0.8,
+        "thickness": 0.2
+      }
+    ]
+  }
+}

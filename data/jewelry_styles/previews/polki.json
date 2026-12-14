@@ -1,0 +1,49 @@
+{
+ "id": "polki",
+ "hash": "6ad6ce55c0208954",
+ "name": "Polki",
+ "name_zh": "Polki（原钻片）",
+ "kind": "style",
+ "metal": "Gold 22K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 6.2699999999999996,
+   "carats": 0.035999999999999997,
+   "stones": 7
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 5.1600000000000001,
+   "carats": 0.12,
+   "stones": 7
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 5.3899999999999997,
+   "carats": 0.128,
+   "stones": 14
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 45.710000000000001,
+   "carats": 0.12,
+   "stones": 7
+  }
+ ],
+ "seconds": 7.9000000000000004
+}

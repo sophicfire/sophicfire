@@ -1,0 +1,131 @@
+{
+ "id": "h_layout_02_fence_posts",
+ "category": "architecture",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "Fence posts along the line from 0,0 to 6000,0 and on to 6000,4000 (on the floor): each post a box 100 x 100 in plan and 1200 high, centred on the line, standing on z 0. Put a post at each end and at the corner, and space the others evenly along each side, with spans (centre to centre) no longer than 2000 and as few posts as possible.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 6,
+  "objects": [
+   {
+    "label": "post at 0,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     0,
+     0,
+     600
+    ],
+    "size": [
+     100,
+     100,
+     1200
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "post at 2000,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     2000,
+     0,
+     600
+    ],
+    "size": [
+     100,
+     100,
+     1200
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "post at 4000,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     4000,
+     0,
+     600
+    ],
+    "size": [
+     100,
+     100,
+     1200
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "post at 6000,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     6000,
+     0,
+     600
+    ],
+    "size": [
+     100,
+     100,
+     1200
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "post at 6000,2000",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     6000,
+     2000,
+     600
+    ],
+    "size": [
+     100,
+     100,
+     1200
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "post at 6000,4000",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     6000,
+     4000,
+     600
+    ],
+    "size": [
+     100,
+     100,
+     1200
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "reference": [
+  "Box -50,-50,0 50,50,0 1200",
+  "Box 1950,-50,0 2050,50,0 1200",
+  "Box 3950,-50,0 4050,50,0 1200",
+  "Box 5950,-50,0 6050,50,0 1200",
+  "Box 5950,1950,0 6050,2050,0 1200",
+  "Box 5950,3950,0 6050,4050,0 1200"
+ ],
+ "wrong": [
+  "Box -50,-50,0 50,50,0 1200",
+  "Box 1450,-50,0 1550,50,0 1200",
+  "Box 2950,-50,0 3050,50,0 1200",
+  "Box 4450,-50,0 4550,50,0 1200",
+  "Box 5950,-50,0 6050,50,0 1200",
+  "Box 5950,1950,0 6050,2050,0 1200",
+  "Box 5950,3950,0 6050,4050,0 1200"
+ ]
+}

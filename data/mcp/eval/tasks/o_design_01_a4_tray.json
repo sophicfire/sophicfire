@@ -1,0 +1,138 @@
+{
+ "id": "o_design_01_a4_tray",
+ "category": "product",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "Design a tray for A4 paper (sheets 297 x 210) as one closed solid standing on z 0: open at the top, walls and floor 2 thick, printable. A sheet must lie flat on the inside floor with at least 1 mm to spare on every side, the tray must take a stack at least 50 deep, and it should be compact: no more than 10 bigger than it needs to be in any direction.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "A4 tray",
+    "printable": true,
+    "min_wall": [
+     1.9,
+     null
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "size_sorted_range": [
+     [
+      52,
+      62
+     ],
+     [
+      216,
+      226
+     ],
+     [
+      303,
+      313
+     ]
+    ],
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "min_range": [
+       null,
+       null,
+       [
+        1.95,
+        2.05
+       ]
+      ],
+      "size_sorted_range": [
+       [
+        0,
+        0.01
+       ],
+       [
+        212,
+        null
+       ],
+       [
+        299,
+        null
+       ]
+      ],
+      "label": "inside floor at z 2, at least 299 x 212"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 305,218,0 56",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 305,218,0 56",
+  "Shell Thickness=1",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "alpine-chalet",
+  "parent": "neutral",
+  "about": {
+    "name": "Alpine chalet",
+    "name_zh": "阿尔卑斯木屋",
+    "period": "traditional (17th - 19th century), still built",
+    "region": "Switzerland, Austria, Bavaria, Tyrol",
+    "summary": "A stone or rendered ground floor under timber upper floors, a broad low-pitched gable facing the valley with very deep eaves, balconies along every floor with carved rails, flower boxes.",
+    "summary_zh": "石砌或抹灰的底层，上面是木构的楼层，宽而缓的山墙面朝山谷，出檐很深，每层都有带雕花栏杆的长阳台，花箱。",
+    "principles": [
+      "Stone below (against damp and snow), log or timber above (warmth).",
+      "A wide, low-pitched gable roof holds snow as insulation; very deep eaves protect walls and balconies.",
+      "The gable faces the sun and the view; continuous balconies run along each upper floor.",
+      "Carved bargeboards, balcony rails and painted inscriptions; geraniums in window boxes."
+    ],
+    "architects": [],
+    "keywords": ["alpine", "chalet", "swiss chalet", "tyrol", "log house", "deep eaves", "balcony", "阿尔卑斯", "木屋", "瑞士木屋", "山居"],
+    "related": ["scandinavian", "craftsman"],
+    "works": [
+      {
+        "name": "Grand Chalet",
+        "year": "1754",
+        "place": "Rossiniere, Switzerland",
+        "features": ["a very large timber chalet with rows of windows and carved inscriptions"]
+      },
+      {
+        "name": "Ballenberg open-air museum houses",
+        "year": "16th - 19th century",
+        "place": "Brienz, Switzerland",
+        "features": ["regional farmhouses from across Switzerland gathered on one site"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 2.8,
+    "typical_height": 2.6,
+    "top_height": 2.5,
+    "wall": 0.35,
+    "window_shape": 1.0
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "punched",
+    "base_projection": 0.1,
+    "string_course": false,
+    "cornice": 0,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.22,
+    "sill": 0.8
+  },
+  "elements": {
+    "balconies": "all",
+    "balcony_depth": 1.3,
+    "canopy": 0,
+    "list": ["timber-battens"],
+    "_gaps": ["carved balcony rails", "log corner joints", "window boxes"]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 24,
+    "overhang": 2.0,
+    "fascia": 0.3
+  },
+  "materials": {
+    "wall": {"name": "weathered larch", "colour": "#7a5435"},
+    "base": {"name": "whitewashed stone", "colour": "#e3ded2"},
+    "trim": {"name": "larch", "colour": "#6a482d"},
+    "frame": {"name": "painted timber", "colour": "#f0ebe0"},
+    "roof": {"name": "timber shingles", "colour": "#5e5148"},
+    "balcony": {"name": "carved larch", "colour": "#6c4a30"},
+    "prompt": "Alpine chalet with a whitewashed stone base and dark larch upper floors, deep eaves, flower boxes, snowy peaks"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "slope"
+  }
+}

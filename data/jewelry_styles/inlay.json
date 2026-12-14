@@ -1,0 +1,135 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "inlay",
+ "about": {
+  "name": "Gold and silver inlay",
+  "name_zh": "金银错",
+  "kind": "style",
+  "group": "techniques",
+  "region": "China",
+  "aliases": [
+   "inlay",
+   "damascene",
+   "jin yin cuo",
+   "金银错",
+   "错金银"
+  ],
+  "summary": "A flat, smooth face with fine lines of another metal set level in it: a key band and cloud scrolls, nothing raised. At a glance (damascene inlay, the Western kind): a thin, even key (meander) border and small cloud scrolls drawn as hairlines on a plain light metal face; the lines never swell.",
+  "summary_zh": "平而光的面上嵌着另一种金属的细线，和面齐平：一圈回纹带和云纹，没有凸起。 一眼认（一般的错金，西方的做法）：浅色素面上一道细而均匀的回纹边和小云纹，像发丝一样的线，线不变粗。",
+  "features": [
+   "fine lines set level in a flat face",
+   "a key (meander) band and cloud scrolls",
+   "flat: nothing raised",
+   "no stones, no beads"
+  ],
+  "features_zh": [
+   "细线嵌在平面里，和面齐平",
+   "回纹带和云纹",
+   "平：没有凸起",
+   "没有石头，没有珠"
+  ],
+  "principles": [
+   "Draw with the line of a second metal, flush with the ground.",
+   "Geometric bands and scrolls, the face kept flat and quiet."
+  ],
+  "references": [
+   "Chinese bronze-age and later gold and silver inlay (references only)"
+  ],
+  "keywords": [
+   "inlay",
+   "damascene",
+   "meander",
+   "cloud scroll",
+   "金银错",
+   "回纹",
+   "云纹"
+  ],
+  "related": [
+   "repousse",
+   "pierced"
+  ],
+  "differs_from": [
+   "against repousse: flat, the pattern a flush line, not raised",
+   "against granulation: lines, not beads",
+   "against pierced: closed, drawn not cut",
+   "against cn-gold-silver-inlay: even fine lines in a key band; not broad swelling scrolls of gold on dark bronze",
+   "against mokume-gane: lines drawn into a plain ground, not the whole surface banded"
+  ],
+  "differs_from_zh": [
+   "对锤揲：平的，图案是齐平的线，不凸起",
+   "对炸珠：是线，不是珠",
+   "对镂空：封闭，是画的不是切的",
+   "对中国金银错：均匀的细线组成回纹带；不是暗青铜上宽而鼓的金卷云",
+   "对木目金：在光底上画线，不是整个面成纹"
+  ],
+  "principles_zh": [
+   "用另一种金属的线来画，和底面齐平。",
+   "几何的带和卷纹，面保持平而安静。"
+  ],
+  "typical": [
+   "plaques, belt hooks, bangles and pendants 20-60 mm; lines 0.2-0.4 mm"
+  ],
+  "typical_zh": [
+   "20–60 毫米的牌、带钩、手镯和吊坠；线宽 0.2–0.4 毫米"
+  ],
+  "materials": [
+   "silver, steel or bronze ground; gold and silver wire hammered into cut channels"
+  ],
+  "materials_zh": [
+   "银、钢或青铜底；金银丝捶进刻出的槽"
+  ]
+ },
+ "piece": {
+  "metal": "Ag925"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "octagon",
+    "thickness": 1.0,
+    "size": 0.95
+   },
+   {
+    "move": "inlay_lines",
+    "pattern": "meander",
+    "width": 0.3
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "inlay_share",
+    "min": 0.2,
+    "max": 0.42,
+    "what": "fine flush lines draw over the face, a fifth to two fifths of it",
+    "what_zh": "齐平的细线画满表面，占五分之一到五分之二"
+   },
+   {
+    "measure": "relief_share",
+    "max": 0.0,
+    "what": "nothing raised",
+    "what_zh": "没有凸起"
+   },
+   {
+    "measure": "bead_share",
+    "max": 0.0,
+    "what": "no beads",
+    "what_zh": "没有珠"
+   },
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "no stones",
+    "what_zh": "没有石头"
+   },
+   {
+    "measure": "open_share",
+    "max": 0.1,
+    "what": "closed",
+    "what_zh": "闭合"
+   }
+  ]
+ }
+}

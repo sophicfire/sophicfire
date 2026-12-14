@@ -1,0 +1,53 @@
+{
+ "id": "ross-lovegrove",
+ "hash": "b5aee27e1dd8386e",
+ "name": "Ross Lovegrove",
+ "name_zh": "罗斯·洛夫格罗夫",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "done": 5,
+ "steps": 8,
+ "gaps": [
+  "step 3 hole: failed: the shape did not change: The result could not be joined into a closed solid. Nothing was changed."
+ ],
+ "misses": [
+  "end_taper: 0.94, allows at most 0.6 (0.34 over)"
+ ],
+ "fit": "style_fit ross-lovegrove: 3 of 4 pass\n  pass through_holes 3 (at least 3) - a series of openings\n  FAIL end_taper 0.94 (at most 0.6) - thinning to one end; 0.94, allows at most 0.6 (0.34 over)\n  pass fillet_share 0.577 (at least 0.02) - the rims rounded (at most 0.45 of a hole's radius)\n  pass seam_lines 0 (at most 0) - no seams\n",
+ "seconds": 14,
+ "measures": {
+  "elongation": 5.736,
+  "flatness": 2.144,
+  "fillet_tiers": 8,
+  "min_radius": 0.06212,
+  "max_radius": 0.5805,
+  "fillet_share": 0.5774,
+  "hard_edge_share": 0.06064,
+  "seam_lines": 0,
+  "symmetry_planes": 1,
+  "through_holes": 3,
+  "planar_share": 0,
+  "fill": 0.6988,
+  "face_count": 171,
+  "chamfers": 0,
+  "recesses": 0,
+  "bosses": 0,
+  "pits": 2,
+  "bands": 0,
+  "dips": 0,
+  "end_taper": 0.9396,
+  "feature_lines": 1.055,
+  "detail_zone": 0.378,
+  "pieces": 1,
+  "repeat": 1,
+  "slab_levels": 0,
+  "twist": 0.04778,
+  "developable_share": 0.4451,
+  "concave_share": 0.1586,
+  "axis_aligned_share": 0,
+  "thickness_share": 0.08696,
+  "upright": 0.1743,
+  "creases": 16
+ }
+}

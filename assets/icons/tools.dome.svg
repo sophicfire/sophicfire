@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Dome: a white dome raised on a grey ellipse, its profile a red dashed half-arc, a red dot at the top (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <ellipse cx="12" cy="18.2" rx="9.6" ry="3" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1"/><path d="M2.4 18.2 C2.4 9.4 6.6 4.6 12 4.6 C17.4 4.6 21.6 9.4 21.6 18.2 C21.6 19.8 17.4 21.2 12 21.2 C6.6 21.2 2.4 19.8 2.4 18.2 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 18.2 V4.6" fill="none" stroke="#8A8F94" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.2 1"/><path d="M12 4.6 C17.4 4.6 21.6 9.4 21.6 18.2" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.6 1"/><circle cx="12" cy="4.6" r="1.4" fill="#E8472B" stroke="#17191C" stroke-width="0.7"/>
+</svg>

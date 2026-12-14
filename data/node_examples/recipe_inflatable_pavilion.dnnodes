@@ -1,0 +1,145 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 6
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "lobes"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 6
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "entrances"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 1.5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.29999999999999999
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "pressure"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "recipe.pillow",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Size": [
+     {
+      "n": 18
+     }
+    ]
+   },
+   "props": {
+    "metres": "Size",
+    "name": "pavilion"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "panel",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "height"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Lobes"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Entrances"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Pressure"
+  },
+  {
+   "from": 4,
+   "out": "Height",
+   "to": 5,
+   "in": "Data"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Inflate",
+   "members": [1, 2, 3, 4, 5],
+   "note": "Lobes 0 is round; Pressure lifts it higher; the panel shows the top's height.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

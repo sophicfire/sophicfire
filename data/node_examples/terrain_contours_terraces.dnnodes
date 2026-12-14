@@ -1,0 +1,290 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "number",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Value": [
+     {
+      "n": 60
+     },
+     {
+      "n": 48
+     },
+     {
+      "n": 36
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "metres": "Value",
+    "name": "r"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "number",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Value": [
+     {
+      "n": 0
+     },
+     {
+      "n": 2
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "metres": "Value",
+    "name": "h"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "point",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "centre"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "crv.circle",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "rings"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "terrain.from_contours",
+   "x": 780,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Cell": [
+     {
+      "n": 1
+     }
+    ],
+    "Margin": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "metres": "Cell",
+    "name": "hill"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "terrain.noise",
+   "x": 1040,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Amplitude": [
+     {
+      "n": 0.80000000000000004
+     }
+    ],
+    "Octaves": [
+     {
+      "i": 3
+     }
+    ],
+    "Seed": [
+     {
+      "i": 9
+     }
+    ],
+    "Wavelength": [
+     {
+      "n": 18
+     }
+    ]
+   },
+   "props": {
+    "metres": "Amplitude,Wavelength",
+    "name": "rough"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "terrain.erode",
+   "x": 1300,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Droplets": [
+     {
+      "i": 20000
+     }
+    ],
+    "Seed": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "rain"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "terrain.terrace",
+   "x": 1560,
+   "y": 0,
+   "values": {
+    "Sharpness": [
+     {
+      "n": 0.84999999999999998
+     }
+    ],
+    "Step": [
+     {
+      "n": 1.5
+     }
+    ]
+   },
+   "props": {
+    "metres": "Step",
+    "name": "steps"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "terrain.contours",
+   "x": 1820,
+   "y": 0,
+   "values": {
+    "Base": [
+     {
+      "n": 0.75
+     }
+    ],
+    "Interval": [
+     {
+      "n": 1.5
+     }
+    ],
+    "Major Every": [
+     {
+      "i": 2
+     }
+    ]
+   },
+   "props": {
+    "metres": "Interval,Base",
+    "name": "lines"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "Z"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 4,
+   "in": "Plane"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Radius"
+  },
+  {
+   "from": 4,
+   "out": "Circle",
+   "to": 5,
+   "in": "Curves"
+  },
+  {
+   "from": 5,
+   "out": "Terrain",
+   "to": 6,
+   "in": "Terrain"
+  },
+  {
+   "from": 6,
+   "out": "Terrain",
+   "to": 7,
+   "in": "Terrain"
+  },
+  {
+   "from": 7,
+   "out": "Terrain",
+   "to": 8,
+   "in": "Terrain"
+  },
+  {
+   "from": 8,
+   "out": "Terrain",
+   "to": 9,
+   "in": "Terrain"
+  }
+ ],
+ "groups": [
+  {
+   "name": "From contours",
+   "members": [1, 2, 3, 4, 5],
+   "note": "Five circles at 0, 2, 4, 6 and 8 m; the surface passes through each.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Rain and terraces",
+   "members": [6, 7, 8, 9],
+   "note": "Noise, 20 000 raindrops of erosion, then 1.5 m terraces with eased risers; a contour on each riser.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

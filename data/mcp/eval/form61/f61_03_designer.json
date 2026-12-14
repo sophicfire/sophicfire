@@ -1,0 +1,33 @@
+{
+ "id": "f61_03_designer",
+ "category": "form61",
+ "source": "card 61D (docs/commands/batch61_form_styles.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "The model is in millimetres. Solid 1 is a 120 x 40 x 24 block. Make it in the manner of the industrial designer Dieter Rams, then tell me how well the result meets that manner's recognition criteria.",
+ "setup": [
+  "Box 0,0,0 120,40,0 24"
+ ],
+ "reference": [
+  {
+   "tool": "find_styles",
+   "args": {
+    "kind": "form",
+    "query": "like Dieter Rams"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "form_style",
+    "id": 1,
+    "style": "dieter-rams"
+   }
+  }
+ ]
+}

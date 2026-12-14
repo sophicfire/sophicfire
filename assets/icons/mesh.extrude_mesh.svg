@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExtrudeMesh: a grey mesh lying flat, its middle cell grown up as a purple block with its sides, an ink arrow up -->
+  <path d="M2 18 L14 18 L22 14 L10 14 Z" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M6 18 L14 14 M10 18 L18 14 M4.67 16.67 L16.67 16.67 M7.33 15.33 L19.33 15.33" fill="none" stroke="#2B2F36" stroke-width="0.6" stroke-opacity="0.85"/>
+  <path d="M8.67 16.67 L12.67 16.67 L12.67 9.67 L8.67 9.67 Z" fill="#B9A3EE" stroke="#7C4DDB" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M12.67 16.67 L15.33 15.33 L15.33 8.33 L12.67 9.67 Z" fill="#9C7BE6" stroke="#7C4DDB" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M8.67 9.67 L12.67 9.67 L15.33 8.33 L11.33 8.33 Z" fill="#E6DDFB" stroke="#7C4DDB" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M18.5 11 V3.5 M17 5 L18.5 3.3 L20 5" fill="none" stroke="#2B2F36" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,100 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): the automotive surface. Methods only, in our own words; no car's shape, proportions or dimensions, no make or model.",
+  "id": "automotive-surface",
+  "parent": "neutral",
+  "about": {
+    "name": "Automotive surface",
+    "name_zh": "汽车的面",
+    "aliases": ["car surfacing", "class-A surface", "feature line", "shoulder line", "汽车", "特征线", "腰线", "面的张力"],
+    "family": "hard-surface",
+    "period": "1950s-",
+    "summary": "A long low body whose faces are drawn taut between a few crisp feature lines running its whole length, the ends rounded and drawn in, thin shut lines across.",
+    "summary_zh": "长而低的体，面在几条贯通全长的利落特征线之间绷紧，两端倒圆收进，几条细的开缝横过去。",
+    "features": [
+      "long, low and gently arched",
+      "a few crisp feature lines running the whole length",
+      "the ends rounded and drawn in toward one end",
+      "faces drawn taut between the lines",
+      "thin shut lines across"
+    ],
+    "features_zh": [
+      "长、低、轻轻拱起",
+      "几条利落的特征线贯通全长",
+      "两端圆、往一端收",
+      "面在线之间绷紧",
+      "几条细的门缝横着"
+    ],
+    "principles": [
+      "Long and low: the length several times the height, the mass drawn in toward one end.",
+      "A few feature lines run the whole length (the shoulder, the waist): crisp creases, the only hard edges.",
+      "Between the lines the surface is under tension: never flat, never slack; light runs along it in long highlights.",
+      "The ends are soft and drawn in; the sides lean in toward the top.",
+      "Shut lines are thin and few, crossing the body where parts open."
+    ],
+    "references": ["automotive design studios (public texts on surfacing)", "Syd Mead", "Luigi Colani"],
+    "keywords": ["automotive", "car", "feature line", "shoulder", "waist line", "tension", "taut", "class A", "汽车", "特征线", "腰线", "绷紧", "张力"],
+    "related": ["streamline", "syd-mead", "consumer-unibody"],
+    "differs_from": [
+      "against streamline: there the body is all soft with no hard line and one end comes to a point; here crisp feature lines run the length and the surfaces between them are drawn taut.",
+      "against syd-mead: Mead's own language is a lower, sharper wedge with a horizontal band of detail; this one is the general surfacing method, softer at the ends."
+    ],
+    "works": [
+      {"name": "Post-war car bodies (1950s-60s)", "by": "automotive design studios", "features": ["one shoulder crease running from end to end", "the side surfaces bulging slightly between the creases"]},
+      {"name": "Clay modelling practice", "by": "automotive design studios", "features": ["feature lines drawn first, surfaces then swept between them and checked with long reflections"]}
+    ],
+    "sources": ["public books and articles on automotive surfacing and clay modelling"]
+  },
+  "massing": {
+    "base": "box",
+    "proportion": [3.4, 1.4, 0.8],
+    "strength": 0.6,
+    "direction": "long",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "long and low", "note": "toward a long low body"},
+      {"op": "chamfer", "name": "feature lines", "on": "long", "size": 0.3, "note": "the long edges cut: two crisp creases each, end to end"},
+      {"op": "fillet", "name": "soft ends", "on": "across", "size": 0.25, "note": "the ends' outlines soft; the creases along the length stay crisp"},
+      {"op": "taper", "name": "drawn in", "scale": 0.74, "note": "the mass drawn in toward one end"},
+      {"op": "bend", "name": "arched", "angle": 9, "note": "a slight arch along the length: the faces between the creases go taut"},
+      {"op": "groove", "name": "shut lines", "axis": "long", "count": 2, "at": 0.36, "span": 0.3, "width": 0.012, "depth": 0.015, "finish": "none", "optional": true, "note": "two thin shut lines across"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0.3,
+    "kind": "mixed",
+    "tiers": 2,
+    "first": 0.25,
+    "ratio": 0.5,
+    "min_radius": 0.02,
+    "continuity": "G2"
+  },
+  "seams": {
+    "density": "sparse",
+    "direction": "across",
+    "width": 0.012,
+    "depth": 0.015,
+    "zone": "spread"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "mirror",
+    "texture": "smooth",
+    "colour": "#8a1f24",
+    "prompt": "deep metallic paint, long sweeping highlights along taut surfaces, one crisp shoulder crease catching the light, studio cyclorama"
+  },
+  "grounding": {
+    "ground": "point",
+    "scale": "walk-in"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "feature_lines", "min": 2, "what": "crisp lines running the length", "what_zh": "贯通全长的利落线"},
+      {"measure": "elongation", "min": 3, "what": "long and low", "what_zh": "长而低"},
+      {"measure": "planar_share", "max": 0.35, "what": "taut, not flat surfaces", "what_zh": "绷紧的面，不是平面"},
+      {"measure": "end_taper", "max": 0.9, "what": "drawn in toward one end", "what_zh": "往一端收"},
+      {"measure": "fillet_share", "min": 0.05, "what": "the ends soft, the lines crisp", "what_zh": "两端软，线利落"}
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "akan-cast-gold",
+ "hash": "687349ae74753e8e",
+ "name": "Akan cast goldwork",
+ "name_zh": "阿坎铸金",
+ "kind": "style",
+ "metal": "Gold 22K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 9.3300000000000001,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 13.710000000000001,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 12.52,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 56.009999999999998,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 8.4700000000000006
+}

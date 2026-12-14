@@ -1,0 +1,13 @@
+{
+ "id": "josef-hoffmann",
+ "hash": "32e7107ab190856a",
+ "name": "Josef Hoffmann",
+ "name_zh": "约瑟夫·霍夫曼",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit josef-hoffmann: 4 of 4 pass\n  pass window_tall 1 (at most 1.25) - square windows\n  pass opening_density 7.29 (at least 1.5) - a regular grid of windows\n  pass opening_variety 0 (at most 0.25) - windows alike\n  pass eave_overhang 0.15 (at most 0.3) - flat-roofed cubes\n",
+ "seconds": 0.02
+}

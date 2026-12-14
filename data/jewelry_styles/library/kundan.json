@@ -1,0 +1,137 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "kundan",
+ "about": {
+  "name": "Kundan",
+  "name_zh": "Kundan 镶",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "world",
+  "period": "Mughal to today",
+  "region": "India (Rajasthan, Delhi)",
+  "aliases": [
+   "kundan",
+   "kundan setting",
+   "坤丹",
+   "金箔镶"
+  ],
+  "summary": "Flat stones bedded edge to edge in pure gold foil pressed round them (no claws), forming a lotus or rosette mosaic, with a fringe of pearl drops along the bottom.",
+  "summary_zh": "平的石头一颗挨一颗埋在压紧的纯金箔里（没有爪），拼成莲花或团花的马赛克，底边挂一排珍珠流苏。",
+  "features": [
+   "flat table stones packed edge to edge into a motif (lotus, rosette)",
+   "each stone held by a rim of pressed pure gold, level with it: no prongs",
+   "a fringe of pearl drops hanging along the bottom",
+   "colour: rubies, emeralds and white stones together"
+  ],
+  "features_zh": [
+   "平台面的石头一颗挨一颗拼成纹样（莲花、团花）",
+   "每颗石头由压紧的纯金箔边固定，和石面齐平：没有爪",
+   "底边挂一排珍珠坠",
+   "颜色：红宝、祖母绿和白石在一起"
+  ],
+  "principles": [
+   "The gold is worked cold round the stone, layer on layer of pure foil, until it grips.",
+   "The front is a mosaic of stones; the back is enamelled (meenakari)."
+  ],
+  "principles_zh": [
+   "金在石头周围冷压，一层层纯金箔压到抓紧为止。",
+   "正面是石头的马赛克；背面是珐琅（meenakari）。"
+  ],
+  "references": [
+   "The kundan setting of Mughal and Rajasthani court jewellery (tradition reference)"
+  ],
+  "keywords": [
+   "kundan",
+   "foil setting",
+   "mosaic",
+   "pearl fringe",
+   "meenakari",
+   "坤丹",
+   "马赛克",
+   "珍珠流苏"
+  ],
+  "related": [
+   "polki",
+   "cn-filigree-inlay",
+   "georgian"
+  ],
+  "differs_from": [
+   "against polki: many small coloured flat stones in a tessellated motif with a pearl fringe; not a few large irregular diamond slices",
+   "against cn-filigree-inlay: stones flush in a gold bed, no wire petals or raised cups",
+   "against georgian: no individual crimped cups on stems; one continuous gold bed"
+  ],
+  "differs_from_zh": [
+   "对 polki：很多小的彩色平石拼成纹样，带珍珠流苏；不是几块大的不规则钻石片",
+   "对花丝镶嵌：石头平埋在金床里，没有丝花瓣和高杯",
+   "对乔治时期：没有长在枝上的一个个压齿杯；是一整块金床"
+  ],
+  "typical": [
+   "chokers and necklaces, earrings with fringes, maang tikka pendants 20-60 mm; stones 2-6 mm, rims 0.5-0.8 mm"
+  ],
+  "typical_zh": [
+   "颈链和项链、带流苏的耳饰、额饰吊坠 20–60 毫米；石 2–6 毫米，金边 0.5–0.8 毫米"
+  ],
+  "materials": [
+   "24K foil on 22K gold; flat rubies, emeralds, white sapphires or glass; seed pearls; meenakari enamel on the back"
+  ],
+  "materials_zh": [
+   "22K 金上压 24K 金箔；平的红宝、祖母绿、白蓝宝或玻璃；小米珠；背面 meenakari 珐琅"
+  ]
+ },
+ "piece": {
+  "metal": "22K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 1.0,
+    "size": 0.95
+   },
+   {
+    "move": "foil_set",
+    "pattern": "lotus",
+    "stone": "Ruby",
+    "stone2": "Emerald",
+    "stone3": "Diamond",
+    "rim": 0.45,
+    "raised": 0.03
+   },
+   {
+    "move": "fringe",
+    "hang": "pearl",
+    "count": 9,
+    "size": 1.4,
+    "across": 0.8,
+    "on": [
+     "pendant",
+     "earrings",
+     "bangle"
+    ]
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 9,
+    "what": "at least 9 stones",
+    "what_zh": "至少 9 颗石头"
+   },
+   {
+    "measure": "open_share",
+    "max": 0.13,
+    "what": "closed: at most 0.13 of the outline open",
+    "what_zh": "封闭：外轮廓里开口 ≤ 0.13"
+   },
+   {
+    "measure": "bezels",
+    "min": 9,
+    "what": "at least 9 rims of metal round stones (cups, collars)",
+    "what_zh": "至少 9 个围住石头的金属边（杯、领）"
+   }
+  ]
+ }
+}

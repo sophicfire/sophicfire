@@ -1,0 +1,297 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "james-stirling",
+  "parent": "postmodern",
+  "about": {
+    "name": "James Stirling",
+    "name_zh": "詹姆斯·斯特林",
+    "aliases": [
+      "Stirling",
+      "Jim Stirling",
+      "Stirling and Wilford",
+      "James Stirling, Michael Wilford",
+      "斯特林",
+      "詹·斯特林"
+    ],
+    "period": "1955-1992",
+    "region": "United Kingdom, Germany, United States",
+    "summary": "Stone-banded masonry and pieces of classical memory set against bright green window frames, pink and blue steel handrails, a ramp and a round open court.",
+    "summary_zh": "条纹石材墙体里嵌着古典记忆的片段，配上亮绿色窗框、粉色和蓝色的钢扶手，坡道和圆形露天庭院。",
+    "differs": "Banded stone masonry with a ramp climbing the front, a round court carved in the middle and a waving glass wall at the base. Against Graves and Venturi the classical memory is in the masonry and the plan (court, ramp), not in a painted face; against Rossi the parts are many and collide.",
+    "differs_zh": "带横纹的石砌体，一条坡道爬上正面，中间挖出一个院子，底层是一道波浪形的玻璃墙。和格雷夫斯、文丘里比，古典的记忆在砌体和平面里（院子、坡道），不在画出来的脸上；和罗西比，部件多而互相碰撞。",
+    "principles": [
+      "Collage: put heavy masonry and light high-tech pieces side by side and let them clash.",
+      "Use the old museum plan (rooms round a rotunda) but open it to the city with a public path through it.",
+      "Colour the functional bits loudly: handrails, mullions and canopies in pink, blue and green.",
+      "Banded stone cladding is shown as thin cladding (joints, a fallen block) rather than as solid masonry.",
+      "The building is a landscape of ramps and terraces that the street walks up."
+    ],
+    "architects": [
+      "James Stirling",
+      "Michael Wilford",
+      "James Gowan"
+    ],
+    "keywords": [
+      "james stirling",
+      "stirling",
+      "wilford",
+      "staatsgalerie",
+      "rotunda",
+      "fat handrails",
+      "斯特林",
+      "斯图加特美术馆",
+      "新国立美术馆",
+      "粉蓝扶手"
+    ],
+    "related": [
+      "postmodern",
+      "high-tech",
+      "brutalism",
+      "neo-rationalism"
+    ],
+    "works": [
+      {
+        "name": "Neue Staatsgalerie",
+        "year": "1984",
+        "place": "Stuttgart",
+        "features": [
+          "Banded sandstone and travertine terraces stepping up a slope, a round open court in the middle, wavy green glass walls and fat pink and blue handrails"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope",
+            "grounding": "plinth",
+            "plinth_height": 1.5
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": -1,
+                "depth": 4.0,
+                "sides": "front"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "a round open court",
+                "size": 0.4
+              },
+              {
+                "op": "undulating_wall",
+                "name": "a green-framed wavy glass wall",
+                "on": "front",
+                "amplitude": 1.2,
+                "waves": 3,
+                "levels": "ground"
+              },
+              {
+                "op": "ramp",
+                "name": "ramps across the terraces",
+                "on": "front",
+                "width": 3.0,
+                "to": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Leicester University Engineering Building",
+        "year": "1963",
+        "place": "Leicester",
+        "features": [
+          "Red brick and red tile towers with angled glass workshops and a crystalline glass roof, with James Gowan"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.6,
+            "tripartite": false
+          },
+          "materials": {
+            "wall": {
+              "name": "red engineering brick",
+              "colour": "#8f3b2c"
+            }
+          },
+          "elements": {
+            "list": [
+              "string-course"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "sawtooth_roof",
+                "name": "diagonal glass roof lights",
+                "teeth": 6,
+                "rise": 2.0,
+                "toward": "N"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Clore Gallery, Tate",
+        "year": "1987",
+        "place": "London",
+        "features": [
+          "A small gallery in a grid of stone and render panels that changes to brick as it meets the neighbours, a green-framed triangular window at the entrance"
+        ]
+      },
+      {
+        "name": "No 1 Poultry",
+        "year": "1997",
+        "place": "London",
+        "features": [
+          "A striped pink and buff stone block on a sharp corner, a round drum and a turret on the prow, completed after his death"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories and monographs of post-war British architecture (principles only)",
+      "The architect's published lectures"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "window_shape": 1.3
+  },
+  "composition": {
+    "tripartite": false,
+    "cornice": 0,
+    "string_course": false,
+    "symmetry": false,
+    "entrance": "auto",
+    "ends": "none",
+    "window": "S=curtain N=punched E=punched W=punched",
+    "window_ratio": 0.3
+  },
+  "elements": {
+    "colonnade": "none",
+    "canopy": 2.0,
+    "list": [
+      "membrane-canopy"
+    ],
+    "_gaps": [
+      "fat coloured tubular handrails",
+      "ramps across the facade",
+      "round open court (rotunda)",
+      "wavy glass wall"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.6
+  },
+  "materials": {
+    "wall": {
+      "name": "banded sandstone and travertine",
+      "colour": "#c9a77d"
+    },
+    "base": {
+      "name": "travertine",
+      "colour": "#d8cbb2"
+    },
+    "stone": {
+      "name": "sandstone bands",
+      "colour": "#b98d5f"
+    },
+    "frame": {
+      "name": "bright green steel",
+      "colour": "#2e9a4e"
+    },
+    "canopy": {
+      "name": "blue steel",
+      "colour": "#2f5fae"
+    },
+    "metal": {
+      "name": "pink steel tubes",
+      "colour": "#e07fa0"
+    },
+    "trim": {
+      "name": "ochre stone",
+      "colour": "#c49b67"
+    },
+    "prompt": "banded sandstone and travertine terraces, bright green window frames, fat pink and blue steel handrails, a round open court, ramps, bright sun"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 1.0,
+    "plinth_margin": 3.0
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "plinth_height",
+        "min": 0.8,
+        "what": "on a raised base",
+        "what_zh": "坐在抬高的基座上"
+      },
+      {
+        "measure": "opening_variety",
+        "min": 0.4,
+        "what": "parts and openings of many sizes",
+        "what_zh": "大小不一的部件和洞口"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.12,
+        "max": 0.4,
+        "what": "masonry with some glass",
+        "what_zh": "砌体加一些玻璃"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 0.5,
+        "what": "a ramp standing out of the front",
+        "what_zh": "坡道伸出正面"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat roofs",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "name": "a round open court in the middle",
+        "size": 0.35
+      },
+      {
+        "op": "undulating_wall",
+        "name": "a waving glass wall at the base",
+        "on": "front",
+        "amplitude": 1.0,
+        "waves": 3,
+        "levels": "ground",
+        "optional": true
+      },
+      {
+        "op": "layered_courses",
+        "name": "banded sandstone and travertine",
+        "spacings": [
+          0.4,
+          0.8
+        ],
+        "depth": 0.04
+      },
+      {
+        "op": "ramp",
+        "name": "a ramp climbing across the front",
+        "on": "front",
+        "width": 2.4,
+        "to": 2
+      }
+    ]
+  }
+}

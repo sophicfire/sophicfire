@@ -1,0 +1,391 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "sanaa",
+  "parent": "minimalism",
+  "about": {
+    "name": "SANAA (Kazuyo Sejima and Ryue Nishizawa)",
+    "name_zh": "SANAA（妹岛和世与西泽立卫）",
+    "aliases": [
+      "SANAA",
+      "Sejima",
+      "Kazuyo Sejima",
+      "Nishizawa",
+      "Ryue Nishizawa",
+      "Sejima and Nishizawa",
+      "妹岛和世",
+      "西泽立卫",
+      "妹岛",
+      "西泽",
+      "妹島和世",
+      "西沢立衛"
+    ],
+    "period": "1995-present",
+    "region": "Japan, worldwide",
+    "summary": "Thin white roofs and floors on very slender columns, curved or round glass walls, everything as light and flat as possible, the building nearly transparent.",
+    "summary_zh": "极细的柱子撑着薄薄的白色屋顶和楼板，曲面或圆形玻璃墙，一切尽可能轻薄，建筑几乎透明。",
+    "principles": [
+      "Make everything thin: slabs, columns and walls reduced until the building seems to vanish.",
+      "Equality of rooms: scatter boxes or rooms on one level with no hierarchy and no corridors.",
+      "Curved and round glass walls blur inside and outside; reflections layer the view.",
+      "White and silver surfaces, very few joints, a soft even light.",
+      "Landscape flows in and under: wavy floors, open courts between the rooms."
+    ],
+    "architects": [
+      "Kazuyo Sejima",
+      "Ryue Nishizawa"
+    ],
+    "keywords": [
+      "sanaa",
+      "sejima",
+      "nishizawa",
+      "妹岛和世",
+      "西泽立卫",
+      "妹岛",
+      "21st century museum",
+      "金泽21世纪美术馆",
+      "rolex learning center",
+      "teshima art museum",
+      "豊岛美术馆",
+      "thin columns"
+    ],
+    "related": [
+      "minimalism",
+      "toyo-ito",
+      "neo-modern",
+      "tadao-ando"
+    ],
+    "works": [
+      {
+        "name": "21st Century Museum of Contemporary Art",
+        "year": "2004",
+        "place": "Kanazawa",
+        "features": [
+          "A single-storey round glass drum with no front or back, white boxes of different heights poking through its flat roof"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.9
+          },
+          "proportion": {
+            "ground_height": 4.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a very thin roof on few slender columns",
+                "overhang": 1.0,
+                "thickness": 0.15,
+                "column": 0.1,
+                "spacing": 4
+              },
+              {
+                "op": "courtyard",
+                "name": "light courts through the plan",
+                "size": 0.2
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin white floor edges",
+                "depth": 0.3,
+                "thickness": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Rolex Learning Center",
+        "year": "2010",
+        "place": "Lausanne",
+        "features": [
+          "One big rectangular floor and roof that wave up and down like a landscape, round courts cut through, glass all round"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.92
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 10
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a very thin roof on few slender columns",
+                "overhang": 1.0,
+                "thickness": 0.15,
+                "column": 0.1,
+                "spacing": 4
+              },
+              {
+                "op": "courtyard",
+                "name": "light courts through the plan",
+                "size": 0.2
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin white floor edges",
+                "depth": 0.3,
+                "thickness": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "New Museum",
+        "year": "2007",
+        "place": "New York",
+        "features": [
+          "White boxes stacked and shifted off-centre, all clad in a fine silver expanded aluminium mesh"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 1,
+                "shift": 2.0
+              }
+            ]
+          },
+          "composition": {
+            "window": "none",
+            "window_ratio": 0.05
+          },
+          "elements": {
+            "list": [
+              "perforated-panel"
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "silver expanded aluminium mesh",
+              "colour": "#c7c9ca"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a very thin roof on few slender columns",
+                "overhang": 1.0,
+                "thickness": 0.15,
+                "column": 0.1,
+                "spacing": 4
+              },
+              {
+                "op": "courtyard",
+                "name": "light courts through the plan",
+                "size": 0.2
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin white floor edges",
+                "depth": 0.3,
+                "thickness": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Teshima Art Museum",
+        "year": "2010",
+        "place": "Teshima",
+        "features": [
+          "A low white concrete shell like a water drop with two open oculi, set in rice terraces (with Rei Naito; Nishizawa's own design)"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0
+          },
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a very thin roof on few slender columns",
+                "overhang": 1.0,
+                "thickness": 0.15,
+                "column": 0.1,
+                "spacing": 4
+              },
+              {
+                "op": "courtyard",
+                "name": "light courts through the plan",
+                "size": 0.2
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin white floor edges",
+                "depth": 0.3,
+                "thickness": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Louvre-Lens",
+        "year": "2012",
+        "place": "Lens",
+        "features": [
+          "A chain of long low brushed-aluminium and glass boxes, slightly bent, touching at their corners"
+        ]
+      }
+    ],
+    "sources": [
+      "The architects' published interviews and project accounts (principles only)",
+      "Monographs on contemporary Japanese architecture"
+    ],
+    "differs": "Rounded plans in clear glass under one very thin white roof, light courts through the plan, almost no structure showing; Junya Ishigami keeps a square box but fills it with a forest of thin columns, Toyo Ito shows branching supports and pierced skins.",
+    "differs_zh": "圆角平面、透明玻璃，上面一片很薄的白屋顶，平面里穿插几个采光院，几乎看不见结构；石上纯也是方盒子里一片细柱的“树林”，伊东丰雄是露出树枝状的支撑和开孔表皮。"
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 4.0,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "slab": 0.12,
+    "wall": 0.12
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "round",
+        "shape": "ellipse"
+      }
+    ],
+    "form": {
+      "kind": "plate",
+      "size": 1.8,
+      "thickness": 0.25
+    }
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.85,
+    "corners": "window",
+    "ends": "none"
+  },
+  "elements": {
+    "column": 0.2,
+    "canopy": 0,
+    "list": [],
+    "_gaps": [
+      "very slender columns scattered irregularly"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0,
+    "fascia": 0.1
+  },
+  "materials": {
+    "wall": {
+      "name": "white painted steel and glass",
+      "colour": "#f4f4f2"
+    },
+    "glass": {
+      "name": "clear glass with soft reflections",
+      "colour": "#a8b7bd",
+      "transparency": 0.55
+    },
+    "frame": {
+      "name": "white steel",
+      "colour": "#f0f0ee"
+    },
+    "slab": {
+      "name": "thin white concrete slab",
+      "colour": "#f5f5f3"
+    },
+    "column": {
+      "name": "white steel",
+      "colour": "#f0f0ee"
+    },
+    "roof": {
+      "name": "white membrane roof",
+      "colour": "#eeeeec"
+    },
+    "prompt": "very thin white roof and floor slabs on slender white columns, curved clear glass walls with soft reflections, a lawn flowing under, bright even light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.6,
+        "what": "glass all round, the inside seen through",
+        "what_zh": "四周是玻璃，里外通透"
+      },
+      {
+        "measure": "curved_share",
+        "min": 0.25,
+        "what": "a soft, rounded outline",
+        "what_zh": "柔和的圆角或曲线轮廓"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "one thin flat roof plate",
+        "what_zh": "一块薄平屋面"
+      },
+      {
+        "measure": "wall_thickness",
+        "max": 0.25,
+        "what": "very thin walls and columns",
+        "what_zh": "极薄的墙和柱"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.5,
+        "what": "no heavy cornice: the edge is a line",
+        "what_zh": "没有厚檐口，边缘是一条线"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 4,
+    "size_min": 10,
+    "size_max": 80,
+    "what": "low glass pavilions of one to four storeys",
+    "what_zh": "一到四层的低矮玻璃楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "thin_roof_slab",
+        "name": "a very thin roof on few slender columns",
+        "overhang": 1.0,
+        "thickness": 0.15,
+        "column": 0.1,
+        "spacing": 4
+      },
+      {
+        "op": "courtyard",
+        "name": "light courts through the plan",
+        "size": 0.2
+      },
+      {
+        "op": "floor_ledges",
+        "name": "thin white floor edges",
+        "depth": 0.3,
+        "thickness": 0.12
+      }
+    ]
+  }
+}

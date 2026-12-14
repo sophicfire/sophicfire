@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ZoomDynamic: a magnifier with arrows up and down -->
+  <circle cx="9" cy="11" r="5.5" fill="none" stroke="#2B2F36" stroke-width="1.6"/><path d="M13.0 15.0 L19.0 21.0" stroke="#2B2F36" stroke-width="2.4" stroke-linecap="round"/><path d="M20 11 L20.0 5.0" stroke="#1F6FEB" stroke-width="1.6"/><path d="M20 2 L22.2 5.0 L17.8 5.0 Z" fill="#1F6FEB"/><path d="M20 13 L20.0 19.0" stroke="#1F6FEB" stroke-width="1.6"/><path d="M20 22 L17.8 19.0 L22.2 19.0 Z" fill="#1F6FEB"/>
+</svg>

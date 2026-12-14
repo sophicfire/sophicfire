@@ -1,0 +1,151 @@
+{
+ "what": "软包靠垫：两片 400 × 400 的布四边缝起来，一片朝上一片朝下，充气（Balloon 的压力）鼓起来，定形成缝线是折边的 SubD",
+ "calls": [
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "面",
+    "rect": [
+     400,
+     400
+    ],
+    "at": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "底",
+    "rect": [
+     400,
+     400
+    ],
+    "at": [
+     450,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "面",
+    "color": "#c8735a",
+    "thickness": 2
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "底",
+    "color": "#c8735a",
+    "thickness": 2
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "面",
+    "at": [
+     0,
+     0,
+     12
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "底",
+    "at": [
+     0,
+     0,
+     2
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "面.seg1",
+    "b": "底.seg1",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "面.seg2",
+    "b": "底.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "面.seg3",
+    "b": "底.seg3",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "面.seg4",
+    "b": "底.seg2",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "params": {
+     "meshDensity": 24
+    }
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "pressure": 3,
+    "seconds": 60
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "bake"
+   }
+  }
+ ],
+ "expect": {
+  "pieces": 2,
+  "seams": 4,
+  "bake": true
+ }
+}

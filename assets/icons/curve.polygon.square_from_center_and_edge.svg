@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Square from centre and edge: a blue square; an ink centre and a dashed line to the middle of an edge -->
+  <path d="M4.00 4.00 L20.00 4.00 L20.00 20.00 L4.00 20.00 Z" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12.00 12.00 L20.00 12.00" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1.6 1.6"/>
+  <circle cx="12.00" cy="12.00" r="1.4" fill="#2B2F36"/>
+  <rect x="18.00" y="10.00" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

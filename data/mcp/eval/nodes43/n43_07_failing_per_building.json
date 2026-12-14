@@ -1,0 +1,122 @@
+{
+ "id": "n43_07_failing_per_building",
+ "budget": 4,
+ "time_limit": 900,
+ "setup": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "south",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "-20,-6,0",
+       "B": "20,6,24"
+      }
+     },
+     {
+      "name": "north",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "-20,22,0",
+       "B": "20,34,45"
+      }
+     },
+     {
+      "name": "sun",
+      "kind": "env.sunlight_code"
+     }
+    ],
+    "links": [
+     "south.Box -> sun.Buildings",
+     "north.Box -> sun.Buildings"
+    ]
+   }
+  }
+ ],
+ "prompt": "节点编辑器里已经有一张图：两栋楼和一个国标日照节点（sun）。只用节点（MCP 的 nodes 工具）接着做：用逐块循环（For Each），每栋楼一块，分别数出那栋楼不达标的窗位数，最后得到一个数的列表（第 1 栋、第 2 栋，按 building 的顺序）。",
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "bgroups",
+      "kind": "attr.code",
+      "set": {
+       "Domain": "point",
+       "Code": "@b1:group = @building == 1\n@b2:group = @building == 2"
+      }
+     },
+     {
+      "name": "only",
+      "kind": "attr.remove",
+      "set": {
+       "Names": "pass, fail"
+      }
+     },
+     {
+      "name": "each",
+      "kind": "foreach",
+      "set": {
+       "By": "group"
+      },
+      "inside": {
+       "nodes": [
+        {
+         "name": "piece",
+         "kind": "loop.piece"
+        },
+        {
+         "name": "count",
+         "kind": "attr.code",
+         "set": {
+          "Domain": "whole",
+          "Code": "k = 0\nfor j in points {\n if @sun_hours[j] < 2 { k += 1 }\n}\n@nfail = k"
+         }
+        },
+        {
+         "name": "get",
+         "kind": "attr.get",
+         "set": {
+          "Name": "nfail"
+         }
+        },
+        {
+         "name": "out",
+         "kind": "subnet.out",
+         "port": "Failing"
+        }
+       ],
+       "links": [
+        "piece.Piece -> count.Geometry",
+        "count.Geometry -> get.Geometry",
+        "get.Values -> out.Value"
+       ]
+      }
+     },
+     {
+      "name": "list",
+      "kind": "tree.flatten"
+     }
+    ],
+    "links": [
+     "sun.Windows -> bgroups.Geometry",
+     "bgroups.Geometry -> only.Geometry",
+     "only.Geometry -> each.Pieces",
+     "each.Failing -> list.Tree"
+    ]
+   }
+  }
+ ],
+ "category": "nodes43",
+ "source": "card 43D (docs/commands/batch43_plan.md)",
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "helicopter",
+ "about": {
+  "name": "Helicopter",
+  "name_zh": "直升机",
+  "family": "aircraft",
+  "group": "aircraft",
+  "aliases": [
+   "chopper",
+   "rotorcraft",
+   "直升飞机"
+  ],
+  "summary": "A rounded cabin under one big rotor on a mast, a long tail boom with a small tail rotor, on skids.",
+  "summary_zh": "圆圆的座舱，头顶桅杆上一个大旋翼，长尾梁末端一个小尾桨，落在滑橇上。",
+  "features": [
+   "one main rotor as long as the whole",
+   "a slim tail boom",
+   "a tail rotor",
+   "no wing",
+   "skids"
+  ],
+  "features_zh": [
+   "一个主旋翼，直径和机长相当",
+   "细尾梁",
+   "尾桨",
+   "没有机翼",
+   "滑橇"
+  ],
+  "differs_from": [
+   "against multirotor: one big rotor and a tail rotor, a cabin with people"
+  ],
+  "keywords": [
+   "helicopter",
+   "rotor",
+   "直升机"
+  ],
+  "references": [],
+  "test": "length 10 m, rotor 10.2 m",
+  "test_zh": "机长 10 米，旋翼 10.2 米"
+ },
+ "package": {
+  "form": "helicopter",
+  "length": 10.0,
+  "width": 2.2,
+  "height": 3.4,
+  "fuselage_d": 1.8,
+  "span": 0,
+  "rotor_d": 10.2,
+  "rotors": 1,
+  "rotor_h": 3.2,
+  "tail_rotor_d": 1.8,
+  "boom": 4.2,
+  "gear": 0.45,
+  "engines": 1,
+  "engine_d": 0.6,
+  "engine_l": 1.4,
+  "rows": 2,
+  "abreast": 2,
+  "seats": [
+   2,
+   2
+  ],
+  "posture": "seated",
+  "first_row": 1.3,
+  "row_pitch": 1.0,
+  "h30": 0.35,
+  "back_angle": 15,
+  "power_place": "mast",
+  "power": [
+   1.4,
+   0.8,
+   0.6
+  ],
+  "luggage_place": "none"
+ },
+ "rules": {
+  "main": "length",
+  "span_follows": 0.0
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "rotors",
+    "min": 1,
+    "max": 1,
+    "what": "one main rotor",
+    "what_zh": "一个主旋翼"
+   },
+   {
+    "measure": "rotor_length",
+    "min": 0.85,
+    "what": "the rotor about as long as the whole",
+    "what_zh": "旋翼直径接近机长"
+   },
+   {
+    "measure": "aspect_ratio",
+    "max": 0,
+    "what": "no wing",
+    "what_zh": "没有机翼"
+   },
+   {
+    "measure": "people",
+    "min": 1,
+    "what": "people on board",
+    "what_zh": "有人乘坐"
+   }
+  ]
+ }
+}

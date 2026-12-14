@@ -1,0 +1,39 @@
+{
+ "id": "n_draw_03_hatch",
+ "category": "drawings",
+ "source": "new (batch 30)",
+ "prompt": "Draw a rectangle 100 x 50 from the origin and fill it with a solid hatch.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Hatch",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     50,
+     0
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  "Rectangle 0,0,0 100,50,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Hatch Solid Enter"
+ ]
+}

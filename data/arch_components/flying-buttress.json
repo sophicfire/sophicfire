@@ -1,0 +1,72 @@
+{
+  "id": "flying-buttress",
+  "kind": "buttress",
+  "family": "medieval",
+  "name": "Flying buttress",
+  "name_zh": "飞扶壁",
+  "describe": "A flying buttress: a pier with a pinnacle standing out from the wall, a flyer on an arch from the pier up to the clerestory wall.",
+  "describe_zh": "飞扶壁：离墙站着的墩柱（顶上小尖塔），一道飞券从墩柱斜着撑到高侧墙。",
+  "aliases": [
+    "flying-buttresses",
+    "飞扶壁"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "span": {
+      "type": "number",
+      "default": 18,
+      "what": "from the wall to the pier"
+    },
+    "pier_height": {
+      "type": "number",
+      "default": 36,
+      "what": "the pier's height"
+    },
+    "pier_width": {
+      "type": "number",
+      "default": 3,
+      "what": "its width"
+    },
+    "pier_depth": {
+      "type": "number",
+      "default": 5,
+      "what": "its depth"
+    },
+    "wall_height": {
+      "type": "number",
+      "default": 48,
+      "what": "where the flyer meets the wall"
+    },
+    "flyer": {
+      "type": "number",
+      "default": 1.6,
+      "what": "the flyer's thickness"
+    },
+    "width": {
+      "type": "number",
+      "default": 2,
+      "what": "the flyer's width"
+    }
+  },
+  "instance": [
+    "span"
+  ],
+  "recipe": {
+    "builder": "style.flying_buttress",
+    "args": {
+      "span": "$span",
+      "pier_height": "$pier_height",
+      "pier_width": "$pier_width",
+      "pier_depth": "$pier_depth",
+      "wall_height": "$wall_height",
+      "flyer": "$flyer",
+      "width": "$width"
+    }
+  }
+}

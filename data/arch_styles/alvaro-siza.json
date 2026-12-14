@@ -1,0 +1,320 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "alvaro-siza",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Álvaro Siza",
+    "name_zh": "阿尔瓦罗·西扎",
+    "aliases": [
+      "Siza",
+      "Alvaro Siza",
+      "Álvaro Siza Vieira",
+      "Alvaro Siza Vieira",
+      "西扎",
+      "阿尔瓦罗·西扎·维埃拉"
+    ],
+    "period": "1954-present",
+    "region": "Portugal, Europe",
+    "summary": "Smooth white walls following the site, few cut openings placed by the view, long low horizontal windows and a stone base hugging the ground.",
+    "summary_zh": "顺着场地走的光滑白墙，按视野开的少量切口，低而长的水平窗，石材基座贴着地面。",
+    "principles": [
+      "Start from the site: walls follow the ground, the rocks, the street line and the views.",
+      "White plaster walls, smooth and abstract, with a base of local stone or marble.",
+      "Few openings, each placed for a particular view or light; a long low horizontal slot at eye level.",
+      "Continuity with the old town and its types, transformed rather than copied.",
+      "Draw the building again and again by hand; the shape grows from many sketches."
+    ],
+    "architects": [
+      "Álvaro Siza"
+    ],
+    "keywords": [
+      "alvaro siza",
+      "álvaro siza",
+      "siza",
+      "porto school",
+      "leça",
+      "white walls",
+      "西扎",
+      "阿尔瓦罗·西扎",
+      "波尔图学派",
+      "白墙",
+      "海边游泳池"
+    ],
+    "related": [
+      "critical-regionalism",
+      "minimalism",
+      "modernist",
+      "mediterranean",
+      "rafael-moneo"
+    ],
+    "works": [
+      {
+        "name": "Leça Swimming Pools",
+        "year": "1966",
+        "place": "Leça da Palmeira",
+        "features": [
+          "Concrete walls and pools set into the sea rocks, a long low changing building under a dark timber roof"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside",
+            "grounding": "flush"
+          },
+          "materials": {
+            "wall": {
+              "name": "raw concrete",
+              "colour": "#a9a59d"
+            }
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0,
+            "overhang": 0.8
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "one long low window",
+                "stagger": true,
+                "height": 0.7,
+                "width": 0.6
+              },
+              {
+                "op": "cut_corner",
+                "name": "a white wing cut on the slant",
+                "corner": "SE",
+                "size": 0.3,
+                "levels": "upper"
+              },
+              {
+                "op": "wall_plates",
+                "name": "a low white wall reaching out",
+                "mode": "extend",
+                "beyond": 8,
+                "height": 0.35,
+                "thickness": 0.3,
+                "count": 1
+              },
+              {
+                "op": "ramp",
+                "name": "a ramp along the wall",
+                "on": "front"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Santa Maria Church",
+        "year": "1996",
+        "place": "Marco de Canaveses",
+        "features": [
+          "A tall white box with a slightly curved wall, a long low window at seat height, two towers framing the door"
+        ]
+      },
+      {
+        "name": "Galician Centre of Contemporary Art",
+        "year": "1993",
+        "place": "Santiago de Compostela",
+        "features": [
+          "Granite-clad wedges set along an old convent garden, white plaster inside"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "grey granite slabs",
+              "colour": "#9b968f"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "one long low window",
+                "stagger": true,
+                "height": 0.7,
+                "width": 0.6
+              },
+              {
+                "op": "cut_corner",
+                "name": "a white wing cut on the slant",
+                "corner": "SE",
+                "size": 0.3,
+                "levels": "upper"
+              },
+              {
+                "op": "wall_plates",
+                "name": "a low white wall reaching out",
+                "mode": "extend",
+                "beyond": 8,
+                "height": 0.35,
+                "thickness": 0.3,
+                "count": 1
+              },
+              {
+                "op": "ramp",
+                "name": "a ramp along the wall",
+                "on": "front"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Serralves Museum",
+        "year": "1999",
+        "place": "Porto",
+        "features": [
+          "A white rendered building of long arms in a park, with a stone base and long horizontal windows to the trees"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs on the architect and the Porto school (principles only)",
+      "Essays on critical regionalism"
+    ],
+    "differs": "Smooth white planes that turn and cut on the slant to follow the site, one long low window, a low white wall reaching out to make a forecourt, a ramp; Scarpa layers stepped profiles, round holes and slits in concrete and stone, Zumthor and minimalism stay closed boxes.",
+    "differs_zh": "光滑的白色大面，按场地转折、斜着切掉一块，一条长而低的窗，一道低白墙伸出去围出前院，一条坡道；斯卡帕是混凝土和石头上层层退的线脚、圆洞和横缝，卒姆托和极简主义都是封闭的盒子。"
+  },
+  "proportion": {
+    "bay": 4.2,
+    "window_shape": 0.5,
+    "wall": 0.35
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "free"
+  },
+  "composition": {
+    "window": "ribbon",
+    "window_ratio": 0.15,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0,
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [],
+    "_gaps": [
+      "walls following the ground and the street line (non-orthogonal)",
+      "long low window slot at eye level"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "smooth white lime plaster",
+      "colour": "#f2f0ea"
+    },
+    "base": {
+      "name": "pale marble",
+      "colour": "#d9d4c9"
+    },
+    "plinth": {
+      "name": "local granite",
+      "colour": "#8d8880"
+    },
+    "frame": {
+      "name": "dark timber",
+      "colour": "#4a3a2c"
+    },
+    "slab": {
+      "name": "white plaster",
+      "colour": "#efede7"
+    },
+    "roof": {
+      "name": "roof membrane",
+      "colour": "#b8b4ad"
+    },
+    "prompt": "smooth white plaster walls following the ground, a pale marble base, a long low horizontal window, Atlantic light, granite rocks"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.4,
+    "plinth_margin": 0.5,
+    "terrain": "slope"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "white walls more than glass",
+        "what_zh": "白墙多于玻璃"
+      },
+      {
+        "measure": "skew_share",
+        "min": 0.1,
+        "what": "planes turned on the slant",
+        "what_zh": "斜着转的面"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 2,
+        "what": "a low white wall reaching out",
+        "what_zh": "一道低白墙伸出去"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof slab on top",
+        "what_zh": "平顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.3,
+        "what": "no eaves at the roof edge",
+        "what_zh": "不出檐"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 5,
+    "size_min": 10,
+    "size_max": 70,
+    "what": "white buildings of one to five storeys",
+    "what_zh": "一到五层的白色房子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "long_window",
+        "name": "one long low window",
+        "stagger": true,
+        "height": 0.7,
+        "width": 0.6
+      },
+      {
+        "op": "cut_corner",
+        "name": "a white wing cut on the slant",
+        "corner": "SE",
+        "size": 0.3,
+        "levels": "upper"
+      },
+      {
+        "op": "wall_plates",
+        "name": "a low white wall reaching out",
+        "mode": "extend",
+        "beyond": 8,
+        "height": 0.35,
+        "thickness": 0.3,
+        "count": 1
+      },
+      {
+        "op": "ramp",
+        "name": "a ramp along the wall",
+        "on": "front"
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "halo",
+ "about": {
+  "name": "Halo ring",
+  "name_zh": "光环戒",
+  "kind": "type",
+  "group": "ring-types",
+  "aliases": [
+   "halo",
+   "halo ring",
+   "光环",
+   "群镶光环"
+  ],
+  "summary": "A centre stone ringed tight by a circle of much smaller stones, so the head reads larger than the stone.",
+  "summary_zh": "主石外面紧紧围一圈小得多的石头，戒头看起来比主石大。",
+  "features": [
+   "a close ring of small stones round the centre",
+   "the small stones a fifth of the centre's width or less",
+   "the centre still raised above the halo"
+  ],
+  "features_zh": [
+   "主石周围紧贴一圈小石",
+   "小石不到主石宽的五分之一",
+   "主石仍高出光环"
+  ],
+  "keywords": [
+   "halo",
+   "pave halo",
+   "光环",
+   "围钻"
+  ],
+  "related": [
+   "solitaire",
+   "three-stone"
+  ],
+  "differs_from": [
+   "against solitaire: the ring of small stones",
+   "against three-stone: the stones round it are tiny and many, not two large ones beside it"
+  ]
+ },
+ "piece": {
+  "on": "ring",
+  "profile": "D",
+  "width": 2.2,
+  "thickness": 1.6,
+  "metal": "18KW"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "centre",
+    "size": 6.5,
+    "setting": "prongs",
+    "prongs": 4,
+    "rise": 0.45,
+    "head": "basket"
+   },
+   {
+    "move": "halo",
+    "ratio": 0.2,
+    "gap": 0.12,
+    "note": "a ring of 1.3 mm stones close round the centre"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "halo_stones",
+    "min": 10,
+    "what": "ten or more small stones ring the centre",
+    "what_zh": "主石周围 ≥ 10 颗小石"
+   },
+   {
+    "measure": "halo_ratio",
+    "max": 0.25,
+    "what": "the ringing stones are at most a quarter of the centre's width",
+    "what_zh": "小石 ≤ 主石的 1/4"
+   },
+   {
+    "measure": "centre_rise",
+    "min": 0.25,
+    "what": "the centre stands over the band",
+    "what_zh": "主石高出戒臂"
+   },
+   {
+    "measure": "side_stones",
+    "max": 0,
+    "what": "no large stones beside the centre",
+    "what_zh": "旁边没有大石"
+   }
+  ]
+ }
+}

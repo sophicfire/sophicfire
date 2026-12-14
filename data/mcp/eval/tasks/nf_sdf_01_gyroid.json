@@ -1,0 +1,240 @@
+{
+ "id": "nf_sdf_01_gyroid",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a gyroid (the triply periodic minimal surface) filling a 40 x 40 x 40 box centred on the origin, its pattern repeating every 20, as a sheet 2 thick. Mesh it finely enough for a clean surface and bake only the mesh (a plain mesh).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "label": "gyroid sheet mesh filling 40 x 40 x 40, sheet 2 thick",
+    "kind": "Mesh",
+    "closed": true,
+    "faces": [
+     20000,
+     null
+    ],
+    "min": [
+     -20,
+     -20,
+     -20
+    ],
+    "size": [
+     40,
+     40,
+     40
+    ],
+    "volume": [
+     15000,
+     22500
+    ],
+    "tol": 0.3
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sdf.tpms"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Type",
+    "value": "gyroid"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size",
+    "value": "40,40,40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Cell",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Thickness",
+    "value": "2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Resolution",
+    "value": "64"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sdf.mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Resolution",
+    "value": "96"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Keep SDF",
+    "value": "No"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "SDF",
+    "to": 2,
+    "in": "SDF"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ],
+    "out": "Mesh"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sdf.tpms"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Type",
+    "value": "gyroid"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size",
+    "value": "40,40,40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Cell",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Thickness",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Resolution",
+    "value": "64"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sdf.mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Resolution",
+    "value": "96"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Keep SDF",
+    "value": "No"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "SDF",
+    "to": 2,
+    "in": "SDF"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ],
+    "out": "Mesh"
+   }
+  }
+ ]
+}

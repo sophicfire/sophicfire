@@ -1,0 +1,297 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "dong-gong",
+  "parent": "minimalism",
+  "about": {
+    "name": "Dong Gong (Vector Architects)",
+    "name_zh": "董功（直向建筑）",
+    "aliases": [
+      "Dong Gong",
+      "董功",
+      "Vector Architects",
+      "直向建筑",
+      "Gong Dong"
+    ],
+    "period": "2008-present",
+    "region": "China",
+    "summary": "Quiet concrete volumes set against sea, river or hills: one side opened in a great glass wall to the view, light let in through slots and skylights, crafted board-formed concrete.",
+    "summary_zh": "安静的混凝土体量对着海、河或山：一面开成大玻璃墙朝向风景，光从缝和天窗进来，精心浇筑的木模混凝土。",
+    "principles": [
+      "Frame the experience of light, wind, sound and view; the building is a quiet instrument for them.",
+      "Respond to the site in section: the floor steps toward the view, the roof gathers light.",
+      "Restraint and craft: few materials, carefully made concrete, timber and steel.",
+      "Every design starts from being there on the site, not from an image."
+    ],
+    "architects": [
+      "Dong Gong"
+    ],
+    "keywords": [
+      "dong gong",
+      "董功",
+      "vector architects",
+      "直向建筑",
+      "seashore library",
+      "孤独图书馆",
+      "海边图书馆",
+      "Aranya",
+      "阿那亚",
+      "Alila Yangshuo",
+      "阳朔糖舍"
+    ],
+    "related": [
+      "minimalism",
+      "critical-regionalism",
+      "zhang-ke"
+    ],
+    "works": [
+      {
+        "name": "Seashore Library",
+        "year": "2015",
+        "place": "Beidaihe (Aranya)",
+        "features": [
+          "A concrete box on the beach, its reading room stepping down to a full glass wall toward the sea, light slots in the roof and the back"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "a slot of light under the top plate",
+                "mode": "horizontal",
+                "count": 1,
+                "width": 0.3,
+                "levels": "top",
+                "wall": 0.35
+              },
+              {
+                "op": "stacked_cantilevers",
+                "name": "floors sliding over each other",
+                "mode": "cross",
+                "every": 1,
+                "shift": 1.5
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin concrete plates between glass",
+                "depth": 1.8,
+                "thickness": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Seashore Chapel",
+        "year": "2015",
+        "place": "Beidaihe (Aranya)",
+        "features": [
+          "A small white concrete chapel with a bell tower and a light-filled room facing the sea"
+        ]
+      },
+      {
+        "name": "Taoyuanju Community Center",
+        "year": "2015",
+        "place": "Chongqing",
+        "features": [
+          "Terraced concrete roofs stepping up a mountain slope, planted, the halls under them"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": 1,
+                "depth": 3,
+                "sides": "S"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "a slot of light under the top plate",
+                "mode": "horizontal",
+                "count": 1,
+                "width": 0.3,
+                "levels": "top",
+                "wall": 0.35
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin concrete plates between glass",
+                "depth": 1.8,
+                "thickness": 0.2
+              },
+              {
+                "op": "terraces",
+                "name": "planted roofs stepping up the slope",
+                "every": 1,
+                "depth": 3,
+                "on": "S"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Alila Yangshuo (Sugar House hotel)",
+        "year": "2017",
+        "place": "Yangshuo",
+        "features": [
+          "An old sugar mill kept, new rooms in hollow concrete block walls beside it among karst hills"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "hollow concrete block",
+              "colour": "#bab6ae"
+            }
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.2
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "a slot of light under the top plate",
+                "mode": "horizontal",
+                "count": 1,
+                "width": 0.3,
+                "levels": "top",
+                "wall": 0.35
+              },
+              {
+                "op": "deep_openings",
+                "name": "rooms in hollow block walls",
+                "shape": "square",
+                "size": 2.4,
+                "spacing": 5,
+                "wall": 0.4
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "Horizontal and calm: flat board-formed concrete plates slide past each other over full glass walls toward the view; Wang Shu's roofs tilt and fold over tile walls, Tadao Ando's walls are closed and stand out past the mass, minimalism keeps one solid box with a single long window.",
+    "differs_zh": "水平、安静：木模混凝土的平板一层层错开，下面是朝向景观的整面玻璃；王澍是瓦爿墙上斜折的屋面，安藤是封闭的墙片伸出体块，极简主义是一个实盒子开一条长窗。"
+  },
+  "proportion": {
+    "bay": 4.8
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.6
+  },
+  "elements": {
+    "list": [
+      "light-slot",
+      "skylight",
+      "board-marked-concrete"
+    ],
+    "_gaps": [
+      "floors stepping toward the view in section"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "board-formed concrete",
+      "colour": "#bcb7ae"
+    },
+    "frame": {
+      "name": "dark bronze steel",
+      "colour": "#3a342d"
+    },
+    "timber": {
+      "name": "teak",
+      "colour": "#8f6a46"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#41535c",
+      "transparency": 0.2
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#b8b3aa"
+    },
+    "prompt": "a quiet board-formed concrete box on a beach, one side a full glass wall to the sea, a thin slot of light, overcast silver light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.4,
+        "what": "a full glass wall toward the view",
+        "what_zh": "朝景观一整面玻璃"
+      },
+      {
+        "measure": "cantilever",
+        "min": 2,
+        "what": "floor plates slide out past the floor below",
+        "what_zh": "楼板错开、挑出下层"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1,
+        "what": "thin plates reach out over the glass",
+        "what_zh": "薄板伸出玻璃之外"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat plates, no pitched roof",
+        "what_zh": "平板，没有坡屋顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 6,
+    "size_min": 10,
+    "size_max": 60,
+    "what": "a low single building of one to six storeys facing one view",
+    "what_zh": "一到六层、朝一面景观的单栋"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "light_slits",
+        "name": "a slot of light under the top plate",
+        "mode": "horizontal",
+        "count": 1,
+        "width": 0.3,
+        "levels": "top",
+        "wall": 0.35
+      },
+      {
+        "op": "stacked_cantilevers",
+        "name": "floors sliding over each other",
+        "mode": "cross",
+        "every": 1,
+        "shift": 2.5
+      },
+      {
+        "op": "floor_ledges",
+        "name": "thin concrete plates between glass",
+        "depth": 1.8,
+        "thickness": 0.2
+      }
+    ]
+  }
+}

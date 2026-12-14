@@ -1,0 +1,64 @@
+{
+  "id": "platform-chinese",
+  "kind": "platform",
+  "family": "chinese",
+  "name": "Platform (taiji)",
+  "name_zh": "台基",
+  "describe": "A raised platform (台基) of a hall: base course, body, coping slabs, corner stones, front steps with side stones; in fen of the cai-fen grade.",
+  "describe_zh": "殿堂台基：土衬、陡板、阶条石、角柱，前面踏跺和垂带；以材分的“分”为单位。",
+  "aliases": [
+    "platform",
+    "taiji",
+    "台基"
+  ],
+  "params": {
+    "grade": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "what": "the cai-fen grade: one module is a fen of it",
+      "what_zh": "材等：一个模数是这一等材的一分"
+    },
+    "width": {
+      "type": "number",
+      "default": 960,
+      "what": "across"
+    },
+    "depth": {
+      "type": "number",
+      "default": 640,
+      "what": "front to back"
+    },
+    "height": {
+      "type": "number",
+      "default": 60,
+      "what": "its height"
+    },
+    "steps": {
+      "type": "boolean",
+      "default": true,
+      "what": "steps in front"
+    },
+    "step_width": {
+      "type": "number",
+      "default": 300,
+      "what": "the steps' width"
+    }
+  },
+  "instance": [
+    "width",
+    "depth",
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.platform",
+    "args": {
+      "width": "$width",
+      "depth": "$depth",
+      "height": "$height",
+      "steps": "$steps",
+      "step_width": "$step_width"
+    }
+  }
+}

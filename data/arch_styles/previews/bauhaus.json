@@ -1,0 +1,15 @@
+{
+ "id": "bauhaus",
+ "hash": "0625ea18fa6baadd",
+ "name": "Bauhaus (glass workshop and white blocks)",
+ "name_zh": "包豪斯（玻璃车间和白色体块）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "pilotis: 0, needs at least 0.5 (0.5 short)"
+ ],
+ "fit": "style_fit bauhaus: 3 of 4 pass\n  FAIL pilotis 0 (at least 0.5) - lifted on columns; 0, needs at least 0.5 (0.5 short)\n  pass window_wide 10 (at least 3) - ribbon windows\n  pass roof_pitch 0 (at most 3) - a flat roof\n  pass eave_overhang 0 (at most 0.3) - no ornament and no cornice\n",
+ "seconds": 0
+}

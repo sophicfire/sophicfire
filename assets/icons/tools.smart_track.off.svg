@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SmartTrack off: the dashed tracking lines through a point, struck through in red -->
+  <path d="M3 15 H21 M9 3 V21" fill="none" stroke="#1F6FEB" stroke-width="1.25" stroke-dasharray="1.6 1.4"/><circle cx="9" cy="15" r="1.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><path d="M3.5 3.5 L20.5 20.5" stroke="#D64545" stroke-width="2" stroke-linecap="round"/>
+</svg>

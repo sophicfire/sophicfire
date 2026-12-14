@@ -1,0 +1,144 @@
+{
+ "id": "i_arch_06_respace_columns",
+ "category": "architecture",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has a row of five round columns along X, 4000 apart centre to centre, the first at x 0. Respace them 5000 apart: the first stays at x 0, the others move along +X, all on the same line and unchanged in size.",
+ "setup": [
+  "Cylinder 0,0,0 200 3000",
+  "Cylinder 4000,0,0 200 3000",
+  "Cylinder 8000,0,0 200 3000",
+  "Cylinder 12000,0,0 200 3000",
+  "Cylinder 16000,0,0 200 3000",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 5,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column centred at x 0",
+    "center": [
+     0,
+     0,
+     1500
+    ],
+    "size": [
+     400,
+     400,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column centred at x 5000",
+    "center": [
+     5000,
+     0,
+     1500
+    ],
+    "size": [
+     400,
+     400,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column centred at x 10000",
+    "center": [
+     10000,
+     0,
+     1500
+    ],
+    "size": [
+     400,
+     400,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column centred at x 15000",
+    "center": [
+     15000,
+     0,
+     1500
+    ],
+    "size": [
+     400,
+     400,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column centred at x 20000",
+    "center": [
+     20000,
+     0,
+     1500
+    ],
+    "size": [
+     400,
+     400,
+     3000
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Move 16000,0,0 20000,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 12000,0,0 15000,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 8000,0,0 10000,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 4000,0,0 5000,0,0"
+ ]
+}

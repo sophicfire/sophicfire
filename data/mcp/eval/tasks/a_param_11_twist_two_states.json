@@ -1,0 +1,197 @@
+{
+ "id": "a_param_11_twist_two_states",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a twisting tower of 20 floor plates 24000 x 24000 x 300, one every 4000 from z 0, each turned 2 degrees from the one below (no taper: all the same size), baked. Move that baked tower 60000 along X, then change the twist to 4 degrees a floor in the same graph and bake again at the origin, so both states stand side by side for comparison.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 40,
+  "change": [
+   {
+    "label": "total twist doubled (2 -> 4 a floor)",
+    "a": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ],
+     "min_range": [
+      [
+       40000,
+       null
+      ],
+      null,
+      null
+     ]
+    },
+    "b": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ],
+     "max_range": [
+      [
+       null,
+       40000
+      ],
+      null,
+      null
+     ]
+    },
+    "value": "twist",
+    "ratio": [
+     1.9,
+     2.1
+    ],
+    "a_value": [
+     36,
+     40
+    ]
+   },
+   {
+    "label": "same number of plates",
+    "a": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ],
+     "min_range": [
+      [
+       40000,
+       null
+      ],
+      null,
+      null
+     ]
+    },
+    "b": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ],
+     "max_range": [
+      [
+       null,
+       40000
+      ],
+      null,
+      null
+     ]
+    },
+    "value": "count",
+    "ratio": [
+     1,
+     1
+    ],
+    "a_value": [
+     20,
+     20
+    ]
+   }
+  ],
+  "spread": [
+   {
+    "label": "no taper",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "value": "plan_area",
+    "ratio": [
+     1,
+     1.001
+    ],
+    "count": 40
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "template",
+    "name": "twisting_tower",
+    "params": {
+     "floors": 20,
+     "twist": 2,
+     "taper": 1
+    },
+    "bake": true
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  "Move 0,0,0 60000,0,0",
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "params",
+    "values": {
+     "twist": 4
+    },
+    "bake": true
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

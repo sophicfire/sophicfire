@@ -1,0 +1,369 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 8
+     },
+     {
+      "n": 8
+     },
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 0
+     },
+     {
+      "n": 8
+     },
+     {
+      "n": 8
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 20
+     }
+    ],
+    "Z": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "metres": "X,Y,Z",
+    "name": "corners"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "crv.polyline",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Closed": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "plan"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "xf.move",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Motion": [
+     {
+      "v": [30, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Motion",
+    "name": "second"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "xf.move",
+   "x": 520,
+   "y": 150,
+   "values": {
+    "Motion": [
+     {
+      "v": [60, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Motion",
+    "name": "third"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.extrude",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Direction": [
+     {
+      "v": [0, 0, -3]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Direction",
+    "name": "walls"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "arch.roof",
+   "x": 520,
+   "y": 300,
+   "values": {
+    "Fascia": [
+     {
+      "n": 0.20000000000000001
+     }
+    ],
+    "Overhang": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Type": [
+     {
+      "t": "hip"
+     }
+    ]
+   },
+   "props": {
+    "metres": "Overhang,Fascia",
+    "name": "hip"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "arch.roof",
+   "x": 780,
+   "y": 150,
+   "values": {
+    "Fascia": [
+     {
+      "n": 0.20000000000000001
+     }
+    ],
+    "Overhang": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Type": [
+     {
+      "t": "gable"
+     }
+    ]
+   },
+   "props": {
+    "metres": "Overhang,Fascia",
+    "name": "gable"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "arch.roof",
+   "x": 780,
+   "y": 300,
+   "values": {
+    "Fascia": [
+     {
+      "n": 0.20000000000000001
+     }
+    ],
+    "Overhang": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Type": [
+     {
+      "t": "hip-and-gable"
+     }
+    ]
+   },
+   "props": {
+    "metres": "Overhang,Fascia",
+    "name": "xieshan"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "native:Environment/sun.path",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "End Day": [
+     {
+      "i": 21
+     }
+    ],
+    "End Month": [
+     {
+      "i": 12
+     }
+    ],
+    "Latitude": [
+     {
+      "n": 31.199999999999999
+     }
+    ],
+    "Longitude": [
+     {
+      "n": 121.5
+     }
+    ],
+    "Start Day": [
+     {
+      "i": 21
+     }
+    ],
+    "Start Month": [
+     {
+      "i": 12
+     }
+    ],
+    "Time Zone": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "sun"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "env.sun_hours_faces",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "hours"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Polyline",
+   "to": 3,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Polyline",
+   "to": 4,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Polyline",
+   "to": 5,
+   "in": "Base"
+  },
+  {
+   "from": 3,
+   "out": "Geometry",
+   "to": 5,
+   "in": "Base"
+  },
+  {
+   "from": 4,
+   "out": "Geometry",
+   "to": 5,
+   "in": "Base"
+  },
+  {
+   "from": 2,
+   "out": "Polyline",
+   "to": 6,
+   "in": "Outline"
+  },
+  {
+   "from": 3,
+   "out": "Geometry",
+   "to": 7,
+   "in": "Outline"
+  },
+  {
+   "from": 4,
+   "out": "Geometry",
+   "to": 8,
+   "in": "Outline"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 10,
+   "in": "Mesh"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 10,
+   "in": "Mesh"
+  },
+  {
+   "from": 8,
+   "out": "Mesh",
+   "to": 10,
+   "in": "Mesh"
+  },
+  {
+   "from": 9,
+   "out": "Vectors",
+   "to": 10,
+   "in": "Sun"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Plan at the wall top",
+   "members": [1, 2, 3, 4, 5],
+   "note": "Six corners, a closed polyline 3 m up; two copies along x; the walls extruded down from all three.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Roofs",
+   "members": [6, 7, 8],
+   "note": "Roof: hip, gable (wing ends stand up), hip-and-gable. Each face carries kind, pitch, downhill, aspect, area and edge; groups slope / gable / fascia / soffit.",
+   "colour": "#c9a27e"
+  },
+  {
+   "name": "Sun on the roofs",
+   "members": [9, 10],
+   "note": "Winter solstice, Shanghai: hours of sun on every roof face, as the face attribute sun_hours (Roof's Mesh output: the same faces with the same attributes, cut into triangles).",
+   "colour": "#e8cf7a"
+  }
+ ]
+}

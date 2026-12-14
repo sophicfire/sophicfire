@@ -1,0 +1,15 @@
+{
+ "id": "romanesque",
+ "hash": "ca8f08debd2df48c",
+ "name": "Romanesque",
+ "name_zh": "罗马风",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "roof_pitch: 19.5, needs at least 25 (5.53 short)"
+ ],
+ "fit": "style_fit romanesque: 3 of 4 pass\n  pass arched_openings 1 (at least 0.5) - round-arched window heads\n  pass window_ratio 0.0785 (at most 0.18) - small openings in a heavy wall\n  pass wall_thickness 1.2 (at least 0.8) - thick walls\n  FAIL roof_pitch 19.5 (at least 25, at most 45) - moderate gable roofs; 19.5, needs at least 25 (5.53 short)\n",
+ "seconds": 0
+}

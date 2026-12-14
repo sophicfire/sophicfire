@@ -1,0 +1,43 @@
+{
+ "id": "b29_20_export",
+ "category": "files",
+ "source": "batch 29 task 20 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "Make a box 10 x 10 x 10 and a sphere of radius 5 beside it, then export the whole model as STL to {OUT}/model.stl and as OBJ to {OUT}/model.obj.",
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "files": [
+   {
+    "path": "{OUT}/model.stl",
+    "min_bytes": 1000
+   },
+   {
+    "path": "{OUT}/model.obj",
+    "min_bytes": 1000,
+    "contains": "v "
+   }
+  ]
+ },
+ "notes": "Needs the Full permission; the runner (or the user) answers DNURBS's question to allow each file command.",
+ "reference": [
+  "Box 0,0,0 10,10,0 10",
+  "Sphere 20,5,5 5",
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ExportAll {OUT}/model.stl"
+   },
+   "answer": "Yes"
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ExportAll {OUT}/model.obj"
+   },
+   "answer": "Yes"
+  }
+ ]
+}

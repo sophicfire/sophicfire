@@ -1,0 +1,172 @@
+{
+ "id": "h_edit_04_taller_table",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a table: a top 1200 x 800 x 30 whose upper face is at z 730, and four separate legs 50 x 50. Make the table 750 high (upper face at z 750): the top keeps its 30 thickness, the legs get longer and still reach the floor (z 0), and nothing moves sideways.",
+ "setup": [
+  "Box 0,0,700 1200,800,700 30",
+  "Box 50,50,0 100,100,0 700",
+  "Box 1100,50,0 1150,100,0 700",
+  "Box 50,700,0 100,750,0 700",
+  "Box 1100,700,0 1150,750,0 700",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 5,
+  "objects": [
+   {
+    "label": "top at z 720..750",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     720
+    ],
+    "size": [
+     1200,
+     800,
+     30
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "leg at 50,50, z 0..720",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     50,
+     50,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     720
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "leg at 1100,50, z 0..720",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     1100,
+     50,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     720
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "leg at 50,700, z 0..720",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     50,
+     700,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     720
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "leg at 1100,700, z 0..720",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     1100,
+     700,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     720
+    ],
+    "tol": 0.05
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,20",
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 2,
+    "faces": [
+     1
+    ],
+    "distance": 20
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 3,
+    "faces": [
+     1
+    ],
+    "distance": 20
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 4,
+    "faces": [
+     1
+    ],
+    "distance": 20
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 5,
+    "faces": [
+     1
+    ],
+    "distance": 20
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "Scale1D 0,0,0 0,0,730 0,0,750"
+ ]
+}

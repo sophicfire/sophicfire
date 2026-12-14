@@ -1,0 +1,235 @@
+{
+ "id": "a_chg_06_thicker_outer_walls",
+ "category": "architecture",
+ "aspect": "scale",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This one-storey house (14000 x 6000, +Y is north) is modelled with DNURBS's architecture objects: walls, rooms, doors and windows. Its three rooms lie in a row from west to east: Living, Study, Bedroom. Make the outer walls 300 thick for better insulation, keeping the house's outside dimensions; the partitions stay 100 thick.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 1,
+    "storey_height": 3000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      14000,
+      6000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      5000,
+      200
+     ],
+     [
+      5000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      10000,
+      200
+     ],
+     [
+      10000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     2500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Study",
+    "use": "study",
+    "at": [
+     7500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bedroom",
+    "use": "bedroom",
+    "at": [
+     12000,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Living",
+    "side": "S",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Living",
+     "Study"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Study",
+     "Bedroom"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "S",
+    "wwr": 0.3,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "N",
+    "wwr": 0.4,
+    "height": 1500,
+    "sill": 900
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "objects[params.thickness=300]#",
+    "range": [
+     4,
+     4
+    ],
+    "label": "four walls 300 thick"
+   },
+   {
+    "path": "objects[params.thickness=100]#",
+    "range": [
+     2,
+     2
+    ],
+    "label": "the two partitions still 100"
+   }
+  ],
+  "changed": [
+   {
+    "path": "rooms[*].area_m2",
+    "ratio": [
+     0.9,
+     0.99
+    ],
+    "label": "the rooms a little smaller (inside the thicker walls)"
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "summary.walls_box.size",
+    "label": "the outside size of the building as after the setup"
+   },
+   {
+    "path": "rooms#"
+   },
+   {
+    "path": "summary.doors"
+   },
+   {
+    "path": "summary.windows"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "params": {
+     "thickness": 300
+    }
+   }
+  }
+ ],
+ "reference_plain": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "ArchSet Thickness=300"
+ ]
+}

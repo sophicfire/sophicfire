@@ -1,0 +1,15 @@
+{
+ "id": "kunio-maekawa",
+ "hash": "2fd0f7dcd8377670",
+ "name": "Kunio Maekawa",
+ "name_zh": "前川国男",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "pilotis: 0.24, allows at most 0.1 (0.14 over)"
+ ],
+ "fit": "style_fit kunio-maekawa: 3 of 4 pass\n  pass eave_overhang 2.19 (at least 2) - one deep heavy eave\n  pass window_ratio 0.227 (at most 0.35) - tiled walls more than glass\n  pass roof_pitch 0 (at most 5) - a flat roof behind the eave\n  FAIL pilotis 0.24 (at most 0.1) - sits low on the ground; 0.24, allows at most 0.1 (0.14 over)\n",
+ "seconds": 0.01
+}

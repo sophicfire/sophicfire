@@ -1,0 +1,240 @@
+{
+ "id": "im_07_socket_post",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: built for this task",
+ "prompt": "The image {IMAGES}/im_07_socket_post.png shows an object, rendered by DNURBS. It is 400 high. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the height you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; its open edges; its symmetry; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [435.799, -714.279, 592.219], target [0, -17, 200], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "im_07_socket_post",
+  "view": "Perspective",
+  "known": {
+   "what": "height",
+   "axis": "z",
+   "value": 400
+  },
+  "original": {
+   "size": [
+    161.78,
+    146,
+    400
+   ],
+   "masses": 4,
+   "holes": 0,
+   "openings": 3
+  },
+  "points": "im_07_socket_post.points.json",
+  "file": "im_07_socket_post.png",
+  "camera": {
+   "eye": [
+    435.799,
+    -714.279,
+    592.219
+   ],
+   "target": [
+    0.0,
+    -17.0,
+    200.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "post",
+     "methods": [
+      "subd"
+     ]
+    },
+    {
+     "label": "balls",
+     "methods": [
+      "primitive",
+      "revolve"
+     ]
+    }
+   ],
+   "also": [
+    "array"
+   ]
+  },
+  "image_model": {
+   "masses": [
+    4,
+    4
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "openings": [
+    3,
+    3
+   ],
+   "symmetry": {
+    "plane": "x",
+    "max": 0.02
+   },
+   "deviation": {
+    "mean": 0.03,
+    "p90": 0.08
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a tall soft post; near its top three short sockets grow out of it, 120 degrees apart, each holding a ball in its open mouth; the balls stand out of the sockets by more than half",
+      "ratios": {
+       "whole.w/whole.h": 0.3
+      },
+      "unsure": [
+       "how far the sockets wrap the balls"
+      ]
+     },
+     {
+      "level": "masses",
+      "what": "a SubD cylinder (6 round, 10 high); the sockets grown out of three faces of one row by extruding them twice",
+      "name": "post",
+      "params": {
+       "★socket reach": 30,
+       "row": 7
+      },
+      "why": "the sockets are part of the post's cage: they can be grown or reshaped without joins"
+     },
+     {
+      "level": "masses",
+      "what": "three spheres, one in each socket's mouth",
+      "name": "balls",
+      "params": {
+       "★radius": 22
+      },
+      "depends": [
+       "post"
+      ]
+     },
+     {
+      "level": "details",
+      "what": "open each socket's end (delete its end face) so the ball sits in a mouth",
+      "inputs": [
+       "the three end faces of the sockets"
+      ]
+     },
+     {
+      "level": "commands",
+      "what": "SubDCylinder, select_parts + ExtrudeSubD x2, Delete, Sphere x3"
+     }
+    ]
+   }
+  },
+  "SubDCylinder AroundFaces=6 VerticalFaces=10 Caps=Yes 0,0,0 30 400",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "faces": [
+     42,
+     44,
+     46
+    ]
+   }
+  },
+  "ExtrudeSubD Mode=Region 15",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "faces": [
+     42,
+     44,
+     46
+    ]
+   }
+  },
+  "ExtrudeSubD Mode=Region 15",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "faces": [
+     42,
+     44,
+     46
+    ]
+   }
+  },
+  "Delete",
+  "Sphere 58.89,34,300 22",
+  "Sphere -58.89,34,300 22",
+  "Sphere 0,-68,300 22",
+  "SelNone"
+ ],
+ "change": {
+  "prompt": "Make the sockets wrap more of the balls: their rims reaching out past the balls' middles. Change the model you built; keep everything else as it is.",
+  "reference": [
+   {
+    "tool": "select_parts",
+    "args": {
+     "id": 1,
+     "kind": "vertices",
+     "where": {
+      "boundary": true
+     }
+    }
+   },
+   "Scale 0,0,300 1.2"
+  ],
+  "wrong": [
+   {
+    "tool": "select",
+    "args": {
+     "ids": [
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "Scale 0,0,300 1.2"
+  ],
+  "expect": {
+   "changed": [
+    {
+     "path": "kinds.subd.area",
+     "ratio": [
+      1.03,
+      2.0
+     ],
+     "label": "the sockets grew"
+    }
+   ],
+   "unchanged": [
+    {
+     "path": "kinds.brep.count",
+     "label": "three balls"
+    },
+    {
+     "path": "kinds.brep.volume",
+     "rel": 0.002,
+     "label": "the balls as they were"
+    },
+    {
+     "path": "whole.size.z",
+     "rel": 0.01
+    },
+    {
+     "path": "openings",
+     "label": "three open mouths"
+    }
+   ]
+  }
+ },
+ "notes": "Built for this task in the spirit of the guide's cages method (get_guide cages): sockets grown from the post's cage, their ends opened."
+}

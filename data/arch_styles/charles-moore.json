@@ -1,0 +1,304 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "charles-moore",
+  "parent": "postmodern",
+  "about": {
+    "name": "Charles Moore",
+    "name_zh": "查尔斯·摩尔",
+    "aliases": [
+      "Moore",
+      "Charles W. Moore",
+      "MLTW",
+      "Moore Lyndon Turnbull Whitaker",
+      "查尔斯·W·摩尔"
+    ],
+    "period": "1962-1993",
+    "region": "United States",
+    "summary": "Timber sheds with steep single-pitch roofs and stage-set screens: layered cutout walls, bright colour and light, a fountain or arcade of thin flat classical pieces.",
+    "summary_zh": "木构棚屋，陡的单坡屋顶和舞台布景般的屏墙：层层镂空的墙、亮色与光，或是扁平薄片古典元素构成的喷泉和拱廊。",
+    "differs": "Timber sheds under steep single-pitch roofs, fronted by layered cutout screen walls with big round and square holes. Against Venturi there are several layers of screens, not one flat sign; against Graves the pieces are light boards and colour, not massive pilasters.",
+    "differs_zh": "陡单坡屋顶下的木棚子，前面是几层镂空屏墙，开着大圆洞和方洞。和文丘里比，是几层屏，不是一块平招牌；和格雷夫斯比，构件是轻的板和颜色，不是厚重的壁柱。",
+    "principles": [
+      "Place-making: a building gives people somewhere to be, with rooms inside rooms (aedicules).",
+      "Simple barn-like sheds under steep shed roofs, clad plainly in timber boards.",
+      "Layered cutout screens and supergraphics play with light and depth inside and out.",
+      "Classical pieces are a stage set: thin, colourful, lit with neon, for fun and memory.",
+      "Pleasure and the body's experience matter more than doctrine."
+    ],
+    "architects": [
+      "Charles Moore",
+      "Donlyn Lyndon",
+      "William Turnbull",
+      "Richard Whitaker"
+    ],
+    "keywords": [
+      "charles moore",
+      "moore",
+      "mltw",
+      "sea ranch",
+      "piazza d'italia",
+      "aedicule",
+      "supergraphics",
+      "查尔斯·摩尔",
+      "海滨牧场",
+      "意大利广场",
+      "布景"
+    ],
+    "related": [
+      "postmodern",
+      "robert-venturi",
+      "farmhouse",
+      "new-vernacular"
+    ],
+    "works": [
+      {
+        "name": "Sea Ranch Condominium",
+        "year": "1965",
+        "place": "Sonoma County, California",
+        "features": [
+          "Redwood-board sheds under steep single-pitch roofs clustered on a windy coastal meadow, no eaves, a few deep bay windows"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "shed",
+            "pitch": 40,
+            "overhang": 0.1
+          },
+          "composition": {
+            "tripartite": false,
+            "cornice": 0,
+            "symmetry": false,
+            "string_course": false,
+            "ends": "none",
+            "window_ratio": 0.15
+          },
+          "elements": {
+            "colonnade": "none",
+            "list": []
+          },
+          "materials": {
+            "wall": {
+              "name": "weathered redwood boards",
+              "colour": "#7a6250"
+            },
+            "roof": {
+              "name": "weathered redwood boards",
+              "colour": "#6c5a4b"
+            }
+          },
+          "site": {
+            "terrain": "waterside",
+            "grounding": "flush"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "weathered redwood boards",
+                "orientation": "vertical",
+                "spacing": 0.15,
+                "size": 0.03,
+                "offset": 0.05
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Piazza d'Italia",
+        "year": "1978",
+        "place": "New Orleans",
+        "features": [
+          "Layered curved screens of thin steel columns in every order, lit with neon, round a fountain shaped like the map of Italy"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "all",
+            "list": [
+              "tuscan",
+              "ionic",
+              "corinthian",
+              "entablature"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "wall_plates",
+                "name": "layered screens of thin classical pieces",
+                "mode": "freestanding",
+                "count": 4,
+                "height": 0.6,
+                "offset": 2.5,
+                "thickness": 0.2
+              },
+              {
+                "op": "big_holes",
+                "name": "arched cutouts",
+                "shape": "round",
+                "size": 3.0,
+                "offset": 1.0,
+                "thickness": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kresge College",
+        "year": "1974",
+        "place": "Santa Cruz",
+        "features": [
+          "A white and coloured village of thin wall screens along a winding street through the redwoods"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "cutout screen walls along a street",
+                "shape": "mixed",
+                "size": 2.5,
+                "offset": 1.5,
+                "thickness": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Moore House",
+        "year": "1962",
+        "place": "Orinda, California",
+        "features": [
+          "A small square pavilion with a pyramid roof on timber columns and two aedicules inside"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of American postmodernism and books on place-making co-written by the architect (principles only)",
+      "Monographs on the firm's work"
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.0,
+    "typical_height": 2.8,
+    "top_height": 3.6,
+    "window_shape": 1.0
+  },
+  "composition": {
+    "tripartite": false,
+    "cornice": 0,
+    "string_course": false,
+    "symmetry": false,
+    "entrance": "auto",
+    "ends": "none",
+    "vertical_align": false,
+    "window": "punched",
+    "window_ratio": 0.2
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": [
+      "arched-window"
+    ],
+    "_gaps": [
+      "layered cutout screen walls",
+      "supergraphics painted inside and out",
+      "aedicules (rooms within rooms)"
+    ]
+  },
+  "roof": {
+    "type": "shed",
+    "pitch": 35,
+    "overhang": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "redwood boards",
+      "colour": "#8a6a52"
+    },
+    "roof": {
+      "name": "timber shingles",
+      "colour": "#6e5a4a"
+    },
+    "trim": {
+      "name": "bright yellow paint",
+      "colour": "#e2b53a"
+    },
+    "base": {
+      "name": "timber",
+      "colour": "#7a5d47"
+    },
+    "plinth": {
+      "name": "meadow",
+      "colour": "#8a8a5a"
+    },
+    "prompt": "timber-board sheds under steep single-pitch roofs, a cut-out coloured screen wall, bright supergraphic stripes inside, coastal meadow, fog lifting"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 25,
+        "what": "steep single-pitch roofs",
+        "what_zh": "陡的单坡屋顶"
+      },
+      {
+        "measure": "round_openings",
+        "min": 1,
+        "what": "big round cutouts in screens",
+        "what_zh": "屏上的大圆洞"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "boarded walls, few windows",
+        "what_zh": "木板墙，窗少"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 0.5,
+        "what": "screen walls stand off the shed",
+        "what_zh": "屏墙离开棚子立着"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "big_holes",
+        "name": "a cutout screen wall in front",
+        "shape": "mixed",
+        "size": 3.0,
+        "offset": 1.5,
+        "thickness": 0.2,
+        "on": "front"
+      },
+      {
+        "op": "wall_plates",
+        "name": "free screen walls layered in front",
+        "mode": "freestanding",
+        "count": 2,
+        "height": 0.7,
+        "offset": 3.0,
+        "thickness": 0.2
+      },
+      {
+        "op": "stick_lattice",
+        "name": "redwood boards",
+        "orientation": "vertical",
+        "spacing": 0.15,
+        "size": 0.03,
+        "offset": 0.05,
+        "levels": "upper",
+        "on": "E W"
+      }
+    ]
+  }
+}

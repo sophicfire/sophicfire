@@ -1,0 +1,207 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "folded_plate",
+  "name": "Folded plate (FoldedShell)",
+  "name_zh": "折板（FoldedShell）",
+  "family": "plate",
+  "always": false,
+  "summary": "Flat plates folded into ridges and valleys, deep enough to span; FoldedShell draws one from centrelines.",
+  "summary_zh": "平板折成脊和谷，靠折出来的高度跨越；FoldedShell 可以从中心线生成。",
+  "why": "a form made of flat or gently curved facets can span as folded plates, each fold a deep beam.",
+  "why_zh": "由平面或微曲小面组成的形态可以做折板，每道折都是一根深梁。",
+  "fit": {
+    "curvature": {
+      "positive": 0.3,
+      "negative": 0.2,
+      "single": 0.6,
+      "flat": 0.5
+    },
+    "span_m": {
+      "min": 4,
+      "best": [
+        8,
+        40
+      ],
+      "max": 60
+    },
+    "rise_span": {
+      "min": 0.0,
+      "best": [
+        0.05,
+        0.6
+      ],
+      "max": 1.2
+    },
+    "support": {
+      "edge": 1.0,
+      "points": 0.4,
+      "little": -0.4,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.4
+    },
+    "floors": -0.3,
+    "central_opening": -0.3,
+    "deviation": 0.0,
+    "mixed": 0.0,
+    "fragmented": 0.2
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "span_m",
+        "op": ">",
+        "value": 40
+      },
+      "text": "A {span} span needs deep folds: check the headroom.",
+      "text_zh": "跨度 {span} 要很深的折：看净高够不够。"
+    },
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 5
+      },
+      "text": "The {cantilever} cantilever: the folds must be stiffened at the support.",
+      "text_zh": "悬挑 {cantilever}：折板在支座处要加强。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Smooth domes and saddles meant to look smooth; very long spans.",
+      "text_zh": "要看起来光滑的穹顶和马鞍；超大跨度。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "concrete",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Plate thickness",
+          "member_zh": "板厚",
+          "of": "fixed",
+          "mm": [
+            80,
+            150
+          ]
+        },
+        {
+          "member": "Fold depth",
+          "member_zh": "折高",
+          "of": "span",
+          "divisor": [
+            10,
+            20
+          ],
+          "min_mm": 400
+        }
+      ]
+    },
+    {
+      "material": "timber",
+      "sizes": [
+        {
+          "member": "CLT plate thickness",
+          "member_zh": "CLT 板厚",
+          "of": "fixed",
+          "mm": [
+            100,
+            200
+          ]
+        },
+        {
+          "member": "Fold depth",
+          "member_zh": "折高",
+          "of": "span",
+          "divisor": [
+            8,
+            15
+          ],
+          "min_mm": 400
+        }
+      ]
+    },
+    {
+      "material": "steel",
+      "sizes": [
+        {
+          "member": "Folded plate thickness",
+          "member_zh": "钢折板厚",
+          "of": "fixed",
+          "mm": [
+            8,
+            20
+          ]
+        },
+        {
+          "member": "Fold depth",
+          "member_zh": "折高",
+          "of": "span",
+          "divisor": [
+            12,
+            20
+          ],
+          "min_mm": 300
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Fold depth"
+        ],
+        "what": "the folds' depth (the roof's structural zone)",
+        "what_zh": "折的高度（屋面的结构空间）"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.4
+      },
+      "support_spacing_m": {
+        "max": 30
+      },
+      "span_m": {
+        "max": 40
+      }
+    }
+  },
+  "draw": {
+    "grid": "ridge and valley lines (FoldedShell)",
+    "members": "plates",
+    "supports": "diaphragms or frames at the ends"
+  },
+  "references": [
+    {
+      "name": "Cadet Chapel, US Air Force Academy",
+      "author": "SOM (Walter Netsch)",
+      "year": 1962,
+      "note": "Folded tetrahedra of steel and glass.",
+      "note_zh": "钢和玻璃的折叠四面体。",
+      "why": "Repeated folded tetrahedra give the depth that spans; the folds are also the image.",
+      "why_zh": "重复的折叠四面体提供跨越需要的高度，折线本身就是形象。"
+    },
+    {
+      "name": "UNESCO Headquarters conference hall, Paris",
+      "author": "Marcel Breuer, Pier Luigi Nervi",
+      "year": 1958,
+      "note": "Folded concrete walls and roof.",
+      "note_zh": "折板混凝土墙和屋面。",
+      "why": "Thin concrete made stiff by its folds alone: the fold is the beam.",
+      "why_zh": "薄混凝土只靠折起来就有刚度：折线就是梁。"
+    },
+    {
+      "name": "Yokohama International Port Terminal",
+      "author": "Foreign Office Architects",
+      "year": 2002,
+      "note": "Folded steel plates carry a walkable landscape roof.",
+      "note_zh": "折叠钢板托起一片可以走的地景屋面。",
+      "why": "Folds of steel plate, like origami girders, make both the deck and the space under it.",
+      "why_zh": "钢板像折纸一样折成梁，同时做出屋面和下面的空间。"
+    }
+  ]
+}

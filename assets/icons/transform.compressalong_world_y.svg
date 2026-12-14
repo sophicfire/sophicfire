@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Compress along World Y: a box with two blue arrows pressing in along Y (the globe: world axes) -->
+  <rect x="8.6" y="8.6" width="6.8" height="6.8" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M4.58 19.42 L8.46 15.54 M8.46 19.21 L8.46 15.54 L4.79 15.54" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19.42 4.58 L15.54 8.46 M15.54 4.79 L15.54 8.46 L19.21 8.46" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2 2 L4 4.5 L6 2 M4 4.5 V7" fill="none" stroke="#1E9E5A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#2B2F36" stroke-width="0.9"><circle cx="19.5" cy="19.5" r="3" fill="#FFFFFF"/><ellipse cx="19.5" cy="19.5" rx="1.35" ry="3"/><path d="M16.5 19.5 H22.5"/></g>
+</svg>

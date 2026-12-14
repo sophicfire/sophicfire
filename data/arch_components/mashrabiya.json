@@ -1,0 +1,56 @@
+{
+  "id": "mashrabiya",
+  "kind": "screen",
+  "family": "islamic",
+  "name": "Mashrabiya",
+  "name_zh": "格屏（mashrabiya）",
+  "describe": "A mashrabiya: a lattice screen of turned spindles on a square grid with a bead at each crossing (rule grid; no star patterns).",
+  "describe_zh": "木格屏：方格上的车削木条，交点一颗珠（规则网格，不做星形纹）。",
+  "aliases": [
+    "mashrabiya",
+    "lattice-screen",
+    "格屏"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 6,
+      "what": "its width"
+    },
+    "height": {
+      "type": "number",
+      "default": 8,
+      "what": "its height"
+    },
+    "cell": {
+      "type": "number",
+      "default": 0.35,
+      "what": "the grid"
+    },
+    "bar": {
+      "type": "number",
+      "default": 0.06,
+      "what": "a spindle"
+    }
+  },
+  "instance": [
+    "width",
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.mashrabiya",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "cell": "$cell",
+      "bar": "$bar"
+    }
+  }
+}

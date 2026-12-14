@@ -1,0 +1,187 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "jiangnan",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Jiangnan houses and gardens",
+    "name_zh": "江南民居和园林",
+    "period": "Ming and Qing",
+    "region": "Suzhou, Hangzhou, the lower Yangtze",
+    "summary": "Light whitewashed houses with grey tile along canals, timber fronts with lattice windows, open corridors and pavilions, leak windows in garden walls.",
+    "summary_zh": "沿河轻盈的粉墙黛瓦，木构的门面和格扇窗，开敞的游廊和亭子，园墙上的漏窗。",
+    "principles": [
+      "Lightness and openness: slender timber frames, thin walls, large lattice openings to courts and water.",
+      "White walls and grey tile; dark timber; colour is quiet.",
+      "Houses line canals with steps down to the water; gardens borrow views and frame them through doorways and leak windows.",
+      "Roof corners sweep up sharply (water-chestnut corners) on garden pavilions; houses keep simple gables.",
+      "Sequence and surprise: winding corridors, small courts, changing views."
+    ],
+    "architects": ["Ji Cheng (garden designer, author of Yuanye)", "Zhang Nanyuan"],
+    "keywords": [
+      "jiangnan",
+      "suzhou",
+      "water town",
+      "canal",
+      "garden",
+      "pavilion",
+      "leak window",
+      "江南",
+      "苏州",
+      "水乡",
+      "园林",
+      "粉墙黛瓦",
+      "漏窗",
+      "游廊"
+    ],
+    "related": ["huizhou", "chinese-courtyard", "lingnan"],
+    "works": [
+      {
+        "name": "Humble Administrator's Garden (Zhuozheng Yuan)",
+        "year": "1509 onward",
+        "place": "Suzhou, Jiangsu",
+        "features": ["halls and pavilions scattered round ponds", "corridors and bridges linking views"]
+      },
+      {
+        "name": "Zhouzhuang water town",
+        "year": "Ming and Qing",
+        "place": "Kunshan, Jiangsu",
+        "features": ["houses with steps to canals", "stone arch bridges"]
+      },
+      {
+        "name": "Liu Yuan (Lingering Garden)",
+        "year": "1593 onward",
+        "place": "Suzhou, Jiangsu",
+        "features": ["a long corridor with dozens of leak windows", "courtyards of rock and bamboo"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words).",
+      "Ji Cheng, Yuanye (1631) as a historical text on gardens (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.6,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "wall": 0.3,
+    "window_shape": 1.0
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 7
+  },
+  "composition": {
+    "window": "lattice",
+    "window_ratio": 0.55,
+    "ends": "solid"
+  },
+  "elements": {
+    "colonnade": "front",
+    "colonnade_depth": 1.2,
+    "column": 0.25,
+    "list": ["eave-columns", "e-fang", "tile-rolls", "lattice-doors", "leak-window", "flying-corners"],
+    "_gaps": [
+      "leak windows placed in garden walls (the type builds alone)",
+      "water-chestnut sharply upturned corners (flying-corner is the northern shape)",
+      "steps to the water"
+    ]
+  },
+  "roof": {
+    "curve": 0.7,
+    "type": "gable",
+    "pitch": 30,
+    "overhang": 0.7,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "whitewash", "colour": "#f0eee8"},
+    "base": {"name": "grey stone", "colour": "#9fa09b"},
+    "trim": {"name": "dark brown timber", "colour": "#4a3528"},
+    "column": {"name": "chestnut timber", "colour": "#5b3d2b"},
+    "frame": {"name": "brown timber lattice", "colour": "#4b3426"},
+    "roof": {"name": "grey tile", "colour": "#4a4d50"},
+    "glass": {"name": "paper and shell", "colour": "#e8e0c8", "transparency": 0.2},
+    "plinth": {"name": "granite", "colour": "#aaa79f"},
+    "prompt": "Jiangnan water town, whitewashed walls and grey tiles over a canal, timber lattice windows, willow, soft rain light"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.4,
+    "plinth_margin": 0.4,
+    "terrain": "waterside"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 35,
+        "what": "light pitched tile roofs",
+        "what_zh": "轻巧的瓦坡屋面"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.5,
+        "what": "eaves reaching out",
+        "what_zh": "屋檐出挑"
+      },
+      {
+        "measure": "court_count",
+        "min": 2,
+        "what": "courts one behind the other",
+        "what_zh": "一进一进的院子"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.05,
+        "what": "courts and sky-wells",
+        "what_zh": "院子和天井"
+      },
+      {
+        "measure": "storeys",
+        "max": 2,
+        "what": "one or two storeys",
+        "what_zh": "一两层"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "court_share": 0.25,
+    "ring_depth": 7,
+    "courts": 2,
+    "size_min": 12,
+    "size_max": 40,
+    "what": "one- and two-storey halls round courts one behind the other",
+    "what_zh": "一两层的厅堂，一进一进的院子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "name": "a small light well",
+        "size": 0.22
+      },
+      {
+        "op": "stick_lattice",
+        "name": "lattice windows upstairs",
+        "orientation": "crossed",
+        "spacing": 0.25,
+        "size": 0.05,
+        "offset": 0.15,
+        "levels": "upper",
+        "on": "front back"
+      },
+      {
+        "op": "deep_eaves",
+        "name": "light eaves",
+        "depth": 0.9,
+        "thickness": 0.12
+      }
+    ]
+  }
+}

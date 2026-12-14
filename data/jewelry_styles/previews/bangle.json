@@ -1,0 +1,22 @@
+{
+ "id": "bangle",
+ "hash": "4968ddd3400f8989",
+ "name": "Bangle",
+ "name_zh": "手镯",
+ "kind": "type",
+ "metal": "Gold 18K yellow",
+ "passed": 3,
+ "total": 3,
+ "pieces": [
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 34.170000000000002,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 0.02
+}

@@ -1,0 +1,139 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     }
+    ],
+    "X Count": [
+     {
+      "i": 3
+     }
+    ],
+    "Y": [
+     {
+      "n": 10
+     }
+    ],
+    "Y Count": [
+     {
+      "i": 3
+     }
+    ],
+    "Z": [
+     {
+      "n": 10
+     }
+    ],
+    "Z Count": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "box"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "mesh.catmull_clark",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Level": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "smooth"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 1.5
+     }
+    ]
+   },
+   "props": {
+    "name": "height"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "attr.code",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Code": [
+     {
+      "t": "t = addpoint(P + N * A)\nfirst = -1\nprev = -1\nfor j in points {\n    if prev >= 0 { addface(prev, j, t) } else { first = j }\n    prev = j\n}\naddface(prev, first, t)\nremove()\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "face"
+     }
+    ]
+   },
+   "props": {
+    "name": "spikes"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 2,
+   "in": "Mesh"
+  },
+  {
+   "from": 2,
+   "out": "Mesh",
+   "to": 4,
+   "in": "Geometry"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "A"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Spikes",
+   "members": [1, 2, 3, 4],
+   "note": "addpoint gives a handle; addface joins it to the face's points; remove() drops the face.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

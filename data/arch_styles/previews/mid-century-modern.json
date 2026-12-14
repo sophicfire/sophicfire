@@ -1,0 +1,18 @@
+{
+ "id": "mid-century-modern",
+ "hash": "e82c53b1dfc1d5cf",
+ "name": "Mid-century modern (glass walls and warm timber)",
+ "name_zh": "中世纪现代（玻璃墙和暖木头）",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 4,
+ "misses": [
+  "pilotis: 0, needs at least 0.5 (0.5 short)",
+  "window_wide: 1.71, needs at least 3 (1.29 short)",
+  "roof_pitch: 8, allows at most 3 (5 over)",
+  "eave_overhang: 1.5, allows at most 0.3 (1.2 over)"
+ ],
+ "fit": "style_fit mid-century-modern: 0 of 4 pass\n  FAIL pilotis 0 (at least 0.5) - lifted on columns; 0, needs at least 0.5 (0.5 short)\n  FAIL window_wide 1.71 (at least 3) - ribbon windows; 1.71, needs at least 3 (1.29 short)\n  FAIL roof_pitch 8 (at most 3) - a flat roof; 8, allows at most 3 (5 over)\n  FAIL eave_overhang 1.5 (at most 0.3) - no ornament and no cornice; 1.5, allows at most 0.3 (1.2 over)\n",
+ "seconds": 0
+}

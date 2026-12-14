@@ -1,0 +1,150 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "node_tool",
+ "id": "tool-placebymode",
+ "name": "Place by mode",
+ "name_zh": "按排法排件",
+ "category": "Node tools",
+ "category_zh": "节点工具",
+ "tags": [
+  "tool",
+  "工具",
+  "PlaceByMode"
+ ],
+ "description": "Places pieces along the picked curves by a mode (fixed, gradient, between, rows ...).",
+ "description_zh": "",
+ "thumbnail": "",
+ "author": "Sophicfire (card 66N-1)",
+ "source": "saved from the node editor as a tool (card 71F)",
+ "payload": {
+  "tool": {
+   "format": "sophicfire-node-tool",
+   "version": 1,
+   "command": "PlaceByMode",
+   "name": "Place by mode",
+   "name_zh": "按排法排件",
+   "description": "Places pieces along the picked curves by a mode (fixed, gradient, between, rows ...).",
+   "description_zh": "",
+   "icon": "generated",
+   "menu": "",
+   "toolbar": false,
+   "live": false,
+   "author": "Sophicfire (card 66N-1)",
+   "inputs": [
+    {
+     "kind": "geometry",
+     "node": 2,
+     "name": "Curves",
+     "label": "Curves"
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Scale",
+     "name": "Scale",
+     "label": "Scale",
+     "default": "Auto",
+     "choices": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ],
+     "values": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Where",
+     "name": "Where",
+     "label": "Where",
+     "default": "Along",
+     "choices": [
+      "Along",
+      "Crossings",
+      "Both"
+     ],
+     "values": [
+      "Along",
+      "Crossings",
+      "Both"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Mode",
+     "name": "Mode",
+     "label": "Mode",
+     "default": "Auto",
+     "choices": [
+      "Auto",
+      "Fixed",
+      "Gradient",
+      "Specified",
+      "Between",
+      "Crossings",
+      "Anchors",
+      "Rectangle",
+      "Staggered",
+      "Range",
+      "Carats"
+     ],
+     "values": [
+      "Auto",
+      "Fixed",
+      "Gradient",
+      "Specified",
+      "Between",
+      "Crossings",
+      "Anchors",
+      "Rectangle",
+      "Staggered",
+      "Range",
+      "Carats"
+     ]
+    }
+   ],
+   "graph": {
+    "format": "dnurbs-nodes",
+    "version": 3,
+    "lengths": "model",
+    "nodes": [
+     {
+      "id": 1,
+      "kind": "place.along",
+      "x": 600,
+      "y": 0
+     },
+     {
+      "id": 2,
+      "kind": "model.pick",
+      "x": 0,
+      "y": 0,
+      "preview": false,
+      "props": {
+       "name": "Curves"
+      }
+     }
+    ],
+    "links": [
+     {
+      "from": 2,
+      "out": "Geometry",
+      "to": 1,
+      "in": "Curves"
+     }
+    ],
+    "groups": []
+   }
+  }
+ }
+}

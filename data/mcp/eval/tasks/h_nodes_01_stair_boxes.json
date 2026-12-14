@@ -1,0 +1,288 @@
+{
+ "id": "h_nodes_01_stair_boxes",
+ "category": "nodes",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "With nodes: a stair of 12 separate boxes, step i (i = 0..11) from x 280*i to 280*(i+1), y 0..1000, and from z 0 up to 175*(i+1). Bake the boxes only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "expect": {
+  "count": 12,
+  "objects": [
+   {
+    "label": "first step",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     280,
+     1000,
+     175
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "sixth step",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     1400,
+     0,
+     0
+    ],
+    "size": [
+     280,
+     1000,
+     1050
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "last step",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     3080,
+     0,
+     0
+    ],
+    "size": [
+     280,
+     1000,
+     2100
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "the others",
+    "kind": "Brep",
+    "closed": true,
+    "count": 9,
+    "min_range": [
+     null,
+     [
+      -0.01,
+      0.01
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ]
+   }
+  ],
+  "bbox": {
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    3360,
+    1000,
+    2100
+   ],
+   "tol": 0.01
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "280"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "12"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Start",
+    "value": "280"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Step",
+    "value": "280"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "12"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Start",
+    "value": "175"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Step",
+    "value": "175"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Count",
+    "value": "12"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 4,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Series",
+    "to": 5,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "Y",
+    "value": "1000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Series",
+    "to": 5,
+    "in": "Z"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.box_2pt"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Point",
+    "to": 6,
+    "in": "A"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Point",
+    "to": 6,
+    "in": "B"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     6
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- VoxelToMesh (DNURBS's own; 2026-11-17: solids): two orange blocks with gaps at the top left, a blue arrow, and one grey closed L-shaped solid with its face edges at the bottom right -->
+  <path d="M6.00 6.10 L8.94 7.80 L6.00 9.50 L3.06 7.80 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M3.06 7.80 L6.00 9.50 L6.00 12.90 L3.06 11.20 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.94 7.80 L6.00 9.50 L6.00 12.90 L8.94 11.20 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M6.00 2.70 L8.94 4.40 L6.00 6.10 L3.06 4.40 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M3.06 4.40 L6.00 6.10 L6.00 9.50 L3.06 7.80 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.94 4.40 L6.00 6.10 L6.00 9.50 L8.94 7.80 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M3.5 16.5 H8.5 M6.7 14.7 L8.5 16.5 L6.7 18.3" fill="none" stroke="#1F6FEB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.50 9.30 L19.14 11.40 L15.50 13.50 L11.86 11.40 Z" fill="#C9CED6" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M11.86 11.40 L15.50 13.50 L15.50 17.70 L11.86 15.60 Z" fill="#A3AAB5" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M19.14 11.40 L15.50 13.50 L15.50 17.70 L19.14 15.60 Z" fill="#7E8693" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M15.50 5.10 L19.14 7.20 L15.50 9.30 L11.86 7.20 Z" fill="#C9CED6" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M11.86 7.20 L15.50 9.30 L15.50 13.50 L11.86 11.40 Z" fill="#A3AAB5" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M19.14 7.20 L15.50 9.30 L15.50 13.50 L19.14 11.40 Z" fill="#7E8693" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M19.14 11.40 L22.77 13.50 L19.14 15.60 L15.50 13.50 Z" fill="#C9CED6" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M15.50 13.50 L19.14 15.60 L19.14 19.80 L15.50 17.70 Z" fill="#A3AAB5" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M22.77 13.50 L19.14 15.60 L19.14 19.80 L22.77 17.70 Z" fill="#7E8693" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

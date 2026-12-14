@@ -1,0 +1,113 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "cargo-ship",
+ "about": {
+  "name": "Cargo ship",
+  "name_zh": "货船",
+  "family": "boat",
+  "group": "boats-big",
+  "aliases": [
+   "freighter",
+   "container ship",
+   "货轮",
+   "集装箱船"
+  ],
+  "summary": "A long, full, box-like hull with its tall deckhouse at the stern and cargo stacked over most of the deck.",
+  "summary_zh": "长而丰满、近乎方的船体，高高的驾驶楼在船尾，甲板大半堆着货。",
+  "features": [
+   "a long, full hull",
+   "the deckhouse at the stern",
+   "cargo over most of the deck",
+   "80 m or more"
+  ],
+  "features_zh": [
+   "长而丰满的船体",
+   "驾驶楼在船尾",
+   "甲板大半是货",
+   "≥ 80 米"
+  ],
+  "differs_from": [
+   "against yacht: the house at the stern, cargo, far longer and fuller"
+  ],
+  "keywords": [
+   "cargo ship",
+   "freighter",
+   "货船"
+  ],
+  "references": [],
+  "test": "length 140 m, beam 22 m",
+  "test_zh": "船长 140 米，船宽 22 米"
+ },
+ "package": {
+  "form": "cargo",
+  "length": 140.0,
+  "width": 22.0,
+  "height": 6.0,
+  "freeboard": 6.0,
+  "draft": 8.0,
+  "deadrise": 2,
+  "bow_share": 0.18,
+  "keel": 0.0,
+  "mast": 0.0,
+  "decks": 5,
+  "house": [
+   8.0,
+   14.0,
+   2.8
+  ],
+  "rows": 1,
+  "seats": [
+   2
+  ],
+  "posture": "upright",
+  "first_row": 128.0,
+  "row_pitch": 1.0,
+  "h30": 0.45,
+  "back_angle": 10,
+  "h_point": 20.4,
+  "power_place": "hull",
+  "power": [
+   18.0,
+   14.0,
+   8.0
+  ],
+  "luggage_place": "deck",
+  "luggage": [
+   100.0,
+   20.0,
+   7.8
+  ]
+ },
+ "rules": {
+  "main": "length",
+  "beam_follows": 0.7
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "length",
+    "min": 80,
+    "what": "80 m or more",
+    "what_zh": "≥ 80 米"
+   },
+   {
+    "measure": "length_beam",
+    "min": 5.5,
+    "what": "six times as long as wide",
+    "what_zh": "长约宽的六倍"
+   },
+   {
+    "measure": "house_aft",
+    "max": 0.15,
+    "what": "the deckhouse at the stern",
+    "what_zh": "驾驶楼在船尾"
+   },
+   {
+    "measure": "cargo_share",
+    "min": 0.5,
+    "what": "cargo over half the length",
+    "what_zh": "货占船长一半以上"
+   }
+  ]
+ }
+}

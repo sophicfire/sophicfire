@@ -1,0 +1,93 @@
+{
+  "id": "recycled-tile-patches",
+  "name": "Patches of recycled tiles",
+  "name_zh": "瓦爿墙",
+  "what": "Lays patches of recycled tiles on the solid walls: thin courses in irregular patches.",
+  "what_zh": "在实墙上铺一片片回收的旧瓦和旧砖，薄薄的层，不规则的块。",
+  "found_by": {
+    "effect": [
+      "墙上一块块旧瓦片拼起来",
+      "粗糙、有年代感的墙",
+      "walls laid with patches of old tiles",
+      "a rough wall that feels old"
+    ],
+    "situation": [
+      "乡村、老城改造",
+      "用当地回收材料",
+      "a rural or old-town project",
+      "local salvaged materials"
+    ],
+    "problem": [
+      "新房子和老环境格格不入",
+      "想要地方的记忆",
+      "a new building at odds with an old place",
+      "the memory of a place"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "low",
+      "public",
+      "house"
+    ],
+    "storeys": [
+      1,
+      8
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "village",
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "tile_wall",
+      "density": [
+        2,
+        4
+      ],
+      "sizes": [
+        1.2,
+        3.5
+      ],
+      "spacing": [
+        0.1,
+        0.14
+      ],
+      "seed": "auto"
+    }
+  ],
+  "fixed": [
+    "墙体其余部分素面",
+    "the rest of the wall plain"
+  ],
+  "pairs_with": [
+    "folded-plate-roof",
+    "scattered-windows"
+  ],
+  "conflicts_with": [
+    "second-glass-skin"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "tiles",
+      "min": 1,
+      "what": "tile patches on the walls",
+      "what_zh": "墙上铺了瓦爿"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Ningbo History Museum",
+      "architects": "Wang Shu, Lu Wenyu",
+      "year": 2008,
+      "learned": "Salvaged tiles and bricks laid in patches carry the demolished villages' memory."
+    }
+  ]
+}

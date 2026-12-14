@@ -1,0 +1,38 @@
+{
+ "id": "b29_13_thicken",
+ "category": "curves_surfaces",
+ "source": "batch 29 task 13 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "Make a gently curved surface through the 3 x 3 grid of points 0,0,0 / 50,0,5 / 100,0,0 / 0,50,5 / 50,50,10 / 100,50,5 / 0,100,0 / 50,100,5 / 100,100,0 and offset it 4 mm into a closed solid.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "count": 1,
+    "volume": [
+     38800.0,
+     44000.0
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SrfPtGrid 3 3 0,0,0 50,0,5 100,0,0 0,50,5 50,50,10 100,50,5 0,100,0 50,100,5 100,100,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "OffsetSrf Solid=Yes DeleteInput=Yes 4"
+ ]
+}

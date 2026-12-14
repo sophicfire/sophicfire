@@ -1,0 +1,13 @@
+{
+ "id": "metabolism",
+ "hash": "633ccfda6b4d1e69",
+ "name": "Metabolism (cores and plug-in capsules)",
+ "name_zh": "新陈代谢派（核心筒和插入的舱体）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit metabolism: 5 of 5 pass\n  pass wall_thickness 0.45 (at least 0.4) - heavy concrete walls\n  pass window_ratio 0.0864 (at most 0.3) - solid outweighs glass\n  pass reveal_depth 6.42 (at least 0.4) - deep-set openings\n  pass roof_pitch 0 (at most 3) - flat tops on the blocks\n  pass cantilever 3.82 (at least 1) - heavy upper masses jut out\n",
+ "seconds": 0.070000000000000007
+}

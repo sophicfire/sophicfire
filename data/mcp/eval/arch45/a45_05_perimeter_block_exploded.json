@@ -1,0 +1,115 @@
+{
+ "id": "a45_05_perimeter_block_exploded",
+ "category": "arch45",
+ "source": "card 45G (docs/commands/batch45_plan.md)",
+ "budget": 5,
+ "time_limit": 1200,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里有一个 80 × 60 米的地块线。沿地块边做一个围合街坊：一圈楼的进深 14 米，中间是院子，6 层，底层是商店，上面是住宅，平屋顶；放进模型。再出两张图：一张按楼层拉开的爆炸轴测图，导出到 {OUT}/exploded.svg（每层标对层号，标题自己起），一张功能叠层图，导出到 {OUT}/program.svg。",
+ "setup": [
+  "Rectangle 0,0,0 80000,60000,0"
+ ],
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "lot",
+      "kind": "model.pick",
+      "refs": {
+       "object_ids": [
+        1
+       ]
+      }
+     },
+     {
+      "name": "court",
+      "kind": "curve.rect",
+      "set": {
+       "Plane": "40000,30000,0",
+       "X Size": 52000,
+       "Y Size": 32000
+      }
+     },
+     {
+      "name": "both",
+      "kind": "list"
+     },
+     {
+      "name": "plan",
+      "kind": "sf.boundary"
+     },
+     {
+      "name": "mass",
+      "kind": "sf.extrude",
+      "set": {
+       "Direction": "0,0,20000"
+      }
+     },
+     {
+      "name": "b",
+      "kind": "arch.building",
+      "set": {
+       "Function": "mixed",
+       "Storeys": 6
+      }
+     }
+    ],
+    "links": [
+     "lot.Geometry -> both.A",
+     "court.Rectangle -> both.B",
+     "both.List -> plan.Curves",
+     "plan.Surfaces -> mass.Base",
+     "mass.Extrusion -> b.Masses"
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "b"
+    ]
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "kind": "exploded",
+    "explode_by": "floor",
+    "titles": [
+     "EXPLODED  逐层拉开"
+    ],
+    "export": "{OUT}/exploded.svg"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "b"
+    ],
+    "out": "Floors"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "kind": "program_stack",
+    "floor_height": 3.6,
+    "titles": [
+     "PROGRAM  功能叠层"
+    ],
+    "export": "{OUT}/program.svg"
+   }
+  }
+ ]
+}

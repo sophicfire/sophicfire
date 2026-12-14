@@ -1,0 +1,209 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "thin_concrete_shell",
+  "name": "Thin concrete shell",
+  "name_zh": "混凝土薄壳",
+  "family": "shell",
+  "always": false,
+  "summary": "A thin curved concrete surface carrying its load mostly in compression in its own plane.",
+  "summary_zh": "薄的混凝土曲面，荷载主要以面内压力传下去。",
+  "why": "a doubly curved form on continuous supports can work as a thin shell in compression.",
+  "why_zh": "沿边落地的双曲形态可以做成以受压为主的薄壳。",
+  "fit": {
+    "curvature": {
+      "positive": 1.0,
+      "negative": 0.5,
+      "single": 0.4,
+      "flat": -1.0
+    },
+    "span_m": {
+      "min": 6,
+      "best": [
+        15,
+        60
+      ],
+      "max": 100
+    },
+    "rise_span": {
+      "min": 0.08,
+      "best": [
+        0.12,
+        0.5
+      ],
+      "max": 0.8
+    },
+    "support": {
+      "edge": 1.0,
+      "points": 0.2,
+      "little": -0.8,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.25
+    },
+    "floors": -0.6,
+    "central_opening": -0.8,
+    "deviation": -1.0,
+    "mixed": -0.5,
+    "fragmented": -0.6
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 5
+      },
+      "text": "The {cantilever} cantilever bends the shell there: add ribs or change that part to a truss.",
+      "text_zh": "悬挑 {cantilever}，壳在那里受弯：要加肋，或者局部换成桁架。"
+    },
+    {
+      "if": {
+        "feature": "rise_span",
+        "op": "<",
+        "value": 0.1
+      },
+      "text": "Rise/span {rise_span} is shallow: the shell pushes hard outwards; it needs a tie or a stiff ring beam.",
+      "text_zh": "矢跨比 {rise_span} 偏平，推力很大：要拉杆或刚性环梁。"
+    },
+    {
+      "if": {
+        "feature": "central_opening",
+        "op": "==",
+        "value": 1
+      },
+      "text": "The opening in the middle ({opening}) needs a stiff ring around it.",
+      "text_zh": "中间开洞（{opening}）要一圈刚性环梁。"
+    },
+    {
+      "if": {
+        "feature": "span_m",
+        "op": ">",
+        "value": 60
+      },
+      "text": "A {span} span is long for a thin shell: thicken it or add ribs.",
+      "text_zh": "跨度 {span} 对薄壳偏大：加厚或加肋。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Mostly flat or bending forms, long cantilevers, point supports without edge beams.",
+      "text_zh": "大部分是平的或受弯的形态、长悬挑、没有边梁的点支承。"
+    },
+    {
+      "text": "Forms that will change often in design (formwork is costly).",
+      "text_zh": "设计中还会常改的形态（模板很贵）。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "concrete",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Shell thickness (starting value)",
+          "member_zh": "壳厚（起步值）",
+          "of": "fixed",
+          "mm": [
+            70,
+            120
+          ]
+        },
+        {
+          "member": "Edge thickening",
+          "member_zh": "边缘加厚",
+          "of": "fixed",
+          "mm": [
+            150,
+            250
+          ]
+        },
+        {
+          "member": "Edge or ring beam depth",
+          "member_zh": "边梁或环梁高",
+          "of": "span",
+          "divisor": [
+            40,
+            60
+          ],
+          "min_mm": 300
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Shell thickness (starting value)"
+        ],
+        "what": "the shell's thickness (a starting value)",
+        "what_zh": "壳的厚度（起步值）"
+      },
+      {
+        "sizes": [
+          "Edge thickening"
+        ],
+        "what": "thickened towards the edges and supports",
+        "what_zh": "边缘和支座处加厚到"
+      },
+      {
+        "sizes": [
+          "Edge or ring beam depth"
+        ],
+        "what": "the edge or ring beam's depth",
+        "what_zh": "边梁或环梁高"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.25
+      },
+      "support_spacing_m": {
+        "max": 40
+      },
+      "span_m": {
+        "max": 60
+      },
+      "rise_span": {
+        "min": 0.1
+      }
+    }
+  },
+  "draw": {
+    "grid": "none",
+    "members": "shell",
+    "thickness": "ShellCurved",
+    "supports": "continuous edge beam",
+    "note": "the surface thickened; edge beams along the free edges"
+  },
+  "references": [
+    {
+      "name": "Deitingen Süd service station",
+      "author": "Heinz Isler",
+      "year": 1968,
+      "note": "Twin shells on three points, form found by hanging models.",
+      "note_zh": "三点支承的薄壳，形态用悬挂模型找出。",
+      "why": "Isler found his shells with hanging models turned upside down, the method 52B's funicular check follows.",
+      "why_zh": "伊斯勒用倒过来的悬挂模型找壳的形状，52B 的找形偏差就是这个方法。"
+    },
+    {
+      "name": "Frontón Recoletos, Madrid",
+      "author": "Eduardo Torroja",
+      "year": 1935,
+      "note": "Two intersecting cylindrical shells.",
+      "note_zh": "两片相交的筒壳。",
+      "why": "Two cylindrical shells only a few centimetres thick, with skylights cut in, span a whole court.",
+      "why_zh": "两片只有几厘米厚、开着天窗的筒壳跨过整个球场。"
+    },
+    {
+      "name": "Kresge Auditorium, MIT",
+      "author": "Eero Saarinen",
+      "year": 1955,
+      "note": "An eighth of a sphere resting on three points.",
+      "note_zh": "八分之一个球面，落在三个点上。",
+      "why": "A thin spherical shell on three points, its open edges stiffened: what point supports ask of a shell.",
+      "why_zh": "三点支承的薄球壳，敞开的边要加劲：点支座对壳的要求。"
+    }
+  ]
+}

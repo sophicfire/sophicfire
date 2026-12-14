@@ -1,0 +1,49 @@
+{
+ "id": "organic",
+ "hash": "762513d0f0e9a690",
+ "name": "Organic",
+ "name_zh": "有机风格",
+ "kind": "style",
+ "metal": "Gold 18K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 5.5800000000000001,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 5.4100000000000001,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 6.1399999999999997,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 40.280000000000001,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 0.67000000000000004
+}

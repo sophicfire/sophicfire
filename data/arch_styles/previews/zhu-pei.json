@@ -1,0 +1,17 @@
+{
+ "id": "zhu-pei",
+ "hash": "918e86d328876c94",
+ "name": "Zhu Pei (Studio Zhu-Pei)",
+ "name_zh": "朱锫（朱锫建筑设计事务所）",
+ "mass": "slab",
+ "made": true,
+ "passed": 1,
+ "total": 4,
+ "misses": [
+  "roof_folds: 2, needs at least 6 (4 short)",
+  "court_share: 0, needs at least 0.03 (0.03 short)",
+  "slit_share: 0.165, needs at least 0.2 (0.0353 short)"
+ ],
+ "fit": "style_fit zhu-pei: 1 of 4 pass\n  FAIL roof_folds 2 (at least 6) - many equal ridges in a row; 2, needs at least 6 (4 short)\n  pass window_ratio 0.0659 (at most 0.15) - few openings\n  FAIL court_share 0 (at least 0.03) - sunken courts between the rows; 0, needs at least 0.03 (0.03 short)\n  FAIL slit_share 0.165 (at least 0.2) - light from slots; 0.165, needs at least 0.2 (0.0353 short)\n",
+ "seconds": 0.01
+}

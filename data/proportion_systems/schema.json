@@ -1,0 +1,21 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): the format of a proportion system (data/proportion_systems/<id>.json). Checked when the library is read (core/Proportion.cpp validateSystem); a new system is a new file, rebuilt in. Keys starting with _ are notes.",
+  "fields": {
+    "id": {"type": "string", "required": true, "what": "lower case, letters, digits and -; what styles name in proportion.ratios"},
+    "name": {"type": "string", "required": true},
+    "name_zh": {"type": "string", "required": true},
+    "aliases": {"type": "array", "items": "string", "what": "other names it is found by (any case; a style's proportion.ratios may use them)"},
+    "family": {"type": "enum", "values": ["ratio", "construction", "method", "series", "module", "dynamic"], "required": true,
+               "what": "ratio: rectangles of these ratios; construction: nested figures (also ratios); method: regulating diagonals; series: dimensions from a series; module: whole multiples of a unit; dynamic: root rectangles and armatures (card 48D)"},
+    "summary": {"type": "string", "required": true},
+    "summary_zh": {"type": "string", "required": true},
+    "principle": {"type": "string"},
+    "ratios": {"type": "array", "items": {"name": "string", "value": "number >= 1 (long over short)", "what": "string"}},
+    "series": {"type": "object", "fields": {"red": "number (m)", "blue": "number (m)", "factor": "number > 1", "from": "integer", "to": "integer", "unit": "m"}},
+    "module": {"type": "object", "what": "cai-fen: chi_m, fen_per_cai, grades[{grade, height_cun, width_cun, use, use_zh}], rules[]; others: step_m"},
+    "dynamic": {"type": "object", "what": "card 48D: roots[{id, name, value (>= 1, long over short), aliases, what}], armatures[{id, name, name_zh, params (increment, mad, n, eye), what}], params{name: {default, min, max | values, what}}"},
+    "generate": {"type": "object", "fields": {"kind": "golden | root | ratio | ad_quadratum | ad_triangulum | regulating | series | module | dynamic", "upto": "root: 2 or 3", "levels": "nested levels"}},
+    "sources": {"type": "array", "items": "string"},
+    "notes": {"type": "array", "items": "string"}
+  }
+}

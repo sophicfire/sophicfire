@@ -1,0 +1,111 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "yacht",
+ "about": {
+  "name": "Motor yacht",
+  "name_zh": "游艇",
+  "family": "boat",
+  "group": "boats-big",
+  "aliases": [
+   "motor yacht",
+   "superyacht",
+   "游艇",
+   "豪华游艇"
+  ],
+  "summary": "A large motor boat with a high hull and two tiers of superstructure stepping back, a flybridge on top.",
+  "summary_zh": "大型机动游艇，船体高，上面两层逐层后退的上层建筑，顶上飞桥。",
+  "features": [
+   "two or more tiers of superstructure",
+   "a high hull",
+   "no mast or sails",
+   "15-40 m"
+  ],
+  "features_zh": [
+   "两层以上上层建筑",
+   "船体高",
+   "没有桅杆和帆",
+   "15–40 米"
+  ],
+  "differs_from": [
+   "against speedboat: much bigger, tiers of cabins",
+   "against cargo ship: the house amidships, no cargo"
+  ],
+  "keywords": [
+   "yacht",
+   "motor yacht",
+   "游艇"
+  ],
+  "references": [],
+  "test": "length 22 m, beam 5.6 m",
+  "test_zh": "船长 22 米，船宽 5.6 米"
+ },
+ "package": {
+  "form": "yacht",
+  "length": 22.0,
+  "width": 5.6,
+  "height": 2.4,
+  "freeboard": 2.4,
+  "draft": 1.5,
+  "deadrise": 14,
+  "bow_share": 0.35,
+  "keel": 0.0,
+  "mast": 0.0,
+  "decks": 2,
+  "house": [
+   3.0,
+   13.0,
+   2.3
+  ],
+  "rows": 3,
+  "seats": [
+   3
+  ],
+  "posture": "seated",
+  "first_row": 9.0,
+  "row_pitch": 2.0,
+  "h30": 0.42,
+  "back_angle": 10,
+  "h_point": 2.9,
+  "power_place": "hull",
+  "power": [
+   4.0,
+   3.6,
+   1.4
+  ],
+  "luggage_place": "none"
+ },
+ "rules": {
+  "main": "length",
+  "beam_follows": 0.7
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "decks",
+    "min": 2,
+    "what": "two tiers of superstructure or more",
+    "what_zh": "≥ 2 层上层建筑"
+   },
+   {
+    "measure": "mast_length",
+    "max": 0,
+    "what": "no mast",
+    "what_zh": "没有桅杆"
+   },
+   {
+    "measure": "length",
+    "min": 15,
+    "max": 40,
+    "what": "15 to 40 m",
+    "what_zh": "15–40 米"
+   },
+   {
+    "measure": "house_aft",
+    "min": 0.3,
+    "max": 0.7,
+    "what": "the house amidships",
+    "what_zh": "上层建筑在船中"
+   }
+  ]
+ }
+}

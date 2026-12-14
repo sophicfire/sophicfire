@@ -1,0 +1,45 @@
+{
+ "id": "n_mesh_04_slab",
+ "category": "mesh",
+ "source": "new (batch 30)",
+ "prompt": "A flat mesh 50 x 50 from the origin with 10 x 10 faces, made into a closed mesh slab 5 thick (going up).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     5
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 12500,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "MeshPlane XFaces=10 YFaces=10 0,0,0 50,50,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeMesh Direction=Normal Solid=Yes 5"
+ ]
+}

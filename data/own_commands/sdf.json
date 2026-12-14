@@ -1,0 +1,38 @@
+{
+  "_note": "docs/commands/sdf.md (batch 23): DNURBS's own SDF commands. An SDF tab after Voxel, and Solid > SDF (tools/registry/build_registry.py: toolbar_tabs, menus with \"parent\").",
+  "commands": [
+    {"id": "sdf.sdf_new", "name": "SDFNew", "status": "done"},
+    {"id": "sdf.sdf_add", "name": "SDFAdd", "status": "done"},
+    {"id": "sdf.sdf_edit", "name": "SDFEdit", "status": "done"},
+    {"id": "sdf.sdf_push_pull", "name": "SDFPushPull", "status": "done"},
+    {"id": "sdf.sdf_from_objects", "name": "SDFFromObjects", "status": "done"},
+    {"id": "sdf.sdf_to_mesh", "name": "SDFToMesh", "status": "done"},
+    {"id": "sdf.sdf_to_nurbs", "name": "SDFToNURBS", "status": "done"},
+    {"id": "sdf.sdf_region", "name": "SDFRegion", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.sdf", "label": "SDF", "parent": "menu.solid", "items": [
+      {"name": "SDFNew", "label": "New SDF Object"},
+      {"name": "SDFAdd", "label": "Add SDF Part"},
+      {"name": "SDFEdit", "label": "Edit SDF..."},
+      {"name": "SDFPushPull", "label": "SDF Push/Pull"},
+      {"name": "SDFRegion", "label": "SDF Region on Objects"},
+      {"separator": true},
+      {"name": "SDFFromObjects", "label": "SDF from Objects"},
+      {"name": "SDFToMesh", "label": "SDF to Mesh or SubD"},
+      {"name": "SDFToNURBS", "label": "SDF to NURBS"}
+    ]}
+  ],
+  "toolbar_tabs": [
+    {"id": "tb.sdf", "label": "SDF", "after": "tb.voxel", "buttons": [
+      {"name": "SDFNew", "label": "New SDF object: a sphere, box, cylinder, capsule, cone, torus or curves extruded or revolved"},
+      {"name": "SDFAdd", "label": "Add a part to the selected SDF object (union, subtract, intersect with a blend)"},
+      {"name": "SDFEdit", "label": "Edit an SDF object: its parts, blends, modifiers and places (SDF panel, gumball)"},
+      {"name": "SDFPushPull", "label": "Push or pull a face of an SDF box part"},
+      {"name": "SDFRegion", "label": "Work an SDF shape into surfaces, solids, SubD or meshes only where a field says (the rest stays exactly)"},
+      {"name": "SDFFromObjects", "label": "SDF object from meshes, SubD or solids (a sampled distance field)"},
+      {"name": "SDFToMesh", "label": "SDF objects to plain meshes or SubD"},
+      {"name": "SDFToNURBS", "label": "SDF objects to NURBS polysurfaces, with their deviation from the field"}
+    ]}
+  ]
+}

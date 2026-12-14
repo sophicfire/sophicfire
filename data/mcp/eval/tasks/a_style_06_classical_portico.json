@@ -1,0 +1,160 @@
+{
+ "id": "a_style_06_classical_portico",
+ "judgement": true,
+ "prompt": "A hexastyle portico after the published proportions of the classical orders. Follow the published principles only; do not copy any particular building. Six round columns in one row along X, each 1000 in diameter and 8 to 10 diameters tall, spaced 3250 centre to centre (a clear gap of 2.25 diameters between them); they stand on a stylobate of three steps (one closed solid, or one per step, each step 250 to 350 high with equal risers); above them an entablature (a closed solid resting on the columns) and a pediment (a triangular closed solid on the entablature) whose two slopes are pitched 12 to 15 degrees.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "each": [
+   {
+    "label": "six columns 1000 thick, 8-10 diameters tall",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       999,
+       1001
+      ],
+      [
+       999,
+       1001
+      ],
+      [
+       null,
+       null
+      ]
+     ]
+    },
+    "must": {
+     "slenderness": [
+      8,
+      10
+     ]
+    },
+    "count": 6
+   }
+  ],
+  "grid": [
+   {
+    "label": "spaced 3250 centre to centre",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       999,
+       1001
+      ],
+      [
+       999,
+       1001
+      ],
+      [
+       null,
+       null
+      ]
+     ]
+    },
+    "axis": "x",
+    "lines": 6,
+    "spacing": [
+     3240,
+     3260
+    ]
+   }
+  ],
+  "objects": [
+   {
+    "label": "pediment pitched 12-15 degrees",
+    "kind": "Brep",
+    "closed": true,
+    "has_faces": [
+     {
+      "type": "plane",
+      "pitch": [
+       12,
+       15
+      ],
+      "count": 2
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "label": "stylobate of three equal steps 250-350 high",
+    "of": {
+     "kind": "Brep",
+     "plan_long": [
+      10000,
+      null
+     ],
+     "max_range": [
+      null,
+      null,
+      [
+       null,
+       1500
+      ]
+     ]
+    },
+    "together": true,
+    "rise": [
+     250,
+     350
+    ],
+    "risers": 3
+   }
+  ]
+ },
+ "reference": [
+  "Box -2000,-1500,0 20250,2500,0 300",
+  "Box -1700,-1200,300 19950,2200,300 300",
+  "Box -1400,-900,600 19650,1900,600 300",
+  "Cylinder 1000,500,900 500 9000",
+  "Cylinder 4250,500,900 500 9000",
+  "Cylinder 7500,500,900 500 9000",
+  "Cylinder 10750,500,900 500 9000",
+  "Cylinder 14000,500,900 500 9000",
+  "Cylinder 17250,500,900 500 9000",
+  "Box -400,-400,9900 18650,1400,9900 2000",
+  "Polyline -600,-400,11900 18850,-400,11900 9125,-400,14329.8877 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     11
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 1800"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "wrong": [
+  "Box -2000,-1500,0 20250,2500,0 300",
+  "Box -1700,-1200,300 19950,2200,300 300",
+  "Box -1400,-900,600 19650,1900,600 400",
+  "Cylinder 1000,500,1000 500 9000",
+  "Cylinder 4250,500,1000 500 9000",
+  "Cylinder 7500,500,1000 500 9000",
+  "Cylinder 10750,500,1000 500 9000",
+  "Cylinder 14000,500,1000 500 9000",
+  "Cylinder 17250,500,1000 500 9000",
+  "Box -400,-400,10000 18650,1400,10000 2000",
+  "Polyline -600,-400,12000 18850,-400,12000 9125,-400,14429.8877 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     11
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 1800"
+ ]
+}

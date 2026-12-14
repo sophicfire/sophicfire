@@ -1,0 +1,132 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "locomotive",
+ "about": {
+  "name": "Locomotive",
+  "name_zh": "火车头（机车）",
+  "family": "heavy",
+  "group": "heavy",
+  "aliases": [
+   "engine",
+   "loco",
+   "机车",
+   "火车头"
+  ],
+  "summary": "A long, heavy hood of machinery on two three-axle bogies, a driver's cab at each end, no passengers.",
+  "summary_zh": "长而重的机器舱坐在两个三轴转向架上，两头各一个司机室，不载人。",
+  "features": [
+   "two bogies of three axles",
+   "big wheels",
+   "the machinery room most of the length",
+   "a short cab at each end"
+  ],
+  "features_zh": [
+   "两个三轴转向架",
+   "轮子大",
+   "机器间占大半",
+   "两头各一个短司机室"
+  ],
+  "differs_from": [
+   "against tram: no passengers, high floor, big wheels, a machinery room"
+  ],
+  "keywords": [
+   "locomotive",
+   "train",
+   "机车",
+   "火车"
+  ],
+  "references": [],
+  "test": "length 20 m, two three-axle bogies",
+  "test_zh": "车长 20 米，两个三轴转向架"
+ },
+ "package": {
+  "form": "locomotive",
+  "length": 20.0,
+  "width": 3.0,
+  "height": 4.3,
+  "wheelbase": 13.0,
+  "track": 1.435,
+  "wheel_d": 1.1,
+  "wheel_w": 0.14,
+  "front_overhang": 3.5,
+  "rear_overhang": 3.5,
+  "ground_clearance": 0.2,
+  "front_lip": 0.25,
+  "rear_lip": 0.25,
+  "axles": 2,
+  "axles_per_bogie": 3,
+  "bogie_axle": 1.9,
+  "max_steer": 0,
+  "rows": 1,
+  "seats": [
+   2
+  ],
+  "posture": "upright",
+  "h_point": 2.3,
+  "h30": 0.45,
+  "back_angle": 10,
+  "first_row": -2.1,
+  "row_pitch": 1.0,
+  "cowl": -3.2,
+  "roof_front": -2.9,
+  "roof_rear": -1.3,
+  "rear_glass_base": -1.3,
+  "belt": 2.75,
+  "roof": 4.1,
+  "nose": 2.2,
+  "deck": 3.8,
+  "tumblehome": 0.05,
+  "cab": 2.6,
+  "floor": 1.65,
+  "power_place": "mid",
+  "power": [
+   11.0,
+   2.4,
+   2.2
+  ],
+  "luggage_place": "none"
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.0,
+  "rear_follows": 0.0,
+  "glass_follows": 0.0,
+  "min_front": 2.0,
+  "min_rear": 2.0
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "bogies",
+    "min": 2,
+    "max": 2,
+    "what": "two bogies",
+    "what_zh": "两个转向架"
+   },
+   {
+    "measure": "wheel_share",
+    "min": 0.24,
+    "what": "big wheels",
+    "what_zh": "大轮子"
+   },
+   {
+    "measure": "power_share",
+    "min": 0.45,
+    "what": "machinery over 45 % of the length",
+    "what_zh": "机器间 > 车长 45 %"
+   },
+   {
+    "measure": "cab_share",
+    "max": 0.18,
+    "what": "short cabs",
+    "what_zh": "司机室短"
+   },
+   {
+    "measure": "people",
+    "max": 4,
+    "what": "a crew only",
+    "what_zh": "只有司机"
+   }
+  ]
+ }
+}

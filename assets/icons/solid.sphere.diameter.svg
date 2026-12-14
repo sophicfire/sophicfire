@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Sphere by diameter: the orange ball; a dashed ink diameter between control points at both ends -->
+  <circle cx="12" cy="12" r="9" fill="#E8762B" stroke="#2B2F36" stroke-width="1.5"/>
+  <ellipse cx="9.5" cy="8.5" rx="3.5" ry="2.5" fill="#FFFFFF" fill-opacity="0.35"/>
+  <ellipse cx="12" cy="12" rx="9" ry="3.2" fill="none" stroke="#2B2F36" stroke-width="1" stroke-opacity="0.55"/>
+  <ellipse cx="12" cy="12" rx="3.2" ry="9" fill="none" stroke="#2B2F36" stroke-width="1" stroke-opacity="0.35"/>
+  <path d="M3 12 H21" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="1.6 1.6"/>
+  <rect x="1" y="10" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="19" y="10" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

@@ -1,0 +1,135 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "cn-filigree-inlay",
+ "parent": "filigree",
+ "about": {
+  "name": "Chinese filigree and inlay (huasi xiangqian)",
+  "name_zh": "花丝镶嵌",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "china",
+  "period": "Ming and Qing to today",
+  "region": "China (Beijing)",
+  "aliases": [
+   "huasi xiangqian",
+   "filigree inlay",
+   "花丝镶嵌",
+   "燕京八绝"
+  ],
+  "summary": "A frame of plaited gold wire filled with flat-coiled fill wire, built up in layers into petals, with round cabochons and pearls set in raised cups on top.",
+  "summary_zh": "掐出的金丝框里填平的卷丝，一层层垒成花瓣，上面在高起的小杯里镶圆蛋面和珍珠。",
+  "features": [
+   "petals and leaves outlined in a heavier plaited wire (掐丝)",
+   "each petal filled with flat coiled wire (填丝), a solid lace",
+   "cabochons and pearls in raised cups on top of the wirework",
+   "symmetric flower or medallion"
+  ],
+  "features_zh": [
+   "花瓣和叶子用较粗的掐丝勾边",
+   "每片花瓣里填平的卷丝（填丝），是实心的蕾丝",
+   "蛋面和珍珠镶在丝上面高起的小杯里",
+   "对称的花朵或团花"
+  ],
+  "principles": [
+   "Wire is plaited, drawn, filled and stacked: frame wire first, fill wire next, layers last (掐、填、攒、焊).",
+   "Stones crown the wirework; the wire is the ground."
+  ],
+  "principles_zh": [
+   "丝要掐、填、攒、焊：先框丝，再填丝，最后攒成层。",
+   "石头在丝上面压顶；丝是底。"
+  ],
+  "references": [
+   "Chinese huasi xiangqian (filigree and inlay), a Beijing palace craft of the Ming and Qing dynasties (tradition reference)"
+  ],
+  "keywords": [
+   "huasi",
+   "filigree",
+   "inlay",
+   "cabochon",
+   "pearl",
+   "花丝",
+   "镶嵌",
+   "掐丝",
+   "填丝"
+  ],
+  "related": [
+   "filigree",
+   "cn-fine-filigree",
+   "kundan"
+  ],
+  "differs_from": [
+   "against filigree: each petal filled solid with flat coils and crowned with cups of cabochons; not an open lace of C-scrolls",
+   "against cn-fine-filigree: a flat flower of filled petals with stones; not an open three-dimensional lattice without stones",
+   "against kundan: wire petals under raised cups; not flat stones in a gold bed edge to edge"
+  ],
+  "differs_from_zh": [
+   "对花丝：每片花瓣填满平卷丝，上面压一排杯镶蛋面；不是通透的 C 形卷丝蕾丝",
+   "对累丝：填满花瓣的平花加石头；不是没有石头的通透立体网",
+   "对 kundan：丝做的花瓣上立着杯；不是金床里一片挨一片的平石"
+  ],
+  "typical": [
+   "hairpins, phoenix headdresses, pendants and brooches 25-60 mm; frame wire 0.5-0.7 mm, fill wire 0.25-0.35 mm"
+  ],
+  "typical_zh": [
+   "发簪、凤冠、25–60 毫米的吊坠和胸针；框丝 0.5–0.7 毫米，填丝 0.25–0.35 毫米"
+  ],
+  "materials": [
+   "24K or 22K gold and gilt silver; ruby, sapphire, jade and tourmaline cabochons, pearls"
+  ],
+  "materials_zh": [
+   "24K、22K 金和鎏金银；红宝、蓝宝、玉、碧玺蛋面，珍珠"
+  ]
+ },
+ "piece": {
+  "metal": "22K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "scalloped",
+    "thickness": 0.5,
+    "holes": "open",
+    "width": 0.6
+   },
+   {
+    "move": "wire_scrolls",
+    "wire": 0.3,
+    "frame": "double"
+   },
+   {
+    "move": "collets",
+    "pattern": "cluster",
+    "cut": "Oval",
+    "stone": "Ruby",
+    "share": 0.26,
+    "ratio": 0.5,
+    "rim": 0.3,
+    "crimp": 0,
+    "note": "cabochons in raised cups crowning the wirework"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "gem_share",
+    "min": 0.25,
+    "what": "stones cover at least 0.25 of the front",
+    "what_zh": "石头占正面 ≥ 0.25"
+   },
+   {
+    "measure": "stone_count",
+    "min": 9,
+    "what": "at least 9 stones",
+    "what_zh": "至少 9 颗石头"
+   },
+   {
+    "measure": "bezels",
+    "min": 9,
+    "what": "at least 9 rims of metal round stones (cups, collars)",
+    "what_zh": "至少 9 个围住石头的金属边（杯、领）"
+   }
+  ]
+ }
+}

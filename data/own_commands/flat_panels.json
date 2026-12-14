@@ -1,0 +1,27 @@
+{
+  "_note": "docs/commands/flat_panels.md: FlatPanels (an object covered with flat panels of a few shapes, gaps between them, coloured by type, with a list), on the Generative tab and menu.",
+  "commands": [
+    {
+      "id": "surface.flat_panels",
+      "name": "FlatPanels",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.curve_generative",
+      "name": "FlatPanels",
+      "label": "Flat Panels"
+    }
+  ],
+  "buttons": {
+    "tb.generative": [
+      {
+        "left": "surface.flat_panels",
+        "right": null,
+        "label": "Flat panels: a curved surface, polysurface or SubD covered with flat panels of only a few shapes, the gaps between them as even as they can be (double-click the result to edit it again)",
+        "right_label": null
+      }
+    ]
+  }
+}

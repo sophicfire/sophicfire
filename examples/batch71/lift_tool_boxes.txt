@@ -1,0 +1,5 @@
+# Card 71G example: three boxes for the LiftScale node tool (lift_tool.dnnodes). Millimetre model.
+Box 0,0,0 1000,1000,0 1000
+Cylinder 3500,500,0 500 1000
+Sphere 6500,500,500 500
+SelNone

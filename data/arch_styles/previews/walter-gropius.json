@@ -1,0 +1,13 @@
+{
+ "id": "walter-gropius",
+ "hash": "e142d65dd34c6996",
+ "name": "Walter Gropius",
+ "name_zh": "瓦尔特·格罗皮乌斯",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit walter-gropius: 5 of 5 pass\n  pass window_ratio 0.584 (at least 0.5) - large walls of glass\n  pass pilotis 0 (at most 0.2) - standing on the ground, no pilotis\n  pass roof_pitch 0 (at most 2) - flat roofs\n  pass eave_overhang 0.01 (at most 0.3) - clean roof edges\n  pass lattice_share 0.0785 (at least 0.05) - a fine frame of glazing bars in front\n",
+ "seconds": 0
+}

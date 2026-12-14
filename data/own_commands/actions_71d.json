@@ -1,0 +1,9 @@
+{
+ "_note": "Card 71D (docs/commands/batch71_blender_unreal.md, 71D): every action recorded as a command line. SetObjectName and SetObjectColor are the Properties panel's name and colour as commands (on the selection); NodeSet <node> <input> <value> is a node editor value (as MCP's nodes op=set). Card CAGE: MeshFromData Vertices= Faces= SubD= Creases= Corners= makes a mesh or SubD from its data (the line written for one a script made from numbers). DNURBS's own; typed, in macros and through MCP; no menu item.",
+ "commands": [
+  {"id": "edit.set_object_name", "name": "SetObjectName", "status": "done"},
+  {"id": "edit.set_object_color", "name": "SetObjectColor", "status": "done"},
+  {"id": "tools.node_set", "name": "NodeSet", "status": "done"},
+  {"id": "tools.mesh_from_data", "name": "MeshFromData", "status": "done"}
+ ]
+}

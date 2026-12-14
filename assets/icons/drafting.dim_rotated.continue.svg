@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DimRotated, continue: a slanted dimension line in three runs, one after the other, with ticks between -->
+  <path d="M3 17 L21 7" stroke="#1F6FEB" stroke-width="1.4"/><path d="M2 15.4 L4 18.6" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round"/><path d="M8 12.1 L10 15.3" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round"/><path d="M14 8.7 L16 11.9" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round"/><path d="M20 5.4 L22 8.6" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round"/><path d="M3 17 L1.5 14.3 M9 13.7 L7.5 11 M15 10.3 L13.5 7.6 M21 7 L19.5 4.3" stroke="#2B2F36" stroke-width="0.9"/><circle cx="4.5" cy="21" r="1.1" fill="#2B2F36"/><circle cx="10.5" cy="18" r="1.1" fill="#2B2F36"/><circle cx="16.5" cy="15" r="1.1" fill="#2B2F36"/><circle cx="22" cy="11.5" r="1.1" fill="#2B2F36"/>
+</svg>

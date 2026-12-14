@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DeleteMeshNgons: the purple-edged polygon of AddNgonsToMesh with its triangles showing again, a red cross over it -->
+  <path d="M11 3 L18.5 7.2 L18.5 15.8 L11 20 L3.5 15.8 L3.5 7.2 Z" fill="#F1F2F4" stroke="#7C4DDB" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="2.2 1.4"/>
+  <path d="M11 3 L11 20 M3.5 7.2 L18.5 15.8 M18.5 7.2 L3.5 15.8" fill="none" stroke="#2B2F36" stroke-width="0.9"/>
+  <path d="M15.5 15.5 L21 21 M21 15.5 L15.5 21" fill="none" stroke="#D64545" stroke-width="1.9" stroke-linecap="round"/>
+</svg>

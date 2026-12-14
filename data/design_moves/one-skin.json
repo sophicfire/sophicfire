@@ -1,0 +1,144 @@
+{
+  "id": "one-skin",
+  "index": 39,
+  "name": "One skin over walls and roof",
+  "name_zh": "墙和屋顶一层皮",
+  "what": "Wraps walls and roof in one material with no eaves, parapet or trim at the edges, so the building reads as one folded or carved solid.",
+  "what_zh": "墙和屋顶用同一种材料连续包过去，屋檐、女儿墙和转角不收边，整栋像一块折出来或刻出来的实体。",
+  "found_by": {
+    "effect": [
+      "深色金属板从墙一直折到屋顶",
+      "墙和屋顶都铺着同一种小瓦片",
+      "没有屋檐，墙和屋顶一个颜色",
+      "几千只陶杯砌成的表面",
+      "dark metal folding from the walls over the roof",
+      "shingles on the walls and roof alike",
+      "one small unit covering walls and roof"
+    ],
+    "situation": [
+      "寒冷多风雪地区的公共建筑",
+      "高山小屋加建",
+      "回收物件做的亭子",
+      "a public building in a cold windy place",
+      "an extension to an alpine hut",
+      "a pavilion made of reused objects"
+    ],
+    "problem": [
+      "表皮要少接缝、少出挑",
+      "加建不压过老房子",
+      "废弃小物件变成建材",
+      "a skin with few joints and nothing sticking out",
+      "an extension that does not shout",
+      "turning waste into a building material"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "long",
+      "low",
+      "house",
+      "pavilion",
+      "public"
+    ],
+    "storeys": [
+      1,
+      3
+    ],
+    "climate": [
+      "cold",
+      "any"
+    ],
+    "site": [
+      "any",
+      "coast"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "roof.type": {
+          "one_of": [
+            "gable",
+            "shed"
+          ]
+        },
+        "roof.pitch": [
+          20,
+          35
+        ],
+        "roof.overhang": 0,
+        "roof.edge": "flush",
+        "materials.wall": {
+          "name": "dark standing-seam metal",
+          "colour": "#3c4044"
+        },
+        "materials.roof": {
+          "name": "dark standing-seam metal",
+          "colour": "#3c4044"
+        },
+        "elements.balconies": "none",
+        "elements.canopy": 0
+      }
+    }
+  ],
+  "fixed": [
+    "墙和屋顶同材，没有檐口",
+    "walls and roof in one material, no eaves"
+  ],
+  "pairs_with": [
+    "long-building-segments",
+    "slits-of-light"
+  ],
+  "conflicts_with": [
+    "deep-floating-eaves",
+    "umbrella-roof",
+    "planted-roof-terrace"
+  ],
+  "check": [
+    {
+      "measure": "eave_overhang",
+      "max": 0.15,
+      "what": "no eaves",
+      "what_zh": "没有出檐"
+    },
+    {
+      "measure": "roof_pitch",
+      "min": 15,
+      "what": "a pitched roof the skin folds over",
+      "what_zh": "皮折过坡屋面"
+    }
+  ],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "wrap_skin",
+      "what": "walls and roof in one cladding carried round the edges, with a pattern or unit (standing seam, diamond shingle, cup, tile) and its direction",
+      "cases": 3
+    }
+  ],
+  "workaround": "Runs now as a pitched roof with no eaves and a flush edge, walls and roof in one material; the cladding's pattern carried round the edges (seams, shingles, cups) cannot be made yet.",
+  "workaround_zh": "现在做成不出檐、齐边的坡屋顶，墙和屋顶同一种材料；表皮单元的纹理绕过檐口和转角还做不出来。",
+  "cases": [
+    {
+      "name": "Nuuk Airport",
+      "architects": "ZESO Architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1187745/nuuk-airport-zeso-architects",
+      "learned": "Dark metal folding from wall to roof, no eaves."
+    },
+    {
+      "name": "Fraganter Youth Hut",
+      "architects": "Imgang Architekten",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1013370/fraganter-youth-hut-imgang-architekten",
+      "learned": "Diamond shingles over walls and roof alike."
+    },
+    {
+      "name": "Kulhad Pavilion",
+      "architects": "Wallmakers",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1037995/kulhad-pavilion-wallmakers",
+      "learned": "Thousands of clay cups set as one surface; their direction is the texture."
+    }
+  ]
+}

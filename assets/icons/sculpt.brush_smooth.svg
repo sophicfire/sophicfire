@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Smooth brush: a wavy clay surface that runs out smooth, a soft brush ring over the waves -->
+  <path d="M2 21.5 V14 C3.5 11 5 17 6.5 14 C8 11 9.5 17 11 14 C12.5 12.5 14 15 16 14.5 H22 V21.5 Z" fill="#C77A4E" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M4 7 C6 5 8 9 10 7 C12 5 14 9 16 7 H21" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

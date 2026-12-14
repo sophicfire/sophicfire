@@ -1,0 +1,100 @@
+{
+  "id": "window-surround-classical",
+  "kind": "surround",
+  "family": "classical",
+  "name": "Window surround",
+  "name_zh": "窗套",
+  "describe": "An architrave band round a window, a sill and a cornice over it (or a triangular or segmental pediment).",
+  "describe_zh": "窗套：窗洞一圈线脚、窗台，上面一道檐口（或三角、弧形小山花）。",
+  "aliases": [
+    "window-surround",
+    "surround",
+    "窗套"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 200,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 6,
+      "what": "the opening's width"
+    },
+    "height": {
+      "type": "number",
+      "default": 12,
+      "what": "its height"
+    },
+    "band": {
+      "type": "number",
+      "default": 1,
+      "what": "the band's width"
+    },
+    "projection": {
+      "type": "number",
+      "default": 0.3,
+      "what": "how far it stands out"
+    },
+    "head": {
+      "type": "choice",
+      "choices": [
+        "none",
+        "cornice",
+        "triangular",
+        "segmental"
+      ],
+      "default": "cornice",
+      "what": "the head"
+    },
+    "arch": {
+      "type": "choice",
+      "choices": [
+        "none",
+        "semicircular",
+        "equilateral",
+        "lancet",
+        "drop",
+        "segmental",
+        "three-centred",
+        "five-centred",
+        "ogee",
+        "tudor",
+        "horseshoe"
+      ],
+      "default": "none",
+      "what": "an arched opening"
+    },
+    "sill": {
+      "type": "boolean",
+      "default": true,
+      "what": "a sill"
+    },
+    "keystone": {
+      "type": "boolean",
+      "default": true,
+      "what": "a keystone (arched)"
+    }
+  },
+  "instance": [
+    "width",
+    "height",
+    "head"
+  ],
+  "recipe": {
+    "builder": "style.window_surround",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "band": "$band",
+      "projection": "$projection",
+      "head": "$head",
+      "arch": "$arch",
+      "sill": "$sill",
+      "keystone": "$keystone"
+    }
+  }
+}

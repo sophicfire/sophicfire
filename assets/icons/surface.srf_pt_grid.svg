@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SrfPtGrid: a light blue surface seen at a slant with its edges in blue, a 3 x 3 grid of white control-point squares on it -->
+  <path d="M2.5 18 C6 16.5 10 17 14 18.5 L21.5 9.5 C18 8 14 8 10.5 9.5 Z" fill="#1F6FEB" fill-opacity="0.18" stroke="#1F6FEB" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M8.2 18.8 L16 8.9 M6.4 13.7 C10 12.5 14 12.7 17.9 14" fill="none" stroke="#1F6FEB" stroke-width="1" opacity="0.7"/>
+  <g fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25">
+    <rect x="1" y="16.5" width="3" height="3"/><rect x="6.7" y="15.8" width="3" height="3"/><rect x="12.5" y="17" width="3" height="3"/>
+    <rect x="4.9" y="12.2" width="3" height="3"/><rect x="10.6" y="11.2" width="3" height="3"/><rect x="16.4" y="12.5" width="3" height="3"/>
+    <rect x="9" y="8" width="3" height="3"/><rect x="14.5" y="7.4" width="3" height="3"/><rect x="20" y="8" width="3" height="3"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+{
+ "_note": "Card 64A (docs/commands/batch64_music_space.md): ReadMusic reads a score (MIDI .mid, MusicXML .musicxml/.xml, compressed .mxl) into the model as data (DNURBS.Music), for the Read Music node and MCP's read_music. A file command (it reads a file): Full permission through MCP, run without asking. Card 64B: File > Read Music..., right after Import (docs/commands/ui_placement.md), with its own icon; the analysis nodes (music.bars ... music.summary) live in the node editor's Music category and have no menu items.",
+ "commands": [
+  {"id": "file.read_music", "name": "ReadMusic", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.file", "name": "ReadMusic", "label": "Read Music...", "after": "file.import"}
+ ]
+}

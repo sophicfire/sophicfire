@@ -1,0 +1,1088 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 50
+     }
+    ]
+   },
+   "props": {
+    "name": "width"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 50
+     }
+    ]
+   },
+   "props": {
+    "name": "depth"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 1000
+     }
+    ],
+    "Min": [
+     {
+      "n": 10
+     }
+    ],
+    "Value": [
+     {
+      "n": 900
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "point",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "X": [
+     {
+      "n": 25
+     }
+    ],
+    "Y": [
+     {
+      "n": 25
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "middle"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "curve.rect",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "region"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "pop.2d",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Seed": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "scatter"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "point",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "X": [
+     {
+      "n": 26.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 26.399999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "xscale_a"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "point",
+   "x": 0,
+   "y": 1508,
+   "values": {
+    "X": [
+     {
+      "n": 9.6999999999999993
+     }
+    ],
+    "Y": [
+     {
+      "n": 5.2999999999999998
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "xscale_b"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "vec.distance",
+   "x": 780,
+   "y": 758,
+   "props": {
+    "name": "xscale_da"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "vec.distance",
+   "x": 780,
+   "y": 908,
+   "props": {
+    "name": "xscale_db"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "math.min",
+   "x": 1040,
+   "y": 758,
+   "props": {
+    "name": "xscale_near"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "slider",
+   "x": 0,
+   "y": 1658,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "xscale_div"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "math.divide",
+   "x": 1300,
+   "y": 758,
+   "props": {
+    "name": "xscale"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "point",
+   "x": 0,
+   "y": 6932,
+   "values": {
+    "X": [
+     {
+      "n": 5.2999999999999998
+     }
+    ],
+    "Y": [
+     {
+      "n": 30.399999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "yscale_a"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "point",
+   "x": 0,
+   "y": 7082,
+   "values": {
+    "X": [
+     {
+      "n": 30.600000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 8.3000000000000007
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "yscale_b"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "vec.distance",
+   "x": 780,
+   "y": 6182,
+   "props": {
+    "name": "yscale_da"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "vec.distance",
+   "x": 780,
+   "y": 6332,
+   "props": {
+    "name": "yscale_db"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "math.min",
+   "x": 1040,
+   "y": 6032,
+   "props": {
+    "name": "yscale_near"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "slider",
+   "x": 0,
+   "y": 7232,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 16
+     }
+    ]
+   },
+   "props": {
+    "name": "yscale_div"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "math.divide",
+   "x": 1300,
+   "y": 6032,
+   "props": {
+    "name": "yscale"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "point",
+   "x": 0,
+   "y": 8740,
+   "values": {
+    "X": [
+     {
+      "n": 18.399999999999999
+     }
+    ],
+    "Y": [
+     {
+      "n": 18.699999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "rotation_a"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "point",
+   "x": 0,
+   "y": 8890,
+   "values": {
+    "X": [
+     {
+      "n": 33.200000000000003
+     }
+    ],
+    "Y": [
+     {
+      "n": 32.600000000000001
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "rotation_b"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "vec.distance",
+   "x": 780,
+   "y": 7840,
+   "props": {
+    "name": "rotation_da"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "vec.distance",
+   "x": 780,
+   "y": 7990,
+   "props": {
+    "name": "rotation_db"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "math.min",
+   "x": 1040,
+   "y": 7540,
+   "props": {
+    "name": "rotation_near"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "slider",
+   "x": 0,
+   "y": 9040,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "rotation_div"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "math.divide",
+   "x": 1300,
+   "y": 7540,
+   "props": {
+    "name": "rotation"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "point",
+   "x": 0,
+   "y": 10848,
+   "values": {
+    "X": [
+     {
+      "n": 10.4
+     }
+    ],
+    "Y": [
+     {
+      "n": 20.300000000000001
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "colour_a"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "point",
+   "x": 0,
+   "y": 10998,
+   "values": {
+    "X": [
+     {
+      "n": 25.600000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 3.2999999999999998
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "colour_b"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "vec.distance",
+   "x": 780,
+   "y": 9798,
+   "props": {
+    "name": "colour_da"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "vec.distance",
+   "x": 780,
+   "y": 9948,
+   "props": {
+    "name": "colour_db"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "math.min",
+   "x": 1040,
+   "y": 9348,
+   "props": {
+    "name": "colour_near"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "slider",
+   "x": 0,
+   "y": 11148,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "colour_div"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "math.divide",
+   "x": 1300,
+   "y": 9348,
+   "props": {
+    "name": "colour"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "curve.ellipse",
+   "x": 0,
+   "y": 5724,
+   "values": {
+    "Radius 1": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Radius 2": [
+     {
+      "n": 0.12
+     }
+    ]
+   },
+   "props": {
+    "name": "leaf_outline"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "sf.boundary",
+   "x": 260,
+   "y": 3474,
+   "props": {
+    "name": "shape"
+   }
+  },
+  {
+   "id": 37,
+   "kind": "xf.move",
+   "x": 780,
+   "y": 3166,
+   "props": {
+    "name": "place"
+   }
+  },
+  {
+   "id": 38,
+   "kind": "xf.scale.nu",
+   "x": 1560,
+   "y": 1966,
+   "props": {
+    "name": "scale"
+   }
+  },
+  {
+   "id": 39,
+   "kind": "math.pi",
+   "x": 1560,
+   "y": 2116,
+   "props": {
+    "name": "angle"
+   }
+  },
+  {
+   "id": 40,
+   "kind": "xf.rotate",
+   "x": 1820,
+   "y": 1966,
+   "values": {
+    "Radians": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "turn"
+   }
+  },
+  {
+   "id": 41,
+   "kind": "math.bounds",
+   "x": 1560,
+   "y": 2266,
+   "mods": {
+    "in": {
+     "Numbers": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "range"
+   }
+  },
+  {
+   "id": 42,
+   "kind": "colour.gradient",
+   "x": 1820,
+   "y": 2116,
+   "values": {
+    "Colours": [
+     {
+      "c": "#006200"
+     },
+     {
+      "c": "#51af11"
+     },
+     {
+      "c": "#9fc692"
+     },
+     {
+      "c": "#aaeb29"
+     },
+     {
+      "c": "#c0ffff"
+     }
+    ]
+   },
+   "props": {
+    "name": "gradient"
+   }
+  },
+  {
+   "id": 43,
+   "kind": "disp.custom_preview",
+   "x": 2080,
+   "y": 1966,
+   "props": {
+    "name": "coloured"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 4,
+   "out": "Point",
+   "to": 5,
+   "in": "Plane"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 5,
+   "in": "X Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 5,
+   "in": "Y Size"
+  },
+  {
+   "from": 5,
+   "out": "Rectangle",
+   "to": 6,
+   "in": "Region"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 6,
+   "in": "Count"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 9,
+   "in": "A"
+  },
+  {
+   "from": 7,
+   "out": "Point",
+   "to": 9,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 10,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "Point",
+   "to": 10,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Distance",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Distance",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 11,
+   "out": "Result",
+   "to": 13,
+   "in": "A"
+  },
+  {
+   "from": 12,
+   "out": "Value",
+   "to": 13,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 16,
+   "in": "A"
+  },
+  {
+   "from": 14,
+   "out": "Point",
+   "to": 16,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 17,
+   "in": "A"
+  },
+  {
+   "from": 15,
+   "out": "Point",
+   "to": 17,
+   "in": "B"
+  },
+  {
+   "from": 16,
+   "out": "Distance",
+   "to": 18,
+   "in": "A"
+  },
+  {
+   "from": 17,
+   "out": "Distance",
+   "to": 18,
+   "in": "B"
+  },
+  {
+   "from": 18,
+   "out": "Result",
+   "to": 20,
+   "in": "A"
+  },
+  {
+   "from": 19,
+   "out": "Value",
+   "to": 20,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 23,
+   "in": "A"
+  },
+  {
+   "from": 21,
+   "out": "Point",
+   "to": 23,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 24,
+   "in": "A"
+  },
+  {
+   "from": 22,
+   "out": "Point",
+   "to": 24,
+   "in": "B"
+  },
+  {
+   "from": 23,
+   "out": "Distance",
+   "to": 25,
+   "in": "A"
+  },
+  {
+   "from": 24,
+   "out": "Distance",
+   "to": 25,
+   "in": "B"
+  },
+  {
+   "from": 25,
+   "out": "Result",
+   "to": 27,
+   "in": "A"
+  },
+  {
+   "from": 26,
+   "out": "Value",
+   "to": 27,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 30,
+   "in": "A"
+  },
+  {
+   "from": 28,
+   "out": "Point",
+   "to": 30,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 31,
+   "in": "A"
+  },
+  {
+   "from": 29,
+   "out": "Point",
+   "to": 31,
+   "in": "B"
+  },
+  {
+   "from": 30,
+   "out": "Distance",
+   "to": 32,
+   "in": "A"
+  },
+  {
+   "from": 31,
+   "out": "Distance",
+   "to": 32,
+   "in": "B"
+  },
+  {
+   "from": 32,
+   "out": "Result",
+   "to": 34,
+   "in": "A"
+  },
+  {
+   "from": 33,
+   "out": "Value",
+   "to": 34,
+   "in": "B"
+  },
+  {
+   "from": 35,
+   "out": "Ellipse",
+   "to": 36,
+   "in": "Curves"
+  },
+  {
+   "from": 36,
+   "out": "Surfaces",
+   "to": 37,
+   "in": "Geometry"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 37,
+   "in": "Motion"
+  },
+  {
+   "from": 37,
+   "out": "Geometry",
+   "to": 38,
+   "in": "Geometry"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 38,
+   "in": "Plane"
+  },
+  {
+   "from": 13,
+   "out": "Result",
+   "to": 38,
+   "in": "X"
+  },
+  {
+   "from": 20,
+   "out": "Result",
+   "to": 38,
+   "in": "Y"
+  },
+  {
+   "from": 27,
+   "out": "Result",
+   "to": 39,
+   "in": "Factor"
+  },
+  {
+   "from": 38,
+   "out": "Geometry",
+   "to": 40,
+   "in": "Geometry"
+  },
+  {
+   "from": 39,
+   "out": "Result",
+   "to": 40,
+   "in": "Angle"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 40,
+   "in": "Plane"
+  },
+  {
+   "from": 34,
+   "out": "Result",
+   "to": 41,
+   "in": "Numbers"
+  },
+  {
+   "from": 41,
+   "out": "Start",
+   "to": 42,
+   "in": "Lower Limit"
+  },
+  {
+   "from": 41,
+   "out": "End",
+   "to": 42,
+   "in": "Upper Limit"
+  },
+  {
+   "from": 34,
+   "out": "Result",
+   "to": 42,
+   "in": "Parameter"
+  },
+  {
+   "from": 40,
+   "out": "Geometry",
+   "to": 43,
+   "in": "Geometry"
+  },
+  {
+   "from": 42,
+   "out": "Colour",
+   "to": 43,
+   "in": "Colour"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Random points",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "900 points in a 50 x 50 rectangle (seed 1).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Shape",
+   "members": [35, 36],
+   "note": "The module drawn around the origin (a leaf-like ellipse surface here).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "X scale",
+   "members": [7, 8, 9, 10, 11, 12, 13],
+   "note": "X scale: two attractors and a divider.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Y scale",
+   "members": [14, 15, 16, 17, 18, 19, 20],
+   "note": "Y scale: two attractors and a divider.",
+   "colour": "#e0c0a0"
+  },
+  {
+   "name": "Rotation",
+   "members": [21, 22, 23, 24, 25, 26, 27],
+   "note": "Rotation: two attractors and a divider; pi times it.",
+   "colour": "#c0b0e0"
+  },
+  {
+   "name": "Colour",
+   "members": [28, 29, 30, 31, 32, 33, 34],
+   "note": "Colour: two attractors and a divider, along the gradient between its bounds.",
+   "colour": "#e0d0b0"
+  },
+  {
+   "name": "Field",
+   "members": [37, 38, 39, 40, 41, 42, 43],
+   "note": "Moved to each point, scaled in X and Y, turned and coloured. Bake keeps the colours (the original baked them with a script).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

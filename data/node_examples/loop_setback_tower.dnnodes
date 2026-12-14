@@ -1,0 +1,222 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 60
+     }
+    ],
+    "Min": [
+     {
+      "n": 8
+     }
+    ],
+    "Value": [
+     {
+      "n": 24
+     }
+    ]
+   },
+   "props": {
+    "name": "width"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 6
+     }
+    ],
+    "Min": [
+     {
+      "n": 2.5
+     }
+    ],
+    "Value": [
+     {
+      "n": 3.5
+     }
+    ]
+   },
+   "props": {
+    "name": "floor_h"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "setback"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "every"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 600,
+   "values": {
+    "Max": [
+     {
+      "n": 30
+     }
+    ],
+    "Min": [
+     {
+      "n": 2
+     }
+    ],
+    "Value": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "min_w"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "loop:f68487e04b75def7",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Max Iterations": [
+     {
+      "i": 80
+     }
+    ]
+   },
+   "props": {
+    "name": "floors",
+    "subnet.graph": "{\"format\":\"dnurbs-nodes\",\"version\":3,\"lengths\":\"model\",\"nodes\":[{\"id\":1,\"kind\":\"subnet.in\",\"x\":0,\"y\":0,\"props\":{\"name\":\"W\",\"type\":\"Number\"}},{\"id\":2,\"kind\":\"subnet.in\",\"x\":0,\"y\":150,\"props\":{\"name\":\"H\",\"type\":\"Number\"}},{\"id\":3,\"kind\":\"subnet.in\",\"x\":0,\"y\":300,\"props\":{\"name\":\"Setback\",\"type\":\"Number\"}},{\"id\":4,\"kind\":\"subnet.in\",\"x\":0,\"y\":450,\"props\":{\"name\":\"Every\",\"type\":\"Number\"}},{\"id\":5,\"kind\":\"subnet.in\",\"x\":0,\"y\":600,\"props\":{\"name\":\"Min\",\"type\":\"Number\"}},{\"id\":6,\"kind\":\"loop.index\",\"x\":0,\"y\":750,\"props\":{\"name\":\"i\"}},{\"id\":7,\"kind\":\"maths.evaluate:w\",\"x\":260,\"y\":0,\"values\":{\"Expression\":[{\"t\":\"-w / 2\"}]},\"props\":{\"name\":\"lo\"}},{\"id\":8,\"kind\":\"maths.evaluate:w\",\"x\":260,\"y\":150,\"values\":{\"Expression\":[{\"t\":\"w / 2\"}]},\"props\":{\"name\":\"hi\"}},{\"id\":9,\"kind\":\"maths.evaluate:n,h\",\"x\":260,\"y\":300,\"values\":{\"Expression\":[{\"t\":\"n * h\"}]},\"props\":{\"name\":\"z0\"}},{\"id\":10,\"kind\":\"maths.evaluate:n,h\",\"x\":260,\"y\":450,\"values\":{\"Expression\":[{\"t\":\"n * h + h\"}]},\"props\":{\"name\":\"z1\"}},{\"id\":11,\"kind\":\"point\",\"x\":520,\"y\":0,\"props\":{\"name\":\"a\"}},{\"id\":12,\"kind\":\"point\",\"x\":520,\"y\":150,\"props\":{\"name\":\"b\"}},{\"id\":13,\"kind\":\"sf.box_2pt\",\"x\":780,\"y\":0,\"props\":{\"name\":\"box\"}},{\"id\":14,\"kind\":\"maths.evaluate:n,e,w,s\",\"x\":260,\"y\":600,\"values\":{\"Expression\":[{\"t\":\"if((n + 1) % e == 0, w - 2 * s, w)\"}]},\"props\":{\"name\":\"next_w\"}},{\"id\":15,\"kind\":\"maths.evaluate:v,m\",\"x\":520,\"y\":300,\"values\":{\"Expression\":[{\"t\":\"v < m\"}]},\"props\":{\"name\":\"too_small\"}},{\"id\":16,\"kind\":\"loop.stop\",\"x\":780,\"y\":150,\"values\":{\"Keep\":[{\"b\":true}]},\"props\":{\"name\":\"stop\"}},{\"id\":17,\"kind\":\"subnet.out\",\"x\":520,\"y\":450,\"props\":{\"name\":\"W\",\"type\":\"Number\"}},{\"id\":18,\"kind\":\"subnet.out\",\"x\":1040,\"y\":0,\"props\":{\"name\":\"Floors\",\"type\":\"Geometry\"}}],\"links\":[{\"from\":1,\"out\":\"Value\",\"to\":7,\"in\":\"w\"},{\"from\":1,\"out\":\"Value\",\"to\":8,\"in\":\"w\"},{\"from\":6,\"out\":\"Index\",\"to\":9,\"in\":\"n\"},{\"from\":2,\"out\":\"Value\",\"to\":9,\"in\":\"h\"},{\"from\":6,\"out\":\"Index\",\"to\":10,\"in\":\"n\"},{\"from\":2,\"out\":\"Value\",\"to\":10,\"in\":\"h\"},{\"from\":7,\"out\":\"Result\",\"to\":11,\"in\":\"X\"},{\"from\":7,\"out\":\"Result\",\"to\":11,\"in\":\"Y\"},{\"from\":9,\"out\":\"Result\",\"to\":11,\"in\":\"Z\"},{\"from\":8,\"out\":\"Result\",\"to\":12,\"in\":\"X\"},{\"from\":8,\"out\":\"Result\",\"to\":12,\"in\":\"Y\"},{\"from\":10,\"out\":\"Result\",\"to\":12,\"in\":\"Z\"},{\"from\":11,\"out\":\"Point\",\"to\":13,\"in\":\"A\"},{\"from\":12,\"out\":\"Point\",\"to\":13,\"in\":\"B\"},{\"from\":6,\"out\":\"Index\",\"to\":14,\"in\":\"n\"},{\"from\":4,\"out\":\"Value\",\"to\":14,\"in\":\"e\"},{\"from\":1,\"out\":\"Value\",\"to\":14,\"in\":\"w\"},{\"from\":3,\"out\":\"Value\",\"to\":14,\"in\":\"s\"},{\"from\":14,\"out\":\"Result\",\"to\":15,\"in\":\"v\"},{\"from\":5,\"out\":\"Value\",\"to\":15,\"in\":\"m\"},{\"from\":15,\"out\":\"Result\",\"to\":16,\"in\":\"Stop\"},{\"from\":14,\"out\":\"Result\",\"to\":17,\"in\":\"Value\"},{\"from\":13,\"out\":\"Box\",\"to\":18,\"in\":\"Value\"}],\"groups\":[]}",
+    "subnet.ports": "{\"in\":[{\"name\":\"W\",\"type\":\"Number\",\"node\":1},{\"name\":\"H\",\"type\":\"Number\",\"node\":2},{\"name\":\"Setback\",\"type\":\"Number\",\"node\":3},{\"name\":\"Every\",\"type\":\"Number\",\"node\":4},{\"name\":\"Min\",\"type\":\"Number\",\"node\":5}],\"out\":[{\"name\":\"Floors\",\"type\":\"Geometry\",\"node\":18},{\"name\":\"W\",\"type\":\"Number\",\"node\":17}]}"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "panel",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "count"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 6,
+   "in": "W"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 6,
+   "in": "H"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 6,
+   "in": "Setback"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 6,
+   "in": "Every"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "Min"
+  },
+  {
+   "from": 6,
+   "out": "Iterations",
+   "to": 7,
+   "in": "Data"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Tower",
+   "members": [1, 2, 3, 4, 5],
+   "note": "Width at the ground, floor height, how far each step sets back (each side), every how many floors, and the narrowest floor allowed.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Floor by floor",
+   "members": [6],
+   "note": "A Loop: double-click to go inside. W in and W out carry the width to the next iteration; Floors collects each floor's box (a branch per floor). Right-click > Show Iteration keeps one floor's inside to look at.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Floors",
+   "members": [7],
+   "note": "How many floors the tower got (20 with these values).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

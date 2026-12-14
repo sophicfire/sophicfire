@@ -1,0 +1,107 @@
+{
+  "id": "sunken-ring",
+  "index": 50,
+  "name": "A sunken ring",
+  "name_zh": "下沉的圆环",
+  "what_zh": "场地上一个圆环，环墙兼长凳，环内地面下沉，中间不盖房子。",
+  "found_by": {
+    "effect": [
+      "田野里一个巨大的红色圆环",
+      "下沉的圆形墓地",
+      "a great ring in a field, its floor sunk"
+    ],
+    "situation": [
+      "纪念园、墓地",
+      "a memorial or burial ground"
+    ],
+    "problem": [
+      "圈出一块地又不在上面建造",
+      "mark a sacred ground without building on it"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion"
+    ],
+    "storeys": [
+      1,
+      1
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "sunken_ring",
+      "diameter": [
+        18,
+        30
+      ],
+      "sink": [
+        0.8,
+        1.2
+      ],
+      "bench": [
+        0.4,
+        0.6
+      ],
+      "gap": [
+        3,
+        6
+      ],
+      "plot": 80
+    },
+    {
+      "op": "procession_path",
+      "aim": "ring",
+      "length": [
+        25,
+        45
+      ],
+      "width": [
+        2.5,
+        3.5
+      ],
+      "low_walls": [
+        0.9,
+        1.2
+      ],
+      "plot": 80
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Enslaved Burial Ground & Ancestral Memorial (Newton Plantation)",
+      "architects": "Adjaye Associates, FORMwork (architect of record)",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189464/enslaved-burial-ground-and-ancestral-memorial-adjaye-associates",
+      "learned": "A great red ring whose wall is a bench, the ground inside sunk."
+    },
+    {
+      "name": "The ET-302 Memorial Park",
+      "architects": "Alebel Desta Consulting Architects and Engineers",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1028581/the-et-302-memorial-alebel-desta-consulting-architects-and-engineers",
+      "learned": "A sunken round graveyard on a ring path, a pool in its middle."
+    }
+  ],
+  "check": [
+    {
+      "measure": "site_share",
+      "min": 0.8,
+      "what": "the ring takes more ground than the building",
+      "what_zh": "圆环占地比房子还大"
+    },
+    {
+      "measure": "path_length",
+      "min": 15,
+      "what": "a path leads down into it",
+      "what_zh": "一条路引下去"
+    }
+  ]
+}

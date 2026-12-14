@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Balance: a leaning block standing on the ground, its centre of mass a red dot with a red plumb line falling inside its foot (marked grey on the ground) (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M1.4 21 H22.6" fill="none" stroke="#17191C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 21 H14" fill="none" stroke="#8A8F94" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 21 L14 21 L19.4 5.6 L11.4 5.6 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2" stroke-linejoin="round"/><path d="M12.7 13.2 V20.4" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.4 1"/><circle cx="12.7" cy="13.2" r="1.9" fill="#E8472B" stroke="#17191C" stroke-width="0.8"/>
+</svg>

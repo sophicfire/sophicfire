@@ -1,0 +1,244 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "list.weave"
+ ],
+ "case_global": 5847,
+ "seed": 1,
+ "shrink_tries": 14,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 6,
+     "kind": "list.weave",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 6,
+    "input": "Pattern",
+    "v": "emptyitem"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.from_lines",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Max Sides": [
+       {
+        "i": 100000
+       }
+      ],
+      "Tolerance": [
+       {
+        "n": 3.0
+       },
+       {
+        "n": 1e-300
+       },
+       {
+        "n": 1000000000.0
+       },
+       {
+        "n": 100.0
+       },
+       {
+        "n": -1e-09
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "curve.circle.3pt",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "C": [
+       {
+        "p": [
+         0.001,
+         1e-300,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "C": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 3,
+     "kind": "content.filter.eq",
+     "x": 440,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 4,
+     "kind": "sdf.noise",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "SDF": [
+       {
+        "t": ""
+       }
+      ],
+      "Amount": [
+       {
+        "n": 0.001
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "content.identity",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "list.weave",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "n": 3.0
+       },
+       {
+        "n": 10.0
+       }
+      ],
+      "C": [
+       {
+        "n": -1e-09
+       }
+      ],
+      "D": [
+       {
+        "n": 1e+300
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "sf.point_in_brep",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Point": [
+       {
+        "p": [
+         7.0,
+         1e-300,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Solids": [
+        "flatten"
+       ]
+      }
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Plane",
+     "to": 3,
+     "in": "Key"
+    },
+    {
+     "from": 2,
+     "out": "Plane",
+     "to": 3,
+     "in": "Value"
+    },
+    {
+     "from": 2,
+     "out": "Radius",
+     "to": 4,
+     "in": "Size"
+    },
+    {
+     "from": 1,
+     "out": "Mesh",
+     "to": 5,
+     "in": "Content"
+    },
+    {
+     "from": 5,
+     "out": "Path",
+     "to": 6,
+     "in": "D"
+    },
+    {
+     "from": 1,
+     "out": "Mesh",
+     "to": 7,
+     "in": "Solids"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 2,
+    "input": "B",
+    "v": "nan"
+   },
+   {
+    "node": 6,
+    "input": "Pattern",
+    "v": "emptyitem"
+   },
+   {
+    "node": 6,
+    "input": "B",
+    "v": "nans"
+   },
+   {
+    "node": 7,
+    "input": "Strict",
+    "v": "-inf"
+   }
+  ]
+ }
+}

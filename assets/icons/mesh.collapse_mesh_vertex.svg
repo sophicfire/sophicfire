@@ -1,0 +1,19 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CollapseMeshVertex: a grey fan of mesh triangles; its edges blue, each with an arrowhead pointing in at the blue middle vertex -->
+  <polygon points="3.00,12.00 7.50,4.00 16.50,4.00 21.00,12.00 16.50,20.00 7.50,20.00" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M3 12 L7.40 12.00" fill="none" stroke="#1F6FEB" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="9.40,12.00 6.80,13.50 6.80,10.50" fill="#1F6FEB"/>
+  <path d="M7.5 4 L9.74 7.99" fill="none" stroke="#1F6FEB" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="10.73,9.73 8.14,8.20 10.76,6.73" fill="#1F6FEB"/>
+  <path d="M16.5 4 L14.26 7.99" fill="none" stroke="#1F6FEB" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="13.27,9.73 13.24,6.73 15.86,8.20" fill="#1F6FEB"/>
+  <path d="M21 12 L16.60 12.00" fill="none" stroke="#1F6FEB" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="14.60,12.00 17.20,10.50 17.20,13.50" fill="#1F6FEB"/>
+  <path d="M16.5 20 L14.26 16.01" fill="none" stroke="#1F6FEB" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="13.27,14.27 15.86,15.80 13.24,17.27" fill="#1F6FEB"/>
+  <path d="M7.5 20 L9.74 16.01" fill="none" stroke="#1F6FEB" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="10.73,14.27 10.76,17.27 8.14,15.80" fill="#1F6FEB"/>
+  <circle cx="12" cy="12" r="1.5" fill="#1F6FEB"/>
+</svg>

@@ -1,0 +1,6 @@
+{
+ "_note": "Card 50A (docs/commands/components.md): ComponentType lists, describes, edits (in the document; every door and window using the type made again), duplicates and resets component types (data/arch_components). Typed or through MCP run_command; no menu item yet (50C puts types into the Sketch and architecture tools).",
+ "commands": [
+  {"id": "tools.component_type", "name": "ComponentType", "status": "done"}
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "h_mesh_02_two_halves",
+ "category": "mesh",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "Cut a closed mesh sphere of radius 20 centred at the origin (16 faces vertically, 32 around) into two closed halves at z = 0, each closed with a flat face, then move the upper half up 10 so they stand apart.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "objects": [
+   {
+    "label": "lower half",
+    "kind": "Mesh",
+    "closed": true,
+    "min": [
+     -20,
+     -20,
+     -20
+    ],
+    "size": [
+     40,
+     40,
+     20
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "upper half, raised 10",
+    "kind": "Mesh",
+    "closed": true,
+    "min": [
+     -20,
+     -20,
+     10
+    ],
+    "size": [
+     40,
+     40,
+     20
+    ],
+    "tol": 0.05
+   }
+  ]
+ },
+ "reference": [
+  "MeshSphere VerticalFaces=16 AroundFaces=32 0,0,0 20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtractMeshFacesByDraftAngle 0 90",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "FillMeshHoles FillOuter=Yes",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,10"
+ ]
+}

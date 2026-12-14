@@ -1,0 +1,102 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "byzantine",
+  "parent": "neutral",
+  "about": {
+    "name": "Byzantine",
+    "name_zh": "拜占庭",
+    "period": "c. 330 - 1453",
+    "region": "Eastern Mediterranean, Balkans, Russia",
+    "summary": "Brick and stone in bands, round-arched windows in groups, low domes on drums over a centralised cross plan, mosaics within.",
+    "summary_zh": "砖石相间成带，成组的半圆拱窗，十字形集中式平面上方是鼓座上的低穹顶，里面是马赛克。",
+    "principles": [
+      "A centralised plan: a square bay crowned by a dome, arms of a Greek cross round it.",
+      "Domes sit on drums pierced by a ring of small arched windows; smaller domes cluster round the main one.",
+      "Walls are plain outside, brick laid in bands with stone, the arches outlined in brick.",
+      "The splendour is inside: gold mosaic, marble revetment, light from high windows.",
+      "Round arches everywhere, windows paired or tripled under a relieving arch."
+    ],
+    "architects": ["Anthemius of Tralles", "Isidore of Miletus"],
+    "keywords": ["byzantine", "orthodox", "dome", "cross-in-square", "mosaic", "banded brick", "拜占庭", "东正教", "穹顶", "帆拱", "马赛克"],
+    "related": ["ancient-roman", "romanesque", "ottoman"],
+    "works": [
+      {
+        "name": "Hagia Sophia",
+        "year": "532-537",
+        "place": "Istanbul, Turkey",
+        "features": [
+          "a vast shallow dome on pendentives over a square",
+          "half domes extending the nave east and west",
+          "a ring of windows at the dome's base"
+        ]
+      },
+      {
+        "name": "San Vitale",
+        "year": "526-547",
+        "place": "Ravenna, Italy",
+        "features": ["an octagonal plan with a dome over the core", "plain brick outside, mosaics inside"]
+      },
+      {
+        "name": "St Mark's Basilica",
+        "year": "1063-1094",
+        "place": "Venice, Italy",
+        "features": ["five domes on a Greek cross", "round-arched portals, marble and mosaic front"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 5.0,
+    "typical_height": 4.5,
+    "top_height": 4.5,
+    "wall": 0.9,
+    "window_shape": 2.0,
+    "ratios": ["1:1", "root2"],
+    "bay_rule": "odd"
+  },
+  "composition": {
+    "window_arch": "round",
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "solid",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.12,
+    "sill": 1.6,
+    "cornice": 0.3,
+    "cornice_height": 0.4
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": ["arched-window", "dome-pointed", "blind-arcade"],
+    "_gaps": [
+      "shallow saucer dome on a windowed drum",
+      "pendentives",
+      "banded brick and stone walling",
+      "grouped round-arched windows"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.4
+  },
+  "materials": {
+    "wall": {"name": "banded brick and stone", "colour": "#b9876a"},
+    "base": {"name": "stone", "colour": "#b8a68b"},
+    "trim": {"name": "stone bands", "colour": "#d3c4a6"},
+    "glass": {"name": "alabaster and glass", "colour": "#cbb27a", "transparency": 0.4},
+    "frame": {"name": "stone", "colour": "#9a8c76"},
+    "roof": {"name": "brick and tile roof", "colour": "#b4876a"},
+    "dome": {"name": "lead", "colour": "#7d8487"},
+    "plinth": {"name": "marble", "colour": "#c9bfae"},
+    "brick": {"name": "thin red brick", "colour": "#a4664c"},
+    "prompt": "banded red brick and pale stone, low lead domes on windowed drums, round arches, warm evening light"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "beijing-siheyuan",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Beijing siheyuan",
+    "name_zh": "北京四合院",
+    "period": "Yuan to Qing, mainly 18th - 19th century",
+    "region": "Beijing, North China",
+    "summary": "One-storey grey brick halls with flush gables round a square courtyard, grey tile roofs, red-and-green painted fronts facing in, a blank wall to the hutong.",
+    "summary_zh": "一层的青砖硬山房围着方院，灰瓦顶，朝院子的一面是红绿油饰的木门窗，对胡同是实墙。",
+    "principles": [
+      "Four halls face a square courtyard on a north-south axis; the main hall to the north faces south.",
+      "Outside walls are blank grey brick; the life faces the court with lattice doors and windows behind a short veranda.",
+      "One storey, gable roofs flush with the end walls (yingshan), grey tile with rolled ridges.",
+      "The entrance is at the south-east corner; inner gate (chuihuamen) between front and inner courts.",
+      "Hierarchy by position: north hall for elders, side halls for the younger family, the south row for guests and service."
+    ],
+    "architects": [],
+    "keywords": ["siheyuan", "beijing", "hutong", "courtyard house", "yingshan", "quadrangle", "四合院", "北京", "胡同", "硬山", "垂花门"],
+    "related": ["chinese-courtyard", "qing-official", "jinzhong-compound"],
+    "works": [
+      {
+        "name": "Prince Gong Mansion",
+        "year": "1777 onward",
+        "place": "Beijing",
+        "features": [
+          "a sequence of large courtyards on parallel axes",
+          "a long two-storey rear building",
+          "a garden at the back"
+        ]
+      },
+      {
+        "name": "Former Residence of Lu Xun (Xisantiao)",
+        "year": "early 20th century house",
+        "place": "Beijing",
+        "features": ["a small single-court siheyuan", "grey brick and simple timber fronts"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.3,
+    "ground_height": 3.6,
+    "typical_height": 3.2,
+    "top_height": 3.2,
+    "wall": 0.45,
+    "window_shape": 0.9
+  },
+  "plan": {
+    "group": "all",
+    "group_secondary": 0.85,
+    "group_links": "covered",
+    "group_enclosure": "wall",
+    "group_wall": 2.6,
+    "type": "siheyuan",
+    "courtyard_depth": 8
+  },
+  "composition": {
+    "window": "S=lattice N=none E=punched W=punched",
+    "window_ratio": 0.5,
+    "ends": "solid"
+  },
+  "elements": {
+    "colonnade": "front",
+    "colonnade_depth": 1.3,
+    "column": 0.3,
+    "list": ["platform", "eave-columns", "e-fang", "tile-rolls", "lattice-doors"],
+    "_gaps": [
+      "hanging-flower gate placed on the inner court (the type builds alone)",
+      "corner entrance gate",
+      "rolled ridge without end ornaments"
+    ]
+  },
+  "roof": {
+    "curve": 0.4,
+    "type": "gable",
+    "pitch": 30,
+    "overhang": 0.8,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {"name": "grey brick", "colour": "#8e8f8c"},
+    "base": {"name": "grey brick", "colour": "#858682"},
+    "trim": {"name": "green and red paint", "colour": "#2f5a4c"},
+    "column": {"name": "red lacquer", "colour": "#8f2d22"},
+    "frame": {"name": "red and green lattice", "colour": "#7d2c22"},
+    "roof": {"name": "grey tile", "colour": "#55585a"},
+    "plinth": {"name": "grey stone", "colour": "#a7a49c"},
+    "prompt": "Beijing courtyard house, grey brick and grey tile, red lattice doors facing a quiet court, a jujube tree, winter sun"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.45,
+    "plinth_margin": 0.6
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_share",
+        "min": 0.25,
+        "what": "rooms round a large central court",
+        "what_zh": "房屋围着大院子"
+      },
+      {
+        "measure": "court_count",
+        "min": 1,
+        "what": "at least one court open to the sky inside the halls",
+        "what_zh": "四面房子中间至少一个露天的院子"
+      },
+      {
+        "measure": "storeys",
+        "max": 1,
+        "what": "one storey only",
+        "what_zh": "只有一层"
+      },
+      {
+        "measure": "eave_height",
+        "max": 5,
+        "what": "low eaves, a single storey's height",
+        "what_zh": "屋檐低，只有一层高"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 35,
+        "what": "grey tiled pitched roofs",
+        "what_zh": "灰瓦坡屋面"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "siheyuan",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 1,
+    "court_share": 0.35,
+    "ring_depth": 7,
+    "size_min": 14,
+    "size_max": 48,
+    "what": "one storey of halls round a square court",
+    "what_zh": "一层的围院"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "cloister",
+        "name": "a court ringed by a gallery",
+        "size": 0.55,
+        "gallery": 2.2,
+        "spacing": 3
+      },
+      {
+        "op": "long_window",
+        "name": "blank walls to the street, one high window",
+        "at": "top",
+        "width": 0.25,
+        "height": 0.6,
+        "on": "street"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.profile_square (card DCUT-4): Profile Square: the loop groove square in section (red) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M3 5 L9 5 L9 12 L15 12 L15 5 L21 5 L21 20 L3 20 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 5 L9 12 L15 12 L15 5" fill="none" stroke="#E8472B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

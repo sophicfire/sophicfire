@@ -1,0 +1,30 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "material",
+ "id": "white-render",
+ "name": "White render",
+ "name_zh": "白色抹灰",
+ "category": "Materials",
+ "category_zh": "材质",
+ "tags": [
+  "material",
+  "材质",
+  "render",
+  "plaster",
+  "白墙",
+  "抹灰",
+  "涂料"
+ ],
+ "description": "A white rendered wall.",
+ "description_zh": "白色抹灰墙面。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own material record (card 71E)",
+ "payload": {
+  "colour": "#efeee9",
+  "metallic": 0,
+  "roughness": 0.9,
+  "opacity": 1
+ }
+}

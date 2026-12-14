@@ -1,0 +1,66 @@
+{
+ "id": "n_subd_06_mirror",
+ "category": "subd",
+ "source": "new (batch 30)",
+ "prompt": "A SubD box from 5,0,0 to 15,10,10 (2 x 2 x 2 faces) and a mirrored copy of it across the plane x = 0 as a second SubD.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "min_range": [
+     [
+      4,
+      6
+     ],
+     null,
+     null
+    ],
+    "max_range": [
+     [
+      14,
+      16
+     ],
+     null,
+     null
+    ]
+   },
+   {
+    "kind": "SubD",
+    "closed": true,
+    "min_range": [
+     [
+      -16,
+      -14
+     ],
+     null,
+     null
+    ],
+    "max_range": [
+     [
+      -6,
+      -4
+     ],
+     null,
+     null
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=2 YFaces=2 ZFaces=2 5,0,0 15,10,0 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Mirror 0,0,0 0,10,0"
+ ]
+}

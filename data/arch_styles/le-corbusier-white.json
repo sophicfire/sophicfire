@@ -1,0 +1,138 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Le Corbusier's white period. Our own words from public books and the architect's own published principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "le-corbusier-white",
+  "parent": "le-corbusier",
+  "about": {
+    "name": "Le Corbusier, white period (purist villas)",
+    "name_zh": "勒·柯布西耶白色时期（纯粹主义别墅）",
+    "aliases": ["Le Corbusier white period", "Le Corbusier early", "柯布西耶白色时期", "柯布西耶早期"],
+    "period": "1920-1935",
+    "region": "France",
+    "summary": "Smooth white boxes on thin round columns, long ribbon windows, roof terraces with curved screens, a few walls in soft colour.",
+    "summary_zh": "光滑的白盒子立在细圆柱上，横向长窗，屋顶平台上有弯曲的挡墙，少数墙面刷淡彩。",
+    "differs": "The purist villa: the box stays white, smooth and whole on thin round columns, carved only from inside (a roof terrace cut into a corner, curved screens on top). Unlike his main manner there are no sun breakers; unlike his late work no raw concrete, no heavy columns, no loggias.",
+    "differs_zh": "纯粹主义别墅：白盒子光滑完整，立在细圆柱上，只从里面挖（转角挖出屋顶平台，顶上是弯曲挡墙）。和他的主要手法比不加遮阳格；和后期比没有粗混凝土、粗柱和凹廊。",
+    "principles": [
+      "Apply the five points literally: columns, roof garden, free plan, ribbon window, free facade.",
+      "Pure volumes in light: the box is kept whole and carved only from inside (terraces, double heights).",
+      "Facades checked with regulating lines; window bands run edge to edge.",
+      "Colour only on chosen walls (earth red, sky blue, pale green) to push them forward or back."
+    ],
+    "architects": ["Le Corbusier", "Pierre Jeanneret"],
+    "keywords": ["purism", "purist", "white villa", "five points", "white period", "early corbusier", "纯粹主义", "白色时期", "白色别墅", "新建筑五点"],
+    "related": ["le-corbusier", "le-corbusier-late", "modernist", "international-style", "de-stijl"],
+    "works": [
+      {
+        "name": "Villa Savoye",
+        "year": "1931",
+        "place": "Poissy",
+        "features": ["A nearly square white box on thin columns over a recessed curved ground floor, one ribbon window wrapping every side, a ramp rising to a roof solarium"],
+        "overrides": {"massing": {"ops": [{"op": "pilotis", "storeys": 1, "depth": 3.0}]}, "composition": {"window": "ribbon", "window_ratio": 0.4}, "moves": {"ops": [{"op": "pilotis", "name": "lifted on thin columns", "storeys": 1, "depth": 3.5}, {"op": "roof_garden", "name": "a roof solarium with curved screens", "share": 0.5, "screen": true, "height": 2.6}, {"op": "ramp", "name": "a ramp rising through the house", "on": "front", "width": 1.8, "to": 2}]}}
+      },
+      {
+        "name": "Villa Stein-de Monzie",
+        "year": "1927",
+        "place": "Garches",
+        "features": ["A flat-fronted white block ordered by regulating lines, long bands of window on the street side, the garden side opened by a deep terrace"],
+        "overrides": {"massing": {"ops": [{"op": "carve", "corner": "SE", "width": 6, "depth": 3, "from": 1, "to": 1}]}, "site": {"grounding": "flush"}, "moves": {"ops": [{"op": "cut_corner", "name": "a deep terrace cut into the garden side", "corner": "SE", "size": 0.3, "levels": "2-3"}, {"op": "roof_garden", "name": "a roof terrace", "share": 0.4, "screen": true, "height": 2.0}]}}
+      },
+      {
+        "name": "Maison La Roche",
+        "year": "1925",
+        "place": "Paris",
+        "features": ["An L of white volumes, a curved gallery wing raised on a single column, a tall hall crossed by bridges"]
+      },
+      {
+        "name": "Weissenhof houses",
+        "year": "1927",
+        "place": "Stuttgart",
+        "features": ["Two white frame houses on columns with ribbon windows and roof terraces, shown as types for mass building"]
+      }
+    ],
+    "sources": ["Le Corbusier's own published books on architecture (principles only)", "General histories of modern architecture"]
+  },
+  "materials": {
+    "base": {"name": "earth red render", "colour": "#a5523c"},
+    "wall": {"name": "smooth white render", "colour": "#f4f3ef"},
+    "column": {"name": "white render", "colour": "#f0efea"},
+    "prompt": "smooth white purist villa on thin round pilotis, long ribbon windows, roof terrace with curved screen walls, one wall in earth red, lawn and trees"
+  },
+  "proportion": {"bay": 4.75, "ground_height": 3.2, "typical_height": 2.9, "top_height": 2.9, "window_shape": 0.35},
+  "composition": {"window": "ribbon", "window_ratio": 0.32, "corners": "solid", "vertical_align": true},
+  "elements": {"balconies": "none", "canopy": 0, "column": 0.22, "list": ["pilotis", "ribbon-window", "roof-terrace"]},
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "pilotis",
+        "min": 0.6,
+        "what": "the ground storey stands open on thin columns",
+        "what_zh": "首层架空在细柱上"
+      },
+      {
+        "measure": "window_wide",
+        "min": 3,
+        "what": "ribbon windows edge to edge",
+        "what_zh": "带形窗通长"
+      },
+      {
+        "measure": "lattice_share",
+        "max": 0.05,
+        "what": "a smooth box: no sun breakers",
+        "what_zh": "光滑的盒子：没有遮阳格"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.2,
+        "max": 0.5,
+        "what": "more white wall than glass",
+        "what_zh": "白墙多于玻璃"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof terrace",
+        "what_zh": "平屋顶平台"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 3,
+    "storeys_min": 2,
+    "storeys_max": 4,
+    "size_min": 10,
+    "size_max": 30,
+    "what": "a free-standing villa of two or three storeys over open columns",
+    "what_zh": "两三层的独立别墅，下面架空"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "name": "on thin round columns",
+        "storeys": 1,
+        "depth": 3.5
+      },
+      {
+        "op": "cut_corner",
+        "name": "a roof terrace carved into the box",
+        "corner": "SE",
+        "size": 0.3,
+        "levels": "top"
+      },
+      {
+        "op": "roof_garden",
+        "name": "curved screen walls on the roof terrace",
+        "share": 0.5,
+        "screen": true,
+        "height": 2.4
+      },
+      {
+        "op": "ramp",
+        "name": "a ramp leading up into the house",
+        "on": "front",
+        "width": 1.8
+      }
+    ]
+  }
+}

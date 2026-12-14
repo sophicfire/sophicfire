@@ -1,0 +1,86 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "drop",
+ "about": {
+  "name": "Drop earrings",
+  "name_zh": "耳坠",
+  "kind": "type",
+  "group": "other-types",
+  "aliases": [
+   "drop",
+   "dangle",
+   "drop earrings",
+   "耳坠",
+   "吊坠耳环"
+  ],
+  "summary": "A pair: a small stone at the lobe and a larger pear hanging below it on a ring.",
+  "summary_zh": "一对：耳垂上一颗小石，下面用小圈挂一颗大一些的梨形石。",
+  "features": [
+   "a pair",
+   "long: hangs twice as long as wide",
+   "two stones each, the lower larger"
+  ],
+  "features_zh": [
+   "成对",
+   "长：长是宽的两倍以上",
+   "每只两颗石，下面的大"
+  ],
+  "keywords": [
+   "drop",
+   "dangle",
+   "pear drop",
+   "耳坠"
+  ],
+  "related": [
+   "stud",
+   "bezel-pendant"
+  ],
+  "differs_from": [
+   "against stud: a second stone hangs below",
+   "against bezel-pendant: a pair, worn on the ear, two stones"
+  ]
+ },
+ "piece": {
+  "on": "earrings",
+  "metal": "18KW"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "drop",
+    "top": 3.5,
+    "size": 6,
+    "length": 9
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "units",
+    "min": 2,
+    "what": "a pair",
+    "what_zh": "一对"
+   },
+   {
+    "measure": "front_ratio",
+    "min": 2,
+    "what": "hangs at least twice as long as wide",
+    "what_zh": "长 ≥ 宽的两倍"
+   },
+   {
+    "measure": "stone_count",
+    "min": 2,
+    "max": 2,
+    "what": "two stones each",
+    "what_zh": "每只两颗"
+   },
+   {
+    "measure": "bezels",
+    "min": 2,
+    "what": "both stones in rims",
+    "what_zh": "两颗都包镶"
+   }
+  ]
+ }
+}

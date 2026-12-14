@@ -1,0 +1,53 @@
+{
+ "id": "n_edit_05_copies",
+ "category": "editing",
+ "source": "new (batch 30)",
+ "prompt": "The model has a box 0,0,0 to 10,10,10. Make 4 copies of it in a row along +X, 30 apart, so there are 5 boxes at x 0, 30, 60, 90, 120.",
+ "setup": [
+  "Box 0,0,0 10,10,0 10",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 5,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "tol": 0.01,
+    "count": 5
+   }
+  ],
+  "bbox": {
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    130,
+    10,
+    10
+   ],
+   "tol": 0.01
+  }
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ArrayLinear 5 0,0,0 30,0,0"
+ ]
+}

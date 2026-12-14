@@ -1,0 +1,114 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "sailboat",
+ "about": {
+  "name": "Sailboat",
+  "name_zh": "帆船",
+  "family": "boat",
+  "group": "boats",
+  "aliases": [
+   "sailing boat",
+   "sloop",
+   "yacht (sailing)",
+   "帆船",
+   "帆艇"
+  ],
+  "summary": "A slim hull with a deep fin keel, a tall mast amidships carrying a mainsail and a headsail, a low cabin and an aft cockpit.",
+  "summary_zh": "细长船体加深的鳍龙骨，船中一根高桅杆挂主帆和前帆，低矮船舱，船尾驾驶舱。",
+  "features": [
+   "a mast taller than the hull is long",
+   "a deep fin keel",
+   "sails",
+   "a slim hull, three times as long as wide"
+  ],
+  "features_zh": [
+   "桅杆比船长还高",
+   "深鳍龙骨",
+   "有帆",
+   "船体细长，长约宽的三倍"
+  ],
+  "differs_from": [
+   "against speedboat: a mast and sails, a deep keel, a slim round-bottomed hull"
+  ],
+  "keywords": [
+   "sailboat",
+   "sloop",
+   "帆船"
+  ],
+  "references": [],
+  "test": "length 10 m, beam 3.4 m",
+  "test_zh": "船长 10 米，船宽 3.4 米"
+ },
+ "package": {
+  "form": "sail",
+  "length": 10.0,
+  "width": 3.4,
+  "height": 1.1,
+  "freeboard": 1.1,
+  "draft": 0.55,
+  "deadrise": 14,
+  "bow_share": 0.42,
+  "keel": 1.35,
+  "mast": 14.0,
+  "decks": 1,
+  "house": [
+   3.6,
+   3.2,
+   0.55
+  ],
+  "rows": 2,
+  "seats": [
+   2
+  ],
+  "posture": "seated",
+  "first_row": 7.4,
+  "row_pitch": 1.0,
+  "h30": 0.4,
+  "back_angle": 10,
+  "h_point": 0.75,
+  "power_place": "hull",
+  "power": [
+   0.8,
+   0.6,
+   0.5
+  ],
+  "luggage_place": "cabin",
+  "luggage": [
+   2.5,
+   1.8,
+   1.0
+  ]
+ },
+ "rules": {
+  "main": "length",
+  "beam_follows": 0.7
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "mast_length",
+    "min": 1.0,
+    "what": "the mast as tall as the hull is long or more",
+    "what_zh": "桅杆高 ≥ 船长"
+   },
+   {
+    "measure": "keel_ratio",
+    "min": 0.1,
+    "what": "a deep fin keel",
+    "what_zh": "深龙骨"
+   },
+   {
+    "measure": "length_beam",
+    "min": 2.6,
+    "what": "slim: 2.6 times as long as wide or more",
+    "what_zh": "细长：长 ≥ 宽的 2.6 倍"
+   },
+   {
+    "measure": "deadrise",
+    "max": 18,
+    "what": "a round, gentle bottom",
+    "what_zh": "船底平缓"
+   }
+  ]
+ }
+}

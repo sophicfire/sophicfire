@@ -1,0 +1,109 @@
+{
+ "id": "a_param_08_twisting_tower_30",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a twisting tower of 30 floor plates, each 300 thick, one every 4000 (the lowest at z 0), the bottom plate 24000 x 24000, each plate turned 2 degrees more than the one below and the plates shrinking evenly to 0.6 of the bottom's width at the top. Keep the floor count on a slider named floors; bake the plates.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 30,
+  "twist": [
+   {
+    "label": "each plate turned 2 degrees from the one below",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "step": [
+     1.9,
+     2.1
+    ],
+    "count": 30
+   }
+  ],
+  "storeys": [
+   {
+    "label": "30 plates 4000 apart",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "count": 30,
+    "height": [
+     3999,
+     4001
+    ]
+   }
+  ],
+  "spread": [
+   {
+    "label": "plates shrink to 0.6 wide (area x 0.36)",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "value": "plan_area",
+    "ratio": [
+     2.6,
+     3.0
+    ],
+    "count": 30
+   }
+  ],
+  "graph": [
+   {
+    "label": "the floors slider at 30",
+    "node": "floors",
+    "value": [
+     29.5,
+     30.5
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "template",
+    "name": "twisting_tower",
+    "params": {
+     "floors": 30,
+     "twist": 2,
+     "taper": 0.6
+    },
+    "bake": true
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "granulation",
+ "about": {
+  "name": "Granulation",
+  "name_zh": "炸珠（金珠粒）",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "techniques",
+  "region": "ancient Mediterranean; China",
+  "aliases": [
+   "granulation",
+   "granules",
+   "炸珠",
+   "金珠",
+   "粟粒"
+  ],
+  "summary": "Tiny beads of gold fused to a closed sheet in triangles, rows and a beaded edge.",
+  "summary_zh": "细小的金珠焊在闭合的金片上，排成三角、成行，边上一排珠。",
+  "features": [
+   "tiny beads cover much of the face",
+   "laid in triangles and rows",
+   "on a closed flat sheet",
+   "a beaded edge"
+  ],
+  "features_zh": [
+   "细小的金珠盖住大半正面",
+   "排成三角、成行",
+   "底下是闭合的平片",
+   "边上一排珠"
+  ],
+  "principles": [
+   "The beads are the ornament: small, alike, close.",
+   "Patterns by count: triangles, rows, rosettes."
+  ],
+  "references": [
+   "Etruscan and ancient Greek goldwork; Chinese granulation (references only)"
+  ],
+  "keywords": [
+   "granulation",
+   "beads",
+   "granules",
+   "炸珠",
+   "金珠",
+   "粟粒"
+  ],
+  "related": [
+   "filigree",
+   "repousse"
+  ],
+  "differs_from": [
+   "against filigree: beads on a closed sheet, not open wire",
+   "against repousse: many tiny beads, not a few large smooth domes",
+   "against inlay: raised beads, not flush lines",
+   "against etruscan-revival: granules in fields and triangles; not single lines along edges with rope borders and drops"
+  ],
+  "differs_from_zh": [
+   "对花丝：珠在封闭的片上，不是通透的丝",
+   "对锤揲：很多小珠，不是几个大而光的鼓包",
+   "对金银错：凸起的珠，不是齐平的线",
+   "对伊特鲁里亚复兴：成片和成三角的金珠；不是沿边的单行珠加绳纹边和挂坠"
+  ],
+  "principles_zh": [
+   "珠就是装饰：小、一样大、挨得近。",
+   "按数排图案：三角、成行、玫瑰簇。"
+  ],
+  "typical": [
+   "discs, pendants and earrings 15-35 mm; granules 0.3-0.8 mm"
+  ],
+  "typical_zh": [
+   "15–35 毫米的圆片、吊坠和耳饰；金珠 0.3–0.8 毫米"
+  ],
+  "materials": [
+   "22K gold, fused by eutectic soldering, matt"
+  ],
+  "materials_zh": [
+   "22K 金，共晶熔焊，哑光"
+  ]
+ },
+ "piece": {
+  "metal": "22K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 0.8,
+    "size": 0.95
+   },
+   {
+    "move": "granules",
+    "pattern": "triangles",
+    "bead": 0.55
+   },
+   {
+    "move": "granules",
+    "pattern": "rosette",
+    "bead": 0.5,
+    "size": 0.3,
+    "note": "a rosette of beads in the middle"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "bead_share",
+    "min": 0.2,
+    "what": "beads cover at least a fifth of the face",
+    "what_zh": "珠子占正面 ≥ 1/5"
+   },
+   {
+    "measure": "open_share",
+    "max": 0.1,
+    "what": "a closed sheet behind",
+    "what_zh": "背后是闭合的片"
+   },
+   {
+    "measure": "wire_share",
+    "max": 0.02,
+    "what": "no wire",
+    "what_zh": "没有丝"
+   },
+   {
+    "measure": "relief_share",
+    "max": 0.05,
+    "what": "no large domes",
+    "what_zh": "没有大的鼓包"
+   }
+  ]
+ }
+}

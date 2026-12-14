@@ -1,0 +1,89 @@
+{
+ "id": "i_parts_05_centred_pocket",
+ "category": "parts",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "Cut a rectangular pocket 40 x 20 (its long side along X), 4 deep, centred on the top face of the block in the model (80 x 50 x 15 from the origin). Square corners are fine. It stays one solid.",
+ "setup": [
+  "Box 0,0,0 80,50,0 15",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     80,
+     50,
+     15
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 56800,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       40,
+       25,
+       11
+      ],
+      "size": [
+       40,
+       20,
+       0
+      ],
+      "tol": 0.05,
+      "label": "pocket floor 40 x 20 at z 11, centred"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 20,15,11 60,35,11 5",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

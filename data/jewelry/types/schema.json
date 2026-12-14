@@ -1,0 +1,47 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "version": 1,
+ "fields": {
+  "id": "the type's key (lower case words with -)",
+  "family": "ring, pendant, earrings, bracelet, brooch or collar: where the parts go and which fittings a piece gets",
+  "entry": "the 66A entry (data/jewelry_styles/<id>.json) whose about and recognition this type extends",
+  "group": "the blind test's group of close relatives",
+  "about": "names, summary, features, differs_from, aliases: written when there is no entry, or added over the entry's",
+  "params": "the type's parameters and their defaults: ring_size (\"US:7\", \"EU:54\" or a diameter), inner (mm), centre (mm), cut, metal, band_width, band_thickness, profile, ...; a move's value \"$name\" (or \"$name*0.5\") reads one",
+  "parts": "the skeleton: each part's name, kind (a 66A move run on the head, or one of the piece kinds: shank, split_shank, crossover, end_stones, tension, tension_stone, bail, post, ear_cuff, cuff_stones, cuff, cuff_ends, tennis, clasp, enhancer, enhancer_stones, enhancer_loop, pin, collar, collar_ends), the commands that make it (made_by) and its relation to the rest",
+  "relations": "the proportions between the parts, in words",
+  "recognition": "criteria added to the entry's (\"replace\": true puts these instead)"
+ },
+ "families": [
+  "ring",
+  "pendant",
+  "earrings",
+  "bracelet",
+  "brooch",
+  "collar"
+ ],
+ "kinds": [
+  "move",
+  "gallery",
+  "shank",
+  "split_shank",
+  "crossover",
+  "end_stones",
+  "tension",
+  "tension_stone",
+  "bail",
+  "post",
+  "ear_cuff",
+  "cuff_stones",
+  "cuff",
+  "cuff_ends",
+  "tennis",
+  "clasp",
+  "enhancer",
+  "enhancer_stones",
+  "enhancer_loop",
+  "pin",
+  "collar",
+  "collar_ends"
+ ]
+}

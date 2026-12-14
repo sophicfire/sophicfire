@@ -1,0 +1,106 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 8
+     }
+    ],
+    "X Count": [
+     {
+      "i": 1
+     }
+    ],
+    "Y": [
+     {
+      "n": 8
+     }
+    ],
+    "Y Count": [
+     {
+      "i": 1
+     }
+    ],
+    "Z": [
+     {
+      "n": 8
+     }
+    ],
+    "Z Count": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "cage"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "subd.from_mesh",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "subd"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "subd.to_mesh",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Level": [
+     {
+      "i": 2
+     }
+    ],
+    "Smooth": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "mesh"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 2,
+   "in": "Mesh"
+  },
+  {
+   "from": 2,
+   "out": "SubD",
+   "to": 3,
+   "in": "SubD"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Cage",
+   "members": [1],
+   "note": "Eight corners, six faces.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "SubD",
+   "members": [2, 3],
+   "note": "The SubD is smooth inside its cage; its mesh is what is drawn and baked.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

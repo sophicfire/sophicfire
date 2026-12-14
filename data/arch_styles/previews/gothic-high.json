@@ -1,0 +1,16 @@
+{
+ "id": "gothic-high",
+ "hash": "3304d30f54a1f782",
+ "name": "High Gothic (Rayonnant)",
+ "name_zh": "盛期哥特（辐射式）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "window_tall: 1.33, needs at least 3 (1.67 short)",
+  "roof_pitch: 38.3, needs at least 45 (6.75 short)"
+ ],
+ "fit": "style_fit gothic-high: 3 of 5 pass\n  pass arched_openings 1 (at least 0.5) - arched (pointed) window heads, not flat lintels\n  FAIL window_tall 1.33 (at least 3) - tall, narrow pointed windows; 1.33, needs at least 3 (1.67 short)\n  FAIL roof_pitch 38.3 (at least 45) - steep roofs; 38.3, needs at least 45 (6.75 short)\n  pass window_ratio 0.245 (at least 0.2) - walls opened up between the piers\n  pass columns 38 (at least 4) - buttresses and piers\n",
+ "seconds": 0.01
+}

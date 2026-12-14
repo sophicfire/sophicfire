@@ -1,0 +1,309 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "atelier-deshaus",
+  "parent": "minimalism",
+  "about": {
+    "name": "Atelier Deshaus",
+    "name_zh": "大舍建筑设计事务所",
+    "aliases": [
+      "Atelier Deshaus",
+      "Deshaus",
+      "大舍",
+      "大舍建筑",
+      "大舍建筑设计事务所",
+      "Liu Yichun",
+      "柳亦春",
+      "Chen Yifeng",
+      "陈屹峰"
+    ],
+    "period": "2001-present",
+    "region": "China (Shanghai)",
+    "summary": "Separate white volumes and small courts in the manner of a Jiangnan garden; later raw concrete vaults and umbrellas over old industrial ground.",
+    "summary_zh": "分开的白色体量和小院子，像江南园林那样经营；后来是在旧工业地上的清水混凝土拱和伞形结构。",
+    "principles": [
+      "Separate the programme into small volumes with gaps and courts between, as a garden is made of rooms.",
+      "Few materials: white render, glass, later fair-faced concrete; the light and the gaps do the work.",
+      "Structure as space: a vault, an umbrella, a wall that holds both the roof and the room.",
+      "Respond to the site's traces (old rails, coal hoppers, canals) rather than erase them."
+    ],
+    "architects": [
+      "Liu Yichun",
+      "Chen Yifeng",
+      "Zhuang Shen"
+    ],
+    "keywords": [
+      "deshaus",
+      "大舍",
+      "liu yichun",
+      "柳亦春",
+      "chen yifeng",
+      "陈屹峰",
+      "Xiayu Kindergarten",
+      "夏雨幼儿园",
+      "Long Museum West Bund",
+      "龙美术馆西岸馆",
+      "umbrella vault",
+      "伞拱",
+      "Jiading New Town Kindergarten",
+      "嘉定新城幼儿园"
+    ],
+    "related": [
+      "minimalism",
+      "jiangnan",
+      "tong-ming"
+    ],
+    "works": [
+      {
+        "name": "Xiayu Kindergarten",
+        "year": "2005",
+        "place": "Qingpu, Shanghai",
+        "features": [
+          "Classrooms as small coloured boxes on a long white wall-bar, little courts between them like a garden"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 6
+              }
+            ]
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.2
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "tall slots of light",
+                "mode": "vertical",
+                "count": 3,
+                "width": 0.3,
+                "wall": 0.3
+              },
+              {
+                "op": "composition",
+                "name": "separate volumes with a gap",
+                "mode": "juxtaposed",
+                "shift": 4,
+                "storeys": 1
+              },
+              {
+                "op": "courtyard",
+                "name": "small courts like garden rooms",
+                "size": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Jiading New Town Kindergarten",
+        "year": "2010",
+        "place": "Jiading, Shanghai",
+        "features": [
+          "Pitched-roof classroom houses over a long low base of shared rooms, small courts cut into the base"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 35,
+            "overhang": 0.1
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "composition",
+                "name": "separate volumes with a gap",
+                "mode": "juxtaposed",
+                "shift": 4,
+                "storeys": 1
+              },
+              {
+                "op": "courtyard",
+                "name": "small courts like garden rooms",
+                "size": 0.25
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Long Museum West Bund",
+        "year": "2014",
+        "place": "Xuhui, Shanghai",
+        "features": [
+          "Galleries under free-standing concrete umbrella vaults over an old coal-loading bunker, the walls and roof one material"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "S=curtain N=none E=none W=none",
+            "window_ratio": 0.1
+          },
+          "materials": {
+            "wall": {
+              "name": "fair-faced concrete",
+              "colour": "#b7b3ab"
+            },
+            "roof": {
+              "name": "fair-faced concrete",
+              "colour": "#b1ada5"
+            }
+          },
+          "proportion": {
+            "typical_height": 6.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "tall slots of light",
+                "mode": "vertical",
+                "count": 3,
+                "width": 0.3,
+                "wall": 0.3
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "concrete umbrellas over the galleries",
+                "overhang": 1.5,
+                "thickness": 0.4,
+                "spacing": 9,
+                "column": 0.5
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Liu Yichun's own published essays and talks on the practice (principles only)",
+      "Monographs and articles on Atelier Deshaus",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "Separate white rendered volumes of different heights with small courts and gaps between, light from tall slots, no tiles and no eaves; Tong Ming sets a dark brick box among grey-tiled pitched roofs, minimalism keeps one undivided box with a long window.",
+    "differs_zh": "分开的白色抹灰体量，高低不同，中间是小院和缝，光从竖向的光缝进来，没有瓦也没有檐；童明是坡瓦屋顶中间放一个深色砖盒子，极简主义是一个不分开的盒子开一条长窗。"
+  },
+  "proportion": {
+    "bay": 4.8,
+    "window_shape": 1.0
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "SE",
+        "width": 5,
+        "depth": 4,
+        "from": 1,
+        "to": -1
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=curtain N=punched E=none W=punched",
+    "window_ratio": 0.18
+  },
+  "elements": {
+    "list": [
+      "light-slot"
+    ],
+    "_gaps": [
+      "umbrella vaults and shell roofs",
+      "separate small volumes on a shared base"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.1
+  },
+  "materials": {
+    "wall": {
+      "name": "white lime render",
+      "colour": "#efeee9"
+    },
+    "slab": {
+      "name": "white concrete",
+      "colour": "#e4e2dc"
+    },
+    "frame": {
+      "name": "dark grey steel",
+      "colour": "#3c3d3f"
+    },
+    "roof": {
+      "name": "pale roof screed",
+      "colour": "#cfcdc7"
+    },
+    "prompt": "separate white volumes and small courts with a few trees, thin dark window frames, a canal nearby, soft Shanghai overcast light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_share",
+        "min": 0.05,
+        "what": "small courts between the volumes",
+        "what_zh": "体量之间有小院"
+      },
+      {
+        "measure": "slit_share",
+        "min": 0.2,
+        "what": "light from tall slots",
+        "what_zh": "光从竖向的缝进来"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "white walls, few openings",
+        "what_zh": "白墙，开口少"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat roofs on top",
+        "what_zh": "平顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.2,
+        "what": "no eaves at the roof edge",
+        "what_zh": "不出檐"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 4,
+    "size_min": 10,
+    "size_max": 40,
+    "what": "small separate volumes of one to four storeys",
+    "what_zh": "一到四层的分开的小体量"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "light_slits",
+        "name": "tall slots of light",
+        "mode": "vertical",
+        "count": 3,
+        "width": 0.3,
+        "wall": 0.3
+      },
+      {
+        "op": "composition",
+        "name": "separate volumes with a gap",
+        "mode": "juxtaposed",
+        "shift": 4,
+        "storeys": 1
+      },
+      {
+        "op": "courtyard",
+        "name": "small courts like garden rooms",
+        "size": 0.25
+      }
+    ]
+  }
+}

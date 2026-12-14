@@ -1,0 +1,9 @@
+{
+ "_note": "Card B-B (docs/commands/buttons_finish.md): the Layers panel's New Sublayer, Move Up, Move Down and Move To Parent buttons as commands, so the command line and MCP can do the same. DNURBS's own.",
+ "commands": [
+  {"id": "edit.new_sublayer", "name": "NewSublayer", "status": "done"},
+  {"id": "edit.move_layer_up", "name": "MoveLayerUp", "status": "done"},
+  {"id": "edit.move_layer_down", "name": "MoveLayerDown", "status": "done"},
+  {"id": "edit.move_layer_to_parent", "name": "MoveLayerToParent", "status": "done"}
+ ]
+}

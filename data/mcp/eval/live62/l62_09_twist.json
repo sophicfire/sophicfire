@@ -1,0 +1,51 @@
+{
+ "id": "l62_09_twist",
+ "category": "live62",
+ "source": "card 62F (docs/commands/batch62_live_modeling.md)",
+ "budget": 1,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。物体 1 这座塔扭得太多了，把扭转改成 45°。收分保持不变，别的都别动。",
+ "setup": [
+  "Box -2000,-2000,0 2000,2000,0 30000",
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "add",
+    "id": 1,
+    "type": "Twist",
+    "params": {
+     "Degrees": 90
+    }
+   }
+  },
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "add",
+    "id": 1,
+    "type": "Taper",
+    "params": {
+     "Factor": 0.6
+    }
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "layer": "m1",
+    "params": {
+     "Degrees": 45
+    }
+   }
+  }
+ ]
+}

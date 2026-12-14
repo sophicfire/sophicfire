@@ -1,0 +1,369 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "zhu-pei",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Zhu Pei (Studio Zhu-Pei)",
+    "name_zh": "朱锫（朱锫建筑设计事务所）",
+    "aliases": [
+      "Zhu Pei",
+      "朱锫",
+      "Pei Zhu",
+      "Studio Zhu-Pei",
+      "Studio Pei-Zhu",
+      "朱锫建筑设计事务所"
+    ],
+    "period": "2005-present",
+    "region": "China (Beijing, Jingdezhen)",
+    "summary": "Architecture of nature: forms from the climate and craft of the place, such as rows of brick kiln-vaults with courts between, or a stone block grooved like a circuit.",
+    "summary_zh": "自然的建筑：形式来自地方的气候和手艺，如一排排砖砌的窑拱夹着院子，或者刻着电路般沟槽的石头体块。",
+    "principles": [
+      "Architecture of nature: shape the building with the place's climate, light, wind and water.",
+      "Learn from local craft and its long-tested forms (the kiln, the courtyard) and rebuild them in new material.",
+      "Spaces of experience: shade, coolness, a court with water, felt before they are seen.",
+      "One strong form repeated, with gaps and courts that let air and light through."
+    ],
+    "architects": [
+      "Zhu Pei"
+    ],
+    "keywords": [
+      "zhu pei",
+      "朱锫",
+      "studio zhu-pei",
+      "architecture of nature",
+      "自然的建筑",
+      "Imperial Kiln Museum",
+      "御窑博物馆",
+      "kiln vault",
+      "窑拱",
+      "Digital Beijing",
+      "数字北京",
+      "Cai Guo-Qiang Courtyard",
+      "蔡国强四合院"
+    ],
+    "related": [
+      "critical-regionalism",
+      "new-vernacular",
+      "beijing-siheyuan"
+    ],
+    "works": [
+      {
+        "name": "Jingdezhen Imperial Kiln Museum",
+        "year": "2020",
+        "place": "Jingdezhen, Jiangxi",
+        "features": [
+          "A row of long brick vaults like old kilns, new and recycled kiln bricks laid together, sunken courts and water between the vaults"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "old and new kiln brick",
+              "colour": "#7f4d3a"
+            },
+            "brick": {
+              "name": "kiln brick",
+              "colour": "#7f4d3a"
+            }
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 6
+              }
+            ]
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.12
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slots of light",
+                "mode": "vertical",
+                "count": 2,
+                "width": 0.25,
+                "wall": 0.5,
+                "on": "long"
+              },
+              {
+                "op": "folded_roof",
+                "name": "a row of long ridges like kilns",
+                "folds": 8,
+                "rise": 2.5,
+                "axis": "short",
+                "overhang": 0,
+                "skew": 0
+              },
+              {
+                "op": "brick_bond",
+                "name": "old and new kiln brick",
+                "bond": "stretcher",
+                "course": 0.35,
+                "on": "short"
+              },
+              {
+                "op": "courtyard",
+                "name": "sunken courts between the rows",
+                "size": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Digital Beijing",
+        "year": "2008",
+        "place": "Olympic Green, Beijing",
+        "features": [
+          "Thin stone-clad slabs side by side, their faces grooved with lines like a circuit board, glass in the gaps"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "S=curtain N=none E=none W=none",
+            "window_ratio": 0.15
+          },
+          "materials": {
+            "wall": {
+              "name": "grey stone",
+              "colour": "#8c8b88"
+            }
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slots of light",
+                "mode": "vertical",
+                "count": 2,
+                "width": 0.25,
+                "wall": 0.5,
+                "on": "long"
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "thin slabs side by side",
+                "mode": "fins",
+                "spacing": 6,
+                "depth": 1.0,
+                "width": 0.6
+              },
+              {
+                "op": "layered_courses",
+                "name": "grooved stone faces",
+                "spacings": [
+                  0.2,
+                  0.6
+                ],
+                "depth": 0.04
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cai Guo-Qiang Courtyard House Renovation",
+        "year": "2007",
+        "place": "Dongcheng, Beijing",
+        "features": [
+          "An old courtyard house kept, a new skin of grey material folded over parts of it, the old and the new set against each other"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 26,
+            "overhang": 0.5
+          },
+          "materials": {
+            "wall": {
+              "name": "grey brick",
+              "colour": "#76767a"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slots of light",
+                "mode": "vertical",
+                "count": 2,
+                "width": 0.25,
+                "wall": 0.5,
+                "on": "long"
+              },
+              {
+                "op": "brick_bond",
+                "name": "old and new kiln brick",
+                "bond": "stretcher",
+                "course": 0.35,
+                "on": "short"
+              },
+              {
+                "op": "courtyard",
+                "name": "sunken courts between the rows",
+                "size": 0.2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Zhu Pei's own published statements on an architecture of nature (principles only)",
+      "Monographs and articles on Studio Zhu-Pei",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "One strong form repeated: many equal long ridges in a row, like kilns, of dark kiln brick with sunken courts and few openings; Wang Shu's few roof planes tilt at random over mixed tile walls, Cui Kai steps flat terraces.",
+    "differs_zh": "一个强的形反复：一排许多等高的长脊，像一排窑，深色窑砖，下沉的院子，开口很少；王澍是少数几片随意斜折的屋面盖在混砌的瓦爿墙上，崔愷是平的退台。"
+  },
+  "proportion": {
+    "bay": 4.5,
+    "wall": 0.5,
+    "window_shape": 1.6
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "depth": 7
+      }
+    ]
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 7
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.1,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "light-slot"
+    ],
+    "_gaps": [
+      "long brick barrel and kiln vaults",
+      "grooved stone faces"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "old and new kiln brick",
+      "colour": "#6e4433"
+    },
+    "brick": {
+      "name": "kiln brick",
+      "colour": "#6e4433"
+    },
+    "base": {
+      "name": "dark brick",
+      "colour": "#5e4335"
+    },
+    "plinth": {
+      "name": "dark brick",
+      "colour": "#5e4335"
+    },
+    "roof": {
+      "name": "kiln brick vault",
+      "colour": "#7a4c39"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2f2f31"
+    },
+    "plant": {
+      "name": "water plants",
+      "colour": "#5b7a48"
+    },
+    "prompt": "long brown brick vaults like old kilns, sunken courtyards with still water between them, warm humid southern light"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_folds",
+        "min": 6,
+        "what": "many equal ridges in a row",
+        "what_zh": "一排许多等高的脊"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.15,
+        "what": "few openings",
+        "what_zh": "开口很少"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.03,
+        "what": "sunken courts between the rows",
+        "what_zh": "排与排之间下沉的院子"
+      },
+      {
+        "measure": "slit_share",
+        "min": 0.2,
+        "what": "light from slots",
+        "what_zh": "光从缝里进来"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "size_min": 10,
+    "size_max": 80,
+    "what": "low rows of one to three storeys",
+    "what_zh": "一到三层的低矮的一排排"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "light_slits",
+        "name": "slots of light",
+        "mode": "vertical",
+        "count": 2,
+        "width": 0.25,
+        "wall": 0.5,
+        "on": "long"
+      },
+      {
+        "op": "folded_roof",
+        "name": "a row of long ridges like kilns",
+        "folds": 8,
+        "rise": 2.5,
+        "axis": "short",
+        "overhang": 0,
+        "skew": 0
+      },
+      {
+        "op": "brick_bond",
+        "name": "old and new kiln brick",
+        "bond": "stretcher",
+        "course": 0.35,
+        "on": "short"
+      },
+      {
+        "op": "courtyard",
+        "name": "sunken courts between the rows",
+        "size": 0.2
+      }
+    ]
+  }
+}

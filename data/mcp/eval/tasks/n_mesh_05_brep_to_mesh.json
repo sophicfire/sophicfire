@@ -1,0 +1,54 @@
+{
+ "id": "n_mesh_05_brep_to_mesh",
+ "category": "mesh",
+ "source": "new (batch 30)",
+ "prompt": "Turn a NURBS box 30 x 20 x 10 (from the origin) into a closed mesh; only the mesh is left.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     30,
+     20,
+     10
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 6000,
+     "rel": 0.001
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 30,20,0 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Mesh Coarse Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "srf.plane",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 20
+     }
+    ],
+    "Width": [
+     {
+      "n": 40
+     }
+    ]
+   },
+   "props": {
+    "name": "srf"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "u"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "v"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "srf.divide",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "divide"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Value": [
+     {
+      "n": 1.5
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "sf.center_box",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "box"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Surface",
+   "to": 4,
+   "in": "Surface"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "U Count"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "V Count"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 6,
+   "in": "Base"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "X"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "Y"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "Z"
+  }
+ ],
+ "groups": [
+  {
+   "name": "The surface",
+   "members": [1],
+   "note": "Plane Surface: 40 by 20 on the XY plane.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Grid",
+   "members": [2, 3, 4],
+   "note": "Divide Surface gives (u+1) x (v+1) points with normals.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Boxes",
+   "members": [5, 6],
+   "note": "Center Box takes each point as the box's centre plane; size is half the side.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Isolate: a solid square kept, small dashed squares round it hidden -->
+  <rect x="7" y="7" width="10" height="10" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linejoin="round"/><g fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-dasharray="1.4 1.2"><rect x="1.5" y="1.5" width="4" height="4"/><rect x="18.5" y="1.5" width="4" height="4"/><rect x="1.5" y="18.5" width="4" height="4"/><rect x="18.5" y="18.5" width="4" height="4"/></g>
+</svg>

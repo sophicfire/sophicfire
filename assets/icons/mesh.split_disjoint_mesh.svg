@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SplitDisjointMesh: two pieces of mesh with a gap between them; the right one blue -->
+  <rect x="2" y="4" width="9" height="16" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M6.5 4 V20 M2 9.33 H11 M2 14.67 H11" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-opacity="0.85"/>
+  <rect x="14" y="4" width="8" height="16" fill="#1F6FEB" fill-opacity="0.25" stroke="#1F6FEB" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M18 4 V20 M14 9.33 H22 M14 14.67 H22" fill="none" stroke="#1F6FEB" stroke-width="0.9"/>
+</svg>

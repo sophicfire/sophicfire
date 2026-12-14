@@ -1,0 +1,18 @@
+{
+ "id": "roman-domus",
+ "hash": "20ae2e00d79d519a",
+ "name": "Roman atrium house (domus)",
+ "name_zh": "罗马中庭住宅",
+ "mass": "slab",
+ "made": true,
+ "passed": 1,
+ "total": 5,
+ "misses": [
+  "storeys: 3, allows at most 1 (2 over)",
+  "court_count: 0, needs at least 2 (2 short)",
+  "court_gallery: 0, needs at least 8 (8 short)",
+  "court_share: 0, needs at least 0.15 (0.15 short)"
+ ],
+ "fit": "style_fit roman-domus: 1 of 5 pass\n  FAIL storeys 3 (at most 1) - one storey to the street; 3, allows at most 1 (2 over)\n  FAIL court_count 0 (at least 2) - two courts on the axis: a small atrium, then a garden; 0, needs at least 2 (2 short)\n  FAIL court_gallery 0 (at least 8) - columns round the garden court; 0, needs at least 8 (8 short)\n  pass window_ratio 0.0854 (at most 0.1) - blank walls to the street, life facing in\n  FAIL court_share 0 (at least 0.15) - courts take a good share of the plan; 0, needs at least 0.15 (0.15 short)\n",
+ "seconds": 0.01
+}

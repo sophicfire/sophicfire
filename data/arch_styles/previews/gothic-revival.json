@@ -1,0 +1,17 @@
+{
+ "id": "gothic-revival",
+ "hash": "1659d43340c9354d",
+ "name": "Gothic Revival",
+ "name_zh": "哥特复兴",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 5,
+ "misses": [
+  "window_tall: 1.73, needs at least 3 (1.27 short)",
+  "roof_pitch: 30.7, needs at least 45 (14.3 short)",
+  "window_ratio: 0.0792, needs at least 0.2 (0.121 short)"
+ ],
+ "fit": "style_fit gothic-revival: 2 of 5 pass\n  pass arched_openings 1 (at least 0.5) - arched (pointed) window heads, not flat lintels\n  FAIL window_tall 1.73 (at least 3) - tall, narrow pointed windows; 1.73, needs at least 3 (1.27 short)\n  FAIL roof_pitch 30.7 (at least 45) - steep roofs; 30.7, needs at least 45 (14.3 short)\n  FAIL window_ratio 0.0792 (at least 0.2) - walls opened up between the piers; 0.0792, needs at least 0.2 (0.121 short)\n  pass columns 66 (at least 4) - buttresses and piers\n",
+ "seconds": 0.02
+}

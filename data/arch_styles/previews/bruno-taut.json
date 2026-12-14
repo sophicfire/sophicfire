@@ -1,0 +1,15 @@
+{
+ "id": "bruno-taut",
+ "hash": "61c384e093f2a967",
+ "name": "Bruno Taut",
+ "name_zh": "布鲁诺·陶特",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "court_share: 0.122, needs at least 0.2 (0.0778 short)"
+ ],
+ "fit": "style_fit bruno-taut: 3 of 4 pass\n  FAIL court_share 0.122 (at least 0.2) - rows round a shared garden; 0.122, needs at least 0.2 (0.0778 short)\n  pass storeys 4 (at least 2, at most 4) - two to four storeys\n  pass window_ratio 0.234 (at least 0.12, at most 0.35) - plain punched windows\n  pass roof_pitch 0 (at most 3) - flat roofs on top\n",
+ "seconds": 0.01
+}

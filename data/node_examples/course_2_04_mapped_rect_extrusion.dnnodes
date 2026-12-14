@@ -1,0 +1,1324 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_y"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_x"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_y"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "surface"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 6640,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.84199999999999997
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 6790,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 36
+     }
+    ]
+   },
+   "props": {
+    "name": "count_x"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "slider",
+   "x": 0,
+   "y": 6940,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 37
+     }
+    ]
+   },
+   "props": {
+    "name": "count_y"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "grid.square",
+   "x": 260,
+   "y": 6640,
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "point",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "X": [
+     {
+      "n": 21.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 22.399999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "width_a"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "point",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "X": [
+     {
+      "n": 8.5999999999999996
+     }
+    ],
+    "Y": [
+     {
+      "n": 5.2999999999999998
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "width_b"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 608,
+   "props": {
+    "name": "width_da"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 758,
+   "props": {
+    "name": "width_db"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "math.min",
+   "x": 780,
+   "y": 458,
+   "props": {
+    "name": "width_near"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "slider",
+   "x": 0,
+   "y": 1508,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 4.6470000000000002
+     }
+    ]
+   },
+   "props": {
+    "name": "width_div"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "math.divide",
+   "x": 1040,
+   "y": 458,
+   "props": {
+    "name": "width"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "point",
+   "x": 0,
+   "y": 6032,
+   "values": {
+    "X": [
+     {
+      "n": 5.2999999999999998
+     }
+    ],
+    "Y": [
+     {
+      "n": 25.399999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "rotation_a"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "point",
+   "x": 0,
+   "y": 6182,
+   "values": {
+    "X": [
+     {
+      "n": 25.600000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 8.3000000000000007
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "rotation_b"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 5282,
+   "props": {
+    "name": "rotation_da"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 5432,
+   "props": {
+    "name": "rotation_db"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "math.min",
+   "x": 780,
+   "y": 4982,
+   "props": {
+    "name": "rotation_near"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "slider",
+   "x": 0,
+   "y": 6332,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 7.9550000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "rotation_div"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "math.divide",
+   "x": 1040,
+   "y": 4982,
+   "props": {
+    "name": "rotation"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "point",
+   "x": 0,
+   "y": 8598,
+   "values": {
+    "X": [
+     {
+      "n": 15.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 15.6
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "height_a"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "point",
+   "x": 0,
+   "y": 8748,
+   "values": {
+    "X": [
+     {
+      "n": 29.199999999999999
+     }
+    ],
+    "Y": [
+     {
+      "n": 29.399999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "height_b"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 7698,
+   "props": {
+    "name": "height_da"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 7848,
+   "props": {
+    "name": "height_db"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "math.min",
+   "x": 780,
+   "y": 7248,
+   "props": {
+    "name": "height_near"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "slider",
+   "x": 0,
+   "y": 8898,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 46
+     }
+    ]
+   },
+   "props": {
+    "name": "height_div"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "math.divide",
+   "x": 1040,
+   "y": 7248,
+   "props": {
+    "name": "height"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "curve.rect",
+   "x": 1300,
+   "y": 1816,
+   "props": {
+    "name": "rect"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "math.pi",
+   "x": 1300,
+   "y": 1966,
+   "props": {
+    "name": "angle"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "xf.rotate",
+   "x": 1560,
+   "y": 1816,
+   "values": {
+    "Radians": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "turn"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "sf.bbox_plane",
+   "x": 520,
+   "y": 2866,
+   "values": {
+    "Union": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "mods": {
+    "in": {
+     "Content": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "extent"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "sf.boundary",
+   "x": 780,
+   "y": 2266,
+   "props": {
+    "name": "source"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "morph.maptosrf",
+   "x": 1820,
+   "y": 1816,
+   "props": {
+    "name": "mapped"
+   }
+  },
+  {
+   "id": 37,
+   "kind": "point",
+   "x": 0,
+   "y": 10856,
+   "values": {
+    "X": [
+     {
+      "n": 10.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 10.6
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "extrusion_a"
+   }
+  },
+  {
+   "id": 38,
+   "kind": "point",
+   "x": 0,
+   "y": 11006,
+   "values": {
+    "X": [
+     {
+      "n": 28.399999999999999
+     }
+    ],
+    "Y": [
+     {
+      "n": 20.199999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "extrusion_b"
+   }
+  },
+  {
+   "id": 39,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 9956,
+   "props": {
+    "name": "extrusion_da"
+   }
+  },
+  {
+   "id": 40,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 10106,
+   "props": {
+    "name": "extrusion_db"
+   }
+  },
+  {
+   "id": 41,
+   "kind": "math.min",
+   "x": 780,
+   "y": 9356,
+   "props": {
+    "name": "extrusion_near"
+   }
+  },
+  {
+   "id": 42,
+   "kind": "slider",
+   "x": 0,
+   "y": 11156,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "extrusion_div"
+   }
+  },
+  {
+   "id": 43,
+   "kind": "math.divide",
+   "x": 1040,
+   "y": 9206,
+   "props": {
+    "name": "extrusion"
+   }
+  },
+  {
+   "id": 44,
+   "kind": "vec.deconstruct",
+   "x": 520,
+   "y": 4674,
+   "props": {
+    "name": "xy"
+   }
+  },
+  {
+   "id": 45,
+   "kind": "math.bounds",
+   "x": 780,
+   "y": 3924,
+   "mods": {
+    "in": {
+     "Numbers": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "x_range"
+   }
+  },
+  {
+   "id": 46,
+   "kind": "math.bounds",
+   "x": 780,
+   "y": 4074,
+   "mods": {
+    "in": {
+     "Numbers": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "y_range"
+   }
+  },
+  {
+   "id": 47,
+   "kind": "math.remap",
+   "x": 1040,
+   "y": 3774,
+   "values": {
+    "Target End": [
+     {
+      "n": 1
+     }
+    ],
+    "Target Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "u"
+   }
+  },
+  {
+   "id": 48,
+   "kind": "math.remap",
+   "x": 1040,
+   "y": 3924,
+   "values": {
+    "Target End": [
+     {
+      "n": 1
+     }
+    ],
+    "Target Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "v"
+   }
+  },
+  {
+   "id": 49,
+   "kind": "srf.eval",
+   "x": 1300,
+   "y": 3474,
+   "props": {
+    "name": "normal"
+   }
+  },
+  {
+   "id": 50,
+   "kind": "vec.amplitude",
+   "x": 1560,
+   "y": 3324,
+   "props": {
+    "name": "depth"
+   }
+  },
+  {
+   "id": 51,
+   "kind": "sf.extrude",
+   "x": 2080,
+   "y": 3174,
+   "props": {
+    "name": "extrude"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 9,
+   "in": "Size"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 9,
+   "in": "Extent X"
+  },
+  {
+   "from": 8,
+   "out": "Value",
+   "to": 9,
+   "in": "Extent Y"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 12,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Point",
+   "to": 12,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 13,
+   "in": "A"
+  },
+  {
+   "from": 11,
+   "out": "Point",
+   "to": 13,
+   "in": "B"
+  },
+  {
+   "from": 12,
+   "out": "Distance",
+   "to": 14,
+   "in": "A"
+  },
+  {
+   "from": 13,
+   "out": "Distance",
+   "to": 14,
+   "in": "B"
+  },
+  {
+   "from": 14,
+   "out": "Result",
+   "to": 16,
+   "in": "A"
+  },
+  {
+   "from": 15,
+   "out": "Value",
+   "to": 16,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 19,
+   "in": "A"
+  },
+  {
+   "from": 17,
+   "out": "Point",
+   "to": 19,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 20,
+   "in": "A"
+  },
+  {
+   "from": 18,
+   "out": "Point",
+   "to": 20,
+   "in": "B"
+  },
+  {
+   "from": 19,
+   "out": "Distance",
+   "to": 21,
+   "in": "A"
+  },
+  {
+   "from": 20,
+   "out": "Distance",
+   "to": 21,
+   "in": "B"
+  },
+  {
+   "from": 21,
+   "out": "Result",
+   "to": 23,
+   "in": "A"
+  },
+  {
+   "from": 22,
+   "out": "Value",
+   "to": 23,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 26,
+   "in": "A"
+  },
+  {
+   "from": 24,
+   "out": "Point",
+   "to": 26,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 27,
+   "in": "A"
+  },
+  {
+   "from": 25,
+   "out": "Point",
+   "to": 27,
+   "in": "B"
+  },
+  {
+   "from": 26,
+   "out": "Distance",
+   "to": 28,
+   "in": "A"
+  },
+  {
+   "from": 27,
+   "out": "Distance",
+   "to": 28,
+   "in": "B"
+  },
+  {
+   "from": 28,
+   "out": "Result",
+   "to": 30,
+   "in": "A"
+  },
+  {
+   "from": 29,
+   "out": "Value",
+   "to": 30,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 31,
+   "in": "Plane"
+  },
+  {
+   "from": 16,
+   "out": "Result",
+   "to": 31,
+   "in": "X Size"
+  },
+  {
+   "from": 30,
+   "out": "Result",
+   "to": 31,
+   "in": "Y Size"
+  },
+  {
+   "from": 23,
+   "out": "Result",
+   "to": 32,
+   "in": "Factor"
+  },
+  {
+   "from": 31,
+   "out": "Rectangle",
+   "to": 33,
+   "in": "Geometry"
+  },
+  {
+   "from": 32,
+   "out": "Result",
+   "to": 33,
+   "in": "Angle"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 33,
+   "in": "Plane"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 34,
+   "in": "Content"
+  },
+  {
+   "from": 34,
+   "out": "Box",
+   "to": 35,
+   "in": "Curves"
+  },
+  {
+   "from": 33,
+   "out": "Geometry",
+   "to": 36,
+   "in": "Curve"
+  },
+  {
+   "from": 35,
+   "out": "Surfaces",
+   "to": 36,
+   "in": "Source"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 36,
+   "in": "Target"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 39,
+   "in": "A"
+  },
+  {
+   "from": 37,
+   "out": "Point",
+   "to": 39,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 40,
+   "in": "A"
+  },
+  {
+   "from": 38,
+   "out": "Point",
+   "to": 40,
+   "in": "B"
+  },
+  {
+   "from": 39,
+   "out": "Distance",
+   "to": 41,
+   "in": "A"
+  },
+  {
+   "from": 40,
+   "out": "Distance",
+   "to": 41,
+   "in": "B"
+  },
+  {
+   "from": 41,
+   "out": "Result",
+   "to": 43,
+   "in": "A"
+  },
+  {
+   "from": 42,
+   "out": "Value",
+   "to": 43,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 44,
+   "in": "Point"
+  },
+  {
+   "from": 44,
+   "out": "X",
+   "to": 45,
+   "in": "Numbers"
+  },
+  {
+   "from": 44,
+   "out": "Y",
+   "to": 46,
+   "in": "Numbers"
+  },
+  {
+   "from": 44,
+   "out": "X",
+   "to": 47,
+   "in": "Value"
+  },
+  {
+   "from": 45,
+   "out": "Start",
+   "to": 47,
+   "in": "Source Start"
+  },
+  {
+   "from": 45,
+   "out": "End",
+   "to": 47,
+   "in": "Source End"
+  },
+  {
+   "from": 44,
+   "out": "Y",
+   "to": 48,
+   "in": "Value"
+  },
+  {
+   "from": 46,
+   "out": "Start",
+   "to": 48,
+   "in": "Source Start"
+  },
+  {
+   "from": 46,
+   "out": "End",
+   "to": 48,
+   "in": "Source End"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 49,
+   "in": "Surface"
+  },
+  {
+   "from": 47,
+   "out": "Result",
+   "to": 49,
+   "in": "U"
+  },
+  {
+   "from": 48,
+   "out": "Result",
+   "to": 49,
+   "in": "V"
+  },
+  {
+   "from": 49,
+   "out": "Normal",
+   "to": 50,
+   "in": "Vector"
+  },
+  {
+   "from": 43,
+   "out": "Result",
+   "to": 50,
+   "in": "Length"
+  },
+  {
+   "from": 36,
+   "out": "Curve",
+   "to": 51,
+   "in": "Base"
+  },
+  {
+   "from": 50,
+   "out": "Vector",
+   "to": 51,
+   "in": "Direction"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Grid",
+   "members": [6, 7, 8, 9],
+   "note": "Cell size 0.842, 36 x 37 cells.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Width",
+   "members": [10, 11, 12, 13, 14, 15, 16],
+   "note": "Two attractors over 4.65.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Rotation",
+   "members": [17, 18, 19, 20, 21, 22, 23],
+   "note": "Two attractors over 7.96; pi times it.",
+   "colour": "#c0b0e0"
+  },
+  {
+   "name": "Height",
+   "members": [24, 25, 26, 27, 28, 29, 30],
+   "note": "Two attractors over 46.",
+   "colour": "#e0c0a0"
+  },
+  {
+   "name": "Map to surface",
+   "members": [31, 32, 33, 34, 35, 36],
+   "note": "Rectangles drawn flat, then taken from the grid's extent (its bounding rectangle, filled) onto the surface.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Extrusion",
+   "members": [37, 38, 39, 40, 41, 42, 43],
+   "note": "Two attractors over 4: the depth.",
+   "colour": "#e0d0b0"
+  },
+  {
+   "name": "Along the normal",
+   "members": [44, 45, 46, 47, 48, 49, 50, 51],
+   "note": "Each grid point as a fraction (0 to 1) of the grid's extent is its place on the surface; the surface normal there, made the depth long; each mapped rectangle extruded along it.",
+   "colour": "#a0c8a0"
+  }
+ ]
+}

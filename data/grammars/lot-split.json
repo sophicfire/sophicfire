@@ -1,0 +1,22 @@
+{
+  "id": "lot-split",
+  "name": "Lot split",
+  "name_zh": "地块细分",
+  "summary": "Card 45B's recursive lot split written as a grammar: a block with streets all round is cut across its oriented box, the long axis first, a seeded step off the middle, until the lots are about the target area; a cut that would leave a piece too small, too narrow, too thin or with too little street front is not made.",
+  "summary_zh": "45B 的递归地块细分写成语法：四面临街的街区沿最小外包矩形切开，先切长向，切线按种子偏离中线一点，直到地块约为目标面积；会留下太小、太窄、太细长或临街太短的切法不做。",
+  "params": [
+    {"name": "W", "value": 120, "what": "the block's width (metres expected)"},
+    {"name": "H", "value": 80, "what": "the block's depth"},
+    {"name": "target_area", "value": 900, "what": "lots are split until about this size"},
+    {"name": "min_frontage", "value": 14, "what": "the least street front a lot keeps"}
+  ],
+  "axiom": [
+    {"kind": "rectangle", "label": "block", "x0": 0, "y0": 0, "x1": "W", "y1": "H", "street": true}
+  ],
+  "order": "oldest",
+  "rules": [
+    {"name": "split", "label": "block", "kind": "polygon", "when": ["area > 1.5*target_area", "depth < 16"], "op": "obb_split",
+     "params": {"target_area": "target_area", "min_frontage": "min_frontage", "part": 0.3, "aspect": 3.5, "narrow": 0.8, "jitter": 0.24},
+     "out": ["block", "block"]}
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "long-building-segments",
+  "index": 13,
+  "name": "A long building broken into leaning prisms",
+  "name_zh": "长建筑切段：一排斜棱柱",
+  "what": "Breaks a long building into 3-5 segments of different heights, roofs or colours with gaps or joints between, so it reads as a row of parts rather than one box.",
+  "what_zh": "把长条建筑切成 3–5 段，每段各自的高度、屋面或颜色，段间凹缝或直接相接，读起来是一排部件，不是一个长盒子。",
+  "found_by": {
+    "effect": [
+      "一长排深色金属的斜棱柱，像浮冰",
+      "一段比一段高低不同，墙和屋顶一层皮",
+      "a long building broken into leaning prisms of different heights",
+      "one skin over walls and roofs, like ice floes",
+      "一排小房子连在一起",
+      "每段一个单坡屋顶",
+      "a long building read as a row of small houses",
+      "each segment its own roof and colour"
+    ],
+    "situation": [
+      "机场、车站、体育馆、展厅这类长条公建",
+      "寒冷多风地区",
+      "an airport, station, arena or hall a hundred metres long",
+      "a cold windy place",
+      "长条的幼儿园、学校",
+      "一整个街区的办公楼",
+      "a long kindergarten or school",
+      "an office building filling a city block"
+    ],
+    "problem": [
+      "长条盒子单调",
+      "表皮要少接缝、少出挑",
+      "a long box is monotonous",
+      "a skin with few joints and no projections",
+      "体量太大，不像给孩子的尺度",
+      "a building too big for its users' scale"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "long",
+      "public",
+      "low",
+      "courtyard"
+    ],
+    "storeys": [
+      1,
+      6
+    ],
+    "climate": [
+      "any",
+      "cold"
+    ],
+    "site": [
+      "any",
+      "coast"
+    ]
+  },
+  "steps": [],
+  "fixed": [
+    "墙和屋顶同材，没有檐口",
+    "walls and roofs in one material, no cornice"
+  ],
+  "pairs_with": [
+    "one-skin"
+  ],
+  "conflicts_with": [
+    "rooms-stepping-down-slope",
+    "deep-floating-eaves"
+  ],
+  "check": [],
+  "status": "needs_op",
+  "missing": [
+    {
+      "op": "segments",
+      "what": "cutting a long mass into segments, each with its own height, colour and roof; recessed gaps between or straight joints",
+      "cases": 4
+    },
+    {
+      "op": "rake_ends",
+      "what": "leaning only the short ends out (MassForm leans every wall)",
+      "cases": 1
+    }
+  ],
+  "workaround": "Model each segment as its own mass and give each its own height (and roof); MassForm inverted 1.12 leans all four walls, not only the ends; never form: shards (crossed blades). For one skin over walls and roofs see one-skin.",
+  "workaround_zh": "每段做一个体块，各自的高度（和屋面）；MassForm inverted 1.12 会四面都外斜，不只短端；不要用 form: shards（会做成交叉刀片）。墙和屋顶一层皮见 one-skin。",
+  "cases": [
+    {
+      "name": "Nuuk Airport",
+      "architects": "ZESO Architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1187745/nuuk-airport-zeso-architects",
+      "learned": "Three to five segments of 24-33 m with recessed glazed gaps, heights within about 15 %, roofs tilted 3-8 degrees, short ends raked out."
+    },
+    {
+      "name": "Nagikko Kindergarten",
+      "architects": "KUSUYAMA ARCHITECT",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1189293/nagikko-kindergarten",
+      "learned": "A long low building cut into segments, each under its own single-pitch roof, the pitches shifted segment to segment."
+    },
+    {
+      "name": "African Flow Kindergarten",
+      "architects": "Urbanitree",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1031917/african-flow-kindergarten-urbanitree",
+      "learned": "A row of small gabled roofs, each one stepped a little from the last, reads as a string of houses."
+    },
+    {
+      "name": "WoodHub",
+      "architects": "C.F. Møller",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1037698/woodhub-cf-moller",
+      "learned": "A perimeter block cut into segments, each with its own height and colour."
+    }
+  ]
+}

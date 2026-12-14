@@ -1,0 +1,106 @@
+{
+  "id": "funnel-void",
+  "index": 32,
+  "name": "Funnel-shaped void",
+  "name_zh": "漏斗中庭",
+  "what": "Opens a funnel through several storeys, wide at one end and narrow at the other, up to a skylight or down below ground, to bring light and a sense of direction deep inside.",
+  "what_zh": "一个一头大一头小的漏斗形空间贯通多层（向上通天窗或向下通地下），把光和方向带进深处；内壁是网格或格构。",
+  "found_by": {
+    "effect": [
+      "楼中间一个旋涡一样的漏斗",
+      "广场上一个洞一直通到地下",
+      "贯通几层的大洞，上大下小",
+      "a funnel of light through the middle of the building",
+      "a hole in the square going deep underground"
+    ],
+    "situation": [
+      "交通换乘枢纽",
+      "深地铁站",
+      "车站大厅",
+      "a transport interchange",
+      "a deep metro station",
+      "a station hall over several levels"
+    ],
+    "problem": [
+      "多层叠合的枢纽找不到方向",
+      "地下没有光",
+      "people lose their way between levels",
+      "no daylight below ground"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "public",
+      "point",
+      "slab"
+    ],
+    "storeys": [
+      3,
+      10
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "urban",
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "atrium",
+      "size": [
+        0.25,
+        0.35
+      ],
+      "note": "the same size on every storey until it can change storey by storey"
+    }
+  ],
+  "fixed": [
+    "漏斗在平面中心",
+    "the funnel at the plan's centre"
+  ],
+  "pairs_with": [
+    "stepped-terraces",
+    "glass-roofed-atrium"
+  ],
+  "conflicts_with": [
+    "open-courtyard",
+    "pierced-void"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "skylight",
+      "min": 1,
+      "what": "light comes down the void from a glass top",
+      "what_zh": "光从顶上的玻璃落进空腔"
+    }
+  ],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "funnel",
+      "what": "an opening that changes size storey by storey (wide at the top or at the bottom), can go below ground, with a lattice lining",
+      "cases": 4
+    }
+  ],
+  "workaround": "Runs now as an atrium the same size on every storey under a glass roof; for the funnel, cut a Loft of two outlines (or a Cone) out of the floors with BooleanDifference.",
+  "workaround_zh": "现在做成各层同大、顶上玻璃的中庭；漏斗形用两个截面 Loft（或 Cone）再 BooleanDifference 从楼板里挖出来。",
+  "cases": [
+    {
+      "name": "Suzhou Wujiang Songling-Avenue Bus Terminal",
+      "architects": "Nikken Sekkei",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1033518/suzhou-wujiang-songling-avenue-bus-terminal-nikken-sekkei",
+      "learned": "A funnel widening upward from the basement to an oval skylight, lined with a diamond grid."
+    },
+    {
+      "name": "Qasr AlHokm Metro Station",
+      "architects": "Snøhetta",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1039120/qasr-alhokm-metro-station-snohetta",
+      "learned": "A funnel narrowing down from the square deep below ground, its wall a triangulated lattice."
+    }
+  ]
+}

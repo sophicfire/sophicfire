@@ -1,0 +1,93 @@
+{
+  "id": "board-formed-concrete-grid",
+  "name": "Formwork grid on concrete",
+  "name_zh": "清水混凝土模板分格和孔",
+  "what": "Marks the concrete walls with their formwork panels' joints and tie holes.",
+  "what_zh": "在清水混凝土墙上表现模板的分缝和对拉螺栓孔。",
+  "found_by": {
+    "effect": [
+      "清水混凝土墙上整齐的分格和小圆孔",
+      "光滑的灰色墙面",
+      "fair-faced concrete with a neat grid and tie holes",
+      "smooth grey walls"
+    ],
+    "situation": [
+      "美术馆、教堂、住宅",
+      "安静的现代建筑",
+      "a gallery, a chapel or a house",
+      "a calm modern building"
+    ],
+    "problem": [
+      "混凝土墙太粗",
+      "要精致、有秩序的表面",
+      "concrete looks rough",
+      "a refined, ordered surface"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "house",
+      "slab",
+      "point",
+      "public"
+    ],
+    "storeys": [
+      1,
+      12
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "formwork_grid",
+      "panel_size": [
+        1.8,
+        0.9
+      ],
+      "joints": true,
+      "ties": true,
+      "count": {
+        "one_of": [
+          4,
+          6
+        ]
+      }
+    }
+  ],
+  "fixed": [
+    "分格网格统一",
+    "one grid"
+  ],
+  "pairs_with": [
+    "wall-plates-run-past",
+    "slits-of-light"
+  ],
+  "conflicts_with": [
+    "expressed-brick-bond",
+    "recycled-tile-patches"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "formwork",
+      "min": 1,
+      "what": "joints and tie holes on the concrete",
+      "what_zh": "墙上有模板分缝和孔"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Koshino House",
+      "architects": "Tadao Ando",
+      "year": 1984,
+      "learned": "Panels the size of a tatami and six tie holes each give bare concrete its quiet order."
+    }
+  ]
+}

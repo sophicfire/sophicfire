@@ -1,0 +1,318 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "neri-hu",
+  "parent": "new-vernacular",
+  "about": {
+    "name": "Neri&Hu Design and Research Office",
+    "name_zh": "如恩设计研究室",
+    "aliases": [
+      "Neri&Hu",
+      "Neri & Hu",
+      "Neri and Hu",
+      "Neri&Hu Design and Research Office",
+      "如恩",
+      "如恩设计",
+      "如恩设计研究室",
+      "Lyndon Neri",
+      "郭锡恩",
+      "Rossana Hu",
+      "胡如珊"
+    ],
+    "period": "2004-present",
+    "region": "China (Shanghai)",
+    "summary": "Grey reclaimed brick and dark steel, the simple house shape with a pitched roof used as a sign of home, old buildings kept and cut open with new rooms inserted.",
+    "summary_zh": "回收的灰砖和深色钢，用带坡顶的简单房子形状当作“家”的符号，保留旧建筑，切开后插进新的房间。",
+    "principles": [
+      "Tension between old and new: keep the old fabric visible and set the new against it, never blended.",
+      "The house as an archetype: the plain pitched-roof outline repeated as a figure of home.",
+      "Reclaimed grey brick, dark steel and timber; a few materials, deeply detailed.",
+      "Architecture, interiors and objects designed as one, seen from inside out."
+    ],
+    "architects": [
+      "Lyndon Neri",
+      "Rossana Hu"
+    ],
+    "keywords": [
+      "neri&hu",
+      "neri hu",
+      "如恩",
+      "lyndon neri",
+      "郭锡恩",
+      "rossana hu",
+      "胡如珊",
+      "Waterhouse at South Bund",
+      "水舍",
+      "Design Commune",
+      "设计共和",
+      "Aranya Art Center",
+      "阿那亚艺术中心",
+      "house archetype",
+      "原型房子"
+    ],
+    "related": [
+      "new-vernacular",
+      "critical-regionalism",
+      "tong-ming"
+    ],
+    "works": [
+      {
+        "name": "The Waterhouse at South Bund",
+        "year": "2010",
+        "place": "Huangpu, Shanghai",
+        "features": [
+          "An old concrete warehouse kept with its scars, new rooms in weathering steel added on the roof and cut through the walls"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0.3
+          },
+          "materials": {
+            "wall": {
+              "name": "old concrete render",
+              "colour": "#8f8a82"
+            },
+            "frame": {
+              "name": "weathering steel",
+              "colour": "#6b3f26"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "tall openings framed in dark steel",
+                "shape": "tall",
+                "size": 1.6,
+                "spacing": 4.5,
+                "wall": 0.45,
+                "on": "long"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Design Commune",
+        "year": "2012",
+        "place": "Jing'an, Shanghai",
+        "features": [
+          "An old brick police station kept, a new glass and steel wing slid in behind, a court between old and new"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0.4
+          },
+          "materials": {
+            "wall": {
+              "name": "old red brick",
+              "colour": "#8a4c37"
+            }
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 6
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "brick_bond",
+                "name": "reclaimed grey brick",
+                "bond": "stretcher",
+                "course": 0.5,
+                "on": "short"
+              },
+              {
+                "op": "courtyard",
+                "name": "a court cut into the block",
+                "size": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Aranya Art Center",
+        "year": "2019",
+        "place": "Aranya, Qinhuangdao",
+        "features": [
+          "A grey-brick block with a stepped round court at its heart, open to the sky, used as stage and gathering place"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0.5
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.12
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "brick_bond",
+                "name": "reclaimed grey brick",
+                "bond": "stretcher",
+                "course": 0.5,
+                "on": "short"
+              },
+              {
+                "op": "courtyard",
+                "name": "a court cut into the block",
+                "size": 0.4
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Neri&Hu's own published writings and lectures on their practice (principles only)",
+      "Monographs and articles on Neri&Hu",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "The plain house sign: a sharp steep gable with no eaves, grey reclaimed brick, regular tall openings framed in dark steel, a court cut into the block; Wang Shu's roofs fold and slant over tile walls with random windows, Tong Ming keeps the old lane fabric and grey-tile eaves.",
+    "differs_zh": "“房子”的符号：陡而利落、没有出檐的双坡，回收灰砖，规整的竖高洞口用深色钢框起来，体块里挖一个院子；王澍是瓦爿墙上斜折的屋面、窗随意开，童明保留老巷子的肌理和灰瓦檐。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "wall": 0.4,
+    "window_shape": 1.8
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.2,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [],
+    "_gaps": [
+      "a stepped round court in a block",
+      "old fabric cut open with new boxes inserted"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 40,
+    "overhang": 0.05,
+    "fascia": 0.05
+  },
+  "materials": {
+    "wall": {
+      "name": "reclaimed grey brick",
+      "colour": "#5f5e5c"
+    },
+    "brick": {
+      "name": "reclaimed grey brick",
+      "colour": "#5f5e5c"
+    },
+    "base": {
+      "name": "grey brick",
+      "colour": "#575654"
+    },
+    "plinth": {
+      "name": "dark granite",
+      "colour": "#3f3f3e"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2a2a2b"
+    },
+    "metal": {
+      "name": "dark steel",
+      "colour": "#2a2a2b"
+    },
+    "roof": {
+      "name": "grey slate",
+      "colour": "#4e4e4f"
+    },
+    "timber": {
+      "name": "dark timber",
+      "colour": "#5b4433"
+    },
+    "prompt": "a simple pitched-roof house shape in reclaimed grey brick, deep openings framed in dark steel, an old building beside it, moody overcast light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 30,
+        "what": "a steep house-shaped gable",
+        "what_zh": "陡的“房子”双坡"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.15,
+        "what": "no eaves: a sharp outline",
+        "what_zh": "不出檐，轮廓利落"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.5,
+        "what": "tall framed openings",
+        "what_zh": "竖高的框起来的洞"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "brick more than glass",
+        "what_zh": "砖多于玻璃"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.04,
+        "what": "a court cut into the block",
+        "what_zh": "体块里挖一个院子"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 5,
+    "size_min": 8,
+    "size_max": 40,
+    "what": "pitched-roof house shapes of one to five storeys",
+    "what_zh": "一到五层的坡顶“房子”"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "tall openings framed in dark steel",
+        "shape": "tall",
+        "size": 1.6,
+        "spacing": 4.5,
+        "wall": 0.45,
+        "on": "long"
+      },
+      {
+        "op": "brick_bond",
+        "name": "reclaimed grey brick",
+        "bond": "stretcher",
+        "course": 0.5,
+        "on": "short"
+      },
+      {
+        "op": "courtyard",
+        "name": "a court cut into the block",
+        "size": 0.3
+      }
+    ]
+  }
+}

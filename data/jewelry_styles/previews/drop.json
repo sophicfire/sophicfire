@@ -1,0 +1,22 @@
+{
+ "id": "drop",
+ "hash": "b016c7088391a0dc",
+ "name": "Drop earrings",
+ "name_zh": "耳坠",
+ "kind": "type",
+ "metal": "Gold 18K white",
+ "passed": 4,
+ "total": 4,
+ "pieces": [
+  {
+   "piece": "earrings",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 1.1000000000000001,
+   "carats": 2.629,
+   "stones": 4
+  }
+ ],
+ "seconds": 0.16
+}

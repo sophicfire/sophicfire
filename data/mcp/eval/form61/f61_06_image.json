@@ -1,0 +1,35 @@
+{
+ "id": "f61_06_image",
+ "category": "form61",
+ "source": "card 61D (docs/commands/batch61_form_styles.md)",
+ "budget": 5,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。图 /tmp/f61d_product.png 是一个产品的正视图（纯色背景，我们自己渲染的）。看图反推一份造型语言，id 用 from-picture，存进这个文档，然后把它套到实体 1（一个 100 × 30 × 30 的方块）上。告诉我哪些读出来了、哪些读不出来。",
+ "setup": [
+  "Box 0,0,0 100,30,0 30"
+ ],
+ "reference": [
+  {
+   "tool": "reference_image",
+   "args": {
+    "op": "form_style",
+    "path": "/tmp/f61d_product.png",
+    "id": "from-picture",
+    "keep": true
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "form_style",
+    "id": 1,
+    "style": "from-picture"
+   }
+  }
+ ]
+}

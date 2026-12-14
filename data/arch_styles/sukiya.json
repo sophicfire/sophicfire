@@ -1,0 +1,72 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "sukiya",
+  "parent": "shoin",
+  "about": {
+    "name": "Sukiya-zukuri",
+    "name_zh": "数寄屋",
+    "period": "late 16th century onward",
+    "region": "Japan",
+    "summary": "The shoin made informal through the tea house: thin posts with bark left on, earth walls, asymmetry, low eaves, natural materials and refined restraint.",
+    "summary_zh": "经过茶室变得随意的书院：带树皮的细柱，土墙，不对称，低的檐口，自然的材料，精致的克制。",
+    "principles": [
+      "Rustic refinement: posts of natural logs, bark left on; mud plaster walls; bamboo.",
+      "Smaller, lower, lighter than the formal shoin; asymmetry and irregular window shapes.",
+      "Every detail considered; ornament replaced by the quality of materials and joints.",
+      "The building and garden are one composition seen from inside."
+    ],
+    "architects": ["Sen no Rikyu (tea master)", "Kobori Enshu", "Isoya Yoshida (modern sukiya)", "Togo Murano"],
+    "keywords": ["sukiya", "sukiya-zukuri", "tea house", "chashitsu", "katsura", "rustic", "wabi", "数寄屋", "茶室", "桂离宫", "侘寂"],
+    "related": ["shoin", "machiya", "minka"],
+    "works": [
+      {
+        "name": "Katsura Imperial Villa",
+        "year": "1615-1660",
+        "place": "Kyoto",
+        "features": [
+          "three shoin blocks staggered like geese in flight",
+          "a bamboo moon-viewing platform",
+          "tea houses round a pond"
+        ],
+        "overrides": {"elements": {"colonnade": "none"}}
+      },
+      {
+        "name": "Tai-an tea room",
+        "year": "1582",
+        "place": "Myoki-an, Kyoto",
+        "features": ["a two-mat room with earth walls", "a crawl-in entrance"]
+      },
+      {
+        "name": "Shugakuin Imperial Villa",
+        "year": "1655-1659",
+        "place": "Kyoto",
+        "features": ["pavilions on terraced hills borrowing distant mountains"]
+      }
+    ],
+    "sources": ["General surveys of Japanese architectural history (principles only, in our own words)."]
+  },
+  "proportion": {
+    "ground_height": 2.7,
+    "typical_height": 2.5,
+    "top_height": 2.5
+  },
+  "composition": {
+    "window_ratio": 0.5
+  },
+  "elements": {
+    "list": ["shoji", "engawa", "deep-eave", "earth-wall"],
+    "_gaps": ["natural log posts with bark", "irregular windows (shitaji-mado)"]
+  },
+  "roof": {
+    "curve": 0.2,
+    "type": "gable",
+    "pitch": 24,
+    "overhang": 1.5
+  },
+  "materials": {
+    "wall": {"name": "clay plaster with straw", "colour": "#c7b694"},
+    "roof": {"name": "cedar bark", "colour": "#5a4a3c"},
+    "column": {"name": "cedar log", "colour": "#9e7e5a"},
+    "prompt": "sukiya tea pavilion by a pond, earthen walls, slender cedar posts, shingle roof, autumn maples"
+  }
+}

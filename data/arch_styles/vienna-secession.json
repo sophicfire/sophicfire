@@ -1,0 +1,97 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "vienna-secession",
+  "parent": "neutral",
+  "about": {
+    "name": "Vienna Secession",
+    "name_zh": "维也纳分离派",
+    "period": "1897 - c. 1915",
+    "region": "Vienna, Central Europe",
+    "summary": "Clean cubic volumes with flat surfaces, square grids and small square ornaments, gilded details, bands of tiles; ornament kept to edges and panels.",
+    "summary_zh": "干净的方体，平整的墙面，方格和小方块装饰，镀金细部，瓷砖色带；装饰只放在边缘和板面上。",
+    "principles": [
+      "Break from historicism: simple cubic masses, smooth white or tiled walls.",
+      "Geometry as ornament: the square, the grid, rows of small squares along edges.",
+      "Precious accents (gold, mosaic, bronze) on an otherwise plain body.",
+      "Construction shown: bolt heads and cladding plates become decoration."
+    ],
+    "architects": ["Otto Wagner", "Joseph Maria Olbrich", "Josef Hoffmann", "Koloman Moser (designer)", "Jan Kotera"],
+    "keywords": ["secession", "vienna secession", "wiener werkstatte", "sezession", "square grid", "分离派", "维也纳分离派", "方格"],
+    "related": ["art-nouveau", "art-deco", "arts-and-crafts"],
+    "works": [
+      {
+        "name": "Secession Building",
+        "year": "1897-1898",
+        "place": "Vienna, Austria",
+        "features": ["a white cubic block", "a dome of gilded laurel leaves in openwork", "the motto inscribed over the door"]
+      },
+      {
+        "name": "Austrian Postal Savings Bank",
+        "year": "1904-1912",
+        "place": "Vienna, Austria",
+        "features": ["thin stone plates fixed with exposed aluminium bolts", "a glass-roofed banking hall"]
+      },
+      {
+        "name": "Stoclet Palace",
+        "year": "1905-1911",
+        "place": "Brussels, Belgium",
+        "features": ["white marble planes edged with bronze mouldings", "a stepped stair tower"]
+      },
+      {
+        "name": "Majolikahaus",
+        "year": "1898-1899",
+        "place": "Vienna, Austria",
+        "features": ["a flat apartment front covered in flowering majolica tiles"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.2,
+    "ground_height": 4.0,
+    "typical_height": 3.3,
+    "top_height": 3.2,
+    "wall": 0.4,
+    "window_shape": 1.5,
+    "ratios": ["1:1", "golden"]
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "shopfront",
+    "base_projection": 0,
+    "string_course": true,
+    "cornice": 0.5,
+    "cornice_height": 0.5,
+    "symmetry": true,
+    "entrance": "middle",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.32,
+    "sill": 0.8
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.0,
+    "list": ["secession-grid"],
+    "_gaps": [
+      "square grids and bands of small squares on wall panels (the type builds alone)",
+      "gilded openwork dome",
+      "bolt-fixed cladding plates"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.8
+  },
+  "materials": {
+    "wall": {"name": "white render", "colour": "#f1efe8"},
+    "base": {"name": "granite", "colour": "#8f9294"},
+    "trim": {"name": "gilded bronze", "colour": "#b99a4a"},
+    "frame": {"name": "black painted steel", "colour": "#22262a"},
+    "canopy": {"name": "glass and aluminium", "colour": "#9aa3a6"},
+    "metal": {"name": "aluminium", "colour": "#aeb3b5"},
+    "prompt": "Vienna Secession block, white cubic walls, gold square ornament on the edges, black window frames, crisp light"
+  }
+}

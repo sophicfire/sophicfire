@@ -1,0 +1,90 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "eternity",
+ "about": {
+  "name": "Eternity (pave) band",
+  "name_zh": "排钻戒（全圈/半圈）",
+  "kind": "type",
+  "group": "ring-types",
+  "aliases": [
+   "eternity",
+   "eternity band",
+   "pave band",
+   "half eternity",
+   "排钻",
+   "全圈钻",
+   "半圈钻"
+  ],
+  "summary": "A band set all round with one size of small stone, sitting low, no centre stone.",
+  "summary_zh": "戒臂一圈排满同样大小的小石，石头低，没有主石。",
+  "features": [
+   "stones of one size all round the band",
+   "set low, flush with the band, held by shared beads",
+   "no centre stone"
+  ],
+  "features_zh": [
+   "一圈同样大小的石头",
+   "石头低，贴着戒臂，用共用的钉镶",
+   "没有主石"
+  ],
+  "keywords": [
+   "eternity",
+   "pave",
+   "band",
+   "排钻",
+   "密钉"
+  ],
+  "related": [
+   "solitaire"
+  ],
+  "differs_from": [
+   "against solitaire, halo, three-stone: no centre; the stones are the band"
+  ]
+ },
+ "piece": {
+  "on": "ring",
+  "profile": "Flat",
+  "width": 3.2,
+  "thickness": 1.8,
+  "metal": "Pt950"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "band_stones",
+    "size": 2.4,
+    "gap": 0.18,
+    "cover": "full",
+    "setting": "shared"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "band_cover",
+    "min": 0.6,
+    "what": "at least three fifths of the band carries stones",
+    "what_zh": "戒臂 ≥ 3/5 排着石头"
+   },
+   {
+    "measure": "stone_spread",
+    "max": 1.1,
+    "what": "the stones are all one size",
+    "what_zh": "石头都一样大"
+   },
+   {
+    "measure": "stone_count",
+    "min": 15,
+    "what": "many stones",
+    "what_zh": "石头多"
+   },
+   {
+    "measure": "centre_rise",
+    "max": 0.15,
+    "what": "set low in the band, none raised",
+    "what_zh": "石头低，没有高起的"
+   }
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Le Corbusier's late period. Our own words from public books and the architect's own published principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "le-corbusier-late",
+  "parent": "brutalism",
+  "about": {
+    "name": "Le Corbusier, late period (raw concrete)",
+    "name_zh": "勒·柯布西耶后期（粗混凝土）",
+    "aliases": ["Le Corbusier late period", "late Le Corbusier", "柯布西耶后期", "柯布西耶晚期"],
+    "period": "1945-1965",
+    "region": "France, India",
+    "summary": "Board-marked raw concrete, massive tapering columns, deep sun breakers and loggias with coloured reveals, sculpted roof shapes and parasol roofs.",
+    "summary_zh": "带模板纹的粗混凝土，下粗上细的巨柱，很深的遮阳格和凉廊，凉廊侧墙刷原色，屋顶做成雕塑或大伞。",
+    "differs": "Raw board-marked concrete on massive columns: the deep egg-crate of sun breakers covers every face, the roof carries sculpted objects. Against brutalism in general it keeps the Modulor grid and the open ground on fat columns; against his white villas everything is heavy, rough and shaded.",
+    "differs_zh": "带木模痕的粗混凝土立在粗柱上：每个面都是很深的格子遮阳，屋顶上立着雕塑般的构件。和一般粗野主义比，它保留模度网格和粗柱架空的首层；和白色别墅比，一切都厚重、粗糙、在阴影里。",
+    "principles": [
+      "Concrete as it comes out of the formwork: the marks of the boards are the ornament.",
+      "Deep sun breakers and loggias turn the facade into a grid of shade, sized by the Modulor.",
+      "The roof is a sculpture or a parasol: vents, stair towers and canopies as objects against the sky.",
+      "Primary colours only in the shadowed side walls of loggias and on a few doors."
+    ],
+    "architects": ["Le Corbusier", "Pierre Jeanneret"],
+    "keywords": ["late corbusier", "chandigarh", "parasol roof", "coloured loggias", "柯布西耶后期", "马赛公寓", "昌迪加尔", "朗香"],
+    "related": ["le-corbusier", "le-corbusier-white", "brutalism", "tropical-modernism"],
+    "works": [
+      {
+        "name": "Unité d'Habitation",
+        "year": "1952",
+        "place": "Marseille",
+        "features": ["A long raw-concrete slab on massive tapering columns, deep loggias with coloured side walls, a shopping street halfway up, a roof terrace with sculpted vents"],
+        "overrides": {"massing": {"ops": [{"op": "pilotis", "storeys": 1, "depth": 0.5}]}, "elements": {"column": 1.6}, "moves": {"ops": [{"op": "pilotis", "name": "on massive columns", "storeys": 1, "depth": 0.5}, {"op": "louvres", "name": "loggias as a deep egg-crate", "orientation": "eggcrate", "depth": 1.6, "thickness": 0.25, "spacing": 3.66, "on": "long"}, {"op": "roof_garden", "name": "a roof terrace with sculpted vents", "share": 0.4, "screen": true, "height": 3.5}]}}
+      },
+      {
+        "name": "Palace of Assembly",
+        "year": "1962",
+        "place": "Chandigarh",
+        "features": ["A square block wrapped in deep sun-breaker walls, a great upturned portico in front, a hyperbolic chamber breaking through the roof"],
+        "overrides": {"elements": {"canopy": 6.0}, "moves": {"ops": [{"op": "louvres", "name": "a wall of sun breakers", "orientation": "eggcrate", "depth": 1.6, "thickness": 0.3, "spacing": 3.66, "on": "front"}, {"op": "thin_roof_slab", "name": "an upturned parasol roof over the front", "overhang": 6, "thickness": 0.5, "spacing": 7, "column": 0.8, "lift": 1.0}]}}
+      },
+      {
+        "name": "Sainte-Marie de La Tourette",
+        "year": "1960",
+        "place": "Éveux",
+        "features": ["A concrete courtyard monastery on a slope: cells in a ring on top, irregular glass rhythms below, the building on posts where the ground falls"],
+        "overrides": {"massing": {"ops": [{"op": "courtyard", "depth": 8}]}, "plan": {"type": "courtyard", "courtyard_depth": 8}, "site": {"grounding": "pilotis", "terrain": "slope"}, "moves": {"ops": [{"op": "pilotis", "name": "on posts where the ground falls", "storeys": 1, "depth": 1.0}, {"op": "louvres", "name": "upright concrete fins in an irregular rhythm", "orientation": "vertical", "spacing": 0.9, "depth": 0.6, "levels": "lower"}, {"op": "formwork_grid", "name": "the marks of the boards", "panel_size": [2.26, 0.6], "joints": true, "ties": false}]}}
+      },
+      {
+        "name": "Notre-Dame du Haut",
+        "year": "1955",
+        "place": "Ronchamp",
+        "features": ["Thick curving white walls pierced by small deep windows of many sizes, a dark upturned roof floating on a slot of light"],
+        "overrides": {"materials": {"wall": {"name": "white gunite", "colour": "#ecebe4"}}, "composition": {"window": "punched", "window_ratio": 0.1, "vertical_align": false}, "moves": {"ops": [{"op": "scattered_openings", "name": "small deep windows of many sizes", "density": 2.5, "sizes": [0.4, 2.0], "wall": 1.2}, {"op": "deep_eaves", "name": "a dark roof floating over a slot of light", "depth": 1.5, "thickness": 0.6}]}}
+      }
+    ],
+    "sources": ["Le Corbusier's own published books, including on the measured scale (principles only)", "Histories of post-war architecture"]
+  },
+  "proportion": {"bay": 3.66, "ratios": ["modulor"]},
+  "composition": {"window": "punched", "window_ratio": 0.35},
+  "elements": {"balconies": "all", "balcony_depth": 1.4, "column": 1.3, "list": ["pilotis", "brise-soleil", "board-marked-concrete", "roof-terrace"], "_gaps": ["sculpted roof objects (vents, stair drums, parasol roof)", "coloured loggia side walls", "curved and upturned roofs"]},
+  "materials": {
+    "balcony": {"name": "raw concrete with coloured reveals", "colour": "#b5523a"},
+    "wall": {"name": "board-marked raw concrete", "colour": "#a8a49b"},
+    "column": {"name": "board-marked raw concrete", "colour": "#a19d94"},
+    "slab": {"name": "raw concrete", "colour": "#aaa69e"},
+    "prompt": "board-marked raw concrete slab on massive tapering pilotis, deep loggias with red, yellow and blue side walls, sculpted roof vents, strong sun"
+  },
+  "massing": {"ops": [{"op": "pilotis", "storeys": 1, "depth": 2.0}]},
+  "roof": {"type": "flat", "parapet": 1.4},
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "pilotis",
+        "min": 0.3,
+        "what": "the ground storey open between fat columns",
+        "what_zh": "首层在粗柱之间敞开"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.25,
+        "what": "the facade a deep grid of sun breakers",
+        "what_zh": "立面是很深的遮阳格"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "free-standing columns under the block",
+        "what_zh": "楼下独立的柱子"
+      },
+      {
+        "measure": "window_wide",
+        "max": 2.5,
+        "what": "no ribbon windows",
+        "what_zh": "没有带形窗"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof with objects on it",
+        "what_zh": "平屋顶上立着构件"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "name": "on massive tapering columns",
+        "storeys": 1,
+        "depth": 2.0
+      },
+      {
+        "op": "louvres",
+        "name": "a deep egg-crate of sun breakers on every face",
+        "orientation": "eggcrate",
+        "depth": 1.4,
+        "thickness": 0.25,
+        "spacing": 3.66,
+        "on": "all"
+      },
+      {
+        "op": "formwork_grid",
+        "name": "the marks of the boards on the concrete",
+        "panel_size": [
+          2.26,
+          0.6
+        ],
+        "joints": true,
+        "ties": false
+      },
+      {
+        "op": "roof_garden",
+        "name": "sculpted objects on the roof",
+        "share": 0.3,
+        "screen": true,
+        "height": 3.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "_note": "Card 61A (docs/commands/batch61_form_styles.md): FormStyle makes the selected solid again in a form language (data/form_styles: hard surface, organic hard surface, abstract sculpture), its operations run one by one with the existing commands, each its own undo step; List and Describe= tell the languages, Steps= stops after N, Params= changes a step, Fit measures the language's recognition criteria. Typed or through MCP (run_command, intent op=form_style). Tools > Form Language..., after Live Modeling (docs/commands/ui_placement.md) (61D's window).",
+ "commands": [
+  {"id": "tools.form_style", "name": "FormStyle", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.tools", "name": "FormStyle", "label": "Form Language...", "after": "menu.tools_live_modeling"}
+ ]
+}

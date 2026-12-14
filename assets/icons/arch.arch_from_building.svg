@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ArchFromBuilding (Sophicfire's own): a plain block on the left becomes a stack of floors with columns on the right -->
+  <path d="M2 8 H8 V21 H2 Z" fill="#E3DED2" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M9 14.5 H12.5 M11 12.8 L12.8 14.5 L11 16.2" fill="none" stroke="#1E78D2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 7 H22.5 V8.6 H14 Z M14 12.8 H22.5 V14.4 H14 Z M14 18.6 H22.5 V20.2 H14 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M15.6 8.6 V12.8 M20.9 8.6 V12.8 M15.6 14.4 V18.6 M20.9 14.4 V18.6" fill="none" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M1 21 H23" fill="none" stroke="#1E78D2" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

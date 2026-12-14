@@ -1,0 +1,236 @@
+{
+ "id": "h_nodes_03_growing_ring",
+ "category": "nodes",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "With nodes: 16 cylinders of radius 2 standing on the XY plane, evenly spaced on a circle of radius 50 centred at the origin, the first on the +X axis and going anticlockwise; the first is 10 high and each next one 5 higher (10, 15 ... 85). Bake the cylinders only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "expect": {
+  "count": 16,
+  "objects": [
+   {
+    "label": "first at +X, 10 high",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     50,
+     0,
+     5
+    ],
+    "size": [
+     4,
+     4,
+     10
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "fifth at +Y, 30 high",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     0,
+     50,
+     15
+    ],
+    "size": [
+     4,
+     4,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "ninth at -X, 50 high",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     -50,
+     0,
+     25
+    ],
+    "size": [
+     4,
+     4,
+     50
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "last, 85 high",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     46.19397662556434,
+     -19.134171618254477,
+     42.5
+    ],
+    "size": [
+     4,
+     4,
+     85
+    ],
+    "tol": 0.01
+   }
+  ],
+  "patterns": [
+   {
+    "label": "cylinders evenly on the circle",
+    "objects": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       3.99,
+       4.01
+      ],
+      [
+       3.99,
+       4.01
+      ],
+      null
+     ]
+    },
+    "count": 16,
+    "ring": {
+     "center": [
+      0,
+      0,
+      null
+     ],
+     "radius": 50,
+     "even": true,
+     "first_angle": 0,
+     "tol": 0.01,
+     "tol_deg": 0.1
+    }
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.circle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Radius",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.divide"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "16"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Circle",
+    "to": 2,
+    "in": "Curve"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Start",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Step",
+    "value": "5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Count",
+    "value": "16"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.cylinder"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Radius",
+    "value": "2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Points",
+    "to": 4,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Series",
+    "to": 4,
+    "in": "Length"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     4
+    ]
+   }
+  }
+ ]
+}

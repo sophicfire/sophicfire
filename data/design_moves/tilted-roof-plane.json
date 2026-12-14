@@ -1,0 +1,132 @@
+{
+  "id": "tilted-roof-plane",
+  "index": 24,
+  "name": "One big tilted roof plane",
+  "name_zh": "一块单坡大屋面",
+  "what_zh": "一块很大的斜屋面浮在低平的体量上，一端高、一端低，可以平面再转一个角度，或在入口端翘起挑出。",
+  "found_by": {
+    "effect": [
+      "一块大斜屋面从高处落到接近地面",
+      "入口端翘起的刀口屋面",
+      "斜转的薄单坡",
+      "one huge tilted roof plane",
+      "a roof blade lifting toward the entrance"
+    ],
+    "situation": [
+      "城郊图书馆、社区中心",
+      "公园野餐棚",
+      "车站",
+      "a suburban library",
+      "a park shelter",
+      "a station"
+    ],
+    "problem": [
+      "要标志又不夸张",
+      "单层大空间要天光",
+      "a landmark without fuss"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "public",
+      "pavilion",
+      "long"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "roof_plane",
+      "profile": "flat",
+      "rise": [
+        3,
+        7
+      ],
+      "turn": {
+        "one_of": [
+          0,
+          0,
+          12
+        ]
+      },
+      "toward": "front",
+      "axis": "long",
+      "cantilever": [
+        0,
+        8
+      ],
+      "taper": [
+        0.6,
+        0.85
+      ],
+      "lift": [
+        0.4,
+        1.0
+      ],
+      "overhang": [
+        0.6,
+        1.5
+      ],
+      "fit": {
+        "rise": {
+          "of": "long",
+          "share": [
+            0.1,
+            0.2
+          ],
+          "min": 1.5,
+          "max": 8
+        }
+      }
+    }
+  ],
+  "check": [
+    {
+      "measure": "roof_tilt",
+      "min": 4,
+      "max": 16,
+      "what": "one shallow slope",
+      "what_zh": "一面缓坡"
+    },
+    {
+      "measure": "roof_lift",
+      "min": 0.3,
+      "what": "a band of glass under the roof's edge",
+      "what_zh": "屋面下一圈高侧窗"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "North Boulder Library",
+      "architects": "WORKac",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1030123/north-boulder-library-workac",
+      "learned": "One roof falling from about 10 m to near the ground, a clerestory along each edge."
+    },
+    {
+      "name": "Alpenglow Community Park (picnic shelter and event pavilion)",
+      "architects": "Fieldwork Design and Architecture",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1027195/alpenglow-community-park-fieldwork-design-and-architecture",
+      "learned": "Thin shed roofs turned off the boxes under them."
+    },
+    {
+      "name": "Luton Direct Air-Rail Transit (DART), Parkway station",
+      "architects": "Arup",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1011317/luton-direct-air-rail-transit-dart-arup",
+      "learned": "A bronze roof lifting at the entrance and reaching 8-10 m out, its edge thinned to a blade."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_note": "Card 58F (docs/commands/batch58_plan.md, found writing the basics book): ExplodeBlock explodes block instances all the way down (nested instances too; Explode goes one level), in Edit > Blocks after Edit Block in Place; SelSolid selects every closed surface and polysurface, in Edit > Select Objects after Polysurfaces. No toolbar buttons, so no icons.",
+  "commands": [
+    {"id": "edit.explode_block", "name": "ExplodeBlock", "status": "done"},
+    {"id": "edit.sel_solid", "name": "SelSolid", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.edit_blocks", "name": "ExplodeBlock", "label": "Explode Block", "after": "edit.block_edit"},
+    {"menu": "menu.edit_select_objects", "name": "SelSolid", "label": "Solids", "after": "edit.sel_polysrf"}
+  ]
+}

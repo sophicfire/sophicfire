@@ -1,0 +1,118 @@
+{
+ "id": "i_parts_03_hole_rim_fillet",
+ "category": "parts",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The block in the model (60 x 60 x 12 from the origin) has a through hole of diameter 10 in the middle of its top. Round the hole's top rim (the edge where the hole meets the top face) with a radius 1.5 fillet; nothing else changes.",
+ "setup": [
+  "Box 0,0,0 60,60,0 12",
+  "RoundHole Diameter=10 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     30,
+     12
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     60,
+     12
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 42241.3364,
+     "rel": 0.001
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       30,
+       30,
+       null
+      ],
+      "label": "the d10 hole stays"
+     },
+     {
+      "fillet": true,
+      "center": [
+       30,
+       30,
+       null
+      ],
+      "min": [
+       null,
+       null,
+       10.5
+      ],
+      "max": [
+       null,
+       null,
+       12
+      ],
+      "count": 1,
+      "tol": 0.05,
+      "label": "a round of r 1.5 on the hole's top rim (z 10.5..12)"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     9
+    ]
+   }
+  },
+  "FilletEdge Radius=1.5",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

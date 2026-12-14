@@ -1,0 +1,73 @@
+{
+  "id": "sketch-louvre",
+  "kind": "louvre",
+  "name": "Louvres",
+  "name_zh": "百叶",
+  "describe": "Slats across a rectangular Sketch face, turned to an angle (sun shading, vents); SketchLouvres makes them.",
+  "describe_zh": "草图矩形面上一排转了角度的叶片（遮阳、通风）；SketchLouvres 用它。",
+  "params": {
+    "direction": {
+      "type": "choice",
+      "choices": [
+        "Horizontal",
+        "Vertical"
+      ],
+      "default": "Horizontal",
+      "what": "which way the slats run",
+      "what_zh": "叶片方向"
+    },
+    "depth": {
+      "type": "length",
+      "default": 150,
+      "what": "slat depth",
+      "what_zh": "叶片深",
+      "min": 1
+    },
+    "thickness": {
+      "type": "length",
+      "default": 20,
+      "what": "slat thickness",
+      "what_zh": "叶片厚",
+      "min": 1
+    },
+    "spacing": {
+      "type": "length",
+      "default": 150,
+      "what": "between slats",
+      "what_zh": "叶片间距",
+      "min": 1
+    },
+    "angle": {
+      "type": "angle",
+      "default": 30,
+      "what": "slat angle",
+      "what_zh": "叶片角度"
+    },
+    "location": {
+      "type": "choice",
+      "choices": [
+        "Front",
+        "Middle",
+        "Back"
+      ],
+      "default": "Front",
+      "what": "where across the face",
+      "what_zh": "在面的哪一侧"
+    }
+  },
+  "instance": [
+    "spacing",
+    "angle"
+  ],
+  "recipe": {
+    "builder": "sketch.louvres",
+    "args": {
+      "direction": "$direction",
+      "depth": "$depth",
+      "thickness": "$thickness",
+      "spacing": "$spacing",
+      "angle": "$angle",
+      "location": "$location"
+    }
+  }
+}

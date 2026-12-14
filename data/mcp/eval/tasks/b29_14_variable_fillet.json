@@ -1,0 +1,61 @@
+{
+ "id": "b29_14_variable_fillet",
+ "category": "parts",
+ "source": "batch 29 task 14 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "A box 40 x 40 x 30 from the origin; round its four vertical edges with a variable radius: 2 at the bottom, 6 at the top.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     30
+    ],
+    "tol": 0.05,
+    "faces": [
+     10,
+     14
+    ],
+    "volume": [
+     47022.92006587698,
+     47946.99111843078
+    ]
+   }
+  ]
+ },
+ "judgement": true,
+ "notes": "The volume lies between all-R6 and all-R2 roundings; an even R4 would also pass (the model has no per-edge radius).",
+ "reference": [
+  "Box 0,0,0 40,40,0 30",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "FilletEdge Radius=4 Variable=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

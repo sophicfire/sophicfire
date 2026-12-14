@@ -1,0 +1,56 @@
+{
+ "id": "b27_17_mirror_leg",
+ "category": "editing",
+ "source": "batch 27/28 task 17 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "The model has a chair leg (a box 40 x 40 x 450 from 0,0,0). Mirror a copy of it across the plane x = 250, so there are two legs.",
+ "setup": [
+  "Box 0,0,0 40,40,0 450"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     450
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "min": [
+     460,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     450
+    ],
+    "tol": 0.05
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Mirror 250,0,0 250,10,0"
+ ]
+}

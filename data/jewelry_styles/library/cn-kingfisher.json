@@ -1,0 +1,123 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "cn-kingfisher",
+ "about": {
+  "name": "Chinese kingfisher-blue colour work (diancui colour, no feathers)",
+  "name_zh": "点翠色（只取颜色和图案）",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "china",
+  "period": "Ming and Qing to today",
+  "region": "China",
+  "aliases": [
+   "diancui colour",
+   "kingfisher blue",
+   "点翠",
+   "点翠色",
+   "仿点翠"
+  ],
+  "summary": "The colour and pattern of kingfisher work, made without feathers: gilt wire cells drawn as petals and leaves, filled with a deep kingfisher-blue enamel or stone flat, set on a gilt ground.",
+  "summary_zh": "取点翠的颜色和图案，不用羽毛：鎏金丝勾出花瓣和叶子的格，格里填深的翠蓝珐琅或平石片，坐在鎏金底上。",
+  "features": [
+   "petals and leaves as cells drawn in gilt wire",
+   "each cell filled level with a deep blue colour (enamel or a flat stone), never feathers",
+   "a symmetric flower or butterfly-like spread of petals",
+   "a little pearl or bead at the heart"
+  ],
+  "features_zh": [
+   "花瓣和叶子是鎏金丝勾出的格",
+   "每格填平深蓝的颜色（珐琅或平石片），绝不用羽毛",
+   "对称的花或展开的花瓣",
+   "中心一颗小珍珠或珠"
+  ],
+  "principles": [
+   "Only the colour and the drawing of kingfisher work are taken; the blue is enamel or stone, no bird is used.",
+   "Blue fields, gold lines: the contrast is the whole effect."
+  ],
+  "principles_zh": [
+   "只取点翠的颜色和画法；蓝色用珐琅或石头，不用任何鸟。",
+   "蓝的面、金的线：对比就是全部效果。"
+  ],
+  "references": [
+   "Chinese diancui (kingfisher feather inlay) of the Ming and Qing courts: colour and pattern only; contemporary practice replaces the feathers with enamel (tradition reference)"
+  ],
+  "keywords": [
+   "diancui",
+   "kingfisher blue",
+   "enamel",
+   "cloisonne",
+   "点翠",
+   "翠蓝",
+   "珐琅"
+  ],
+  "related": [
+   "cn-filigree-inlay",
+   "lalique",
+   "inlay"
+  ],
+  "differs_from": [
+   "against cn-filigree-inlay: cells filled level with blue colour, few stones; not petals filled with coiled wire under raised cups",
+   "against lalique: closed cells on a gilt ground, symmetric flower; not translucent windows in a whiplash frame"
+  ],
+  "differs_from_zh": [
+   "对花丝镶嵌：格里平填蓝色，石头少；不是填满卷丝的花瓣上立着杯",
+   "对 Lalique：鎏金底上封闭的格、对称的花；不是鞭线框里透光的窗"
+  ],
+  "typical": [
+   "hairpins and hair ornaments, earrings, brooches 20-50 mm; cell wire 0.3-0.4 mm"
+  ],
+  "typical_zh": [
+   "发簪发饰、耳饰、20–50 毫米的胸针；格丝 0.3–0.4 毫米"
+  ],
+  "materials": [
+   "gilt silver; deep blue enamel or flat lapis or turquoise in place of feathers; small pearls"
+  ],
+  "materials_zh": [
+   "鎏金银；用深蓝珐琅或平的青金、绿松石代替羽毛；小珍珠"
+  ]
+ },
+ "piece": {
+  "metal": "22K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "scalloped",
+    "thickness": 0.6,
+    "size": 0.95
+   },
+   {
+    "move": "enamel",
+    "mode": "cloisonne",
+    "pattern": "petals",
+    "count": 8,
+    "colour": "#14609c",
+    "colour2": "#2c8fb8",
+    "wire": 0.32
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "tiers",
+    "min": 2,
+    "what": "built in at least 2 flat levels",
+    "what_zh": "至少 2 层平台"
+   },
+   {
+    "measure": "open_share",
+    "min": 0.02,
+    "what": "open: at least 0.02 of the outline seen through",
+    "what_zh": "通透：外轮廓里 ≥ 0.02 看得穿"
+   },
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "at most 0 stones",
+    "what_zh": "最多 0 颗石头"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Dimension, Horizontal: a dimension along x -->
+  <path d="M3.00 20.20 L3.00 12.80" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round"/><path d="M21.00 20.20 L21.00 12.80" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round"/><path d="M3.00 14.00 L21.00 14.00" stroke="#1F6FEB" stroke-width="1.4"/><path d="M3.00 14.00 L5.60 13.05 L5.60 14.95 Z" fill="#1F6FEB"/><path d="M21.00 14.00 L18.40 14.95 L18.40 13.05 Z" fill="#1F6FEB"/><text x="12.00" y="10.60" font-family="Helvetica, Arial" font-size="6.2" font-weight="bold" fill="#2B2F36" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 12.00 10.60)">12</text>
+</svg>

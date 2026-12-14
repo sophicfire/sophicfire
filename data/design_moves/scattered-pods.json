@@ -1,0 +1,94 @@
+{
+  "id": "scattered-pods",
+  "index": 17,
+  "name": "Pods and balconies scattered on the facade",
+  "name_zh": "立面上随机出现的挑出物",
+  "what": "Puts one-storey pods or balconies on cells of the bay-by-storey grid, each cell or column with a chance of having one, never stacked in a line.",
+  "what_zh": "按开间 × 楼层的格子，每格或每列按一个出现率放一个一层高的小盒子或阳台，上下不排成一列。",
+  "found_by": {
+    "effect": [
+      "立面上东一个西一个挑出小盒子",
+      "一列阳台层层都有，另一列只在一半的层出现",
+      "砖砌的小盒子散落在立面上",
+      "small pods jutting out at random across a facade",
+      "balconies on some floors only, never in a column"
+    ],
+    "situation": [
+      "城市里往上盖的学校",
+      "窄地块细高楼、小酒店",
+      "a school stacked up in a dense city",
+      "a thin tall hotel on a narrow plot"
+    ],
+    "problem": [
+      "高层没有人的尺度",
+      "房型不同，阳台不能层层一样",
+      "a tall building with no human scale",
+      "different rooms, different balconies"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "tower"
+    ],
+    "storeys": [
+      3,
+      12
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "urban"
+    ]
+  },
+  "steps": [],
+  "fixed": [
+    "格子对齐开间和楼层",
+    "the pods on the bay and storey grid"
+  ],
+  "pairs_with": [
+    "expressed-brick-bond",
+    "thick-walls-deep-windows"
+  ],
+  "conflicts_with": [
+    "continuous-balcony-bands",
+    "resident-awnings"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "pod",
+      "min": 3,
+      "what": "several pods or balconies, not on every floor",
+      "what_zh": "有几个挑出物，不是每层都有"
+    }
+  ],
+  "status": "needs_op",
+  "missing": [
+    {
+      "op": "scattered_pods",
+      "what": "a pod or balcony per grid cell by a share or per column, never stacked, its front solid, screened or open",
+      "cases": 2
+    }
+  ],
+  "workaround": "elements.balconies staggered makes a regular every-other-floor pattern; for random pods, place small Boxes on the facade by hand.",
+  "workaround_zh": "elements.balconies: staggered 能做规则的隔层错开；随机的要手放小盒子。",
+  "cases": [
+    {
+      "name": "City Pride School",
+      "architects": "A Threshold",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1186698/city-pride-school-a-threshold",
+      "learned": "About a quarter of the grid cells get a brick pod, never stacked in a column."
+    },
+    {
+      "name": "Hotel Rakuragu",
+      "architects": "kooo architects",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1028058/hotel-rakuragu-kooo-architects",
+      "learned": "One column of balconies on every floor, the other on about half of them at random."
+    }
+  ]
+}

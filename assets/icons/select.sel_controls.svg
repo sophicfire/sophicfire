@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelControls: an ink arrow; a yellow cage (a box of lines with points at its corners) -->
+  <path d="M11 5 L15 2 H23 V9 L19 12 H11 Z M11 5 H19 L23 2 M19 5 V12" fill="none" stroke="#F2C200" stroke-width="1.3" stroke-linejoin="round"/><rect x="9.9" y="3.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.7"/><rect x="13.9" y="0.8999999999999999" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.7"/><rect x="21.9" y="0.8999999999999999" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.7"/><rect x="17.9" y="3.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.7"/><rect x="21.9" y="7.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.7"/><rect x="17.9" y="10.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.7"/><rect x="9.9" y="10.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.7"/><path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

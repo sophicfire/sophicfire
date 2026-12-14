@@ -1,0 +1,19 @@
+{
+  "_note": "Card 45F (docs/commands/procedural_architecture.md, 45F): one-click recipes. ExplodedAssembly draws the selection as an exploded assembly (card 42B's exploded axon by part, objects of several pieces split), on the Drafting tab after Analysis and in the Drafting menu. ScatterBrush paints a density on a mesh (the face attribute density) and scatters trees and people by it, on the Terrain tab after Paint and in Mesh > Terrain. The other recipes are node kinds (Architecture > Recipes) and node examples.",
+  "commands": [
+    {"id": "drafting.exploded_assembly", "name": "ExplodedAssembly", "status": "done"},
+    {"id": "mesh.scatter_brush", "name": "ScatterBrush", "status": "done"}
+  ],
+  "buttons": {
+    "tb.drafting": [
+      {"left": "drafting.exploded_assembly", "label": "Exploded Assembly"}
+    ],
+    "tb.terrain": [
+      {"left": "mesh.scatter_brush", "label": "Paint where trees and people go, then scatter them"}
+    ]
+  },
+  "menu_items": [
+    {"menu": "menu.drafting", "name": "ExplodedAssembly", "label": "Exploded Assembly"},
+    {"menu": "menu.terrain", "name": "ScatterBrush", "label": "Scatter Brush"}
+  ]
+}

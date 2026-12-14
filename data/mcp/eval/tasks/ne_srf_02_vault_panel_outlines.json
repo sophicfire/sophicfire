@@ -1,0 +1,157 @@
+{
+ "id": "ne_srf_02_vault_panel_outlines",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: the same kind of vault as a surface (half circle of radius 30 in the XZ plane from (30,0,0) over (0,0,30) to (-30,0,0), swept 60 along +Y). Panel it into 6 x 8 four-sided panels (6 across the arch, 8 along it) and bake each panel's outline as a closed curve: 48 curves.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 48,
+  "each": [
+   {
+    "of": {
+     "kind": "curve"
+    },
+    "must": {
+     "closed": true
+    },
+    "count": 48,
+    "label": "closed panel outlines"
+   }
+  ],
+  "bbox": {
+   "min": [
+    -30,
+    0,
+    0
+   ],
+   "max": [
+    30,
+    60,
+    30
+   ],
+   "tol": 0.05
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.arc.3pt"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "A",
+    "value": "30,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "B",
+    "value": "0,0,30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "C",
+    "value": "-30,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.extrude"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Direction",
+    "value": "0,60,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "panel.quad"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "U Count",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "V Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Make",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Arc",
+    "to": 2,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Extrusion",
+    "to": 3,
+    "in": "Surface"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Panels"
+   }
+  }
+ ]
+}

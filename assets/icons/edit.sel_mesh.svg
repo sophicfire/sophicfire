@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelMesh: an ink arrow; a yellow mesh grid -->
+  <path d="M11 2.5 H22 V12.5 H11 Z M14.7 2.5 V12.5 M18.3 2.5 V12.5 M11 5.8 H22 M11 9.2 H22" fill="none" stroke="#F2C200" stroke-width="1.5"/><path d="M11 12.5 L14.7 9.2 L18.3 5.8 L22 2.5" stroke="#F2C200" stroke-width="1"/>
+  <path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,151 @@
+{
+ "id": "h_parts_10_flanged_bushing",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A flanged bushing as one closed solid on the Z axis: a flange of outer diameter 40, 5 thick (z 0..5); a body of outer diameter 24 from z 5 to 30; a bore of diameter 16 right through; and a 1 x 45 degree chamfer on the bore's top edge.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -20,
+     -20,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     30
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 11534.881,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 20,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       2.5
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       5
+      ],
+      "label": "flange d40, z 0..5"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 12,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       17.5
+      ],
+      "min": [
+       null,
+       null,
+       5
+      ],
+      "max": [
+       null,
+       null,
+       30
+      ],
+      "label": "body d24, z 5..30"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 8,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       14.5
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       29
+      ],
+      "label": "bore d16 up to the chamfer (z 29)"
+     },
+     {
+      "type": "cone",
+      "count": 1,
+      "min": [
+       -9,
+       -9,
+       29
+      ],
+      "max": [
+       9,
+       9,
+       30
+      ],
+      "label": "chamfer 1 x 45 (d16 at z 29 to d18 at z 30)"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "Volume of the revolved profile by Pappus.",
+ "reference": [
+  "Polyline 8,0,0 20,0,0 20,0,5 12,0,5 12,0,30 9,0,30 8,0,29 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Revolve 0,0,0 0,0,10 360"
+ ]
+}

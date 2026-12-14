@@ -1,0 +1,73 @@
+{
+ "id": "a_org_07_even_subd_shell",
+ "judgement": true,
+ "prompt": "A smooth organic pavilion shell: one closed SubD whose outer form follows a 12000 x 9000 x 6000 cage (3 x 3 faces in plan, 2 high) from the origin, hollow inside with an even wall: 300 thick everywhere within about 10 % (thinnest at least 250, thickest at most 330, measured). Keep only the shell.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "label": "even 300 SubD shell",
+    "wall": {
+     "min": [
+      250,
+      310
+     ],
+     "max": [
+      290,
+      330
+     ],
+     "mean": [
+      280,
+      315
+     ]
+    },
+    "size_range": [
+     [
+      11900,
+      12800
+     ],
+     [
+      8900,
+      9800
+     ],
+     [
+      5900,
+      6800
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=3 YFaces=3 ZFaces=2 0,0,0 12000,9000,0 6000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "OffsetSubD Solid=Yes 300",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder organic tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

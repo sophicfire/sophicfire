@@ -1,0 +1,35 @@
+# Screen recordings and screenshots of Rhino: reference only, never commit
+*.mov
+*.mp4
+*.m4v
+Screen Recording*
+Screen Shot*
+Screenshot*
+截屏*
+录屏*
+
+# McNeel help pages downloaded for local parsing: not ours to redistribute
+tools/toolbar_docs/html/
+
+# macOS and NTFS-driver metadata
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Build output and compiled helper tools
+build/
+out/
+*.o
+tools/**/bin/
+__pycache__/
+
+# Models saved while trying the app (keep test fixtures under tests/ instead)
+/*.3dm
+/*.3dmbak
+
+# Sparkle (MIT), fetched by tools/release/fetch_sparkle.sh
+/third_party/Sparkle/
+
+# Card RELEASE: release outputs (Sophicfire.app, .dmg, notes), docs/commands/release.md
+/dist/

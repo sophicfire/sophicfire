@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MakeUniformUV: a surface with evenly spaced blue knot lines across it in both directions -->
+  <path d="M3 17 L8 5 L21 7 L17 19 Z" fill="#E4E7EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M7.3 17.7 L11.3 5.6 M11.7 18.3 L14.5 6.1 M3.9 14.7 L18.6 16.8 M5 11.7 L19.6 13.8 M6.4 8.5 L20.4 10.6" fill="none" stroke="#1F6FEB" stroke-width="1.3" stroke-linecap="round"/>
+</svg>

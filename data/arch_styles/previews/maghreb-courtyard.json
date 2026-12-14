@@ -1,0 +1,16 @@
+{
+ "id": "maghreb-courtyard",
+ "hash": "c72c54b1c117cb28",
+ "name": "Maghreb courtyard house (riad, dar)",
+ "name_zh": "马格里布庭院",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "court_gallery: 0, needs at least 4 (4 short)",
+  "court_depth: not measured: no court"
+ ],
+ "fit": "style_fit maghreb-courtyard: 3 of 5 pass\n  FAIL court_gallery 0 (at least 4) - an arcade round the court; 0, needs at least 4 (4 short)\n  pass storeys 3 (at least 2) - two or three storeys\n  pass window_ratio 0.0427 (at most 0.1) - blank walls outside\n  pass roof_pitch 0 (at most 3) - a roof terrace\n  n/a  court_depth (at least 0.4) - a court deeper than it is wide; not measured: no court\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,14 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDCylinder: an upright pale teal cylinder with soft top rim, blue dashed rings of its control net -->
+  <path d="M5 6.5 V17.5 A7 2.5 0 0 0 19 17.5 V6.5" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.75"/>
+  <ellipse cx="12" cy="6.5" rx="7" ry="2.5" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.75"/>
+  <polyline points="3.5,12 20.5,12" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <polyline points="3.5,4 3.5,20" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <polyline points="20.5,4 20.5,20" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <rect x="2.4" y="2.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="19.4" y="2.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="2.4" y="18.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="19.4" y="18.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+</svg>

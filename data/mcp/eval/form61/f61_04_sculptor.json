@@ -1,0 +1,23 @@
+{
+ "id": "f61_04_sculptor",
+ "category": "form61",
+ "source": "card 61D (docs/commands/batch61_form_styles.md)",
+ "budget": 4,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。参考雕塑家理查德·塞拉（Richard Serra）的手法，做一个入口雕塑，大约 4.5 米高，人可以从旁边和中间走过。只学手法，不要照搬任何一件作品。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "mass",
+    "say": "参考塞拉的手法做一个入口雕塑"
+   }
+  }
+ ]
+}

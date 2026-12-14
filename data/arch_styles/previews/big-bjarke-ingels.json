@@ -1,0 +1,15 @@
+{
+ "id": "big-bjarke-ingels",
+ "hash": "815fd78dceb8ffd3",
+ "name": "BIG (Bjarke Ingels)",
+ "name_zh": "BIG（比雅克·英格斯）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "terraces: 0, needs at least 1 (1 short)"
+ ],
+ "fit": "style_fit big-bjarke-ingels: 3 of 4 pass\n  pass cantilever 2.89 (at least 0.8) - floors stepping out over each other\n  pass window_ratio 0.18 (at least 0.15) - glass between the ledges\n  pass wall_thickness 0.25 (at most 0.3) - a thin skin\n  FAIL terraces 0 (at least 1) - stepped terraces where the mass allows; 0, needs at least 1 (1 short)\n",
+ "seconds": 0.070000000000000007
+}

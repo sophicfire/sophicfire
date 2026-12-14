@@ -1,0 +1,268 @@
+{
+ "id": "o_asm_05_nesting_boxes",
+ "category": "product",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "Three open-top boxes that nest, each a closed solid with walls and floor 2 thick: the largest 100 x 80 x 60 outside, from the origin; each smaller box standing on the floor of the next bigger one, with a gap of 1 to that box's walls all round. Their heights are up to you, but no box may stick out above the one it stands in.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 3,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "largest",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     80,
+     60
+    ],
+    "tol": 0.01,
+    "min_wall": [
+     1.9,
+     2.1
+    ]
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "middle",
+    "min": [
+     3,
+     3,
+     2
+    ],
+    "size_range": [
+     [
+      93.99,
+      94.01
+     ],
+     [
+      73.99,
+      74.01
+     ],
+     [
+      null,
+      58
+     ]
+    ],
+    "tol": 0.01,
+    "min_wall": [
+     1.9,
+     2.1
+    ]
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "smallest",
+    "min": [
+     6,
+     6,
+     4
+    ],
+    "size_range": [
+     [
+      87.99,
+      88.01
+     ],
+     [
+      67.99,
+      68.01
+     ],
+     [
+      null,
+      56
+     ]
+    ],
+    "tol": 0.01,
+    "min_wall": [
+     1.9,
+     2.1
+    ]
+   }
+  ],
+  "gaps": [
+   {
+    "label": "each rests in the next",
+    "a": {
+     "kind": "Brep"
+    },
+    "b": {
+     "kind": "Brep"
+    },
+    "state": "touch",
+    "count": [
+     2,
+     null
+    ]
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 0,0,0 100,80,0 60",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 3,3,2 97,77,2 53",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 2,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 6,6,4 94,74,4 46",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 3,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 100,80,0 60",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 2,2,2 98,78,2 53",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 2,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 6,6,4 94,74,4 46",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 3,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

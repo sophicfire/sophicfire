@@ -1,0 +1,167 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "qilou",
+  "parent": "neutral",
+  "about": {
+    "name": "Qilou (arcaded shophouses)",
+    "name_zh": "骑楼",
+    "period": "c. 1880 - 1950",
+    "region": "Guangzhou, Xiamen, Haikou, Singapore, Penang (shophouses)",
+    "summary": "Rows of narrow three-to-four-storey shophouses whose upper floors bridge the pavement on columns, forming a continuous shaded arcade; ornate parapets with mixed Western and Chinese motifs.",
+    "summary_zh": "一排排三四层的窄店屋，上层跨过人行道立在柱子上，形成连续遮阳的骑楼廊；女儿墙上中西混合的装饰。",
+    "principles": [
+      "The five-foot way: the ground floor is set back behind columns so the pavement runs under the building, out of sun and rain.",
+      "Narrow frontages repeated along the street: shop below, living above.",
+      "Upper floors with tall shuttered windows or balconies between pilasters; a decorated gable or parapet on top.",
+      "Eclectic ornament: classical pilasters and arches mixed with Chinese tiles, Nanyang colours and Art Deco lines."
+    ],
+    "architects": [],
+    "keywords": [
+      "qilou",
+      "shophouse",
+      "arcade",
+      "five-foot way",
+      "nanyang",
+      "haikou",
+      "penang",
+      "骑楼",
+      "店屋",
+      "五脚基",
+      "南洋",
+      "海口骑楼老街"
+    ],
+    "related": ["lingnan", "minnan-red-brick", "machiya"],
+    "works": [
+      {
+        "name": "Haikou Qilou Old Street",
+        "year": "1920s-1930s",
+        "place": "Haikou, Hainan",
+        "features": ["continuous arcades under three-storey shophouses", "tall decorated parapets"]
+      },
+      {
+        "name": "Shangxiajiu arcade street",
+        "year": "1930s",
+        "place": "Guangzhou, Guangdong",
+        "features": ["a long pedestrian street of arcaded shops"]
+      },
+      {
+        "name": "Zhongshan Road",
+        "year": "1920s",
+        "place": "Xiamen, Fujian",
+        "features": ["arcades with Western-style upper facades"]
+      },
+      {
+        "name": "George Town shophouses",
+        "year": "19th - 20th century",
+        "place": "Penang, Malaysia",
+        "features": ["narrow shophouses with five-foot ways and timber shutters"]
+      }
+    ],
+    "sources": ["General surveys of East, South-East and South Asian architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "ground_height": 4.6,
+    "typical_height": 3.6,
+    "top_height": 3.4,
+    "wall": 0.35,
+    "window_shape": 2.0,
+    "ratios": ["1:2"]
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "shopfront",
+    "base_projection": 0,
+    "string_course": true,
+    "cornice": 0.4,
+    "cornice_height": 0.5,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "french",
+    "window_ratio": 0.45,
+    "sill": 0.3
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "front",
+    "colonnade_depth": 3.0,
+    "colonnade_storeys": 1,
+    "column": 0.5,
+    "list": ["pilaster", "window-surround", "balustrade"],
+    "_gaps": [
+      "arcade on every street front of a block (front is the entrance side only)",
+      "tall shaped parapets",
+      "timber shutters"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.4
+  },
+  "materials": {
+    "wall": {"name": "coloured lime plaster", "colour": "#e7cfa3"},
+    "base": {"name": "lime plaster", "colour": "#d9c095"},
+    "trim": {"name": "white plaster mouldings", "colour": "#f4ede0"},
+    "column": {"name": "plastered brick", "colour": "#ead7b2"},
+    "frame": {"name": "green timber shutters", "colour": "#3f6b55"},
+    "canopy": {"name": "plaster", "colour": "#e3cc9f"},
+    "prompt": "row of arcaded shophouses, pastel plaster, shaded five-foot way, green shutters, ornate parapets, tropical afternoon"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "arcade columns along the street",
+        "what_zh": "沿街骑楼的柱子"
+      },
+      {
+        "measure": "storeys",
+        "min": 2,
+        "max": 4,
+        "what": "two to four storeys",
+        "what_zh": "两到四层"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.5,
+        "what": "tall upper windows",
+        "what_zh": "上层竖高的窗"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat roofs behind parapets",
+        "what_zh": "女儿墙后的平屋顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "row",
+    "storeys": 3,
+    "storeys_min": 2,
+    "storeys_max": 4,
+    "ring_depth": 14,
+    "size_min": 4,
+    "size_max": 6,
+    "what": "a row of narrow shophouses of two to four storeys, an arcade along the street",
+    "what_zh": "两到四层、沿街一排窄的铺屋，下面是骑楼廊"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "tall_parapet",
+        "name": "shaped parapets to the street",
+        "height": 1.4,
+        "openings": 0,
+        "thickness": 0.3,
+        "on": "front"
+      }
+    ]
+  }
+}

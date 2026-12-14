@@ -1,0 +1,237 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "richard-neutra",
+  "parent": "mid-century-modern",
+  "about": {
+    "name": "Richard Neutra",
+    "name_zh": "理查德·诺伊特拉",
+    "aliases": [
+      "Neutra",
+      "Richard Joseph Neutra",
+      "诺伊特拉",
+      "纽特拉",
+      "理查德·纽特拉"
+    ],
+    "period": "1927-1970",
+    "region": "California, United States",
+    "summary": "Flat-roofed white and silver pavilions, roof and floor planes running past the glass corners as thin outriggers, sliding glass walls to gardens and still pools.",
+    "summary_zh": "白色和银色的平顶亭子式住宅，屋面和楼板越过玻璃转角伸出去成细长的挑梁，推拉玻璃墙通向花园和静水池。",
+    "differs": "Thin horizontal planes of roof and floor run on past the glass corners as outriggers, sliding glass walls to gardens and pools. Against Killingsworth the planes extend past the corners rather than float above; against Schindler the volumes do not interlock in section, they spread flat.",
+    "differs_zh": "屋顶和楼板的薄水平面越过玻璃转角继续伸出（蛛腿），推拉玻璃墙朝向花园和水池。和基林斯沃思比，水平面越过转角伸出，而不是悬在上面；和辛德勒比，体块不在剖面上穿插，而是平铺开。",
+    "principles": [
+      "Design for the body and the nerves (biorealism): light, air, view and planting decide the plan.",
+      "Thin horizontal planes run past the corners, beams reach out beyond the glass (spider legs) and tie the house to the land.",
+      "Glass walls slide away; pools reflect light under the eaves.",
+      "Light industrial materials: steel, aluminium, stucco, painted white or silver."
+    ],
+    "architects": [
+      "Richard Neutra",
+      "Dion Neutra"
+    ],
+    "keywords": [
+      "neutra",
+      "richard neutra",
+      "spider leg",
+      "biorealism",
+      "lovell health house",
+      "kaufmann desert house",
+      "诺伊特拉",
+      "蜘蛛腿",
+      "生物现实主义",
+      "洛弗尔健康住宅"
+    ],
+    "related": [
+      "mid-century-modern",
+      "international-style",
+      "rudolph-schindler",
+      "modernist"
+    ],
+    "works": [
+      {
+        "name": "Lovell Health House",
+        "year": "1929",
+        "place": "Los Angeles",
+        "features": [
+          "A light steel frame set into a hillside, white bands of balcony hung from the roof frame by cables, long strips of window"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.5
+          },
+          "elements": {
+            "balconies": "all",
+            "balcony_depth": 1.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "balconies hung from the frame",
+                "depth": 1.5,
+                "thickness": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "VDL Research House",
+        "year": "1932",
+        "place": "Los Angeles",
+        "features": [
+          "A narrow lot house of white and silver bands, roof terraces with shallow pools, louvres at the windows facing a reservoir"
+        ]
+      },
+      {
+        "name": "Kaufmann Desert House",
+        "year": "1946",
+        "place": "Palm Springs",
+        "features": [
+          "A pinwheel of glass pavilions on a stone base under thin flat roofs, a roof deck screened by vertical aluminium louvres, a pool in the desert"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "desert stone",
+              "colour": "#b9a587"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "louvres",
+                "name": "vertical aluminium louvres",
+                "orientation": "vertical",
+                "spacing": 0.6,
+                "depth": 0.4,
+                "on": "W"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "planes running out past the corners",
+                "depth": 2.5,
+                "thickness": 0.15
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Miller House",
+        "year": "1937",
+        "place": "Palm Springs",
+        "features": [
+          "A small white flat-roofed house with a reflecting pool under its corner glass, the roof running past the walls"
+        ]
+      }
+    ],
+    "sources": [
+      "Richard Neutra's own published writings and interviews (principles only)",
+      "General histories of modern architecture (principles only)"
+    ]
+  },
+  "composition": {
+    "window": "S=curtain E=curtain W=curtain N=ribbon",
+    "window_ratio": 0.6,
+    "corners": "window"
+  },
+  "elements": {
+    "canopy": 1.8,
+    "list": [
+      "ribbon-window",
+      "cantilever-slab"
+    ],
+    "_gaps": [
+      "outrigger beams past the glass corners (spider legs)",
+      "reflecting pool"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "overhang": 1.5,
+    "fascia": 0.2,
+    "parapet": 0
+  },
+  "materials": {
+    "wall": {
+      "name": "white stucco",
+      "colour": "#efeee9"
+    },
+    "frame": {
+      "name": "silver aluminium",
+      "colour": "#b7bbbe"
+    },
+    "metal": {
+      "name": "silver aluminium",
+      "colour": "#b7bbbe"
+    },
+    "roof": {
+      "name": "white roof",
+      "colour": "#e6e3dc"
+    },
+    "canopy": {
+      "name": "white soffit",
+      "colour": "#f1efea"
+    },
+    "prompt": "white and silver flat-roofed glass pavilion, thin roof planes running past the corners, a still reflecting pool, desert garden, warm late light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.5,
+        "what": "sliding glass walls",
+        "what_zh": "推拉玻璃墙"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.5,
+        "what": "thin roof planes out past the walls",
+        "what_zh": "薄屋面伸出墙外"
+      },
+      {
+        "measure": "cantilever",
+        "min": 1.0,
+        "what": "floor planes past the walls",
+        "what_zh": "楼板伸出墙外"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "flat roofs",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "floor_ledges",
+        "name": "thin planes running past the glass corners",
+        "depth": 1.6,
+        "thickness": 0.2
+      },
+      {
+        "op": "louvres",
+        "name": "aluminium louvres on the west",
+        "orientation": "vertical",
+        "spacing": 0.6,
+        "depth": 0.4,
+        "on": "W"
+      },
+      {
+        "op": "wall_plates",
+        "name": "garden walls running out from the house",
+        "mode": "extend",
+        "beyond": 3,
+        "height": 0.4,
+        "thickness": 0.25,
+        "count": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+ "id": "i_parts_06_open_box_shell",
+ "category": "parts",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "Hollow the block in the model (60 x 40 x 30 from the origin) into an open-top box: take away its top face and leave walls and a floor 2 thick, the outside size unchanged. One closed solid.",
+ "setup": [
+  "Box 0,0,0 60,40,0 30",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     30
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 15552,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       30,
+       20,
+       2
+      ],
+      "size": [
+       56,
+       36,
+       0
+      ],
+      "tol": 0.05,
+      "label": "inside floor 56 x 36 at z 2"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 2,2,2 58,38,2 30",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

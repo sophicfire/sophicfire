@@ -1,0 +1,67 @@
+{
+ "id": "n_srf_02_spring",
+ "category": "curves_surfaces",
+ "source": "new (batch 30)",
+ "prompt": "A spring: a round wire of radius 1 swept along a helix on the Z axis from z 0 to 40, radius 10, with 8 turns.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "count": [
+     1,
+     2
+    ]
+   }
+  ],
+  "bbox": {
+   "kind": "Brep",
+   "size_range": [
+    [
+     21.5,
+     22.5
+    ],
+    [
+     21.5,
+     22.5
+    ],
+    [
+     41,
+     43
+    ]
+   ],
+   "min_range": [
+    [
+     -11.5,
+     -10.5
+    ],
+    [
+     -11.5,
+     -10.5
+    ],
+    [
+     -1.5,
+     -0.5
+    ]
+   ]
+  }
+ },
+ "reference": [
+  "Helix Turns=8 0,0,0 0,0,40 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Pipe Flat 1 1 Enter"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "h_edit_11_rotate_link",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a flat link bar (100 x 20 x 5) with a hole near each end. Turn it 30 degrees anticlockwise (seen from above) about the centre of its left hole, so that hole stays where it is.",
+ "setup": [
+  "Rectangle 0,0,0 100,20,0",
+  "Circle 10,10,0 4",
+  "Circle 90,10,0 4",
+  "SelAll",
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 5",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "volume": {
+     "value": 9497.3452,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 4,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       10,
+       10,
+       2.5
+      ],
+      "label": "left hole still at 10,10"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 4,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       79.2820323027551,
+       49.99999999999999,
+       2.5
+      ],
+      "label": "right hole now at 79.282,50.000"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Rotate 10,10,0 30"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Rotate 0,0,0 30"
+ ]
+}

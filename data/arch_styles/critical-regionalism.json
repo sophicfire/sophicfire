@@ -1,0 +1,190 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "critical-regionalism",
+  "parent": "neutral",
+  "about": {
+    "name": "Critical regionalism (place, light and local material)",
+    "name_zh": "批判地域主义（场所、光和地方材料）",
+    "period": "1950-present",
+    "region": "Nordic countries, Portugal, Mexico, India, Japan, worldwide",
+    "summary": "Modern clarity bent to a place: brick, stone or timber of the region, pitched roofs or courtyards where the climate asks for them, deep framed openings, the building set into the ground.",
+    "summary_zh": "把现代的清楚用到一个具体的地方：当地的砖、石或木头，气候要求时用坡顶或院子，深的框住风景的洞口，楼嵌进地面里。",
+    "principles": [
+      "Resist the placeless: respond to topography, climate, light and local building culture, without imitating old styles.",
+      "Tactile materials and craft: brick, stone, timber, the feel of surfaces and the way light falls on them.",
+      "The building settled into its site: plinths, terraces, walls that make edges and courtyards.",
+      "Openings framed deliberately toward particular views and light, not a repeated grid."
+    ],
+    "architects": [
+      "Alvar Aalto",
+      "Jørn Utzon",
+      "Álvaro Siza",
+      "Mario Botta",
+      "Tadao Ando",
+      "Luis Barragán",
+      "Balkrishna Doshi",
+      "Sverre Fehn",
+      "Glenn Murcutt",
+      "Wang Shu"
+    ],
+    "keywords": [
+      "critical regionalism",
+      "regionalism",
+      "regional",
+      "place",
+      "local materials",
+      "brick",
+      "tectonic",
+      "批判地域主义",
+      "地域主义",
+      "在地",
+      "地方材料"
+    ],
+    "related": [
+      "new-vernacular",
+      "organic",
+      "tropical-modernism",
+      "minimalism"
+    ],
+    "works": [
+      {
+        "name": "Säynätsalo Town Hall",
+        "year": "1952",
+        "place": "Säynätsalo",
+        "features": [
+          "Brick wings round a raised grass courtyard reached by grassy and brick stairs, monopitch roofs, a taller council chamber"
+        ],
+        "overrides": {
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 8
+          }
+        }
+      },
+      {
+        "name": "Bagsværd Church",
+        "year": "1976",
+        "place": "Bagsværd",
+        "features": [
+          "A plain shed of precast panels outside, a billowing concrete ceiling lit from above inside"
+        ]
+      },
+      {
+        "name": "Leça Swimming Pools",
+        "year": "1966",
+        "place": "Leça da Palmeira",
+        "features": [
+          "Concrete walls and pools set among the rocks of the shore, the building low behind a sea wall"
+        ]
+      },
+      {
+        "name": "Sangath (architect's studio)",
+        "year": "1981",
+        "place": "Ahmedabad",
+        "features": [
+          "Half-buried vaults clad in broken white tile, water channels and terraces"
+        ]
+      }
+    ],
+    "sources": [
+      "Essays defining critical regionalism and histories of late twentieth-century architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.4,
+    "typical_height": 3.0,
+    "top_height": 3.2,
+    "slab": 0.28,
+    "wall": 0.45,
+    "window_shape": 1.4,
+    "ratios": [
+      "golden",
+      "1:1"
+    ]
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "depth": 8
+      },
+      {
+        "op": "setback",
+        "from": -1,
+        "depth": 1.5
+      }
+    ]
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 8
+  },
+  "composition": {
+    "window": "S=french E=punched W=punched N=punched",
+    "window_ratio": 0.3,
+    "corners": "solid",
+    "base_storeys": 1,
+    "base_projection": 0.1,
+    "vertical_align": false
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.0,
+    "list": [
+      "timber-battens"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 22,
+    "overhang": 0.5,
+    "fascia": 0.25
+  },
+  "materials": {
+    "wall": {
+      "name": "hand-made red brick",
+      "colour": "#9a4f36"
+    },
+    "base": {
+      "name": "granite",
+      "colour": "#7d7a74"
+    },
+    "brick": {
+      "name": "hand-made red brick",
+      "colour": "#9a4f36"
+    },
+    "timber": {
+      "name": "pine battens",
+      "colour": "#a87b4f"
+    },
+    "frame": {
+      "name": "timber",
+      "colour": "#6b4b30"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#36434a",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "copper sheet",
+      "colour": "#5f7f72"
+    },
+    "plinth": {
+      "name": "granite",
+      "colour": "#7d7a74"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#bdb7ac"
+    },
+    "prompt": "hand-made red brick walls and granite base, deep framed windows, a copper roof, low northern light, birch trees"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.6,
+    "plinth_margin": 2.0,
+    "terrain": "slope"
+  }
+}

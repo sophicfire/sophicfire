@@ -1,0 +1,105 @@
+{
+ "id": "dg_13_three_options_side_by_side",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "模型里有三个体量方案，叠在同一块地上，分别在图层 Option A、Option B、Option C 上。每个方案画一格（只画那一个方案），三格并排比较，标题依次 “OPTION A  板楼”、“OPTION B  塔楼”、“OPTION C  双板”，导出 {OUT}/options.png。",
+ "setup": [
+  "Box 0,0,0 40000,24000,0 18000",
+  "Box 0,0,0 18000,24000,0 36000",
+  "Box 0,0,0 40000,8000,0 24000",
+  "Box 0,16000,0 40000,24000,0 12000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ChangeLayer New \"Option A\"",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ChangeLayer New \"Option B\"",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     4
+    ]
+   }
+  },
+  "ChangeLayer New \"Option C\"",
+  "SelNone"
+ ],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 600,
+ "budget": 4,
+ "expect": {
+  "calls": [
+   {
+    "tool": "diagram",
+    "args": {
+     "source": "~groups|layers",
+     "export": "~options\\.png"
+    },
+    "answer": "3 tile"
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/options.png",
+    "kind": "png"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "diagram",
+   "args": {
+    "source": "groups",
+    "groups": [
+     {
+      "ids": [
+       1
+      ],
+      "title": "OPTION A  板楼"
+     },
+     {
+      "ids": [
+       2
+      ],
+      "title": "OPTION B  塔楼"
+     },
+     {
+      "ids": [
+       3,
+       4
+      ],
+      "title": "OPTION C  双板"
+     }
+    ],
+    "export": "{OUT}/options.png"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "diagram",
+   "args": {
+    "source": "model",
+    "title": "OPTION A  板楼",
+    "export": "{OUT}/options.png"
+   }
+  }
+ ]
+}

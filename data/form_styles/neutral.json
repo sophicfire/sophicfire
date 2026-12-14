@@ -1,0 +1,20 @@
+{
+  "_note": "Card 61A: the neutral form language. No operations: the shape as given. A root for languages that want to start from nothing.",
+  "id": "neutral",
+  "about": {
+    "name": "Neutral (as given)",
+    "name_zh": "中性（保持原样）",
+    "family": "neutral",
+    "period": "any",
+    "summary": "No form language: the shape stays as it was given.",
+    "summary_zh": "不套造型语言：形体保持原样。",
+    "principles": [
+      "Nothing is cut, rounded or split; the shape is only taken as it is."
+    ],
+    "keywords": ["neutral", "default", "none", "plain", "默认", "中性", "无"]
+  },
+  "edges": {
+    "first": 0.2,
+    "ratio": 0.4
+  }
+}

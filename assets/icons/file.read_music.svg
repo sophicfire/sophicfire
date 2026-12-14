@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ReadMusic (card 64B): a white card with a five-line staff and two beamed eighth notes, the second note and the beam red (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <rect x="1.8" y="2.4" width="20.4" height="19.2" rx="1.6" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2"/><path d="M3.6 7.4 H20.4 M3.6 10 H20.4 M3.6 12.6 H20.4 M3.6 15.2 H20.4 M3.6 17.8 H20.4" fill="none" stroke="#8A8F94" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="8.4" cy="16.5" rx="2.2" ry="1.55" transform="rotate(-22 8.4 16.5)" fill="#17191C"/><path d="M10.4 15.9 V6.2" fill="none" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="15.6" cy="13.9" rx="2.2" ry="1.55" transform="rotate(-22 15.6 13.9)" fill="#E8472B" stroke="#17191C" stroke-width="0.8"/><path d="M17.6 13.3 V4.6" fill="none" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.4 5.4 L17.6 3.8 L17.6 6.1 L10.4 7.7 Z" fill="#E8472B" stroke="#17191C" stroke-width="0.7" stroke-linejoin="round"/>
+</svg>

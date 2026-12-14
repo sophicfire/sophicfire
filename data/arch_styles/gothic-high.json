@@ -1,0 +1,55 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "gothic-high",
+  "parent": "gothic",
+  "about": {
+    "name": "High Gothic (Rayonnant)",
+    "name_zh": "盛期哥特（辐射式）",
+    "period": "c. 1200 - 1350",
+    "region": "France, Germany, England (Decorated)",
+    "summary": "The wall nearly dissolved: whole bays of glass with bar tracery, flying buttresses, great rose windows radiating from the centre.",
+    "summary_zh": "墙几乎化掉：整个开间都是玻璃和棂条花窗，飞扶壁，从中心放射出来的大玫瑰窗。",
+    "principles": [
+      "Bar tracery of thin stone ribs fills the whole bay; glass replaces wall.",
+      "Flying buttresses and pinnacles form a second skeleton round the building.",
+      "Rose windows radiate like spokes; gables over portals and windows repeat the pointed motif."
+    ],
+    "architects": ["Pierre de Montreuil", "Jean de Chelles", "Robert de Luzarches"],
+    "keywords": ["high gothic", "rayonnant", "decorated", "bar tracery", "rose window", "盛期哥特", "辐射式", "盛饰式", "玫瑰窗"],
+    "related": ["gothic", "gothic-early", "gothic-flamboyant"],
+    "works": [
+      {
+        "name": "Sainte-Chapelle",
+        "year": "1242-1248",
+        "place": "Paris, France",
+        "features": ["an upper chapel that is almost all stained glass", "slender buttresses carrying everything"]
+      },
+      {
+        "name": "Amiens Cathedral",
+        "year": "1220-1270",
+        "place": "Amiens, France",
+        "features": ["very tall nave", "a triforium glazed with the clerestory", "a deep sculpted west front"]
+      },
+      {
+        "name": "Cologne Cathedral",
+        "year": "1248 (finished 1880)",
+        "place": "Cologne, Germany",
+        "features": ["twin openwork spires", "a forest of pinnacles and flyers round the choir"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 5.0,
+    "window_shape": 2.2
+  },
+  "composition": {
+    "window_ratio": 0.6
+  },
+  "elements": {
+    "list": ["buttress", "flying-buttresses", "pinnacle", "pointed-window", "rose-window"]
+  },
+  "roof": {
+    "pitch": 58
+  }
+}

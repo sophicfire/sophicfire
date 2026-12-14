@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Polygon: a blue pentagon; an ink centre and a dashed radius to a control point on a corner -->
+  <path d="M12.00 4.00 L3.82 9.94 L6.95 19.56 L17.05 19.56 L20.18 9.94 Z" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12.00 12.60 L12.00 4.00" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1.6 1.6"/>
+  <circle cx="12.00" cy="12.60" r="1.4" fill="#2B2F36"/>
+  <rect x="10.00" y="2.00" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

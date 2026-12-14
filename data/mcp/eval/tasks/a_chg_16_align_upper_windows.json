@@ -1,0 +1,326 @@
+{
+ "id": "a_chg_16_align_upper_windows",
+ "category": "architecture",
+ "aspect": "order",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This two-storey house (10000 x 7000, storeys 3300, +Y is north) is modelled with DNURBS's architecture objects: levels, walls, rooms, doors, windows, a stair and the upper floor slab. Ground floor: Living (west) and Hall (east, with the front door and the stair); upper floor: Bedroom (west) and Landing (east). On the south facade, line the upper-floor window up exactly above the ground-floor one, keeping its size.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 2,
+    "storey_height": 3300
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      10000,
+      7000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside",
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      10000,
+      7000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside",
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      6000,
+      200
+     ],
+     [
+      6000,
+      6800
+     ]
+    ],
+    "thickness": 100,
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      6000,
+      200
+     ],
+     [
+      6000,
+      6800
+     ]
+    ],
+    "thickness": 100,
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     3000,
+     3500
+    ],
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Hall",
+    "use": "hall",
+    "at": [
+     8000,
+     3500
+    ],
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bedroom",
+    "use": "bedroom",
+    "at": [
+     3000,
+     3500
+    ],
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Landing",
+    "use": "hall",
+    "at": [
+     8000,
+     3500
+    ],
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Hall",
+    "side": "S",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Hall",
+     "Living"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Landing",
+     "Bedroom"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "stair",
+    "from": "Level 1",
+    "to": "Level 2",
+    "at": [
+     6500,
+     2500
+    ],
+    "direction": "N",
+    "width": 1000,
+    "shape": "u"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "slab",
+    "level": "Level 2",
+    "outline": [
+     [
+      0,
+      0
+     ],
+     [
+      10000,
+      0
+     ],
+     [
+      10000,
+      7000
+     ],
+     [
+      0,
+      7000
+     ]
+    ],
+    "thickness": 200
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "window",
+    "room": "Living",
+    "side": "S",
+    "width": 1500,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "window",
+    "wall": 7,
+    "along": 4500,
+    "width": 1500,
+    "height": 1500,
+    "sill": 900
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "facades[S].columns#",
+    "range": [
+     2,
+     2
+    ],
+    "label": "two columns of openings: the door's and the windows' (one over the other)"
+   },
+   {
+    "path": "facades[S].rows#",
+    "range": [
+     3,
+     3
+    ],
+    "label": "three rows: the door, the ground-floor and the upper-floor window"
+   },
+   {
+    "path": "facades[S].aligned",
+    "range": [
+     1,
+     1
+    ],
+    "label": "card 36A: the upper-floor window has the ground-floor one right under it (alignment read storey by storey: the front door beside it does not count)"
+   },
+   {
+    "path": "facades[S].unaligned#",
+    "range": [
+     0,
+     0
+    ],
+    "label": "no opening on the upper storey without one under it"
+   },
+   {
+    "path": "facades[S].storeys#",
+    "range": [
+     2,
+     2
+    ],
+    "label": "openings on both storeys"
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "facades[S].windows"
+   },
+   {
+    "path": "facades[S].wwr",
+    "tol": 0.002
+   },
+   {
+    "path": "objects[kind=window].params.width"
+   },
+   {
+    "path": "rooms[*].area_m2",
+    "except": [],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "id": 23,
+    "params": {
+     "along": 3070
+    }
+   }
+  }
+ ],
+ "reference_plain": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     23
+    ]
+   }
+  },
+  "ArchSet Along=3070"
+ ],
+ "notes": "Card 36A: alignment is read storey by storey now, so the judge reads aligned / unaligned besides the columns and rows it used as a workaround."
+}

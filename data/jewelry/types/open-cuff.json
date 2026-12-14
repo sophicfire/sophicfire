@@ -1,0 +1,82 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "open-cuff",
+ "family": "bracelet",
+ "group": "close-relatives",
+ "about": {
+  "name": "Open cuff",
+  "name_zh": "开口镯",
+  "summary": "An oval band open at the back so it slips on over the wrist's side, each end finished with a ball.",
+  "summary_zh": "椭圆的镯子，后面开口，从手腕侧面套进去，两头各一个圆球。",
+  "features": [
+   "open at the back",
+   "oval, wider than deep",
+   "a ball at each end"
+  ],
+  "features_zh": [
+   "后面开口",
+   "椭圆，宽大于深",
+   "两头各一个圆球"
+  ],
+  "aliases": [
+   "cuff bracelet",
+   "开口手镯"
+  ],
+  "differs_from": [
+   "against a bangle: open, with finished ends",
+   "against a wide cuff: narrow"
+  ]
+ },
+ "params": {
+  "metal": "Ag925",
+  "inner": 60.0,
+  "oval": 0.82,
+  "profile": "D",
+  "band_width": 5.0,
+  "band_thickness": 2.4,
+  "gap": 26.0,
+  "ends": "ball"
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "cuff",
+   "made_by": "RingShank, Scale, BooleanDifference",
+   "relation": "a D band 5 wide, an oval 60 x 49 inside, open 26 at the back"
+  },
+  {
+   "part": "ends",
+   "kind": "cuff_ends",
+   "made_by": "(sphere)",
+   "relation": "a 5.6 ball on each end"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "band_open",
+    "min": 0.06,
+    "what": "open at the back",
+    "what_zh": "后面开口"
+   },
+   {
+    "measure": "inner_diameter",
+    "min": 50,
+    "what": "a wrist's size",
+    "what_zh": "手腕的大小"
+   },
+   {
+    "measure": "band_width",
+    "max": 12,
+    "what": "narrow",
+    "what_zh": "窄"
+   },
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "no stones",
+    "what_zh": "没有石头"
+   }
+  ]
+ }
+}

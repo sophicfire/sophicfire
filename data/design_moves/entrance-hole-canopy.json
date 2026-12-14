@@ -1,0 +1,136 @@
+{
+  "id": "entrance-hole-canopy",
+  "index": 101,
+  "name": "A hole going down under one sign of a cover",
+  "name_zh": "地面一个下行口加一个标志顶",
+  "what_zh": "地铁出入口：一个往下走的开口（楼梯、扶梯、圆井），上面罩一个认得出的顶：圆盘雨棚、砖筒拱、起伏矮墙、可走台地或反光碟。",
+  "found_by": {
+    "effect": [
+      "地铁口上面一个圆盘雨棚",
+      "一组砖拱罩着下行楼梯",
+      "一圈起伏的矮墙围着扶梯口",
+      "a disc canopy over a stair going down",
+      "a metro entrance that is mostly a hole"
+    ],
+    "situation": [
+      "地铁、轻轨、地下车站的出入口",
+      "城市广场、街角、公园",
+      "a metro entrance on a square or a street corner"
+    ],
+    "problem": [
+      "地铁口都是玻璃盒子，认不出",
+      "地面不能有大体量",
+      "光要引到很深的地下",
+      "metro entrances all look like glass boxes"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion",
+      "public"
+    ],
+    "storeys": [
+      1,
+      1
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "urban",
+      "street",
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "below_grade",
+      "depth": [
+        5,
+        8
+      ],
+      "stair_hole": {
+        "escalator": {
+          "one_of": [
+            true,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "op": "entrance_cover",
+      "kind": {
+        "one_of": [
+          "canopy",
+          "disc",
+          "shell",
+          "vault",
+          "wavy_wall",
+          "terraces"
+        ]
+      },
+      "overhang": [
+        1,
+        2.5
+      ]
+    }
+  ],
+  "check": [
+    {
+      "measure": "stair_hole_count",
+      "min": 1,
+      "what_zh": "有往下走的口"
+    },
+    {
+      "measure": "kind_count",
+      "kind": "cover_",
+      "min": 1,
+      "what_zh": "口上有罩"
+    },
+    {
+      "measure": "below_grade_depth",
+      "min": 4.5,
+      "what_zh": "下到地下一层"
+    }
+  ],
+  "status": "ready",
+  "workaround_zh": "地面画开口轮廓 ExtrudeCrv 向下、BooleanDifference 出下行口；罩子按种类手工（圆盘用 Cylinder 薄板加一圈细柱）。",
+  "cases": [
+    {
+      "name": "Qasr AlHokm Metro Station",
+      "architects": "Snøhetta",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1039120/qasr-alhokm-metro-station-snohetta",
+      "learned": "A reflecting disc over a funnel that drops eight storeys to the platforms."
+    },
+    {
+      "name": "Villejuif Gustave Roussy Station",
+      "architects": "Dominique Perrault Architecture",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1026376/villejuif-gustave-roussy-station-dominique-perrault-architecture",
+      "learned": "A disc of metal mesh over a glass drum and a round shaft some 50 m deep."
+    },
+    {
+      "name": "Jahad Metro Plaza",
+      "architects": "KA architecture studio (Mohammad Khavarian)",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1033623/jahad-metro-plaza-ka-architecture-studio-mohammad-khavarian",
+      "learned": "Two crossing brick vaults, open at their ends, over the stair down."
+    },
+    {
+      "name": "Renovation of Wuyuanwan Subway Station (entrance)",
+      "architects": "ATENO",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1015000/renovation-of-wuyuanwan-subway-station-ateno",
+      "learned": "No roof: a pink wall whose top rises and falls round the escalator mouth."
+    },
+    {
+      "name": "South Sanlin Station of Shanghai Airport Link",
+      "architects": "TJAD Original Design Studio",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1027512/south-sanlin-station-of-shanghai-airport-link-tjad-original-design-studio",
+      "learned": "Planted terraces you can walk up, a sunken hall below."
+    }
+  ]
+}

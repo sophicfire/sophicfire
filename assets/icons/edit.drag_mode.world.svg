@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DragMode World: a control point dragged over the world's red, green and blue axes -->
+  <path d="M4 20 H13" stroke="#D64545" stroke-width="1.5" stroke-linecap="round"/><path d="M4 20 V11" stroke="#1F6FEB" stroke-width="1.5" stroke-linecap="round"/><path d="M4 20 L1.5 22.5" stroke="#1E9E5A" stroke-width="1.5" stroke-linecap="round"/><path d="M10 14 L18.5 5.5" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 4.5 H19.5 V9.5" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="7.6" y="13.1" width="3.8" height="3.8" fill="#F2C200" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

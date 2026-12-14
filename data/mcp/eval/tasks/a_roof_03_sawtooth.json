@@ -1,0 +1,84 @@
+{
+ "id": "a_roof_03_sawtooth",
+ "judgement": true,
+ "prompt": "A sawtooth (north-light) roof over a hall 20000 x 20000 from the origin (+Y is north): one closed solid standing on z 5000 and covering the whole plan, with at least 4 teeth along Y, each tooth a steep face looking north (for the glazing, 60 to 90 degrees from level) and a sloping face looking south (15 to 30 degrees), the teeth's ridges running along X.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "sawtooth roof",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     5000
+    ],
+    "size_range": [
+     [
+      19999,
+      20001
+     ],
+     [
+      19999,
+      20001
+     ],
+     [
+      null,
+      null
+     ]
+    ],
+    "tol": 1,
+    "has_faces": [
+     {
+      "label": "steep north faces x4",
+      "type": "plane",
+      "pitch": [
+       60,
+       90
+      ],
+      "facing": "N",
+      "count": [
+       4,
+       null
+      ]
+     },
+     {
+      "label": "south slopes 15-30 x4",
+      "type": "plane",
+      "pitch": [
+       15,
+       30
+      ],
+      "facing": "S",
+      "count": [
+       4,
+       null
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 0,20000,5000 0,0,5000 0,0,5300 0,5000,7119.8512 0,5000,5300 0,10000,7119.8512 0,10000,5300 0,15000,7119.8512 0,15000,5300 0,20000,7119.8512 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 20000"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "streamline",
+ "hash": "b5eb17539bba1a59",
+ "name": "Streamline",
+ "name_zh": "流线型",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "done": 0,
+ "steps": 3,
+ "gaps": [
+  "step 3 groove: failed: gave up: out of time (75 s a step, 210 s a run; the kernel was too slow on this shape)"
+ ],
+ "misses": [
+  "end_taper: 0.94, allows at most 0.45 (0.49 over)"
+ ],
+ "fit": "style_fit streamline: 3 of 4 pass\n  pass elongation 5.73 (at least 2.6) - long\n  FAIL end_taper 0.94 (at most 0.45) - drawn out to a narrow tail; 0.94, allows at most 0.45 (0.49 over)\n  pass hard_edge_share 0 (at most 0.1) - no hard edges\n  pass planar_share 0 (at most 0.15) - one curved skin\n",
+ "seconds": 85,
+ "measures": {
+  "elongation": 5.729,
+  "flatness": 2.141,
+  "fillet_tiers": 8,
+  "min_radius": 0.05921,
+  "max_radius": 0.5781,
+  "fillet_share": 0.6337,
+  "hard_edge_share": 0,
+  "seam_lines": 0,
+  "symmetry_planes": 1,
+  "through_holes": 0,
+  "planar_share": 0,
+  "fill": 0.7696,
+  "face_count": 168,
+  "chamfers": 0,
+  "recesses": 0,
+  "bosses": 0,
+  "pits": 0,
+  "bands": 0,
+  "dips": 0,
+  "end_taper": 0.9396,
+  "feature_lines": 0,
+  "detail_zone": 0.3924,
+  "pieces": 1,
+  "repeat": 1,
+  "slab_levels": 0,
+  "twist": 1.401e-09,
+  "developable_share": 0.3592,
+  "concave_share": 0,
+  "axis_aligned_share": 0,
+  "thickness_share": 0.1073,
+  "upright": 0.1746,
+  "creases": 0
+ }
+}

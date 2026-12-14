@@ -1,0 +1,148 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "node_tool",
+ "id": "tool-beadsoncurve",
+ "name": "Beads along a curve",
+ "name_zh": "沿线排珠",
+ "category": "Node tools",
+ "category_zh": "节点工具",
+ "tags": [
+  "tool",
+  "工具",
+  "BeadsOnCurve"
+ ],
+ "description": "Beads along the picked curve.",
+ "description_zh": "",
+ "thumbnail": "",
+ "author": "Sophicfire (card 66N-1)",
+ "source": "saved from the node editor as a tool (card 71F)",
+ "payload": {
+  "tool": {
+   "format": "sophicfire-node-tool",
+   "version": 1,
+   "command": "BeadsOnCurve",
+   "name": "Beads along a curve",
+   "name_zh": "沿线排珠",
+   "description": "Beads along the picked curve.",
+   "description_zh": "",
+   "icon": "generated",
+   "menu": "",
+   "toolbar": false,
+   "live": false,
+   "author": "Sophicfire (card 66N-1)",
+   "inputs": [
+    {
+     "kind": "geometry",
+     "node": 2,
+     "name": "Curve",
+     "label": "Curve"
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Scale",
+     "name": "Scale",
+     "label": "Scale",
+     "default": "Auto",
+     "choices": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ],
+     "values": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Type",
+     "name": "Type",
+     "label": "Type",
+     "default": "Round",
+     "choices": [
+      "Round",
+      "Graded",
+      "Faceted",
+      "GradedFaceted"
+     ],
+     "values": [
+      "Round",
+      "Graded",
+      "Faceted",
+      "GradedFaceted"
+     ]
+    },
+    {
+     "kind": "number",
+     "node": 3,
+     "name": "Size",
+     "label": "Size",
+     "default": "0"
+    }
+   ],
+   "graph": {
+    "format": "dnurbs-nodes",
+    "version": 3,
+    "lengths": "model",
+    "nodes": [
+     {
+      "id": 1,
+      "kind": "beads.along",
+      "x": 600,
+      "y": 0
+     },
+     {
+      "id": 2,
+      "kind": "model.pick",
+      "x": 0,
+      "y": 0,
+      "preview": false,
+      "props": {
+       "name": "Curve"
+      }
+     },
+     {
+      "id": 3,
+      "kind": "number",
+      "x": 0,
+      "y": 100,
+      "preview": false,
+      "values": {
+       "Value": [
+        {
+         "n": 0
+        }
+       ]
+      },
+      "props": {
+       "name": "Size"
+      }
+     }
+    ],
+    "links": [
+     {
+      "from": 2,
+      "out": "Geometry",
+      "to": 1,
+      "in": "Curve"
+     },
+     {
+      "from": 3,
+      "out": "Value",
+      "to": 1,
+      "in": "Size"
+     }
+    ],
+    "groups": []
+   }
+  }
+ }
+}

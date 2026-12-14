@@ -1,0 +1,54 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "second-empire",
+  "parent": "beaux-arts",
+  "about": {
+    "name": "Second Empire",
+    "name_zh": "第二帝国式",
+    "period": "1852 - 1880",
+    "region": "France, then Britain and North America",
+    "summary": "Rich classical facades crowned by a tall mansard with dormers and iron cresting; pavilions with their own taller roofs at the ends and centre.",
+    "summary_zh": "华丽的古典立面，顶上高的孟莎屋顶带老虎窗和铁花脊饰；两端和中间的楼阁各有更高的屋顶。",
+    "principles": [
+      "The tall mansard roof is the signature: steep lower slope with dormers, almost flat upper slope, iron cresting.",
+      "Long facades broken into pavilions: centre and end blocks step forward and rise higher.",
+      "Coupled columns, rich carving, layered cornices; prosperity shown on the street."
+    ],
+    "architects": ["Hector Lefuel", "Louis Visconti", "Charles Garnier", "Alfred B. Mullett"],
+    "keywords": ["second empire", "napoleon iii", "pavilion", "dormer", "cresting", "louvre", "第二帝国", "拿破仑三世", "老虎窗"],
+    "related": ["beaux-arts", "victorian"],
+    "works": [
+      {
+        "name": "New Louvre (Louvre extensions)",
+        "year": "1852-1857",
+        "place": "Paris, France",
+        "features": ["pavilions with tall curved mansards", "rich sculpture between coupled columns"]
+      },
+      {
+        "name": "Eisenhower Executive Office Building",
+        "year": "1871-1888",
+        "place": "Washington DC, USA",
+        "features": ["granite walls with stacked columns", "many mansard pavilions and chimneys"]
+      },
+      {
+        "name": "Philadelphia City Hall",
+        "year": "1871-1901",
+        "place": "Philadelphia, USA",
+        "features": ["mansard pavilions round a courtyard", "a tall central tower"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "elements": {
+    "list": ["composite", "entablature", "pediment", "cornice", "string-course", "balustrade", "quoins", "window-surround"],
+    "_gaps": ["dormers in the mansard", "iron cresting", "projecting pavilions with their own roofs"]
+  },
+  "roof": {
+    "pitch": 34,
+    "overhang": 0.3
+  },
+  "materials": {
+    "wall": {"name": "cream limestone", "colour": "#e0d3b6"},
+    "roof": {"name": "slate with zinc", "colour": "#4a535b"}
+  }
+}

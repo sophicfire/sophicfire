@@ -1,0 +1,44 @@
+{
+ "id": "l71_01_mass_style_usd",
+ "category": "live71",
+ "source": "card 71G (docs/commands/batch71_blender_unreal.md)",
+ "budget": 6,
+ "time_limit": 900,
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米，现在是空的。建一个 30 × 18 米、高 24 米的体块（一角在原点），用现代主义风格（modernist）把它变成一栋楼，然后把这栋楼导出成 USD，存到 {OUT}/tower.usda。最后告诉我导出了几个物体。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Box 0,0,0 30000,18000,0 24000"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ArchStyle Style=modernist"
+   }
+  },
+  {
+   "tool": "export",
+   "args": {
+    "op": "usd",
+    "path": "{OUT}/tower.usda",
+    "selection": "all"
+   }
+  }
+ ]
+}

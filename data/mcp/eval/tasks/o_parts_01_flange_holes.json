@@ -1,0 +1,248 @@
+{
+ "id": "o_parts_01_flange_holes",
+ "category": "parts",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A round flange as one closed solid: a disc 120 across and 10 thick on z 0, centred on the origin, with a 40 centre hole and at least four bolt holes of 9 diameter right through, evenly spaced on one circle, each bolt hole at least 6 clear of the centre hole and of the outer edge.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "flange",
+    "min": [
+     -60,
+     -60,
+     0
+    ],
+    "size": [
+     120,
+     120,
+     10
+    ],
+    "tol": 0.05,
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 20,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       5
+      ],
+      "tol": 0.05,
+      "label": "centre hole r 20"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 4.5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "count": [
+       4,
+       null
+      ],
+      "size_range": [
+       null,
+       null,
+       [
+        9.99,
+        10.01
+       ]
+      ],
+      "ring": {
+       "center": [
+        0,
+        0,
+        null
+       ],
+       "radius": [
+        30.5,
+        49.5
+       ],
+       "even": true
+      },
+      "label": "bolt holes r 4.5 through, evenly on a circle 30.5..49.5"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 60 10",
+  "RoundHole Diameter=40 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     0,
+     10
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=9 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     40,
+     0,
+     10
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "ArrayHolePolar",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     44.5,
+     0,
+     10
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "0,0,0"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "6"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 0,0,0 60 10",
+  "RoundHole Diameter=40 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     0,
+     10
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=9 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     52,
+     0,
+     10
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -52,
+     0,
+     10
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     52,
+     10
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     -52,
+     10
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "const disc = dn.cylinder([0, 0, 0], 60, 10);\nconst holes = [dn.cylinder([0, 0, -1], 20, 12)];\nfor (let i = 0; i < 6; i++) holes.push(dn.cylinder(dn.polar(40, i * 60, -1), 4.5, 12));\nconst f = dn.difference(disc, holes);\nreturn dn.get(f).closed;"
+   }
+  }
+ ]
+}

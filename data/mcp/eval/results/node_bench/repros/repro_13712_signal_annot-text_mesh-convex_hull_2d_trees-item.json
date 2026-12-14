@@ -1,0 +1,238 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "annot.text",
+  "mesh.convex_hull_2d",
+  "trees.item"
+ ],
+ "case_global": 13712,
+ "seed": 1,
+ "shrink_tries": 20,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 2,
+     "kind": "mesh.convex_hull_2d",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    },
+    {
+     "id": 3,
+     "kind": "annot.text",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {},
+     "mods": {
+      "in": {
+       "Plane": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 4,
+     "kind": "trees.item",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Hull",
+     "to": 3,
+     "in": "Plane"
+    },
+    {
+     "from": 3,
+     "out": "Text Entity",
+     "to": 4,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "shape.scherk",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Plane": [
+       {
+        "t": "abc"
+       }
+      ],
+      "Size": [
+       {
+        "n": -1.0
+       }
+      ],
+      "U Count": [
+       {
+        "i": 0
+       }
+      ],
+      "V Count": [
+       {
+        "p": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "U Count": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 2,
+     "kind": "mesh.convex_hull_2d",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         0.0,
+         100.0,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "annot.text",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Text": [
+       {
+        "t": "x"
+       }
+      ],
+      "Height": [
+       {
+        "n": 10.0
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Plane": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 4,
+     "kind": "trees.item",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Path": [
+       {
+        "t": ""
+       }
+      ],
+      "Wrap": [
+       {
+        "b": false
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "xform.rotate.dir",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Geometry": [
+       {
+        "n": 7.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "pt.cloud.deconstruct",
+     "x": 1100,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Hull",
+     "to": 3,
+     "in": "Plane"
+    },
+    {
+     "from": 1,
+     "out": "Shape",
+     "to": 3,
+     "in": "Style"
+    },
+    {
+     "from": 2,
+     "out": "Hull",
+     "to": 4,
+     "in": "Tree"
+    },
+    {
+     "from": 3,
+     "out": "Text Entity",
+     "to": 4,
+     "in": "Path"
+    },
+    {
+     "from": 2,
+     "out": "Hull Through Points",
+     "to": 4,
+     "in": "Wrap"
+    },
+    {
+     "from": 2,
+     "out": "Hull Through Points",
+     "to": 6,
+     "in": "Cloud"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ }
+}

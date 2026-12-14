@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 250" width="928" height="250">
+<style>
+text{font-family:Menlo,"SF Mono","PingFang SC",monospace;font-size:10px;fill:#4a4f57}
+text.big{font-size:12px;fill:#17191c;font-weight:700;letter-spacing:.08em}
+text.step{fill:#E8472B;font-size:10px;font-weight:600}
+.ln{stroke:#17191c;fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke:#17191c;fill:none;stroke-width:.6}
+.ink{fill:#17191c}
+.bt{fill:#fff;stroke:#17191c;stroke-width:1.5;stroke-linejoin:round}
+.bl{fill:#eef0ee;stroke:#17191c;stroke-width:1.5;stroke-linejoin:round}
+.br{fill:#d3d6d2;stroke:#17191c;stroke-width:1.5;stroke-linejoin:round}
+.wireop{stroke:#E8472B;fill:none;stroke-width:1.8;stroke-linejoin:round}
+.dprev{stroke:#17191c;fill:none;stroke-width:1.3;stroke-dasharray:5 3.5;stroke-linecap:round}
+.dprev.h{stroke-width:.9;stroke-dasharray:2.5 3.5;opacity:.6}
+.hid{stroke:#4a4f57;fill:none;stroke-width:.9;stroke-dasharray:3 3;opacity:.65}
+.guide{stroke:#4a4f57;fill:none;stroke-width:.7;stroke-dasharray:2 3;opacity:.7}
+.dcut{stroke:#E8472B;fill:none;stroke-width:1.6;stroke-dasharray:5 3.5;stroke-linecap:round}
+.dcut.h{stroke-width:1;stroke-dasharray:2 3.5;opacity:.6}
+.cutf{fill:#E8472B;fill-opacity:.08;stroke:none}.cutf.t{fill-opacity:.16}
+.ov-op{fill:#E8472B;fill-opacity:.85;stroke:none}.ov-op.t{fill-opacity:.55}
+.ov-arrow{fill:#E8472B;fill-opacity:.7;stroke:none}
+.opdot{fill:#E8472B;stroke:none}
+.lg{stroke:#17191c;stroke-width:.8}
+</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)"><g transform="translate(116.0,95.0) scale(1.000) translate(-116.0,-95.0)"><path d="M 121.2 92.0 L 119.3 93.0 L 117.1 93.8 L 114.8 94.5 L 112.4 94.9 L 109.9 95.2 L 107.3 95.3 L 104.8 95.2 L 102.3 94.9 L 99.8 94.5 L 97.5 93.8 L 95.4 93.0 L 93.5 92.0 L 91.8 90.9 L 90.4 89.7 L 89.2 88.3 L 88.4 86.9 L 87.9 85.5 L 87.7 84.0 L 87.9 82.5 L 88.4 81.1 L 89.2 79.7 L 90.4 78.3 L 91.8 77.1 L 93.5 76.0 L 95.4 75.0 L 97.5 74.2 L 99.8 73.5 L 102.3 73.1 L 104.8 72.8 L 107.3 72.7 L 109.9 72.8 L 112.4 73.1 L 114.8 73.5 L 117.1 74.2 L 119.3 75.0 L 121.2 76.0 L 122.9 77.1 L 124.3 78.3 L 125.4 79.7 L 126.3 81.1 L 126.8 82.5 L 126.9 84.0 L 126.8 85.5 L 126.3 86.9 L 125.4 88.3 L 124.3 89.7 L 122.9 90.9 L 121.2 92.0" class="wireop"/><polygon points="133.3,109.0 159.3,124.0 142.0,134.0 116.0,119.0" class="wireop"/><polygon points="85.7,121.5 67.9,124.2 55.0,116.7 59.7,106.5 77.5,103.8 90.4,111.3" class="wireop"/></g><text x="16" y="212" class="step">01</text><text x="40" y="212" class="big">MAKE</text><text x="16" y="230">Shapes from numbers</text></g>
+<g transform="translate(232,0)"><g transform="translate(116.0,95.0) scale(1.000) translate(-116.0,-95.0)"><path d="M 77.0 76.5 L 77.1 77.2 L 77.0 78.2 L 76.9 79.4 L 76.6 80.7 L 76.4 82.1 L 76.2 83.7 L 76.0 85.2 L 75.9 86.8 L 76.0 88.3 L 76.2 89.7 L 76.7 91.0 L 77.4 92.1 L 78.4 93.0 L 79.7 93.7 L 81.4 94.0 L 83.6 94.0 L 86.3 93.5 L 89.6 92.7 L 93.2 91.7 L 97.1 90.4 L 101.3 89.0 L 105.6 87.6 L 109.9 86.1 L 114.1 84.8 L 118.2 83.5 L 122.1 82.5 L 125.6 81.8 L 128.7 81.4 L 131.3 81.5 L 133.3 82.0 L 134.7 83.0 L 135.5 84.6 L 135.8 86.4 L 135.7 88.7 L 135.3 91.2 L 134.7 93.9 L 133.9 96.8 L 133.0 99.7 L 132.1 102.7 L 131.3 105.7 L 130.7 108.6 L 130.4 111.3 L 130.3 113.8 L 130.7 116.1 L 131.6 118.0 L 133.0 119.7 L 134.8 121.3 L 137.0 122.7 L 139.5 124.1 L 142.2 125.4 L 145.1 126.6 L 148.1 127.7 L 151.2 128.8 L 154.2 129.7 L 157.1 130.6 L 159.9 131.4 L 162.4 132.1 L 164.6 132.8 L 166.5 133.4 L 168.0 134.0" class="ln"/><circle cx="101.3" cy="89.0" r="4.0" class="opdot"/><line x1="101.3" y1="89.0" x2="126.9" y2="80.3" class="wireop"/><line x1="126.9" y1="80.3" x2="118.1" y2="79.1" class="wireop"/><line x1="126.9" y1="80.3" x2="120.6" y2="86.7" class="wireop"/></g><text x="16" y="212" class="step">02</text><text x="40" y="212" class="big">READ</text><text x="16" y="230">A point part of the way</text></g>
+<g transform="translate(464,0)"><g transform="translate(116.0,95.0) scale(1.000) translate(-116.0,-95.0)"><path d="M 77.0 76.5 L 77.1 77.2 L 77.0 78.2 L 76.9 79.4 L 76.6 80.7 L 76.4 82.1 L 76.2 83.7 L 76.0 85.2 L 75.9 86.8 L 76.0 88.3 L 76.2 89.7 L 76.7 91.0 L 77.4 92.1 L 78.4 93.0 L 79.7 93.7 L 81.4 94.0 L 83.6 94.0 L 86.3 93.5 L 89.6 92.7 L 93.2 91.7 L 97.1 90.4 L 101.3 89.0 L 105.6 87.6 L 109.9 86.1 L 114.1 84.8 L 118.2 83.5 L 122.1 82.5 L 125.6 81.8 L 128.7 81.4 L 131.3 81.5 L 133.3 82.0 L 134.7 83.0 L 135.5 84.6 L 135.8 86.4 L 135.7 88.7 L 135.3 91.2 L 134.7 93.9 L 133.9 96.8 L 133.0 99.7 L 132.1 102.7 L 131.3 105.7 L 130.7 108.6 L 130.4 111.3 L 130.3 113.8 L 130.7 116.1 L 131.6 118.0 L 133.0 119.7 L 134.8 121.3 L 137.0 122.7 L 139.5 124.1 L 142.2 125.4 L 145.1 126.6 L 148.1 127.7 L 151.2 128.8 L 154.2 129.7 L 157.1 130.6 L 159.9 131.4 L 162.4 132.1 L 164.6 132.8 L 166.5 133.4 L 168.0 134.0" class="ln"/><circle cx="77.0" cy="76.5" r="2.8" class="opdot"/><circle cx="76.2" cy="83.7" r="2.8" class="opdot"/><circle cx="77.4" cy="92.1" r="2.8" class="opdot"/><circle cx="89.6" cy="92.7" r="2.8" class="opdot"/><circle cx="114.1" cy="84.8" r="2.8" class="opdot"/><circle cx="133.3" cy="82.0" r="2.8" class="opdot"/><circle cx="134.7" cy="93.9" r="2.8" class="opdot"/><circle cx="130.4" cy="111.3" r="2.8" class="opdot"/><circle cx="137.0" cy="122.7" r="2.8" class="opdot"/><circle cx="154.2" cy="129.7" r="2.8" class="opdot"/><circle cx="168.0" cy="134.0" r="2.8" class="opdot"/></g><text x="16" y="212" class="step">03</text><text x="40" y="212" class="big">DIVIDE</text><text x="16" y="230">Points every few units</text></g>
+<g transform="translate(696,0)"><g transform="translate(116.0,95.0) scale(1.000) translate(-116.0,-95.0)"><polygon points="105.6,85.0 157.6,115.0 126.4,133.0 74.4,103.0" class="dprev"/><polygon points="105.6,79.0 168.0,115.0 126.4,139.0 64.0,103.0" class="wireop"/><polygon points="105.6,73.0 178.4,115.0 126.4,145.0 53.6,103.0" class="wireop"/><polygon points="105.6,67.0 188.7,115.0 126.4,151.0 43.3,103.0" class="wireop"/></g><text x="16" y="212" class="step">04</text><text x="40" y="212" class="big">OFFSET</text><text x="16" y="230">Offsets of one outline</text></g>
+</svg>

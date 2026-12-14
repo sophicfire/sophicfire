@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FitCrv: an ink curve crowded with small control points; below it the same curve in blue with only a few -->
+  <path d="M2.5 9 C7 2 13 12 21.5 4" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+  <g fill="#2B2F36"><circle cx="4" cy="7.2" r="0.9"/><circle cx="6" cy="5.4" r="0.9"/><circle cx="8" cy="5" r="0.9"/><circle cx="10" cy="5.9" r="0.9"/><circle cx="12" cy="7" r="0.9"/><circle cx="14" cy="7.4" r="0.9"/><circle cx="16" cy="7" r="0.9"/><circle cx="18" cy="5.9" r="0.9"/><circle cx="20" cy="4.8" r="0.9"/></g>
+  <path d="M2.5 20 C7 13 13 23 21.5 15" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round"/>
+  <g fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1"><circle cx="2.5" cy="20" r="1.2"/><circle cx="12" cy="18.1" r="1.2"/><circle cx="21.5" cy="15" r="1.2"/></g>
+</svg>

@@ -1,0 +1,172 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 3
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "metres": "Min,Max,Value",
+    "name": "high"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "cable"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "recipe.canopy",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Corners": [
+     {
+      "i": 4
+     }
+    ],
+    "Low": [
+     {
+      "n": 2.6000000000000001
+     }
+    ],
+    "Span": [
+     {
+      "n": 14
+     }
+    ]
+   },
+   "props": {
+    "metres": "Span,Low",
+    "name": "four"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "vec.plane.xy",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Origin": [
+     {
+      "p": [26, 2, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Origin",
+    "name": "at"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "recipe.canopy",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Corners": [
+     {
+      "i": 6
+     }
+    ],
+    "Low": [
+     {
+      "n": 2.3999999999999999
+     }
+    ],
+    "Span": [
+     {
+      "n": 16
+     }
+    ]
+   },
+   "props": {
+    "metres": "Span,Low",
+    "name": "six"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 3,
+   "in": "High"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "Cable"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 5,
+   "in": "High"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 5,
+   "in": "Cable"
+  },
+  {
+   "from": 4,
+   "out": "Plane",
+   "to": 5,
+   "in": "Plane"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Membranes",
+   "members": [1, 2, 3, 4, 5],
+   "note": "High: the high corners; Cable: how hard the edges pull (more: straighter edges, less: deeper scallops).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

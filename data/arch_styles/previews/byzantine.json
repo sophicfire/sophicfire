@@ -1,0 +1,13 @@
+{
+ "id": "byzantine",
+ "hash": "b6adc2176d267d20",
+ "name": "Byzantine",
+ "name_zh": "拜占庭",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.01
+}

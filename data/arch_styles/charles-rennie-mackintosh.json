@@ -1,0 +1,221 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "charles-rennie-mackintosh",
+  "parent": "arts-and-crafts",
+  "about": {
+    "name": "Charles Rennie Mackintosh",
+    "name_zh": "查尔斯·雷尼·麦金托什",
+    "aliases": [
+      "Mackintosh",
+      "C. R. Mackintosh",
+      "麦金托什",
+      "麦金托西"
+    ],
+    "period": "1896-1914",
+    "region": "Glasgow, Scotland",
+    "summary": "Tall plain harled walls from Scottish castles, few deep windows placed where rooms need them, big gridded studio windows, small squares and tall slender verticals.",
+    "summary_zh": "取自苏格兰城堡的高大粗灰泥墙，窗少而深、按房间需要开设，巨大的方格画室窗，小方块和细高的竖线。",
+    "differs": "Tall plain roughcast walls from Scottish castles, few deep windows placed where rooms need them, a corner turret and a steep roof. Against Hoffmann the walls are rough and the windows freely placed, not a grid of squares; against Arts and Crafts in general the composition is tall and severe.",
+    "differs_zh": "来自苏格兰城堡的高而平的粗抹灰墙，少数深窗开在房间需要的地方，转角一个塔楼，陡屋顶。和霍夫曼比，墙粗糙，窗自由放，不是方格；和一般工艺美术比，构图高而严峻。",
+    "principles": [
+      "Start from the Scottish tower house: thick plain walls, steep roofs, a few strong openings.",
+      "Openings follow the rooms inside, not a facade grid.",
+      "Contrast: a severe outside against light, white, finely detailed interiors.",
+      "Ornament reduced to grids of small squares, tall thin verticals and stylised roses."
+    ],
+    "architects": [
+      "Charles Rennie Mackintosh",
+      "Margaret Macdonald"
+    ],
+    "keywords": [
+      "mackintosh",
+      "glasgow school of art",
+      "hill house",
+      "glasgow style",
+      "harling",
+      "麦金托什",
+      "格拉斯哥艺术学院",
+      "希尔住宅",
+      "格拉斯哥风格"
+    ],
+    "related": [
+      "arts-and-crafts",
+      "vienna-secession",
+      "art-nouveau",
+      "josef-hoffmann"
+    ],
+    "works": [
+      {
+        "name": "Glasgow School of Art",
+        "year": "1909",
+        "place": "Glasgow",
+        "features": [
+          "A stone front of huge gridded studio windows facing north, held by iron brackets, an off-centre entrance tower; a sheer stone west wing with tall oriel windows"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "N=curtain S=punched E=punched W=punched",
+            "window_ratio": 0.5
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.6
+          },
+          "materials": {
+            "wall": {
+              "name": "grey sandstone",
+              "colour": "#9e958a"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "gridded studio windows",
+                "on": "N",
+                "width": 0.9,
+                "height": 2.4,
+                "at": "middle"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Hill House",
+        "year": "1904",
+        "place": "Helensburgh",
+        "features": [
+          "A grey harled house of plain walls, steep slate roofs and a round stair tower, small windows set exactly where rooms need them"
+        ]
+      },
+      {
+        "name": "Willow Tea Rooms",
+        "year": "1903",
+        "place": "Glasgow",
+        "features": [
+          "A white town front with a long shallow bowed window of small leaded squares"
+        ]
+      },
+      {
+        "name": "Scotland Street School",
+        "year": "1906",
+        "place": "Glasgow",
+        "features": [
+          "A red sandstone school with two fully glazed stair towers framing the front"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "service_towers",
+                "name": "two glazed stair towers",
+                "placement": "ends",
+                "count": 2,
+                "size": 4.0,
+                "rise": 3.0
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Histories of the Glasgow Style and published studies of Mackintosh's buildings (principles only)"
+    ]
+  },
+  "proportion": {
+    "typical_height": 3.0,
+    "wall": 0.55,
+    "window_shape": 1.2
+  },
+  "composition": {
+    "window_ratio": 0.16,
+    "corners": "solid"
+  },
+  "elements": {
+    "_gaps": [
+      "round corner stair turret",
+      "gridded studio windows on iron brackets",
+      "grids of small squares",
+      "fully glazed stair towers"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 55,
+    "overhang": 0.15,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "grey harl roughcast",
+      "colour": "#cfccc5"
+    },
+    "roof": {
+      "name": "grey slate",
+      "colour": "#4a4f55"
+    },
+    "frame": {
+      "name": "white painted timber",
+      "colour": "#ece9e2"
+    },
+    "prompt": "Mackintosh house of plain grey harled walls, steep slate roofs, a round stair turret, few deep small-paned windows, Scottish overcast light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 40,
+        "what": "a steep roof",
+        "what_zh": "陡屋顶"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.2,
+        "what": "plain walls, few windows",
+        "what_zh": "平墙少窗"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.45,
+        "what": "thick roughcast walls",
+        "what_zh": "厚的粗抹灰墙"
+      },
+      {
+        "measure": "opening_density",
+        "max": 2.5,
+        "what": "few windows",
+        "what_zh": "窗少"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "few deep windows where rooms need them",
+        "shape": "tall",
+        "size": 1.2,
+        "spacing": 5.0,
+        "wall": 0.55
+      },
+      {
+        "op": "service_towers",
+        "name": "a stair turret at the corner",
+        "placement": "corners",
+        "count": 1,
+        "size": 4.0,
+        "rise": 4.0
+      },
+      {
+        "op": "gable_walls",
+        "name": "plain gables over the roof",
+        "shape": "stepped",
+        "rise": 1.0,
+        "thickness": 0.5,
+        "optional": true
+      }
+    ]
+  }
+}

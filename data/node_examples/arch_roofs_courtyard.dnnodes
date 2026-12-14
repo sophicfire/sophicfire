@@ -1,0 +1,456 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "plane",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Origin": [
+     {
+      "p": [0, 0, 3]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Origin",
+    "name": "top"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "curve.rect",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "X Size": [
+     {
+      "n": 30
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 24
+     }
+    ]
+   },
+   "props": {
+    "metres": "X Size,Y Size",
+    "name": "block"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.rect",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "X Size": [
+     {
+      "n": 12
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "metres": "X Size,Y Size",
+    "name": "court"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "xf.move",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Motion": [
+     {
+      "v": [40, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Motion",
+    "name": "second"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "xf.move",
+   "x": 520,
+   "y": 150,
+   "values": {
+    "Motion": [
+     {
+      "v": [80, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Motion",
+    "name": "third"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "sf.extrude",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Direction": [
+     {
+      "v": [0, 0, -3]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Direction",
+    "name": "walls"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "arch.roof",
+   "x": 520,
+   "y": 300,
+   "values": {
+    "Fascia": [
+     {
+      "n": 0.20000000000000001
+     }
+    ],
+    "Overhang": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Type": [
+     {
+      "t": "flat-top"
+     }
+    ]
+   },
+   "props": {
+    "metres": "Overhang,Fascia",
+    "name": "luding"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "arch.roof",
+   "x": 780,
+   "y": 150,
+   "values": {
+    "Fascia": [
+     {
+      "n": 0.20000000000000001
+     }
+    ],
+    "Overhang": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Type": [
+     {
+      "t": "hip"
+     }
+    ]
+   },
+   "mods": {
+    "in": {
+     "Outline": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "metres": "Overhang,Fascia",
+    "name": "hip"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "arch.roof",
+   "x": 780,
+   "y": 300,
+   "values": {
+    "Fascia": [
+     {
+      "n": 0.20000000000000001
+     }
+    ],
+    "Overhang": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Pitch": [
+     {
+      "n": 30
+     }
+    ],
+    "Type": [
+     {
+      "t": "mansard"
+     }
+    ]
+   },
+   "mods": {
+    "in": {
+     "Outline": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "metres": "Overhang,Fascia",
+    "name": "mansard"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "arch.medial",
+   "x": 520,
+   "y": 450,
+   "props": {
+    "name": "corridor"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "arch.offset",
+   "x": 520,
+   "y": 600,
+   "values": {
+    "Distance": [
+     {
+      "n": -1.5
+     }
+    ]
+   },
+   "props": {
+    "metres": "Distance",
+    "name": "walkway"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "native:Environment/sun.path",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "End Day": [
+     {
+      "i": 21
+     }
+    ],
+    "End Month": [
+     {
+      "i": 12
+     }
+    ],
+    "Latitude": [
+     {
+      "n": 31.199999999999999
+     }
+    ],
+    "Longitude": [
+     {
+      "n": 121.5
+     }
+    ],
+    "Start Day": [
+     {
+      "i": 21
+     }
+    ],
+    "Start Month": [
+     {
+      "i": 12
+     }
+    ],
+    "Time Zone": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "sun"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "env.sun_hours_faces",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "hours"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Plane",
+   "to": 2,
+   "in": "Plane"
+  },
+  {
+   "from": 1,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 2,
+   "out": "Rectangle",
+   "to": 4,
+   "in": "Geometry"
+  },
+  {
+   "from": 3,
+   "out": "Rectangle",
+   "to": 4,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Rectangle",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 3,
+   "out": "Rectangle",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Rectangle",
+   "to": 6,
+   "in": "Base"
+  },
+  {
+   "from": 3,
+   "out": "Rectangle",
+   "to": 6,
+   "in": "Base"
+  },
+  {
+   "from": 4,
+   "out": "Geometry",
+   "to": 6,
+   "in": "Base"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 6,
+   "in": "Base"
+  },
+  {
+   "from": 2,
+   "out": "Rectangle",
+   "to": 7,
+   "in": "Outline"
+  },
+  {
+   "from": 3,
+   "out": "Rectangle",
+   "to": 7,
+   "in": "Outline"
+  },
+  {
+   "from": 4,
+   "out": "Geometry",
+   "to": 8,
+   "in": "Outline"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 9,
+   "in": "Outline"
+  },
+  {
+   "from": 2,
+   "out": "Rectangle",
+   "to": 10,
+   "in": "Outline"
+  },
+  {
+   "from": 3,
+   "out": "Rectangle",
+   "to": 10,
+   "in": "Outline"
+  },
+  {
+   "from": 3,
+   "out": "Rectangle",
+   "to": 11,
+   "in": "Outline"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 13,
+   "in": "Mesh"
+  },
+  {
+   "from": 8,
+   "out": "Mesh",
+   "to": 13,
+   "in": "Mesh"
+  },
+  {
+   "from": 9,
+   "out": "Mesh",
+   "to": 13,
+   "in": "Mesh"
+  },
+  {
+   "from": 12,
+   "out": "Vectors",
+   "to": 13,
+   "in": "Sun"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Plan with a courtyard",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "The block and the courtyard at the wall top (3 m); two copies along x; walls extruded down.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Roofs",
+   "members": [7, 8, 9],
+   "note": "Roof: flat-top (盝顶), hip, mansard. The courtyard is a hole: its edges slope down into it.",
+   "colour": "#c9a27e"
+  },
+  {
+   "name": "Lines in the plan",
+   "members": [10, 11],
+   "note": "Middle Lines: the ring's centre line (a corridor); Offset Outline: a walkway 1.5 m inside the courtyard.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Sun on the roofs",
+   "members": [12, 13],
+   "note": "Winter solstice hours on each roof face (sun_hours) (Roof's Mesh output: the same faces with the same attributes, cut into triangles).",
+   "colour": "#e8cf7a"
+  }
+ ]
+}

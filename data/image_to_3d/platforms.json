@@ -1,0 +1,41 @@
+{
+  "_note": "Card I3D (docs/commands/image_to_3d_launcher.md): the image-to-3D platforms the Image to 3D window lists, read each time the window is shown (no rebuild to add or remove one). Each: id, name (and name_zh), url (opened in the system browser; nothing is uploaded or kept by Sophicfire), one line of what it is good at in English and Chinese (no ranking), and order (lowest first). Our own words; no logos.",
+  "platforms": [
+    {
+      "id": "rodin",
+      "name": "Rodin (Hyper3D)",
+      "name_zh": "Rodin（Hyper3D）",
+      "url": "https://hyper3d.ai",
+      "line": "Fine geometry and realistic materials.",
+      "line_zh": "几何细，材质写实。",
+      "order": 10
+    },
+    {
+      "id": "hunyuan3d",
+      "name": "Hunyuan3D",
+      "name_zh": "混元3D（腾讯）",
+      "url": "https://3d.hunyuan.tencent.com",
+      "line": "Good all round; earlier versions are open source.",
+      "line_zh": "综合好，旧版开源。",
+      "order": 20
+    },
+    {
+      "id": "tripo",
+      "name": "Tripo",
+      "name_zh": "Tripo",
+      "url": "https://www.tripo3d.ai",
+      "line": "Fast, with clean topology.",
+      "line_zh": "快，拓扑干净。",
+      "order": 30
+    },
+    {
+      "id": "meshy",
+      "name": "Meshy",
+      "name_zh": "Meshy",
+      "url": "https://www.meshy.ai",
+      "line": "Good textures and a complete workflow.",
+      "line_zh": "贴图好，流程全。",
+      "order": 40
+    }
+  ]
+}

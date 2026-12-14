@@ -1,0 +1,123 @@
+{
+  "id": "folded-plate-roof",
+  "name": "A folded-plate roof",
+  "name_zh": "折面屋顶",
+  "what": "Makes the roof folded plates rising and falling across the building.",
+  "what_zh": "屋顶做成起伏的折板。",
+  "found_by": {
+    "effect": [
+      "屋顶像折纸一样起伏",
+      "一连串的坡面",
+      "a roof folded like paper",
+      "a run of rising and falling planes",
+      "一排小双坡屋顶逐条错开",
+      "a row of small gabled roofs, each stepped from the last"
+    ],
+    "situation": [
+      "展馆、学校、文化建筑",
+      "想要特别的天际线",
+      "a pavilion, school or cultural building",
+      "a striking skyline",
+      "非洲乡村的幼儿园",
+      "a kindergarten in a hot rural place"
+    ],
+    "problem": [
+      "平屋顶太单调",
+      "想让室内空间有变化",
+      "a flat roof is dull",
+      "varied ceilings inside"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "slab",
+      "public",
+      "pavilion"
+    ],
+    "storeys": [
+      1,
+      6
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "folded_roof",
+      "folds": [
+        3,
+        5
+      ],
+      "rise": [
+        1.5,
+        3
+      ],
+      "skew": [
+        0.2,
+        0.5
+      ],
+      "overhang": [
+        0.5,
+        1.5
+      ]
+    }
+  ],
+  "fixed": [
+    "墙体简单，屋顶是主角",
+    "plain walls, the roof leads"
+  ],
+  "pairs_with": [
+    "recycled-tile-patches",
+    "fine-stick-screen"
+  ],
+  "conflicts_with": [
+    "planted-roof-terrace",
+    "central-dome",
+    "sawtooth-north-lights"
+  ],
+  "check": [
+    {
+      "measure": "roof_folds",
+      "min": 2,
+      "what": "the roof planes face different ways",
+      "what_zh": "屋面有朝向不同的坡面"
+    },
+    {
+      "measure": "kind_count",
+      "kind": "folded",
+      "min": 1,
+      "what": "the roof is one folded plate",
+      "what_zh": "屋顶是一块折板"
+    }
+  ],
+  "status": "ready",
+  "variants_missing": [
+    {
+      "op": "folded_roof.stagger",
+      "what": "each fold (a small gable) shifted along or up from the last instead of a continuous plate",
+      "cases": 1
+    }
+  ],
+  "workaround": "A continuous folded plate runs; for staggered small gables, cut the mass into one mass per gable (see long-building-segments) and give each a gable roof.",
+  "workaround_zh": "连续的折板能做；逐条错开的小双坡，把体块按每个坡切成几块（见 long-building-segments），各给双坡屋顶。",
+  "cases": [
+    {
+      "name": "Xiangshan Campus, China Academy of Art",
+      "architects": "Wang Shu, Lu Wenyu",
+      "year": 2007,
+      "learned": "Long roofs fold up and down like the hills behind them."
+    },
+    {
+      "name": "African Flow Kindergarten",
+      "architects": "Urbanitree",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1031917/african-flow-kindergarten-urbanitree",
+      "learned": "A row of small gables about 25 degrees steep, each shifted a little from the next."
+    }
+  ]
+}

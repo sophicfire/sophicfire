@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Flatten brush: a bumpy clay surface cut level by a flat trowel lying on it -->
+  <path d="M2 21.5 V15 C4 12 6 16 8 14 L16 14 C18 16 20 12 22 15 V21.5 Z" fill="#C77A4E" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M6.5 12.5 H17.5" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M12 12.5 V8 L17 3" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

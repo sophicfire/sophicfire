@@ -1,0 +1,82 @@
+{
+ "id": "a_roof_02_parapet",
+ "judgement": true,
+ "prompt": "A flat-roofed block, one closed solid 15000 x 10000 x 9000 from the origin, and a parapet round its roof edge: one closed solid 200 thick standing on the roof (z 9000), flush with the block's outer faces, its top 1100 above the roof.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "label": "block",
+    "kind": "Brep",
+    "size": [
+     15000,
+     10000,
+     9000
+    ],
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "tol": 1
+   },
+   {
+    "label": "parapet ring 200 thick, 1100 high on the roof",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     9000
+    ],
+    "size": [
+     15000,
+     10000,
+     1100
+    ],
+    "tol": 1,
+    "volume": {
+     "value": 10824000000.0,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 15000,10000,0 9000",
+  "Box 0,0,9000 15000,10000,9000 1100",
+  "Box 200,200,8990 14800,9800,8990 1120",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "richard-neutra",
+ "hash": "2851f77a131314cc",
+ "name": "Richard Neutra",
+ "name_zh": "理查德·诺伊特拉",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit richard-neutra: 4 of 4 pass\n  pass window_ratio 0.618 (at least 0.5) - sliding glass walls\n  pass eave_overhang 0.588 (at least 0.5) - thin roof planes out past the walls\n  pass cantilever 1.86 (at least 1) - floor planes past the walls\n  pass roof_pitch 0 (at most 2) - flat roofs\n",
+ "seconds": 0.01
+}

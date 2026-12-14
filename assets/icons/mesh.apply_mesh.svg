@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ApplyMesh: a purple mesh grid bent over a teal arch, as if laid on it -->
+  <path d="M2.5 20 C3 9 21 9 21.5 20" stroke="#0E9AA7" stroke-width="1.5" fill="none"/><path d="M3 14 C5 6 19 6 21 14 M4 17.5 C6 9.5 18 9.5 20 17.5" stroke="#7C4DDB" stroke-width="1.25" fill="none"/><path d="M3 14 L4 17.5 M7.2 9.4 L8 13 M12 8 V11.5 M16.8 9.4 L16 13 M21 14 L20 17.5" stroke="#7C4DDB" stroke-width="1.25" stroke-linecap="round" fill="none"/><path d="M5 4.5 h5 v3 h-5 z M7.5 4.5 v3" stroke="#2B2F36" stroke-width="1" fill="none"/>
+</svg>

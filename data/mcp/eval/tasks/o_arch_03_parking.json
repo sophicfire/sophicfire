@@ -1,0 +1,150 @@
+{
+ "id": "o_arch_03_parking",
+ "category": "architecture",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md); batch 33: lot 16000 deep, aisle at least 5000 and measured, at least 12 bays",
+ "prompt": "The model has a parking lot slab (0..20000 x 0..16000, top at z 0). Lay out as many parking bays as you can, each a box 2500 x 5000 x 10 standing on the slab, so that every bay lies within the lot, no two bays overlap (touching is fine), and every bay's short side opens onto a driving aisle at least 5000 wide that runs the length of the lot (along X) with no bay in it. At least 12 bays.",
+ "setup": [
+  "Box 0,0,-200 20000,16000,-200 200"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "lot unchanged",
+    "min": [
+     0,
+     0,
+     -200
+    ],
+    "size": [
+     20000,
+     16000,
+     200
+    ],
+    "tol": 0.01
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       9.99,
+       10.01
+      ]
+     ]
+    },
+    "must": {
+     "size_sorted_range": [
+      [
+       9.99,
+       10.01
+      ],
+      [
+       2499.99,
+       2500.01
+      ],
+      [
+       4999.99,
+       5000.01
+      ]
+     ],
+     "min_range": [
+      [
+       -0.01,
+       null
+      ],
+      [
+       -0.01,
+       null
+      ],
+      [
+       -0.01,
+       0.01
+      ]
+     ],
+     "max_range": [
+      [
+       null,
+       20000.01
+      ],
+      [
+       null,
+       16000.01
+      ],
+      null
+     ]
+    },
+    "count": [
+     12,
+     null
+    ],
+    "label": "bays 2500 x 5000 on the lot"
+   }
+  ],
+  "no_overlap": true,
+  "aisles": [
+   {
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       9.99,
+       10.01
+      ]
+     ]
+    },
+    "axis": "x",
+    "within": [
+     0,
+     16000
+    ],
+    "width": [
+     4999.99,
+     null
+    ],
+    "label": "every bay's short side opens onto an aisle at least 5000 wide"
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 2500,5000,0 10",
+  "Box 2500,0,0 5000,5000,0 10",
+  "Box 5000,0,0 7500,5000,0 10",
+  "Box 7500,0,0 10000,5000,0 10",
+  "Box 10000,0,0 12500,5000,0 10",
+  "Box 12500,0,0 15000,5000,0 10",
+  "Box 15000,0,0 17500,5000,0 10",
+  "Box 17500,0,0 20000,5000,0 10",
+  "Box 0,11000,0 2500,16000,0 10",
+  "Box 2500,11000,0 5000,16000,0 10",
+  "Box 5000,11000,0 7500,16000,0 10",
+  "Box 7500,11000,0 10000,16000,0 10",
+  "Box 10000,11000,0 12500,16000,0 10",
+  "Box 12500,11000,0 15000,16000,0 10",
+  "Box 15000,11000,0 17500,16000,0 10",
+  "Box 17500,11000,0 20000,16000,0 10"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "// Two rows of bays 2500 x 5000 on the lot's long sides, the aisle (6000) between them.\nfor (const y0 of [0, 11000]) for (let i = 0; i < 8; i++) dn.box([i * 2500, y0, 0], [(i + 1) * 2500, y0 + 5000, 10]);"
+   }
+  }
+ ]
+}

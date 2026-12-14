@@ -1,0 +1,15 @@
+{
+ "id": "deconstructivism",
+ "hash": "f51d284cf564efac",
+ "name": "Deconstructivism (broken and colliding volumes)",
+ "name_zh": "解构主义（破碎、相撞的体块）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "window_wide: 2.77, needs at least 3 (0.225 short)"
+ ],
+ "fit": "style_fit deconstructivism: 3 of 4 pass\n  pass pilotis 0.852 (at least 0.5) - lifted on columns\n  FAIL window_wide 2.77 (at least 3) - ribbon windows; 2.77, needs at least 3 (0.225 short)\n  pass roof_pitch 0.319 (at most 3) - a flat roof\n  pass eave_overhang 0.0812 (at most 0.3) - no ornament and no cornice\n",
+ "seconds": 2.71
+}

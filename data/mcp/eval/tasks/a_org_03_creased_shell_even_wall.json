@@ -1,0 +1,84 @@
+{
+ "id": "a_org_03_creased_shell_even_wall",
+ "judgement": true,
+ "prompt": "An organic hard-surface shell: one closed SubD, a smooth pebble-like hollow form about 12000 x 9000 in plan and 5000 to 6000 high, with a crisp creased rim all round where it meets the ground (its footprint edge creased, the rest smooth), and an even wall 200 to 350 thick everywhere (a sealed hollow inside: e.g. crease the rim first, then offset the SubD into a solid; both the outer and inner rims stay creased).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "creased SubD shell with an even 200-350 wall",
+    "kind": "SubD",
+    "closed": true,
+    "mean_thickness": [
+     200,
+     350
+    ],
+    "creased": [
+     16,
+     null
+    ],
+    "size_sorted_range": [
+     [
+      5000,
+      6000
+     ],
+     [
+      8500,
+      10000
+     ],
+     [
+      11500,
+      13000
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox 0,0,0 12000,9000,0 5000",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     1,
+     2,
+     9,
+     16,
+     22,
+     32,
+     37,
+     42
+    ]
+   }
+  },
+  "Crease",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "OffsetSubD Solid=Yes 300",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

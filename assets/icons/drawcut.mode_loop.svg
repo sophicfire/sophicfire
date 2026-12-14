@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.mode_loop (card DCUT-4): Loop: a groove all the way round the object where a plane cuts it (red band round a block) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M3.5 7 L12 11.25 L12 23.25 L3.5 19 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.25 L20.5 7 L20.5 19 L12 23.25 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 7 L12 2.75 L20.5 7 L12 11.25 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 11.5 L12 15.75 L20.5 11.5 L20.5 13.5 L12 17.75 L3.5 13.5 Z" fill="#D3D6D2" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

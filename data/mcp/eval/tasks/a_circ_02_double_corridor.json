@@ -1,0 +1,288 @@
+{
+ "id": "a_circ_02_double_corridor",
+ "judgement": true,
+ "prompt": "An office floor 30000 x 14000 from the origin: all walls 200 thick as one closed wall solid 3000 high on z 0. Model each room as its own closed box named 'Room <name>' (for example 'Room Living'), filling the room's clear floor area from its floor up to its ceiling. A central corridor 'Room Corridor' 1800 to 2400 wide runs east-west the whole inside length, with an exit door at least 1200 wide at each end; on both sides of it, at least 8 offices ('Room Office 1', 'Room Office 2' ...), each at least 12 m2 and each opening onto the corridor through its own door at least 900 wide and 2100 high. All rooms 3000 high on z 0. Openings are rectangular holes cut right through the wall solid (a door from the floor up, a window above a sill).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "label": "corridor 1800-2400 wide, the whole length",
+    "name_matches": "^room corridor",
+    "plan_short": [
+     1800,
+     2400
+    ],
+    "plan_long": [
+     29000,
+     null
+    ]
+   }
+  ],
+  "each": [
+   {
+    "label": "at least 8 offices of 12 m2",
+    "of": {
+     "name_matches": "^room office"
+    },
+    "must": {
+     "plan_area": [
+      12,
+      null
+     ]
+    },
+    "count": [
+     8,
+     null
+    ]
+   }
+  ],
+  "adjacent": [
+   {
+    "label": "offices on both sides of the corridor",
+    "a": {
+     "name_matches": "^room office"
+    },
+    "b": {
+     "name_matches": "^room corridor"
+    },
+    "gap": [
+     1,
+     400
+    ],
+    "each": true,
+    "count": [
+     8,
+     null
+    ]
+   }
+  ],
+  "reach": [
+   {
+    "label": "every office reached from outside; two exits 1200+",
+    "rooms": {
+     "name_matches": "^room\\b"
+    },
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "door_width": [
+     900,
+     null
+    ],
+    "exits": [
+     2,
+     null
+    ],
+    "rooms_count": [
+     9,
+     null
+    ]
+   }
+  ],
+  "room_openings": [
+   {
+    "label": "exits 1200+ wide from the corridor",
+    "rooms": {
+     "name_matches": "^room corridor"
+    },
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "door": true,
+     "width": [
+      1200,
+      null
+     ]
+    },
+    "count": [
+     2,
+     null
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 30000,14000,0 3000",
+  "Box 200,6000,-10 29800,8000,-10 3020",
+  "Box 200,200,-10 5960,5800,-10 3020",
+  "Box 6160,200,-10 11920,5800,-10 3020",
+  "Box 12120,200,-10 17880,5800,-10 3020",
+  "Box 18080,200,-10 23840,5800,-10 3020",
+  "Box 24040,200,-10 29800,5800,-10 3020",
+  "Box 200,8200,-10 5960,13800,-10 3020",
+  "Box 6160,8200,-10 11920,13800,-10 3020",
+  "Box 12120,8200,-10 17880,13800,-10 3020",
+  "Box 18080,8200,-10 23840,13800,-10 3020",
+  "Box 24040,8200,-10 29800,13800,-10 3020",
+  "Box 2200,5790,-10 3200,6010,-10 2110",
+  "Box 8160,5790,-10 9160,6010,-10 2110",
+  "Box 14120,5790,-10 15120,6010,-10 2110",
+  "Box 20080,5790,-10 21080,6010,-10 2110",
+  "Box 26040,5790,-10 27040,6010,-10 2110",
+  "Box 2200,7990,-10 3200,8210,-10 2110",
+  "Box 8160,7990,-10 9160,8210,-10 2110",
+  "Box 14120,7990,-10 15120,8210,-10 2110",
+  "Box 20080,7990,-10 21080,8210,-10 2110",
+  "Box 26040,7990,-10 27040,8210,-10 2110",
+  "Box -10,6400,-10 210,7700,-10 2210",
+  "Box 29790,6400,-10 30010,7700,-10 2210",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 200,6000,0 29800,8000,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 26,
+    "name": "Room Corridor"
+   }
+  },
+  "Box 200,200,0 5960,5800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 27,
+    "name": "Room Office 1"
+   }
+  },
+  "Box 6160,200,0 11920,5800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 28,
+    "name": "Room Office 2"
+   }
+  },
+  "Box 12120,200,0 17880,5800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 29,
+    "name": "Room Office 3"
+   }
+  },
+  "Box 18080,200,0 23840,5800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 30,
+    "name": "Room Office 4"
+   }
+  },
+  "Box 24040,200,0 29800,5800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 31,
+    "name": "Room Office 5"
+   }
+  },
+  "Box 200,8200,0 5960,13800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 32,
+    "name": "Room Office 6"
+   }
+  },
+  "Box 6160,8200,0 11920,13800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 33,
+    "name": "Room Office 7"
+   }
+  },
+  "Box 12120,8200,0 17880,13800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 34,
+    "name": "Room Office 8"
+   }
+  },
+  "Box 18080,8200,0 23840,13800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 35,
+    "name": "Room Office 9"
+   }
+  },
+  "Box 24040,8200,0 29800,13800,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 36,
+    "name": "Room Office 10"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "const H = 3000;\nconst wall = dn.box([0, 0, 0], [30000, 14000, H]);\nconst bays = [[200, 5960], [6160, 11920], [12120, 17880], [18080, 23840], [24040, 29800]];\nconst rooms = [{name: 'Corridor', a: [200, 6000], b: [29800, 8000]}];\nlet n = 1;\nfor (const [y0, y1] of [[200, 5800], [8200, 13800]]) for (const [x0, x1] of bays) rooms.push({name: 'Office ' + n++, a: [x0, y0], b: [x1, y1]});\nconst cuts = rooms.map(r => dn.box([r.a[0], r.a[1], -10], [r.b[0], r.b[1], H + 10]));\nfor (const [x0] of bays) for (const y of [5790, 7990]) cuts.push(dn.box([x0 + 2000, y, -10], [x0 + 3000, y + 220, 2100]));\ncuts.push(dn.box([-10, 6400, -10], [210, 7700, 2200]), dn.box([29790, 6400, -10], [30010, 7700, 2200]));\ndn.difference(wall, cuts);\nfor (const r of rooms) dn.name(dn.box([r.a[0], r.a[1], 0], [r.b[0], r.b[1], H]), 'Room ' + r.name);\nreturn rooms.length + ' rooms';"
+   }
+  }
+ ]
+}

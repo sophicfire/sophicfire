@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchExplode (DNURBS's own, decision 4): a light block's faces flying apart from its middle, blue bursts between them -->
+  <path d="M3 6 L8 3.5 L13 6 L8 8.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M2 11 L6 13 V20 L2 18 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M10 14 L15 11.5 V18.5 L10 21 Z" fill="#E4E2DC" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M17 4 L21 6 V11 L17 9 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M9 11 L7.5 9.5 M11.5 10 L13 8.5 M8.5 13 L7 14 M15.5 9.5 L17 10" stroke="#1E78D2" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Circle, Tangent, Tangent, Radius: two ink lines meeting at a corner, a blue circle touching both, a dashed radius -->
+  <path d="M3 21 L3 3 M3 21 L21 21" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="10" cy="14" r="7" fill="none" stroke="#1F6FEB" stroke-width="2"/>
+  <path d="M10 14 L15 9" stroke="#2B2F36" stroke-width="0.9" stroke-dasharray="1.4 1.2"/>
+  <circle cx="10" cy="14" r="1" fill="#2B2F36"/>
+</svg>

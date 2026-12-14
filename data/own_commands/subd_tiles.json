@@ -1,0 +1,21 @@
+{
+  "_note": "docs/commands/subd_nodes_tiles.md (batch 23 card F): TileFaces and SaveTile, at the end of the SubD and Mesh menus (menu_items) and as one button (left TileFaces, right SaveTile) at the end of the SubD Tools and Mesh Tools tabs.",
+  "commands": [
+    {"id": "subd.tile_faces", "name": "TileFaces", "status": "done"},
+    {"id": "subd.save_tile", "name": "SaveTile", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.sub_d", "name": "TileFaces", "label": "Tile Faces...", "separator_before": true},
+    {"menu": "menu.sub_d", "name": "SaveTile", "label": "Save Tile..."},
+    {"menu": "menu.mesh", "name": "TileFaces", "label": "Tile Faces...", "separator_before": true},
+    {"menu": "menu.mesh", "name": "SaveTile", "label": "Save Tile..."}
+  ],
+  "buttons": {
+    "tb.sub_d_tools": [
+      {"left": "subd.tile_faces", "right": "subd.save_tile", "label": "Tile faces: a tile unit fitted into every face of a SubD or mesh", "right_label": "Save a mesh as a tile unit of your own"}
+    ],
+    "tb.mesh_tools": [
+      {"left": "subd.tile_faces", "right": "subd.save_tile", "label": "Tile faces: a tile unit fitted into every face of a SubD or mesh", "right_label": "Save a mesh as a tile unit of your own"}
+    ]
+  }
+}

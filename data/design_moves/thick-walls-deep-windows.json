@@ -1,0 +1,110 @@
+{
+  "id": "thick-walls-deep-windows",
+  "name": "Thick walls and deep windows",
+  "name_zh": "厚墙深洞",
+  "what": "Makes the walls thick and sets their few windows deep in them.",
+  "what_zh": "墙做得很厚，窗不多，深深地嵌在墙里。",
+  "found_by": {
+    "effect": [
+      "厚厚的墙，窗洞很深",
+      "阳光下深深的阴影",
+      "thick walls with deep-set windows",
+      "deep shadows in the sun"
+    ],
+    "situation": [
+      "炎热干燥的地区",
+      "石头或土坯的房子",
+      "a hot dry place",
+      "a house of stone or earth"
+    ],
+    "problem": [
+      "要隔热、遮阳",
+      "想要厚重、安静的感觉",
+      "keep the heat out and shade the glass",
+      "a heavy, quiet feel"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "low",
+      "slab",
+      "point"
+    ],
+    "storeys": [
+      1,
+      8
+    ],
+    "climate": [
+      "hot-dry",
+      "hot",
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "deep_openings",
+      "wall": [
+        0.6,
+        0.9
+      ],
+      "shape": {
+        "one_of": [
+          "tall",
+          "square"
+        ]
+      },
+      "size": [
+        1.2,
+        1.8
+      ],
+      "spacing": [
+        3.5,
+        5
+      ],
+      "reveal": [
+        0.6,
+        0.9
+      ]
+    }
+  ],
+  "fixed": [
+    "窗少，墙面占大部分",
+    "few windows, the wall dominant"
+  ],
+  "pairs_with": [
+    "slits-of-light",
+    "recess-loggia",
+    "walled-roof-terrace"
+  ],
+  "conflicts_with": [
+    "second-glass-skin",
+    "single-long-window"
+  ],
+  "check": [
+    {
+      "measure": "wall_thickness",
+      "min": 0.5,
+      "what": "the walls are thick",
+      "what_zh": "墙很厚"
+    },
+    {
+      "measure": "reveal_depth",
+      "min": 0.3,
+      "what": "the glass sits deep in the wall",
+      "what_zh": "玻璃深嵌在墙里"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Can Lis",
+      "architects": "Jørn Utzon",
+      "year": 1972,
+      "learned": "Sandstone walls with deep openings frame the sea and keep the sun out."
+    }
+  ]
+}

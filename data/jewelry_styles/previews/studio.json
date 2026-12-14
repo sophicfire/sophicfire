@@ -1,0 +1,49 @@
+{
+ "id": "studio",
+ "hash": "5bb59965f3bf7bc5",
+ "name": "Modernist studio jewelry",
+ "name_zh": "现代主义工作室首饰",
+ "kind": "style",
+ "metal": "Sterling silver 925",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 3.3199999999999998,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.9700000000000002,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.8599999999999999,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 26.300000000000001,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 0.39000000000000001
+}

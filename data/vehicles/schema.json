@@ -1,0 +1,1447 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): the format of a vehicle category (kind=vehicle), the same layered writing as the architectural styles, form languages and jewelry (core/FormStyle.h's Library). One file per category in data/vehicles/ (this file is the format). about: names, family, the blind-test group, how it differs from its near relatives; package: the package at the fixed test size (wheels or wings or hull, people at their hip points, power, luggage, the glass envelope; metres and degrees); rules: how the package follows when its main dimension is dragged; recognition: 3-5 criteria the shared check measures (check style_fit kind=vehicle, check vehicle_package). Written by tools/vehicles/make_data.py.",
+ "version": 1,
+ "top": {
+  "id": {
+   "type": "string",
+   "what": "the category's key: lower case words with - (\"sports-car\")"
+  },
+  "parent": {
+   "type": "string",
+   "what": "the category this one inherits; only the differences are written"
+  },
+  "about": {
+   "type": "layer"
+  },
+  "package": {
+   "type": "layer"
+  },
+  "rules": {
+   "type": "layer"
+  },
+  "recognition": {
+   "type": "layer"
+  },
+  "language": {
+   "type": "layer"
+  },
+  "anatomy": {
+   "type": "layer"
+  }
+ },
+ "layers": {
+  "about": {
+   "_zh": "说明",
+   "name": {
+    "type": "string",
+    "what": "English name"
+   },
+   "name_zh": {
+    "type": "string",
+    "what": "Chinese name"
+   },
+   "aliases": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "other names, both languages"
+   },
+   "family": {
+    "type": "enum",
+    "values": [
+     "car",
+     "two-wheeler",
+     "heavy",
+     "aircraft",
+     "boat",
+     "language"
+    ],
+    "what": "the family (language: a form language, card 67D)"
+   },
+   "group": {
+    "type": "string",
+    "what": "its close relatives for the blind test (car-rear, jets, boats ...)"
+   },
+   "summary": {
+    "type": "string",
+    "what": "one sentence: what it looks like"
+   },
+   "summary_zh": {
+    "type": "string"
+   },
+   "features": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "3-5 features without which it is not itself"
+   },
+   "features_zh": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "differs_from": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "how it differs from its near relatives (\"against X: ...\")"
+   },
+   "keywords": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "words find_styles kind=vehicle matches"
+   },
+   "references": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "designers or sources, references only"
+   },
+   "test": {
+    "type": "string",
+    "what": "the fixed test size in words (a language: its test categories)"
+   },
+   "test_zh": {
+    "type": "string"
+   },
+   "period": {
+    "type": "string",
+    "what": "a form language's period (\"1970s\")"
+   },
+   "region": {
+    "type": "string",
+    "what": "a form language's region"
+   },
+   "principles": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "a form language's principles in our own words"
+   },
+   "principles_zh": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "differs_from_zh": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "differs_from in Chinese, line for line"
+   }
+  },
+  "package": {
+   "_zh": "尺寸包和骨架",
+   "form": {
+    "type": "enum",
+    "values": [
+     "sedan",
+     "hatchback",
+     "fastback",
+     "suv",
+     "sports",
+     "pickup",
+     "van",
+     "convertible",
+     "bicycle",
+     "motorcycle",
+     "truck",
+     "bus",
+     "tram",
+     "locomotive",
+     "airliner",
+     "bizjet",
+     "light",
+     "glider",
+     "helicopter",
+     "drone",
+     "sail",
+     "speed",
+     "yacht",
+     "cargo"
+    ],
+    "what": "which builder lays the package out (the body envelope's outline)"
+   },
+   "length": {
+    "type": "number",
+    "what": "overall length (aircraft: fuselage; boats: length overall)",
+    "min": 0.1,
+    "max": 400
+   },
+   "width": {
+    "type": "number",
+    "what": "overall width without mirrors (boats: beam)",
+    "min": 0.1,
+    "max": 60
+   },
+   "height": {
+    "type": "number",
+    "what": "overall height off the ground (boats: of the hull's sheer above the waterline is freeboard)",
+    "min": 0.05,
+    "max": 80
+   },
+   "wheelbase": {
+    "type": "number",
+    "what": "front axle to rear axle (several rear axles: to their middle)",
+    "min": 0.2,
+    "max": 30
+   },
+   "track": {
+    "type": "number",
+    "what": "wheel centre to wheel centre across (rail: the gauge; one-track vehicles 0)",
+    "min": 0,
+    "max": 4
+   },
+   "wheel_d": {
+    "type": "number",
+    "what": "the tyre's outer diameter",
+    "min": 0.05,
+    "max": 2
+   },
+   "wheel_w": {
+    "type": "number",
+    "what": "the tyre's width (twin tyres: both)",
+    "min": 0.01,
+    "max": 1
+   },
+   "front_overhang": {
+    "type": "number",
+    "what": "front axle to the front of the body",
+    "min": 0,
+    "max": 6
+   },
+   "rear_overhang": {
+    "type": "number",
+    "what": "rear axle to the back of the body",
+    "min": 0,
+    "max": 8
+   },
+   "ground_clearance": {
+    "type": "number",
+    "what": "the body's lowest point between the axles off the ground",
+    "min": 0,
+    "max": 1
+   },
+   "front_lip": {
+    "type": "number",
+    "what": "how high the body's front bottom edge sits (sets the approach angle)",
+    "min": 0,
+    "max": 2
+   },
+   "rear_lip": {
+    "type": "number",
+    "what": "how high the body's rear bottom edge sits (sets the departure angle)",
+    "min": 0,
+    "max": 2
+   },
+   "axles": {
+    "type": "number",
+    "what": "axles (rail: bogies) (a whole number)",
+    "min": 0,
+    "max": 8
+   },
+   "axles_per_bogie": {
+    "type": "number",
+    "what": "rail: axles in each bogie (a whole number)",
+    "min": 1,
+    "max": 4
+   },
+   "bogie_axle": {
+    "type": "number",
+    "what": "rail: axle spacing within a bogie",
+    "min": 0.5,
+    "max": 4
+   },
+   "tandem": {
+    "type": "number",
+    "what": "spacing of a rear tandem pair (0: one rear axle)",
+    "min": 0,
+    "max": 3
+   },
+   "max_steer": {
+    "type": "number",
+    "what": "the front wheels' largest steering angle (0: does not steer)",
+    "min": 0,
+    "max": 70
+   },
+   "arch_gap": {
+    "type": "number",
+    "what": "the radial room round the tyre inside its wheel arch",
+    "min": 0,
+    "max": 0.3
+   },
+   "arch_width": {
+    "type": "number",
+    "what": "the wheel arch's width inboard of the tyre's inner face, for the turning tyre",
+    "min": 0,
+    "max": 0.5
+   },
+   "rows": {
+    "type": "number",
+    "what": "rows of seats (or of standing people) (a whole number)",
+    "min": 0,
+    "max": 80
+   },
+   "seats": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "people in each row, front first (one number repeats for every row)"
+   },
+   "posture": {
+    "type": "enum",
+    "values": [
+     "seated",
+     "upright",
+     "rider",
+     "standing",
+     "reclined",
+     "none"
+    ],
+    "what": "how the people sit"
+   },
+   "h_point": {
+    "type": "number",
+    "what": "the first row's hip point (H-point) off the ground (boats: off the waterline)",
+    "min": 0,
+    "max": 60
+   },
+   "h30": {
+    "type": "number",
+    "what": "the hip point above the heel point (seat height over the floor)",
+    "min": 0,
+    "max": 0.8
+   },
+   "back_angle": {
+    "type": "number",
+    "what": "the torso's lean back from upright (rider: forward)",
+    "min": -60,
+    "max": 70
+   },
+   "first_row": {
+    "type": "number",
+    "what": "the first row's hip point behind the front axle (aircraft, boats: behind the nose or bow)",
+    "min": -5,
+    "max": 400
+   },
+   "row_pitch": {
+    "type": "number",
+    "what": "hip point to hip point between rows",
+    "min": 0.3,
+    "max": 2
+   },
+   "standing": {
+    "type": "number",
+    "what": "people standing besides the seated (buses, trams) (a whole number)",
+    "min": 0,
+    "max": 300
+   },
+   "cowl": {
+    "type": "number",
+    "what": "the windscreen's foot behind the front axle",
+    "min": -10,
+    "max": 12
+   },
+   "roof_front": {
+    "type": "number",
+    "what": "the windscreen's top behind the front axle",
+    "min": -10,
+    "max": 12
+   },
+   "roof_rear": {
+    "type": "number",
+    "what": "where the roof ends behind the front axle",
+    "min": -10,
+    "max": 40
+   },
+   "rear_glass_base": {
+    "type": "number",
+    "what": "where the rear glass (or tailgate glass) meets the body, behind the front axle",
+    "min": -10,
+    "max": 40
+   },
+   "belt": {
+    "type": "number",
+    "what": "the belt line (the windows' bottom edge) off the ground",
+    "min": 0,
+    "max": 10
+   },
+   "roof": {
+    "type": "number",
+    "what": "the roof's height off the ground (0: no roof, an open top)",
+    "min": 0,
+    "max": 10
+   },
+   "nose": {
+    "type": "number",
+    "what": "the body's front top edge off the ground",
+    "min": 0,
+    "max": 6
+   },
+   "deck": {
+    "type": "number",
+    "what": "the rear deck or tail top off the ground",
+    "min": 0,
+    "max": 10
+   },
+   "tumblehome": {
+    "type": "number",
+    "what": "how far the glass leans in on each side at the roof",
+    "min": 0,
+    "max": 0.4
+   },
+   "power_place": {
+    "type": "enum",
+    "values": [
+     "front",
+     "mid",
+     "rear",
+     "floor",
+     "under",
+     "frame",
+     "none",
+     "wing",
+     "tail",
+     "nose",
+     "stern",
+     "hull",
+     "mast"
+    ],
+    "what": "where the power sits (engine, motor, battery)"
+   },
+   "power": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the power volume [length, width, height]"
+   },
+   "luggage_place": {
+    "type": "enum",
+    "values": [
+     "front",
+     "rear",
+     "bed",
+     "box",
+     "hold",
+     "deck",
+     "cabin",
+     "none"
+    ],
+    "what": "where the luggage or cargo goes"
+   },
+   "luggage": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the luggage or cargo volume [length, width, height]"
+   },
+   "cab": {
+    "type": "number",
+    "what": "trucks, locomotives: the driver's cab length",
+    "min": 0,
+    "max": 6
+   },
+   "floor": {
+    "type": "number",
+    "what": "the passenger floor off the ground (buses, trams)",
+    "min": 0,
+    "max": 2
+   },
+   "fuselage_d": {
+    "type": "number",
+    "what": "the fuselage's diameter (aircraft) or the body's height (multirotor)",
+    "min": 0.02,
+    "max": 10
+   },
+   "span": {
+    "type": "number",
+    "what": "the wing span",
+    "min": 0,
+    "max": 90
+   },
+   "root_chord": {
+    "type": "number",
+    "what": "the wing chord at the fuselage",
+    "min": 0,
+    "max": 20
+   },
+   "tip_chord": {
+    "type": "number",
+    "what": "the wing chord at the tip",
+    "min": 0,
+    "max": 10
+   },
+   "sweep": {
+    "type": "number",
+    "what": "the wing's leading edge sweep",
+    "min": -10,
+    "max": 70
+   },
+   "dihedral": {
+    "type": "number",
+    "what": "the wing's dihedral",
+    "min": -10,
+    "max": 15
+   },
+   "wing_x": {
+    "type": "number",
+    "what": "the wing root's leading edge behind the nose, as a share of the length",
+    "min": 0,
+    "max": 1
+   },
+   "wing_z": {
+    "type": "number",
+    "what": "where the wing sits on the fuselage: -0.5 low, 0 mid, 0.5 high (a share of its diameter)",
+    "min": -0.6,
+    "max": 0.8
+   },
+   "htail_span": {
+    "type": "number",
+    "what": "the horizontal tail's span",
+    "min": 0,
+    "max": 30
+   },
+   "htail_root": {
+    "type": "number",
+    "what": "the horizontal tail's root chord",
+    "min": 0,
+    "max": 10
+   },
+   "htail_tip": {
+    "type": "number",
+    "what": "the horizontal tail's tip chord",
+    "min": 0,
+    "max": 6
+   },
+   "htail_z": {
+    "type": "number",
+    "what": "the horizontal tail's height on the fin, as a share of the fin's height (0: on the fuselage, 1: a T-tail)",
+    "min": 0,
+    "max": 1
+   },
+   "vtail_h": {
+    "type": "number",
+    "what": "the fin's height",
+    "min": 0,
+    "max": 15
+   },
+   "vtail_root": {
+    "type": "number",
+    "what": "the fin's root chord",
+    "min": 0,
+    "max": 12
+   },
+   "vtail_tip": {
+    "type": "number",
+    "what": "the fin's tip chord",
+    "min": 0,
+    "max": 6
+   },
+   "tail_sweep": {
+    "type": "number",
+    "what": "the tail surfaces' sweep",
+    "min": -10,
+    "max": 70
+   },
+   "engines": {
+    "type": "number",
+    "what": "engines (or propellers) (a whole number)",
+    "min": 0,
+    "max": 8
+   },
+   "engine_d": {
+    "type": "number",
+    "what": "an engine nacelle's diameter",
+    "min": 0,
+    "max": 5
+   },
+   "engine_l": {
+    "type": "number",
+    "what": "an engine nacelle's length",
+    "min": 0,
+    "max": 10
+   },
+   "gear": {
+    "type": "number",
+    "what": "the fuselage's belly off the ground (landing gear)",
+    "min": 0,
+    "max": 6
+   },
+   "rotor_d": {
+    "type": "number",
+    "what": "a rotor's diameter",
+    "min": 0,
+    "max": 30
+   },
+   "rotors": {
+    "type": "number",
+    "what": "lifting rotors (a whole number)",
+    "min": 0,
+    "max": 16
+   },
+   "rotor_h": {
+    "type": "number",
+    "what": "the main rotor's hub off the ground (helicopter) or the rotors' plane off the body's bottom (multirotor)",
+    "min": 0,
+    "max": 10
+   },
+   "arm": {
+    "type": "number",
+    "what": "multirotor: the motor's distance from the centre",
+    "min": 0,
+    "max": 5
+   },
+   "tail_rotor_d": {
+    "type": "number",
+    "what": "helicopter: the tail rotor's diameter",
+    "min": 0,
+    "max": 5
+   },
+   "boom": {
+    "type": "number",
+    "what": "helicopter: the cabin's length (the rest of the length is the tail boom)",
+    "min": 0,
+    "max": 30
+   },
+   "abreast": {
+    "type": "number",
+    "what": "aircraft: seats across a row (a whole number)",
+    "min": 0,
+    "max": 12
+   },
+   "freeboard": {
+    "type": "number",
+    "what": "the hull's sheer (deck edge) above the waterline amidships",
+    "min": 0,
+    "max": 30
+   },
+   "draft": {
+    "type": "number",
+    "what": "the hull's depth below the waterline (a sailboat's canoe body)",
+    "min": 0,
+    "max": 30
+   },
+   "deadrise": {
+    "type": "number",
+    "what": "the bottom's rise from the keel to the chine, at the transom",
+    "min": 0,
+    "max": 40
+   },
+   "bow_share": {
+    "type": "number",
+    "what": "the share of the length over which the bow narrows to its stem",
+    "min": 0.05,
+    "max": 0.8
+   },
+   "keel": {
+    "type": "number",
+    "what": "a sailboat's fin keel: its depth below the hull",
+    "min": 0,
+    "max": 6
+   },
+   "mast": {
+    "type": "number",
+    "what": "the mast's top above the waterline",
+    "min": 0,
+    "max": 80
+   },
+   "decks": {
+    "type": "number",
+    "what": "superstructure tiers above the deck (a whole number)",
+    "min": 0,
+    "max": 8
+   },
+   "house": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the superstructure [from the stern, length, height a tier]"
+   },
+   "screen": {
+    "type": "number",
+    "what": "a speedboat's windscreen height",
+    "min": 0,
+    "max": 2
+   },
+   "body": {
+    "type": "number",
+    "what": "1: the body surfaces over the package (the default); 0: the package only (a whole number)",
+    "min": 0,
+    "max": 1
+   },
+   "shoulder": {
+    "type": "number",
+    "what": "how far the body side's widest point stands out past the shoulder line",
+    "min": 0,
+    "max": 0.3
+   },
+   "belt_rise": {
+    "type": "number",
+    "what": "how much the shoulder line rises from the front to the rear",
+    "min": -0.3,
+    "max": 0.3
+   },
+   "crown": {
+    "type": "number",
+    "what": "the crown of the roof and the bonnet (boats: the deck's camber)",
+    "min": 0,
+    "max": 2
+   },
+   "plan_round": {
+    "type": "number",
+    "what": "the plan's corner radius at the nose",
+    "min": 0,
+    "max": 5
+   },
+   "plan_round_rear": {
+    "type": "number",
+    "what": "the plan's corner radius at the tail",
+    "min": 0,
+    "max": 5
+   },
+   "corner": {
+    "type": "number",
+    "what": "a soft box's section corner radius (buses, trams, locomotives, a truck's cab)",
+    "min": 0,
+    "max": 1.5
+   },
+   "gap_w": {
+    "type": "number",
+    "what": "the panel gaps' width",
+    "min": 0,
+    "max": 0.05
+   },
+   "gap_d": {
+    "type": "number",
+    "what": "the panel gaps' depth",
+    "min": 0,
+    "max": 0.05
+   },
+   "gap_cut": {
+    "type": "number",
+    "what": "1: the panel lines cut into the body as grooves (slower); 0: drawn on it (a whole number)",
+    "min": 0,
+    "max": 1
+   },
+   "waist": {
+    "type": "number",
+    "what": "a coke-bottle waist: the body pinched in midway between the axles by this much",
+    "min": 0,
+    "max": 0.3
+   },
+   "flare_front": {
+    "type": "number",
+    "what": "the front wheel arches flared out past the body's side by this much",
+    "min": 0,
+    "max": 0.3
+   },
+   "flare_rear": {
+    "type": "number",
+    "what": "the rear wheel arches (haunches) flared out past the body's side by this much",
+    "min": 0,
+    "max": 0.3
+   },
+   "tail_cut": {
+    "type": "number",
+    "what": "a cut-off tail: 0 rounded, 1 a flat vertical end face (a Kamm tail)",
+    "min": 0,
+    "max": 1
+   },
+   "tail_taper": {
+    "type": "number",
+    "what": "the plan narrowing to the tail like a teardrop: 0 none, 1 strongly",
+    "min": 0,
+    "max": 1
+   },
+   "fin": {
+    "type": "number",
+    "what": "tailfins: their height over the rear wings",
+    "min": 0,
+    "max": 1
+   },
+   "strakes": {
+    "type": "number",
+    "what": "trim lines along each side (chrome lines, speed lines, a character line) (a whole number)",
+    "min": 0,
+    "max": 6
+   },
+   "strake_rise": {
+    "type": "number",
+    "what": "how much the trim lines rise from their front end to their rear end",
+    "min": -0.3,
+    "max": 0.5
+   },
+   "hood_bulge": {
+    "type": "number",
+    "what": "a power bulge: the bonnet's centre raised by this much",
+    "min": 0,
+    "max": 0.3
+   },
+   "facet": {
+    "type": "number",
+    "what": "the sections' character: -1 soft and round, 0 as the category, 1 flat sides with tight creases",
+    "min": -1,
+    "max": 1
+   },
+   "glass_wrap": {
+    "type": "number",
+    "what": "a floating roof: 1 the side glass runs on to the rear glass (the pillar blacked out)",
+    "min": 0,
+    "max": 1
+   },
+   "spats": {
+    "type": "number",
+    "what": "1: the rear wheels skirted (their arches closed) (a whole number)",
+    "min": 0,
+    "max": 1
+   },
+   "glass_taper": {
+    "type": "number",
+    "what": "the glasshouse narrowing to the rear: the rear of the cabin leans in this much more",
+    "min": 0,
+    "max": 0.4
+   },
+   "winglet": {
+    "type": "number",
+    "what": "aircraft: winglets at the wing tips, this tall",
+    "min": 0,
+    "max": 6
+   },
+   "nose_blunt": {
+    "type": "number",
+    "what": "aircraft: 0 a drawn-out nose, 1 a blunt round nose (a radial engine's cowl)",
+    "min": 0,
+    "max": 1
+   },
+   "stem_rake": {
+    "type": "number",
+    "what": "boats: 0 a plumb (vertical) stem, 1 a long raked bow overhanging the water",
+    "min": 0,
+    "max": 1
+   },
+   "sheer_spring": {
+    "type": "number",
+    "what": "boats: the sheer line's rise to the bow, a share of the freeboard (the hull's default 0.15)",
+    "min": -0.1,
+    "max": 1
+   },
+   "planks": {
+    "type": "number",
+    "what": "boats: plank lines along the hull's side (a whole number)",
+    "min": 0,
+    "max": 10
+   },
+   "wedge_line": {
+    "type": "number",
+    "what": "the bonnet, shoulder and deck on one straight line rising from the nose to the tail: 0 none, 1 fully",
+    "min": 0,
+    "max": 1
+   },
+   "arc_roof": {
+    "type": "number",
+    "what": "the top one arc from the nose over the cabin to the tail: 0 none, 1 fully",
+    "min": 0,
+    "max": 1
+   },
+   "fender_rise_f": {
+    "type": "number",
+    "what": "the shoulder rising over the front wheels by this much (wings above the bonnet)",
+    "min": 0,
+    "max": 0.3
+   },
+   "fender_rise_r": {
+    "type": "number",
+    "what": "the shoulder rising over the rear wheels by this much (hips)",
+    "min": 0,
+    "max": 0.3
+   },
+   "strake_long": {
+    "type": "number",
+    "what": "where the trim lines run: 0 between the wheel arches, 1 from behind the front wheel to the tail, 2 the whole length (a whole number)",
+    "min": 0,
+    "max": 2
+   },
+   "strake_share": {
+    "type": "number",
+    "what": "one trim line's height up the side, a share of the side (0: the default)",
+    "min": 0,
+    "max": 1
+   },
+   "a_pillar": {
+    "type": "number",
+    "what": "the A pillar's width seen from the side (across the pillar)",
+    "min": 0.02,
+    "max": 0.4
+   },
+   "b_pillar": {
+    "type": "number",
+    "what": "the B pillar's width seen from the side",
+    "min": 0.02,
+    "max": 0.4
+   },
+   "c_pillar": {
+    "type": "number",
+    "what": "the C pillar's width seen from the side (the rear pillar of a car without a quarter glass)",
+    "min": 0.02,
+    "max": 1.2
+   },
+   "d_pillar": {
+    "type": "number",
+    "what": "the D pillar's width seen from the side (behind a quarter glass)",
+    "min": 0.02,
+    "max": 1.2
+   },
+   "screen_bow": {
+    "type": "number",
+    "what": "how far the windscreen's middle stands ahead of its corners (plan)",
+    "min": 0,
+    "max": 0.4
+   },
+   "rail": {
+    "type": "number",
+    "what": "the roof rail: the side glass's top below the roof's edge",
+    "min": 0.02,
+    "max": 0.2
+   },
+   "pillar_black": {
+    "type": "number",
+    "what": "1: the B and rear pillars blacked out (a floating roof) (a whole number)",
+    "min": 0,
+    "max": 1
+   }
+  },
+  "rules": {
+   "_zh": "跟随规则",
+   "main": {
+    "type": "enum",
+    "values": [
+     "wheelbase",
+     "length"
+    ],
+    "what": "the dimension a drag changes (Vehicle Main=, the node's Main)"
+   },
+   "front_follows": {
+    "type": "number",
+    "what": "the share of a change in the main dimension the front overhang (or the nose) takes",
+    "min": -1,
+    "max": 2
+   },
+   "rear_follows": {
+    "type": "number",
+    "what": "the share of a change in the main dimension the rear overhang (or the tail) takes",
+    "min": -1,
+    "max": 2
+   },
+   "span_follows": {
+    "type": "number",
+    "what": "aircraft: the span's change per change in length (1: in proportion)",
+    "min": 0,
+    "max": 2
+   },
+   "beam_follows": {
+    "type": "number",
+    "what": "boats: the beam's change per change in length (1: in proportion)",
+    "min": 0,
+    "max": 2
+   },
+   "glass_follows": {
+    "type": "number",
+    "what": "the share of a wheelbase change the cabin (the glass and the rows behind the first) takes",
+    "min": 0,
+    "max": 1
+   },
+   "min_front": {
+    "type": "number",
+    "what": "the front overhang never shorter than this",
+    "min": 0,
+    "max": 10
+   },
+   "min_rear": {
+    "type": "number",
+    "what": "the rear overhang never shorter than this",
+    "min": 0,
+    "max": 10
+   }
+  },
+  "recognition": {
+   "_zh": "判据",
+   "criteria": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "fields": {
+      "measure": {
+       "type": "enum",
+       "values": [
+        "length",
+        "wheelbase_ratio",
+        "front_overhang_ratio",
+        "rear_overhang_ratio",
+        "height_width",
+        "hood_share",
+        "roof_share",
+        "rear_deck_share",
+        "rear_glass_slope",
+        "glass_share",
+        "ground_clearance",
+        "hpoint_height",
+        "wheel_share",
+        "bed_share",
+        "cab_share",
+        "cargo_share",
+        "power_share",
+        "floor_height",
+        "rows",
+        "people",
+        "wheels",
+        "axles",
+        "bogies",
+        "track_width",
+        "has_power",
+        "aspect_ratio",
+        "sweep",
+        "fineness",
+        "span_length",
+        "htail_ratio",
+        "vtail_ratio",
+        "htail_height",
+        "wing_height",
+        "engines",
+        "engines_aft",
+        "engines_wing",
+        "engines_nose",
+        "rotors",
+        "rotor_length",
+        "length_beam",
+        "freeboard_ratio",
+        "deadrise",
+        "mast_length",
+        "keel_ratio",
+        "decks",
+        "house_aft",
+        "wedge_angle",
+        "screen_rake",
+        "waist_pinch",
+        "flare_front",
+        "flare_rear",
+        "fin_height",
+        "strakes",
+        "strake_rise",
+        "tail_face",
+        "tail_taper",
+        "skirted_wheels",
+        "plan_corner",
+        "hood_crown",
+        "section_fullness",
+        "tumblehome_ratio",
+        "glass_taper",
+        "c_pillar",
+        "lamp_gap",
+        "lamp_aspect",
+        "grille_open",
+        "handle_depth",
+        "winglets",
+        "nose_bluntness",
+        "stem_rake",
+        "sheer_spring",
+        "fender_peak",
+        "rear_hip",
+        "wheel_spokes"
+       ],
+       "what": "what is measured on the package (describe_style kind=vehicle name=criteria lists each)"
+      },
+      "min": {
+       "type": "number",
+       "what": "at least"
+      },
+      "max": {
+       "type": "number",
+       "what": "at most"
+      },
+      "what": {
+       "type": "string",
+       "what": "the trait in our words"
+      },
+      "what_zh": {
+       "type": "string"
+      }
+     }
+    },
+    "what": "3-5 traits one sees at a glance, each checkable on the package"
+   }
+  },
+  "language": {
+   "_zh": "造型语言",
+   "applies": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "the categories it can shape"
+   },
+   "test": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "the categories its criteria are measured on (one or two)"
+   },
+   "signature": {
+    "type": "enum",
+    "values": [
+     "wedge",
+     "coke_bottle",
+     "floating_roof",
+     "cab_forward",
+     "tumblehome",
+     "fastback",
+     "kamm_tail",
+     "long_hood",
+     "one_box",
+     "fender_flares",
+     "haunches",
+     "tailfins",
+     "chrome_strakes",
+     "character_line",
+     "tapered_glasshouse",
+     "raked_windscreen",
+     "upright_glasshouse",
+     "high_belt",
+     "low_roof",
+     "wheel_spats",
+     "teardrop_plan",
+     "power_bulge",
+     "crease",
+     "soft_volumes",
+     "short_overhangs",
+     "light_bar",
+     "closed_grille",
+     "flush_handles",
+     "round_lamps",
+     "slim_lamps",
+     "big_wheels",
+     "wide_stance",
+     "wedge_line",
+     "arc_roof",
+     "fender_line",
+     "hips",
+     "long_line",
+     "rising_cut",
+     "aero_wheels",
+     "wire_wheels",
+     "door_line",
+     "swept_wing",
+     "straight_wing",
+     "high_aspect_wing",
+     "winglets",
+     "t_tail",
+     "slender_fuselage",
+     "blunt_nose",
+     "deep_v",
+     "plumb_bow",
+     "raked_stem",
+     "sheer_spring",
+     "flat_sheer",
+     "planking",
+     "low_freeboard"
+    ],
+    "what": "the one move it is known by"
+   },
+   "moves": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "fields": {
+      "move": {
+       "type": "enum",
+       "values": [
+        "wedge",
+        "coke_bottle",
+        "floating_roof",
+        "cab_forward",
+        "tumblehome",
+        "fastback",
+        "kamm_tail",
+        "long_hood",
+        "one_box",
+        "fender_flares",
+        "haunches",
+        "tailfins",
+        "chrome_strakes",
+        "character_line",
+        "tapered_glasshouse",
+        "raked_windscreen",
+        "upright_glasshouse",
+        "high_belt",
+        "low_roof",
+        "wheel_spats",
+        "teardrop_plan",
+        "power_bulge",
+        "crease",
+        "soft_volumes",
+        "short_overhangs",
+        "light_bar",
+        "closed_grille",
+        "flush_handles",
+        "round_lamps",
+        "slim_lamps",
+        "big_wheels",
+        "wide_stance",
+        "wedge_line",
+        "arc_roof",
+        "fender_line",
+        "hips",
+        "long_line",
+        "rising_cut",
+        "aero_wheels",
+        "wire_wheels",
+        "door_line",
+        "swept_wing",
+        "straight_wing",
+        "high_aspect_wing",
+        "winglets",
+        "t_tail",
+        "slender_fuselage",
+        "blunt_nose",
+        "deep_v",
+        "plumb_bow",
+        "raked_stem",
+        "sheer_spring",
+        "flat_sheer",
+        "planking",
+        "low_freeboard"
+       ],
+       "what": "a signature move (Vehicle Language=moves lists each)"
+      },
+      "amount": {
+       "type": "number",
+       "what": "how strongly: 1 as written, 0.5 half, -0.5 the other way",
+       "min": -2,
+       "max": 2
+      },
+      "count": {
+       "type": "number",
+       "what": "how many (trim lines)",
+       "min": 0,
+       "max": 6
+      },
+      "what": {
+       "type": "string"
+      }
+     }
+    },
+    "what": "the signature moves in order: run by the shared move executor on the package's numbers and parts before the body is built"
+   }
+  },
+  "anatomy": {
+   "_zh": "车身构造（67F）",
+   "pillars": {
+    "type": "string",
+    "what": "the pillars along the side, front to rear (\"ABC\", \"ABCD\"; a convertible: \"A\")"
+   },
+   "screen_rake": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the windscreen's lean back from vertical [from, to] (degrees)"
+   },
+   "a_pillar": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the A pillar's width seen from the side [from, to] (metres)"
+   },
+   "b_pillar": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the B pillar's width seen from the side [from, to] (metres)"
+   },
+   "c_pillar": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the C pillar's width seen from the side [from, to] (metres)"
+   },
+   "d_pillar": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the D pillar's width seen from the side [from, to] (metres)"
+   },
+   "dlo_share": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the side glass's (daylight opening's) height over the overall height [from, to] (share)"
+   },
+   "cowl_height": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the cowl point (the windscreen's foot) over the front axle's centre [from, to] (metres)"
+   },
+   "dash_to_axle": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    },
+    "what": "the front axle to the cowl point along the car [from, to] (metres)"
+   }
+  }
+ },
+ "measures": {
+  "length": "overall length in metres",
+  "wheelbase_ratio": "length over wheelbase",
+  "front_overhang_ratio": "front overhang over wheelbase",
+  "rear_overhang_ratio": "rear overhang over wheelbase",
+  "height_width": "height over width",
+  "hood_share": "the body's front to the windscreen's foot, as a share of the length",
+  "roof_share": "the roof's length (glass top) as a share of the length",
+  "rear_deck_share": "the rear glass's foot to the tail, as a share of the length",
+  "rear_glass_slope": "the rear glass (roof end to its foot) from the horizontal, degrees",
+  "glass_share": "the glass envelope's height (belt to roof) as a share of the height",
+  "ground_clearance": "the lowest point between the axles off the ground, metres",
+  "hpoint_height": "the first row's hip point off the ground, metres",
+  "wheel_share": "the wheel's diameter over the height",
+  "bed_share": "the open bed's length as a share of the length",
+  "cab_share": "the driver's cab as a share of the length",
+  "cargo_share": "the cargo volume's length as a share of the length",
+  "power_share": "the power volume's length as a share of the length",
+  "floor_height": "the passenger floor off the ground, metres",
+  "rows": "rows of people",
+  "people": "people in all",
+  "wheels": "wheels on the ground",
+  "axles": "axles",
+  "bogies": "bogies (rail)",
+  "track_width": "track (wheel centre to wheel centre across), metres",
+  "has_power": "1 when there is a power volume",
+  "aspect_ratio": "the wing's span squared over its area",
+  "sweep": "the wing's leading-edge sweep, degrees",
+  "fineness": "fuselage length over its diameter",
+  "span_length": "span over length",
+  "htail_ratio": "horizontal tail area over wing area",
+  "vtail_ratio": "fin area over wing area",
+  "htail_height": "the horizontal tail's height on the fin (0 on the fuselage, 1 on top)",
+  "wing_height": "the wing's place on the fuselage (-0.5 low, 0.5 high)",
+  "engines": "engines or propellers",
+  "engines_aft": "1 when the engines sit on the rear fuselage",
+  "engines_wing": "1 when the engines hang under the wing",
+  "engines_nose": "1 when the engine drives a nose propeller",
+  "rotors": "lifting rotors",
+  "rotor_length": "a lifting rotor's diameter over the length",
+  "length_beam": "length over beam",
+  "freeboard_ratio": "freeboard over length",
+  "deadrise": "the bottom's deadrise at the transom, degrees",
+  "mast_length": "the mast's height above the waterline over the length",
+  "keel_ratio": "the fin keel's depth over the length",
+  "decks": "superstructure tiers",
+  "house_aft": "where the superstructure's middle sits, as a share of the length from the stern",
+  "wedge_angle": "the body's top rising from the nose to the tail (a twelfth of the length in from each end), degrees",
+  "screen_rake": "the windscreen from the horizontal, degrees",
+  "waist_pinch": "how much narrower the body is midway between the axles than at its widest, metres",
+  "flare_front": "how far the body stands out at the front axle past its side midway between the axles, metres",
+  "flare_rear": "how far the body stands out at the rear axle past its side midway between the axles, metres",
+  "fin_height": "the tailfins' tops above the body's top beside them, metres (0: none)",
+  "strakes": "trim lines along each side (chrome lines, speed lines, a character line, planking)",
+  "strake_rise": "how much the trim lines rise from front to rear, metres",
+  "tail_face": "the tail's end: the body's height 4 cm in from the tail over its height (a cut-off tail is high)",
+  "tail_taper": "the half width a sixteenth of the length in from the tail over the half width",
+  "skirted_wheels": "wheels hidden behind the body's side (skirts)",
+  "plan_corner": "the nose's plan corners: the half width a 25th of the length in from the nose over the half width (square high, round low)",
+  "hood_crown": "the bonnet's centre above it a third of the width out, metres (a power bulge is high)",
+  "section_fullness": "the section across the bonnet midway along it, bottom to top: its area over its bounding box's (boxy high, round low)",
+  "tumblehome_ratio": "the roof's half width over the body's half width, amidships the cabin",
+  "glass_taper": "the roof's half width at the rear of the cabin over at its front",
+  "c_pillar": "the body-coloured pillar between the side glass and the rear glass, metres (0: a floating roof)",
+  "lamp_gap": "the gap between the two front lamps' inner ends over the half width (a light bar across: near 0)",
+  "lamp_aspect": "a front lamp's width over its height (slim high, round low)",
+  "grille_open": "1 when the front has an open grille or intake, 0 when it is closed",
+  "handle_depth": "how far the door handles stand off the body, metres (flush: near 0)",
+  "winglets": "winglets at the wing tips",
+  "nose_bluntness": "the fuselage's radius a twentieth of its length behind the nose over its largest radius",
+  "stem_rake": "the bow's overhang: the stem's top ahead of its foot at the waterline, over the length",
+  "sheer_spring": "the sheer's rise from amidships to the bow over the freeboard",
+  "fender_peak": "the wings over the front wheels above the bonnet's centre there, metres",
+  "rear_hip": "the rear wings over the rear wheels above the side's top midway between the axles, metres",
+  "wheel_spokes": "the wheels' spokes (a covered aero wheel: 0)"
+ },
+ "moves": {
+  "wedge": "the nose dropped and the tail raised, the shoulder rising steadily rearwards",
+  "coke_bottle": "the body pinched in at the doors between fuller front and rear wings",
+  "floating_roof": "the pillar between the side and rear glass blacked out, so the roof seems to float",
+  "cab_forward": "the windscreen's foot and the cabin pushed forward over the front wheels",
+  "tumblehome": "the side glass leaning in steeply above the shoulder",
+  "fastback": "the roof sloping in one line down to the tail",
+  "kamm_tail": "the tail cut off flat and upright after a long slope",
+  "long_hood": "a long bonnet and the cabin set back, a short rear deck",
+  "one_box": "the bonnet and the windscreen in one line: a single volume",
+  "fender_flares": "the wheel arches flared out past the body's side",
+  "haunches": "the rear wings swelling out over the rear wheels",
+  "tailfins": "fins rising from the rear wings",
+  "chrome_strakes": "bright trim lines along the sides",
+  "character_line": "one crisp line along the side, rising towards the rear",
+  "tapered_glasshouse": "the glasshouse narrowing towards the rear in plan",
+  "raked_windscreen": "the windscreen laid back flat",
+  "upright_glasshouse": "a tall, upright glasshouse with thin pillars and a low belt",
+  "high_belt": "a high belt line and shallow side glass",
+  "low_roof": "the roof lowered (chopped)",
+  "wheel_spats": "the rear wheels covered by skirts",
+  "teardrop_plan": "the plan narrowing to the tail like a falling drop",
+  "power_bulge": "a raised bulge along the bonnet's centre",
+  "crease": "flat panels meeting in tight creases; sharp plan corners",
+  "soft_volumes": "full, round sections and plan, no feature lines",
+  "short_overhangs": "the wheels pushed out to the corners",
+  "light_bar": "one slim lamp band across the full width, front and rear",
+  "closed_grille": "a closed, smooth front without a grille opening",
+  "flush_handles": "door handles flush with the body",
+  "round_lamps": "round lamps",
+  "slim_lamps": "slim, narrow lamp bands",
+  "big_wheels": "larger wheels in the same body",
+  "wide_stance": "a wider track and body",
+  "wedge_line": "the bonnet, the shoulder and the deck on one straight line rising from the nose to the tail",
+  "arc_roof": "the top one arc from the nose over the cabin down to the tail",
+  "fender_line": "the wings rising over the front and rear wheels, above the bonnet",
+  "hips": "the rear wings swelling up and out over the rear wheels",
+  "long_line": "one crisp line along the whole length of the side",
+  "rising_cut": "one line cut from behind the front wheel rising to the tail",
+  "aero_wheels": "flat, closed aero wheel covers",
+  "wire_wheels": "fine wire-spoked wheels",
+  "door_line": "one crisp level line along the doors",
+  "swept_wing": "the wings and tail swept back",
+  "straight_wing": "straight, unswept tapered wings",
+  "high_aspect_wing": "long, slender wings of high aspect ratio",
+  "winglets": "upturned winglets at the wing tips",
+  "t_tail": "the tailplane on top of the fin",
+  "slender_fuselage": "a slimmer fuselage for its length",
+  "blunt_nose": "a blunt, round nose (a radial engine's cowl)",
+  "deep_v": "a deep-V bottom: a steep deadrise all the way aft",
+  "plumb_bow": "a plumb, vertical stem",
+  "raked_stem": "a raked stem: a long bow overhanging the water",
+  "sheer_spring": "the sheer line springing up to the bow",
+  "flat_sheer": "a nearly straight, flat sheer line",
+  "planking": "plank lines along the hull's sides",
+  "low_freeboard": "a low freeboard: the hull sits low on the water"
+ }
+}

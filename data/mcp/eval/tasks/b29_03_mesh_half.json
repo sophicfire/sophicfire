@@ -1,0 +1,67 @@
+{
+ "id": "b29_03_mesh_half",
+ "category": "mesh",
+ "source": "batch 29 task 3 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "A mesh sphere of radius 10 at the origin (12 faces vertically, 24 around); delete the faces of its upper half (above z = 0) and fill the hole, so it is a closed half-sphere mesh.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "min": [
+     -10,
+     -10,
+     -10
+    ],
+    "size_range": [
+     [
+      19,
+      20.1
+     ],
+     [
+      19,
+      20.1
+     ],
+     [
+      9.5,
+      10.5
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "MeshSphere VerticalFaces=12 AroundFaces=24 0,0,0 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtractMeshFacesByDraftAngle 0 90",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Delete",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "FillMeshHoles FillOuter=Yes"
+ ]
+}

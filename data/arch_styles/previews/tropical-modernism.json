@@ -1,0 +1,15 @@
+{
+ "id": "tropical-modernism",
+ "hash": "c047722a6ab29f41",
+ "name": "Tropical modernism (shade, breeze and open ground)",
+ "name_zh": "热带现代主义（遮阳、通风和架空的地面）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "window_wide: 1.84, needs at least 3 (1.16 short)"
+ ],
+ "fit": "style_fit tropical-modernism: 3 of 4 pass\n  pass pilotis 1 (at least 0.5) - lifted on columns\n  FAIL window_wide 1.84 (at least 3) - ribbon windows; 1.84, needs at least 3 (1.16 short)\n  pass roof_pitch 0 (at most 3) - a flat roof\n  pass eave_overhang 0 (at most 0.3) - no ornament and no cornice\n",
+ "seconds": 0
+}

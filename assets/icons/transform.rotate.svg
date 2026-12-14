@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Rotate: a dashed original bar, the green rotated bar, and the turning arrow about the centre -->
+  <path d="M5 19 H19" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="2 1.75" stroke-linecap="round"/>
+  <path d="M5 19 L14.9 9.1" stroke="#1E9E5A" stroke-width="2.25" stroke-linecap="round"/>
+  <circle cx="5" cy="19" r="1.75" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M19.5 15.5 A10.5 10.5 0 0 0 16.5 7.5" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M14.25 7.9 L16.6 7.3 L17.2 9.8" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

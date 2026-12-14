@@ -1,0 +1,92 @@
+{
+ "id": "a_org_14_l_shell_from_blocks",
+ "judgement": true,
+ "prompt": "An L-shaped organic house shell: one smooth closed SubD following two blocks as one soft form (16000 x 6000 x 5000 from the origin, and 6000 x 8000 x 5000 from 0,6000,0), hollowed to an even wall: about 300 thick everywhere (thinnest at least 220, thickest at most 360, measured), its outside staying within the blocks.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "label": "L-shaped SubD shell, even 300 wall",
+    "wall": {
+     "min": [
+      220,
+      310
+     ],
+     "max": [
+      280,
+      360
+     ]
+    },
+    "size_range": [
+     [
+      15500,
+      16100
+     ],
+     [
+      13500,
+      14100
+     ],
+     [
+      4700,
+      5100
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "subd_from_blocks",
+    "blocks": [
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       16000,
+       6000,
+       5000
+      ]
+     },
+     {
+      "min": [
+       0,
+       6000,
+       0
+      ],
+      "max": [
+       6000,
+       14000,
+       5000
+      ]
+     }
+    ],
+    "segments": 2
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "thicken",
+    "id": 1,
+    "thickness": 300,
+    "side": "in"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder organic tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

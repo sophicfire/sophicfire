@@ -1,0 +1,13 @@
+{
+ "id": "liu-jiakun",
+ "hash": "f692c1a329f622bf",
+ "name": "Liu Jiakun",
+ "name_zh": "刘家琨",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit liu-jiakun: 4 of 4 pass\n  pass court_share 0.208 (at least 0.2) - a big court ringed by the building\n  pass roof_pitch 0 (at most 3) - flat roofs with a public walk\n  pass window_ratio 0.225 (at most 0.35) - a frame filled with block\n  pass wall_thickness 0.3 (at least 0.3) - block infill walls\n",
+ "seconds": 0.02
+}

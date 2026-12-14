@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Fillet: two ink lines; the sharp corner they made is dashed, replaced by a blue tangent arc -->
+  <path d="M4.5 13 L4.5 19.5 L11 19.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1.6 1.6"/>
+  <path d="M4.5 3 L4.5 13 M11 19.5 L21 19.5" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round"/>
+  <path d="M4.5 13 A6.5 6.5 0 0 0 11 19.5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+</svg>

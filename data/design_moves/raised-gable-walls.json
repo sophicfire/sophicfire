@@ -1,0 +1,130 @@
+{
+  "id": "raised-gable-walls",
+  "name": "Gable walls raised over the roof",
+  "name_zh": "封火山墙（马头墙、锅耳墙）",
+  "what": "Raises the end walls over the roof: stepped, curved or in a tall rounded hump.",
+  "what_zh": "山墙高出屋面：做成阶梯形、曲线形或锅耳形。",
+  "found_by": {
+    "effect": [
+      "山墙高出屋顶，一级一级的马头墙",
+      "白墙黑瓦的山墙轮廓",
+      "stepped gable walls rising above the roof",
+      "white gable ends against dark tiles",
+      "白色素面三角山墙，只高出屋面一点",
+      "plain white gable ends rising just over the roof"
+    ],
+    "situation": [
+      "江南、徽州、岭南的传统民居",
+      "村落和老街",
+      "a traditional house in south China",
+      "a village or an old street",
+      "海边坡地上的农庄式酒店",
+      "a farmstead-style hotel on a coastal slope"
+    ],
+    "problem": [
+      "房子挨着房子要防火",
+      "想要传统的天际线",
+      "houses side by side must stop fire",
+      "a traditional skyline"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "house",
+      "low",
+      "courtyard"
+    ],
+    "storeys": [
+      1,
+      4
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "village",
+      "street",
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "roof.type": "gable",
+        "roof.pitch": [
+          26,
+          32
+        ]
+      }
+    },
+    {
+      "op": "gable_walls",
+      "shape": {
+        "one_of": [
+          "stepped",
+          "wok"
+        ]
+      },
+      "rise": [
+        1.0,
+        1.8
+      ],
+      "thickness": [
+        0.35,
+        0.5
+      ]
+    }
+  ],
+  "fixed": [
+    "墙白、屋面深色",
+    "white walls, a dark roof"
+  ],
+  "pairs_with": [
+    "open-courtyard",
+    "cloister-court"
+  ],
+  "conflicts_with": [
+    "planted-roof-terrace",
+    "walled-roof-terrace"
+  ],
+  "check": [
+    {
+      "measure": "wall_over_roof",
+      "min": 0.5,
+      "what": "the end walls rise over the roof",
+      "what_zh": "山墙高出屋面"
+    }
+  ],
+  "status": "ready",
+  "variants_missing": [
+    {
+      "op": "gable_walls.shape",
+      "what": "a plain triangle following the roof, rising 0.3-0.5 m over it and 0.3 m past the eaves (shape: plain; now stepped, curved or wok)",
+      "cases": 1
+    }
+  ],
+  "workaround": "The stepped, curved and wok-shaped gables run; for a plain gable just over the roof, use stepped with the lowest rise (0.5 m) or draw the triangle (Polyline, ExtrudeCrv).",
+  "workaround_zh": "阶梯、弧形、镬耳山墙都能做；素面三角只高出屋面一点的，现在用 stepped 取最低的 rise（0.5 m），或手画三角（Polyline + ExtrudeCrv）。",
+  "cases": [
+    {
+      "name": "Hongcun village houses",
+      "architects": "traditional Huizhou builders",
+      "year": "Ming and Qing",
+      "learned": "Stepped fire walls over each house give the village its rhythm against the hills."
+    },
+    {
+      "name": "Chen Clan Ancestral Hall",
+      "architects": "traditional Lingnan builders",
+      "year": "1888-1894",
+      "learned": "Tall curved gables over the halls are the hall's mark from the street."
+    },
+    {
+      "name": "Umoya Boutique Hotel",
+      "architects": "SkreinStudios",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1030531/umoya-boutique-hotel-skreinstudios",
+      "learned": "Plain white triangular gables a little above a metal roof with no eaves, the roof held between them."
+    }
+  ]
+}

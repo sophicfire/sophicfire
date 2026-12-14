@@ -1,0 +1,49 @@
+{
+ "id": "cn-chasing",
+ "hash": "44841a20c2c74f91",
+ "name": "Chinese chasing (zanke)",
+ "name_zh": "錾刻",
+ "kind": "style",
+ "metal": "Sterling silver 925",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 3.1299999999999999,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.0600000000000001,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.04,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 25.530000000000001,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 29.609999999999999
+}

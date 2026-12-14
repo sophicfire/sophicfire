@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- HidePt: a blue point struck through by a slash, its neighbours left as they are -->
+  <path d="M3.5 13 H20.5" stroke="#9AA0A8" stroke-width="1"/>
+  <circle cx="3.5" cy="13" r="2.1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <circle cx="20.5" cy="13" r="2.1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <circle cx="12" cy="13" r="3.4" fill="#1F6FEB" stroke="#2B2F36" stroke-width="1.1"/>
+  <path d="M6.5 20 L17.5 6" stroke="#2B2F36" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

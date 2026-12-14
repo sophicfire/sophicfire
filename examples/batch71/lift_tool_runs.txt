@@ -1,0 +1,13 @@
+# Card 71G example: the LiftScale tool (lift_tool.dnnodes saved with nodes op=save_tool) run three times.
+# Ids 1, 2, 3 are the box, the cylinder and the sphere of lift_tool_boxes.txt. SelID adds to the selection and a
+# tool leaves its results selected, so each run starts with SelNone.
+SelNone
+SelID 1
+LiftScale Height=500
+SelNone
+SelID 2
+LiftScale Height=1500 Size=Medium
+SelNone
+SelID 3
+LiftScale Height=3000 Size=Large
+SelNone

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.frame_world (card MTOOLS): Mirror in the world's frame: a leaning ellipsoid with the world's level and upright axes in red (Sophicfire's own, docs/commands/model_tools.md) -->
+  <ellipse cx="12" cy="13" rx="8" ry="4.6" transform="rotate(-30 12 13)" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1"/><path d="M3 13 H21" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 4 V22" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13" r="1.1" fill="#E8472B"/>
+</svg>

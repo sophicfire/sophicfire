@@ -1,0 +1,15 @@
+{
+ "id": "cui-kai",
+ "hash": "ba703619075c3503",
+ "name": "Cui Kai",
+ "name_zh": "崔愷",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "court_share: 0.0714, needs at least 0.08 (0.0086 short)"
+ ],
+ "fit": "style_fit cui-kai: 4 of 5 pass\n  FAIL court_share 0.0714 (at least 0.08) - courts inside the block; 0.0714, needs at least 0.08 (0.0086 short)\n  pass terraces 2 (at least 1) - roof terraces stepping back\n  pass window_ratio 0.112 (at most 0.3) - brick more than glass\n  pass wall_thickness 0.45 (at least 0.35) - deep brick walls\n  pass window_tall 1.72 (at least 1.3) - tall punched windows\n",
+ "seconds": 0.029999999999999999
+}

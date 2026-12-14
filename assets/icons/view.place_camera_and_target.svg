@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PlaceCameraAndTarget: a camera and a blue target joined by a dashed line -->
+  <rect x="1.5" y="4" width="7.2" height="5.2" rx="1" fill="#2B2F36"/><path d="M8.7 5.28 L11.9 3.6799999999999997 V9.52 L8.7 7.92 Z" fill="#1F6FEB"/><rect x="2.54" y="2.7199999999999998" width="2.4000000000000004" height="1.2800000000000002" fill="#2B2F36"/><path d="M12 8 L17.5 15.5" stroke="#1F6FEB" stroke-width="1.2" stroke-dasharray="1.5 1.2"/><circle cx="18" cy="17" r="2.6" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.4"/><path d="M13.9 17 H22.1 M18 12.9 V21.1" stroke="#1F6FEB" stroke-width="1.1"/>
+</svg>

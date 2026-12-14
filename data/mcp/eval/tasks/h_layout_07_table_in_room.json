@@ -1,0 +1,84 @@
+{
+ "id": "h_layout_07_table_in_room",
+ "category": "architecture",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has the walls of a room (one solid). Place a table, a box 1600 x 900 x 750 standing on the floor (z 0), in the middle of the room's inside, its long side parallel to the room's long walls.",
+ "setup": [
+  "Box 0,0,0 5400,4200,0 2800",
+  "Box 200,200,-10 5200,4000,-10 2820",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "label": "table centred in the room",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     1900,
+     1650,
+     0
+    ],
+    "size": [
+     1600,
+     900,
+     750
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "walls unchanged",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     5400,
+     4200,
+     2800
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "reference": [
+  "Box 1900,1650,0 3500,2550,0 750"
+ ],
+ "wrong": [
+  "Box 1800,1550,0 3400,2450,0 750"
+ ]
+}

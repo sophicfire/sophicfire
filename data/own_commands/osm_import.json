@@ -1,0 +1,14 @@
+{
+ "_note": "Card 45E (docs/commands/procedural_architecture.md, 地图导入): ImportOSM reads an OpenStreetMap XML file (.osm) the user downloaded as site context (buildings, roads, water, green; layers and user text; the earth location). At the end of the File menu and the File toolbar.",
+ "commands": [
+  {"id": "file.import_osm", "name": "ImportOSM", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.file", "name": "ImportOSM", "label": "Import OpenStreetMap...", "separator_before": true}
+ ],
+ "buttons": {
+  "tb.file": [
+   {"left": "file.import_osm", "right": null, "label": "Import an OpenStreetMap file (.osm) as site context", "right_label": null}
+  ]
+ }
+}

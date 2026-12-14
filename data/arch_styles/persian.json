@@ -1,0 +1,122 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "persian",
+  "parent": "neutral",
+  "about": {
+    "name": "Persian (Iranian Islamic)",
+    "name_zh": "波斯（伊朗伊斯兰）",
+    "period": "Seljuk to Qajar (11th - 19th century)",
+    "region": "Iran, Central Asia, Afghanistan",
+    "summary": "Courtyards with a great arched iwan in the middle of each side, pointed arches, tall portals, turquoise and blue tiled domes on drums, brick everywhere.",
+    "summary_zh": "四面正中各有一个大拱龛（伊旺）的院子，尖拱，高的门框，鼓座上的青绿和蓝色琉璃穹顶，到处是砖。",
+    "principles": [
+      "The four-iwan court: a rectangular courtyard with a great vaulted hall open on each side's axis.",
+      "Tall rectangular portal frames (pishtaq) around deep pointed arches; muqarnas half-domes inside them.",
+      "Domes on high drums, often double-shelled and bulbous, clad in glazed tile of turquoise and deep blue.",
+      "Brick laid in patterns, later sheathed in tile mosaic and inscription bands.",
+      "Gardens (chahar bagh) divided into four by water channels; desert houses with wind catchers."
+    ],
+    "architects": ["Ali Akbar Isfahani", "Shaykh Bahai", "Qavam al-Din Shirazi", "Ustad Ahmad Lahauri (trained in the tradition)"],
+    "keywords": [
+      "persian",
+      "iranian",
+      "iwan",
+      "pishtaq",
+      "muqarnas",
+      "isfahan",
+      "turquoise dome",
+      "chahar bagh",
+      "波斯",
+      "伊朗",
+      "伊旺",
+      "穆喀纳斯",
+      "伊斯法罕",
+      "青绿穹顶"
+    ],
+    "related": ["mughal", "moorish", "ottoman", "aiwang"],
+    "works": [
+      {
+        "name": "Shah Mosque (Imam Mosque)",
+        "year": "1611-1630",
+        "place": "Isfahan, Iran",
+        "features": [
+          "a four-iwan court turned to face Mecca",
+          "a bulbous blue-tiled dome on a tall drum",
+          "tile mosaic everywhere"
+        ]
+      },
+      {
+        "name": "Sheikh Lotfollah Mosque",
+        "year": "1603-1619",
+        "place": "Isfahan, Iran",
+        "features": ["a single domed chamber with a cream and blue dome", "no courtyard or minaret"]
+      },
+      {
+        "name": "Jameh Mosque of Isfahan",
+        "year": "8th - 17th century",
+        "place": "Isfahan, Iran",
+        "features": ["the first four-iwan plan", "brick domes and vaults of many periods"]
+      },
+      {
+        "name": "Bagh-e Fin and the Kashan houses",
+        "year": "16th - 19th century",
+        "place": "Kashan, Iran",
+        "features": ["sunken courtyards with pools", "wind catchers over the summer rooms"]
+      }
+    ],
+    "sources": ["General surveys of Islamic architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "module": 0.3,
+    "bay": 4.2,
+    "ground_height": 5.0,
+    "typical_height": 4.2,
+    "top_height": 4.2,
+    "wall": 0.9,
+    "window_shape": 1.8,
+    "ratios": ["golden", "root2", "1:2"],
+    "bay_rule": "odd"
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 8
+  },
+  "composition": {
+    "window_arch": "pointed",
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "solid",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.15,
+    "sill": 1.2,
+    "cornice": 0.2,
+    "cornice_height": 0.5
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": ["iwan", "pointed-arcade", "dome-onion", "mashrabiya"],
+    "_gaps": ["iwans on the court axes (49C places one, on the entrance front)", "muqarnas", "tile mosaic", "wind catchers"]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.8
+  },
+  "materials": {
+    "wall": {"name": "buff brick", "colour": "#c9a57a"},
+    "base": {"name": "stone", "colour": "#a99475"},
+    "trim": {"name": "turquoise glazed tile", "colour": "#2f8e9a"},
+    "roof": {"name": "lime-plastered flat roof", "colour": "#d9c9aa"},
+    "dome": {"name": "turquoise tile dome", "colour": "#2a8fa0"},
+    "frame": {"name": "carved timber", "colour": "#5a3f2b"},
+    "glass": {"name": "coloured glass", "colour": "#2c5d79", "transparency": 0.3},
+    "plinth": {"name": "stone", "colour": "#9e8a6d"},
+    "prompt": "Persian mosque courtyard, tall iwan portals, turquoise and cobalt tiled dome, buff brick, reflecting pool, blue hour"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

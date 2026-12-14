@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- sketch.sketch_window (DNURBS's own): a wall seen at an angle, a window hole through it (the far side showing) with a blue frame -->
+  <path d="M2 5 L16 3 V21 L2 19 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M16 3 L21 5 V19 L16 21 Z" fill="#C9C6BE" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M5 9.5 L12.5 8.6 V14.6 L5 15 Z" fill="#9FB8CF" stroke="#1E78D2" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M8.7 9.1 V14.8 M5 12.3 H12.5" stroke="#1E78D2" stroke-width="1"/>
+</svg>

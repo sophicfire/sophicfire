@@ -1,0 +1,16 @@
+{
+ "id": "dong-gong",
+ "hash": "ee71f9b32a9e8743",
+ "name": "Dong Gong (Vector Architects)",
+ "name_zh": "董功（直向建筑）",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "window_ratio: 0.336, needs at least 0.4 (0.064 short)",
+  "eave_overhang: 0.03, needs at least 1 (0.97 short)"
+ ],
+ "fit": "style_fit dong-gong: 2 of 4 pass\n  FAIL window_ratio 0.336 (at least 0.4) - a full glass wall toward the view; 0.336, needs at least 0.4 (0.064 short)\n  pass cantilever 4.66 (at least 2) - floor plates slide out past the floor below\n  FAIL eave_overhang 0.03 (at least 1) - thin plates reach out over the glass; 0.03, needs at least 1 (0.97 short)\n  pass roof_pitch 0 (at most 3) - flat plates, no pitched roof\n",
+ "seconds": 0
+}

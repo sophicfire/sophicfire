@@ -1,0 +1,252 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "model.block.instance",
+  "trees.item"
+ ],
+ "case_global": 14304,
+ "seed": 1,
+ "shrink_tries": 14,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "model.block.instance",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {},
+     "mods": {
+      "in": {
+       "Plane": [
+        "graft"
+       ],
+       "Scale": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 6,
+     "kind": "trees.item",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Name",
+     "to": 6,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "model.block.instance",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Definition": [
+       {
+        "n": 7.0
+       }
+      ],
+      "Scale": [
+       {
+        "n": -1e-09
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Plane": [
+        "graft"
+       ],
+       "Scale": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 2,
+     "kind": "x.cloud_contour",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Point": [
+       {
+        "p": [
+         100.0,
+         10.0,
+         0
+        ]
+       }
+      ],
+      "Direction": [
+       {
+        "v": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "Thickness": [
+       {
+        "i": -5
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "colour.xyz",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Alpha": [
+       {
+        "n": 3.0
+       }
+      ],
+      "Z": [
+       {
+        "n": 2.5
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "phys.ground",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 5,
+     "kind": "learn.linear",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "At": [
+       {
+        "n": 2.5
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "trees.item",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Path": [
+       {
+        "t": "1/0"
+       }
+      ],
+      "Wrap": [
+       {
+        "b": false
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Name",
+     "to": 2,
+     "in": "Cloud"
+    },
+    {
+     "from": 1,
+     "out": "Instance",
+     "to": 2,
+     "in": "Point"
+    },
+    {
+     "from": 1,
+     "out": "Name",
+     "to": 2,
+     "in": "Thickness"
+    },
+    {
+     "from": 1,
+     "out": "Name",
+     "to": 3,
+     "in": "Y"
+    },
+    {
+     "from": 1,
+     "out": "Instance",
+     "to": 3,
+     "in": "Z"
+    },
+    {
+     "from": 1,
+     "out": "Instance",
+     "to": 4,
+     "in": "Points"
+    },
+    {
+     "from": 2,
+     "out": "Curves",
+     "to": 4,
+     "in": "Hard"
+    },
+    {
+     "from": 3,
+     "out": "Colour",
+     "to": 5,
+     "in": "X"
+    },
+    {
+     "from": 2,
+     "out": "Curves",
+     "to": 5,
+     "in": "At"
+    },
+    {
+     "from": 1,
+     "out": "Name",
+     "to": 6,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 5,
+    "input": "X",
+    "v": "inf"
+   }
+  ]
+ }
+}

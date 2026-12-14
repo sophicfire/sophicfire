@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchOffset (DNURBS's own, sketch_edit_tools.md decision 4): a light face lying flat with a blue ring of edges offset inside it -->
+  <path d="M2 14 L12 19 L22 14 L12 9 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M6.4 14 L12 16.8 L17.6 14 L12 11.2 Z" fill="#E4E2DC" stroke="#1E78D2" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M12 9 V5 M12 3 L10.4 5 H13.6 Z" fill="#1E78D2" stroke="#1E78D2" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M12 11.2 V9.4" stroke="#1E78D2" stroke-width="1" stroke-dasharray="1 1"/>
+</svg>

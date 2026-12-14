@@ -1,0 +1,13 @@
+{
+ "id": "luis-barragan",
+ "hash": "ffa2d2adaad1c538",
+ "name": "Luis Barragán",
+ "name_zh": "路易斯·巴拉甘",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit luis-barragan: 5 of 5 pass\n  pass wall_beyond_mass 6.46 (at least 1) - free-standing coloured walls extend beyond the house\n  pass window_ratio 0 (at most 0.15) - big blank walls, few windows\n  pass court_share 0.156 (at least 0.1) - a walled patio open to the sky\n  pass roof_pitch 0 (at most 2) - flat roofs behind parapets\n  pass eave_overhang 0 (at most 0.2) - no eaves at the roof's edge\n",
+ "seconds": 0.01
+}

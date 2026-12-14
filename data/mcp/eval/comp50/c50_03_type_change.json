@@ -1,0 +1,25 @@
+{
+ "id": "c50_03_type_change",
+ "category": "comp50",
+ "source": "card 50D (docs/commands/batch50_components.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": ["run_script", "run_code"],
+ "prompt": "模型是毫米。体块（id 1）上有 6 扇 B 型窗（构件类型 win-b，名字 Window_B），南、北立面各 3 扇。把 B 型窗这个类型的框宽改成 120 毫米、玻璃厚改成 12 毫米，让所有 B 型窗一起更新；然后把南立面上那 3 扇换成落地窗类型 facade-french，位置和尺寸不变。",
+ "setup": [
+  "Box 0,0,0 20000,10000,0 9000",
+  "ComponentType Duplicate=arch-window As=win-b Name=Window_B",
+  "PlaceComponent Type=win-b Host=1 Mode=Facade Corner=0 S=3000 Z=900 Width=1200 Height=1600",
+  "PlaceComponent Type=win-b Host=1 Mode=Facade Corner=0 S=8000 Z=900 Width=1200 Height=1600",
+  "PlaceComponent Type=win-b Host=1 Mode=Facade Corner=0 S=13000 Z=900 Width=1200 Height=1600",
+  "PlaceComponent Type=win-b Host=1 Mode=Facade Corner=2 S=3000 Z=900 Width=1200 Height=1600",
+  "PlaceComponent Type=win-b Host=1 Mode=Facade Corner=2 S=8000 Z=900 Width=1200 Height=1600",
+  "PlaceComponent Type=win-b Host=1 Mode=Facade Corner=2 S=13000 Z=900 Width=1200 Height=1600"
+ ],
+ "reference": [
+  {"tool": "run_command", "args": {"command": "ComponentType Edit=win-b FrameWidth=120 Glass=12"}},
+  {"tool": "select", "args": {"ids": [2, 3, 4]}},
+  {"tool": "run_command", "args": {"command": "ArchSet Type=facade-french Enter"}}
+ ]
+}

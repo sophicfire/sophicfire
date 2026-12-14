@@ -1,0 +1,82 @@
+{
+ "id": "n_arch_04_hip_roof",
+ "category": "architecture",
+ "source": "new (batch 30)",
+ "prompt": "A block building 8000 x 6000 x 3000 from the origin with a hip roof sloping 30 degrees on all four sides and overhanging 500.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "building",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     8000,
+     6000,
+     3000
+    ],
+    "tol": 2
+   },
+   {
+    "label": "roof",
+    "kind": "Brep",
+    "min_range": [
+     [
+      -520,
+      -480
+     ],
+     [
+      -520,
+      -480
+     ],
+     [
+      2700,
+      3010
+     ]
+    ],
+    "max_range": [
+     [
+      8480,
+      8520
+     ],
+     [
+      6480,
+      6520
+     ],
+     [
+      4800,
+      5200
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SketchRectangle Pull=Yes 0,0,0 8000,6000 3000",
+  "SketchHipRoof Pitch=30 Overhang=500",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     4000,
+     3000,
+     3000
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

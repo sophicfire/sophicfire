@@ -1,0 +1,7 @@
+{
+ "_note": "Card 48C (docs/commands/grammar.md, docs/commands/batch48_rule_geometry.md): Grammar loads a shape grammar (data/grammars, or JSON) and steps, runs, undoes and replays its derivation; the lines and the trimmed bars go in the document. IceRay makes an ice-ray lattice panel in one go (the ice-ray grammar, bars with a frame, flat or extruded).",
+ "commands": [
+  {"id": "curve.grammar", "name": "Grammar", "status": "done"},
+  {"id": "curve.ice_ray", "name": "IceRay", "status": "done"}
+ ]
+}

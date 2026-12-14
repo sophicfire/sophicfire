@@ -1,0 +1,50 @@
+{
+  "_note": "docs/commands/differential_growth.md (batch 18): DiffGrowth (a planar curve grown live) and GrowthRibbon (a wavy strip lofted on a curve), under Curve > Generative and on a Generative tab after Surface Tools. Other generative commands join the tab with \"buttons\": {\"tb.generative\": [...]} in their own file (FoldedShell).",
+  "commands": [
+    {
+      "id": "curve.diff_growth",
+      "name": "DiffGrowth",
+      "status": "done"
+    },
+    {
+      "id": "surface.growth_ribbon",
+      "name": "GrowthRibbon",
+      "status": "done"
+    }
+  ],
+  "menus": [
+    {
+      "id": "menu.curve_generative",
+      "label": "Generative",
+      "parent": "menu.curve",
+      "separator_before": true,
+      "items": [
+        {
+          "name": "DiffGrowth",
+          "label": "Differential Growth"
+        },
+        {
+          "name": "GrowthRibbon",
+          "label": "Growth Ribbon"
+        }
+      ]
+    }
+  ],
+  "toolbar_tabs": [
+    {
+      "id": "tb.generative",
+      "label": "Generative",
+      "after": "tb.surface_tools",
+      "buttons": [
+        {
+          "name": "DiffGrowth",
+          "label": "Differential growth: a curve grows live and folds like coral (drag disturbs, Space pauses)"
+        },
+        {
+          "name": "GrowthRibbon",
+          "label": "Growth ribbon: a wavy strip standing on a curve, one surface"
+        }
+      ]
+    }
+  ]
+}

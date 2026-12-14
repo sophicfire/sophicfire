@@ -1,0 +1,309 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_y"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_x"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_y"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "surface"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 15
+     }
+    ]
+   },
+   "props": {
+    "name": "u_count"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 908,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 14
+     }
+    ]
+   },
+   "props": {
+    "name": "v_count"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "srf.divide",
+   "x": 780,
+   "y": 458,
+   "props": {
+    "name": "divide"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "curve.ellipse",
+   "x": 0,
+   "y": 1816,
+   "values": {
+    "Radius 1": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Radius 2": [
+     {
+      "n": 0.12
+     }
+    ]
+   },
+   "props": {
+    "name": "leaf_outline"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "xf.move",
+   "x": 1040,
+   "y": 1216,
+   "props": {
+    "name": "place"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 8,
+   "in": "Surface"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 8,
+   "in": "U Count"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "V Count"
+  },
+  {
+   "from": 9,
+   "out": "Ellipse",
+   "to": 10,
+   "in": "Geometry"
+  },
+  {
+   "from": 8,
+   "out": "Points",
+   "to": 10,
+   "in": "Motion"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Divide",
+   "members": [6, 7, 8],
+   "note": "U and V counts.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Copies",
+   "members": [9, 10],
+   "note": "The curve at the origin moved to each point.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

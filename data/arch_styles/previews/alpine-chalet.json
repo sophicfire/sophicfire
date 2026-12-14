@@ -1,0 +1,13 @@
+{
+ "id": "alpine-chalet",
+ "hash": "d5ba29744d230ce0",
+ "name": "Alpine chalet",
+ "name_zh": "阿尔卑斯木屋",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.02
+}

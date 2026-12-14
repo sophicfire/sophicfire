@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Star: a blue five-pointed star round an ink centre -->
+  <path d="M12.00 2.80 L9.53 9.40 L2.49 9.71 L8.01 14.10 L6.12 20.89 L12.00 17.00 L17.88 20.89 L15.99 14.10 L21.51 9.71 L14.47 9.40 Z" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="12.00" cy="12.80" r="1.4" fill="#2B2F36"/>
+</svg>

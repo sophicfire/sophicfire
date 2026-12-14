@@ -1,0 +1,71 @@
+{
+ "id": "a_hard_08_podium_tower_fillet_union",
+ "judgement": true,
+ "setup": [
+  "Box 0,0,0 60000,40000,0 8000",
+  "Box 20000,12000,0 40000,28000,0 60000"
+ ],
+ "prompt": "The model holds a podium (60000 x 40000 x 8000) and a tower block standing in it (20000 x 16000 in plan, 60000 high). Join them into one closed solid with the inside corner where the tower meets the podium's roof rounded all round by a fillet of radius 1500 (a smooth junction); every other edge stays sharp.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "one solid, the junction filleted 1500",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     60000,
+     40000,
+     60000
+    ],
+    "tol": 1,
+    "volume": [
+     35840000000000,
+     35900000000000.0
+    ],
+    "has_faces": [
+     {
+      "label": "radius 1500 rounds at the podium roof",
+      "radius": {
+       "value": 1500,
+       "tol": 2
+      },
+      "center_range": [
+       null,
+       null,
+       [
+        8000,
+        9600
+       ]
+      ],
+      "count": [
+       4,
+       null
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion Fillet=1500"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

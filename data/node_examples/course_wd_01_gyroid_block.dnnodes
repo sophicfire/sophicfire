@@ -1,0 +1,311 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 20
+     }
+    ],
+    "Z": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "centre"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "box_plane"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 80
+     }
+    ],
+    "Y": [
+     {
+      "n": 40
+     }
+    ],
+    "Z": [
+     {
+      "n": 40
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 60
+     }
+    ],
+    "Min": [
+     {
+      "n": 2
+     }
+    ],
+    "Value": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "cell"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "thickness"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 600,
+   "values": {
+    "Max": [
+     {
+      "n": 160
+     }
+    ],
+    "Min": [
+     {
+      "n": 16
+     }
+    ],
+    "Value": [
+     {
+      "n": 64
+     }
+    ]
+   },
+   "props": {
+    "name": "resolution"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "sdf.tpms",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Type": [
+     {
+      "t": "gyroid"
+     }
+    ]
+   },
+   "props": {
+    "name": "gyroid"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "sdf.mesh",
+   "x": 780,
+   "y": 908,
+   "props": {
+    "name": "mesh"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "slider",
+   "x": 0,
+   "y": 1658,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "smooth_steps"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "mesh.smooth",
+   "x": 1040,
+   "y": 908,
+   "values": {
+    "Strength": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "smoothed"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "mesh.loop",
+   "x": 1300,
+   "y": 908,
+   "values": {
+    "Level": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "finer"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 7,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 7,
+   "in": "Size"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 7,
+   "in": "Cell"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 7,
+   "in": "Thickness"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 7,
+   "in": "Resolution"
+  },
+  {
+   "from": 7,
+   "out": "SDF",
+   "to": 8,
+   "in": "SDF"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 8,
+   "in": "Resolution"
+  },
+  {
+   "from": 8,
+   "out": "Mesh",
+   "to": 10,
+   "in": "Mesh"
+  },
+  {
+   "from": 9,
+   "out": "Value",
+   "to": 10,
+   "in": "Iterations"
+  },
+  {
+   "from": 10,
+   "out": "Mesh",
+   "to": 11,
+   "in": "Mesh"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Gyroid",
+   "members": [1, 2, 3, 4, 5, 6, 7],
+   "note": "cos x sin y + cos y sin z + cos z sin x = 0 as a sheet 1 thick, cell 20, in an 80 x 40 x 40 box (the original evaluated the formula on a grid of points and took the iso-surface per cell, then arrayed the cell).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Mesh",
+   "members": [8, 9, 10, 11],
+   "note": "Meshed, smoothed (Laplacian), subdivided once (triangles).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

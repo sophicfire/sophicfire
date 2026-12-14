@@ -1,0 +1,31 @@
+{
+ "id": "n_subd_05_subdivide",
+ "category": "subd",
+ "source": "new (batch 30)",
+ "prompt": "A SubD box from 0,0,0 to 10,10,10 with 1 x 1 x 1 faces, subdivided once (four times the faces).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "faces": 24
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=1 YFaces=1 ZFaces=1 0,0,0 10,10,0 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Subdivide"
+ ]
+}

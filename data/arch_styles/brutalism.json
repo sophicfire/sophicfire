@@ -1,0 +1,264 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "brutalism",
+  "parent": "modernist",
+  "about": {
+    "name": "Brutalism (raw concrete masses)",
+    "name_zh": "粗野主义（清水混凝土的体块）",
+    "period": "1950-1980",
+    "region": "International",
+    "summary": "Heavy raw concrete with the marks of its formwork, deep sun breakers, upper floors overhanging a recessed base, massive columns, few deep windows.",
+    "summary_zh": "粗重的清水混凝土，看得见模板的印子，很深的遮阳格，上面几层压过退进去的底层，粗大的柱子，少而深的窗。",
+    "principles": [
+      "Materials as found: concrete left raw with board marks, brick and services exposed.",
+      "Big legible masses: the heavy upper body cantilevered over a recessed or open ground floor.",
+      "Deep sun breakers and window reveals carve the facade into light and shadow.",
+      "Honesty of structure and of how people move: streets in the air, stair towers expressed."
+    ],
+    "architects": [
+      "Le Corbusier (late period)",
+      "Alison and Peter Smithson",
+      "Paul Rudolph",
+      "Ernő Goldfinger",
+      "Denys Lasdun",
+      "Marcel Breuer (late)",
+      "Kenzo Tange",
+      "Lina Bo Bardi",
+      "Gottfried Böhm"
+    ],
+    "keywords": [
+      "brutalism",
+      "brutalist",
+      "beton brut",
+      "raw concrete",
+      "exposed concrete",
+      "board-marked",
+      "heavy",
+      "粗野主义",
+      "清水混凝土",
+      "野兽派",
+      "混凝土"
+    ],
+    "related": [
+      "metabolism",
+      "modernist",
+      "critical-regionalism"
+    ],
+    "works": [
+      {
+        "name": "Unité d'Habitation",
+        "year": "1952",
+        "place": "Marseille",
+        "features": [
+          "A long concrete slab on massive tapering pilotis, deep loggias with coloured side walls, a roof terrace with sculptural vents"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 0.5
+              }
+            ]
+          },
+          "elements": {
+            "column": 1.6
+          }
+        }
+      },
+      {
+        "name": "Barbican Estate",
+        "year": "1982",
+        "place": "London",
+        "features": [
+          "Towers and terraces of bush-hammered concrete round lakes and gardens, rounded balcony edges"
+        ]
+      },
+      {
+        "name": "Boston City Hall",
+        "year": "1968",
+        "place": "Boston",
+        "features": [
+          "An inverted ziggurat: the upper floors on rows of deep precast fins overhang a brick plaza"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 2,
+                "depth": 3,
+                "sides": "all"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Trellick Tower",
+        "year": "1972",
+        "place": "London",
+        "features": [
+          "A slab of flats with a separate service tower linked by bridges every few floors"
+        ]
+      },
+      {
+        "name": "SESC Pompéia",
+        "year": "1986",
+        "place": "São Paulo",
+        "features": [
+          "Concrete sports towers joined by bridges, windows as rough holes, beside an old factory"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of post-war architecture and writings on the New Brutalism (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.2,
+    "ground_height": 5.0,
+    "typical_height": 3.2,
+    "top_height": 3.6,
+    "slab": 0.35,
+    "wall": 0.45,
+    "window_shape": 1.2,
+    "ratios": [
+      "modulor"
+    ]
+  },
+  "massing": {
+    "top": "overhang",
+    "top_depth": 2.0,
+    "top_storeys": 2,
+    "ops": [
+      {
+        "op": "pilotis",
+        "storeys": 1,
+        "depth": 2.0
+      },
+      {
+        "op": "cantilever",
+        "storeys": 2,
+        "depth": 1.5,
+        "sides": "S N"
+      }
+    ]
+  },
+  "composition": {
+    "entry": "recess",
+    "facade": "windows",
+    "window": "punched",
+    "window_ratio": 0.3,
+    "corners": "solid",
+    "ends": "solid",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "column": 1.1,
+    "list": [
+      "pilotis",
+      "brise-soleil",
+      "board-marked-concrete"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.2
+  },
+  "materials": {
+    "wall": {
+      "name": "board-marked concrete",
+      "colour": "#8e8b85"
+    },
+    "trim": {
+      "name": "raw concrete fins",
+      "colour": "#9a978f"
+    },
+    "column": {
+      "name": "raw concrete",
+      "colour": "#85827b"
+    },
+    "slab": {
+      "name": "raw concrete",
+      "colour": "#8a877f"
+    },
+    "frame": {
+      "name": "dark timber",
+      "colour": "#3a3026"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#2d3438",
+      "transparency": 0.35
+    },
+    "core": {
+      "name": "raw concrete",
+      "colour": "#7e7b74"
+    },
+    "roof": {
+      "name": "concrete",
+      "colour": "#7f7c76"
+    },
+    "prompt": "raw board-marked concrete, deep egg-crate sun breakers, heavy columns, strong raking shadows, grey sky"
+  },
+  "site": {
+    "grounding": "pilotis"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_thickness",
+        "min": 0.4,
+        "what": "heavy concrete walls",
+        "what_zh": "厚重的混凝土墙"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "solid outweighs glass",
+        "what_zh": "实多于虚"
+      },
+      {
+        "measure": "reveal_depth",
+        "min": 0.4,
+        "what": "deep-set openings",
+        "what_zh": "深凹的洞口"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat tops on the blocks",
+        "what_zh": "平顶"
+      },
+      {
+        "measure": "cantilever",
+        "min": 1,
+        "what": "heavy upper masses jut out",
+        "what_zh": "厚重的上部体块挑出"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "stacked_cantilevers",
+        "name": "heavy blocks cantilevered",
+        "mode": "shift",
+        "every": 2,
+        "shift": 3
+      },
+      {
+        "op": "louvres",
+        "name": "deep concrete egg-crate",
+        "orientation": "eggcrate",
+        "depth": 1.0,
+        "thickness": 0.25,
+        "spacing": 2
+      }
+    ]
+  }
+}

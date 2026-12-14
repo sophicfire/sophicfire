@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchOnSurface: a light grey curved surface with a freehand blue stroke on it and an ink pen tip -->
+  <path d="M2 11 C7 8 12 12.5 18 9.5 L21.5 20 C15.5 22.5 9 18.5 3.5 21.5 Z" fill="#D9DCE1" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M5 18.5 C6.3 15 7.8 14.2 9 16 C10.2 17.8 11.6 18 12.8 15.4 C13.6 13.6 14.4 13 15.3 13.6" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.3 13.6 L16.6 9.6 L20.4 5.8 L21.2 6.6 L17.4 10.4 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+</svg>

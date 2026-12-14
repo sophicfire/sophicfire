@@ -1,0 +1,171 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "huizhou",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Huizhou (Hui style)",
+    "name_zh": "徽派",
+    "period": "Ming and Qing",
+    "region": "Southern Anhui (Huizhou), Wuyuan",
+    "summary": "Tall white walls with stepped horse-head gables, small high windows, dark tile, a narrow light well inside; carved brick, wood and stone.",
+    "summary_zh": "高高的白墙，层层跌落的马头墙，小而高的窗，黛瓦，里面一个窄天井；砖雕、木雕、石雕。",
+    "principles": [
+      "Introverted two-storey houses: high blank white walls outside, life round a narrow skylit well (tianjing) inside.",
+      "Stepped firewall gables (horse-head walls) rise above the roofs, capped with little tiled copings.",
+      "Windows are few, small and high on the outside; the entrance has a carved brick gate hood.",
+      "Inside, timber frames and galleries face the well; roofs slope in so rain falls into it (wealth flows in).",
+      "Villages huddle close along streams; the stepped gables make a rhythmic skyline."
+    ],
+    "architects": [],
+    "keywords": [
+      "huizhou",
+      "hui style",
+      "horse-head wall",
+      "matouqiang",
+      "tianjing",
+      "white wall",
+      "anhui",
+      "徽派",
+      "徽州",
+      "马头墙",
+      "粉墙黛瓦",
+      "天井",
+      "西递",
+      "宏村"
+    ],
+    "related": ["jiangnan", "chinese-courtyard", "lingnan"],
+    "works": [
+      {
+        "name": "Hongcun village",
+        "year": "Ming and Qing",
+        "place": "Yi County, Anhui",
+        "features": ["houses round a crescent pond", "water channels running past every door"]
+      },
+      {
+        "name": "Xidi village, Hu family houses",
+        "year": "Ming and Qing",
+        "place": "Yi County, Anhui",
+        "features": ["stepped gables along narrow lanes", "carved gate hoods and memorial arch"]
+      },
+      {
+        "name": "Chengkan, Luo Dongshu ancestral hall",
+        "year": "1539-1617",
+        "place": "Huizhou, Anhui",
+        "features": ["a large ancestral hall with carved beams and a deep rear hall"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.8,
+    "typical_height": 3.2,
+    "top_height": 3.2,
+    "wall": 0.4,
+    "window_shape": 1.1
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 7
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.08,
+    "sill": 1.6,
+    "ends": "solid",
+    "symmetry": true
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["horse-head-wall", "tile-rolls", "leak-window"],
+    "_gaps": ["carved brick gate hood", "tianjing (light well) smaller than a courtyard"]
+  },
+  "roof": {
+    "curve": 0.3,
+    "type": "gable",
+    "pitch": 28,
+    "overhang": 0.4,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "white lime plaster", "colour": "#f1efe9"},
+    "base": {"name": "grey stone", "colour": "#9d9a94"},
+    "trim": {"name": "black tile coping", "colour": "#3a3c3d"},
+    "roof": {"name": "dark grey tile", "colour": "#3f4245"},
+    "frame": {"name": "dark timber", "colour": "#3e3128"},
+    "glass": {"name": "dark opening", "colour": "#2a2b2c", "transparency": 0.2},
+    "plinth": {"name": "granite", "colour": "#a19e97"},
+    "prompt": "Huizhou village, white walls and stepped horse-head gables, black tile, misty mountains, reflections in a pond"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.3,
+    "plinth_margin": 0.3,
+    "terrain": "waterside"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_over_roof",
+        "min": 0.5,
+        "what": "stepped gable walls rising over the roof",
+        "what_zh": "马头墙高出屋面"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 35,
+        "what": "pitched tile roofs",
+        "what_zh": "瓦坡屋面"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.1,
+        "what": "high blank whitewashed walls, few small windows",
+        "what_zh": "高大的白墙，只有少量小窗"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.03,
+        "what": "a sky-well inside the house",
+        "what_zh": "房子里有天井"
+      },
+      {
+        "measure": "court_depth",
+        "min": 0.8,
+        "what": "the sky-well narrow and deep: the eaves as high as it is wide or higher",
+        "what_zh": "天井窄而深：檐口不低于天井的宽"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "skywell",
+    "storeys": 2,
+    "storeys_min": 2,
+    "storeys_max": 3,
+    "court_share": 0.08,
+    "size_min": 9,
+    "size_max": 16,
+    "what": "a compact two-storey house of high walls round a narrow sky-well",
+    "what_zh": "两层的天井院，高墙围着一口窄天井"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "name": "a narrow light well",
+        "size": 0.25
+      },
+      {
+        "op": "deep_openings",
+        "name": "small high windows",
+        "shape": "square",
+        "size": 0.7,
+        "spacing": 5,
+        "wall": 0.4
+      }
+    ]
+  }
+}

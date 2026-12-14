@@ -1,0 +1,271 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "tree.explode",
+  "trees.item"
+ ],
+ "case_global": 21257,
+ "seed": 1,
+ "shrink_tries": 14,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 5,
+     "kind": "tree.explode",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {},
+     "mods": {
+      "in": {
+       "Tree": [
+        "reverse"
+       ]
+      }
+     }
+    },
+    {
+     "id": 6,
+     "kind": "trees.item",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 5,
+     "out": "Branch 2",
+     "to": 6,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "curve.arc",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "End Angle": [
+       {
+        "n": 1e-300
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Radius": [
+        "reverse"
+       ]
+      }
+     }
+    },
+    {
+     "id": 2,
+     "kind": "phys.anchor",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "mods": {
+      "in": {
+       "Strength": [
+        "reverse"
+       ]
+      }
+     }
+    },
+    {
+     "id": 3,
+     "kind": "disp.dim_line",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Offset": [
+       {
+        "t": "abc"
+       }
+      ],
+      "Size": [
+       {
+        "n": -1e+300
+       },
+       {
+        "n": -1e+300
+       },
+       {
+        "n": 1000000000.0
+       },
+       {
+        "n": 0.001
+       },
+       {
+        "n": 1e+300
+       },
+       {
+        "n": 10.0
+       }
+      ],
+      "Plane": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "Colour": [
+       {
+        "n": 0.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "maths.smaller",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 5,
+     "kind": "tree.explode",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Tree": [
+       {
+        "n": 10.0
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Tree": [
+        "reverse"
+       ]
+      }
+     }
+    },
+    {
+     "id": 6,
+     "kind": "trees.item",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Tree": [
+       {
+        "n": 1e+300
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "grp.merge",
+     "x": 1320,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Arc",
+     "to": 2,
+     "in": "Target"
+    },
+    {
+     "from": 1,
+     "out": "Length",
+     "to": 2,
+     "in": "Strength"
+    },
+    {
+     "from": 1,
+     "out": "Length",
+     "to": 3,
+     "in": "Line"
+    },
+    {
+     "from": 1,
+     "out": "Length",
+     "to": 3,
+     "in": "Offset"
+    },
+    {
+     "from": 1,
+     "out": "Arc",
+     "to": 3,
+     "in": "Colour"
+    },
+    {
+     "from": 1,
+     "out": "Length",
+     "to": 4,
+     "in": "B"
+    },
+    {
+     "from": 5,
+     "out": "Branch 2",
+     "to": 6,
+     "in": "Path"
+    },
+    {
+     "from": 1,
+     "out": "Arc",
+     "to": 7,
+     "in": "Group A"
+    },
+    {
+     "from": 5,
+     "out": "Branch 2",
+     "to": 7,
+     "in": "Group B"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 2,
+    "input": "Point",
+    "v": "emptyitem"
+   },
+   {
+    "node": 3,
+    "input": "Text",
+    "v": "emptyitem"
+   },
+   {
+    "node": 6,
+    "input": "Index",
+    "v": "-inf"
+   }
+  ]
+ }
+}

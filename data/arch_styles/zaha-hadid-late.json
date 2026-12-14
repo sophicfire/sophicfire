@@ -1,0 +1,241 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Zaha Hadid's late continuous-flow period. Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "zaha-hadid-late",
+  "parent": "zaha-hadid",
+  "about": {
+    "name": "Zaha Hadid, late period (continuous flow)",
+    "name_zh": "扎哈·哈迪德后期（连续流动）",
+    "aliases": [
+      "Zaha Hadid late",
+      "late Zaha Hadid",
+      "Zaha Hadid parametric period",
+      "扎哈后期",
+      "扎哈·哈迪德后期",
+      "扎哈晚期"
+    ],
+    "period": "2000-2016",
+    "region": "Worldwide",
+    "summary": "Smooth white continuous shells where ground, wall and roof are one surface, rounded plans, horizontal bands sweeping round corners, glass set in long curving slots.",
+    "summary_zh": "光滑的白色连续壳体，地面、墙与屋顶是同一张曲面，圆角平面，水平条带绕过转角，玻璃嵌在长长的弧形开口里。",
+    "differs": "A smooth white shell where ground, wall and roof are one surface, banded by wide flush strips and opened by a central atrium. Against her early work there are no shards or canopies; against her main manner the bands are flush and wide and the form is lower and rounder.",
+    "differs_zh": "光滑的白色壳，地面、墙、屋顶是一个面，被宽而齐平的横带划过，中间开一个中庭。和早期比没有碎片和雨棚；和她的主要手法比，横带宽而齐平，形体更低更圆。",
+    "principles": [
+      "One continuous surface: the ground rises into the wall and folds over as the roof.",
+      "Round every corner; the plan is a smooth blob or a set of rounded petals.",
+      "Floors become bands that wrap round the building and stretch and narrow with the flow.",
+      "Glass fills the long curving gaps between bands rather than standing as a wall.",
+      "Designed and built with digital tools; panels vary along the curve."
+    ],
+    "architects": [
+      "Zaha Hadid",
+      "Patrik Schumacher"
+    ],
+    "keywords": [
+      "late zaha",
+      "zaha hadid late",
+      "heydar aliyev",
+      "galaxy soho",
+      "wangjing soho",
+      "guangzhou opera house",
+      "扎哈后期",
+      "盖达尔·阿利耶夫中心",
+      "银河soho",
+      "望京soho",
+      "广州大剧院"
+    ],
+    "related": [
+      "zaha-hadid",
+      "zaha-hadid-early",
+      "parametric",
+      "toyo-ito"
+    ],
+    "works": [
+      {
+        "name": "Heydar Aliyev Center",
+        "year": "2012",
+        "place": "Baku",
+        "features": [
+          "A white surface rising from the plaza and folding continuously into walls and roof, no edge between them"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "S=curtain N=none E=none W=curtain",
+            "window_ratio": 0.4
+          },
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "fine bands on a white shell",
+                "depth": 0.2,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Galaxy SOHO",
+        "year": "2012",
+        "place": "Beijing",
+        "features": [
+          "Four rounded domed volumes linked by bridges, wrapped in continuous white bands at every floor with ribbon glass between"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "atrium",
+                "name": "courts between the volumes",
+                "size": 0.4
+              },
+              {
+                "op": "floor_ledges",
+                "name": "white bands round domed volumes",
+                "depth": 0.4,
+                "thickness": 0.6
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Guangzhou Opera House",
+        "year": "2010",
+        "place": "Guangzhou",
+        "features": [
+          "Two pebble-like volumes in dark granite and white stone on the river bank, faceted glass in the folds"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "dark grey granite",
+              "colour": "#4d4d4c"
+            }
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "folded stone and glass bands",
+                "depth": 0.3,
+                "thickness": 0.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Wangjing SOHO",
+        "year": "2014",
+        "place": "Beijing",
+        "features": [
+          "Three tall curving towers like fish or mountains, banded in white aluminium strips that twist up their glass"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.7
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "white bands on curving towers",
+                "depth": 0.4,
+                "thickness": 0.5
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "The architect's published talks and monographs (principles only)",
+      "Writings on parametric design by the office (principles only)"
+    ]
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "sweep",
+      "sections": 10,
+      "rise": 1.0,
+      "width": 1.0,
+      "swell": 0.3,
+      "sway": 6,
+      "top": 0.2,
+      "twist": 40
+    }
+  },
+  "composition": {
+    "facade": "curtainwall",
+    "window": "ribbon",
+    "window_ratio": 0.45,
+    "corners": "window",
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "cantilever-slab"
+    ],
+    "_gaps": [
+      "bands that vary in width along the flow"
+    ]
+  },
+  "materials": {
+    "prompt": "a smooth white continuous shell rising from the plaza into walls and roof, horizontal white bands sweeping round rounded corners, long curving glass slots, soft dusk light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "curved_share",
+        "min": 0.5,
+        "what": "smooth continuous curved surfaces",
+        "what_zh": "光滑连续的曲面"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.6,
+        "what": "glass in long bands between solid strips",
+        "what_zh": "实带之间长条玻璃"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 1.0,
+        "what": "no canopies: one surface",
+        "what_zh": "没有雨棚：一个面"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "floor_ledges",
+        "name": "wide flush bands sweeping round",
+        "depth": 0.3,
+        "thickness": 0.6
+      },
+      {
+        "op": "louvres",
+        "name": "fine blades following the bands",
+        "orientation": "horizontal",
+        "count": 1,
+        "depth": 0.25
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a thin lip at the top band",
+        "depth": 0.6,
+        "thickness": 0.2
+      }
+    ]
+  }
+}

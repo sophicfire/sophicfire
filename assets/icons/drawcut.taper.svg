@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.taper (card DCUT-3): Taper: the cut's walls drafted in going down (red slanted walls) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M3 5 L7.5 5 L10 17 L14 17 L16.5 5 L21 5 L21 20 L3 20 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 5 L10 17 M16.5 5 L14 17" fill="none" stroke="#E8472B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

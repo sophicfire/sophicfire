@@ -1,0 +1,109 @@
+{
+ "id": "a_fluid_06_shell_and_floors_by_intent",
+ "judgement": true,
+ "setup": [
+  "Ellipse Deformable=Yes 0,0,0 9000,0,0 0,6000,0",
+  "Ellipse Deformable=Yes 0,0,20000 8000,0,20000 0,7000,20000",
+  "Ellipse Deformable=Yes 0,0,40000 6000,0,40000 0,6500,40000"
+ ],
+ "prompt": "The model holds three section curves of a free-form tower (ellipses at z 0, 20000 and 40000). Make the tower one closed solid through them (smooth, its flat top and bottom capped), then cut floor slabs from it: 9 slabs 300 thick with their tops at z 4000, 8000 ... 36000, each exactly the tower's own outline at its height, as separate closed solids. Keep the tower.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 10,
+  "objects": [
+   {
+    "label": "the tower kept",
+    "kind": "Brep",
+    "closed": true,
+    "size_range": [
+     null,
+     null,
+     [
+      39999,
+      40001
+     ]
+    ]
+   }
+  ],
+  "storeys": [
+   {
+    "label": "9 slabs 4000 apart (tops 4000 .. 36000)",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "at": "max",
+    "count": 9,
+    "height": [
+     3999,
+     4001
+    ]
+   }
+  ],
+  "each": [
+   {
+    "label": "slabs are slices of the tower (curved outline)",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "must": {
+     "closed": true,
+     "plan_fill": [
+      0.75,
+      0.82
+     ],
+     "plan_long": [
+      11000,
+      18000
+     ]
+    },
+    "count": 9
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "envelope",
+    "sections": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "floors",
+    "id": 4,
+    "height": 4000,
+    "thickness": 300
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34B: curved buildings, docs/commands/ai_freeform.md; the reference uses intent op=envelope and op=floors)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

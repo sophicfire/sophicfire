@@ -1,0 +1,46 @@
+{
+ "id": "sdf_02_smooth_ring",
+ "category": "sdf",
+ "source": "card 37C (docs/commands/batch37_plan.md): SDF tasks for the scoring round",
+ "prompt": "A smooth ring as an SDF object: a torus lying flat on the XY plane, centred at the origin, 40 from its centre to the middle of the tube, the tube of radius 10. Then make a NURBS polysurface copy of it (keep the SDF object) within 0.5 of the SDF's surface; the copy must have the one hole through it.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "the SDF ring",
+    "kind": "SDF",
+    "count": 1,
+    "sdf_parts": [1, 1],
+    "size_range": [[99, 101], [99, 101], [19.5, 20.5]]
+   },
+   {
+    "label": "its NURBS copy, one hole through",
+    "kind": "Brep",
+    "count": 1,
+    "closed": true,
+    "genus": [1, 1],
+    "sdf_deviation": [null, 0.5],
+    "size_range": [[99, 101], [99, 101], [19.5, 20.5]],
+    "volume": [77000, 81000]
+   }
+  ],
+  "count": [2, 2]
+ },
+ "notes": "The torus' volume is 2 pi^2 R r^2 = 78957.",
+ "reference": [
+  "SDFNew Shape=Torus Op=Union Blend=0 0,0,0 40",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=0 SizeX=40 SizeY=10 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToNURBS Quads=600 Enter"
+ ],
+ "wrong": [
+  "SDFNew Shape=Torus Op=Union Blend=0 0,0,0 40",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=0 SizeX=40 SizeY=10 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToMesh Output=Mesh Resolution=Object Enter"
+ ]
+}

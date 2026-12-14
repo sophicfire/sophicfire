@@ -1,0 +1,99 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): science-fiction panelling. Methods only, in our own words; no film prop's or game asset's shape.",
+  "id": "scifi-panelling",
+  "parent": "neutral",
+  "about": {
+    "name": "Science-fiction panelling",
+    "name_zh": "科幻面板",
+    "aliases": ["sci-fi hard surface", "kitbash", "greebles", "layered panels", "科幻", "面板", "分层面板", "密集细节"],
+    "family": "hard-surface",
+    "period": "1970s-",
+    "summary": "A faceted hull skinned in layered plates, with all the fine detail (panel cuts, studs, inset hatches) packed into one end and the rest left calm.",
+    "summary_zh": "切面的壳体上叠几层板，所有的细节（面板缝、凸钉、凹进的舱盖）挤在一端，其余留白。",
+    "features": [
+      "a faceted shell: chamfered corners and a bevelled top",
+      "one half carries layered skin plates with clear gaps between them",
+      "all the small detail (hatches, vent slots, studs) crowded into the other end",
+      "the rest left plain: dense against empty",
+      "hard edges, cool grey"
+    ],
+    "features_zh": [
+      "多面的切角壳体：转角切角，顶沿斜面",
+      "一半盖着分层的蒙皮板，板缝清楚",
+      "所有小细节（舱盖、通风槽、凸钉）挤在另一端",
+      "其余留白：密和空对比",
+      "硬边、冷灰"
+    ],
+    "principles": [
+      "Silhouette first: a faceted body with cut corners reads at a distance before any detail does.",
+      "Skin in layers: plates laid over the hull, each a little proud, with gaps between, so the surface has depth.",
+      "Detail gathered in one place: a dense cluster of insets, studs and cuts at one end or round one feature; the rest of the hull plain, so the cluster reads as important.",
+      "Big, medium, small: the hull, the plates, then the studs; never one size everywhere.",
+      "Hard edges throughout; a small bevel is the only softening."
+    ],
+    "references": ["science-fiction film model making (public making-of texts)", "Syd Mead"],
+    "keywords": ["sci-fi", "science fiction", "panel", "layered", "greeble", "kitbash", "hatch", "spaceship", "科幻", "面板", "分层", "细节集中", "飞船"],
+    "related": ["military-heavy", "syd-mead", "automotive-surface"],
+    "differs_from": [
+      "against military-heavy: there thick plates and bolts are spread evenly over the body; here thin layered skins and the fine detail is gathered at one end, the rest left bare.",
+      "against syd-mead: Mead keeps a long sleek wedge with one horizontal band; this one is a faceted hull whose interest is the dense cluster of detail."
+    ],
+    "works": [
+      {"name": "Studio spacecraft models (1970s-80s)", "by": "film model making", "features": ["a simple hull covered in layered plates", "dense fine detail massed round the engines, the hull elsewhere bare"]}
+    ],
+    "sources": ["public making-of books and articles on film model making"]
+  },
+  "massing": {
+    "base": "box",
+    "tiers": [0.7, 0.22, 0.08],
+    "direction": "long",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "chamfer", "name": "facets", "on": "vertical", "size": 0.3, "note": "the hull's corners cut: a faceted silhouette"},
+      {"op": "chamfer", "name": "top bevel", "on": "top", "size": 0.1, "note": "a small bevel on the top's rim"},
+      {"op": "emboss", "name": "skin plates", "on": "top", "count": 2, "at": 0.06, "span": 0.54, "width": 0.08, "depth": 0.05, "margin": 0.1, "note": "two layered plates over the calm part of the top, a gap between"},
+      {"op": "perforate", "name": "vents", "on": "top", "pattern": "grid", "shape": "slot", "count": 5, "rows": 1, "at": 0.58, "span": 0.08, "margin": 0.28, "size": 0.05, "depth": 0.08, "note": "a short run of vent slots in the crowded end"},
+      {"op": "recess", "name": "hatches", "on": "top", "count": 3, "at": 0.66, "span": 0.28, "width": 0.05, "depth": 0.05, "margin": 0.3, "note": "three inset hatches in the dense end (a groove across the bevelled faces is a 34D gap, so the panel cuts are the hatches' edges)"},
+      {"op": "boss", "name": "studs", "on": "top", "pattern": "pairs", "count": 3, "at": 0.7, "span": 0.2, "margin": 0.14, "size": 0.08, "depth": 0.06, "note": "a cluster of studs beside the hatches; the other end stays bare"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0.8,
+    "kind": "chamfer",
+    "tiers": 2,
+    "first": 0.3,
+    "ratio": 0.35,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "seams": {
+    "density": "dense",
+    "direction": "orthogonal",
+    "width": 0.02,
+    "depth": 0.03,
+    "zone": "one",
+    "details": ["panel", "recess", "boss"]
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "satin",
+    "texture": "smooth",
+    "colour": "#c9ccd1",
+    "prompt": "light grey painted model hull, layered panels with thin dark gaps, a dense cluster of fine mechanical detail at one end, hard key light and deep shadow, space backdrop"
+  },
+  "grounding": {
+    "ground": "hanging",
+    "scale": "furniture"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "detail_zone", "min": 0.5, "what": "the small parts gathered at one end", "what_zh": "小件集中在一端"},
+      {"measure": "face_count", "min": 45, "what": "many parts: plates, insets, studs", "what_zh": "零件多：板、凹进、凸钉"},
+      {"measure": "hard_edge_share", "min": 0.6, "what": "hard edges throughout", "what_zh": "到处硬边"},
+      {"measure": "bosses", "min": 3, "what": "studs in the cluster", "what_zh": "集中处有凸钉"},
+      {"measure": "chamfers", "min": 1, "what": "faceted, cut corners", "what_zh": "切面、切角"}
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes.",
+  "id": "line-net",
+  "parent": "barbara-hepworth",
+  "about": {
+    "name": "Tensioned and hanging line and net",
+    "name_zh": "线和网的张拉、悬挂",
+    "aliases": ["wire form", "line net", "hanging net", "tension net", "线网", "悬挂", "张拉", "Asawa", "Ruth Asawa", "Saraceno", "Tomás Saraceno", "阿萨瓦", "露丝·阿萨瓦", "萨拉切诺"],
+    "family": "sculpture",
+    "period": "1950s- (contemporary)",
+    "summary": "A hanging lobe drawn only in thin lines, rings and loops round a swelling egg-like form, the solid taken away: see-through and light.",
+    "summary_zh": "只用细线画出的悬挂团：环和圈绕着一个鼓起的蛋形，实体拿走：通透、轻。",
+    "features": [
+      "a hanging lobe drawn only in lines: rings and loops, the solid taken away",
+      "round and swelling, an egg or a drop, never a box",
+      "see-through, light",
+      "thin even lines",
+      "brass or wire"
+    ],
+    "features_zh": [
+      "只用线画出的悬挂团：环和圈，实体拿走",
+      "圆而鼓，像蛋或水滴，从不是盒子",
+      "通透、轻",
+      "均匀的细线",
+      "黄铜或金属丝"
+    ],
+    "principles": [
+      "Line instead of mass: the volume is described, not filled; one sees through every part.",
+      "Rings and loops: sections of the form taken one after another and drawn as closed lines; crossing loops make a net.",
+      "Hung or stretched: gravity or tension shapes it; it rarely stands on a base.",
+      "Inside and outside are continuous: the line passes from one to the other.",
+      "Shadows are part of the work: the lines draw again on the wall and floor."
+    ],
+    "references": ["Ruth Asawa", "Tomás Saraceno"],
+    "keywords": ["sculpture", "contemporary", "line", "wire", "net", "hanging", "tension", "transparent", "雕塑", "当代", "线", "铁丝", "网", "悬挂", "张拉", "透明"],
+    "related": ["barbara-hepworth", "open-lattice", "steel-band"],
+    "differs_from": [
+      "against barbara-hepworth: lines alone, no solid; Hepworth's strings only cross a solid's opening.",
+      "against open-lattice: soft rings following a swelling drop, hung; the lattice is straight square bars on a grid in a box.",
+      "against steel-band: lines, not sheet."
+    ],
+    "works": [
+      {"name": "Looped-wire hanging forms (1950s-)", "by": "Ruth Asawa", "features": ["continuous looped wire making nested lobes", "hung from the ceiling, shadows on the floor"]},
+      {"name": "Tensioned net and cloud works (2000s-)", "by": "Tomás Saraceno", "features": ["nets stretched between anchors", "spheres and cells of line one can see through"]}
+    ],
+    "sources": ["the artists' published interviews and museum texts on looped wire and tension (public texts)", "exhibition catalogues"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [1.5, 1.1, 1],
+    "strength": 0.5,
+    "direction": "vertical",
+    "symmetry": "radial"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "lobe"},
+      {"op": "stand", "name": "hung"},
+      {"op": "body", "name": "drop", "axis": "z", "round": 1.0, "nose": 0.4, "tail": 0.5, "swell": 0.3, "scale": 0.7, "note": "a swelling drop, round in section"},
+      {"op": "net", "name": "lines", "count": 12, "loops": 6, "width": 0.012}
+    ]
+  },
+  "edges": {
+    "hard_share": 0,
+    "kind": "fillet",
+    "tiers": 0,
+    "first": 0.05,
+    "ratio": 0.5,
+    "min_radius": 0,
+    "continuity": "G1"
+  },
+  "surface": {
+    "tension": "relaxed",
+    "finish": "satin",
+    "texture": "smooth",
+    "colour": "#b49a5f",
+    "prompt": "thin brass or iron wire loops hanging from a high ceiling, transparent, sharp shadows drawn on the white floor, soft daylight"
+  },
+  "grounding": {
+    "ground": "hanging",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "thickness_share", "max": 0.03, "what": "line, not mass", "what_zh": "是线，不是体块"},
+      {"measure": "pieces", "min": 6, "what": "many rings and loops", "what_zh": "很多环和圈"},
+      {"measure": "upright", "min": 1.0, "what": "hangs tall", "what_zh": "竖着挂"}
+    ]
+  }
+}

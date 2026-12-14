@@ -1,0 +1,48 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "gothic-flamboyant",
+  "parent": "gothic-high",
+  "about": {
+    "name": "Flamboyant Gothic",
+    "name_zh": "火焰式哥特",
+    "period": "c. 1350 - 1520",
+    "region": "France, Spain, Germany (Sondergotik)",
+    "summary": "Tracery in flowing S-curves like flames, crocketed gables and pinnacles everywhere, intricate stone lace on the fronts.",
+    "summary_zh": "花窗格是火焰一样流动的 S 形曲线，满是卷叶饰的小山墙和小尖塔，立面像石头的花边。",
+    "principles": [
+      "Tracery uses ogee (S-shaped) curves: the dagger and mouchette shapes read as flames.",
+      "Decoration multiplies: pierced gables, crockets, finials over every opening.",
+      "Structure stays High Gothic; the novelty is the restless, flowing surface."
+    ],
+    "architects": ["Martin Chambiges", "Jean Texier"],
+    "keywords": ["flamboyant", "late gothic", "ogee", "mouchette", "sondergotik", "火焰式", "晚期哥特", "葱形拱"],
+    "related": ["gothic-high", "gothic-perpendicular"],
+    "works": [
+      {
+        "name": "Saint-Maclou",
+        "year": "1437-1521",
+        "place": "Rouen, France",
+        "features": ["a bowed porch of five gabled openings", "flame-like tracery throughout"]
+      },
+      {
+        "name": "Chartres Cathedral, north spire",
+        "year": "1507-1513",
+        "place": "Chartres, France",
+        "features": ["a lace-like spire beside the plain early one"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "composition": {"window_arch": "ogee"},
+  "elements": {
+    "list": ["buttress", "flying-buttresses", "pinnacle", "pointed-window", "rose-window"],
+    "_gaps": [
+      "ogee and flame-shaped tracery (47C has mouchettes on rose windows only)",
+      "crocketed ogee gablets over windows"
+    ]
+  },
+  "materials": {
+    "wall": {"name": "warm limestone", "colour": "#d7cab0"},
+    "trim": {"name": "fine carved limestone", "colour": "#e4d9c3"}
+  }
+}

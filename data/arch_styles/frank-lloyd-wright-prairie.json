@@ -1,0 +1,232 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Frank Lloyd Wright's Prairie period. Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "frank-lloyd-wright-prairie",
+  "parent": "frank-lloyd-wright",
+  "about": {
+    "name": "Frank Lloyd Wright, Prairie period (low hipped houses)",
+    "name_zh": "弗兰克·劳埃德·赖特草原时期（低坡四坡顶住宅）",
+    "aliases": [
+      "Wright Prairie period",
+      "Frank Lloyd Wright prairie houses",
+      "赖特草原时期",
+      "赖特草原住宅"
+    ],
+    "period": "1900-1917",
+    "region": "Chicago suburbs and the Midwest, USA",
+    "summary": "Low brick or stucco houses on a raised base, wings crossing at a central chimney, very deep low hipped eaves, continuous sills and bands of art-glass casements.",
+    "summary_zh": "砖或灰泥的低矮住宅坐在台基上，两翼在中央壁炉处交叉，很深的低坡四坡檐，连续的窗台线和成排的艺术玻璃平开窗。",
+    "differs": "Every line lengthened: very deep low hipped eaves at each level, not only at the roof, a raised base and long Roman-brick courses, wings crossing at the hearth. Against his Usonian houses it keeps the pitched roof and the two storeys; against his late work there is no concrete cantilever and no stone core.",
+    "differs_zh": "每条线都拉长：很深很低的四坡檐口每层都有，不只在屋顶；台基高起，罗马砖长长地一层层砌；两翼在壁炉处十字相交。和美国风住宅比，它保留坡屋顶和两层；和后期比，没有混凝土悬挑和石材核心。",
+    "principles": [
+      "Fit the house to the flat prairie: lower the roof, lengthen every line.",
+      "Wings cross at the hearth; terraces and planters extend the house into the garden.",
+      "Windows as continuous screens of patterned glass, no single holes in a wall.",
+      "One material set: brick or stucco with wood bands, all trim in one dark stain."
+    ],
+    "architects": [
+      "Frank Lloyd Wright",
+      "Marion Mahony Griffin"
+    ],
+    "keywords": [
+      "wright prairie",
+      "robie house",
+      "willits house",
+      "unity temple",
+      "oak park",
+      "赖特草原时期",
+      "罗比住宅",
+      "联合教堂",
+      "橡树园"
+    ],
+    "related": [
+      "frank-lloyd-wright",
+      "prairie",
+      "frank-lloyd-wright-usonian",
+      "arts-and-crafts"
+    ],
+    "works": [
+      {
+        "name": "Robie House",
+        "year": "1910",
+        "place": "Chicago",
+        "features": [
+          "A long brick house of layered horizontals, low hipped roofs cantilevering far over terraces, bands of art-glass windows, a central chimney"
+        ]
+      },
+      {
+        "name": "Ward Willits House",
+        "year": "1902",
+        "place": "Highland Park, Illinois",
+        "features": [
+          "A cross-shaped house of white stucco with dark wood strips, wings reaching out from the chimney, low hipped roofs"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "white stucco with dark wood strips",
+              "colour": "#ece6d6"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "composition",
+                "name": "cross-shaped wings",
+                "mode": "interlocking",
+                "share": 0.4,
+                "depth": 4.0
+              },
+              {
+                "op": "deep_eaves",
+                "name": "deep eaves at both storeys",
+                "at": "storeys",
+                "depth": 2.0,
+                "thickness": 0.25
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Unity Temple",
+        "year": "1908",
+        "place": "Oak Park, Illinois",
+        "features": [
+          "A cubic poured-concrete church with flat slab roofs overhanging, high clerestory windows between solid corner piers"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0,
+            "overhang": 1.2
+          },
+          "composition": {
+            "window_ratio": 0.2,
+            "ends": "piers"
+          },
+          "materials": {
+            "wall": {
+              "name": "pebble-faced concrete",
+              "colour": "#b9ae96"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "solid piers between clerestory bands",
+                "mode": "buttress",
+                "spacing": 4.5,
+                "depth": 0.6,
+                "width": 1.0
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a flat slab roof overhanging",
+                "depth": 1.2,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Darwin D. Martin House",
+        "year": "1905",
+        "place": "Buffalo",
+        "features": [
+          "A complex of low brick buildings joined by a long glass pergola, deep hipped eaves throughout"
+        ]
+      }
+    ],
+    "sources": [
+      "Wright's own published writings (principles only)",
+      "Histories of the Prairie School"
+    ]
+  },
+  "roof": {"edge": "eave", "edge_depth": 2.4},
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.6,
+    "plinth_margin": 2.0,
+    "terrain": "flat"
+  },
+  "proportion": {"bay": 3.6, "ground_height": 3.0, "typical_height": 2.9, "top_height": 2.9, "window_shape": 0.55},
+  "composition": {"window": "ribbon", "window_ratio": 0.3, "symmetry": false, "sill": 0.9},
+  "roof": {"type": "hip", "pitch": 12, "overhang": 3.2, "fascia": 0.35},
+  "materials": {
+    "wall": {"name": "long thin Roman brick", "colour": "#a1694b"},
+    "brick": {"name": "long thin Roman brick", "colour": "#a1694b"},
+    "trim": {"name": "dark stained oak bands", "colour": "#4a3a2c"},
+    "roof": {"name": "tile roof", "colour": "#7a5f4e"}
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 2.0,
+        "what": "very deep low eaves",
+        "what_zh": "很深很低的出檐"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 3,
+        "max": 20,
+        "what": "a low hipped roof under flat eaves",
+        "what_zh": "低坡四坡顶加平出檐"
+      },
+      {
+        "measure": "window_wide",
+        "min": 2.5,
+        "what": "windows in long bands of casements",
+        "what_zh": "成排相连的窗带"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.4,
+        "what": "on a raised base",
+        "what_zh": "坐在高起的台基上"
+      },
+      {
+        "measure": "cantilever",
+        "min": 1.5,
+        "what": "the eaves of each storey run out far",
+        "what_zh": "每层的檐都伸得很远"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "size_min": 12,
+    "size_max": 45,
+    "what": "a low house of one or two storeys with crossing wings",
+    "what_zh": "一两层、两翼相交的低矮住宅"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "composition",
+        "name": "wings crossing at the hearth",
+        "mode": "interlocking",
+        "share": 0.45,
+        "depth": 3.0
+      },
+      {
+        "op": "deep_eaves",
+        "name": "deep low eaves at every storey",
+        "at": "storeys",
+        "depth": 2.2,
+        "thickness": 0.25
+      },
+      {
+        "op": "brick_bond",
+        "name": "long Roman brick courses",
+        "bond": "stretcher",
+        "course": 0.25
+      }
+    ]
+  }
+}

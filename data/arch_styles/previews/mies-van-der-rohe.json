@@ -1,0 +1,13 @@
+{
+ "id": "mies-van-der-rohe",
+ "hash": "ddc3b517a2fb5855",
+ "name": "Ludwig Mies van der Rohe",
+ "name_zh": "密斯·凡·德·罗",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit mies-van-der-rohe: 5 of 5 pass\n  pass window_ratio 0.868 (at least 0.55) - floor-to-ceiling glass between the structure\n  pass plinth_height 0.6 (at least 0.6) - raised on a podium\n  pass columns 17 (at least 4) - columns stand clear and visible\n  pass lattice_share 0.358 (at least 0.12) - upright mullions give a vertical rhythm\n  pass pilotis 0.0816 (at most 0.3) - standing on a podium, not on stilts\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ScaleKeep: a small house and the same house twice as wide, both with the same small red door (the door keeps its size) (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M1.6 21 L1.6 14 L5 10.6 L8.4 14 L8.4 21 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M4.1 21 L4.1 17.4 L5.9 17.4 L5.9 21 Z" fill="#E8472B"/><path d="M10.4 21 L10.4 11 L16.4 5 L22.4 11 L22.4 21 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M15.5 21 L15.5 17.4 L17.3 17.4 L17.3 21 Z" fill="#E8472B"/><path d="M1 21.6 H23" fill="none" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.4 6.6 L11.6 4.6" fill="none" stroke="#8A8F94" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.2 3.8 L12.24 5.7 L11.11 3.36 Z" fill="#8A8F94"/>
+</svg>

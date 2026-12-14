@@ -1,0 +1,189 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "raphael-soriano",
+  "parent": "case-study-house",
+  "about": {
+    "name": "Raphael Soriano",
+    "name_zh": "拉斐尔·索里亚诺",
+    "aliases": [
+      "Raphael Soriano",
+      "Soriano",
+      "拉斐尔·索里亚诺",
+      "索里亚诺"
+    ],
+    "period": "1936-1970s",
+    "region": "USA (Los Angeles, San Francisco Bay)",
+    "summary": "Early all-steel and aluminium houses: a light prefabricated frame on a module, glass walls and a flat roof, the frame offered as a system anyone could build.",
+    "summary_zh": "早期的全钢和铝住宅：按模数的轻型预制框架，玻璃墙和平屋顶，框架被当作人人可以照着造的体系。",
+    "differs": "A light prefabricated aluminium and steel frame on a module, aluminium panels and glass, with a deep flat roof and a continuous sunshade blade. Against Ellwood there is no raised plinth and the bays are a plain module; against the Eameses the roof overhangs and the walls are smooth panels, not a sash grid.",
+    "differs_zh": "按模数预制的轻铝钢框架，铝板和玻璃，深的平屋面，加一道连续的遮阳板。和埃尔伍德比，没有架高的台基，开间就是平常的模数；和伊姆斯比，屋顶挑出，墙是光滑的板，不是窗格。",
+    "principles": [
+      "Steel, later aluminium, as the cheap and exact material of the modern house.",
+      "A modular frame of few repeated parts, quick to put up, endlessly extended.",
+      "Plan freely inside the frame: partitions and storage move, the structure stays.",
+      "Glass walls and courts tie the house to its garden."
+    ],
+    "architects": [
+      "Raphael Soriano"
+    ],
+    "keywords": [
+      "raphael soriano",
+      "索里亚诺",
+      "Case Study House 1950",
+      "Shulman House",
+      "舒尔曼住宅",
+      "Lipetz House",
+      "aluminium house",
+      "铝住宅"
+    ],
+    "related": [
+      "case-study-house",
+      "pierre-koenig",
+      "craig-ellwood"
+    ],
+    "works": [
+      {
+        "name": "Case Study House 1950",
+        "year": "1950",
+        "place": "Pacific Palisades, Los Angeles",
+        "features": [
+          "A prefabricated steel-framed house on a regular module, glass walls to a court and garden, a flat roof"
+        ]
+      },
+      {
+        "name": "Shulman House",
+        "year": "1950",
+        "place": "Hollywood Hills, Los Angeles",
+        "features": [
+          "A steel-framed house and studio with glass walls opening to a planted garden, a long flat roof with deep eaves"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0,
+            "overhang": 1.8
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a deep roof over a court",
+                "overhang": 2.0,
+                "thickness": 0.15,
+                "spacing": 3.0,
+                "column": 0.1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Lipetz House",
+        "year": "1936",
+        "place": "Silver Lake, Los Angeles",
+        "features": [
+          "An early modern house with a rounded music room bulging toward the view"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs and exhibition catalogues on Raphael Soriano (principles only)",
+      "Histories of the Case Study House programme and of Arts & Architecture magazine, 1945-1966 (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "module": 1.0
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.65
+  },
+  "elements": {
+    "_gaps": [
+      "rounded rooms",
+      "aluminium prefabricated system"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0,
+    "overhang": 1.2,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "silver aluminium panels",
+      "colour": "#c2c6c9"
+    },
+    "frame": {
+      "name": "grey steel",
+      "colour": "#5c5f62"
+    },
+    "metal": {
+      "name": "aluminium",
+      "colour": "#b9bcbe"
+    },
+    "roof": {
+      "name": "roof",
+      "colour": "#cfcdc8"
+    },
+    "prompt": "a light grey steel-framed modular house with glass walls to a lush garden, flat roof and deep eaves, soft California light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 1.2,
+        "what": "a deep flat roof",
+        "what_zh": "深的平屋面"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.45,
+        "what": "glass walls between panels",
+        "what_zh": "板间玻璃墙"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.05,
+        "what": "a sunshade blade",
+        "what_zh": "遮阳板"
+      },
+      {
+        "measure": "plinth_height",
+        "max": 0.3,
+        "what": "on the ground",
+        "what_zh": "贴地"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "louvres",
+        "name": "a continuous aluminium sunshade",
+        "orientation": "horizontal",
+        "count": 2,
+        "depth": 1.2,
+        "offset": 0.3
+      },
+      {
+        "op": "thin_roof_slab",
+        "name": "a deep flat roof on slim posts",
+        "overhang": 2.4,
+        "thickness": 0.15,
+        "spacing": 3.0,
+        "column": 0.1
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "aluminium posts on the module",
+        "mode": "fins",
+        "spacing": 3.0,
+        "depth": 0.15,
+        "width": 0.08
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "title": "The motif round a ring (millimetres)",
+ "score": "motif",
+ "nodes": [
+  {"name": "score", "kind": "music.read", "set": {"Name": "motif"}},
+  {"name": "motifs", "kind": "music.motifs"},
+  {"name": "base", "kind": "crv.polyline", "set": {"Points": [[0, 0, 0], [5, 0, 0], [5, 3.2, 0], [3.2, 3.2, 0], [3.2, 1.6, 0], [0, 1.6, 0]], "Closed": true}},
+  {"name": "copies", "kind": "music.map_motif", "set": {"Beat Length": 1, "Pitch Step": 0.3, "Motif": 1}},
+  {"name": "lace", "kind": "tracery.solid", "set": {"Bar": 0.5, "Height": 0.6}},
+  {"name": "circle", "kind": "crv.circle", "set": {"Radius": 9}},
+  {"name": "band", "kind": "sf.extrude", "set": {"Direction": [0, 0, 7]}},
+  {"name": "wrap", "kind": "tracery.map", "set": {"Mode": "ring"}},
+  {"name": "rim_low", "kind": "crv.circle", "set": {"Radius": 9.2}},
+  {"name": "rim_high", "kind": "crv.circle", "set": {"Plane": [0, 0, 7], "Radius": 9.2}},
+  {"name": "rims", "kind": "sf.pipe", "set": {"Radius": 0.45}},
+  {"name": "round", "kind": "music.map_time", "set": {"Layout": "circle", "Radius": 9.4, "Beats Per Turn": 0, "Plane": [0, 0, 7.45]}},
+  {"name": "studs", "kind": "music.map_pitch", "set": {"Direction": "across", "Min Size": 0.3, "Max Size": 1.2, "Width": 0.8, "Gap": 0.2}}
+ ],
+ "links": ["score.Events -> motifs.Events", "score.Bars -> motifs.Bars", "motifs.Marks -> copies.Occurrences", "base.Polyline -> copies.Shape",
+           "copies.Shapes -> lace.Curves",
+           "circle.Circle -> band.Base", "lace.Solid -> wrap.Geometry", "band.Extrusion -> wrap.Surface",
+           "rim_low.Circle -> rims.Curve", "rim_high.Circle -> rims.Curve",
+           "score.Events -> round.Events", "round.Events -> studs.Events"],
+ "bake": [{"id": "wrap", "out": "Mapped"}, {"id": "rims"}, {"id": "studs", "out": "Masses"}],
+ "expect": {"wrap.Mapped": 1, "rims.": 2, "studs.Masses": 40},
+ "views": ["Perspective", "Top"]
+}

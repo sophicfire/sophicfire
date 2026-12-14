@@ -1,0 +1,196 @@
+{
+ "id": "im_01_vase",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: b27_04_vase",
+ "prompt": "The image {IMAGES}/im_01_vase.png shows an object, rendered by DNURBS. It is 180 high. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the height you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; its open edges; its symmetry; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [211.135, -337.815, 280.021], target [0, 0, 90], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "b27_04_vase",
+  "view": "Perspective",
+  "known": {
+   "what": "height",
+   "axis": "z",
+   "value": 180
+  },
+  "original": {
+   "size": [
+    90.281,
+    90.281,
+    180
+   ],
+   "masses": 1,
+   "holes": 0,
+   "openings": 1
+  },
+  "points": "im_01_vase.points.json",
+  "file": "im_01_vase.png",
+  "camera": {
+   "eye": [
+    211.135,
+    -337.815,
+    280.021
+   ],
+   "target": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "vase body",
+     "methods": [
+      "revolve",
+      "loft"
+     ]
+    }
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    1
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "openings": [
+    1,
+    1
+   ],
+   "symmetry": {
+    "plane": "x",
+    "max": 0.01
+   },
+   "deviation": {
+    "mean": 0.02,
+    "p90": 0.05
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a vase, upright, round about its vertical axis; belly low, a waist, the lip flaring again; open at the top, flat base",
+      "ratios": {
+       "whole.w/whole.h": 0.5
+      }
+     },
+     {
+      "level": "masses",
+      "what": "revolve one profile curve about Z (one surface, open at the top)",
+      "name": "vase body",
+      "params": {
+       "★height": 180,
+       "★belly radius": 45
+      },
+      "why": "the profile is one curve: height and radii stay one edit"
+     },
+     {
+      "level": "details",
+      "what": "none: no openings but the top, no fillets"
+     },
+     {
+      "level": "commands",
+      "what": "InterpCrv for the profile, Line for the base radius, Join, Revolve"
+     }
+    ]
+   }
+  },
+  "InterpCrv 30,0,0 45,0,60 25,0,140 35,0,180 Enter",
+  "Line 0,0,0 30,0,0",
+  "SelAll",
+  "Join",
+  "Revolve 0,0,0 0,0,10 360"
+ ],
+ "wrong": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a vase about 180 high, round"
+     },
+     {
+      "level": "masses",
+      "what": "a cylinder of radius 45, 180 high",
+      "name": "vase"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "Cylinder"
+     }
+    ]
+   }
+  },
+  "Cylinder 0,0,0 45 180"
+ ],
+ "change": {
+  "prompt": "Make the vase 240 high instead of 180, with the same radii. Change the model you built; keep everything else as it is.",
+  "reference": [
+   {
+    "tool": "select",
+    "args": {
+     "ids": [
+      4
+     ]
+    }
+   },
+   "Scale1D 0,0,0 0,0,180 0,0,240"
+  ],
+  "wrong": [
+   {
+    "tool": "select",
+    "args": {
+     "ids": [
+      4
+     ]
+    }
+   },
+   "Scale 0,0,0 1.3333333"
+  ],
+  "expect": {
+   "changed": [
+    {
+     "path": "whole.size.z",
+     "ratio": [
+      1.3,
+      1.37
+     ],
+     "label": "240 high (was 180)"
+    }
+   ],
+   "unchanged": [
+    {
+     "path": "whole.size.x",
+     "rel": 0.03,
+     "label": "same width"
+    },
+    {
+     "path": "whole.size.y",
+     "rel": 0.03
+    },
+    {
+     "path": "openings",
+     "label": "still open at the top"
+    }
+   ]
+  }
+ }
+}

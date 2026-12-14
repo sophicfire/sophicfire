@@ -1,0 +1,319 @@
+{
+ "id": "nf_flat_02_unroll_numbered",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: two open cylinders standing on the XY plane at the origin (no caps), one of radius 5 and height 20, the other of radius 3 and height 10. Unroll both flat and lay the flat pieces out on the XY plane 2 apart, not on top of each other, numbered 1 and 2 with text dots. Bake the flat pieces and the numbers only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 4,
+  "kinds": {
+   "Brep": 2,
+   "TextDot": 2
+  },
+  "objects": [
+   {
+    "label": "the big cylinder flat: 31.42 x 20, area 628.3",
+    "kind": "Brep",
+    "faces": 1,
+    "size_sorted_range": [
+     [
+      0,
+      0.01
+     ],
+     [
+      19.9,
+      20.1
+     ],
+     [
+      31.3,
+      31.5
+     ]
+    ],
+    "area": [
+     626,
+     630
+    ]
+   },
+   {
+    "label": "the small cylinder flat: 18.85 x 10, area 188.5",
+    "kind": "Brep",
+    "faces": 1,
+    "size_sorted_range": [
+     [
+      0,
+      0.01
+     ],
+     [
+      9.9,
+      10.1
+     ],
+     [
+      18.7,
+      19.0
+     ]
+    ],
+    "area": [
+     187.5,
+     189.5
+    ]
+   },
+   {
+    "label": "number 1",
+    "kind": "TextDot",
+    "text": "1"
+   },
+   {
+    "label": "number 2",
+    "kind": "TextDot",
+    "text": "2"
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "min_range": [
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       -0.01,
+       0.01
+      ]
+     ]
+    },
+    "count": 2,
+    "label": "on the XY plane"
+   }
+  ],
+  "bbox": {
+   "kind": "Brep",
+   "size_range": [
+    [
+     31.3,
+     null
+    ],
+    [
+     20,
+     null
+    ],
+    [
+     0,
+     0.01
+    ]
+   ]
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.cylinder"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Radius",
+    "value": "5;3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Length",
+    "value": "20;10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Caps",
+    "value": "No"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "flat.unroll"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "flat.layout"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Spacing",
+    "value": "2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Cylinder",
+    "to": 2,
+    "in": "Shape"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Pieces",
+    "to": 3,
+    "in": "Pieces",
+    "mods": "flatten"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Pieces"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Labels"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.cylinder"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Radius",
+    "value": "5;3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Length",
+    "value": "20;10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Caps",
+    "value": "No"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "flat.unroll"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "flat.layout"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Spacing",
+    "value": "2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Cylinder",
+    "to": 2,
+    "in": "Shape"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Pieces",
+    "to": 3,
+    "in": "Pieces"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Pieces"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Labels"
+   }
+  }
+ ]
+}

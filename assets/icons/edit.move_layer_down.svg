@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MoveLayerDown (Layers panel): three list rows, the top one a white sheet outlined in ink; an ink arrow down beside the list -->
+  <path d="M2.5 4 H13.5 V8.5 H2.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M3 13.5 H12" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M3 18.5 H12" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M18.5 3.5 V20" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M15 16.5 L18.5 20 L22 16.5" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+ "id": "zhang-ke",
+ "hash": "573a0e942f8c0868",
+ "name": "Zhang Ke (standardarchitecture)",
+ "name_zh": "张轲（标准营造）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit zhang-ke: 5 of 5 pass\n  pass terraces 3 (at least 2) - the mass steps down in terraces with the ground\n  pass window_ratio 0 (at most 0.2) - mostly solid, a few large deep openings\n  pass wall_beyond_mass 6.66 (at least 1) - low stone walls run out into the land\n  pass roof_pitch 0 (at most 8) - flat roofs used as terraces\n  pass wall_thickness 0.6 (at least 0.5) - thick stone walls\n",
+ "seconds": 0.01
+}

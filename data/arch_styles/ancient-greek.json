@@ -1,0 +1,113 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "ancient-greek",
+  "parent": "classical",
+  "about": {
+    "name": "Ancient Greek (temple)",
+    "name_zh": "古希腊（神庙）",
+    "period": "c. 700 BC - 146 BC",
+    "region": "Greece, Aegean, Magna Graecia",
+    "summary": "A stepped stone base, a ring of Doric or Ionic columns, a continuous entablature and a low gabled roof with a pediment at each end.",
+    "summary_zh": "阶梯形的石台基，一圈多立克或爱奥尼柱，连续的檐部，低坡的两坡顶，两端各一个山花。",
+    "principles": [
+      "The column and the beam are the whole language: post, lintel, low pitched roof.",
+      "A ring of columns (peristyle) wraps a closed inner room; the colonnade is the facade.",
+      "Proportions come from the column's lower diameter; spacing, height and entablature follow from it.",
+      "The building sits on a stepped platform (crepidoma) and is seen in the round as a sculptural object.",
+      "Refinements: the floor and columns swell and lean very slightly so the straight lines look straight."
+    ],
+    "architects": ["Ictinus", "Callicrates", "Mnesicles", "Hermogenes", "Pytheos"],
+    "keywords": [
+      "greek",
+      "ancient greece",
+      "temple",
+      "doric",
+      "peristyle",
+      "pediment",
+      "acropolis",
+      "crepidoma",
+      "古希腊",
+      "希腊",
+      "神庙",
+      "围柱",
+      "多立克"
+    ],
+    "related": ["ancient-roman", "greek-revival", "neoclassical", "classical"],
+    "works": [
+      {
+        "name": "Parthenon",
+        "year": "447-432 BC",
+        "place": "Athens, Greece",
+        "features": [
+          "Doric peristyle of eight by seventeen columns",
+          "subtle curvature of floor and entablature",
+          "sculpted pediments and frieze"
+        ]
+      },
+      {
+        "name": "Erechtheion",
+        "year": "421-406 BC",
+        "place": "Athens, Greece",
+        "features": ["Ionic order on several levels on uneven ground", "a porch carried by carved female figures"],
+        "overrides": {"elements": {"list": ["ionic", "entablature", "pediment"]}}
+      },
+      {
+        "name": "Temple of Hera II",
+        "year": "c. 460 BC",
+        "place": "Paestum, Italy",
+        "features": ["heavy early Doric columns with strong entasis", "squat proportions and wide capitals"]
+      }
+    ],
+    "sources": [
+      "General architectural history surveys and encyclopaedias (principles only, in our own words).",
+      "Vitruvius, De architectura (as a historical text on the orders; principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.2,
+    "ground_height": 9.0,
+    "typical_height": 6.0,
+    "top_height": 6.0,
+    "window_shape": 1.6,
+    "ratios": ["golden", "whole"]
+  },
+  "composition": {
+    "base_storeys": 0,
+    "string_course": false,
+    "base_projection": 0,
+    "cornice": 0.9,
+    "cornice_height": 1.2,
+    "ends": "solid",
+    "window_ratio": 0.08,
+    "sill": 1.5
+  },
+  "elements": {
+    "colonnade": "all",
+    "colonnade_depth": 3.2,
+    "colonnade_storeys": 1,
+    "column": 1.6,
+    "list": ["doric", "entablature", "pediment"],
+    "_gaps": ["triglyph frieze aligned to the columns round a peristyle", "acroteria"]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 14,
+    "overhang": 0.6,
+    "fascia": 0.3
+  },
+  "materials": {
+    "wall": {"name": "white marble", "colour": "#ece6da"},
+    "base": {"name": "marble", "colour": "#e3dccd"},
+    "trim": {"name": "marble", "colour": "#f2ede3"},
+    "column": {"name": "white marble", "colour": "#f0ebe1"},
+    "roof": {"name": "terracotta and marble tile", "colour": "#b98b6c"},
+    "plinth": {"name": "stepped marble", "colour": "#d9d1c0"},
+    "prompt": "weathered white marble temple, deep shadows between Doric columns, low pediment, bright Mediterranean sky"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 1.2,
+    "plinth_margin": 1.0,
+    "terrain": "slope"
+  }
+}

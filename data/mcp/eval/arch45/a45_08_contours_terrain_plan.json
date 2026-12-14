@@ -1,0 +1,149 @@
+{
+ "id": "a45_08_contours_terrain_plan",
+ "category": "arch45",
+ "source": "card 45G (docs/commands/batch45_plan.md)",
+ "budget": 7,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里有 5 条闭合的等高线（0、2、4、6、8 米高）。用它们生成地形（格子 1 米），再出等高线：每 1 米一条细线、每 5 米一条粗线；地形和新的等高线都放进模型，等高线按图解的等高线角色画。最后出一张地形的平面图解，导出到 {OUT}/terrain_plan.png。",
+ "setup": [
+  "Circle 0,0,0 60000",
+  "Circle 5000,3000,2000 45000",
+  "Circle 8000,5000,4000 32000",
+  "Circle 10000,6000,6000 20000",
+  "Circle 11000,8000,8000 9000"
+ ],
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "lines",
+      "kind": "model.pick",
+      "refs": {
+       "object_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     },
+     {
+      "name": "ground",
+      "kind": "terrain.from_contours",
+      "set": {
+       "Cell": 1000
+      }
+     },
+     {
+      "name": "cl",
+      "kind": "terrain.contours",
+      "set": {
+       "Interval": 1000,
+       "Major Every": 5
+      }
+     }
+    ],
+    "links": [
+     "lines.Geometry -> ground.Curves",
+     "ground.Terrain -> cl.Terrain"
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "ground"
+    ],
+    "out": "Terrain",
+    "layer": "Terrain"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "cl"
+    ],
+    "out": "Minor",
+    "layer": "Contours"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "cl"
+    ],
+    "out": "Major",
+    "layer": "Contours"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ],
+    "role": "contour"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     23,
+     24,
+     25,
+     26,
+     27
+    ],
+    "role": "contour_major"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "draw",
+    "source": "model",
+    "view": "plan",
+    "titles": [
+     "TERRAIN  地形"
+    ],
+    "captions": [
+     "由五条等高线生成；细线 1 米，粗线 5 米"
+    ],
+    "export": "{OUT}/terrain_plan.png"
+   }
+  }
+ ]
+}

@@ -1,0 +1,349 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 36
+     }
+    ]
+   },
+   "props": {
+    "name": "count_x"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 37
+     }
+    ]
+   },
+   "props": {
+    "name": "count_y"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "grid.square",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "X": [
+     {
+      "n": 26.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 26.399999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "attractor_a"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "X": [
+     {
+      "n": 9.6999999999999993
+     }
+    ],
+    "Y": [
+     {
+      "n": 5.2999999999999998
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "attractor_b"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 608,
+   "props": {
+    "name": "dist_a"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 758,
+   "props": {
+    "name": "dist_b"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "math.min",
+   "x": 780,
+   "y": 608,
+   "props": {
+    "name": "nearer"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "math.multiply",
+   "x": 260,
+   "y": 758,
+   "props": {
+    "name": "span"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "math.divide",
+   "x": 1040,
+   "y": 608,
+   "props": {
+    "name": "ratio"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "number",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "half"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "math.divide",
+   "x": 1300,
+   "y": 608,
+   "props": {
+    "name": "radius"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "crv.circle",
+   "x": 1560,
+   "y": 1666,
+   "props": {
+    "name": "circles"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent X"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent Y"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 7,
+   "in": "A"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 7,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 8,
+   "in": "A"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 8,
+   "in": "B"
+  },
+  {
+   "from": 7,
+   "out": "Distance",
+   "to": 9,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "Distance",
+   "to": 9,
+   "in": "B"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 10,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 10,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Result",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Result",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 11,
+   "out": "Result",
+   "to": 13,
+   "in": "A"
+  },
+  {
+   "from": 12,
+   "out": "Value",
+   "to": 13,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 14,
+   "in": "Plane"
+  },
+  {
+   "from": 13,
+   "out": "Result",
+   "to": 14,
+   "in": "Radius"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Grid",
+   "members": [1, 2, 3, 4],
+   "note": "Cell size and how many cells across and up.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Two attractors",
+   "members": [5, 6, 7, 8, 9, 10, 11, 12, 13],
+   "note": "Distance to each attractor; Minimum keeps the nearer one, then the same scaling as one attractor.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Circles",
+   "members": [14],
+   "note": "One circle per grid point.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

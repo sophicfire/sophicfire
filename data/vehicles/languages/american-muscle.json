@@ -1,0 +1,140 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "american-muscle",
+ "about": {
+  "name": "American muscle",
+  "name_zh": "美式肌肉车",
+  "family": "language",
+  "group": "car-regions",
+  "aliases": [
+   "muscle car",
+   "肌肉车"
+  ],
+  "period": "1960s-1970s",
+  "region": "America",
+  "summary": "Power on show: a long bonnet with a raised bulge, haunches swelling over the rear wheels, a high belt, a cut-off tail, big wheels.",
+  "summary_zh": "把动力摆出来：长引擎盖上隆起一条鼓包，后轮上方鼓起的后翼，高腰线，截平的尾，大轮子。",
+  "principles": [
+   "the engine's power should be seen from outside",
+   "the rear wheels drive: the body swells over them",
+   "a crouched, wide stance"
+  ],
+  "principles_zh": [
+   "发动机的力量要从外面看得见",
+   "后轮驱动：车身在后轮上鼓起",
+   "伏低、宽的姿态"
+  ],
+  "features": [
+   "a bulge along the bonnet",
+   "haunches over the rear wheels",
+   "a high belt, shallow glass",
+   "a cut-off tail",
+   "a long bonnet"
+  ],
+  "features_zh": [
+   "引擎盖中间一条鼓包",
+   "后轮上方鼓起",
+   "高腰线、浅车窗",
+   "截平的车尾",
+   "长引擎盖"
+  ],
+  "differs_from": [
+   "against italian-coachbuilt: bulge, haunches and a cut tail, not a tailored tapering body",
+   "against tailfin: power shapes, not fins and chrome"
+  ],
+  "differs_from_zh": [
+   "对意大利车身工坊：鼓包、后轮拱、截尾，不是合身收窄",
+   "对尾翼：力量的形，不是尾鳍和镀铬"
+  ],
+  "keywords": [
+   "muscle",
+   "american",
+   "power",
+   "pony",
+   "1960s",
+   "美式",
+   "肌肉车"
+  ],
+  "references": [
+   "Bill Mitchell: cars that look fast and powerful standing still, the wheels and haunches strong (reference only; no vehicle reproduced)"
+  ],
+  "test": "fastback, sedan",
+  "test_zh": "fastback、sedan"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "fastback",
+   "sedan"
+  ],
+  "signature": "power_bulge",
+  "moves": [
+   {
+    "move": "power_bulge",
+    "amount": 1.5
+   },
+   {
+    "move": "haunches"
+   },
+   {
+    "move": "hips",
+    "amount": 2
+   },
+   {
+    "move": "long_hood",
+    "amount": 0.6
+   },
+   {
+    "move": "high_belt",
+    "amount": 0.6
+   },
+   {
+    "move": "fastback",
+    "amount": 0.6
+   },
+   {
+    "move": "big_wheels"
+   },
+   {
+    "move": "wide_stance"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "hood_crown",
+    "min": 0.05,
+    "what": "a bulge along the bonnet",
+    "what_zh": "引擎盖中间一条鼓包"
+   },
+   {
+    "measure": "flare_rear",
+    "min": 0.04,
+    "what": "haunches over the rear wheels",
+    "what_zh": "后轮上方鼓起"
+   },
+   {
+    "measure": "tail_face",
+    "min": 0.35,
+    "what": "a cut-off tail",
+    "what_zh": "截平的车尾"
+   },
+   {
+    "measure": "fin_height",
+    "max": 0,
+    "what": "no fins",
+    "what_zh": "没有尾鳍"
+   }
+  ]
+ }
+}

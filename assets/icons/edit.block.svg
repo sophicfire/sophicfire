@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Block: a grey cube (the block) with a blue base-point cross at its lower front corner -->
+  <path d="M12 2.5 L20 6.5 L12 10.5 L4 6.5 Z" fill="#E4E7EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M4 6.5 L12 10.5 V19.7 L4 15.7 Z" fill="#C9CDD3" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 6.5 L12 10.5 V19.7 L20 15.7 Z" fill="#AEB4BC" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="19.6" r="2.6" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.4"/><path d="M12 15.6 V23.6 M8 19.6 H16" stroke="#1F6FEB" stroke-width="1.4"/>
+</svg>

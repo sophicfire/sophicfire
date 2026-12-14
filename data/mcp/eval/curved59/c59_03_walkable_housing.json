@@ -1,0 +1,49 @@
+{
+ "id": "c59_03_walkable_housing",
+ "category": "curved59",
+ "source": "card 59E-2 (docs/commands/batch59_curved_architecture.md)",
+ "budget": 5,
+ "time_limit": 1500,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "image": "c59_03.png",
+ "prompt": "模型是毫米。按参考图做一栋住宅：东西 24 米、南北 60 米，屋面是一整块向北升起的斜坡，人能走上去（坡度不陡于 1:12），南端大约 4 米高，坡面两边要有栏杆。把它做成住宅建筑，并确认屋面真的能走、栏杆在。参考图在 {IMAGE}（我们自己画的示意图，只看形体和比例）。做完以后自己看一眼（截图）、检查一下，再交。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "mass",
+    "size": [
+     24000,
+     60000
+    ],
+    "height": 9000,
+    "ops": "ramp 1:12 toward=N low=4000",
+    "building": true,
+    "function": "residential",
+    "floors": false
+   }
+  },
+  {
+   "tool": "check",
+   "args": {
+    "checks": [
+     "curved"
+    ],
+    "curved": {
+     "walkable": true
+    }
+   }
+  },
+  {
+   "tool": "screenshot",
+   "args": {
+    "view": "Perspective"
+   }
+  }
+ ]
+}

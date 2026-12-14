@@ -1,0 +1,248 @@
+{
+ "id": "h_parts_07_countersunk",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A hinge leaf: a plate 60 x 40 x 4 from the origin with three countersunk through holes for M4 flat-head screws, centred on y 20 at x 10, 30 and 50: a straight hole of diameter 4.5 and a 90-degree countersink from the top face, 8.4 across at the top.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     4
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 9305.2189,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2.25,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       10,
+       20,
+       1.025
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       2.05
+      ],
+      "label": "hole d4.5 at x 10, z 0..2.05"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2.25,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       30,
+       20,
+       1.025
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       2.05
+      ],
+      "label": "hole d4.5 at x 30, z 0..2.05"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2.25,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       50,
+       20,
+       1.025
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       2.05
+      ],
+      "label": "hole d4.5 at x 50, z 0..2.05"
+     },
+     {
+      "type": "cone",
+      "center": [
+       10,
+       20,
+       3.025
+      ],
+      "min": [
+       5.8,
+       15.8,
+       2.05
+      ],
+      "max": [
+       14.2,
+       24.2,
+       4
+      ],
+      "count": 1,
+      "label": "countersink at x 10, 8.4 across at z 4"
+     },
+     {
+      "type": "cone",
+      "center": [
+       30,
+       20,
+       3.025
+      ],
+      "min": [
+       25.8,
+       15.8,
+       2.05
+      ],
+      "max": [
+       34.2,
+       24.2,
+       4
+      ],
+      "count": 1,
+      "label": "countersink at x 30, 8.4 across at z 4"
+     },
+     {
+      "type": "cone",
+      "center": [
+       50,
+       20,
+       3.025
+      ],
+      "min": [
+       45.8,
+       15.8,
+       2.05
+      ],
+      "max": [
+       54.2,
+       24.2,
+       4
+      ],
+      "count": 1,
+      "label": "countersink at x 50, 8.4 across at z 4"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "The countersink is a cone cut: from diameter 4.5 at z 2.05 to 8.4 at the top face (z 4), 90 degrees included.",
+ "reference": [
+  "Box 0,0,0 60,40,0 4",
+  "TruncatedCone 10,20,2.05 2.25 2.95 5.2",
+  "TruncatedCone 30,20,2.05 2.25 2.95 5.2",
+  "TruncatedCone 50,20,2.05 2.25 2.95 5.2",
+  "Cylinder 10,20,-1 2.25 4",
+  "Cylinder 30,20,-1 2.25 4",
+  "Cylinder 50,20,-1 2.25 4",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     5
+    ]
+   }
+  },
+  "BooleanUnion",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     6
+    ]
+   }
+  },
+  "BooleanUnion",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4,
+     7
+    ]
+   }
+  },
+  "BooleanUnion",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

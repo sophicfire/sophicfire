@@ -1,0 +1,211 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "etienne-louis-boullee",
+  "parent": "neoclassical",
+  "about": {
+    "name": "Étienne-Louis Boullée",
+    "name_zh": "艾蒂安-路易·部雷",
+    "aliases": [
+      "Boullée",
+      "Boullee",
+      "Etienne-Louis Boullee",
+      "Étienne Louis Boullée",
+      "布雷",
+      "部雷",
+      "布莱"
+    ],
+    "period": "1765-1799",
+    "region": "France",
+    "summary": "Immense plain walls, endless rows of columns, spheres and coffered vaults at a vast scale; mostly drawn, a few town houses built.",
+    "summary_zh": "巨大的无窗墙面，无尽的柱列，球体和藻井拱顶，尺度极大；大多停留在图纸上，只建成几座城市住宅。",
+    "differs": "Immense plain walls with almost no openings, a vast dome like a sphere, colonnades running round, a heavy cornice. Against Ledoux there is no banding, the wall is smooth and the scale vast; against Schinkel the columns are many and fat and the dome dominates.",
+    "differs_zh": "巨大的平墙几乎不开洞，一个像球的巨大穹顶，柱廊环绕，厚重的檐口。和勒杜比，没有横带，墙面光滑，尺度巨大；和申克尔比，柱子多而粗，穹顶压倒一切。",
+    "principles": [
+      "Architecture is the art of producing images through light and shadow on masses.",
+      "The sphere is the perfect body; use pure regular solids at a scale that overwhelms.",
+      "Repetition without end: long colonnades and blank walls give the sense of the sublime.",
+      "Few openings; light falls from above."
+    ],
+    "architects": [
+      "Étienne-Louis Boullée"
+    ],
+    "keywords": [
+      "boullee",
+      "boullée",
+      "newton cenotaph",
+      "visionary architecture",
+      "sublime",
+      "布雷",
+      "部雷",
+      "牛顿纪念堂",
+      "幻想建筑"
+    ],
+    "related": [
+      "neoclassical",
+      "claude-nicolas-ledoux",
+      "greek-revival"
+    ],
+    "works": [
+      {
+        "name": "Cenotaph for Newton (project)",
+        "year": "1784",
+        "place": "unbuilt project",
+        "features": [
+          "A vast sphere set into a cylindrical base ringed by trees, dark inside with pin-holes of daylight as stars"
+        ]
+      },
+      {
+        "name": "Royal Library (project)",
+        "year": "1785",
+        "place": "unbuilt project, Paris",
+        "features": [
+          "A long hall under a coffered barrel vault lit from the top, books on tiered terraces down both sides"
+        ]
+      },
+      {
+        "name": "Metropolitan Church (project)",
+        "year": "1781",
+        "place": "unbuilt project",
+        "features": [
+          "A cross of colonnaded halls under a huge dome, the columns repeated beyond counting"
+        ]
+      },
+      {
+        "name": "Hôtel Alexandre",
+        "year": "1763",
+        "place": "Paris",
+        "features": [
+          "A built town house with a giant Ionic colonnade across its garden front and a plain courtyard front"
+        ],
+        "overrides": {
+          "composition": {
+            "window_ratio": 0.22
+          },
+          "elements": {
+            "colonnade": "front",
+            "colonnade_storeys": 2,
+            "column": 0.8,
+            "list": [
+              "ionic",
+              "entablature",
+              "cornice"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_eaves",
+                "name": "a calm cornice",
+                "depth": 0.8,
+                "thickness": 0.5
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Boullée's own essay on architecture and published drawings (principles only)",
+      "Histories of visionary neoclassicism"
+    ]
+  },
+  "proportion": {
+    "ground_height": 7.0,
+    "typical_height": 6.0,
+    "window_shape": 1.5
+  },
+  "composition": {
+    "tripartite": false,
+    "base_storeys": 0,
+    "string_course": false,
+    "cornice": 1.5,
+    "cornice_height": 1.2,
+    "ends": "solid",
+    "corners": "solid",
+    "symmetry": true,
+    "window_ratio": 0.05
+  },
+  "elements": {
+    "colonnade": "all",
+    "colonnade_storeys": 3,
+    "colonnade_depth": 4.0,
+    "column": 1.6,
+    "list": [
+      "doric",
+      "entablature",
+      "cornice"
+    ],
+    "_gaps": [
+      "giant spheres and cones",
+      "coffered barrel vault lit from the top",
+      "endless colonnades at a vast scale"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.4
+  },
+  "materials": {
+    "wall": {
+      "name": "pale ashlar",
+      "colour": "#e3dccb"
+    },
+    "column": {
+      "name": "pale ashlar",
+      "colour": "#e8e2d3"
+    },
+    "prompt": "immense blank pale stone walls, endless colonnade, a vast sphere, tiny figures, dramatic raking light and deep shadow"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "columns",
+        "min": 12,
+        "what": "endless rows of columns",
+        "what_zh": "无尽的柱列"
+      },
+      {
+        "measure": "wall_over_roof",
+        "min": 1.5,
+        "what": "a blank attic over the roof",
+        "what_zh": "屋顶上的盲阁楼墙"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 4,
+        "what": "colonnades standing round the block",
+        "what_zh": "体块四周立着柱廊"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.6,
+        "what": "on a podium",
+        "what_zh": "坐在台基上"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "dome",
+        "name": "a vast dome like a sphere",
+        "size": 0.85,
+        "drum": 2.0,
+        "lantern": false
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a heavy cornice",
+        "depth": 1.5,
+        "thickness": 0.6
+      },
+      {
+        "op": "tall_parapet",
+        "name": "a blank attic band",
+        "height": 2.5,
+        "openings": 0,
+        "thickness": 0.6
+      }
+    ]
+  }
+}

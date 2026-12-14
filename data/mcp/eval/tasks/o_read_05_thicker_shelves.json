@@ -1,0 +1,308 @@
+{
+ "id": "o_read_05_thicker_shelves",
+ "category": "editing",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model is a bookcase of 12 separate boards. Its five loose shelves are 15 thick, too thin for books: make every shelf 22 thick, each keeping its top face where it is (they grow downwards). Nothing else changes.",
+ "setup": [
+  "Box 0,0,0 18,300,0 1500",
+  "Box 782,0,0 800,300,0 1500",
+  "Box 18,0,1482 782,300,1482 18",
+  "Box 18,0,80 782,300,80 18",
+  "Box 18,0,0 782,18,0 80",
+  "Box 18,290,98 782,300,98 1384",
+  "Box 18,0,315 782,290,315 15",
+  "Box 18,0,565 782,290,565 15",
+  "Box 18,0,815 782,290,815 15",
+  "Box 18,0,1065 782,290,1065 15",
+  "Box 18,0,1315 782,290,1315 15",
+  "Box 18,282,0 782,300,0 80",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "notes": "The reference pushes the five shelves in one push_face call (targets=, batch 32D).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 12,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "left side unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     18,
+     300,
+     1500
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "right side unchanged",
+    "min": [
+     782,
+     0,
+     0
+    ],
+    "size": [
+     18,
+     300,
+     1500
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "top unchanged",
+    "min": [
+     18,
+     0,
+     1482
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "bottom unchanged",
+    "min": [
+     18,
+     0,
+     80
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "plinth unchanged",
+    "min": [
+     18,
+     0,
+     0
+    ],
+    "size": [
+     764,
+     18,
+     80
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "back unchanged",
+    "min": [
+     18,
+     290,
+     98
+    ],
+    "size": [
+     764,
+     10,
+     1384
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf 1 22 thick, top kept",
+    "min": [
+     18,
+     0,
+     308
+    ],
+    "size": [
+     764,
+     290,
+     22
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf 2 22 thick, top kept",
+    "min": [
+     18,
+     0,
+     558
+    ],
+    "size": [
+     764,
+     290,
+     22
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf 3 22 thick, top kept",
+    "min": [
+     18,
+     0,
+     808
+    ],
+    "size": [
+     764,
+     290,
+     22
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf 4 22 thick, top kept",
+    "min": [
+     18,
+     0,
+     1058
+    ],
+    "size": [
+     764,
+     290,
+     22
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf 5 22 thick, top kept",
+    "min": [
+     18,
+     0,
+     1308
+    ],
+    "size": [
+     764,
+     290,
+     22
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "kick strip unchanged",
+    "min": [
+     18,
+     282,
+     0
+    ],
+    "size": [
+     764,
+     18,
+     80
+    ],
+    "tol": 0.05
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  {
+   "tool": "push_face",
+   "args": {
+    "targets": [
+     {
+      "id": 7,
+      "faces": [
+       0
+      ]
+     },
+     {
+      "id": 8,
+      "faces": [
+       0
+      ]
+     },
+     {
+      "id": 9,
+      "faces": [
+       0
+      ]
+     },
+     {
+      "id": 10,
+      "faces": [
+       0
+      ]
+     },
+     {
+      "id": 11,
+      "faces": [
+       0
+      ]
+     }
+    ],
+    "distance": 7
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "push_face",
+   "args": {
+    "targets": [
+     {
+      "id": 7,
+      "faces": [
+       1
+      ]
+     },
+     {
+      "id": 8,
+      "faces": [
+       1
+      ]
+     },
+     {
+      "id": 9,
+      "faces": [
+       1
+      ]
+     },
+     {
+      "id": 10,
+      "faces": [
+       1
+      ]
+     },
+     {
+      "id": 11,
+      "faces": [
+       1
+      ]
+     }
+    ],
+    "distance": 7
+   }
+  }
+ ]
+}

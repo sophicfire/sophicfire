@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- New Layer (Layers panel): two ink-outlined sheets stacked, a green round badge with a white plus -->
+  <path d="M2.5 13.5 L11 17.5 L19.5 13.5" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2.5 9.5 L11 5.5 L19.5 9.5 L11 13.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="17.5" cy="17.5" r="5" fill="#1E9E5A"/>
+  <path d="M17.5 14.8 V20.2 M14.8 17.5 H20.2" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"/>
+</svg>

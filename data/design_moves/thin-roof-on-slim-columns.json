@@ -1,0 +1,123 @@
+{
+  "id": "thin-roof-on-slim-columns",
+  "name": "A thin roof on slim columns",
+  "name_zh": "薄平板屋顶加细柱",
+  "what": "Floats a thin flat slab over the building on slender columns standing round it.",
+  "what_zh": "一块薄薄的平屋顶浮在房子上，四周一圈细柱撑着。",
+  "found_by": {
+    "effect": [
+      "一片很薄的屋顶浮在玻璃房子上",
+      "细柱撑起大屋顶",
+      "a thin flat roof floating over a glass box",
+      "a wide roof on slender columns"
+    ],
+    "situation": [
+      "展馆、美术馆、住宅",
+      "平坦开阔的场地",
+      "a pavilion, gallery or house",
+      "an open flat site",
+      "海岛、热带的客房楼",
+      "a room wing on a tropical island"
+    ],
+    "problem": [
+      "墙承重显得笨重",
+      "想要通透轻盈",
+      "bearing walls look heavy",
+      "a light, open building"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "pavilion",
+      "house",
+      "public"
+    ],
+    "storeys": [
+      1,
+      3
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "thin_roof_slab",
+      "overhang": [
+        1.5,
+        3
+      ],
+      "thickness": [
+        0.2,
+        0.3
+      ],
+      "spacing": [
+        4,
+        6
+      ],
+      "column": [
+        0.15,
+        0.25
+      ],
+      "lift": [
+        0,
+        1
+      ]
+    }
+  ],
+  "fixed": [
+    "屋顶边缘薄而平",
+    "a thin straight roof edge"
+  ],
+  "pairs_with": [
+    "deep-floating-eaves",
+    "fine-stick-screen"
+  ],
+  "conflicts_with": [
+    "folded-plate-roof",
+    "central-dome",
+    "walled-roof-terrace"
+  ],
+  "check": [
+    {
+      "measure": "columns",
+      "min": 4,
+      "what": "slim columns carry the roof",
+      "what_zh": "细柱撑着屋顶"
+    },
+    {
+      "measure": "reach_out",
+      "kind": "roof slab",
+      "min": 1.2,
+      "what": "the slab reaches past the walls",
+      "what_zh": "屋顶板伸出墙外"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Neue Nationalgalerie",
+      "architects": "Ludwig Mies van der Rohe",
+      "year": 1968,
+      "learned": "One steel roof on eight columns: the hall below is free glass."
+    },
+    {
+      "name": "Bowi Concept Hotel",
+      "architects": "L-ARA Arquitetura",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1189455/bowi-concept-hotel-l-ara-arquitetura",
+      "learned": "A thin flat roof floating over the guest rooms on slender posts."
+    },
+    {
+      "name": "Finch Bay Hotel (new room wing)",
+      "architects": "Alfredo Ribadeneira Arquitectos",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1185929/finch-bay-hotel-alfredo-ribadeneira-arquitectos",
+      "learned": "A thin flat roof floating over two storeys of rooms, reaching 1.5-2 m past them on every side."
+    }
+  ]
+}

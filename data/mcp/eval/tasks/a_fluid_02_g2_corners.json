@@ -1,0 +1,221 @@
+{
+ "id": "a_fluid_02_g2_corners",
+ "judgement": true,
+ "prompt": "A building 30000 x 15000 in plan from the origin and 12000 high on z 0, one closed solid, whose four upright corners are rounded curvature-continuously (G2): each corner a curvature-continuous blend taking about 4000 of each side, not a circular fillet (a circular arc meets a straight side only tangentially, with a jump in curvature). No sharp upright edges, and no round (cylindrical) faces.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "G2-cornered block",
+    "kind": "Brep",
+    "closed": true,
+    "kinks": [
+     0,
+     0
+    ],
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     30000,
+     15000,
+     12000
+    ],
+    "tol": 5,
+    "plan_fill": [
+     0.95,
+     0.995
+    ],
+    "has_faces": [
+     {
+      "label": "no circular-arc (cylinder) corners",
+      "type": "cylinder",
+      "count": [
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Line 4000,0,0 26000,0,0",
+  "Line 30000,4000,0 30000,11000,0",
+  "Line 26000,15000,0 4000,15000,0",
+  "Line 0,11000,0 0,4000,0",
+  "BlendCrv Continuity1=Curvature Continuity2=Curvature",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     25000,
+     0,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30000,
+     5000,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "BlendCrv Continuity1=Curvature Continuity2=Curvature",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30000,
+     10000,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     25000,
+     15000,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "BlendCrv Continuity1=Curvature Continuity2=Curvature",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     5000,
+     15000,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     10000,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "BlendCrv Continuity1=Curvature Continuity2=Curvature",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     5000,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     5000,
+     0,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "Join",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     9
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 12000"
+ ],
+ "wrong": [
+  "Rectangle 0,0,0 30000,15000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "FilletCorners 4000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 12000"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

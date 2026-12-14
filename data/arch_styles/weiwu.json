@@ -1,0 +1,109 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "weiwu",
+  "parent": "hakka-tulou",
+  "about": {
+    "name": "Fortified enclosures (weiwu)",
+    "name_zh": "围屋（福建、江西、粤东）",
+    "period": "Ming and Qing",
+    "region": "Southern Jiangxi (Ganzhou), eastern Guangdong (Meizhou), Fujian",
+    "summary": "Square earth-and-brick enclosures with corner watchtowers, or crescent-backed halls (weilongwu) with a pond in front; halls and courts within the defensive ring.",
+    "summary_zh": "方形的土砖围子，四角有炮楼；或者后面半月形围龙、前面半月形水塘的围龙屋；厅堂和院子都在防御的环里。",
+    "principles": [
+      "A defensive outer ring of rooms with thick walls; corner towers rise a storey or two above.",
+      "Inside, the ancestral halls on the axis, courts in sequence.",
+      "In the weilongwu form, a horseshoe of rooms wraps the back and a half-moon pond lies in front.",
+      "Walls of rammed earth, brick or stone; few outer windows; grey tile roofs."
+    ],
+    "architects": [],
+    "keywords": ["weiwu", "weilongwu", "enclosure", "watchtower", "ganzhou", "meizhou", "围屋", "围龙屋", "炮楼", "赣南", "梅州"],
+    "related": ["hakka-tulou"],
+    "works": [
+      {
+        "name": "Yanyi Wei",
+        "year": "Qing (1830s)",
+        "place": "Longnan, Jiangxi",
+        "features": ["a large square enclosure of three to four storeys", "towers at the corners"]
+      },
+      {
+        "name": "Guanxi Xin Wei",
+        "year": "1827",
+        "place": "Longnan, Jiangxi",
+        "features": ["a square fortress house with corner towers round a hall"]
+      },
+      {
+        "name": "Nanhua Lu (Meizhou weilongwu)",
+        "year": "1904",
+        "place": "Meixian, Guangdong",
+        "features": ["a horseshoe of rooms round hall and courts", "a pond in front"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 6
+  },
+  "composition": {
+    "base_storeys": 1
+  },
+  "elements": {
+    "_gaps": ["corner watchtowers", "horseshoe (weilong) plan and front pond"]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 26,
+    "overhang": 0.8
+  },
+  "materials": {
+    "wall": {"name": "lime-washed brick and earth", "colour": "#d2c5ae"},
+    "base": {"name": "stone", "colour": "#968f82"}
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_share",
+        "min": 0.15,
+        "what": "a ring of rooms round a court",
+        "what_zh": "一圈房间围着院子"
+      },
+      {
+        "measure": "ring_plan",
+        "max": 0.8,
+        "what": "a square ring, not a round one",
+        "what_zh": "方形的围合，不是圆的"
+      },
+      {
+        "measure": "storeys",
+        "min": 2,
+        "what": "two storeys or more",
+        "what_zh": "两层或更高"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.1,
+        "what": "blank defensive outer walls",
+        "what_zh": "外墙封闭、防御"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.8,
+        "what": "very thick earth and brick walls",
+        "what_zh": "很厚的夯土和砖墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "fortress",
+    "storeys": 3,
+    "storeys_min": 2,
+    "storeys_max": 4,
+    "court_share": 0.35,
+    "size_min": 20,
+    "size_max": 60,
+    "what": "a square fortified ring with a taller tower at each corner",
+    "what_zh": "方形的围合，四角各一座高一层的角楼"
+  }
+}

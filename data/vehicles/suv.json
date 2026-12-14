@@ -1,0 +1,179 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "suv",
+ "about": {
+  "name": "SUV",
+  "name_zh": "SUV（运动型多用途车）",
+  "family": "car",
+  "group": "car",
+  "aliases": [
+   "sport utility vehicle",
+   "crossover",
+   "越野车",
+   "运动型多用途车"
+  ],
+  "summary": "A tall two-box car on large wheels with high ground clearance and an upright, high seating position.",
+  "summary_zh": "高的两厢车，大轮子、离地间隙高，坐得高而直。",
+  "features": [
+   "high ground clearance",
+   "a high hip point",
+   "tall and nearly as high as wide",
+   "large wheels",
+   "an upright tailgate"
+  ],
+  "features_zh": [
+   "离地间隙高",
+   "H 点高",
+   "高，高度接近宽度",
+   "轮子大",
+   "尾门直立"
+  ],
+  "differs_from": [
+   "against hatchback: much taller, higher off the ground, bigger wheels",
+   "against van: a hood in front and shorter"
+  ],
+  "keywords": [
+   "suv",
+   "4x4",
+   "off-road",
+   "越野"
+  ],
+  "references": [],
+  "test": "wheelbase 2.85 m, length 4.75 m",
+  "test_zh": "轴距 2.85 米，车长 4.75 米"
+ },
+ "package": {
+  "form": "suv",
+  "length": 4.75,
+  "width": 1.92,
+  "height": 1.72,
+  "wheelbase": 2.85,
+  "track": 1.64,
+  "wheel_d": 0.76,
+  "wheel_w": 0.245,
+  "front_overhang": 0.92,
+  "rear_overhang": 0.98,
+  "ground_clearance": 0.21,
+  "front_lip": 0.46,
+  "rear_lip": 0.5,
+  "axles": 2,
+  "max_steer": 35,
+  "arch_gap": 0.06,
+  "arch_width": 0.21,
+  "rows": 2,
+  "seats": [
+   2,
+   3
+  ],
+  "posture": "upright",
+  "h_point": 0.75,
+  "h30": 0.34,
+  "back_angle": 21,
+  "first_row": 1.38,
+  "row_pitch": 0.88,
+  "cowl": 0.4,
+  "roof_front": 1.15,
+  "roof_rear": 3.45,
+  "rear_glass_base": 3.7,
+  "belt": 1.15,
+  "roof": 1.72,
+  "nose": 0.95,
+  "deck": 1.15,
+  "tumblehome": 0.1,
+  "power_place": "front",
+  "power": [
+   0.62,
+   0.72,
+   0.62
+  ],
+  "luggage_place": "rear",
+  "luggage": [
+   0.9,
+   1.1,
+   0.7
+  ],
+  "a_pillar": 0.09,
+  "b_pillar": 0.09,
+  "c_pillar": 0.1,
+  "d_pillar": 0.16,
+  "screen_bow": 0.13,
+  "rail": 0.07
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.1,
+  "rear_follows": 0.2,
+  "glass_follows": 0.7,
+  "min_front": 0.5,
+  "min_rear": 0.4
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "ground_clearance",
+    "min": 0.19,
+    "what": "19 cm or more off the ground",
+    "what_zh": "离地 ≥ 19 厘米"
+   },
+   {
+    "measure": "hpoint_height",
+    "min": 0.65,
+    "what": "the hip point 65 cm or more off the ground",
+    "what_zh": "H 点离地 ≥ 65 厘米"
+   },
+   {
+    "measure": "height_width",
+    "min": 0.85,
+    "what": "nearly as tall as wide",
+    "what_zh": "高接近宽"
+   },
+   {
+    "measure": "rear_glass_slope",
+    "min": 50,
+    "what": "an upright tailgate",
+    "what_zh": "尾门直立"
+   },
+   {
+    "measure": "roof_share",
+    "min": 0.4,
+    "what": "a long roof that runs to the tailgate",
+    "what_zh": "车顶长，一直到尾门"
+   }
+  ]
+ },
+ "anatomy": {
+  "pillars": "ABCD",
+  "screen_rake": [
+   45,
+   60
+  ],
+  "a_pillar": [
+   0.06,
+   0.14
+  ],
+  "b_pillar": [
+   0.06,
+   0.14
+  ],
+  "c_pillar": [
+   0.06,
+   0.18
+  ],
+  "d_pillar": [
+   0.08,
+   0.4
+  ],
+  "dlo_share": [
+   0.18,
+   0.32
+  ],
+  "cowl_height": [
+   0.6,
+   0.95
+  ],
+  "dash_to_axle": [
+   0.25,
+   0.7
+  ]
+ }
+}

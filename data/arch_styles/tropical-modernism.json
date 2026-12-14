@@ -1,0 +1,175 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "tropical-modernism",
+  "parent": "modernist",
+  "about": {
+    "name": "Tropical modernism (shade, breeze and open ground)",
+    "name_zh": "热带现代主义（遮阳、通风和架空的地面）",
+    "period": "1940-1980",
+    "region": "Brazil, South Asia, West Africa, Southeast Asia",
+    "summary": "Modern blocks made for heat and rain: open ground floors on pilotis, deep sun breakers, broad overhanging slabs, cross-ventilation and gardens.",
+    "summary_zh": "为炎热和雨水做的现代建筑：架空的首层，很深的遮阳格栅，挑得很远的楼板，穿堂风和花园。",
+    "principles": [
+      "Shade first: deep overhangs, brise-soleil and screens keep the sun off the walls and glass.",
+      "Let the air through: thin plans, open ground floors, perforated walls and louvres for cross-ventilation.",
+      "Rain and gardens: broad roofs to throw water clear, courtyards and planting threaded through the building.",
+      "Modern frame and plain forms with local materials, colour and craft."
+    ],
+    "architects": [
+      "Oscar Niemeyer",
+      "Lúcio Costa",
+      "Affonso Eduardo Reidy",
+      "Geoffrey Bawa",
+      "Maxwell Fry and Jane Drew",
+      "Charles Correa",
+      "Balkrishna Doshi",
+      "Lina Bo Bardi",
+      "Kerry Hill"
+    ],
+    "keywords": [
+      "tropical modernism",
+      "tropical modern",
+      "brise-soleil",
+      "sun breaker",
+      "breeze",
+      "louvres",
+      "hot climate",
+      "热带现代主义",
+      "热带现代",
+      "遮阳",
+      "通风",
+      "架空"
+    ],
+    "related": [
+      "modernist",
+      "critical-regionalism",
+      "mid-century-modern"
+    ],
+    "works": [
+      {
+        "name": "Ministry of Education and Health (Gustavo Capanema Palace)",
+        "year": "1945",
+        "place": "Rio de Janeiro",
+        "features": [
+          "A tall slab on very high pilotis, the sunny side covered by adjustable horizontal sun breakers, the shaded side all glass, a roof garden"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 2,
+                "depth": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kanchanjunga Apartments",
+        "year": "1983",
+        "place": "Mumbai",
+        "features": [
+          "A tower of flats with double-height garden verandas cut into the corners"
+        ]
+      },
+      {
+        "name": "Parliament of Sri Lanka",
+        "year": "1982",
+        "place": "Kotte",
+        "features": [
+          "Pavilions with broad copper roofs set on an island in a lake"
+        ]
+      },
+      {
+        "name": "Capitol Complex buildings (sun-breaker facades)",
+        "year": "1953-1965",
+        "place": "Chandigarh",
+        "features": [
+          "Deep concrete brise-soleil grids and great shading roofs"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of modern architecture in Brazil, South Asia and Africa (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 4.5,
+    "typical_height": 3.3,
+    "top_height": 3.3,
+    "slab": 0.3,
+    "ratios": [
+      "modulor"
+    ]
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "storeys": 1,
+        "depth": 3.0
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=curtain N=curtain E=ribbon W=ribbon",
+    "window_ratio": 0.55,
+    "corners": "window"
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "column": 0.55,
+    "list": [
+      "pilotis",
+      "brise-soleil",
+      "cantilever-slab"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.4
+  },
+  "materials": {
+    "wall": {
+      "name": "white render",
+      "colour": "#f0ede4"
+    },
+    "trim": {
+      "name": "white concrete louvres",
+      "colour": "#e7e3d8"
+    },
+    "slab": {
+      "name": "white concrete",
+      "colour": "#ebe7dc"
+    },
+    "column": {
+      "name": "white concrete",
+      "colour": "#ebe7dc"
+    },
+    "frame": {
+      "name": "dark timber",
+      "colour": "#4a3627"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#2f4a4c",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "roof garden",
+      "colour": "#6f8a55"
+    },
+    "plant": {
+      "name": "tropical planting",
+      "colour": "#3f6b35"
+    },
+    "prompt": "white concrete sun breakers and deep overhanging slabs on high pilotis, lush tropical garden, hard sun and deep shade"
+  },
+  "site": {
+    "grounding": "pilotis",
+    "terrain": "any"
+  }
+}

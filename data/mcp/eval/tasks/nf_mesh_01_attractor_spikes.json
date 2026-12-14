@@ -1,0 +1,360 @@
+{
+ "id": "nf_mesh_01_attractor_spikes",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a 30 x 30 x 30 box mesh centred on the origin with 3 x 3 quads on each side (54 faces). Raise a pyramid on every face, pointing outward, each with its own height: 8 on faces whose centre is at the corner (15,15,15), falling to 1 at 45 away and beyond (an attractor). Bake only the result: one closed mesh of 216 triangles.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "label": "closed spiky mesh, 216 faces, spikes longest at the (15,15,15) corner",
+    "kind": "Mesh",
+    "faces": 216,
+    "closed": true,
+    "min": [
+     -18.206,
+     -18.206,
+     -18.206
+    ],
+    "size": [
+     40.105,
+     40.105,
+     40.105
+    ],
+    "volume": [
+     32700,
+     33070
+    ],
+    "tol": 0.05
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Origin",
+    "value": "-15,-15,-15"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.box"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Y",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Z",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X Count",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Y Count",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Z Count",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.face_props"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "attractor.value"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Attractors",
+    "value": "15,15,15"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Range",
+    "value": "45"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Min",
+    "value": "1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Max",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.stellate"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Plane",
+    "to": 2,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Mesh",
+    "to": 3,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Centres",
+    "to": 4,
+    "in": "Point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Mesh",
+    "to": 5,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Value",
+    "to": 5,
+    "in": "Heights"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     5
+    ],
+    "out": "Mesh"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Origin",
+    "value": "-15,-15,-15"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.box"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Y",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Z",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X Count",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Y Count",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Z Count",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.stellate"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Height",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Plane",
+    "to": 2,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Mesh",
+    "to": 3,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Mesh"
+   }
+  }
+ ]
+}

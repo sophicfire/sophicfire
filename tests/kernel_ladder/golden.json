@@ -1,0 +1,2921 @@
+{
+ "note": "Card 60B: the kernel ladder's baseline (tools/kernel_ladder/run_ladder.py --update-golden). Times taken alone; the load is the 1/5/15-minute load average when they were taken.",
+ "taken": {
+  "date": "2026-11-28 23:40",
+  "load": "5.85 17.81 20.35",
+  "repeat": 3,
+  "machine": "Darwin arm64, 10 cores"
+ },
+ "tasks": {
+  "01_box": {
+   "level": "01",
+   "status": "pass",
+   "ms": 0.08,
+   "volume": 6000,
+   "area": 2200,
+   "centroid": [
+    5,
+    10,
+    15
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     20,
+     30
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "01_cone": {
+   "level": "01",
+   "status": "pass",
+   "ms": 0.35,
+   "volume": 150.7964474,
+   "area": 174.0298797,
+   "centroid": [
+    -1.082816217e-16,
+    -1.682676956e-17,
+    2.25
+   ],
+   "box": [
+    [
+     -4,
+     -4,
+     0
+    ],
+    [
+     4,
+     4,
+     9
+    ]
+   ],
+   "closed": true,
+   "faces": 2,
+   "edges": 2,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "01_cylinder": {
+   "level": "01",
+   "status": "pass",
+   "ms": 0.03,
+   "volume": 785.3981634,
+   "area": 471.238898,
+   "centroid": [
+    -3.204817407e-16,
+    1.832435423e-16,
+    5
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "01_ellipsoid": {
+   "level": "01",
+   "status": "pass",
+   "ms": 0.56,
+   "volume": 251.3274123,
+   "area": 199.4550594,
+   "centroid": [
+    -8.940433078e-17,
+    8.4750277e-17,
+    3.58571326e-16
+   ],
+   "box": [
+    [
+     -3,
+     -4,
+     -5
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ],
+   "closed": true,
+   "faces": 1,
+   "edges": 1,
+   "pieces": 1,
+   "occt_volume": 251.3274108,
+   "occt_area": 199.4550501
+  },
+  "01_pyramid": {
+   "level": "01",
+   "status": "pass",
+   "ms": 0.37,
+   "volume": 400,
+   "area": 360,
+   "centroid": [
+    0,
+    0,
+    3
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     12
+    ]
+   ],
+   "closed": true,
+   "faces": 5,
+   "edges": 8,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "01_sphere": {
+   "level": "01",
+   "status": "pass",
+   "ms": 0.19,
+   "volume": 523.5987756,
+   "area": 314.1592654,
+   "centroid": [
+    1,
+    2,
+    3
+   ],
+   "box": [
+    [
+     -4,
+     -3,
+     -2
+    ],
+    [
+     6,
+     7,
+     8
+    ]
+   ],
+   "closed": true,
+   "faces": 1,
+   "edges": 1,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "01_torus": {
+   "level": "01",
+   "status": "pass",
+   "ms": 0.18,
+   "volume": 789.5683521,
+   "area": 789.5683521,
+   "centroid": [
+    -4.513943415e-16,
+    -2.106394628e-16,
+    1.993554813e-16
+   ],
+   "box": [
+    [
+     -12,
+     -12,
+     -2
+    ],
+    [
+     12,
+     12,
+     2
+    ]
+   ],
+   "closed": true,
+   "faces": 1,
+   "edges": 2,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "01_truncated_cone": {
+   "level": "01",
+   "status": "pass",
+   "ms": 0.37,
+   "volume": 175.9291886,
+   "area": 182.0469123,
+   "centroid": [
+    -1.094108596e-16,
+    -3.961277454e-17,
+    2.357142857
+   ],
+   "box": [
+    [
+     -4,
+     -4,
+     0
+    ],
+    [
+     4,
+     4,
+     6
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "01_tube": {
+   "level": "01",
+   "status": "pass",
+   "ms": 0.09,
+   "volume": 502.6548246,
+   "area": 603.1857895,
+   "centroid": [
+    -4.19019595e-16,
+    1.086299948e-17,
+    5
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 4,
+   "edges": 6,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_coaxial_bore": {
+   "level": "02",
+   "status": "pass",
+   "ms": 22.6,
+   "volume": 502.656956,
+   "area": 603.1870684,
+   "centroid": [
+    -4.190178182e-16,
+    1.086295342e-17,
+    5
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 4,
+   "edges": 6,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_coaxial_stack": {
+   "level": "02",
+   "status": "pass",
+   "ms": 13.02,
+   "volume": 926.7722089,
+   "area": 565.4895289,
+   "centroid": [
+    -2.937588576e-16,
+    2.299902185e-16,
+    6.144080887
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     15
+    ]
+   ],
+   "closed": true,
+   "faces": 5,
+   "edges": 6,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_cut_through_seam": {
+   "level": "02",
+   "status": "pass",
+   "ms": 36.99,
+   "volume": 746.0695642,
+   "area": 501.2142569,
+   "centroid": [
+    -0.2099893149,
+    -9.047622787e-17,
+    5
+   ],
+   "box": [
+    [
+     -5,
+     -4.999911515,
+     -5.551115123e-16
+    ],
+    [
+     4.898979486,
+     4.999911515,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_diff_overlap": {
+   "level": "02",
+   "status": "pass",
+   "ms": 25.19,
+   "volume": 875,
+   "area": 600,
+   "centroid": [
+    4.642857143,
+    4.642857143,
+    4.642857143
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 9,
+   "edges": 21,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_diff_pocket_coplanar_top": {
+   "level": "02",
+   "status": "pass",
+   "ms": 17.03,
+   "volume": 820,
+   "area": 720,
+   "centroid": [
+    5,
+    5,
+    4.451219512
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 11,
+   "edges": 24,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_diff_through_coplanar": {
+   "level": "02",
+   "status": "pass",
+   "ms": 23.6,
+   "volume": 640,
+   "area": 768,
+   "centroid": [
+    5,
+    5,
+    5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 10,
+   "edges": 24,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_intersect_overlap": {
+   "level": "02",
+   "status": "pass",
+   "ms": 25.42,
+   "volume": 125,
+   "area": 150,
+   "centroid": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "box": [
+    [
+     5,
+     5,
+     5
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_knife_edges": {
+   "level": "02",
+   "status": "known",
+   "ms": 33.85,
+   "volume": 0,
+   "area": 0,
+   "centroid": [
+    0,
+    0,
+    0
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": false,
+   "faces": 0,
+   "edges": 0,
+   "pieces": 0,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_near_tangent_1e-3": {
+   "level": "02",
+   "status": "pass",
+   "ms": 126.83,
+   "volume": 1785.49683,
+   "area": 1067.278698,
+   "centroid": [
+    5.600958297,
+    7.473948221e-15,
+    5
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     15,
+     5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 8,
+   "edges": 18,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_near_tangent_1e-6": {
+   "level": "02",
+   "status": "known",
+   "ms": 63.7,
+   "volume": 0,
+   "area": 0,
+   "centroid": [
+    0,
+    0,
+    0
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": false,
+   "faces": 0,
+   "edges": 0,
+   "pieces": 0,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_sphere_half_through_poles": {
+   "level": "02",
+   "status": "pass",
+   "ms": 25.07,
+   "volume": 261.7993895,
+   "area": 235.6182376,
+   "centroid": [
+    -1.874999988,
+    9.068872567e-16,
+    3.078441701e-09
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     -5
+    ],
+    [
+     0.04379100267,
+     5,
+     5
+    ]
+   ],
+   "closed": true,
+   "faces": 2,
+   "edges": 2,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_steinmetz": {
+   "level": "02",
+   "status": "known",
+   "ms": 30.71,
+   "volume": 0,
+   "area": 0,
+   "centroid": [
+    0,
+    0,
+    0
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": false,
+   "faces": 0,
+   "edges": 0,
+   "pieces": 0,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_tangent_difference": {
+   "level": "02",
+   "status": "known",
+   "ms": 189.98,
+   "volume": 0,
+   "area": 0,
+   "centroid": [
+    0,
+    0,
+    0
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": false,
+   "faces": 0,
+   "edges": 0,
+   "pieces": 0,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_tangent_union": {
+   "level": "02",
+   "status": "pass",
+   "ms": 122.82,
+   "volume": 1000,
+   "area": 600,
+   "centroid": [
+    0,
+    0,
+    5
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_union_coplanar_overlap": {
+   "level": "02",
+   "status": "pass",
+   "ms": 61.83,
+   "volume": 1750,
+   "area": 950,
+   "centroid": [
+    7.5,
+    7.5,
+    5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     15,
+     15,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 10,
+   "edges": 24,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_union_edge_touch": {
+   "level": "02",
+   "status": "known",
+   "ms": 53.44,
+   "volume": 0,
+   "area": 0,
+   "centroid": [
+    0,
+    0,
+    0
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": false,
+   "faces": 0,
+   "edges": 0,
+   "pieces": 0,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_union_overlap": {
+   "level": "02",
+   "status": "pass",
+   "ms": 25.4,
+   "volume": 1875,
+   "area": 1050,
+   "centroid": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     15,
+     15,
+     15
+    ]
+   ],
+   "closed": true,
+   "faces": 12,
+   "edges": 30,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_union_shared_face": {
+   "level": "02",
+   "status": "pass",
+   "ms": 85.21,
+   "volume": 2000,
+   "area": 1000,
+   "centroid": [
+    10,
+    5,
+    5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "02_union_vertex_touch": {
+   "level": "02",
+   "status": "pass",
+   "ms": 17.83,
+   "volume": 2000,
+   "area": 1200,
+   "centroid": [
+    10,
+    10,
+    10
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     20,
+     20
+    ]
+   ],
+   "closed": true,
+   "faces": 12,
+   "edges": 24,
+   "pieces": 2,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "03_extrude_face_with_hole": {
+   "level": "03",
+   "status": "pass",
+   "ms": 0.24,
+   "volume": 437.1681469,
+   "area": 437.6991118,
+   "centroid": [
+    5,
+    5,
+    2.5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     5
+    ]
+   ],
+   "closed": true,
+   "faces": 7,
+   "edges": 15,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "03_extrude_l": {
+   "level": "03",
+   "status": "pass",
+   "ms": 0.09,
+   "volume": 180,
+   "area": 234,
+   "centroid": [
+    3.833333333,
+    2.833333333,
+    2
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     8,
+     4
+    ]
+   ],
+   "closed": true,
+   "faces": 8,
+   "edges": 18,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "03_extrude_rounded_rect": {
+   "level": "03",
+   "status": "pass",
+   "ms": 0.08,
+   "volume": 961.3716694,
+   "area": 658.7964474,
+   "centroid": [
+    10,
+    5,
+    2.5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     10,
+     5
+    ]
+   ],
+   "closed": true,
+   "faces": 10,
+   "edges": 24,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "03_extrude_slanted": {
+   "level": "03",
+   "status": "pass",
+   "ms": 0.05,
+   "volume": 180,
+   "area": 250,
+   "centroid": [
+    5.333333333,
+    2.833333333,
+    2
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     13,
+     8,
+     4
+    ]
+   ],
+   "closed": true,
+   "faces": 8,
+   "edges": 18,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "03_extrude_slot": {
+   "level": "03",
+   "status": "pass",
+   "ms": 0.06,
+   "volume": 133.6991118,
+   "area": 174.8318531,
+   "centroid": [
+    4,
+    1.592423647e-18,
+    1.5
+   ],
+   "box": [
+    [
+     -2,
+     -2,
+     0
+    ],
+    [
+     10,
+     2,
+     3
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "03_revolve_d_profile": {
+   "level": "03",
+   "status": "pass",
+   "ms": 0.35,
+   "volume": 270.3808273,
+   "area": 437.9324355,
+   "centroid": [
+    -3.646294744e-16,
+    -2.024393397e-16,
+    -3.711818419e-17
+   ],
+   "box": [
+    [
+     -8,
+     -8,
+     -2
+    ],
+    [
+     8,
+     8,
+     2
+    ]
+   ],
+   "closed": true,
+   "faces": 2,
+   "edges": 4,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "03_revolve_rect_270": {
+   "level": "03",
+   "status": "pass",
+   "ms": 0.91,
+   "volume": 376.9911184,
+   "area": 492.3893421,
+   "centroid": [
+    -0.8665102457,
+    0.8665102457,
+    5
+   ],
+   "box": [
+    [
+     -4.999623509,
+     -5,
+     0
+    ],
+    [
+     5,
+     4.999623509,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "03_revolve_rect_tube": {
+   "level": "03",
+   "status": "pass",
+   "ms": 0.64,
+   "volume": 502.6548246,
+   "area": 603.1857895,
+   "centroid": [
+    -2.864559718e-16,
+    -9.837116613e-18,
+    5
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 4,
+   "edges": 8,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "03_revolve_triangle_cone": {
+   "level": "03",
+   "status": "pass",
+   "ms": 0.32,
+   "volume": 150.7964474,
+   "area": 174.0298797,
+   "centroid": [
+    -1.082816217e-16,
+    -1.682676956e-17,
+    2.25
+   ],
+   "box": [
+    [
+     -4,
+     -4,
+     0
+    ],
+    [
+     4,
+     4,
+     9
+    ]
+   ],
+   "closed": true,
+   "faces": 2,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "04_extrude_spline": {
+   "level": "04",
+   "status": "pass",
+   "ms": 0.03,
+   "volume": 570.6458333,
+   "area": 418.2432562,
+   "centroid": [
+    0.2027877596,
+    0.5752250044,
+    2.5
+   ],
+   "box": [
+    [
+     -5.997467041,
+     -5.287659883,
+     0
+    ],
+    [
+     6.629071792,
+     6.339777629,
+     5
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": 570.6458333,
+   "occt_area": 418.2432562
+  },
+  "04_loft_closed_ring": {
+   "level": "04",
+   "status": "pass",
+   "ms": 1.75,
+   "volume": 495.0619528,
+   "area": 775.1503417,
+   "centroid": [
+    5.493670217,
+    0.9113635675,
+    -0.01316042677
+   ],
+   "box": [
+    [
+     -12,
+     -12.5,
+     -2.687004461
+    ],
+    [
+     12,
+     12.49967969,
+     2.687004461
+    ]
+   ],
+   "closed": true,
+   "faces": 1,
+   "edges": 2,
+   "pieces": 1,
+   "occt_volume": 495.0619528,
+   "occt_area": 775.1506775
+  },
+  "04_loft_cylinder": {
+   "level": "04",
+   "status": "pass",
+   "ms": 0.71,
+   "volume": 502.6548246,
+   "area": 351.8583772,
+   "centroid": [
+    8.817069976e-17,
+    -7.737834033e-17,
+    5
+   ],
+   "box": [
+    [
+     -4,
+     -4,
+     0
+    ],
+    [
+     4,
+     4,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "04_loft_free_form": {
+   "level": "04",
+   "status": "pass",
+   "ms": 2.52,
+   "volume": 592.4038101,
+   "area": 367.9693875,
+   "centroid": [
+    0.2095068659,
+    -0.4375207328,
+    4.668519201
+   ],
+   "box": [
+    [
+     -4.660568199,
+     -5.20791861,
+     -1.965192136e-17
+    ],
+    [
+     5.511944678,
+     4,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": 592.40381,
+   "occt_area": 367.9693882
+  },
+  "04_loft_square_to_circle": {
+   "level": "04",
+   "status": "pass",
+   "ms": 1.71,
+   "volume": 361.7727049,
+   "area": 295.8711291,
+   "centroid": [
+    -4.018373846e-17,
+    7.641494165e-18,
+    3.473324318
+   ],
+   "box": [
+    [
+     -4,
+     -4,
+     0
+    ],
+    [
+     4,
+     4,
+     8
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": 361.7727049,
+   "occt_area": 295.8711291
+  },
+  "04_loft_straight_frustum": {
+   "level": "04",
+   "status": "pass",
+   "ms": 0.6,
+   "volume": 175.9291886,
+   "area": 182.0469123,
+   "centroid": [
+    -2.41780024e-18,
+    -5.619398274e-17,
+    2.357142857
+   ],
+   "box": [
+    [
+     -4,
+     -4,
+     0
+    ],
+    [
+     4,
+     4,
+     6
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "04_pipe_half_circle": {
+   "level": "04",
+   "status": "pass",
+   "ms": 2.76,
+   "volume": 98.6967073,
+   "area": 203.6763688,
+   "centroid": [
+    -4.977204894e-16,
+    6.382063857,
+    -2.51406914e-17
+   ],
+   "box": [
+    [
+     -11,
+     0,
+     -1
+    ],
+    [
+     11,
+     10.99780565,
+     1
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "04_revolve_spline": {
+   "level": "04",
+   "status": "pass",
+   "ms": 0.67,
+   "volume": 489.9257643,
+   "area": 335.3139999,
+   "centroid": [
+    -1.341919421e-16,
+    -3.69354933e-17,
+    5.653245362
+   ],
+   "box": [
+    [
+     -4.222045898,
+     -4.222045898,
+     0
+    ],
+    [
+     4.222045898,
+     4.222045898,
+     12
+    ]
+   ],
+   "closed": true,
+   "faces": 1,
+   "edges": 1,
+   "pieces": 1,
+   "occt_volume": 489.9257643,
+   "occt_area": 335.3139999
+  },
+  "04_sweep_circle_straight": {
+   "level": "04",
+   "status": "pass",
+   "ms": 0.57,
+   "volume": 282.7433388,
+   "area": 245.044227,
+   "centroid": [
+    -3.44284348e-17,
+    8.117003781e-17,
+    5
+   ],
+   "box": [
+    [
+     -3,
+     -3,
+     0
+    ],
+    [
+     3,
+     3,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "04_sweep_square_arc": {
+   "level": "04",
+   "status": "pass",
+   "ms": 1.18,
+   "volume": 125.6748312,
+   "area": 259.3444162,
+   "centroid": [
+    12.74318791,
+    12.74318791,
+    2.563926279e-17
+   ],
+   "box": [
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     21.00008081,
+     21.00008081,
+     1
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_concave_l": {
+   "level": "05",
+   "status": "pass",
+   "ms": 8.03,
+   "volume": 180.8584073,
+   "area": 232.712389,
+   "centroid": [
+    3.830438258,
+    2.835184553,
+    2
+   ],
+   "box": [
+    [
+     0,
+     0,
+     -4.084012965e-17
+    ],
+    [
+     10,
+     8,
+     4
+    ]
+   ],
+   "closed": true,
+   "faces": 9,
+   "edges": 21,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_coplanar_union_concave": {
+   "level": "05",
+   "status": "pass",
+   "ms": 77.27,
+   "volume": 1754.292037,
+   "area": 942.2743339,
+   "centroid": [
+    7.5,
+    7.5,
+    5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     -4.350272101e-15
+    ],
+    [
+     15,
+     15,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 12,
+   "edges": 30,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_cube_all_edges": {
+   "level": "05",
+   "status": "pass",
+   "ms": 13.89,
+   "volume": 975.5870139,
+   "area": 547.362818,
+   "centroid": [
+    5,
+    5,
+    5
+   ],
+   "box": [
+    [
+     -1.33226763e-15,
+     -8.326672685e-17,
+     -2.223686999e-32
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 26,
+   "edges": 48,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_cube_four_vertical": {
+   "level": "05",
+   "status": "pass",
+   "ms": 23.44,
+   "volume": 965.6637062,
+   "area": 558.7964474,
+   "centroid": [
+    5,
+    5,
+    5
+   ],
+   "box": [
+    [
+     -8.326672685e-17,
+     -2.775557562e-17,
+     -3.768195841e-16
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 10,
+   "edges": 24,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_cube_one_edge": {
+   "level": "05",
+   "status": "pass",
+   "ms": 8.37,
+   "volume": 997.8539816,
+   "area": 595.2787596,
+   "centroid": [
+    4.989727214,
+    4.989727214,
+    5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     -3.42743137e-16
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 7,
+   "edges": 15,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_cylinder_top_rim": {
+   "level": "05",
+   "status": "pass",
+   "ms": 3.31,
+   "volume": 778.9574841,
+   "area": 457.3102896,
+   "centroid": [
+    -7.962226277e-08,
+    7.994744756e-16,
+    4.960541032
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 4,
+   "edges": 5,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_hemisphere_rim": {
+   "level": "05",
+   "status": "known",
+   "ms": 247.85,
+   "volume": 0,
+   "area": 0,
+   "centroid": [
+    0,
+    0,
+    0
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": false,
+   "faces": 0,
+   "edges": 0,
+   "pieces": 0,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_hole_rim": {
+   "level": "05",
+   "status": "pass",
+   "ms": 44.73,
+   "volume": 374.155917,
+   "area": 517.4160662,
+   "centroid": [
+    10,
+    5,
+    0.9983033255
+   ],
+   "box": [
+    [
+     0,
+     0,
+     -4.387057597e-15
+    ],
+    [
+     20,
+     10,
+     2
+    ]
+   ],
+   "closed": true,
+   "faces": 8,
+   "edges": 17,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_notch_inner_corner": {
+   "level": "05",
+   "status": "pass",
+   "ms": 45.8,
+   "volume": 878.0516233,
+   "area": 594.0641578,
+   "centroid": [
+    4.647664741,
+    4.647664741,
+    4.647664741
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 13,
+   "edges": 30,
+   "pieces": 1,
+   "occt_volume": 878.0516233,
+   "occt_area": 594.0641576
+  },
+  "05_too_big_refused": {
+   "level": "05",
+   "status": "pass",
+   "ms": 134.07,
+   "volume": 0,
+   "area": 0,
+   "centroid": [
+    0,
+    0,
+    0
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": false,
+   "faces": 0,
+   "edges": 0,
+   "pieces": 0,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "05_variable_radius": {
+   "level": "05",
+   "status": "pass",
+   "ms": 7.65,
+   "volume": 994.9484104,
+   "area": 592.500244,
+   "centroid": [
+    4.976465174,
+    4.976465174,
+    4.993991453
+   ],
+   "box": [
+    [
+     0,
+     0,
+     -2.280150371e-17
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 7,
+   "edges": 15,
+   "pieces": 1,
+   "occt_volume": 994.9484104,
+   "occt_area": 592.500244
+  },
+  "06_after_fillet": {
+   "level": "06",
+   "status": "pass",
+   "ms": 28.09,
+   "volume": 993.1983719,
+   "area": 583.4632488,
+   "centroid": [
+    4.990207976,
+    4.990208188,
+    4.97734543
+   ],
+   "box": [
+    [
+     -8.254970942e-09,
+     -8.234261082e-09,
+     -3.42743137e-16
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 12,
+   "edges": 25,
+   "pieces": 1,
+   "occt_volume": 993.1987114,
+   "occt_area": 583.4632487
+  },
+  "06_cube_all_edges": {
+   "level": "06",
+   "status": "pass",
+   "ms": 27.59,
+   "volume": 945.3333333,
+   "area": 526.6927052,
+   "centroid": [
+    5,
+    5,
+    5
+   ],
+   "box": [
+    [
+     -7.307457581e-16,
+     -6.661338148e-16,
+     -3.330669074e-16
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 26,
+   "edges": 48,
+   "pieces": 1,
+   "occt_volume": 945.3333333,
+   "occt_area": 526.6927052
+  },
+  "06_cube_one_edge": {
+   "level": "06",
+   "status": "pass",
+   "ms": 4.91,
+   "volume": 995,
+   "area": 593.1421356,
+   "centroid": [
+    4.976549414,
+    4.976549414,
+    5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 7,
+   "edges": 15,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "06_cube_top_ring": {
+   "level": "06",
+   "status": "pass",
+   "ms": 19.64,
+   "volume": 981.3333333,
+   "area": 574.9116882,
+   "centroid": [
+    5,
+    5,
+    4.911345109
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 10,
+   "edges": 20,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "06_cylinder_top_rim": {
+   "level": "06",
+   "status": "known",
+   "ms": 3.21,
+   "volume": 770.6617424,
+   "area": 451.4816383,
+   "centroid": [
+    0.0001095600606,
+    -3.384640781e-16,
+    4.910879379
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 4,
+   "edges": 5,
+   "pieces": 1,
+   "occt_volume": 770.6617368,
+   "occt_area": 451.4816366
+  },
+  "06_hole_rim": {
+   "level": "06",
+   "status": "pass",
+   "ms": 46.7,
+   "volume": 373.1664779,
+   "area": 516.6467399,
+   "centroid": [
+    9.999999942,
+    5.000000006,
+    0.9961842147
+   ],
+   "box": [
+    [
+     0,
+     0,
+     -4.387057597e-15
+    ],
+    [
+     20,
+     10,
+     2
+    ]
+   ],
+   "closed": true,
+   "faces": 8,
+   "edges": 17,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "06_hole_through_bevel": {
+   "level": "06",
+   "status": "pass",
+   "ms": 97.88,
+   "volume": 928.2973925,
+   "area": 619.2495819,
+   "centroid": [
+    4.999999999,
+    4.706262689,
+    4.827246537
+   ],
+   "box": [
+    [
+     -4.440892099e-16,
+     0,
+     -4.440892099e-16
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 8,
+   "edges": 18,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "06_two_distances": {
+   "level": "06",
+   "status": "pass",
+   "ms": 3.83,
+   "volume": 990,
+   "area": 590.3606798,
+   "centroid": [
+    4.956228956,
+    4.952861953,
+    5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 7,
+   "edges": 15,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_offset_solid_square": {
+   "level": "07",
+   "status": "pass",
+   "ms": 0.18,
+   "volume": 200,
+   "area": 280,
+   "centroid": [
+    5,
+    5,
+    1
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     2
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_offset_solid_tube": {
+   "level": "07",
+   "status": "pass",
+   "ms": 2.16,
+   "volume": 314.1592654,
+   "area": 691.1503838,
+   "centroid": [
+    -6.671109501e-16,
+    -7.661968329e-16,
+    5
+   ],
+   "box": [
+    [
+     -5.5,
+     -5.5,
+     0
+    ],
+    [
+     5.5,
+     5.5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 4,
+   "edges": 8,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_offset_sphere_face": {
+   "level": "07",
+   "status": "pass",
+   "ms": 0.2,
+   "volume": 904.7786842,
+   "area": 452.3893421,
+   "centroid": [
+    -1.714482374e-16,
+    -4.683701908e-17,
+    -4.217434714e-16
+   ],
+   "box": [
+    [
+     -6,
+     -6,
+     -6
+    ],
+    [
+     6,
+     6,
+     6
+    ]
+   ],
+   "closed": true,
+   "faces": 1,
+   "edges": 1,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_shell_cube_open_top": {
+   "level": "07",
+   "status": "pass",
+   "ms": 2.13,
+   "volume": 424,
+   "area": 888,
+   "centroid": [
+    5,
+    5,
+    4.320754717
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 11,
+   "edges": 24,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_shell_cube_sealed": {
+   "level": "07",
+   "status": "pass",
+   "ms": 1.89,
+   "volume": 488,
+   "area": 984,
+   "centroid": [
+    5,
+    5,
+    5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 12,
+   "edges": 24,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_shell_cylinder_open_top": {
+   "level": "07",
+   "status": "pass",
+   "ms": 21.45,
+   "volume": 333.0142811,
+   "area": 697.4335691,
+   "centroid": [
+    -5.176951757e-16,
+    4.176383508e-16,
+    4.320790446
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     0
+    ],
+    [
+     5,
+     5,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 5,
+   "edges": 6,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_shell_filleted_cube": {
+   "level": "07",
+   "status": "pass",
+   "ms": 307.2,
+   "volume": 397.3898745,
+   "area": 831.3447429,
+   "centroid": [
+    5,
+    5,
+    4.284983957
+   ],
+   "box": [
+    [
+     0,
+     -5.551115123e-17,
+     -4.527156302e-15
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 19,
+   "edges": 60,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_shell_free_loft": {
+   "level": "07",
+   "status": "known",
+   "ms": 3.38,
+   "volume": 0,
+   "area": 0,
+   "centroid": [
+    0,
+    0,
+    0
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": false,
+   "faces": 0,
+   "edges": 0,
+   "pieces": 0,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_shell_sphere_sealed": {
+   "level": "07",
+   "status": "pass",
+   "ms": 10.47,
+   "volume": 255.5162025,
+   "area": 515.2211952,
+   "centroid": [
+    -1.876151808e-16,
+    -2.673557553e-17,
+    -4.868575719e-16
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     -5
+    ],
+    [
+     5,
+     5,
+     5
+    ]
+   ],
+   "closed": true,
+   "faces": 2,
+   "edges": 2,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "07_thicken_hemisphere": {
+   "level": "07",
+   "status": "known",
+   "ms": 42.49,
+   "volume": 0,
+   "area": 0,
+   "centroid": [
+    0,
+    0,
+    0
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": false,
+   "faces": 0,
+   "edges": 0,
+   "pieces": 0,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "08_grid_touching_cubes": {
+   "level": "08",
+   "status": "pass",
+   "ms": 436.59,
+   "volume": 9000,
+   "area": 3000,
+   "centroid": [
+    15,
+    15,
+    5
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     30,
+     30,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "08_linear_array_pins": {
+   "level": "08",
+   "status": "pass",
+   "ms": 72.75,
+   "volume": 1314.153531,
+   "area": 1554.170734,
+   "centroid": [
+    25,
+    5,
+    1.836702843
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     50,
+     10,
+     7
+    ]
+   ],
+   "closed": true,
+   "faces": 16,
+   "edges": 27,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "08_mirror_filleted_cube": {
+   "level": "08",
+   "status": "pass",
+   "ms": 44.05,
+   "volume": 1995.707963,
+   "area": 990.5575192,
+   "centroid": [
+    0,
+    4.989727214,
+    5
+   ],
+   "box": [
+    [
+     -10,
+     0,
+     -3.42743137e-16
+    ],
+    [
+     10,
+     10,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 8,
+   "edges": 18,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "08_mirror_loft": {
+   "level": "08",
+   "status": "pass",
+   "ms": 66.21,
+   "volume": 1184.80762,
+   "area": 635.4078101,
+   "centroid": [
+    0.2095068659,
+    -0.4375207328,
+    -3.838153496e-16
+   ],
+   "box": [
+    [
+     -4.660568199,
+     -5.20791861,
+     -10
+    ],
+    [
+     5.511944678,
+     4,
+     10
+    ]
+   ],
+   "closed": true,
+   "faces": 4,
+   "edges": 5,
+   "pieces": 1,
+   "occt_volume": 1184.80762,
+   "occt_area": 635.4078114
+  },
+  "08_polar_array_holes": {
+   "level": "08",
+   "status": "pass",
+   "ms": 162.59,
+   "volume": 3543.722525,
+   "area": 2965.675489,
+   "centroid": [
+    -4.2947303e-15,
+    4.853670969e-16,
+    1.5
+   ],
+   "box": [
+    [
+     -20,
+     -20,
+     -6.661338148e-16
+    ],
+    [
+     20,
+     20,
+     3
+    ]
+   ],
+   "closed": true,
+   "faces": 9,
+   "edges": 21,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "08_sphere_chain": {
+   "level": "08",
+   "status": "pass",
+   "ms": 28.22,
+   "volume": 1512.157223,
+   "area": 816.8206891,
+   "centroid": [
+    8,
+    1.741924501e-10,
+    -5.453973833e-08
+   ],
+   "box": [
+    [
+     -5,
+     -5,
+     -5
+    ],
+    [
+     21,
+     5,
+     5
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 9,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "09_building_from_mass": {
+   "level": "09",
+   "status": "pass",
+   "ms": 34.93,
+   "volume": 0,
+   "area": 28675.75251,
+   "centroid": [
+    10.03469007,
+    9.799087514,
+    17.97037584
+   ],
+   "box": [
+    [
+     -4.142213773,
+     -4.142213773,
+     0
+    ],
+    [
+     24.14221377,
+     24.14221377,
+     38.1
+    ]
+   ],
+   "closed": false,
+   "faces": 2128,
+   "edges": 5904,
+   "pieces": 54,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "09_flow_loft": {
+   "level": "09",
+   "status": "pass",
+   "ms": 9.94,
+   "volume": 18766.37065,
+   "area": 3675.616632,
+   "centroid": [
+    1.398158666,
+    0.380779059,
+    19.05864078
+   ],
+   "box": [
+    [
+     -12.04473285,
+     -14.14903213,
+     -1.184115405e-16
+    ],
+    [
+     16.01132987,
+     14.00470328,
+     40
+    ]
+   ],
+   "closed": true,
+   "faces": 3,
+   "edges": 3,
+   "pieces": 1,
+   "occt_volume": 18766.37065,
+   "occt_area": 3675.616632
+  },
+  "09_mass_bend": {
+   "level": "09",
+   "status": "pass",
+   "ms": 1.96,
+   "volume": 33600.04597,
+   "area": 9440.008447,
+   "centroid": [
+    29.05500776,
+    10,
+    63.87523042
+   ],
+   "box": [
+    [
+     0,
+     -1.910308628e-16,
+     0
+    ],
+    [
+     75.8450761,
+     20,
+     120.9752205
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": 33600.04597,
+   "occt_area": 9440.008447
+  },
+  "09_mass_lean": {
+   "level": "09",
+   "status": "pass",
+   "ms": 0.79,
+   "volume": 56000,
+   "area": 12055.03441,
+   "centroid": [
+    19.83785843,
+    10,
+    70
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     39.67571686,
+     20,
+     140
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "09_mass_pyramid": {
+   "level": "09",
+   "status": "pass",
+   "ms": 0.39,
+   "volume": 12000,
+   "area": 3463.201124,
+   "centroid": [
+    15,
+    15,
+    10
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     30,
+     30,
+     40
+    ]
+   ],
+   "closed": true,
+   "faces": 5,
+   "edges": 8,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "09_mass_round": {
+   "level": "09",
+   "status": "pass",
+   "ms": 1.57,
+   "volume": 11725.30965,
+   "area": 3035.185789,
+   "centroid": [
+    15,
+    10,
+    10
+   ],
+   "box": [
+    [
+     -1.776356839e-15,
+     -8.881784197e-16,
+     0
+    ],
+    [
+     30,
+     20,
+     20
+    ]
+   ],
+   "closed": true,
+   "faces": 10,
+   "edges": 24,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "09_mass_taper": {
+   "level": "09",
+   "status": "pass",
+   "ms": 0.77,
+   "volume": 36586.66667,
+   "area": 9507.656397,
+   "centroid": [
+    10,
+    10,
+    58.57142857
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     20,
+     140
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "09_mass_twist": {
+   "level": "09",
+   "status": "pass",
+   "ms": 3.84,
+   "volume": 56000.03582,
+   "area": 12023.45849,
+   "centroid": [
+    10,
+    10,
+    70
+   ],
+   "box": [
+    [
+     -4.142135624,
+     -4.142135624,
+     0
+    ],
+    [
+     24.14213562,
+     24.14213562,
+     140
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": 56000.0358,
+   "occt_area": 12023.45849
+  },
+  "09_ribbon_twisted": {
+   "level": "09",
+   "status": "pass",
+   "ms": 13.74,
+   "volume": 999.9973576,
+   "area": 2222.05341,
+   "centroid": [
+    49.99999999,
+    0,
+    0
+   ],
+   "box": [
+    [
+     5.716761739e-16,
+     -5.024795728,
+     -5.024795728
+    ],
+    [
+     99.99999999,
+     5.024795728,
+     5.024795728
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "09_ruled_line_arc": {
+   "level": "09",
+   "status": "pass",
+   "ms": 0.05,
+   "volume": 0,
+   "area": 234.7201378,
+   "centroid": [
+    10,
+    5.173099432,
+    2.100378433
+   ],
+   "box": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     20,
+     10,
+     6
+    ]
+   ],
+   "closed": false,
+   "faces": 1,
+   "edges": 4,
+   "pieces": 1,
+   "occt_volume": -1,
+   "occt_area": 234.720138
+  },
+  "09_shell_roof_four": {
+   "level": "09",
+   "status": "known",
+   "ms": 679.25,
+   "volume": 141.0176385,
+   "area": 1442.936762,
+   "centroid": [
+    15.01717349,
+    12.99708891,
+    5.50767498
+   ],
+   "box": [
+    [
+     -3.406243287e-15,
+     -3.583075373e-15,
+     -0.1042669326
+    ],
+    [
+     30,
+     26,
+     8.162728801
+    ]
+   ],
+   "closed": true,
+   "faces": 6,
+   "edges": 12,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "09_shell_roof_three_thick": {
+   "level": "09",
+   "status": "known",
+   "ms": 807.12,
+   "volume": 23.4891934,
+   "area": 405.7346771,
+   "centroid": [
+    11.06406325,
+    6.765636885,
+    3.978149925
+   ],
+   "box": [
+    [
+     -2.670599059e-15,
+     -3.457259538e-15,
+     -0.06004909185
+    ],
+    [
+     24,
+     20,
+     6.248294898
+    ]
+   ],
+   "closed": true,
+   "faces": 5,
+   "edges": 9,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "10_bracket": {
+   "level": "10",
+   "status": "pass",
+   "ms": 166.25,
+   "volume": 342.1251295,
+   "area": 448.4366842,
+   "centroid": [
+    0,
+    2.897788071,
+    1.991962044
+   ],
+   "box": [
+    [
+     -10,
+     0,
+     -1.922062111e-15
+    ],
+    [
+     10,
+     8,
+     4
+    ]
+   ],
+   "closed": true,
+   "faces": 19,
+   "edges": 53,
+   "pieces": 1,
+   "occt_volume": 342.1251279,
+   "occt_area": 448.4366838
+  },
+  "10_flange": {
+   "level": "10",
+   "status": "pass",
+   "ms": 229.29,
+   "volume": 9242.227719,
+   "area": 4786.970268,
+   "centroid": [
+    4.158842273e-05,
+    -7.995523024e-16,
+    3.870196543
+   ],
+   "box": [
+    [
+     -20,
+     -20,
+     -6.661338148e-16
+    ],
+    [
+     20,
+     20,
+     15
+    ]
+   ],
+   "closed": true,
+   "faces": 18,
+   "edges": 44,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  },
+  "10_twisted_tower_atrium": {
+   "level": "10",
+   "status": "pass",
+   "ms": 221.76,
+   "volume": 48962.90264,
+   "area": 15441.51277,
+   "centroid": [
+    10,
+    10,
+    70
+   ],
+   "box": [
+    [
+     -4.142135624,
+     -4.142135624,
+     -1.33226763e-15
+    ],
+    [
+     24.14213562,
+     24.14213562,
+     140
+    ]
+   ],
+   "closed": true,
+   "faces": 7,
+   "edges": 15,
+   "pieces": 1,
+   "occt_volume": null,
+   "occt_area": null
+  }
+ }
+}

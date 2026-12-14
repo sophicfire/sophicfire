@@ -1,0 +1,104 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "craftsman",
+  "parent": "neutral",
+  "about": {
+    "name": "Craftsman (American bungalow)",
+    "name_zh": "工匠式（美国平房）",
+    "period": "c. 1905 - 1930",
+    "region": "United States (California and everywhere)",
+    "summary": "Low bungalows with wide low-pitched gables, deep eaves on exposed rafter tails and brackets, a front porch on thick tapered columns over stone piers, natural wood and stone.",
+    "summary_zh": "低矮的平房，宽而缓的山墙，深檐下露出椽头和斜撑，前廊的粗收分柱立在石墩上，原木和石头。",
+    "principles": [
+      "The American take on Arts and Crafts: honest materials, handwork, the house close to the ground.",
+      "Low-pitched gables with wide overhangs; rafter tails and knee braces left exposed.",
+      "A deep front porch is essential: short tapered columns on heavy masonry piers.",
+      "Earthy colours: shingles or clapboard, river stone, clinker brick; groups of windows with divided upper sashes."
+    ],
+    "architects": ["Charles Sumner Greene", "Henry Mather Greene", "Gustav Stickley", "Bernard Maybeck", "Julia Morgan"],
+    "keywords": [
+      "craftsman",
+      "bungalow",
+      "california bungalow",
+      "greene and greene",
+      "exposed rafters",
+      "tapered columns",
+      "porch",
+      "工匠式",
+      "平房",
+      "美国平房"
+    ],
+    "related": ["arts-and-crafts", "alpine-chalet", "farmhouse"],
+    "works": [
+      {
+        "name": "Gamble House",
+        "year": "1908-1909",
+        "place": "Pasadena, USA",
+        "features": [
+          "layered low gables and sleeping porches",
+          "rounded and pegged timber joints",
+          "clinker brick and river stone"
+        ]
+      },
+      {
+        "name": "Stickley's Craftsman Farms",
+        "year": "1908-1917",
+        "place": "Parsippany, USA",
+        "features": ["a log house with a stone base and a long porch"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 2.9,
+    "typical_height": 2.7,
+    "top_height": 2.6,
+    "wall": 0.25,
+    "window_shape": 1.2
+  },
+  "composition": {
+    "entry": "canopy",
+    "entry_reach": 2.0,
+    "tripartite": true,
+    "base_storeys": 0,
+    "base_height": 0.9,
+    "base_projection": 0.05,
+    "string_course": false,
+    "cornice": 0,
+    "symmetry": false,
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.25,
+    "sill": 0.8
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "front",
+    "colonnade_depth": 2.6,
+    "colonnade_storeys": 1,
+    "column": 0.4,
+    "list": [],
+    "_gaps": ["tapered porch columns on stone piers", "exposed rafter tails and knee braces", "porch gable"]
+  },
+  "roof": {
+    "edge": "eave",
+    "edge_depth": 0.9,
+    "type": "gable",
+    "pitch": 22,
+    "overhang": 1.0,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {"name": "stained shingle", "colour": "#7b6b55"},
+    "base": {"name": "river stone", "colour": "#8a8277"},
+    "trim": {"name": "cream painted timber", "colour": "#e6dcc2"},
+    "column": {"name": "painted timber on stone", "colour": "#d9cfb6"},
+    "frame": {"name": "dark stained timber", "colour": "#4a3a2b"},
+    "roof": {"name": "composition shingle", "colour": "#4e4a45"},
+    "prompt": "Craftsman bungalow, low wide gables, deep eaves with exposed rafters, porch with tapered columns on stone piers, oak trees"
+  }
+}

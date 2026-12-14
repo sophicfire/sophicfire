@@ -1,0 +1,100 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes. A modern parent: the contemporary languages inherit from it.",
+  "id": "henry-moore",
+  "parent": "neutral",
+  "about": {
+    "name": "Henry Moore: reclining, opened mass",
+    "name_zh": "亨利·摩尔：横卧、打开的团块",
+    "aliases": ["Moore", "摩尔", "reclining mass", "横卧团块", "Henry Moore", "亨利·摩尔"],
+    "family": "sculpture",
+    "period": "1930s-1980s (modern)",
+    "region": "Britain",
+    "summary": "A reclining mass, long and low, opened from the side by holes of unequal size, bent slowly along its length so one end lifts like a head, every edge a full round.",
+    "summary_zh": "横卧的团块，长而低，从侧面被大小不一的洞打开，沿长向缓缓弯、一端抬起像头，所有边都是饱满的大圆。",
+    "features": [
+      "reclining: long and low like a lying body",
+      "two or three holes of unequal size through it from the side, sky seen through them",
+      "bent slowly along its length, one end lifting like a head",
+      "every edge a full round",
+      "the holes unequal and off-centre: never symmetric"
+    ],
+    "features_zh": [
+      "横卧：长而低，像躺着的身体",
+      "两三个大小不一的洞从侧面穿过，看得见天",
+      "沿长向缓缓弯，一端抬起像头",
+      "所有边都是饱满的大圆",
+      "洞大小不等、不居中：从不对称"
+    ],
+    "principles": [
+      "The mass lies down: its long side is horizontal and it reads like hills and valleys more than like an object standing up.",
+      "Openings are part of the form: space passes through the mass in more than one place, so the far side is seen through the near one.",
+      "Asymmetry: one end is lifted or thickened, the curve along the body is slow and uneven; no mirror plane reads at a glance.",
+      "Nothing is sharp: surfaces swell and run into each other and into the holes; the light slides over them.",
+      "Truth to the material: the surface keeps the weight of stone or bronze; the form is carved or cast, not built from parts."
+    ],
+    "references": ["Henry Moore"],
+    "keywords": ["sculpture", "modern", "reclining", "landscape", "holes", "openings", "organic", "bronze", "雕塑", "现代", "横卧", "地形", "洞", "有机", "青铜"],
+    "related": ["barbara-hepworth", "pierced-mass", "slice-stack", "steel-rock", "body-blocks"],
+    "differs_from": [
+      "against barbara-hepworth: several openings in a long lying mass, bent and uneven; Hepworth opens one clean hole in a thin upright slab, strung.",
+      "against pierced-mass: the same piercing, but here the mass reclines, bends and has holes of unequal size; the seed is one compact squarish mass with one large hole.",
+      "against steel-rock: a few large smooth openings in a horizontal body; the rock is upright, top-heavy, scalloped and mirror steel."
+    ],
+    "works": [
+      {"name": "Reclining figures (series, 1930s-1980s)", "by": "Henry Moore", "features": ["a body lying down read as a landscape", "openings through the body that read as part of the form"]},
+      {"name": "Two- and three-piece forms (series)", "by": "Henry Moore", "features": ["the mass broken into parts with space between them, the parts answering each other"]}
+    ],
+    "sources": [
+      "the sculptor's own published notes and interviews on truth to material, the hole and the landscape (public texts)",
+      "general books on modern British sculpture"
+    ]
+  },
+  "massing": {
+    "base": "blob",
+    "proportion": [2.4, 1.2, 1],
+    "strength": 0.7,
+    "direction": "long",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "reclining"},
+      {"op": "fillet", "name": "swelling", "on": "all", "tier": 1, "note": "every edge a full round, before the holes so they do not limit it"},
+      {"op": "bend", "name": "slow curve", "angle": 22, "axis": "long", "note": "bent slowly along its length, one end lifting"},
+      {"op": "hole", "name": "large opening", "axis": "y", "size": 0.4, "at": 0.34, "note": "across the body, from the side (y: the bend has made the height the middle side)"},
+      {"op": "hole", "name": "small opening", "axis": "y", "size": 0.3, "at": 0.7}
+    ]
+  },
+  "edges": {
+    "hard_share": 0,
+    "kind": "fillet",
+    "tiers": 1,
+    "first": 0.3,
+    "ratio": 0.5,
+    "min_radius": 0.12,
+    "continuity": "G1"
+  },
+  "seams": {
+    "density": "none",
+    "zone": "none"
+  },
+  "surface": {
+    "tension": "relaxed",
+    "finish": "satin",
+    "texture": "cast",
+    "colour": "#7f6548",
+    "prompt": "patinated bronze or weathered stone, soft raking light across swelling surfaces, open grass and sky behind, seen through its openings"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "through_holes", "min": 2, "what": "more than one hole", "what_zh": "不止一个洞"},
+      {"measure": "hard_edge_share", "max": 0.25, "what": "nearly no sharp edges (only the holes' rims)", "what_zh": "几乎没有尖边（只有洞口）"},
+      {"measure": "upright", "max": 0.95, "what": "reclining", "what_zh": "横卧"},
+      {"measure": "elongation", "min": 1.8, "what": "long", "what_zh": "长"}
+    ]
+  }
+}

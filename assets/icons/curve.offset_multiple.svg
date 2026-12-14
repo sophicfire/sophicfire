@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OffsetMultiple: an ink curve with three blue curves running alongside it at even spacing -->
+  <path d="M2 20 C6 12 12 12 22 15" stroke="#2B2F36" stroke-width="1.5" fill="none"/><path d="M2 15.5 C6 7.5 12 7.5 22 10.5" stroke="#1F6FEB" stroke-width="1.3" fill="none"/><path d="M2 11 C6 3 12 3 22 6" stroke="#1F6FEB" stroke-width="1.3" fill="none"/><path d="M4.5 4.5 C7.5 0.8 12 0.8 17 1.8" stroke="#1F6FEB" stroke-width="1.3" fill="none"/>
+</svg>

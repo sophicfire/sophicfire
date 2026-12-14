@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 250" width="696" height="250">
+<style>
+text{font-family:Menlo,"SF Mono","PingFang SC",monospace;font-size:10px;fill:#4a4f57}
+text.big{font-size:12px;fill:#17191c;font-weight:700;letter-spacing:.08em}
+text.step{fill:#E8472B;font-size:10px;font-weight:600}
+.ln{stroke:#17191c;fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke:#17191c;fill:none;stroke-width:.6}
+.ink{fill:#17191c}
+.bt{fill:#fff;stroke:#17191c;stroke-width:1.5;stroke-linejoin:round}
+.bl{fill:#eef0ee;stroke:#17191c;stroke-width:1.5;stroke-linejoin:round}
+.br{fill:#d3d6d2;stroke:#17191c;stroke-width:1.5;stroke-linejoin:round}
+.wireop{stroke:#E8472B;fill:none;stroke-width:1.8;stroke-linejoin:round}
+.dprev{stroke:#17191c;fill:none;stroke-width:1.3;stroke-dasharray:5 3.5;stroke-linecap:round}
+.dprev.h{stroke-width:.9;stroke-dasharray:2.5 3.5;opacity:.6}
+.hid{stroke:#4a4f57;fill:none;stroke-width:.9;stroke-dasharray:3 3;opacity:.65}
+.guide{stroke:#4a4f57;fill:none;stroke-width:.7;stroke-dasharray:2 3;opacity:.7}
+.dcut{stroke:#E8472B;fill:none;stroke-width:1.6;stroke-dasharray:5 3.5;stroke-linecap:round}
+.dcut.h{stroke-width:1;stroke-dasharray:2 3.5;opacity:.6}
+.cutf{fill:#E8472B;fill-opacity:.08;stroke:none}.cutf.t{fill-opacity:.16}
+.ov-op{fill:#E8472B;fill-opacity:.85;stroke:none}.ov-op.t{fill-opacity:.55}
+.ov-arrow{fill:#E8472B;fill-opacity:.7;stroke:none}
+.opdot{fill:#E8472B;stroke:none}
+.lg{stroke:#17191c;stroke-width:.8}
+</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<g transform="translate(0,0)"><g transform="translate(116.0,95.0) scale(0.950) translate(-116.0,-95.0)"><circle cx="36.0" cy="139.0" r="3.0" class="ink"/><circle cx="76.0" cy="79.0" r="3.0" class="ink"/><circle cx="116.0" cy="139.0" r="3.0" class="ink"/><circle cx="156.0" cy="79.0" r="3.0" class="ink"/><circle cx="196.0" cy="139.0" r="3.0" class="ink"/></g><text x="16" y="212" class="step">01</text><text x="40" y="212" class="big">POINTS</text><text x="16" y="230">The same five points</text></g>
+<g transform="translate(232,0)"><g transform="translate(116.0,95.0) scale(0.950) translate(-116.0,-95.0)"><path d="M 36.0 139.0 L 76.0 79.0 L 116.0 139.0 L 156.0 79.0 L 196.0 139.0" class="dprev h"/><path d="M 36.0 139.0 L 36.0 139.0 L 36.0 139.0 L 36.1 138.9 L 36.1 138.8 L 36.2 138.6 L 36.4 138.4 L 36.7 138.0 L 37.0 137.5 L 37.4 136.8 L 38.0 136.0 L 38.6 135.1 L 39.4 133.9 L 40.3 132.5 L 41.4 130.9 L 42.7 129.0 L 42.7 129.0 L 44.1 126.9 L 45.7 124.5 L 47.4 122.0 L 49.3 119.4 L 51.3 116.8 L 53.4 114.1 L 55.7 111.5 L 58.0 109.0 L 60.4 106.7 L 62.9 104.6 L 65.5 102.7 L 68.1 101.2 L 70.7 100.0 L 73.3 99.3 L 76.0 99.0 L 76.0 99.0 L 78.7 99.3 L 81.3 100.0 L 84.0 101.1 L 86.7 102.5 L 89.3 104.2 L 92.0 106.0 L 94.7 108.0 L 97.3 110.0 L 100.0 112.0 L 102.7 113.8 L 105.3 115.5 L 108.0 116.9 L 110.7 118.0 L 113.3 118.7 L 116.0 119.0 L 116.0 119.0 L 118.7 118.7 L 121.3 118.0 L 124.0 116.9 L 126.7 115.5 L 129.3 113.8 L 132.0 112.0 L 134.7 110.0 L 137.3 108.0 L 140.0 106.0 L 142.7 104.2 L 145.3 102.5 L 148.0 101.1 L 150.7 100.0 L 153.3 99.3 L 156.0 99.0 L 156.0 99.0 L 158.7 99.3 L 161.3 100.0 L 163.9 101.2 L 166.5 102.7 L 169.1 104.6 L 171.6 106.7 L 174.0 109.0 L 176.3 111.5 L 178.6 114.1 L 180.7 116.8 L 182.7 119.4 L 184.6 122.0 L 186.3 124.5 L 187.9 126.9 L 189.3 129.0 L 189.3 129.0 L 190.6 130.9 L 191.7 132.5 L 192.6 133.9 L 193.4 135.1 L 194.0 136.0 L 194.6 136.8 L 195.0 137.5 L 195.3 138.0 L 195.6 138.4 L 195.8 138.6 L 195.9 138.8 L 195.9 138.9 L 196.0 139.0 L 196.0 139.0 L 196.0 139.0" class="wireop"/><circle cx="36.0" cy="139.0" r="3.0" class="ink"/><circle cx="76.0" cy="79.0" r="3.0" class="ink"/><circle cx="116.0" cy="139.0" r="3.0" class="ink"/><circle cx="156.0" cy="79.0" r="3.0" class="ink"/><circle cx="196.0" cy="139.0" r="3.0" class="ink"/></g><text x="16" y="212" class="step">02</text><text x="40" y="212" class="big">CURVE</text><text x="16" y="230">Curve: they pull it, it passes near</text></g>
+<g transform="translate(464,0)"><g transform="translate(116.0,95.0) scale(0.950) translate(-116.0,-95.0)"><path d="M 36.0 139.0 L 37.4 136.7 L 39.1 133.6 L 41.0 129.7 L 43.2 125.4 L 45.5 120.7 L 48.1 115.6 L 50.7 110.4 L 53.5 105.2 L 56.3 100.2 L 59.2 95.3 L 62.2 90.9 L 65.1 87.0 L 67.9 83.7 L 70.7 81.2 L 73.4 79.6 L 76.0 79.0 L 76.0 79.0 L 78.5 79.7 L 81.0 81.6 L 83.5 84.5 L 86.0 88.4 L 88.5 92.9 L 91.0 98.0 L 93.5 103.4 L 96.0 109.0 L 98.5 114.6 L 101.0 120.0 L 103.5 125.1 L 106.0 129.6 L 108.5 133.5 L 111.0 136.4 L 113.5 138.3 L 116.0 139.0 L 116.0 139.0 L 118.5 138.3 L 121.0 136.4 L 123.5 133.5 L 126.0 129.6 L 128.5 125.1 L 131.0 120.0 L 133.5 114.6 L 136.0 109.0 L 138.5 103.4 L 141.0 98.0 L 143.5 92.9 L 146.0 88.4 L 148.5 84.5 L 151.0 81.6 L 153.5 79.7 L 156.0 79.0 L 156.0 79.0 L 158.6 79.6 L 161.3 81.2 L 164.1 83.7 L 166.9 87.0 L 169.8 90.9 L 172.8 95.3 L 175.7 100.2 L 178.5 105.2 L 181.3 110.4 L 183.9 115.6 L 186.5 120.7 L 188.8 125.4 L 191.0 129.7 L 192.9 133.6 L 194.6 136.7 L 196.0 139.0" class="wireop"/><circle cx="36.0" cy="139.0" r="3.0" class="ink"/><circle cx="76.0" cy="79.0" r="3.0" class="ink"/><circle cx="116.0" cy="139.0" r="3.0" class="ink"/><circle cx="156.0" cy="79.0" r="3.0" class="ink"/><circle cx="196.0" cy="139.0" r="3.0" class="ink"/></g><text x="16" y="212" class="step">03</text><text x="40" y="212" class="big">INTERPCRV</text><text x="16" y="230">InterpCrv: it passes through each</text></g>
+</svg>

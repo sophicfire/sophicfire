@@ -1,0 +1,85 @@
+{
+ "id": "b29_16_boxes_curve",
+ "category": "editing",
+ "source": "batch 29 task 16 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "Place a row of 10 boxes 4 x 4 x 4 along the curve through 0,0,0 / 30,20,0 / 60,0,0 / 90,20,0 (one at each end, evenly spaced along it, each turned along the curve).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve"
+  ],
+  "count": 10,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "volume": {
+     "value": 64,
+     "rel": 0.001
+    },
+    "count": 10
+   }
+  ],
+  "bbox": {
+   "kind": "Brep",
+   "min_range": [
+    [
+     -4,
+     0
+    ],
+    [
+     -4,
+     0
+    ],
+    [
+     -2.1,
+     0.1
+    ]
+   ],
+   "max_range": [
+    [
+     90,
+     94
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     1.9,
+     4.1
+    ]
+   ]
+  }
+ },
+ "reference": [
+  "InterpCrv 0,0,0 30,20,0 60,0,0 90,20,0 Enter",
+  "Box -2,-2,0 2,2,0 4",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ArrayCrv",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 1,
+     "end": "start"
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "10"
+   }
+  }
+ ]
+}

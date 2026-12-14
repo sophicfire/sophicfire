@@ -1,0 +1,110 @@
+{
+  "id": "deep-floating-eaves",
+  "name": "Deep floating eaves",
+  "name_zh": "深出檐",
+  "what": "Runs thin eaves far out round the roof, or at every storey.",
+  "what_zh": "在屋顶或每层挑出又薄又深的檐。",
+  "found_by": {
+    "effect": [
+      "又薄又深的屋檐，飘在墙上",
+      "层层出挑的水平檐",
+      "thin eaves reaching far out",
+      "horizontal eaves floating at every floor"
+    ],
+    "situation": [
+      "草原、热带、多雨地区",
+      "住宅、茶室",
+      "a prairie, tropical or rainy place",
+      "a house or tea house"
+    ],
+    "problem": [
+      "墙和窗要遮阳避雨",
+      "想让房子贴着地面舒展",
+      "walls and glass need shelter",
+      "a house that stretches along the ground"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "low",
+      "slab",
+      "point"
+    ],
+    "storeys": [
+      1,
+      12
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "deep_eaves",
+      "depth": [
+        1.5,
+        2.5
+      ],
+      "thickness": [
+        0.15,
+        0.25
+      ],
+      "at": {
+        "one_of": [
+          "roof",
+          "storeys"
+        ]
+      },
+      "fit": {
+        "depth": {
+          "of": "short",
+          "share": [
+            0.18,
+            0.3
+          ],
+          "min": 0.9,
+          "max": 2.5
+        }
+      }
+    }
+  ],
+  "fixed": [
+    "檐口薄，不加装饰",
+    "a thin plain edge"
+  ],
+  "pairs_with": [
+    "thin-roof-on-slim-columns",
+    "fine-stick-screen"
+  ],
+  "conflicts_with": [
+    "walled-roof-terrace"
+  ],
+  "check": [
+    {
+      "measure": "reach_out",
+      "kind": "eave",
+      "min": 1.2,
+      "fit": {
+        "of": "short",
+        "share": 0.15,
+        "min": 0.6,
+        "max": 1.2
+      },
+      "what": "the eaves reach far out",
+      "what_zh": "屋檐挑出很深"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Robie House",
+      "architects": "Frank Lloyd Wright",
+      "year": 1910,
+      "learned": "Long low eaves reach far past the walls and pull the house along the ground."
+    }
+  ]
+}

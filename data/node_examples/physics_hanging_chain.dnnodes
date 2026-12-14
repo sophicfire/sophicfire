@@ -1,0 +1,260 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 11
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "xs"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "pts"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "crv.polyline",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "chain"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "phys.rod",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Strength": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "rod"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "props": {
+    "name": "left"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "X": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "right"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "phys.anchor",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Hard": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "hold_left"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "phys.anchor",
+   "x": 260,
+   "y": 300,
+   "values": {
+    "Hard": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "hold_right"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "vector",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Z": [
+     {
+      "n": -1
+     }
+    ]
+   },
+   "props": {
+    "name": "down"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "phys.load",
+   "x": 520,
+   "y": 150,
+   "values": {
+    "Strength": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "load"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "phys.solver",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Iterations": [
+     {
+      "i": 20000
+     }
+    ]
+   },
+   "props": {
+    "name": "solve"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 2,
+   "in": "X"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Polyline",
+   "to": 4,
+   "in": "Polyline"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 7,
+   "in": "Point"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 8,
+   "in": "Point"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 10,
+   "in": "Points"
+  },
+  {
+   "from": 9,
+   "out": "Vector",
+   "to": 10,
+   "in": "Force"
+  },
+  {
+   "from": 4,
+   "out": "Goals",
+   "to": 11,
+   "in": "Goals"
+  },
+  {
+   "from": 7,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 2"
+  },
+  {
+   "from": 8,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 2"
+  },
+  {
+   "from": 10,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 3"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Chain",
+   "members": [1, 2, 3],
+   "note": "Eleven points 2 apart, joined into a polyline.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Goals",
+   "members": [4, 5, 6, 7, 8, 9, 10],
+   "note": "Rod keeps the links' lengths; two anchors hold the ends; Load pulls every point down.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Solve",
+   "members": [11],
+   "note": "The solver moves the points until the goals balance.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

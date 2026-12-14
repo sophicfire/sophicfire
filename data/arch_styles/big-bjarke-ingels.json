@@ -1,0 +1,260 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "big-bjarke-ingels",
+  "parent": "neo-modern",
+  "about": {
+    "name": "BIG (Bjarke Ingels)",
+    "name_zh": "BIG（比雅克·英格斯）",
+    "aliases": [
+      "BIG",
+      "Bjarke Ingels",
+      "Bjarke Ingels Group",
+      "Ingels",
+      "比雅克·英格斯",
+      "比亚克·英格斯",
+      "英格斯",
+      "BIG建筑事务所"
+    ],
+    "period": "2005-present",
+    "region": "Denmark, USA, worldwide",
+    "summary": "A simple block bent, sloped and stepped by one clear move: terraced roofs you can walk up, green slopes, a courtyard pulled into a pyramid, read like a diagram.",
+    "summary_zh": "一个简单的体块，被一个清楚的动作弯折、倾斜、退台：可以走上去的台阶屋顶、绿坡、被拉成金字塔的院子，读起来像一张图解。",
+    "differs": "One diagrammatic move on a simple block: the roof pulled up into a slope you walk up, the floors stepping as green terraces. Against MVRDV the block stays one sloping piece, not a pixel field; against Koolhaas nothing is stacked or cantilevered, it is bent and stepped.",
+    "differs_zh": "在一个简单的体块上做一个图解式的动作：屋顶拉成可以走上去的坡，楼层退成绿化平台。和 MVRDV 比，体块保持一整块斜面，不是像素；和库哈斯比，没有堆叠和悬挑，而是折和退。",
+    "principles": [
+      "One bold diagram drives the form: a block is pushed, bent, lifted or stepped until it answers the brief.",
+      "Hedonistic sustainability: green and energy goals become pleasures (a ski slope, a roof park).",
+      "Roofs are public landscapes; terraces step so every flat gets sun and a garden.",
+      "Yes is more: absorb contradictory demands rather than choose one."
+    ],
+    "architects": [
+      "Bjarke Ingels"
+    ],
+    "keywords": [
+      "BIG",
+      "bjarke ingels",
+      "比雅克·英格斯",
+      "比亚克·英格斯",
+      "hedonistic sustainability",
+      "享乐主义可持续",
+      "yes is more",
+      "8 House",
+      "CopenHill",
+      "哥本山",
+      "courtscraper"
+    ],
+    "related": [
+      "neo-modern",
+      "mvrdv",
+      "eco-passive"
+    ],
+    "works": [
+      {
+        "name": "Mountain Dwellings",
+        "year": "2008",
+        "place": "Copenhagen",
+        "features": [
+          "Flats with gardens stepping up like a hillside over a sloping car park"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": 1,
+                "depth": 3,
+                "sides": "S"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "terraces",
+                "name": "flats stepping as gardens over the parking",
+                "every": 1,
+                "depth": 3.0,
+                "on": "S",
+                "count": 8
+              },
+              {
+                "op": "roof_garden",
+                "name": "planted terraces",
+                "share": 0.6,
+                "screen": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "8 House",
+        "year": "2010",
+        "place": "Copenhagen",
+        "features": [
+          "A figure-eight block around two courtyards, a continuous sloping path rising to the top, green roofs running down"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 12
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 12
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "a continuous walkway round the court",
+                "depth": 1.2,
+                "thickness": 0.2
+              },
+              {
+                "op": "roof_garden",
+                "name": "green roofs sloping down",
+                "share": 0.5,
+                "screen": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "VIA 57 West",
+        "year": "2016",
+        "place": "New York",
+        "features": [
+          "A block with a courtyard whose one corner is pulled up into a sloping tetrahedron tower, stepped balconies on the slope"
+        ]
+      },
+      {
+        "name": "CopenHill",
+        "year": "2019",
+        "place": "Copenhagen",
+        "features": [
+          "A power plant whose sloping roof is a ski slope and hiking hill, walls of stacked aluminium planters"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "ground_height": 4.5,
+    "typical_height": 3.2,
+    "top_height": 3.2
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "pull",
+        "heights": "SW=0.05 SE=0.3 NE=1 NW=0.15"
+      }
+    ]
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.6,
+    "corners": "window",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": [
+      "green-balcony",
+      "roof-terrace"
+    ],
+    "_gaps": [
+      "sloped green roofs you walk up",
+      "continuous ramp around a courtyard"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "silver aluminium and glass",
+      "colour": "#c9cccd"
+    },
+    "frame": {
+      "name": "dark aluminium",
+      "colour": "#3b3e41"
+    },
+    "plant": {
+      "name": "roof grass and trees",
+      "colour": "#5f8a3f"
+    },
+    "roof": {
+      "name": "green roof",
+      "colour": "#6c8d48"
+    },
+    "balcony": {
+      "name": "timber decks with planting",
+      "colour": "#9c7a56"
+    },
+    "prompt": "a crisp glass and aluminium block stepping down in green terraces, people walking on a planted sloping roof, bright Nordic daylight"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "cantilever",
+        "min": 0.8,
+        "what": "floors stepping out over each other",
+        "what_zh": "楼层彼此挑出"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.15,
+        "what": "glass between the ledges",
+        "what_zh": "挑台之间是玻璃"
+      },
+      {
+        "measure": "wall_thickness",
+        "max": 0.3,
+        "what": "a thin skin",
+        "what_zh": "薄的外皮"
+      },
+      {
+        "measure": "terraces",
+        "min": 1,
+        "what": "stepped terraces where the mass allows",
+        "what_zh": "体块允许时退台"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "terraces",
+        "name": "the slope stepping as terraces",
+        "every": 1,
+        "depth": 2.0,
+        "on": "S",
+        "count": 6,
+        "optional": true
+      },
+      {
+        "op": "floor_ledges",
+        "name": "terrace edges",
+        "depth": 1.2,
+        "thickness": 0.2,
+        "on": "S"
+      },
+      {
+        "op": "roof_garden",
+        "name": "planted roofs where the roof is flat",
+        "share": 0.5,
+        "screen": false,
+        "optional": true
+      }
+    ]
+  }
+}

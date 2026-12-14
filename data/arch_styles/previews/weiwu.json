@@ -1,0 +1,15 @@
+{
+ "id": "weiwu",
+ "hash": "9c3beb7ad17ff216",
+ "name": "Fortified enclosures (weiwu)",
+ "name_zh": "围屋（福建、江西、粤东）",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "court_share: 0, needs at least 0.15 (0.15 short)"
+ ],
+ "fit": "style_fit weiwu: 4 of 5 pass\n  FAIL court_share 0 (at least 0.15) - a ring of rooms round a court; 0, needs at least 0.15 (0.15 short)\n  pass ring_plan 0 (at most 0.8) - a square ring, not a round one\n  pass storeys 4 (at least 2) - two storeys or more\n  pass window_ratio 0.0177 (at most 0.1) - blank defensive outer walls\n  pass wall_thickness 1 (at least 0.8) - very thick earth and brick walls\n",
+ "seconds": 0.01
+}

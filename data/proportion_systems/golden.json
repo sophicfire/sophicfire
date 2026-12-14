@@ -1,0 +1,18 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data. The format is schema.json; ids (and aliases) are what a style's proportion.ratios names (data/arch_styles). Our own words; the tradition is public.",
+  "id": "golden",
+  "name": "Golden section",
+  "name_zh": "黄金分割",
+  "aliases": ["phi", "golden-section", "golden-ratio", "黄金比"],
+  "family": "ratio",
+  "summary": "A length cut so that the whole is to the larger part as the larger part is to the smaller: phi = (1 + sqrt 5) / 2, about 1.618.",
+  "summary_zh": "一段长度分成两段，整段比大段等于大段比小段：φ = (1 + √5) / 2，约 1.618。",
+  "principle": "Built with compass and straightedge on a length: raise half of it square at one end, join to the other end, take off the half, swing the rest back onto the length; the cut divides it in the golden section. A golden rectangle less its square leaves a golden rectangle again.",
+  "ratios": [
+    {"name": "φ", "value": 1.6180339887, "what": "golden rectangle, long side over short"},
+    {"name": "φ²", "value": 2.6180339887, "what": "two golden steps"}
+  ],
+  "generate": {"kind": "golden"},
+  "sources": ["Euclid, Elements, book VI, definition 3 (extreme and mean ratio)"],
+  "notes": ["3:5 (1.667) and 5:8 (1.6) are near it: a measured 1.62 does not tell a golden from a 5:8 intention unless the drawing is accurate to about 1%."]
+}

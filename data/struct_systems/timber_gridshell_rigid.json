@@ -1,0 +1,191 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "timber_gridshell_rigid",
+  "name": "Timber grid shell (rigid joints)",
+  "name_zh": "木网壳（刚性节点）",
+  "family": "gridshell",
+  "always": false,
+  "summary": "Curved glulam members cut to shape and joined rigidly into a grid.",
+  "summary_zh": "按形加工的弯曲胶合木杆件，刚性节点连成网格。",
+  "why": "a smooth curved roof of moderate span suits a glulam grid with warm, light members.",
+  "why_zh": "中等跨度的光顺曲面屋顶适合做胶合木网格。",
+  "fit": {
+    "curvature": {
+      "positive": 0.9,
+      "negative": 0.7,
+      "single": 0.6,
+      "flat": -0.6
+    },
+    "span_m": {
+      "min": 6,
+      "best": [
+        12,
+        50
+      ],
+      "max": 80
+    },
+    "rise_span": {
+      "min": 0.08,
+      "best": [
+        0.12,
+        0.5
+      ],
+      "max": 0.8
+    },
+    "support": {
+      "edge": 1.0,
+      "points": 0.3,
+      "little": -0.6,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.3
+    },
+    "floors": -0.4,
+    "central_opening": -0.2,
+    "deviation": -0.6,
+    "mixed": -0.1,
+    "fragmented": -0.5
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "span_m",
+        "op": ">",
+        "value": 50
+      },
+      "text": "A {span} span is long for timber: deeper members or a double layer.",
+      "text_zh": "跨度 {span} 对木网壳偏大：加大截面或做双层。"
+    },
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 4
+      },
+      "text": "The {cantilever} cantilever is hard in timber: a steel truss or ribs there.",
+      "text_zh": "悬挑 {cantilever} 用木很难：那里加钢桁架或肋。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Very long spans, wet exposed places, flat roofs.",
+      "text_zh": "超大跨度、潮湿外露的地方、平屋面。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "timber",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Glulam member depth",
+          "member_zh": "胶合木杆件高",
+          "of": "span",
+          "divisor": [
+            30,
+            60
+          ],
+          "min_mm": 120,
+          "by": "curvature"
+        },
+        {
+          "member": "Grid size",
+          "member_zh": "网格尺寸",
+          "of": "fixed",
+          "mm": [
+            1500,
+            3500
+          ]
+        }
+      ]
+    },
+    {
+      "material": "steel",
+      "sizes": [
+        {
+          "member": "Member depth",
+          "member_zh": "杆件高",
+          "of": "span",
+          "divisor": [
+            50,
+            100
+          ],
+          "min_mm": 100,
+          "by": "curvature"
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Glulam member depth",
+          "Member depth"
+        ],
+        "what": "the glulam members' depth in the roof build-up",
+        "what_zh": "屋面构造里胶合木杆件的高度"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.3
+      },
+      "support_spacing_m": {
+        "max": 25
+      },
+      "span_m": {
+        "max": 50
+      },
+      "rise_span": {
+        "min": 0.12
+      },
+      "panel_m": {
+        "min": 1.2,
+        "max": 3.5
+      },
+      "member_m": {
+        "max": 12
+      }
+    },
+    "panels": "glass"
+  },
+  "draw": {
+    "grid": "principal_curvature",
+    "alternatives": [
+      "triangles"
+    ],
+    "members": "glulam rectangles",
+    "supports": "edge beam on piers"
+  },
+  "references": [
+    {
+      "name": "Centre Pompidou-Metz",
+      "author": "Shigeru Ban, Jean de Gastines",
+      "year": 2010,
+      "note": "Hexagonal glulam grid under a membrane.",
+      "note_zh": "膜下的六边形胶合木网格。",
+      "why": "Glulam laths woven in a hexagonal pattern under a membrane: a large freeform timber roof.",
+      "why_zh": "胶合木条编成六边形图案，上面盖膜：大型自由曲面木屋面。"
+    },
+    {
+      "name": "Haesley Nine Bridges Golf Club House",
+      "author": "Shigeru Ban",
+      "year": 2010,
+      "note": "Timber grid columns flowing into the roof.",
+      "note_zh": "木网格柱一直长到屋顶。",
+      "why": "Timber grid columns flow into the roof: structure, ceiling and ornament in one.",
+      "why_zh": "木网格柱流进屋面：结构、顶棚和装饰合一。"
+    },
+    {
+      "name": "Swatch headquarters, Biel",
+      "author": "Shigeru Ban",
+      "year": 2019,
+      "note": "A long timber grid shell, every piece cut by machine.",
+      "note_zh": "很长的木网壳，每根构件都由机器切出。",
+      "why": "Rigid timber joints in a large freeform roof, each piece different and cut from the model.",
+      "why_zh": "大型自由曲面屋面用刚接的木节点，每根都不一样、按模型切出。"
+    }
+  ]
+}

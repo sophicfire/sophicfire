@@ -1,0 +1,17 @@
+{
+ "id": "balkrishna-doshi",
+ "hash": "58cacbe26c2941f1",
+ "name": "Balkrishna Doshi",
+ "name_zh": "巴克里希纳·多西",
+ "mass": "slab",
+ "made": true,
+ "passed": 1,
+ "total": 4,
+ "misses": [
+  "roof_folds: 1, needs at least 3 (2 short)",
+  "court_share: 0, needs at least 0.05 (0.05 short)",
+  "window_ratio: 0.514, allows at most 0.35 (0.164 over)"
+ ],
+ "fit": "style_fit balkrishna-doshi: 1 of 4 pass\n  FAIL roof_folds 1 (at least 3) - north-light sawtooth roofs; 1, needs at least 3 (2 short)\n  pass eave_overhang 1.99 (at least 1) - deep shading overhangs\n  FAIL court_share 0 (at least 0.05) - shaded courts; 0, needs at least 0.05 (0.05 short)\n  FAIL window_ratio 0.514 (at most 0.35) - brick more than glass; 0.514, allows at most 0.35 (0.164 over)\n",
+ "seconds": 0.029999999999999999
+}

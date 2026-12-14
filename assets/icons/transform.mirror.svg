@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Mirror: the original shape (ink), the dashed mirror axis and the green reflection -->
+  <path d="M12 2.5 V21.5" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="2.5 1.75" stroke-linecap="round"/>
+  <path d="M9.5 5 L3 12 L9.5 19 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M14.5 5 L21 12 L14.5 19 Z" fill="none" stroke="#1E9E5A" stroke-width="2" stroke-linejoin="round"/>
+</svg>

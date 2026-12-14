@@ -1,0 +1,755 @@
+{
+ "id": "nf_egg_01_region_slits",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: an egg-crate of flat rib outlines. Four ribs along X: 80 x 20 rectangles standing upright in the XZ planes y = -30, -10, 10, 30, from x -40 to 40 and z 0 to 20. Four ribs along Y: 80 x 30 rectangles in the YZ planes x = -30, -10, 10, 30, from y -40 to 40 and z 0 to 30. Cut slots 1 wide where they cross so they slide together: the X ribs slotted from below, the Y ribs from above, each slot running 0.5 past the middle of the shared height. Make each slotted outline a flat surface and bake the 8 surfaces only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 8,
+  "objects": [
+   {
+    "label": "X rib at y -30: 80 x 20, four slots 1 x 10.5 from below (area 1558)",
+    "kind": "Brep",
+    "faces": 1,
+    "min": [
+     -40,
+     -30,
+     0
+    ],
+    "size": [
+     80,
+     0,
+     20
+    ],
+    "area": [
+     1557.6,
+     1558.4
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "X rib at y -10: 80 x 20, four slots 1 x 10.5 from below (area 1558)",
+    "kind": "Brep",
+    "faces": 1,
+    "min": [
+     -40,
+     -10,
+     0
+    ],
+    "size": [
+     80,
+     0,
+     20
+    ],
+    "area": [
+     1557.6,
+     1558.4
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "X rib at y 10: 80 x 20, four slots 1 x 10.5 from below (area 1558)",
+    "kind": "Brep",
+    "faces": 1,
+    "min": [
+     -40,
+     10,
+     0
+    ],
+    "size": [
+     80,
+     0,
+     20
+    ],
+    "area": [
+     1557.6,
+     1558.4
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "X rib at y 30: 80 x 20, four slots 1 x 10.5 from below (area 1558)",
+    "kind": "Brep",
+    "faces": 1,
+    "min": [
+     -40,
+     30,
+     0
+    ],
+    "size": [
+     80,
+     0,
+     20
+    ],
+    "area": [
+     1557.6,
+     1558.4
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "Y rib at x -30: 80 x 30, four slots 1 x 10.5 from above (area 2318)",
+    "kind": "Brep",
+    "faces": 1,
+    "min": [
+     -30,
+     -40,
+     0
+    ],
+    "size": [
+     0,
+     80,
+     30
+    ],
+    "area": [
+     2317.6,
+     2318.4
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "Y rib at x -10: 80 x 30, four slots 1 x 10.5 from above (area 2318)",
+    "kind": "Brep",
+    "faces": 1,
+    "min": [
+     -10,
+     -40,
+     0
+    ],
+    "size": [
+     0,
+     80,
+     30
+    ],
+    "area": [
+     2317.6,
+     2318.4
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "Y rib at x 10: 80 x 30, four slots 1 x 10.5 from above (area 2318)",
+    "kind": "Brep",
+    "faces": 1,
+    "min": [
+     10,
+     -40,
+     0
+    ],
+    "size": [
+     0,
+     80,
+     30
+    ],
+    "area": [
+     2317.6,
+     2318.4
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "Y rib at x 30: 80 x 30, four slots 1 x 10.5 from above (area 2318)",
+    "kind": "Brep",
+    "faces": 1,
+    "min": [
+     30,
+     -40,
+     0
+    ],
+    "size": [
+     0,
+     80,
+     30
+    ],
+    "area": [
+     2317.6,
+     2318.4
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Y",
+    "value": "-30;-10;10;30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Z",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X Axis",
+    "value": "1,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Y Axis",
+    "value": "0,0,1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "X Size",
+    "value": "80"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Y Size",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "X",
+    "value": "-30;-10;10;30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Z",
+    "value": "15"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "X Axis",
+    "value": "0,1,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "Y Axis",
+    "value": "0,0,1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "X Size",
+    "value": "80"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "Y Size",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "x.region_slits"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 7,
+    "port": "Width",
+    "value": "1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 7,
+    "port": "Overshoot",
+    "value": "0.5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Point",
+    "to": 2,
+    "in": "Origin"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Plane",
+    "to": 3,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Point",
+    "to": 5,
+    "in": "Origin"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Plane",
+    "to": 6,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Rectangle",
+    "to": 7,
+    "in": "Regions"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 6,
+    "out": "Rectangle",
+    "to": 7,
+    "in": "Others"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 7,
+    "out": "Regions",
+    "to": 8,
+    "in": "Curves",
+    "mods": "graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 7,
+    "out": "Others",
+    "to": 9,
+    "in": "Curves",
+    "mods": "graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     8
+    ],
+    "out": "Surfaces"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     9
+    ],
+    "out": "Surfaces"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Y",
+    "value": "-30;-10;10;30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Z",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X Axis",
+    "value": "1,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Y Axis",
+    "value": "0,0,1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "X Size",
+    "value": "80"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Y Size",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "X",
+    "value": "-30;-10;10;30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Z",
+    "value": "15"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "X Axis",
+    "value": "0,1,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "Y Axis",
+    "value": "0,0,1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "X Size",
+    "value": "80"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "Y Size",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "x.region_slits"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 7,
+    "port": "Width",
+    "value": "1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Point",
+    "to": 2,
+    "in": "Origin"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Plane",
+    "to": 3,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Point",
+    "to": 5,
+    "in": "Origin"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Plane",
+    "to": 6,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Rectangle",
+    "to": 7,
+    "in": "Regions"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 6,
+    "out": "Rectangle",
+    "to": 7,
+    "in": "Others"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 7,
+    "out": "Regions",
+    "to": 8,
+    "in": "Curves",
+    "mods": "graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 7,
+    "out": "Others",
+    "to": 9,
+    "in": "Curves",
+    "mods": "graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     8
+    ],
+    "out": "Surfaces"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     9
+    ],
+    "out": "Surfaces"
+   }
+  }
+ ]
+}

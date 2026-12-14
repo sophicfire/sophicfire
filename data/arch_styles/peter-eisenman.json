@@ -1,0 +1,291 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "peter-eisenman",
+  "parent": "deconstructivism",
+  "about": {
+    "name": "Peter Eisenman",
+    "name_zh": "彼得·埃森曼",
+    "aliases": [
+      "Eisenman",
+      "Eisenman Architects",
+      "埃森曼",
+      "艾森曼"
+    ],
+    "period": "1967-present",
+    "region": "USA, Europe",
+    "summary": "White or pale volumes made by grids shifted, rotated and overlaid, so beams, columns and window frames run off the walls; an open steel or concrete grid scaffold over the box.",
+    "summary_zh": "白色或浅色的体量，由平移、旋转、叠加的网格生成，梁、柱和窗框跑出墙外；盒子外面罩一层开敞的格构框架。",
+    "differs": "Grids shifted and rotated over each other: an open scaffold grid stands off the box, the blocks slid off each other's grid. Against Libeskind the order is broken by grids, not by slashes; against Tschumi the frame is a shifted scaffold, not points and a roof.",
+    "differs_zh": "网格彼此错开、旋转叠加：一层开敞的格架离开盒子立着，几块体块彼此错开网格。和里伯斯金比，秩序是被网格打破的，不是被斜划口；和屈米比，构架是错位的格架，不是点和屋顶。",
+    "principles": [
+      "Architecture is autonomous: a grammar of grids and planes, transformed step by step (shift, rotate, scale).",
+      "A building records the process that made it, like a numbered series of diagrams.",
+      "Overlay grids from different moments of the site's history; where they collide, form appears.",
+      "Columns and beams may not carry anything: they mark the grid."
+    ],
+    "architects": [
+      "Peter Eisenman"
+    ],
+    "keywords": [
+      "eisenman",
+      "埃森曼",
+      "House VI",
+      "六号住宅",
+      "Wexner Center",
+      "韦克斯纳艺术中心",
+      "grid transformation",
+      "网格变换",
+      "New York Five",
+      "纽约五人"
+    ],
+    "related": [
+      "deconstructivism",
+      "daniel-libeskind",
+      "bernard-tschumi",
+      "neo-rationalism"
+    ],
+    "works": [
+      {
+        "name": "House VI",
+        "year": "1975",
+        "place": "Cornwall, Connecticut",
+        "features": [
+          "A small house of white planes and coloured stairs, one hung upside down, slots of glass where grids split"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "louvres",
+                "name": "beams and columns run off the walls",
+                "orientation": "eggcrate",
+                "spacing": 2.4,
+                "depth": 0.3,
+                "thickness": 0.3,
+                "offset": 0.8
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Wexner Center for the Arts",
+        "year": "1989",
+        "place": "Columbus, Ohio",
+        "features": [
+          "A white steel scaffold grid running between brick turrets, set on the city grid, shifted from the campus"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "space-truss"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stacked_cantilevers",
+                "name": "the grid turned off the street grid",
+                "mode": "turn",
+                "every": 1,
+                "angle": 12
+              },
+              {
+                "op": "louvres",
+                "name": "a white scaffold grid",
+                "orientation": "eggcrate",
+                "spacing": 3.0,
+                "depth": 0.4,
+                "thickness": 0.4,
+                "offset": 2.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Memorial to the Murdered Jews of Europe",
+        "year": "2005",
+        "place": "Berlin",
+        "features": [
+          "A field of grey concrete stelae of different heights on undulating ground"
+        ]
+      },
+      {
+        "name": "City of Culture of Galicia",
+        "year": "2011",
+        "place": "Santiago de Compostela",
+        "features": [
+          "Stone-clad buildings shaped like a hill, carved by the lines of the old town's streets"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "local quartzite",
+              "colour": "#9e9584"
+            }
+          },
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "cuts along the grid lines",
+                "shape": "wide",
+                "size": 1.4,
+                "spacing": 4.0,
+                "wall": 0.6
+              },
+              {
+                "op": "layered_courses",
+                "name": "quartzite in thin courses over warped grids",
+                "spacings": [
+                  0.15,
+                  0.4
+                ],
+                "depth": 0.04
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "window_shape": 1.0,
+    "ratios": [
+      "1:1",
+      "regulating-lines"
+    ]
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "stagger",
+        "every": 1,
+        "shift": 1.5
+      },
+      {
+        "op": "carve",
+        "corner": "SW",
+        "width": 5,
+        "depth": 5,
+        "from": 0,
+        "to": -1
+      }
+    ],
+    "form": {
+      "kind": "none"
+    }
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.3,
+    "corners": "window",
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [],
+    "_gaps": [
+      "open grid scaffold shifted off the building",
+      "overlaid rotated grids",
+      "non-structural columns and beams"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white render",
+      "colour": "#f1f0ec"
+    },
+    "frame": {
+      "name": "white steel",
+      "colour": "#e8e8e6"
+    },
+    "trim": {
+      "name": "grey painted steel",
+      "colour": "#8d9194"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3d4a52",
+      "transparency": 0.3
+    },
+    "canopy": {
+      "name": "white steel",
+      "colour": "#eeeeec"
+    },
+    "roof": {
+      "name": "pale roof",
+      "colour": "#c8c6c1"
+    },
+    "prompt": "white planes and an open white grid scaffold slipping over and through a pale box, crisp shadows, overcast American sky"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "cantilever",
+        "min": 0.5,
+        "what": "blocks slid off each other",
+        "what_zh": "体块彼此错开"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.2,
+        "what": "an open scaffold grid",
+        "what_zh": "开敞的格架"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.4,
+        "what": "a mostly solid box",
+        "what_zh": "以实墙为主"
+      },
+      {
+        "measure": "curved_share",
+        "max": 0.05,
+        "what": "no curves",
+        "what_zh": "没有曲面"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "stacked_cantilevers",
+        "name": "blocks slid off each other's grid",
+        "mode": "shift",
+        "every": 1,
+        "shift": 1.5
+      },
+      {
+        "op": "deep_openings",
+        "name": "square windows off the main grid",
+        "shape": "square",
+        "size": 1.2,
+        "spacing": 3.0,
+        "wall": 0.3
+      },
+      {
+        "op": "louvres",
+        "name": "an open grid scaffold off the box",
+        "orientation": "eggcrate",
+        "spacing": 3.0,
+        "depth": 0.3,
+        "thickness": 0.3,
+        "offset": 1.5
+      }
+    ]
+  }
+}

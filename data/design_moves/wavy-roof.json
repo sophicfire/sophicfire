@@ -1,0 +1,149 @@
+{
+  "id": "wavy-roof",
+  "index": 16,
+  "name": "A roof that ripples",
+  "name_zh": "起伏的屋面",
+  "what": "Makes the roof rise and fall along one direction: a ridge that waves over level eaves, a thin roof in waves landing on the columns, or only its edge waving.",
+  "what_zh": "屋面沿一个方向起伏：檐口水平、屋脊一起一伏；或薄屋面一波一波、波谷落在柱上；或只有屋面边缘起伏。",
+  "found_by": {
+    "effect": [
+      "屋脊沿长向起伏",
+      "白色薄屋面像布一样一波一波",
+      "屋面像连绵的山",
+      "a thin roof rippling like cloth over a corridor",
+      "a ridge that rises and falls along the length",
+      "a roof like rolling hills"
+    ],
+    "situation": [
+      "乡村学校",
+      "乡村改造的青旅、外廊",
+      "热带街坊清真寺",
+      "背后是山的村子",
+      "a village school or hostel with hills behind",
+      "a neighbourhood mosque in the tropics"
+    ],
+    "problem": [
+      "平屋顶太硬、坡屋顶太像老房子",
+      "长条体量单调",
+      "a flat roof is too hard and a pitched one too old-fashioned",
+      "a long roof that feels dead"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "long",
+      "low",
+      "public",
+      "pavilion"
+    ],
+    "storeys": [
+      1,
+      3
+    ],
+    "climate": [
+      "hot",
+      "hot-humid",
+      "temperate"
+    ],
+    "site": [
+      "village",
+      "slope",
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "wavy_roof",
+      "profile": {
+        "one_of": [
+          "wave",
+          "wave",
+          "arch"
+        ]
+      },
+      "wavelength": [
+        3.5,
+        4.5
+      ],
+      "amplitude": [
+        0.5,
+        1.0
+      ],
+      "overhang": [
+        0.6,
+        1.5
+      ],
+      "fit": {
+        "wavelength": {
+          "of": "long",
+          "share": [
+            0.08,
+            0.15
+          ],
+          "min": 2.7,
+          "max": 8
+        }
+      }
+    }
+  ],
+  "fixed": [
+    "檐口高度不变（屋脊起伏时）",
+    "波长等于柱距（薄屋面时）",
+    "the eaves stay level when the ridge waves",
+    "one wave a bay when the roof is thin"
+  ],
+  "pairs_with": [
+    "pivoting-facade-units",
+    "lifted-on-columns",
+    "continuous-balcony-bands"
+  ],
+  "conflicts_with": [
+    "folded-plate-roof",
+    "sawtooth-north-lights",
+    "umbrella-roof"
+  ],
+  "check": [
+    {
+      "measure": "roof_wave_count",
+      "min": 3,
+      "what": "the roof rises and falls three times or more",
+      "what_zh": "屋面至少起伏三次"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Rural School in Oaxaca",
+      "architects": "Territorio Estudio",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1023159/rural-school-in-oaxaca-territorio-estudio",
+      "learned": "Level eaves, a ridge that rises and falls along the length."
+    },
+    {
+      "name": "Qingyi Lodge",
+      "architects": "Hsu & Du Architects",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1037853/qingyi-lodge-hsu-and-du-architects",
+      "learned": "A thin metal roof in waves, each trough on a column, echoing the hills behind."
+    },
+    {
+      "name": "Jami At-Taqwa Mosque Cibinong",
+      "architects": "Ismail Solehudin Architecture",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034505/jami-at-taqwa-mosque-cibinong-ismail-solehudin-architecture",
+      "learned": "A flat roof whose deep edge alone waves."
+    }
+  ],
+  "variants_missing": [
+    {
+      "op": "wavy_roof.edge_only",
+      "what": "a flat roof whose deep edge alone waves (Jami At-Taqwa)",
+      "cases": 1
+    },
+    {
+      "op": "wavy_roof.keep_eave",
+      "what": "a pitched roof whose ridge waves over level eaves (Oaxaca)",
+      "cases": 1
+    }
+  ]
+}

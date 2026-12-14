@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Point: a blue point (a round dot with a white rim, as in the viewports); an ink cross marks where it is placed -->
+  <path d="M12 3 L12 7.5 M12 16.5 L12 21 M3 12 L7.5 12 M16.5 12 L21 12" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <circle cx="12" cy="12" r="3.6" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="1"/>
+</svg>

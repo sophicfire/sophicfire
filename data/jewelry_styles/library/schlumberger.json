@@ -1,0 +1,139 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "schlumberger",
+ "parent": "mid-century",
+ "about": {
+  "name": "After Jean Schlumberger (principles)",
+  "name_zh": "参考 Jean Schlumberger（原则）",
+  "kind": "style",
+  "group": "designers",
+  "period": "1946-1980",
+  "region": "France and America",
+  "aliases": [
+   "schlumberger",
+   "jean schlumberger",
+   "施伦伯格"
+  ],
+  "summary": "The principles Jean Schlumberger spoke for, not his pieces: nature in motion, uneven and growing; a coloured stone caught in a cage of twisting gold branches, leaves of small stones, colour against gold.",
+  "summary_zh": "取 Jean Schlumberger 公开说过的原则，不取他的作品：自然在动、不匀、在长；一颗彩色石头被扭动的金枝笼住，小石铺的叶子，颜色对着金。",
+  "features": [
+   "a large coloured cabochon held by curling gold branches, not prongs",
+   "branches twist and grow outward unevenly",
+   "leaves or petals paved with small stones",
+   "colour: coloured stones and gold, not white on white"
+  ],
+  "features_zh": [
+   "一颗大的彩色蛋面被卷曲的金枝托住，不用爪",
+   "金枝扭着、不匀地往外长",
+   "叶子或花瓣铺满小石",
+   "颜色：彩石配金，不是白配白"
+  ],
+  "principles": [
+   "Everything should look as if it were growing: uneven, organic, in motion.",
+   "Nature is the teacher; the jewel should never look still or symmetric."
+  ],
+  "principles_zh": [
+   "一切都应该看起来在生长：不匀、有机、在动。",
+   "自然是老师；首饰不要显得静止或对称。"
+  ],
+  "references": [
+   "Jean Schlumberger (1907-1987), French jewellery designer: his stated principles (reference only; no piece or named design reproduced)"
+  ],
+  "keywords": [
+   "schlumberger",
+   "nature",
+   "branches",
+   "cabochon",
+   "colour",
+   "motion",
+   "施伦伯格",
+   "自然",
+   "枝"
+  ],
+  "related": [
+   "mid-century",
+   "grima",
+   "art-nouveau"
+  ],
+  "differs_from": [
+   "against mid-century: curling branches round a coloured cabochon, paved leaves; not straight rays",
+   "against grima: a smooth cabochon and paved leaves on curling branches; not a rough crystal in a nest of textured twigs",
+   "against art-nouveau: three-dimensional branches and colour stones, no enamel swell"
+  ],
+  "differs_from_zh": [
+   "对中世纪现代：卷曲的枝围着彩色蛋面、铺石的叶；不是直的放射线",
+   "对 Grima：光滑的蛋面和铺石的叶长在卷枝上；不是一块原晶坐在有肌理的枝巢里",
+   "对新艺术：立体的枝和彩石，没有珐琅鼓面"
+  ],
+  "typical": [
+   "clip brooches 40-60 mm, cocktail rings, ear clips; branches 0.8-1.4 mm, leaves 3-6 mm"
+  ],
+  "typical_zh": [
+   "40–60 毫米的夹式胸针、鸡尾酒戒、耳夹；枝 0.8–1.4 毫米，叶 3–6 毫米"
+  ],
+  "materials": [
+   "18K yellow gold with platinum; coloured cabochons (sapphire, emerald, tourmaline), small diamonds, enamel"
+  ],
+  "materials_zh": [
+   "18K 黄金配铂金；彩色蛋面（蓝宝、祖母绿、碧玺）、小钻、珐琅"
+  ]
+ },
+ "piece": {
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "overlapping",
+    "shape": "leaf",
+    "count": 6,
+    "size": 0.32,
+    "thickness": 0.5
+   },
+   {
+    "move": "centre",
+    "cut": "Oval",
+    "share": 0.4,
+    "setting": "bezel",
+    "rise": 0.08,
+    "stone": "Sapphire"
+   },
+   {
+    "move": "tendrils",
+    "count": 5,
+    "radius": 0.42,
+    "note": "branches curling out unevenly"
+   },
+   {
+    "move": "star_set",
+    "where": "scatter",
+    "count": 8,
+    "size": 0.9,
+    "rays": 0,
+    "note": "small stones paved in the leaves"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "bezels",
+    "min": 7,
+    "what": "at least 7 rims of metal round stones (cups, collars)",
+    "what_zh": "至少 7 个围住石头的金属边（杯、领）"
+   },
+   {
+    "measure": "scroll_share",
+    "min": 0.19,
+    "what": "rolled scrolls cover at least 0.19 of the front",
+    "what_zh": "卷筒占正面 ≥ 0.19"
+   },
+   {
+    "measure": "gem_share",
+    "min": 0.2,
+    "what": "stones cover at least 0.2 of the front",
+    "what_zh": "石头占正面 ≥ 0.2"
+   }
+  ]
+ }
+}

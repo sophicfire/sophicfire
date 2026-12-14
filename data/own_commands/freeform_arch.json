@@ -1,0 +1,18 @@
+{
+  "_note": "docs/commands/ai_freeform.md (batch 34B, curved buildings): Panelize divides surfaces into building panels (curved quads, flat quads or flat triangles, with joints) and says their sizes, warp and how many types; in Surface > Surface Flattening, after the unroll commands.",
+  "commands": [
+    {
+      "id": "surface.panelize",
+      "name": "Panelize",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.surface_surface_flattening",
+      "name": "Panelize",
+      "label": "Panelize",
+      "separator_before": true
+    }
+  ]
+}

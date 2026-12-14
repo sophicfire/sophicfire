@@ -1,0 +1,200 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "opening"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xz",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Origin": [
+     {
+      "p": [0, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "name": "low"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "vec.plane.xz",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Origin": [
+     {
+      "p": [0, 0, 4.2000000000000002]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Origin",
+    "name": "mid"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "vec.plane.xz",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Origin": [
+     {
+      "p": [0, 0, 8.4000000000000004]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Origin",
+    "name": "top"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "recipe.kinetic",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Panels": [
+     {
+      "i": 8
+     }
+    ],
+    "Preset": [
+     {
+      "t": "fold"
+     }
+    ]
+   },
+   "props": {
+    "name": "fold"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "recipe.kinetic",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Panels": [
+     {
+      "i": 5
+     }
+    ],
+    "Preset": [
+     {
+      "t": "slide"
+     }
+    ]
+   },
+   "props": {
+    "name": "slide"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "recipe.kinetic",
+   "x": 260,
+   "y": 300,
+   "values": {
+    "Panels": [
+     {
+      "i": 16
+     }
+    ],
+    "Preset": [
+     {
+      "t": "spring"
+     }
+    ],
+    "Seed": [
+     {
+      "i": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "spring"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 5,
+   "in": "Opening"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 6,
+   "in": "Opening"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 7,
+   "in": "Opening"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 5,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Plane",
+   "to": 6,
+   "in": "Plane"
+  },
+  {
+   "from": 4,
+   "out": "Plane",
+   "to": 7,
+   "in": "Plane"
+  }
+ ],
+ "groups": [
+  {
+   "name": "One opening, three mechanisms",
+   "members": [1, 2, 3, 4, 5, 6, 7],
+   "note": "fold (hinges), slide (sliders), spring (springs and wind); each solved by the physics goals.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

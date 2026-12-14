@@ -1,0 +1,221 @@
+{
+ "id": "a_scale_01_corridor_doors",
+ "judgement": true,
+ "prompt": "A row of four offices along a corridor. Model each room as its own closed box named 'Room <name>' (for example 'Room Living'), filling the room's clear floor area from its floor up to its ceiling. 'Room Corridor' runs along X, 1500 wide and as long as the four offices together; north of it, 'Room Office 1' to 'Room Office 4', each 3000 wide and 4000 deep, side by side. All rooms 2700 high on z 0. All walls, outer and inner, 150 thick, are one closed wall solid 2700 high on z 0 around and between the rooms. Openings are rectangular holes cut right through the wall solid (a door from the floor up, a window above a sill). Each office opens onto the corridor through a door opening 900 to 1000 wide and 2100 to 2400 high; the corridor has a door to the outside at least 1000 wide at its west end; no other openings.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "label": "corridor 1500 wide, at least 12000 long",
+    "name_matches": "^room corridor",
+    "plan_short": [
+     1499,
+     1501
+    ],
+    "plan_long": [
+     12000,
+     null
+    ]
+   },
+   {
+    "label": "four offices 3000 x 4000",
+    "name_matches": "^room office",
+    "size_range": [
+     [
+      2999,
+      3001
+     ],
+     [
+      3999,
+      4001
+     ],
+     [
+      2699,
+      2701
+     ]
+    ],
+    "count": 4
+   }
+  ],
+  "openings": [
+   {
+    "label": "five door openings 900-1000 x 2100-2400 (one to the outside 1000+)",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "door": true,
+     "width": [
+      900,
+      1100
+     ],
+     "height": [
+      2100,
+      2400
+     ]
+    },
+    "count": 5
+   },
+   {
+    "label": "no other openings",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "count": 5
+   }
+  ],
+  "reach": [
+   {
+    "label": "every room reached from outside through doors at least 900 wide",
+    "rooms": {
+     "name_matches": "^room\\b"
+    },
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "door_width": [
+     900,
+     null
+    ],
+    "exits": 1,
+    "rooms_count": 5
+   }
+  ],
+  "room_openings": [
+   {
+    "label": "the exit is the corridor's, at least 1000 wide",
+    "rooms": {
+     "name_matches": "^room corridor"
+    },
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "door": true,
+     "width": [
+      1000,
+      null
+     ]
+    },
+    "count": 1
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 12750,5950,0 2700",
+  "Box 150,150,-10 12600,1650,-10 2720",
+  "Box 150,1800,-10 3150,5800,-10 2720",
+  "Box 3300,1800,-10 6300,5800,-10 2720",
+  "Box 6450,1800,-10 9450,5800,-10 2720",
+  "Box 9600,1800,-10 12600,5800,-10 2720",
+  "Box 1150,1640,-10 2100,1810,-10 2110",
+  "Box 4300,1640,-10 5250,1810,-10 2110",
+  "Box 7450,1640,-10 8400,1810,-10 2110",
+  "Box 10600,1640,-10 11550,1810,-10 2110",
+  "Box -10,300,-10 160,1300,-10 2110",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 150,150,0 12600,1650,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 13,
+    "name": "Room Corridor"
+   }
+  },
+  "Box 150,1800,0 3150,5800,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 14,
+    "name": "Room Office 1"
+   }
+  },
+  "Box 3300,1800,0 6300,5800,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 15,
+    "name": "Room Office 2"
+   }
+  },
+  "Box 6450,1800,0 9450,5800,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 16,
+    "name": "Room Office 3"
+   }
+  },
+  "Box 9600,1800,0 12600,5800,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 17,
+    "name": "Room Office 4"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "const H = 2700, t = 150, w = 3000, d = 4000, corridor = 1500;\nconst L = 4 * w + 5 * t;\nconst wall = dn.box([0, 0, 0], [L, 2 * t + corridor + t + d, H]);\nconst rooms = [{name: 'Corridor', a: [t, t], b: [L - t, t + corridor]}];\nfor (let i = 0; i < 4; i++) {\n  const x0 = t + i * (w + t);\n  rooms.push({name: 'Office ' + (i + 1), a: [x0, 2 * t + corridor], b: [x0 + w, 2 * t + corridor + d]});\n}\nconst cuts = rooms.map(r => dn.box([r.a[0], r.a[1], -10], [r.b[0], r.b[1], H + 10]));\nfor (let i = 0; i < 4; i++) {\n  const x0 = t + i * (w + t) + 1000;\n  cuts.push(dn.box([x0, t + corridor - 10, -10], [x0 + 950, 2 * t + corridor + 10, 2100]));\n}\ncuts.push(dn.box([-10, 300, -10], [t + 10, 1300, 2100]));\ndn.difference(wall, cuts);\nfor (const r of rooms) dn.name(dn.box([r.a[0], r.a[1], 0], [r.b[0], r.b[1], H]), 'Room ' + r.name);"
+   }
+  }
+ ]
+}

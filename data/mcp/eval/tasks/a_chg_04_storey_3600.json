@@ -1,0 +1,344 @@
+{
+ "id": "a_chg_04_storey_3600",
+ "category": "architecture",
+ "aspect": "scale",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This two-storey house (10000 x 7000, storeys 3300, +Y is north) is modelled with DNURBS's architecture objects: levels, walls, rooms, doors, windows, a stair and the upper floor slab. Ground floor: Living (west) and Hall (east, with the front door and the stair); upper floor: Bedroom (west) and Landing (east). Raise the storey height of both floors from 3300 to 3600; the plan stays as it is.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 2,
+    "storey_height": 3300
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      10000,
+      7000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside",
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      10000,
+      7000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside",
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      6000,
+      200
+     ],
+     [
+      6000,
+      6800
+     ]
+    ],
+    "thickness": 100,
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      6000,
+      200
+     ],
+     [
+      6000,
+      6800
+     ]
+    ],
+    "thickness": 100,
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     3000,
+     3500
+    ],
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Hall",
+    "use": "hall",
+    "at": [
+     8000,
+     3500
+    ],
+    "level": "Level 1"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bedroom",
+    "use": "bedroom",
+    "at": [
+     3000,
+     3500
+    ],
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Landing",
+    "use": "hall",
+    "at": [
+     8000,
+     3500
+    ],
+    "level": "Level 2"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Hall",
+    "side": "S",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Hall",
+     "Living"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Landing",
+     "Bedroom"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "stair",
+    "from": "Level 1",
+    "to": "Level 2",
+    "at": [
+     6500,
+     2500
+    ],
+    "direction": "N",
+    "width": 1000,
+    "shape": "u"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "slab",
+    "level": "Level 2",
+    "outline": [
+     [
+      0,
+      0
+     ],
+     [
+      10000,
+      0
+     ],
+     [
+      10000,
+      7000
+     ],
+     [
+      0,
+      7000
+     ]
+    ],
+    "thickness": 200
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "window",
+    "room": "Living",
+    "side": "S",
+    "width": 1500,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "window",
+    "room": "Bedroom",
+    "side": "S",
+    "width": 1500,
+    "height": 1500,
+    "sill": 900
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "levels[*].height",
+    "range": [
+     3600,
+     3600
+    ],
+    "label": "both storeys 3600"
+   },
+   {
+    "path": "levels[Level 2].z",
+    "range": [
+     3600,
+     3600
+    ],
+    "label": "the upper floor at 3600"
+   },
+   {
+    "path": "objects[kind=stair].facts.riser",
+    "range": [
+     150,
+     175
+    ],
+    "label": "the stair's risers still 175 at most"
+   }
+  ],
+  "changed": [
+   {
+    "path": "rooms[*].clear_height",
+    "by": [
+     300,
+     300
+    ],
+    "label": "every room 300 higher"
+   },
+   {
+    "path": "objects[kind=stair].facts.risers",
+    "by": [
+     1,
+     3
+    ],
+    "label": "the stair has more risers"
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "rooms[*].area_m2",
+    "except": [],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup"
+   },
+   {
+    "path": "rooms#"
+   },
+   {
+    "path": "summary.doors"
+   },
+   {
+    "path": "summary.windows"
+   },
+   {
+    "path": "objects[kind=window].params.sill",
+    "label": "the windows' sills"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "kind": "level",
+    "params": {
+     "storey_height": 3600
+    }
+   }
+  }
+ ],
+ "reference_plain": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "ArchSet StoreyHeight=3600"
+ ],
+ "wrong": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "kind": "wall",
+    "params": {
+     "height": 3600
+    }
+   }
+  }
+ ],
+ "notes": "Wrong: only the walls made 3600 high; the levels (and so the rooms, slab and stair) stay at 3300."
+}

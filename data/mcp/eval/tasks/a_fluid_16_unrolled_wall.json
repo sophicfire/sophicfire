@@ -1,0 +1,82 @@
+{
+ "id": "a_fluid_16_unrolled_wall",
+ "judgement": true,
+ "setup": [
+  "InterpCrv 0,0,0 6000,3000,0 12000,0,0 18000,-3000,0 24000,0,0 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=No DeleteInput=Yes 6000"
+ ],
+ "prompt": "The model holds a curved wall surface: an S-shaped plan extruded 6000 high. Keep it, and add its flat development for cutting the cladding sheet: the same surface unrolled flat onto a level plane (lying flat: 0 thick in Z), with the same area, as a separate object.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "label": "the curved wall kept",
+    "kind": "Brep",
+    "faces": 1,
+    "size_range": [
+     null,
+     null,
+     [
+      5999,
+      6001
+     ]
+    ],
+    "area": {
+     "value": 163707000,
+     "rel": 0.002
+    }
+   },
+   {
+    "label": "its flat development, the same area",
+    "kind": "Brep",
+    "faces": 1,
+    "size_range": [
+     null,
+     null,
+     [
+      0,
+      1
+     ]
+    ],
+    "area": {
+     "value": 163707000,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "UnrollSrf",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder curved-architecture tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

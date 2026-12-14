@@ -1,0 +1,107 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "arts-and-crafts",
+  "parent": "neutral",
+  "about": {
+    "name": "Arts and Crafts",
+    "name_zh": "工艺美术运动",
+    "period": "c. 1860 - 1925",
+    "region": "Britain, then United States and Northern Europe",
+    "summary": "Honest handmade houses: big sheltering roofs, tall chimneys, local brick, stone or render, groups of small-paned casement windows, plan from the inside out.",
+    "summary_zh": "老实的手工住宅：庇护感的大屋顶，高烟囱，当地的砖、石或抹灰，成组的小格平开窗，平面由里往外长。",
+    "principles": [
+      "Truth to materials and to craft: local materials, visible workmanship, no sham ornament.",
+      "The plan grows from how rooms are used; the outside follows, so asymmetry is natural.",
+      "The roof dominates: steep, low eaves, sweeping down over the ground floor, big chimneys.",
+      "Windows grouped in horizontal bands of small casements; deep porches and inglenooks.",
+      "The house belongs to its garden and landscape."
+    ],
+    "architects": [
+      "Philip Webb",
+      "William Morris (designer)",
+      "Charles Voysey",
+      "Edwin Lutyens (early)",
+      "M. H. Baillie Scott",
+      "William Lethaby",
+      "Edward Prior"
+    ],
+    "keywords": [
+      "arts and crafts",
+      "craft",
+      "cottage",
+      "roughcast",
+      "casement",
+      "inglenook",
+      "vernacular revival",
+      "工艺美术",
+      "手工",
+      "乡村住宅"
+    ],
+    "related": ["craftsman", "cotswold", "tudor", "queen-anne"],
+    "works": [
+      {
+        "name": "Red House",
+        "year": "1859-1860",
+        "place": "Bexleyheath, England",
+        "features": [
+          "red brick L-plan with steep tiled roofs",
+          "windows placed where rooms need them",
+          "a well in the garden court"
+        ]
+      },
+      {
+        "name": "The Orchard (Voysey's house)",
+        "year": "1899",
+        "place": "Chorleywood, England",
+        "features": ["white roughcast walls", "long low roofs with tapering buttresses", "bands of small windows"],
+        "overrides": {"materials": {"wall": {"name": "white roughcast", "colour": "#ece8df"}}}
+      },
+      {
+        "name": "Standen",
+        "year": "1891-1894",
+        "place": "West Sussex, England",
+        "features": ["a mix of local stone, brick, tile hanging and weatherboard", "a row of gables"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.0,
+    "typical_height": 2.8,
+    "top_height": 2.7,
+    "wall": 0.4,
+    "window_shape": 0.7,
+    "ratios": ["1:2", "2:3"]
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": false,
+    "vertical_align": false,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.2,
+    "sill": 0.9
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.2,
+    "list": [],
+    "_gaps": ["tall chimneys", "groups of leaded casements", "battered buttresses", "tile hanging"]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 50,
+    "overhang": 0.6,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {"name": "roughcast and local brick", "colour": "#d8cfbf"},
+    "base": {"name": "brick", "colour": "#8e4b37"},
+    "trim": {"name": "oak", "colour": "#5d4732"},
+    "frame": {"name": "painted timber casements", "colour": "#3f4f3b"},
+    "glass": {"name": "leaded glass", "colour": "#3b4547", "transparency": 0.3},
+    "roof": {"name": "handmade clay tile", "colour": "#8a4e3b"},
+    "prompt": "Arts and Crafts house, long low clay tile roof, roughcast walls, bands of small casement windows, cottage garden"
+  }
+}

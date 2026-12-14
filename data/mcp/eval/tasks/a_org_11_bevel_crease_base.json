@@ -1,0 +1,81 @@
+{
+ "id": "a_org_11_bevel_crease_base",
+ "judgement": true,
+ "prompt": "Organic hard surface: a closed SubD pavilion on a 12000 x 9000 x 6000 cage (3 x 3 faces in plan, 2 high) from the origin, soft everywhere except a crisp line all round where it meets the ground: crease the footprint's edge loop with a narrow bevelled band about 400 wide (a hard line with soft shoulders), keeping the form symmetric both ways.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "label": "creased footprint with a bevel band",
+    "creased": [
+     24,
+     null
+    ],
+    "size_range": [
+     [
+      11800,
+      12100
+     ],
+     [
+      8800,
+      9100
+     ],
+     [
+      5900,
+      6100
+     ]
+    ]
+   }
+  ],
+  "symmetry": [
+   {
+    "label": "symmetric about x = 6000",
+    "of": {
+     "kind": "SubD"
+    },
+    "plane": "x",
+    "deviation": [
+     0,
+     5
+    ]
+   },
+   {
+    "label": "symmetric about y = 4500",
+    "of": {
+     "kind": "SubD"
+    },
+    "plane": "y",
+    "deviation": [
+     0,
+     5
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=3 YFaces=3 ZFaces=2 0,0,0 12000,9000,0 6000",
+  {
+   "tool": "intent",
+   "args": {
+    "op": "crease",
+    "id": 1,
+    "where": {
+     "z": 0,
+     "boundary": false
+    },
+    "bevel": 400
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder organic tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

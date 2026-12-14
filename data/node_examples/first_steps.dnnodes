@@ -1,0 +1,141 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "radius"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 40
+     }
+    ],
+    "Min": [
+     {
+      "n": 3
+     }
+    ],
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "reroute",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "via"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "crv.circle",
+   "x": 260,
+   "y": 150,
+   "props": {
+    "name": "circle"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "crv.divide",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "divide"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "panel",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Radius"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "In"
+  },
+  {
+   "from": 3,
+   "out": "Out",
+   "to": 5,
+   "in": "Count"
+  },
+  {
+   "from": 4,
+   "out": "Circle",
+   "to": 5,
+   "in": "Curve"
+  },
+  {
+   "from": 5,
+   "out": "Points",
+   "to": 6,
+   "in": "Data"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Inputs",
+   "members": [1, 2, 3],
+   "note": "Two sliders. radius: the circle's radius; count: how many points. The small dot is a reroute point: it only tidies the wire.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Circle and points",
+   "members": [4, 5, 6],
+   "note": "Circle makes a circle on the XY plane; Divide Curve spreads count points evenly along it. The panel lists the points.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

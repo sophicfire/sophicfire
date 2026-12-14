@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SectionCage: three blue section rings standing along a dark body line, joined by lengthwise loops into a cage -->
+  <path d="M3 16 C5 9.5 9 8 13 8.3 C17 8.6 20 10.5 21.5 16" fill="none" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M3.6 13 L20.6 13" fill="none" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.6 1.2"/>
+  <g fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M6 16 L6 11.2 L7.6 10.2 L7.6 16"/>
+    <path d="M12 16 L12 8.4 L14 8.6 L14 16"/>
+    <path d="M18 16 L18 10.4 L19.4 11.4 L19.4 16"/>
+  </g>
+  <path d="M2.5 19 H21.5" stroke="#2B2F36" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,145 @@
+{
+ "id": "a_param_15_named_slider_row",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a row of square columns 600 x 600 and 4000 high (standing on z 0) along the X axis, the first centred on the origin, driven by two sliders named count and spacing. Set them to 12 columns 4000 apart and bake the columns.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 12,
+  "grid": [
+   {
+    "label": "12 columns 4000 apart",
+    "of": {
+     "kind": "Brep"
+    },
+    "axis": "x",
+    "lines": 12,
+    "spacing": [
+     3999,
+     4001
+    ]
+   }
+  ],
+  "each": [
+   {
+    "label": "columns 600 x 600 x 4000 on the ground",
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "size": [
+      600,
+      600,
+      4000
+     ],
+     "tol": 0.5,
+     "min_range": [
+      null,
+      null,
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    },
+    "count": 12
+   }
+  ],
+  "graph": [
+   {
+    "label": "count 12",
+    "node": "count",
+    "value": [
+     11.5,
+     12.5
+    ]
+   },
+   {
+    "label": "spacing 4000",
+    "node": "spacing",
+    "value": [
+     3999.5,
+     4000.5
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "count",
+      "kind": "slider",
+      "set": {
+       "Min": 1,
+       "Max": 50,
+       "Value": 12
+      }
+     },
+     {
+      "name": "spacing",
+      "kind": "slider",
+      "set": {
+       "Min": 1000,
+       "Max": 10000,
+       "Value": 4000
+      }
+     },
+     {
+      "name": "sx",
+      "kind": "list.series",
+      "set": {
+       "Start": 0
+      }
+     },
+     {
+      "name": "pt",
+      "kind": "point",
+      "set": {
+       "Z": 2000
+      }
+     },
+     {
+      "name": "col",
+      "kind": "sf.center_box",
+      "set": {
+       "X": 300,
+       "Y": 300,
+       "Z": 2000
+      },
+      "watch": "Box"
+     }
+    ],
+    "links": [
+     "count.Value -> sx.Count",
+     "spacing.Value -> sx.Step",
+     "sx.Series -> pt.X",
+     "pt.Point -> col.Base"
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     5
+    ],
+    "out": "Box"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

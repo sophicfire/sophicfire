@@ -1,0 +1,16 @@
+{
+ "id": "junya-ishigami",
+ "hash": "8517af6dcab29305",
+ "name": "Junya Ishigami",
+ "name_zh": "石上纯也",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "columns: 0, needs at least 20 (20 short)",
+  "storeys: 3, allows at most 2 (1 over)"
+ ],
+ "fit": "style_fit junya-ishigami: 2 of 4 pass\n  FAIL columns 0 (at least 20) - a forest of thin columns; 0, needs at least 20 (20 short)\n  pass window_ratio 0.965 (at least 0.75) - glass all round\n  pass roof_pitch 0.239 (at most 2) - a paper-thin flat roof\n  FAIL storeys 3 (at most 2) - one or two storeys; 3, allows at most 2 (1 over)\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,83 @@
+{
+  "id": "sketch-grille-circular",
+  "kind": "grille",
+  "name": "Grille (rings and spokes)",
+  "name_zh": "格栅（圆环辐条）",
+  "describe": "A round grille of rings and spokes on a Sketch face (a round window, a vent); SketchGrille Shape=Circular makes it.",
+  "describe_zh": "草图面上圆环加辐条的圆格栅（圆窗、风口）；SketchGrille Shape=Circular 用它。",
+  "params": {
+    "shape": {
+      "type": "choice",
+      "choices": [
+        "Rectangular",
+        "Circular"
+      ],
+      "default": "Circular",
+      "what": "bars both ways, or rings and spokes",
+      "what_zh": "横竖条，或圆环加辐条"
+    },
+    "bar_width": {
+      "type": "length",
+      "default": 20,
+      "what": "bar width",
+      "what_zh": "条宽",
+      "min": 1
+    },
+    "bar_depth": {
+      "type": "length",
+      "default": 40,
+      "what": "bar depth",
+      "what_zh": "条深",
+      "min": 1
+    },
+    "spacing": {
+      "type": "length",
+      "default": 150,
+      "what": "between bars (rings)",
+      "what_zh": "条距（环距）",
+      "min": 1
+    },
+    "spacing_y": {
+      "type": "length",
+      "default": 0,
+      "what": "between the other way's bars (0: as spacing)",
+      "what_zh": "另一方向条距（0：同条距）",
+      "min": 0
+    },
+    "spokes": {
+      "type": "integer",
+      "default": 8,
+      "what": "circular: spokes",
+      "what_zh": "圆形：辐条数",
+      "min": 0,
+      "max": 72
+    },
+    "location": {
+      "type": "choice",
+      "choices": [
+        "Front",
+        "Middle",
+        "Back"
+      ],
+      "default": "Middle",
+      "what": "where across the face",
+      "what_zh": "在面的哪一侧"
+    }
+  },
+  "instance": [
+    "spacing",
+    "spokes"
+  ],
+  "recipe": {
+    "builder": "sketch.grille",
+    "args": {
+      "shape": "$shape",
+      "bar_width": "$bar_width",
+      "bar_depth": "$bar_depth",
+      "spacing": "$spacing",
+      "spacing_y": "$spacing_y",
+      "spokes": "$spokes",
+      "location": "$location"
+    }
+  }
+}

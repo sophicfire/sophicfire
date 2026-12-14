@@ -1,0 +1,59 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "queen-anne",
+  "parent": "victorian",
+  "about": {
+    "name": "Queen Anne",
+    "name_zh": "安妮女王式",
+    "period": "c. 1870 - 1910",
+    "region": "Britain, United States, Australia",
+    "summary": "Asymmetrical picturesque houses: a round or polygonal corner tower, a wraparound porch, gables with patterned shingles, varied wall textures.",
+    "summary_zh": "不对称的如画住宅：圆形或多边形的角塔，环绕的门廊，鱼鳞瓦装饰的山墙，墙面材料富于变化。",
+    "principles": [
+      "No two sides alike: towers, gables, bays and porches piled together.",
+      "Texture changes floor by floor: brick or clapboard below, patterned shingles above, half-timber in the gables.",
+      "A deep porch wraps round the ground floor; spindles and turned posts.",
+      "In Britain: red brick, white sash windows, Dutch gables (the English version is calmer)."
+    ],
+    "architects": ["Richard Norman Shaw", "Philip Webb", "George Franklin Barber", "Henry Hobson Richardson (early shingle work)"],
+    "keywords": ["queen anne", "turret", "wraparound porch", "shingle", "spindlework", "安妮女王", "角塔", "环廊", "鱼鳞瓦"],
+    "related": ["victorian", "farmhouse", "arts-and-crafts"],
+    "works": [
+      {
+        "name": "Carson Mansion",
+        "year": "1884-1886",
+        "place": "Eureka, USA",
+        "features": ["a tower with a pointed roof", "dense carved timber ornament", "many gables and porches"]
+      },
+      {
+        "name": "Swan House (Chelsea Embankment)",
+        "year": "1875-1877",
+        "place": "London, England",
+        "features": ["oriel windows projecting over a brick ground floor", "the English red-brick version of the style"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "elements": {
+    "colonnade": "all",
+    "colonnade_depth": 2.4,
+    "colonnade_storeys": 1,
+    "column": 0.2,
+    "canopy": 0,
+    "_gaps": ["round corner tower with conical roof", "patterned shingles", "spindlework friezes", "oriel windows"]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 42,
+    "overhang": 0.5
+  },
+  "materials": {
+    "wall": {"name": "painted clapboard", "colour": "#c4a46a"},
+    "base": {"name": "brick", "colour": "#8f4a36"},
+    "trim": {"name": "cream painted timber", "colour": "#f0e6cc"},
+    "column": {"name": "white turned posts", "colour": "#f2eee4"},
+    "canopy": {"name": "painted porch roof", "colour": "#5d5145"},
+    "roof": {"name": "slate shingles", "colour": "#4f4b4c"},
+    "prompt": "Queen Anne house with a corner turret, wraparound porch, patterned shingles in the gables, rich paint, summer evening"
+  }
+}

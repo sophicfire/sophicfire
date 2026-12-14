@@ -1,0 +1,171 @@
+{
+  "about": "Card 34E (docs/commands/ai_freeform.md): common parametric patterns an MCP client loads with one call, nodes op=template name=... params={...}. Each parameter is a slider node of that name; op=params values={...} changes them later. 'watch' outputs are measured in every answer after a change; 'bake' is the node whose result is the model's. Built into the core (generated/core/NodeTemplatesData.inc); tests/test_node_build.cpp builds and computes every one.",
+  "templates": [
+    {
+      "name": "attractor_facade",
+      "what": "A facade of square panels on a grid in the XZ plane (y 0), each panel's size following its distance from an attractor: largest (max_size) at it, shrinking to min_size at range away. attractor 0 (default) is a line from (line_x0, 0, 0) at the bottom to (line_x1, 0, top) at the top row; attractor 1 is a point (point_x, 0, point_z).",
+      "params": [
+        {"name": "columns", "default": 16, "min": 1, "max": 80, "integer": true, "what": "panels across (along X)"},
+        {"name": "rows", "default": 10, "min": 1, "max": 64, "integer": true, "what": "panels up (along Z)"},
+        {"name": "spacing", "default": 1500, "min": 300, "max": 6000, "what": "distance between panel centres"},
+        {"name": "min_size", "default": 300, "min": 0, "max": 6000, "what": "a panel's side far from the line"},
+        {"name": "max_size", "default": 1400, "min": 0, "max": 6000, "what": "a panel's side on the line"},
+        {"name": "range", "default": 9000, "min": 1, "max": 100000, "what": "how far from the line panels reach min_size"},
+        {"name": "line_x0", "default": 2000, "min": -50000, "max": 200000, "what": "where the attractor line starts at the bottom (x)"},
+        {"name": "line_x1", "default": 18000, "min": -50000, "max": 200000, "what": "where the attractor line ends at the top row (x)"},
+        {"name": "depth", "default": 100, "min": 1, "max": 2000, "what": "panel thickness (along Y)"},
+        {"name": "attractor", "default": 0, "min": 0, "max": 1, "integer": true, "what": "0 the attractor line, 1 the attractor point"},
+        {"name": "point_x", "default": 9000, "min": -50000, "max": 200000, "what": "the attractor point's x (attractor 1)"},
+        {"name": "point_z", "default": 6000, "min": -50000, "max": 200000, "what": "the attractor point's height z (attractor 1)"}
+      ],
+      "nodes": [
+        {"name": "sx", "kind": "list.series", "set": {"Start": 0}, "preview": false},
+        {"name": "sz", "kind": "list.series", "set": {"Start": 0}, "preview": false},
+        {"name": "grid", "kind": "point", "preview": false},
+        {"name": "top", "kind": "expression", "set": {"Expression": "(x-1)*a"}, "preview": false},
+        {"name": "p0", "kind": "point", "preview": false},
+        {"name": "p1", "kind": "point", "preview": false},
+        {"name": "line", "kind": "crv.line"},
+        {"name": "apoint", "kind": "point"},
+        {"name": "choose", "kind": "logic.stream", "preview": false},
+        {"name": "attract", "kind": "attractor.value", "preview": false},
+        {"name": "half", "kind": "expression", "set": {"Expression": "x/2"}, "preview": false},
+        {"name": "halfdepth", "kind": "expression", "set": {"Expression": "x/2"}, "preview": false},
+        {"name": "panels", "kind": "sf.center_box"}
+      ],
+      "links": [
+        "spacing.Value -> sx.Step", "columns.Value -> sx.Count",
+        "spacing.Value -> sz.Step", "rows.Value -> sz.Count",
+        "sx.Series -> grid.X", "sz.Series -> grid.Z [graft]",
+        "rows.Value -> top.x", "spacing.Value -> top.a",
+        "line_x0.Value -> p0.X", "line_x1.Value -> p1.X", "top.Result -> p1.Z",
+        "p0.Point -> line.Start", "p1.Point -> line.End",
+        "point_x.Value -> apoint.X", "point_z.Value -> apoint.Z",
+        "attractor.Value -> choose.Index", "line.Line -> choose.A", "apoint.Point -> choose.B",
+        "grid.Point -> attract.Point", "choose.Result -> attract.Attractors", "range.Value -> attract.Range",
+        "min_size.Value -> attract.Min", "max_size.Value -> attract.Max",
+        "attract.Value -> half.x", "depth.Value -> halfdepth.x",
+        "grid.Point -> panels.Base", "half.Result -> panels.X", "halfdepth.Result -> panels.Y", "half.Result -> panels.Z"
+      ],
+      "watch": ["panels.Box"],
+      "bake": "panels",
+      "try": "op=params values={\"max_size\": 900} bake=true replace=true: the panels near the line shrink, the answer gives their size range before and after; values={\"attractor\": 1, \"point_x\": 12000, \"point_z\": 9000}: the panels grow round a point instead"
+    },
+    {
+      "name": "twisting_tower",
+      "what": "A tower of rectangular floor plates centred on the Z axis, each turned twist degrees more than the one below; all the same size by default (taper 1), or narrowing (taper below 1) or widening (above 1) evenly to taper times the base size at the top floor.",
+      "params": [
+        {"name": "floors", "default": 20, "min": 2, "max": 144, "integer": true, "what": "number of floor plates"},
+        {"name": "floor_height", "default": 4000, "min": 2000, "max": 10000, "what": "distance between plates"},
+        {"name": "width", "default": 24000, "min": 1000, "max": 100000, "what": "base plate size along X"},
+        {"name": "depth", "default": 24000, "min": 1000, "max": 100000, "what": "base plate size along Y"},
+        {"name": "twist", "default": 3, "min": -30, "max": 30, "what": "degrees each plate turns more than the one below"},
+        {"name": "taper", "default": 1, "min": 0.1, "max": 3, "what": "top plate size as a fraction of the base: 1 (the default) no taper, every plate the base size; 0.7 the top plate 70 % of the base, narrowing evenly floor by floor; above 1 widening"},
+        {"name": "slab", "default": 300, "min": 50, "max": 2000, "what": "plate thickness"}
+      ],
+      "nodes": [
+        {"name": "index", "kind": "list.series", "set": {"Start": 0, "Step": 1}, "preview": false},
+        {"name": "last", "kind": "expression", "set": {"Expression": "x-1"}, "preview": false},
+        {"name": "level", "kind": "expression", "set": {"Expression": "x*a+b/2"}, "preview": false},
+        {"name": "centre", "kind": "point", "preview": false},
+        {"name": "halfwidth", "kind": "expression", "set": {"Expression": "a/2*(1+(b-1)*x/y)"}, "preview": false},
+        {"name": "halfdepth", "kind": "expression", "set": {"Expression": "a/2*(1+(b-1)*x/y)"}, "preview": false},
+        {"name": "halfslab", "kind": "expression", "set": {"Expression": "x/2"}, "preview": false},
+        {"name": "plates", "kind": "sf.center_box", "preview": false},
+        {"name": "angle", "kind": "expression", "set": {"Expression": "x*a"}, "preview": false},
+        {"name": "tower", "kind": "xf.rotate"}
+      ],
+      "links": [
+        "floors.Value -> index.Count", "floors.Value -> last.x",
+        "index.Series -> level.x", "floor_height.Value -> level.a", "slab.Value -> level.b",
+        "level.Result -> centre.Z",
+        "index.Series -> halfwidth.x", "last.Result -> halfwidth.y", "width.Value -> halfwidth.a", "taper.Value -> halfwidth.b",
+        "index.Series -> halfdepth.x", "last.Result -> halfdepth.y", "depth.Value -> halfdepth.a", "taper.Value -> halfdepth.b",
+        "slab.Value -> halfslab.x",
+        "centre.Point -> plates.Base", "halfwidth.Result -> plates.X", "halfdepth.Result -> plates.Y", "halfslab.Result -> plates.Z",
+        "index.Series -> angle.x", "twist.Value -> angle.a",
+        "plates.Box -> tower.Geometry", "angle.Result -> tower.Angle"
+      ],
+      "watch": ["tower.Geometry"],
+      "bake": "tower",
+      "try": "op=params values={\"floors\": 30} bake=true replace=true: 20 -> 30 plates, the extent grows to the new height"
+    },
+    {
+      "name": "surface_panels",
+      "what": "A doubly curved roof (a four-point surface with one corner raised: a saddle) divided into panels with a joint: Mode 0 curved quads, 1 flat quads, 2 flat triangles. Reports how many panels, the most warp and how many different panel types.",
+      "params": [
+        {"name": "width", "default": 30000, "min": 1000, "max": 200000, "what": "roof size along X"},
+        {"name": "length", "default": 18000, "min": 1000, "max": 200000, "what": "roof size along Y"},
+        {"name": "rise", "default": 4000, "min": -50000, "max": 50000, "what": "how high the far corner (width, length) is raised"},
+        {"name": "u_count", "default": 12, "min": 1, "max": 96, "integer": true, "what": "panels along X"},
+        {"name": "v_count", "default": 8, "min": 1, "max": 100, "integer": true, "what": "panels along Y"},
+        {"name": "gap", "default": 20, "min": 0, "max": 500, "what": "joint between panels"},
+        {"name": "mode", "default": 1, "min": 0, "max": 2, "integer": true, "what": "0 curved quads, 1 flat quads, 2 flat triangles"}
+      ],
+      "nodes": [
+        {"name": "pb", "kind": "point", "preview": false},
+        {"name": "pc", "kind": "point", "preview": false},
+        {"name": "pd", "kind": "point", "preview": false},
+        {"name": "roof", "kind": "sf.four_point", "preview": false},
+        {"name": "panels", "kind": "facade.panels"}
+      ],
+      "links": [
+        "width.Value -> pb.X",
+        "width.Value -> pc.X", "length.Value -> pc.Y", "rise.Value -> pc.Z",
+        "length.Value -> pd.Y",
+        "pb.Point -> roof.B", "pc.Point -> roof.C", "pd.Point -> roof.D",
+        "roof.Surface -> panels.Surface", "mode.Value -> panels.Mode", "u_count.Value -> panels.U Count",
+        "v_count.Value -> panels.V Count", "gap.Value -> panels.Gap"
+      ],
+      "watch": ["panels.Panels", "panels.Max Warp", "panels.Types"],
+      "bake": "panels",
+      "try": "op=params values={\"u_count\": 20, \"v_count\": 14}: smaller panels, less warp; the answer gives count, warp and types before and after"
+    },
+    {
+      "name": "surface_components",
+      "what": "Components laid on a curved surface: a doubly curved roof (a four-point surface with one corner raised, as surface_panels) divided into u_count x v_count cells, and a module (a box inset by inset on each side, the full height) bent into each cell's box standing on the surface, height along its normal (Surface Box and Box Morph), so every component follows the curvature. Replace the module with your own: connect any geometry to morph.Geometry, drawn inside the unit box 0..1 (refbox).",
+      "params": [
+        {"name": "width", "default": 30000, "min": 1000, "max": 200000, "what": "roof size along X"},
+        {"name": "length", "default": 18000, "min": 1000, "max": 200000, "what": "roof size along Y"},
+        {"name": "rise", "default": 4000, "min": -50000, "max": 50000, "what": "how high the far corner (width, length) is raised"},
+        {"name": "u_count", "default": 10, "min": 1, "max": 56, "integer": true, "what": "components along X"},
+        {"name": "v_count", "default": 6, "min": 1, "max": 60, "integer": true, "what": "components along Y"},
+        {"name": "height", "default": 1200, "min": 1, "max": 20000, "what": "component height along the surface normal"},
+        {"name": "inset", "default": 0.15, "min": 0, "max": 0.45, "what": "gap on each side of a component, as a share of its cell (0 fills the cell)"}
+      ],
+      "nodes": [
+        {"name": "pb", "kind": "point", "preview": false},
+        {"name": "pc", "kind": "point", "preview": false},
+        {"name": "pd", "kind": "point", "preview": false},
+        {"name": "roof", "kind": "sf.four_point"},
+        {"name": "ustep", "kind": "expression", "set": {"Expression": "1/x"}, "preview": false},
+        {"name": "us", "kind": "list.series", "set": {"Start": 0}, "preview": false},
+        {"name": "ue", "kind": "expression", "set": {"Expression": "x+y"}, "preview": false},
+        {"name": "vstep", "kind": "expression", "set": {"Expression": "1/x"}, "preview": false},
+        {"name": "vs", "kind": "list.series", "set": {"Start": 0}, "preview": false},
+        {"name": "ve", "kind": "expression", "set": {"Expression": "x+y"}, "preview": false},
+        {"name": "cells", "kind": "morph.surfacebox", "preview": false},
+        {"name": "mid", "kind": "point", "set": {"X": 0.5, "Y": 0.5, "Z": 0.5}, "preview": false},
+        {"name": "refbox", "kind": "sf.center_box", "set": {"X": 0.5, "Y": 0.5, "Z": 0.5}, "preview": false},
+        {"name": "side", "kind": "expression", "set": {"Expression": "(1-2*x)/2"}, "preview": false},
+        {"name": "module", "kind": "sf.center_box", "set": {"Z": 0.5}, "preview": false},
+        {"name": "morph", "kind": "morph.box"}
+      ],
+      "links": [
+        "width.Value -> pb.X",
+        "width.Value -> pc.X", "length.Value -> pc.Y", "rise.Value -> pc.Z",
+        "length.Value -> pd.Y",
+        "pb.Point -> roof.B", "pc.Point -> roof.C", "pd.Point -> roof.D",
+        "u_count.Value -> ustep.x", "ustep.Result -> us.Step", "u_count.Value -> us.Count", "us.Series -> ue.x", "ustep.Result -> ue.y",
+        "v_count.Value -> vstep.x", "vstep.Result -> vs.Step", "v_count.Value -> vs.Count", "vs.Series -> ve.x", "vstep.Result -> ve.y",
+        "roof.Surface -> cells.Surface", "us.Series -> cells.U Start", "ue.Result -> cells.U End",
+        "vs.Series -> cells.V Start [graft]", "ve.Result -> cells.V End [graft]", "height.Value -> cells.Height",
+        "mid.Point -> refbox.Base", "mid.Point -> module.Base", "inset.Value -> side.x", "side.Result -> module.X", "side.Result -> module.Y",
+        "module.Box -> morph.Geometry", "refbox.Box -> morph.Reference", "cells.Box -> morph.Target"
+      ],
+      "watch": ["morph.Geometry"],
+      "bake": "morph",
+      "try": "op=params values={\"u_count\": 16, \"v_count\": 10, \"height\": 800}: more, smaller components; the answer gives count and sizes before and after. Your own module: nodes op=build nodes=[...] links=[\"mine.Geometry -> morph.Geometry\"] (drawn in the unit box 0..1)"
+    }
+  ]
+}

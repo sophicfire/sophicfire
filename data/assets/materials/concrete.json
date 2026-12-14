@@ -1,0 +1,28 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "material",
+ "id": "concrete",
+ "name": "Concrete",
+ "name_zh": "混凝土",
+ "category": "Materials",
+ "category_zh": "材质",
+ "tags": [
+  "material",
+  "材质",
+  "concrete",
+  "混凝土",
+  "清水"
+ ],
+ "description": "Plain grey concrete.",
+ "description_zh": "素灰的混凝土。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own material record (card 71E)",
+ "payload": {
+  "colour": "#a7a6a2",
+  "metallic": 0,
+  "roughness": 0.85,
+  "opacity": 1
+ }
+}

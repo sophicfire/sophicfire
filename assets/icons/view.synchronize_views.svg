@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SynchronizeViews: two ink viewport frames with the same blue square in each, a blue double arrow between -->
+  <rect x="2" y="5" width="8.5" height="8.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/><rect x="13.5" y="10.5" width="8.5" height="8.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/><rect x="4.5" y="7.5" width="3.5" height="3.5" fill="#1F6FEB"/><rect x="16" y="13" width="3.5" height="3.5" fill="#1F6FEB"/><path d="M8 18 Q10 21 13 19" stroke="#1F6FEB" stroke-width="1.2" fill="none"/>
+</svg>

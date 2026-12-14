@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DimCreaseAngle: an orange folded plate like a roof (two faces meeting at a crease, an ink dot), a blue angle arc
+       inside the fold with arrows at both ends -->
+  <path d="M2.5 20.5 L12 7 L21.5 20.5" fill="none" stroke="#E8762B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7.4 14.2 A8 8 0 0 0 16.6 14.2" fill="none" stroke="#1F6FEB" stroke-width="1.4"/>
+  <path d="M7.4 14.2 L9.9 14.6 L8.5 16.4 Z" fill="#1F6FEB"/>
+  <path d="M16.6 14.2 L14.1 14.6 L15.5 16.4 Z" fill="#1F6FEB"/>
+  <circle cx="12" cy="7" r="1.5" fill="#2B2F36"/>
+</svg>

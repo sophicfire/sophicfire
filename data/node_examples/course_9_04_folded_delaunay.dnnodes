@@ -1,0 +1,1329 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_y"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_x"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_y"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "surface"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "Max": [
+     {
+      "n": 1000
+     }
+    ],
+    "Min": [
+     {
+      "n": 10
+     }
+    ],
+    "Value": [
+     {
+      "n": 150
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "point",
+   "x": 0,
+   "y": 908,
+   "values": {
+    "X": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Y": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "square_mid"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "curve.rect",
+   "x": 260,
+   "y": 758,
+   "values": {
+    "X Size": [
+     {
+      "n": 1
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "square"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "pop.2d",
+   "x": 520,
+   "y": 608,
+   "values": {
+    "Seed": [
+     {
+      "i": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "uv"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "point",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 1
+     },
+     {
+      "n": 1
+     },
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 0
+     },
+     {
+      "n": 1
+     },
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "corners_uv"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "tree.merge",
+   "x": 780,
+   "y": 458,
+   "props": {
+    "name": "all_uv"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.deconstruct",
+   "x": 1560,
+   "y": 458,
+   "props": {
+    "name": "uv_xyz"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "srf.eval",
+   "x": 1820,
+   "y": 458,
+   "props": {
+    "name": "on_surface"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "mesh.delaunay",
+   "x": 1040,
+   "y": 458,
+   "props": {
+    "name": "tris"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "mesh.deconstruct",
+   "x": 1300,
+   "y": 458,
+   "props": {
+    "name": "tri_parts"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "mesh.deconstruct_face",
+   "x": 1560,
+   "y": 608,
+   "props": {
+    "name": "corner_ids"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "list.item",
+   "x": 2080,
+   "y": 458,
+   "props": {
+    "name": "v0"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "list.item",
+   "x": 2080,
+   "y": 608,
+   "props": {
+    "name": "v1"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "list.item",
+   "x": 2080,
+   "y": 758,
+   "props": {
+    "name": "v2"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "vec.mid",
+   "x": 2340,
+   "y": 458,
+   "props": {
+    "name": "tri_mid"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "point",
+   "x": 0,
+   "y": 2116,
+   "values": {
+    "X": [
+     {
+      "n": 14.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 31.600000000000001
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "attractor"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "slider",
+   "x": 0,
+   "y": 2266,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.23999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "frequency"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "attractor.value",
+   "x": 2600,
+   "y": 1366,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": -1
+     }
+    ],
+    "Range": [
+     {
+      "n": 40
+     }
+    ]
+   },
+   "props": {
+    "name": "wave"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "slider",
+   "x": 0,
+   "y": 2416,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 1.5
+     }
+    ]
+   },
+   "props": {
+    "name": "height"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "math.multiply",
+   "x": 2860,
+   "y": 1366,
+   "props": {
+    "name": "lift"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "vec.z",
+   "x": 3120,
+   "y": 1366,
+   "props": {
+    "name": "up"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "vec.mid",
+   "x": 2340,
+   "y": 1516,
+   "props": {
+    "name": "base_mid"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "xf.move",
+   "x": 3380,
+   "y": 1366,
+   "props": {
+    "name": "raised"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "slider",
+   "x": 0,
+   "y": 2566,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.75
+     }
+    ]
+   },
+   "props": {
+    "name": "pull"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "xf.scale",
+   "x": 3640,
+   "y": 1366,
+   "props": {
+    "name": "ridge"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "crv.line",
+   "x": 2340,
+   "y": 1666,
+   "props": {
+    "name": "side_a"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "crv.line",
+   "x": 2340,
+   "y": 1816,
+   "props": {
+    "name": "side_b"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "slider",
+   "x": 0,
+   "y": 2716,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.20000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "flap"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "curve.offset.loose",
+   "x": 2600,
+   "y": 1516,
+   "props": {
+    "name": "side_a_out"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "curve.offset.loose",
+   "x": 2600,
+   "y": 1666,
+   "props": {
+    "name": "side_b_out"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "crv.eval.length",
+   "x": 2860,
+   "y": 1516,
+   "values": {
+    "Length": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Normalized": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "flap_a_pt"
+   }
+  },
+  {
+   "id": 37,
+   "kind": "crv.eval.length",
+   "x": 2860,
+   "y": 1666,
+   "values": {
+    "Length": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Normalized": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "flap_b_pt"
+   }
+  },
+  {
+   "id": 38,
+   "kind": "sf.four_point",
+   "x": 3900,
+   "y": 4982,
+   "mods": {
+    "in": {
+     "A": [
+      "graft"
+     ],
+     "B": [
+      "graft"
+     ],
+     "C": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "face_a"
+   }
+  },
+  {
+   "id": 39,
+   "kind": "sf.four_point",
+   "x": 3900,
+   "y": 5132,
+   "mods": {
+    "in": {
+     "A": [
+      "graft"
+     ],
+     "B": [
+      "graft"
+     ],
+     "C": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "face_b"
+   }
+  },
+  {
+   "id": 40,
+   "kind": "sf.four_point",
+   "x": 3120,
+   "y": 5132,
+   "mods": {
+    "in": {
+     "A": [
+      "graft"
+     ],
+     "B": [
+      "graft"
+     ],
+     "C": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "flap_a"
+   }
+  },
+  {
+   "id": 41,
+   "kind": "sf.four_point",
+   "x": 3120,
+   "y": 5282,
+   "mods": {
+    "in": {
+     "A": [
+      "graft"
+     ],
+     "B": [
+      "graft"
+     ],
+     "C": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "flap_b"
+   }
+  },
+  {
+   "id": 42,
+   "kind": "tree.merge",
+   "x": 4160,
+   "y": 4982,
+   "props": {
+    "name": "unit_faces"
+   }
+  },
+  {
+   "id": 43,
+   "kind": "sf.join",
+   "x": 4420,
+   "y": 4982,
+   "props": {
+    "name": "unit"
+   }
+  },
+  {
+   "id": 44,
+   "kind": "colour.gradient",
+   "x": 2860,
+   "y": 5432,
+   "values": {
+    "Lower Limit": [
+     {
+      "n": -1
+     }
+    ],
+    "Upper Limit": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "colours"
+   }
+  },
+  {
+   "id": 45,
+   "kind": "disp.custom_preview",
+   "x": 4680,
+   "y": 4982,
+   "mods": {
+    "in": {
+     "Colour": [
+      "flatten"
+     ],
+     "Geometry": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "coloured"
+   }
+  },
+  {
+   "id": 46,
+   "kind": "flat.unroll",
+   "x": 4680,
+   "y": 3174,
+   "props": {
+    "name": "flat"
+   }
+  },
+  {
+   "id": 47,
+   "kind": "slider",
+   "x": 0,
+   "y": 4524,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "gap"
+   }
+  },
+  {
+   "id": 48,
+   "kind": "slider",
+   "x": 0,
+   "y": 4674,
+   "values": {
+    "Max": [
+     {
+      "n": 400
+     }
+    ],
+    "Min": [
+     {
+      "n": 10
+     }
+    ],
+    "Value": [
+     {
+      "n": 120
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet"
+   }
+  },
+  {
+   "id": 49,
+   "kind": "flat.layout",
+   "x": 4940,
+   "y": 3024,
+   "values": {
+    "Prefix": [
+     {
+      "t": "U"
+     }
+    ]
+   },
+   "mods": {
+    "in": {
+     "Pieces": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "laid_out"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 7,
+   "out": "Point",
+   "to": 8,
+   "in": "Plane"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 9,
+   "in": "Count"
+  },
+  {
+   "from": 8,
+   "out": "Rectangle",
+   "to": 9,
+   "in": "Region"
+  },
+  {
+   "from": 9,
+   "out": "Population",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Point",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 15,
+   "out": "Vertices",
+   "to": 12,
+   "in": "Point"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 13,
+   "in": "Surface"
+  },
+  {
+   "from": 12,
+   "out": "X",
+   "to": 13,
+   "in": "U"
+  },
+  {
+   "from": 12,
+   "out": "Y",
+   "to": 13,
+   "in": "V"
+  },
+  {
+   "from": 11,
+   "out": "Tree",
+   "to": 14,
+   "in": "Points"
+  },
+  {
+   "from": 14,
+   "out": "Mesh",
+   "to": 15,
+   "in": "Mesh"
+  },
+  {
+   "from": 15,
+   "out": "Faces",
+   "to": 16,
+   "in": "Face"
+  },
+  {
+   "from": 13,
+   "out": "Point",
+   "to": 17,
+   "in": "List"
+  },
+  {
+   "from": 16,
+   "out": "A",
+   "to": 17,
+   "in": "Index"
+  },
+  {
+   "from": 13,
+   "out": "Point",
+   "to": 18,
+   "in": "List"
+  },
+  {
+   "from": 16,
+   "out": "B",
+   "to": 18,
+   "in": "Index"
+  },
+  {
+   "from": 13,
+   "out": "Point",
+   "to": 19,
+   "in": "List"
+  },
+  {
+   "from": 16,
+   "out": "C",
+   "to": 19,
+   "in": "Index"
+  },
+  {
+   "from": 17,
+   "out": "Item",
+   "to": 20,
+   "in": "A"
+  },
+  {
+   "from": 18,
+   "out": "Item",
+   "to": 20,
+   "in": "B"
+  },
+  {
+   "from": 20,
+   "out": "Point",
+   "to": 23,
+   "in": "Point"
+  },
+  {
+   "from": 21,
+   "out": "Point",
+   "to": 23,
+   "in": "Attractors"
+  },
+  {
+   "from": 22,
+   "out": "Value",
+   "to": 23,
+   "in": "Wave"
+  },
+  {
+   "from": 24,
+   "out": "Value",
+   "to": 25,
+   "in": "A"
+  },
+  {
+   "from": 23,
+   "out": "Value",
+   "to": 25,
+   "in": "B"
+  },
+  {
+   "from": 25,
+   "out": "Result",
+   "to": 26,
+   "in": "Factor"
+  },
+  {
+   "from": 17,
+   "out": "Item",
+   "to": 27,
+   "in": "A"
+  },
+  {
+   "from": 18,
+   "out": "Item",
+   "to": 27,
+   "in": "B"
+  },
+  {
+   "from": 27,
+   "out": "Point",
+   "to": 28,
+   "in": "Geometry"
+  },
+  {
+   "from": 26,
+   "out": "Vector",
+   "to": 28,
+   "in": "Motion"
+  },
+  {
+   "from": 28,
+   "out": "Geometry",
+   "to": 30,
+   "in": "Geometry"
+  },
+  {
+   "from": 19,
+   "out": "Item",
+   "to": 30,
+   "in": "Center"
+  },
+  {
+   "from": 29,
+   "out": "Value",
+   "to": 30,
+   "in": "Factor"
+  },
+  {
+   "from": 17,
+   "out": "Item",
+   "to": 31,
+   "in": "Start"
+  },
+  {
+   "from": 19,
+   "out": "Item",
+   "to": 31,
+   "in": "End"
+  },
+  {
+   "from": 19,
+   "out": "Item",
+   "to": 32,
+   "in": "Start"
+  },
+  {
+   "from": 18,
+   "out": "Item",
+   "to": 32,
+   "in": "End"
+  },
+  {
+   "from": 31,
+   "out": "Line",
+   "to": 34,
+   "in": "Curve"
+  },
+  {
+   "from": 33,
+   "out": "Value",
+   "to": 34,
+   "in": "Distance"
+  },
+  {
+   "from": 32,
+   "out": "Line",
+   "to": 35,
+   "in": "Curve"
+  },
+  {
+   "from": 33,
+   "out": "Value",
+   "to": 35,
+   "in": "Distance"
+  },
+  {
+   "from": 34,
+   "out": "Curve",
+   "to": 36,
+   "in": "Curve"
+  },
+  {
+   "from": 35,
+   "out": "Curve",
+   "to": 37,
+   "in": "Curve"
+  },
+  {
+   "from": 19,
+   "out": "Item",
+   "to": 38,
+   "in": "A"
+  },
+  {
+   "from": 30,
+   "out": "Geometry",
+   "to": 38,
+   "in": "B"
+  },
+  {
+   "from": 17,
+   "out": "Item",
+   "to": 38,
+   "in": "C"
+  },
+  {
+   "from": 19,
+   "out": "Item",
+   "to": 39,
+   "in": "A"
+  },
+  {
+   "from": 30,
+   "out": "Geometry",
+   "to": 39,
+   "in": "B"
+  },
+  {
+   "from": 18,
+   "out": "Item",
+   "to": 39,
+   "in": "C"
+  },
+  {
+   "from": 19,
+   "out": "Item",
+   "to": 40,
+   "in": "A"
+  },
+  {
+   "from": 17,
+   "out": "Item",
+   "to": 40,
+   "in": "B"
+  },
+  {
+   "from": 36,
+   "out": "Point",
+   "to": 40,
+   "in": "C"
+  },
+  {
+   "from": 19,
+   "out": "Item",
+   "to": 41,
+   "in": "A"
+  },
+  {
+   "from": 18,
+   "out": "Item",
+   "to": 41,
+   "in": "B"
+  },
+  {
+   "from": 37,
+   "out": "Point",
+   "to": 41,
+   "in": "C"
+  },
+  {
+   "from": 38,
+   "out": "Surface",
+   "to": 42,
+   "in": "A"
+  },
+  {
+   "from": 39,
+   "out": "Surface",
+   "to": 42,
+   "in": "B"
+  },
+  {
+   "from": 40,
+   "out": "Surface",
+   "to": 42,
+   "in": "C"
+  },
+  {
+   "from": 41,
+   "out": "Surface",
+   "to": 42,
+   "in": "D"
+  },
+  {
+   "from": 42,
+   "out": "Tree",
+   "to": 43,
+   "in": "Polysurfaces"
+  },
+  {
+   "from": 23,
+   "out": "Value",
+   "to": 44,
+   "in": "Parameter"
+  },
+  {
+   "from": 43,
+   "out": "Polysurfaces",
+   "to": 45,
+   "in": "Geometry"
+  },
+  {
+   "from": 44,
+   "out": "Colour",
+   "to": 45,
+   "in": "Colour"
+  },
+  {
+   "from": 43,
+   "out": "Polysurfaces",
+   "to": 46,
+   "in": "Shape"
+  },
+  {
+   "from": 46,
+   "out": "Pieces",
+   "to": 49,
+   "in": "Pieces"
+  },
+  {
+   "from": 47,
+   "out": "Value",
+   "to": 49,
+   "in": "Spacing"
+  },
+  {
+   "from": 48,
+   "out": "Value",
+   "to": 49,
+   "in": "Sheet Width"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Delaunay triangles",
+   "members": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+   "note": "150 points spread in the 0 to 1 square (plus its corners), triangulated there (Delaunay), the triangle corners looked up on the surface at those U, V.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Fold",
+   "members": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
+   "note": "Ridge point: the middle of v0-v1 lifted by an attractor wave (-1 to 1, times the height) and pulled toward v2. Flap points: the middles of the sides v0-v2 and v2-v1 set out sideways.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Panels",
+   "members": [38, 39, 40, 41, 42, 43, 44, 45],
+   "note": "Two faces to the ridge and two flaps per triangle, joined into one folded unit, coloured by the wave.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Unfold",
+   "members": [46, 47, 48, 49],
+   "note": "Each folded unit unrolled flat, then laid out in rows up to the sheet width with a number each (the original used scripts).",
+   "colour": "#b0c8e0"
+  }
+ ]
+}

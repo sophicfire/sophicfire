@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FindText: an ink magnifier over a blue A -->
+  <text x="9.5" y="14" font-family="Helvetica, Arial" font-size="10" font-weight="bold" fill="#1F6FEB" text-anchor="middle">A</text><circle cx="9.5" cy="10" r="6.5" fill="none" stroke="#2B2F36" stroke-width="1.6"/><path d="M14.5 15 L20.5 21" stroke="#2B2F36" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

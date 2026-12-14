@@ -1,0 +1,494 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "arch.osm",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "File": [
+     {
+      "t": "<osm version='0.6' generator='sophicfire 45E test (hand made)'><bounds minlat='31.2277452' minlon='121.4673760' maxlat='31.2322548' maxlon='121.4726240'/><node id='1001' lat='31.2300000' lon='121.4673760'/><node id='1002' lat='31.2300000' lon='121.4689504'/><node id='1003' lat='31.2300000' lon='121.4700000'/><node id='1004' lat='31.2300000' lon='121.4712595'/><node id='1005' lat='31.2300000' lon='121.4726240'/><node id='1006' lat='31.2277452' lon='121.4689504'/><node id='1007' lat='31.2300000' lon='121.4689504'/><node id='1008' lat='31.2310823' lon='121.4689504'/><node id='1009' lat='31.2322548' lon='121.4689504'/><node id='1010' lat='31.2310823' lon='121.4689504'/><node id='1011' lat='31.2310823' lon='121.4700000'/><node id='1012' lat='31.2311274' lon='121.4712595'/><node id='1013' lat='31.2311725' lon='121.4726240'/><node id='1014' lat='31.2300000' lon='121.4712595'/><node id='1015' lat='31.2277452' lon='121.4712595'/><node id='1016' lat='31.2305412' lon='121.4675859'/><node id='1017' lat='31.2312627' lon='121.4681107'/><node id='1018' lat='31.2317137' lon='121.4686355'/><node id='1019' lat='31.2299098' lon='121.4701050'/><node id='1020' lat='31.2281961' lon='121.4701050'/><node id='1021' lat='31.2301804' lon='121.4693702'/><node id='1022' lat='31.2301804' lon='121.4696851'/><node id='1023' lat='31.2303608' lon='121.4696851'/><node id='1024' lat='31.2303608' lon='121.4693702'/><node id='1025' lat='31.2301804' lon='121.4700000'/><node id='1026' lat='31.2301804' lon='121.4702099'/><node id='1027' lat='31.2305412' lon='121.4702099'/><node id='1028' lat='31.2305412' lon='121.4700000'/><node id='1029' lat='31.2301804' lon='121.4703149'/><node id='1030' lat='31.2301804' lon='121.4705773'/><node id='1031' lat='31.2303157' lon='121.4705773'/><node id='1032' lat='31.2303157' lon='121.4703149'/><node id='1033' lat='31.2296392' lon='121.4693702'/><node id='1034' lat='31.2296392' lon='121.4696851'/><node id='1035' lat='31.2298196' lon='121.4696851'/><node id='1036' lat='31.2298196' lon='121.4693702'/><node id='1037' lat='31.2320293' lon='121.4723616'/><node id='1038' lat='31.2320293' lon='121.4725190'/><node id='1039' lat='31.2321646' lon='121.4725190'/><node id='1040' lat='31.2321646' lon='121.4723616'/><node id='1041' lat='31.2292785' lon='121.4704198'/><node id='1042' lat='31.2292785' lon='121.4708397'/><node id='1043' lat='31.2296392' lon='121.4708397'/><node id='1044' lat='31.2296392' lon='121.4704198'/><node id='1045' lat='31.2293867' lon='121.4705458'/><node id='1046' lat='31.2295310' lon='121.4705458'/><node id='1047' lat='31.2295310' lon='121.4707137'/><node id='1048' lat='31.2293867' lon='121.4707137'/><node id='1049' lat='31.2301804' lon='121.4674810'/><node id='1050' lat='31.2301804' lon='121.4687405'/><node id='1051' lat='31.2318039' lon='121.4687405'/><node id='1052' lat='31.2318039' lon='121.4674810'/><node id='1053' lat='31.2309019' lon='121.4683416'/><node id='1054' lat='31.2310040' lon='121.4682740'/><node id='1055' lat='31.2310462' lon='121.4681107'/><node id='1056' lat='31.2310040' lon='121.4679474'/><node id='1057' lat='31.2309019' lon='121.4678798'/><node id='1058' lat='31.2307999' lon='121.4679474'/><node id='1059' lat='31.2307576' lon='121.4681107'/><node id='1060' lat='31.2307999' lon='121.4682740'/><node id='1061' lat='31.2303608' lon='121.4714694'/><node id='1062' lat='31.2303608' lon='121.4720992'/><node id='1063' lat='31.2308117' lon='121.4720992'/><node id='1064' lat='31.2308117' lon='121.4714694'/><node id='1065' lat='31.2286471' lon='121.4673760'/><node id='1066' lat='31.2289177' lon='121.4688454'/><way id='2001'><nd ref='1001'/><nd ref='1002'/><nd ref='1003'/><nd ref='1004'/><nd ref='1005'/><tag k='highway' v='primary'/><tag k='name' v='Garden Road'/><tag k='lanes' v='4'/></way><way id='2002'><nd ref='1006'/><nd ref='1007'/><nd ref='1008'/><nd ref='1009'/><tag k='highway' v='secondary'/><tag k='name' v='Lake Street'/></way><way id='2003'><nd ref='1010'/><nd ref='1011'/><nd ref='1012'/><nd ref='1013'/><tag k='highway' v='residential'/><tag k='name' v='Elm Lane'/></way><way id='2004'><nd ref='1014'/><nd ref='1015'/><tag k='highway' v='service'/><tag k='width' v='5 m'/></way><way id='2005'><nd ref='1016'/><nd ref='1017'/><nd ref='1018'/><tag k='highway' v='footway'/></way><way id='2006'><nd ref='1019'/><nd ref='1020'/><tag k='highway' v='bus_stop'/></way><way id='2007'><nd ref='1021'/><nd ref='1022'/><nd ref='1023'/><nd ref='1024'/><nd ref='1021'/><tag k='building' v='residential'/><tag k='building:levels' v='6'/><tag k='name' v='Block A'/></way><way id='2008'><nd ref='1025'/><nd ref='1026'/><nd ref='1027'/><nd ref='1028'/><nd ref='1025'/><tag k='building' v='office'/><tag k='height' v='24 m'/></way><way id='2009'><nd ref='1029'/><nd ref='1030'/><nd ref='1031'/><nd ref='1032'/><nd ref='1029'/><tag k='building' v='yes'/><tag k='roof:shape' v='hipped'/><tag k='roof:levels' v='1'/></way><way id='2010'><nd ref='1033'/><nd ref='1034'/><nd ref='1035'/><nd ref='1036'/><nd ref='1033'/><tag k='building' v='retail'/><tag k='height' v='12'/><tag k='building:levels' v='3'/><tag k='min_height' v='4'/></way><way id='2011'><nd ref='1037'/><nd ref='1038'/><nd ref='1039'/><nd ref='1040'/><nd ref='1037'/><tag k='building' v='house'/><tag k='roof:shape' v='gabled'/></way><way id='2012'><nd ref='1041'/><nd ref='1042'/><nd ref='1043'/></way><way id='2013'><nd ref='1043'/><nd ref='1044'/><nd ref='1041'/></way><way id='2014'><nd ref='1045'/><nd ref='1046'/><nd ref='1047'/><nd ref='1048'/><nd ref='1045'/></way><way id='2015'><nd ref='1049'/><nd ref='1050'/><nd ref='1051'/><nd ref='1052'/><nd ref='1049'/><tag k='leisure' v='park'/><tag k='name' v='West Park'/></way><way id='2016'><nd ref='1053'/><nd ref='1054'/><nd ref='1055'/><nd ref='1056'/><nd ref='1057'/><nd ref='1058'/><nd ref='1059'/><nd ref='1060'/><nd ref='1053'/><tag k='natural' v='water'/><tag k='name' v='Willow Pond'/></way><way id='2017'><nd ref='1061'/><nd ref='1062'/><nd ref='1063'/><nd ref='1064'/><nd ref='1061'/><tag k='landuse' v='grass'/></way><way id='2018'><nd ref='1065'/><nd ref='1066'/><tag k='waterway' v='stream'/><tag k='name' v='Clear Brook'/></way><relation id='3001'><member type='way' ref='2012' role='outer'/><member type='way' ref='2013' role='outer'/><member type='way' ref='2014' role='inner'/><tag k='type' v='multipolygon'/><tag k='building' v='apartments'/><tag k='building:levels' v='5'/><tag k='name' v='Courtyard House'/></relation></osm>"
+     }
+    ]
+   },
+   "props": {
+    "name": "map"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "terrain.plane",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Cell": [
+     {
+      "n": 4
+     }
+    ],
+    "Corner": [
+     {
+      "p": [-260, -260, 0]
+     }
+    ],
+    "Direction": [
+     {
+      "n": 40
+     }
+    ],
+    "Grade": [
+     {
+      "n": 0.025000000000000001
+     }
+    ],
+    "Height": [
+     {
+      "n": 6
+     }
+    ],
+    "Length": [
+     {
+      "n": 520
+     }
+    ],
+    "Width": [
+     {
+      "n": 520
+     }
+    ]
+   },
+   "props": {
+    "metres": "Corner,Width,Length,Cell,Height",
+    "name": "ground"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "terrain.noise",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Amplitude": [
+     {
+      "n": 1.2
+     }
+    ],
+    "Octaves": [
+     {
+      "i": 2
+     }
+    ],
+    "Seed": [
+     {
+      "i": 7
+     }
+    ],
+    "Wavelength": [
+     {
+      "n": 160
+     }
+    ]
+   },
+   "props": {
+    "metres": "Amplitude,Wavelength",
+    "name": "rolls"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [70, 73, 0, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X Size": [
+     {
+      "n": 68
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 21
+     }
+    ]
+   },
+   "props": {
+    "metres": "Plane,X Size,Y Size",
+    "name": "pad"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [70, 56.5, 0, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X Size": [
+     {
+      "n": 68
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "metres": "Plane,X Size,Y Size",
+    "name": "forecourt"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "number",
+   "x": 0,
+   "y": 600,
+   "preview": false,
+   "values": {
+    "Value": [
+     {
+      "n": 0
+     },
+     {
+      "n": -0.45000000000000001
+     }
+    ]
+   },
+   "props": {
+    "metres": "Value",
+    "name": "steps"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "terrain.grade",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Balance": [
+     {
+      "t": "together"
+     }
+    ],
+    "Cut Slope": [
+     {
+      "n": 1.5
+     }
+    ],
+    "Fill Slope": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "level"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "terrain.contours",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Interval": [
+     {
+      "n": 1
+     }
+    ],
+    "Major Every": [
+     {
+      "i": 5
+     }
+    ]
+   },
+   "props": {
+    "metres": "Interval",
+    "name": "lines"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "terrain.drape",
+   "x": 780,
+   "y": 150,
+   "values": {
+    "Mode": [
+     {
+      "t": "sit"
+     }
+    ],
+    "Sit": [
+     {
+      "t": "lowest"
+     }
+    ]
+   },
+   "props": {
+    "name": "context"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "terrain.drape",
+   "x": 780,
+   "y": 300,
+   "values": {
+    "Ease": [
+     {
+      "b": true
+     }
+    ],
+    "Max Grade": [
+     {
+      "n": 0.050000000000000003
+     }
+    ],
+    "Mode": [
+     {
+      "t": "follow"
+     }
+    ],
+    "Offset": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Smooth": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "metres": "Smooth,Offset",
+    "name": "streets"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "point",
+   "x": 0,
+   "y": 750,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 70
+     }
+    ],
+    "Y": [
+     {
+      "n": 74
+     }
+    ]
+   },
+   "props": {
+    "metres": "X,Y",
+    "name": "spot"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "sf.center_box",
+   "x": 260,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 6.5
+     }
+    ],
+    "Z": [
+     {
+      "n": 15
+     }
+    ]
+   },
+   "props": {
+    "metres": "X,Y,Z",
+    "name": "mass"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "terrain.drape",
+   "x": 780,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Mode": [
+     {
+      "t": "sit"
+     }
+    ],
+    "Sit": [
+     {
+      "t": "lowest"
+     }
+    ]
+   },
+   "props": {
+    "name": "onpad"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "arch.building",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Function": [
+     {
+      "t": "residential"
+     }
+    ],
+    "Storeys": [
+     {
+      "i": 9
+     }
+    ]
+   },
+   "props": {
+    "name": "flats"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 2,
+   "out": "Terrain",
+   "to": 3,
+   "in": "Terrain"
+  },
+  {
+   "from": 3,
+   "out": "Terrain",
+   "to": 7,
+   "in": "Terrain"
+  },
+  {
+   "from": 4,
+   "out": "Rectangle",
+   "to": 7,
+   "in": "Pads"
+  },
+  {
+   "from": 5,
+   "out": "Rectangle",
+   "to": 7,
+   "in": "Pads"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 7,
+   "in": "Levels"
+  },
+  {
+   "from": 7,
+   "out": "Terrain",
+   "to": 8,
+   "in": "Terrain"
+  },
+  {
+   "from": 7,
+   "out": "Terrain",
+   "to": 9,
+   "in": "Terrain"
+  },
+  {
+   "from": 1,
+   "out": "Buildings",
+   "to": 9,
+   "in": "Geometry"
+  },
+  {
+   "from": 7,
+   "out": "Terrain",
+   "to": 10,
+   "in": "Terrain"
+  },
+  {
+   "from": 1,
+   "out": "Roads",
+   "to": 10,
+   "in": "Geometry"
+  },
+  {
+   "from": 11,
+   "out": "Point",
+   "to": 12,
+   "in": "Base"
+  },
+  {
+   "from": 7,
+   "out": "Terrain",
+   "to": 13,
+   "in": "Terrain"
+  },
+  {
+   "from": 12,
+   "out": "Box",
+   "to": 13,
+   "in": "Geometry"
+  },
+  {
+   "from": 13,
+   "out": "Geometry",
+   "to": 14,
+   "in": "Masses"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Map",
+   "members": [1],
+   "note": "The 45E test block: streets joined at the junctions, buildings, a park and a pond (Import OSM).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Ground and pads",
+   "members": [2, 3, 4, 5, 6, 7, 8],
+   "note": "A gentle slope with soft rolls; the building's pad and a forecourt 0.45 m lower balanced together (Balance together: Shift, Pad Cut, Pad Fill); contours 1 m / 5 m.",
+   "colour": "#e0a08c"
+  },
+  {
+   "name": "Site on the ground",
+   "members": [9, 10],
+   "note": "Mapped buildings sit on the ground; streets follow it, eased to 5 % where steeper (Steepest gives each street's grade).",
+   "colour": "#9db6d8"
+  },
+  {
+   "name": "Block of flats",
+   "members": [11, 12, 13, 14],
+   "note": "60 x 13 m, nine storeys on the pad: flats along a north corridor, stairs in the cores (Partitions, Stairs, Flats with unit number, area and storey).",
+   "colour": "#c9a7d8"
+  }
+ ]
+}

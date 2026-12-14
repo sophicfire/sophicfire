@@ -1,0 +1,59 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "three-stone",
+ "family": "ring",
+ "entry": "three-stone",
+ "group": "ring-types",
+ "params": {
+  "ring_size": "US:7",
+  "metal": "18KY",
+  "centre": 6.5,
+  "cut": "Round",
+  "side_ratio": 0.68,
+  "profile": "D",
+  "band_width": 2.4,
+  "band_thickness": 1.7,
+  "top_width": 2.6,
+  "top_thickness": 1.8,
+  "rise": 0.42
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "shank",
+   "made_by": "RingSize, RingShank",
+   "relation": "a D band 2.4 wide, 2.6 under the head"
+  },
+  {
+   "part": "centre",
+   "kind": "move",
+   "made_by": "Gem, Prongs",
+   "move": {
+    "move": "centre",
+    "size": "$centre",
+    "cut": "$cut",
+    "setting": "prongs",
+    "prongs": 4,
+    "rise": "$rise",
+    "head": "basket"
+   },
+   "relation": "the centre's girdle 0.42 of its width over the band"
+  },
+  {
+   "part": "sides",
+   "kind": "move",
+   "made_by": "Gem, Prongs",
+   "move": {
+    "move": "side_stones",
+    "ratio": "$side_ratio",
+    "count": 1,
+    "gap": 0.35
+   },
+   "relation": "one stone each side, two-thirds the centre, 0.35 apart, lower than the centre"
+  }
+ ],
+ "relations": [
+  "the three stones in one row across the finger",
+  "mirror symmetric about the centre"
+ ]
+}

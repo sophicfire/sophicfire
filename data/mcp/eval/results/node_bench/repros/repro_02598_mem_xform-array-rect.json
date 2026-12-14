@@ -1,0 +1,234 @@
+{
+ "why": "MEM",
+ "kinds": [
+  "xform.array.rect"
+ ],
+ "case_global": 2598,
+ "seed": 1,
+ "shrink_tries": 15,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "xform.array.rect",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Geometry": [
+       {
+        "t": ""
+       }
+      ],
+      "Y Count": [
+       {
+        "i": 1099511627776
+       }
+      ]
+     }
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "X Count",
+    "v": "inf"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "xform.array.rect",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Geometry": [
+       {
+        "t": ""
+       }
+      ],
+      "Plane": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "X Spacing": [
+       {
+        "n": 1.0
+       }
+      ],
+      "Y Spacing": [
+       {
+        "n": 3.0
+       }
+      ],
+      "Y Count": [
+       {
+        "i": 1099511627776
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "annot.style",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Decimals": [
+       {
+        "i": -100000
+       }
+      ],
+      "Font": [
+       {
+        "t": "x"
+       }
+      ],
+      "Prefix": [
+       {
+        "t": "999999"
+       }
+      ],
+      "Suffix": [
+       {
+        "t": "a b"
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "list.range",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "End": [
+       {
+        "n": 100.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "sets.text.distance",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "t": "x"
+       }
+      ],
+      "B": [
+       {
+        "n": -1.0
+       },
+       {
+        "n": -1e+300
+       },
+       {
+        "n": 1e-300
+       },
+       {
+        "n": 7.0
+       },
+       {
+        "n": 1e-300
+       }
+      ],
+      "Match Case": [
+       {
+        "b": false
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "curve.rect.3pt",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "B": [
+       {
+        "p": [
+         0.001,
+         -1e-09,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Transform",
+     "to": 2,
+     "in": "Name"
+    },
+    {
+     "from": 1,
+     "out": "Transform",
+     "to": 2,
+     "in": "Arrow Size"
+    },
+    {
+     "from": 1,
+     "out": "Transform",
+     "to": 2,
+     "in": "Font"
+    },
+    {
+     "from": 1,
+     "out": "Geometry",
+     "to": 2,
+     "in": "Prefix"
+    },
+    {
+     "from": 2,
+     "out": "Name",
+     "to": 4,
+     "in": "B"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "X Count",
+    "v": "inf"
+   }
+  ]
+ }
+}

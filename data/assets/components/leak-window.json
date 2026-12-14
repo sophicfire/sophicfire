@@ -1,0 +1,29 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "component",
+ "id": "leak-window",
+ "name": "Leak window",
+ "name_zh": "漏窗",
+ "category": "Screens",
+ "category_zh": "花窗和格屏",
+ "tags": [
+  "window",
+  "窗",
+  "漏窗",
+  "花窗",
+  "screen",
+  "garden",
+  "园林",
+  "chinese",
+  "中式"
+ ],
+ "description": "A garden wall window filled with a pattern. Drop it on a wall.",
+ "description_zh": "园林墙上的漏窗，里面是花格。拖到墙上。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: component type leak-window (card 50A, data/arch_components)",
+ "payload": {
+  "type": "leak-window"
+ }
+}

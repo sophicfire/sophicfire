@@ -1,0 +1,197 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "constructivism",
+  "parent": "modernist",
+  "about": {
+    "name": "Constructivism (machine for the collective)",
+    "name_zh": "构成主义（集体的机器）",
+    "period": "1919-1934",
+    "region": "Soviet Union",
+    "summary": "Blocks of different heights pushed together like parts of a machine, long glass bands, exposed steel frames, masts and trusses on the roof, red on grey.",
+    "summary_zh": "高低不同的体块像机器零件一样拼在一起，长长的玻璃带，外露的钢架，屋顶上的桅杆和桁架，灰底上一点红。",
+    "principles": [
+      "Show how it is built and what it does: each function its own block, joined by bridges and stairs.",
+      "Structure and services on view: frames, trusses, masts, signs and loudspeakers are part of the architecture.",
+      "Dynamic composition: blocks stepping, sliding and cantilevering, diagonals in the details.",
+      "Glass walls on the working halls, plain rendered walls elsewhere; red, grey and white."
+    ],
+    "architects": [
+      "Konstantin Melnikov",
+      "Vesnin brothers",
+      "Moisei Ginzburg",
+      "Ilya Golosov",
+      "El Lissitzky",
+      "Ivan Leonidov",
+      "Vladimir Tatlin (projects)"
+    ],
+    "keywords": [
+      "constructivism",
+      "constructivist",
+      "soviet avant-garde",
+      "workers club",
+      "machine",
+      "truss",
+      "mast",
+      "构成主义",
+      "苏联先锋派",
+      "工人俱乐部",
+      "桁架"
+    ],
+    "related": [
+      "de-stijl",
+      "high-tech",
+      "deconstructivism"
+    ],
+    "works": [
+      {
+        "name": "Narkomfin communal house",
+        "year": "1930",
+        "place": "Moscow",
+        "features": [
+          "A long slab on columns with ribbon windows, flats on split levels, a roof terrace",
+          "A separate glass block for shared rooms joined by a bridge"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 2.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Rusakov Workers' Club",
+        "year": "1929",
+        "place": "Moscow",
+        "features": [
+          "Three auditorium halls cantilevered out of the mass like teeth of a gear"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 1,
+                "depth": 3.5,
+                "sides": "S"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Zuev Workers' Club",
+        "year": "1929",
+        "place": "Moscow",
+        "features": [
+          "A glass cylinder holding the stair set into the corner of a rectangular block"
+        ]
+      },
+      {
+        "name": "Melnikov House",
+        "year": "1929",
+        "place": "Moscow",
+        "features": [
+          "Two interlocking cylinders pierced by many hexagonal windows"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of the Soviet avant-garde and of modern architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 4.5,
+    "typical_height": 3.3,
+    "top_height": 3.6,
+    "slab": 0.3,
+    "ratios": [
+      "1:2",
+      "golden"
+    ]
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "stagger",
+        "every": 3,
+        "shift": 3.0
+      },
+      {
+        "op": "carve",
+        "corner": "NW",
+        "width": 6,
+        "depth": 4,
+        "from": 0,
+        "to": 1
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=curtain N=ribbon E=ribbon W=curtain",
+    "base_storeys": 1,
+    "base_window": "curtain",
+    "window_ratio": 0.5,
+    "corners": "window"
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 2.0,
+    "column": 0.45,
+    "list": [
+      "space-truss"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.0
+  },
+  "materials": {
+    "wall": {
+      "name": "grey render",
+      "colour": "#bdb9b0"
+    },
+    "base": {
+      "name": "dark grey render",
+      "colour": "#5d5e60"
+    },
+    "trim": {
+      "name": "red paint",
+      "colour": "#b22c26"
+    },
+    "metal": {
+      "name": "red steel",
+      "colour": "#b22c26"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2a2b2e"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#33434d",
+      "transparency": 0.3
+    },
+    "canopy": {
+      "name": "red steel",
+      "colour": "#b22c26"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#a9a59c"
+    },
+    "roof": {
+      "name": "grey roof",
+      "colour": "#8e8b85"
+    },
+    "prompt": "grey rendered blocks of different heights, long glass bands, red steel trusses and masts on the roof, overcast sky"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

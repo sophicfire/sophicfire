@@ -1,0 +1,50 @@
+{
+ "id": "sdf_05_twisted_column",
+ "category": "sdf",
+ "source": "card 37C (docs/commands/batch37_plan.md): SDF tasks for the scoring round",
+ "prompt": "A twisted column with SDF: a square shaft 20 by 20 and 120 tall standing on the XY plane centred on the Z axis, twisted about the Z axis by 1.5 degrees per unit of height (its top turned half a turn against its foot). Then make a NURBS polysurface copy of it (keep the SDF object) within 1 of the SDF's surface.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "the twisted SDF column",
+    "kind": "SDF",
+    "count": 1,
+    "sdf_parts": [1, 1],
+    "size_range": [[26, 29], [26, 29], [119, 121]],
+    "volume": [46500, 49500]
+   },
+   {
+    "label": "its NURBS copy",
+    "kind": "Brep",
+    "count": 1,
+    "closed": true,
+    "genus": [0, 0],
+    "sdf_deviation": [null, 1.0],
+    "size_range": [[26, 29], [26, 29], [119, 121]],
+    "min_range": [null, null, [-0.5, 0.5]],
+    "volume": [46500, 49500]
+   }
+  ],
+  "count": [2, 2]
+ },
+ "notes": "A twist keeps the volume: 20 x 20 x 120 = 48000; the square's corners sweep a circle of radius 14.1, so the box is about 28 wide.",
+ "reference": [
+  "SDFNew Shape=Box Op=Union Blend=0 0,0,60 20",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=0 SizeZ=120 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=Root Modifier=Twist ModA=0,1.5 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToNURBS Quads=2000 Enter"
+ ],
+ "wrong": [
+  "SDFNew Shape=Box Op=Union Blend=0 0,0,60 20",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=0 SizeZ=120 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToNURBS Quads=2000 Enter"
+ ]
+}

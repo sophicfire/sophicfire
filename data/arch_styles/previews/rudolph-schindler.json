@@ -1,0 +1,15 @@
+{
+ "id": "rudolph-schindler",
+ "hash": "1f17589f5b49944e",
+ "name": "Rudolph Schindler",
+ "name_zh": "鲁道夫·辛德勒",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "slit_share: 0.191, needs at least 0.2 (0.00946 short)"
+ ],
+ "fit": "style_fit rudolph-schindler: 3 of 4 pass\n  FAIL slit_share 0.191 (at least 0.2) - narrow glass slits; 0.191, needs at least 0.2 (0.00946 short)\n  pass cantilever 1.92 (at least 0.8) - volumes stepping over each other\n  pass window_ratio 0.195 (at least 0.15, at most 0.5) - solid slabs and glass\n  pass roof_pitch 0 (at most 3) - flat roofs\n",
+ "seconds": 0.01
+}

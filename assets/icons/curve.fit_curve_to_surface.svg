@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FitCurveToSurface: a dashed ink curve floating above a light grey curved surface, short blue arrows down, the blue curve lying on the surface -->
+  <path d="M2 20 C7 14 14 14 22 17 L22 22 L2 22 Z" fill="#E3E6EA" stroke="#2B2F36" stroke-width="1"/><path d="M3 9 C8 4 14 4 21 8" stroke="#2B2F36" stroke-width="1.3" fill="none" stroke-dasharray="2 1.4"/><path d="M7 7 V13.5 M12 5.5 V12.6 M17 6.4 V13.4" stroke="#1F6FEB" stroke-width="0.9"/><path d="M5.6 12.2 L7 14 L8.4 12.2 M10.6 11.3 L12 13.1 L13.4 11.3 M15.6 12.1 L17 13.9 L18.4 12.1" stroke="#1F6FEB" stroke-width="0.9" fill="none"/><path d="M3 18.8 C8 14.6 14 14.4 21 16.8" stroke="#1F6FEB" stroke-width="1.7" fill="none"/>
+</svg>

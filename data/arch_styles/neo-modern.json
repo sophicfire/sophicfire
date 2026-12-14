@@ -1,0 +1,166 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "neo-modern",
+  "parent": "modernist",
+  "about": {
+    "name": "Neo-modern (white grids and double skins)",
+    "name_zh": "新现代（白色网格和双层表皮）",
+    "period": "1975-present",
+    "region": "International",
+    "summary": "Modernism revisited with finer means: white panel grids, large glass walls behind a second glazed skin, crisp cantilevered top floors, refined details.",
+    "summary_zh": "用更精细的手段重拾现代主义：白色板材的网格，大玻璃墙外加一层玻璃表皮，干脆地挑出的顶层，讲究的细部。",
+    "principles": [
+      "Return to the language of early modernism (white, grid, free plan) after postmodernism, without irony.",
+      "Lighter and more precise technology: panelised cladding, frameless glass, double-skin facades for climate.",
+      "Clear geometry with one or two strong gestures: a cantilever, a ramp, a cut.",
+      "Daylight and transparency inside; the white surfaces read the light."
+    ],
+    "architects": [
+      "Richard Meier",
+      "I. M. Pei",
+      "Norman Foster (later work)",
+      "David Chipperfield",
+      "Yoshio Taniguchi",
+      "Kengo Kuma (early)",
+      "Gwathmey Siegel"
+    ],
+    "keywords": [
+      "neo-modern",
+      "neomodern",
+      "neo-modernism",
+      "white architecture",
+      "double skin",
+      "panel grid",
+      "新现代",
+      "新现代主义",
+      "白派",
+      "双层表皮"
+    ],
+    "related": [
+      "international-style",
+      "minimalism",
+      "high-tech"
+    ],
+    "works": [
+      {
+        "name": "Getty Center",
+        "year": "1997",
+        "place": "Los Angeles",
+        "features": [
+          "Pavilions of off-white enamelled panels and rough travertine on a hilltop, curved and square volumes"
+        ]
+      },
+      {
+        "name": "Atheneum",
+        "year": "1979",
+        "place": "New Harmony, Indiana",
+        "features": [
+          "A white porcelain-panel volume with a ramp and grid shifted against each other"
+        ]
+      },
+      {
+        "name": "Commerzbank Tower",
+        "year": "1997",
+        "place": "Frankfurt",
+        "features": [
+          "A triangular tower round an open core, sky gardens spiralling up, a ventilated double facade"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "double-skin",
+              "green-balcony"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Museum of Modern Art extension",
+        "year": "2004",
+        "place": "New York",
+        "features": [
+          "Taut glass and dark metal and white planes, fine joints"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of architecture after postmodernism (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 4.5,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "slab": 0.3,
+    "ratios": [
+      "golden",
+      "1:1"
+    ]
+  },
+  "massing": {
+    "ground": "recess",
+    "ground_depth": 1.8,
+    "ops": [
+      {
+        "op": "cantilever",
+        "storeys": 1,
+        "depth": 2.5,
+        "sides": "S"
+      }
+    ]
+  },
+  "composition": {
+    "entry": "canopy",
+    "window": "curtain",
+    "window_ratio": 0.7,
+    "corners": "window",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.5,
+    "list": [
+      "double-skin"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "white enamelled panels",
+      "colour": "#f4f4f2"
+    },
+    "glass": {
+      "name": "low-iron glass",
+      "colour": "#4b5c66",
+      "transparency": 0.25
+    },
+    "frame": {
+      "name": "white aluminium",
+      "colour": "#e7e8e8"
+    },
+    "metal": {
+      "name": "white steel",
+      "colour": "#e4e5e5"
+    },
+    "slab": {
+      "name": "white concrete",
+      "colour": "#ecebe7"
+    },
+    "canopy": {
+      "name": "white steel",
+      "colour": "#e4e5e5"
+    },
+    "roof": {
+      "name": "roof",
+      "colour": "#b9b8b4"
+    },
+    "prompt": "a crisp white panelled building with large glass walls behind a fine second glass skin, clear blue sky"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

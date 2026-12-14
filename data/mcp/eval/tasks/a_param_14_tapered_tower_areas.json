@@ -1,0 +1,101 @@
+{
+ "id": "a_param_14_tapered_tower_areas",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a tower of 25 floor plates 300 thick, one every 3600 from z 0, square 30000 x 30000 at the bottom and shrinking evenly to half that width at the top (no twist); bake the plates.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 25,
+  "storeys": [
+   {
+    "label": "25 plates 3600 apart",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "count": 25,
+    "height": [
+     3599,
+     3601
+    ]
+   }
+  ],
+  "spread": [
+   {
+    "label": "plate areas from 1 to 1/4",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "value": "plan_area",
+    "ratio": [
+     3.8,
+     4.2
+    ],
+    "count": 25
+   }
+  ],
+  "objects": [
+   {
+    "label": "the bottom plate 30000 square",
+    "kind": "Brep",
+    "size": [
+     30000,
+     30000,
+     300
+    ],
+    "tol": 2,
+    "min_range": [
+     null,
+     null,
+     [
+      -151,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "template",
+    "name": "twisting_tower",
+    "params": {
+     "floors": 25,
+     "floor_height": 3600,
+     "width": 30000,
+     "depth": 30000,
+     "twist": 0,
+     "taper": 0.5
+    },
+    "bake": true
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

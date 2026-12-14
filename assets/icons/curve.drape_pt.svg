@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DrapePt: a row of ink points above, short arrows down, blue points landed on an ink hump -->
+  <path d="M2 21 C6 21 7 11 12 11 C17 11 18 21 22 21" stroke="#2B2F36" stroke-width="1.5" fill="none"/>
+  <g fill="#2B2F36" opacity="0.55"><circle cx="5" cy="3" r="1"/><circle cx="9.5" cy="3" r="1"/><circle cx="14.5" cy="3" r="1"/><circle cx="19" cy="3" r="1"/></g>
+  <g stroke="#2B2F36" stroke-width="1" fill="none" stroke-dasharray="1.2 1.2"><path d="M5 5 V16.6"/><path d="M9.5 5 V11.8"/><path d="M14.5 5 V11.8"/><path d="M19 5 V16.6"/></g>
+  <g fill="#1F6FEB"><circle cx="5" cy="18.2" r="1.6"/><circle cx="9.5" cy="12.6" r="1.6"/><circle cx="14.5" cy="12.6" r="1.6"/><circle cx="19" cy="18.2" r="1.6"/></g>
+</svg>

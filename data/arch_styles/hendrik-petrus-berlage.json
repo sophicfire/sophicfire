@@ -1,0 +1,276 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "hendrik-petrus-berlage",
+  "parent": "expressionism",
+  "about": {
+    "name": "Hendrik Petrus Berlage",
+    "name_zh": "亨德里克·彼得鲁斯·贝尔拉赫",
+    "aliases": [
+      "Berlage",
+      "H. P. Berlage",
+      "贝尔拉赫",
+      "伯拉吉",
+      "贝尔拉格"
+    ],
+    "period": "1896-1934",
+    "region": "Netherlands",
+    "summary": "Honest flat brick walls with the structure shown, round-arched openings, light stone accents, a sober clock tower; the father of Dutch brick architecture.",
+    "summary_zh": "诚实平整的砖墙，结构外露，半圆拱开口，浅色石材点缀，一座朴素的钟塔；荷兰砖建筑之父。",
+    "differs": "Flat honest brick walls, round-arched openings, a few stone accents and a sober square tower at a corner. Against Behrens the material is brick and the openings arched; against Sullivan the wall is flat and the tower stands to one side, nothing rises in piers.",
+    "differs_zh": "平整、诚实的砖墙，圆拱洞口，少量石材点缀，一角一座朴素的方塔。和贝伦斯比，材料是砖，洞口是拱；和沙利文比，墙是平的，塔立在一侧，没有向上的墩柱。",
+    "principles": [
+      "The wall is flat and true: no applied ornament, brick shows as brick.",
+      "Show the construction: piers, steel trusses and stone supports are visible.",
+      "Design on a geometric system so that every part follows one measure.",
+      "Order the city: the building serves the community and the street."
+    ],
+    "architects": [
+      "Hendrik Petrus Berlage"
+    ],
+    "keywords": [
+      "berlage",
+      "beurs van berlage",
+      "amsterdam stock exchange",
+      "gemeentemuseum",
+      "贝尔拉赫",
+      "阿姆斯特丹证券交易所",
+      "海牙市立博物馆",
+      "诚实砖墙"
+    ],
+    "related": [
+      "expressionism",
+      "romanesque",
+      "modernist",
+      "chicago-school"
+    ],
+    "works": [
+      {
+        "name": "Beurs van Berlage",
+        "year": "1903",
+        "place": "Amsterdam",
+        "features": [
+          "A long exchange with flat brick walls, round-arched windows in rows, a plain square clock tower, halls under exposed steel trusses"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 40,
+            "overhang": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "service_towers",
+                "name": "a clock tower at the corner",
+                "placement": "corners",
+                "count": 1,
+                "size": 6.0,
+                "rise": 15
+              },
+              {
+                "op": "brick_bond",
+                "name": "red-brown brick",
+                "bond": "stretcher",
+                "course": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kunstmuseum Den Haag",
+        "year": "1935",
+        "place": "The Hague",
+        "features": [
+          "Low wings of yellow brick in a geometric grid round courts and a pool, a tower over the entrance"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "yellow brick",
+              "colour": "#c9a96a"
+            },
+            "brick": {
+              "name": "yellow brick",
+              "colour": "#c9a96a"
+            }
+          },
+          "composition": {
+            "window_ratio": 0.15
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "brick_bond",
+                "name": "yellow brick",
+                "bond": "stretcher",
+                "course": 0.35
+              },
+              {
+                "op": "service_towers",
+                "name": "a tower over the entrance",
+                "placement": "corners",
+                "count": 1,
+                "size": 5.0,
+                "rise": 8
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Holland House",
+        "year": "1916",
+        "place": "London",
+        "features": [
+          "An office block faced in dark green glazed tile fins that rise unbroken, glass set deep between them"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "green glazed terracotta",
+              "colour": "#3d6a4e"
+            }
+          },
+          "composition": {
+            "window_ratio": 0.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "green glazed piers",
+                "mode": "fins",
+                "spacing": 2.0,
+                "depth": 0.3,
+                "width": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Jachthuis Sint-Hubertus",
+        "year": "1920",
+        "place": "Otterlo",
+        "features": [
+          "A brick hunting lodge with a tall tower, wings spreading in a pattern based on the saint's antlers"
+        ]
+      }
+    ],
+    "sources": [
+      "Berlage's own lectures on architecture (principles only)",
+      "Histories of Dutch architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "window_shape": 1.6
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "none"
+    }
+  },
+  "composition": {
+    "tripartite": false,
+    "base_storeys": 0,
+    "cornice": 0.15,
+    "window_ratio": 0.22
+  },
+  "elements": {
+    "list": [
+      "arched-window",
+      "string-course"
+    ],
+    "_gaps": [
+      "plain square clock tower",
+      "exposed steel truss halls"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 35,
+    "overhang": 0.25
+  },
+  "materials": {
+    "wall": {
+      "name": "red-brown brick",
+      "colour": "#94503a"
+    },
+    "brick": {
+      "name": "red-brown brick",
+      "colour": "#94503a"
+    },
+    "base": {
+      "name": "brick",
+      "colour": "#7e4432"
+    },
+    "trim": {
+      "name": "light sandstone",
+      "colour": "#d4c7a8"
+    },
+    "roof": {
+      "name": "slate",
+      "colour": "#4e5356"
+    },
+    "prompt": "flat honest red brick walls, rows of round-arched windows, light stone accents, a plain clock tower, Amsterdam canal light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 25,
+        "what": "steep roofs",
+        "what_zh": "陡屋顶"
+      },
+      {
+        "measure": "round_openings",
+        "min": 1,
+        "what": "round arches",
+        "what_zh": "圆拱"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "flat brick walls",
+        "what_zh": "平砖墙"
+      },
+      {
+        "measure": "curved_share",
+        "max": 0.05,
+        "what": "plain straight masses",
+        "what_zh": "平直的体块"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "brick_bond",
+        "name": "flat brick in stretcher courses",
+        "bond": "stretcher",
+        "course": 0.35
+      },
+      {
+        "op": "service_towers",
+        "name": "a sober square tower at a corner",
+        "placement": "corners",
+        "count": 1,
+        "size": 5.0,
+        "rise": 12
+      },
+      {
+        "op": "big_holes",
+        "name": "round-arched openings in the ground storey",
+        "shape": "round",
+        "size": 2.5,
+        "offset": 0.2,
+        "thickness": 0.4,
+        "levels": "ground",
+        "on": "front"
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "sketch-grille",
+  "kind": "grille",
+  "name": "Grille (bars both ways)",
+  "name_zh": "格栅（横竖）",
+  "describe": "A grille of bars both ways across a Sketch face (security bars, a trellis); SketchGrille makes it.",
+  "describe_zh": "草图面上横竖交叉的格栅（防盗栏、花格）；SketchGrille 用它。",
+  "params": {
+    "shape": {
+      "type": "choice",
+      "choices": [
+        "Rectangular",
+        "Circular"
+      ],
+      "default": "Rectangular",
+      "what": "bars both ways, or rings and spokes",
+      "what_zh": "横竖条，或圆环加辐条"
+    },
+    "bar_width": {
+      "type": "length",
+      "default": 20,
+      "what": "bar width",
+      "what_zh": "条宽",
+      "min": 1
+    },
+    "bar_depth": {
+      "type": "length",
+      "default": 40,
+      "what": "bar depth",
+      "what_zh": "条深",
+      "min": 1
+    },
+    "spacing": {
+      "type": "length",
+      "default": 150,
+      "what": "between bars (rings)",
+      "what_zh": "条距（环距）",
+      "min": 1
+    },
+    "spacing_y": {
+      "type": "length",
+      "default": 0,
+      "what": "between the other way's bars (0: as spacing)",
+      "what_zh": "另一方向条距（0：同条距）",
+      "min": 0
+    },
+    "spokes": {
+      "type": "integer",
+      "default": 8,
+      "what": "circular: spokes",
+      "what_zh": "圆形：辐条数",
+      "min": 0,
+      "max": 72
+    },
+    "location": {
+      "type": "choice",
+      "choices": [
+        "Front",
+        "Middle",
+        "Back"
+      ],
+      "default": "Middle",
+      "what": "where across the face",
+      "what_zh": "在面的哪一侧"
+    }
+  },
+  "instance": [
+    "spacing"
+  ],
+  "recipe": {
+    "builder": "sketch.grille",
+    "args": {
+      "shape": "$shape",
+      "bar_width": "$bar_width",
+      "bar_depth": "$bar_depth",
+      "spacing": "$spacing",
+      "spacing_y": "$spacing_y",
+      "spokes": "$spokes",
+      "location": "$location"
+    }
+  }
+}

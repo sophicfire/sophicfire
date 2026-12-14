@@ -1,0 +1,13 @@
+{
+ "id": "kengo-kuma",
+ "hash": "76fb1475d21067c4",
+ "name": "Kengo Kuma",
+ "name_zh": "隈研吾",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit kengo-kuma: 4 of 4 pass\n  pass lattice_share 1 (at least 0.6) - thin timber louvres cover most of the facade\n  pass eave_overhang 1.8 (at least 1) - low, deep eaves\n  pass wall_thickness 0.25 (at most 0.3) - nothing heavy: thin walls behind the sticks\n  pass roof_pitch 8.68 (at most 25) - a shallow roof with a thin edge\n",
+ "seconds": 0.01
+}

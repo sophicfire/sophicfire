@@ -1,0 +1,80 @@
+{
+  "_note": "Card 41D (docs/commands/diagram.md, section 10): how analysis results are drawn in the Lineage grammar. It belongs to the style of the same id (data/diagram_styles/lineage.json) and uses its colour names. One meaning per colour: yellow = sun (light, hours, radiation), pale grey = shadow, blue-grey = air, red = what needs attention (windy places as the grammar's red see-through arrows, the blocked part of a view as red dashes, the grammar's 'removed'). Ramps are one hue, light to deep; no rainbow. Lengths in drawing units at 1x.",
+  "style": "lineage",
+  "sheet": {
+    "_note": "Analysis tiles are larger than step tiles: the text band holds the title, one sentence, then a key row (legend left, scale bar and north arrow right).",
+    "width": 465,
+    "height": 440,
+    "band": 104,
+    "columns": 2,
+    "margin_side": 26,
+    "margin_top": 18,
+    "margin_bottom": 8,
+    "title_y_from_bottom": 80,
+    "caption_y_from_bottom": 61,
+    "rule_y_from_bottom": 48,
+    "key_y_from_bottom": 22,
+    "rule": {"color": "line", "width": 0.6},
+    "key_size": 9,
+    "key_color": "ink2",
+    "swatch": 14,
+    "swatch_height": 8
+  },
+  "scale_bar": {"color": "ink", "width": 0.8, "tick": 3, "target_px": 70, "size": 8},
+  "north": {"color": "ink", "length": 15, "size": 8},
+  "shadow": {"fill": "#dedfd9", "opacity": 1, "edge": {"color": "#b9bbb4", "width": 0.5}, "label": "Shadow", "label_zh": "阴影"},
+  "sun": {
+    "wedge_opacity": 0.2,
+    "path": {"color": "sun", "width": 0.9, "opacity": 0.85},
+    "path_hidden": {"color": "sun", "width": 0.6, "dash": [1.4, 2.2], "opacity": 0.55},
+    "_path_hidden": "Card 41F: the sun path where a solid mass stands between it and the eye: dashed and faint, as the grammar's hidden edges.",
+    "horizon": {"color": "ink2", "width": 0.5, "dash": [1.2, 2.8], "opacity": 0.6},
+    "hour_dot": 1.3,
+    "dome": 0.85,
+    "label": "Sun path",
+    "label_zh": "太阳轨迹"
+  },
+  "ramps": {
+    "_note": "Single-hue ramps, low to high: as many colours as bands. Contours are hairlines in the deepest colour.",
+    "sun": ["#f8efcd", "#f6e3a6", "#f2d27c", "#ecbd52", "#e4a82c"],
+    "air": ["#ffffff", "#e9eef3", "#d4dde7", "#b9c7d6", "#98abc0"]
+  },
+  "field": {
+    "bands": 5,
+    "contour": {"width": 0.45, "opacity": 0.55},
+    "smooth": 2,
+    "_smooth": "smooth: corner-cutting passes on the band edges; blur: softening passes on the values first, so the analysis grid does not show.",
+    "blur": 2
+  },
+  "wind": {
+    "line": {"color": "#5d7286", "min_width": 0.35, "max_width": 1.7, "opacity": 0.9},
+    "dash_seconds": [2.2, 1.3],
+    "_dash_seconds": "Streamlines are drawn as dashes of equal time (on, off seconds): the faster the wind, the longer the dash. Lines keep spacing_px apart (closer ones stop).",
+    "spacing_px": 7,
+    "calm_share": 0.35,
+    "min_line_px": 22,
+    "_calm_share": "Card 41F: lines stop where the wind is below this share of the site's brisk speed (its 90th percentile): the calm lee is left to the comfort tint. Lines shorter than min_line_px are not drawn.",
+    "arrow": {"ratio": 1.2, "spacing_px": 24, "min_px": 9, "max_px": 17, "width": 2.0},
+    "comfort_thresholds": [4, 6, 8, 10],
+    "comfort_labels_zh": ["坐", "站", "慢走", "快走", "不适"],
+    "label_line": "Streamlines",
+    "label_line_zh": "流线",
+    "label_arrow": "Windy",
+    "label_arrow_zh": "风大"
+  },
+  "sight": {
+    "seen": {"color": "ink", "width": 0.55, "opacity": 0.75},
+    "blocked": {"color": "op", "width": 0.7, "dash": [2.4, 2.2], "opacity": 0.85},
+    "eye": 2.6,
+    "target": 2.2,
+    "label_seen": "Seen",
+    "label_seen_zh": "看得见",
+    "label_blocked": "Blocked",
+    "label_blocked_zh": "被挡住"
+  },
+  "heatmap": {
+    "_note": "The plain heat map, for comparison only (what the analysis nodes' coloured meshes look like): rainbow cells with their mesh lines.",
+    "ramp": ["#2c39c9", "#1e9be0", "#2fcf7a", "#e8e23a", "#f08a24", "#d8262a"],
+    "mesh_line": {"color": "#202020", "width": 0.25, "opacity": 0.5}
+  }
+}

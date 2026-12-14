@@ -1,0 +1,49 @@
+{
+ "id": "c59_04_crumpled_hall",
+ "category": "curved59",
+ "source": "card 59E-2 (docs/commands/batch59_curved_architecture.md)",
+ "budget": 6,
+ "time_limit": 1800,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "image": "c59_04.png",
+ "prompt": "模型是毫米。按参考图做一个展厅：大约 50 × 35 米、16 米高，屋面和墙是揉皱的金属板（有几道大折、整体鼓起），每块板要分得清能冷弯的和要折的。展厅里面做成建筑（楼层、墙、窗）。参考图在 {IMAGE}（我们自己画的示意图，只看形体和比例）。做完以后自己看一眼（截图）、检查一下，再交。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "mass",
+    "size": [
+     50000,
+     35000
+    ],
+    "height": 16000,
+    "form": "crumple blocks=3 softness=0.8 variation=0.7 amount=0.05 fold=0.45 billow=0.5 panel=3000 seed=2",
+    "building": true,
+    "function": "retail",
+    "floors": false
+   }
+  },
+  {
+   "tool": "check",
+   "args": {
+    "checks": [
+     "curved"
+    ],
+    "curved": {
+     "max_folded": 1
+    }
+   }
+  },
+  {
+   "tool": "screenshot",
+   "args": {
+    "view": "Perspective"
+   }
+  }
+ ]
+}

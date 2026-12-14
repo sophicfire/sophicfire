@@ -1,0 +1,263 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "li-xiaodong",
+  "parent": "new-vernacular",
+  "about": {
+    "name": "Li Xiaodong",
+    "name_zh": "李晓东",
+    "aliases": [
+      "Li Xiaodong",
+      "李晓东",
+      "Xiaodong Li",
+      "Li Xiaodong Atelier",
+      "李晓东工作室"
+    ],
+    "period": "2004-present",
+    "region": "China",
+    "summary": "A light glass and steel box wrapped in a screen of local sticks or slats, set lightly in a valley or across a stream; regional material on a modern frame.",
+    "summary_zh": "轻盈的钢和玻璃盒子，外面裹一层本地的柴棍或木条格栅，轻轻放在山谷里或跨在溪上；现代框架上的地方材料。",
+    "principles": [
+      "Reflexive regionalism: use the place's materials and needs critically, not its picturesque image.",
+      "A light modern frame skinned in cheap local stuff (firewood sticks, timber slats, stone).",
+      "Set the building lightly into the landscape so it adds a place without spoiling the view.",
+      "Serve the community: a school, a library, a bridge that also joins two villages."
+    ],
+    "architects": [
+      "Li Xiaodong"
+    ],
+    "keywords": [
+      "li xiaodong",
+      "李晓东",
+      "reflexive regionalism",
+      "反思性地域主义",
+      "Liyuan Library",
+      "篱苑书屋",
+      "Bridge School",
+      "桥上书屋",
+      "firewood sticks",
+      "柴棍",
+      "Yuhu School",
+      "玉湖完小"
+    ],
+    "related": [
+      "new-vernacular",
+      "critical-regionalism",
+      "kengo-kuma"
+    ],
+    "works": [
+      {
+        "name": "Yuhu Elementary School",
+        "year": "2004",
+        "place": "Lijiang",
+        "features": [
+          "A school of local stone walls and timber frames with modern glass, local roof forms kept low"
+        ]
+      },
+      {
+        "name": "Bridge School",
+        "year": "2009",
+        "place": "Pinghe, Fujian",
+        "features": [
+          "A steel truss school spanning a creek between two old earth roundhouses, skinned in timber slats, a public path under it"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 0
+              }
+            ]
+          },
+          "site": {
+            "grounding": "pilotis",
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "a full veil of local sticks",
+                "orientation": "vertical",
+                "spacing": 1.0,
+                "size": 0.1,
+                "offset": 0.6,
+                "depth": 0.1,
+                "roof": true
+              },
+              {
+                "op": "pierced_void",
+                "name": "a public path through underneath",
+                "width": 0.5,
+                "levels": "ground",
+                "back": 0.9,
+                "note": "the building lets a path or stream pass under it"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a thin light eave",
+                "depth": 0.6,
+                "thickness": 0.08
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Liyuan Library",
+        "year": "2011",
+        "place": "Huairou, Beijing",
+        "features": [
+          "A glass box in a valley covered in bundles of local firewood sticks, inside stepped reading platforms lit through the sticks"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "shed",
+            "pitch": 10,
+            "overhang": 0.2
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "a full veil of local sticks",
+                "orientation": "vertical",
+                "spacing": 0.5,
+                "size": 0.1,
+                "offset": 0.6,
+                "depth": 0.1,
+                "roof": true
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a thin light eave",
+                "depth": 0.6,
+                "thickness": 0.08
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "A light glass box veiled all over (roof included) in a screen of local sticks, with a public path passing under it; Kengo Kuma stacks timber slats in horizontal layers under deep eaves at every floor, Wang Shu builds heavy masonry, Hua Li clads small houses in boards rather than veiling one box.",
+    "differs_zh": "轻的玻璃盒子从墙到顶整个罩在一层本地细杆后面，底下让出一条公共的路；隈研吾是每层出深檐、横向叠木条，王澍是厚重的砌筑，华黎是木板包小房子，不是一层罩子罩一个盒子。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "wall": 0.2,
+    "window_shape": 1.8
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.6,
+    "corners": "window",
+    "base_storeys": 0,
+    "base_projection": 0
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "timber-battens"
+    ],
+    "_gaps": [
+      "full wrap of firewood sticks over every face",
+      "bridge-like spanning truss"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.1,
+    "overhang": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "firewood sticks over glass",
+      "colour": "#7b6a52"
+    },
+    "timber": {
+      "name": "firewood sticks",
+      "colour": "#7b6a52"
+    },
+    "frame": {
+      "name": "thin steel",
+      "colour": "#3a3b3d"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3f4d54",
+      "transparency": 0.25
+    },
+    "roof": {
+      "name": "standing-seam steel roof",
+      "colour": "#6a6c6d"
+    },
+    "prompt": "a simple glass box veiled in thousands of thin firewood sticks in a quiet mountain valley, light filtering through, autumn trees, warm late sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.5,
+        "what": "a screen of thin timber sticks wraps the mass",
+        "what_zh": "细木杆格栅包住体块"
+      },
+      {
+        "measure": "wall_thickness",
+        "max": 0.3,
+        "what": "light walls: the screen, not masonry, makes the face",
+        "what_zh": "墙轻薄，立面靠格栅不靠砌体"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 12,
+        "what": "a low or flat roof line kept quiet under the sticks",
+        "what_zh": "屋面平或很缓"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.25,
+        "what": "much glass behind the screen, the light filtered through",
+        "what_zh": "格栅后面大片玻璃，光被滤过"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "stick_lattice",
+        "name": "a full veil of local sticks",
+        "orientation": "vertical",
+        "spacing": 1.0,
+        "size": 0.1,
+        "offset": 0.6,
+        "depth": 0.1,
+        "roof": true
+      },
+      {
+        "op": "pierced_void",
+        "name": "a public path through underneath",
+        "width": 0.25,
+        "levels": "ground",
+        "back": 0.9,
+        "note": "the building lets a path or stream pass under it"
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a thin light eave",
+        "depth": 0.6,
+        "thickness": 0.08
+      }
+    ]
+  }
+}

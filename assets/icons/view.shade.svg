@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Shade: a sphere drawn half in wireframe (left: its outline and two thin isocurves) and half shaded (right: lit grey) -->
+  <path d="M12 3 A9 9 0 0 1 12 21 Z" fill="#B5BAC2"/>
+  <path d="M12 3 A9 9 0 0 1 21 12 A9 5 0 0 1 12 17 Z" fill="#D9DCE1"/>
+  <path d="M12 3 A9 9 0 0 0 12 21" fill="none" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M12 3 A4 9 0 0 0 12 21 M3 12 H12" fill="none" stroke="#2B2F36" stroke-width="0.8"/>
+  <path d="M12 3 A9 9 0 0 1 12 21" fill="none" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M12 3 V21" stroke="#2B2F36" stroke-width="0.8" stroke-dasharray="1.5 1.5"/>
+</svg>

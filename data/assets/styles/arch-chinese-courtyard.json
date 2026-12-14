@@ -1,0 +1,28 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "style",
+ "id": "arch-chinese-courtyard",
+ "name": "Chinese courtyard",
+ "name_zh": "中式合院",
+ "category": "Architecture styles",
+ "category_zh": "建筑风格",
+ "tags": [
+  "architecture",
+  "建筑",
+  "中式",
+  "合院",
+  "chinese",
+  "courtyard",
+  "坡屋顶"
+ ],
+ "description": "Drop it on a mass: ArchStyle makes it a courtyard house with tiled roofs.",
+ "description_zh": "拖到一个体块上：ArchStyle 把它做成有瓦屋顶的合院。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: the architecture style chinese-courtyard (card 49A, data/arch_styles)",
+ "payload": {
+  "library": "arch",
+  "style": "chinese-courtyard"
+ }
+}

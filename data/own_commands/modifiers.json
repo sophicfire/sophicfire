@@ -1,0 +1,40 @@
+{
+ "_note": "Card 62A (docs/commands/batch62_live_modeling.md): the modifier stack on any object. AddModifier puts a layer (Bend, Twist, Taper, Cage, Flow, Shell, Mirror, Repeat, RadialRepeat, RepeatAlongCurve, Smooth, Fillet, Chamfer) on the selected objects over their kept base; EditModifiers changes, turns off, moves or removes a layer, or edits the base (alone it shows the Properties panel's modifier list); CollapseModifiers bakes a layer and those before it into the base, or the whole stack. Card 62B: reference copies (Copy Reference=Yes, the arrays' Reference=Yes) share a base and the first layers; MakeUnique ends the sharing, SelReferences selects the objects that share a base. Typed or through MCP (run_command, the modifiers tool). UI placement card (docs/commands/ui_placement.md): Tools > Live Modeling (all ten Live commands of 62A, 62B, 62D, 62E) and a Live tab after Generative (modifiers, fields, cloners in three groups; CollapseModifiers, SelReferences and BakeCloner on right clicks).",
+ "commands": [
+  {"id": "tools.add_modifier", "name": "AddModifier", "status": "done"},
+  {"id": "tools.edit_modifiers", "name": "EditModifiers", "status": "done"},
+  {"id": "tools.collapse_modifiers", "name": "CollapseModifiers", "status": "done"},
+  {"id": "tools.make_unique", "name": "MakeUnique", "status": "done"},
+  {"id": "tools.sel_references", "name": "SelReferences", "status": "done"}
+ ],
+ "menus": [
+  {"id": "menu.tools_live_modeling", "label": "Live Modeling", "parent": "menu.tools", "separator_before": true, "items": [
+   {"name": "AddModifier", "label": "Add Modifier"},
+   {"name": "EditModifiers", "label": "Edit Modifiers..."},
+   {"name": "CollapseModifiers", "label": "Collapse Modifiers"},
+   {"name": "MakeUnique", "label": "Make Unique"},
+   {"name": "SelReferences", "label": "Select References"},
+   {"separator": true},
+   {"name": "AddField", "label": "Add Field"},
+   {"name": "EditField", "label": "Edit Field..."},
+   {"separator": true},
+   {"name": "Cloner", "label": "Cloner"},
+   {"name": "EditCloner", "label": "Edit Cloner..."},
+   {"name": "BakeCloner", "label": "Bake Cloner"}
+  ]}
+ ],
+ "toolbar_tabs": [
+  {"id": "tb.live", "label": "Live", "after": "tb.generative", "buttons": [
+   {"name": "AddModifier", "label": "Add a modifier layer (bend, twist, taper, shell, repeat ...) to the selected objects; the base is kept"},
+   {"name": "EditModifiers", "label": "Edit modifiers: change, turn off, move or remove a layer, or edit the base",
+    "right": "CollapseModifiers", "right_label": "Collapse modifiers: bake layers into the base"},
+   {"name": "MakeUnique", "label": "Make unique: a reference copy gets a base of its own",
+    "right": "SelReferences", "right_label": "Select the objects that share this base"},
+   {"name": "AddField", "label": "Add a field: layered falloffs giving every point a value from 0 to 1", "separator_before": true},
+   {"name": "EditField", "label": "Edit a field: its layers, blend, strength and remap"},
+   {"name": "Cloner", "label": "Cloner: copies of the selected objects in a line, ring, grid, along a curve or on a surface", "separator_before": true},
+   {"name": "EditCloner", "label": "Edit a cloner: its layout and effectors (random, field, aim, push ...)",
+    "right": "BakeCloner", "right_label": "Bake a cloner: the clones become plain blocks or objects"}
+  ]}
+ ]
+}

@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Ellipse: a blue ellipse; an ink centre with dashed half axes to two control points -->
+  <ellipse cx="12" cy="12" rx="9.5" ry="6" stroke="#1F6FEB" stroke-width="2" fill="none"/>
+  <path d="M12 12 L21.5 12 M12 12 L12 6" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1.6 1.6" fill="none"/>
+  <circle cx="12" cy="12" r="1.4" fill="#2B2F36"/>
+  <rect x="19.6" y="10.1" width="3.8" height="3.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="10.1" y="4.1" width="3.8" height="3.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

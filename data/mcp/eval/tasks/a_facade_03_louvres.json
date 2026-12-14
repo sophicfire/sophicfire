@@ -1,0 +1,166 @@
+{
+ "id": "a_facade_03_louvres",
+ "judgement": true,
+ "prompt": "A south wall (+Y is north): one closed solid x 0..8000, y 0..250, z 0..4000, with a window opening 3000 wide and 3000 high through it, its sill at 600, centred along the wall. In front of the window, outside the wall (towards -Y, not touching it), add horizontal louvres: at least 8 slats, each a closed solid at least 3000 long (along X), 200 to 300 deep (along Y) and 30 to 60 thick, all within the window's height (between z 600 and 3600), evenly spaced 300 to 400 apart (bottom to bottom).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "openings": [
+   {
+    "label": "the window 3000 x 3000, sill 600",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "width": [
+      2999,
+      3001
+     ],
+     "height": [
+      2999,
+      3001
+     ],
+     "sill": [
+      599,
+      601
+     ]
+    },
+    "count": 1
+   }
+  ],
+  "each": [
+   {
+    "label": "slats outside the wall within the window's height",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       3000,
+       null
+      ],
+      [
+       200,
+       300
+      ],
+      [
+       30,
+       60
+      ]
+     ]
+    },
+    "must": {
+     "max_range": [
+      null,
+      [
+       null,
+       -0.001
+      ],
+      [
+       null,
+       3600.5
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       599.5,
+       null
+      ]
+     ]
+    },
+    "count": [
+     8,
+     null
+    ]
+   }
+  ],
+  "grid": [
+   {
+    "label": "slats evenly 300-400 apart",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       3000,
+       null
+      ],
+      [
+       200,
+       300
+      ],
+      [
+       30,
+       60
+      ]
+     ]
+    },
+    "axis": "z",
+    "at": "min",
+    "lines": [
+     8,
+     null
+    ],
+    "spacing": [
+     300,
+     400
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 8000,250,0 4000",
+  "Box 2500,-10,600 5500,260,600 3000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 2400,-300,650 5600,-50,650 40",
+  "Box 2400,-300,980 5600,-50,980 40",
+  "Box 2400,-300,1310 5600,-50,1310 40",
+  "Box 2400,-300,1640 5600,-50,1640 40",
+  "Box 2400,-300,1970 5600,-50,1970 40",
+  "Box 2400,-300,2300 5600,-50,2300 40",
+  "Box 2400,-300,2630 5600,-50,2630 40",
+  "Box 2400,-300,2960 5600,-50,2960 40",
+  "Box 2400,-300,3290 5600,-50,3290 40"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "const wall = dn.box([0, 0, 0], [8000, 250, 4000]);\ndn.difference(wall, dn.box([2500, -10, 600], [5500, 260, 3600]));\nfor (let i = 0; i < 9; i++) {\n  const z = 650 + 330 * i;\n  dn.box([2400, -300, z], [5600, -50, z + 40]);\n}"
+   }
+  }
+ ]
+}

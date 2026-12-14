@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Analysis: a white block with two pale grey sides and an ink outline on a pale grey shadow, a yellow sun on a thin path arc above, a blue-grey wind line past it with a red see-through arrow at its fast end -->
+  <path d="M3.4 4.6 Q9.5 0.9 16.6 3.2" fill="none" stroke="#E9B83C" stroke-width="0.9" stroke-linecap="round"/>
+  <circle cx="5.2" cy="3.9" r="1.9" fill="#F2C230"/>
+  <path d="M12.3 14.3 L19.4 17.9 L23 16.1 L15.9 12.5 Z" fill="#DEDFD9"/>
+  <path d="M6.2 10.6 L10.6 8.4 L15 10.6 L10.6 12.8 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M6.2 10.6 V15.4 L10.6 17.6 V12.8 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M10.6 12.8 V17.6 L15 15.4 V10.6 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M1 19.4 Q6 20.4 10.6 21.2 Q14.4 21.8 17.6 20.6" fill="none" stroke="#5D7286" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3 1.4"/>
+  <path d="M18.2 18.9 L22.6 19.6 L19.3 22.3 Z" fill="#E8472B" fill-opacity="0.75"/>
+</svg>

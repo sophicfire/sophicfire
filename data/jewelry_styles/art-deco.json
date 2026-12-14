@@ -1,0 +1,157 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "art-deco",
+ "about": {
+  "name": "Art Deco",
+  "name_zh": "装饰艺术",
+  "kind": "style",
+  "group": "periods",
+  "period": "1920-1935",
+  "region": "Europe and America",
+  "aliases": [
+   "deco",
+   "art deco jewelry",
+   "装饰艺术风格",
+   "装饰派"
+  ],
+  "summary": "Hard geometry: a stepped outline built up in tiers, lines of small step-cut stones in channels, a step-cut centre, all mirror symmetric.",
+  "summary_zh": "硬的几何：阶梯形的外轮廓一层层叠高，小的阶梯切石排成直线嵌在槽里，主石也是阶梯切，左右对称。",
+  "features": [
+   "an outline of straight lines and square steps",
+   "built up in tiers like a ziggurat",
+   "lines of small step-cut stones in channels",
+   "a step-cut centre",
+   "strict mirror symmetry"
+  ],
+  "features_zh": [
+   "外轮廓是直线和方角台阶",
+   "像阶梯金字塔一样一层层叠高",
+   "小的阶梯切石排成直线嵌在槽里",
+   "主石是阶梯切",
+   "严格左右对称"
+  ],
+  "principles": [
+   "Every line straight or a square step; curves only in the stones' own girdles.",
+   "Height comes in flat tiers, not domes.",
+   "Small stones are cut to fit the line (calibré), set edge to edge in channels."
+  ],
+  "references": [
+   "Paris and New York jewellery of the 1920s and early 1930s (period reference)"
+  ],
+  "keywords": [
+   "deco",
+   "geometric",
+   "calibre",
+   "baguette",
+   "stepped",
+   "1920s",
+   "装饰艺术",
+   "几何",
+   "阶梯"
+  ],
+  "related": [
+   "edwardian",
+   "retro"
+  ],
+  "differs_from": [
+   "against edwardian: straight steps and step-cut lines, not a pierced lace of round holes, milgrain and round stones",
+   "against retro: flat tiers and lines, not big rolled curves of gold",
+   "against art-nouveau: symmetric and straight, no whiplash curves or organic outline",
+   "against templier: mirror-symmetric tiers with a step-cut centre and a calibre frame; not asymmetric overlapping planes"
+  ],
+  "differs_from_zh": [
+   "对爱德华：直的台阶和阶梯切的线，不是圆孔镂空的蕾丝、珠边和圆钻",
+   "对复古：平的层和线，不是大块卷起的金",
+   "对新艺术：对称、笔直，没有鞭线和有机的外轮廓",
+   "对 Templier：镜像对称的台阶、阶梯切主石和槽镶边框；不是不对称交叠的平面"
+  ],
+  "principles_zh": [
+   "每条线都是直线或方角台阶；曲线只在石头自己的腰线上。",
+   "高度靠平的层，不靠鼓包。",
+   "小石切成合线的形（槽镶石），一颗挨一颗嵌在槽里。"
+  ],
+  "typical": [
+   "bracelets of linked plaques, brooches and clips 30-60 mm, rings with a step-cut centre; calibre stones 1-2 mm, tiers 0.4-0.6 mm"
+  ],
+  "typical_zh": [
+   "链接方牌的手链、30–60 毫米的胸针和夹、阶梯切主石的戒指；槽镶石 1–2 毫米，层差 0.4–0.6 毫米"
+  ],
+  "materials": [
+   "platinum, polished; diamonds in step cuts and calibre, black onyx, emerald, sapphire and ruby calibre lines"
+  ],
+  "materials_zh": [
+   "铂金，抛光；阶梯切和槽镶钻石，黑缟玛瑙，祖母绿、蓝宝、红宝的槽镶线"
+  ]
+ },
+ "piece": {
+  "metal": "Pt950"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "stepped",
+    "thickness": 0.9
+   },
+   {
+    "move": "calibre",
+    "size": 1.1,
+    "where": "frame",
+    "note": "a frame of step-cut stones in channels just inside the edge"
+   },
+   {
+    "move": "steps",
+    "count": 2,
+    "start": 2.2,
+    "inset": 0.9,
+    "height": 0.45,
+    "outline": "stepped",
+    "note": "two tiers inside the frame"
+   },
+   {
+    "move": "centre",
+    "cut": "Emerald",
+    "share": 0.42,
+    "setting": "prongs",
+    "prongs": 4,
+    "prong_shape": "V",
+    "rise": 0.12,
+    "head": "none"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "straight_share",
+    "min": 0.5,
+    "what": "the metal is mostly flat faces: straight lines and steps",
+    "what_zh": "金属大多是平面：直线和台阶"
+   },
+   {
+    "measure": "tiers",
+    "min": 3,
+    "what": "built up in three or more flat levels",
+    "what_zh": "三层以上的平台"
+   },
+   {
+    "measure": "fancy_share",
+    "min": 0.6,
+    "what": "most stones are step cuts, not round",
+    "what_zh": "大多数石头是阶梯切，不是圆钻"
+   },
+   {
+    "measure": "mirror",
+    "min": 0.9,
+    "what": "mirror symmetric",
+    "what_zh": "左右对称"
+   },
+   {
+    "measure": "scroll_share",
+    "max": 0.02,
+    "what": "no rolled scrolls",
+    "what_zh": "没有卷筒"
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "i_arch_05_plan_cut",
+ "category": "architecture",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The building in the model is a roofless shell (10000 x 8000 x 6000 at the origin: a floor and outer walls 200 thick, open at the top). Cut it with a horizontal plane at z 1500 and keep only the part below the cut, as one closed solid; the upper part goes.",
+ "setup": [
+  "Box 0,0,0 10000,8000,0 6000",
+  "Box 200,200,200 9800,7800,200 6000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     10000,
+     8000,
+     1500
+    ],
+    "tol": 0.5,
+    "volume": {
+     "value": 25152000000,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Box -100,-100,1500 10100,8100,1500 5000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

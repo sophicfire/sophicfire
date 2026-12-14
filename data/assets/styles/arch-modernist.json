@@ -1,0 +1,28 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "style",
+ "id": "arch-modernist",
+ "name": "Modernist",
+ "name_zh": "现代主义",
+ "category": "Architecture styles",
+ "category_zh": "建筑风格",
+ "tags": [
+  "architecture",
+  "建筑",
+  "现代主义",
+  "modernist",
+  "modern",
+  "带形窗",
+  "底层架空"
+ ],
+ "description": "Drop it on a mass: ArchStyle makes it a building with pilotis and ribbon windows.",
+ "description_zh": "拖到一个体块上：ArchStyle 把它做成底层架空、带形窗的楼。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: the architecture style modernist (card 49A, data/arch_styles)",
+ "payload": {
+  "library": "arch",
+  "style": "modernist"
+ }
+}

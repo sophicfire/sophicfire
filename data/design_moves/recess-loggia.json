@@ -1,0 +1,98 @@
+{
+  "id": "recess-loggia",
+  "index": 4,
+  "name": "A loggia cut into the box",
+  "name_zh": "二层凹阳台",
+  "what": "Cuts a loggia a bay wide into the middle of a facade: a glazed back wall set in, a slim steel rail, the outline of the box kept.",
+  "what_zh": "在立面中段挖进一个开间宽的凹阳台，里面一面落地窗，前面细钢栏杆，盒子的外轮廓不变。",
+  "found_by": {
+    "effect": [
+      "实心方盒子上挖进去一个凹口阳台，配细钢栏杆",
+      "外轮廓不变，阴影很深",
+      "a loggia cut into a blank box with a slim steel rail",
+      "a deep shadow, the outline unbroken"
+    ],
+    "situation": [
+      "厚墙住宅、强日照",
+      "要在不破坏盒子的前提下要室外空间",
+      "thick-walled houses in strong sun",
+      "outdoor space inside a pure box"
+    ],
+    "problem": [
+      "想要室外空间，又不想破坏盒子的完整，还要遮阳",
+      "outdoor space without breaking the box",
+      "shade for the glass behind it"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "slab",
+      "point",
+      "low"
+    ],
+    "storeys": [
+      2,
+      12
+    ],
+    "climate": [
+      "hot",
+      "hot-dry",
+      "temperate"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "recess_loggia",
+      "on": "front",
+      "levels": "2",
+      "width": [
+        3,
+        4.2
+      ],
+      "depth": [
+        1.2,
+        1.5
+      ],
+      "position": [
+        -0.4,
+        0.4
+      ]
+    }
+  ],
+  "fixed": [
+    "盒子外轮廓不变",
+    "凹口只有一个，不排成一排",
+    "the box's outline kept",
+    "one loggia, not a row of them"
+  ],
+  "pairs_with": [
+    "heavy-boxes-light-pavilion",
+    "thick-walls-deep-windows"
+  ],
+  "conflicts_with": [
+    "continuous-balcony-bands"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "metal",
+      "min": 1,
+      "what": "the loggia's steel rail is there",
+      "what_zh": "凹阳台的细钢栏杆做出来了"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Almajara House",
+      "architects": "Annona",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189575/almajara-house-annona",
+      "learned": "One loggia cut into a two-storey box, about 1.3 m deep: outdoor space and shade without breaking the box."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "n_parts_07_open_box",
+ "category": "parts",
+ "source": "new (batch 30)",
+ "prompt": "An open-top box (a tray): outside 60 x 40 x 30 from the origin, walls and bottom 2 thick.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     30
+    ],
+    "tol": 0.02,
+    "volume": {
+     "value": 15552,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 60,40,0 30",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

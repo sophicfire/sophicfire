@@ -1,0 +1,1055 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 6
+     }
+    ],
+    "Y": [
+     {
+      "n": 12
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_1_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "srf.plane",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 24
+     }
+    ],
+    "Width": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_1"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 22
+     }
+    ],
+    "Y": [
+     {
+      "n": 12
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_2_at"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "srf.plane",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Height": [
+     {
+      "n": 24
+     }
+    ],
+    "Width": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_2"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "X": [
+     {
+      "n": 38
+     }
+    ],
+    "Y": [
+     {
+      "n": 12
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_3_at"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "srf.plane",
+   "x": 260,
+   "y": 300,
+   "values": {
+    "Height": [
+     {
+      "n": 24
+     }
+    ],
+    "Width": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_3"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "u_1"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "slider",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "v_1"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "list.range",
+   "x": 260,
+   "y": 1058,
+   "values": {
+    "End": [
+     {
+      "n": 1
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "u_range_1"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "list.range",
+   "x": 260,
+   "y": 1208,
+   "values": {
+    "End": [
+     {
+      "n": 1
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "v_range_1"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "list.shift",
+   "x": 520,
+   "y": 608,
+   "values": {
+    "Shift": [
+     {
+      "i": 1
+     }
+    ],
+    "Wrap": [
+     {
+      "b": false
+     }
+    ]
+   },
+   "props": {
+    "name": "v_next_1"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "sets.shortest",
+   "x": 780,
+   "y": 608,
+   "props": {
+    "name": "v_pair_1"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "list.cross",
+   "x": 1040,
+   "y": 608,
+   "props": {
+    "name": "cross_a1"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "list.cross",
+   "x": 1040,
+   "y": 758,
+   "props": {
+    "name": "cross_b1"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "srf.eval",
+   "x": 1300,
+   "y": 608,
+   "props": {
+    "name": "eval_a1"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "srf.eval",
+   "x": 1300,
+   "y": 758,
+   "props": {
+    "name": "eval_b1"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "crv.line",
+   "x": 1560,
+   "y": 608,
+   "props": {
+    "name": "lines_1"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "slider",
+   "x": 0,
+   "y": 2116,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "u_2"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "slider",
+   "x": 0,
+   "y": 2266,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "v_2"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "list.range",
+   "x": 260,
+   "y": 2116,
+   "values": {
+    "End": [
+     {
+      "n": 1
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "u_range_2"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "list.range",
+   "x": 260,
+   "y": 2266,
+   "values": {
+    "End": [
+     {
+      "n": 1
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "v_range_2"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "list.shift",
+   "x": 520,
+   "y": 1516,
+   "values": {
+    "Shift": [
+     {
+      "i": 1
+     }
+    ],
+    "Wrap": [
+     {
+      "b": false
+     }
+    ]
+   },
+   "props": {
+    "name": "u_next_2"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "sets.shortest",
+   "x": 780,
+   "y": 1516,
+   "props": {
+    "name": "u_pair_2"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "list.cross",
+   "x": 1040,
+   "y": 1666,
+   "props": {
+    "name": "cross_a2"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "list.cross",
+   "x": 1040,
+   "y": 1816,
+   "props": {
+    "name": "cross_b2"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "srf.eval",
+   "x": 1300,
+   "y": 1666,
+   "props": {
+    "name": "eval_a2"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "srf.eval",
+   "x": 1300,
+   "y": 1816,
+   "props": {
+    "name": "eval_b2"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "crv.line",
+   "x": 1560,
+   "y": 1516,
+   "props": {
+    "name": "lines_2"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "slider",
+   "x": 0,
+   "y": 3324,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "u_3"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "slider",
+   "x": 0,
+   "y": 3474,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "v_3"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "list.range",
+   "x": 260,
+   "y": 3324,
+   "values": {
+    "End": [
+     {
+      "n": 1
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "u_range_3"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "list.range",
+   "x": 260,
+   "y": 3474,
+   "values": {
+    "End": [
+     {
+      "n": 1
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "v_range_3"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "list.shift",
+   "x": 520,
+   "y": 2574,
+   "values": {
+    "Shift": [
+     {
+      "i": 1
+     }
+    ],
+    "Wrap": [
+     {
+      "b": false
+     }
+    ]
+   },
+   "props": {
+    "name": "u_next_3"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "list.shift",
+   "x": 520,
+   "y": 2724,
+   "values": {
+    "Shift": [
+     {
+      "i": 1
+     }
+    ],
+    "Wrap": [
+     {
+      "b": false
+     }
+    ]
+   },
+   "props": {
+    "name": "v_next_3"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "sets.shortest",
+   "x": 780,
+   "y": 2574,
+   "props": {
+    "name": "u_pair_3"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "sets.shortest",
+   "x": 780,
+   "y": 2724,
+   "props": {
+    "name": "v_pair_3"
+   }
+  },
+  {
+   "id": 37,
+   "kind": "list.cross",
+   "x": 1040,
+   "y": 2874,
+   "props": {
+    "name": "cross_a3"
+   }
+  },
+  {
+   "id": 38,
+   "kind": "list.cross",
+   "x": 1040,
+   "y": 3024,
+   "props": {
+    "name": "cross_b3"
+   }
+  },
+  {
+   "id": 39,
+   "kind": "srf.eval",
+   "x": 1300,
+   "y": 2874,
+   "props": {
+    "name": "eval_a3"
+   }
+  },
+  {
+   "id": 40,
+   "kind": "srf.eval",
+   "x": 1300,
+   "y": 3024,
+   "props": {
+    "name": "eval_b3"
+   }
+  },
+  {
+   "id": 41,
+   "kind": "crv.line",
+   "x": 1560,
+   "y": 2574,
+   "props": {
+    "name": "lines_3"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 4,
+   "in": "Plane"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 6,
+   "in": "Plane"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 9,
+   "in": "Count"
+  },
+  {
+   "from": 8,
+   "out": "Value",
+   "to": 10,
+   "in": "Count"
+  },
+  {
+   "from": 10,
+   "out": "Range",
+   "to": 11,
+   "in": "List"
+  },
+  {
+   "from": 10,
+   "out": "Range",
+   "to": 12,
+   "in": "A"
+  },
+  {
+   "from": 11,
+   "out": "List",
+   "to": 12,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Range",
+   "to": 13,
+   "in": "A"
+  },
+  {
+   "from": 12,
+   "out": "A",
+   "to": 13,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Range",
+   "to": 14,
+   "in": "A"
+  },
+  {
+   "from": 12,
+   "out": "B",
+   "to": 14,
+   "in": "B"
+  },
+  {
+   "from": 2,
+   "out": "Surface",
+   "to": 15,
+   "in": "Surface"
+  },
+  {
+   "from": 13,
+   "out": "A",
+   "to": 15,
+   "in": "U"
+  },
+  {
+   "from": 13,
+   "out": "B",
+   "to": 15,
+   "in": "V"
+  },
+  {
+   "from": 2,
+   "out": "Surface",
+   "to": 16,
+   "in": "Surface"
+  },
+  {
+   "from": 14,
+   "out": "A",
+   "to": 16,
+   "in": "U"
+  },
+  {
+   "from": 14,
+   "out": "B",
+   "to": 16,
+   "in": "V"
+  },
+  {
+   "from": 15,
+   "out": "Point",
+   "to": 17,
+   "in": "Start"
+  },
+  {
+   "from": 16,
+   "out": "Point",
+   "to": 17,
+   "in": "End"
+  },
+  {
+   "from": 18,
+   "out": "Value",
+   "to": 20,
+   "in": "Count"
+  },
+  {
+   "from": 19,
+   "out": "Value",
+   "to": 21,
+   "in": "Count"
+  },
+  {
+   "from": 20,
+   "out": "Range",
+   "to": 22,
+   "in": "List"
+  },
+  {
+   "from": 20,
+   "out": "Range",
+   "to": 23,
+   "in": "A"
+  },
+  {
+   "from": 22,
+   "out": "List",
+   "to": 23,
+   "in": "B"
+  },
+  {
+   "from": 23,
+   "out": "A",
+   "to": 24,
+   "in": "A"
+  },
+  {
+   "from": 21,
+   "out": "Range",
+   "to": 24,
+   "in": "B"
+  },
+  {
+   "from": 23,
+   "out": "B",
+   "to": 25,
+   "in": "A"
+  },
+  {
+   "from": 21,
+   "out": "Range",
+   "to": 25,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Surface",
+   "to": 26,
+   "in": "Surface"
+  },
+  {
+   "from": 24,
+   "out": "A",
+   "to": 26,
+   "in": "U"
+  },
+  {
+   "from": 24,
+   "out": "B",
+   "to": 26,
+   "in": "V"
+  },
+  {
+   "from": 4,
+   "out": "Surface",
+   "to": 27,
+   "in": "Surface"
+  },
+  {
+   "from": 25,
+   "out": "A",
+   "to": 27,
+   "in": "U"
+  },
+  {
+   "from": 25,
+   "out": "B",
+   "to": 27,
+   "in": "V"
+  },
+  {
+   "from": 26,
+   "out": "Point",
+   "to": 28,
+   "in": "Start"
+  },
+  {
+   "from": 27,
+   "out": "Point",
+   "to": 28,
+   "in": "End"
+  },
+  {
+   "from": 29,
+   "out": "Value",
+   "to": 31,
+   "in": "Count"
+  },
+  {
+   "from": 30,
+   "out": "Value",
+   "to": 32,
+   "in": "Count"
+  },
+  {
+   "from": 31,
+   "out": "Range",
+   "to": 33,
+   "in": "List"
+  },
+  {
+   "from": 31,
+   "out": "Range",
+   "to": 35,
+   "in": "A"
+  },
+  {
+   "from": 33,
+   "out": "List",
+   "to": 35,
+   "in": "B"
+  },
+  {
+   "from": 32,
+   "out": "Range",
+   "to": 34,
+   "in": "List"
+  },
+  {
+   "from": 32,
+   "out": "Range",
+   "to": 36,
+   "in": "A"
+  },
+  {
+   "from": 34,
+   "out": "List",
+   "to": 36,
+   "in": "B"
+  },
+  {
+   "from": 35,
+   "out": "A",
+   "to": 37,
+   "in": "A"
+  },
+  {
+   "from": 36,
+   "out": "A",
+   "to": 37,
+   "in": "B"
+  },
+  {
+   "from": 35,
+   "out": "B",
+   "to": 38,
+   "in": "A"
+  },
+  {
+   "from": 36,
+   "out": "B",
+   "to": 38,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Surface",
+   "to": 39,
+   "in": "Surface"
+  },
+  {
+   "from": 37,
+   "out": "A",
+   "to": 39,
+   "in": "U"
+  },
+  {
+   "from": 37,
+   "out": "B",
+   "to": 39,
+   "in": "V"
+  },
+  {
+   "from": 6,
+   "out": "Surface",
+   "to": 40,
+   "in": "Surface"
+  },
+  {
+   "from": 38,
+   "out": "A",
+   "to": 40,
+   "in": "U"
+  },
+  {
+   "from": 38,
+   "out": "B",
+   "to": 40,
+   "in": "V"
+  },
+  {
+   "from": 39,
+   "out": "Point",
+   "to": 41,
+   "in": "Start"
+  },
+  {
+   "from": 40,
+   "out": "Point",
+   "to": 41,
+   "in": "End"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surfaces (stand-ins)",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "Three flat surfaces: pick your own in their place.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Along V",
+   "members": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+   "note": "U range x V range and V range one step on: lines along V.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Along U",
+   "members": [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+   "note": "U range one step on instead: lines along U.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Diagonals",
+   "members": [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41],
+   "note": "Both one step on: diagonals.",
+   "colour": "#c0b0e0"
+  }
+ ]
+}

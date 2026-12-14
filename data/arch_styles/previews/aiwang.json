@@ -1,0 +1,16 @@
+{
+ "id": "aiwang",
+ "hash": "6880fd84ffb8a3a8",
+ "name": "Uyghur aiwang houses",
+ "name_zh": "新疆阿以旺",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "storeys: 4, allows at most 1 (3 over)",
+  "court_gallery: 0, needs at least 4 (4 short)"
+ ],
+ "fit": "style_fit aiwang: 2 of 4 pass\n  FAIL storeys 4 (at most 1) - a single storey; 4, allows at most 1 (3 over)\n  FAIL court_gallery 0 (at least 4) - a veranda of columns round the court; 0, needs at least 4 (4 short)\n  pass roof_pitch 0 (at most 3) - flat earth roofs\n  pass window_ratio 0.0767 (at most 0.12) - blank walls to the street\n",
+ "seconds": 0.02
+}

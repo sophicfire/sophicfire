@@ -1,0 +1,22 @@
+{
+ "id": "halo",
+ "hash": "01c115bcac9bd94a",
+ "name": "Halo ring",
+ "name_zh": "光环戒",
+ "kind": "type",
+ "metal": "Gold 18K white",
+ "passed": 4,
+ "total": 4,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 3.3300000000000001,
+   "carats": 1.252,
+   "stones": 19
+  }
+ ],
+ "seconds": 0.54000000000000004
+}

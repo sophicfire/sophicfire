@@ -1,0 +1,13 @@
+{
+ "id": "christopher-wren",
+ "hash": "30fefee31de6bec1",
+ "name": "Christopher Wren",
+ "name_zh": "克里斯托弗·雷恩",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit christopher-wren: 4 of 4 pass\n  pass roof_pitch 25.7 (at least 20) - a hipped roof\n  pass window_tall 2 (at least 1.8) - tall sash windows\n  pass curved_share 0 (at most 0.05) - flat walls\n  pass eave_overhang 0.937 (at least 0.3) - a stone cornice\n",
+ "seconds": 0.040000000000000001
+}

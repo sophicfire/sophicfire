@@ -1,0 +1,53 @@
+{
+ "id": "n_prod_07_shade",
+ "category": "product",
+ "source": "new (batch 30)",
+ "prompt": "A lampshade surface (open, no caps): a straight loft from a circle of radius 100 at z 0 to a circle of radius 60 at z 150, both centred on the Z axis.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": false,
+    "min": [
+     -100,
+     -100,
+     0
+    ],
+    "size": [
+     200,
+     200,
+     150
+    ],
+    "tol": 0.1,
+    "area": {
+     "value": 78033.01308610408,
+     "rel": 0.005
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Circle 0,0,0 100",
+  "Circle 0,0,150 60",
+  "SelAll",
+  "Loft Style=Straight Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

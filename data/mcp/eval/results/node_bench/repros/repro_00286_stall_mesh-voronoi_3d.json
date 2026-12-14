@@ -1,0 +1,158 @@
+{
+ "why": "STALL",
+ "kinds": [
+  "mesh.voronoi_3d"
+ ],
+ "case_global": 286,
+ "seed": 1,
+ "shrink_tries": 7,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 3,
+     "kind": "mesh.voronoi_3d",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         1e+300,
+         0.001,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "subd.deconstruct",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 2,
+     "kind": "annot.text",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Plane": [
+       {
+        "t": ""
+       }
+      ],
+      "Text": [
+       {
+        "t": "{"
+       }
+      ],
+      "Height": [
+       {
+        "n": 1e+300
+       },
+       {
+        "n": -1e-09
+       },
+       {
+        "n": 10.0
+       },
+       {
+        "n": -1.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "mesh.voronoi_3d",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         1e+300,
+         0.001,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "mesh.tri_remesh",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Geometry": [
+       {
+        "n": 1000000000.0
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Faces",
+     "to": 2,
+     "in": "Text"
+    },
+    {
+     "from": 1,
+     "out": "Areas",
+     "to": 2,
+     "in": "Height"
+    },
+    {
+     "from": 1,
+     "out": "Faces",
+     "to": 2,
+     "in": "Style"
+    },
+    {
+     "from": 1,
+     "out": "Vertices",
+     "to": 3,
+     "in": "Box"
+    },
+    {
+     "from": 3,
+     "out": "Cells",
+     "to": 4,
+     "in": "Geometry"
+    },
+    {
+     "from": 1,
+     "out": "Areas",
+     "to": 4,
+     "in": "Length"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ }
+}

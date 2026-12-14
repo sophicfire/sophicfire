@@ -1,0 +1,93 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): Zaha Hadid's products and furniture as a reference only (her buildings are the arch styles zaha-hadid, -early, -late). Her publicly stated principles and the method of a few well-known works, in our own words; never a product's shape, dimensions, brand or logo. Folds in card 59D2's leftover: late Hadid read as a puffed cushion; this language keeps flow, a thrust from thick to thin and long tapered blades, never a pillow.",
+  "id": "hadid-objects",
+  "parent": "streamline",
+  "about": {
+    "name": "Zaha Hadid objects",
+    "name_zh": "扎哈·哈迪德的产品和家具",
+    "aliases": ["Hadid objects", "Hadid furniture", "Zaha products", "扎哈产品", "扎哈家具", "哈迪德", "Zaha", "Zaha Hadid", "扎哈", "扎哈·哈迪德"],
+    "family": "organic-hard-surface",
+    "period": "2000s-2016",
+    "summary": "Flow with a thrust: a long blade that runs from a thick root to a knife-thin tip, its crisp edges twisting as it sweeps round, never puffed up.",
+    "summary_zh": "带着冲劲的流动：一条长刃，从粗的根部一路收到刀一样薄的尖，利落的边一边扫过去一边扭转，绝不鼓成垫子。",
+    "features": [
+      "a long blade thrusting from a thick root to a knife-thin point",
+      "crisp edges swept along it",
+      "twisted and swept in one movement",
+      "never swollen: tension, not inflation",
+      "white, one material"
+    ],
+    "features_zh": [
+      "长刃从粗根冲到刀一样薄的尖",
+      "利落的边顺着它扫过去",
+      "一个动作里又扭又扫",
+      "从不鼓胀：是张力，不是充气",
+      "白色，一种材料"
+    ],
+    "principles": [
+      "Flow, not swelling: the form is a movement frozen, a sweep from one end to the other; a fat, pillow-like mass is the opposite of it.",
+      "A thrust from thick to thin: every piece starts heavy at its root and runs out to a sharp, thin tip.",
+      "Long tapered blades with crisp edges: the edges are lines of energy and stay sharp along the whole sweep.",
+      "Twist and sweep together: the section turns as it travels, so light runs along the edges in long spirals.",
+      "Seamless and monolithic: one material, one colour, high gloss or lacquer; no joints, no fixings in sight."
+    ],
+    "references": ["Zaha Hadid", "Patrik Schumacher (parametricism, public texts)"],
+    "keywords": ["Zaha Hadid", "Hadid", "flow", "blade", "thrust", "taper", "twist", "sweep", "parametric", "扎哈", "哈迪德", "流动", "刃", "冲劲", "收尖", "扭转"],
+    "related": ["streamline", "automotive-surface", "ross-lovegrove"],
+    "differs_from": [
+      "against streamline: the parent is soft all over with seams across; here the edges stay crisp blades, the section twists and the tip runs out knife-thin.",
+      "against ross-lovegrove: there a soft bone-like body opened by graded holes; here a closed blade with sharp edges and a strong thrust from thick to thin.",
+      "against the late Hadid buildings as card 59D2 found them (a puffed cushion): here nothing swells; the mass only thins and sweeps."
+    ],
+    "works": [
+      {"name": "Sculptural tables and benches (2000s)", "by": "Zaha Hadid", "features": ["a top that flows down into its support in one sweep", "the support thinning to a sharp edge where it meets the floor"]},
+      {"name": "Shelving and furniture as flowing strata (2000s)", "by": "Zaha Hadid", "features": ["layers that peel apart and run as long tapering blades"]},
+      {"name": "Vessels and tableware (2000s-2010s)", "by": "Zaha Hadid", "features": ["blades twisting round a centre, each running from thick to a knife edge"]}
+    ],
+    "sources": ["public exhibition catalogues of Zaha Hadid's design work", "Patrik Schumacher's public texts on parametricism"]
+  },
+  "massing": {
+    "base": "box",
+    "proportion": [4.6, 1.4, 1],
+    "strength": 0.75,
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "long", "note": "toward a long blade"},
+      {"op": "chamfer", "name": "blade edges", "on": "long", "size": 0.42, "note": "the long edges cut to a knife section: the edges that will carry the sweep"},
+      {"op": "taper", "name": "thrust", "scale": 0.14, "note": "the thrust from a thick root to a knife-thin tip"},
+      {"op": "twist", "name": "sweep twist", "angle": 40, "note": "the section turns as it travels"},
+      {"op": "bend", "name": "sweep", "angle": 20, "note": "the whole blade sweeps round"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0.6,
+    "kind": "chamfer",
+    "tiers": 0,
+    "first": 0,
+    "ratio": 1,
+    "min_radius": 0,
+    "continuity": "G1"
+  },
+  "seams": {
+    "density": "none",
+    "zone": "none"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "mirror",
+    "texture": "smooth",
+    "colour": "#f2f2f0",
+    "prompt": "high-gloss white lacquer or polished resin, long spiralling highlights along crisp twisting edges, a sharp thin tip, gallery light, sense of speed"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "end_taper", "max": 0.35, "what": "a thrust from a thick root to a thin tip", "what_zh": "从粗根到细尖的冲劲"},
+      {"measure": "elongation", "min": 3, "what": "a long blade", "what_zh": "长刃"},
+      {"measure": "fillet_share", "max": 0.05, "what": "not puffed: no pillow-like rounding", "what_zh": "不鼓：没有垫子一样的倒圆"},
+      {"measure": "feature_lines", "min": 2, "what": "crisp edges running the length", "what_zh": "贯通全长的利落边"},
+      {"measure": "planar_share", "max": 0.3, "what": "twisted and swept, not flat", "what_zh": "扭转、扫过，不是平的"}
+    ]
+  }
+}

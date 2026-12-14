@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ClearUndo: the undo arrow, a red cross at the lower right (the history thrown away) -->
+  <path d="M7 7.5 H13 A4.5 4.5 0 0 1 13 16.5 H9" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 3.5 L3 7.5 L7 11.5" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.5 15.5 L21.5 21.5 M21.5 15.5 L15.5 21.5" stroke="#D64545" stroke-width="2" stroke-linecap="round"/>
+</svg>

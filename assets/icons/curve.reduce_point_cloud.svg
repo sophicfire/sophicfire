@@ -1,0 +1,48 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ReducePointCloud: a dense patch of ink points on the left, a blue arrow, a sparse patch on the right -->
+  <rect x="8.08" y="12.81" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="1.55" y="9.38" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="7.21" y="11.62" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="5.19" y="9.64" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="7.39" y="8.66" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="2.40" y="11.11" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="1.33" y="12.99" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="8.27" y="11.47" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="4.21" y="16.31" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="8.23" y="7.04" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="3.02" y="16.01" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="4.10" y="15.48" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="1.89" y="6.39" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="4.75" y="9.04" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="5.18" y="16.96" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="3.11" y="11.93" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="4.68" y="14.32" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="4.66" y="5.36" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="2.51" y="16.17" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="3.51" y="15.03" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="6.39" y="12.83" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="3.12" y="17.08" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="4.50" y="17.06" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="3.05" y="16.45" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="7.38" y="12.88" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="4.28" y="6.27" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="7.24" y="9.37" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="6.26" y="6.17" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="7.58" y="6.79" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="8.42" y="9.51" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="5.48" y="9.21" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="5.89" y="5.61" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="3.92" y="17.41" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="1.92" y="13.46" width="1.4" height="1.4" fill="#2B2F36"/>
+  <rect x="17.0" y="5.5" width="1.6" height="1.6" fill="#2B2F36"/>
+  <rect x="20.5" y="7.5" width="1.6" height="1.6" fill="#2B2F36"/>
+  <rect x="17.8" y="10.5" width="1.6" height="1.6" fill="#2B2F36"/>
+  <rect x="21.0" y="12.5" width="1.6" height="1.6" fill="#2B2F36"/>
+  <rect x="17.2" y="15.0" width="1.6" height="1.6" fill="#2B2F36"/>
+  <rect x="20.2" y="17.5" width="1.6" height="1.6" fill="#2B2F36"/>
+  <rect x="18.5" y="19.5" width="1.6" height="1.6" fill="#2B2F36"/>
+  <path d="M10.6 12 H14.2" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M13.6 9.6 L16.2 12 L13.6 14.4 Z" fill="#1F6FEB"/>
+</svg>

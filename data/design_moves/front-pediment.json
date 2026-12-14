@@ -1,0 +1,98 @@
+{
+  "id": "front-pediment",
+  "name": "A front pediment",
+  "name_zh": "山花",
+  "what": "Sets a pediment, a low triangular or segmental gable, over the front's middle bays.",
+  "what_zh": "在正立面中间几个开间上加一个三角形或弧形的山花。",
+  "found_by": {
+    "effect": [
+      "正门上方一个三角形山花",
+      "古典的正立面",
+      "a triangular pediment over the entrance",
+      "a classical front"
+    ],
+    "situation": [
+      "政府、学校、银行",
+      "古典风格",
+      "a civic building, school or bank",
+      "a classical style"
+    ],
+    "problem": [
+      "入口不够突出",
+      "要庄重的正面",
+      "the entrance does not stand out",
+      "a dignified face"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "public",
+      "house"
+    ],
+    "storeys": [
+      1,
+      8
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "pediment",
+      "shape": {
+        "one_of": [
+          "triangle",
+          "segmental"
+        ]
+      },
+      "width": [
+        0.35,
+        0.5
+      ],
+      "pitch": [
+        15,
+        22
+      ],
+      "depth": [
+        0.8,
+        1.2
+      ]
+    }
+  ],
+  "fixed": [
+    "山花居中",
+    "the pediment centred"
+  ],
+  "pairs_with": [
+    "central-dome",
+    "street-arcade"
+  ],
+  "conflicts_with": [
+    "folded-plate-roof",
+    "thin-roof-on-slim-columns"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "pediment",
+      "min": 1,
+      "what": "a pediment over the front",
+      "what_zh": "正立面有山花"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Villa Foscari (La Malcontenta)",
+      "architects": "Andrea Palladio",
+      "year": 1560,
+      "learned": "A temple front on a house: the pediment says where the centre and the way in are."
+    }
+  ]
+}

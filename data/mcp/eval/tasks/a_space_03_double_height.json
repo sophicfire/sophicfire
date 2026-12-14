@@ -1,0 +1,233 @@
+{
+ "id": "a_space_03_double_height",
+ "judgement": true,
+ "prompt": "A two-storey house 12000 x 8000 from the origin, shown by its floor slabs and rooms (no walls): slabs 200 thick covering the plan with their tops at z 0, 3200 and 6400 (the last is the roof). The living room is double height: Model each room as its own closed box named 'Room <name>' (for example 'Room Living'), filling the room's clear floor area from its floor up to its ceiling. 'Room Living' is at least 30 m2 and runs from the ground floor (z 0) up to the roof slab's underside, so the first-floor slab must be cut away over it (a hole in it, or a slab that stops short of the living room: either counts; nothing may reach into a room). On the first floor, a 'Room Gallery' (at least 2400 wide, floor at 3200, 2800 high) looks into the living room: it stands right beside it with no wall between (touching it). On the ground floor a 'Room Kitchen' (at least 9 m2, 3000 high).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "storeys": [
+   {
+    "label": "slab tops at 0, 3200, 6400",
+    "of": {
+     "size_range": [
+      [
+       3000,
+       12001
+      ],
+      [
+       3000,
+       8001
+      ],
+      [
+       199,
+       201
+      ]
+     ],
+     "max_range": [
+      [
+       null,
+       12001
+      ],
+      [
+       null,
+       8001
+      ],
+      null
+     ],
+     "min_range": [
+      [
+       -1,
+       null
+      ],
+      [
+       -1,
+       null
+      ],
+      null
+     ]
+    },
+    "at": "max",
+    "count": 3,
+    "height": [
+     3199,
+     3201
+    ]
+   }
+  ],
+  "objects": [
+   {
+    "label": "double-height living room up to the roof slab",
+    "name_matches": "^room living",
+    "plan_area": [
+     30,
+     null
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "max_range": [
+     null,
+     null,
+     [
+      6199.5,
+      6200.5
+     ]
+    ]
+   },
+   {
+    "label": "gallery on the first floor",
+    "name_matches": "^room gallery",
+    "plan_short": [
+     2400,
+     null
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      3199.5,
+      3200.5
+     ]
+    ],
+    "size_range": [
+     null,
+     null,
+     [
+      2799.5,
+      2800.5
+     ]
+    ]
+   },
+   {
+    "label": "kitchen on the ground floor",
+    "name_matches": "^room kitchen",
+    "plan_area": [
+     9,
+     null
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ]
+   }
+  ],
+  "adjacent": [
+   {
+    "label": "gallery open to the living room (touching it)",
+    "a": {
+     "name_matches": "^room gallery"
+    },
+    "b": {
+     "name_matches": "^room living"
+    },
+    "gap": [
+     -0.5,
+     0.5
+    ],
+    "shared": [
+     2400,
+     null
+    ]
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 0,0,-200 12000,8000,-200 200",
+  "Box 0,0,3000 12000,8000,3000 200",
+  "Box 0,0,6200 12000,8000,6200 200",
+  "Box 0,0,2990 6000,5000,2990 220",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 0,0,0 6000,5000,0 6200",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 6,
+    "name": "Room Living"
+   }
+  },
+  "Box 6000,0,3200 9000,5000,3200 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 7,
+    "name": "Room Gallery"
+   }
+  },
+  "Box 6200,0,0 12000,5000,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 8,
+    "name": "Room Kitchen"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "wrong": [
+  "Box 0,0,-200 12000,8000,-200 200",
+  "Box 0,0,3000 12000,8000,3000 200",
+  "Box 0,0,6200 12000,8000,6200 200",
+  "Box 0,0,0 6000,5000,0 6200",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 4,
+    "name": "Room Living"
+   }
+  },
+  "Box 6000,0,3200 9000,5000,3200 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 5,
+    "name": "Room Gallery"
+   }
+  },
+  "Box 6200,0,0 12000,5000,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 6,
+    "name": "Room Kitchen"
+   }
+  }
+ ]
+}

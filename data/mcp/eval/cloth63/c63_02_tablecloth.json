@@ -1,0 +1,61 @@
+{
+ "id": "c63_02_tablecloth",
+ "category": "cloth63",
+ "source": "card 63D (docs/commands/batch63_pattern_cloth.md)",
+ "budget": 10,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里有一张方桌（物体 1 是 1000 × 1000 的桌面，顶面高 740，下面四条腿）。把一块 1500 × 1500 的方桌布盖到桌子上：让它落下来搭在桌面上、四边自然垂下，结果留在模型里。",
+ "setup": [
+  "Box -500,-500,700 500,500,700 40",
+  "Box -485,-485,0 -435,-435,0 700",
+  "Box 435,-485,0 485,-435,0 700",
+  "Box 435,435,0 485,485,0 700",
+  "Box -485,435,0 -435,485,0 700",
+  "SelNone"
+ ],
+ "reference": [
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "桌布",
+    "rect": [
+     1500,
+     1500
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "桌布",
+    "force": -150
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "桌布",
+    "at": [
+     0,
+     0,
+     780
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "seconds": 70
+   }
+  }
+ ]
+}

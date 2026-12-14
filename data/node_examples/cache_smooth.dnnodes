@@ -1,0 +1,90 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     }
+    ],
+    "X Count": [
+     {
+      "i": 2
+     }
+    ],
+    "Y": [
+     {
+      "n": 10
+     }
+    ],
+    "Y Count": [
+     {
+      "i": 2
+     }
+    ],
+    "Z": [
+     {
+      "n": 6
+     }
+    ],
+    "Z Count": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "box"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "cache:190cac36e635d8d4",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "cache",
+    "subnet.graph": "{\"format\":\"dnurbs-nodes\",\"version\":3,\"lengths\":\"model\",\"nodes\":[{\"id\":1,\"kind\":\"subnet.in\",\"x\":0,\"y\":0,\"props\":{\"name\":\"Mesh\",\"type\":\"Any\"}},{\"id\":2,\"kind\":\"mesh.catmull_clark\",\"x\":260,\"y\":0,\"values\":{\"Level\":[{\"i\":4}]},\"props\":{\"name\":\"smooth\"}},{\"id\":3,\"kind\":\"subnet.out\",\"x\":520,\"y\":0,\"props\":{\"name\":\"Smooth\",\"type\":\"Any\"}}],\"links\":[{\"from\":1,\"out\":\"Value\",\"to\":2,\"in\":\"Mesh\"},{\"from\":2,\"out\":\"Mesh\",\"to\":3,\"in\":\"Value\"}],\"groups\":[]}",
+    "subnet.ports": "{\"in\":[{\"name\":\"Mesh\",\"type\":\"Any\",\"node\":1}],\"out\":[{\"name\":\"Smooth\",\"type\":\"Any\",\"node\":3}]}"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "panel",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "status"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 2,
+   "in": "Mesh"
+  },
+  {
+   "from": 2,
+   "out": "Status",
+   "to": 3,
+   "in": "Data"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Slow work in a cache",
+   "members": [1, 2, 3],
+   "note": "Double-click the block to see the smoothing inside; Status says whether it read the file.",
+   "colour": "#9db6d8"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.shape_curve (card DCUT-4): Curve: a smooth red curve through clicked points (a NURBS curve) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <rect x="3" y="3" width="18" height="18" rx="2" fill="#EEF0EE" stroke="#17191C" stroke-width="1" stroke-linejoin="round"/><path d="M5.5 16 C7 6 12 6 12.5 12 S17.5 18 18.5 7.5" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.4" y="14.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><rect x="11.4" y="10.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><rect x="17.4" y="6.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/>
+</svg>

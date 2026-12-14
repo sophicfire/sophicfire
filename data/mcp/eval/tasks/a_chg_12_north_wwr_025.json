@@ -1,0 +1,249 @@
+{
+ "id": "a_chg_12_north_wwr_025",
+ "category": "architecture",
+ "aspect": "solid_void",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This one-storey house (14000 x 6000, +Y is north) is modelled with DNURBS's architecture objects: walls, rooms, doors and windows. Its three rooms lie in a row from west to east: Living, Study, Bedroom. Bring the north facade's window-to-wall ratio down to 0.25, keeping the number of windows; leave the other facades as they are.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 1,
+    "storey_height": 3000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      14000,
+      6000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      5000,
+      200
+     ],
+     [
+      5000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      10000,
+      200
+     ],
+     [
+      10000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     2500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Study",
+    "use": "study",
+    "at": [
+     7500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bedroom",
+    "use": "bedroom",
+    "at": [
+     12000,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Living",
+    "side": "S",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Living",
+     "Study"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Study",
+     "Bedroom"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "S",
+    "wwr": 0.3,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "N",
+    "wwr": 0.4,
+    "height": 1500,
+    "sill": 900
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "facades[N].wwr",
+    "range": [
+     0.24,
+     0.26
+    ]
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "facades[N].windows"
+   },
+   {
+    "path": "facades[S].wwr",
+    "tol": 0.002
+   },
+   {
+    "path": "facades[E].wwr",
+    "tol": 0.002
+   },
+   {
+    "path": "facades[W].wwr",
+    "tol": 0.002
+   },
+   {
+    "path": "rooms[*].daylight",
+    "label": "every room's daylight"
+   },
+   {
+    "path": "rooms[*].area_m2",
+    "except": [],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "ids": [
+     18,
+     19,
+     20
+    ],
+    "params": {
+     "width": 2333.33
+    }
+   }
+  }
+ ],
+ "reference_plain": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  "ArchSet Width=2333.33"
+ ],
+ "reference_intent": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "N",
+    "wwr": 0.25
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "kind": "window",
+    "params": {
+     "width": 2333.33
+    }
+   }
+  }
+ ],
+ "notes": "Wrong: every window narrowed, the south ones too. Card 36A: reference_intent makes the change with the new intents (1 call)."
+}

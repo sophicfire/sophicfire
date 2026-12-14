@@ -1,0 +1,121 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "peretti",
+ "parent": "organic",
+ "about": {
+  "name": "After Elsa Peretti (principles)",
+  "name_zh": "参考 Elsa Peretti（原则）",
+  "kind": "style",
+  "group": "designers",
+  "period": "1970-2000",
+  "region": "Italy and America",
+  "aliases": [
+   "peretti",
+   "elsa peretti",
+   "佩雷蒂"
+  ],
+  "summary": "The principles Elsa Peretti spoke for, not her pieces: one smooth sensual form taken from nature and the body, a single continuous surface, polished silver treated as precious; nothing added.",
+  "summary_zh": "取 Elsa Peretti 公开说过的原则，不取她的作品：一个从自然和身体来的光滑而有感觉的形，一个连续的面，抛光的银当作珍贵的材料；什么也不加。",
+  "features": [
+   "one smooth continuous form, softly swelling and thinning",
+   "polished to a liquid shine",
+   "no stone (or one tiny one), no texture, no ornament",
+   "asymmetric, made to sit on the body"
+  ],
+  "features_zh": [
+   "一个光滑连续的形，柔和地鼓起又变薄",
+   "抛光到像液体",
+   "没有石头（或一颗很小的），没有肌理，没有装饰",
+   "不对称，为贴着身体而做"
+  ],
+  "principles": [
+   "Simple forms that last: a jewel should feel good on the body and in the hand.",
+   "Silver can be as precious as gold if the form is right."
+  ],
+  "principles_zh": [
+   "耐久的简单形：首饰戴在身上、拿在手里都要舒服。",
+   "形对了，银可以和金一样珍贵。"
+  ],
+  "references": [
+   "Elsa Peretti (1940-2021), Italian jewellery designer: her stated principles (reference only; no piece or named design reproduced)"
+  ],
+  "keywords": [
+   "peretti",
+   "organic",
+   "smooth",
+   "silver",
+   "sensual",
+   "fluid",
+   "佩雷蒂",
+   "光滑",
+   "有机"
+  ],
+  "related": [
+   "minimal",
+   "organic",
+   "belperron"
+  ],
+  "differs_from": [
+   "against minimal: a full swelling form, not an empty line with a stone",
+   "against organic: one single smooth form, not many nodules melted together",
+   "against belperron: polished silver, nothing set in it; not matt gold studded with stones"
+  ],
+  "differs_from_zh": [
+   "对极简：饱满鼓起的形，不是空的线加一颗石",
+   "对有机风格：只有一个光滑的形，不是很多鼓包熔在一起",
+   "对 Belperron：抛光的银，什么也不镶；不是嵌满石头的哑光金"
+  ],
+  "typical": [
+   "pendants 20-40 mm, cuffs shaped to the wrist, rings; sections 1.5-5 mm"
+  ],
+  "typical_zh": [
+   "20–40 毫米的吊坠、贴合手腕的宽镯、戒指；截面 1.5–5 毫米"
+  ],
+  "materials": [
+   "sterling silver, highly polished; 18K gold; occasionally a tiny diamond"
+  ],
+  "materials_zh": [
+   "925 银，高度抛光；18K 金；偶尔一颗很小的钻"
+  ]
+ },
+ "piece": {
+  "metal": "Ag925"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "mass",
+    "shape": "loop",
+    "height": 2.6,
+    "size": 0.95
+   },
+   {
+    "move": "finish",
+    "finish": "polished",
+    "parts": "all"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "depth",
+    "min": 1.97,
+    "what": "deep: the metal stands at least 1.97 mm",
+    "what_zh": "厚：金属立起 ≥ 1.97 毫米"
+   },
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "at most 0 stones",
+    "what_zh": "最多 0 颗石头"
+   },
+   {
+    "measure": "open_share",
+    "max": 0.09,
+    "what": "closed: at most 0.09 of the outline open",
+    "what_zh": "封闭：外轮廓里开口 ≤ 0.09"
+   }
+  ]
+ }
+}

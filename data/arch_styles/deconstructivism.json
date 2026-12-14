@@ -1,0 +1,159 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "deconstructivism",
+  "parent": "modernist",
+  "about": {
+    "name": "Deconstructivism (broken and colliding volumes)",
+    "name_zh": "解构主义（破碎、相撞的体块）",
+    "period": "1982-2005",
+    "region": "International",
+    "summary": "The box disturbed: blocks slipped and cantilevered off each other, corners cut away, mixed glazing and dark metal skins, no single order holding it together.",
+    "summary_zh": "被搅乱的盒子：体块彼此错开、挑出，转角被切掉，玻璃和深色金属表皮混在一起，没有一个统一的秩序。",
+    "principles": [
+      "Instability on purpose: volumes that slide, tilt, cantilever and collide rather than stack.",
+      "Fragmentation: the building as several pieces with their own geometries, cut and overlapping.",
+      "Skins of metal and glass that do not tell where floors and structure are.",
+      "Drawn from early Soviet avant-garde compositions and from critical theory, not from function."
+    ],
+    "architects": [
+      "Zaha Hadid (early)",
+      "Frank Gehry",
+      "Daniel Libeskind",
+      "Rem Koolhaas (OMA)",
+      "Bernard Tschumi",
+      "Peter Eisenman",
+      "Coop Himmelb(l)au",
+      "Morphosis"
+    ],
+    "keywords": [
+      "deconstructivism",
+      "deconstruction",
+      "deconstructivist",
+      "fragmented",
+      "colliding",
+      "tilted",
+      "解构主义",
+      "解构",
+      "破碎",
+      "相撞"
+    ],
+    "related": [
+      "constructivism",
+      "parametric",
+      "expressionism"
+    ],
+    "works": [
+      {
+        "name": "Vitra Fire Station",
+        "year": "1993",
+        "place": "Weil am Rhein",
+        "features": [
+          "Sharp concrete planes like frozen motion, a canopy shooting out at an angle"
+        ]
+      },
+      {
+        "name": "Jewish Museum",
+        "year": "2001",
+        "place": "Berlin",
+        "features": [
+          "A zigzag plan in zinc cladding cut by slashed windows, voids running through it"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.12
+          }
+        }
+      },
+      {
+        "name": "Rooftop Remodeling Falkestrasse",
+        "year": "1988",
+        "place": "Vienna",
+        "features": [
+          "A wing of glass and steel tearing out of a traditional roof"
+        ]
+      },
+      {
+        "name": "Parc de la Villette follies",
+        "year": "1987",
+        "place": "Paris",
+        "features": [
+          "Red steel follies on a point grid, each a cube taken apart differently"
+        ]
+      }
+    ],
+    "sources": [
+      "The 1988 exhibition on deconstructivist architecture as described in histories, and writings by the architects (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.8,
+    "ground_height": 4.5,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "slab": 0.3
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "shards",
+      "count": 6,
+      "angle": 22,
+      "overshoot": 0.3,
+      "variation": 0.85,
+      "seed": 5
+    }
+  },
+  "composition": {
+    "window": "S=curtain N=ribbon E=punched W=curtain",
+    "window_ratio": 0.4,
+    "corners": "window",
+    "vertical_align": false
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 3.0,
+    "list": [
+      "perforated-panel"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "zinc and dark metal",
+      "colour": "#5c6166"
+    },
+    "metal": {
+      "name": "perforated zinc",
+      "colour": "#80868b"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3e4c55",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2a2c2f"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#b1aea8"
+    },
+    "canopy": {
+      "name": "red steel",
+      "colour": "#b32d2a"
+    },
+    "roof": {
+      "name": "zinc",
+      "colour": "#7c8186"
+    },
+    "prompt": "colliding volumes of zinc, glass and perforated metal, sharp cantilevers and cut corners, dramatic low sun"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

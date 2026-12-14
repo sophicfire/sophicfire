@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Contour: an ink-outlined hill with evenly spaced blue level lines round it -->
+  <path d="M2 20 C5 19 7 6 12 5 C17 6 19 19 22 20 Z" fill="#FFFFFF" fill-opacity="0.6" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M4.6 17 H19.4 M6.6 13 H17.4 M8.6 9 H15.4" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,64 @@
+{
+ "id": "n_arch_01_wall_door",
+ "category": "architecture",
+ "source": "new (batch 30)",
+ "prompt": "A wall 5000 long along X from the origin, 200 thick (y 0..200) and 3000 high, with a door opening 900 wide and 2100 high whose left side is 500 from the wall's start (x 500..1400), going right through the wall.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     5000,
+     200,
+     3000
+    ],
+    "tol": 1,
+    "volume": {
+     "value": 2622000000,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 5000,200,0 3000",
+  "Box 500,-10,-10 1400,210,-10 2110",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

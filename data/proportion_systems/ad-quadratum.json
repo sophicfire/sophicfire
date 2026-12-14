@@ -1,0 +1,19 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data (schema.json).",
+  "id": "ad-quadratum",
+  "name": "Ad quadratum",
+  "name_zh": "方形法",
+  "aliases": ["quadratum", "rotated-square", "方形作图"],
+  "family": "construction",
+  "summary": "Squares inscribed in squares, each turned 45 degrees with its corners on the midpoints of the one around it: each is 1/sqrt 2 of the last. Medieval masons set out plans, sections and pinnacles this way.",
+  "summary_zh": "正方形里套正方形，每个转 45°，顶点在外面那个的边中点上，边长依次是上一个的 1/√2。中世纪石匠用它定平面、剖面和尖塔。",
+  "principle": "Start from a square on the governing width; join the midpoints of its sides for the next square; repeat. Heights and widths read off the nested squares relate as powers of sqrt 2.",
+  "ratios": [
+    {"name": "√2", "value": 1.4142135624, "what": "a square's diagonal over its side; one nested square to the next"},
+    {"name": "1:1", "value": 1.0, "what": "the governing square"},
+    {"name": "1:2", "value": 2.0, "what": "two nested steps"}
+  ],
+  "generate": {"kind": "ad_quadratum", "levels": 4},
+  "sources": ["Villard de Honnecourt's portfolio (13th c.); Mathes Roriczer, booklet on the right shape of pinnacles (1486); both public"],
+  "notes": ["A section set out ad quadratum has its levels at 1/4, 1/2, 3/4 and 1 of the governing width, and at 1/2 ± 1/(2√2)."]
+}

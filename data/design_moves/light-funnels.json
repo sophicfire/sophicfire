@@ -1,0 +1,95 @@
+{
+  "id": "light-funnels",
+  "index": 53,
+  "name": "Light from funnels above",
+  "name_zh": "漏斗天光",
+  "what": "Lets light in only from above, through skylights that flare down into the rooms, or a whole interior narrowing up to one opening.",
+  "what_zh": "光只从上面来：天窗往下喇叭形张开，或整个内腔向上收成漏斗，顶上一个口。",
+  "found_by": {
+    "effect": [
+      "里面收成一个漏斗，顶上一个圆口进光",
+      "每个圆房间顶上一个喇叭形天窗",
+      "没有窗，只有顶光",
+      "a cone of stone narrowing up to one oculus",
+      "light only from above, no windows"
+    ],
+    "situation": [
+      "礼拜堂、墓地小堂、冥想室",
+      "林中的小神社",
+      "a chapel or a cemetery chapel",
+      "a small shrine or meditation room in the woods"
+    ],
+    "problem": [
+      "不要侧窗，只要顶光",
+      "要安静、向上的感觉",
+      "no side windows, only light from above",
+      "a quiet room that lifts the eye"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion",
+      "low",
+      "public"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any",
+      "forest",
+      "campus"
+    ]
+  },
+  "steps": [],
+  "fixed": [
+    "侧墙基本不开窗",
+    "the side walls almost blind"
+  ],
+  "pairs_with": [
+    "thick-walls-deep-windows",
+    "layered-stone-courses"
+  ],
+  "conflicts_with": [
+    "second-glass-skin",
+    "scattered-windows"
+  ],
+  "check": [
+    {
+      "measure": "window_ratio",
+      "max": 0.1,
+      "what": "almost no side windows",
+      "what_zh": "几乎没有侧窗"
+    }
+  ],
+  "status": "needs_op",
+  "missing": [
+    {
+      "op": "funnel",
+      "what": "a cone or pyramid void from a room (or the whole inside) up to a small top opening",
+      "cases": 4
+    }
+  ],
+  "workaround": "For the tapering outside use massing taper; cut the inside with a Cone or a Loft of two outlines and BooleanDifference; keep the walls blind (layered-stone-courses or thick walls).",
+  "workaround_zh": "外形收分用 massing.ops taper；内腔用 Cone 或两个截面 Loft 后 BooleanDifference；侧墙不开窗（片石或厚墙）。",
+  "cases": [
+    {
+      "name": "Loyola University Chapel",
+      "architects": "Trahan Architects",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1041496/loyola-university-chapel-trahan-architects",
+      "learned": "Each round room lit by one funnel skylight over its centre; no windows."
+    },
+    {
+      "name": "The Chapel",
+      "architects": "Berger Parkkinen + Architects",
+      "year": 2022,
+      "url": "https://www.archdaily.com/1034229/the-chapel-berger-parkkinen-plus-architects",
+      "learned": "The inside narrows far more than the tapering outside, up to one opening."
+    }
+  ]
+}

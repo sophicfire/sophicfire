@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Sketch display mode (DNURBS's own): a light box with a thick ink outline and thin inner edges, standing on a grey ground under a light-blue sky -->
+  <rect x="1" y="1" width="22" height="13" rx="2" fill="#CFE3F1"/>
+  <rect x="1" y="14" width="22" height="9" rx="2" fill="#D6D6CF"/>
+  <path d="M4 10 L12 6 L20 10 V18 L12 22 L4 18 Z" fill="#FAF8F2"/>
+  <path d="M4 10 L12 14 L20 10 L12 6 Z" fill="#FFFFFF"/>
+  <path d="M12 14 L20 10 V18 L12 22 Z" fill="#E4E2DC"/>
+  <path d="M4 10 L12 14 L20 10 M12 14 V22" fill="none" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M4 10 L12 6 L20 10 V18 L12 22 L4 18 Z" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linejoin="round"/>
+</svg>

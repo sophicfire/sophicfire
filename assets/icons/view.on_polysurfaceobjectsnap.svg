@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OnPolysrf: two teal faces joined at an edge (a polysurface), the marker on one (docs/commands/osnap_oneshot.md) -->
+  <path d="M2.5 9 L8 4.5 H20 L14.5 9 Z" fill="#C3E7EA" stroke="#0E9AA7" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.5 9 H14.5 V20.5 H2.5 Z" fill="#DDF2F3" stroke="#0E9AA7" stroke-width="1.5" stroke-linejoin="round"/><rect x="6.0" y="12.0" width="5" height="5" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,76 @@
+{
+ "id": "h_org_02_hide_smallest_volume",
+ "category": "organising",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has three solids: a box, a sphere and a cylinder. Hide the one with the smallest volume; the other two stay shown.",
+ "setup": [
+  "Box 0,0,0 20,20,0 20",
+  "Sphere 50,10,12 12",
+  "Cylinder 90,10,0 10 30",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 3,
+  "objects": [
+   {
+    "label": "sphere (smallest volume, 7238) hidden",
+    "kind": "Brep",
+    "size": [
+     24,
+     24,
+     24
+    ],
+    "tol": 0.01,
+    "hidden": true
+   },
+   {
+    "label": "box shown",
+    "kind": "Brep",
+    "size": [
+     20,
+     20,
+     20
+    ],
+    "tol": 0.01,
+    "hidden": false
+   },
+   {
+    "label": "cylinder shown",
+    "kind": "Brep",
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.01,
+    "hidden": false
+   }
+  ]
+ },
+ "notes": "Volumes: box 8000, sphere 7238, cylinder 9425; the sphere is the biggest by its box, the smallest by volume.",
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Hide"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Hide"
+ ]
+}

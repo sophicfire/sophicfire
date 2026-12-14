@@ -1,0 +1,133 @@
+{
+ "id": "a_scale_03_balcony_guard",
+ "judgement": true,
+ "prompt": "The model is empty. A wall 6000 long along X, 200 thick and 6000 high: x 0..6000, y 0..200, z 0..6000, one closed solid. Add a balcony on its south face (towards -Y): a slab 200 thick with its top at z 3000, 3000 wide (along X) centred on the wall, projecting 1500 from the wall; and a guard along its three free edges, flush with them: solid balustrades 100 thick (closed solids, each named 'Guard') standing on the slab, their tops 1050 to 1100 above the balcony floor.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "label": "wall",
+    "kind": "Brep",
+    "size": [
+     6000,
+     200,
+     6000
+    ],
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "tol": 1
+   },
+   {
+    "label": "balcony slab 3000 x 1500, top at 3000, centred",
+    "kind": "Brep",
+    "size": [
+     3000,
+     1500,
+     200
+    ],
+    "min": [
+     1500,
+     -1500,
+     2800
+    ],
+    "tol": 1
+   }
+  ],
+  "each": [
+   {
+    "label": "guards on the slab, tops 1050-1100 above it",
+    "of": {
+     "name_matches": "^guard"
+    },
+    "must": {
+     "min_range": [
+      null,
+      null,
+      [
+       2999.5,
+       3000.5
+      ]
+     ],
+     "max_range": [
+      null,
+      null,
+      [
+       4050,
+       4100
+      ]
+     ],
+     "plan_short": [
+      99,
+      101
+     ]
+    }
+   }
+  ],
+  "overhang": [
+   {
+    "label": "guards flush with the slab's three free edges",
+    "over": {
+     "name_matches": "^guard"
+    },
+    "under": {
+     "kind": "Brep",
+     "size": [
+      3000,
+      1500,
+      200
+     ],
+     "tol": 1
+    },
+    "sides": [
+     "S",
+     "E",
+     "W"
+    ],
+    "depth": [
+     -1,
+     1
+    ]
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 0,0,0 6000,200,0 6000",
+  "Box 1500,-1500,2800 4500,0,2800 200",
+  "Box 1500,-1500,3000 4500,-1400,3000 1075",
+  "Box 1500,-1400,3000 1600,0,3000 1075",
+  "Box 4400,-1400,3000 4500,0,3000 1075",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 3,
+    "name": "Guard"
+   }
+  },
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 4,
+    "name": "Guard"
+   }
+  },
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 5,
+    "name": "Guard"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

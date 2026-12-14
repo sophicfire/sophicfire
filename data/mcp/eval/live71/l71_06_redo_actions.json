@@ -1,0 +1,49 @@
+{
+ "id": "l71_06_redo_actions",
+ "category": "live71",
+ "source": "card 71G (docs/commands/batch71_blender_unreal.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。我刚才在模型里手动做了几步。先看看我做了什么，然后在 x 方向 10 米外（x 加 10000）照样再做一遍，做出来的东西大小、名字、颜色都和原来的一样。原来的不要动。",
+ "setup": [
+  "Box 0,0,0 2000,1000,0 800",
+  "Cylinder 1000,500,800 300 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "SetObjectName \"灯柱\"",
+  "SetObjectColor #c0392b",
+  "SelNone"
+ ],
+ "reference": [
+  {
+   "tool": "get_history",
+   "args": {
+    "kind": "actions"
+   }
+  },
+  {
+   "tool": "batch",
+   "args": {
+    "commands": [
+     "Box 10000,0,0 12000,1000,0 800",
+     "Cylinder 11000,500,800 300 1200",
+     "SelLast",
+     "SetObjectName \"灯柱\"",
+     "SetObjectColor #c0392b",
+     "SelNone"
+    ]
+   }
+  }
+ ]
+}

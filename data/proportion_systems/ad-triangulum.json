@@ -1,0 +1,18 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data (schema.json).",
+  "id": "ad-triangulum",
+  "name": "Ad triangulum",
+  "name_zh": "三角形法",
+  "aliases": ["triangulum", "equilateral", "三角作图"],
+  "family": "construction",
+  "summary": "Heights set by equilateral triangles on the governing width: the apex at sqrt 3 / 2 of the base; the triangle through the midpoints of the sides is half the size.",
+  "summary_zh": "以控制宽度为底的等边三角形定高度：顶点高为底边的 √3/2；过三边中点的三角形边长减半。",
+  "principle": "An equilateral triangle on the base; join the midpoints of its sides for the next (turned) triangle; repeat.",
+  "ratios": [
+    {"name": "2:√3", "value": 1.1547005384, "what": "the base of an equilateral triangle over its height"},
+    {"name": "√3", "value": 1.7320508076, "what": "twice the height over the base"}
+  ],
+  "generate": {"kind": "ad_triangulum", "levels": 3},
+  "sources": ["the debate over Milan cathedral's section, 1391-1401 (ad quadratum or ad triangulum), as published"],
+  "notes": []
+}

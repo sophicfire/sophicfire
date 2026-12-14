@@ -1,0 +1,130 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "qing-official",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Qing official style",
+    "name_zh": "清式官式",
+    "period": "Qing dynasty, 1644 - 1912 (the regulations of 1734)",
+    "region": "Beijing, North China",
+    "summary": "Palace halls on white marble terraces: red walls and columns, small dense bracket sets, steep yellow glazed tile roofs, painted blue-green beams.",
+    "summary_zh": "白石台基上的宫殿：红墙红柱，小而密的斗拱，陡的黄琉璃瓦顶，青绿彩画的梁枋。",
+    "principles": [
+      "The module is the doukou (the bracket's mouth width); sizes follow from it in the official tables.",
+      "Bracket sets shrink and multiply: decorative more than structural, a dense frieze under the eaves.",
+      "Roofs are steeper (jujia) than Song roofs and ranked: double-eaved hip for the highest halls, hip-and-gable next, gable for lesser buildings.",
+      "Strong colour code: yellow glazed tile for imperial buildings, vermilion walls and columns, blue-green painted beams, white marble balustrades.",
+      "Strict axial planning of courtyards; terraces stepping up for the most important halls."
+    ],
+    "architects": ["Lei family (Yangshi Lei, the imperial design office)", "Kuai Xiang (Ming, Forbidden City)"],
+    "keywords": [
+      "qing",
+      "qing dynasty",
+      "forbidden city",
+      "palace",
+      "imperial",
+      "glazed tile",
+      "yellow roof",
+      "清式",
+      "清代",
+      "官式",
+      "故宫",
+      "宫殿",
+      "琉璃瓦",
+      "庑殿",
+      "彩画"
+    ],
+    "related": ["song-official", "chinese-courtyard", "beijing-siheyuan"],
+    "works": [
+      {
+        "name": "Hall of Supreme Harmony (Taihedian)",
+        "year": "rebuilt 1695-1697",
+        "place": "Forbidden City, Beijing",
+        "features": [
+          "eleven bays under a double-eaved hip roof of yellow glazed tile",
+          "a three-tiered white marble terrace",
+          "dense small bracket sets"
+        ],
+        "overrides": {"roof": {"type": "hip"}}
+      },
+      {
+        "name": "Hall of Prayer for Good Harvests (Temple of Heaven)",
+        "year": "1420, rebuilt 1890",
+        "place": "Beijing",
+        "features": ["a round hall with three tiers of blue glazed roofs", "a three-level round marble terrace"]
+      },
+      {
+        "name": "Summer Palace, Long Corridor and Foxiangge",
+        "year": "1750, rebuilt 1886-1895",
+        "place": "Beijing",
+        "features": ["a painted corridor along the lake", "a tall octagonal tower on a stone base"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words).",
+      "The Qing Gongbu Gongcheng Zuofa (1734) as a historical text on the doukou module (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 5.6,
+    "typical_height": 4.2,
+    "top_height": 4.2,
+    "wall": 0.8,
+    "window_shape": 1.0,
+    "ratios": ["cai-fen", "whole"]
+  },
+  "composition": {
+    "window": "lattice",
+    "window_ratio": 0.62
+  },
+  "elements": {
+    "colonnade": "all",
+    "colonnade_depth": 2.0,
+    "column": 0.5,
+    "list": [
+      "platform",
+      "eave-columns",
+      "e-fang",
+      "que-ti",
+      "dougong",
+      "dougong-between",
+      "dougong-corner",
+      "tile-rolls",
+      "flying-corners",
+      "lattice-doors",
+      "balustrade"
+    ],
+    "_gaps": [
+      "the doukou module (the cai-fen grade stands in for it)",
+      "white marble balustrades in the Chinese manner (the classical balustrade is the nearest)",
+      "double-eaved hip roof (wudian) with straight ridges",
+      "glazed tile colour by rank"
+    ]
+  },
+  "roof": {
+    "curve": 0.8,
+    "type": "hip",
+    "pitch": 36,
+    "overhang": 2.4,
+    "fascia": 0.25
+  },
+  "materials": {
+    "wall": {"name": "vermilion plaster", "colour": "#a23a28"},
+    "base": {"name": "vermilion plaster", "colour": "#963526"},
+    "trim": {"name": "blue-green painted beams", "colour": "#2f6a6b"},
+    "column": {"name": "vermilion lacquer", "colour": "#a8301f"},
+    "bracket": {"name": "blue-green and gold painting", "colour": "#2e6662"},
+    "roof": {"name": "yellow glazed tile", "colour": "#d4a336"},
+    "canopy": {"name": "yellow glazed tile", "colour": "#d4a336"},
+    "frame": {"name": "vermilion lattice", "colour": "#8e2a1d"},
+    "plinth": {"name": "white marble", "colour": "#e6e3db"},
+    "stone": {"name": "white marble", "colour": "#e8e5dd"},
+    "prompt": "Qing imperial hall, yellow glazed tile hip roof, vermilion walls and columns, blue-green painted brackets, white marble terrace, winter sun"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 1.6,
+    "plinth_margin": 2.4
+  }
+}

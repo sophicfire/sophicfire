@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ReleaseFromCage: a dashed wire box left behind at left; the green object outside it at right, an ink arrow showing it went out -->
+  <g fill="none" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round" stroke-dasharray="1.4 1.2">
+    <path d="M2.5 9.5 H10.5 V19.5 H2.5 Z M2.5 9.5 L5.5 6.5 H13.5 L10.5 9.5 M13.5 6.5 V16.5 L10.5 19.5"/>
+  </g>
+  <path d="M15 20 C15 16 17 15.5 17.5 14 C18 12.5 19.5 12 20.5 13 C21.5 14 21 16 20.5 17.5 C20 19 20.5 20 20.5 20 Z" fill="#CDEBDB" stroke="#1E9E5A" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M7 14 H15 M13 12 L15 14 L13 16" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

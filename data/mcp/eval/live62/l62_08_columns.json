@@ -1,0 +1,87 @@
+{
+ "id": "l62_08_columns",
+ "category": "live62",
+ "source": "card 62F (docs/commands/batch62_live_modeling.md)",
+ "budget": 7,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。物体 1 是一根柱子（半径 300、高 3600，在原点）。沿 +x 排一行柱子，物体 1 那里是第一根。做两个参数：“柱距” = 8400、“根数” = 6，这一行的间距和根数由它们决定。然后把根数改成 9、柱距改成 7200。",
+ "setup": [
+  "Cylinder 0,0,0 300 3600"
+ ],
+ "reference": [
+  {
+   "tool": "params",
+   "args": {
+    "op": "define",
+    "name": "柱距",
+    "value": 8400
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "define",
+    "name": "根数",
+    "value": 6
+   }
+  },
+  {
+   "tool": "cloners",
+   "args": {
+    "op": "add",
+    "sources": [
+     1
+    ],
+    "mode": "Linear",
+    "params": {
+     "Count": 6,
+     "Spacing": 8400,
+     "Direction": [
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 2,
+    "modifier": "Count",
+    "expr": "根数"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 2,
+    "modifier": "Spacing",
+    "expr": "柱距"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "set",
+    "name": "根数",
+    "value": 9
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "set",
+    "name": "柱距",
+    "value": 7200
+   }
+  }
+ ]
+}

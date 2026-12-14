@@ -1,0 +1,308 @@
+{
+ "id": "a_circ_01_house_reach",
+ "judgement": true,
+ "prompt": "A one-storey house 13000 x 9000 from the origin with all its walls, outer and inner, 200 thick, as one closed wall solid 2800 high on z 0. Model each room as its own closed box named 'Room <name>' (for example 'Room Living'), filling the room's clear floor area from its floor up to its ceiling. Rooms 2800 high on z 0: Hall, Living, Kitchen, Bedroom 1, Bedroom 2, Bath (each at least 5 m2). Openings are rectangular holes cut right through the wall solid (a door from the floor up, a window above a sill). The only door to the outside (at least 1000 wide) opens into the hall, and every room must be reachable from it by walking through door openings at least 850 wide and 2100 high.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "each": [
+   {
+    "label": "six rooms of at least 5 m2",
+    "of": {
+     "name_matches": "^room\\b"
+    },
+    "must": {
+     "plan_area": [
+      5,
+      null
+     ],
+     "size_range": [
+      null,
+      null,
+      [
+       2799,
+       2801
+      ]
+     ]
+    },
+    "count": 6
+   }
+  ],
+  "reach": [
+   {
+    "label": "every room reached from the entrance through doors 850+ wide",
+    "rooms": {
+     "name_matches": "^room\\b"
+    },
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "door_width": [
+     850,
+     null
+    ],
+    "exits": 1,
+    "rooms_count": 6
+   }
+  ],
+  "room_openings": [
+   {
+    "label": "the entrance door (1000+) opens into the hall",
+    "rooms": {
+     "name_matches": "^room hall"
+    },
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "door": true,
+     "width": [
+      1000,
+      null
+     ]
+    },
+    "count": 1
+   }
+  ],
+  "openings": [
+   {
+    "label": "doors at least 2100 high",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "door": true,
+     "height": [
+      2100,
+      null
+     ]
+    },
+    "count": [
+     6,
+     null
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 13000,9000,0 2800",
+  "Box 200,200,-10 2800,4400,-10 2820",
+  "Box 3000,200,-10 8000,4400,-10 2820",
+  "Box 8200,200,-10 12800,4400,-10 2820",
+  "Box 200,4600,-10 5000,8800,-10 2820",
+  "Box 5200,4600,-10 7400,8800,-10 2820",
+  "Box 7600,4600,-10 12800,8800,-10 2820",
+  "Box 1000,-10,-10 2000,210,-10 2110",
+  "Box 2790,1000,-10 3010,1900,-10 2110",
+  "Box 7990,1000,-10 8210,1900,-10 2110",
+  "Box 1000,4390,-10 1900,4610,-10 2110",
+  "Box 5800,4390,-10 6700,4610,-10 2110",
+  "Box 9000,4390,-10 9900,4610,-10 2110",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 200,200,0 2800,4400,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 15,
+    "name": "Room Hall"
+   }
+  },
+  "Box 3000,200,0 8000,4400,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 16,
+    "name": "Room Living"
+   }
+  },
+  "Box 8200,200,0 12800,4400,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 17,
+    "name": "Room Kitchen"
+   }
+  },
+  "Box 200,4600,0 5000,8800,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 18,
+    "name": "Room Bedroom 1"
+   }
+  },
+  "Box 5200,4600,0 7400,8800,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 19,
+    "name": "Room Bath"
+   }
+  },
+  "Box 7600,4600,0 12800,8800,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 20,
+    "name": "Room Bedroom 2"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 13000,9000,0 2800",
+  "Box 200,200,-10 2800,4400,-10 2820",
+  "Box 3000,200,-10 8000,4400,-10 2820",
+  "Box 8200,200,-10 12800,4400,-10 2820",
+  "Box 200,4600,-10 5000,8800,-10 2820",
+  "Box 5200,4600,-10 7400,8800,-10 2820",
+  "Box 7600,4600,-10 12800,8800,-10 2820",
+  "Box 1000,-10,-10 2000,210,-10 2110",
+  "Box 2790,1000,-10 3010,1900,-10 2110",
+  "Box 7990,1000,-10 8210,1900,-10 2110",
+  "Box 1000,4390,-10 1900,4610,-10 2110",
+  "Box 5800,4390,-10 6700,4610,-10 2110",
+  "Box 9000,4390,900 9900,4610,900 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 200,200,0 2800,4400,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 15,
+    "name": "Room Hall"
+   }
+  },
+  "Box 3000,200,0 8000,4400,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 16,
+    "name": "Room Living"
+   }
+  },
+  "Box 8200,200,0 12800,4400,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 17,
+    "name": "Room Kitchen"
+   }
+  },
+  "Box 200,4600,0 5000,8800,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 18,
+    "name": "Room Bedroom 1"
+   }
+  },
+  "Box 5200,4600,0 7400,8800,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 19,
+    "name": "Room Bath"
+   }
+  },
+  "Box 7600,4600,0 12800,8800,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 20,
+    "name": "Room Bedroom 2"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "const H = 2800;\nconst wall = dn.box([0, 0, 0], [13000, 9000, H]);\nconst rooms = [['Hall', 200, 200, 2800, 4400], ['Living', 3000, 200, 8000, 4400], ['Kitchen', 8200, 200, 12800, 4400],\n               ['Bedroom 1', 200, 4600, 5000, 8800], ['Bath', 5200, 4600, 7400, 8800], ['Bedroom 2', 7600, 4600, 12800, 8800]];\nconst cuts = rooms.map(([, x0, y0, x1, y1]) => dn.box([x0, y0, -10], [x1, y1, H + 10]));\n// doors: [x0, y0, x1, y1], each from below the floor to 2100\nconst doors = [[1000, -10, 2000, 210], [2790, 1000, 3010, 1900], [7990, 1000, 8210, 1900],\n               [1000, 4390, 1900, 4610], [5800, 4390, 6700, 4610], [9000, 4390, 9900, 4610]];\nfor (const [x0, y0, x1, y1] of doors) cuts.push(dn.box([x0, y0, -10], [x1, y1, 2100]));\ndn.difference(wall, cuts);\nfor (const [name, x0, y0, x1, y1] of rooms) dn.name(dn.box([x0, y0, 0], [x1, y1, H]), 'Room ' + name);"
+   }
+  }
+ ]
+}

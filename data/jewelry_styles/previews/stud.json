@@ -1,0 +1,22 @@
+{
+ "id": "stud",
+ "hash": "77129da9a543fc5a",
+ "name": "Stud earrings",
+ "name_zh": "耳钉",
+ "kind": "type",
+ "metal": "Platinum 950",
+ "passed": 4,
+ "total": 4,
+ "pieces": [
+  {
+   "piece": "earrings",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 0.59999999999999998,
+   "carats": 0.997,
+   "stones": 2
+  }
+ ],
+ "seconds": 0.53000000000000003
+}

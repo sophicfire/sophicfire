@@ -1,0 +1,62 @@
+{
+ "id": "n_mesh_06_split_parts",
+ "category": "mesh",
+ "source": "new (batch 30)",
+ "prompt": "The model has one mesh made of two pieces that do not touch (a sphere and a box). Split it into two separate meshes.",
+ "setup": [
+  "MeshSphere 0,0,0 5",
+  "MeshBox 20,0,0 30,10,0 5",
+  "SelAll",
+  "Join",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "min": [
+     -5,
+     -5,
+     -5
+    ],
+    "tol": 0.6
+   },
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "size": [
+     10,
+     10,
+     5
+    ],
+    "min": [
+     20,
+     0,
+     0
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "SplitDisjointMesh"
+ ]
+}

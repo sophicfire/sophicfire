@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Pattern: a flat white garment piece (a shirt front) with its seam allowance drawn as a red dashed line inside the edge (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M4.2 3.2 L9 3.2 Q12 6.4 15 3.2 L19.8 3.2 L21 9.6 L18 10.4 L18 21 L6 21 L6 10.4 L3 9.6 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2" stroke-linejoin="round"/><path d="M5.6 4.7 L8.5 4.7 Q12 8.2 15.5 4.7 L18.5 4.7 L19.3 8.6 L16.6 9.3 L16.6 19.6 L7.4 19.6 L7.4 9.3 L4.7 8.6 Z" fill="none" stroke="#E8472B" stroke-width="1" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+</svg>

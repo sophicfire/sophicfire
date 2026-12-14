@@ -1,0 +1,103 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "georgian",
+  "parent": "classical",
+  "about": {
+    "name": "Georgian",
+    "name_zh": "乔治式",
+    "period": "1714 - 1830",
+    "region": "Britain, Ireland, colonial America",
+    "summary": "Plain symmetrical brick boxes: rows of identical sash windows getting shorter upwards, a central pedimented doorcase, a modest cornice and hipped or parapeted roof.",
+    "summary_zh": "朴素对称的砖盒子：一排排一样的推拉窗，越往上越矮，正中带山花的门框，克制的檐口，四坡顶或女儿墙。",
+    "principles": [
+      "Order through repetition: identical windows in strict rows and columns, odd bays, the door in the middle.",
+      "Window heights diminish storey by storey (tallest on the main floor, square at the top).",
+      "Brick walls with stone or white-painted dressings; ornament only at the door and cornice.",
+      "In towns, whole terraces and squares are designed as one palace front."
+    ],
+    "architects": ["James Gibbs", "John Wood the Elder", "John Wood the Younger", "Robert Adam", "John Nash"],
+    "keywords": [
+      "georgian",
+      "sash window",
+      "terrace",
+      "town house",
+      "brick",
+      "doorcase",
+      "fanlight",
+      "乔治式",
+      "乔治亚",
+      "推拉窗",
+      "联排",
+      "红砖"
+    ],
+    "related": ["palladian", "american-colonial", "neoclassical"],
+    "works": [
+      {
+        "name": "Royal Crescent",
+        "year": "1767-1774",
+        "place": "Bath, England",
+        "features": ["a half-ellipse of thirty houses read as one palace", "a giant Ionic order over a plain ground floor"],
+        "overrides": {"composition": {"ends": "piers"}, "materials": {"wall": {"name": "Bath stone", "colour": "#dcc79b"}}}
+      },
+      {
+        "name": "Merrion Square",
+        "year": "1762 onward",
+        "place": "Dublin, Ireland",
+        "features": ["red brick terraces with coloured doors and fanlights", "iron balconies on the first floor"]
+      },
+      {
+        "name": "Mompesson House",
+        "year": "1701",
+        "place": "Salisbury, England",
+        "features": ["a stone-faced town house with a central door, sash windows and a hipped roof with dormers"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 2.8,
+    "ground_height": 3.6,
+    "typical_height": 3.2,
+    "top_height": 2.7,
+    "wall": 0.45,
+    "window_shape": 1.7,
+    "ratios": ["golden", "2:3", "1:2"]
+  },
+  "composition": {
+    "base_storeys": 0,
+    "string_course": false,
+    "base_projection": 0,
+    "cornice": 0.4,
+    "cornice_height": 0.45,
+    "ends": "none",
+    "window_ratio": 0.28,
+    "sill": 0.75
+  },
+  "elements": {
+    "colonnade": "none",
+    "canopy": 0,
+    "list": ["cornice", "window-surround"],
+    "_gaps": ["pedimented doorcase with fanlight", "sash windows with glazing bars", "dormers"]
+  },
+  "roof": {
+    "edge": "gutter",
+    "type": "hip",
+    "pitch": 35,
+    "overhang": 0.35,
+    "fascia": 0.25
+  },
+  "materials": {
+    "wall": {"name": "red-brown brick", "colour": "#94503a"},
+    "base": {"name": "brick", "colour": "#874a37"},
+    "trim": {"name": "white painted stone", "colour": "#f0ece2"},
+    "frame": {"name": "white sash", "colour": "#f4f2ec"},
+    "roof": {"name": "Welsh slate", "colour": "#4f555a"},
+    "plinth": {"name": "stone", "colour": "#b7ad9a"},
+    "prompt": "red brick Georgian house, white sash windows in rows, pedimented door, slate roof, English drizzle light"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.45,
+    "plinth_margin": 0.4
+  }
+}

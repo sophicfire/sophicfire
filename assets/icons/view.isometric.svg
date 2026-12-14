@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Isometric: a wireframe cube seen from a corner above; the near upright edge blue (the corner it is seen from) -->
+  <path d="M12 3 L20 7 L20 16 L12 20.5 L4 16 L4 7 Z M4 7 L12 11 L20 7 M12 11 L12 20.5" fill="none" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M12 11 L12 20.5" stroke="#1F6FEB" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="11" r="2" fill="#1F6FEB"/>
+</svg>

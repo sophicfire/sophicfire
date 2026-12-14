@@ -1,0 +1,88 @@
+{
+  "id": "sawtooth-north-lights",
+  "name": "Sawtooth north lights",
+  "name_zh": "锯齿天窗",
+  "what": "Makes the roof a row of sawtooth skylights glazed to one side.",
+  "what_zh": "屋顶做成一排锯齿形天窗，玻璃朝一个方向。",
+  "found_by": {
+    "effect": [
+      "屋顶一排锯齿",
+      "朝北的天窗，光线均匀",
+      "a roof of sawtooth skylights",
+      "even north light from above"
+    ],
+    "situation": [
+      "工厂改造、美术馆、工作室",
+      "单层大空间",
+      "a factory conversion, gallery or studio",
+      "a large one-storey hall"
+    ],
+    "problem": [
+      "大进深的房间中间暗",
+      "要均匀、不晒的顶光",
+      "a deep hall is dark in its middle",
+      "even top light without glare"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "public",
+      "slab"
+    ],
+    "storeys": [
+      1,
+      3
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "sawtooth_roof",
+      "toward": "n",
+      "rise": [
+        1.5,
+        2.2
+      ],
+      "teeth": [
+        3,
+        5
+      ]
+    }
+  ],
+  "fixed": [
+    "齿距相等，玻璃都朝北",
+    "teeth evenly spaced, all glazed north"
+  ],
+  "pairs_with": [
+    "expressed-brick-bond"
+  ],
+  "conflicts_with": [
+    "folded-plate-roof",
+    "planted-roof-terrace",
+    "central-dome"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "sawtooth",
+      "min": 1,
+      "what": "a sawtooth roof",
+      "what_zh": "屋顶有锯齿天窗"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Dia:Beacon (former box-printing factory)",
+      "architects": "Open Office with Robert Irwin (conversion)",
+      "year": 2003,
+      "learned": "Rows of north-facing roof lights give a whole factory floor even daylight for art."
+    }
+  ]
+}

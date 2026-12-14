@@ -1,0 +1,67 @@
+{
+  "id": "quoins-classical",
+  "kind": "quoin",
+  "family": "classical",
+  "name": "Quoins",
+  "name_zh": "隅石",
+  "describe": "Quoins: blocks alternately long and short on the two faces of a corner, standing a little proud; the module is a course.",
+  "describe_zh": "隅石：转角两面长短相间的石块，略凸出墙面；模数 = 一皮高。",
+  "aliases": [
+    "quoins",
+    "quoin",
+    "隅石"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 450,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "height": {
+      "type": "number",
+      "default": 16,
+      "what": "how high they run"
+    },
+    "long": {
+      "type": "number",
+      "default": 2.2,
+      "what": "a long block"
+    },
+    "short": {
+      "type": "number",
+      "default": 1.4,
+      "what": "a short block"
+    },
+    "projection": {
+      "type": "number",
+      "default": 0.08,
+      "what": "how far they stand out"
+    },
+    "joint": {
+      "type": "number",
+      "default": 0.06,
+      "what": "the joint between courses"
+    },
+    "depth": {
+      "type": "number",
+      "default": 0.3,
+      "what": "how far into the wall"
+    }
+  },
+  "instance": [
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.quoins",
+    "args": {
+      "height": "$height",
+      "long": "$long",
+      "short": "$short",
+      "projection": "$projection",
+      "joint": "$joint",
+      "depth": "$depth"
+    }
+  }
+}

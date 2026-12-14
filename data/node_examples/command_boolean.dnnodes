@@ -1,0 +1,150 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "props": {
+    "name": "c0"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     }
+    ],
+    "Y": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "c1"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "cmd:solid.box",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "box"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "point",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "X": [
+     {
+      "n": 5
+     }
+    ],
+    "Y": [
+     {
+      "n": 3
+     }
+    ],
+    "Z": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "centre"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "cmd:solid.sphere",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Radius": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "ball"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "cmd:solid.boolean_union",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "union"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Corner"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 3,
+   "in": "Other Corner"
+  },
+  {
+   "from": 4,
+   "out": "Point",
+   "to": 5,
+   "in": "Center"
+  },
+  {
+   "from": 3,
+   "out": "Result",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Result",
+   "to": 6,
+   "in": "Geometry"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Two solids",
+   "members": [1, 2, 3, 4, 5],
+   "note": "The same inputs the commands ask for on the command line.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Join",
+   "members": [6],
+   "note": "Both links go into one input and join into one list.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

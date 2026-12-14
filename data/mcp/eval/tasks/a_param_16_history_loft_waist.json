@@ -1,0 +1,72 @@
+{
+ "id": "a_param_16_history_loft_waist",
+ "judgement": true,
+ "prompt": "A lofted tower with construction history: three circles of radius 10000 centred on the Z axis at z 0, 20000 and 40000, lofted (with history recording on) into one surface. Then, through the loft's history (not by redrawing), pinch the middle section in to 0.6 of its size so the tower gets a waist; it stays the same single lofted object.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "the waisted lofted tower",
+    "kind": "Brep",
+    "size_range": [
+     [
+      19990,
+      20010
+     ],
+     [
+      19990,
+      20010
+     ],
+     [
+      39999,
+      40001
+     ]
+    ],
+    "area": [
+     1800000000.0,
+     2100000000.0
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "History Record=Yes",
+  "Circle 0,0,0 10000",
+  "Circle 0,0,20000 10000",
+  "Circle 0,0,40000 10000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "Loft Style=Normal Closed=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "set_history_value",
+   "args": {
+    "id": 4,
+    "key": "scale1",
+    "value": 0.6
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

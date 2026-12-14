@@ -1,0 +1,240 @@
+{
+ "id": "o_asm_02_table_frame",
+ "category": "product",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A table as separate closed solids: a top 1400 x 800 x 30 from x 0, y 0 with its upper face at z 750; four legs 60 x 60 standing on z 0 and reaching the top's underside, set in 40 from the top's edges; and four aprons (rails 20 thick and 100 high) running between the legs right under the top, their outer faces flush with the legs' outer faces. Every part touches what it rests on or joins, and none overlap.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 9,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "top",
+    "min": [
+     0,
+     0,
+     720
+    ],
+    "size": [
+     1400,
+     800,
+     30
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg at 40,40",
+    "min": [
+     40,
+     40,
+     0
+    ],
+    "size": [
+     60,
+     60,
+     720
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg at 1300,40",
+    "min": [
+     1300,
+     40,
+     0
+    ],
+    "size": [
+     60,
+     60,
+     720
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg at 40,700",
+    "min": [
+     40,
+     700,
+     0
+    ],
+    "size": [
+     60,
+     60,
+     720
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg at 1300,700",
+    "min": [
+     1300,
+     700,
+     0
+    ],
+    "size": [
+     60,
+     60,
+     720
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "long apron",
+    "count": 2,
+    "size": [
+     1200,
+     20,
+     100
+    ],
+    "max_range": [
+     null,
+     null,
+     [
+      719.95,
+      720.05
+     ]
+    ],
+    "min_range": [
+     [
+      99.95,
+      100.05
+     ],
+     null,
+     null
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "short apron",
+    "count": 2,
+    "size": [
+     20,
+     600,
+     100
+    ],
+    "max_range": [
+     null,
+     null,
+     [
+      719.95,
+      720.05
+     ]
+    ],
+    "min_range": [
+     null,
+     [
+      99.95,
+      100.05
+     ],
+     null
+    ],
+    "tol": 0.05
+   }
+  ],
+  "gaps": [
+   {
+    "label": "aprons meet legs",
+    "a": {
+     "max_range": [
+      null,
+      null,
+      [
+       719.95,
+       720.05
+      ]
+     ],
+     "size_range": [
+      null,
+      null,
+      [
+       99.9,
+       100.1
+      ]
+     ]
+    },
+    "b": {
+     "size": [
+      60,
+      60,
+      720
+     ],
+     "tol": 0.05
+    },
+    "state": "touch",
+    "count": [
+     8,
+     null
+    ]
+   },
+   {
+    "label": "aprons and legs carry the top",
+    "a": {
+     "size": [
+      1400,
+      800,
+      30
+     ],
+     "tol": 0.05
+    },
+    "b": {
+     "max_range": [
+      null,
+      null,
+      [
+       719.95,
+       720.05
+      ]
+     ]
+    },
+    "state": "touch",
+    "count": [
+     8,
+     null
+    ]
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 0,0,720 1400,800,720 30",
+  "Box 40,40,0 100,100,0 720",
+  "Box 1300,40,0 1360,100,0 720",
+  "Box 40,700,0 100,760,0 720",
+  "Box 1300,700,0 1360,760,0 720",
+  "Box 100,40,620 1300,60,620 100",
+  "Box 100,740,620 1300,760,620 100",
+  "Box 40,100,620 60,700,620 100",
+  "Box 1340,100,620 1360,700,620 100"
+ ],
+ "wrong": [
+  "Box 0,0,720 1400,800,720 30",
+  "Box 40,40,0 100,100,0 720",
+  "Box 1300,40,0 1360,100,0 720",
+  "Box 40,700,0 100,760,0 720",
+  "Box 1300,700,0 1360,760,0 720",
+  "Box 90,40,620 1310,60,620 100",
+  "Box 100,740,620 1300,760,620 100",
+  "Box 40,100,620 60,700,620 100",
+  "Box 1340,100,620 1360,700,620 100"
+ ]
+}

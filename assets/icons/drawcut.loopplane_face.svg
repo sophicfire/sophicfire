@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.loopplane_face (card DCUT-4): Along the face: the loop runs round the object at a distance from the face clicked (red) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M3.5 7 L12 11.25 L12 23.25 L3.5 19 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.25 L20.5 7 L20.5 19 L12 23.25 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 7 L12 2.75 L20.5 7 L12 11.25 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 7 L12 11.25 L20.5 7" fill="none" stroke="#8A8F94" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.6 1.4"/><path d="M3.5 10.5 L12 14.75 L20.5 10.5" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 7 V10.5" fill="none" stroke="#17191C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+ "id": "john-soane",
+ "hash": "5836c536061a5034",
+ "name": "John Soane",
+ "name_zh": "约翰·索恩",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit john-soane: 4 of 4 pass\n  pass window_ratio 0.0385 (at most 0.12) - mostly blind walls\n  pass wall_thickness 0.5 (at least 0.4) - thick walls\n  pass reveal_depth 0.315 (at least 0.3) - openings set deep\n  pass columns 0 (at most 2) - no columns on the front\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,103 @@
+{
+ "_note_ui": "Card 58E (2026-12-11): the user dropped vehicles, clothing and shoes for good; the code stays. A domain with hidden_in_ui true is also hidden from the user's interface (src/Registry.cpp buildShown: its commands' menu items and buttons, the submenus and toolbar tabs they empty; src/FormStyleWindow.cpp: its form_styles in the Form Language window). Its commands typed by the user still run, with a line saying the domain is dropped (core/CommandRunner.cpp). Set hidden_in_ui to false (or delete it) and rebuild to show it again.",
+ "_note": "Card PAUSEAI: domains paused for AI clients (the user, 2026-12-10: clothing, shoes and vehicles are not mature, too many problems). Everything listed here is hidden from MCP's discovery (tools/list, find_commands, describe_command, get_guide, nodes_kinds, describe_node, styles, the check enum, card FORMUSE: form languages listed under form_styles) and refused on every MCP path (run_command, batch, send_input, command files, run_script, run_code, plan, intent, adjust_last, set_history_value, nodes) with the domain's message. The user in Sophicfire still uses all of it. To un-pause a domain, delete it here (or empty its lists) and rebuild. Node kinds ending in .* cover every kind with that prefix; a command's id also pauses its command node (cmd:ID).",
+ "message": "{name} is paused for AI clients ({why}); {instead}",
+ "domains": [
+  {
+   "id": "vehicles",
+   "title": "Vehicles",
+   "why": "vehicles are not ready yet",
+   "instead": "build a base surface with the base-surface method instead (get_guide topic=base_surface)",
+   "hidden_in_ui": true,
+   "commands": [
+    {"name": "Vehicle", "id": "tools.vehicle", "why": "a vehicle category's package"},
+    {"name": "VehiclePart", "id": "tools.vehicle_part", "why": "parametric vehicle parts"},
+    {"name": "VehicleStyle", "id": "tools.vehicle_style", "why": "vehicle form languages"},
+    {"name": "VehicleDesign", "id": "tools.vehicle_design", "why": "the Vehicle window"}
+   ],
+   "tools": [],
+   "check_items": [
+    {"name": "vehicle_package", "why": "checks Vehicle's packages"},
+    {"name": "vehicle_surface", "why": "checks vehicle bodies"},
+    {"name": "vehicle_anatomy", "why": "checks a car's anatomy"}
+   ],
+   "style_kinds": [
+    {"name": "vehicle", "why": "vehicle categories and form languages (describe_style, check style_fit kind=vehicle)"}
+   ],
+   "intent_ops": [
+    {"name": "vehicle", "why": "intent op=vehicle runs Vehicle"}
+   ],
+   "reference_image_ops": [
+    {"name": "vehicle", "why": "reference_image op=vehicle reads a side view into a Vehicle line"}
+   ],
+   "guide_topics": [
+    {"name": "vehicles", "why": "the vehicle guide"}
+   ],
+   "node_kinds": [
+    {"name": "vehicle.package", "why": "Vehicle Package node"},
+    {"name": "vehicle.*", "why": "vehicle part nodes"}
+   ],
+   "asset_kinds": [],
+   "form_styles": [
+    {"name": "automotive-surface", "why": "the vehicle body's form language (long low body, feature lines end to end, shut lines)"},
+    {"name": "syd-mead", "why": "a child of the vehicle body's form language (a sharper, lower vehicle wedge)"}
+   ]
+  },
+  {
+   "id": "clothing",
+   "title": "Clothing (pattern pieces, seams, cloth, mannequins)",
+   "why": "clothing is not ready yet",
+   "instead": "model soft forms as a SubD or base surface instead (get_guide topic=base_surface)",
+   "hidden_in_ui": true,
+   "commands": [
+    {"name": "Pattern", "id": "tools.pattern", "why": "pattern pieces"},
+    {"name": "Seam", "id": "tools.seam", "why": "seams between pattern pieces"},
+    {"name": "PatternSegment", "id": "tools.pattern_segment", "why": "pattern piece segments"},
+    {"name": "ArrangePieces", "id": "tools.arrange_pieces", "why": "pattern pieces placed around a body"},
+    {"name": "PatternView", "id": "view.pattern_view", "why": "the pattern view"},
+    {"name": "ClothSim", "id": "tools.cloth_sim", "why": "the cloth simulation"},
+    {"name": "ClothBake", "id": "tools.cloth_bake", "why": "the draped cloth baked"},
+    {"name": "ClothStretchMap", "id": "tools.cloth_stretch_map", "why": "the cloth's stretch map"},
+    {"name": "PatternsOut", "id": "tools.patterns_out", "why": "flattened patterns out"},
+    {"name": "Mannequin", "id": "tools.mannequin", "why": "a parametric body for garments"},
+    {"name": "Fabric", "id": "tools.fabric", "why": "fabric presets on pattern pieces"}
+   ],
+   "tools": [
+    {"name": "cloth", "why": "pattern pieces, seams and the cloth simulation"}
+   ],
+   "check_items": [],
+   "style_kinds": [],
+   "intent_ops": [],
+   "reference_image_ops": [],
+   "guide_topics": [
+    {"name": "cloth", "why": "the cloth guide"}
+   ],
+   "node_kinds": [
+    {"name": "cloth.*", "why": "cloth pattern, mesh, goals and collide nodes"},
+    {"name": "garment.*", "why": "the mannequin body node"}
+   ],
+   "asset_kinds": [
+    {"name": "pattern", "why": "garment and shoe pattern pieces"}
+   ]
+  },
+  {
+   "id": "shoes",
+   "title": "Shoes",
+   "why": "shoes are not ready yet",
+   "instead": "build a base surface with the base-surface method instead (get_guide topic=base_surface)",
+   "hidden_in_ui": true,
+   "commands": [],
+   "tools": [],
+   "check_items": [],
+   "style_kinds": [],
+   "intent_ops": [],
+   "reference_image_ops": [],
+   "guide_topics": [],
+   "node_kinds": [],
+   "asset_kinds": [],
+   "form_styles": [
+    {"name": "ergonomic-sport", "why": "sport shoe and ergonomic objects' form language (card 58E: the shoe language, dropped with shoes)"}
+   ]
+  }
+ ]
+}

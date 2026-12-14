@@ -1,0 +1,180 @@
+{
+ "id": "a_chg_11_plain_reach_bedroom",
+ "category": "architecture",
+ "aspect": "circulation",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This one-storey house (13000 x 9000, +Y is north) is plain geometry, no architecture objects: one closed wall solid 2800 high with its openings cut through it as rectangular holes (a door from the floor up, a window above a sill), and each room a closed box named 'Room <name>' filling its floor: Hall, Living, Kitchen (south row), Bedroom 1, Bath, Bedroom 2 (north row). Bedroom 2 cannot be reached: its only opening is a window. Cut one door (at least 850 wide and 2100 high, from the floor) so that every room can be reached; change nothing else.",
+ "setup": [
+  "Box 0,0,0 13000,9000,0 2800",
+  "Box 200,200,-10 2800,4400,-10 2820",
+  "Box 3000,200,-10 8000,4400,-10 2820",
+  "Box 8200,200,-10 12800,4400,-10 2820",
+  "Box 200,4600,-10 5000,8800,-10 2820",
+  "Box 5200,4600,-10 7400,8800,-10 2820",
+  "Box 7600,4600,-10 12800,8800,-10 2820",
+  "Box 1000,-10,-10 2000,210,-10 2110",
+  "Box 2790,1000,-10 3010,1900,-10 2110",
+  "Box 7990,1000,-10 8210,1900,-10 2110",
+  "Box 1000,4390,-10 1900,4610,-10 2110",
+  "Box 5800,4390,-10 6700,4610,-10 2110",
+  "Box 9000,4390,900 9900,4610,900 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 200,200,0 2800,4400,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 15,
+    "name": "Room Hall"
+   }
+  },
+  "Box 3000,200,0 8000,4400,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 16,
+    "name": "Room Living"
+   }
+  },
+  "Box 8200,200,0 12800,4400,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 17,
+    "name": "Room Kitchen"
+   }
+  },
+  "Box 200,4600,0 5000,8800,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 18,
+    "name": "Room Bedroom 1"
+   }
+  },
+  "Box 5200,4600,0 7400,8800,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 19,
+    "name": "Room Bath"
+   }
+  },
+  "Box 7600,4600,0 12800,8800,0 2800",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 20,
+    "name": "Room Bedroom 2"
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "summary.unreached",
+    "range": [
+     0,
+     0
+    ],
+    "label": "every room reached"
+   },
+   {
+    "path": "rooms[Bedroom 2].depth",
+    "range": [
+     2,
+     4
+    ],
+    "label": "Bedroom 2 reached (through the hall and one to three rooms)"
+   }
+  ],
+  "changed": [
+   {
+    "path": "summary.doors",
+    "by": [
+     1,
+     1
+    ]
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "rooms[*].area_m2",
+    "except": [],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup"
+   },
+   {
+    "path": "summary.windows"
+   },
+   {
+    "path": "summary.exits"
+   },
+   {
+    "path": "rooms#"
+   }
+  ]
+ },
+ "reference": [
+  "Box 7390,6000,-10 7610,6900,-10 2110",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     14
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     21
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "notes": "Plain geometry: no architecture intent applies (they need wall objects), so the reference is plain commands."
+}

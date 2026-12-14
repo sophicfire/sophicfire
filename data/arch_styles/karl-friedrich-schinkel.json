@@ -1,0 +1,258 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "karl-friedrich-schinkel",
+  "parent": "greek-revival",
+  "about": {
+    "name": "Karl Friedrich Schinkel",
+    "name_zh": "卡尔·弗里德里希·申克尔",
+    "aliases": [
+      "Schinkel",
+      "K. F. Schinkel",
+      "申克尔",
+      "辛克尔"
+    ],
+    "period": "1815-1841",
+    "region": "Berlin, Prussia",
+    "summary": "A long Ionic colonnade on a raised podium in front of a clear block; later rational brick frames with pilaster strips and terracotta.",
+    "summary_zh": "高台上一排长长的爱奥尼柱廊立在清晰的体块前；后期是理性的砖框架，壁柱条和陶土装饰。",
+    "differs": "A long colonnade of slender columns on a high podium in front of a clear block, crowned by a plain attic. Against Greek Revival in general there is no pediment and the colonnade runs the full length; against Ledoux and Boullée the block is clear and light, not heavy or vast.",
+    "differs_zh": "高台基上一排长长的细柱廊，后面是清晰的体块，顶上是平的阁楼墙。和一般希腊复兴比，没有山花，柱廊通长；和勒杜、部雷比，体块清晰轻盈，不厚重也不巨大。",
+    "principles": [
+      "Every building should be shaped by its purpose and its construction, then made beautiful.",
+      "Greek orders used with Prussian clarity: long even colonnades, flat roofs, few elements.",
+      "Set the building on a podium and frame views from it into the city.",
+      "In brick, let the frame of piers and bands become the facade grid."
+    ],
+    "architects": [
+      "Karl Friedrich Schinkel"
+    ],
+    "keywords": [
+      "schinkel",
+      "altes museum",
+      "bauakademie",
+      "schauspielhaus",
+      "prussian classicism",
+      "申克尔",
+      "柏林老博物馆",
+      "柏林建筑学院",
+      "普鲁士古典主义"
+    ],
+    "related": [
+      "greek-revival",
+      "neoclassical",
+      "chicago-school"
+    ],
+    "works": [
+      {
+        "name": "Altes Museum",
+        "year": "1830",
+        "place": "Berlin",
+        "features": [
+          "A long row of Ionic columns across the entire front, raised on a podium with a broad stair, a plain block and a cubic attic over the rotunda"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "tall_parapet",
+                "name": "a cubic attic over the rotunda",
+                "height": 3.0,
+                "openings": 0,
+                "thickness": 0.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Schauspielhaus",
+        "year": "1821",
+        "place": "Berlin",
+        "features": [
+          "A theatre with an Ionic temple portico over a stair, its walls opened in grids of tall windows between pilaster strips"
+        ]
+      },
+      {
+        "name": "Bauakademie",
+        "year": "1836",
+        "place": "Berlin",
+        "features": [
+          "A cubic red-brick block with a regular grid of piers and bands, terracotta panels under the windows, a flat roof"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "red brick",
+              "colour": "#a14f37"
+            },
+            "trim": {
+              "name": "terracotta",
+              "colour": "#b66a49"
+            }
+          },
+          "elements": {
+            "colonnade": "none",
+            "list": [
+              "string-course"
+            ]
+          },
+          "composition": {
+            "ends": "piers",
+            "window_ratio": 0.35,
+            "vertical_align": true
+          },
+          "site": {
+            "grounding": "flush"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "brick piers",
+                "mode": "fins",
+                "spacing": 3.8,
+                "depth": 0.3,
+                "width": 0.6
+              },
+              {
+                "op": "floor_ledges",
+                "name": "terracotta bands at each floor",
+                "depth": 0.2,
+                "thickness": 0.4
+              },
+              {
+                "op": "brick_bond",
+                "name": "red brick",
+                "bond": "stretcher",
+                "course": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Neue Wache",
+        "year": "1818",
+        "place": "Berlin",
+        "features": [
+          "A small guardhouse: a Doric portico held between two solid corner blocks like a Roman camp"
+        ]
+      }
+    ],
+    "sources": [
+      "Schinkel's own published collection of designs (principles only)",
+      "Histories of nineteenth-century German architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 3.8,
+    "typical_height": 5.0
+  },
+  "composition": {
+    "tripartite": false,
+    "ends": "solid",
+    "symmetry": true,
+    "entrance": "middle",
+    "window_ratio": 0.2
+  },
+  "elements": {
+    "colonnade": "front",
+    "colonnade_storeys": 2,
+    "colonnade_depth": 4.5,
+    "column": 0.9,
+    "list": [
+      "ionic",
+      "entablature",
+      "cornice"
+    ],
+    "_gaps": [
+      "cubic attic over a central rotunda",
+      "brick pier-and-band grid (Bauakademie)"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.2
+  },
+  "materials": {
+    "wall": {
+      "name": "light grey stucco",
+      "colour": "#dcd8cf"
+    },
+    "column": {
+      "name": "sandstone",
+      "colour": "#e2dac8"
+    },
+    "prompt": "long Ionic colonnade on a raised podium with a broad stair, pale grey stucco block, flat roof, Berlin square, clear northern light"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 1.6,
+    "plinth_margin": 3.0,
+    "terrain": "flat"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "columns",
+        "min": 8,
+        "what": "a long colonnade",
+        "what_zh": "长柱廊"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 1.2,
+        "what": "on a high podium",
+        "what_zh": "高台基"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof behind an attic",
+        "what_zh": "阁楼墙后的平屋顶"
+      },
+      {
+        "measure": "wall_over_roof",
+        "min": 1.0,
+        "what": "a plain attic",
+        "what_zh": "平的阁楼墙"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "solid walls behind the columns",
+        "what_zh": "柱后是实墙"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "tall_parapet",
+        "name": "a plain attic over the colonnade",
+        "height": 2.4,
+        "openings": 0,
+        "thickness": 0.5
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "pilaster strips on the block",
+        "mode": "fins",
+        "spacing": 3.8,
+        "depth": 0.2,
+        "width": 0.5,
+        "levels": "upper"
+      },
+      {
+        "op": "layered_courses",
+        "name": "a dressed stone podium",
+        "spacings": [
+          0.5,
+          0.5
+        ],
+        "depth": 0.02,
+        "levels": "ground"
+      }
+    ]
+  }
+}

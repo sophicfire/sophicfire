@@ -1,0 +1,9 @@
+{
+ "_note": "Card I3D (docs/commands/image_to_3d_launcher.md): ImageTo3D opens the Image to 3D window: image-to-3D platforms (data/image_to_3d/platforms.json) opened in the system browser (no API, no upload, no key), and Import generated result..., the existing Import with Orient=Yes (card 39Y), AsReference=Yes (card 39N) and Layer=\"Image to 3D\", sized to an optional known height, one undo step. ImageTo3D List names the platforms; ImageTo3D Import=<file> [Height=<number>] does the import typed. Its icon is in the AI row under the viewports after Asset Library; Tools > Image to 3D... after Form Language... (docs/commands/ui_placement.md).",
+ "commands": [
+  {"id": "tools.image_to_3d", "name": "ImageTo3D", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.tools", "name": "ImageTo3D", "label": "Image to 3D...", "after": "tools.form_style"}
+ ]
+}

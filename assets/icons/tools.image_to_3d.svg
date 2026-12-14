@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Image to 3D (card I3D): a small photo at the bottom left (a grey hill and a sun in a white frame), a red arrow curving up from it to a white solid block at the top right: one picture made into a 3D object (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <rect x="1.8" y="11.6" width="10.6" height="9" rx="1.1" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2"/><path d="M3.2 19.2 L6.2 15.2 L8.2 17.4 L9.4 16.2 L11 19.2 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="0.8" stroke-linejoin="round"/><circle cx="9.2" cy="14.1" r="1.1" fill="#D3D6D2" stroke="#17191C" stroke-width="0.7"/><path d="M5.4 10.2 C5.4 6.6 7.4 4.9 10.4 4.9" fill="none" stroke="#E8472B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.9 4.9 L10.43 6.8 L10.43 3 Z" fill="#E8472B"/><path d="M13.7 5.2 L18 7.35 L18 12.55 L13.7 10.4 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M18 7.35 L22.3 5.2 L22.3 10.4 L18 12.55 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M13.7 5.2 L18 3.05 L22.3 5.2 L18 7.35 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

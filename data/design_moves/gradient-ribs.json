@@ -1,0 +1,93 @@
+{
+  "id": "gradient-ribs",
+  "index": 105,
+  "name": "Fins along a path, their colour shifting",
+  "name_zh": "沿路一排渐变颜色的肋片",
+  "what": "A dense row of fins along both sides of a bridge (or a walk), bent over the head almost to meet, their colour shifting little by little along its length (pink, orange, cream, teal).",
+  "what_zh": "沿桥（或廊）两侧一排很密的肋片，弯过头顶几乎相碰，颜色沿长度一点点变（粉→橙→米白→青）。",
+  "found_by": {
+    "effect": [
+      "一排彩虹渐变的肋片",
+      "肋片弯过头顶成雨棚",
+      "a canopy of curved fins whose colour shifts along the bridge",
+      "a rainbow over the walk"
+    ],
+    "situation": [
+      "跨马路的天桥",
+      "亚热带多雨日晒",
+      "a city overpass",
+      "a hot, rainy climate"
+    ],
+    "problem": [
+      "遮雨遮阳又不想封闭",
+      "一座桥要有记忆点",
+      "shade without a closed tube",
+      "a bridge people remember"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "bridge"
+    ],
+    "storeys": [
+      1,
+      1
+    ],
+    "climate": [
+      "any",
+      "hot-humid",
+      "hot"
+    ],
+    "site": [
+      "urban",
+      "street",
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "bridge",
+      "shape": {
+        "one_of": [
+          "s_curve",
+          "straight"
+        ]
+      },
+      "over": "road",
+      "fins": {
+        "over": true,
+        "spacing": 0.5,
+        "colours": "rainbow"
+      }
+    }
+  ],
+  "fixed": [
+    "肋片等距",
+    "颜色只沿长度变",
+    "the fins evenly spaced",
+    "the colour changes along the length only"
+  ],
+  "pairs_with": [
+    "ribbon-path"
+  ],
+  "conflicts_with": [],
+  "check": [
+    {
+      "measure": "span",
+      "min": 15,
+      "what": "a long walk under the fins",
+      "what_zh": "肋片下一段长路"
+    }
+  ],
+  "status": "ready",
+  "missing": [],
+  "cases": [
+    {
+      "name": "Jianshe Avenue Pedestrian Bridge",
+      "architects": "Atelier cnS",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1027342/jianshe-avenue-pedestrian-bridge-atelier-cns",
+      "learned": "177 curved fins over an S-shaped overpass, pink to orange to cream to teal."
+    }
+  ]
+}

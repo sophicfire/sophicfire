@@ -1,0 +1,101 @@
+{
+  "id": "perforated-screen-panels",
+  "name": "Perforated screen panels",
+  "name_zh": "穿孔板",
+  "what": "Hangs panels pierced with a grid of holes in front of the facades, the holes varying in size.",
+  "what_zh": "在立面前挂穿孔板，孔大小可以变化。",
+  "found_by": {
+    "effect": [
+      "立面外一层穿孔金属板",
+      "孔的大小有变化，像一幅点阵画",
+      "a skin of perforated metal panels",
+      "holes of changing size like a halftone picture"
+    ],
+    "situation": [
+      "美术馆、商业建筑",
+      "要一个统一的外皮",
+      "a gallery or shop",
+      "one unifying skin"
+    ],
+    "problem": [
+      "立面杂乱需要统一",
+      "要遮阳和私密",
+      "a busy facade that needs unifying",
+      "shade and privacy"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "public"
+    ],
+    "storeys": [
+      1,
+      20
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "perforated_panels",
+      "hole": [
+        0.25,
+        0.45
+      ],
+      "spacing": [
+        0.6,
+        0.9
+      ],
+      "vary": [
+        0.3,
+        0.7
+      ],
+      "offset": [
+        0.2,
+        0.4
+      ],
+      "shape": {
+        "one_of": [
+          "round",
+          "square"
+        ]
+      },
+      "seed": "auto"
+    }
+  ],
+  "fixed": [
+    "板的模数统一",
+    "panels of one module"
+  ],
+  "pairs_with": [
+    "planted-roof-terrace"
+  ],
+  "conflicts_with": [
+    "fine-stick-screen",
+    "screen-wall-with-big-holes"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "panel",
+      "min": 1,
+      "what": "perforated panels on the facade",
+      "what_zh": "立面上挂了穿孔板"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "de Young Museum",
+      "architects": "Herzog & de Meuron",
+      "year": 2005,
+      "learned": "Copper panels pierced and dimpled to read like light through trees."
+    }
+  ]
+}

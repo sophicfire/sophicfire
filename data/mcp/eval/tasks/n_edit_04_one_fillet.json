@@ -1,0 +1,56 @@
+{
+ "id": "n_edit_04_one_fillet",
+ "category": "editing",
+ "source": "new (batch 30)",
+ "prompt": "The model has a box 0,0,0 to 50,30,20. Round only its top front edge (the one along X at y 0, z 20) with radius 4.",
+ "setup": [
+  "Box 0,0,0 50,30,0 20",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     50,
+     30,
+     20
+    ],
+    "tol": 0.01,
+    "faces": 7,
+    "volume": {
+     "value": 29828.31853071796,
+     "rel": 0.001
+    }
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     4
+    ]
+   }
+  },
+  "FilletEdge Radius=4",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

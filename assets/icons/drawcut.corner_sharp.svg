@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.corner_sharp (card DCUT-4): Corner Sharp: the outline's corners left sharp (red corner) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M5 19 V5 H19" fill="none" stroke="#17191C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10 V5 H10" fill="none" stroke="#E8472B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

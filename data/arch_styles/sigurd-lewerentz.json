@@ -1,0 +1,310 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "sigurd-lewerentz",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Sigurd Lewerentz",
+    "name_zh": "西格德·莱韦伦茨",
+    "aliases": [
+      "Lewerentz",
+      "Sigurd Lewerentz",
+      "莱韦伦茨",
+      "勒维伦茨",
+      "西古德·莱维伦茨"
+    ],
+    "period": "1915-1975",
+    "region": "Sweden",
+    "summary": "Low heavy masses of dark purple-brown brick with thick mortar, uncut bricks throughout, very few small windows of glass clipped on outside the wall with no frame.",
+    "summary_zh": "低矮厚重的暗紫褐色砖体块，砂浆缝很厚，全部用整砖不切砖，窗极少且小，玻璃直接夹在墙外侧、没有窗框。",
+    "principles": [
+      "Never cut a brick: the whole building is laid out to whole bricks, with thick joints taking up the difference.",
+      "Darkness and few openings: light enters sparingly, glass held on the outside face with clips.",
+      "Materials left as they are, rough and heavy, the building low and close to the ground.",
+      "Early work in a quiet Nordic classicism; late work strips everything to brick, steel and light."
+    ],
+    "architects": [
+      "Sigurd Lewerentz",
+      "Gunnar Asplund (Woodland Cemetery)"
+    ],
+    "keywords": [
+      "lewerentz",
+      "sigurd lewerentz",
+      "uncut brick",
+      "klippan",
+      "björkhagen",
+      "frameless window",
+      "莱韦伦茨",
+      "不切砖",
+      "克利潘圣彼得教堂",
+      "无框窗"
+    ],
+    "related": [
+      "critical-regionalism",
+      "gunnar-asplund",
+      "scandinavian",
+      "brutalism"
+    ],
+    "works": [
+      {
+        "name": "Chapel of the Resurrection, Woodland Cemetery",
+        "year": "1925",
+        "place": "Stockholm",
+        "features": [
+          "A tall plain rendered chapel with a steep roof, its classical portico set to the side of the long axis"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 30,
+            "overhang": 0.2
+          },
+          "materials": {
+            "wall": {
+              "name": "pale render",
+              "colour": "#e4ddd0"
+            }
+          },
+          "composition": {
+            "symmetry": true
+          },
+          "elements": {
+            "colonnade": "entrance",
+            "colonnade_storeys": 1,
+            "list": [
+              "tuscan",
+              "entablature",
+              "pediment"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "very few small windows with the glass outside",
+                "shape": "square",
+                "size": 0.8,
+                "spacing": 7,
+                "wall": 0.6,
+                "reveal": 0,
+                "on": "long"
+              },
+              {
+                "op": "brick_bond",
+                "name": "dark brick with thick joints",
+                "bond": "stretcher",
+                "course": 0.3,
+                "on": "short"
+              },
+              {
+                "op": "composition",
+                "name": "a low main body and lower wings",
+                "mode": "major_minor",
+                "share": 0.35,
+                "storeys": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "St. Mark's Church",
+        "year": "1960",
+        "place": "Björkhagen",
+        "features": [
+          "Low dark brick church and parish wings in a birch grove, the brick vaulted inside, small windows of glass fixed outside the wall"
+        ]
+      },
+      {
+        "name": "St. Peter's Church",
+        "year": "1966",
+        "place": "Klippan",
+        "features": [
+          "A dark brick square, a steel column and beam in the middle carrying low brick vaults, frameless glass clipped over the openings, a shell font on the floor"
+        ]
+      },
+      {
+        "name": "Flower kiosk, Eastern Cemetery",
+        "year": "1969",
+        "place": "Malmö",
+        "features": [
+          "A small concrete box under a sloping roof of steel sheet, glass fixed outside the walls"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "shed",
+            "pitch": 10,
+            "overhang": 0.4
+          },
+          "materials": {
+            "wall": {
+              "name": "raw concrete",
+              "colour": "#8f8b84"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "very few small windows with the glass outside",
+                "shape": "square",
+                "size": 0.8,
+                "spacing": 7,
+                "wall": 0.6,
+                "reveal": 0,
+                "on": "long"
+              },
+              {
+                "op": "brick_bond",
+                "name": "dark brick with thick joints",
+                "bond": "stretcher",
+                "course": 0.3,
+                "on": "short"
+              },
+              {
+                "op": "composition",
+                "name": "a low main body and lower wings",
+                "mode": "major_minor",
+                "share": 0.35,
+                "storeys": 1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs on Lewerentz (principles only)",
+      "Studies of Swedish church architecture (principles only)"
+    ],
+    "differs": "Low and dark: purple-brown brick with thick joints, very few small windows with the glass set outside on the face, a low main body with lower wings; Moneo's brick is pale and thin with a tall rhythm of cross walls, Zumthor's stone openings are big and very deep.",
+    "differs_zh": "低、暗：紫褐色的砖、灰缝很厚，很少几扇小窗，玻璃贴在墙外面，一个低的主体带更低的两翼；莫内欧的砖是浅色的薄砖，有高的横墙节奏，卒姆托的石墙洞口大而很深。"
+  },
+  "proportion": {
+    "bay": 3.0,
+    "window_shape": 1.0,
+    "wall": 0.6
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "free"
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.08,
+    "base_storeys": 0,
+    "base_projection": 0,
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "skylight"
+    ],
+    "_gaps": [
+      "frameless glass clipped outside the wall",
+      "brick vaults",
+      "thick mortar joints (only by colour)"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.4
+  },
+  "materials": {
+    "wall": {
+      "name": "dark purple-brown brick",
+      "colour": "#4b2f28"
+    },
+    "brick": {
+      "name": "dark purple-brown brick",
+      "colour": "#4b2f28"
+    },
+    "frame": {
+      "name": "black steel clips",
+      "colour": "#1f1f1f"
+    },
+    "roof": {
+      "name": "dark bitumen roofing felt",
+      "colour": "#3a3836"
+    },
+    "prompt": "low heavy walls of dark purple-brown brick with thick mortar joints, a few small frameless windows, birch trees, dim northern light"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.08,
+        "what": "almost no openings",
+        "what_zh": "几乎没有开口"
+      },
+      {
+        "measure": "opening_density",
+        "max": 1,
+        "what": "very few small windows",
+        "what_zh": "很少几扇小窗"
+      },
+      {
+        "measure": "reveal_depth",
+        "max": 0.1,
+        "what": "the glass set on the outer face",
+        "what_zh": "玻璃贴在墙外面"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.5,
+        "what": "heavy brick walls",
+        "what_zh": "厚重的砖墙"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a low flat top",
+        "what_zh": "低的平顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 10,
+    "size_max": 50,
+    "what": "low brick buildings of one or two storeys",
+    "what_zh": "一两层的低矮砖房"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "very few small windows with the glass outside",
+        "shape": "square",
+        "size": 0.8,
+        "spacing": 7,
+        "wall": 0.6,
+        "reveal": 0,
+        "on": "long"
+      },
+      {
+        "op": "brick_bond",
+        "name": "dark brick with thick joints",
+        "bond": "stretcher",
+        "course": 0.3,
+        "on": "short"
+      },
+      {
+        "op": "composition",
+        "name": "a low main body and lower wings",
+        "mode": "major_minor",
+        "share": 0.35,
+        "storeys": 1
+      }
+    ]
+  }
+}

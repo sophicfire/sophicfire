@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- EMap: a shiny ball: sky above, dark ground below, a bright horizon band and a white highlight -->
+  <defs>
+    <linearGradient id="emapSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5C82C6"/><stop offset="0.5" stop-color="#EEF2F6"/>
+      <stop offset="0.5" stop-color="#4A433C"/><stop offset="1" stop-color="#151515"/>
+    </linearGradient>
+  </defs>
+  <circle cx="12" cy="12" r="9.25" fill="url(#emapSky)" stroke="#2B2F36" stroke-width="1.5"/>
+  <ellipse cx="8.6" cy="7.6" rx="2.6" ry="1.5" fill="#FFFFFF" transform="rotate(-35 8.6 7.6)"/>
+</svg>

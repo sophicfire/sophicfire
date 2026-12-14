@@ -1,0 +1,61 @@
+{
+  "id": "buttress-gothic",
+  "kind": "buttress",
+  "family": "medieval",
+  "name": "Buttress",
+  "name_zh": "扶壁",
+  "describe": "A buttress stepping back in three stages with weathered set-offs, a pinnacle on top.",
+  "describe_zh": "扶壁：分三段退进，每段有泄水斜面，顶上一个小尖塔。",
+  "aliases": [
+    "buttress",
+    "buttresses",
+    "扶壁"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "height": {
+      "type": "number",
+      "default": 40,
+      "what": "its height"
+    },
+    "width": {
+      "type": "number",
+      "default": 3,
+      "what": "its width"
+    },
+    "depth": {
+      "type": "number",
+      "default": 5,
+      "what": "how far it stands out at its foot"
+    },
+    "stages": {
+      "type": "integer",
+      "default": 3,
+      "what": "stages"
+    },
+    "pinnacle": {
+      "type": "boolean",
+      "default": true,
+      "what": "a pinnacle on top"
+    }
+  },
+  "instance": [
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.buttress",
+    "args": {
+      "height": "$height",
+      "width": "$width",
+      "depth": "$depth",
+      "stages": "$stages",
+      "pinnacle": "$pinnacle"
+    }
+  }
+}

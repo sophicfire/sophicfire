@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelBrush (selection, yellow): a pale yellow brush band swept from lower left to upper right over a run of yellow points (selected), grey points beside it; the ink round brush tip at the band's end -->
+  <path d="M3.5 18 C8 15 12 12 18 8" fill="none" stroke="#FFE98A" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="5.5" cy="16.8" r="1.5" fill="#F2C200" stroke="#2B2F36" stroke-width="0.9"/>
+  <circle cx="10" cy="13.8" r="1.5" fill="#F2C200" stroke="#2B2F36" stroke-width="0.9"/>
+  <circle cx="14.4" cy="10.6" r="1.5" fill="#F2C200" stroke="#2B2F36" stroke-width="0.9"/>
+  <circle cx="5" cy="7" r="1.2" fill="#C4C8CE" stroke="#8A9099" stroke-width="0.8"/>
+  <circle cx="16" cy="19" r="1.2" fill="#C4C8CE" stroke="#8A9099" stroke-width="0.8"/>
+  <circle cx="18.5" cy="7.5" r="3.6" fill="none" stroke="#2B2F36" stroke-width="1.3"/>
+  <circle cx="18.5" cy="7.5" r="0.7" fill="#2B2F36"/>
+</svg>

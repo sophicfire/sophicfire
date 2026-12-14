@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.curve_control (card DCUT-4): Control: the points pull the curve (a red curve inside its dashed control polygon) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M4 18 L8 5 L16 19 L20 6" fill="none" stroke="#8A8F94" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.6 1.4"/><path d="M4 18 C7 9 12 13 14 13.5 S18 10 20 6" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="2.8" y="16.8" width="2.4" height="2.4" fill="#FFFFFF" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><rect x="6.8" y="3.8" width="2.4" height="2.4" fill="#FFFFFF" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><rect x="14.8" y="17.8" width="2.4" height="2.4" fill="#FFFFFF" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><rect x="18.8" y="4.8" width="2.4" height="2.4" fill="#FFFFFF" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/>
+</svg>

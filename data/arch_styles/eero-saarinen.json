@@ -1,0 +1,324 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "eero-saarinen",
+  "parent": "international-style",
+  "about": {
+    "name": "Eero Saarinen",
+    "name_zh": "埃罗·沙里宁",
+    "aliases": [
+      "Saarinen",
+      "Eero Saarinen",
+      "小沙里宁",
+      "沙里宁",
+      "埃罗·萨里宁"
+    ],
+    "period": "1948-1961",
+    "region": "United States",
+    "summary": "Sleek corporate boxes of thin-gasket or mirror glass with bright glazed-brick end walls, and in other works sculptural shells, a dark granite tower or a weathering-steel frame: a different form for each problem.",
+    "summary_zh": "光洁的企业建筑方盒子，细密封条或镜面玻璃，两端是鲜艳的釉面砖墙；另一些作品是雕塑般的薄壳、深色花岗岩塔楼或耐候钢框架：每个问题一种形式。",
+    "differs": "A smooth flush glass box closed by coloured solid end walls, with the roof as one sculptural shell. Against the International Style there are no spandrel ledges or pilotis: the skin is flush; against Kahn and Breuer the solids are thin and bright, not heavy.",
+    "differs_zh": "光滑齐平的玻璃盒子，两端用彩色实墙收住，屋顶是一整片雕塑般的壳。和国际式比，没有窗间挑檐、不架空：表皮是齐平的；和康、布劳耶比，实墙薄而鲜亮，不厚重。",
+    "principles": [
+      "The style for the job: each building searched for its own form rather than a signature.",
+      "Smooth thin skins: neoprene-gasket glazing and reflective glass make the box a single surface.",
+      "Colour on solid ends: one wall of glazed brick in a strong colour against the glass.",
+      "When the programme calls for movement, the structure itself becomes the sculpture (shells, an arch)."
+    ],
+    "architects": [
+      "Eero Saarinen",
+      "Kevin Roche",
+      "John Dinkeloo"
+    ],
+    "keywords": [
+      "saarinen",
+      "eero saarinen",
+      "twa flight center",
+      "gateway arch",
+      "black rock",
+      "gasket glazing",
+      "沙里宁",
+      "小沙里宁",
+      "环球航空飞行中心",
+      "圣路易斯拱门"
+    ],
+    "related": [
+      "international-style",
+      "mid-century-modern",
+      "expressionism",
+      "modernist"
+    ],
+    "works": [
+      {
+        "name": "General Motors Technical Center",
+        "year": "1956",
+        "place": "Warren, Michigan",
+        "features": [
+          "Long low glass and steel boxes around a lake, the end walls of each in glazed brick of a strong colour, a stainless dome and a water tower as sculptures"
+        ]
+      },
+      {
+        "name": "TWA Flight Center",
+        "year": "1962",
+        "place": "New York",
+        "features": [
+          "A concrete shell of two great wings over a flowing terminal hall, curved stairs and bridges inside, long windows sloping out under the shells"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.6
+          },
+          "materials": {
+            "wall": {
+              "name": "white concrete shell",
+              "colour": "#ecebe6"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "shell wings over the hall",
+                "folds": 4,
+                "rise": 6,
+                "skew": 0.7,
+                "overhang": 3.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Bell Labs Holmdel Complex",
+        "year": "1962",
+        "place": "Holmdel, New Jersey",
+        "features": [
+          "A long block wrapped entirely in mirror glass, reflecting the lawns and the oval pool"
+        ],
+        "overrides": {
+          "materials": {
+            "glass": {
+              "name": "mirror glass",
+              "colour": "#7d8b93",
+              "transparency": 0.1
+            }
+          },
+          "composition": {
+            "window_ratio": 0.95
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "a flat mirror box (no shell)",
+                "folds": 2,
+                "rise": 0.5,
+                "skew": 0,
+                "overhang": 0.5,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "John Deere World Headquarters",
+        "year": "1964",
+        "place": "Moline, Illinois",
+        "features": [
+          "A frame of weathering steel with deep steel sunshades on every floor, bridging a wooded ravine over a pond"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "elements": {
+            "list": [
+              "brise-soleil"
+            ]
+          },
+          "materials": {
+            "frame": {
+              "name": "weathering steel",
+              "colour": "#6b3b23"
+            },
+            "trim": {
+              "name": "weathering steel sunshades",
+              "colour": "#6b3b23"
+            }
+          },
+          "site": {
+            "grounding": "flush",
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "louvres",
+                "name": "weathering-steel sunshades at every floor",
+                "orientation": "horizontal",
+                "count": 3,
+                "depth": 1.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "CBS Building",
+        "year": "1965",
+        "place": "New York",
+        "features": [
+          "A dark granite tower of tall narrow triangular piers running unbroken from street to top, deep slots of glass between them"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.45,
+            "corners": "solid"
+          },
+          "proportion": {
+            "window_shape": 4.0,
+            "bay": 3.0
+          },
+          "materials": {
+            "wall": {
+              "name": "dark grey granite",
+              "colour": "#2d2c2b"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "dark granite piers from ground to top",
+                "mode": "fins",
+                "spacing": 1.5,
+                "depth": 0.6,
+                "width": 0.6
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs on Saarinen (principles only)",
+      "General histories of modern architecture (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 5.0,
+    "ground_height": 4.5
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "window_ratio": 0.85,
+    "ends": "solid",
+    "corners": "solid"
+  },
+  "elements": {
+    "_gaps": [
+      "thin concrete shells (wings, domes)",
+      "catenary arch",
+      "triangular granite piers",
+      "glazed-brick coloured end walls (only by colour)"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "bright blue glazed brick ends",
+      "colour": "#2f5d9e"
+    },
+    "glass": {
+      "name": "grey-green gasket glass",
+      "colour": "#4f6466",
+      "transparency": 0.25
+    },
+    "frame": {
+      "name": "grey aluminium",
+      "colour": "#8d9193"
+    },
+    "plinth": {
+      "name": "lawn",
+      "colour": "#6a8a4c"
+    },
+    "prompt": "a long sleek glass box with thin gasket glazing, one end wall of bright blue glazed brick, lawns and a lake, crisp daylight"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "flat"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.6,
+        "what": "a smooth glass skin",
+        "what_zh": "光滑的玻璃表皮"
+      },
+      {
+        "measure": "roof_folds",
+        "min": 2,
+        "what": "a sculpted shell roof",
+        "what_zh": "雕塑般的壳屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1,
+        "what": "the shell overhangs",
+        "what_zh": "壳挑出"
+      },
+      {
+        "measure": "pilotis",
+        "max": 0.2,
+        "what": "on the ground",
+        "what_zh": "落地"
+      },
+      {
+        "measure": "cantilever",
+        "max": 0.5,
+        "what": "a flush skin, no ledges",
+        "what_zh": "齐平的表皮，没有挑檐"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "folded_roof",
+        "name": "the roof as a sculptural shell",
+        "folds": 2,
+        "rise": 3.5,
+        "skew": 0.5,
+        "overhang": 2.5
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "thin gasket mullions nearly flush",
+        "mode": "fins",
+        "spacing": 1.5,
+        "depth": 0.08,
+        "width": 0.05
+      },
+      {
+        "op": "layered_courses",
+        "name": "glazed brick on the solid ends",
+        "spacings": [
+          0.3,
+          0.3
+        ],
+        "depth": 0.02,
+        "on": "ends"
+      }
+    ]
+  }
+}

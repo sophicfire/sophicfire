@@ -1,0 +1,286 @@
+{
+ "id": "h_parts_04_hub_flange",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A hubbed flange as one closed solid on the Z axis: a flange disc of diameter 120, 12 thick (z 0..12); a round hub on top of it, rising to z 40, whose diameter is twice the bore's; a bore of diameter 25 straight through; and four through holes of diameter 11 in the flange, evenly spaced on a bolt circle midway between the hub's surface and the flange's rim, the first at 45 degrees (between +X and +Y).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -60,
+     -60,
+     0
+    ],
+    "size": [
+     120,
+     120,
+     40
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 166498.1275,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 25,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       26
+      ],
+      "min": [
+       null,
+       null,
+       12
+      ],
+      "max": [
+       null,
+       null,
+       40
+      ],
+      "label": "hub d50 (twice the bore), z 12..40"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 12.5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       20
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       40
+      ],
+      "label": "bore d25 through"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 5.5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "count": 4,
+      "label": "4 holes d11 on the bolt circle r 42.5 from 45 deg",
+      "ring": {
+       "center": [
+        0,
+        0,
+        null
+       ],
+       "radius": 42.5,
+       "even": true,
+       "first_angle": 45,
+       "tol": 0.05
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 60 12",
+  "Cylinder 0,0,12 25 28",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "RoundHole Diameter=25 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     0,
+     40
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=11 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30.05203820042827,
+     30.05203820042827,
+     12
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -30.05203820042827,
+     30.05203820042827,
+     12
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -30.05203820042827,
+     -30.05203820042827,
+     12
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30.05203820042827,
+     -30.05203820042827,
+     12
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 0,0,0 60 12",
+  "Cylinder 0,0,12 25 28",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "RoundHole Diameter=25 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     0,
+     40
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=11 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     42.5,
+     0,
+     12
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     42.5,
+     12
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -42.5,
+     0,
+     12
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     -42.5,
+     12
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

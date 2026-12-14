@@ -1,0 +1,17 @@
+{
+ "id": "gothic-early",
+ "hash": "5d8c741d090b488f",
+ "name": "Early Gothic",
+ "name_zh": "早期哥特",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 5,
+ "misses": [
+  "window_tall: 2.63, needs at least 3 (0.366 short)",
+  "roof_pitch: 30.7, needs at least 45 (14.3 short)",
+  "window_ratio: 0.168, needs at least 0.2 (0.0317 short)"
+ ],
+ "fit": "style_fit gothic-early: 2 of 5 pass\n  pass arched_openings 1 (at least 0.5) - arched (pointed) window heads, not flat lintels\n  FAIL window_tall 2.63 (at least 3) - tall, narrow pointed windows; 2.63, needs at least 3 (0.366 short)\n  FAIL roof_pitch 30.7 (at least 45) - steep roofs; 30.7, needs at least 45 (14.3 short)\n  FAIL window_ratio 0.168 (at least 0.2) - walls opened up between the piers; 0.168, needs at least 0.2 (0.0317 short)\n  pass columns 36 (at least 4) - buttresses and piers\n",
+ "seconds": 0.01
+}

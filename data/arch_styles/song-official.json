@@ -1,0 +1,114 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "song-official",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Song official style (cai-fen)",
+    "name_zh": "宋式官式（营造法式材分）",
+    "period": "Song dynasty, 960 - 1279 (the code of 1103)",
+    "region": "Central and North China",
+    "summary": "Halls measured in cai and fen: big bracket sets a large share of the column height, gentle curved roofs with wide eaves, red columns and plain white walls.",
+    "summary_zh": "以材、分为模数的殿堂：斗拱大，占柱高的很大一部分，屋面舒缓而有曲线，出檐深远，红柱白墙。",
+    "principles": [
+      "Everything is counted in fen: the timber section (one cai, 15 by 10 fen) sets beams, brackets and spans; eight grades of cai for eight sizes of building.",
+      "Bracket sets are large and structural: their height is a big fraction of the column, they carry the deep eaves out.",
+      "Columns rise slightly towards the corners and lean inward; the roof is gentle and curves (juzhe), the eaves sweep up at the corners.",
+      "Walls are infill between columns, often plastered white or ochre; colour is restrained compared with later periods.",
+      "Halls stand on a platform in an axial sequence of courtyards."
+    ],
+    "architects": ["Li Jie (compiler of the Yingzao Fashi)", "Yu Hao"],
+    "keywords": ["song", "song dynasty", "yingzao fashi", "cai-fen", "dougong", "宋式", "宋代", "营造法式", "材分", "斗拱", "殿堂", "厅堂", "官式"],
+    "related": ["qing-official", "chinese-courtyard", "japanese-temple"],
+    "works": [
+      {
+        "name": "Jinci Shengmu Hall",
+        "year": "1023-1032 (rebuilt 1102)",
+        "place": "Taiyuan, Shanxi",
+        "features": [
+          "a double-eaved hip-and-gable hall with a veranda all round",
+          "carved dragons on the front columns",
+          "columns rising towards the corners"
+        ]
+      },
+      {
+        "name": "Longxing Temple, Moni Hall",
+        "year": "1052",
+        "place": "Zhengding, Hebei",
+        "features": ["a cross plan with a porch on each side", "deep layered bracket sets"]
+      },
+      {
+        "name": "Foguang Temple East Hall (Tang, the source the Song code grew from)",
+        "year": "857",
+        "place": "Wutai, Shanxi",
+        "features": ["seven bays, hip roof, very large bracket sets", "a low gentle roof with eaves reaching far out"],
+        "overrides": {"roof": {"type": "hip", "pitch": 24, "overhang": 3.6}}
+      },
+      {
+        "name": "Yingxian Wooden Pagoda (Liao)",
+        "year": "1056",
+        "place": "Ying County, Shanxi",
+        "features": ["an octagonal timber pagoda of five storeys with hidden mezzanines", "dozens of bracket set types"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words).",
+      "Yingzao Fashi (1103) as a historical text on the cai-fen system (principles only; the numbers are the 48B cai-fen data)."
+    ]
+  },
+  "proportion": {
+    "module": 0.3,
+    "bay": 4.8,
+    "ground_height": 5.4,
+    "typical_height": 4.2,
+    "top_height": 4.2,
+    "wall": 0.5,
+    "window_shape": 1.1,
+    "ratios": ["cai-fen"],
+    "bay_rule": "odd"
+  },
+  "composition": {
+    "window": "lattice",
+    "window_ratio": 0.5,
+    "corners": "solid"
+  },
+  "elements": {
+    "colonnade": "all",
+    "colonnade_depth": 2.2,
+    "column": 0.6,
+    "list": [
+      "platform",
+      "eave-columns",
+      "e-fang",
+      "dougong",
+      "dougong-between",
+      "dougong-corner",
+      "tile-rolls",
+      "flying-corners",
+      "lattice-doors"
+    ],
+    "_gaps": [
+      "curved roof slope (juzhe); the roof plane stays straight",
+      "column rise towards the corners (shengqi) and inward lean (cejiao)",
+      "two-tier bracket sets chosen by the style (the type default is one tier)"
+    ]
+  },
+  "roof": {
+    "curve": 0.5,
+    "type": "hip-and-gable",
+    "pitch": 27,
+    "overhang": 3.0,
+    "fascia": 0.3
+  },
+  "materials": {
+    "wall": {"name": "white lime plaster", "colour": "#ece6d8"},
+    "base": {"name": "ochre plaster", "colour": "#c9a27a"},
+    "trim": {"name": "earth red (tuzhu)", "colour": "#9a4a32"},
+    "column": {"name": "earth red timber", "colour": "#9a3f2a"},
+    "bracket": {"name": "red with white edging", "colour": "#a35a43"},
+    "roof": {"name": "grey tile", "colour": "#55595b"},
+    "canopy": {"name": "grey tile", "colour": "#55595b"},
+    "frame": {"name": "red timber lattice", "colour": "#7a3527"},
+    "plinth": {"name": "stone", "colour": "#b8b0a0"},
+    "prompt": "Song dynasty timber hall, large bracket sets, gentle wide eaves, earth red columns, white walls, grey tiles, calm morning"
+  }
+}

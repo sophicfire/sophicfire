@@ -1,0 +1,69 @@
+{
+ "id": "h_subd_02_table",
+ "category": "subd",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A SubD table as one closed SubD: start from a SubD box 1200 x 800 x 40 (x 0..1200, y 0..800, z 710..750) with 3 x 3 x 1 faces, and pull its four corner faces underneath straight down by 710, so the legs' control cage reaches the floor (z 0); keep it smooth (no creases).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "faces": 46,
+    "min_range": [
+     [
+      0,
+      60
+     ],
+     [
+      0,
+      60
+     ],
+     [
+      40,
+      70
+     ]
+    ],
+    "max_range": [
+     [
+      1140,
+      1200
+     ],
+     [
+      740,
+      800
+     ],
+     [
+      740,
+      750.5
+     ]
+    ]
+   }
+  ]
+ },
+ "judgement": true,
+ "notes": "The box is of the smooth surface, which lies inside the cage: measured 10.9..1189.1 x 7.2..792.8 x 57.0..750 (legs' lowest point 57 above the floor).",
+ "reference": [
+  "SubDBox XFaces=3 YFaces=3 ZFaces=1 0,0,710 1200,800,710 40",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "faces": [
+     0,
+     2,
+     6,
+     8
+    ]
+   }
+  },
+  "ExtrudeSubD Mode=Individual Direction=Normal 710"
+ ]
+}

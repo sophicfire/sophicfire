@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- New floating viewport, Perspective: a window with a title bar over a box seen in perspective -->
+  <rect x="2" y="3" width="20" height="18" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><path d="M2 7 H22" stroke="#2B2F36" stroke-width="1.25"/><path d="M7 17 L12 19.5 L17 17 V12 L12 9.5 L7 12 Z M7 12 L12 14.5 L17 12 M12 14.5 V19.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+</svg>

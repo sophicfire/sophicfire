@@ -1,0 +1,49 @@
+{
+ "id": "n_arch_07_ramp",
+ "category": "architecture",
+ "source": "new (batch 30)",
+ "prompt": "A ramp as a solid wedge: 1200 wide (y 0..1200), rising from z 0 at x 0 to z 500 at x 6000, flat underneath.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     6000,
+     1200,
+     500
+    ],
+    "tol": 1,
+    "volume": {
+     "value": 1800000000.0,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 0,0,0 6000,0,0 6000,0,500 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 1200"
+ ]
+}

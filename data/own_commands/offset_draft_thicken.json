@@ -1,0 +1,20 @@
+{
+  "_note": "docs/commands/offset_draft_thicken.md (batch 25B): OffsetFace, DraftFace and Thicken (OCCT), at the end of the Solid menu (menu_items) and of the Solid Tools tab (buttons); greyed when DNURBS is built without OCCT.",
+  "commands": [
+    {"id": "solid.offset_face", "name": "OffsetFace", "status": "done"},
+    {"id": "solid.draft_face", "name": "DraftFace", "status": "done"},
+    {"id": "solid.thicken", "name": "Thicken", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.solid", "name": "OffsetFace", "label": "Offset Face", "separator_before": true},
+    {"menu": "menu.solid", "name": "DraftFace", "label": "Draft Face"},
+    {"menu": "menu.solid", "name": "Thicken", "label": "Thicken"}
+  ],
+  "buttons": {
+    "tb.solid_tools": [
+      {"left": "solid.offset_face", "right": null, "label": "Offset faces of a solid along their normals (drag the arrow or type a distance)", "right_label": null},
+      {"left": "solid.draft_face", "right": null, "label": "Draft faces of a solid by an angle from a neutral face", "right_label": null},
+      {"left": "solid.thicken", "right": null, "label": "Thicken a surface or open polysurface into a closed solid", "right_label": null}
+    ]
+  }
+}

@@ -1,0 +1,392 @@
+{
+ "id": "im_10_fillet_pavilion",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: a_hard_04_fillet_hierarchy",
+ "prompt": "The image {IMAGES}/im_10_fillet_pavilion.png shows an object, rendered by DNURBS. It is 20000 long. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the length you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; its symmetry; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [33918.244, -32269.19, 26026.419], target [10000, 6000, 4500], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "a_hard_04_fillet_hierarchy",
+  "view": "Perspective",
+  "known": {
+   "what": "length",
+   "axis": "x",
+   "value": 20000
+  },
+  "original": {
+   "size": [
+    20000,
+    12000,
+    9000
+   ],
+   "masses": 1,
+   "holes": 0,
+   "openings": 0
+  },
+  "points": "im_10_fillet_pavilion.points.json",
+  "file": "im_10_fillet_pavilion.png",
+  "camera": {
+   "eye": [
+    33918.244,
+    -32269.19,
+    26026.419
+   ],
+   "target": [
+    10000.0,
+    6000.0,
+    4500.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "pavilion",
+     "methods": [
+      "primitive",
+      "extrude"
+     ]
+    }
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    1
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "symmetry": {
+    "plane": "x",
+    "max": 0.01
+   },
+   "deviation": {
+    "mean": 0.015,
+    "p90": 0.04
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a long low block, about 1.7 times as long as deep and 0.45 as high, every upright corner and the top edge soft"
+     },
+     {
+      "level": "masses",
+      "what": "a box",
+      "name": "pavilion",
+      "params": {
+       "★length": 20000,
+       "depth": 12000,
+       "height": 9000
+      }
+     },
+     {
+      "level": "details",
+      "what": "round the four upright corners with a large radius, then the whole top edge with a small one (large first)",
+      "params": {
+       "★corner radius": 3000,
+       "top radius": 800
+      }
+     },
+     {
+      "level": "commands",
+      "what": "Box, FilletEdge 3000 on the upright edges, FilletEdge 800 round the top"
+     }
+    ]
+   }
+  },
+  "Box 0,0,0 20000,12000,0 9000",
+  "FilletEdge 3000",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 8
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 9
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 10
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 11
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "FilletEdge 800",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 10
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 12
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 14
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 16
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 18
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 20
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 22
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 23
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a long low block, about 1.7 times as long as deep and 0.45 as high, every upright corner and the top edge soft"
+     },
+     {
+      "level": "masses",
+      "what": "fillet the upright corners of the block (radius 3000)",
+      "name": "corners"
+     },
+     {
+      "level": "masses",
+      "what": "a box",
+      "name": "pavilion",
+      "params": {
+       "★length": 20000,
+       "depth": 12000,
+       "height": 9000
+      }
+     },
+     {
+      "level": "details",
+      "what": "round the top edge (800)"
+     },
+     {
+      "level": "commands",
+      "what": "Box, FilletEdge 3000 on the upright edges, FilletEdge 800 round the top"
+     }
+    ]
+   }
+  },
+  "Box 0,0,0 20000,12000,0 9000",
+  "FilletEdge 3000",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 8
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 9
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 10
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 11
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "FilletEdge 800",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 10
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 12
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 14
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 16
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 18
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 20
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 22
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "edge": 23
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "notes": "The wrong build makes the same model, but its plan rounds the corners as a mass, before the block: fillets before masses."
+}

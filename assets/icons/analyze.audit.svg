@@ -1,0 +1,14 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Audit: an ink sheet with three rows, the first ticked green, the second crossed red; a magnifier on the corner -->
+  <path d="M4.5 2.5 H15.5 L18.5 5.5 V13" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M4.5 2.5 V21.5 H12" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M6.5 7 L7.6 8.2 L9.4 6" fill="none" stroke="#1E9E5A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11 7.5 H15.5" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M6.6 10.9 L9 13.1 M9 10.9 L6.6 13.1" stroke="#D64545" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M11 12.5 H14" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M7 17.5 H10.5" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <circle cx="16" cy="17" r="3.4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.6"/>
+  <path d="M18.5 19.5 L21.2 22.2" stroke="#2B2F36" stroke-width="2" stroke-linecap="round"/>
+</svg>

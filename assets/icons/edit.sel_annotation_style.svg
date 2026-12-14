@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelAnnotationStyle: the ink-outlined white arrow; a yellow A over a yellow dimension line -->
+  <path d="M3 3 L3 14 L5.8 11.4 L7.8 15.6 L9.6 14.8 L7.6 10.6 L11.2 10.4 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/><text x="16" y="14" font-family="Helvetica, Arial" font-size="9" font-weight="bold" stroke="#2B2F36" stroke-width="0.5" fill="#F2C200" text-anchor="middle">A</text><path d="M10 15 V22 M22 15 V22 M10 19 H22" stroke="#F2C200" stroke-width="1.3" fill="none"/><path d="M10 19 l2.6 -1.2 v2.4 Z M22 19 l-2.6 -1.2 v2.4 Z" fill="#F2C200"/>
+</svg>

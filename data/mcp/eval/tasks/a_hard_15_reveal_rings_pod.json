@@ -1,0 +1,113 @@
+{
+ "id": "a_hard_15_reveal_rings_pod",
+ "judgement": true,
+ "setup": [
+  "Rectangle 0,0,0 4000,2400,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "FilletCorners Continuity=Arc 400",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 3600",
+  "Rectangle 0,0,900 4000,2400,900",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "FilletCorners Continuity=Arc 400",
+  "Rectangle 0,0,1800 4000,2400,1800",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "FilletCorners Continuity=Arc 400",
+  "Rectangle 0,0,2700 4000,2400,2700",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "FilletCorners Continuity=Arc 400"
+ ],
+ "prompt": "The model holds a pod 4000 x 2400 x 3600 with rounded upright corners and three closed curves running round it at z 900, 1800 and 2700. Cut a reveal along each curve all round the pod: 20 wide and 10 deep, its lips chamfered 3. The pod stays one closed solid.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "the pod with three reveals",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     4000,
+     2400,
+     3600
+    ],
+    "tol": 1
+   }
+  ],
+  "groove": [
+   {
+    "label": "three reveals 20 wide, 10 deep",
+    "of": {
+     "kind": "Brep"
+    },
+    "axis": "z",
+    "width": [
+     19,
+     21
+    ],
+    "depth": [
+     9,
+     11
+    ],
+    "count": 3
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "Groove Width=20 Depth=10 Edge=Chamfer EdgeSize=3 FloorRadius=0"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

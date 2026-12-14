@@ -1,0 +1,295 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "A": [
+     {
+      "p": [-34, -6, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [-4, 6, 18]
+     }
+    ]
+   },
+   "props": {
+    "metres": "A,B",
+    "name": "west"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "A": [
+     {
+      "p": [6, -6, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [36, 6, 18]
+     }
+    ]
+   },
+   "props": {
+    "metres": "A,B",
+    "name": "east"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "A": [
+     {
+      "p": [-44, -32, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [0, -20, 40]
+     }
+    ]
+   },
+   "props": {
+    "metres": "A,B",
+    "name": "tower"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "native:Environment/sun.path",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "End Day": [
+     {
+      "i": 20
+     }
+    ],
+    "End Month": [
+     {
+      "i": 1
+     }
+    ],
+    "Hour Step": [
+     {
+      "n": 0.25
+     }
+    ],
+    "Latitude": [
+     {
+      "n": 31.23
+     }
+    ],
+    "Longitude": [
+     {
+      "n": 121.47
+     }
+    ],
+    "Start Day": [
+     {
+      "i": 20
+     }
+    ],
+    "Start Month": [
+     {
+      "i": 1
+     }
+    ],
+    "Time Zone": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "path"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "env.sun_hours_faces",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Hours Per Vector": [
+     {
+      "n": 0.25
+     }
+    ]
+   },
+   "props": {
+    "name": "hours"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 600,
+   "values": {
+    "Max": [
+     {
+      "n": 8
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 5
+     }
+    ]
+   },
+   "props": {
+    "name": "need"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "attr.code",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Code": [
+     {
+      "t": "# glazing (3) over 70 % of the wall on a south face whose mean sun hours are under A, else the rule (-1)\n@window = -1\n@window_ratio = 0.0\nif ny < -0.7 {\n    if @sun_hours < A {\n        @window = 3\n        @window_ratio = 0.7\n    }\n}\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "face"
+     }
+    ]
+   },
+   "props": {
+    "name": "type"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "arch.building",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Detail": [
+     {
+      "t": "simple"
+     }
+    ],
+    "Function": [
+     {
+      "t": "residential"
+     }
+    ]
+   },
+   "props": {
+    "name": "flats"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Box",
+   "to": 5,
+   "in": "Mesh"
+  },
+  {
+   "from": 2,
+   "out": "Box",
+   "to": 5,
+   "in": "Mesh"
+  },
+  {
+   "from": 1,
+   "out": "Box",
+   "to": 5,
+   "in": "Context"
+  },
+  {
+   "from": 2,
+   "out": "Box",
+   "to": 5,
+   "in": "Context"
+  },
+  {
+   "from": 3,
+   "out": "Box",
+   "to": 5,
+   "in": "Context"
+  },
+  {
+   "from": 4,
+   "out": "Vectors",
+   "to": 5,
+   "in": "Sun"
+  },
+  {
+   "from": 5,
+   "out": "Mesh",
+   "to": 7,
+   "in": "Geometry"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 7,
+   "in": "A"
+  },
+  {
+   "from": 7,
+   "out": "Geometry",
+   "to": 8,
+   "in": "Masses"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Masses",
+   "members": [1, 2, 3],
+   "note": "Two slabs 30 x 12 x 18 m and a 40 m slab 14 m south of the west one; metres.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Sun hours on the faces",
+   "members": [4, 5],
+   "note": "大寒 in Shanghai every quarter hour; Sun Hours on Faces meshes each polysurface face by face and writes sun_hours on its own faces.",
+   "colour": "#e0a060"
+  },
+  {
+   "name": "Window type from the hours",
+   "members": [6, 7],
+   "note": "window = 3 (large glazed bays), window_ratio = 0.7 on south faces under A hours; -1 (the rule) elsewhere.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Building Rules",
+   "members": [8],
+   "note": "Six storeys of flats; the shaded slab's south facade in large glazed bays.",
+   "colour": "#c9a7d8"
+  }
+ ]
+}

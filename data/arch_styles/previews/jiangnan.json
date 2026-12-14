@@ -1,0 +1,17 @@
+{
+ "id": "jiangnan",
+ "hash": "fea469039ba91178",
+ "name": "Jiangnan houses and gardens",
+ "name_zh": "江南民居和园林",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 5,
+ "misses": [
+  "court_count: 1, needs at least 2 (1 short)",
+  "court_share: 0.0234, needs at least 0.05 (0.0266 short)",
+  "storeys: 4, allows at most 2 (2 over)"
+ ],
+ "fit": "style_fit jiangnan: 2 of 5 pass\n  pass roof_pitch 24.1 (at least 20, at most 35) - light pitched tile roofs\n  pass eave_overhang 0.9 (at least 0.5) - eaves reaching out\n  FAIL court_count 1 (at least 2) - courts one behind the other; 1, needs at least 2 (1 short)\n  FAIL court_share 0.0234 (at least 0.05) - courts and sky-wells; 0.0234, needs at least 0.05 (0.0266 short)\n  FAIL storeys 4 (at most 2) - one or two storeys; 4, allows at most 2 (2 over)\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,57 @@
+{
+ "_note": "Card 47A (docs/commands/tracery.md, batch47_tracery.md): TraceryGraph makes and edits a construction step graph by typed lines (roots, compass-and-straightedge steps with branch rules, products as exact arcs). Card 47C: Tracery makes a design from a motif (foils, petals, mouchettes, star, polygon, fill) in a frame (circle, pointed arch, rectangle), its bars trimmed clean, flat or extruded, with history. Card 47D: TraceryField repeats a cell by a symmetry (rotation, wallpaper groups, log-polar roll and unroll), TraceryCut cuts it by a closed curve (Cut, Frame, Whole, Fade), TraceryMap puts it on a surface (Fit, Ring). Card 47E: TracerySolid grows a design or pattern into a solid (Steps, Sweep, SDF; a ring band thickened round its surface), TraceryCheck checks it for jewellery or panel making and exports the cut lines. Card 47F: TraceryDrawing draws a graph's, design's, pattern's or solid's construction as a plate beside the finished tracery and replays it stage by stage (a step slider; File= writes .svg or .png).",
+ "commands": [
+  {"id": "curve.tracery_graph", "name": "TraceryGraph", "status": "done"},
+  {"id": "curve.tracery", "name": "Tracery", "status": "done"},
+  {"id": "curve.tracery_field", "name": "TraceryField", "status": "done"},
+  {"id": "curve.tracery_cut", "name": "TraceryCut", "status": "done"},
+  {"id": "curve.tracery_map", "name": "TraceryMap", "status": "done"},
+  {"id": "curve.tracery_solid", "name": "TracerySolid", "status": "done"},
+  {"id": "curve.tracery_check", "name": "TraceryCheck", "status": "done"},
+  {"id": "curve.tracery_drawing", "name": "TraceryDrawing", "status": "done"}
+ ],
+ "_note_58e": "Card 58E (docs/commands/batch58_plan.md, ui_placement.md): Curve > Tracery and Arches (after Generative): the eight tracery commands, then Arch, Volute and Moulding (card 48A's rule geometry on the same construction graph); a Tracery tab after Scale Tools (11 commands: rule 2), the paired commands on one button's left and right click, each button its own icon.",
+ "menus": [
+  {
+   "id": "menu.curve_tracery",
+   "label": "Tracery and Arches",
+   "parent": "menu.curve",
+   "items": [
+    {"name": "Tracery", "label": "Tracery"},
+    {"name": "TraceryGraph", "label": "Tracery Graph"},
+    {"name": "TraceryDrawing", "label": "Tracery Drawing"},
+    {"separator": true},
+    {"name": "TraceryField", "label": "Tracery Field"},
+    {"name": "TraceryCut", "label": "Tracery Cut"},
+    {"name": "TraceryMap", "label": "Tracery Map"},
+    {"separator": true},
+    {"name": "TracerySolid", "label": "Tracery Solid"},
+    {"name": "TraceryCheck", "label": "Tracery Check"},
+    {"separator": true},
+    {"name": "Arch", "label": "Arch"},
+    {"name": "Volute", "label": "Volute"},
+    {"name": "Moulding", "label": "Moulding"}
+   ]
+  }
+ ],
+ "toolbar_tabs": [
+  {
+   "id": "tb.tracery",
+   "label": "Tracery",
+   "after": "tb.scale_tools",
+   "buttons": [
+    {"name": "Tracery", "label": "Tracery: a motif (foils, petals, mouchettes, star) in a circle, pointed arch or rectangle, by compass steps",
+     "right": "TraceryGraph", "right_label": "Tracery graph: the construction steps, typed one by one"},
+    {"name": "TraceryDrawing", "label": "Tracery drawing: the construction drawn beside the tracery, replayed step by step"},
+    {"name": "TraceryField", "label": "Tracery field: a cell repeated by a symmetry (rotation, wallpaper groups, log-polar)",
+     "right": "TraceryCut", "right_label": "Tracery cut: a pattern cut by a closed curve"},
+    {"name": "TraceryMap", "label": "Tracery map: a pattern put on a surface"},
+    {"name": "TracerySolid", "label": "Tracery solid: a design or pattern grown into a solid",
+     "right": "TraceryCheck", "right_label": "Tracery check: checked for jewellery or panel making, cut lines out"},
+    {"name": "Arch", "label": "Arch: nine arch types by their constructions, exact span and rise", "separator_before": true},
+    {"name": "Volute", "label": "Volute: the Ionic volute, quarter arcs chained into the eye"},
+    {"name": "Moulding", "label": "Moulding: members stacked into a section, swept along a curve into a solid"}
+   ]
+  }
+ ]
+}

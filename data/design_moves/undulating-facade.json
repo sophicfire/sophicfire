@@ -1,0 +1,129 @@
+{
+  "id": "undulating-facade",
+  "name": "An undulating facade",
+  "name_zh": "起伏墙",
+  "what": "Makes a facade a wall waving in plan, glazed over its length at each storey.",
+  "what_zh": "把一面立面做成平面上起伏的波浪墙，每层通长开窗。",
+  "found_by": {
+    "effect": [
+      "立面像波浪一样起伏",
+      "弯弯曲曲的长墙",
+      "a facade waving like a curtain",
+      "a long wall that bends in and out",
+      "屋顶上立着两排错开的波浪墙",
+      "入口两侧的砖墙竖向尖褶，像垂下来的布",
+      "waving walls standing on the roof",
+      "a brick wall pleated like hanging cloth"
+    ],
+    "situation": [
+      "宿舍、住宅、沿河的楼",
+      "长立面",
+      "a dormitory or housing by a river",
+      "a long facade",
+      "热带的菜市场、超市",
+      "旧厂房改博物馆的入口",
+      "a market in the tropics",
+      "the entrance of an old factory turned museum"
+    ],
+    "problem": [
+      "长直的立面太单调",
+      "想让每间房都看到不同的景",
+      "a long straight front is monotonous",
+      "each room a different view"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "long"
+    ],
+    "storeys": [
+      2,
+      12
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "undulating_wall",
+      "on": "long",
+      "amplitude": [
+        0.8,
+        1.6
+      ],
+      "waves": [
+        2,
+        3
+      ]
+    }
+  ],
+  "fixed": [
+    "起伏只在一面，其余是直墙",
+    "only one face waves, the rest stay straight"
+  ],
+  "pairs_with": [
+    "fan-plan",
+    "continuous-balcony-bands",
+    "lifted-on-columns"
+  ],
+  "conflicts_with": [
+    "vertical-fins"
+  ],
+  "check": [
+    {
+      "measure": "skew_share",
+      "min": 0.2,
+      "what": "the waving wall turns off the straight line",
+      "what_zh": "起伏的墙偏离了直线"
+    }
+  ],
+  "status": "ready",
+  "variants_missing": [
+    {
+      "op": "undulating_wall.on_roof",
+      "what": "waving walls standing on the roof in rows, half a wave apart (on_roof, rows, phase) and pierced (perforation)",
+      "cases": 1
+    },
+    {
+      "op": "undulating_wall.profile",
+      "what": "a pleated (sharp) profile instead of a smooth wave, on a span of the facade only (profile: pleat; span, i.e. region)",
+      "cases": 1
+    }
+  ],
+  "workaround": "A smooth wave over a whole facade runs; for walls on the roof, a pleat or one span of the facade, draw the profile (Polyline or InterpCrv) and ExtrudeCrv it.",
+  "workaround_zh": "整面立面平滑起伏的能做；屋顶上的波浪墙、尖褶、只给立面一段，手画轮廓（Polyline 或 InterpCrv）再 ExtrudeCrv。",
+  "cases": [
+    {
+      "name": "Baker House",
+      "architects": "Alvar Aalto",
+      "year": 1949,
+      "learned": "A dormitory wall that waves so every room looks up or down the river."
+    },
+    {
+      "name": "Angkor Market",
+      "architects": "UAD Architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1023210/angkor-market-uad-architects",
+      "learned": "Two rows of waving, partly pierced walls stand on the roof, half a wave apart."
+    },
+    {
+      "name": "Shu Brocade Culture Museum",
+      "architects": "ARCHSTUDIO",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1188820/shu-brocade-culture-museum-archstudio",
+      "learned": "Beside the entrance gable the brick wall folds into sharp upright pleats, like hanging cloth."
+    },
+    {
+      "name": "Jami At-Taqwa Mosque Cibinong",
+      "architects": "Ismail Solehudin Architecture",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034505/jami-at-taqwa-mosque-cibinong-ismail-solehudin-architecture",
+      "learned": "The raised prayer hall's brick wall waves in plan, the whole lifted on columns."
+    }
+  ]
+}

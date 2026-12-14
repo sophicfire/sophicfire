@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- WhereIs: an ink magnifying glass; in its lens a small blue button ringed in red -->
+  <circle cx="10" cy="10" r="7.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.8"/>
+  <path d="M15.2 15.2 L21.5 21.5" stroke="#2B2F36" stroke-width="2.8" stroke-linecap="round"/>
+  <rect x="7.6" y="7.6" width="4.8" height="4.8" rx="0.8" fill="#1F6FEB"/>
+  <circle cx="10" cy="10" r="4.5" fill="none" stroke="#DC1E1E" stroke-width="1.5"/>
+</svg>

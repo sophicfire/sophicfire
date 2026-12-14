@@ -1,0 +1,48 @@
+{
+ "id": "n_prod_05_stool",
+ "category": "product",
+ "source": "new (batch 30)",
+ "prompt": "A three-legged stool as one solid: a round seat of radius 180 and thickness 30 (z 420..450) on the Z axis, and three legs of radius 15 from z 0 to 420, their axes 140 from the centre, 120 degrees apart (one on the +X axis).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -180,
+     -180,
+     0
+    ],
+    "size": [
+     360,
+     360,
+     450
+    ],
+    "tol": 0.1,
+    "volume": {
+     "value": 3944269.576581985,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,420 180 30",
+  "Cylinder 140,0,0 15 420",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ArrayPolar 0,0,0 3 360 Enter",
+  "SelAll",
+  "BooleanUnion"
+ ]
+}

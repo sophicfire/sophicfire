@@ -1,0 +1,127 @@
+{
+ "id": "h_edit_07_tallest_to_cylinder",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has three boxes. Replace the tallest one with a cylinder of the same height whose diameter equals that box's size along X, standing on the same spot (the same centre in plan, the same bottom). The other two boxes stay.",
+ "setup": [
+  "Box 0,0,0 20,20,0 30",
+  "Box 40,0,0 70,30,0 55",
+  "Box 100,0,0 125,25,0 40",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 3,
+  "objects": [
+   {
+    "label": "cylinder in place of the tallest box",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     40,
+     0,
+     0
+    ],
+    "size": [
+     30,
+     30,
+     55
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 38877.2091,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 15,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       55,
+       15,
+       27.5
+      ]
+     }
+    ]
+   },
+   {
+    "label": "box A kept",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 12000,
+     "rel": 0.002
+    }
+   },
+   {
+    "label": "box C kept",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     100,
+     0,
+     0
+    ],
+    "size": [
+     25,
+     25,
+     40
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 25000,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 55,15,0 15 55",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Delete"
+ ],
+ "wrong": [
+  "Cylinder 112.5,12.5,0 12.5 40",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

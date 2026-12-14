@@ -1,0 +1,13 @@
+{
+ "id": "beaux-arts",
+ "hash": "c07a5ba82fb61f68",
+ "name": "Beaux-Arts (mansard)",
+ "name_zh": "布杂（孟莎顶）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit beaux-arts: 5 of 5 pass\n  pass columns 16 (at least 4) - a colonnade or portico\n  pass window_tall 2.4 (at least 1.5) - upright windows\n  pass eave_overhang 0.9 (at least 0.3) - a projecting cornice\n  pass plinth_height 0.9 (at least 0.5) - a raised base under the walls\n  pass window_ratio 0.154 (at most 0.35) - more wall than window\n",
+ "seconds": 0.02
+}

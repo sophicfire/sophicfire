@@ -1,0 +1,329 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "kiyonori-kikutake",
+  "parent": "metabolism",
+  "about": {
+    "name": "Kiyonori Kikutake",
+    "name_zh": "菊竹清训",
+    "aliases": [
+      "Kikutake",
+      "Kikutake Kiyonori",
+      "菊竹",
+      "菊竹清訓"
+    ],
+    "period": "1958-2011",
+    "region": "Japan",
+    "summary": "Big concrete masses lifted high on a few giant legs or wall-columns, replaceable rooms plugged in beneath or around, heavy beams spanning, a roof shell on top.",
+    "summary_zh": "巨大的混凝土体块由几根巨腿或墙柱高高举起，可以替换的房间挂在下面或周围，粗重的梁跨过去，顶上是一片壳屋顶。",
+    "principles": [
+      "Ka, kata, katachi: from idea to type to form, in three steps.",
+      "Permanent structure, temporary parts: the frame stays, rooms and equipment (move-nets) are replaced.",
+      "Lift the building off the ground on a few great supports, leaving the land free.",
+      "Cities on the sea and in the air: growth by adding units to a fixed frame."
+    ],
+    "architects": [
+      "Kiyonori Kikutake"
+    ],
+    "keywords": [
+      "kikutake",
+      "kiyonori kikutake",
+      "ka kata katachi",
+      "move-net",
+      "sky house",
+      "edo-tokyo museum",
+      "菊竹清训",
+      "空・型・形",
+      "天空之家",
+      "江户东京博物馆"
+    ],
+    "related": [
+      "metabolism",
+      "kisho-kurokawa",
+      "kenzo-tange",
+      "brutalism"
+    ],
+    "works": [
+      {
+        "name": "Sky House",
+        "year": "1958",
+        "place": "Tokyo",
+        "features": [
+          "A single square room lifted on four wall-columns, a shell roof over it, kitchen and bath as movable units on the edge, a child's room hung beneath"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 0
+              }
+            ]
+          },
+          "roof": {
+            "type": "hip",
+            "pitch": 18,
+            "overhang": 1.0
+          },
+          "materials": {
+            "wall": {
+              "name": "timber and glass",
+              "colour": "#7a5a3c"
+            }
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.6
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "one big mass lifted on giant legs",
+                "storeys": 1,
+                "depth": 0
+              },
+              {
+                "op": "louvres",
+                "name": "precast slats like drying racks",
+                "orientation": "vertical",
+                "spacing": 0.6,
+                "depth": 0.4
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a heavy shell roof",
+                "depth": 2.5,
+                "thickness": 0.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Izumo Shrine Administration Building",
+        "year": "1963",
+        "place": "Izumo",
+        "features": [
+          "A long concrete beam spanning between two end supports, the facade a screen of precast slats like rice-drying racks"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 1.0
+              }
+            ]
+          },
+          "elements": {
+            "list": [
+              "timber-battens"
+            ]
+          },
+          "materials": {
+            "timber": {
+              "name": "precast concrete slats",
+              "colour": "#8d8a83"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "one big mass lifted on giant legs",
+                "storeys": 1,
+                "depth": 0
+              },
+              {
+                "op": "louvres",
+                "name": "precast slats like drying racks",
+                "orientation": "vertical",
+                "spacing": 0.6,
+                "depth": 0.4
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a heavy shell roof",
+                "depth": 2.5,
+                "thickness": 0.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Miyakonojo Civic Hall",
+        "year": "1966",
+        "place": "Miyakonojo",
+        "features": [
+          "A concrete base with a fan of steel ribs carrying a raised roof like a folding fan"
+        ]
+      },
+      {
+        "name": "Hotel Tokoen",
+        "year": "1964",
+        "place": "Yonago",
+        "features": [
+          "A hotel whose guest floors hang between massive concrete legs and great beams, the top rooms under a pitched roof floating on the frame"
+        ]
+      },
+      {
+        "name": "Edo-Tokyo Museum",
+        "year": "1993",
+        "place": "Tokyo",
+        "features": [
+          "A huge mass lifted high on four giant legs over an open plaza, its roof curved like an old storehouse"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 3,
+                "depth": 0
+              }
+            ]
+          },
+          "elements": {
+            "column": 2.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "one big mass lifted on giant legs",
+                "storeys": 1,
+                "depth": 0
+              },
+              {
+                "op": "louvres",
+                "name": "precast slats like drying racks",
+                "orientation": "vertical",
+                "spacing": 0.6,
+                "depth": 0.4
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a heavy shell roof",
+                "depth": 2.5,
+                "thickness": 0.5
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Kiyonori Kikutake's own published writings and interviews (principles only)",
+      "Histories of the Metabolist movement (principles only)"
+    ],
+    "differs": "One big mass lifted high on a few giant legs, a screen of precast slats and a heavy roof overhang; Tange lifts a frame on many pilotis with beam bands, Kurokawa clusters small capsules on cores.",
+    "differs_zh": "一个大体量被几根巨腿高高抬起，外面是预制条板的屏，屋顶出挑厚重；丹下健三是许多架空柱上的框架和梁带，黑川纪章是核心筒上一簇小胶囊。"
+  },
+  "proportion": {
+    "bay": 6.0,
+    "typical_height": 3.2,
+    "window_shape": 1.5
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "storeys": 2,
+        "depth": 1.0
+      }
+    ]
+  },
+  "composition": {
+    "window": "ribbon",
+    "window_ratio": 0.35,
+    "vertical_align": true
+  },
+  "elements": {
+    "column": 2.0,
+    "list": [
+      "pilotis",
+      "board-marked-concrete"
+    ],
+    "_gaps": [
+      "giant wall-columns at the corners",
+      "plug-in room units under the floor (move-nets)",
+      "hyperbolic paraboloid shell roofs"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "dark grey precast concrete panels",
+      "colour": "#77746e"
+    },
+    "column": {
+      "name": "raw concrete",
+      "colour": "#85827b"
+    },
+    "prompt": "a heavy concrete mass lifted high on a few giant legs over an open plaza, deep beams, plug-in rooms, grey Tokyo sky",
+    "roof": {
+      "name": "concrete shell roof",
+      "colour": "#8a877f"
+    }
+  },
+  "site": {
+    "grounding": "pilotis"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "pilotis",
+        "min": 0.5,
+        "what": "the mass lifted on giant legs",
+        "what_zh": "体量被巨腿抬起"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.3,
+        "what": "a screen of precast slats",
+        "what_zh": "预制条板的屏"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1.5,
+        "what": "a heavy roof overhang",
+        "what_zh": "厚重的屋顶出挑"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 5,
+    "storeys_min": 2,
+    "storeys_max": 15,
+    "size_min": 10,
+    "size_max": 80,
+    "what": "lifted masses of two to fifteen storeys",
+    "what_zh": "两到十五层、被抬起的体量"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "name": "one big mass lifted on giant legs",
+        "storeys": 1,
+        "depth": 0
+      },
+      {
+        "op": "louvres",
+        "name": "precast slats like drying racks",
+        "orientation": "vertical",
+        "spacing": 0.6,
+        "depth": 0.4
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a heavy shell roof",
+        "depth": 2.5,
+        "thickness": 0.5
+      }
+    ]
+  }
+}

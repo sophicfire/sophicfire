@@ -1,0 +1,180 @@
+{
+ "id": "o_feat_01_fill_small_holes",
+ "category": "editing",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The plate in the model has eight round through holes of different sizes. The small ones are not needed: fill in every hole under 6 in diameter (the plate solid there again, flat on both faces) and keep the bigger holes exactly as they are.",
+ "setup": [
+  "Rectangle 0,0,0 120,60,0",
+  "Circle 15,15,0 2.5",
+  "Circle 40,15,0 4",
+  "Circle 70,15,0 2.25",
+  "Circle 100,15,0 5",
+  "Circle 15,45,0 3.25",
+  "Circle 45,45,0 1.5",
+  "Circle 75,45,0 6",
+  "Circle 105,45,0 2.75",
+  "SelAll",
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 8",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "notes": "The reference makes the plate again with only the big holes (an outline and circles extruded) and deletes the old one; RemoveFeature or DeleteFaces and Cap on each small hole are other ways. list_features (card 32B) lists the holes with their diameters.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "plate with only the big holes",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     120,
+     60,
+     8
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 55399.31434616035,
+     "rel": 0.001
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 4.0,
+       "tol": 0.01
+      },
+      "center": [
+       40,
+       15,
+       4
+      ],
+      "tol": 0.05,
+      "label": "hole 8 at 40,15 kept"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 5.0,
+       "tol": 0.01
+      },
+      "center": [
+       100,
+       15,
+       4
+      ],
+      "tol": 0.05,
+      "label": "hole 10 at 100,15 kept"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.25,
+       "tol": 0.01
+      },
+      "center": [
+       15,
+       45,
+       4
+      ],
+      "tol": 0.05,
+      "label": "hole 6.5 at 15,45 kept"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 6.0,
+       "tol": 0.01
+      },
+      "center": [
+       75,
+       45,
+       4
+      ],
+      "tol": 0.05,
+      "label": "hole 12 at 75,45 kept"
+     },
+     {
+      "type": "cylinder",
+      "count": [
+       4,
+       4
+      ],
+      "label": "no other round faces"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Rectangle 0,0,0 120,60,0",
+  "Circle 40,15,0 4",
+  "Circle 100,15,0 5",
+  "Circle 15,45,0 3.25",
+  "Circle 75,45,0 6",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 8",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     10
+    ]
+   }
+  },
+  "Delete"
+ ],
+ "wrong": [
+  "Rectangle 0,0,0 120,60,0",
+  "Circle 40,15,0 4",
+  "Circle 100,15,0 5",
+  "Circle 15,45,0 3.25",
+  "Circle 75,45,0 6",
+  "Circle 105,45,0 2.75",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 8",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     10
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "id": "a_chg_07_lower_sills",
+ "category": "architecture",
+ "aspect": "scale",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This one-storey house (14000 x 6000, +Y is north) is modelled with DNURBS's architecture objects: walls, rooms, doors and windows. Its three rooms lie in a row from west to east: Living, Study, Bedroom. Lower the sills of all the windows from 900 to 600, keeping their heads at 2400 and their widths.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 1,
+    "storey_height": 3000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      14000,
+      6000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      5000,
+      200
+     ],
+     [
+      5000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      10000,
+      200
+     ],
+     [
+      10000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     2500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Study",
+    "use": "study",
+    "at": [
+     7500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bedroom",
+    "use": "bedroom",
+    "at": [
+     12000,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Living",
+    "side": "S",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Living",
+     "Study"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Study",
+     "Bedroom"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "S",
+    "wwr": 0.3,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "N",
+    "wwr": 0.4,
+    "height": 1500,
+    "sill": 900
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "objects[kind=window].params.sill",
+    "range": [
+     600,
+     600
+    ]
+   },
+   {
+    "path": "objects[kind=window].params.height",
+    "range": [
+     1800,
+     1800
+    ],
+    "label": "heads still at 2400"
+   }
+  ],
+  "changed": [
+   {
+    "path": "facades[S].wwr",
+    "ratio": [
+     1.05,
+     1.3
+    ],
+    "label": "more glass on the south"
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "objects[kind=window].params.width",
+    "tol": 0.5,
+    "label": "the windows' widths"
+   },
+   {
+    "path": "objects[kind=window]#"
+   },
+   {
+    "path": "rooms[*].area_m2",
+    "except": [],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "kind": "window",
+    "params": {
+     "sill": 600,
+     "height": 1800
+    }
+   }
+  }
+ ],
+ "reference_plain": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  "ArchSet Sill=600 Height=1800"
+ ]
+}

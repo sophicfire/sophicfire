@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Layouts panel: three sheets in a list, the top one blue (the page shown) -->
+  <rect x="3" y="3.5" width="6" height="4.5" fill="#1F6FEB" fill-opacity="0.25" stroke="#1F6FEB" stroke-width="1.3"/><rect x="3" y="10" width="6" height="4.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.3"/><rect x="3" y="16.5" width="6" height="4.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.3"/><path d="M11.5 5.75 H21 M11.5 12.25 H21 M11.5 18.75 H19" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

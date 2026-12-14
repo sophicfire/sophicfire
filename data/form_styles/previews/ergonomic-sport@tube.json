@@ -1,0 +1,53 @@
+{
+ "id": "ergonomic-sport",
+ "hash": "c888ae20f34b2d92",
+ "name": "Sport shoe and ergonomic",
+ "name_zh": "运动鞋和人体工学件",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "done": 3,
+ "steps": 6,
+ "gaps": [
+  "step 5 emboss: failed: BooleanUnion was cancelled: The result could not be joined into a closed solid. Nothing was changed."
+ ],
+ "misses": [
+  "fillet_share: 0, needs at least 0.03 (0.03 short)"
+ ],
+ "fit": "style_fit ergonomic-sport: 3 of 4 pass\n  pass symmetry_planes 0 (at most 1) - bent to the body: not symmetric end to end\n  pass planar_share 0.0119 (at most 0.6) - curved more than flat\n  FAIL fillet_share 0 (at least 0.03) - soft where it is held; 0, needs at least 0.03 (0.03 short)\n  pass face_count 24 (at least 10) - a sole line and a raised pad on the body\n",
+ "seconds": 9,
+ "measures": {
+  "elongation": 2.253,
+  "flatness": 1.098,
+  "fillet_tiers": 0,
+  "min_radius": 0,
+  "max_radius": 0,
+  "fillet_share": 0,
+  "hard_edge_share": 0.9027,
+  "seam_lines": 0,
+  "symmetry_planes": 0,
+  "through_holes": 2,
+  "planar_share": 0.01188,
+  "fill": 0.1549,
+  "face_count": 24,
+  "chamfers": 0,
+  "recesses": 0,
+  "bosses": 0,
+  "pits": 11,
+  "bands": 3,
+  "dips": 2,
+  "end_taper": 0.894,
+  "feature_lines": 0.4174,
+  "detail_zone": 1,
+  "pieces": 1,
+  "repeat": 1,
+  "slab_levels": 2,
+  "twist": 88.46,
+  "developable_share": 0.1759,
+  "concave_share": 0.1838,
+  "axis_aligned_share": 0,
+  "thickness_share": 0.07775,
+  "upright": 0.4874,
+  "creases": 62
+ }
+}

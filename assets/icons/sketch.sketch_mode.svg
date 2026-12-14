@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchMode (DNURBS's own): a small light box with ink edges and a pencil leaning on it (the card: a pencil and a small square) -->
+  <path d="M2.5 14 L8.5 11 L14.5 14 L14.5 20 L8.5 23 L2.5 20 Z" fill="#E4E2DC" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M2.5 14 L8.5 17 L14.5 14 L8.5 11 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M8.5 17 V23" fill="none" stroke="#2B2F36" stroke-width="1.4"/>
+  <path d="M12 13 L19 1.5 L22.5 3.5 L15.5 15 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M12 13 L12.8 10.4 L14.6 11.5 Z" fill="#2B2F36"/>
+  <path d="M17.8 3.5 L21.3 5.5" fill="none" stroke="#1E78D2" stroke-width="1.4"/>
+</svg>

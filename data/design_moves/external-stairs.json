@@ -1,0 +1,104 @@
+{
+  "id": "external-stairs",
+  "index": 46,
+  "name": "Stairs hung outside",
+  "name_zh": "外挂楼梯",
+  "what": "Puts the stair outside the building, in a court or on a side wall, open, zigzag, straight or diagonal, with small bridges to the rooms.",
+  "what_zh": "楼梯不藏在楼里，挂在天井里或侧墙外，敞开，Z 字、直跑或斜爬，可带小桥。",
+  "found_by": {
+    "effect": [
+      "侧面一部钢楼梯 Z 字形挂满全高",
+      "天井里楼梯和小桥上下穿",
+      "楼梯斜着爬过整个立面",
+      "a zigzag steel stair hung on the side wall",
+      "a stair and small bridges crossing a court",
+      "a stair climbing across the facade"
+    ],
+    "situation": [
+      "窄地块的小酒店",
+      "老宅天井改造",
+      "细高楼",
+      "旧建筑扩建的文化中心",
+      "a small hotel on a narrow plot",
+      "a thin tall building",
+      "an arts centre extending an old shed"
+    ],
+    "problem": [
+      "地块太小放不下楼梯",
+      "楼梯当立面元素",
+      "no room for a stair inside",
+      "the stair as the facade's feature"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "point",
+      "courtyard",
+      "house",
+      "low"
+    ],
+    "storeys": [
+      2,
+      10
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "urban",
+      "plot"
+    ]
+  },
+  "steps": [],
+  "fixed": [
+    "楼梯敞开，看得见每一跑",
+    "the stair open, every flight seen"
+  ],
+  "pairs_with": [
+    "open-courtyard",
+    "old-and-new-parts"
+  ],
+  "conflicts_with": [],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "stair",
+      "min": 3,
+      "what": "flights outside the walls",
+      "what_zh": "墙外有几跑楼梯"
+    }
+  ],
+  "status": "needs_op",
+  "missing": [
+    {
+      "op": "external_stairs",
+      "what": "an open stair in a court, on a side or across a facade (zigzag, straight, diagonal) with bridges and a rail",
+      "cases": 3
+    }
+  ],
+  "workaround": "Draw each flight's centre line with Polyline, ExtrudeCrv it into a slab flight by flight, and the rails with Pipe.",
+  "workaround_zh": "Polyline 画梯段中线，逐段 ExtrudeCrv 成板，栏杆用 Pipe。",
+  "cases": [
+    {
+      "name": "Hotel Casa de las Abuelas",
+      "architects": "LANZA Atelier",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1183139/hotel-casa-de-las-abuelas-lanza-atelier",
+      "learned": "A straight stair and a bridge in the lane court, painted the wall's colour."
+    },
+    {
+      "name": "Hotel Rakuragu",
+      "architects": "kooo architects",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1028058/hotel-rakuragu-kooo-architects",
+      "learned": "A zigzag steel stair hung the full height of a narrow tower's side."
+    },
+    {
+      "name": "Center for Art and Urbanistics (ZK/U)",
+      "architects": "Peter Grundmann Architekten",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034129/center-for-art-and-urbanistics-peter-grundmann-architekten",
+      "learned": "A mesh-railed steel stair climbing across the facade to the roof."
+    }
+  ]
+}

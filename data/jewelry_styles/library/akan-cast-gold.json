@@ -1,0 +1,120 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "akan-cast-gold",
+ "about": {
+  "name": "Akan cast goldwork",
+  "name_zh": "阿坎铸金",
+  "kind": "style",
+  "group": "world",
+  "period": "17th century to today",
+  "region": "West Africa (Ghana, Côte d'Ivoire)",
+  "aliases": [
+   "akan gold",
+   "west african cast gold",
+   "lost-wax gold",
+   "阿坎金",
+   "西非铸金"
+  ],
+  "summary": "Lost-wax cast gold that looks like wire: a solid domed boss covered in thick spirals and concentric rings of cast threads, rope-like edges, heavy and deep.",
+  "summary_zh": "失蜡铸成、看起来像丝的金：一个实心的圆鼓上布满粗的螺旋和同心圈，都是铸出来的线，边像绳，厚重。",
+  "features": [
+   "a solid domed boss as the body",
+   "thick cast threads in spirals and concentric rings all over it",
+   "heavy and deep: one solid casting, nothing open",
+   "no stones"
+  ],
+  "features_zh": [
+   "实心的圆鼓做身",
+   "上面满是铸出的粗线，螺旋和同心圈",
+   "厚重：一整块铸件，没有镂空",
+   "没有宝石"
+  ],
+  "principles": [
+   "Model in wax threads, cast in gold: the wire look is drawn in wax and comes out solid.",
+   "Spirals and rings repeat to cover the whole form."
+  ],
+  "principles_zh": [
+   "用蜡线塑形，用金铸出：丝的样子是蜡里画的，铸出来是实心的。",
+   "螺旋和圈反复铺满整个形。"
+  ],
+  "references": [
+   "Akan lost-wax gold casting of Ghana and Côte d'Ivoire (tradition reference; no regalia or sacred object reproduced)"
+  ],
+  "keywords": [
+   "akan",
+   "lost wax",
+   "cast gold",
+   "spiral",
+   "west africa",
+   "阿坎",
+   "失蜡",
+   "铸金",
+   "螺旋"
+  ],
+  "related": [
+   "andean-sheet-gold",
+   "filigree",
+   "granulation"
+  ],
+  "differs_from": [
+   "against andean-sheet-gold: a thick cast domed boss covered in thread spirals; not a thin flat sheet with pushed dots and spangles",
+   "against filigree: the threads lie on a solid dome, thick, nothing open"
+  ],
+  "differs_from_zh": [
+   "对安第斯金片：满是线螺旋的厚铸圆鼓；不是带顶点和亮片的薄平片",
+   "对花丝：线躺在实心圆鼓上，粗，没有镂空"
+  ],
+  "typical": [
+   "cast beads and discs 15-40 mm, rings, pendants; threads 0.8-1.2 mm"
+  ],
+  "typical_zh": [
+   "15–40 毫米的铸珠和圆片、戒指、吊坠；线 0.8–1.2 毫米"
+  ],
+  "materials": [
+   "high-carat gold, lost-wax cast; brass in the same manner"
+  ],
+  "materials_zh": [
+   "高成色金，失蜡铸造；黄铜同法"
+  ]
+ },
+ "piece": {
+  "metal": "22K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 0.8,
+    "size": 0.95
+   },
+   {
+    "move": "threads",
+    "wire": 0.9,
+    "count": 9
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "wire_share",
+    "min": 0.56,
+    "what": "wire covers at least 0.56 of the front",
+    "what_zh": "丝占正面 ≥ 0.56"
+   },
+   {
+    "measure": "depth",
+    "min": 2.14,
+    "what": "deep: the metal stands at least 2.14 mm",
+    "what_zh": "厚：金属立起 ≥ 2.14 毫米"
+   },
+   {
+    "measure": "straight_share",
+    "max": 0.36,
+    "what": "rounded: flat faces at most 0.36",
+    "what_zh": "圆润：平面 ≤ 0.36"
+   }
+  ]
+ }
+}

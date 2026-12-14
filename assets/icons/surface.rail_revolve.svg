@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RailRevolve: a dashed ink upright axis; a blue elliptical rail round its foot; an ink profile from the axis top down to the rail; two light blue copies of the profile standing elsewhere on the rail -->
+  <path d="M12 2 V21" fill="none" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.6 1.2"/>
+  <ellipse cx="12" cy="18" rx="10" ry="3.6" fill="none" stroke="#1F6FEB" stroke-width="1.8"/>
+  <path d="M12 5 C14.5 6.5 19.5 10 22 18" fill="none" stroke="#2B2F36" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M12 5 C10.8 6.4 8.6 9.6 7.4 21.3 M12 5 C10 6.5 4 10 2 18" fill="none" stroke="#7FB0F7" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

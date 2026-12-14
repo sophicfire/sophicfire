@@ -1,0 +1,56 @@
+{
+  "id": "earth-wall-koshiita",
+  "kind": "wall",
+  "family": "japanese",
+  "name": "Earth wall with koshiita",
+  "name_zh": "土墙和腰板",
+  "describe": "An earth wall over a band of upright boards held by battens (腰板), a rail between them, posts either side.",
+  "describe_zh": "土墙下部是压条固定的竖向腰板，中间一道横木，两侧立柱。",
+  "aliases": [
+    "earth-wall",
+    "koshiita",
+    "土墙",
+    "腰板"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 303,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 9,
+      "what": "its width"
+    },
+    "height": {
+      "type": "number",
+      "default": 9,
+      "what": "its height"
+    },
+    "koshi": {
+      "type": "number",
+      "default": 3,
+      "what": "the boards' height"
+    },
+    "board": {
+      "type": "number",
+      "default": 0.8,
+      "what": "between battens"
+    }
+  },
+  "instance": [
+    "width"
+  ],
+  "recipe": {
+    "builder": "style.earth_wall",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "koshi": "$koshi",
+      "board": "$board"
+    }
+  }
+}

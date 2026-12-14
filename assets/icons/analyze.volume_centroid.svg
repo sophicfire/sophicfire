@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- VolumeCentroid: the Volume box, a red crosshair at its middle -->
+  <path d="M3.5 14 L14.5 14 L20.5 10 L20.5 16.5 L14.5 21 L3.5 21 Z" fill="#A9CBFA"/>
+  <path d="M3.5 14 L14.5 14 L20.5 10" fill="none" stroke="#1F6FEB" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M3.5 8 L9.5 3.5 L20.5 3.5 L20.5 16.5 L14.5 21 L3.5 21 Z M3.5 8 L14.5 8 L20.5 3.5 M14.5 8 V21" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <circle cx="12" cy="12" r="3.4" fill="#FFFFFF" stroke="#DC1E1E" stroke-width="1.5"/>
+  <path d="M12 6.5 V17.5 M6.5 12 H17.5" stroke="#DC1E1E" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

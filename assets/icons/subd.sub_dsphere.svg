@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDSphere: a pale teal ball with teal outline, a blue dashed quad net over it (a cube net seen from the front) -->
+  <circle cx="12" cy="12" r="8.5" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.75"/>
+  <polyline points="5.5,5.5 18.5,5.5 18.5,18.5 5.5,18.5 5.5,5.5" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <polyline points="12,3.5 12,20.5" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <polyline points="3.5,12 20.5,12" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <rect x="4.4" y="4.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="17.4" y="4.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="17.4" y="17.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="4.4" y="17.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+</svg>

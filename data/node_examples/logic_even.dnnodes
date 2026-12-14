@@ -1,0 +1,120 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 12
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "numbers"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "expression",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Expression": [
+     {
+      "t": "x % 2"
+     }
+    ]
+   },
+   "props": {
+    "name": "rest"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "logic.equal",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "B": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "even"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "list.cull.pattern",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "keep"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 2,
+   "in": "x"
+  },
+  {
+   "from": 2,
+   "out": "Result",
+   "to": 3,
+   "in": "A"
+  },
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 4,
+   "in": "List"
+  },
+  {
+   "from": 3,
+   "out": "Equal",
+   "to": 4,
+   "in": "Pattern"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Numbers",
+   "members": [1],
+   "note": "0 to 11.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Test",
+   "members": [2, 3],
+   "note": "x % 2 is 0 for even numbers; Equality gives True or False for each.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Keep",
+   "members": [4],
+   "note": "Cull Pattern keeps each number whose pattern value is True.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

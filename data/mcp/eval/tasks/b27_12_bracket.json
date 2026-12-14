@@ -1,0 +1,66 @@
+{
+ "id": "b27_12_bracket",
+ "category": "parts",
+ "source": "batch 27/28 task 12 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "An L-shaped bracket, 40 mm deep along Y: a horizontal leg 60 long along X and a vertical leg 40 high along Z, both 6 thick, outer corner at the origin (x 0..60, y 0..40, z 0..40). Drill a through hole of diameter 6 across the vertical leg (its axis along X) centred at y 20, z 25.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     40
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 22390.35399670615,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 0,0,0 60,0,0 60,0,6 6,0,6 6,0,40 0,0,40 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 40",
+  "RoundHole Diameter=6 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     20,
+     25
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

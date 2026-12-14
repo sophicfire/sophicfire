@@ -1,0 +1,15 @@
+{
+ "id": "pueblo",
+ "hash": "bc949d00d45cf2a3",
+ "name": "Pueblo (adobe)",
+ "name_zh": "普韦布洛（生土）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "terraces: 1, needs at least 2 (1 short)"
+ ],
+ "fit": "style_fit pueblo: 3 of 4 pass\n  FAIL terraces 1 (at least 2) - stepped back in terraces; 1, needs at least 2 (1 short)\n  pass window_ratio 0.03 (at most 0.1) - small deep windows\n  pass roof_pitch 0 (at most 3) - flat earth roofs\n  pass wall_thickness 0.6 (at least 0.5) - thick adobe walls\n",
+ "seconds": 0.01
+}

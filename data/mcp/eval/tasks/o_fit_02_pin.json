@@ -1,0 +1,168 @@
+{
+ "id": "o_fit_02_pin",
+ "category": "parts",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The block has a 10 mm through hole. Make a pin for it as one separate closed solid: a round shank 0.1 to 0.2 smaller in diameter than the hole, standing in the hole on its axis and reaching down to the block's bottom, and a round head 16 across and 3 thick resting on the block's top. The block stays as it is.",
+ "setup": [
+  "Box 0,0,0 40,40,0 20",
+  "RoundHole Diameter=10 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     20,
+     20,
+     20
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "block unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     20
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 30429.203673205102,
+     "rel": 0.002
+    }
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "pin",
+    "min_range": [
+     null,
+     null,
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "max_range": [
+     null,
+     null,
+     [
+      22.99,
+      23.01
+     ]
+    ],
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": [
+       4.9,
+       4.95
+      ],
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       20,
+       20,
+       null
+      ],
+      "tol": 0.01,
+      "label": "shank r 4.9..4.95 on the hole's axis"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 8,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       20,
+       20,
+       21.5
+      ],
+      "tol": 0.01,
+      "label": "head r 8, z 20..23"
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   {
+    "label": "head rests on the block",
+    "a": {
+     "size": [
+      40,
+      40,
+      20
+     ],
+     "tol": 0.01
+    },
+    "b": {
+     "kind": "Brep"
+    },
+    "state": "touch"
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Cylinder 20,20,0 4.925 20",
+  "Cylinder 20,20,20 8 3",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3
+    ]
+   }
+  },
+  "BooleanUnion"
+ ],
+ "wrong": [
+  "Cylinder 20,20,0 5 20",
+  "Cylinder 20,20,20 8 3",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3
+    ]
+   }
+  },
+  "BooleanUnion"
+ ]
+}

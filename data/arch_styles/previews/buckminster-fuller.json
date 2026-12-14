@@ -1,0 +1,13 @@
+{
+ "id": "buckminster-fuller",
+ "hash": "35ecb5ee9ca3ee44",
+ "name": "Buckminster Fuller",
+ "name_zh": "巴克明斯特·富勒",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit buckminster-fuller: 4 of 4 pass\n  pass lattice_share 0.435 (at least 0.28) - a net of struts over the whole\n  pass window_ratio 0.998 (at least 0.5) - light and transparent\n  pass eave_overhang 0.3 (at least 0.25) - the net stands off the walls\n  pass wall_thickness 0.25 (at most 0.3) - no heavy walls\n",
+ "seconds": 0.01
+}

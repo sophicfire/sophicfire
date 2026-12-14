@@ -1,0 +1,13 @@
+{
+ "id": "robert-venturi",
+ "hash": "5b980cdf62033bb7",
+ "name": "Robert Venturi and Denise Scott Brown",
+ "name_zh": "罗伯特·文丘里与丹尼丝·斯科特·布朗",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit robert-venturi: 5 of 5 pass\n  pass window_ratio 0.299 (at most 0.35) - ordinary windows\n  pass roof_pitch 0.625 (at most 8) - a flat shed behind the front\n  pass opening_density 7.29 (at least 5) - many ordinary windows\n  pass roof_folds 2 (at least 2) - a big gable drawn on the front\n  pass plinth_height 0.284 (at most 0.35) - on the ground like a shed\n",
+ "seconds": 0.029999999999999999
+}

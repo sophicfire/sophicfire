@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Align: three green blocks standing on an ink line, an ink arrow bringing the middle one down onto it -->
+  <path d="M2 20.5 H22" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/>
+  <rect x="3" y="11" width="5" height="9.5" fill="#BFE6CF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <rect x="9.5" y="15" width="5" height="5.5" fill="#BFE6CF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <rect x="16" y="8" width="5" height="12.5" fill="#BFE6CF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <path d="M12 3 V11.5 M9.8 9.3 L12 11.5 L14.2 9.3" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

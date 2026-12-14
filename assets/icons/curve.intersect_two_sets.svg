@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- IntersectTwoSets: a light grey ball (one set) cut by two ink slanted planes (the other set); blue curves where the sets meet -->
+  <circle cx="12" cy="12" r="7.5" fill="#D9DCE1" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M1.5 9.5 L6 6 L22.5 6 L18 9.5 Z" fill="#FFFFFF" fill-opacity="0.55" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M1.5 17.5 L6 14 L22.5 14 L18 17.5 Z" fill="#FFFFFF" fill-opacity="0.55" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <ellipse cx="12" cy="7.75" rx="5.4" ry="1.35" fill="none" stroke="#1F6FEB" stroke-width="1.9"/>
+  <ellipse cx="12" cy="15.75" rx="6.9" ry="1.5" fill="none" stroke="#1F6FEB" stroke-width="1.9"/>
+</svg>

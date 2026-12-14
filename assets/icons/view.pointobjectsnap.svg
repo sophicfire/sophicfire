@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Point: a point object (a cross) inside the marker (docs/commands/osnap_oneshot.md) -->
+  <rect x="7" y="7" width="10" height="10" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6"/><path d="M9.5 9.5 L14.5 14.5 M14.5 9.5 L9.5 14.5" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

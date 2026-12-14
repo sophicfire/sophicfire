@@ -1,0 +1,15 @@
+{
+ "id": "case-study-house",
+ "hash": "b265b7786873754c",
+ "name": "Case Study House Program",
+ "name_zh": "案例研究住宅计划",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "columns: 0, needs at least 4 (4 short)"
+ ],
+ "fit": "style_fit case-study-house: 4 of 5 pass\n  pass window_ratio 0.462 (at least 0.45) - glass walls to the garden\n  pass eave_overhang 1.2 (at least 0.8) - the roof plate overhangs\n  FAIL columns 0 (at least 4) - thin steel posts; 0, needs at least 4 (4 short)\n  pass pilotis 0 (at most 0.2) - on the ground\n  pass roof_pitch 0 (at most 3) - a flat roof\n",
+ "seconds": 0.01
+}

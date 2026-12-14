@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchPushPull (DNURBS's own, card decision 4): a light block, its top pulled up by a blue arrow, the new sides dashed -->
+  <path d="M3 13 L11 17 L21 12 V18 L11 23 L3 19 Z" fill="#E4E2DC"/>
+  <path d="M3 13 L11 17 V23 L3 19 Z" fill="#FAF8F2"/>
+  <path d="M3 13 L11 17 L21 12 V18 L11 23 L3 19 Z M11 17 V23" fill="none" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M3 8 L11 12 L21 7 L13 3 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M3 8 V13 M11 12 V17 M21 7 V12" fill="none" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.6 1.4"/>
+  <path d="M12 9 V1.5" fill="none" stroke="#1E78D2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M9.2 4 L12 1.2 L14.8 4" fill="none" stroke="#1E78D2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

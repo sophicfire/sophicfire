@@ -1,0 +1,83 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "latin-american-colonial",
+  "parent": "spanish-colonial",
+  "about": {
+    "name": "Latin American Colonial",
+    "name_zh": "拉美殖民",
+    "period": "16th - 19th century",
+    "region": "Mexico, Peru, Colombia, Cuba, Brazil",
+    "summary": "Brightly painted stucco houses round patios, long rows of tall barred windows and carved timber balconies, churches with rich Baroque portals between plain towers.",
+    "summary_zh": "鲜艳的抹灰房子围着内院，一排排高的铁栅窗和雕花木阳台，教堂的巴洛克门脸夹在朴素的塔之间。",
+    "principles": [
+      "Grid towns round a central plaza with church and government on it.",
+      "Houses built to the street line, one or two storeys round patios; colour on every facade.",
+      "Tall windows with iron grilles; enclosed carved timber balconies (Lima) or open iron balconies.",
+      "Churches: plain massive walls with a concentrated, intensely carved Baroque frontispiece (Churrigueresque, Andean Baroque)."
+    ],
+    "architects": ["Lorenzo Rodriguez", "Francisco Becerra", "Aleijadinho (Antonio Francisco Lisboa)"],
+    "keywords": [
+      "latin american colonial",
+      "mexican colonial",
+      "churrigueresque",
+      "plaza",
+      "cartagena",
+      "cusco",
+      "ouro preto",
+      "拉美殖民",
+      "拉丁美洲",
+      "墨西哥殖民",
+      "彩色街道"
+    ],
+    "related": ["spanish-colonial", "baroque", "mediterranean"],
+    "works": [
+      {
+        "name": "Cartagena walled city",
+        "year": "16th - 18th century",
+        "place": "Cartagena, Colombia",
+        "features": ["painted two-storey houses with timber balconies and bougainvillea"]
+      },
+      {
+        "name": "Metropolitan Cathedral (Sagrario)",
+        "year": "1573-1813",
+        "place": "Mexico City, Mexico",
+        "features": ["a richly carved Churrigueresque front of estipite pilasters"]
+      },
+      {
+        "name": "Torre Tagle Palace",
+        "year": "1735",
+        "place": "Lima, Peru",
+        "features": ["enclosed carved wooden balconies on a stucco front"]
+      },
+      {
+        "name": "Ouro Preto churches",
+        "year": "18th century",
+        "place": "Minas Gerais, Brazil",
+        "features": ["white walls with soapstone portals and round towers"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "window_shape": 2.0
+  },
+  "composition": {
+    "window": "french",
+    "window_ratio": 0.25,
+    "sill": 0.2
+  },
+  "elements": {
+    "balconies": "all",
+    "balcony_depth": 0.7,
+    "colonnade": "none",
+    "list": [],
+    "_gaps": ["enclosed carved timber balconies", "iron window grilles", "carved Baroque portal on the axis"]
+  },
+  "materials": {
+    "wall": {"name": "painted stucco", "colour": "#e3a33f"},
+    "base": {"name": "stucco", "colour": "#d6963a"},
+    "frame": {"name": "blue painted timber", "colour": "#27547a"},
+    "balcony": {"name": "carved timber", "colour": "#5a3a24"},
+    "prompt": "colonial street of brightly painted houses, timber balconies, iron window grilles, church dome beyond, tropical evening"
+  }
+}

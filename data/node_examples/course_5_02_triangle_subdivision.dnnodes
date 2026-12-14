@@ -1,0 +1,296 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "base_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "base_plane"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.polygon",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Radius": [
+     {
+      "n": 5
+     }
+    ],
+    "Segments": [
+     {
+      "i": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "hexagon"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "apex"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.extrude_point",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "pyramid"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "mesh.simple",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "pyramid_mesh"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "mesh.weld",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Tolerance": [
+     {
+      "n": 0.001
+     }
+    ]
+   },
+   "props": {
+    "name": "welded"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "point",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "places"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "xf.move",
+   "x": 1560,
+   "y": 0,
+   "props": {
+    "name": "placed"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "point",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "X": [
+     {
+      "n": 1
+     },
+     {
+      "n": 2
+     },
+     {
+      "n": 3
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "levels"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "vec.deconstruct",
+   "x": 260,
+   "y": 758,
+   "props": {
+    "name": "level"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "mesh.loop",
+   "x": 1820,
+   "y": 608,
+   "props": {
+    "name": "smooth"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Polygon",
+   "to": 5,
+   "in": "Base"
+  },
+  {
+   "from": 4,
+   "out": "Point",
+   "to": 5,
+   "in": "Point"
+  },
+  {
+   "from": 5,
+   "out": "Extrusion",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 7,
+   "in": "Mesh"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 9,
+   "in": "Geometry"
+  },
+  {
+   "from": 8,
+   "out": "Point",
+   "to": 9,
+   "in": "Motion"
+  },
+  {
+   "from": 10,
+   "out": "Point",
+   "to": 11,
+   "in": "Point"
+  },
+  {
+   "from": 9,
+   "out": "Geometry",
+   "to": 12,
+   "in": "Mesh"
+  },
+  {
+   "from": 11,
+   "out": "X",
+   "to": 12,
+   "in": "Level"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Pyramid",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+   "note": "A six-sided pyramid (radius 5, height 10, capped) as one welded mesh, three copies at x = 10, 20, 30.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Subdivision",
+   "members": [10, 11, 12],
+   "note": "Levels 1, 2, 3 (one per copy).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

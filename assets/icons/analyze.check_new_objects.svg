@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CheckNewObjects: Check's box with its green tick, a small blue plus at the upper left (new ones) -->
+  <path d="M5 8 L12 4.5 L20 8 V16 L13 19.5 L5 16 Z M5 8 L13 11.5 L20 8 M13 11.5 V19.5" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="18" cy="18" r="5" fill="#1E9E4A" stroke="#FFFFFF" stroke-width="1"/>
+  <path d="M15.6 18.1 L17.4 19.9 L20.5 16.3" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 1.5 V7.5 M1 4.5 H7" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+</svg>

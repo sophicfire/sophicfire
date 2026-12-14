@@ -1,0 +1,13 @@
+{
+ "id": "loft-warehouse",
+ "hash": "f623bb47a903aad0",
+ "name": "Loft and warehouse conversion (brick, steel windows)",
+ "name_zh": "仓库改造风（loft：红砖和钢窗）",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0
+}

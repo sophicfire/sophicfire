@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Card RELEASE (docs/commands/release.md, section "Entitlements"): the hardened runtime's exceptions Sophicfire needs.
+     Only one. Not here, on purpose:
+       - com.apple.security.cs.allow-jit / allow-unsigned-executable-memory: Qt WebEngine is not used; the QJSEngine of
+         the JavaScript node kinds falls back to its interpreter when it may not make executable memory (checked by
+         tools/release/smoke_test.py through a JavaScript node).
+       - com.apple.security.cs.allow-dyld-environment-variables: no DYLD_* variables are needed by the shipped app.
+       - com.apple.security.automation.apple-events, camera, microphone, location: not used.
+       - App Sandbox: not used (a Developer ID app outside the App Store does not need it; MCP, the control socket,
+         Python scripts and user plug-ins would not work inside it). -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Native node packs the user puts in the nodes folder (src/core/nodes/NativePacks.cpp, dlopen; each one asked
+	     about once by its SHA-256 before it loads) are built by the user or by other people, so they are not signed
+	     with this Team ID; with library validation on, macOS would refuse to load them. -->
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+</dict>
+</plist>

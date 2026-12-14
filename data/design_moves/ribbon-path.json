@@ -1,0 +1,131 @@
+{
+  "id": "ribbon-path",
+  "index": 21,
+  "name": "A band that walks, sits and arches",
+  "name_zh": "沿路径起伏的带子",
+  "what": "Sweeps a band of one width along a plan curve, with heights and roll along it: a bridge deck whose edge folds up into a parapet, or a band that is a bench, an arch and a loop.",
+  "what_zh": "一条等宽的带子沿平面曲线扫出来，沿路径给高度和翻转：桥面一侧翻起成栏板，或贴地当座位、拱起成门洞、卷成环。",
+  "found_by": {
+    "effect": [
+      "空中一条带子，一侧栏板翻起",
+      "一条带子贴地当座位，又拱起来成一个洞",
+      "像丝带一样的步行桥",
+      "a band that runs along the ground as a bench, then arches and loops",
+      "a footbridge like a ribbon"
+    ],
+    "situation": [
+      "步行桥",
+      "海滩、公园里的演出亭和休憩装置",
+      "a footbridge over a river",
+      "a beach or park pavilion"
+    ],
+    "problem": [
+      "天桥粗笨",
+      "一个构件同时当路、座位和遮阳",
+      "a footbridge that looks heavy",
+      "path, seat and shade in one piece"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "bridge"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any",
+      "riverside",
+      "coast"
+    ]
+  },
+  "steps": [
+    {
+      "op": "bridge",
+      "shape": "s_curve",
+      "web": {
+        "one_of": [
+          "solid",
+          "slats"
+        ]
+      },
+      "parapet": [
+        1.1,
+        1.6
+      ],
+      "material": {
+        "one_of": [
+          "white",
+          "concrete"
+        ]
+      },
+      "fit": {
+        "amplitude": {
+          "of": "long",
+          "share": [
+            0.08,
+            0.15
+          ],
+          "min": 2,
+          "max": 20
+        }
+      }
+    }
+  ],
+  "fixed": [
+    "带宽不变",
+    "一种材料或单元",
+    "the band keeps one width",
+    "one material or unit"
+  ],
+  "pairs_with": [
+    "raked-piers",
+    "one-skin"
+  ],
+  "conflicts_with": [],
+  "check": [
+    {
+      "measure": "span",
+      "min": 8,
+      "what": "a band across",
+      "what_zh": "带子跨过去"
+    }
+  ],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "ribbon_path",
+      "what": "a band that is not a bridge: low along the ground as a bench, arching into a gate, rolling into a loop (Kulhad); one edge folded up as a tall leaning parapet (Molina)",
+      "cases": 2
+    }
+  ],
+  "workaround": "Draw the path in 3D with InterpCrv, Sweep1 a band-wide (or L-shaped) section along it and OffsetSrf it to a thickness; massing path only makes a level snaking mass.",
+  "workaround_zh": "InterpCrv 画三维路径，Sweep1 一条带宽（或 L 形）截面，OffsetSrf 加厚；massing.ops path 只能做等高的蛇形体块。",
+  "cases": [
+    {
+      "name": "Molina de Segura Pedestrian Bridge",
+      "architects": "FVAI",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1188208/molina-de-segura-pedestrian-bridge-fvai",
+      "learned": "The deck is a band swept along the path, one edge folding up as a leaning parapet."
+    },
+    {
+      "name": "Kulhad Pavilion",
+      "architects": "Wallmakers",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1037995/kulhad-pavilion-wallmakers",
+      "learned": "A band of cups runs low as a bench, rises into an arch and rolls into a loop along an S-shaped path."
+    },
+    {
+      "name": "Jianshe Avenue Pedestrian Bridge",
+      "architects": "Atelier cnS",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1027342/jianshe-avenue-pedestrian-bridge-atelier-cns",
+      "learned": "An S-shaped deck swept over a road."
+    }
+  ]
+}

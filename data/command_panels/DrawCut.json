@@ -1,0 +1,160 @@
+{
+  "about": "Cards DCUT-3 and DCUT-4 (docs/commands/draw_cut.md): the DrawCut panel; its first row (preset) sets several options at once, then you draw in the right panel column. Each item is one of DrawCut's options (as its prompt lists them) shown as icon buttons and fields; src/CommandOptionsPanel.h says what each kind does. Icons: assets/icons/drawcut.*.svg (tools/icons/make_draw_cut_panel_icons.py).",
+  "command": "DrawCut",
+  "title": "DrawCut",
+  "groups": [
+    {"title": "Common cuts", "items": [
+      {"preset": "BoxChamfer", "kind": "preset", "icon": "drawcut.preset_box_chamfer", "set": "Mode=Cut Shape=Rect Corner=Chamfer CornerSize=Auto Array=No Radial=0", "tip": "Box with chamfered corners: a rectangle whose corners are cut off (Corner Round rounds them); then draw it"},
+      {"preset": "PolylineCorners", "kind": "preset", "icon": "drawcut.preset_polyline_chamfer", "set": "Mode=Cut Shape=Polyline Corner=Round CornerSize=Auto Array=No Radial=0", "tip": "Polyline with rounded corners: click the points, every corner rounded (Corner Chamfer cuts them); then draw it"},
+      {"preset": "ArrayCut", "kind": "preset", "icon": "drawcut.preset_array", "set": "Mode=Cut Shape=Rect Corner=Auto Array=3,Auto,X,2,Auto Radial=0", "tip": "Array cut: the shape repeated in a grid, three by two; drag the arrows for the spacing and the count"},
+      {"preset": "RadialCut", "kind": "preset", "icon": "drawcut.preset_radial", "set": "Mode=Cut Shape=Circle Array=No Radial=6,360,Yes", "tip": "Radial array cut: copies round a centre (the object's middle; Pick Center to click one), all round or over an arc"},
+      {"preset": "CurveCut", "kind": "preset", "icon": "drawcut.preset_curve", "set": "Mode=Cut Shape=Curve CurveKind=Through Array=No Radial=0", "tip": "NURBS curve cut: click points for a smooth curve (click the first point to close it; open with a Thickness: a curved slot)"},
+      {"preset": "RingCut", "kind": "preset", "icon": "drawcut.preset_ring", "set": "Mode=Cut Shape=Ring Array=No Radial=0", "tip": "Ring cut: a ring groove (outer radius and width); with Join a ring standing up"},
+      {"preset": "LoopCut", "kind": "preset", "icon": "drawcut.preset_loop", "set": "Mode=Loop Profile=Square LoopPlane=Across Array=No Radial=0", "tip": "Loop cut: a groove all the way round the object, like a panel seam; click where it runs"},
+      {"preset": "PlaneCut", "kind": "preset", "icon": "drawcut.preset_plane_cut", "set": "Mode=Cut Shape=Plane Tilt=30 Array=No Radial=0", "tip": "Slanted cut: click two points for a line on the face; the plane through it leans by Tilt (drag its arrow) and takes that side away"},
+      {"preset": "PanelGap", "kind": "preset", "icon": "drawcut.preset_panel_gap", "set": "Mode=Gap Shape=Polyline Gap=0.5 Array=No Radial=0", "tip": "Panel gaps: click a line across the object (Enter); it splits into panels with a gap between them (works on SubD too)"}
+    ]},
+    {"title": "Mode", "items": [
+      {"option": "Mode", "kind": "choice", "values": [
+        {"value": "Cut", "icon": "drawcut.mode_cut", "tip": "Cut: take the shape out of the solid"},
+        {"value": "Join", "icon": "drawcut.mode_join", "tip": "Join: add the shape to the solid"},
+        {"value": "Slice", "icon": "drawcut.mode_slice", "tip": "Slice: cut the shape off as a piece of its own"},
+        {"value": "Intersect", "icon": "drawcut.mode_intersect", "tip": "Intersect: keep only where the shape and the solid overlap"},
+        {"value": "Inset", "icon": "drawcut.mode_inset", "tip": "Inset: press a plate in with a slot round it (Thickness)"},
+        {"value": "Knife", "icon": "drawcut.mode_knife", "tip": "Knife: only score the outline into the faces"},
+        {"value": "Make", "icon": "drawcut.mode_make", "tip": "Make: only make the cutter, cut nothing"},
+        {"value": "Loop", "icon": "drawcut.mode_loop", "tip": "Loop: a groove all the way round the object where a plane cuts it"},
+        {"value": "Gap", "icon": "drawcut.mode_gap", "tip": "Gap: a line drawn across splits the object into panels with a gap between them (Depth a value: only a groove)"}
+      ]},
+      {"option": "Gap", "kind": "number", "label": "Gap", "tip": "Gap: how wide the gap between the panels is"},
+      {"option": "Lip", "kind": "choice", "values": [
+        {"value": "Sharp", "icon": "drawcut.lip_sharp", "tip": "Lip Sharp: on a SubD the panels' cut edges creased"},
+        {"value": "Soft", "icon": "drawcut.lip_soft", "tip": "Lip Soft: on a SubD the panels' cut edges kept round"}
+      ]}
+    ]},
+    {"title": "Shape", "items": [
+      {"option": "Shape", "kind": "choice", "values": [
+        {"value": "Rect", "icon": "drawcut.shape_rect", "tip": "Rectangle"},
+        {"value": "Circle", "icon": "drawcut.shape_circle", "tip": "Circle"},
+        {"value": "Polygon", "icon": "drawcut.shape_polygon", "tip": "Polygon (Sides)"},
+        {"value": "Polyline", "icon": "drawcut.shape_polyline", "tip": "Polyline: click the points (open: a slot of the Thickness)"},
+        {"value": "Custom", "icon": "drawcut.shape_custom", "tip": "Custom: a closed curve or an earlier cutter (Curve=#id)"},
+        {"value": "Curve", "icon": "drawcut.shape_curve", "tip": "Curve: a smooth NURBS curve drawn point by point"},
+        {"value": "Ring", "icon": "drawcut.shape_ring", "tip": "Ring: a ring of an outer radius and a width"},
+        {"value": "Plane", "icon": "drawcut.shape_plane", "tip": "Plane: a cutting plane through a line of two points on the face, leaned by Tilt; through the whole object"}
+      ]},
+      {"option": "Tilt", "kind": "switch", "off": "0", "icon": "drawcut.tilt", "tip": "Tilt: lean the cutting plane about its line (degrees from straight in; or drag its red arc)", "fields": [
+        {"name": "degrees", "label": "°", "default": "30", "tip": "Tilt in degrees"}
+      ]},
+      {"option": "Roll", "kind": "number", "label": "Roll °", "tip": "Roll: turn the cutting plane about its other in-plane axis, across the line (degrees; or drag its green arc)"},
+      {"option": "Spin", "kind": "number", "label": "Spin °", "tip": "Spin: turn the cutting plane about its normal (degrees; or drag its blue ring)"},
+      {"option": "Flip", "kind": "toggle", "icon": "drawcut.flip", "tip": "Flip: take away the other side of the plane (or click the red side)"},
+      {"option": "Sides", "kind": "number", "label": "Sides", "tip": "The polygon's number of sides"},
+      {"option": "Corner", "kind": "choice", "off": "Auto", "values": [
+        {"value": "Sharp", "icon": "drawcut.corner_sharp", "tip": "Corners sharp: the outline's corners left as drawn"},
+        {"value": "Round", "icon": "drawcut.corner_round", "tip": "Corners round: every corner of the outline rounded"},
+        {"value": "Chamfer", "icon": "drawcut.corner_chamfer", "tip": "Corners chamfered: every corner of the outline cut off"}
+      ]},
+      {"option": "CornerSize", "kind": "text", "label": "Corner size", "tip": "How big the rounded or cut corners are: a length, or Auto (15% of the shorter side)"},
+      {"option": "CurveKind", "kind": "choice", "values": [
+        {"value": "Through", "icon": "drawcut.curve_through", "tip": "Through the points: the curve passes every point clicked"},
+        {"value": "Control", "icon": "drawcut.curve_control", "tip": "Control points: the points pull the curve"}
+      ]},
+      {"option": "RingWidth", "kind": "number", "label": "Ring width", "tip": "The ring's width (from its outer radius in)"}
+    ]},
+    {"title": "Draw", "items": [
+      {"option": "From", "kind": "choice", "values": [
+        {"value": "Corner", "icon": "drawcut.from_corner", "tip": "From Corner: the first click is a corner of the rectangle"},
+        {"value": "Center", "icon": "drawcut.from_center", "tip": "From Center: the first click is the rectangle's middle"}
+      ]},
+      {"option": "Square", "kind": "toggle", "icon": "drawcut.square", "tip": "Square: keep the rectangle square"},
+      {"option": "Align", "kind": "choice", "own_row": true, "values": [
+        {"value": "Surface", "icon": "drawcut.align_surface", "tip": "Align to Surface: on the face clicked, square to it"},
+        {"value": "View", "icon": "drawcut.align_view", "tip": "Align to View: flat to the view, straight through"},
+        {"value": "CPlane", "icon": "drawcut.align_cplane", "tip": "Align to CPlane: on the construction plane"},
+        {"value": "Object", "icon": "drawcut.align_object", "tip": "Align to Object: along the object's own axes"}
+      ]}
+    ]},
+    {"title": "Depth", "items": [
+      {"option": "Depth", "kind": "depth", "label": "Depth", "tip": "How deep the cut goes (Join: how high)", "values": [
+        {"value": "Through", "icon": "drawcut.depth_through", "tip": "Through: all the way through the object"},
+        {"value": "ToFace", "icon": "drawcut.depth_toface", "tip": "To Face: down to the next face inside"}
+      ]},
+      {"option": "Offset", "kind": "number", "label": "Offset", "tip": "Lift the cutter's top this much more out of the face (a plane: move it this far along its normal)"}
+    ]},
+    {"title": "Modifiers", "items": [
+      {"option": "Array", "kind": "switch", "off": "No", "icon": "drawcut.array", "tip": "Array: repeat the cutter in a row or a grid (count, spacing, axis, rows, row spacing)", "fields": [
+        {"name": "count", "label": "×", "default": "4", "tip": "How many in the row"},
+        {"name": "spacing", "label": "@", "default": "Auto", "tip": "Spacing between them (Auto: one and a half times the shape)"},
+        {"name": "axis", "default": "X", "choices": ["X", "Y"], "tip": "Along the drawing plane's X or Y"},
+        {"name": "rows", "label": "×", "default": "1", "tip": "How many rows (a grid when more than one)"},
+        {"name": "rowSpacing", "label": "@", "default": "Auto", "tip": "Spacing between the rows"}
+      ]},
+      {"option": "Radial", "kind": "switch", "off": "0", "icon": "drawcut.radial", "tip": "Radial: copies round a centre (count, total angle, turned to face it)", "fields": [
+        {"name": "count", "label": "×", "default": "6", "tip": "How many round the centre"},
+        {"name": "angle", "label": "°", "default": "360", "tip": "The total angle: 360 all round, less for an arc"},
+        {"name": "turn", "default": "Yes", "choices": ["Yes", "No"], "tip": "Each copy turned to face the centre (No: kept as drawn, only moved)"}
+      ]},
+      {"action": "PickCenter", "option": "PickCenter", "kind": "action", "icon": "drawcut.pick_center", "tip": "Pick Center: click the centre the radial copies go round"},
+      {"option": "Mirror", "kind": "flags", "off": "No", "flags": [
+        {"value": "X", "icon": "drawcut.mirror_x", "tip": "Mirror X: copy the cut across the object's middle along its X"},
+        {"value": "Y", "icon": "drawcut.mirror_y", "tip": "Mirror Y: copy the cut across the object's middle along its Y"},
+        {"value": "Z", "icon": "drawcut.mirror_z", "tip": "Mirror Z: copy the cut across the object's middle along its Z"}
+      ]},
+      {"option": "MirrorFrame", "kind": "choice", "values": [
+        {"value": "Object", "icon": "drawcut.frame_object", "tip": "Mirror in the object's frame: X, Y, Z and the middle turn with the object"},
+        {"value": "World", "icon": "drawcut.frame_world", "tip": "Mirror in the world's frame: the world's X, Y, Z through the object's box middle"},
+        {"value": "CPlane", "icon": "drawcut.frame_cplane", "tip": "Mirror in the construction plane's frame: its X, Y, Z through the object's middle"}
+      ]},
+      {"option": "Fillet", "kind": "switch", "off": "0", "icon": "drawcut.fillet", "tip": "Fillet: round the corners (with a Side: the rims)", "fields": [
+        {"name": "radius", "label": "r", "default": "1", "tip": "Fillet radius"}
+      ]},
+      {"option": "Chamfer", "kind": "switch", "off": "0", "icon": "drawcut.chamfer", "tip": "Chamfer: cut the corners flat (with a Side: the rims)", "fields": [
+        {"name": "distance", "label": "d", "default": "1", "tip": "Chamfer distance"}
+      ]},
+      {"option": "Side", "kind": "choice", "off": "None", "values": [
+        {"value": "Top", "icon": "drawcut.side_top", "tip": "Side Top: finish the rims at the face"},
+        {"value": "Bottom", "icon": "drawcut.side_bottom", "tip": "Side Bottom: finish the rims at the floor"},
+        {"value": "Both", "icon": "drawcut.side_both", "tip": "Side Both: finish the rims at the face and the floor"}
+      ]},
+      {"option": "Thickness", "kind": "switch", "off": "0", "icon": "drawcut.thickness", "tip": "Thickness: an open line a slot this wide, a closed one a frame (Inset: how deep)", "fields": [
+        {"name": "thickness", "label": "t", "default": "1", "tip": "Thickness"}
+      ]},
+      {"option": "Taper", "kind": "switch", "off": "0", "icon": "drawcut.taper", "tip": "Taper: draft the walls in (degrees)", "fields": [
+        {"name": "angle", "label": "°", "default": "5", "tip": "Draft angle in degrees"}
+      ]},
+      {"option": "Wedge", "kind": "switch", "off": "No", "icon": "drawcut.wedge", "tip": "Wedge: slope the floor up from this share of the length (0 to 1)", "fields": [
+        {"name": "start", "label": "", "default": "0.5", "tip": "Where the slope starts (0 to 1)"}
+      ]},
+      {"option": "Angle", "kind": "switch", "off": "0", "icon": "drawcut.angle", "tip": "Angle: turn the shape on the face (degrees)", "fields": [
+        {"name": "degrees", "label": "°", "default": "30", "tip": "Angle in degrees"}
+      ]}
+    ]},
+    {"title": "Loop cut", "items": [
+      {"option": "Profile", "kind": "choice", "values": [
+        {"value": "Square", "icon": "drawcut.profile_square", "tip": "Square groove"},
+        {"value": "Round", "icon": "drawcut.profile_round", "tip": "Round-bottomed groove"},
+        {"value": "V", "icon": "drawcut.profile_v", "tip": "V groove"}
+      ]},
+      {"option": "LoopPlane", "kind": "choice", "values": [
+        {"value": "Across", "icon": "drawcut.loopplane_across", "tip": "Across: the loop runs square to the face, through the point clicked (Rotate 90 turns it)"},
+        {"value": "Face", "icon": "drawcut.loopplane_face", "tip": "Along the face: the loop runs round at a distance in from the face clicked"}
+      ]},
+      {"option": "LoopWidth", "kind": "text", "label": "Groove width", "tip": "The groove's width: a length, or Auto (about a fiftieth of the object)"},
+      {"option": "LoopOffset", "kind": "number", "label": "From face", "tip": "How far in from the face the loop runs (Along the face)"}
+    ]},
+    {"title": "Show", "items": [
+      {"option": "Live", "kind": "toggle", "icon": "drawcut.live", "tip": "Live: keep the cutter, change the cut later"},
+      {"option": "Preview", "kind": "toggle", "icon": "drawcut.preview", "tip": "Preview: show the cut while drawing"},
+      {"option": "Grid", "kind": "text", "label": "Grid", "tip": "The face grid's step: Auto, Off or a length (it steps the depth too)"}
+    ]},
+    {"title": "", "items": [
+      {"action": "Apply", "kind": "action", "icon": "drawcut.apply", "tip": "Apply: make the cut (Enter); with no DrawCut running, start one"},
+      {"action": "Cancel", "kind": "action", "icon": "drawcut.cancel", "tip": "Cancel: stop drawing (Escape)"},
+      {"action": "Rotate90", "option": "Rotate90", "kind": "action", "icon": "drawcut.rotate90", "tip": "Rotate 90: turn the cutter a quarter turn"},
+      {"action": "Repeat", "kind": "action", "icon": "drawcut.repeat", "tip": "Repeat: the last cut's settings, on the next face clicked"},
+      {"action": "ApplyCutters", "kind": "action", "icon": "solid.apply_cutters", "tip": "ApplyCutters: bake the selected object's live cuts"},
+      {"action": "ExtractCutter", "kind": "action", "icon": "solid.extract_cutter", "tip": "ExtractCutter: take a cut's cutter out to use again"}
+    ]}
+  ]
+}

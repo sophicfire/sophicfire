@@ -1,0 +1,96 @@
+{
+ "id": "o_draw_01_hatch_grid",
+ "category": "drawings",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "Draw the outline of a 4000 x 3000 slab from the origin as one closed curve and fill it with a hatch: the Grid pattern at scale 50, turned 45 degrees.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "notes": "Judged with get_object's hatch pattern, scale and angle (batch 32D).",
+ "expect": {
+  "ignore_kinds": [
+   "Point"
+  ],
+  "objects": [
+   {
+    "kind": "Hatch",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     4000,
+     3000,
+     0
+    ],
+    "tol": 0.5,
+    "pattern": "Grid",
+    "pattern_scale": {
+     "value": 50,
+     "tol": 1e-06
+    },
+    "pattern_angle_degrees": {
+     "value": 45,
+     "tol": 0.01
+    },
+    "area": {
+     "value": 12000000.0,
+     "rel": 0.0001
+    }
+   },
+   {
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     4000,
+     3000,
+     0
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "reference": [
+  "Rectangle 0,0,0 4000,3000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Hatch Grid Scale 50 Rotation 45",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Rectangle 0,0,0 4000,3000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Hatch Grid Scale 5 Rotation 45",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "o_subd_01_mouse",
+ "category": "subd",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "Model the body of a computer mouse as one closed, smooth SubD: about 110 to 130 long, 60 to 70 wide and 35 to 45 high (its smooth surface, not its control net), lying on the floor (its lowest point within 1 of z 0).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "size_sorted_range": [
+     [
+      35,
+      45
+     ],
+     [
+      60,
+      70
+     ],
+     [
+      110,
+      130
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -1,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=2 YFaces=2 ZFaces=1 0,0,0 130,68,0 40"
+ ],
+ "wrong": [
+  "SubDBox XFaces=2 YFaces=2 ZFaces=1 0,0,0 140,76,0 52"
+ ]
+}

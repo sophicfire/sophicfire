@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RemoveFeature: the ink cube of DeleteFaces with its front corner made sharp again: the rounded corner it had is a
+       red dotted line on the top and down the front, the sharp front edge is orange (the solid's result) -->
+  <path d="M3 8 L12 12.5 L12 20.5 L3 16 Z" fill="#F1F3F6"/>
+  <path d="M12 12.5 L21 8 L21 16 L12 20.5 Z" fill="#E1E5EB"/>
+  <path d="M3 8 L12 3.5 L21 8 L12 12.5 Z" fill="#C9CED6"/>
+  <path d="M3 8 L3 16 L12 20.5 L21 16 L21 8 L12 3.5 Z M3 8 L12 12.5 L21 8" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+  <path d="M8.6 18.8 L8.6 10.8 Q12 12.5 15.4 10.8 L15.4 18.8" stroke="#D93636" stroke-width="1.2" stroke-dasharray="1.6 1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 12.5 L12 20.5" stroke="#E8762B" stroke-width="1.9" stroke-linecap="round"/>
+</svg>

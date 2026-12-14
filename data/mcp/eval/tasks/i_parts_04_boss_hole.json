@@ -1,0 +1,128 @@
+{
+ "id": "i_parts_04_boss_hole",
+ "category": "parts",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The plate in the model is 80 x 60 x 6 from the origin. Add a round boss 20 across and 12 tall standing at the centre of its top face, and a through hole of diameter 8 on the boss's axis, through the boss and the plate. All one solid.",
+ "setup": [
+  "Box 0,0,0 80,60,0 6",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     80,
+     60,
+     18
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 31665.1325,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 10,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       40,
+       30,
+       12
+      ],
+      "tol": 0.05,
+      "label": "boss r10 at the centre, z 6..18"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 4,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       40,
+       30,
+       9
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       18
+      ],
+      "tol": 0.05,
+      "label": "d8 hole through boss and plate"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 40,30,6 10 12",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "Cylinder 40,30,-1 4 20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

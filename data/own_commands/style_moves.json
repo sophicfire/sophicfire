@@ -1,0 +1,12 @@
+{
+ "_note": "Card 65B (docs/commands/batch65_arch_style_quality.md, 65B): ArchMove makes the selected masses into buildings in an architectural style with one more signature move (wall plates, light slits, a fine-stick lattice, a folded roof, a courtyard ... the forty moves of core/arch/StyleMoves.h) added to the style's own; Move=, Style=, On=, Levels=, Params=, List, Describe=. Sketch > Architecture Objects > Style Moves..., right after Building From Mass, with its own icon (tools.arch_move, docs/commands/ui_placement.md). The arch.move node does the same in the node editor.",
+ "commands": [
+  {"id": "tools.arch_move", "name": "ArchMove", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.arch_objects", "name": "ArchMove", "label": "Style Moves...", "after": "arch.building_from_mass"},
+  {"menu": "menu.arch_objects", "name": "ArchStyle", "label": "Architectural Style...", "after": "tools.arch_move"},
+  {"menu": "menu.arch_objects", "name": "ArchStyleSheet", "label": "Architectural Style Sheet...", "after": "tools.arch_style"}
+ ],
+ "_note_58e": "Card 58E: ArchStyle and ArchStyleSheet (card 49A/49F, data/own_commands/arch_styles.json) get their menu items here, after Style Moves... (this file is read after Building From Mass's): Sketch > Architecture Objects > Architectural Style... and Architectural Style Sheet... (docs/commands/ui_placement.md rule 1; two commands: no tab of their own)."
+}

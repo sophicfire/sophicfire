@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelVisible: an ink arrow; an ink eye with a yellow pupil -->
+  <path d="M10.5 7 Q16.5 0.5 22.5 7 Q16.5 13.5 10.5 7 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/><circle cx="16.5" cy="7" r="2.6" fill="#F2C200" stroke="#2B2F36" stroke-width="0.9"/>
+  <path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

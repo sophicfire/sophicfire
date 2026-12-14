@@ -1,0 +1,394 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied. Sub-styles: mies-van-der-rohe-american, mies-van-der-rohe-european.",
+  "id": "mies-van-der-rohe",
+  "parent": "international-style",
+  "about": {
+    "name": "Ludwig Mies van der Rohe",
+    "name_zh": "密斯·凡·德·罗",
+    "aliases": [
+      "Mies",
+      "Mies van der Rohe",
+      "Ludwig Mies van der Rohe",
+      "Maria Ludwig Michael Mies",
+      "密斯",
+      "密斯·凡德罗",
+      "凡·德·罗"
+    ],
+    "period": "1925-1969",
+    "region": "Germany, United States",
+    "summary": "A regular steel and glass box of equal bays, standard steel sections laid on the facade as mullions, an open glass ground floor set back behind the columns, standing on a pale stone plinth or plaza.",
+    "summary_zh": "等跨的钢和玻璃方盒子，标准工字钢贴在立面上做竖梃，首层玻璃退在柱子后面敞开，立在浅色石材台基或广场上。",
+    "differs": "A glass box ordered by upright steel mullions on every bay and by a podium, the roof a thin plate held out on clear columns. Against the International Style in general (horizontal spandrel bands, a box on pilotis) his rhythm is vertical and the building sits on a plinth, not on stilts.",
+    "differs_zh": "玻璃盒子由每一开间的竖向钢挺和基座来定序，屋面是一块由独立柱托出去的薄板。和一般国际式（水平窗间墙带、架空的盒子）比，他的节奏是竖向的，楼坐在基座上而不是立在柱上。",
+    "principles": [
+      "Structure is the order: one bay repeated, columns and slabs stated plainly, nothing added that the frame does not explain.",
+      "Universal space: one large room under one roof, divided by freestanding screens rather than walls with doors.",
+      "The detail carries the meaning: a standard steel section, a corner, a joint between stone and glass, done exactly.",
+      "The building is set apart from the ground on a podium or plaza, approached across open paving."
+    ],
+    "architects": [
+      "Ludwig Mies van der Rohe",
+      "Lilly Reich"
+    ],
+    "keywords": [
+      "mies van der rohe",
+      "skin and bones",
+      "universal space",
+      "barcelona pavilion",
+      "seagram",
+      "i-beam mullion",
+      "密斯",
+      "密斯·凡·德·罗",
+      "皮包骨",
+      "通用空间",
+      "巴塞罗那德国馆"
+    ],
+    "related": [
+      "mies-van-der-rohe-american",
+      "mies-van-der-rohe-european",
+      "international-style",
+      "modernist",
+      "neo-modern"
+    ],
+    "works": [
+      {
+        "name": "Barcelona Pavilion",
+        "year": "1929",
+        "place": "Barcelona",
+        "features": [
+          "A thin flat roof on a few cruciform chrome columns over a travertine podium, freestanding walls of onyx and green marble sliding past each other, glass between, a shallow pool"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 1.0,
+            "plinth_margin": 8.0
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "wall_plates",
+                "name": "stone walls sliding past the glass",
+                "mode": "extend",
+                "beyond": 6,
+                "height": 1.0,
+                "thickness": 0.25,
+                "count": 4
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a thin roof plate on cruciform columns",
+                "overhang": 2.0,
+                "thickness": 0.3,
+                "spacing": 6.5,
+                "column": 0.15
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Villa Tugendhat",
+        "year": "1930",
+        "place": "Brno",
+        "features": [
+          "A closed street side of one storey, the living floor below opening to the slope through a full-height glass wall that can sink into the floor, chrome cruciform columns and an onyx screen inside"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "composition": {
+            "window": "S=curtain N=punched E=punched W=punched"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a flat roof on slender columns",
+                "overhang": 1.0,
+                "thickness": 0.3,
+                "spacing": 4.9,
+                "column": 0.15
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Farnsworth House",
+        "year": "1951",
+        "place": "Plano, Illinois",
+        "features": [
+          "A single glass room between a white steel floor plate and roof plate, both hung on the faces of white steel columns, lifted above a flood meadow, an entrance terrace floating a step lower"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 0
+              }
+            ]
+          },
+          "site": {
+            "grounding": "pilotis",
+            "terrain": "waterside"
+          },
+          "materials": {
+            "frame": {
+              "name": "white painted steel",
+              "colour": "#f1f1ee"
+            },
+            "column": {
+              "name": "white painted steel",
+              "colour": "#f1f1ee"
+            },
+            "wall": {
+              "name": "white painted steel fascia",
+              "colour": "#f1f1ee"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "roof and floor plates on white steel columns",
+                "overhang": 1.8,
+                "thickness": 0.35,
+                "spacing": 6.7,
+                "column": 0.2,
+                "lift": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Seagram Building",
+        "year": "1958",
+        "place": "New York",
+        "features": [
+          "A bronze and dark glass tower set back behind an open granite plaza with two pools, bronze I-section mullions on every bay, a glass lobby set in behind the columns"
+        ],
+        "overrides": {
+          "materials": {
+            "frame": {
+              "name": "bronze",
+              "colour": "#5a4630"
+            },
+            "wall": {
+              "name": "bronze spandrel",
+              "colour": "#4b3d2c"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "bronze I-sections the full height",
+                "mode": "fins",
+                "spacing": 1.4,
+                "depth": 0.45,
+                "width": 0.1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "S. R. Crown Hall",
+        "year": "1956",
+        "place": "Chicago",
+        "features": [
+          "One clear-span hall hung from four deep plate girders above the roof, glass all round, the lower panes sandblasted, raised on a low podium reached by a floating stair"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "proportion": {
+            "ground_height": 5.5
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 1.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "steel mullions on every bay",
+                "mode": "fins",
+                "spacing": 3.0,
+                "depth": 0.35,
+                "width": 0.1
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a clear-span roof plate",
+                "overhang": 1.0,
+                "thickness": 0.6,
+                "spacing": 18,
+                "column": 0.4
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Mies van der Rohe's own published writings and interviews (principles only)",
+      "Monographs and general histories of modern architecture (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 7.0,
+    "ground_height": 6.0,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "slab": 0.3,
+    "ratios": [
+      "1:2",
+      "golden"
+    ],
+    "bay_rule": "equal"
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "entry": "recess",
+    "entry_depth": 3,
+    "window": "curtain",
+    "window_ratio": 0.88,
+    "corners": "window",
+    "symmetry": true,
+    "entrance": "middle",
+    "vertical_align": true
+  },
+  "elements": {
+    "column": 0.5,
+    "_gaps": [
+      "applied I-section mullions on every bay (curtain grid has plain mullions)",
+      "cruciform chrome columns",
+      "freestanding stone screen walls",
+      "roof plates hung from girders above the roof"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.1
+  },
+  "materials": {
+    "wall": {
+      "name": "black steel spandrel",
+      "colour": "#202224"
+    },
+    "frame": {
+      "name": "black painted steel I-sections",
+      "colour": "#1c1d1f"
+    },
+    "column": {
+      "name": "black steel",
+      "colour": "#1c1d1f"
+    },
+    "glass": {
+      "name": "grey glass",
+      "colour": "#46525a",
+      "transparency": 0.3
+    },
+    "plinth": {
+      "name": "travertine",
+      "colour": "#ddd3c0"
+    },
+    "core": {
+      "name": "travertine",
+      "colour": "#d8cdb8"
+    },
+    "prompt": "a black steel and grey glass box of equal bays, steel I-section mullions casting fine shadows, open glass lobby behind the columns, pale travertine plaza, overcast light",
+    "slab": {
+      "name": "black steel fascia",
+      "colour": "#25272a"
+    }
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.6,
+    "plinth_margin": 10.0,
+    "terrain": "flat"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.55,
+        "what": "floor-to-ceiling glass between the structure",
+        "what_zh": "结构之间落地玻璃"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.6,
+        "what": "raised on a podium",
+        "what_zh": "抬在基座上"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "columns stand clear and visible",
+        "what_zh": "柱子独立外露"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.12,
+        "what": "upright mullions give a vertical rhythm",
+        "what_zh": "竖向窗挺形成竖向节奏"
+      },
+      {
+        "measure": "pilotis",
+        "max": 0.3,
+        "what": "standing on a podium, not on stilts",
+        "what_zh": "坐在基座上，不是架空"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "vertical_ribs",
+        "name": "an I-section mullion on every bay",
+        "mode": "fins",
+        "spacing": 1.5,
+        "depth": 0.28,
+        "width": 0.1
+      },
+      {
+        "op": "thin_roof_slab",
+        "name": "a thin roof plate on clear columns",
+        "overhang": 3.5,
+        "thickness": 0.45,
+        "spacing": 7.2,
+        "column": 0.3
+      },
+      {
+        "op": "layered_courses",
+        "name": "travertine core walls in long courses",
+        "spacings": [
+          0.6,
+          0.6
+        ],
+        "depth": 0.02,
+        "levels": "ground",
+        "optional": true
+      }
+    ]
+  }
+}

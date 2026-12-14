@@ -1,0 +1,95 @@
+{
+ "id": "n_nodes_04_polyline",
+ "category": "nodes",
+ "source": "new (batch 30)",
+ "prompt": "With nodes: a closed polyline through the points 0,0,0 / 100,0,0 / 100,60,0 / 0,60,0. Bake only the polyline.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "curve",
+    "closed": true,
+    "length": {
+     "value": 320,
+     "rel": 0.0001
+    },
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     60,
+     0
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "X",
+    "value": "0;100;100;0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Y",
+    "value": "0;0;60;60"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.polyline"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Closed",
+    "value": "true"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Point",
+    "to": 2,
+    "in": "Points"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ]
+   }
+  }
+ ]
+}

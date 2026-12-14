@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Zoom1To1Calibrate: a ruler with millimetre ticks under a "1:1" -->
+  <rect x="2.5" y="12.5" width="19" height="7" rx="1" fill="#FFF6DD" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M5.5 12.5 V16 M8.5 12.5 V14.5 M11.5 12.5 V16 M14.5 12.5 V14.5 M17.5 12.5 V16" stroke="#2B2F36" stroke-width="1.1"/>
+  <text x="12" y="9.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#2B2F36">1:1</text>
+</svg>

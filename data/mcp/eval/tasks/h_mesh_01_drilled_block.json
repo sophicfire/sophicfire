@@ -1,0 +1,92 @@
+{
+ "id": "h_mesh_01_drilled_block",
+ "category": "mesh",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A closed mesh block 60 x 40 x 10 from the origin with three vertical round through holes of diameter 8 at x 15, 30 and 45 (y 20), made with mesh booleans: one closed mesh at the end.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     10
+    ],
+    "tol": 0.01,
+    "volume": [
+     22492.0355262769,
+     22567.433749963053
+    ]
+   }
+  ]
+ },
+ "notes": "Mesh holes are polygons: their volume is a little under a true cylinder's, so the block's volume may be up to 5% of the holes over.",
+ "reference": [
+  "MeshBox 0,0,0 60,40,0 10",
+  "MeshCylinder VerticalFaces=1 AroundFaces=32 CapStyle=Flat 15,20,-1 4 12",
+  "MeshCylinder VerticalFaces=1 AroundFaces=32 CapStyle=Flat 30,20,-1 4 12",
+  "MeshCylinder VerticalFaces=1 AroundFaces=32 CapStyle=Flat 45,20,-1 4 12",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "MeshBooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "MeshBox 0,0,0 60,40,0 10",
+  "MeshCylinder VerticalFaces=1 AroundFaces=32 CapStyle=Flat 30,20,-1 4 12",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "MeshBooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

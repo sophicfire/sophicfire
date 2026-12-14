@@ -1,0 +1,179 @@
+{
+ "id": "h_layout_03_bookcase",
+ "category": "product",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A bookcase made of separate boards, all 18 thick and 300 deep (y 0..300), 800 wide outside (x 0..800) and 2000 high, standing on the floor: two sides; a bottom board on the floor and a top board at the top, both fitted between the sides; and four shelves between the sides, spaced so the five openings between bottom board, shelves and top board are all the same height.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 8,
+  "objects": [
+   {
+    "label": "left side",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     18,
+     300,
+     2000
+    ],
+    "tol": 0.1
+   },
+   {
+    "label": "right side",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     782,
+     0,
+     0
+    ],
+    "size": [
+     18,
+     300,
+     2000
+    ],
+    "tol": 0.1
+   },
+   {
+    "label": "bottom board",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     18,
+     0,
+     0
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.1
+   },
+   {
+    "label": "top board",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     18,
+     0,
+     1982
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.1
+   },
+   {
+    "label": "shelf at z 396.4",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     18,
+     0,
+     396.4
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.1
+   },
+   {
+    "label": "shelf at z 792.8",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     18,
+     0,
+     792.8
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.1
+   },
+   {
+    "label": "shelf at z 1189.2",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     18,
+     0,
+     1189.1999999999998
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.1
+   },
+   {
+    "label": "shelf at z 1585.6",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     18,
+     0,
+     1585.6
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.1
+   }
+  ]
+ },
+ "notes": "Openings: (2000 - 2*18 - 4*18) / 5 = 378.4; shelves start at z 396.4, 792.8, 1189.2, 1585.6.",
+ "reference": [
+  "Box 0,0,0 18,300,0 2000",
+  "Box 782,0,0 800,300,0 2000",
+  "Box 18,0,0 782,300,0 18",
+  "Box 18,0,1982 782,300,1982 18",
+  "Box 18,0,396.4 782,300,396.4 18",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "ArrayLinear 4 0,0,0 0,0,396.4"
+ ],
+ "wrong": [
+  "Box 0,0,0 18,300,0 2000",
+  "Box 782,0,0 800,300,0 2000",
+  "Box 18,0,0 782,300,0 18",
+  "Box 18,0,1982 782,300,1982 18",
+  "Box 18,0,400 782,300,400 18",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "ArrayLinear 4 0,0,0 0,0,400"
+ ]
+}

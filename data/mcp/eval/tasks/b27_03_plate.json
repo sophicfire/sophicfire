@@ -1,0 +1,110 @@
+{
+ "id": "b27_03_plate",
+ "category": "parts",
+ "source": "batch 27/28 task 3 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A plate 80 x 50 x 10 mm with a corner at the origin (along +X, +Y, +Z). Round its four vertical edges with radius 5 and drill four through holes of diameter 8 whose centres are 10 mm in from both nearest edges.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     80,
+     50,
+     10
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 37774.8,
+     "rel": 0.002
+    },
+    "faces": [
+     14,
+     22
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 80,50,0 10",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "FilletEdge Radius=5",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=8 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     10,
+     10,
+     10
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     70,
+     10,
+     10
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     10,
+     40,
+     10
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     70,
+     40,
+     10
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

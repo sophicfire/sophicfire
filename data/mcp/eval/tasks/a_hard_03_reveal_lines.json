@@ -1,0 +1,103 @@
+{
+ "id": "a_hard_03_reveal_lines",
+ "judgement": true,
+ "prompt": "A hard-surface block 12000 x 8000 x 15000 from the origin (one closed solid) with crisp panel lines: four horizontal reveals (grooves) cut into its front face (y 0) running its whole width, each 50 high and 30 deep, their bottoms at z 2950, 5950, 8950 and 11950 (so they centre on the floor lines 3000 apart).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "block with four reveals",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     12000,
+     8000,
+     15000
+    ],
+    "tol": 1,
+    "volume": {
+     "value": 1439928000000.0,
+     "rel": 0.0001
+    },
+    "has_faces": [
+     {
+      "label": "reveal backs 30 deep",
+      "type": "plane",
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "center_range": [
+       null,
+       [
+        29.5,
+        30.5
+       ],
+       null
+      ],
+      "size_range": [
+       [
+        11999,
+        12001
+       ],
+       null,
+       [
+        49.5,
+        50.5
+       ]
+      ],
+      "count": 4
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 12000,8000,0 15000",
+  "Box -10,-10,2950 12010,30,2950 50",
+  "Box -10,-10,5950 12010,30,5950 50",
+  "Box -10,-10,8950 12010,30,8950 50",
+  "Box -10,-10,11950 12010,30,11950 50",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

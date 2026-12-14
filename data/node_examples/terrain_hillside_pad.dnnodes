@@ -1,0 +1,670 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "terrain.plane",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Cell": [
+     {
+      "n": 1
+     }
+    ],
+    "Corner": [
+     {
+      "p": [0, 0, 0]
+     }
+    ],
+    "Direction": [
+     {
+      "n": 0
+     }
+    ],
+    "Grade": [
+     {
+      "n": 0.16
+     }
+    ],
+    "Height": [
+     {
+      "n": 14
+     }
+    ],
+    "Length": [
+     {
+      "n": 100
+     }
+    ],
+    "Width": [
+     {
+      "n": 140
+     }
+    ]
+   },
+   "props": {
+    "metres": "Corner,Width,Length,Cell,Height",
+    "name": "ground"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "terrain.noise",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Amplitude": [
+     {
+      "n": 2.5
+     }
+    ],
+    "Octaves": [
+     {
+      "i": 3
+     }
+    ],
+    "Seed": [
+     {
+      "i": 4
+     }
+    ],
+    "Wavelength": [
+     {
+      "n": 55
+     }
+    ]
+   },
+   "props": {
+    "metres": "Amplitude,Wavelength",
+    "name": "rolls"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "terrain.smooth",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Passes": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "soft"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [70, 45, 0, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X Size": [
+     {
+      "n": 54
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 18
+     }
+    ]
+   },
+   "props": {
+    "metres": "Plane,X Size,Y Size",
+    "name": "pad"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "terrain.grade",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Cut Slope": [
+     {
+      "n": 1.5
+     }
+    ],
+    "Fill Slope": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "level"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "number",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Value": [
+     {
+      "n": 51
+     },
+     {
+      "n": 70
+     },
+     {
+      "n": 89
+     }
+    ]
+   },
+   "props": {
+    "metres": "Value",
+    "name": "xs"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "point",
+   "x": 260,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Y": [
+     {
+      "n": 45
+     }
+    ]
+   },
+   "props": {
+    "metres": "Y",
+    "name": "spots"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "sf.center_box",
+   "x": 520,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 7
+     }
+    ],
+    "Y": [
+     {
+      "n": 6
+     }
+    ],
+    "Z": [
+     {
+      "n": 6.5
+     }
+    ]
+   },
+   "props": {
+    "metres": "X,Y,Z",
+    "name": "houses"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "terrain.drape",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Mode": [
+     {
+      "t": "sit"
+     }
+    ],
+    "Sit": [
+     {
+      "t": "lowest"
+     }
+    ]
+   },
+   "props": {
+    "name": "sit"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "number",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Value": [
+     {
+      "n": 0
+     },
+     {
+      "n": 35
+     },
+     {
+      "n": 70
+     },
+     {
+      "n": 105
+     },
+     {
+      "n": 140
+     }
+    ]
+   },
+   "props": {
+    "metres": "Value",
+    "name": "rx"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "number",
+   "x": 0,
+   "y": 600,
+   "preview": false,
+   "values": {
+    "Value": [
+     {
+      "n": 20
+     },
+     {
+      "n": 25
+     },
+     {
+      "n": 29
+     },
+     {
+      "n": 26
+     },
+     {
+      "n": 22
+     }
+    ]
+   },
+   "props": {
+    "metres": "Value",
+    "name": "ry"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "point",
+   "x": 260,
+   "y": 300,
+   "preview": false,
+   "props": {
+    "name": "rp"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "crv.interp",
+   "x": 520,
+   "y": 300,
+   "preview": false,
+   "props": {
+    "name": "line"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "terrain.drape",
+   "x": 1040,
+   "y": 150,
+   "values": {
+    "Mode": [
+     {
+      "t": "follow"
+     }
+    ],
+    "Offset": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Smooth": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "metres": "Smooth,Offset",
+    "name": "road"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "terrain.contours",
+   "x": 1040,
+   "y": 300,
+   "values": {
+    "Interval": [
+     {
+      "n": 1
+     }
+    ],
+    "Major Every": [
+     {
+      "i": 5
+     }
+    ]
+   },
+   "props": {
+    "metres": "Interval",
+    "name": "lines"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "terrain.mask",
+   "x": 1040,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Distance": [
+     {
+      "n": 4
+     }
+    ],
+    "Falloff": [
+     {
+      "n": 3
+     }
+    ],
+    "Slope Max": [
+     {
+      "n": 24
+     }
+    ]
+   },
+   "props": {
+    "metres": "Distance,Falloff",
+    "name": "room"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "scatter.surface",
+   "x": 1300,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Count": [
+     {
+      "i": 0
+     }
+    ],
+    "Density": [
+     {
+      "t": "mask"
+     }
+    ],
+    "Seed": [
+     {
+      "i": 2
+     }
+    ],
+    "Spacing": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "metres": "Spacing",
+    "name": "treespots"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "attr.random",
+   "x": 1560,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Max": [
+     {
+      "n": 1.25
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.69999999999999996
+     }
+    ],
+    "Name": [
+     {
+      "t": "scale"
+     }
+    ],
+    "Seed": [
+     {
+      "i": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "sizes"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "sf.sphere",
+   "x": 0,
+   "y": 750,
+   "preview": false,
+   "values": {
+    "Base": [
+     {
+      "pl": [0, 0, 4.2000000000000002, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "Radius": [
+     {
+      "n": 2.2000000000000002
+     }
+    ]
+   },
+   "props": {
+    "metres": "Base,Radius",
+    "name": "crown"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "scatter.copy",
+   "x": 1820,
+   "y": 0,
+   "values": {
+    "Block Name": [
+     {
+      "t": "Tree"
+     }
+    ],
+    "Mode": [
+     {
+      "t": "instances"
+     }
+    ],
+    "Orient": [
+     {
+      "t": "none"
+     }
+    ]
+   },
+   "props": {
+    "name": "trees"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Terrain",
+   "to": 2,
+   "in": "Terrain"
+  },
+  {
+   "from": 2,
+   "out": "Terrain",
+   "to": 3,
+   "in": "Terrain"
+  },
+  {
+   "from": 3,
+   "out": "Terrain",
+   "to": 5,
+   "in": "Terrain"
+  },
+  {
+   "from": 4,
+   "out": "Rectangle",
+   "to": 5,
+   "in": "Pads"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 7,
+   "in": "X"
+  },
+  {
+   "from": 7,
+   "out": "Point",
+   "to": 8,
+   "in": "Base"
+  },
+  {
+   "from": 5,
+   "out": "Terrain",
+   "to": 9,
+   "in": "Terrain"
+  },
+  {
+   "from": 8,
+   "out": "Box",
+   "to": 9,
+   "in": "Geometry"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 12,
+   "in": "X"
+  },
+  {
+   "from": 11,
+   "out": "Value",
+   "to": 12,
+   "in": "Y"
+  },
+  {
+   "from": 12,
+   "out": "Point",
+   "to": 13,
+   "in": "Points"
+  },
+  {
+   "from": 5,
+   "out": "Terrain",
+   "to": 14,
+   "in": "Terrain"
+  },
+  {
+   "from": 13,
+   "out": "Curve",
+   "to": 14,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Terrain",
+   "to": 15,
+   "in": "Terrain"
+  },
+  {
+   "from": 5,
+   "out": "Terrain",
+   "to": 16,
+   "in": "Terrain"
+  },
+  {
+   "from": 5,
+   "out": "Pads",
+   "to": 16,
+   "in": "Avoid"
+  },
+  {
+   "from": 13,
+   "out": "Curve",
+   "to": 16,
+   "in": "Avoid"
+  },
+  {
+   "from": 16,
+   "out": "Terrain",
+   "to": 17,
+   "in": "Geometry"
+  },
+  {
+   "from": 19,
+   "out": "Sphere",
+   "to": 20,
+   "in": "Geometry"
+  },
+  {
+   "from": 17,
+   "out": "Points",
+   "to": 18,
+   "in": "Geometry"
+  },
+  {
+   "from": 18,
+   "out": "Geometry",
+   "to": 20,
+   "in": "Points"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Hillside",
+   "members": [1, 2, 3],
+   "note": "A 16 % slope rising north, soft rolls 2.5 m high and 55 m across, smoothed.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Pad, cut and fill",
+   "members": [4, 5],
+   "note": "One pad at the level where cut equals fill (Levels empty); Cut and Fill give the volumes, Slope Edges where the banks meet the ground.",
+   "colour": "#e0a08c"
+  },
+  {
+   "name": "Buildings and road",
+   "members": [6, 7, 8, 9, 10, 11, 12, 13, 14],
+   "note": "Three boxes sit on the pad (their base at the lowest ground under them: the pad's level); the road follows the ground, its profile averaged over 12 m.",
+   "colour": "#9db6d8"
+  },
+  {
+   "name": "Contours and trees",
+   "members": [15, 16, 17, 18, 19, 20],
+   "note": "Contours 1 m / 5 m; trees only on slopes under 24 degrees, 4 m clear of the pad and the road, 8 m apart.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

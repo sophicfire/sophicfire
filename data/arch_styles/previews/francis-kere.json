@@ -1,0 +1,15 @@
+{
+ "id": "francis-kere",
+ "hash": "46046d00b34c4a34",
+ "name": "Diébédo Francis Kéré",
+ "name_zh": "迪埃贝多·弗朗西斯·凯雷",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "eave_overhang: 1.2, needs at least 1.5 (0.3 short)"
+ ],
+ "fit": "style_fit francis-kere: 3 of 4 pass\n  FAIL eave_overhang 1.2 (at least 1.5) - a roof floating far out; 1.2, needs at least 1.5 (0.3 short)\n  pass lattice_share 0.481 (at least 0.1) - a stick screen\n  pass columns 13 (at least 4) - the floating roof's supports\n  pass window_ratio 0.212 (at most 0.3) - thick earth walls\n",
+ "seconds": 0.02
+}

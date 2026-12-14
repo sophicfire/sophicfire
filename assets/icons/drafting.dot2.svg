@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Dot2: the Dot box with a white 2, and the edge of a second box behind it (one dot after another) -->
+  <rect x="7.5" y="3.5" width="13" height="11" rx="2.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="3.5" y="8.5" width="13" height="12" rx="3" fill="#2B2F36"/><text x="10" y="18.4" font-family="Helvetica, Arial" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+</svg>

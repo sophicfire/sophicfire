@@ -1,0 +1,369 @@
+{
+ "id": "a_param_02_attractor_screen",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a parametric screen of 8 x 6 square panels in the XZ plane (y 0): panel centres on a grid 1000 apart, x = 500, 1500 ... 7500 and z = 500, 1500 ... 5500. Each panel is a box 100 thick (along Y), square in the XZ plane, whose size shrinks with its distance from an attractor point at 0,0,6000 (the top-left corner): the nearest panel about 900, the furthest at least three times smaller. Bake the panels only.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 48,
+  "each": [
+   {
+    "label": "48 square panels 100 thick, at most 950",
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       null,
+       950
+      ],
+      [
+       99,
+       101
+      ],
+      [
+       null,
+       950
+      ]
+     ]
+    },
+    "count": 48
+   }
+  ],
+  "grid": [
+   {
+    "label": "8 columns 1000 apart",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      [
+       99,
+       101
+      ],
+      null
+     ]
+    },
+    "axis": "x",
+    "lines": 8,
+    "spacing": [
+     999,
+     1001
+    ]
+   },
+   {
+    "label": "6 rows 1000 apart",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      [
+       99,
+       101
+      ],
+      null
+     ]
+    },
+    "axis": "z",
+    "lines": 6,
+    "spacing": [
+     999,
+     1001
+    ]
+   }
+  ],
+  "trend": [
+   {
+    "label": "panels shrink away from the attractor at 0,0,6000",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      [
+       99,
+       101
+      ],
+      null
+     ]
+    },
+    "value": "size_x",
+    "from": [
+     0,
+     0,
+     6000
+    ],
+    "corr": [
+     -1,
+     -0.95
+    ],
+    "count": 48
+   }
+  ],
+  "objects": [
+   {
+    "label": "the furthest panel at least 3 times smaller than the nearest",
+    "kind": "Brep",
+    "center": [
+     7500,
+     0,
+     500
+    ],
+    "size_range": [
+     [
+      null,
+      300
+     ],
+     null,
+     [
+      null,
+      300
+     ]
+    ],
+    "tol": 1
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "500"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "1000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Start",
+    "value": "500"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Step",
+    "value": "1000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 3,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Series",
+    "to": 3,
+    "in": "Z"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "modifier",
+    "id": 3,
+    "port": "Z",
+    "side": "in",
+    "mods": "graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Z",
+    "value": "6000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "vec.distance"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Point",
+    "to": 5,
+    "in": "A"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Point",
+    "to": 5,
+    "in": "B"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "Expression",
+    "value": "450*707.1/x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Distance",
+    "to": 6,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.center_box"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Point",
+    "to": 7,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 6,
+    "out": "Result",
+    "to": 7,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 7,
+    "port": "Y",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 6,
+    "out": "Result",
+    "to": 7,
+    "in": "Z"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     7
+    ]
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OnSrf: a teal surface seen at a slant, the marker lying on it (docs/commands/osnap_oneshot.md) -->
+  <path d="M3 17 L8 6 H21 L16 17 Z" fill="#DDF2F3" stroke="#0E9AA7" stroke-width="1.6" stroke-linejoin="round"/><rect x="9.5" y="9.0" width="5" height="5" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,137 @@
+{
+ "id": "i_parts_08_casting_top_half",
+ "category": "parts",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The casting in the model is a base block with a round boss on top and a hole down its middle. Cut it in half at mid-height (half way between its lowest and highest points) and keep only the top half, as one closed solid; the bottom half goes.",
+ "setup": [
+  "Box -40,-30,0 40,30,0 20",
+  "Cylinder 0,0,20 20 30",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "RoundHole Diameter=16 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     0,
+     50
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -20,
+     -20,
+     25
+    ],
+    "size": [
+     40,
+     40,
+     25
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 26389.3783,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 8,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       37.5
+      ],
+      "tol": 0.05,
+      "label": "the d16 hole, z 25..50"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       25
+      ],
+      "size": [
+       40,
+       40,
+       0
+      ],
+      "tol": 0.05,
+      "label": "flat cut face at z 25"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box -100,-100,-10 100,100,-10 35",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

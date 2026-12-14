@@ -1,0 +1,94 @@
+{
+  "id": "procession-path",
+  "index": 51,
+  "name": "A long path leading to the centre",
+  "name_zh": "一条引向中心的长路",
+  "what_zh": "一条两侧矮墙的长坡道，从远处把人慢慢引下去，终点对准中心。",
+  "found_by": {
+    "effect": [
+      "两侧矮墙的长坡道",
+      "一条直路穿过全场",
+      "a long walled ramp leading down to the centre"
+    ],
+    "situation": [
+      "纪念园",
+      "宗教场所的前导空间",
+      "a memorial or a chapel approach"
+    ],
+    "problem": [
+      "人要走一段路才安静下来",
+      "people need a walk to fall quiet"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion",
+      "low"
+    ],
+    "storeys": [
+      1,
+      1
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any",
+      "slope"
+    ]
+  },
+  "steps": [
+    {
+      "op": "procession_path",
+      "length": [
+        40,
+        70
+      ],
+      "width": [
+        2.5,
+        3.5
+      ],
+      "low_walls": [
+        0.9,
+        1.3
+      ],
+      "descend": [
+        0.6,
+        1.2
+      ],
+      "plot": 80
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Enslaved Burial Ground & Ancestral Memorial (Newton Plantation)",
+      "architects": "Adjaye Associates, FORMwork (architect of record)",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189464/enslaved-burial-ground-and-ancestral-memorial-adjaye-associates",
+      "learned": "A walled ramp leading slowly down to the ring."
+    },
+    {
+      "name": "Chapel at the Foot of the São José Mountain Range",
+      "architects": "MACh Arquitetos",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1024564/chapel-at-the-foot-of-the-sao-jose-mountain-range-mach-arquitetos",
+      "learned": "A folded ramp cut into the hillside to the chapel."
+    },
+    {
+      "name": "The ET-302 Memorial Park",
+      "architects": "Alebel Desta Consulting Architects and Engineers",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1028581/the-et-302-memorial-alebel-desta-consulting-architects-and-engineers",
+      "learned": "A straight path along the flight line crossing every ring."
+    }
+  ],
+  "check": [
+    {
+      "measure": "path_length",
+      "min": 30,
+      "what": "a long walk to the door",
+      "what_zh": "走很长一段才到门口"
+    }
+  ]
+}

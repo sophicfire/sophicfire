@@ -1,0 +1,435 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 36
+     }
+    ]
+   },
+   "props": {
+    "name": "count_x"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 37
+     }
+    ]
+   },
+   "props": {
+    "name": "count_y"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "grid.square",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "curve.ellipse",
+   "x": 0,
+   "y": 2724,
+   "values": {
+    "Radius 1": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Radius 2": [
+     {
+      "n": 0.12
+     }
+    ]
+   },
+   "props": {
+    "name": "leaf_outline"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "sf.boundary",
+   "x": 260,
+   "y": 2424,
+   "props": {
+    "name": "shape"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "point",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "X": [
+     {
+      "n": 26.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 26.399999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "ratio_a"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "point",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "X": [
+     {
+      "n": 9.6999999999999993
+     }
+    ],
+    "Y": [
+     {
+      "n": 5.2999999999999998
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "ratio_b"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 608,
+   "props": {
+    "name": "ratio_da"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 758,
+   "props": {
+    "name": "ratio_db"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "math.min",
+   "x": 780,
+   "y": 608,
+   "props": {
+    "name": "ratio_near"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "slider",
+   "x": 0,
+   "y": 1508,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 30
+     }
+    ]
+   },
+   "props": {
+    "name": "ratio_div"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "math.divide",
+   "x": 1040,
+   "y": 608,
+   "props": {
+    "name": "ratio"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "xf.move",
+   "x": 520,
+   "y": 2116,
+   "props": {
+    "name": "place"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "xf.scale",
+   "x": 1300,
+   "y": 1816,
+   "props": {
+    "name": "scale"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "math.pi",
+   "x": 1300,
+   "y": 1966,
+   "props": {
+    "name": "angle"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "xf.rotate",
+   "x": 1560,
+   "y": 1816,
+   "values": {
+    "Radians": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "turn"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent X"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent Y"
+  },
+  {
+   "from": 5,
+   "out": "Ellipse",
+   "to": 6,
+   "in": "Curves"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 9,
+   "in": "A"
+  },
+  {
+   "from": 7,
+   "out": "Point",
+   "to": 9,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 10,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "Point",
+   "to": 10,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Distance",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Distance",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 11,
+   "out": "Result",
+   "to": 13,
+   "in": "A"
+  },
+  {
+   "from": 12,
+   "out": "Value",
+   "to": 13,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Surfaces",
+   "to": 14,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 14,
+   "in": "Motion"
+  },
+  {
+   "from": 14,
+   "out": "Geometry",
+   "to": 15,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 15,
+   "in": "Center"
+  },
+  {
+   "from": 13,
+   "out": "Result",
+   "to": 15,
+   "in": "Factor"
+  },
+  {
+   "from": 13,
+   "out": "Result",
+   "to": 16,
+   "in": "Factor"
+  },
+  {
+   "from": 15,
+   "out": "Geometry",
+   "to": 17,
+   "in": "Geometry"
+  },
+  {
+   "from": 16,
+   "out": "Result",
+   "to": 17,
+   "in": "Angle"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 17,
+   "in": "Plane"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Grid",
+   "members": [1, 2, 3, 4],
+   "note": "Cell size and cells across and up.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Shape",
+   "members": [5, 6],
+   "note": "The module, drawn around the origin: replace it with any flat shape.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Two attractors",
+   "members": [7, 8, 9, 10, 11, 12, 13],
+   "note": "Distance to the nearer attractor over the divider.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Field",
+   "members": [14, 15, 16, 17],
+   "note": "Moved to each point (the point read as a vector), scaled about it and turned by pi times the value.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

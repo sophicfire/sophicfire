@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelClosedMesh: an ink arrow; a yellow ball with a mesh grid -->
+  <circle cx="16.5" cy="7" r="5.2" fill="none" stroke="#F2C200" stroke-width="1.8"/><path d="M11.3 7 H21.7 M12.2 4.3 H20.8 M12.2 9.7 H20.8 M16.5 1.8 V12.2" stroke="#F2C200" stroke-width="1"/><ellipse cx="16.5" cy="7" rx="2.6" ry="5.2" fill="none" stroke="#F2C200" stroke-width="1"/>
+  <path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

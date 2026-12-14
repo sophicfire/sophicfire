@@ -1,0 +1,13 @@
+{
+ "id": "gunnar-asplund-functionalist",
+ "hash": "ac397c9b4a2f0271",
+ "name": "Gunnar Asplund, functionalist period (light frames and glass)",
+ "name_zh": "冈纳·阿斯普朗德功能主义时期（轻框架与玻璃）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit gunnar-asplund-functionalist: 5 of 5 pass\n  pass window_ratio 0.505 (at least 0.45) - big glass walls\n  pass eave_overhang 1.35 (at least 1) - thin roof plates overhanging\n  pass columns 24 (at least 4) - slender steel columns\n  pass pilotis 0 (at most 0.3) - on the ground\n  pass roof_pitch 0 (at most 2) - flat roofs\n",
+ "seconds": 0
+}

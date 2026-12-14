@@ -1,0 +1,118 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 8
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 45
+     }
+    ]
+   },
+   "props": {
+    "name": "angles"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 30
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "distance"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "pt.polar",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "pts"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "crv.polyline",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Closed": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "outline"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 3,
+   "in": "XY Angle"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "Distance"
+  },
+  {
+   "from": 3,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Angles and distance",
+   "members": [1, 2],
+   "note": "0, 45 ... 315 degrees.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Points and outline",
+   "members": [3, 4],
+   "note": "Point Polar on the world XY plane; Polyline (Closed) joins them.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

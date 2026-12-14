@@ -1,0 +1,179 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "organic",
+  "parent": "neutral",
+  "about": {
+    "name": "Organic architecture (horizontal planes and stone)",
+    "name_zh": "有机建筑（水平板片和石头）",
+    "period": "1930-1970",
+    "region": "United States, Finland, Europe",
+    "summary": "Long concrete or timber terraces cantilevered from a rough stone core, bands of glass under them, the building growing out of its site.",
+    "summary_zh": "长长的混凝土或木头平台从粗石的核心挑出去，平台下是一条条玻璃，楼像是从场地里长出来的。",
+    "principles": [
+      "The building belongs to its place: it grows from the site, follows the ground, uses local stone and timber.",
+      "Inside and outside flow together: wide terraces, corner windows, overhangs that shelter.",
+      "Strong horizontals of cantilevered slabs anchored by a vertical core of rough masonry.",
+      "Materials shown as they are; forms may curve to follow use and landscape."
+    ],
+    "architects": [
+      "Frank Lloyd Wright",
+      "Alvar Aalto",
+      "Hugo Häring",
+      "Hans Scharoun",
+      "Bruce Goff",
+      "Imre Makovecz"
+    ],
+    "keywords": [
+      "organic",
+      "organic architecture",
+      "cantilever",
+      "terraces",
+      "stone",
+      "fallingwater",
+      "usonian",
+      "aalto",
+      "有机建筑",
+      "流水别墅",
+      "悬挑",
+      "石头"
+    ],
+    "related": [
+      "prairie",
+      "critical-regionalism",
+      "mid-century-modern"
+    ],
+    "works": [
+      {
+        "name": "Fallingwater",
+        "year": "1937",
+        "place": "Mill Run, Pennsylvania",
+        "features": [
+          "Concrete terraces cantilevered over a waterfall from a vertical stone core",
+          "Ribbons of steel-framed glass under the slabs, stone floors"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 1,
+                "depth": 4,
+                "sides": "S E"
+              }
+            ]
+          },
+          "site": {
+            "terrain": "slope"
+          }
+        }
+      },
+      {
+        "name": "Villa Mairea",
+        "year": "1939",
+        "place": "Noormarkku",
+        "features": [
+          "An L of white and timber wings round a garden, a turf-roofed sauna, irregular timber poles"
+        ]
+      },
+      {
+        "name": "Berlin Philharmonic",
+        "year": "1963",
+        "place": "Berlin",
+        "features": [
+          "A tent-like hall with terraced seating round the orchestra"
+        ]
+      },
+      {
+        "name": "Taliesin West",
+        "year": "1937",
+        "place": "Scottsdale, Arizona",
+        "features": [
+          "Desert stone set in concrete under sloping timber and canvas roofs"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of American and Nordic modern architecture; the architects' own published talks on organic architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.8,
+    "ground_height": 3.2,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "slab": 0.35,
+    "wall": 0.45,
+    "ratios": [
+      "golden"
+    ]
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "cantilever",
+        "storeys": 1,
+        "depth": 2.5,
+        "sides": "S"
+      },
+      {
+        "op": "stagger",
+        "every": 2,
+        "shift": 2.0
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=ribbon E=ribbon W=ribbon N=punched",
+    "window_ratio": 0.45,
+    "corners": "window",
+    "base_storeys": 1,
+    "base_window": "ribbon"
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": [
+      "cantilever-slab"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.35
+  },
+  "materials": {
+    "wall": {
+      "name": "rough layered stone",
+      "colour": "#8f846f"
+    },
+    "base": {
+      "name": "rough layered stone",
+      "colour": "#7c725f"
+    },
+    "slab": {
+      "name": "ochre concrete",
+      "colour": "#e3d6b4"
+    },
+    "frame": {
+      "name": "Cherokee red steel",
+      "colour": "#7b2c1c"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3a4646",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "roof",
+      "colour": "#d9cdb0"
+    },
+    "stone": {
+      "name": "rough stone",
+      "colour": "#8f846f"
+    },
+    "prompt": "pale ochre concrete terraces cantilevered from rough layered stone, red steel windows, trees and water, autumn light"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "slope"
+  }
+}

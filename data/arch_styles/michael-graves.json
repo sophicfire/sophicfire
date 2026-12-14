@@ -1,0 +1,260 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "michael-graves",
+  "parent": "postmodern",
+  "about": {
+    "name": "Michael Graves",
+    "name_zh": "迈克尔·格雷夫斯",
+    "aliases": [
+      "Graves",
+      "格雷夫斯",
+      "麦可·葛瑞夫"
+    ],
+    "period": "1962-2015",
+    "region": "United States",
+    "summary": "A symmetrical block made like a giant face of classical pieces: huge keystones, flat pilasters, small square windows, in terracotta, cream, blue and green.",
+    "summary_zh": "对称体块像一张由古典元素拼成的巨大面孔：巨大的拱心石、扁平壁柱、小方窗，用赤陶色、奶油色、蓝色和绿色。",
+    "differs": "A symmetrical block made a giant face: wide flat pilasters many storeys high, a grid of small square windows, a heavy base and cornice, in colour. Against Venturi the classical pieces are huge and solid, not a thin sign; against Rossi the windows are grouped into a face with pilasters, not an endless neutral grid.",
+    "differs_zh": "对称的体块做成一张巨大的脸：几层高的宽扁壁柱，一格格小方窗，厚重的基座和檐口，都有颜色。和文丘里比，古典构件巨大而厚实，不是一块薄招牌；和罗西比，窗被壁柱组织成一张脸，不是无尽的中性网格。",
+    "principles": [
+      "The facade is a figure: base, body and head, symmetric like a human face.",
+      "Classical parts are blown up and flattened: a keystone the size of several storeys, pilasters as painted strips.",
+      "Colour stands for nature: earth terracotta at the base, green for growth, sky blue at the top.",
+      "Small square windows in a wall that reads as solid; the building is a weighty object, not a glass frame.",
+      "Make architecture readable to everyone through familiar, almost toy-like shapes."
+    ],
+    "architects": [
+      "Michael Graves"
+    ],
+    "keywords": [
+      "michael graves",
+      "graves",
+      "portland building",
+      "giant keystone",
+      "humana",
+      "格雷夫斯",
+      "波特兰大厦",
+      "巨大拱心石",
+      "迈克尔·格雷夫斯"
+    ],
+    "related": [
+      "postmodern",
+      "robert-venturi",
+      "charles-moore",
+      "art-deco"
+    ],
+    "works": [
+      {
+        "name": "Portland Building",
+        "year": "1982",
+        "place": "Portland, Oregon",
+        "features": [
+          "A cream cube on a green-blue base, a giant terracotta keystone shape over a band of tiny square windows, flat pilasters and ribbon garlands"
+        ],
+        "overrides": {
+          "composition": {
+            "window_ratio": 0.18,
+            "base_storeys": 2
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "small square windows",
+                "shape": "square",
+                "size": 1.0,
+                "spacing": 1.8,
+                "wall": 0.35
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "giant pilasters and a keystone",
+                "mode": "fins",
+                "spacing": 8,
+                "depth": 0.5,
+                "width": 2.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Humana Building",
+        "year": "1985",
+        "place": "Louisville",
+        "features": [
+          "A pink granite tower on a deep loggia, a projecting top floor on a giant red-lacquered truss"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "pink granite",
+              "colour": "#c28a7a"
+            }
+          },
+          "elements": {
+            "colonnade": "front",
+            "colonnade_storeys": 2
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "small square windows in pink granite",
+                "shape": "square",
+                "size": 1.0,
+                "spacing": 2.4,
+                "wall": 0.45
+              },
+              {
+                "op": "tall_parapet",
+                "name": "a stepped top",
+                "height": 3.0,
+                "openings": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Team Disney Building",
+        "year": "1990",
+        "place": "Burbank",
+        "features": [
+          "A pediment carried by giant figures in place of columns, a playful corporate front"
+        ]
+      },
+      {
+        "name": "Denver Central Library",
+        "year": "1995",
+        "place": "Denver",
+        "features": [
+          "A cluster of coloured towers and drums in stone and copper, each block a different simple shape"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs and histories of American postmodernism (principles only)",
+      "The architect's published talks"
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "window_shape": 1.0
+  },
+  "massing": {"top": "crown", "top_depth": 3},
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_projection": 0.3,
+    "cornice": 1.0,
+    "cornice_height": 1.2,
+    "symmetry": true,
+    "ends": "piers",
+    "window_ratio": 0.18
+  },
+  "elements": {
+    "colonnade": "entrance",
+    "column": 1.1,
+    "list": [
+      "pilaster",
+      "cornice",
+      "string-course",
+      "pediment"
+    ],
+    "_gaps": [
+      "giant keystone figure spanning several storeys",
+      "ribbon garland reliefs"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.2
+  },
+  "materials": {
+    "wall": {
+      "name": "cream render",
+      "colour": "#efdcbc"
+    },
+    "base": {
+      "name": "blue-green tile",
+      "colour": "#3f7f7a"
+    },
+    "trim": {
+      "name": "terracotta",
+      "colour": "#b4563d"
+    },
+    "column": {
+      "name": "terracotta",
+      "colour": "#b4563d"
+    },
+    "plinth": {
+      "name": "blue-green tile",
+      "colour": "#3f7f7a"
+    },
+    "frame": {
+      "name": "dark blue",
+      "colour": "#2b4a6f"
+    },
+    "roof": {
+      "name": "sky blue",
+      "colour": "#7fa6c9"
+    },
+    "prompt": "a symmetrical cream block on a teal base, a giant terracotta keystone, flat pilasters, small square windows, sky blue top, sharp sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.22,
+        "what": "small windows in big walls",
+        "what_zh": "大墙上的小窗"
+      },
+      {
+        "measure": "opening_density",
+        "min": 2,
+        "what": "many small square windows",
+        "what_zh": "很多小方窗"
+      },
+      {
+        "measure": "window_tall",
+        "max": 1.3,
+        "what": "square windows",
+        "what_zh": "方窗"
+      },
+      {
+        "measure": "plinth_height",
+        "max": 0.3,
+        "what": "the base drawn as a band, not a podium",
+        "what_zh": "基座是画出来的一层，不是台座"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "a grid of small square windows",
+        "shape": "square",
+        "size": 1.0,
+        "spacing": 2.2,
+        "wall": 0.4
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "giant flat pilasters",
+        "mode": "fins",
+        "spacing": 6.0,
+        "depth": 0.4,
+        "width": 1.4
+      },
+      {
+        "op": "tall_parapet",
+        "name": "a heavy capping band",
+        "height": 1.5,
+        "openings": 0,
+        "thickness": 0.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+ "id": "a_org_09_grown_branch",
+ "judgement": true,
+ "prompt": "An organic SubD form growing a branch: start from a closed SubD on a 12000 x 9000 x 6000 cage (3 x 3 faces in plan, 2 high) from the origin, and grow its middle upper control face on the east side (x 12000) out along a rising, bending path to about x 19000, z 8000, narrowing as it goes. One closed SubD.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "label": "SubD with a grown branch",
+    "max_range": [
+     [
+      18000,
+      20500
+     ],
+     [
+      8900,
+      9200
+     ],
+     [
+      7300,
+      9000
+     ]
+    ],
+    "min_range": [
+     [
+      -50,
+      50
+     ],
+     [
+      -50,
+      50
+     ],
+     [
+      -50,
+      50
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=3 YFaces=3 ZFaces=2 0,0,0 12000,9000,0 6000",
+  {
+   "tool": "intent",
+   "args": {
+    "op": "grow",
+    "id": 1,
+    "where": {
+     "normal": [
+      1,
+      0,
+      0
+     ],
+     "box": {
+      "min": [
+       11000,
+       3000,
+       3000
+      ],
+      "max": [
+       13000,
+       6000,
+       6000
+      ]
+     }
+    },
+    "path": [
+     [
+      12000,
+      4500,
+      4500
+     ],
+     [
+      16000,
+      4500,
+      5500
+     ],
+     [
+      19000,
+      4500,
+      8000
+     ]
+    ],
+    "scale": 0.6
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder organic tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

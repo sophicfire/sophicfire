@@ -1,0 +1,241 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Card 45E test site: a made-up block of about 500 m square round 31.23 N, 121.47 E. Written for the tests;
+     not taken from OpenStreetMap. Streets, buildings with levels and heights, a courtyard multipolygon, a park and a pond. -->
+<osm version='0.6' generator='sophicfire 45E test (hand made)'>
+  <bounds minlat='31.2277452' minlon='121.4673760' maxlat='31.2322548' maxlon='121.4726240'/>
+  <node id='1001' lat='31.2300000' lon='121.4673760'/>
+  <node id='1002' lat='31.2300000' lon='121.4689504'/>
+  <node id='1003' lat='31.2300000' lon='121.4700000'/>
+  <node id='1004' lat='31.2300000' lon='121.4712595'/>
+  <node id='1005' lat='31.2300000' lon='121.4726240'/>
+  <node id='1006' lat='31.2277452' lon='121.4689504'/>
+  <node id='1007' lat='31.2300000' lon='121.4689504'/>
+  <node id='1008' lat='31.2310823' lon='121.4689504'/>
+  <node id='1009' lat='31.2322548' lon='121.4689504'/>
+  <node id='1010' lat='31.2310823' lon='121.4689504'/>
+  <node id='1011' lat='31.2310823' lon='121.4700000'/>
+  <node id='1012' lat='31.2311274' lon='121.4712595'/>
+  <node id='1013' lat='31.2311725' lon='121.4726240'/>
+  <node id='1014' lat='31.2300000' lon='121.4712595'/>
+  <node id='1015' lat='31.2277452' lon='121.4712595'/>
+  <node id='1016' lat='31.2305412' lon='121.4675859'/>
+  <node id='1017' lat='31.2312627' lon='121.4681107'/>
+  <node id='1018' lat='31.2317137' lon='121.4686355'/>
+  <node id='1019' lat='31.2299098' lon='121.4701050'/>
+  <node id='1020' lat='31.2281961' lon='121.4701050'/>
+  <node id='1021' lat='31.2301804' lon='121.4693702'/>
+  <node id='1022' lat='31.2301804' lon='121.4696851'/>
+  <node id='1023' lat='31.2303608' lon='121.4696851'/>
+  <node id='1024' lat='31.2303608' lon='121.4693702'/>
+  <node id='1025' lat='31.2301804' lon='121.4700000'/>
+  <node id='1026' lat='31.2301804' lon='121.4702099'/>
+  <node id='1027' lat='31.2305412' lon='121.4702099'/>
+  <node id='1028' lat='31.2305412' lon='121.4700000'/>
+  <node id='1029' lat='31.2301804' lon='121.4703149'/>
+  <node id='1030' lat='31.2301804' lon='121.4705773'/>
+  <node id='1031' lat='31.2303157' lon='121.4705773'/>
+  <node id='1032' lat='31.2303157' lon='121.4703149'/>
+  <node id='1033' lat='31.2296392' lon='121.4693702'/>
+  <node id='1034' lat='31.2296392' lon='121.4696851'/>
+  <node id='1035' lat='31.2298196' lon='121.4696851'/>
+  <node id='1036' lat='31.2298196' lon='121.4693702'/>
+  <node id='1037' lat='31.2320293' lon='121.4723616'/>
+  <node id='1038' lat='31.2320293' lon='121.4725190'/>
+  <node id='1039' lat='31.2321646' lon='121.4725190'/>
+  <node id='1040' lat='31.2321646' lon='121.4723616'/>
+  <node id='1041' lat='31.2292785' lon='121.4704198'/>
+  <node id='1042' lat='31.2292785' lon='121.4708397'/>
+  <node id='1043' lat='31.2296392' lon='121.4708397'/>
+  <node id='1044' lat='31.2296392' lon='121.4704198'/>
+  <node id='1045' lat='31.2293867' lon='121.4705458'/>
+  <node id='1046' lat='31.2295310' lon='121.4705458'/>
+  <node id='1047' lat='31.2295310' lon='121.4707137'/>
+  <node id='1048' lat='31.2293867' lon='121.4707137'/>
+  <node id='1049' lat='31.2301804' lon='121.4674810'/>
+  <node id='1050' lat='31.2301804' lon='121.4687405'/>
+  <node id='1051' lat='31.2318039' lon='121.4687405'/>
+  <node id='1052' lat='31.2318039' lon='121.4674810'/>
+  <node id='1053' lat='31.2309019' lon='121.4683416'/>
+  <node id='1054' lat='31.2310040' lon='121.4682740'/>
+  <node id='1055' lat='31.2310462' lon='121.4681107'/>
+  <node id='1056' lat='31.2310040' lon='121.4679474'/>
+  <node id='1057' lat='31.2309019' lon='121.4678798'/>
+  <node id='1058' lat='31.2307999' lon='121.4679474'/>
+  <node id='1059' lat='31.2307576' lon='121.4681107'/>
+  <node id='1060' lat='31.2307999' lon='121.4682740'/>
+  <node id='1061' lat='31.2303608' lon='121.4714694'/>
+  <node id='1062' lat='31.2303608' lon='121.4720992'/>
+  <node id='1063' lat='31.2308117' lon='121.4720992'/>
+  <node id='1064' lat='31.2308117' lon='121.4714694'/>
+  <node id='1065' lat='31.2286471' lon='121.4673760'/>
+  <node id='1066' lat='31.2289177' lon='121.4688454'/>
+  <!-- an east-west main road (4 lanes) -->
+  <way id='2001'>
+    <nd ref='1001'/>
+    <nd ref='1002'/>
+    <nd ref='1003'/>
+    <nd ref='1004'/>
+    <nd ref='1005'/>
+    <tag k='highway' v='primary'/>
+    <tag k='name' v='Garden Road'/>
+    <tag k='lanes' v='4'/>
+  </way>
+  <!-- a north-south street -->
+  <way id='2002'>
+    <nd ref='1006'/>
+    <nd ref='1007'/>
+    <nd ref='1008'/>
+    <nd ref='1009'/>
+    <tag k='highway' v='secondary'/>
+    <tag k='name' v='Lake Street'/>
+  </way>
+  <!-- a lane, slightly bent -->
+  <way id='2003'>
+    <nd ref='1010'/>
+    <nd ref='1011'/>
+    <nd ref='1012'/>
+    <nd ref='1013'/>
+    <tag k='highway' v='residential'/>
+    <tag k='name' v='Elm Lane'/>
+  </way>
+  <!-- a service road with its own width -->
+  <way id='2004'>
+    <nd ref='1014'/>
+    <nd ref='1015'/>
+    <tag k='highway' v='service'/>
+    <tag k='width' v='5 m'/>
+  </way>
+  <!-- a path through the park -->
+  <way id='2005'>
+    <nd ref='1016'/>
+    <nd ref='1017'/>
+    <nd ref='1018'/>
+    <tag k='highway' v='footway'/>
+  </way>
+  <!-- not a road: left out -->
+  <way id='2006'>
+    <nd ref='1019'/>
+    <nd ref='1020'/>
+    <tag k='highway' v='bus_stop'/>
+  </way>
+  <!-- six levels -->
+  <way id='2007'>
+    <nd ref='1021'/>
+    <nd ref='1022'/>
+    <nd ref='1023'/>
+    <nd ref='1024'/>
+    <nd ref='1021'/>
+    <tag k='building' v='residential'/>
+    <tag k='building:levels' v='6'/>
+    <tag k='name' v='Block A'/>
+  </way>
+  <!-- a height in metres -->
+  <way id='2008'>
+    <nd ref='1025'/>
+    <nd ref='1026'/>
+    <nd ref='1027'/>
+    <nd ref='1028'/>
+    <nd ref='1025'/>
+    <tag k='building' v='office'/>
+    <tag k='height' v='24 m'/>
+  </way>
+  <!-- no height: the default -->
+  <way id='2009'>
+    <nd ref='1029'/>
+    <nd ref='1030'/>
+    <nd ref='1031'/>
+    <nd ref='1032'/>
+    <nd ref='1029'/>
+    <tag k='building' v='yes'/>
+  </way>
+  <!-- raised on 4 m -->
+  <way id='2010'>
+    <nd ref='1033'/>
+    <nd ref='1034'/>
+    <nd ref='1035'/>
+    <nd ref='1036'/>
+    <nd ref='1033'/>
+    <tag k='building' v='retail'/>
+    <tag k='height' v='12'/>
+    <tag k='building:levels' v='3'/>
+    <tag k='min_height' v='4'/>
+  </way>
+  <!-- far in the corner (clipped by a 200 m radius) -->
+  <way id='2011'>
+    <nd ref='1037'/>
+    <nd ref='1038'/>
+    <nd ref='1039'/>
+    <nd ref='1040'/>
+    <nd ref='1037'/>
+    <tag k='building' v='house'/>
+  </way>
+  <!-- courtyard outer, first half -->
+  <way id='2012'>
+    <nd ref='1041'/>
+    <nd ref='1042'/>
+    <nd ref='1043'/>
+  </way>
+  <!-- courtyard outer, second half -->
+  <way id='2013'>
+    <nd ref='1043'/>
+    <nd ref='1044'/>
+    <nd ref='1041'/>
+  </way>
+  <!-- courtyard inner -->
+  <way id='2014'>
+    <nd ref='1045'/>
+    <nd ref='1046'/>
+    <nd ref='1047'/>
+    <nd ref='1048'/>
+    <nd ref='1045'/>
+  </way>
+  <!-- a park -->
+  <way id='2015'>
+    <nd ref='1049'/>
+    <nd ref='1050'/>
+    <nd ref='1051'/>
+    <nd ref='1052'/>
+    <nd ref='1049'/>
+    <tag k='leisure' v='park'/>
+    <tag k='name' v='West Park'/>
+  </way>
+  <!-- a pond in the park -->
+  <way id='2016'>
+    <nd ref='1053'/>
+    <nd ref='1054'/>
+    <nd ref='1055'/>
+    <nd ref='1056'/>
+    <nd ref='1057'/>
+    <nd ref='1058'/>
+    <nd ref='1059'/>
+    <nd ref='1060'/>
+    <nd ref='1053'/>
+    <tag k='natural' v='water'/>
+    <tag k='name' v='Willow Pond'/>
+  </way>
+  <!-- a lawn -->
+  <way id='2017'>
+    <nd ref='1061'/>
+    <nd ref='1062'/>
+    <nd ref='1063'/>
+    <nd ref='1064'/>
+    <nd ref='1061'/>
+    <tag k='landuse' v='grass'/>
+  </way>
+  <!-- a stream -->
+  <way id='2018'>
+    <nd ref='1065'/>
+    <nd ref='1066'/>
+    <tag k='waterway' v='stream'/>
+    <tag k='name' v='Clear Brook'/>
+  </way>
+  <relation id='3001'>
+    <member type='way' ref='2012' role='outer'/>
+    <member type='way' ref='2013' role='outer'/>
+    <member type='way' ref='2014' role='inner'/>
+    <tag k='type' v='multipolygon'/>
+    <tag k='building' v='apartments'/>
+    <tag k='building:levels' v='5'/>
+    <tag k='name' v='Courtyard House'/>
+  </relation>
+</osm>

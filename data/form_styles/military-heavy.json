@@ -1,0 +1,101 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): military and heavy-machinery hard surface. Methods only, in our own words; no vehicle's or weapon's shape or dimensions.",
+  "id": "military-heavy",
+  "parent": "neutral",
+  "about": {
+    "name": "Military and heavy machinery",
+    "name_zh": "军工和重型机械",
+    "aliases": ["heavy machinery", "armoured", "military hard surface", "plate and bolt", "军工", "重型机械", "装甲", "厚板"],
+    "family": "hard-surface",
+    "period": "20th century-",
+    "summary": "Thick plate: big flat chamfers instead of radii, straps of plate laid over the body, and bolt heads at the corners.",
+    "summary_zh": "厚板做法：大的平斜角代替圆角，几道压条箍在体上，角上一圈螺栓头。",
+    "features": [
+      "heavy flat chamfers instead of radii: an octagonal plan, a bevel round the top",
+      "two thick straps wrapping the body, placed by 3:2",
+      "rows of bolt heads on the straps and at the corners",
+      "all faces flat, all edges hard",
+      "squat and armoured: mass first"
+    ],
+    "features_zh": [
+      "大平斜角代替圆角：平面八角，顶上一圈斜面",
+      "两道厚压条包住身体，按 3:2 放",
+      "压条上和四角一排排螺栓头",
+      "面全是平的，边全是硬的",
+      "敦实、装甲感：重量第一"
+    ],
+    "principles": [
+      "Made from thick plate: faces stay flat, edges are cut, not rounded; a chamfer is cheaper to make than a radius.",
+      "Chamfers are big and few: the vertical corners first and largest, the top's rim a smaller bevel.",
+      "Strength is shown: straps or ribs of plate laid across the body, wider than they are proud.",
+      "Fixings are visible and in rhythm: bolt heads at the corners of a plate, in fours or in rows.",
+      "Nothing is polished: the surface keeps the marks of rolling, welding and paint."
+    ],
+    "references": ["military vehicle and heavy equipment engineering (public design histories)"],
+    "keywords": ["military", "armour", "heavy", "plate", "chamfer", "bevel", "bolt", "strap", "rugged", "军工", "重型", "厚板", "斜角", "螺栓", "压条"],
+    "related": ["scifi-panelling", "brutalist-hard-surface", "restrained-industrial"],
+    "differs_from": [
+      "against scifi-panelling: there the plates are layered thin skins with fine detail gathered in one spot; here the plates are thick, the chamfers big and the bolts spread evenly at the corners.",
+      "against brutalist-hard-surface: there the block is left whole with deep cut seams and no fixings; here plates are added on (straps, bolts) and the edges chamfered.",
+      "against restrained-industrial: there every edge is rounded in tiers; here none is rounded."
+    ],
+    "works": [
+      {"name": "Tracked vehicles and armoured hulls (20th century)", "by": "military engineering", "features": ["flat plates welded at sloped angles, the corners cut off", "fixings and lifting eyes left in plain sight"]},
+      {"name": "Earth-moving machines (20th century)", "by": "heavy equipment engineering", "features": ["strap-like reinforcing plates over the box sections", "big chamfered corners where the plates meet"]}
+    ],
+    "sources": ["public histories of military vehicle and heavy machinery design"]
+  },
+  "massing": {
+    "base": "box",
+    "tiers": [0.75, 0.2, 0.05],
+    "direction": "long",
+    "symmetry": "mirror",
+    "ratio": "3:2",
+    "proportion": [1.9, 1.3, 1]
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "squat", "note": "squat and heavy: mass first"},
+      {"op": "chamfer", "name": "corner chamfers", "on": "vertical", "size": 0.35, "note": "the big flat cut on the vertical corners first"},
+      {"op": "chamfer", "name": "top bevel", "on": "top", "size": 0.15, "note": "the top's rim bevelled, a size smaller"},
+      {"op": "rib", "name": "straps", "axis": "long", "count": 2, "divide": "massing", "span": 0.2, "width": 0.1, "depth": 0.08, "note": "two straps of plate across the body, wider than proud, placed by the 3:2 cut"},
+      {"op": "boss", "name": "bolts", "on": "top", "pattern": "corners", "margin": 0.17, "size": 0.12, "depth": 0.06, "note": "bolt heads at the four corners of the top"},
+      {"op": "boss", "name": "strap bolts", "on": "top", "pattern": "pairs", "count": 2, "divide": "massing", "span": 0.2, "margin": 0.12, "size": 0.1, "depth": 0.05, "note": "bolt heads on the straps, two rows"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0.9,
+    "kind": "chamfer",
+    "tiers": 2,
+    "first": 0.35,
+    "ratio": 0.45,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "seams": {
+    "density": "medium",
+    "direction": "orthogonal",
+    "zone": "spread",
+    "details": ["rib", "boss"]
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "matte",
+    "texture": "cast",
+    "colour": "#5f6650",
+    "prompt": "olive drab or worn yellow paint on thick steel plate, chipped edges, weld seams and hex bolt heads, hard overcast daylight"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "furniture"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "chamfers", "min": 2, "what": "big flat chamfers on the corners", "what_zh": "转角大斜角"},
+      {"measure": "hard_edge_share", "min": 0.6, "what": "hard edges everywhere, nothing rounded", "what_zh": "到处是硬边，不倒圆"},
+      {"measure": "fillet_share", "max": 0.05, "what": "no fillets", "what_zh": "没有圆角"},
+      {"measure": "bosses", "min": 4, "what": "bolt heads at the corners", "what_zh": "角上的螺栓头"},
+      {"measure": "bands", "min": 1, "what": "straps of plate across the body", "what_zh": "横向的压条"}
+    ]
+  }
+}

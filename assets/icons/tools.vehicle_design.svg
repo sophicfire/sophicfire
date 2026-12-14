@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Vehicle window: two small car profiles side by side in a frame (two languages compared on one vehicle) above a slider with a red knob (a proportion dragged) (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <rect x="1.8" y="2.6" width="20.4" height="18.8" rx="2" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1"/><path d="M3.4 11 L5.2 8.4 H8.2 L10.2 10.4 L10.6 12.2 H3.4 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><path d="M13.2 12.2 L13.6 10.2 L20.6 8.4 L20.6 12.2 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><circle cx="5" cy="12.6" r="1.1" fill="#3A3D42"/><circle cx="9" cy="12.6" r="1.1" fill="#3A3D42"/><circle cx="14.8" cy="12.6" r="1.1" fill="#3A3D42"/><circle cx="19" cy="12.6" r="1.1" fill="#3A3D42"/><path d="M12 4.6 V14.4" fill="none" stroke="#D3D6D2" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17.8 H20" fill="none" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14.2" cy="17.8" r="1.7" fill="#E8472B" stroke="#17191C" stroke-width="0.8"/>
+</svg>

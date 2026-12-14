@@ -1,0 +1,497 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [0, 0, 0, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X Size": [
+     {
+      "n": 20
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "metres": "Plane,X Size,Y Size",
+    "name": "tower_plan"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "sf.box_rect",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Height": [
+     {
+      "n": 45
+     }
+    ]
+   },
+   "props": {
+    "metres": "Height",
+    "name": "tower"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [44, 0, 0, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X Size": [
+     {
+      "n": 48
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "metres": "Plane,X Size,Y Size",
+    "name": "slab_plan"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sf.box_rect",
+   "x": 260,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Height": [
+     {
+      "n": 18
+     }
+    ]
+   },
+   "props": {
+    "metres": "Height",
+    "name": "slab"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [84, 0, 0, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X Size": [
+     {
+      "n": 12
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 9
+     }
+    ]
+   },
+   "props": {
+    "metres": "Plane,X Size,Y Size",
+    "name": "house_plan"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "sf.box_rect",
+   "x": 260,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Height": [
+     {
+      "n": 7
+     }
+    ]
+   },
+   "props": {
+    "metres": "Height",
+    "name": "house"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [122, 0, 0, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X Size": [
+     {
+      "n": 36
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 30
+     }
+    ]
+   },
+   "props": {
+    "metres": "Plane,X Size,Y Size",
+    "name": "block_plan"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "sf.box_rect",
+   "x": 260,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Height": [
+     {
+      "n": 15
+     }
+    ]
+   },
+   "props": {
+    "metres": "Height",
+    "name": "block_box"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 600,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [122, 0, -1, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X Size": [
+     {
+      "n": 16
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "metres": "Plane,X Size,Y Size",
+    "name": "court_plan"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "sf.box_rect",
+   "x": 260,
+   "y": 600,
+   "preview": false,
+   "values": {
+    "Height": [
+     {
+      "n": 17
+     }
+    ]
+   },
+   "props": {
+    "metres": "Height",
+    "name": "court_box"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "x.solid_difference",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "block"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "list",
+   "x": 780,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "masses"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "arch.building",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Style": [
+     {
+      "t": "classical"
+     }
+    ],
+    "Unit Plans": [
+     {
+      "t": "off"
+     }
+    ]
+   },
+   "props": {
+    "name": "classical"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "xf.move",
+   "x": 1040,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Motion": [
+     {
+      "v": [0, -70, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Motion",
+    "name": "row2"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "arch.building",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Style": [
+     {
+      "t": "modernist"
+     }
+    ],
+    "Unit Plans": [
+     {
+      "t": "off"
+     }
+    ]
+   },
+   "props": {
+    "name": "modernist"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "xf.move",
+   "x": 1040,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Motion": [
+     {
+      "v": [0, -140, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Motion",
+    "name": "row3"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "arch.style",
+   "x": 0,
+   "y": 750,
+   "values": {
+    "Style": [
+     {
+      "t": "chinese-courtyard"
+     }
+    ]
+   },
+   "props": {
+    "name": "chinese_style"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "arch.building",
+   "x": 1300,
+   "y": 150,
+   "values": {
+    "Unit Plans": [
+     {
+      "t": "off"
+     }
+    ]
+   },
+   "props": {
+    "name": "chinese"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Rectangle",
+   "to": 2,
+   "in": "Rectangle"
+  },
+  {
+   "from": 3,
+   "out": "Rectangle",
+   "to": 4,
+   "in": "Rectangle"
+  },
+  {
+   "from": 5,
+   "out": "Rectangle",
+   "to": 6,
+   "in": "Rectangle"
+  },
+  {
+   "from": 7,
+   "out": "Rectangle",
+   "to": 8,
+   "in": "Rectangle"
+  },
+  {
+   "from": 9,
+   "out": "Rectangle",
+   "to": 10,
+   "in": "Rectangle"
+  },
+  {
+   "from": 8,
+   "out": "Box",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Box",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 2,
+   "out": "Box",
+   "to": 12,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Box",
+   "to": 12,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Box",
+   "to": 12,
+   "in": "C"
+  },
+  {
+   "from": 11,
+   "out": "Result",
+   "to": 12,
+   "in": "D"
+  },
+  {
+   "from": 12,
+   "out": "List",
+   "to": 13,
+   "in": "Masses"
+  },
+  {
+   "from": 12,
+   "out": "List",
+   "to": 14,
+   "in": "Geometry"
+  },
+  {
+   "from": 14,
+   "out": "Geometry",
+   "to": 15,
+   "in": "Masses"
+  },
+  {
+   "from": 12,
+   "out": "List",
+   "to": 16,
+   "in": "Geometry"
+  },
+  {
+   "from": 16,
+   "out": "Geometry",
+   "to": 18,
+   "in": "Masses"
+  },
+  {
+   "from": 17,
+   "out": "Style",
+   "to": 18,
+   "in": "Style"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Masses",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+   "note": "A point tower, a slab, a small house and a courtyard block (a box less its court): any closed solids work.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Classical",
+   "members": [13],
+   "note": "Style = classical typed on Building Rules: base, body, cornice; one axis; tall aligned windows; a portico.",
+   "colour": "#c9a7d8"
+  },
+  {
+   "name": "Modernist",
+   "members": [14, 15],
+   "note": "Style = modernist: pilotis, ribbon windows round the corners, a flat roof.",
+   "colour": "#a7c8d8"
+  },
+  {
+   "name": "Chinese courtyard",
+   "members": [16, 17, 18],
+   "note": "The Architectural Style node gives the style as data (its JSON) to Building Rules: platform, colonnade, deep eaves, lattice.",
+   "colour": "#d8a7a7"
+  }
+ ]
+}

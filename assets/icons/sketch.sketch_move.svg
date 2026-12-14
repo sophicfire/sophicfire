@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchMove (DNURBS's own, decision 4): four ink arrows out from a blue point -->
+  <path d="M12 3 V21 M3 12 H21" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M9.4 5.6 L12 2.6 L14.6 5.6 Z M9.4 18.4 L12 21.4 L14.6 18.4 Z M5.6 9.4 L2.6 12 L5.6 14.6 Z M18.4 9.4 L21.4 12 L18.4 14.6 Z" fill="#2B2F36" stroke="#2B2F36" stroke-width="0.8" stroke-linejoin="round"/>
+  <circle cx="12" cy="12" r="2.6" fill="#FFFFFF" stroke="#1E78D2" stroke-width="1.6"/>
+</svg>

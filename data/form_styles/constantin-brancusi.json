@@ -1,0 +1,96 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes. A modern parent. The proportion is 48D's golden system (φ² : φ : 1).",
+  "id": "constantin-brancusi",
+  "parent": "neutral",
+  "about": {
+    "name": "Brancusi: one form, simplified to the utmost",
+    "name_zh": "布朗库西：简化到极致的单一形体",
+    "aliases": ["Brancusi", "布朗库西", "essential form", "本质形体", "Constantin Brancusi", "康斯坦丁·布朗库西"],
+    "family": "sculpture",
+    "period": "1900s-1950s (modern)",
+    "region": "France / Romania",
+    "summary": "One reduced form standing tall and tapering upward, round in section, every edge dissolved into one polished skin from foot to tip; no hole, nothing added.",
+    "summary_zh": "一个减到最少的形，高高立起、往上收，截面圆润，边全化成一张从脚到尖的光滑的皮；不开洞，不加东西。",
+    "features": [
+      "one form, reduced: nothing added, no hole",
+      "standing tall and tapering upward",
+      "round, nearly elliptic sections; every edge dissolved",
+      "a smooth polished skin from foot to tip",
+      "golden proportion"
+    ],
+    "features_zh": [
+      "一个形，减到最少：不加东西、不开洞",
+      "高高立起、往上收",
+      "截面圆润，近椭圆；边全化开",
+      "从脚到尖一整张光滑的皮",
+      "黄金比"
+    ],
+    "principles": [
+      "One form only: no holes, no parts, no details; what is left is the essence of the thing.",
+      "A slow taper and a long rise: the form gets lighter as it goes up, as if it could lift off.",
+      "Every edge dissolved into one generous curve: no line where one surface ends and another begins.",
+      "Proportions by a rule: here φ² : φ : 1 (48D's golden system).",
+      "The surface is polished so it takes in its surroundings; the base is a separate, rougher thing."
+    ],
+    "references": ["Constantin Brancusi"],
+    "keywords": ["sculpture", "modern", "simplified", "essential", "polished", "ovoid", "taper", "golden", "雕塑", "现代", "简化", "本质", "抛光", "收分", "黄金比"],
+    "related": ["barbara-hepworth", "steel-rock", "serial-stack", "mirror-void"],
+    "differs_from": [
+      "against barbara-hepworth: no opening at all and round in section; one closed, polished form that tapers upward, not a thin slab.",
+      "against steel-rock: lighter upward and smooth; the rock is top-heavy, scalloped and holed.",
+      "against mirror-void: convex all over; the mirror void is hollowed by a deep concavity.",
+      "against serial-stack and open-lattice: one form, not a module repeated."
+    ],
+    "works": [
+      {"name": "Polished heads and ovoids (series)", "by": "Constantin Brancusi", "features": ["a head reduced to an egg-like form", "polished bronze or smooth marble, no features"]},
+      {"name": "Soaring bird forms (series)", "by": "Constantin Brancusi", "features": ["one long tapering form rising from a narrow foot", "the base kept separate and rough"]}
+    ],
+    "sources": ["the sculptor's recorded sayings on simplicity and essence (public quotations)", "general histories of modern sculpture"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [2.618, 1.618, 1],
+    "strength": 0.8,
+    "direction": "vertical",
+    "symmetry": "radial"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "golden"},
+      {"op": "stand", "name": "rise"},
+      {"op": "body", "name": "one polished form", "axis": "z", "round": 0.9, "nose": 0.04, "tail": 0.3, "scale": 0.42, "note": "one smooth skin rising from a near-flat foot and tapering upward to a rounded tip"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0,
+    "kind": "fillet",
+    "tiers": 1,
+    "first": 0.45,
+    "ratio": 0.5,
+    "min_radius": 0.2,
+    "continuity": "G2"
+  },
+  "seams": {
+    "density": "none",
+    "zone": "none"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "mirror",
+    "texture": "smooth",
+    "colour": "#c4a35a",
+    "prompt": "highly polished golden bronze reflecting the room, on a separate rough stone or wood base, soft studio light"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "through_holes", "max": 0, "what": "no hole", "what_zh": "不开洞"},
+      {"measure": "hard_edge_share", "max": 0.2, "what": "edges dissolved", "what_zh": "边全化开"},
+      {"measure": "upright", "min": 1.3, "what": "standing tall", "what_zh": "高高立起"},
+      {"measure": "end_taper", "max": 0.7, "what": "tapering upward", "what_zh": "往上收"}
+    ]
+  }
+}

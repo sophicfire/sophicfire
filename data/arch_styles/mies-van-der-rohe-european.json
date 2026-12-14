@@ -1,0 +1,360 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Mies van der Rohe's European period. Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "mies-van-der-rohe-european",
+  "parent": "modernist",
+  "about": {
+    "name": "Mies van der Rohe, European period (free plan and rich stone)",
+    "name_zh": "密斯·凡·德·罗欧洲时期（自由平面与名贵石材）",
+    "aliases": [
+      "Mies European period",
+      "early Mies",
+      "Mies in Germany",
+      "密斯欧洲时期",
+      "密斯早期",
+      "密斯德国时期"
+    ],
+    "period": "1925-1937",
+    "region": "Germany, Spain, Czechia",
+    "summary": "A thin flat roof on a few slender cruciform chrome columns, freestanding walls of onyx, marble and travertine sliding past each other, floor-to-ceiling glass between, set flush on a stone podium.",
+    "summary_zh": "薄薄的平屋顶落在几根细细的镀铬十字形柱上，玛瑙石、大理石、石灰华的独立墙片彼此错开，中间是落地玻璃，平平地放在石材台基上。",
+    "differs": "The pavilion manner: freestanding stone walls slide out past a glass box under a thin roof plate on slender columns, the floor flush on a podium. Against his tower manner there are no mullion fins and no lobby recess; against modernism in general no pilotis and no ribbon windows.",
+    "differs_zh": "展馆手法：独立的石墙片从玻璃盒子里滑出去，上面是细柱上的一块薄屋面板，地面平平地坐在基座上。和他的塔楼手法比，没有竖向翼片，也没有退进的门厅；和一般现代主义比，不架空，不用带形窗。",
+    "principles": [
+      "Columns carry the roof, walls only divide: freestanding planes slide past each other and space flows between them.",
+      "Precious stone and chrome give the bare plan its richness; a wall of patterned stone is the ornament.",
+      "No pilotis: the floor lies flush on a podium, the roof is a thin plate.",
+      "Inside and outside are joined by full-height glass that can open or sink away."
+    ],
+    "architects": [
+      "Ludwig Mies van der Rohe",
+      "Lilly Reich"
+    ],
+    "keywords": [
+      "mies european",
+      "early mies",
+      "cruciform column",
+      "free-standing wall",
+      "onyx wall",
+      "tugendhat",
+      "密斯欧洲时期",
+      "十字形柱",
+      "独立墙片",
+      "图根德哈特别墅"
+    ],
+    "related": [
+      "mies-van-der-rohe",
+      "mies-van-der-rohe-american",
+      "modernist",
+      "de-stijl",
+      "bauhaus"
+    ],
+    "works": [
+      {
+        "name": "Barcelona Pavilion",
+        "year": "1929",
+        "place": "Barcelona",
+        "features": [
+          "A thin flat roof on a few cruciform chrome columns over a travertine podium, freestanding walls of onyx and green marble sliding past each other, glass between, a shallow pool"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 1.0,
+            "plinth_margin": 8.0
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "wall_plates",
+                "name": "onyx and marble walls sliding past each other",
+                "mode": "extend",
+                "beyond": 6,
+                "height": 1.0,
+                "thickness": 0.25,
+                "count": 4
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a thin roof plate on cruciform columns",
+                "overhang": 2.0,
+                "thickness": 0.3,
+                "spacing": 6.5,
+                "column": 0.15
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Villa Tugendhat",
+        "year": "1930",
+        "place": "Brno",
+        "features": [
+          "A closed street side of one storey, the living floor below opening to the slope through a full-height glass wall that can sink into the floor, chrome cruciform columns and an onyx screen inside"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "composition": {
+            "window": "S=curtain N=punched E=punched W=punched"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a flat roof on slender columns",
+                "overhang": 1.0,
+                "thickness": 0.3,
+                "spacing": 4.9,
+                "column": 0.15
+              },
+              {
+                "op": "wall_plates",
+                "name": "a garden wall running on",
+                "mode": "extend",
+                "beyond": 3,
+                "height": 0.6,
+                "thickness": 0.3,
+                "count": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Weissenhof Estate apartment block",
+        "year": "1927",
+        "place": "Stuttgart",
+        "features": [
+          "A long white steel-frame block of flats with horizontal windows and a roof terrace, its plans left free so tenants could set their own partitions"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.4
+          },
+          "materials": {
+            "wall": {
+              "name": "white render",
+              "colour": "#f2f1ec"
+            }
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "thin balcony slabs",
+                "depth": 0.6,
+                "thickness": 0.15
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Lange and Esters Houses",
+        "year": "1930",
+        "place": "Krefeld",
+        "features": [
+          "Two dark brick villas, flat-roofed, large steel-framed windows cut into the brick toward terraced gardens"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "dark red-brown brick",
+              "colour": "#5f3427"
+            }
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.35
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "wide openings in the brick",
+                "shape": "wide",
+                "size": 2.6,
+                "spacing": 5,
+                "wall": 0.45
+              },
+              {
+                "op": "brick_bond",
+                "name": "dark brick in stretcher courses",
+                "bond": "stretcher",
+                "course": 0.3
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Mies van der Rohe's own published writings and interviews (principles only)",
+      "Histories of the modern movement in Europe (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 5.5,
+    "ground_height": 3.4,
+    "typical_height": 3.2,
+    "top_height": 3.2,
+    "slab": 0.3,
+    "ratios": [
+      "golden",
+      "1:2"
+    ]
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "free"
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.6,
+    "corners": "window",
+    "vertical_align": true
+  },
+  "elements": {
+    "column": 0.25,
+    "list": [],
+    "_gaps": [
+      "cruciform chrome columns",
+      "freestanding stone screen walls sliding past the box",
+      "roof plate overhanging the glass",
+      "shallow reflecting pool"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0, "overhang": 1.5, "fascia": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "green marble and onyx",
+      "colour": "#7b7f62"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3e4c52",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "chrome",
+      "colour": "#b7babd"
+    },
+    "column": {
+      "name": "chrome",
+      "colour": "#c2c5c8"
+    },
+    "slab": {
+      "name": "white plaster soffit",
+      "colour": "#efede6"
+    },
+    "plinth": {
+      "name": "travertine",
+      "colour": "#ddd3c0"
+    },
+    "roof": {
+      "name": "white roof plate",
+      "colour": "#e9e7e1"
+    },
+    "prompt": "a thin white roof plate on slender chrome cross columns, freestanding walls of onyx and green marble, floor-to-ceiling glass, travertine podium with a still pool, soft daylight"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.5,
+    "plinth_margin": 6.0,
+    "terrain": "flat"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_beyond_mass",
+        "min": 1,
+        "what": "walls slide out past the glass box",
+        "what_zh": "墙片滑出玻璃盒子"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1,
+        "what": "the roof plate overhangs the glass",
+        "what_zh": "屋面薄板伸出玻璃"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.4,
+        "what": "the floor flush on a stone podium",
+        "what_zh": "地面平坐在石材基座上"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.45,
+        "what": "full-height glass between the walls",
+        "what_zh": "墙片之间是落地玻璃"
+      },
+      {
+        "measure": "pilotis",
+        "max": 0.2,
+        "what": "no pilotis",
+        "what_zh": "不架空"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "size_min": 12,
+    "size_max": 60,
+    "what": "a one- or two-storey pavilion or villa on a podium",
+    "what_zh": "坐在基座上的一两层展馆或别墅"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "wall_plates",
+        "name": "stone walls sliding out past the glass",
+        "mode": "extend",
+        "beyond": 4.5,
+        "height": 1.0,
+        "thickness": 0.3,
+        "count": 3
+      },
+      {
+        "op": "thin_roof_slab",
+        "name": "a thin roof plate on slender columns",
+        "overhang": 1.6,
+        "thickness": 0.3,
+        "spacing": 5.5,
+        "column": 0.15
+      },
+      {
+        "op": "layered_courses",
+        "name": "veined stone laid in long courses",
+        "spacings": [
+          0.6,
+          1.2
+        ],
+        "depth": 0.02,
+        "levels": "ground"
+      }
+    ]
+  }
+}

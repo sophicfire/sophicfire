@@ -1,0 +1,52 @@
+{
+ "id": "b27_09_stair",
+ "category": "architecture",
+ "source": "batch 27/28 task 9 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A straight stair: 12 risers of 175 mm, treads 280 mm, 1000 mm wide, as solid(s), starting at the origin and going up along +X.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "count": [
+     1,
+     30
+    ]
+   }
+  ],
+  "bbox": {
+   "kind": "Brep",
+   "min_range": [
+    [
+     -50,
+     50
+    ],
+    null,
+    [
+     -1,
+     1
+    ]
+   ],
+   "size_range": [
+    [
+     3080,
+     3400
+    ],
+    [
+     990,
+     1010
+    ],
+    [
+     2095,
+     2105
+    ]
+   ]
+  }
+ },
+ "reference": [
+  "SketchStair Style=Solid Width=1000 Riser=175 Tread=280 Risers=12 Rails=No 0,0,0 1000,0,0 Enter"
+ ]
+}

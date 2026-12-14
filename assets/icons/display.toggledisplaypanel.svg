@@ -1,0 +1,14 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Display panel: a panel page with a small shaded box at the top and three setting rows (a slider, a check box, a choice) -->
+  <rect x="3.5" y="1.5" width="17" height="21" rx="1.5" fill="#FFFFFF" stroke="#5B6270" stroke-width="1.1"/>
+  <path d="M7 6 L9 4 H13 L11 6 Z" fill="#EEF0F3"/>
+  <path d="M7 6 H11 V10 H7 Z" fill="#C9CDD3"/>
+  <path d="M11 6 L13 4 V8 L11 10 Z" fill="#8E949D"/>
+  <path d="M7 6 H11 V10 H7 Z M7 6 L9 4 H13 L11 6 M13 4 V8 L11 10" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M6.5 13.5 H17.5" stroke="#9AA1AB" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="13" cy="13.5" r="1.4" fill="#2F6FD6"/>
+  <rect x="6.5" y="16.3" width="2.4" height="2.4" rx="0.4" fill="#2F6FD6"/>
+  <path d="M10.5 17.5 H17.5 M6.5 20.6 H17.5" stroke="#9AA1AB" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

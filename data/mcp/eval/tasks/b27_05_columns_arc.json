@@ -1,0 +1,86 @@
+{
+ "id": "b27_05_columns_arc",
+ "category": "architecture",
+ "source": "batch 27/28 task 5 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "Ten round columns, radius 200 and 3000 high, standing on z = 0 and evenly spaced along a half-circle arc of radius 5000 centred at the origin, from 5000,0,0 round through 0,5000,0 to -5000,0,0, with the first and last column at the arc's ends.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve"
+  ],
+  "count": 10,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     400,
+     400,
+     3000
+    ],
+    "tol": 2,
+    "count": 10
+   }
+  ],
+  "bbox": {
+   "min_range": [
+    [
+     -5205,
+     -5195
+    ],
+    [
+     -205,
+     -195
+    ],
+    [
+     -0.5,
+     0.5
+    ]
+   ],
+   "max_range": [
+    [
+     5195,
+     5205
+    ],
+    [
+     5000,
+     5200
+    ],
+    [
+     2999.5,
+     3000.5
+    ]
+   ]
+  }
+ },
+ "reference": [
+  "Arc 0,0,0 5000,0,0 180",
+  "Cylinder 5000,0,0 200 3000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ArrayCrv",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 1,
+     "end": "start"
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "10"
+   }
+  }
+ ]
+}

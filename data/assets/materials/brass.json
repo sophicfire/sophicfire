@@ -1,0 +1,30 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "material",
+ "id": "brass",
+ "name": "Brass",
+ "name_zh": "黄铜",
+ "category": "Materials",
+ "category_zh": "材质",
+ "tags": [
+  "material",
+  "材质",
+  "brass",
+  "metal",
+  "铜",
+  "黄铜",
+  "金属"
+ ],
+ "description": "Polished brass.",
+ "description_zh": "抛光的黄铜。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own material record (card 71E)",
+ "payload": {
+  "colour": "#b5924c",
+  "metallic": 1,
+  "roughness": 0.3,
+  "opacity": 1
+ }
+}

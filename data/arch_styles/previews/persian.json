@@ -1,0 +1,13 @@
+{
+ "id": "persian",
+ "hash": "89fcea9fd2da998d",
+ "name": "Persian (Iranian Islamic)",
+ "name_zh": "波斯（伊朗伊斯兰）",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.01
+}

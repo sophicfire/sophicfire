@@ -1,0 +1,210 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "A": [
+     {
+      "p": [-0.5, 0.20000000000000001, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [6.5, 0.5, 6]
+     }
+    ]
+   },
+   "props": {
+    "name": "wall"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [0, 0, 5.7999999999999998]
+     }
+    ],
+    "Start": [
+     {
+      "p": [0, 0, 0.29999999999999999]
+     }
+    ]
+   },
+   "props": {
+    "name": "rise"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "scatter.curve",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Spacing": [
+     {
+      "n": 0.34999999999999998
+     }
+    ]
+   },
+   "props": {
+    "name": "rows"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 80
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 50
+     }
+    ]
+   },
+   "props": {
+    "name": "tilt"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "attr.code",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Code": [
+     {
+      "t": "# blade along the facade, tilting more toward the top\n@dir:vector = vec(1, 0, 0)\na = rad(@t * A)\n@up:vector = vec(0, -sin(a), cos(a))\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "point"
+     }
+    ]
+   },
+   "props": {
+    "name": "frames"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 6
+     }
+    ],
+    "Y": [
+     {
+      "n": 0.25
+     }
+    ],
+    "Z": [
+     {
+      "n": 0.02
+     }
+    ]
+   },
+   "props": {
+    "name": "blade"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "scatter.copy",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Normal": [
+     {
+      "t": "up"
+     }
+    ]
+   },
+   "props": {
+    "name": "louvres"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 2,
+   "out": "Line",
+   "to": 3,
+   "in": "Curves"
+  },
+  {
+   "from": 3,
+   "out": "Points",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 7,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 7,
+   "in": "Points"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Facade and rows",
+   "members": [1, 2, 3],
+   "note": "A wall and a vertical line in front of it; a point every 0.35 m (each with t, 0 at the bottom to 1 at the top).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Each blade's frame",
+   "members": [4, 5],
+   "note": "Element Code: dir along the facade, up tilted by t times the slider's degrees (Element Code's @N is the points' own normal and read only, so the frame goes in @up).",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Blades",
+   "members": [6, 7],
+   "note": "A 6 m x 0.25 m blade copied to every point: its Z on up (Normal=up), its X on dir.",
+   "colour": "#9db6d8"
+  }
+ ]
+}

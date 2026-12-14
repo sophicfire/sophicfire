@@ -1,0 +1,49 @@
+{
+ "id": "cn-gold-silver-inlay",
+ "hash": "311fb097d676083d",
+ "name": "Chinese gold and silver inlay (jinyincuo)",
+ "name_zh": "金银错",
+ "kind": "style",
+ "metal": "Bronze",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.9300000000000002,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.25,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.2599999999999998,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 22.300000000000001,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 2.8799999999999999
+}

@@ -1,0 +1,318 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "norman-foster",
+  "parent": "high-tech",
+  "about": {
+    "name": "Norman Foster",
+    "name_zh": "诺曼·福斯特",
+    "aliases": [
+      "Foster",
+      "Foster + Partners",
+      "Foster and Partners",
+      "Lord Foster",
+      "福斯特",
+      "诺曼·福斯特",
+      "福斯特建筑事务所"
+    ],
+    "period": "1967-present",
+    "region": "United Kingdom, worldwide",
+    "summary": "A sleek single envelope of glass and silver structure, a diagrid or a long clear-span roof, everything integrated and smooth rather than shown off.",
+    "summary_zh": "光洁的单一玻璃外壳配银色结构，斜交网格或大跨度长屋顶，一切整合而平滑，而非外露炫技。",
+    "differs": "One smooth integrated envelope: a second glass skin over the whole, fine sun blades behind it, no service towers or bracing shown. Against Rogers nothing is turned inside out; against Piano the roof is not a separate floating canopy, it is part of the same skin.",
+    "differs_zh": "一整层光滑、整合的外壳：外面再罩一层玻璃，后面是细遮阳片，不露服务塔和斜撑。和罗杰斯比，什么都不翻到外面；和皮亚诺比，屋顶不是另外漂着的一层，而是同一层皮的一部分。",
+    "principles": [
+      "One clean envelope: wrap structure, services and space in a single smooth skin.",
+      "Long clear spans and flexible column-free floors under a light roof.",
+      "Diagrids and lightweight structure that use as little material as possible.",
+      "Natural light and air: atria, light-reflecting cones, spiral sky gardens, ventilated double skins.",
+      "Engineering and architecture as one, from aircraft and industrial design."
+    ],
+    "architects": [
+      "Norman Foster",
+      "Wendy Foster"
+    ],
+    "keywords": [
+      "norman foster",
+      "foster",
+      "foster + partners",
+      "福斯特",
+      "诺曼·福斯特",
+      "gherkin",
+      "小黄瓜",
+      "diagrid",
+      "斜交网格",
+      "reichstag dome",
+      "hsbc",
+      "汇丰银行大厦"
+    ],
+    "related": [
+      "high-tech",
+      "richard-rogers",
+      "renzo-piano",
+      "neo-modern"
+    ],
+    "works": [
+      {
+        "name": "HSBC Main Building",
+        "year": "1986",
+        "place": "Hong Kong",
+        "features": [
+          "A tower hung from great coat-hanger trusses on steel masts, floors open around a full-height atrium, a public plaza underneath"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 2,
+                "depth": 0
+              }
+            ]
+          },
+          "elements": {
+            "list": [
+              "space-truss"
+            ]
+          },
+          "site": {
+            "grounding": "pilotis"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "a public plaza under the hung floors",
+                "storeys": 2,
+                "depth": 0.5
+              },
+              {
+                "op": "louvres",
+                "name": "the hanging trusses shown on the face",
+                "orientation": "horizontal",
+                "count": 1,
+                "depth": 1.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "30 St Mary Axe",
+        "year": "2004",
+        "place": "London",
+        "features": [
+          "A rounded bullet tower in a diamond diagrid of steel and glass, dark spiralling bands of light wells"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.92
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "double_skin",
+                "name": "a diagrid skin",
+                "offset": 0.8,
+                "module": 2.0,
+                "walkways": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Reichstag dome",
+        "year": "1999",
+        "place": "Berlin",
+        "features": [
+          "A glass dome with a spiral ramp and a mirrored cone set on the old stone parliament, light reflected down into the chamber"
+        ]
+      },
+      {
+        "name": "Sainsbury Centre for Visual Arts",
+        "year": "1978",
+        "place": "Norwich",
+        "features": [
+          "One long shed of deep trusses, the ends fully glazed, the sides in silver panels"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "S=curtain N=curtain E=none W=none",
+            "window_ratio": 0.7
+          },
+          "materials": {
+            "wall": {
+              "name": "silver ribbed aluminium panels",
+              "colour": "#c4c7c9"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "louvres",
+                "name": "a clear-span shed, its trusses in the walls",
+                "orientation": "vertical",
+                "spacing": 1.8,
+                "depth": 1.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Willis Building",
+        "year": "1975",
+        "place": "Ipswich",
+        "features": [
+          "A low curving office in a black frameless glass wall following the street, a grass roof"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0
+          },
+          "materials": {
+            "glass": {
+              "name": "dark bronze glass",
+              "colour": "#2a2a28",
+              "transparency": 0.15
+            },
+            "roof": {
+              "name": "grass roof",
+              "colour": "#6f8f50"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "double_skin",
+                "name": "a dark curved glass skin",
+                "offset": 0.6,
+                "module": 1.5,
+                "walkways": false
+              },
+              {
+                "op": "roof_garden",
+                "name": "a grass roof",
+                "share": 0.7,
+                "screen": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs and the practice's published project accounts (principles only)",
+      "Histories of British high-tech"
+    ]
+  },
+  "proportion": {
+    "bay": 9.0,
+    "ground_height": 6.0,
+    "typical_height": 4.0
+  },
+  "massing": {"section": "atrium", "section_share": 0.15},
+  "composition": {
+    "entry": "canopy double",
+    "window": "curtain",
+    "window_ratio": 0.9,
+    "corners": "window"
+  },
+  "elements": {
+    "column": 0.6,
+    "list": [
+      "double-skin"
+    ],
+    "_gaps": [
+      "diagrid on the envelope",
+      "rounded and curving glass envelope"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.1
+  },
+  "materials": {
+    "wall": {
+      "name": "silver aluminium",
+      "colour": "#c3c6c8"
+    },
+    "glass": {
+      "name": "clear low-iron glass",
+      "colour": "#4d5e68",
+      "transparency": 0.25
+    },
+    "frame": {
+      "name": "silver aluminium",
+      "colour": "#aeb2b5"
+    },
+    "metal": {
+      "name": "white steel",
+      "colour": "#e8e9e9"
+    },
+    "trim": {
+      "name": "silver",
+      "colour": "#b5b8ba"
+    },
+    "core": {
+      "name": "silver panels",
+      "colour": "#bfc2c4"
+    },
+    "prompt": "a sleek single envelope of glass with a fine silver diagrid, a full-height atrium, smooth integrated structure, bright clear sky"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.75,
+        "what": "an all-glass envelope",
+        "what_zh": "全玻璃的外壳"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.1,
+        "what": "a fine frame of mullions and blades",
+        "what_zh": "细的窗框和遮阳片"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "max": 0.5,
+        "what": "nothing hung outside the envelope",
+        "what_zh": "外壳外面不挂东西"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 5,
+        "what": "a flat or smooth top",
+        "what_zh": "平的或光滑的顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "atrium",
+        "name": "a full-height atrium",
+        "size": 0.3
+      },
+      {
+        "op": "double_skin",
+        "name": "a second glass skin over the whole",
+        "offset": 1.0,
+        "module": 1.5,
+        "walkways": false
+      },
+      {
+        "op": "louvres",
+        "name": "fine sun blades in the cavity",
+        "orientation": "horizontal",
+        "count": 3,
+        "depth": 0.3,
+        "offset": 0.4,
+        "on": "S"
+      }
+    ]
+  }
+}

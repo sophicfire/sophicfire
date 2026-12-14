@@ -1,0 +1,56 @@
+{
+  "id": "green-balcony",
+  "kind": "balcony",
+  "family": "modern",
+  "name": "Green balcony",
+  "name_zh": "绿化阳台",
+  "describe": "A green balcony: a slab, a planter along its edge, plants, a glass rail.",
+  "describe_zh": "绿化阳台：楼板、沿边的种植槽、植物、玻璃栏杆。",
+  "aliases": [
+    "green-balcony",
+    "planted-balcony",
+    "绿化阳台"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 30,
+      "what": "its width"
+    },
+    "depth": {
+      "type": "number",
+      "default": 15,
+      "what": "how far it reaches"
+    },
+    "thickness": {
+      "type": "number",
+      "default": 2,
+      "what": "the slab"
+    },
+    "planter": {
+      "type": "number",
+      "default": 8,
+      "what": "the planter's height"
+    }
+  },
+  "instance": [
+    "width",
+    "depth"
+  ],
+  "recipe": {
+    "builder": "style.green_balcony",
+    "args": {
+      "width": "$width",
+      "depth": "$depth",
+      "thickness": "$thickness",
+      "planter": "$planter"
+    }
+  }
+}

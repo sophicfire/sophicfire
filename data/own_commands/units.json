@@ -1,0 +1,6 @@
+{
+ "_note": "Card 42D (docs/commands/batch42_plan.md, units_status.md): Units changes the model's units from the command line and MCP (Units Meters; Units Scale=No Meters keeps the numbers), as the status bar's units button does. DNURBS's own.",
+ "commands": [
+  {"id": "tools.units", "name": "Units", "status": "done"}
+ ]
+}

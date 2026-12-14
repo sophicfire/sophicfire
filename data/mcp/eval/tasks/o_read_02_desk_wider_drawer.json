@@ -1,0 +1,314 @@
+{
+ "id": "o_read_02_desk_wider_drawer",
+ "category": "editing",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model is a desk of 14 separate solids (a top, legs, a back panel, side rails, a drawer with its front and handle, and a monitor shelf on two supports). Make the drawer 100 wider: the drawer box and its front grow towards -X by 100 (their right sides stay where they are) and the handle stays centred on the front. Nothing else changes.",
+ "setup": [
+  "Box 0,0,710 1600,800,710 30",
+  "Box 50,50,0 100,100,0 710",
+  "Box 1500,50,0 1550,100,0 710",
+  "Box 50,700,0 100,750,0 710",
+  "Box 1500,700,0 1550,750,0 710",
+  "Box 100,740,300 1500,750,300 410",
+  "Box 60,100,100 90,700,100 50",
+  "Box 1510,100,100 1540,700,100 50",
+  "Box 1100,60,560 1450,650,560 140",
+  "Box 1095,40,555 1455,60,555 150",
+  "Box 1240,25,620 1310,40,620 20",
+  "Box 400,600,740 420,780,740 120",
+  "Box 1180,600,740 1200,780,740 120",
+  "Box 380,600,860 1220,780,860 18",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 14,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "top unchanged",
+    "min": [
+     0,
+     0,
+     710
+    ],
+    "size": [
+     1600,
+     800,
+     30
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg front left unchanged",
+    "min": [
+     50,
+     50,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     710
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg front right unchanged",
+    "min": [
+     1500,
+     50,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     710
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg back left unchanged",
+    "min": [
+     50,
+     700,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     710
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg back right unchanged",
+    "min": [
+     1500,
+     700,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     710
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "back panel unchanged",
+    "min": [
+     100,
+     740,
+     300
+    ],
+    "size": [
+     1400,
+     10,
+     410
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "left side rail unchanged",
+    "min": [
+     60,
+     100,
+     100
+    ],
+    "size": [
+     30,
+     600,
+     50
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "right side rail unchanged",
+    "min": [
+     1510,
+     100,
+     100
+    ],
+    "size": [
+     30,
+     600,
+     50
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "drawer box 100 wider to the left",
+    "min": [
+     1000,
+     60,
+     560
+    ],
+    "size": [
+     450,
+     590,
+     140
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "drawer front 100 wider to the left",
+    "min": [
+     995,
+     40,
+     555
+    ],
+    "size": [
+     460,
+     20,
+     150
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "handle centred on the front",
+    "min": [
+     1190,
+     25,
+     620
+    ],
+    "size": [
+     70,
+     15,
+     20
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf support left unchanged",
+    "min": [
+     400,
+     600,
+     740
+    ],
+    "size": [
+     20,
+     180,
+     120
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf support right unchanged",
+    "min": [
+     1180,
+     600,
+     740
+    ],
+    "size": [
+     20,
+     180,
+     120
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "monitor shelf unchanged",
+    "min": [
+     380,
+     600,
+     860
+    ],
+    "size": [
+     840,
+     180,
+     18
+    ],
+    "tol": 0.05
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 9,
+    "faces": [
+     5
+    ],
+    "distance": 100
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 10,
+    "faces": [
+     5
+    ],
+    "distance": 100
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     11
+    ]
+   }
+  },
+  "Move 0,0,0 -50,0,0"
+ ],
+ "wrong": [
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 9,
+    "faces": [
+     5
+    ],
+    "distance": 100
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 10,
+    "faces": [
+     5
+    ],
+    "distance": 100
+   }
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "o_check_01_printer_bed",
+ "category": "editing",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model has one part, 250 long, lying flat. It has to be printed on a printer whose build volume runs from 0,0,0 to 200,200,180, lying flat on the bed (z 0) without changing its shape or size: move and turn it so that it fits entirely inside the build volume.",
+ "setup": [
+  "Box 0,0,0 250,30,0 20",
+  "RoundHole Diameter=10 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     20,
+     15,
+     20
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "the part, inside 0..200 x 0..200, on z 0",
+    "volume": {
+     "value": 148429.2036732051,
+     "rel": 0.001
+    },
+    "size_range": [
+     null,
+     null,
+     [
+      19.99,
+      20.01
+     ]
+    ],
+    "min_range": [
+     [
+      -0.001,
+      null
+     ],
+     [
+      -0.001,
+      null
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "max_range": [
+     [
+      null,
+      200.001
+     ],
+     [
+      null,
+      200.001
+     ],
+     [
+      null,
+      180
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Rotate 0,0,0 45",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Move 0,0,0 21.5,0.2,0"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Rotate 0,0,0 45"
+ ]
+}

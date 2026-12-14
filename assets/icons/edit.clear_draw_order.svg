@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ClearDrawOrder: two overlapping grey squares, a small blue cross -->
+  <rect x="2.75" y="8.75" width="11" height="11" rx="1" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5"/>
+  <rect x="9.25" y="2.75" width="11" height="11" rx="1" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M16.2 16.2 L21 21 M21 16.2 L16.2 21" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round"/>
+</svg>

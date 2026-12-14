@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PointsFromUV: EvaluateUVPt's surface and two blue isocurves, an ink plus where they cross (a point put there) -->
+  <path d="M3 8 Q12 3 21 7 L21 19 Q12 15 3 20 Z" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M12 5 Q11.5 11 12 17" fill="none" stroke="#1F6FEB" stroke-width="1.5"/>
+  <path d="M3 14 Q12 9.5 21 13" fill="none" stroke="#1F6FEB" stroke-width="1.5"/>
+  <path d="M11.9 8.2 V14.6 M8.7 11.4 H15.1" stroke="#2B2F36" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

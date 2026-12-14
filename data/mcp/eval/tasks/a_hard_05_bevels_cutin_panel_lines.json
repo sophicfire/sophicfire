@@ -1,0 +1,204 @@
+{
+ "id": "a_hard_05_bevels_cutin_panel_lines",
+ "judgement": true,
+ "prompt": "A hard-surface tower: one closed solid with a plan 18000 (X) x 12000 (Y) from the origin, 30000 high on z 0, its four upright corners bevelled 1500 along each side (45-degree faces), with a rectangular cut-in (a recess) in its south face (y 0): 6000 wide, centred along X, from z 9000 to 21000, 1500 deep; and crisp panel lines across the south face: horizontal grooves 40 high and 25 deep, running its whole width at z 3000, 6000, 24000 and 27000 (centred on those heights).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "bevelled tower with a cut-in and panel lines",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     18000,
+     12000,
+     30000
+    ],
+    "tol": 1,
+    "naked_edges": [
+     0,
+     0
+    ],
+    "volume": {
+     "value": 6236940000000.0,
+     "rel": 0.003
+    },
+    "has_faces": [
+     {
+      "label": "four 45-degree corner bevels",
+      "type": "plane",
+      "pitch": [
+       89.9,
+       90
+      ],
+      "normal": [
+       1,
+       1,
+       0
+      ],
+      "count": [
+       2,
+       null
+      ],
+      "size_range": [
+       [
+        1499,
+        1501
+       ],
+       [
+        1499,
+        1501
+       ],
+       null
+      ]
+     },
+     {
+      "type": "plane",
+      "pitch": [
+       89.9,
+       90
+      ],
+      "normal": [
+       1,
+       -1,
+       0
+      ],
+      "count": [
+       2,
+       null
+      ],
+      "size_range": [
+       [
+        1499,
+        1501
+       ],
+       [
+        1499,
+        1501
+       ],
+       null
+      ]
+     },
+     {
+      "label": "the recess back 1500 deep, 6000 x 12000",
+      "type": "plane",
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "center_range": [
+       [
+        8999,
+        9001
+       ],
+       [
+        1499.5,
+        1500.5
+       ],
+       [
+        14999,
+        15001
+       ]
+      ],
+      "size_range": [
+       [
+        5999,
+        6001
+       ],
+       null,
+       [
+        11999,
+        12001
+       ]
+      ]
+     },
+     {
+      "label": "groove backs 25 deep, 40 high",
+      "type": "plane",
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "center_range": [
+       null,
+       [
+        24.5,
+        25.5
+       ],
+       null
+      ],
+      "size_range": [
+       null,
+       null,
+       [
+        39.5,
+        40.5
+       ]
+      ],
+      "count": 4
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 1500,0,0 16500,0,0 18000,1500,0 18000,10500,0 16500,12000,0 1500,12000,0 0,10500,0 0,1500,0 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,0,1 30000",
+  "Box 6000,-10,9000 12000,1500,9000 12000",
+  "Box -10,-10,2980 18010,25,2980 40",
+  "Box -10,-10,5980 18010,25,5980 40",
+  "Box -10,-10,23980 18010,25,23980 40",
+  "Box -10,-10,26980 18010,25,26980 40",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

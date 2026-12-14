@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RefreshShade: a shaded sphere inside a green circular arrow -->
+  <circle cx="12" cy="12" r="5.5" fill="#C9CDD3"/>
+  <path d="M12 6.5 A5.5 5.5 0 0 1 17.5 12 A5.5 3 0 0 1 12 14.5 Z" fill="#E6E8EC"/>
+  <circle cx="12" cy="12" r="5.5" fill="none" stroke="#2B2F36" stroke-width="1.1"/>
+  <path d="M20 9 A8.5 8.5 0 1 0 20.5 14" fill="none" stroke="#2E9B4F" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M21.5 4.5 L20.3 9.4 L15.6 8" fill="none" stroke="#2E9B4F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

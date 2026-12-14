@@ -1,0 +1,120 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "calder",
+ "parent": "studio",
+ "about": {
+  "name": "After Alexander Calder's jewelry (principles)",
+  "name_zh": "参考 Alexander Calder 的首饰（原则）",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "designers",
+  "period": "1930-1960",
+  "region": "America and France",
+  "aliases": [
+   "calder",
+   "alexander calder",
+   "考尔德"
+  ],
+  "summary": "The principles of Alexander Calder's jewellery, not his pieces: one wire drawn in space, coiled into spirals and hammered flat at the bends, joined by binding and rivets, never soldered.",
+  "summary_zh": "取 Alexander Calder 首饰的原则，不取他的作品：一根丝在空间里画线，绕成螺旋，弯处捶扁，用缠绕和铆钉相连，从不焊接。",
+  "features": [
+   "round wire coiled into open spirals",
+   "hammered flat where it bends, so the line swells and thins",
+   "joined by little bindings of wire, not solder",
+   "brass or silver, no stones, all line"
+  ],
+  "features_zh": [
+   "圆丝绕成开口的螺旋",
+   "弯处捶扁，线因此一粗一细",
+   "用小段缠丝相连，不焊",
+   "黄铜或银，没有石头，全是线"
+  ],
+  "principles": [
+   "Draw in space with wire: the line is the form.",
+   "Cold connections only: wire wrapped and hammered, the making in plain sight."
+  ],
+  "principles_zh": [
+   "用丝在空间里画：线就是形。",
+   "只用冷连接：缠丝和捶打，做法一目了然。"
+  ],
+  "references": [
+   "Alexander Calder (1898-1976), American sculptor: the methods of his hammered wire jewellery (reference only; no piece reproduced)"
+  ],
+  "keywords": [
+   "calder",
+   "wire",
+   "spiral",
+   "hammered",
+   "brass",
+   "cold connection",
+   "考尔德",
+   "螺旋",
+   "捶扁"
+  ],
+  "related": [
+   "studio",
+   "art-smith",
+   "mid-century"
+  ],
+  "differs_from": [
+   "against studio: wire spirals, no sheet",
+   "against art-smith: round wire hammered at the bends and bound; not broad flat soldered strips",
+   "against mid-century: curling spirals, no straight rods, no stones"
+  ],
+  "differs_from_zh": [
+   "对工作室首饰：丝的螺旋，没有片",
+   "对 Art Smith：弯处捶扁的圆丝、缠绕相连；不是宽平焊接的带",
+   "对中世纪现代：卷曲的螺旋，没有直杆、没有石头"
+  ],
+  "typical": [
+   "brooches 50-120 mm, neckpieces, cuffs, earrings; wire 1.2-2 mm, flattened to 3-4 mm at the bends"
+  ],
+  "typical_zh": [
+   "50–120 毫米的胸针、颈饰、宽镯、耳饰；丝径 1.2–2 毫米，弯处捶到 3–4 毫米宽"
+  ],
+  "materials": [
+   "brass, silver and gold wire, hammered; no stones (glass or ceramic beads now and then)"
+  ],
+  "materials_zh": [
+   "黄铜丝、银丝、金丝，捶打；没有宝石（偶尔玻璃或陶珠）"
+  ]
+ },
+ "piece": {
+  "metal": "Brass"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "spirals",
+    "count": 2,
+    "wire": 1.4
+   },
+   {
+    "move": "hammered",
+    "parts": "wire"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "wire_share",
+    "min": 0.75,
+    "what": "wire covers at least 0.75 of the front",
+    "what_zh": "丝占正面 ≥ 0.75"
+   },
+   {
+    "measure": "straight_share",
+    "max": 0.13,
+    "what": "rounded: flat faces at most 0.13",
+    "what_zh": "圆润：平面 ≤ 0.13"
+   },
+   {
+    "measure": "open_share",
+    "min": 0.32,
+    "what": "open: at least 0.32 of the outline seen through",
+    "what_zh": "通透：外轮廓里 ≥ 0.32 看得穿"
+   }
+  ]
+ }
+}

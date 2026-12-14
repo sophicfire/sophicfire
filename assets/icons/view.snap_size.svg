@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SnapSize (batch 17): grid points as ink dots, a red horseshoe magnet over one, a blue dimension between two dots -->
+  <g fill="#2B2F36">
+    <circle cx="4" cy="20" r="1.1"/><circle cx="10" cy="20" r="1.1"/><circle cx="16" cy="20" r="1.1"/>
+    <circle cx="4" cy="14" r="1.1"/><circle cx="10" cy="14" r="1.1"/><circle cx="16" cy="14" r="1.1"/>
+    <circle cx="4" cy="8" r="1.1"/><circle cx="10" cy="8" r="1.1"/>
+  </g>
+  <path d="M4 23 H10 M4 22 V23.5 M10 22 V23.5" fill="none" stroke="#1F6FEB" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M14 3 V7 A3 3 0 0 0 20 7 V3" fill="none" stroke="#D64545" stroke-width="2.5"/>
+  <path d="M14 2.5 V4.5 M20 2.5 V4.5" fill="none" stroke="#B9BEC6" stroke-width="2.5"/>
+</svg>

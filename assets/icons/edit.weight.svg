@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Weight: a curve pulled toward a control point, a weight hanging from that point -->
+  <path d="M2.5 20 L11 3.5 L20.5 20" fill="none" stroke="#8C939C" stroke-width="1.1" stroke-dasharray="1.6 1.6" stroke-linejoin="round"/>
+  <path d="M2.5 20 C6.5 10 8.5 7.5 11 7.5 C13.5 7.5 15.5 10 20.5 20" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <rect x="9.1" y="1.6" width="3.8" height="3.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M11 5.4 V11" stroke="#2B2F36" stroke-width="1"/>
+  <path d="M8.5 16.5 L9.5 11.5 H12.5 L13.5 16.5 Z" fill="#2B2F36"/>
+</svg>

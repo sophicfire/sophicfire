@@ -1,0 +1,125 @@
+{
+  "id": "continuous-balcony-bands",
+  "index": 8,
+  "name": "Continuous balcony bands",
+  "name_zh": "通长水平阳台带",
+  "what": "Runs every floor slab out along the long facades as a continuous balcony with a solid rail, the ends closed at the gables.",
+  "what_zh": "长立面每层楼板挑出成通长阳台带，配栏板，两端在山墙处收口。",
+  "found_by": {
+    "effect": [
+      "长立面一层一层的白色水平带",
+      "两端被实墙收住",
+      "long facades in white horizontal bands",
+      "bands held at the ends by blank walls"
+    ],
+    "situation": [
+      "板式住宅、朝东或朝西的长立面",
+      "slab blocks with long east or west facades",
+      "旧教学楼改青旅，外廊保留成阳台",
+      "an old school block turned into a hostel, its corridors kept as balconies"
+    ],
+    "problem": [
+      "每户都要室外空间",
+      "立面要有清楚的水平秩序",
+      "every home wants outdoor space",
+      "a clear horizontal order"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point"
+    ],
+    "storeys": [
+      3,
+      30
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any",
+      "urban"
+    ]
+  },
+  "steps": [
+    {
+      "op": "floor_ledges",
+      "on": "long",
+      "levels": "upper",
+      "depth": [
+        1.2,
+        1.5
+      ],
+      "thickness": [
+        0.2,
+        0.3
+      ],
+      "ends": "flush",
+      "rail": {
+        "one_of": [
+          "solid",
+          "bars"
+        ]
+      }
+    }
+  ],
+  "fixed": [
+    "阳台带通长不断",
+    "山墙不挑出",
+    "the bands run unbroken",
+    "the gable ends stay flat"
+  ],
+  "pairs_with": [
+    "resident-awnings"
+  ],
+  "conflicts_with": [
+    "recess-loggia"
+  ],
+  "check": [
+    {
+      "measure": "reach_out",
+      "kind": "ledge",
+      "min": 1.1,
+      "what": "the bands stand well out of the facade",
+      "what_zh": "阳台带挑出足够深"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Torri di Madonna Bianca (renovation)",
+      "architects": "Campomarzio, Studio Bambasaro",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1189203/torri-di-madonna-bianca-campomarzio-plus-studio-bambasaro",
+      "learned": "Each floor runs out as a white band along the long facades only; blank gable ends stop them."
+    },
+    {
+      "name": "Bellavista housing",
+      "architects": "Arne Jacobsen",
+      "year": 1934,
+      "learned": "Long horizontal balcony lines give a slab its calm order."
+    },
+    {
+      "name": "Haebangchon's Red Alleys Neighborhood Commercial Building",
+      "architects": "TEXOD Architects, Naming Architects",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189340/haebangchons-red-alleys-neighborhood-commercial-building-texod-architects",
+      "learned": "The slab edges run as bands across the new glass top, in the old brick's colour."
+    },
+    {
+      "name": "Gabriel Faria Lima Corporate",
+      "architects": "Perkins&Will",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1030666/gabriel-faria-lima-corporate-perkins-and-will-sao-paulo",
+      "learned": "Continuous balconies behind a layer of turning fins."
+    },
+    {
+      "name": "Qingyi Lodge",
+      "architects": "Hsu & Du Architects",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1037853/qingyi-lodge-hsu-and-du-architects",
+      "learned": "An old school's open corridors kept as continuous balconies facing the hills."
+    }
+  ]
+}

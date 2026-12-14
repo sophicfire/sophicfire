@@ -1,0 +1,195 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "hypar_shell",
+  "name": "Hyperbolic paraboloid shell",
+  "name_zh": "双曲抛物面壳",
+  "family": "shell",
+  "always": false,
+  "summary": "Saddle shells made of straight lines: the formwork is straight boards, the shell can be very thin.",
+  "summary_zh": "由直线组成的马鞍形壳：模板是直板，壳可以很薄。",
+  "why": "a saddle form is ruled by straight lines in two directions: thin, easy to form, compression one way and tension the other.",
+  "why_zh": "马鞍形在两个方向上都由直线组成：模板简单，一个方向受压另一个方向受拉，可以很薄。",
+  "fit": {
+    "curvature": {
+      "positive": 0.0,
+      "negative": 1.0,
+      "single": 0.2,
+      "flat": -0.8
+    },
+    "span_m": {
+      "min": 5,
+      "best": [
+        10,
+        40
+      ],
+      "max": 60
+    },
+    "rise_span": {
+      "min": 0.05,
+      "best": [
+        0.1,
+        0.4
+      ],
+      "max": 0.8
+    },
+    "support": {
+      "edge": 0.6,
+      "points": 0.8,
+      "little": 0.0,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.8
+    },
+    "floors": -0.6,
+    "central_opening": -0.6,
+    "deviation": -0.4,
+    "mixed": -0.4,
+    "fragmented": -0.6
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "span_m",
+        "op": ">",
+        "value": 40
+      },
+      "text": "A {span} span is long for one hypar: split it into several (an umbrella group).",
+      "text_zh": "跨度 {span} 对一片双曲抛物面壳偏大：拆成几片（伞形组合）。"
+    },
+    {
+      "if": {
+        "feature": "support",
+        "op": "==",
+        "value": "points"
+      },
+      "text": "On {supports} points the edges carry the load to the supports: stiff edge beams are needed.",
+      "text_zh": "{supports} 个点支承时荷载沿边传到支座：要刚性边梁。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Domes, flat roofs, long cantilevers beyond the shell's own edge.",
+      "text_zh": "穹顶、平屋面、超出壳边的长悬挑。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "concrete",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Shell thickness",
+          "member_zh": "壳厚",
+          "of": "fixed",
+          "mm": [
+            40,
+            100
+          ]
+        },
+        {
+          "member": "Edge beam depth",
+          "member_zh": "边梁高",
+          "of": "span",
+          "divisor": [
+            40,
+            60
+          ],
+          "min_mm": 250
+        }
+      ]
+    },
+    {
+      "material": "timber",
+      "sizes": [
+        {
+          "member": "Layered board shell",
+          "member_zh": "叠层木板壳",
+          "of": "fixed",
+          "mm": [
+            60,
+            120
+          ]
+        },
+        {
+          "member": "Edge beam depth",
+          "member_zh": "边梁高",
+          "of": "span",
+          "divisor": [
+            25,
+            40
+          ],
+          "min_mm": 200
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Shell thickness",
+          "Layered board shell"
+        ],
+        "what": "the shell's thickness",
+        "what_zh": "壳的厚度"
+      },
+      {
+        "sizes": [
+          "Edge beam depth"
+        ],
+        "what": "the edge beams' depth",
+        "what_zh": "边梁高"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.5
+      },
+      "support_spacing_m": {
+        "max": 40
+      },
+      "span_m": {
+        "max": 40
+      },
+      "rise_span": {
+        "min": 0.1
+      }
+    }
+  },
+  "draw": {
+    "grid": "straight rulings in two directions",
+    "members": "shell",
+    "thickness": "ShellCurved",
+    "supports": "points or edge beams"
+  },
+  "references": [
+    {
+      "name": "Los Manantiales restaurant, Xochimilco",
+      "author": "Félix Candela",
+      "year": 1958,
+      "note": "Eight intersecting hypar shells, a few centimetres thick.",
+      "note_zh": "八片相交的双曲抛物面壳，厚只有几厘米。",
+      "why": "Eight saddle segments a few centimetres thick span about 30 m: the shape, not the thickness, carries the load.",
+      "why_zh": "八片几厘米厚的马鞍形壳跨约 30 米：靠形状而不是厚度受力。"
+    },
+    {
+      "name": "Philips Pavilion, Expo 58, Brussels",
+      "author": "Le Corbusier, Iannis Xenakis",
+      "year": 1958,
+      "note": "Hypar shells of prestressed concrete panels.",
+      "note_zh": "预应力混凝土板拼成的双曲抛物面壳。",
+      "why": "Hypar surfaces are ruled by straight lines, so they could be built from straight pieces and panels.",
+      "why_zh": "双曲抛物面由直线织成，可以用直的构件和预制板造出来。"
+    },
+    {
+      "name": "Cathedral of St. Mary of the Assumption, San Francisco",
+      "author": "Pietro Belluschi, Pier Luigi Nervi",
+      "year": 1971,
+      "note": "Four hyperbolic paraboloids rising to a cross.",
+      "note_zh": "四片双曲抛物面升起成十字。",
+      "why": "Four saddle shells over a large square plan meet at the top: hypars at a big scale.",
+      "why_zh": "四片马鞍形壳盖住很大的方形平面，在顶上交汇：大尺度的双曲抛物面壳。"
+    }
+  ]
+}

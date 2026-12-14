@@ -1,0 +1,422 @@
+{
+ "id": "nf_srf_01_voronoi_holes",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: the four-sided surface through the corners (0,0,0), (100,0,0), (100,100,0) and (0,100,30). Scatter 12 random points over 10..90 in X and Y (any seed), make their Voronoi cells within the 100 x 100 square, shrink each cell to 0.6 of its size about its own centre, bring the shrunk cells onto the surface and cut them out as holes. Bake all the pieces: the surface with 12 holes and the 12 cut-out pieces.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 13,
+  "objects": [
+   {
+    "label": "the surface with 12 holes (16 edges: 4 outside, 12 holes)",
+    "kind": "Brep",
+    "faces": 1,
+    "edges": 16,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     100,
+     30
+    ],
+    "area": [
+     4000,
+     9500
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "the 12 cut-out pieces (one closed edge each)",
+    "kind": "Brep",
+    "faces": 1,
+    "edges": 1,
+    "count": 12,
+    "count_all": true
+   }
+  ],
+  "bbox": {
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    100,
+    100,
+    30
+   ],
+   "tol": 0.05
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.four_point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "A",
+    "value": "0,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "B",
+    "value": "100,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "C",
+    "value": "100,100,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "D",
+    "value": "0,100,30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "math.random"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Start",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "End",
+    "value": "90"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "12"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Seed",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "math.random"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Start",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "End",
+    "value": "90"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Count",
+    "value": "12"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Seed",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "X",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "Y",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "X Size",
+    "value": "100"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "Y Size",
+    "value": "100"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.voronoi"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.polygon.center"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "xf.scale"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 9,
+    "port": "Factor",
+    "value": "0.6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.pull"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "x.surface_split"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Numbers",
+    "to": 4,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Numbers",
+    "to": 4,
+    "in": "Y"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Point",
+    "to": 6,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Point",
+    "to": 7,
+    "in": "Points"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 6,
+    "out": "Rectangle",
+    "to": 7,
+    "in": "Boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 7,
+    "out": "Cells",
+    "to": 8,
+    "in": "Polyline"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 7,
+    "out": "Cells",
+    "to": 9,
+    "in": "Geometry"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 8,
+    "out": "Area Center",
+    "to": 9,
+    "in": "Center"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 9,
+    "out": "Geometry",
+    "to": 10,
+    "in": "Curve"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Surface",
+    "to": 10,
+    "in": "Surface"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Surface",
+    "to": 11,
+    "in": "Surface"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 10,
+    "out": "Curves",
+    "to": 11,
+    "in": "Curves"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     11
+    ],
+    "out": "Fragments"
+   }
+  }
+ ]
+}

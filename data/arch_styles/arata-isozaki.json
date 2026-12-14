@@ -1,0 +1,375 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "arata-isozaki",
+  "parent": "postmodern",
+  "about": {
+    "name": "Arata Isozaki",
+    "name_zh": "矶崎新",
+    "aliases": [
+      "Isozaki",
+      "磯崎新",
+      "矶崎",
+      "Isozaki Arata"
+    ],
+    "period": "1960-2022",
+    "region": "Japan, worldwide",
+    "summary": "Pure geometric solids (cubes, cylinders, barrel vaults, pyramids) in a grid, clad in square panels and stone, quoting history as abstract fragments.",
+    "summary_zh": "纯几何体（立方体、圆柱、筒拱、金字塔）落在网格上，外覆方形板材和石材，以抽象片段引用历史。",
+    "principles": [
+      "Start from pure solids, the cube and the half-cylinder, and frame space with them.",
+      "Ma: the in-between interval of space and time matters as much as the solid.",
+      "Quote history as fragments (a Michelangelo plaza, a Palladian window) set in an abstract whole.",
+      "A square grid on every surface, panels and windows to one module.",
+      "The ruin and the future city are part of the idea: buildings designed as already broken."
+    ],
+    "architects": [
+      "Arata Isozaki"
+    ],
+    "keywords": [
+      "arata isozaki",
+      "isozaki",
+      "矶崎新",
+      "磯崎新",
+      "tsukuba center",
+      "barrel vault",
+      "筑波中心",
+      "洛杉矶当代艺术馆",
+      "立方体框架"
+    ],
+    "related": [
+      "postmodern",
+      "metabolism",
+      "high-tech",
+      "minimalism"
+    ],
+    "works": [
+      {
+        "name": "Tsukuba Center Building",
+        "year": "1983",
+        "place": "Tsukuba",
+        "features": [
+          "A hotel and civic block in grids of silver tile and rusticated stone round a sunken oval plaza that inverts a Roman piazza"
+        ],
+        "overrides": {
+          "composition": {
+            "base_storeys": 2,
+            "tripartite": true
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "square openings to the module",
+                "shape": "square",
+                "size": 3.6,
+                "offset": 2,
+                "thickness": 0.4
+              },
+              {
+                "op": "composition",
+                "name": "pure solids set together",
+                "mode": "interlocking",
+                "share": 0.35,
+                "depth": 3
+              },
+              {
+                "op": "formwork_grid",
+                "name": "a square panel grid on every face",
+                "panel_size": [
+                  1.2,
+                  1.2
+                ],
+                "joints": true,
+                "ties": false
+              },
+              {
+                "op": "dome",
+                "name": "a low dome or vault on top",
+                "size": 0.4,
+                "drum": 0,
+                "lantern": false,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Museum of Contemporary Art",
+        "year": "1986",
+        "place": "Los Angeles",
+        "features": [
+          "Red sandstone cubes, a pyramid skylight and a barrel-vaulted copper volume set round a sunken court"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "red sandstone",
+              "colour": "#9b4d3b"
+            },
+            "roof": {
+              "name": "green copper",
+              "colour": "#5d8a77"
+            }
+          },
+          "composition": {
+            "window_ratio": 0.08
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "square openings to the module",
+                "shape": "square",
+                "size": 3.6,
+                "offset": 2,
+                "thickness": 0.4
+              },
+              {
+                "op": "composition",
+                "name": "pure solids set together",
+                "mode": "interlocking",
+                "share": 0.35,
+                "depth": 3
+              },
+              {
+                "op": "formwork_grid",
+                "name": "a square panel grid on every face",
+                "panel_size": [
+                  1.2,
+                  1.2
+                ],
+                "joints": true,
+                "ties": false
+              },
+              {
+                "op": "dome",
+                "name": "a low dome or vault on top",
+                "size": 0.4,
+                "drum": 0,
+                "lantern": false,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Gunma Museum of Modern Art",
+        "year": "1974",
+        "place": "Takasaki",
+        "features": [
+          "Open cube frames clad in square aluminium panels and glass, one cube turned on a reflecting pool"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "square aluminium panels",
+              "colour": "#c2c5c7"
+            }
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.4
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "square openings to the module",
+                "shape": "square",
+                "size": 3.6,
+                "offset": 2,
+                "thickness": 0.4
+              },
+              {
+                "op": "composition",
+                "name": "pure solids set together",
+                "mode": "interlocking",
+                "share": 0.35,
+                "depth": 3
+              },
+              {
+                "op": "formwork_grid",
+                "name": "a square panel grid on every face",
+                "panel_size": [
+                  1.2,
+                  1.2
+                ],
+                "joints": true,
+                "ties": false
+              },
+              {
+                "op": "dome",
+                "name": "a low dome or vault on top",
+                "size": 0.4,
+                "drum": 0,
+                "lantern": false,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Palau Sant Jordi",
+        "year": "1990",
+        "place": "Barcelona",
+        "features": [
+          "A wide low dome on a heavy base, its roof lifted up from the ground during building"
+        ]
+      }
+    ],
+    "sources": [
+      "The architect's own essays on ma and the city (principles only)",
+      "Monographs on Japanese architecture after Metabolism"
+    ],
+    "differs": "Pure solids (cube, bar, dome) set against each other, every face on a square panel grid; Kenzo Tange expresses a beam-and-post frame on pilotis, Kurokawa plugs capsules onto cores.",
+    "differs_zh": "纯几何体（立方、长条、穹顶）互相并置，每个面都是方格的板；丹下健三是架空柱上的梁柱框架，黑川纪章是核心筒上插胶囊。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "module": 1.2,
+    "window_shape": 1.0,
+    "ratios": [
+      "1:1",
+      "1:2"
+    ],
+    "bay_rule": "module"
+  },
+  "composition": {
+    "tripartite": false,
+    "cornice": 0,
+    "string_course": false,
+    "base_projection": 0,
+    "ends": "none",
+    "symmetry": true,
+    "window_ratio": 0.22,
+    "corners": "solid"
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": [
+      "skylight"
+    ],
+    "_gaps": [
+      "barrel vault roof",
+      "pyramid skylights",
+      "square-grid panel cladding pattern",
+      "cylinder volumes"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.4
+  },
+  "materials": {
+    "wall": {
+      "name": "square grey granite panels",
+      "colour": "#a7a29a"
+    },
+    "base": {
+      "name": "rusticated granite",
+      "colour": "#8f8478"
+    },
+    "trim": {
+      "name": "silver aluminium",
+      "colour": "#bfc2c4"
+    },
+    "frame": {
+      "name": "silver aluminium",
+      "colour": "#bfc2c4"
+    },
+    "roof": {
+      "name": "green copper",
+      "colour": "#5d8a77"
+    },
+    "prompt": "pure cubes and a barrel vault clad in a square grid of stone and aluminium panels, a sunken plaza, a pyramid skylight, clear Japanese light",
+    "column": {
+      "name": "pink granite",
+      "colour": "#c99b8c"
+    },
+    "core": {
+      "name": "grey granite masonry",
+      "colour": "#9a958e"
+    }
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "solid faces on a square grid",
+        "what_zh": "方格的实面"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.05,
+        "what": "pure orthogonal solids",
+        "what_zh": "纯正交的几何体"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat tops or a dome",
+        "what_zh": "平顶或一个穹顶"
+      },
+      {
+        "measure": "opening_density",
+        "max": 2,
+        "what": "a few square openings to the module",
+        "what_zh": "按模数的几个方洞"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 3,
+    "storeys_min": 1,
+    "storeys_max": 12,
+    "size_min": 12,
+    "size_max": 80,
+    "what": "geometric solids of one to twelve storeys",
+    "what_zh": "一到十二层的几何体"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "big_holes",
+        "name": "square openings to the module",
+        "shape": "square",
+        "size": 3.6,
+        "offset": 2,
+        "thickness": 0.4
+      },
+      {
+        "op": "composition",
+        "name": "pure solids set together",
+        "mode": "interlocking",
+        "share": 0.35,
+        "depth": 3
+      },
+      {
+        "op": "formwork_grid",
+        "name": "a square panel grid on every face",
+        "panel_size": [
+          1.2,
+          1.2
+        ],
+        "joints": true,
+        "ties": false
+      },
+      {
+        "op": "dome",
+        "name": "a low dome or vault on top",
+        "size": 0.4,
+        "drum": 0,
+        "lantern": false,
+        "optional": true
+      }
+    ]
+  }
+}

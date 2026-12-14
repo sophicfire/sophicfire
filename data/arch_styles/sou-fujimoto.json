@@ -1,0 +1,270 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "sou-fujimoto",
+  "parent": "minimalism",
+  "about": {
+    "name": "Sou Fujimoto",
+    "name_zh": "藤本壮介",
+    "aliases": [
+      "Fujimoto",
+      "Fujimoto Sou",
+      "Sou Fujimoto Architects",
+      "藤本"
+    ],
+    "period": "2000-present",
+    "region": "Japan, France, worldwide",
+    "summary": "White thin frames and many small floor plates and balconies stacked at different levels, so a building reads like a tree, a cloud or a forest of platforms.",
+    "summary_zh": "白色的细框架，很多小楼板和阳台错落叠放，建筑读起来像一棵树、一朵云或一片平台的森林。",
+    "principles": [
+      "Architecture between nature and the artificial: a building as a forest, a cave, a tree.",
+      "Many small platforms at different heights instead of floors; furniture, floor and stair are the same thing.",
+      "Thin white structure and glass blur the boundary between inside and outside.",
+      "A primitive future: begin from a place to live before rooms are named."
+    ],
+    "architects": [
+      "Sou Fujimoto"
+    ],
+    "keywords": [
+      "sou fujimoto",
+      "藤本壮介",
+      "primitive future",
+      "原始未来",
+      "between nature and architecture",
+      "House NA",
+      "L'Arbre Blanc",
+      "白树"
+    ],
+    "related": [
+      "minimalism",
+      "junya-ishigami",
+      "neo-modern"
+    ],
+    "works": [
+      {
+        "name": "House NA",
+        "year": "2011",
+        "place": "Tokyo",
+        "features": [
+          "A glass house of many thin white steel floor plates at different levels, like living in a tree"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.9
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 1,
+                "shift": 1.2
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "terraces",
+                "name": "open frames stepping up",
+                "every": 1,
+                "depth": 1.8,
+                "on": "S E"
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin floor plates sticking out",
+                "depth": 1.2,
+                "thickness": 0.15
+              },
+              {
+                "op": "stick_lattice",
+                "name": "a white lattice cloud",
+                "orientation": "crossed",
+                "spacing": 0.9,
+                "size": 0.08,
+                "offset": 1.2,
+                "depth": 0.08
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Serpentine Pavilion 2013",
+        "year": "2013",
+        "place": "London",
+        "features": [
+          "A cloud of thin white steel grid cubes, some filled as seats and steps, translucent from afar"
+        ]
+      },
+      {
+        "name": "L'Arbre Blanc",
+        "year": "2019",
+        "place": "Montpellier",
+        "features": [
+          "A white tower bristling with long cantilevered balconies and canopies on all sides like branches"
+        ],
+        "overrides": {
+          "elements": {
+            "balconies": "all",
+            "balcony_depth": 3.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "terraces",
+                "name": "open frames stepping up",
+                "every": 1,
+                "depth": 1.8,
+                "on": "S E"
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin floor plates sticking out",
+                "depth": 1.2,
+                "thickness": 0.15
+              },
+              {
+                "op": "stick_lattice",
+                "name": "a white lattice cloud",
+                "orientation": "crossed",
+                "spacing": 0.9,
+                "size": 0.08,
+                "offset": 1.2,
+                "depth": 0.08
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Musashino Art University Library",
+        "year": "2010",
+        "place": "Tokyo",
+        "features": [
+          "Tall timber bookshelves forming the walls in a spiral, glass between them"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "Between nest and cave: thin plates stacked and stepped with a white lattice cloud around them; Toyo Ito pierces a skin with round holes over branching supports, Ishigami keeps one level with a column forest.",
+    "differs_zh": "介于巢和洞之间：薄板错叠、退台，外面一团白色格子；伊东丰雄是树枝状支撑上开圆孔的表皮，石上纯也是一层里一片柱子的树林。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "slab": 0.15,
+    "window_shape": 1.5
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.65,
+    "corners": "window",
+    "ends": "none"
+  },
+  "elements": {
+    "balconies": "staggered",
+    "balcony_depth": 2.5,
+    "list": [
+      "roof-terrace"
+    ],
+    "_gaps": [
+      "thin white steel grid clouds",
+      "many floor plates at different heights within a storey"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white painted steel and render",
+      "colour": "#f3f3f0"
+    },
+    "slab": {
+      "name": "thin white concrete slab",
+      "colour": "#f5f5f2"
+    },
+    "balcony": {
+      "name": "white steel",
+      "colour": "#f1f1ee"
+    },
+    "frame": {
+      "name": "white steel",
+      "colour": "#ececea"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#44545c",
+      "transparency": 0.25
+    },
+    "roof": {
+      "name": "pale roof screed",
+      "colour": "#d6d5d0"
+    },
+    "prompt": "a white building bristling with thin cantilevered balconies at many levels like branches, clear glass, people and plants on platforms, bright sky"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.4,
+        "what": "a fine white frame or grid veils the volume",
+        "what_zh": "细白框架网格罩住体量"
+      },
+      {
+        "measure": "cantilever",
+        "min": 1,
+        "what": "small boxes stacked and shifted",
+        "what_zh": "小盒子错位堆叠"
+      },
+      {
+        "measure": "terraces",
+        "min": 2,
+        "what": "many levels stepping like a hill",
+        "what_zh": "很多层像山一样错落"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.5,
+        "what": "open and transparent",
+        "what_zh": "开敞通透"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 4,
+    "storeys_min": 1,
+    "storeys_max": 12,
+    "size_min": 8,
+    "size_max": 50,
+    "what": "stacked open frames of one to twelve storeys",
+    "what_zh": "一到十二层的叠起来的开敞框架"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "terraces",
+        "name": "open frames stepping up",
+        "every": 1,
+        "depth": 1.8,
+        "on": "S E"
+      },
+      {
+        "op": "floor_ledges",
+        "name": "thin floor plates sticking out",
+        "depth": 1.2,
+        "thickness": 0.15
+      },
+      {
+        "op": "stick_lattice",
+        "name": "a white lattice cloud",
+        "orientation": "crossed",
+        "spacing": 0.9,
+        "size": 0.08,
+        "offset": 1.2,
+        "depth": 0.08
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CPlane, View: the plane square on, facing you, and an eye -->
+  <rect x="3" y="7" width="13" height="13" fill="#1F6FEB" fill-opacity="0.16" stroke="#1F6FEB" stroke-width="1.1"/><path d="M3 20 H15" stroke="#D64045" stroke-width="1.5"/><path d="M3 20 V8" stroke="#1E9650" stroke-width="1.5"/><path d="M14 5 Q18 1.5 22 5 Q18 8.5 14 5 Z" fill="none" stroke="#2B2F36" stroke-width="1.2"/><circle cx="18" cy="5" r="1.2" fill="#2B2F36"/>
+</svg>

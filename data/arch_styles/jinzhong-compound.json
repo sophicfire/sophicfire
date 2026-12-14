@@ -1,0 +1,108 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "jinzhong-compound",
+  "parent": "beijing-siheyuan",
+  "about": {
+    "name": "Jinzhong merchant compounds",
+    "name_zh": "晋中大院",
+    "period": "Qing",
+    "region": "Central Shanxi (Qixian, Pingyao, Taigu)",
+    "summary": "Fortress-like merchant courtyards: high blank grey brick outer walls, long narrow courts, single-pitch roofs sloping inward, rich brick and wood carving inside.",
+    "summary_zh": "堡垒一样的商人大院：高高的青砖外墙不开窗，狭长的院子，向院内单坡的屋顶，里面有精美的砖雕木雕。",
+    "principles": [
+      "Security and wealth: the outer wall is tall, thick and blank, sometimes with battlements and towers.",
+      "Courts are long and narrow north-south; side rooms often have single-pitch (shed) roofs sloping into the court, so 'rain stays in the family'.",
+      "Many courts joined by gates on several parallel axes; the main halls two storeys, sometimes with cave-vaulted rooms below.",
+      "Grey brick, grey tile, carved brick screen walls, painted timber fronts."
+    ],
+    "architects": [],
+    "keywords": [
+      "jinzhong",
+      "shanxi",
+      "merchant",
+      "qiao family",
+      "pingyao",
+      "shed roof",
+      "dayuan",
+      "晋中",
+      "山西",
+      "大院",
+      "乔家大院",
+      "王家大院",
+      "单坡",
+      "平遥"
+    ],
+    "related": ["beijing-siheyuan", "yaodong"],
+    "works": [
+      {
+        "name": "Qiao Family Compound",
+        "year": "1756 onward",
+        "place": "Qixian, Shanxi",
+        "features": ["six large courts off a central lane", "high walls with a walkway and battlements"]
+      },
+      {
+        "name": "Wang Family Compound",
+        "year": "Qing",
+        "place": "Lingshi, Shanxi",
+        "features": ["terraces of courts climbing a hill", "fine brick and stone carving"]
+      },
+      {
+        "name": "Pingyao old town houses",
+        "year": "Ming and Qing",
+        "place": "Pingyao, Shanxi",
+        "features": ["narrow courts with shed-roofed side rooms", "cave-vaulted main rooms with timber porches"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.3,
+    "ground_height": 3.8,
+    "typical_height": 3.2,
+    "top_height": 3.2,
+    "wall": 0.6
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 6
+  },
+  "composition": {
+    "window": "S=lattice N=none E=none W=none",
+    "window_ratio": 0.35,
+    "base_storeys": 0
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["tile-rolls", "lattice-doors"],
+    "_gaps": [
+      "shed roofs sloping into the court (a shed roof on the whole mass slopes one way)",
+      "battlemented top of the outer wall",
+      "brick screen walls"
+    ]
+  },
+  "roof": {
+    "curve": 0.3,
+    "type": "gable",
+    "pitch": 24,
+    "overhang": 0.5
+  },
+  "materials": {
+    "wall": {"name": "grey brick", "colour": "#86847f"},
+    "roof": {"name": "grey tile", "colour": "#505355"}
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "court_share": 0.25,
+    "ring_depth": 6,
+    "courts": 2,
+    "size_min": 14,
+    "size_max": 50,
+    "what": "high-walled halls round narrow courts one behind the other",
+    "what_zh": "高墙围着一进进狭长的院子"
+  }
+}

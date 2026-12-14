@@ -1,0 +1,9 @@
+{
+ "_note": "Card 59C (docs/commands/batch59_curved_architecture.md, 59C 曲面体块变成建筑): BuildingFromMass makes a selected mass (a closed polysurface, an extrusion, a SubD, a closed mesh; several selected are one building) into a building in one go: storeys and slabs on its true sections, walls its own surface (sloped, twisted, curved), windows on it, its own top the roof, 51A floors for the schedule and a 52C structure; live: when the mass changes it is made again a second later. After MassForm in the Architecture Objects submenu of the Sketch menu.",
+ "commands": [
+  {"id": "arch.building_from_mass", "name": "BuildingFromMass", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.arch_objects", "name": "BuildingFromMass", "label": "Building From Mass"}
+ ]
+}

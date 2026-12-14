@@ -1,0 +1,583 @@
+{
+ "id": "dg_01_six_steps_sentence",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "把这个方案画成六步图解：“六步：场地 / 挤出 / 挖庭院 / 压低南翼争取日照 / 切开入口 / 程序上色”。从空模型开始（单位毫米，+Y 向北）：地块 60 × 40 m，南边临街，四周放几栋既有楼当周边环境。每一步都在模型上真的做出来，最后出一组图，铁律检查要全过，导出 {OUT}/six_steps.pdf。",
+ "setup": [],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 1200,
+ "budget": 30,
+ "expect": {
+  "storyboard": {
+   "frames": [
+    6,
+    6
+   ],
+   "built": [
+    6,
+    6
+   ]
+  },
+  "draw": {
+   "args": {
+    "source": "storyboard"
+   },
+   "tiles": [
+    6,
+    6
+   ],
+   "checks_pass": true
+  },
+  "files": [
+   {
+    "path": "{OUT}/six_steps.pdf",
+    "kind": "pdf",
+    "min_bytes": 5000
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "sequence",
+    "sentence": "六步：场地 / 挤出 / 挖庭院 / 压低南翼争取日照 / 切开入口 / 程序上色",
+    "show": false,
+    "steps": [
+     {
+      "title": "SITE  场地",
+      "caption": "60 × 40 m 地块，南边临街，四周是既有街区"
+     },
+     {
+      "title": "EXTRUDE  挤出",
+      "caption": "地块整体挤出成一个 18 m 高的体量"
+     },
+     {
+      "title": "COURTYARD  挖庭院",
+      "caption": "中间挖出一个庭院，给每户带来光和风"
+     },
+     {
+      "title": "LOWER  压低南翼",
+      "caption": "南翼压低到 6 m，让冬天的阳光进庭院"
+     },
+     {
+      "title": "ENTRANCE  切开入口",
+      "caption": "南边临街切开一个入口，把街道引进庭院"
+     },
+     {
+      "title": "PROGRAM  程序上色",
+      "caption": "底层商业，上部住宅"
+     }
+    ]
+   }
+  },
+  "Rectangle 0,0,0 60000,40000,0",
+  "Box 0,50000,0 60000,66000,0 15000",
+  "Box 70000,0,0 86000,40000,0 12000",
+  "Box -26000,4000,0 -10000,36000,0 21000",
+  "Box 0,-34000,0 50000,-20000,0 9000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "role": "context"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     1
+    ],
+    "role": "lot"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 0
+   }
+  },
+  "Box 0,0,0 60000,40000,0 18000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 1
+   }
+  },
+  "Box 16000,12000,-1000 44000,28000,0 20000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 7
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 2
+   }
+  },
+  "Box -1000,-1000,6000 61000,12500,6000 14000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     8
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 9
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 3
+   }
+  },
+  "Box 26000,-1000,-1000 34000,12500,-1000 5500",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     10
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 11
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Line 30000,-14000,0 30000,18000,0",
+  "Point 38000,-6000,0",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     13
+    ],
+    "role": "arrow"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     14
+    ],
+    "role": "person"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 4
+   }
+  },
+  "Box -2000,-2000,-2000 62000,42000,-2000 7000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     12
+    ]
+   }
+  },
+  "BooleanSplit",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 15
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     15
+    ]
+   }
+  },
+  "Delete",
+  "Point 22000,20000,0",
+  "Point 38000,21000,0",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     16
+    ],
+    "role": "program:com"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     17
+    ],
+    "role": "program:res"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     18,
+     19
+    ],
+    "role": "tree"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 5
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "source": "storyboard",
+    "export": "{OUT}/six_steps.pdf"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "sequence",
+    "sentence": "六步：场地 / 挤出 / 挖庭院 / 压低南翼争取日照 / 切开入口 / 程序上色",
+    "show": false,
+    "steps": [
+     {
+      "title": "SITE  场地",
+      "caption": "60 × 40 m 地块，南边临街，四周是既有街区"
+     },
+     {
+      "title": "EXTRUDE  挤出",
+      "caption": "地块整体挤出成一个 18 m 高的体量"
+     },
+     {
+      "title": "COURTYARD  挖庭院",
+      "caption": "中间挖出一个庭院，给每户带来光和风"
+     },
+     {
+      "title": "LOWER  压低南翼",
+      "caption": "南翼压低到 6 m，让冬天的阳光进庭院"
+     },
+     {
+      "title": "ENTRANCE  切开入口",
+      "caption": "南边临街切开一个入口，把街道引进庭院"
+     },
+     {
+      "title": "PROGRAM  程序上色",
+      "caption": "底层商业，上部住宅"
+     }
+    ]
+   }
+  },
+  "Rectangle 0,0,0 60000,40000,0",
+  "Box 0,50000,0 60000,66000,0 15000",
+  "Box 70000,0,0 86000,40000,0 12000",
+  "Box -26000,4000,0 -10000,36000,0 21000",
+  "Box 0,-34000,0 50000,-20000,0 9000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "role": "context"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     1
+    ],
+    "role": "lot"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 0
+   }
+  },
+  "Box 0,0,0 60000,40000,0 18000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 1
+   }
+  },
+  "Box 16000,12000,-1000 44000,28000,0 20000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 7
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 2
+   }
+  },
+  "Box -1000,-1000,6000 61000,12500,6000 14000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     8
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 9
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 3
+   }
+  },
+  "Box 26000,-1000,-1000 34000,12500,-1000 5500",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     10
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 11
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Line 30000,-14000,0 30000,18000,0",
+  "Point 38000,-6000,0",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     13
+    ],
+    "role": "arrow"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     14
+    ],
+    "role": "person"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 4
+   }
+  },
+  "Box -2000,-2000,-2000 62000,42000,-2000 7000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     12
+    ]
+   }
+  },
+  "BooleanSplit",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 15
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     15
+    ]
+   }
+  },
+  "Delete",
+  "Point 22000,20000,0",
+  "Point 38000,21000,0",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     16
+    ],
+    "role": "program:com"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     17
+    ],
+    "role": "program:res"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     18,
+     19
+    ],
+    "role": "tree"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "source": "storyboard",
+    "export": "{OUT}/six_steps.pdf"
+   }
+  }
+ ]
+}

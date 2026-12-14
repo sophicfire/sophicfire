@@ -1,0 +1,113 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 9
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "p"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 9
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "q"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "shape.torusknot",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Mesh": [
+     {
+      "b": true
+     }
+    ],
+    "Size": [
+     {
+      "n": 10
+     }
+    ],
+    "Tube Radius": [
+     {
+      "n": 1.2
+     }
+    ]
+   },
+   "props": {
+    "name": "knot"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 3,
+   "in": "P"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "Q"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Numbers",
+   "members": [1, 2],
+   "note": "P and Q: try 2 and 3, then 3 and 5.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Shape",
+   "members": [3],
+   "note": "A mesh tube.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

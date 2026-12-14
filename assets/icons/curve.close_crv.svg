@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CloseCrv: an open ink curve, a blue straight line joining its two ends -->
+  <path d="M4 18 C2 8, 10 2, 14 6 S 22 10, 20 18" stroke="#2B2F36" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <path d="M4 18 H20" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

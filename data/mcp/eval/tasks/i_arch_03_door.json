@@ -1,0 +1,114 @@
+{
+ "id": "i_arch_03_door",
+ "category": "architecture",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The wall in the model runs along X (4000 long, 200 thick, 2700 high, from the origin). Cut a door opening through it 900 wide and 2100 high, from the floor up, its left side 600 from the wall's left end (x 0). One solid.",
+ "setup": [
+  "Box 0,0,0 4000,200,0 2700",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     4000,
+     200,
+     2700
+    ],
+    "tol": 0.5,
+    "volume": {
+     "value": 1782000000,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "center": [
+       600,
+       100,
+       1050
+      ],
+      "tol": 0.5,
+      "label": "door jamb at x 600, z 0..2100"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "center": [
+       1500,
+       100,
+       1050
+      ],
+      "tol": 0.5,
+      "label": "door jamb at x 1500"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       1050,
+       100,
+       2100
+      ],
+      "tol": 0.5,
+      "label": "head at z 2100"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 600,-10,-10 1500,210,-10 2110",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

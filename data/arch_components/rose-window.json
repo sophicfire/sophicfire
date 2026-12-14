@@ -1,0 +1,70 @@
+{
+  "id": "rose-window",
+  "kind": "window",
+  "family": "medieval",
+  "name": "Rose window",
+  "name_zh": "玫瑰窗",
+  "describe": "A rose window: 47C tracery in a circle (rotating petals by default), a moulded ring, glass.",
+  "describe_zh": "玫瑰窗：圆里的 47C 花窗格（默认旋转花瓣），一圈线脚，玻璃。",
+  "aliases": [
+    "rose",
+    "rose-window",
+    "玫瑰窗"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "radius": {
+      "type": "number",
+      "default": 8,
+      "what": "the circle's radius"
+    },
+    "depth": {
+      "type": "number",
+      "default": 2.5,
+      "what": "the wall's thickness"
+    },
+    "motif": {
+      "type": "choice",
+      "choices": [
+        "petals",
+        "foils",
+        "mouchettes",
+        "fill",
+        "star"
+      ],
+      "default": "petals",
+      "what": "the tracery"
+    },
+    "count": {
+      "type": "integer",
+      "default": 12,
+      "what": "how many round"
+    },
+    "bar": {
+      "type": "number",
+      "default": 0.05,
+      "what": "the bars' width as a part of the diameter"
+    }
+  },
+  "instance": [
+    "radius",
+    "motif",
+    "count"
+  ],
+  "recipe": {
+    "builder": "style.rose_window",
+    "args": {
+      "radius": "$radius",
+      "depth": "$depth",
+      "motif": "$motif",
+      "count": "$count",
+      "bar": "$bar"
+    }
+  }
+}

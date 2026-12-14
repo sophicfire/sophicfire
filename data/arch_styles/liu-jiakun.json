@@ -1,0 +1,307 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "liu-jiakun",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Liu Jiakun",
+    "name_zh": "刘家琨",
+    "aliases": [
+      "Liu Jiakun",
+      "刘家琨",
+      "Jiakun Liu",
+      "Jiakun Architects",
+      "家琨建筑",
+      "家琨建筑设计事务所"
+    ],
+    "period": "1999-present",
+    "region": "China (Sichuan)",
+    "summary": "Fair-faced concrete frames filled with grey hollow blocks or rebirth bricks, large courtyards with a ramp running round the roofs, bamboo and plants, tolerant rough craft.",
+    "summary_zh": "清水混凝土框架里填灰色空心砌块或再生砖，大院子，坡道绕着屋顶走一圈，竹子和植物，接受粗糙的手工。",
+    "principles": [
+      "Low-tech strategy: design for the skills and budgets actually available; rough work is accepted and used.",
+      "Rebirth bricks: make new bricks from rubble and straw after disaster.",
+      "A big courtyard makes an urban village; routes and ramps on the roofs make a public walk.",
+      "Read local everyday life and give it room rather than an image."
+    ],
+    "architects": [
+      "Liu Jiakun"
+    ],
+    "keywords": [
+      "liu jiakun",
+      "刘家琨",
+      "jiakun architects",
+      "家琨建筑",
+      "low-tech strategy",
+      "低技策略",
+      "rebirth brick",
+      "再生砖",
+      "West Village",
+      "西村大院",
+      "Luyeyuan",
+      "鹿野苑"
+    ],
+    "related": [
+      "critical-regionalism",
+      "new-vernacular",
+      "wang-shu",
+      "brutalism"
+    ],
+    "works": [
+      {
+        "name": "Luyeyuan Stone Sculpture Museum",
+        "year": "2002",
+        "place": "Chengdu",
+        "features": [
+          "A closed concrete and shale-brick box reached by a path through bamboo, light from slots and a ramp"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "plan": {
+            "type": "auto"
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.08
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "slots of light in a closed box",
+                "mode": "vertical",
+                "count": 2,
+                "width": 0.25,
+                "wall": 0.4
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "a rough concrete frame",
+                "mode": "fins",
+                "spacing": 4.2,
+                "depth": 0.25,
+                "width": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Hu Huishan Memorial",
+        "year": "2009",
+        "place": "Chengdu",
+        "features": [
+          "A small shelter-like house of a steel frame and corrugated sheets, pink inside"
+        ]
+      },
+      {
+        "name": "Shuijingfang Museum",
+        "year": "2013",
+        "place": "Chengdu",
+        "features": [
+          "Low brick and timber halls threaded through an old distillery with courtyards"
+        ]
+      },
+      {
+        "name": "West Village",
+        "year": "2015",
+        "place": "Chengdu",
+        "features": [
+          "A whole urban block as a hollow ring of concrete frames and hollow block, a ramp and cycle path running round its roof, sports fields and bamboo in the courtyard"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 14
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 14
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "a big court ringed by the building",
+                "size": 0.7
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "a rough concrete frame",
+                "mode": "fins",
+                "spacing": 4.2,
+                "depth": 0.25,
+                "width": 0.35
+              },
+              {
+                "op": "ramp",
+                "name": "a ramp up to the roof walk",
+                "on": "court",
+                "width": 3,
+                "to": 3
+              },
+              {
+                "op": "roof_garden",
+                "name": "a public walk on the roofs",
+                "share": 0.3,
+                "screen": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "A big court ringed by a rough concrete frame filled with grey block, a ramp running up to a public walk on the roofs; Cui Kai steps terraces in terracotta brick with regular deep windows, Wang Shu's courts sit under folded tile roofs.",
+    "differs_zh": "粗的混凝土框架填灰色砌块，围成一个大院子，坡道一直走到屋顶上的公共步道；崔愷是赤陶砖的退台和规整的深窗，王澍的院子在折的瓦屋面下面。"
+  },
+  "proportion": {
+    "bay": 4.2,
+    "wall": 0.3
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "depth": 10
+      }
+    ]
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 10
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.25,
+    "base_storeys": 0,
+    "base_projection": 0
+  },
+  "elements": {
+    "canopy": 0.6,
+    "list": [
+      "timber-battens",
+      "roof-terrace"
+    ],
+    "_gaps": [
+      "ramps and cycle path running round the roofs",
+      "rebirth brick texture"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {
+      "name": "hollow grey concrete block and rebirth brick",
+      "colour": "#8e8a83"
+    },
+    "brick": {
+      "name": "rebirth brick",
+      "colour": "#8b8478"
+    },
+    "base": {
+      "name": "fair-faced concrete",
+      "colour": "#a39f97"
+    },
+    "slab": {
+      "name": "fair-faced concrete",
+      "colour": "#a39f97"
+    },
+    "timber": {
+      "name": "bamboo screens",
+      "colour": "#9b8a57"
+    },
+    "plinth": {
+      "name": "concrete",
+      "colour": "#9c988f"
+    },
+    "roof": {
+      "name": "concrete roof walk paving",
+      "colour": "#9d9a93"
+    },
+    "plant": {
+      "name": "bamboo",
+      "colour": "#5e7f3c"
+    },
+    "prompt": "a rough fair-faced concrete frame filled with grey hollow blocks around a large courtyard, a ramp on the roof edge, bamboo, humid Sichuan haze"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_share",
+        "min": 0.2,
+        "what": "a big court ringed by the building",
+        "what_zh": "楼围着一个大院子"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat roofs with a public walk",
+        "what_zh": "平屋顶上有公共步道"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.35,
+        "what": "a frame filled with block",
+        "what_zh": "框架里填砌块"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.3,
+        "what": "block infill walls",
+        "what_zh": "砌块填充墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 5,
+    "storeys_min": 3,
+    "storeys_max": 7,
+    "court_share": 0.45,
+    "size_min": 40,
+    "size_max": 250,
+    "what": "a ring of three to seven storeys round a large court",
+    "what_zh": "三到七层的环形楼围一个大院子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "name": "a big court ringed by the building",
+        "size": 0.55
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "a rough concrete frame",
+        "mode": "fins",
+        "spacing": 4.2,
+        "depth": 0.25,
+        "width": 0.35
+      },
+      {
+        "op": "ramp",
+        "name": "a ramp up to the roof walk",
+        "on": "court",
+        "width": 3,
+        "to": 3
+      },
+      {
+        "op": "roof_garden",
+        "name": "a public walk on the roofs",
+        "share": 0.3,
+        "screen": false
+      }
+    ]
+  }
+}

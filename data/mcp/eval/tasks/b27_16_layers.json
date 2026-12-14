@@ -1,0 +1,51 @@
+{
+ "id": "b27_16_layers",
+ "category": "organising",
+ "source": "batch 27/28 task 16 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "Put a box 1000 x 1000 x 3000 (corner at the origin) on a new layer named Walls, and a sphere of radius 400 centred at 3000,0,400 on a new layer named Furniture.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "layer": "Walls",
+    "size": [
+     1000,
+     1000,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "layer": "Furniture",
+    "size": [
+     800,
+     800,
+     800
+    ],
+    "min": [
+     2600,
+     -400,
+     0
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "notes": "Wrong build: the box is left on Default.",
+ "reference": [
+  "Box 0,0,0 1000,1000,0 3000",
+  "ChangeLayer New Walls",
+  "Sphere 3000,0,400 400",
+  "ChangeLayer New Furniture"
+ ],
+ "wrong": [
+  "Box 0,0,0 1000,1000,0 3000",
+  "Sphere 3000,0,400 400",
+  "ChangeLayer New Furniture"
+ ]
+}

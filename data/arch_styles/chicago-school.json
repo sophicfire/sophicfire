@@ -1,0 +1,132 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "chicago-school",
+  "parent": "neutral",
+  "about": {
+    "name": "Chicago School",
+    "name_zh": "芝加哥学派",
+    "period": "c. 1880 - 1910",
+    "region": "Chicago, United States",
+    "summary": "Early steel-frame office towers: a clear grid of piers and spandrels, wide three-part Chicago windows, a base, a long shaft and a crowning cornice.",
+    "summary_zh": "早期的钢框架办公楼：清楚的墩柱和窗下墙格子，宽的三段式芝加哥窗，基座、长的墙身和压顶檐口。",
+    "principles": [
+      "The steel frame shows through the facade as a grid of piers and spandrels.",
+      "Wide Chicago windows: a large fixed pane between two narrow opening sashes, filling each bay.",
+      "The tall building is a column: base for shops, a long repetitive shaft of offices, a capital or cornice at the top.",
+      "Form follows function: ornament concentrated at entrance and cornice, the rest repetition."
+    ],
+    "architects": [
+      "Louis Sullivan",
+      "Dankmar Adler",
+      "William Le Baron Jenney",
+      "Daniel Burnham",
+      "John Wellborn Root",
+      "William Holabird",
+      "Martin Roche"
+    ],
+    "keywords": [
+      "chicago school",
+      "commercial style",
+      "skyscraper",
+      "steel frame",
+      "chicago window",
+      "terra cotta",
+      "芝加哥学派",
+      "芝加哥窗",
+      "早期高层",
+      "钢框架"
+    ],
+    "related": ["art-deco", "beaux-arts"],
+    "works": [
+      {
+        "name": "Reliance Building",
+        "year": "1890-1895",
+        "place": "Chicago, USA",
+        "features": ["almost all glass between thin white terracotta piers", "projecting bay windows up the whole height"],
+        "overrides": {"composition": {"window_ratio": 0.75}}
+      },
+      {
+        "name": "Wainwright Building",
+        "year": "1890-1891",
+        "place": "St. Louis, USA",
+        "features": [
+          "a two-storey base, a shaft of uninterrupted vertical piers",
+          "a deep ornamented frieze and cornice at the top"
+        ]
+      },
+      {
+        "name": "Monadnock Building (north half)",
+        "year": "1889-1891",
+        "place": "Chicago, USA",
+        "features": ["load-bearing brick walls flaring out at the base", "no ornament, the cornice a simple curve"],
+        "overrides": {"composition": {"cornice": 0.6}, "materials": {"wall": {"name": "dark brown brick", "colour": "#5a3a2e"}}}
+      },
+      {
+        "name": "Carson, Pirie, Scott and Company Building",
+        "year": "1899-1904",
+        "place": "Chicago, USA",
+        "features": [
+          "horizontal Chicago windows in a white terracotta grid",
+          "lavish cast iron ornament on the two-storey base and corner entrance"
+        ]
+      }
+    ],
+    "sources": [
+      "General architectural history surveys and encyclopaedias (principles only, in our own words).",
+      "Louis Sullivan's essay on the tall office building (as a historical text, principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 5.2,
+    "typical_height": 3.8,
+    "top_height": 3.8,
+    "wall": 0.5,
+    "window_shape": 0.75,
+    "ratios": ["1:2", "2:3"]
+  },
+  "composition": {
+    "entry": "recess canopy",
+    "tripartite": true,
+    "base_storeys": 2,
+    "base_window": "shopfront",
+    "base_projection": 0.1,
+    "string_course": true,
+    "cornice": 1.4,
+    "cornice_height": 1.4,
+    "attic_storeys": 1,
+    "attic_window": "punched",
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.55,
+    "sill": 0.75
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0.8,
+    "list": ["cornice"],
+    "_gaps": [
+      "Chicago window (wide fixed light between two sashes)",
+      "projecting bay windows",
+      "terracotta spandrel ornament"
+    ]
+  },
+  "roof": {
+    "edge": "coping",
+    "edge_depth": 0.15,
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {"name": "buff terracotta and brick", "colour": "#c79f74"},
+    "base": {"name": "granite", "colour": "#7f7a73"},
+    "trim": {"name": "terracotta", "colour": "#b9875c"},
+    "frame": {"name": "dark painted steel", "colour": "#2c2e2f"},
+    "glass": {"name": "plate glass", "colour": "#3a444b", "transparency": 0.3},
+    "prompt": "Chicago School office tower, terracotta piers and spandrels, wide Chicago windows, heavy cornice, smoky city light"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "second-glass-skin",
+  "name": "A second glass skin",
+  "name_zh": "双层皮",
+  "what": "Stands a second glass skin out from the facades, with posts at a module and walkways at the floors.",
+  "what_zh": "在立面外再立一层玻璃皮，按模数立柱，每层有检修走道。",
+  "found_by": {
+    "effect": [
+      "楼外面再罩一层玻璃",
+      "两层玻璃之间有空腔",
+      "a second glass skin standing off the facade",
+      "a cavity between two layers of glass"
+    ],
+    "situation": [
+      "高层办公楼",
+      "噪音大或风大的地方",
+      "a tall office building",
+      "a noisy or windy site"
+    ],
+    "problem": [
+      "要自然通风又挡噪音",
+      "想要一个干净的玻璃外观",
+      "natural air without the noise",
+      "one clean glass face"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "point",
+      "tower",
+      "slab"
+    ],
+    "storeys": [
+      4,
+      60
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "double_skin",
+      "offset": [
+        0.6,
+        1.2
+      ],
+      "module": [
+        1.2,
+        1.8
+      ],
+      "walkways": true
+    }
+  ],
+  "fixed": [
+    "外层玻璃整片，没有分格变化",
+    "the outer glass even, no change of grid"
+  ],
+  "pairs_with": [
+    "glass-roofed-atrium"
+  ],
+  "conflicts_with": [
+    "thick-walls-deep-windows",
+    "slits-of-light",
+    "screen-wall-with-big-holes"
+  ],
+  "check": [
+    {
+      "measure": "reach_out",
+      "kind": "skin",
+      "min": 0.5,
+      "what": "a glass skin stands off the facade",
+      "what_zh": "外面有一层玻璃皮"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "GSW Headquarters",
+      "architects": "Sauerbruch Hutton",
+      "year": 1999,
+      "learned": "A ventilated west skin with coloured blinds lets a tall office breathe."
+    }
+  ]
+}

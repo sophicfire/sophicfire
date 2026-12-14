@@ -1,0 +1,127 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "airliner",
+ "about": {
+  "name": "Airliner",
+  "name_zh": "客机",
+  "family": "aircraft",
+  "group": "jets",
+  "aliases": [
+   "passenger jet",
+   "airliner",
+   "jetliner",
+   "客机",
+   "民航客机",
+   "窄体客机"
+  ],
+  "summary": "A long round fuselage with a moderately swept low wing, two engines slung under it and a conventional tail.",
+  "summary_zh": "细长的圆机身，中等后掠的下单翼，翼下吊两台发动机，常规尾翼。",
+  "features": [
+   "a long slim tube",
+   "a swept low wing",
+   "two engines under the wing",
+   "a tailplane on the fuselage",
+   "six seats abreast, a hundred people and more"
+  ],
+  "features_zh": [
+   "细长的圆管",
+   "后掠下单翼",
+   "翼下两台发动机",
+   "平尾在机身上",
+   "一排六座，上百人"
+  ],
+  "differs_from": [
+   "against business jet: engines under the wing, not by the tail; a tailplane low, not a T-tail; far longer"
+  ],
+  "keywords": [
+   "airliner",
+   "passenger jet",
+   "客机"
+  ],
+  "references": [],
+  "test": "length 38 m, span 34 m",
+  "test_zh": "机长 38 米，翼展 34 米"
+ },
+ "package": {
+  "form": "airliner",
+  "length": 38.0,
+  "width": 34.0,
+  "height": 11.8,
+  "fuselage_d": 3.95,
+  "span": 34.0,
+  "root_chord": 7.2,
+  "tip_chord": 1.5,
+  "sweep": 26,
+  "dihedral": 5,
+  "wing_x": 0.36,
+  "wing_z": -0.38,
+  "htail_span": 13.0,
+  "htail_root": 3.8,
+  "htail_tip": 1.3,
+  "htail_z": 0.0,
+  "vtail_h": 6.2,
+  "vtail_root": 5.6,
+  "vtail_tip": 1.9,
+  "tail_sweep": 34,
+  "engines": 2,
+  "engine_d": 2.0,
+  "engine_l": 4.4,
+  "gear": 1.5,
+  "rows": 30,
+  "abreast": 6,
+  "seats": [
+   6
+  ],
+  "posture": "seated",
+  "first_row": 6.5,
+  "row_pitch": 0.79,
+  "h30": 0.45,
+  "back_angle": 15,
+  "power_place": "wing",
+  "luggage_place": "hold",
+  "luggage": [
+   22.0,
+   2.4,
+   1.1
+  ]
+ },
+ "rules": {
+  "main": "length",
+  "span_follows": 0.6
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "aspect_ratio",
+    "min": 7.5,
+    "max": 11.5,
+    "what": "a moderately slender wing",
+    "what_zh": "展弦比中等"
+   },
+   {
+    "measure": "sweep",
+    "min": 20,
+    "what": "a swept wing",
+    "what_zh": "后掠翼"
+   },
+   {
+    "measure": "engines_wing",
+    "min": 1,
+    "what": "engines under the wing",
+    "what_zh": "发动机挂在翼下"
+   },
+   {
+    "measure": "fineness",
+    "min": 8.5,
+    "what": "a long slim fuselage",
+    "what_zh": "机身细长"
+   },
+   {
+    "measure": "people",
+    "min": 100,
+    "what": "a hundred people or more",
+    "what_zh": "≥ 100 人"
+   }
+  ]
+ }
+}

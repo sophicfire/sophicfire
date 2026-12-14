@@ -1,0 +1,239 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Frank Lloyd Wright's Usonian period. Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "frank-lloyd-wright-usonian",
+  "parent": "organic",
+  "about": {
+    "name": "Frank Lloyd Wright, Usonian period (one-storey houses)",
+    "name_zh": "弗兰克·劳埃德·赖特美国风时期（单层住宅）",
+    "aliases": [
+      "Wright Usonian",
+      "Usonian house",
+      "Frank Lloyd Wright Usonian houses",
+      "赖特美国风住宅",
+      "赖特尤松尼亚住宅",
+      "尤松尼亚住宅"
+    ],
+    "period": "1936-1959",
+    "region": "United States",
+    "summary": "A low one-storey house on a concrete floor slab, flat roofs with deep overhangs, walls of brick and horizontal boards, glass doors to the garden, a carport instead of a garage.",
+    "summary_zh": "低矮的单层住宅，坐在混凝土地坪上，平屋顶出挑很深，墙是砖和水平木板，朝花园开玻璃门，用车棚代替车库。",
+    "differs": "One storey on the ground: a flat roof cantilevered well out, board-and-batten walls and brick, two wings in an L, a high band of clerestory glass on the street side and glass doors to the garden. Against the Prairie houses there is no pitched roof and no raised base; against his late work no concrete trays.",
+    "differs_zh": "一层贴地：平屋顶远远挑出，木板条墙和砖，两翼成 L，临街一侧是高处的一条高侧窗，朝花园是玻璃门。和草原住宅比，没有坡屋顶和台基；和后期比，没有混凝土平台。",
+    "principles": [
+      "An affordable house for an ordinary family: one storey, no basement, no attic.",
+      "Build on a grid scored into the floor slab; walls made of factory-like board sandwiches and brick.",
+      "Closed to the street with high clerestories, opened to the garden with glass doors.",
+      "Heating in the floor slab, the hearth and kitchen at the hinge of an L-shaped plan."
+    ],
+    "architects": [
+      "Frank Lloyd Wright"
+    ],
+    "keywords": [
+      "usonian",
+      "usonia",
+      "jacobs house",
+      "carport",
+      "wright usonian",
+      "美国风住宅",
+      "尤松尼亚",
+      "雅各布斯住宅",
+      "车棚",
+      "赖特"
+    ],
+    "related": [
+      "frank-lloyd-wright",
+      "organic",
+      "frank-lloyd-wright-prairie",
+      "mid-century-modern"
+    ],
+    "works": [
+      {
+        "name": "Jacobs House",
+        "year": "1937",
+        "place": "Madison, Wisconsin",
+        "features": [
+          "A one-storey L-shaped house of brick and horizontal boards under a flat roof, glass doors opening to the garden, a carport"
+        ]
+      },
+      {
+        "name": "Pope-Leighey House",
+        "year": "1940",
+        "place": "Falls Church, Virginia",
+        "features": [
+          "A small cypress-board house with a flat stepped roof, clerestory windows with cut-out patterns, a carport at the entrance"
+        ]
+      },
+      {
+        "name": "Rosenbaum House",
+        "year": "1940",
+        "place": "Florence, Alabama",
+        "features": [
+          "A long brick and cypress house with flat roofs cantilevered deep over glass walls facing the garden"
+        ]
+      },
+      {
+        "name": "Zimmerman House",
+        "year": "1952",
+        "place": "Manchester, New Hampshire",
+        "features": [
+          "A brick house with a low hipped roof and a band of high small windows to the street, glass walls to the garden"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "hip",
+            "pitch": 12,
+            "overhang": 1.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "a clerestory band",
+                "on": "N",
+                "height": 0.5,
+                "width": 0.8,
+                "at": "top"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "low hipped eaves far out",
+                "depth": 1.5,
+                "thickness": 0.3
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Wright's own published writings on the Usonian house (principles only)",
+      "Histories of American houses"
+    ]
+  },
+  "proportion": {
+    "module": 1.2,
+    "bay": 2.4,
+    "ground_height": 2.7,
+    "typical_height": 2.6,
+    "top_height": 2.6,
+    "slab": 0.3,
+    "wall": 0.3
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "free"
+  },
+  "composition": {
+    "window": "S=french N=ribbon E=ribbon W=ribbon",
+    "window_ratio": 0.4,
+    "corners": "window",
+    "base_storeys": 0,
+    "sill": 1.6
+  },
+  "elements": {
+    "canopy": 3.0,
+    "list": [],
+    "_gaps": [
+      "carport (a roof on posts by the entrance)",
+      "horizontal board-and-batten sandwich walls",
+      "brick hearth and kitchen core",
+      "L-shaped plan",
+      "perforated clerestory boards"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0,
+    "overhang": 1.8,
+    "fascia": 0.35
+  },
+  "materials": {
+    "wall": {"name": "horizontal cypress board-and-batten", "colour": "#9b7550"},
+    "base": {"name": "red brick", "colour": "#9e5a3f"},
+    "brick": {"name": "red brick", "colour": "#9e5a3f"},
+    "timber": {"name": "cypress boards", "colour": "#8a5a36"},
+    "trim": {"name": "cypress fascia", "colour": "#7a4e2f"},
+    "frame": {"name": "stained cypress", "colour": "#6b4529"},
+    "slab": {"name": "Cherokee red concrete floor", "colour": "#8a3a2a"},
+    "roof": {"name": "tar and gravel", "colour": "#7b746a"},
+    "prompt": "Frank Lloyd Wright Usonian house, one storey of red brick and horizontal cypress boards, flat roof with a deep thin overhang, glass doors to the garden, a carport, trees"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "flat"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 0.8,
+        "what": "the flat roof cantilevers far out",
+        "what_zh": "平屋顶远挑"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      },
+      {
+        "measure": "window_wide",
+        "min": 3,
+        "what": "long clerestory bands",
+        "what_zh": "长条高侧窗"
+      },
+      {
+        "measure": "plinth_height",
+        "max": 0.2,
+        "what": "on the ground, no base",
+        "what_zh": "贴地，没有台基"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.25,
+        "what": "glass doors to the garden",
+        "what_zh": "朝花园的玻璃门"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 1,
+    "size_min": 10,
+    "size_max": 30,
+    "what": "a one-storey house in an L round a garden",
+    "what_zh": "围着花园成 L 形的一层住宅"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "composition",
+        "name": "two wings in an L at the hearth",
+        "mode": "major_minor",
+        "share": 0.45,
+        "storeys": 1,
+        "shift": 0
+      },
+      {
+        "op": "long_window",
+        "name": "a high clerestory band to the street",
+        "on": "N",
+        "height": 0.6,
+        "width": 0.85,
+        "at": "top",
+        "reveal": 0.1
+      },
+      {
+        "op": "brick_bond",
+        "name": "a brick hearth and walls",
+        "bond": "stretcher",
+        "course": 0.3,
+        "levels": "ground"
+      }
+    ]
+  }
+}

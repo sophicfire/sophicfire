@@ -1,0 +1,101 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "drone",
+ "about": {
+  "name": "Multirotor drone",
+  "name_zh": "多旋翼无人机",
+  "family": "aircraft",
+  "group": "aircraft",
+  "aliases": [
+   "quadcopter",
+   "quadrotor",
+   "UAV",
+   "无人机",
+   "四旋翼"
+  ],
+  "summary": "A small flat body with four arms, a motor and propeller at each end, no people.",
+  "summary_zh": "小扁机身伸出四根臂，每根末端一个电机和螺旋桨，不载人。",
+  "features": [
+   "four or more rotors on arms",
+   "a small flat body",
+   "no people",
+   "under a metre across"
+  ],
+  "features_zh": [
+   "四个或更多旋翼在臂上",
+   "机身小而扁",
+   "不载人",
+   "宽 < 1 米"
+  ],
+  "differs_from": [
+   "against helicopter: many small rotors, no tail rotor, no cabin"
+  ],
+  "keywords": [
+   "drone",
+   "quadcopter",
+   "无人机"
+  ],
+  "references": [],
+  "test": "motor to motor 0.45 m, 0.24 m propellers",
+  "test_zh": "对角电机距 0.45 米，螺旋桨 0.24 米"
+ },
+ "package": {
+  "form": "drone",
+  "length": 0.48,
+  "width": 0.48,
+  "height": 0.16,
+  "fuselage_d": 0.07,
+  "span": 0,
+  "rotor_d": 0.24,
+  "rotors": 4,
+  "rotor_h": 0.09,
+  "arm": 0.225,
+  "gear": 0.06,
+  "engines": 4,
+  "rows": 0,
+  "seats": [
+   0
+  ],
+  "posture": "none",
+  "power_place": "floor",
+  "power": [
+   0.14,
+   0.07,
+   0.04
+  ],
+  "luggage_place": "none"
+ },
+ "rules": {
+  "main": "length",
+  "span_follows": 0.0
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "rotors",
+    "min": 4,
+    "what": "four rotors or more",
+    "what_zh": "≥ 4 个旋翼"
+   },
+   {
+    "measure": "people",
+    "max": 0,
+    "what": "no people",
+    "what_zh": "不载人"
+   },
+   {
+    "measure": "length",
+    "max": 1.0,
+    "what": "under a metre",
+    "what_zh": "< 1 米"
+   },
+   {
+    "measure": "rotor_length",
+    "min": 0.35,
+    "max": 0.7,
+    "what": "each rotor a third to two thirds of the whole",
+    "what_zh": "每个旋翼为整体的 1/3 到 2/3"
+   }
+  ]
+ }
+}

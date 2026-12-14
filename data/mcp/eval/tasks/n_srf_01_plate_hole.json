@@ -1,0 +1,43 @@
+{
+ "id": "n_srf_01_plate_hole",
+ "category": "curves_surfaces",
+ "source": "new (batch 30)",
+ "prompt": "A flat surface (not a solid): a rectangle 20 x 10 from the origin with a round hole of radius 2 at 10,5.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": false,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     20,
+     10,
+     0
+    ],
+    "tol": 0.01,
+    "area": {
+     "value": 187.4336293856408,
+     "rel": 0.001
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Rectangle 0,0,0 20,10,0",
+  "Circle 10,5,0 2",
+  "SelAll",
+  "PlanarSrf"
+ ]
+}

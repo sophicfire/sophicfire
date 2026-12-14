@@ -1,0 +1,197 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "A": [
+     {
+      "p": [-20, -6, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [20, 6, 24]
+     }
+    ]
+   },
+   "props": {
+    "metres": "A,B",
+    "name": "south"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "A": [
+     {
+      "p": [-20, 22, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [20, 34, 45]
+     }
+    ]
+   },
+   "props": {
+    "metres": "A,B",
+    "name": "north"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "env.sunlight_code",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Day": [
+     {
+      "t": "dahan"
+     }
+    ],
+    "Spacing": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "metres": "Spacing",
+    "name": "sun"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "attr.code",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Code": [
+     {
+      "t": "# each fin's angle and depth from the window's hours of sun\n@rot = fit(@sun_hours, 0, 6, 0, 60)\n@scale:vector = vec(fit(@sun_hours, 0, 6, 0.8, 1.2), 1, 1)\n@colour = @sun_hours\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "point"
+     }
+    ]
+   },
+   "props": {
+    "name": "turn"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 0.80000000000000004
+     }
+    ],
+    "Y": [
+     {
+      "n": 0.059999999999999998
+     }
+    ],
+    "Z": [
+     {
+      "n": 2.6000000000000001
+     }
+    ]
+   },
+   "props": {
+    "metres": "X,Y,Z",
+    "name": "fin"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "scatter.copy",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Normal": [
+     {
+      "t": "facing"
+     }
+    ],
+    "Orient": [
+     {
+      "t": "upright"
+     }
+    ]
+   },
+   "props": {
+    "name": "fins"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Box",
+   "to": 3,
+   "in": "Buildings"
+  },
+  {
+   "from": 2,
+   "out": "Box",
+   "to": 3,
+   "in": "Buildings"
+  },
+  {
+   "from": 3,
+   "out": "Windows",
+   "to": 4,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Mesh",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Geometry",
+   "to": 6,
+   "in": "Points"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Buildings and sun",
+   "members": [1, 2, 3],
+   "note": "Two slabs, the north one taller; a point every 2 m on each floor of each facade with @sun_hours and @facing.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Angle from the hours",
+   "members": [4],
+   "note": "Element Code: @rot 0-60 degrees and a deeper fin (@scale's X) where the sun is long; @colour the hours.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Fins",
+   "members": [5, 6],
+   "note": "A 0.8 x 0.06 x 2.6 m fin copied to every point, standing up, facing out along @facing, turned by @rot: one mesh, coloured blue (short sun) to red.",
+   "colour": "#9db6d8"
+  }
+ ]
+}

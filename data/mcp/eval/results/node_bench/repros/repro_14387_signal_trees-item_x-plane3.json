@@ -1,0 +1,400 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "trees.item",
+  "x.plane3"
+ ],
+ "case_global": 14387,
+ "seed": 1,
+ "shrink_tries": 18,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "x.plane3",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 4,
+     "kind": "trees.item",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {},
+     "mods": {
+      "in": {
+       "Tree": [
+        "graft"
+       ],
+       "Wrap": [
+        "flatten"
+       ]
+      }
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Line AC",
+     "to": 4,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "A",
+    "v": "inf"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "x.plane3",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 2,
+     "kind": "shape.enneper",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Plane": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "Size": [],
+      "V Count": [
+       {
+        "n": 1000000000.0
+       },
+       {
+        "n": 0.001
+       },
+       {
+        "n": 2.5
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Size": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 3,
+     "kind": "morph.twistedbox",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Corner B": [
+       {
+        "p": [
+         2.5,
+         7.0,
+         0
+        ]
+       }
+      ],
+      "Corner C": [
+       {
+        "p": [
+         -1e-09,
+         100.0,
+         0
+        ]
+       }
+      ],
+      "Corner E": [
+       {
+        "p": [
+         -1e+300,
+         100.0,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Corner D": [
+        "simplify"
+       ],
+       "Corner G": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 4,
+     "kind": "trees.item",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Index": [
+       {
+        "i": 1099511627776
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Tree": [
+        "graft"
+       ],
+       "Wrap": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 5,
+     "kind": "tree.merge",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "n": 3.0
+       }
+      ],
+      "C": [
+       {
+        "n": -1e+300
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "sf.shape_in_brep",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Shape": [
+       {
+        "n": -1e+300
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "curve.biarc",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Start Tangent": [
+       {
+        "v": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "End Tangent": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 8,
+     "kind": "list.duplicate",
+     "x": 1540,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "List": [
+       {
+        "n": 2.5
+       }
+      ]
+     }
+    },
+    {
+     "id": 9,
+     "kind": "x.region_difference",
+     "x": 1760,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Line AB",
+     "to": 2,
+     "in": "Size"
+    },
+    {
+     "from": 1,
+     "out": "Point",
+     "to": 2,
+     "in": "U Count"
+    },
+    {
+     "from": 1,
+     "out": "Line BC",
+     "to": 2,
+     "in": "Mesh"
+    },
+    {
+     "from": 1,
+     "out": "Point",
+     "to": 3,
+     "in": "Corner A"
+    },
+    {
+     "from": 1,
+     "out": "Point",
+     "to": 3,
+     "in": "Corner E"
+    },
+    {
+     "from": 1,
+     "out": "Point",
+     "to": 3,
+     "in": "Corner F"
+    },
+    {
+     "from": 1,
+     "out": "Point",
+     "to": 3,
+     "in": "Corner H"
+    },
+    {
+     "from": 1,
+     "out": "Point",
+     "to": 4,
+     "in": "Tree"
+    },
+    {
+     "from": 1,
+     "out": "Line AC",
+     "to": 4,
+     "in": "Path"
+    },
+    {
+     "from": 4,
+     "out": "Item",
+     "to": 5,
+     "in": "A"
+    },
+    {
+     "from": 3,
+     "out": "Box",
+     "to": 5,
+     "in": "C"
+    },
+    {
+     "from": 3,
+     "out": "Box",
+     "to": 5,
+     "in": "F"
+    },
+    {
+     "from": 1,
+     "out": "Line BC",
+     "to": 6,
+     "in": "Solid"
+    },
+    {
+     "from": 1,
+     "out": "Line BC",
+     "to": 6,
+     "in": "Shape"
+    },
+    {
+     "from": 1,
+     "out": "Line AB",
+     "to": 7,
+     "in": "Start Tangent"
+    },
+    {
+     "from": 1,
+     "out": "Point",
+     "to": 7,
+     "in": "End"
+    },
+    {
+     "from": 7,
+     "out": "First Arc",
+     "to": 8,
+     "in": "Keep Order"
+    },
+    {
+     "from": 1,
+     "out": "Line BC",
+     "to": 9,
+     "in": "A"
+    },
+    {
+     "from": 4,
+     "out": "Item",
+     "to": 9,
+     "in": "B"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "A",
+    "v": "inf"
+   },
+   {
+    "node": 1,
+    "input": "B",
+    "v": "nans"
+   },
+   {
+    "node": 2,
+    "input": "Extent",
+    "v": "-inf"
+   }
+  ]
+ }
+}

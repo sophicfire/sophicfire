@@ -1,0 +1,144 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 4
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "columns"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 2
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "storeys"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "seed"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "tile.wfc",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Rules": [
+     {
+      "t": "facade"
+     }
+    ]
+   },
+   "props": {
+    "name": "facade"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "panel",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "report"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Columns"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Rows"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Seed"
+  },
+  {
+   "from": 4,
+   "out": "Report",
+   "to": 5,
+   "in": "Data"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Facade by rules",
+   "members": [1, 2, 3, 4, 5],
+   "note": "Columns of bays, storeys, a seed; the panel says how it went (or where it ran out of tiles).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

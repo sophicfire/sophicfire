@@ -1,0 +1,28 @@
+{
+ "id": "n_org_04_delete_curves",
+ "category": "organising",
+ "source": "new (batch 30)",
+ "prompt": "The model has two solids and three construction curves. Delete all the curves, keep the solids.",
+ "setup": [
+  "Box 0,0,0 10,10,0 10",
+  "Line 0,0,0 50,0,0",
+  "Sphere 30,0,5 5",
+  "Circle 0,30,0 5",
+  "Polyline 0,0,0 10,10,0 20,0,0 Enter",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "kinds": {
+   "Brep": 2,
+   "curve": 0
+  }
+ },
+ "reference": [
+  "SelCrv",
+  "Delete"
+ ]
+}

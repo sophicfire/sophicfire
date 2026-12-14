@@ -1,0 +1,226 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "francesco-borromini",
+  "parent": "baroque",
+  "about": {
+    "name": "Francesco Borromini",
+    "name_zh": "弗朗切斯科·博罗米尼",
+    "aliases": [
+      "Borromini",
+      "Francesco Castelli",
+      "博罗米尼",
+      "波洛米尼"
+    ],
+    "period": "1634-1667",
+    "region": "Rome, Italy",
+    "summary": "Walls that ripple in and out, plans built from triangles and stars, cut-off corners, a spiralling lantern; mostly white inside, brick and stucco outside.",
+    "summary_zh": "墙面一进一出地起伏，平面由三角形和星形生成，切角，螺旋形的采光亭；室内多为白色，外面是砖和灰泥。",
+    "differs": "Walls that ripple in and out several times along each face, corners cut off, and a small spiralling lantern on top. Against Bernini the wall does not make one embracing curve but many waves; against Baroque in general the cut corners and the rippling on every face are his.",
+    "differs_zh": "墙沿每个面一进一出地起伏好几次，转角切掉，顶上一个小的螺旋灯笼。和贝尼尼比，墙不是一个环抱的弯，而是好几道波；和一般巴洛克比，切角和每个面都起伏是他的。",
+    "principles": [
+      "Generate the plan from geometry (triangles, circles, stars), not from the orders.",
+      "The wall is one continuous surface that bends, concave and convex in turn.",
+      "Cut corners and fill them with niches; let mouldings run on without breaking.",
+      "Cheap materials (brick, stucco) worked with great precision, colour kept to white."
+    ],
+    "architects": [
+      "Francesco Borromini"
+    ],
+    "keywords": [
+      "borromini",
+      "san carlino",
+      "sant'ivo",
+      "undulating facade",
+      "博罗米尼",
+      "四泉圣卡罗教堂",
+      "圣伊沃教堂",
+      "波浪立面"
+    ],
+    "related": [
+      "baroque",
+      "gian-lorenzo-bernini",
+      "rococo",
+      "mannerist"
+    ],
+    "works": [
+      {
+        "name": "San Carlo alle Quattro Fontane",
+        "year": "1641-1667",
+        "place": "Rome",
+        "features": [
+          "A tiny church on a street corner, its two-storey front waving concave-convex-concave, an oval dome inside covered in deep coffers"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "cut_corner",
+                "name": "a cut corner with a fountain niche",
+                "corner": "SE",
+                "size": 0.12
+              },
+              {
+                "op": "undulating_wall",
+                "name": "a front waving concave-convex-concave",
+                "on": "front",
+                "amplitude": 1.5,
+                "waves": 1.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sant'Ivo alla Sapienza",
+        "year": "1660",
+        "place": "Rome",
+        "features": [
+          "A star-shaped church at the end of a courtyard, its dome stepped outside and topped by a spiralling lantern"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "dome",
+                "name": "a stepped dome with a spiral lantern",
+                "size": 0.5,
+                "drum": 2.0,
+                "lantern": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Oratory of the Filippini",
+        "year": "1650",
+        "place": "Rome",
+        "features": [
+          "A finely laid brick front curving inwards, pilasters and window frames in the same brick, a pediment bent in two directions"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "fine pale brick",
+              "colour": "#c4835e"
+            },
+            "trim": {
+              "name": "brick",
+              "colour": "#b9764f"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "undulating_wall",
+                "name": "a gently concave brick front",
+                "on": "front",
+                "amplitude": 1.0,
+                "waves": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sant'Agnese in Agone",
+        "year": "1657",
+        "place": "Rome",
+        "features": [
+          "A concave church front between two bell towers, a high drum and dome pulled forward to the square"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of Roman Baroque architecture and geometric analyses of the plans (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.2,
+    "window_shape": 2.3
+  },
+  "composition": {
+    "ends": "piers",
+    "corners": "solid",
+    "window_ratio": 0.26
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": [
+      "composite",
+      "pilaster",
+      "entablature",
+      "cornice",
+      "window-surround"
+    ],
+    "_gaps": [
+      "undulating concave-convex walls",
+      "cut corners with niches",
+      "spiral lantern",
+      "plans generated from triangles and stars"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "warm stucco and brick",
+      "colour": "#d4b48c"
+    },
+    "trim": {
+      "name": "white stucco",
+      "colour": "#f0e9dc"
+    },
+    "prompt": "Borromini church front waving in and out, warm brick and stucco, white mouldings running without a break, narrow Roman street light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "skew_share",
+        "min": 0.3,
+        "what": "walls rippling off the axes",
+        "what_zh": "墙偏离轴线起伏"
+      },
+      {
+        "measure": "opening_variety",
+        "min": 0.8,
+        "what": "openings of many sizes",
+        "what_zh": "大小不一的开口"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.5,
+        "what": "on a base",
+        "what_zh": "坐在基座上"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.35,
+        "what": "more wall than window",
+        "what_zh": "墙多于窗"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "cut_corner",
+        "name": "corners cut off",
+        "corner": "all",
+        "size": 0.12
+      },
+      {
+        "op": "undulating_wall",
+        "name": "walls rippling in and out",
+        "on": "all",
+        "amplitude": 1.5,
+        "waves": 3
+      },
+      {
+        "op": "dome",
+        "name": "a small spiralling lantern",
+        "size": 0.25,
+        "drum": 3.0,
+        "lantern": true
+      }
+    ]
+  }
+}

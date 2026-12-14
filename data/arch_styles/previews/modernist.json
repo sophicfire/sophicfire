@@ -1,0 +1,13 @@
+{
+ "id": "modernist",
+ "hash": "1a9c4ec0c27cff0d",
+ "name": "Modernist (pilotis and ribbon windows)",
+ "name_zh": "现代主义（底层架空、带形窗）",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit modernist: 4 of 4 pass\n  pass pilotis 1 (at least 0.5) - lifted on columns\n  pass window_wide 14.3 (at least 3) - ribbon windows\n  pass roof_pitch 0 (at most 3) - a flat roof\n  pass eave_overhang 0 (at most 0.3) - no ornament and no cornice\n",
+ "seconds": 0
+}

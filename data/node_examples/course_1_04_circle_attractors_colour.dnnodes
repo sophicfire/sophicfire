@@ -1,0 +1,380 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 36
+     }
+    ]
+   },
+   "props": {
+    "name": "count_x"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 37
+     }
+    ]
+   },
+   "props": {
+    "name": "count_y"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "grid.square",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "X": [
+     {
+      "n": 6.2999999999999998
+     },
+     {
+      "n": 18.399999999999999
+     },
+     {
+      "n": 30.199999999999999
+     },
+     {
+      "n": 12.6
+     },
+     {
+      "n": 28.100000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 30.300000000000001
+     },
+     {
+      "n": 20.600000000000001
+     },
+     {
+      "n": 8.4000000000000004
+     },
+     {
+      "n": 6.2000000000000002
+     },
+     {
+      "n": 30.699999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "attractors"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "vec.closest",
+   "x": 520,
+   "y": 608,
+   "props": {
+    "name": "nearest"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 16
+     }
+    ]
+   },
+   "props": {
+    "name": "divider"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "math.divide",
+   "x": 780,
+   "y": 608,
+   "props": {
+    "name": "radius"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "crv.circle",
+   "x": 1040,
+   "y": 1516,
+   "props": {
+    "name": "circles"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "math.bounds",
+   "x": 1040,
+   "y": 1666,
+   "mods": {
+    "in": {
+     "Numbers": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "range"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "colour.gradient",
+   "x": 1300,
+   "y": 1516,
+   "values": {
+    "Colours": [
+     {
+      "c": "#f33900"
+     },
+     {
+      "c": "#ec1b3c"
+     },
+     {
+      "c": "#d20076"
+     },
+     {
+      "c": "#670078"
+     },
+     {
+      "c": "#2748a1"
+     },
+     {
+      "c": "#01c0e5"
+     },
+     {
+      "c": "#12b25a"
+     },
+     {
+      "c": "#4fba08"
+     },
+     {
+      "c": "#dced20"
+     },
+     {
+      "c": "#f79f14"
+     },
+     {
+      "c": "#f33900"
+     }
+    ]
+   },
+   "props": {
+    "name": "gradient"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "disp.custom_preview",
+   "x": 1560,
+   "y": 1516,
+   "props": {
+    "name": "coloured"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent X"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent Y"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 6,
+   "in": "Point"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 6,
+   "in": "Points"
+  },
+  {
+   "from": 6,
+   "out": "Distance",
+   "to": 8,
+   "in": "A"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 9,
+   "in": "Plane"
+  },
+  {
+   "from": 8,
+   "out": "Result",
+   "to": 9,
+   "in": "Radius"
+  },
+  {
+   "from": 8,
+   "out": "Result",
+   "to": 10,
+   "in": "Numbers"
+  },
+  {
+   "from": 10,
+   "out": "Start",
+   "to": 11,
+   "in": "Lower Limit"
+  },
+  {
+   "from": 10,
+   "out": "End",
+   "to": 11,
+   "in": "Upper Limit"
+  },
+  {
+   "from": 8,
+   "out": "Result",
+   "to": 11,
+   "in": "Parameter"
+  },
+  {
+   "from": 9,
+   "out": "Circle",
+   "to": 12,
+   "in": "Geometry"
+  },
+  {
+   "from": 11,
+   "out": "Colour",
+   "to": 12,
+   "in": "Colour"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Grid",
+   "members": [1, 2, 3, 4],
+   "note": "Cell size and cells across and up.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Attractors",
+   "members": [5, 6, 7, 8],
+   "note": "Distance to the nearest attractor over the divider is the radius.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Colour",
+   "members": [9, 10, 11, 12],
+   "note": "Bounds of all radii set the gradient's ends; each circle takes the colour at its radius. Bake keeps the colours.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

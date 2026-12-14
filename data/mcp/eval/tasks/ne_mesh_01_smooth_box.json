@@ -1,0 +1,124 @@
+{
+ "id": "ne_mesh_01_smooth_box",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a box mesh from (0,0,0) to (20,20,20) with one quad on each side, smoothed by two levels of Catmull-Clark subdivision (each level splits every face into four). Bake only the smoothed mesh: one closed mesh of 96 quads.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "label": "closed smooth mesh, 96 faces, inside the box",
+    "kind": "Mesh",
+    "faces": 96,
+    "closed": true,
+    "min_range": [
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "max_range": [
+     [
+      14,
+      20
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      14,
+      20
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.box"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "X",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Y",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Z",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.catmull_clark"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Level",
+    "value": "2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Mesh",
+    "to": 2,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ],
+    "out": "Mesh"
+   }
+  }
+ ]
+}

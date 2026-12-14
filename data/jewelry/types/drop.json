@@ -1,0 +1,33 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "drop",
+ "family": "earrings",
+ "entry": "drop",
+ "group": "other-types",
+ "params": {
+  "metal": "18KW",
+  "top": 3.5,
+  "drop": 6.0,
+  "drop_length": 9.0
+ },
+ "parts": [
+  {
+   "part": "drop",
+   "kind": "move",
+   "made_by": "Gem, Bezel, (torus)",
+   "move": {
+    "move": "drop",
+    "top": "$top",
+    "size": "$drop",
+    "length": "$drop_length"
+   },
+   "relation": "a small stone at the ear, a jump ring, a pear twice as long hanging below"
+  },
+  {
+   "part": "post",
+   "kind": "post",
+   "made_by": "(cylinder) + butterfly back",
+   "relation": "a post and butterfly behind the top stone"
+  }
+ ]
+}

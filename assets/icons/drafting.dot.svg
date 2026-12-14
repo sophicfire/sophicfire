@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Dot: an ink rounded box with a white 1 in it -->
+  <rect x="4.5" y="5.5" width="15" height="13" rx="3.2" fill="#2B2F36"/><text x="12" y="16.3" font-family="Helvetica, Arial" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+</svg>

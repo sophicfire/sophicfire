@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshBox: the Box shape in light grey, each side covered by an ink grid of faces -->
+  <path d="M5 15.5 L12 19 L19 15.5 V7.5 L12 4 L5 7.5 Z" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M7.33 6.33 L14.33 9.83 M9.67 5.17 L16.67 8.67 M7.33 8.67 L14.33 5.17 M9.67 9.83 L16.67 6.33 M7.33 8.67 L7.33 16.67 M9.67 9.83 L9.67 17.83 M5 10.17 L12 13.67 M5 12.83 L12 16.33 M14.33 9.83 L14.33 17.83 M16.67 8.67 L16.67 16.67 M12 13.67 L19 10.17 M12 16.33 L19 12.83" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M5 7.5 L12 11 L19 7.5 M12 11 V19" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

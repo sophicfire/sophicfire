@@ -1,0 +1,179 @@
+{
+ "id": "i_prod_01_place_three",
+ "category": "product",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has a base plate (200 x 100 x 5 at the origin) and three loose parts: a box 30 x 30 x 20, a cylinder 30 across and 25 tall, and a flat box 40 x 20 x 10. Place the three parts on the plate: standing on its top, in a row along X in that order (box, cylinder, flat box), 10 apart from each other, the row centred on the plate both ways. Their sizes do not change and the plate does not move.",
+ "setup": [
+  "Box 0,0,0 200,100,0 5",
+  "Box 300,0,40 330,30,40 20",
+  "Cylinder 400,50,10 15 25",
+  "Box 500,0,-20 540,20,-20 10",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 4,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "plate unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     200,
+     100,
+     5
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box at x 40..70, centred on y 50, on z 5",
+    "min": [
+     40,
+     35,
+     5
+    ],
+    "size": [
+     30,
+     30,
+     20
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder centred at 95,50 on z 5",
+    "min": [
+     80,
+     35,
+     5
+    ],
+    "size": [
+     30,
+     30,
+     25
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "flat box at x 120..160, centred on y 50, on z 5",
+    "min": [
+     120,
+     40,
+     5
+    ],
+    "size": [
+     40,
+     20,
+     10
+    ],
+    "tol": 0.01
+   }
+  ],
+  "gaps": [
+   {
+    "label": "10 between neighbours",
+    "a": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       29,
+       41
+      ],
+      null,
+      [
+       9,
+       26
+      ]
+     ]
+    },
+    "b": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       29,
+       41
+      ],
+      null,
+      [
+       9,
+       26
+      ]
+     ]
+    },
+    "distance": [
+     9.99,
+     10.01
+    ],
+    "state": "clear",
+    "count": [
+     2,
+     2
+    ]
+   },
+   {
+    "label": "each part rests on the plate",
+    "a": {
+     "size": [
+      200,
+      100,
+      5
+     ],
+     "tol": 0.01
+    },
+    "b": {
+     "kind": "Brep"
+    },
+    "state": "touch",
+    "count": [
+     3,
+     3
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 300,0,40 40,35,5",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 400,50,10 95,50,5",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 500,0,-20 120,40,5"
+ ]
+}

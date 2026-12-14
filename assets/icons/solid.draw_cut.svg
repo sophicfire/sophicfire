@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DrawCut (card DCUT): a white block with a red rectangle drawn flat on its top face and a pen still on its corner: a shape drawn on a face, ready to cut (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M3.5 12.5 L12 16.75 L12 22 L3.5 17.75 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 16.75 L20.5 12.5 L20.5 17.75 L12 22 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M3.5 12.5 L12 8.25 L20.5 12.5 L12 16.75 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M8 12.5 L12 10.5 L16 12.5 L12 14.5 Z" fill="none" stroke="#E8472B" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 12.5 L21 3.5" fill="none" stroke="#17191C" stroke-width="1.6" stroke-linecap="round"/><path d="M16 12.5 L16.9 10.2 L17.9 10.8 Z" fill="#E8472B" stroke="#17191C" stroke-width="0.6" stroke-linejoin="round"/>
+</svg>

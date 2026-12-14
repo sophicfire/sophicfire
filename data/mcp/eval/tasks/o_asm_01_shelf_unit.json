@@ -1,0 +1,179 @@
+{
+ "id": "o_asm_01_shelf_unit",
+ "category": "product",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A shelf unit from 18 mm boards, each board a separate closed solid, in the box from 0,0,0 to 800,400,1800: two sides 1800 high and 400 deep, and shelves 400 deep fitted between the sides (one on z 0, one flush with the sides' tops, the others in between) so that no gap between neighbouring shelves is more than 350. Boards touch but do not overlap.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "bbox": {
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    800,
+    400,
+    1800
+   ],
+   "tol": 0.05
+  },
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "side",
+    "count": 2,
+    "size": [
+     18,
+     400,
+     1800
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "bottom shelf",
+    "size": [
+     764,
+     400,
+     18
+    ],
+    "min": [
+     18,
+     0,
+     0
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "top shelf",
+    "size": [
+     764,
+     400,
+     18
+    ],
+    "min": [
+     18,
+     0,
+     1782
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelves in between",
+    "count": [
+     4,
+     null
+    ],
+    "count_all": true,
+    "size": [
+     764,
+     400,
+     18
+    ],
+    "tol": 0.05
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "closed": true
+    },
+    "count": [
+     8,
+     null
+    ],
+    "label": "every board closed"
+   }
+  ],
+  "gaps": [
+   {
+    "label": "shelves 0.5..350 apart (neighbours)",
+    "a": {
+     "size": [
+      764,
+      400,
+      18
+     ],
+     "tol": 0.05
+    },
+    "b": {
+     "size": [
+      764,
+      400,
+      18
+     ],
+     "tol": 0.05
+    },
+    "distance": [
+     0.5,
+     350
+    ],
+    "count": [
+     5,
+     null
+    ]
+   },
+   {
+    "label": "each shelf touches both sides",
+    "a": {
+     "size": [
+      764,
+      400,
+      18
+     ],
+     "tol": 0.05
+    },
+    "b": {
+     "size": [
+      18,
+      400,
+      1800
+     ],
+     "tol": 0.05
+    },
+    "state": "touch",
+    "count": [
+     12,
+     null
+    ]
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 0,0,0 18,400,0 1800",
+  "Box 782,0,0 800,400,0 1800",
+  "Box 18,0,0 782,400,0 18",
+  "Box 18,0,356.4 782,400,356.4 18",
+  "Box 18,0,712.8 782,400,712.8 18",
+  "Box 18,0,1069.2 782,400,1069.2 18",
+  "Box 18,0,1425.6 782,400,1425.6 18",
+  "Box 18,0,1782 782,400,1782 18"
+ ],
+ "wrong": [
+  "Box 0,0,0 18,400,0 1800",
+  "Box 782,0,0 800,400,0 1800",
+  "Box 18,0,0 782,400,0 18",
+  "Box 18,0,445.5 782,400,445.5 18",
+  "Box 18,0,891 782,400,891 18",
+  "Box 18,0,1336.5 782,400,1336.5 18",
+  "Box 18,0,1782 782,400,1782 18"
+ ]
+}

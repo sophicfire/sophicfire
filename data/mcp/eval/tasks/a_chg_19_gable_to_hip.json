@@ -1,0 +1,241 @@
+{
+ "id": "a_chg_19_gable_to_hip",
+ "category": "architecture",
+ "aspect": "composition",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This one-storey house (14000 x 6000, +Y is north) is modelled with DNURBS's architecture objects: walls, rooms, doors and windows. Its three rooms lie in a row from west to east: Living, Study, Bedroom. It has a gable roof. Turn it into a hip roof with the same pitch and overhang.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 1,
+    "storey_height": 3000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      14000,
+      6000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      5000,
+      200
+     ],
+     [
+      5000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      10000,
+      200
+     ],
+     [
+      10000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     2500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Study",
+    "use": "study",
+    "at": [
+     7500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bedroom",
+    "use": "bedroom",
+    "at": [
+     12000,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Living",
+    "side": "S",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Living",
+     "Study"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Study",
+     "Bedroom"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "S",
+    "wwr": 0.3,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "N",
+    "wwr": 0.4,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "roof",
+    "type": "gable",
+    "pitch": 30,
+    "overhang": 500
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "objects[kind=roof].params.type",
+    "is": "hip"
+   },
+   {
+    "path": "objects[kind=roof]#",
+    "range": [
+     1,
+     1
+    ]
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "objects[kind=roof].params.pitch"
+   },
+   {
+    "path": "objects[kind=roof].params.overhang"
+   },
+   {
+    "path": "rooms[*].area_m2",
+    "except": [],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup"
+   },
+   {
+    "path": "summary.windows"
+   },
+   {
+    "path": "summary.walls_box.size",
+    "label": "the outside size of the building as after the setup"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "kind": "roof",
+    "params": {
+     "type": "hip"
+    }
+   }
+  }
+ ],
+ "reference_plain": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     21
+    ]
+   }
+  },
+  "ArchSet Type=hip"
+ ],
+ "wrong": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "kind": "roof",
+    "params": {
+     "type": "hip",
+     "pitch": 45
+    }
+   }
+  }
+ ],
+ "notes": "Wrong: a hip roof, but steeper (45 degrees)."
+}

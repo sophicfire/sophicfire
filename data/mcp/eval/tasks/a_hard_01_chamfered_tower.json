@@ -1,0 +1,152 @@
+{
+ "id": "a_hard_01_chamfered_tower",
+ "judgement": true,
+ "prompt": "A hard-surface tower massing: one closed solid, 24000 x 24000 in plan from the origin and 60000 high on z 0, with crisp chamfers: its four upright corners chamfered 4000 along each side (upright faces at 45 degrees across the corners) and the whole top edge all round chamfered by about 2000 with faces sloping at 45 degrees, leaving a flat roof.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "chamfered tower",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     24000,
+     24000,
+     60000
+    ],
+    "tol": 2,
+    "has_faces": [
+     {
+      "label": "four upright corner chamfers at 45 degrees",
+      "type": "plane",
+      "pitch": [
+       89.9,
+       90
+      ],
+      "normal": [
+       1,
+       1,
+       0
+      ],
+      "count": 2,
+      "size_range": [
+       [
+        3990,
+        4010
+       ],
+       [
+        3990,
+        4010
+       ],
+       [
+        55000,
+        null
+       ]
+      ]
+     },
+     {
+      "type": "plane",
+      "pitch": [
+       89.9,
+       90
+      ],
+      "normal": [
+       1,
+       -1,
+       0
+      ],
+      "count": 2,
+      "size_range": [
+       [
+        3990,
+        4010
+       ],
+       [
+        3990,
+        4010
+       ],
+       [
+        55000,
+        null
+       ]
+      ]
+     },
+     {
+      "label": "sloping top chamfers at 45 degrees",
+      "type": "plane",
+      "pitch": [
+       44.5,
+       45.5
+      ],
+      "count": [
+       4,
+       null
+      ]
+     },
+     {
+      "label": "a flat roof",
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center_range": [
+       null,
+       null,
+       [
+        59999.5,
+        60000.5
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 4000,0,0 20000,0,0 24000,4000,0 24000,20000,0 20000,24000,0 4000,24000,0 0,20000,0 0,4000,0 Close",
+  "Polyline 4000,0,58000 20000,0,58000 24000,4000,58000 24000,20000,58000 20000,24000,58000 4000,24000,58000 0,20000,58000 0,4000,58000 Close",
+  "Polyline 5171.5729,2000,60000 18828.4271,2000,60000 22000,5171.5729,60000 22000,18828.4271,60000 18828.4271,22000,60000 5171.5729,22000,60000 2000,18828.4271,60000 2000,5171.5729,60000 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "Loft Style=Straight",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Cap"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

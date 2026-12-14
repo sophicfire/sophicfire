@@ -1,0 +1,13 @@
+{
+ "id": "scandinavian",
+ "hash": "3211e0afb757ec4a",
+ "name": "Scandinavian vernacular",
+ "name_zh": "斯堪的纳维亚",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.02
+}

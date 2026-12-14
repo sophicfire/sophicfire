@@ -1,0 +1,49 @@
+{
+  "id": "balustrade-classical",
+  "kind": "balustrade",
+  "family": "classical",
+  "name": "Balustrade",
+  "name_zh": "宝瓶栏杆",
+  "describe": "A balustrade of vase balusters between a plinth and a rail, pedestals at intervals (roof edges).",
+  "describe_zh": "宝瓶栏杆：底座和扶手之间一排宝瓶柱，隔一段一个墩（屋顶边）。",
+  "aliases": [
+    "balustrade",
+    "栏杆",
+    "宝瓶栏杆"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "length": {
+      "type": "number",
+      "default": 12,
+      "what": "its run"
+    },
+    "height": {
+      "type": "number",
+      "default": 3,
+      "what": "its height"
+    },
+    "pedestal": {
+      "type": "number",
+      "default": 10,
+      "what": "pedestals about this far apart"
+    }
+  },
+  "instance": [
+    "length"
+  ],
+  "recipe": {
+    "builder": "style.balustrade",
+    "args": {
+      "length": "$length",
+      "height": "$height",
+      "pedestal": "$pedestal"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "frank-lloyd-wright",
+ "hash": "8e3d6c59a15cff09",
+ "name": "Frank Lloyd Wright",
+ "name_zh": "弗兰克·劳埃德·赖特",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit frank-lloyd-wright: 4 of 4 pass\n  pass eave_overhang 2.65 (at least 1.5) - wide low eaves float far out\n  pass roof_pitch 11.6 (at least 5, at most 25) - low hipped roofs\n  pass window_wide 20.5 (at least 2) - bands of windows under the eaves\n  pass cantilever 1.48 (at least 1) - terraces and floors cantilever\n",
+ "seconds": 0
+}

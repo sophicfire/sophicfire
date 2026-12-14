@@ -1,0 +1,17 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data (schema.json).",
+  "id": "root2",
+  "name": "Root-2 rectangle",
+  "name_zh": "√2 矩形",
+  "aliases": ["√2", "sqrt2", "root-2", "1:√2", "din"],
+  "family": "ratio",
+  "summary": "A rectangle whose long side is the diagonal of the square on its short side: sqrt 2, about 1.414. Halved across its long side it gives two rectangles of the same shape.",
+  "summary_zh": "长边等于以短边为边的正方形的对角线：√2，约 1.414。沿长边对半分，得到两个同形的矩形。",
+  "principle": "Draw the square on the short side and swing its diagonal down to the base line: that is the long side.",
+  "ratios": [
+    {"name": "√2", "value": 1.4142135624, "what": "root-2 rectangle"}
+  ],
+  "generate": {"kind": "root", "upto": 2},
+  "sources": ["the dynamic rectangles of Greek geometry, as commonly drawn"],
+  "notes": []
+}

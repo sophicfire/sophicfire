@@ -1,0 +1,157 @@
+{
+ "id": "i_parts_07_hole_row",
+ "category": "parts",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "Drill a row of five through holes of diameter 4 in the bar in the model (100 x 20 x 5 from the origin), on the centre line of its top face, 15 apart, the row centred along the bar. It stays one solid.",
+ "setup": [
+  "Box 0,0,0 100,20,0 5",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     20,
+     5
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 9685.8407,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       null,
+       10,
+       null
+      ],
+      "count": 5,
+      "tol": 0.05,
+      "row": {
+       "spacing": {
+        "value": 15,
+        "tol": 0.05
+       },
+       "axis": "x"
+      },
+      "label": "five d4 holes on y 10, 15 apart"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       50,
+       10,
+       2.5
+      ],
+      "tol": 0.05,
+      "label": "the middle one at x 50 (row centred)"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 20,10,-1 2 7",
+  "Cylinder 35,10,-1 2 7",
+  "Cylinder 50,10,-1 2 7",
+  "Cylinder 65,10,-1 2 7",
+  "Cylinder 80,10,-1 2 7",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 10,10,-1 2 7",
+  "Cylinder 25,10,-1 2 7",
+  "Cylinder 40,10,-1 2 7",
+  "Cylinder 55,10,-1 2 7",
+  "Cylinder 70,10,-1 2 7",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

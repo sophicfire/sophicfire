@@ -1,0 +1,201 @@
+{
+ "id": "ne_srf_04_framed_cells",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a flat 60 x 40 rectangle on the XY plane centred on the origin, divided into 6 x 4 square cells of 10. Turn every cell into a flat frame: the cell with a square opening in its middle, the frame 1.5 wide all round (so each opening is 7 x 7). Bake the 24 frames as surfaces.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 24,
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "area": [
+      50.9,
+      51.1
+     ],
+     "size_range": [
+      [
+       9.99,
+       10.01
+      ],
+      [
+       9.99,
+       10.01
+      ],
+      [
+       -0.01,
+       0.01
+      ]
+     ]
+    },
+    "count": 24,
+    "label": "10 x 10 frames of area 51"
+   }
+  ],
+  "bbox": {
+   "min": [
+    -30,
+    -20,
+    0
+   ],
+   "max": [
+    30,
+    20,
+    0
+   ],
+   "tol": 0.01
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Origin",
+    "value": "-30,-20,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "grid.square"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Size",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Extent X",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Extent Y",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.offset"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Distance",
+    "value": "1.5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "tree.merge"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Plane",
+    "to": 2,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Cells",
+    "to": 3,
+    "in": "Curve",
+    "mods": "flatten,graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Cells",
+    "to": 4,
+    "in": "A",
+    "mods": "flatten,graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Curves",
+    "to": 4,
+    "in": "B"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Tree",
+    "to": 5,
+    "in": "Curves"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     5
+    ]
+   }
+  }
+ ]
+}

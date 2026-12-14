@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- 4ViewZoom, Extents All: a square cut in four, two quarters filled -->
+  <rect x="3" y="3" width="18" height="18" rx="1.5" fill="none" stroke="#2B2F36" stroke-width="1.5"/><path d="M12 3 V21 M3 12 H21" stroke="#2B2F36" stroke-width="1.5"/><rect x="14" y="14" width="5" height="5" fill="#1F6FEB"/><rect x="5" y="5" width="5" height="5" fill="#1F6FEB"/>
+</svg>

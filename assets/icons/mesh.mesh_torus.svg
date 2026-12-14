@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshTorus: the Torus shape in light grey, ink rings round it and cuts across the tube -->
+  <ellipse cx="12" cy="12" rx="10" ry="7.25" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M5 12 A7 4.6 0 0 0 19 12 A7 4.6 0 0 0 5 12 M16.48 11.5 L22 12 M15.17 13.13 L19.07 17.13 M12 13.8 L12 19.25 M8.83 13.13 L4.93 17.13 M7.52 11.5 L2 12 M8.83 9.87 L4.93 6.87 M12 9.2 L12 4.75 M15.17 9.87 L19.07 6.87" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <ellipse cx="12" cy="11.5" rx="3.9" ry="2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+</svg>

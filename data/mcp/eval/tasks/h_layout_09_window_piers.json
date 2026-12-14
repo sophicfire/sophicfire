@@ -1,0 +1,274 @@
+{
+ "id": "h_layout_09_window_piers",
+ "category": "architecture",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A wall 6000 long along X from the origin, 200 thick (y 0..200) and 3000 high, as one solid, with four window openings each 1000 wide and 1200 high with their sills at 900, placed so that the five stretches of wall beside them (the two ends and the three piers between windows) are all the same width.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     6000,
+     200,
+     3000
+    ],
+    "tol": 0.5,
+    "volume": {
+     "value": 2640000000,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       400,
+       0,
+       900
+      ],
+      "max": [
+       400,
+       200,
+       2100
+      ],
+      "count": 1,
+      "tol": 0.5,
+      "label": "window side at x 400"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       1800,
+       0,
+       900
+      ],
+      "max": [
+       1800,
+       200,
+       2100
+      ],
+      "count": 1,
+      "tol": 0.5,
+      "label": "window side at x 1800"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       3200,
+       0,
+       900
+      ],
+      "max": [
+       3200,
+       200,
+       2100
+      ],
+      "count": 1,
+      "tol": 0.5,
+      "label": "window side at x 3200"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       4600,
+       0,
+       900
+      ],
+      "max": [
+       4600,
+       200,
+       2100
+      ],
+      "count": 1,
+      "tol": 0.5,
+      "label": "window side at x 4600"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       1400,
+       0,
+       900
+      ],
+      "max": [
+       1400,
+       200,
+       2100
+      ],
+      "count": 1,
+      "tol": 0.5,
+      "label": "window side at x 1400"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       2800,
+       0,
+       900
+      ],
+      "max": [
+       2800,
+       200,
+       2100
+      ],
+      "count": 1,
+      "tol": 0.5,
+      "label": "window side at x 2800"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       4200,
+       0,
+       900
+      ],
+      "max": [
+       4200,
+       200,
+       2100
+      ],
+      "count": 1,
+      "tol": 0.5,
+      "label": "window side at x 4200"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       5600,
+       0,
+       900
+      ],
+      "max": [
+       5600,
+       200,
+       2100
+      ],
+      "count": 1,
+      "tol": 0.5,
+      "label": "window side at x 5600"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "Piers: (6000 - 4 x 1000) / 5 = 400.",
+ "reference": [
+  "Box 0,0,0 6000,200,0 3000",
+  "Box 400,-10,900 1400,210,900 1200",
+  "Box 1800,-10,900 2800,210,900 1200",
+  "Box 3200,-10,900 4200,210,900 1200",
+  "Box 4600,-10,900 5600,210,900 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 6000,200,0 3000",
+  "Box 250,-10,900 1250,210,900 1200",
+  "Box 1916,-10,900 2916,210,900 1200",
+  "Box 3583,-10,900 4583,210,900 1200",
+  "Box 4750,-10,900 5750,210,900 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

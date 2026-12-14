@@ -1,0 +1,74 @@
+{
+ "id": "o_arch_05_ramp",
+ "category": "architecture",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A wheelchair ramp as one closed solid standing on z 0, rising from the floor to a landing at z 600 (its top surface reaching 600; model only the sloped ramp, not the landing it leads to), 1200 wide, with a slope no steeper than 1 in 12 and no flatter than 1 in 15. Which way it runs is up to you.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "ramp",
+    "min_range": [
+     null,
+     null,
+     [
+      -0.05,
+      0.05
+     ]
+    ],
+    "size_sorted_range": [
+     [
+      599.95,
+      600.05
+     ],
+     [
+      1199.95,
+      1200.05
+     ],
+     [
+      7199.9,
+      9000.1
+     ]
+    ],
+    "volume": [
+     2589408000.0,
+     3243239999.9999995
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 0,0,0 8000,0,0 8000,0,600 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 1200"
+ ],
+ "wrong": [
+  "Polyline 0,0,0 6000,0,0 6000,0,600 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 1200"
+ ]
+}

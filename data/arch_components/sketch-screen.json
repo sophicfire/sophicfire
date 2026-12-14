@@ -1,0 +1,78 @@
+{
+  "id": "sketch-screen",
+  "kind": "screen",
+  "name": "Perforated screen",
+  "name_zh": "镂空板",
+  "describe": "A panel of a Sketch face's shape with a grid of (turned) rectangular holes; SketchScreen makes it.",
+  "describe_zh": "做成草图面形状的板，上面一格一格（可转角）的方孔；SketchScreen 用它。",
+  "params": {
+    "opening_width": {
+      "type": "length",
+      "default": 100,
+      "what": "hole width",
+      "what_zh": "孔宽",
+      "min": 1
+    },
+    "opening_height": {
+      "type": "length",
+      "default": 100,
+      "what": "hole height",
+      "what_zh": "孔高",
+      "min": 1
+    },
+    "column_spacing": {
+      "type": "length",
+      "default": 200,
+      "what": "between hole columns",
+      "what_zh": "孔列距",
+      "min": 1
+    },
+    "row_spacing": {
+      "type": "length",
+      "default": 200,
+      "what": "between hole rows",
+      "what_zh": "孔行距",
+      "min": 1
+    },
+    "angle": {
+      "type": "angle",
+      "default": 45,
+      "what": "the holes turned by",
+      "what_zh": "孔转角"
+    },
+    "thickness": {
+      "type": "length",
+      "default": 20,
+      "what": "panel thickness",
+      "what_zh": "板厚",
+      "min": 1
+    },
+    "location": {
+      "type": "choice",
+      "choices": [
+        "Front",
+        "Middle",
+        "Back"
+      ],
+      "default": "Middle",
+      "what": "where across the face",
+      "what_zh": "在面的哪一侧"
+    }
+  },
+  "instance": [
+    "opening_width",
+    "opening_height"
+  ],
+  "recipe": {
+    "builder": "sketch.screen",
+    "args": {
+      "opening_width": "$opening_width",
+      "opening_height": "$opening_height",
+      "column_spacing": "$column_spacing",
+      "row_spacing": "$row_spacing",
+      "angle": "$angle",
+      "thickness": "$thickness",
+      "location": "$location"
+    }
+  }
+}

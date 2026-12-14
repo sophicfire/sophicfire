@@ -1,0 +1,87 @@
+{
+  "id": "ramp-to-first-floor",
+  "name": "A ramp up the facade",
+  "name_zh": "坡道",
+  "what": "Runs a ramp up along a facade to the first floor.",
+  "what_zh": "沿着立面做一条坡道上到二层。",
+  "found_by": {
+    "effect": [
+      "一条坡道沿着立面慢慢上去",
+      "走着就到了二楼",
+      "a ramp climbing along the facade",
+      "walking up into the building"
+    ],
+    "situation": [
+      "美术馆、学校、公共建筑",
+      "要无障碍的入口",
+      "a gallery, school or public building",
+      "a step-free way in"
+    ],
+    "problem": [
+      "楼梯太突兀",
+      "想让进楼成为一段散步",
+      "stairs feel abrupt",
+      "arrival as a walk"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "long",
+      "public"
+    ],
+    "storeys": [
+      2,
+      8
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "ramp",
+      "width": [
+        2,
+        3
+      ],
+      "to": 1,
+      "slope": [
+        0.07,
+        0.1
+      ]
+    }
+  ],
+  "fixed": [
+    "坡道一跑到底，栏板实心",
+    "one straight run, a solid parapet"
+  ],
+  "pairs_with": [
+    "lifted-on-columns",
+    "single-long-window"
+  ],
+  "conflicts_with": [
+    "street-arcade"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "ramp",
+      "min": 1,
+      "what": "a ramp along the facade",
+      "what_zh": "立面上有坡道"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Carpenter Center for the Visual Arts",
+      "architects": "Le Corbusier",
+      "year": 1963,
+      "learned": "A ramp runs right through the building: arriving is a promenade."
+    }
+  ]
+}

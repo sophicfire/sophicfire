@@ -1,0 +1,48 @@
+{
+ "id": "a45_07_facade_tiles",
+ "category": "arch45",
+ "source": "card 45G (docs/commands/batch45_plan.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里有一栋 28.8 米宽（x 0–28.8 米）、12 米深、18 米高的楼，南立面在 y = 0。用按邻接规则拼块的办法（波函数坍缩）给南立面铺满立面模块：首层是店面和入口，上面几层是住宅的窗和阳台；模块贴在南墙面上。放进模型。",
+ "setup": [
+  "Box 0,0,0 28800,12000,0 18000"
+ ],
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "f",
+      "kind": "tile.wfc",
+      "set": {
+       "Rules": "facade",
+       "Columns": 8,
+       "Rows": 5,
+       "Width": 3600,
+       "Height": 3360,
+       "Seed": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "f"
+    ],
+    "out": "Geometry"
+   }
+  }
+ ]
+}

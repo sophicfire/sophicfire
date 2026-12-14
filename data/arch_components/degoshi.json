@@ -1,0 +1,60 @@
+{
+  "id": "degoshi",
+  "kind": "screen",
+  "family": "japanese",
+  "name": "Projecting lattice (degoshi)",
+  "name_zh": "出格子",
+  "describe": "A projecting lattice (出格子): a shallow box of fine upright slats in front of a window, a small roof board.",
+  "describe_zh": "出格子：窗前凸出的浅框，细密竖条，上面一块小屋檐板。",
+  "aliases": [
+    "degoshi",
+    "出格子"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 303,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 9,
+      "what": "its width"
+    },
+    "height": {
+      "type": "number",
+      "default": 5,
+      "what": "its height"
+    },
+    "projection": {
+      "type": "number",
+      "default": 1,
+      "what": "how far it stands out"
+    },
+    "slat": {
+      "type": "number",
+      "default": 0.1,
+      "what": "a slat"
+    },
+    "spacing": {
+      "type": "number",
+      "default": 0.22,
+      "what": "between slats"
+    }
+  },
+  "instance": [
+    "width"
+  ],
+  "recipe": {
+    "builder": "style.degoshi",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "projection": "$projection",
+      "slat": "$slat",
+      "spacing": "$spacing"
+    }
+  }
+}

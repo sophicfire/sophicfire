@@ -1,0 +1,90 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes. A deep void: SubD-free here (an ellipsoid carved and the rim filleted); after batch 54 the void's rim can be an SDF smooth difference (第 54 批之后改用 SDF).",
+  "id": "mirror-void",
+  "parent": "barbara-hepworth",
+  "about": {
+    "name": "Mirror surface, concavity and void",
+    "name_zh": "镜面连续曲面、凹面、虚空",
+    "aliases": ["mirror void", "concave mirror", "void", "镜面", "凹面", "虚空", "Kapoor", "Anish Kapoor", "卡普尔", "安尼施·卡普尔"],
+    "family": "sculpture",
+    "period": "1980s- (contemporary)",
+    "summary": "A round disc standing on its edge, one great blind concave dish scooped into the face it turns to the viewer, its rim a clean thin lip: a mirror, convex behind and concave in front, nothing through.",
+    "summary_zh": "一个立在边上的圆盘，朝人的那一面挖进一个很大的盲凹碟，口沿是一道干净的薄唇：一面镜子，背后凸、前面凹，不打穿。",
+    "features": [
+      "a round disc standing on its edge, its face turned to the viewer",
+      "one great blind concave dish scooped into the face, most of its width",
+      "the dish's rim a clean thin lip between the convex back and the concave face",
+      "mirror finish",
+      "no hole right through"
+    ],
+    "features_zh": [
+      "一个立在边上的圆盘，正面朝着人",
+      "正面挖进一个很大的盲的凹碟，几乎占满整个面",
+      "凹碟的口沿是一道干净的薄唇，外面凸、里面凹",
+      "镜面",
+      "不打穿"
+    ],
+    "principles": [
+      "One continuous surface: no edge, no seam, nothing interrupts the reflection.",
+      "The concavity is the work: a deep hollow that turns the reflections upside down and seems bottomless.",
+      "The void is blind, not a hole: one looks into it, not through it.",
+      "Mirror polish (or a matte pigment so dark it reads as no surface at all): the material disappears into what it shows.",
+      "Simple outer shape, so the eye goes to the void."
+    ],
+    "references": ["Anish Kapoor"],
+    "keywords": ["sculpture", "contemporary", "mirror", "void", "concave", "reflection", "polished", "雕塑", "当代", "镜面", "虚空", "凹面", "反射", "抛光"],
+    "related": ["barbara-hepworth", "organic-essentialism", "pierced-mass", "constantin-brancusi"],
+    "differs_from": [
+      "against barbara-hepworth: a blind hollow one looks into, not a hole one looks through; a pebble, not a slab; no strings; a mirror.",
+      "against organic-essentialism: there a low flat pebble opened right through from above with a shallow bowl; here a taller pebble with one deep blind hollow in its face.",
+      "against pierced-mass: the hollow is blind; nothing goes through.",
+      "against constantin-brancusi: concave where Brancusi is convex all over."
+    ],
+    "works": [
+      {"name": "Concave mirrors and voids (1990s-)", "by": "Anish Kapoor", "features": ["a polished dish that turns the room upside down", "a hollow so dark it reads as a hole in space"]}
+    ],
+    "sources": ["the artist's interviews on the void and the mirror (public texts)", "exhibition texts on the concave mirror works"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [1.25, 1.2, 0.55],
+    "direction": "vertical",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "disc"},
+      {"op": "body", "name": "round disc", "round": 1.0, "nose": 0.5, "tail": 0.5, "note": "a round convex disc, its edge rounded all round"},
+      {"op": "stand", "name": "facing", "axis": "mid", "note": "stood on its edge, its face turned to the front"},
+      {"op": "carve", "name": "void", "on": "front", "size": 0.8, "depth": 0.75, "note": "one great blind concave dish in the face, its rim a clean lip (no fillet: OCCT fails on this rim)"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0,
+    "kind": "fillet",
+    "tiers": 1,
+    "first": 0.2,
+    "ratio": 0.5,
+    "min_radius": 0.1,
+    "continuity": "G2"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "mirror",
+    "texture": "smooth",
+    "colour": "#d8dce1",
+    "prompt": "mirror-polished stainless steel, the room and sky reflected and inverted in the deep hollow, no seams, bright overcast light"
+  },
+  "grounding": {
+    "ground": "standing",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "concave_share", "min": 0.1, "what": "a great concave dish", "what_zh": "一个大凹碟"},
+      {"measure": "through_holes", "max": 0, "what": "nothing through", "what_zh": "不打穿"},
+      {"measure": "planar_share", "max": 0.2, "what": "one curved surface", "what_zh": "一张曲面"},
+      {"measure": "upright", "min": 0.9, "what": "standing on its edge", "what_zh": "立在边上"}
+    ]
+  }
+}

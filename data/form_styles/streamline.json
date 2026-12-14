@@ -1,0 +1,97 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): streamline, the first organic hard surface. Methods only, in our own words; no product's or vehicle's shape or dimensions.",
+  "id": "streamline",
+  "parent": "neutral",
+  "about": {
+    "name": "Streamline",
+    "name_zh": "流线型",
+    "aliases": ["streamlined", "streamform", "teardrop", "aerodynamic", "流线", "水滴形", "空气动力"],
+    "family": "organic-hard-surface",
+    "period": "1930s-1950s, and after",
+    "summary": "A long teardrop sitting on a flattened underside: a blunt round nose drawn out to a narrow tail, no hard edge anywhere, a few parallel speed lines running along it.",
+    "summary_zh": "坐在压平底面上的长水滴：圆钝的头一路拉成细尾，没有一条硬边，几道平行的速度线沿身体走。",
+    "features": [
+      "a long teardrop: a blunt round nose drawn out to a narrow tail",
+      "round sections, the underside flattened onto the ground",
+      "no hard edge anywhere",
+      "a few parallel speed lines running along the body",
+      "symmetric left and right, straight along its length"
+    ],
+    "features_zh": [
+      "长水滴：圆钝的头一路拉成细尾",
+      "截面圆，底面压平贴地",
+      "没有一条硬边",
+      "几道平行的速度线沿身体走",
+      "左右对称，沿长向是直的"
+    ],
+    "principles": [
+      "The form follows a flow: blunt and full at one end, tapering away at the other.",
+      "No edge survives: one big radius over everything, so the outline is a single curve.",
+      "Length rules: the body is several times longer than it is thick.",
+      "Seams cross the flow, evenly spaced, marking the shell's segments; they never run along it.",
+      "Bright smooth finishes; speed lines may be painted on, never cut in."
+    ],
+    "references": ["Raymond Loewy", "Norman Bel Geddes", "Luigi Colani"],
+    "keywords": ["streamline", "streamlined", "teardrop", "aerodynamic", "speed", "taper", "soft", "流线", "水滴", "收尖", "横缝", "速度"],
+    "related": ["luigi-colani", "hadid-objects", "syd-mead", "automotive-surface"],
+    "differs_from": [
+      "against luigi-colani: Colani's body swells in the middle and bends and swings as if running; here a straight orderly teardrop on a flat underside.",
+      "against hadid-objects: there a blade with crisp edges, twisted, thinning to a knife point; here round sections and no edge at all.",
+      "against syd-mead: there a long low wedge with crisp faces and machinery at the tail; here a smooth round nose and a soft tail.",
+      "against automotive-surface: there crisp feature lines run the length between taut faces; here no line survives and the tail comes to a point."
+    ],
+    "works": [
+      {"name": "Streamlined locomotives and appliances (1930s)", "by": "Raymond Loewy", "features": ["a smooth shell over a machine, drawn into a teardrop", "horizontal speed lines painted, not cut"]},
+      {"name": "Teardrop vehicle studies (1930s)", "by": "Norman Bel Geddes", "features": ["the whole body one teardrop, blunt in front, tapering behind"]}
+    ],
+    "sources": ["Raymond Loewy, Never Leave Well Enough Alone (public text)", "Norman Bel Geddes, Horizons (public text)"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [3.6, 1.3, 1],
+    "direction": "long",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "long", "note": "long and narrow"},
+      {"op": "body", "name": "teardrop", "round": 0.85, "nose": 0.3, "tail": 0.05, "scale": 0.2, "flat": 0.55, "note": "one smooth body: a blunt round nose, the far end drawn out to a narrow tail, the underside flattened onto the ground"},
+      {"op": "groove", "name": "speed lines", "axis": "short", "count": 3, "at": 0.4, "span": 0.2, "width": 0.03, "depth": 0.03, "finish": "none", "optional": true, "note": "three parallel level lines running round the body"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0,
+    "kind": "fillet",
+    "tiers": 1,
+    "first": 0.46,
+    "ratio": 1,
+    "min_radius": 0.3,
+    "continuity": "G2"
+  },
+  "seams": {
+    "density": "medium",
+    "direction": "across",
+    "width": 0.02,
+    "depth": 0.025,
+    "zone": "spread"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "mirror",
+    "texture": "smooth",
+    "colour": "#d8d2c4",
+    "prompt": "polished cream enamel or chrome, long soft reflections running along the body, a few thin seams across, 1930s exhibition light"
+  },
+  "grounding": {
+    "ground": "point",
+    "scale": "furniture"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "elongation", "min": 2.6, "what": "long", "what_zh": "长"},
+      {"measure": "end_taper", "max": 0.45, "what": "drawn out to a narrow tail", "what_zh": "拉成细尾"},
+      {"measure": "hard_edge_share", "max": 0.1, "what": "no hard edges", "what_zh": "没有硬边"},
+      {"measure": "planar_share", "max": 0.15, "what": "one curved skin", "what_zh": "一整张曲面皮"}
+    ]
+  }
+}

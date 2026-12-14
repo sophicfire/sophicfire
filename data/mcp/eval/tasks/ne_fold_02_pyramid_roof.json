@@ -1,0 +1,115 @@
+{
+ "id": "ne_fold_02_pyramid_roof",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a flat 40 x 40 mesh of 4 x 4 square faces on the XY plane centred on the origin, with a pyramid 5 high raised on every face (a folded pyramid roof). Bake only the result: one mesh of 64 triangles.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "label": "pyramid roof: 64 triangles, 40 x 40 x 5",
+    "kind": "Mesh",
+    "faces": 64,
+    "min": [
+     -20,
+     -20,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     5
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Width",
+    "value": "40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Height",
+    "value": "40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Width Count",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Height Count",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.stellate"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Height",
+    "value": "5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Mesh",
+    "to": 2,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ],
+    "out": "Mesh"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md, docs/commands/batch48_rule_geometry.md): Proportions reads a facade, typed rectangles or a building generated in a style for proportional relations (shapes, equal lengths, ratios, rows, points on diagonals, parallel diagonals, series, modules) with their errors and a random baseline, draws them in red and as a diagram; Mode=Generate draws a proportion system's control lines as a construction step graph. At the end of the Analyze menu.",
+  "commands": [
+    {"id": "analyze.proportions", "name": "Proportions", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.analyze", "name": "Proportions", "label": "Proportions"}
+  ]
+}

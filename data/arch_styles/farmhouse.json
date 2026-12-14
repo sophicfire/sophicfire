@@ -1,0 +1,95 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "farmhouse",
+  "parent": "neutral",
+  "about": {
+    "name": "American farmhouse",
+    "name_zh": "农舍",
+    "period": "19th century onward (modern farmhouse today)",
+    "region": "Rural United States, Canada",
+    "summary": "A plain gabled house of white painted boards, a deep porch along the front or round the house, a tin or shingle roof, tall double-hung windows; practical and unadorned.",
+    "summary_zh": "朴素的坡顶房子，刷白的木板墙，前面或一圈深的门廊，铁皮或木瓦屋顶，高的上下推拉窗；实用，不装饰。",
+    "principles": [
+      "Built for use: a simple gabled box, extended by wings and lean-tos as the family grew.",
+      "A wide porch for shade and work, often wrapping two or three sides.",
+      "White board siding, standing-seam metal or shingle roofs, plain window trim.",
+      "Today's modern farmhouse keeps the gable and porch, adds black window frames and big glass."
+    ],
+    "architects": ["Andrew Jackson Downing (pattern books)", "Alexander Jackson Davis (pattern books)"],
+    "keywords": [
+      "farmhouse",
+      "modern farmhouse",
+      "porch",
+      "board and batten",
+      "metal roof",
+      "rural",
+      "barn",
+      "农舍",
+      "美式农舍",
+      "门廊",
+      "乡村"
+    ],
+    "related": ["american-colonial", "cape-cod", "craftsman", "queen-anne"],
+    "works": [
+      {
+        "name": "Midwestern I-houses",
+        "year": "19th century",
+        "place": "Indiana, Illinois, Iowa, USA",
+        "features": ["two storeys, one room deep, side gables, a front porch"]
+      },
+      {
+        "name": "Gothic Revival farmhouse (the house in American Gothic)",
+        "year": "1881-1882",
+        "place": "Eldon, Iowa, USA",
+        "features": ["a small board-and-batten house with a pointed gable window"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.0,
+    "typical_height": 2.8,
+    "top_height": 2.7,
+    "wall": 0.2,
+    "window_shape": 1.8
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.2,
+    "sill": 0.8
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "all",
+    "colonnade_depth": 2.4,
+    "colonnade_storeys": 1,
+    "column": 0.2,
+    "list": [],
+    "_gaps": ["board and batten texture", "porch on two or three sides only (all goes round)", "dormers"]
+  },
+  "roof": {
+    "edge": "gutter",
+    "type": "gable",
+    "pitch": 40,
+    "overhang": 0.4,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {"name": "white painted boards", "colour": "#f3f1ea"},
+    "base": {"name": "fieldstone", "colour": "#8b857b"},
+    "trim": {"name": "white timber", "colour": "#fbfaf6"},
+    "column": {"name": "white posts", "colour": "#f5f3ed"},
+    "frame": {"name": "black window frames", "colour": "#1f2122"},
+    "roof": {"name": "standing seam metal", "colour": "#5a5f63"},
+    "canopy": {"name": "metal porch roof", "colour": "#5a5f63"},
+    "prompt": "white farmhouse with a deep wraparound porch, metal roof, big old tree, wheat fields, late summer light"
+  }
+}

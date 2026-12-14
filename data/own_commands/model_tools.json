@@ -1,0 +1,49 @@
+{
+  "_note": "Card MTOOLS (docs/commands/model_tools.md): MeshBevel bevels a mesh's picked edges or vertices with segments (rounded); in the Mesh menu after Bevel, Knife and Knife Project. Card 76L-1 round 4 (met while modeling a car with commands): SelSubDRegion picks SubD faces, edges or points inside a typed box (Edit > Select Objects > SubD Parts in a Box), SetUserText sets a key and value on the selected objects' user text (Edit > Set User Text); AlignVertices takes Center=; ChangeLayer takes names with spaces or quotes and New on a layer that is there uses it.",
+  "commands": [
+    {
+      "id": "subd.bevel_vertex",
+      "name": "BevelVertex",
+      "status": "done"
+    },
+    {
+      "id": "mesh.mesh_bevel",
+      "name": "MeshBevel",
+      "status": "done"
+    },
+    {
+      "id": "edit.sel_subd_region",
+      "name": "SelSubDRegion",
+      "status": "done"
+    },
+    {
+      "id": "edit.set_user_text",
+      "name": "SetUserText",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.sub_d",
+      "name": "BevelVertex",
+      "label": "Bevel Vertex",
+      "after": "subd.knife_project"
+    },
+    {
+      "menu": "menu.mesh",
+      "name": "MeshBevel",
+      "label": "Mesh Bevel",
+      "after": "subd.knife_project"
+    },
+    {
+      "menu": "menu.edit_select_objects",
+      "name": "SelSubDRegion",
+      "label": "SubD Parts in a Box"
+    },
+    {
+      "menu": "menu.edit",
+      "name": "SetUserText",
+      "label": "Set User Text"
+    }
+  ]
+}

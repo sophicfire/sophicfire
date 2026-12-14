@@ -1,0 +1,136 @@
+{
+ "id": "o_design_04_phone_stand",
+ "category": "product",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model has a phone (a box 75 x 9 x 150) standing upright with its bottom at z 10. Design a stand that holds it exactly there: one closed printable solid standing on the floor (z 0), which the phone stands on (its bottom touching the stand, nothing overlapping), reaching in front of the phone (towards -Y) and behind it (towards +Y) so it cannot tip, and no higher than z 60. The phone stays where it is.",
+ "setup": [
+  "Box 0,0,10 75,9,10 150",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "phone unchanged",
+    "min": [
+     0,
+     0,
+     10
+    ],
+    "size": [
+     75,
+     9,
+     150
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "stand",
+    "printable": true,
+    "min_range": [
+     null,
+     [
+      null,
+      -5
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "max_range": [
+     null,
+     [
+      14,
+      null
+     ],
+     [
+      null,
+      60
+     ]
+    ],
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "min_range": [
+       null,
+       null,
+       [
+        9.99,
+        10.01
+       ]
+      ],
+      "label": "a face the phone stands on, at z 10"
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   {
+    "label": "the phone rests on the stand",
+    "a": {
+     "size": [
+      75,
+      9,
+      150
+     ],
+     "tol": 0.01
+    },
+    "b": {
+     "kind": "Brep"
+    },
+    "state": "touch"
+   }
+  ],
+  "no_overlap": {
+   "volume": 0.01
+  }
+ },
+ "reference": [
+  "Box 0,-20,0 75,40,0 10",
+  "Box 0,-6,10 75,0,10 10",
+  "Box 0,9,10 75,15,10 50",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "BooleanUnion"
+ ],
+ "wrong": [
+  "Box 0,-20,0 75,40,0 9",
+  "Box 0,9,9 75,15,9 51",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3
+    ]
+   }
+  },
+  "BooleanUnion"
+ ]
+}

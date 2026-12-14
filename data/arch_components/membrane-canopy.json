@@ -1,0 +1,51 @@
+{
+  "id": "membrane-canopy",
+  "kind": "membrane",
+  "family": "modern",
+  "name": "Tensile membrane",
+  "name_zh": "张拉膜",
+  "describe": "A tensile membrane: a saddle of fabric between two high and two low corners on masts, stays to the ground (see also 45F).",
+  "describe_zh": "张拉膜：两高两低四个角上的马鞍形膜面，桅杆和拉索（另见 45F）。",
+  "aliases": [
+    "membrane",
+    "tensile-membrane",
+    "cable-membrane",
+    "张拉膜",
+    "膜结构"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "span": {
+      "type": "number",
+      "default": 60,
+      "what": "its span"
+    },
+    "high": {
+      "type": "number",
+      "default": 45,
+      "what": "the high corners"
+    },
+    "low": {
+      "type": "number",
+      "default": 25,
+      "what": "the low corners"
+    }
+  },
+  "instance": [
+    "span"
+  ],
+  "recipe": {
+    "builder": "style.membrane",
+    "args": {
+      "span": "$span",
+      "high": "$high",
+      "low": "$low"
+    }
+  }
+}

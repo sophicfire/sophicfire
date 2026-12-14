@@ -1,0 +1,73 @@
+{
+ "id": "l62_03_door",
+ "category": "live62",
+ "source": "card 62F (docs/commands/batch62_live_modeling.md)",
+ "budget": 4,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。物体 4 是一扇门扇（900 宽、40 厚、2100 高），门轴是 x=0、y=0 的那条竖线，物体 1–3 是墙。给它做一个“开合”参数，0 到 1：0 是关着，1 是开到 90°（往 +y 那边开），0.5 时开 30°。最后把门开到 0.5 停下。",
+ "setup": [
+  "Box -1500,-200,0 -20,-10,0 2600",
+  "Box 920,-200,0 2400,-10,0 2600",
+  "Box -20,-200,2120 920,-10,2120 480",
+  "Box 0,0,0 900,40,0 2100"
+ ],
+ "reference": [
+  {
+   "tool": "params",
+   "args": {
+    "op": "define",
+    "name": "开合",
+    "value": 0
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "drive",
+    "name": "门角",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      30
+     ],
+     [
+      1,
+      90
+     ]
+    ],
+    "from": "开合"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 4,
+    "transform": "rotate",
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "expr": "门角"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "set",
+    "name": "开合",
+    "value": 0.5
+   }
+  }
+ ]
+}

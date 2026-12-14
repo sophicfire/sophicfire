@@ -1,0 +1,262 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "a-quincy-jones",
+  "parent": "case-study-house",
+  "about": {
+    "name": "A. Quincy Jones",
+    "name_zh": "A·昆西·琼斯",
+    "aliases": [
+      "A. Quincy Jones",
+      "Archibald Quincy Jones",
+      "A Quincy Jones",
+      "A·昆西·琼斯",
+      "昆西·琼斯（建筑师）"
+    ],
+    "period": "1938-1979",
+    "region": "USA (Los Angeles, California)",
+    "summary": "Timber post-and-beam houses for many owners: low gable roofs over glass end walls, an open atrium in the middle, rooms opening to gardens; tract houses built to an architect's standard.",
+    "summary_zh": "给很多人住的木柱梁住宅：缓坡双坡屋顶下是玻璃山墙，中间一个露天的中庭，房间朝花园开；按建筑师标准造的成片住宅。",
+    "differs": "Timber post and beam under low gable roofs that run out over glass end walls, an open atrium in the middle, vertical redwood siding. Against the steel Case Study houses the roof is pitched and the frame is timber; against Neutra the planes are pitched, not flat outriggers.",
+    "differs_zh": "木梁柱结构，低缓的双坡屋顶伸出到玻璃山墙外，中间一个露天中庭，竖向红木挂板。和钢结构的案例住宅比，屋顶有坡、框架是木的；和诺伊特拉比，屋面有坡，不是平伸的水平板。",
+    "principles": [
+      "Good design for the many: tract and cooperative housing planned as carefully as a single house.",
+      "Post-and-beam timber with glass between the posts, the roof beams carried out as eaves.",
+      "An atrium or court at the heart of the house, the garden as an outdoor room.",
+      "Site planning with the landscape: houses set among trees and slopes, shared green land."
+    ],
+    "architects": [
+      "A. Quincy Jones",
+      "Frederick Emmons"
+    ],
+    "keywords": [
+      "a. quincy jones",
+      "昆西·琼斯",
+      "Eichler",
+      "艾克勒",
+      "Eichler Homes",
+      "post-and-beam",
+      "柱梁",
+      "atrium house",
+      "中庭住宅",
+      "Crestwood Hills",
+      "Sunnylands"
+    ],
+    "related": [
+      "case-study-house",
+      "mid-century-modern",
+      "frank-lloyd-wright-usonian"
+    ],
+    "works": [
+      {
+        "name": "Eichler Homes",
+        "year": "1950-1974",
+        "place": "San Francisco Bay Area and Southern California",
+        "features": [
+          "Tract houses in timber post-and-beam with a low gable roof, glass walls to the back garden and an open atrium inside the front door"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 10,
+            "overhang": 1.0
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 4
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "an atrium open to the sky",
+                "size": 0.3
+              },
+              {
+                "op": "deep_eaves",
+                "name": "low gable eaves",
+                "depth": 1.0,
+                "thickness": 0.25
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Crestwood Hills",
+        "year": "1946-1950s",
+        "place": "Brentwood, Los Angeles",
+        "features": [
+          "A cooperative community of modest timber and glass houses set into wooded hillsides, the land shared"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_eaves",
+                "name": "low eaves on a hillside",
+                "depth": 1.2,
+                "thickness": 0.25
+              },
+              {
+                "op": "stick_lattice",
+                "name": "redwood siding",
+                "orientation": "vertical",
+                "spacing": 0.15,
+                "size": 0.03,
+                "offset": 0.05
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sunnylands",
+        "year": "1966",
+        "place": "Rancho Mirage, California",
+        "features": [
+          "A long low desert estate house under a broad pink hipped roof, glass walls to lawns and water"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "hip",
+            "pitch": 18,
+            "overhang": 2.0
+          },
+          "materials": {
+            "roof": {
+              "name": "pink roof",
+              "colour": "#c98d86"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_eaves",
+                "name": "a pink hipped roof far out",
+                "depth": 2.0,
+                "thickness": 0.3
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs and exhibition catalogues on A. Quincy Jones (principles only)",
+      "Histories of the Eichler tract houses",
+      "Histories of the Case Study House programme and of Arts & Architecture magazine, 1945-1966 (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.0
+  },
+  "composition": {
+    "window": "S=curtain N=punched E=curtain W=punched",
+    "window_ratio": 0.55
+  },
+  "elements": {
+    "list": [
+      "timber-battens"
+    ],
+    "_gaps": [
+      "clerestory glass in the gable ends",
+      "post-and-beam ends carried out past the roof"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 10,
+    "overhang": 1.2,
+    "fascia": 0.25
+  },
+  "materials": {
+    "wall": {
+      "name": "vertical redwood siding",
+      "colour": "#8a5a3c"
+    },
+    "frame": {
+      "name": "timber posts and beams",
+      "colour": "#6b4a32"
+    },
+    "timber": {
+      "name": "redwood",
+      "colour": "#8a5a3c"
+    },
+    "roof": {
+      "name": "tar and gravel roof",
+      "colour": "#7a7672"
+    },
+    "prompt": "a low timber post-and-beam house with a shallow gable roof, glass walls to a garden and an open atrium, redwood siding, warm California afternoon"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 5,
+        "max": 20,
+        "what": "low gable roofs",
+        "what_zh": "低缓双坡"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.03,
+        "what": "an open atrium",
+        "what_zh": "露天中庭"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1.0,
+        "what": "deep eaves",
+        "what_zh": "深出檐"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.3,
+        "what": "glass end walls",
+        "what_zh": "玻璃山墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 10,
+    "size_max": 30,
+    "what": "a one-storey tract house round an atrium",
+    "what_zh": "围着中庭的一层住宅"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "name": "an open atrium in the middle",
+        "size": 0.3
+      },
+      {
+        "op": "deep_eaves",
+        "name": "gable eaves run out on beam ends",
+        "depth": 1.4,
+        "thickness": 0.25
+      },
+      {
+        "op": "stick_lattice",
+        "name": "vertical redwood siding",
+        "orientation": "vertical",
+        "spacing": 0.15,
+        "size": 0.03,
+        "offset": 0.05,
+        "on": "N E W",
+        "levels": "lower"
+      }
+    ]
+  }
+}

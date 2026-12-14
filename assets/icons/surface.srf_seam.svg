@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SrfSeam: an ink cylinder; the old seam a grey dashed line on its left, the new seam a blue line further round, an ink arrow from old to new -->
+  <ellipse cx="12" cy="5" rx="7.5" ry="2.5" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M4.5 5 V19 A7.5 2.5 0 0 0 19.5 19 V5" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M6.5 6.8 V20.8" stroke="#8A9099" stroke-width="1.25" stroke-dasharray="1.6 1.4"/>
+  <path d="M15.5 7.3 V21.3" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <path d="M8 13 C10 14 12 14 14 13.4 M14 13.4 L12.3 12.6 M14 13.4 L12.8 14.8" fill="none" stroke="#2B2F36" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

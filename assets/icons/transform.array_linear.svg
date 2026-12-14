@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ArrayLinear: four squares in a slanting row; the original ink, the copies green -->
+  <rect x="2.25" y="17.25" width="4.5" height="4.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="7.25" y="12.25" width="4.5" height="4.5" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.75" stroke-linejoin="round"/>
+  <rect x="12.25" y="7.25" width="4.5" height="4.5" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.75" stroke-linejoin="round"/>
+  <rect x="17.25" y="2.25" width="4.5" height="4.5" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.75" stroke-linejoin="round"/>
+</svg>

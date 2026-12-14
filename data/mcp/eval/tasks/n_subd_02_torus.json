@@ -1,0 +1,37 @@
+{
+ "id": "n_subd_02_torus",
+ "category": "subd",
+ "source": "new (batch 30)",
+ "prompt": "A SubD torus centred at the origin in the XY plane: radius 30 to the middle of the tube, tube radius 8, with 8 faces round and 4 faces across the tube.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "faces": 32,
+    "size_range": [
+     [
+      70,
+      94
+     ],
+     [
+      70,
+      94
+     ],
+     [
+      14,
+      25
+     ]
+    ]
+   }
+  ]
+ },
+ "notes": "get_scene gives a SubD's control-net box, larger than its limit surface (a SubD sphere of radius 20 reads 49.5 across); the range takes either, in case batch 30C changes it.",
+ "reference": [
+  "SubDTorus AroundFaces=8 VerticalFaces=4 0,0,0 30 8"
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "curve.tangent.curve",
+  "trees.item"
+ ],
+ "case_global": 6819,
+ "seed": 1,
+ "shrink_tries": 17,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "curve.tangent.curve",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    },
+    {
+     "id": 4,
+     "kind": "trees.item",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Curve",
+     "to": 4,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "curve.tangent.curve",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         1000000000.0,
+         1.0,
+         0
+        ]
+       }
+      ],
+      "Blend": [
+       {
+        "n": -1.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "colour.rgb",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Green": [
+       {
+        "i": 1099511627776
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Alpha": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 3,
+     "kind": "grid.square",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Size": [
+       {
+        "n": 2.5
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "trees.item",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Index": [
+       {
+        "i": 100000
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "x.cloud_contour",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Cloud": [],
+      "Point": [
+       {
+        "n": 1e+300
+       },
+       {
+        "n": -1e+300
+       },
+       {
+        "n": 10.0
+       },
+       {
+        "n": 7.0
+       },
+       {
+        "n": 1e+300
+       },
+       {
+        "n": -1e+300
+       }
+      ],
+      "Direction": [
+       {
+        "t": ""
+       }
+      ],
+      "Distance": [
+       {
+        "n": 1e+300
+       }
+      ],
+      "Thickness": [
+       {
+        "t": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "curve.polyline.collapse",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Tolerance": [
+       {
+        "n": 1e+300
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Tolerance": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 7,
+     "kind": "phys.hinge",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "n": 10.0
+       },
+       {
+        "n": 10.0
+       },
+       {
+        "n": 1000000000.0
+       }
+      ],
+      "D": [
+       {
+        "p": [
+         1.0,
+         -1e+300,
+         0
+        ]
+       }
+      ],
+      "Angle": [
+       {
+        "n": 0.0
+       }
+      ],
+      "Strength": [
+       {
+        "n": 0.001
+       }
+      ]
+     }
+    },
+    {
+     "id": 8,
+     "kind": "maths.matrix.deconstruct",
+     "x": 1540,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Curve",
+     "to": 2,
+     "in": "Alpha"
+    },
+    {
+     "from": 2,
+     "out": "Colour",
+     "to": 3,
+     "in": "Plane"
+    },
+    {
+     "from": 1,
+     "out": "Curve",
+     "to": 4,
+     "in": "Path"
+    },
+    {
+     "from": 3,
+     "out": "Points",
+     "to": 5,
+     "in": "Cloud"
+    },
+    {
+     "from": 4,
+     "out": "Item",
+     "to": 5,
+     "in": "Thickness"
+    },
+    {
+     "from": 4,
+     "out": "Item",
+     "to": 6,
+     "in": "Polyline"
+    },
+    {
+     "from": 1,
+     "out": "Length",
+     "to": 6,
+     "in": "Tolerance"
+    },
+    {
+     "from": 5,
+     "out": "Curves",
+     "to": 7,
+     "in": "A"
+    },
+    {
+     "from": 3,
+     "out": "Points",
+     "to": 7,
+     "in": "D"
+    },
+    {
+     "from": 1,
+     "out": "Length",
+     "to": 7,
+     "in": "Angle"
+    },
+    {
+     "from": 1,
+     "out": "Length",
+     "to": 7,
+     "in": "Strength"
+    },
+    {
+     "from": 1,
+     "out": "Length",
+     "to": 8,
+     "in": "Matrix"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 4,
+    "input": "Path",
+    "v": "emptyitem"
+   },
+   {
+    "node": 4,
+    "input": "Wrap",
+    "v": "nan"
+   }
+  ]
+ }
+}

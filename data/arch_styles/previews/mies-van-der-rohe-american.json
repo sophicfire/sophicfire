@@ -1,0 +1,13 @@
+{
+ "id": "mies-van-der-rohe-american",
+ "hash": "128e83d44931febd",
+ "name": "Mies van der Rohe, American period (steel and glass)",
+ "name_zh": "密斯·凡·德·罗美国时期（钢与玻璃）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit mies-van-der-rohe-american: 5 of 5 pass\n  pass window_ratio 0.46 (at least 0.3) - a dark glass and steel skin\n  pass lattice_share 0.314 (at least 0.15) - close upright mullions the full height\n  pass pilotis 1 (at least 0.3) - the lobby glass set back behind the columns\n  pass eave_overhang 0 (at most 0.5) - the top cut off square, no roof plate\n  pass skew_share 0 (at most 0.05) - a strict prism\n",
+ "seconds": 0
+}

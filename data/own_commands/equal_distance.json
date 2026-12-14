@@ -1,0 +1,28 @@
+{
+  "_note": "docs/commands/equal_distance.md: EqualDistance (a surface, polysurface, SubD or mesh divided by the distance along it: lines, strips or a relief), on the Generative tab and menu.",
+  "commands": [
+    {
+      "id": "surface.equal_distance",
+      "name": "EqualDistance",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.curve_generative",
+      "name": "EqualDistance",
+      "label": "Equal Distance",
+      "separator_before": true
+    }
+  ],
+  "buttons": {
+    "tb.generative": [
+      {
+        "left": "surface.equal_distance",
+        "right": null,
+        "label": "Equal distance: lines, strips or raised bands at even distances along a surface from the points you click (double-click the result to edit it again)",
+        "right_label": null
+      }
+    ]
+  }
+}

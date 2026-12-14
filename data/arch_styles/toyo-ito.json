@@ -1,0 +1,411 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "toyo-ito",
+  "parent": "neo-modern",
+  "about": {
+    "name": "Toyo Ito",
+    "name_zh": "伊东丰雄",
+    "aliases": [
+      "Ito",
+      "Toyō Itō",
+      "Toyo Ito & Associates",
+      "伊东丰雄",
+      "伊東豊雄",
+      "伊东"
+    ],
+    "period": "1971-present",
+    "region": "Japan, worldwide",
+    "summary": "Light porous structures: thin floors on tree-like tube columns, white branching or curving concrete shells, glass skins that read as a fluid membrane.",
+    "summary_zh": "轻盈多孔的结构：薄楼板立在树一般的管状柱上，白色分叉或弯曲的混凝土壳，玻璃表皮像流动的薄膜。",
+    "principles": [
+      "Architecture as a blurred, fluid membrane, like the clothing of an urban nomad.",
+      "Structure like trees and seaweed: bundled tubes and branching columns instead of a rigid grid.",
+      "Thin floors and very light skins; the building is porous to light, air and people.",
+      "Later work: continuous curving concrete shells, an 'emerging grid' of caves and hollows.",
+      "After disaster, a home-for-all: simple shared places made with the people who use them."
+    ],
+    "architects": [
+      "Toyo Ito"
+    ],
+    "keywords": [
+      "toyo ito",
+      "ito",
+      "伊东丰雄",
+      "伊東豊雄",
+      "sendai mediatheque",
+      "仙台媒体中心",
+      "tod's omotesando",
+      "tree-like columns",
+      "树状柱",
+      "blurring architecture",
+      "taichung opera",
+      "台中歌剧院"
+    ],
+    "related": [
+      "neo-modern",
+      "sanaa",
+      "metabolism",
+      "parametric"
+    ],
+    "works": [
+      {
+        "name": "Sendai Mediatheque",
+        "year": "2001",
+        "place": "Sendai",
+        "features": [
+          "A glass cube of thin square floors carried by thirteen twisted tubes of white steel lattice, like seaweed in a tank"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.92
+          },
+          "elements": {
+            "list": [
+              "double-skin"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a skin pierced with round holes",
+                "shape": "round",
+                "hole": 0.45,
+                "spacing": 0.9,
+                "vary": 0.5
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin floor plates",
+                "depth": 0.6,
+                "thickness": 0.15
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a thin plate roof on slender supports",
+                "overhang": 0.6,
+                "thickness": 0.2,
+                "spacing": 6,
+                "column": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "TOD'S Omotesando",
+        "year": "2004",
+        "place": "Tokyo",
+        "features": [
+          "A thin concrete skin of overlapping tree silhouettes, glass filling the gaps between the branches"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.45
+          },
+          "materials": {
+            "wall": {
+              "name": "white concrete tree pattern",
+              "colour": "#e1e0dc"
+            }
+          },
+          "elements": {
+            "list": [
+              "perforated-panel"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a skin pierced with round holes",
+                "shape": "round",
+                "hole": 0.45,
+                "spacing": 0.9,
+                "vary": 0.5
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin floor plates",
+                "depth": 0.6,
+                "thickness": 0.15
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a thin plate roof on slender supports",
+                "overhang": 0.6,
+                "thickness": 0.2,
+                "spacing": 6,
+                "column": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "National Taichung Theater",
+        "year": "2016",
+        "place": "Taichung",
+        "features": [
+          "A box of curving continuous concrete walls forming caves and tubes that run through all floors, cut flat at the facade"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "perforated-panel"
+            ]
+          },
+          "composition": {
+            "window_ratio": 0.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a skin pierced with round holes",
+                "shape": "round",
+                "hole": 0.45,
+                "spacing": 0.9,
+                "vary": 0.5
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin floor plates",
+                "depth": 0.6,
+                "thickness": 0.15
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a thin plate roof on slender supports",
+                "overhang": 0.6,
+                "thickness": 0.2,
+                "spacing": 6,
+                "column": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Tama Art University Library",
+        "year": "2007",
+        "place": "Tokyo",
+        "features": [
+          "Shallow concrete arches of varied spans crossing on a sloping floor, glass between them"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.8
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a skin pierced with round holes",
+                "shape": "round",
+                "hole": 0.45,
+                "spacing": 0.9,
+                "vary": 0.5
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin floor plates",
+                "depth": 0.6,
+                "thickness": 0.15
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a thin plate roof on slender supports",
+                "overhang": 0.6,
+                "thickness": 0.2,
+                "spacing": 6,
+                "column": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "White U",
+        "year": "1976",
+        "place": "Tokyo",
+        "features": [
+          "A closed white concrete house bent round an inner court, light from a curved roof slot"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "none",
+            "window_ratio": 0.05
+          },
+          "elements": {
+            "list": [
+              "light-slot"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a skin pierced with round holes",
+                "shape": "round",
+                "hole": 0.45,
+                "spacing": 0.9,
+                "vary": 0.5
+              },
+              {
+                "op": "floor_ledges",
+                "name": "thin floor plates",
+                "depth": 0.6,
+                "thickness": 0.15
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a thin plate roof on slender supports",
+                "overhang": 0.6,
+                "thickness": 0.2,
+                "spacing": 6,
+                "column": 0.3
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "The architect's own essays on blurring architecture (principles only)",
+      "Monographs on contemporary Japanese architecture"
+    ],
+    "differs": "Thin floor plates on slender, branching supports, skins pierced with round holes, curves; SANAA rounds the whole plan in clear glass with almost no structure showing, Sou Fujimoto stacks open frames and terraces.",
+    "differs_zh": "薄的楼板放在细的、像树枝的支撑上，表皮开圆孔，有曲线；SANAA 是整个平面圆角、透明玻璃，几乎看不见结构，藤本壮介是叠起来的开敞框架和退台。"
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 4.5,
+    "typical_height": 4.0,
+    "top_height": 4.0,
+    "slab": 0.2
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "shell",
+      "supports": 8,
+      "rise": 0.8,
+      "edge": 0.45,
+      "nudge": 0.5,
+      "thickness": 0.3
+    }
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.75,
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "column": 0.6,
+    "list": [],
+    "_gaps": [
+      "tree-like branching tube columns",
+      "tree-silhouette structural facade"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white steel and glass",
+      "colour": "#eceeee"
+    },
+    "metal": {
+      "name": "white steel lattice tubes",
+      "colour": "#eeeeec"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#5c6d75",
+      "transparency": 0.3
+    },
+    "slab": {
+      "name": "thin white concrete slab",
+      "colour": "#efeeea"
+    },
+    "frame": {
+      "name": "white aluminium",
+      "colour": "#e6e7e7"
+    },
+    "prompt": "a glass box with thin floors on white tree-like lattice tube columns, the structure seen through the glass like seaweed in water, evening glow",
+    "roof": {
+      "name": "thin white concrete roof slab",
+      "colour": "#e6e6e3"
+    }
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.5,
+        "what": "a light glass skin",
+        "what_zh": "轻的玻璃表皮"
+      },
+      {
+        "measure": "curved_share",
+        "min": 0.2,
+        "what": "flowing, curving forms",
+        "what_zh": "流动的曲线形体"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "free-standing posts or tubes inside the glass",
+        "what_zh": "玻璃里面独立的柱或管"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 5,
+        "what": "thin flat slabs",
+        "what_zh": "薄平板"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 4,
+    "storeys_min": 1,
+    "storeys_max": 10,
+    "size_min": 10,
+    "size_max": 60,
+    "what": "light buildings of one to ten storeys",
+    "what_zh": "一到十层的轻的楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "perforated_panels",
+        "name": "a skin pierced with round holes",
+        "shape": "round",
+        "hole": 0.45,
+        "spacing": 0.9,
+        "vary": 0.5
+      },
+      {
+        "op": "floor_ledges",
+        "name": "thin floor plates",
+        "depth": 0.6,
+        "thickness": 0.15
+      },
+      {
+        "op": "thin_roof_slab",
+        "name": "a thin plate roof on slender supports",
+        "overhang": 0.6,
+        "thickness": 0.2,
+        "spacing": 6,
+        "column": 0.3
+      }
+    ]
+  }
+}

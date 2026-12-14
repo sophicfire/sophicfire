@@ -1,0 +1,136 @@
+{
+ "id": "b29_15_cross_holes",
+ "category": "parts",
+ "source": "batch 29 task 15 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "A cylinder of radius 20 and height 40 on the XY plane at the origin; drill a ring of 8 horizontal holes of diameter 4 and depth 10 into its side at height 20, their axes pointing at the cylinder's axis, evenly spaced round (one on the +X axis).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -20,
+     -20,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     40
+    ],
+    "tol": 0.05,
+    "volume": [
+     49240.06661530498,
+     49280.27900127094
+    ],
+    "faces": [
+     9,
+     30
+    ]
+   }
+  ]
+ },
+ "notes": "Through holes across the axis all meet in the middle; DNURBS's kernel could not join that (batch 30B), so the task asks for blind holes.",
+ "reference": [
+  "Cylinder 0,0,0 20 40",
+  "RoundHole Diameter=4 Depth=10 Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     20.0,
+     0.0,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     14.1421,
+     14.1421,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0.0,
+     20.0,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -14.1421,
+     14.1421,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -20.0,
+     0.0,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -14.1421,
+     -14.1421,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -0.0,
+     -20.0,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     14.1421,
+     -14.1421,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

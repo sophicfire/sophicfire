@@ -1,0 +1,734 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "levels"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "level_planes"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.ellipse",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Radius 1": [
+     {
+      "n": 20
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 14
+     }
+    ],
+    "Radius 2": [
+     {
+      "n": 12
+     },
+     {
+      "n": 14
+     },
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "ellipses"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sf.loft",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "skin"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.cap",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "shape"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 1066,
+   "values": {
+    "X": [
+     {
+      "n": -17
+     },
+     {
+      "n": -6
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": 17
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "guide_a_pts"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 1066,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "guide_a"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "point",
+   "x": 0,
+   "y": 1216,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": -10
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": 10
+     }
+    ],
+    "Z": [
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "guide_b_pts"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 1216,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "guide_b"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "slider",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "thickness"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "point",
+   "x": 0,
+   "y": 1516,
+   "values": {
+    "X": [
+     {
+      "n": -20
+     },
+     {
+      "n": -12
+     },
+     {
+      "n": -6
+     },
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": 8
+     },
+     {
+      "n": 14
+     },
+     {
+      "n": 20
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "spots_a"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "point",
+   "x": 0,
+   "y": 1666,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": -14
+     },
+     {
+      "n": -6
+     },
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 16
+     }
+    ],
+    "Z": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "spots_b"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "crv.closest",
+   "x": 520,
+   "y": 1066,
+   "props": {
+    "name": "near_a"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "crv.closest",
+   "x": 520,
+   "y": 1216,
+   "props": {
+    "name": "near_b"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "crv.eval",
+   "x": 780,
+   "y": 1066,
+   "props": {
+    "name": "on_a"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "crv.eval",
+   "x": 780,
+   "y": 1216,
+   "props": {
+    "name": "on_b"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "vec.plane.normal",
+   "x": 1040,
+   "y": 1066,
+   "props": {
+    "name": "frames_a"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "vec.plane.normal",
+   "x": 1040,
+   "y": 1216,
+   "props": {
+    "name": "frames_b"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "x.brep_plane",
+   "x": 1300,
+   "y": 308,
+   "props": {
+    "name": "ribs_a_cut"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "sf.boundary",
+   "x": 1560,
+   "y": 308,
+   "mods": {
+    "in": {
+     "Curves": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "ribs_a_face"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "math.multiply",
+   "x": 260,
+   "y": 758,
+   "values": {
+    "B": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "ribs_a_half"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "sf.offset",
+   "x": 1820,
+   "y": 308,
+   "values": {
+    "Both Sides": [
+     {
+      "b": true
+     }
+    ],
+    "Solid": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "ribs_a"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "x.brep_plane",
+   "x": 1300,
+   "y": 1974,
+   "props": {
+    "name": "ribs_b_cut"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "sf.boundary",
+   "x": 1560,
+   "y": 1974,
+   "mods": {
+    "in": {
+     "Curves": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "ribs_b_face"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "math.multiply",
+   "x": 260,
+   "y": 2424,
+   "values": {
+    "B": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "ribs_b_half"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "sf.offset",
+   "x": 1820,
+   "y": 1974,
+   "values": {
+    "Both Sides": [
+     {
+      "b": true
+     }
+    ],
+    "Solid": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "ribs_b"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Ellipse",
+   "to": 4,
+   "in": "Curves"
+  },
+  {
+   "from": 4,
+   "out": "Surface",
+   "to": 5,
+   "in": "Polysurface"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 7,
+   "in": "Points"
+  },
+  {
+   "from": 8,
+   "out": "Point",
+   "to": 9,
+   "in": "Points"
+  },
+  {
+   "from": 11,
+   "out": "Point",
+   "to": 13,
+   "in": "Point"
+  },
+  {
+   "from": 7,
+   "out": "Curve",
+   "to": 13,
+   "in": "Curve"
+  },
+  {
+   "from": 12,
+   "out": "Point",
+   "to": 14,
+   "in": "Point"
+  },
+  {
+   "from": 9,
+   "out": "Curve",
+   "to": 14,
+   "in": "Curve"
+  },
+  {
+   "from": 7,
+   "out": "Curve",
+   "to": 15,
+   "in": "Curve"
+  },
+  {
+   "from": 13,
+   "out": "Parameter",
+   "to": 15,
+   "in": "Parameter"
+  },
+  {
+   "from": 9,
+   "out": "Curve",
+   "to": 16,
+   "in": "Curve"
+  },
+  {
+   "from": 14,
+   "out": "Parameter",
+   "to": 16,
+   "in": "Parameter"
+  },
+  {
+   "from": 15,
+   "out": "Point",
+   "to": 17,
+   "in": "Origin"
+  },
+  {
+   "from": 15,
+   "out": "Tangent",
+   "to": 17,
+   "in": "Normal"
+  },
+  {
+   "from": 16,
+   "out": "Point",
+   "to": 18,
+   "in": "Origin"
+  },
+  {
+   "from": 16,
+   "out": "Tangent",
+   "to": 18,
+   "in": "Normal"
+  },
+  {
+   "from": 5,
+   "out": "Polysurface",
+   "to": 19,
+   "in": "Shape"
+  },
+  {
+   "from": 17,
+   "out": "Plane",
+   "to": 19,
+   "in": "Plane"
+  },
+  {
+   "from": 19,
+   "out": "Curves",
+   "to": 20,
+   "in": "Curves"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 21,
+   "in": "A"
+  },
+  {
+   "from": 20,
+   "out": "Surfaces",
+   "to": 22,
+   "in": "Surface"
+  },
+  {
+   "from": 21,
+   "out": "Result",
+   "to": 22,
+   "in": "Distance"
+  },
+  {
+   "from": 5,
+   "out": "Polysurface",
+   "to": 23,
+   "in": "Shape"
+  },
+  {
+   "from": 18,
+   "out": "Plane",
+   "to": 23,
+   "in": "Plane"
+  },
+  {
+   "from": 23,
+   "out": "Curves",
+   "to": 24,
+   "in": "Curves"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 25,
+   "in": "A"
+  },
+  {
+   "from": 24,
+   "out": "Surfaces",
+   "to": 26,
+   "in": "Surface"
+  },
+  {
+   "from": 25,
+   "out": "Result",
+   "to": 26,
+   "in": "Distance"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Form (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A capped loft through three ellipses: pick your own solid in its place.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Guides and points",
+   "members": [6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18],
+   "note": "Each point's nearest place on its guide; a plane square to the curve there.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Ribs A",
+   "members": [10, 19, 20, 21, 22],
+   "note": "Each section filled flat and thickened half the thickness to each side (a solid rib).",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Ribs B",
+   "members": [23, 24, 25, 26],
+   "note": "The same for the second guide.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

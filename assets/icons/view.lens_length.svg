@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- LensLength: a lens seen from the front, a blue ruler tick mark under it -->
+  <circle cx="12" cy="10" r="8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.6"/><circle cx="12" cy="10" r="5" fill="#1F6FEB" fill-opacity="0.25" stroke="#1F6FEB" stroke-width="1.4"/><circle cx="10.4" cy="8.4" r="1.2" fill="#FFFFFF"/><path d="M4 21.5 H20 M4 19.5 V21.5 M8 20.5 V21.5 M12 19.5 V21.5 M16 20.5 V21.5 M20 19.5 V21.5" stroke="#1F6FEB" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,132 @@
+{
+ "id": "a_space_05_courtyard",
+ "judgement": true,
+ "prompt": "A courtyard house, shown by its spaces (no walls): an open courtyard 8000 x 8000 in the middle, modelled as a closed box named 'Court' standing on z 0 and 6000 high (the sky above it stays open: nothing may reach into that box); around it four wings, each a room as its own closed box named 'room <name>', filling the room's clear floor area from its floor up to its ceiling. Each wing is 4000 deep and 3000 high on z 0 and touches the court along one whole side: 'Room Hall' on the north, 'Room Entry' on the south, 'Room Kitchen' on the east and 'Room Study' on the west. Wings may touch each other but not overlap.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 5,
+  "objects": [
+   {
+    "label": "court 8000 x 8000, 6000 high on z 0",
+    "name_matches": "^court",
+    "size": [
+     8000,
+     8000,
+     6000
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "tol": 1
+   }
+  ],
+  "each": [
+   {
+    "label": "four wings 4000 deep, 3000 high",
+    "of": {
+     "name_matches": "^room\\b"
+    },
+    "must": {
+     "plan_short": [
+      3999,
+      4001
+     ],
+     "size_range": [
+      null,
+      null,
+      [
+       2999,
+       3001
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    },
+    "count": 4
+   }
+  ],
+  "adjacent": [
+   {
+    "label": "every wing along a whole side of the court",
+    "a": {
+     "name_matches": "^room\\b"
+    },
+    "b": {
+     "name_matches": "^court"
+    },
+    "gap": [
+     -0.5,
+     0.5
+    ],
+    "shared": [
+     7999,
+     null
+    ],
+    "each": true,
+    "count": 4
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 0,0,0 8000,8000,0 6000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "name": "Court"
+   }
+  },
+  "Box -4000,8000,0 12000,12000,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 2,
+    "name": "Room Hall"
+   }
+  },
+  "Box -4000,-4000,0 12000,0,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 3,
+    "name": "Room Entry"
+   }
+  },
+  "Box 8000,0,0 12000,8000,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 4,
+    "name": "Room Kitchen"
+   }
+  },
+  "Box -4000,0,0 0,8000,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 5,
+    "name": "Room Study"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

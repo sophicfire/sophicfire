@@ -1,0 +1,111 @@
+{
+ "id": "a_param_13_more_columns_replace",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: an attractor-line facade screen of 12 x 8 square panels 100 thick in the XZ plane, sizes following the distance from the attractor line, baked. Then widen the screen to 16 columns (the column count on a slider named columns), recompute and bake again, replacing the first bake so only the 16 x 8 panels are in the model.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 128,
+  "grid": [
+   {
+    "label": "16 columns",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      [
+       99,
+       101
+      ],
+      null
+     ]
+    },
+    "axis": "x",
+    "lines": 16
+   },
+   {
+    "label": "8 rows",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      [
+       99,
+       101
+      ],
+      null
+     ]
+    },
+    "axis": "z",
+    "lines": 8
+   }
+  ],
+  "spread": [
+   {
+    "label": "panel sizes vary",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      [
+       99,
+       101
+      ],
+      null
+     ]
+    },
+    "value": "size_x",
+    "ratio": [
+     1.5,
+     null
+    ],
+    "count": 128
+   }
+  ],
+  "graph": [
+   {
+    "label": "columns 16",
+    "node": "columns",
+    "value": [
+     15.5,
+     16.5
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "template",
+    "name": "attractor_facade",
+    "params": {
+     "columns": 12,
+     "rows": 8
+    },
+    "bake": true
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "params",
+    "values": {
+     "columns": 16
+    },
+    "bake": true,
+    "replace": true
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

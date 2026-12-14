@@ -1,0 +1,225 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "louis-sullivan",
+  "parent": "chicago-school",
+  "about": {
+    "name": "Louis Sullivan",
+    "name_zh": "路易斯·沙利文",
+    "aliases": [
+      "Sullivan",
+      "Louis Henry Sullivan",
+      "沙利文",
+      "路易·沙利文"
+    ],
+    "period": "1886-1924",
+    "region": "Chicago and the American Midwest",
+    "summary": "The tall building as one upward line: unbroken piers through all office floors, recessed ornamented spandrels, a deep cornice slab and round attic windows, foliage ornament in terracotta.",
+    "summary_zh": "高层建筑是一条向上的线：竖向墩柱贯穿所有办公层，凹进去的带纹饰窗下墙，深厚的檐口板和圆形阁楼窗，赤陶叶饰。",
+    "differs": "The tall building as one upward line: piers run unbroken past the recessed spandrels from base to top, under a deep slab cornice. Against Berlage the wall is all upright piers, not flat brick; against Wagner the cornice is a deep slab over piers, not plates on a flat wall.",
+    "differs_zh": "高楼是一条向上的线：墩柱从底到顶不断，窗间墙退在后面，顶上一块很深的檐口板。和贝尔拉赫比，墙全是向上的墩柱，不是平砖墙；和瓦格纳比，檐口是墩柱上一块深板，不是平墙上的饰板。",
+    "principles": [
+      "Form follows function: the shops, the stacked offices and the services each get their own expression.",
+      "The tall building must look tall: continuous vertical piers, spandrels set back.",
+      "Ornament grows from geometry into foliage, cast in terracotta and iron.",
+      "Base, shaft and attic: a strong ground storey, a uniform shaft, a crowning attic."
+    ],
+    "architects": [
+      "Louis Sullivan",
+      "Dankmar Adler"
+    ],
+    "keywords": [
+      "sullivan",
+      "form follows function",
+      "wainwright building",
+      "guaranty building",
+      "adler and sullivan",
+      "沙利文",
+      "形式追随功能",
+      "温赖特大厦",
+      "信托大厦"
+    ],
+    "related": [
+      "chicago-school",
+      "frank-lloyd-wright",
+      "prairie",
+      "art-nouveau"
+    ],
+    "works": [
+      {
+        "name": "Wainwright Building",
+        "year": "1891",
+        "place": "St Louis",
+        "features": [
+          "A red brick office block whose piers run unbroken from base to attic, a pier in front of every column and between, a deep frieze of foliage under the top slab"
+        ]
+      },
+      {
+        "name": "Guaranty Building",
+        "year": "1896",
+        "place": "Buffalo",
+        "features": [
+          "A tower entirely clad in terracotta ornament, slender piers rising to round windows that curve into the cornice"
+        ]
+      },
+      {
+        "name": "Carson Pirie Scott Store",
+        "year": "1904",
+        "place": "Chicago",
+        "features": [
+          "A store of wide horizontal Chicago windows in a white terracotta frame, the ground floor wrapped in cast-iron foliage ornament"
+        ],
+        "overrides": {
+          "composition": {
+            "window_ratio": 0.7,
+            "ends": "none"
+          },
+          "materials": {
+            "wall": {
+              "name": "white terracotta",
+              "colour": "#ece6d8"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "wide windows in a horizontal frame",
+                "depth": 0.2,
+                "thickness": 0.4
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a thin cornice",
+                "depth": 0.6,
+                "thickness": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "National Farmers' Bank",
+        "year": "1908",
+        "place": "Owatonna",
+        "features": [
+          "A brick box with one huge round-arched window on each street front, framed by a broad band of terracotta and green glaze"
+        ],
+        "overrides": {
+          "composition": {
+            "window_ratio": 0.15,
+            "tripartite": false
+          },
+          "elements": {
+            "list": [
+              "arched-window",
+              "cornice"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "a great arch in a brick box",
+                "shape": "round",
+                "size": 8.0,
+                "offset": 0.5,
+                "thickness": 0.6,
+                "on": "front"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Sullivan's own essays on the tall office building (principles only)",
+      "Histories of the Chicago School"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "window_shape": 1.3
+  },
+  "composition": {
+    "window_ratio": 0.48,
+    "cornice": 1.2,
+    "cornice_height": 1.5
+  },
+  "elements": {
+    "_gaps": [
+      "piers rising unbroken past the spandrels",
+      "foliate terracotta ornament",
+      "round attic windows under the cornice"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "red brick and terracotta",
+      "colour": "#9b4a32"
+    },
+    "trim": {
+      "name": "foliate terracotta",
+      "colour": "#b46b4a"
+    },
+    "base": {
+      "name": "red granite",
+      "colour": "#7a4a3e"
+    },
+    "prompt": "Louis Sullivan office building, unbroken red brick piers, recessed ornamented spandrels, deep foliage frieze and attic, Midwestern city light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 0.6,
+        "what": "a deep cornice slab",
+        "what_zh": "很深的檐口板"
+      },
+      {
+        "measure": "round_openings",
+        "min": 1,
+        "what": "round windows in the attic",
+        "what_zh": "阁楼上的圆窗"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.2,
+        "what": "glass between the piers",
+        "what_zh": "墩柱之间是玻璃"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat top",
+        "what_zh": "平顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "vertical_ribs",
+        "name": "piers rising unbroken",
+        "mode": "fins",
+        "spacing": 1.8,
+        "depth": 0.3,
+        "width": 0.5
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a deep slab cornice",
+        "depth": 1.8,
+        "thickness": 0.5
+      },
+      {
+        "op": "big_holes",
+        "name": "round windows in the attic",
+        "shape": "round",
+        "size": 1.5,
+        "offset": 0.3,
+        "thickness": 0.3,
+        "levels": "top"
+      }
+    ]
+  }
+}

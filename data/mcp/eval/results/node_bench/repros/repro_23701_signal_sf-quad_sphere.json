@@ -1,0 +1,87 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "sf.quad_sphere"
+ ],
+ "case_global": 23701,
+ "seed": 1,
+ "shrink_tries": 6,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "sf.quad_sphere",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "Radius",
+    "v": "inf"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "sf.quad_sphere",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Base": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "curve.circle.3pt",
+     "x": 220,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "Radius",
+    "v": "inf"
+   },
+   {
+    "node": 2,
+    "input": "B",
+    "v": "emptyitem"
+   }
+  ]
+ }
+}

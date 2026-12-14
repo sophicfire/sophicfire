@@ -1,0 +1,129 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "georgian",
+ "about": {
+  "name": "Georgian",
+  "name_zh": "乔治时期",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "periods",
+  "period": "1714-1837",
+  "region": "Britain and Europe",
+  "aliases": [
+   "georgian",
+   "georgian jewellery",
+   "乔治王时期",
+   "乔治亚时期"
+  ],
+  "summary": "Candlelight jewels: rose-cut and cushion stones in closed-back silver collets on gold, gathered in a cluster or a flower spray, the collets' rims crimped like little cups. At a glance (Georgian, not Victorian): an open, loose flower spray on thin stems with flat leaves, each low rose cut in its own crimped silver cup; the ground shows between the stems.",
+  "summary_zh": "烛光下的首饰：玫瑰切和垫形石镶在背面封闭的银杯里，银面金底，聚成一簇或一枝花，杯口像小杯子一样压出锯齿。 一眼认（是乔治，不是维多利亚）：一枝松散的花，细枝带平叶，每颗低的玫瑰切坐在自己压齿的银杯里；枝和枝之间看得见底。",
+  "features": [
+   "closed-back collets: each stone in its own little cup, nothing seen through",
+   "rose cuts and old cushion cuts: low, domed, many small facets, no tall pavilion",
+   "silver-topped gold: white settings on a yellow body",
+   "a flower spray or a tight cluster of near-equal stones on stems"
+  ],
+  "features_zh": [
+   "背面封闭的杯镶：每颗石头坐在自己的小杯里，看不穿",
+   "玫瑰切和老式垫形切：低、圆鼓、小刻面多，没有高的亭部",
+   "银面金底：白色的镶口坐在黄色的身上",
+   "一枝花或一簇大小相近的石头，长在细枝上"
+  ],
+  "principles": [
+   "Stones closed in at the back and foiled, so they glow by candlelight rather than sparkle in daylight.",
+   "The setting is a cup with a crimped rim, not claws.",
+   "Silver where the stones are, gold behind: silver flatters white stones, gold keeps the skin clean."
+  ],
+  "principles_zh": [
+   "石头背面封闭垫箔，在烛光下发亮，而不是在日光下闪。",
+   "镶口是压了齿边的杯，不是爪。",
+   "有石头的地方用银，背后用金：银衬白石，金不染皮肤。"
+  ],
+  "references": [
+   "British and European jewellery of the eighteenth and early nineteenth centuries (period reference)"
+  ],
+  "keywords": [
+   "georgian",
+   "rose cut",
+   "collet",
+   "closed back",
+   "foil",
+   "spray",
+   "giardinetto",
+   "乔治",
+   "玫瑰切",
+   "杯镶"
+  ],
+  "related": [
+   "victorian",
+   "polki",
+   "edwardian"
+  ],
+  "differs_from": [
+   "against victorian: crimped silver cups on fine stems, a spray, low rose cuts; not round cups packed on a domed gold face",
+   "against polki: round or cushion rose cuts in individual crimped cups on stems, not flat irregular slices sunk edge to edge in a gold bed",
+   "against edwardian: closed and solid, no pierced lace, no milgrain, no platinum"
+  ],
+  "differs_from_zh": [
+   "对维多利亚：细枝上压齿的银杯、一枝花、低的玫瑰切；不是金鼓面上挤满的圆杯",
+   "对 polki：圆或垫形玫瑰切各坐一个压齿杯、长在枝上；不是不规则的平片在金床里一片挨一片",
+   "对爱德华：封闭、实心，没有镂空蕾丝、没有珠边、不是铂金"
+  ],
+  "typical": [
+   "spray brooches, cluster rings (a centre and a ring of near-equal stones), riviere necklaces of graded collets; collets 2.5-6 mm, stems 0.6-0.9 mm"
+  ],
+  "typical_zh": [
+   "花枝胸针、群镶戒（一颗主石一圈大小相近的石）、渐变杯镶的项链；杯 2.5–6 毫米，枝 0.6–0.9 毫米"
+  ],
+  "materials": [
+   "18K yellow gold body, silver tops (Ag925) on the settings; rose-cut and cushion diamonds, foil-backed; garnet and paste"
+  ],
+  "materials_zh": [
+   "18K 黄金身，镶口银面（Ag925）；玫瑰切和垫形钻石，垫箔；石榴石和玻璃仿石"
+  ]
+ },
+ "piece": {
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "collets",
+    "pattern": "spray",
+    "cut": "rose",
+    "rim": 0.32,
+    "crimp": 1,
+    "stone": "Diamond",
+    "note": "a flower spray of rose cuts in crimped closed-back cups on fine stems, flat leaves"
+   },
+   {
+    "move": "two_tone",
+    "metal": "Ag925",
+    "parts": "bezel head",
+    "note": "silver tops on the settings, the stems and leaves gold"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "bezels",
+    "min": 18,
+    "what": "at least 18 rims of metal round stones (cups, collars)",
+    "what_zh": "至少 18 个围住石头的金属边（杯、领）"
+   },
+   {
+    "measure": "open_share",
+    "min": 0.4,
+    "what": "open: at least 0.4 of the outline seen through",
+    "what_zh": "通透：外轮廓里 ≥ 0.4 看得穿"
+   },
+   {
+    "measure": "mirror",
+    "max": 0.96,
+    "what": "not mirror symmetric (at most 0.96)",
+    "what_zh": "不对称（≤ 0.96）"
+   }
+  ]
+ }
+}

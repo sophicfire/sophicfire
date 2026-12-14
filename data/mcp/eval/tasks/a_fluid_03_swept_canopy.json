@@ -1,0 +1,79 @@
+{
+ "id": "a_fluid_03_swept_canopy",
+ "judgement": true,
+ "prompt": "A flowing canopy: one smooth surface (a single face, not closed) swept along an S-shaped path that runs about 40000 along X and swings at least 5000 to either side of the X axis, at z 6000; its cross-section an arch about 8000 wide, rising from z 3000 at its edges to z 6000 at its crown along the path.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "label": "one smooth swept surface",
+    "kind": "Brep",
+    "closed": false,
+    "faces": 1,
+    "size_range": [
+     [
+      38000,
+      42000
+     ],
+     [
+      14000,
+      null
+     ],
+     [
+      2900,
+      3100
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      2900,
+      3100
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "InterpCrv 0,0,6000 10000,6000,6000 20000,0,6000 30000,-6000,6000 40000,0,6000 Enter",
+  "InterpCrv 0,-4000,3000 0,0,6000 0,4000,3000 Enter",
+  "Sweep1",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

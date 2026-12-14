@@ -1,0 +1,351 @@
+{
+ "id": "nf_attr_01_wave_circles",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a square grid of points 5 apart covering 0..100 in X and Y (21 x 21 = 441 points) on the XY plane. Put a circle on every point whose radius comes from an attractor at (50,50,0) with ripples: radius 2.4 at the attractor down to 0.5 at 50 away and beyond, rippling with a wavelength of 12.5 that fades out by 50. Bake the 441 circles only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 441,
+  "kinds": {
+   "curve": 441
+  },
+  "objects": [
+   {
+    "label": "the circle at the attractor, radius 2.4",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     47.6,
+     47.6,
+     0
+    ],
+    "size": [
+     4.8,
+     4.8,
+     0
+    ],
+    "tol": 0.02
+   },
+   {
+    "label": "circles of radius 0.5 (50 away and beyond)",
+    "kind": "curve",
+    "closed": true,
+    "size": [
+     1,
+     1,
+     0
+    ],
+    "tol": 0.005,
+    "count": [
+     130,
+     140
+    ],
+    "count_all": true
+   },
+   {
+    "label": "circles over radius 1.6 (the attractor and the crests of the ripples only)",
+    "kind": "curve",
+    "closed": true,
+    "size_range": [
+     [
+      3.2,
+      5
+     ],
+     [
+      3.2,
+      5
+     ],
+     [
+      0,
+      0.01
+     ]
+    ],
+    "count": [
+     12,
+     14
+    ],
+    "count_all": true
+   }
+  ],
+  "bbox": {
+   "min": [
+    -0.5,
+    -0.5,
+    0
+   ],
+   "max": [
+    100.5,
+    100.5,
+    0
+   ],
+   "tol": 0.02
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "grid.square"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size",
+    "value": "5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent X",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent Y",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "attractor.value"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Attractors",
+    "value": "50,50,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Range",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Min",
+    "value": "0.5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Max",
+    "value": "2.4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Wave",
+    "value": "12.5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.circle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Points",
+    "to": 2,
+    "in": "Point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Points",
+    "to": 3,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Value",
+    "to": 3,
+    "in": "Radius"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Circle"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "grid.square"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size",
+    "value": "5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent X",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent Y",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "attractor.value"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Attractors",
+    "value": "50,50,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Range",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Min",
+    "value": "0.5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Max",
+    "value": "2.4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.circle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Points",
+    "to": 2,
+    "in": "Point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Points",
+    "to": 3,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Value",
+    "to": 3,
+    "in": "Radius"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Circle"
+   }
+  }
+ ]
+}

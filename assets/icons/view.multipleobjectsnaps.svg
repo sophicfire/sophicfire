@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MultipleOsnaps: two magnets stacked, one behind the other (docs/commands/osnap_oneshot.md) -->
+  <g opacity="0.45"><g transform="translate(4 1) scale(0.75)"><path d="M7 4 V11.5 A5 5 0 0 0 17 11.5 V4" fill="none" stroke="#2B2F36" stroke-width="3.2"/><path d="M5.4 4 H8.6 M15.4 4 H18.6" stroke="#C9CDD3" stroke-width="3"/></g></g><g transform="translate(-1 7) scale(0.75)"><path d="M7 4 V11.5 A5 5 0 0 0 17 11.5 V4" fill="none" stroke="#2B2F36" stroke-width="3.2"/><path d="M5.4 4 H8.6 M15.4 4 H18.6" stroke="#C9CDD3" stroke-width="3"/></g><path d="M17 15 H21 M19 13 V17" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

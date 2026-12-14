@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExportRuiFile: a toolbar strip of three buttons with an arrow going out of it -->
+  <rect x="2.5" y="4.5" width="13" height="6" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M6.5 5.5 V9.5 M10.5 5.5 V9.5" fill="none" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="2.5" y="13.5" width="9" height="7" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M14.5 17 H21 M18 14 L21 17 L18 20" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,705 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 50
+     }
+    ]
+   },
+   "props": {
+    "name": "width"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 50
+     }
+    ]
+   },
+   "props": {
+    "name": "depth"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 1000
+     }
+    ],
+    "Min": [
+     {
+      "n": 10
+     }
+    ],
+    "Value": [
+     {
+      "n": 600
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "point",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "X": [
+     {
+      "n": 25
+     }
+    ],
+    "Y": [
+     {
+      "n": 25
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "middle"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "curve.rect",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "region"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "pop.2d",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Seed": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "scatter"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "mesh.voronoi",
+   "x": 780,
+   "y": 1966,
+   "props": {
+    "name": "cells"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "curve.polygon.center",
+   "x": 1040,
+   "y": 1966,
+   "props": {
+    "name": "centre"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "point",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "X": [
+     {
+      "n": 26.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 26.399999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "scale_a"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "point",
+   "x": 0,
+   "y": 1508,
+   "values": {
+    "X": [
+     {
+      "n": 9.6999999999999993
+     }
+    ],
+    "Y": [
+     {
+      "n": 5.2999999999999998
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "scale_b"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "vec.distance",
+   "x": 1300,
+   "y": 758,
+   "props": {
+    "name": "scale_da"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.distance",
+   "x": 1300,
+   "y": 908,
+   "props": {
+    "name": "scale_db"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "math.min",
+   "x": 1560,
+   "y": 758,
+   "props": {
+    "name": "scale_near"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "slider",
+   "x": 0,
+   "y": 1658,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 28
+     }
+    ]
+   },
+   "props": {
+    "name": "scale_div"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "math.divide",
+   "x": 1820,
+   "y": 758,
+   "props": {
+    "name": "scale"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "point",
+   "x": 0,
+   "y": 3632,
+   "values": {
+    "X": [
+     {
+      "n": 10.4
+     }
+    ],
+    "Y": [
+     {
+      "n": 40.299999999999997
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "colour_a"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "point",
+   "x": 0,
+   "y": 3782,
+   "values": {
+    "X": [
+     {
+      "n": 40.600000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 10.199999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "colour_b"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "vec.distance",
+   "x": 1300,
+   "y": 2882,
+   "props": {
+    "name": "colour_da"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "vec.distance",
+   "x": 1300,
+   "y": 3032,
+   "props": {
+    "name": "colour_db"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "math.min",
+   "x": 1560,
+   "y": 2732,
+   "props": {
+    "name": "colour_near"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "slider",
+   "x": 0,
+   "y": 3932,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 28
+     }
+    ]
+   },
+   "props": {
+    "name": "colour_div"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "math.divide",
+   "x": 1820,
+   "y": 2732,
+   "props": {
+    "name": "colour"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "xf.scale",
+   "x": 2080,
+   "y": 2274,
+   "props": {
+    "name": "shrink"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "sf.boundary",
+   "x": 2340,
+   "y": 2274,
+   "mods": {
+    "in": {
+     "Curves": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "faces"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "math.bounds",
+   "x": 2080,
+   "y": 2424,
+   "mods": {
+    "in": {
+     "Numbers": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "range"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "colour.gradient",
+   "x": 2340,
+   "y": 2424,
+   "values": {
+    "Colours": [
+     {
+      "c": "#006200"
+     },
+     {
+      "c": "#51af11"
+     },
+     {
+      "c": "#9fc692"
+     },
+     {
+      "c": "#aaeb29"
+     },
+     {
+      "c": "#c0ffff"
+     }
+    ]
+   },
+   "props": {
+    "name": "gradient"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "disp.custom_preview",
+   "x": 2600,
+   "y": 2274,
+   "mods": {
+    "in": {
+     "Geometry": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "coloured"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 4,
+   "out": "Point",
+   "to": 5,
+   "in": "Plane"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 5,
+   "in": "X Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 5,
+   "in": "Y Size"
+  },
+  {
+   "from": 5,
+   "out": "Rectangle",
+   "to": 6,
+   "in": "Region"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 6,
+   "in": "Count"
+  },
+  {
+   "from": 6,
+   "out": "Population",
+   "to": 7,
+   "in": "Points"
+  },
+  {
+   "from": 5,
+   "out": "Rectangle",
+   "to": 7,
+   "in": "Boundary"
+  },
+  {
+   "from": 7,
+   "out": "Cells",
+   "to": 8,
+   "in": "Polyline"
+  },
+  {
+   "from": 8,
+   "out": "Area Center",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 9,
+   "out": "Point",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "Area Center",
+   "to": 12,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Point",
+   "to": 12,
+   "in": "B"
+  },
+  {
+   "from": 11,
+   "out": "Distance",
+   "to": 13,
+   "in": "A"
+  },
+  {
+   "from": 12,
+   "out": "Distance",
+   "to": 13,
+   "in": "B"
+  },
+  {
+   "from": 13,
+   "out": "Result",
+   "to": 15,
+   "in": "A"
+  },
+  {
+   "from": 14,
+   "out": "Value",
+   "to": 15,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "Area Center",
+   "to": 18,
+   "in": "A"
+  },
+  {
+   "from": 16,
+   "out": "Point",
+   "to": 18,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "Area Center",
+   "to": 19,
+   "in": "A"
+  },
+  {
+   "from": 17,
+   "out": "Point",
+   "to": 19,
+   "in": "B"
+  },
+  {
+   "from": 18,
+   "out": "Distance",
+   "to": 20,
+   "in": "A"
+  },
+  {
+   "from": 19,
+   "out": "Distance",
+   "to": 20,
+   "in": "B"
+  },
+  {
+   "from": 20,
+   "out": "Result",
+   "to": 22,
+   "in": "A"
+  },
+  {
+   "from": 21,
+   "out": "Value",
+   "to": 22,
+   "in": "B"
+  },
+  {
+   "from": 7,
+   "out": "Cells",
+   "to": 23,
+   "in": "Geometry"
+  },
+  {
+   "from": 8,
+   "out": "Area Center",
+   "to": 23,
+   "in": "Center"
+  },
+  {
+   "from": 15,
+   "out": "Result",
+   "to": 23,
+   "in": "Factor"
+  },
+  {
+   "from": 23,
+   "out": "Geometry",
+   "to": 24,
+   "in": "Curves"
+  },
+  {
+   "from": 22,
+   "out": "Result",
+   "to": 25,
+   "in": "Numbers"
+  },
+  {
+   "from": 25,
+   "out": "Start",
+   "to": 26,
+   "in": "Lower Limit"
+  },
+  {
+   "from": 25,
+   "out": "End",
+   "to": 26,
+   "in": "Upper Limit"
+  },
+  {
+   "from": 22,
+   "out": "Result",
+   "to": 26,
+   "in": "Parameter"
+  },
+  {
+   "from": 24,
+   "out": "Surfaces",
+   "to": 27,
+   "in": "Geometry"
+  },
+  {
+   "from": 26,
+   "out": "Colour",
+   "to": 27,
+   "in": "Colour"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Random points",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "600 points in a 50 x 50 rectangle (seed 1).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Cells",
+   "members": [7, 8],
+   "note": "Voronoi cells of the points inside the rectangle; each cell's area centre.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Scale",
+   "members": [9, 10, 11, 12, 13, 14, 15],
+   "note": "Scale: two attractors and a divider.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Colour",
+   "members": [16, 17, 18, 19, 20, 21, 22],
+   "note": "Colour: two attractors and a divider.",
+   "colour": "#e0d0b0"
+  },
+  {
+   "name": "Faces",
+   "members": [23, 24, 25, 26, 27],
+   "note": "Each cell shrunk about its centre, filled as a surface and coloured; Bake keeps the colours.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

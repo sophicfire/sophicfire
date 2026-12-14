@@ -1,0 +1,96 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "solitaire",
+ "about": {
+  "name": "Solitaire ring",
+  "name_zh": "单钻戒",
+  "kind": "type",
+  "group": "ring-types",
+  "aliases": [
+   "solitaire",
+   "single-stone ring",
+   "单石戒",
+   "单颗钻戒"
+  ],
+  "summary": "One round stone held high on four claws over a slim plain band, nothing else on the ring.",
+  "summary_zh": "一颗圆钻用四个爪高高托在一条细的素圈上，戒指上没有别的东西。",
+  "features": [
+   "a single stone, nothing else set",
+   "the stone stands high: its girdle well above the band",
+   "four or six claws round it on a small basket",
+   "a slim plain band"
+  ],
+  "features_zh": [
+   "只有一颗石头",
+   "石头立得高：腰线远高于戒臂",
+   "四爪或六爪，下面一个小篮托",
+   "细的素圈"
+  ],
+  "keywords": [
+   "solitaire",
+   "engagement",
+   "single stone",
+   "four claw",
+   "单钻",
+   "求婚戒"
+  ],
+  "related": [
+   "halo",
+   "three-stone"
+  ],
+  "differs_from": [
+   "against halo: no ring of small stones round the centre",
+   "against three-stone: no stones beside it",
+   "against eternity: the band is plain, the one stone is the point"
+  ]
+ },
+ "piece": {
+  "on": "ring",
+  "profile": "D",
+  "width": 2.2,
+  "thickness": 1.6,
+  "metal": "Pt950"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "centre",
+    "size": 6.5,
+    "setting": "prongs",
+    "prongs": 4,
+    "rise": 0.6,
+    "head": "basket",
+    "note": "the 6.5 mm round on four claws, high on a basket"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 1,
+    "max": 1,
+    "what": "one stone and only one",
+    "what_zh": "只有一颗石头"
+   },
+   {
+    "measure": "centre_rise",
+    "min": 0.4,
+    "what": "the stone stands high over the band (girdle at least 0.4 of its width up)",
+    "what_zh": "石头高出戒臂（腰线高出 ≥ 石宽的 0.4）"
+   },
+   {
+    "measure": "prongs",
+    "min": 4,
+    "what": "held by four or more claws",
+    "what_zh": "四个以上的爪"
+   },
+   {
+    "measure": "band_cover",
+    "max": 0.15,
+    "what": "the band carries no stones",
+    "what_zh": "戒臂上没有石头"
+   }
+  ]
+ }
+}

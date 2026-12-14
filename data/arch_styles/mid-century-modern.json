@@ -1,0 +1,170 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "mid-century-modern",
+  "parent": "modernist",
+  "about": {
+    "name": "Mid-century modern (glass walls and warm timber)",
+    "name_zh": "中世纪现代（玻璃墙和暖木头）",
+    "period": "1945-1970",
+    "region": "United States, Scandinavia",
+    "summary": "Low pavilions with shallow shed roofs and deep overhangs, floor-to-ceiling glass to the garden, warm timber, brick and stone, a carport.",
+    "summary_zh": "低矮的亭子，缓坡单坡顶和深檐，面向花园整面落地玻璃，暖色的木头、砖和石头，车棚。",
+    "principles": [
+      "Open plans under one big roof; the garden side all glass, the street side mostly closed.",
+      "Post-and-beam frames in timber or steel; roofs flat or shallow with deep overhangs for shade.",
+      "Warm materials beside glass: timber boarding, brick, stone; colour accents on doors.",
+      "Prefabrication and the affordable family house; indoor-outdoor living."
+    ],
+    "architects": [
+      "Richard Neutra",
+      "Joseph Eichler (developer)",
+      "A. Quincy Jones",
+      "Charles and Ray Eames",
+      "Pierre Koenig",
+      "Craig Ellwood",
+      "Arne Jacobsen",
+      "Eero Saarinen"
+    ],
+    "keywords": [
+      "mid-century",
+      "mid century modern",
+      "midcentury",
+      "case study house",
+      "eichler",
+      "post and beam",
+      "california modern",
+      "中世纪现代",
+      "中古现代",
+      "案例住宅",
+      "梁柱"
+    ],
+    "related": [
+      "modernist",
+      "organic",
+      "tropical-modernism"
+    ],
+    "works": [
+      {
+        "name": "Stahl House (Case Study House 22)",
+        "year": "1960",
+        "place": "Los Angeles",
+        "features": [
+          "An L of steel and glass cantilevered over a hillside, a flat roof with deep overhangs"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0.1
+          },
+          "composition": {
+            "window": "curtain"
+          }
+        }
+      },
+      {
+        "name": "Eames House (Case Study House 8)",
+        "year": "1949",
+        "place": "Pacific Palisades",
+        "features": [
+          "Two boxes of off-the-shelf steel and glass with coloured panels in the grid"
+        ]
+      },
+      {
+        "name": "Kaufmann Desert House",
+        "year": "1946",
+        "place": "Palm Springs",
+        "features": [
+          "Pinwheel wings under floating roof planes, sliding glass walls, stone walls"
+        ]
+      },
+      {
+        "name": "Eichler tract houses (type)",
+        "year": "1950-1974",
+        "place": "California",
+        "features": [
+          "Post-and-beam houses with an atrium, closed to the street, glass to the garden"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of post-war American and Scandinavian domestic architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.0,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "slab": 0.25,
+    "ratios": [
+      "golden"
+    ]
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "window": "S=curtain N=ribbon E=french W=french",
+    "window_ratio": 0.55,
+    "corners": "window"
+  },
+  "elements": {
+    "balconies": "alternate",
+    "balcony_depth": 1.2,
+    "canopy": 2.4,
+    "list": [
+      "ribbon-window"
+    ]
+  },
+  "roof": {
+    "edge": "eave",
+    "edge_depth": 1.5,
+    "type": "butterfly",
+    "pitch": 8,
+    "overhang": 1.5,
+    "fascia": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "vertical cedar boarding",
+      "colour": "#8a5a36"
+    },
+    "timber": {
+      "name": "teak battens",
+      "colour": "#9c6a3e"
+    },
+    "metal": {
+      "name": "black steel",
+      "colour": "#222326"
+    },
+    "frame": {
+      "name": "black steel",
+      "colour": "#222326"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#36454c",
+      "transparency": 0.25
+    },
+    "roof": {
+      "name": "white gravel roof",
+      "colour": "#dcd8cf"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#cfcac0"
+    },
+    "canopy": {
+      "name": "white soffit",
+      "colour": "#efece6"
+    },
+    "balcony": {
+      "name": "timber deck",
+      "colour": "#8a5a36"
+    },
+    "prompt": "a low timber and glass house, shallow roof with deep white overhang, floor to ceiling glass to a garden, warm afternoon light"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

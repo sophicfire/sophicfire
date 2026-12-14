@@ -1,0 +1,155 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "baroque",
+  "parent": "classical",
+  "about": {
+    "name": "Baroque",
+    "name_zh": "巴洛克",
+    "period": "c. 1600 - 1750",
+    "region": "Italy, Central Europe, Spain, Latin America",
+    "summary": "Movement and drama: a bowed or stepped central bay, clustered columns, broken pediments, a dome and lantern, light used theatrically.",
+    "summary_zh": "动感和戏剧性：凸出或层层叠进的中央开间，成簇的柱子，断开的山花，穹顶和采光亭，戏剧化的光。",
+    "principles": [
+      "The facade is shaped: the centre steps forward in layers, walls curve concave and convex.",
+      "Columns cluster towards the centre, getting thicker and freer from the wall as they approach the door.",
+      "Pediments break, overlap and curl; scrolls (volutes) link a wide lower storey to a narrower upper one.",
+      "Light comes from hidden sources; domes, lanterns and towers pull the eye up.",
+      "Whole spaces (squares, avenues, gardens) are composed as one theatrical sequence."
+    ],
+    "architects": [
+      "Gian Lorenzo Bernini",
+      "Francesco Borromini",
+      "Pietro da Cortona",
+      "Guarino Guarini",
+      "Johann Bernhard Fischer von Erlach",
+      "Balthasar Neumann",
+      "Christopher Wren"
+    ],
+    "keywords": [
+      "baroque",
+      "barocco",
+      "dramatic",
+      "curved facade",
+      "dome",
+      "lantern",
+      "volute",
+      "broken pediment",
+      "巴洛克",
+      "曲面立面",
+      "穹顶",
+      "涡卷"
+    ],
+    "related": ["mannerist", "rococo", "classical", "latin-american-colonial"],
+    "works": [
+      {
+        "name": "San Carlo alle Quattro Fontane",
+        "year": "1638-1677",
+        "place": "Rome, Italy",
+        "features": ["a facade waving concave-convex-concave", "an oval dome with deep coffers in crosses and octagons"]
+      },
+      {
+        "name": "Sant'Andrea al Quirinale",
+        "year": "1658-1670",
+        "place": "Rome, Italy",
+        "features": ["a convex porch pushed forward from a concave wall", "an oval plan entered on the short axis"]
+      },
+      {
+        "name": "St Paul's Cathedral",
+        "year": "1675-1710",
+        "place": "London, England",
+        "features": ["two storeys of paired columns on the west front", "a great dome on a colonnaded drum", "twin towers"]
+      },
+      {
+        "name": "Karlskirche",
+        "year": "1716-1737",
+        "place": "Vienna, Austria",
+        "features": ["a portico between two spiral columns", "an elliptical dome behind"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "ground_height": 5.2,
+    "typical_height": 4.6,
+    "window_shape": 2.1,
+    "ratios": ["golden", "root2"]
+  },
+  "composition": {
+    "base_storeys": 1,
+    "cornice": 1.2,
+    "cornice_height": 1.1,
+    "ends": "piers",
+    "window_ratio": 0.32
+  },
+  "elements": {
+    "colonnade": "entrance",
+    "colonnade_storeys": 2,
+    "column": 0.9,
+    "list": ["composite", "entablature", "pediment", "cornice", "balustrade", "pilaster", "window-surround", "dome-pointed"],
+    "_gaps": [
+      "curved (concave and convex) facades",
+      "a stepped central bay",
+      "volutes linking storeys",
+      "broken pediments",
+      "drum dome with lantern"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.0
+  },
+  "materials": {
+    "wall": {"name": "ochre stucco", "colour": "#d9b77a"},
+    "base": {"name": "travertine", "colour": "#c8b89a"},
+    "trim": {"name": "white stucco and stone", "colour": "#efe6d2"},
+    "column": {"name": "travertine", "colour": "#e3d7bd"},
+    "roof": {"name": "copper and lead", "colour": "#6f8a7f"},
+    "prompt": "ochre and white baroque facade, clustered columns, deep shadows, broken pediments, warm evening light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "curved_share",
+        "min": 0.1,
+        "what": "curving, swelling fronts",
+        "what_zh": "弯曲鼓起的立面"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "clustered columns and pilasters",
+        "what_zh": "成组的柱和壁柱"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.5,
+        "what": "tall windows",
+        "what_zh": "高窗"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.4,
+        "what": "a heavy cornice",
+        "what_zh": "厚重的檐口"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "undulating_wall",
+        "name": "a front that swells and recedes",
+        "on": "front",
+        "amplitude": 2.5,
+        "waves": 1.5
+      },
+      {
+        "op": "pediment",
+        "name": "a segmental pediment",
+        "shape": "segmental",
+        "width": 0.35
+      }
+    ]
+  }
+}

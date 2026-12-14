@@ -1,0 +1,123 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "brooch",
+ "family": "brooch",
+ "group": "close-relatives",
+ "about": {
+  "name": "Brooch",
+  "name_zh": "胸针",
+  "summary": "A decorated plate worn on cloth: an oval centre stone ringed by small stones on a beaded plate, and behind it a pin stem from a hinge to a catch.",
+  "summary_zh": "别在衣服上的装饰板：一颗椭圆主石，周围一圈小石，板边一圈米粒；背后一根针从铰链到扣。",
+  "features": [
+   "a pin stem across the back with a hinge and a catch",
+   "a flat decorated front, wider than tall",
+   "larger than a pendant"
+  ],
+  "features_zh": [
+   "背后一根针，一头铰链一头扣",
+   "正面是平的装饰面，宽大于高",
+   "比吊坠大"
+  ],
+  "aliases": [
+   "pin",
+   "胸针",
+   "别针"
+  ],
+  "differs_from": [
+   "against a pendant: a pin behind, no bail",
+   "against a ring's head: no band"
+  ]
+ },
+ "params": {
+  "metal": "18KY",
+  "length": 19.0,
+  "width": 13.0,
+  "centre": 8.0,
+  "centre_length": 10.0,
+  "cut": "Oval"
+ },
+ "parts": [
+  {
+   "part": "plate",
+   "kind": "move",
+   "made_by": "(plate)",
+   "move": {
+    "move": "plate",
+    "outline": "oval",
+    "thickness": 1.3
+   },
+   "relation": "an oval plate 38 x 26 x 1.3"
+  },
+  {
+   "part": "centre",
+   "kind": "move",
+   "made_by": "Gem, Bezel",
+   "move": {
+    "move": "centre",
+    "cut": "$cut",
+    "size": "$centre",
+    "length": "$centre_length",
+    "setting": "bezel",
+    "rise": 0.12
+   },
+   "relation": "an oval 10 x 8 in a rim"
+  },
+  {
+   "part": "halo",
+   "kind": "move",
+   "made_by": "GemsOnCurve, Prongs (shared beads)",
+   "move": {
+    "move": "halo",
+    "ratio": 0.2,
+    "gap": 0.15
+   },
+   "relation": "small stones round it"
+  },
+  {
+   "part": "edge",
+   "kind": "move",
+   "made_by": "(beads along the edge)",
+   "move": {
+    "move": "milgrain",
+    "bead": 0.6,
+    "where": "edge"
+   },
+   "relation": "a beaded edge"
+  },
+  {
+   "part": "pin",
+   "kind": "pin",
+   "made_by": "(cylinder) + hinge + catch",
+   "relation": "a 0.9 stem 33 long, a third of the way down the back, from a hinge to a C catch"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "has_pin",
+    "min": 1,
+    "what": "a pin stem behind",
+    "what_zh": "背后有针"
+   },
+   {
+    "measure": "has_bail",
+    "max": 0,
+    "what": "no bail",
+    "what_zh": "没有扣"
+   },
+   {
+    "measure": "front_ratio",
+    "min": 1.2,
+    "what": "wider than tall",
+    "what_zh": "宽大于高"
+   },
+   {
+    "measure": "units",
+    "min": 1,
+    "max": 1,
+    "what": "one piece",
+    "what_zh": "一件"
+   }
+  ]
+ }
+}

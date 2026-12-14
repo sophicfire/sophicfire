@@ -1,0 +1,181 @@
+{
+ "why": "STALL",
+ "kinds": [
+  "mesh.voronoi_groups"
+ ],
+ "case_global": 4913,
+ "seed": 1,
+ "shrink_tries": 9,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 2,
+     "kind": "mesh.voronoi_groups",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Generation 1": [
+       {
+        "p": [
+         -1e-09,
+         -1e+300,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "list.fill",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Fill": [
+       {
+        "n": 100.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "mesh.voronoi_groups",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Generation 1": [
+       {
+        "p": [
+         -1e-09,
+         -1e+300,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "text.contains",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Text": [
+       {
+        "n": 0.001
+       },
+       {
+        "n": 7.0
+       },
+       {
+        "n": -1e+300
+       }
+      ],
+      "Search": [
+       {
+        "n": 1e+300
+       },
+       {
+        "n": 10.0
+       },
+       {
+        "n": 0.0
+       },
+       {
+        "n": -1.0
+       },
+       {
+        "n": 7.0
+       },
+       {
+        "n": -1.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "annot.font",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Family": [
+       {
+        "t": "{"
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "curve.middle",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "curve.seam",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Parameter": [
+       {
+        "n": 1.0
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "List",
+     "to": 2,
+     "in": "Boundary"
+    },
+    {
+     "from": 3,
+     "out": "Found",
+     "to": 5,
+     "in": "Curve"
+    },
+    {
+     "from": 4,
+     "out": "Family",
+     "to": 6,
+     "in": "Curve"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 4,
+    "input": "Italic",
+    "v": "emptyitem"
+   }
+  ]
+ }
+}

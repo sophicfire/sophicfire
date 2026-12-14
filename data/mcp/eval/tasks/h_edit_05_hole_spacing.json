@@ -1,0 +1,294 @@
+{
+ "id": "h_edit_05_hole_spacing",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The plate in the model (120 x 30 x 5) has a row of five through holes of diameter 6 along y 15, spaced 20 apart from x 20. Change the spacing to 25: the first hole (at x 20) stays, the others move along +X, and the plate gets longer at its +X end so the last hole is still 20 from that end. It stays one solid.",
+ "setup": [
+  "Rectangle 0,0,0 120,30,0",
+  "Circle 20,15,0 3",
+  "Circle 40,15,0 3",
+  "Circle 60,15,0 3",
+  "Circle 80,15,0 3",
+  "Circle 100,15,0 3",
+  "SelAll",
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 5",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     140,
+     30,
+     5
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 20293.1417,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       20,
+       15,
+       2.5
+      ],
+      "label": "hole at x 20"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       45,
+       15,
+       2.5
+      ],
+      "label": "hole at x 45"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       70,
+       15,
+       2.5
+      ],
+      "label": "hole at x 70"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       95,
+       15,
+       2.5
+      ],
+      "label": "hole at x 95"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       120,
+       15,
+       2.5
+      ],
+      "label": "hole at x 120"
+     },
+     {
+      "type": "cylinder",
+      "count": 5,
+      "label": "five holes"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "list_faces",
+   "args": {
+    "id": 7
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 7,
+    "faces": [
+     3
+    ],
+    "distance": 20
+   }
+  },
+  "MoveHole Copy=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     103,
+     15,
+     5
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "100,15,5"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "120,15,5"
+   }
+  },
+  "MoveHole Copy=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     83,
+     15,
+     5
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "80,15,5"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "95,15,5"
+   }
+  },
+  "MoveHole Copy=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     63,
+     15,
+     5
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "60,15,5"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "70,15,5"
+   }
+  },
+  "MoveHole Copy=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     43,
+     15,
+     5
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "40,15,5"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "45,15,5"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "Scale1D 0,0,0 120,0,0 140,0,0"
+ ]
+}

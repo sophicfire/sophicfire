@@ -1,0 +1,26 @@
+{
+  "about": "Card 74F (docs/commands/batch74_design_moves_library.md \"74F\"): 20 vague briefs, Chinese and English, spread over types and scales. Each has the size a reasonable reading gives (metres: size [long, short], height, storeys); both runs of a brief (style only, and with the design-moves library) are built on the same mass. tools/eval/design_74f.py runs them, tools/eval/score_design_74f.py scores them.",
+  "briefs": [
+    {"id": "b01", "say": "河边的小民宿", "type": "guesthouse", "size": [12, 9], "height": 6.4, "storeys": 2, "scale": "small"},
+    {"id": "b02", "say": "70 年代板楼改造", "type": "slab renovation", "size": [30, 12], "height": 18.6, "storeys": 6, "scale": "mid"},
+    {"id": "b03", "say": "a bus stop in a small town", "type": "bus stop", "size": [7, 2.4], "height": 2.8, "storeys": 1, "scale": "tiny"},
+    {"id": "b04", "say": "沙漠里的客房", "type": "desert guest rooms", "size": [18, 8], "height": 3.6, "storeys": 1, "scale": "small"},
+    {"id": "b05", "say": "a tropical villa on a busy street", "type": "tropical villa on a street", "size": [16, 12], "height": 7, "storeys": 2, "scale": "small"},
+    {"id": "b06", "say": "一百米长的航站楼", "type": "terminal 100 m long", "size": [100, 36], "height": 14, "storeys": 2, "scale": "large"},
+    {"id": "b07", "say": "a 24-storey office tower in the city centre", "type": "tower", "size": [28, 28], "height": 96, "storeys": 24, "scale": "tower"},
+    {"id": "b08", "say": "社区里的小学", "type": "school", "size": [48, 18], "height": 12, "storeys": 3, "scale": "mid"},
+    {"id": "b09", "say": "a kindergarten in a quiet neighbourhood", "type": "kindergarten", "size": [30, 16], "height": 7, "storeys": 2, "scale": "small"},
+    {"id": "b10", "say": "小镇上的图书馆", "type": "library", "size": [30, 20], "height": 9, "storeys": 2, "scale": "mid"},
+    {"id": "b11", "say": "a small art museum by the sea", "type": "museum", "size": [40, 24], "height": 10, "storeys": 2, "scale": "mid"},
+    {"id": "b12", "say": "创意园区里的小办公楼", "type": "office", "size": [36, 16], "height": 15, "storeys": 4, "scale": "mid"},
+    {"id": "b13", "say": "a covered market on a town square", "type": "market", "size": [40, 24], "height": 8, "storeys": 1, "scale": "mid"},
+    {"id": "b14", "say": "地铁站出入口", "type": "metro entrance", "size": [12, 6], "height": 4, "storeys": 1, "scale": "tiny"},
+    {"id": "b15", "say": "a pavilion in a city park", "type": "pavilion", "size": [14, 9], "height": 4.5, "storeys": 1, "scale": "tiny"},
+    {"id": "b16", "say": "跨河的步行桥", "type": "footbridge", "size": [40, 4], "height": 3, "storeys": 1, "scale": "small"},
+    {"id": "b17", "say": "a resort hotel by the beach", "type": "hotel", "size": [60, 16], "height": 17, "storeys": 5, "scale": "mid"},
+    {"id": "b18", "say": "树林里的小教堂", "type": "chapel", "size": [16, 9], "height": 8, "storeys": 1, "scale": "small"},
+    {"id": "b19", "say": "a quiet memorial hall for a flood", "type": "memorial", "size": [30, 30], "height": 6, "storeys": 1, "scale": "small"},
+    {"id": "b20", "say": "寒冷北方村子里的社区中心", "type": "community centre, cold climate", "size": [24, 14], "height": 8, "storeys": 2, "scale": "small"}
+  ],
+  "step_by_step": ["b02", "b05", "b10", "b17"]
+}

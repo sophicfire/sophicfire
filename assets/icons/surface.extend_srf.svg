@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExtendSrf: a teal surface, a pale band growing past its right edge, a blue arrow pointing out -->
+  <path d="M14 7 H20 L18 19 H12 Z" fill="#0E9AA7" fill-opacity="0.15" stroke="#2B2F36" stroke-width="1" stroke-dasharray="2 1.5" stroke-linejoin="round"/>
+  <path d="M4.5 7 H14 L12 19 H2.5 Z" fill="#0E9AA7" fill-opacity="0.35" stroke="#2B2F36" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M10.5 13 H22 M22 13 L19 11 M22 13 L19 15" fill="none" stroke="#1F6FEB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

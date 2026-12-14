@@ -1,0 +1,127 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 40
+     }
+    ],
+    "Min": [
+     {
+      "n": 3
+     }
+    ],
+    "Value": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "n"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 30
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "r"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "script.js:e30bc8dcec74",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "ring",
+    "script.code": "pts = [];\nfor (let i = 0; i < n; i++) {\n  const a = 2 * Math.PI * i / n;\n  pts.push([r * Math.cos(a), r * Math.sin(a), 0]);\n}\n",
+    "script.inputs": "n:Integer;r:Number",
+    "script.outputs": "pts:Point"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "crv.polyline",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Closed": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "outline"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 3,
+   "in": "n"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "r"
+  },
+  {
+   "from": 3,
+   "out": "pts",
+   "to": 4,
+   "in": "Points"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Inputs",
+   "members": [1, 2],
+   "note": "Each script input is a variable of the same name.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Code",
+   "members": [3],
+   "note": "Double-click the node to edit it. An output is whatever the variable of its name holds when the code ends: a list gives several items.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Use the result",
+   "members": [4],
+   "note": "The points are ordinary points.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "japanese-temple",
+ "hash": "d54fb6fde282d113",
+ "name": "Japanese temples and shrines (jisha)",
+ "name_zh": "日本寺社",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.040000000000000001
+}

@@ -1,0 +1,144 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "lalique",
+ "parent": "art-nouveau",
+ "about": {
+  "name": "After René Lalique (principles)",
+  "name_zh": "参考 René Lalique（原则）",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "designers",
+  "period": "1890-1910",
+  "region": "France",
+  "aliases": [
+   "lalique",
+   "rene lalique",
+   "拉利克"
+  ],
+  "summary": "The principles René Lalique spoke for, not his pieces: materials chosen for their effect rather than their price (translucent enamel, carved glass, horn), nature studied and stylised, diamonds only as accents. At a glance (Lalique, not general Art Nouveau): most of the face is large coloured see-through enamel windows with veins, held by a thin gold line, a pearl or cabochon hanging below.",
+  "summary_zh": "取 René Lalique 公开说过的原则，不取他的作品：材料按效果选而不按价钱（透光珐琅、雕玻璃、角），自然仔细观察再程式化，钻石只做点缀。 一眼认（是 Lalique，不是一般的新艺术）：正面大半是大块的彩色透光珐琅窗、带叶脉，只用一根细金线框着，下面挂一颗珍珠或素面石。",
+  "features": [
+   "large windows of translucent enamel held in a thin gold frame (plique-a-jour)",
+   "a carved, matt relief panel (glass or horn) as the heart of the piece",
+   "the gold is only a thin drawing line round the enamel",
+   "a pearl or cabochon hanging or set low, no faceted show stone"
+  ],
+  "features_zh": [
+   "细金框里的大块透光珐琅窗（空窗珐琅）",
+   "一块雕出的哑光浮雕板（玻璃或角）是这件的中心",
+   "金只是围着珐琅的一道细线",
+   "一颗珍珠或蛋面挂着或低镶，没有刻面主石"
+  ],
+  "principles": [
+   "The jewel is a work of art, not a display of wealth: value comes from design and making.",
+   "Any material that serves the image is precious: glass, horn, enamel stand beside gold."
+  ],
+  "principles_zh": [
+   "首饰是艺术品，不是炫富：价值来自设计和制作。",
+   "能成全画面的材料都珍贵：玻璃、角、珐琅和金并列。"
+  ],
+  "references": [
+   "René Lalique (1860-1945), French jeweller and glassmaker: his published views on materials and nature (reference only; no piece reproduced)"
+  ],
+  "keywords": [
+   "lalique",
+   "plique-a-jour",
+   "enamel",
+   "glass",
+   "nature",
+   "art nouveau",
+   "拉利克",
+   "空窗珐琅",
+   "新艺术"
+  ],
+  "related": [
+   "art-nouveau",
+   "retro"
+  ],
+  "differs_from": [
+   "against art-nouveau: enamel windows and a carved relief panel carry it, the gold is a thin frame; not gold whiplash tendrils over a gold swell",
+   "against belperron: translucent colour and fine lines, light; not one heavy matt gold mass"
+  ],
+  "differs_from_zh": [
+   "对新艺术：珐琅窗和雕刻浮雕板撑起这件，金只是细框；不是金鼓面上的金鞭线",
+   "对 Belperron：透光的颜色和细线，轻；不是一整块厚重的哑光金"
+  ],
+  "typical": [
+   "corsage ornaments and pendants 40-80 mm, hair combs, brooches; enamel cells 3-12 mm, frame wire 0.4-0.6 mm"
+  ],
+  "typical_zh": [
+   "40–80 毫米的胸花和吊坠、发梳、胸针；珐琅格 3–12 毫米，框丝 0.4–0.6 毫米"
+  ],
+  "materials": [
+   "18K gold frame, plique-a-jour and champleve enamel in greens and blues, carved glass or horn, opals, baroque pearls, a few small diamonds"
+  ],
+  "materials_zh": [
+   "18K 金框，绿蓝的空窗和内填珐琅，雕玻璃或角，欧泊，异形珍珠，少量小钻"
+  ]
+ },
+ "piece": {
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "whiplash",
+    "thickness": 0.6,
+    "holes": "open",
+    "width": 0.7
+   },
+   {
+    "move": "enamel",
+    "mode": "plique",
+    "pattern": "lobes",
+    "count": 3,
+    "colour": "#3f8f6a",
+    "colour2": "#6aa6d6",
+    "wire": 0.45
+   },
+   {
+    "move": "centre",
+    "cut": "Oval",
+    "share": 0.22,
+    "setting": "bezel",
+    "rise": 0.05,
+    "stone": "Opal"
+   },
+   {
+    "move": "fringe",
+    "hang": "pearl",
+    "count": 1,
+    "size": 3.4,
+    "on": [
+     "pendant",
+     "earrings",
+     "bangle"
+    ],
+    "note": "a pearl hanging below"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "wire_share",
+    "min": 0.15,
+    "what": "wire covers at least 0.15 of the front",
+    "what_zh": "丝占正面 ≥ 0.15"
+   },
+   {
+    "measure": "stone_count",
+    "min": 1,
+    "what": "at least 1 stones",
+    "what_zh": "至少 1 颗石头"
+   },
+   {
+    "measure": "depth",
+    "max": 0.92,
+    "what": "flat: under 0.92 mm of depth",
+    "what_zh": "平：深度 ≤ 0.92 毫米"
+   }
+  ]
+ }
+}

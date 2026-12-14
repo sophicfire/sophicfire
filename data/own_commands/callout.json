@@ -1,0 +1,18 @@
+{
+  "_note": "docs/commands/callout.md (card 39I): Callout, a numbered note label in the scene (not an object): a point, a scope (parts, an object, a region) and a kind (Change, Keep, Ask). At the end of the Tools menu; its button sits beside Markup under the viewports (MainWindow).",
+  "commands": [
+    {
+      "id": "tools.callout",
+      "name": "Callout",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.tools",
+      "name": "Callout",
+      "label": "Callout",
+      "separator_before": true
+    }
+  ]
+}

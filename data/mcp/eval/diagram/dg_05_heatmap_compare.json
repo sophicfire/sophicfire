@@ -1,0 +1,123 @@
+{
+ "id": "dg_05_heatmap_compare",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "同一块场地（Tower A、Tower B 是新楼，其余是周边）的风分析，西南风 6 m/s：出两张对比，图解版和普通热图版，分别导出 {OUT}/wind_diagram.png 和 {OUT}/wind_heatmap.png。",
+ "setup": [
+  "Box 0,0,0 24000,18000,0 45000",
+  "Box 34000,6000,0 52000,30000,0 27000",
+  "Box -30000,-6000,0 -14000,30000,0 18000",
+  "Box 0,42000,0 30000,58000,0 24000",
+  "Box 40000,44000,0 70000,60000,0 15000",
+  "Box 66000,0,0 82000,34000,0 21000",
+  "Box 6000,-36000,0 46000,-22000,0 12000",
+  "Box -30000,40000,0 -12000,58000,0 30000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "name": "Tower A"
+   }
+  },
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 2,
+    "name": "Tower B"
+   }
+  }
+ ],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 600,
+ "budget": 4,
+ "expect": {
+  "calls": [
+   {
+    "tool": "diagram",
+    "args": {
+     "op": "analysis",
+     "analyses": [
+      "wind"
+     ],
+     "heat_map": true
+    }
+   },
+   {
+    "tool": "diagram",
+    "args": {
+     "op": "analysis",
+     "analyses": [
+      "wind"
+     ],
+     "export": "~wind_diagram"
+    }
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/wind_diagram.png",
+    "kind": "png"
+   },
+   {
+    "path": "{OUT}/wind_heatmap.png",
+    "kind": "png"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "wind"
+    ],
+    "wind_direction": 225,
+    "wind_speed": 6,
+    "export": "{OUT}/wind_diagram.png"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "wind"
+    ],
+    "wind_direction": 225,
+    "wind_speed": 6,
+    "heat_map": true,
+    "export": "{OUT}/wind_heatmap.png"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "wind"
+    ],
+    "wind_direction": 225,
+    "wind_speed": 6,
+    "export": "{OUT}/wind_diagram.png"
+   }
+  }
+ ]
+}

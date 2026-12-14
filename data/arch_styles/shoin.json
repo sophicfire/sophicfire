@@ -1,0 +1,165 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "shoin",
+  "parent": "neutral",
+  "about": {
+    "name": "Shoin-zukuri",
+    "name_zh": "书院造",
+    "period": "Muromachi to Edo (15th - 19th century)",
+    "region": "Japan",
+    "summary": "Formal residences on a tatami grid: square posts, sliding shoji and fusuma, a raised veranda (engawa) under deep eaves, a tokonoma alcove and staggered shelves inside.",
+    "summary_zh": "按榻榻米格子排的正式住宅：方柱，推拉的障子和隔扇，深檐下架高的缘侧，里面有床之间和违棚。",
+    "principles": [
+      "The tatami (about 0.9 by 1.8 m) is the module; rooms are counted in mats and posts fall on the grid.",
+      "Walls are sliding screens between square posts: shoji to the outside, fusuma between rooms; the house opens fully to the garden.",
+      "A raised timber veranda runs round the rooms under deep eaves; floors lifted off the damp ground.",
+      "Formal elements in the main room: tokonoma (alcove), chigaidana (staggered shelves), tsukeshoin (built-in desk).",
+      "Roofs are hip-and-gable, tile or bark; plan arrangements stagger diagonally like geese in flight."
+    ],
+    "architects": ["Kobori Enshu (tea master and designer)"],
+    "keywords": [
+      "shoin",
+      "shoin-zukuri",
+      "tatami",
+      "shoji",
+      "fusuma",
+      "tokonoma",
+      "engawa",
+      "书院造",
+      "书院",
+      "榻榻米",
+      "障子",
+      "缘侧",
+      "床之间"
+    ],
+    "related": ["sukiya", "japanese-temple", "machiya", "minka"],
+    "works": [
+      {
+        "name": "Ninomaru Palace, Nijo Castle",
+        "year": "1603-1626",
+        "place": "Kyoto",
+        "features": ["halls staggered diagonally", "painted fusuma", "nightingale floors in the corridors"]
+      },
+      {
+        "name": "Togudo, Ginkaku-ji",
+        "year": "1486",
+        "place": "Kyoto",
+        "features": ["the earliest surviving shoin room with a desk alcove and shelves"]
+      },
+      {
+        "name": "Kojo-in guest hall, Onjo-ji",
+        "year": "1601",
+        "place": "Otsu, Shiga",
+        "features": ["an early shoin with veranda and alcove facing a garden"]
+      }
+    ],
+    "sources": ["General surveys of Japanese architectural history (principles only, in our own words)."]
+  },
+  "proportion": {
+    "module": 0.91,
+    "bay": 1.82,
+    "ground_height": 3.0,
+    "typical_height": 2.8,
+    "top_height": 2.8,
+    "wall": 0.12,
+    "window_shape": 1.2,
+    "ratios": ["tatami"],
+    "bay_rule": "module"
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": false,
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "lattice",
+    "window_ratio": 0.7,
+    "sill": 0.0
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "all",
+    "colonnade_depth": 1.2,
+    "colonnade_storeys": 1,
+    "column": 0.2,
+    "list": ["shoji", "engawa", "deep-eave"],
+    "_gaps": [
+      "shoji placed as the window type (the lattice window stands in)",
+      "engawa placed round the rooms (the colonnade stands in)",
+      "tokonoma and staggered shelves"
+    ]
+  },
+  "roof": {
+    "curve": 0.4,
+    "type": "hip-and-gable",
+    "pitch": 30,
+    "overhang": 1.8,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "earth plaster", "colour": "#d8cdb5"},
+    "base": {"name": "stone", "colour": "#8f8b84"},
+    "trim": {"name": "hinoki", "colour": "#b99467"},
+    "column": {"name": "hinoki posts", "colour": "#b8946a"},
+    "frame": {"name": "shoji lattice", "colour": "#c9a77b"},
+    "glass": {"name": "washi paper", "colour": "#f1ece0", "transparency": 0.25},
+    "roof": {"name": "dark grey tile", "colour": "#45494b"},
+    "slab": {"name": "timber", "colour": "#a8865e"},
+    "canopy": {"name": "cedar shingle", "colour": "#5c4b3d"},
+    "plinth": {"name": "stone", "colour": "#8e8a82"},
+    "prompt": "Japanese shoin hall opening onto a moss garden, shoji screens, hinoki posts, deep eaves, raised veranda, quiet morning"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.5,
+    "plinth_margin": 0.2
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "storeys",
+        "max": 1,
+        "what": "one storey only",
+        "what_zh": "只有一层"
+      },
+      {
+        "measure": "columns",
+        "min": 8,
+        "what": "slender posts carrying a veranda round the rooms",
+        "what_zh": "细柱撑起四周的缘侧"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1,
+        "what": "deep eaves",
+        "what_zh": "深檐"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 40,
+        "what": "hip-and-gable roofs",
+        "what_zh": "歇山屋顶"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.3,
+        "what": "walls mostly sliding screens",
+        "what_zh": "墙大多是推拉的障子"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "staggered",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 1,
+    "storey_height": 3.4,
+    "gallery": 1.2,
+    "size_min": 8,
+    "size_max": 16,
+    "what": "one-storey halls stepping diagonally, a veranda round them",
+    "what_zh": "一层的屋子斜着错开（雁行），四周一圈缘侧"
+  }
+}

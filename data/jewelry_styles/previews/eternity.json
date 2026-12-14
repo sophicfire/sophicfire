@@ -1,0 +1,22 @@
+{
+ "id": "eternity",
+ "hash": "5620f9b4f8d593b1",
+ "name": "Eternity (pave) band",
+ "name_zh": "排钻戒（全圈/半圈）",
+ "kind": "type",
+ "metal": "Platinum 950",
+ "passed": 4,
+ "total": 4,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 6.7199999999999998,
+   "carats": 1.3779999999999999,
+   "stones": 25
+  }
+ ],
+ "seconds": 29.23
+}

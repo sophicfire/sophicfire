@@ -1,0 +1,136 @@
+{
+ "id": "a_param_10_screen_one_build",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a screen of 10 x 6 square panels 800 x 100 x 800 (800 wide in X and Z, 100 thick in Y) in the XZ plane, their centres on a 1000 grid: x 500, 1500 ... 9500 and z 500, 1500 ... 5500 (y 0). Bake the panels.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 60,
+  "each": [
+   {
+    "label": "60 panels 800 x 100 x 800",
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "size": [
+      800,
+      100,
+      800
+     ],
+     "tol": 0.5
+    },
+    "count": 60
+   }
+  ],
+  "grid": [
+   {
+    "label": "10 columns 1000 apart",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      [
+       99,
+       101
+      ],
+      null
+     ]
+    },
+    "axis": "x",
+    "lines": 10,
+    "spacing": [
+     999,
+     1001
+    ]
+   },
+   {
+    "label": "6 rows 1000 apart",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      [
+       99,
+       101
+      ],
+      null
+     ]
+    },
+    "axis": "z",
+    "lines": 6,
+    "spacing": [
+     999,
+     1001
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "sx",
+      "kind": "list.series",
+      "set": {
+       "Start": 500,
+       "Step": 1000,
+       "Count": 10
+      }
+     },
+     {
+      "name": "sz",
+      "kind": "list.series",
+      "set": {
+       "Start": 500,
+       "Step": 1000,
+       "Count": 6
+      }
+     },
+     {
+      "name": "pt",
+      "kind": "point"
+     },
+     {
+      "name": "box",
+      "kind": "sf.center_box",
+      "set": {
+       "X": 400,
+       "Y": 50,
+       "Z": 400
+      },
+      "watch": "Box"
+     }
+    ],
+    "links": [
+     "sx.Series -> pt.X",
+     "sz.Series -> pt.Z [graft]",
+     "pt.Point -> box.Base"
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     4
+    ],
+    "out": "Box"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

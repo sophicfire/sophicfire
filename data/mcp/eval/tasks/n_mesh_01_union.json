@@ -1,0 +1,47 @@
+{
+ "id": "n_mesh_01_union",
+ "category": "mesh",
+ "source": "new (batch 30)",
+ "prompt": "A mesh box from 0,0,0 to 20,20,20 and a mesh sphere of radius 8 centred at 20,20,20, joined by a mesh boolean union into one closed mesh.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size_range": [
+     [
+      27.5,
+      28.1
+     ],
+     [
+      27.5,
+      28.1
+     ],
+     [
+      27.5,
+      28.1
+     ]
+    ],
+    "volume": [
+     9745.217550922202,
+     9895.343791861746
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "MeshBox 0,0,0 20,20,0 20",
+  "MeshSphere VerticalFaces=16 AroundFaces=32 20,20,20 8",
+  "SelAll",
+  "MeshBooleanUnion"
+ ]
+}

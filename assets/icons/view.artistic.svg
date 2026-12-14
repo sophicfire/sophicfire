@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Artistic: a box sketched in pencil on cream paper, each line gone over twice a little apart -->
+  <rect x="1" y="1" width="22" height="22" rx="2" fill="#F7F1E3"/>
+  <path d="M4.2 9.6 Q9.4 9.2 15 9.4 M15.1 9.5 Q15.3 15 14.9 20.4 M15 9.4 L20.1 4.4 M4 9.4 L9.2 4.6 Q14.5 4.3 20 4.6 Q20.2 10 19.9 15.6 L15 20.5 Q9.5 20.7 4.1 20.4 Q3.8 15 4.2 9.6" fill="none" stroke="#3E3C3A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3.6 10 Q9.6 9.8 15.6 9.9 M4.5 20 Q10 20.1 15.4 20 M19.6 4.9 Q19.8 10 20.4 15.2" fill="none" stroke="#3E3C3A" stroke-width="0.7" stroke-opacity="0.55" stroke-linecap="round"/>
+</svg>

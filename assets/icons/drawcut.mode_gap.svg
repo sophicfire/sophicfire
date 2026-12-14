@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.mode_gap (card MTOOLS): Gap: a block split into two panels with a red gap between them (mecha panel seams) (Sophicfire's own, docs/commands/model_tools.md) -->
+  <path d="M3 11 L8.5 13.75 L8.5 20.75 L3 18 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 13.75 L14 11 L14 18 L8.5 20.75 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11 L8.5 8.25 L14 11 L8.5 13.75 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8 L16.5 10.25 L16.5 17.25 L12 15 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 10.25 L21 8 L21 15 L16.5 17.25 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8 L16.5 5.75 L21 8 L16.5 10.25 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 6.5 L14.5 12.5" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

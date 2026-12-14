@@ -1,0 +1,2110 @@
+---
+book: Sophicfire Nodes
+chapter: Appendix
+title: Node index and resources
+kicker: Every node's category and the chapters that use it; where to learn more
+---
+
+::lead
+This index is generated from Sophicfire's node registry. It lists every node kind the node library and AI clients can find (1927 kinds in 48 categories), by category; the chapter numbers after a node are the chapters of this book whose graphs use it. A node without a chapter number is not covered in this book, but it works like the others in its category: place it, rest the pointer on its ports, or click Help on This Node in its settings.
+::
+
+## Resources
+
+::step
+**In the node editor**
+
+- **Help on This Node**: select a node and this button in its settings opens its guide: what each input and output is, with a small example that runs.
+- **Node Examples**: the last item of the Templates menu (chapter 15), small graphs by category, each with comment frames.
+- **Keys**: this toolbar button lists the wire colours and the shortcuts.
+- **My Nodes**: your saved script nodes and subnets (chapters 14 and 15), in the user nodes folder, which the Node Packs… window opens.
+::
+
+::step
+**For AI clients**
+
+- `nodes_kinds query="..."`: finds node kinds by words, with their inputs and outputs;
+- `describe_node kind=...`: one kind's full guide and example;
+- `nodes op=explain`, `problems`, `data`, `profile`: reading a graph, finding errors, reading values, timing (chapter 17).
+::
+
+::step
+**Beyond this book**
+
+- The other book in this series, the Sophicfire tutorial, covers the modelling commands: curves, surfaces, solids, cutting and drawings. Many nodes share a name with a command there and do the same thing.
+- The published sources behind the environmental analysis (chapter 16): EPW is the hourly weather file format used by EnergyPlus, and EPW files for places around the world are available from the EnergyPlus website and national weather data services; the sun position follows the solar position method published by the US NOAA.
+::
+
+## Node index
+
+### Annotation
+
+- **Aligned Dimension** `annot.aligned`
+- **Angle Dimension** `annot.angle`
+- **Annotation Dot** `annot.dot`
+- **Annotation Style** `annot.style`
+- **Annotation Style Overrides** `annot.override`
+- **Annotation Text** `annot.read`
+- **Arc Angle Dimension** `annot.angle.arc`
+- **Centermark** `annot.centermark`
+- **Drafting Scale** `draft.scale`
+- **Export Hatch Patterns** `draft.pattern.export`
+- **Hatch Line** `draft.hatchline`
+- **Import Hatch Patterns** `draft.pattern.import`
+- **Leader** `annot.leader`
+- **Linear Dimension** `annot.linear`
+- **Lines Angle Dimension** `annot.angle.lines`
+- **Model Font** `annot.font`
+- **Model Hatch** `draft.hatch`
+- **Model Hatch Pattern** `draft.hatchpattern`
+- **Model Linetype** `draft.linetype`
+- **Ordinate Dimension** `annot.ordinate`
+- **Query Annotation Styles** `annot.styles`
+- **Query Hatch Patterns** `draft.hatchpatterns`
+- **Query Installed Fonts** `annot.fonts`
+- **Query Linetypes** `draft.linetypes`
+- **Radial Dimension** `annot.radial`
+- **Set Annotation Text** `annot.settext`
+- **Text Entity** `annot.text`
+
+### Architecture
+
+- **Architectural Move** `arch.move`
+- **Architectural Style** `arch.style`
+- **Building Rules** `arch.building`
+- **Component Type** `arch.component`
+- **Control Lines** `proportion.lines`
+- **Drape on Terrain** `terrain.drape`
+- **Floors From Mass** `arch.floors`
+- **Grade Pads** `terrain.grade`
+- **Import OSM** `arch.osm`
+- **Inflatable Pavilion** `recipe.pillow`
+- **Kinetic Facade** `recipe.kinetic`
+- **Lot Footprints** `urban.footprints`
+- **Mass Form** `arch.mass`
+- **Middle Lines** `arch.medial`
+- **Offset Outline** `arch.offset`
+- **Place Components** `arch.place`
+- **Proportion Analysis** `proportion.analyze`
+- **Road Surfaces** `urban.roads`
+- **Roof** `arch.roof`
+- **Space Graph** `space.graph`
+- **Space Query** `space.query`
+- **Straight Skeleton** `arch.skeleton`
+- **Street Blocks** `urban.blocks`
+- **Subdivide Lots** `urban.lots`
+- **Tensile Canopy** `recipe.canopy`
+- **Terrain Contours** `terrain.contours`
+- **Terrain Erode** `terrain.erode`
+- **Terrain from Contours** `terrain.from_contours`
+- **Terrain from Mesh** `terrain.from_mesh`
+- **Terrain from Points** `terrain.from_points`
+- **Terrain Mask** `terrain.mask`
+- **Terrain Noise** `terrain.noise`
+- **Terrain Plane** `terrain.plane`
+- **Terrain Preset** `terrain.preset`
+- **Terrain Smooth** `terrain.smooth`
+- **Terrain Terrace** `terrain.terrace`
+- **Tile by Rules** `tile.wfc`
+
+### Attributes
+
+- **Attribute Expression** `attr.expr`
+- **Attribute List** `attr.names`
+- **Colour by Attribute** `attr.colour`
+- **Colour by Group** `group.colour`
+- **Combine Groups** `group.combine`
+- **Curvature Field** `measure.curvature`
+- **Delete by Group** `group.delete`
+- **Distance Along Surface** `measure.geodesic`
+- **Distance Field** `measure.distance`
+- **Element Code** `attr.code`
+- **Element Python** `attr.python`
+- **Element Size** `measure.size`
+- **Facing Field** `measure.facing`
+- **Field to Attribute** `attr.from_field`
+- **Get Attribute** `attr.get`
+- **Group Boundary** `group.boundary`
+- **Group by Box** `group.box`
+- **Group by Expression** `group.expr`
+- **Group by Normal** `group.normal`
+- **Group by Range** `group.range`
+- **Group Random** `group.random`
+- **Grow Group** `group.grow`
+- **Move Attribute** `attr.promote`
+- **Random Attribute** `attr.random`
+- **Remap Attribute** `attr.remap`
+- **Remove Attribute** `attr.remove`
+- **Set Attribute** `attr.set`
+- **Smooth Attribute** `attr.blur`
+- **Split by Group** `group.split`
+- **Split by Value** `attr.split_value`
+- **Thickness Field** `measure.thickness`
+- **Transfer Attribute** `attr.transfer`
+- **Visibility Field** `measure.visibility`
+
+### Canvas
+
+- **Reroute** `reroute` · ch. 2
+
+### Command
+
+- **3DFace** `cmd:subd.3_dface`
+- **AcceptOption** `cmd:arch.accept_option`
+- **AddGuide** `cmd:curve.add_guide`
+- **AddNgonsToMesh** `cmd:mesh.add_ngons_to_mesh`
+- **AddToOption** `cmd:arch.add_to_option`
+- **Align** `cmd:transform.align`
+- **AlignReference** `cmd:mesh.align_reference`
+- **AlignVertices** `cmd:subd.align_vertices`
+- **Angle** `cmd:analyze.angle`
+- **Annotationstyles** `cmd:drafting.annotationstyles`
+- **Appendtomesh** `cmd:mesh.appendtomesh`
+- **AppendtoSubD** `cmd:subd.appendto_sub_d`
+- **ApplyCrv** `cmd:curve.apply_crv`
+- **ApplyCutters** `cmd:solid.apply_cutters`
+- **ApplyMesh** `cmd:mesh.apply_mesh`
+- **ApplyMeshUVN** `cmd:mesh.apply_mesh_uvn`
+- **Arc** `cmd:curve.arc`
+- **ArcBlend** `cmd:curve.arc_blend`
+- **Arch** `cmd:curve.arch`
+- **ArchBeam** `cmd:arch.arch_beam`
+- **ArchColumn** `cmd:arch.arch_column`
+- **ArchCurtainWall** `cmd:arch.arch_curtain_wall`
+- **ArchDoor** `cmd:arch.arch_door`
+- **ArchFromBuilding** `cmd:arch.arch_from_building`
+- **ArchGrid** `cmd:arch.arch_grid`
+- **ArchLevel** `cmd:arch.arch_level`
+- **ArchRailing** `cmd:arch.arch_railing`
+- **ArchRelease** `cmd:arch.arch_release`
+- **ArchRoof** `cmd:arch.arch_roof`
+- **ArchRoom** `cmd:arch.arch_room`
+- **ArchSet** `cmd:arch.arch_set`
+- **ArchSlab** `cmd:arch.arch_slab`
+- **ArchStair** `cmd:arch.arch_stair`
+- **ArchWall** `cmd:arch.arch_wall`
+- **ArchWindow** `cmd:arch.arch_window`
+- **Area** `cmd:analyze.area`
+- **AreaCentroid** `cmd:analyze.area_centroid`
+- **AreaMoments** `cmd:analyze.area_moments`
+- **Array** `cmd:transform.array`
+- **ArrayCrv** `cmd:transform.array_crv`
+- **ArrayCrvOnSrf** `cmd:transform.array_crv_on_srf`
+- **ArrayHole** `cmd:solid.array_hole`
+- **ArrayHolePolar** `cmd:solid.array_hole_polar`
+- **ArrayLinear** `cmd:transform.array_linear`
+- **ArrayPolar** `cmd:transform.array_polar`
+- **ArraySrf** `cmd:transform.array_srf`
+- **Arrowhead** `cmd:drafting.arrowhead`
+- **Audit** `cmd:analyze.audit`
+- **BalloonArray** `cmd:subd.balloon_array`
+- **BalloonBreak** `cmd:subd.balloon_break`
+- **BalloonColor** `cmd:subd.balloon_color`
+- **BalloonJoin** `cmd:subd.balloon_join`
+- **BalloonMirror** `cmd:subd.balloon_mirror`
+- **BalloonTube** `cmd:subd.balloon_tube`
+- **BalloonTween** `cmd:subd.balloon_tween`
+- **Bend** `cmd:transform.bend`
+- **Bevel** `cmd:subd.bevel`
+- **Bezel** `cmd:jewelry.bezel`
+- **Blend** `cmd:curve.blend`
+- **BlendCrv** `cmd:curve.blend_crv`
+- **BlendCurves** `cmd:curve.blend_curves`
+- **BlendEdge** `cmd:solid.blend_edge`
+- **BlendSrf** `cmd:surface.blend_srf`
+- **Boolean2Objects** `cmd:solid.boolean2_objects`
+- **BooleanDifference** `cmd:solid.boolean_difference`
+- **BooleanIntersection** `cmd:solid.boolean_intersection`
+- **BooleanSplit** `cmd:solid.boolean_split`
+- **BooleanUnion** `cmd:solid.boolean_union`
+- **Boss** `cmd:solid.boss`
+- **Bounce** `cmd:analyze.bounce`
+- **BoundingBox** `cmd:analyze.bounding_box`
+- **Box** `cmd:solid.box`
+- **Bricks** `cmd:bricks.bricks`
+- **BricksParts** `cmd:bricks.bricks_parts`
+- **BricksSteps** `cmd:bricks.bricks_steps`
+- **Bridge** `cmd:subd.bridge`
+- **BuildingFromMass** `cmd:arch.building_from_mass`
+- **ByArc** `cmd:curve.by_arc`
+- **ByArcToPoint** `cmd:curve.by_arc_to_point`
+- **ByArcWithCenter** `cmd:curve.by_arc_with_center`
+- **ByLine** `cmd:curve.by_line`
+- **Cage** `cmd:transform.cage`
+- **CageEdit** `cmd:transform.cage_edit`
+- **Cancel** `cmd:curve.cancel`
+- **Cap** `cmd:solid.cap`
+- **Catenary** `cmd:curve.catenary`
+- **Centermark** `cmd:drafting.centermark`
+- **Chain** `cmd:jewelry.chain`
+- **Chamfer** `cmd:curve.chamfer`
+- **ChamferEdge** `cmd:solid.chamfer_edge`
+- **ChamferSrf** `cmd:surface.chamfer_srf`
+- **ChangeDegree** `cmd:edit.change_degree`
+- **ChangeSpace** `cmd:drafting.change_space`
+- **Check** `cmd:analyze.check`
+- **Circle** `cmd:curve.circle`
+- **Clash** `cmd:analyze.clash`
+- **Clasp** `cmd:jewelry.clasp`
+- **ClearClippingSections** `cmd:drafting.clear_clipping_sections`
+- **ClippingDrawings** `cmd:drafting.clipping_drawings`
+- **ClippingSections** `cmd:drafting.clipping_sections`
+- **CloseCrv** `cmd:curve.close_crv`
+- **ClosestPt** `cmd:curve.closest_pt`
+- **CollapseMeshEdge** `cmd:mesh.collapse_mesh_edge`
+- **CollapseMeshFace** `cmd:mesh.collapse_mesh_face`
+- **CollapseMeshFacesByArea** `cmd:mesh.collapse_mesh_faces_by_area`
+- **CollapseMeshFacesByAspectRatio** `cmd:mesh.collapse_mesh_faces_by_aspect_ratio`
+- **CollapseMeshFacesByEdgeLength** `cmd:mesh.collapse_mesh_faces_by_edge_length`
+- **CollapseMeshVertex** `cmd:mesh.collapse_mesh_vertex`
+- **CompressalongWorldX** `cmd:transform.compressalong_world_x`
+- **CompressalongWorldY** `cmd:transform.compressalong_world_y`
+- **CompressalongWorldZ** `cmd:transform.compressalong_world_z`
+- **CompressalongX** `cmd:transform.compressalong_x`
+- **CompressalongY** `cmd:transform.compressalong_y`
+- **CompressalongZ** `cmd:transform.compressalong_z`
+- **Cone** `cmd:solid.cone`
+- **Conic** `cmd:curve.conic`
+- **Connect** `cmd:curve.connect`
+- **ConnectSrf** `cmd:surface.connect_srf`
+- **ContinueCurve** `cmd:curve.continue_curve`
+- **ContinueInterpCrv** `cmd:curve.continue_interp_crv`
+- **Contour** `cmd:curve.contour`
+- **Convert** `cmd:curve.convert`
+- **ConvertDots** `cmd:drafting.convert_dots`
+- **Converttoarcs** `cmd:curve.converttoarcs`
+- **ConvertToSingleSpans** `cmd:surface.convert_to_single_spans`
+- **Copy** `cmd:transform.copy`
+- **CopyHole** `cmd:solid.copy_hole`
+- **Crease** `cmd:mesh.crease`
+- **CreateSolid** `cmd:solid.create_solid`
+- **CreateUVCrv** `cmd:curve.create_uvcrv`
+- **Crumple** `cmd:surface.crumple`
+- **Crv2View** `cmd:curve.crv2_view`
+- **CrvDeviation** `cmd:analyze.crv_deviation`
+- **CrvEnd** `cmd:curve.crv_end`
+- **CrvSeam** `cmd:curve.crv_seam`
+- **CrvStart** `cmd:curve.crv_start`
+- **CSec** `cmd:curve.csec`
+- **CullControlPolygon** `cmd:curve.cull_control_polygon`
+- **CullDegenerateMeshFaces** `cmd:mesh.cull_degenerate_mesh_faces`
+- **Curvature** `cmd:analyze.curvature`
+- **CurvatureAnalysisOff** `cmd:surface.curvature_analysis_off`
+- **CurvatureLines** `cmd:analyze.curvature_lines`
+- **Curve** `cmd:curve.curve`
+- **CurveBoolean** `cmd:curve.curve_boolean`
+- **CurveBooleanDeleteinputs** `cmd:curve.curve_boolean_deleteinputs`
+- **CurveThroughPolyline** `cmd:curve.curve_through_polyline`
+- **CurveThroughPt** `cmd:curve.curve_through_pt`
+- **CurveThroughPtConvert** `cmd:curve.curve_through_pt_convert`
+- **CutPlane** `cmd:surface.cut_plane`
+- **Cylinder** `cmd:solid.cylinder`
+- **DeleteFaces** `cmd:solid.delete_faces`
+- **DeleteMeshFaces** `cmd:mesh.delete_mesh_faces`
+- **DeleteMeshNgons** `cmd:mesh.delete_mesh_ngons`
+- **DeleteSubCrv** `cmd:curve.delete_sub_crv`
+- **DeviationMap** `cmd:analyze.deviation_map`
+- **DevLoft** `cmd:surface.dev_loft`
+- **Diameter** `cmd:analyze.diameter`
+- **Dim** `cmd:drafting.dim`
+- **DimAligned** `cmd:drafting.dim_aligned`
+- **DimAngle** `cmd:drafting.dim_angle`
+- **DimArea** `cmd:drafting.dim_area`
+- **DimCreaseAngle** `cmd:drafting.dim_crease_angle`
+- **DimCurveLength** `cmd:drafting.dim_curve_length`
+- **DimDiameter** `cmd:drafting.dim_diameter`
+- **Dimension** `cmd:drafting.dimension`
+- **DimOrdinate** `cmd:drafting.dim_ordinate`
+- **DimRadius** `cmd:drafting.dim_radius`
+- **DimRecenterText** `cmd:drafting.dim_recenter_text`
+- **DimRotated** `cmd:drafting.dim_rotated`
+- **DimVolume** `cmd:drafting.dim_volume`
+- **Distance** `cmd:analyze.distance`
+- **Distribute** `cmd:transform.distribute`
+- **Divide** `cmd:curve.divide`
+- **DivideAlongCreases** `cmd:surface.divide_along_creases`
+- **Domain** `cmd:analyze.domain`
+- **Dot** `cmd:drafting.dot`
+- **Dot0** `cmd:drafting.dot0`
+- **Dot1** `cmd:drafting.dot1`
+- **Dot2** `cmd:drafting.dot2`
+- **Dot3** `cmd:drafting.dot3`
+- **Dot4** `cmd:drafting.dot4`
+- **Dot5** `cmd:drafting.dot5`
+- **Dot6** `cmd:drafting.dot6`
+- **Dot7** `cmd:drafting.dot7`
+- **Dot8** `cmd:drafting.dot8`
+- **Dot9** `cmd:drafting.dot9`
+- **DraftFace** `cmd:solid.draft_face`
+- **DragStrength** `cmd:transform.drag_strength`
+- **Drape** `cmd:surface.drape`
+- **DrapePt** `cmd:curve.drape_pt`
+- **DrawCut** `cmd:solid.draw_cut`
+- **DrawingSheet** `cmd:drafting.drawing_sheet`
+- **DrawingView** `cmd:drafting.drawing_view`
+- **DrawOrder** `cmd:drafting.draw_order`
+- **DupAnnotationStyle** `cmd:drafting.dup_annotation_style`
+- **DupBorder** `cmd:curve.dup_border`
+- **DupEdge** `cmd:curve.dup_edge`
+- **DupFaceBorder** `cmd:curve.dup_face_border`
+- **DupMeshEdge** `cmd:curve.dup_mesh_edge`
+- **DupMeshHoleBoundary** `cmd:mesh.dup_mesh_hole_boundary`
+- **EdgeSrf** `cmd:surface.edge_srf`
+- **EdgeTools** `cmd:surface.edge_tools`
+- **EditAnnotationStyles** `cmd:drafting.edit_annotation_styles`
+- **EditClippingDrawings** `cmd:drafting.edit_clipping_drawings`
+- **EditCutters** `cmd:solid.edit_cutters`
+- **EditText** `cmd:drafting.edit_text`
+- **Ellipse** `cmd:curve.ellipse`
+- **Ellipsoid** `cmd:solid.ellipsoid`
+- **EndBulge** `cmd:edit.end_bulge`
+- **EvaluatePt** `cmd:analyze.evaluate_pt`
+- **EvaluateUVPt** `cmd:analyze.evaluate_uvpt`
+- **ExpandalongWorldX** `cmd:transform.expandalong_world_x`
+- **ExpandalongWorldY** `cmd:transform.expandalong_world_y`
+- **ExpandalongWorldZ** `cmd:transform.expandalong_world_z`
+- **ExpandalongX** `cmd:transform.expandalong_x`
+- **ExpandalongY** `cmd:transform.expandalong_y`
+- **ExpandalongZ** `cmd:transform.expandalong_z`
+- **Explode** `cmd:edit.explode`
+- **ExportClippingDrawings** `cmd:drafting.export_clipping_drawings`
+- **ExportClippingSectionInfo** `cmd:drafting.export_clipping_section_info`
+- **ExportSheets** `cmd:drafting.export_sheets`
+- **Extend** `cmd:curve.extend`
+- **ExtendCrvOnSrf** `cmd:curve.extend_crv_on_srf`
+- **ExtendDynamic** `cmd:curve.extend_dynamic`
+- **ExtendSrf** `cmd:surface.extend_srf`
+- **ExtractBadSrf** `cmd:analyze.extract_bad_srf`
+- **ExtractClippingSections** `cmd:drafting.extract_clipping_sections`
+- **ExtractClippingSlices** `cmd:drafting.extract_clipping_slices`
+- **ExtractConnectedMeshFaces** `cmd:mesh.extract_connected_mesh_faces`
+- **ExtractControlPolygon** `cmd:mesh.extract_control_polygon`
+- **ExtractCutter** `cmd:solid.extract_cutter`
+- **ExtractDuplicateMeshFaces** `cmd:mesh.extract_duplicate_mesh_faces`
+- **ExtractFeatureLines** `cmd:mesh.extract_feature_lines`
+- **ExtractIsocurve** `cmd:curve.extract_isocurve`
+- **ExtractLineTypeSegments** `cmd:curve.extract_line_type_segments`
+- **ExtractMeshEdges** `cmd:mesh.extract_mesh_edges`
+- **ExtractMeshFaces** `cmd:mesh.extract_mesh_faces`
+- **ExtractMeshFacesByArea** `cmd:mesh.extract_mesh_faces_by_area`
+- **ExtractMeshFacesByAspectRatio** `cmd:mesh.extract_mesh_faces_by_aspect_ratio`
+- **ExtractMeshFacesByDraftAngle** `cmd:mesh.extract_mesh_faces_by_draft_angle`
+- **ExtractMeshPart** `cmd:mesh.extract_mesh_part`
+- **ExtractOriginalCaptives** `cmd:transform.extract_original_captives`
+- **ExtractPt** `cmd:curve.extract_pt`
+- **ExtractSrf** `cmd:solid.extract_srf`
+- **ExtractSubCrv** `cmd:curve.extract_sub_crv`
+- **ExtractSubDFaces** `cmd:subd.extract_sub_d_faces`
+- **ExtractWireframe** `cmd:curve.extract_wireframe`
+- **ExtrudeCrv** `cmd:surface.extrude_crv`
+- **ExtrudeCrvAlongCrv** `cmd:surface.extrude_crv_along_crv`
+- **ExtrudeCrvTapered** `cmd:surface.extrude_crv_tapered`
+- **ExtrudeCrvToPoint** `cmd:surface.extrude_crv_to_point`
+- **ExtrudeMesh** `cmd:mesh.extrude_mesh`
+- **ExtrudeSrf** `cmd:solid.extrude_srf`
+- **ExtrudeSrfAlongCrv** `cmd:solid.extrude_srf_along_crv`
+- **ExtrudeSrfTapered** `cmd:solid.extrude_srf_tapered`
+- **ExtrudeSrfToPoint** `cmd:solid.extrude_srf_to_point`
+- **ExtrudeSubD** `cmd:subd.extrude_sub_d`
+- **Fair** `cmd:curve.fair`
+- **Fill** `cmd:subd.fill`
+- **Fillet** `cmd:curve.fillet`
+- **FilletChain** `cmd:solid.fillet_chain`
+- **FilletCorners** `cmd:curve.fillet_corners`
+- **FilletEdge** `cmd:solid.fillet_edge`
+- **FilletSrf** `cmd:surface.fillet_srf`
+- **FilletSrfCrv** `cmd:surface.fillet_srf_crv`
+- **FilletSrfToRail** `cmd:surface.fillet_srf_to_rail`
+- **FillMeshHole** `cmd:mesh.fill_mesh_hole`
+- **FillMeshHoles** `cmd:mesh.fill_mesh_holes`
+- **Fin** `cmd:surface.fin`
+- **FindText** `cmd:drafting.find_text`
+- **FitCrv** `cmd:curve.fit_crv`
+- **FitCurveToSurface** `cmd:curve.fit_curve_to_surface`
+- **FitSrf** `cmd:surface.fit_srf`
+- **FixedLengthCrvEdit** `cmd:transform.fixed_length_crv_edit`
+- **FlattenSrf** `cmd:surface.flatten_srf`
+- **Flip** `cmd:surface.flip`
+- **FloorsFromMass** `cmd:arch.floors_from_mass`
+- **Flow** `cmd:transform.flow`
+- **FlowAlongSrf** `cmd:transform.flow_along_srf`
+- **FlowBlob** `cmd:subd.flow_blob`
+- **FlowCheck** `cmd:analyze.flow_check`
+- **FlowLoft** `cmd:surface.flow_loft`
+- **FlowRibbon** `cmd:surface.flow_ribbon`
+- **FoldFace** `cmd:solid.fold_face`
+- **GCon** `cmd:analyze.gcon`
+- **Gem** `cmd:jewelry.gem`
+- **GemCutter** `cmd:jewelry.cutter`
+- **GemOnSurface** `cmd:jewelry.gem_on_surface`
+- **GemReport** `cmd:jewelry.gem_report`
+- **GemsOnCurve** `cmd:jewelry.gems_on_curve`
+- **Grammar** `cmd:curve.grammar`
+- **Groove** `cmd:solid.groove`
+- **GroupsToCreases** `cmd:subd.groups_to_creases`
+- **GrowthRibbon** `cmd:surface.growth_ribbon`
+- **Gumball** `cmd:transform.gumball`
+- **HandleCurve** `cmd:curve.handle_curve`
+- **Hatch** `cmd:drafting.hatch`
+- **HatchBase** `cmd:drafting.hatch_base`
+- **HatchScale** `cmd:drafting.hatch_scale`
+- **Helix** `cmd:curve.helix`
+- **Hydrostatics** `cmd:analyze.hydrostatics`
+- **Hyperbola** `cmd:curve.hyperbola`
+- **IceRay** `cmd:curve.ice_ray`
+- **ImportAnnotationStyles** `cmd:drafting.import_annotation_styles`
+- **Inflate** `cmd:subd.inflate`
+- **InsertEdge** `cmd:subd.insert_edge`
+- **InsertEdgeloop** `cmd:subd.insert_edgeloop`
+- **InsertEdgering** `cmd:subd.insert_edgering`
+- **InsertKink** `cmd:edit.insert_kink`
+- **InsertKnot** `cmd:edit.insert_knot`
+- **InsertLineIntoCrv** `cmd:curve.insert_line_into_crv`
+- **InsertPoint** `cmd:subd.insert_point`
+- **Inset** `cmd:solid.inset`
+- **InterpCrv** `cmd:curve.interp_crv`
+- **InterpCrvOnSrf** `cmd:curve.interp_crv_on_srf`
+- **Intersect** `cmd:curve.intersect`
+- **IntersectSelf** `cmd:curve.intersect_self`
+- **IntersectTwoSets** `cmd:curve.intersect_two_sets`
+- **JewelryPiece** `cmd:jewelry.piece`
+- **JewelryStyle** `cmd:jewelry.style`
+- **Join** `cmd:edit.join`
+- **JoinCopy** `cmd:edit.join_copy`
+- **JoinEdge** `cmd:analyze.join_edge`
+- **Knife** `cmd:subd.knife`
+- **KnifeProject** `cmd:subd.knife_project`
+- **LayoutProperties** `cmd:drafting.layout_properties`
+- **Leader** `cmd:drafting.leader`
+- **Length** `cmd:analyze.length`
+- **Line** `cmd:curve.line`
+- **Lines** `cmd:curve.lines`
+- **LineThroughPt** `cmd:curve.line_through_pt`
+- **LinetypeDisplay** `cmd:drafting.linetype_display`
+- **List** `cmd:analyze.list`
+- **Loft** `cmd:surface.loft`
+- **Maelstrom** `cmd:transform.maelstrom`
+- **MakeHole** `cmd:solid.make_hole`
+- **MakeNonPeriodic** `cmd:curve.make_non_periodic`
+- **MakePeriodic** `cmd:edit.make_periodic`
+- **MakeSubDFriendly** `cmd:curve.make_sub_dfriendly`
+- **MakeUniform** `cmd:curve.make_uniform`
+- **MakeUniformUV** `cmd:surface.make_uniform_uv`
+- **MarkFoci** `cmd:curve.mark_foci`
+- **MassForm** `cmd:arch.mass_form`
+- **Match** `cmd:curve.match`
+- **MatchCrvDir** `cmd:curve.match_crv_dir`
+- **MatchMeshEdge** `cmd:mesh.match_mesh_edge`
+- **MatchSrf** `cmd:surface.match_srf`
+- **MergeAllCoplanarFaces** `cmd:solid.merge_all_coplanar_faces`
+- **MergeAllEdges** `cmd:analyze.merge_all_edges`
+- **MergeCoplanarFace** `cmd:solid.merge_coplanar_face`
+- **MergeEdge** `cmd:analyze.merge_edge`
+- **MergeFaces** `cmd:subd.merge_faces`
+- **MergeSrf** `cmd:surface.merge_srf`
+- **Mesh** `cmd:mesh.mesh`
+- **MeshBevel** `cmd:mesh.mesh_bevel`
+- **MeshBooleanDifference** `cmd:mesh.mesh_boolean_difference`
+- **MeshBooleanIntersection** `cmd:mesh.mesh_boolean_intersection`
+- **MeshBooleanSplit** `cmd:mesh.mesh_boolean_split`
+- **MeshBooleanUnion** `cmd:mesh.mesh_boolean_union`
+- **MeshBox** `cmd:mesh.mesh_box`
+- **MeshCone** `cmd:mesh.mesh_cone`
+- **MeshCylinder** `cmd:mesh.mesh_cylinder`
+- **MeshEllipsoid** `cmd:mesh.mesh_ellipsoid`
+- **MeshFit** `cmd:mesh.mesh_fit`
+- **MeshFromLines** `cmd:mesh.mesh_from_lines`
+- **MeshFromPoints** `cmd:mesh.mesh_from_points`
+- **MeshIntersect** `cmd:curve.mesh_intersect`
+- **MeshOutline** `cmd:curve.mesh_outline`
+- **MeshPatch** `cmd:mesh.mesh_patch`
+- **MeshPlane** `cmd:mesh.mesh_plane`
+- **MeshPolyline** `cmd:mesh.mesh_polyline`
+- **MeshRegions** `cmd:mesh.mesh_regions`
+- **MeshSections** `cmd:mesh.mesh_sections`
+- **MeshSkeleton** `cmd:mesh.mesh_skeleton`
+- **MeshSphere** `cmd:mesh.mesh_sphere`
+- **MeshSplit** `cmd:mesh.mesh_split`
+- **MeshToNURB** `cmd:mesh.mesh_to_nurb`
+- **MeshTorus** `cmd:mesh.mesh_torus`
+- **MeshTrim** `cmd:mesh.mesh_trim`
+- **MeshTruncatedCone** `cmd:mesh.mesh_truncated_cone`
+- **MetalWeight** `cmd:jewelry.metal_weight`
+- **Mirror** `cmd:transform.mirror`
+- **MirrorFeature** `cmd:solid.mirror_feature`
+- **MirrorHole** `cmd:solid.mirror_hole`
+- **Moulding** `cmd:curve.moulding`
+- **Move** `cmd:transform.move`
+- **MoveCrv** `cmd:curve.move_crv`
+- **MoveEdge** `cmd:solid.move_edge`
+- **MoveExtractedIsocurve** `cmd:curve.move_extracted_isocurve`
+- **MoveFace** `cmd:solid.move_face`
+- **MoveHole** `cmd:solid.move_hole`
+- **MoveUntrimmedEdge** `cmd:solid.move_untrimmed_edge`
+- **MoveUntrimmedFace** `cmd:solid.move_untrimmed_face`
+- **MoveUVN** `cmd:transform.move_uvn`
+- **MoveWorldX** `cmd:transform.move_world_x`
+- **MoveWorldX-** `cmd:transform.move_world_x_`
+- **MoveWorldY** `cmd:transform.move_world_y`
+- **MoveWorldY-** `cmd:transform.move_world_y_`
+- **MoveWorldZ** `cmd:transform.move_world_z`
+- **MoveWorldZ-** `cmd:transform.move_world_z_`
+- **MoveX** `cmd:transform.move_x`
+- **MoveX-** `cmd:transform.move_x_`
+- **MoveY** `cmd:transform.move_y`
+- **MoveY-** `cmd:transform.move_y_`
+- **MoveZ** `cmd:transform.move_z`
+- **MoveZ-** `cmd:transform.move_z_`
+- **MultiPipe** `cmd:subd.multi_pipe`
+- **NamePendant** `cmd:jewelry.name_pendant`
+- **NameRing** `cmd:jewelry.name_ring`
+- **NestedClippingDrawing** `cmd:drafting.nested_clipping_drawing`
+- **NetworkSrf** `cmd:surface.network_srf`
+- **NudgeCPlane** `cmd:transform.nudge_cplane`
+- **NudgeUVN** `cmd:transform.nudge_uvn`
+- **Offset** `cmd:curve.offset`
+- **OffsetCrvOnSrf** `cmd:curve.offset_crv_on_srf`
+- **OffsetFace** `cmd:solid.offset_face`
+- **OffsetMesh** `cmd:mesh.offset_mesh`
+- **OffsetMultiple** `cmd:curve.offset_multiple`
+- **OffsetNormal** `cmd:curve.offset_normal`
+- **OffsetSrf** `cmd:surface.offset_srf`
+- **OffsetSubD** `cmd:subd.offset_sub_d`
+- **Orient** `cmd:transform.orient`
+- **Orient3Pt** `cmd:transform.orient3_pt`
+- **OrientCrvToEdge** `cmd:transform.orient_crv_to_edge`
+- **OrientOnCrv** `cmd:transform.orient_on_crv`
+- **OrientOnSrf** `cmd:transform.orient_on_srf`
+- **PackSubDFaces** `cmd:subd.pack_sub_dfaces`
+- **Panelize** `cmd:surface.panelize`
+- **Parabola** `cmd:curve.parabola`
+- **Parabola3Pt** `cmd:curve.parabola3_pt`
+- **Paraboloid** `cmd:solid.paraboloid`
+- **Patch** `cmd:surface.patch`
+- **PatchSingleFace** `cmd:mesh.patch_single_face`
+- **Pave** `cmd:jewelry.pave`
+- **Pipe** `cmd:subd.pipe`
+- **PlaceHole** `cmd:solid.place_hole`
+- **PlanarBoolean** `cmd:surface.planar_boolean`
+- **Planarize** `cmd:surface.planarize`
+- **PlanarSrf** `cmd:surface.planar_srf`
+- **Plane** `cmd:surface.plane`
+- **PlaneThroughPt** `cmd:surface.plane_through_pt`
+- **Point** `cmd:curve.point`
+- **PointCloud** `cmd:curve.point_cloud`
+- **PointCloudContour** `cmd:curve.point_cloud_contour`
+- **PointCloudSection** `cmd:curve.point_cloud_section`
+- **PointDeviation** `cmd:analyze.point_deviation`
+- **PointGrid** `cmd:curve.point_grid`
+- **Points** `cmd:curve.points`
+- **PointsFromUV** `cmd:analyze.points_from_uv`
+- **Polygon** `cmd:curve.polygon`
+- **PolygonCount** `cmd:mesh.polygon_count`
+- **Polygroups** `cmd:subd.polygroups`
+- **Polyline** `cmd:curve.polyline`
+- **PolylineOnMesh** `cmd:curve.polyline_on_mesh`
+- **Project** `cmd:curve.project`
+- **ProjectToCPlane** `cmd:transform.project_to_cplane`
+- **ProjectToTarget** `cmd:subd.project_to_target`
+- **Prongs** `cmd:jewelry.prongs`
+- **Proportions** `cmd:analyze.proportions`
+- **PtOffSelected** `cmd:curve.pt_off_selected`
+- **Pull** `cmd:curve.pull`
+- **PushPull** `cmd:solid.push_pull`
+- **Pyramid** `cmd:solid.pyramid`
+- **QuadrangulateMesh** `cmd:mesh.quadrangulate_mesh`
+- **QuadRemesh** `cmd:subd.quad_remesh`
+- **Radiate** `cmd:subd.radiate`
+- **RadiateFind** `cmd:subd.radiate_find`
+- **Radius** `cmd:analyze.radius`
+- **RailRevolve** `cmd:surface.rail_revolve`
+- **Rebuild** `cmd:edit.rebuild`
+- **RebuildCrvNonUniform** `cmd:curve.rebuild_crv_non_uniform`
+- **RebuildEdges** `cmd:analyze.rebuild_edges`
+- **RebuildMesh** `cmd:mesh.rebuild_mesh`
+- **RebuildMeshNormals** `cmd:mesh.rebuild_mesh_normals`
+- **RebuildUV** `cmd:surface.rebuild_uv`
+- **Recess** `cmd:solid.recess`
+- **Rectangle** `cmd:curve.rectangle`
+- **ReduceMesh** `cmd:mesh.reduce_mesh`
+- **ReducePointCloud** `cmd:curve.reduce_point_cloud`
+- **RefitTrim** `cmd:surface.refit_trim`
+- **Reflect** `cmd:subd.reflect`
+- **ReleaseFromCage** `cmd:transform.release_from_cage`
+- **RemapCPlane** `cmd:transform.remap_cplane`
+- **RemoveAllNakedMicroEdges** `cmd:surface.remove_all_naked_micro_edges`
+- **RemoveCrease** `cmd:subd.remove_crease`
+- **RemoveFeature** `cmd:solid.remove_feature`
+- **RemoveGuide** `cmd:curve.remove_guide`
+- **RemoveMultiKnot** `cmd:curve.remove_multi_knot`
+- **RemoveSymmetry** `cmd:subd.remove_symmetry`
+- **RenderMeshProperties** `cmd:mesh.render_mesh_properties`
+- **RepairSubD** `cmd:subd.repair_sub_d`
+- **ReplaceEdge** `cmd:surface.replace_edge`
+- **Retopo** `cmd:subd.retopo`
+- **RetopoDraw** `cmd:subd.retopo_draw`
+- **RevCloud** `cmd:drafting.rev_cloud`
+- **Revolve** `cmd:surface.revolve`
+- **RevolvedHole** `cmd:solid.revolved_hole`
+- **Rib** `cmd:solid.rib`
+- **Ribbon** `cmd:surface.ribbon`
+- **RibbonOffset** `cmd:curve.ribbon_offset`
+- **RingShank** `cmd:jewelry.ring_shank`
+- **RingSize** `cmd:jewelry.ring_size`
+- **Rotate** `cmd:transform.rotate`
+- **Rotate3D** `cmd:transform.rotate3_d`
+- **RotateHole** `cmd:solid.rotate_hole`
+- **RoundHole** `cmd:solid.round_hole`
+- **RuledSrf** `cmd:surface.ruled_srf`
+- **SaveClippingSectionCPlanes** `cmd:drafting.save_clipping_section_cplanes`
+- **SaveClippingSectionViews** `cmd:drafting.save_clipping_section_views`
+- **SaveTile** `cmd:subd.save_tile`
+- **Scale** `cmd:transform.scale`
+- **Scale1D** `cmd:transform.scale1_d`
+- **Scale2D** `cmd:transform.scale2_d`
+- **ScaleByPlane** `cmd:transform.scale_by_plane`
+- **ScaleNU** `cmd:transform.scale_nu`
+- **ScalePositions** `cmd:transform.scale_positions`
+- **ScaleTextHeight** `cmd:drafting.scale_text_height`
+- **ScatterBrush** `cmd:mesh.scatter_brush`
+- **SDFAdd** `cmd:sdf.sdf_add`
+- **SDFEdit** `cmd:sdf.sdf_edit`
+- **SDFFromObjects** `cmd:sdf.sdf_from_objects`
+- **SDFNew** `cmd:sdf.sdf_new`
+- **SDFPushPull** `cmd:sdf.sdf_push_pull`
+- **SDFRegion** `cmd:sdf.sdf_region`
+- **SDFToMesh** `cmd:sdf.sdf_to_mesh`
+- **SDFToNURBS** `cmd:sdf.sdf_to_nurbs`
+- **Section** `cmd:curve.section`
+- **SelCaptives** `cmd:transform.sel_captives`
+- **SelectionFilterEdges** `cmd:subd.selection_filter_edges`
+- **SelectionFilterFaces** `cmd:subd.selection_filter_faces`
+- **SelectionFilterVertices** `cmd:subd.selection_filter_vertices`
+- **SelEdgeLoop** `cmd:subd.sel_edge_loop`
+- **SelEdgeRing** `cmd:subd.sel_edge_ring`
+- **SelFaceLoop** `cmd:subd.sel_face_loop`
+- **SelSubDEdges** `cmd:subd.sel_sub_dedges`
+- **SetCurrentAnnotationStyle** `cmd:drafting.set_current_annotation_style`
+- **SetDimensionLayer** `cmd:drafting.set_dimension_layer`
+- **SetLinetype** `cmd:drafting.set_linetype`
+- **SetPt** `cmd:transform.set_pt`
+- **SetReference** `cmd:mesh.set_reference`
+- **SetSurfaceTangent** `cmd:surface.set_surface_tangent`
+- **Shear** `cmd:transform.shear`
+- **Shell** `cmd:solid.shell`
+- **ShellRoof** `cmd:surface.shell_roof`
+- **ShortPath** `cmd:curve.short_path`
+- **ShowDir** `cmd:surface.show_dir`
+- **ShowDirOff** `cmd:surface.show_dir_off`
+- **ShowEdgesOff** `cmd:surface.show_edges_off`
+- **ShowEndsOff** `cmd:curve.show_ends_off`
+- **ShrinkTrimmedSrf** `cmd:surface.shrink_trimmed_srf`
+- **ShrinkTrimmedSrfToEdge** `cmd:surface.shrink_trimmed_srf_to_edge`
+- **ShrinkWrap** `cmd:mesh.shrink_wrap`
+- **Silhouette** `cmd:curve.silhouette`
+- **SimplifyCrv** `cmd:curve.simplify_crv`
+- **SingleSubDface** `cmd:subd.single_sub_dface`
+- **Slab** `cmd:solid.slab`
+- **Slide** `cmd:transform.slide`
+- **Slot** `cmd:solid.slot`
+- **Smash** `cmd:surface.smash`
+- **Smooth** `cmd:transform.smooth`
+- **SnapLoopToCurve** `cmd:subd.snap_loop_to_curve`
+- **SoftEditCrv** `cmd:curve.soft_edit_crv`
+- **SoftEditSrf** `cmd:surface.soft_edit_srf`
+- **SoftMove** `cmd:transform.soft_move`
+- **SoftTransform** `cmd:transform.soft_transform`
+- **SolidPtOn** `cmd:solid.solid_pt_on`
+- **Sphere** `cmd:solid.sphere`
+- **Spiral** `cmd:curve.spiral`
+- **Split** `cmd:edit.split`
+- **SplitDisjointMesh** `cmd:mesh.split_disjoint_mesh`
+- **SplitEdge** `cmd:analyze.split_edge`
+- **SplitFace** `cmd:solid.split_face`
+- **SplitMeshEdge** `cmd:mesh.split_mesh_edge`
+- **SplitRefitSurface** `cmd:surface.split_refit_surface`
+- **Splop** `cmd:transform.splop`
+- **Squish** `cmd:surface.squish`
+- **SquishBack** `cmd:surface.squish_back`
+- **SrfPt** `cmd:surface.srf_pt`
+- **SrfPtGrid** `cmd:surface.srf_pt_grid`
+- **SrfSeam** `cmd:surface.srf_seam`
+- **Stitch** `cmd:subd.stitch`
+- **Stretch** `cmd:transform.stretch`
+- **StructureFunicular** `cmd:analyze.structure_funicular`
+- **StructureLayout** `cmd:analyze.structure_layout`
+- **StructureSuggest** `cmd:analyze.structure_suggest`
+- **SubCrv** `cmd:curve.sub_crv`
+- **SubDApplyLevel** `cmd:subd.sub_dapply_level`
+- **SubDBox** `cmd:subd.sub_dbox`
+- **SubDCap** `cmd:subd.sub_dcap`
+- **SubDCone** `cmd:subd.sub_dcone`
+- **SubDCylinder** `cmd:subd.sub_dcylinder`
+- **SubDEllipsoid** `cmd:subd.sub_dellipsoid`
+- **SubDExpandEdges** `cmd:subd.sub_dexpand_edges`
+- **Subdivide** `cmd:subd.subdivide`
+- **SubDLoft** `cmd:subd.sub_dloft`
+- **SubDLoopCut** `cmd:subd.sub_dloop_cut`
+- **SubDMirrorCopy** `cmd:subd.sub_dmirror_copy`
+- **SubDModeEdge** `cmd:subd.mode_edge`
+- **SubDModeFace** `cmd:subd.mode_face`
+- **SubDModeObject** `cmd:subd.mode_object`
+- **SubDModeVertex** `cmd:subd.mode_vertex`
+- **SubDPlane** `cmd:subd.sub_dplane`
+- **SubDRelax** `cmd:subd.sub_drelax`
+- **SubDSphere** `cmd:subd.sub_dsphere`
+- **SubDSplit** `cmd:subd.sub_dsplit`
+- **SubDSweep1** `cmd:subd.sub_dsweep1`
+- **SubDSweep2** `cmd:subd.sub_dsweep2`
+- **SubDTorus** `cmd:subd.sub_dtorus`
+- **SubDTruncatedCone** `cmd:subd.sub_dtruncated_cone`
+- **SubDUnfriend** `cmd:curve.sub_dunfriend`
+- **SwapMeshEdge** `cmd:mesh.swap_mesh_edge`
+- **Sweep1** `cmd:surface.sweep1`
+- **Sweep2** `cmd:surface.sweep2`
+- **SwitchOption** `cmd:arch.switch_option`
+- **Symmetry** `cmd:transform.symmetry`
+- **TakeOutOfOption** `cmd:arch.take_out_of_option`
+- **Taper** `cmd:transform.taper`
+- **Terrain** `cmd:terrain.terrain`
+- **TerrainFlatten** `cmd:terrain.flatten_to_curve`
+- **TerrainFromContours** `cmd:terrain.from_contours`
+- **TerrainFromPoints** `cmd:terrain.from_points`
+- **TerrainToMesh** `cmd:terrain.to_mesh`
+- **Text** `cmd:drafting.text`
+- **TextObject** `cmd:solid.text_object`
+- **Thicken** `cmd:solid.thicken`
+- **TileFaces** `cmd:subd.tile_faces`
+- **Togglehatchscaling** `cmd:drafting.togglehatchscaling`
+- **Togglelinetypedisplay** `cmd:drafting.togglelinetypedisplay`
+- **ToggleSoftTransform** `cmd:transform.toggle_soft_transform`
+- **ToNURBS** `cmd:subd.to_nurbs`
+- **Torus** `cmd:solid.torus`
+- **ToSubD** `cmd:subd.to_sub_d`
+- **Tracery** `cmd:curve.tracery`
+- **TraceryCheck** `cmd:curve.tracery_check`
+- **TraceryCut** `cmd:curve.tracery_cut`
+- **TraceryDrawing** `cmd:curve.tracery_drawing`
+- **TraceryField** `cmd:curve.tracery_field`
+- **TraceryGraph** `cmd:curve.tracery_graph`
+- **TraceryMap** `cmd:curve.tracery_map`
+- **TracerySolid** `cmd:curve.tracery_solid`
+- **TriangulateMesh** `cmd:mesh.triangulate_mesh`
+- **TriangulateNonPlanarQuads** `cmd:mesh.triangulate_non_planar_quads`
+- **Trim** `cmd:edit.trim`
+- **TruncatedCone** `cmd:solid.truncated_cone`
+- **TruncatedPyramid** `cmd:solid.truncated_pyramid`
+- **Tube** `cmd:solid.tube`
+- **TweenCurves** `cmd:curve.tween_curves`
+- **TweenSurfaces** `cmd:surface.tween_surfaces`
+- **Twist** `cmd:transform.twist`
+- **UnifyMeshNormals** `cmd:mesh.unify_mesh_normals`
+- **UnjoinEdge** `cmd:solid.unjoin_edge`
+- **UnrollSrf** `cmd:surface.unroll_srf`
+- **UnrollSrfUV** `cmd:surface.unroll_srf_uv`
+- **Untrim** `cmd:surface.untrim`
+- **UntrimAll** `cmd:surface.untrim_all`
+- **Untrimallholes** `cmd:solid.untrimallholes`
+- **UntrimBorder** `cmd:surface.untrim_border`
+- **UntrimHoles** `cmd:surface.untrim_holes`
+- **Unweld** `cmd:mesh.unweld`
+- **UnweldEdge** `cmd:mesh.unweld_edge`
+- **UnweldVertex** `cmd:mesh.unweld_vertex`
+- **UpdateClippingDrawings** `cmd:drafting.update_clipping_drawings`
+- **VariableBlendSrf** `cmd:surface.variable_blend_srf`
+- **VariableChamferSrf** `cmd:surface.variable_chamfer_srf`
+- **VariableFilletSrf** `cmd:surface.variable_fillet_srf`
+- **VariableOffsetSrf** `cmd:surface.variable_offset_srf`
+- **ViewClippingSections** `cmd:drafting.view_clipping_sections`
+- **Volume** `cmd:analyze.volume`
+- **VolumeCentroid** `cmd:analyze.volume_centroid`
+- **VolumeMoments** `cmd:analyze.volume_moments`
+- **Volute** `cmd:curve.volute`
+- **VoxelFill** `cmd:voxel.voxel_fill`
+- **VoxelFromObjects** `cmd:voxel.voxel_from_objects`
+- **VoxelHollow** `cmd:voxel.voxel_hollow`
+- **VoxelRemesh** `cmd:mesh.voxel_remesh`
+- **VoxelToMesh** `cmd:voxel.voxel_to_mesh`
+- **Weld** `cmd:mesh.weld`
+- **WeldEdge** `cmd:mesh.weld_edge`
+- **WeldVertices** `cmd:mesh.weld_vertices`
+- **What** `cmd:analyze.what`
+- **WireCut** `cmd:solid.wire_cut`
+- **ZoomNaked** `cmd:surface.zoom_naked`
+
+### Curve
+
+- **Arc** `curve.arc` · ch. 8
+- **Arc 3 Points** `curve.arc.3pt`
+- **Arc Center** `curve.center`
+- **Arc Start End Direction** `curve.arc.sed`
+- **Bezier Span** `curve.bezier`
+- **Biarc** `curve.biarc`
+- **Blend Curves** `curve.blend`
+- **Blend Curves through Point** `curve.blend.pt`
+- **Catenary** `curve.catenary`
+- **Circle 3 Points** `curve.circle.3pt`
+- **Circle Center Normal** `curve.circle.cnr`
+- **Circle on Plane** `crv.circle` · ch. 1, 2, 3, 4, 6, 7, 8, 9, 11, 14, 17, 18, 19, 20
+- **Circle Tangent to 2** `curve.circle.tt`
+- **Circle Tangent to 3** `curve.circle.ttt`
+- **Closest Point on Curve** `crv.closest` · ch. 8
+- **Collapse Polyline** `curve.polyline.collapse`
+- **Connect Curves** `curve.connect`
+- **Control Points** `curve.cpoints` · ch. 19
+- **Control Polygon** `curve.cpolygon`
+- **Curvature** `curve.curvature`
+- **Curvature Graph** `curve.curvature.graph`
+- **Curve Area** `crv.area`
+- **Curve Contour** `curve.contour`
+- **Curve Contour by Offsets** `curve.contour.ex`
+- **Curve Depth** `curve.depth`
+- **Curve Domain** `crv.domain`
+- **Curve Frame** `curve.frame`
+- **Curve Frames** `curve.frames`
+- **Curve Length** `crv.length` · ch. 2, 8, 9
+- **Curve Middle** `curve.middle`
+- **Curve on Surface** `curve.on.surface`
+- **Curve Proximity** `curve.proximity`
+- **Curve Side** `curve.side`
+- **Curve through Points** `crv.interp` · ch. 3, 5, 8, 9, 11, 12, 13
+- **Curve through Tangents** `curve.tangent.curve`
+- **Curve to Polyline** `curve.to.polyline`
+- **Dash Pattern** `curve.dash`
+- **Deconstruct Arc** `curve.arc.parts`
+- **Deconstruct Rectangle** `curve.rect.parts`
+- **Derivatives** `curve.derivatives`
+- **Discontinuities** `curve.discontinuity`
+- **Divide by Deviation** `curve.divide.deviation`
+- **Divide by Distance** `curve.divide.distance`
+- **Divide by Length** `crv.divide.length` · ch. 8
+- **Divide Curve** `crv.divide` · ch. 1, 3, 8, 9, 11, 13, 20
+- **Ellipse** `curve.ellipse` · ch. 19
+- **Ellipse of Area** `shape.ellipse_area`
+- **End Points** `crv.ends` · ch. 8
+- **Evaluate Curve** `crv.eval`
+- **Explode Curve** `curve.explode`
+- **Extend Curve** `curve.extend`
+- **Extremes** `curve.extremes`
+- **Fillet at Parameter** `curve.fillet`
+- **Fillet by Distance** `curve.fillet.distance`
+- **Fillet Corners** `curve.fillet.all`
+- **Fit Circle** `curve.circle.fit`
+- **Fit Curve** `curve.fit`
+- **Fit Line** `curve.line.fit`
+- **Flip Curve** `crv.flip`
+- **Geodesic** `curve.geodesic`
+- **Horizontal Frame** `curve.frame.horizontal`
+- **Horizontal Frames** `curve.frames.horizontal`
+- **In Circle** `curve.incircle`
+- **In Ellipse** `curve.inellipse`
+- **Interpolate with Kinks** `curve.interp.kinky`
+- **Interpolate with Tangents** `curve.interp.ends`
+- **Is Closed** `curve.closed`
+- **Is Planar** `curve.planar`
+- **Join Curves** `crv.join`
+- **Knot Vector** `curve.knots`
+- **Length at Parameter** `curve.length.param`
+- **Length of Part** `curve.length.domain`
+- **Line** `crv.line` · ch. 2, 8, 9, 11, 19, 20
+- **Line between Planes** `curve.line.2plane`
+- **Line from Direction** `crv.line.dir` · ch. 3, 12
+- **Line on Line** `curve.line.4pt`
+- **Match Curve** `curve.match`
+- **Modified Arc** `curve.arc.modify`
+- **Nearest Object** `curve.nearest`
+- **NURBS Curve** `curve.nurbs` · ch. 19, 23
+- **NURBS from Points Weights Knots** `curve.nurbs.pwk`
+- **Offset Curve** `crv.offset` · ch. 8, 19
+- **Offset Loose** `curve.offset.loose`
+- **Offset Loose 3D** `curve.offset.loose3d`
+- **Offset on Surface** `curve.offset.srf`
+- **Perp Frame** `curve.frame.perp`
+- **Perp Frames** `curve.frames.perp`
+- **Point along Curve** `crv.eval.length` · ch. 8, 23
+- **Point in Curve** `curve.contains`
+- **Point in Curves** `curve.contains.many`
+- **Poly Arc** `curve.polyarc`
+- **Polygon** `curve.polygon` · ch. 7, 8
+- **Polygon Center** `curve.polygon.center`
+- **Polygon from Edge** `curve.polygon.edge`
+- **Polyline** `crv.polyline` · ch. 2, 5, 8, 9, 11, 13, 14, 19
+- **Project Curve** `curve.project`
+- **Pull Curve** `curve.pull`
+- **Rebuild Curve** `curve.rebuild`
+- **Rectangle** `curve.rect` · ch. 6, 7, 8, 15, 17, 19, 20
+- **Rectangle 2 Points** `curve.rect.2pt`
+- **Rectangle 3 Points** `curve.rect.3pt`
+- **Rectangle of Area** `shape.rect_area`
+- **Reduce Polyline** `curve.polyline.reduce`
+- **Reparameterize** `crv.reparam`
+- **Seam** `curve.seam`
+- **Segment Lengths** `curve.segments`
+- **Shatter** `curve.shatter`
+- **Simplify Curve** `curve.simplify`
+- **Smooth Polyline** `curve.polyline.smooth`
+- **Sub Curve** `curve.sub`
+- **Swing Arcs** `curve.swing`
+- **Tangent Arcs** `curve.arcs.tangent`
+- **Tangent Lines from Point** `curve.tangent.point`
+- **Tangent Lines Inner** `curve.tangent.in`
+- **Tangent Lines Outer** `curve.tangent.ex`
+- **Torsion** `curve.torsion`
+- **Tween Curve** `curve.tween`
+- **Unique Lines** `lines.unique`
+
+### Data
+
+- **Read CSV** `data.csv.read`
+- **Write CSV** `data.csv.write`
+
+### Display
+
+- **Aligned Dimension** `disp.dim_aligned`
+- **Angular Dimension** `disp.dim_angular`
+- **Arc Dimension** `disp.dim_arc`
+- **Circular Dimension** `disp.dim_circular`
+- **Cloud Display** `disp.cloud`
+- **Colour CMYK** `colour.cmyk`
+- **Colour HSL** `colour.hsl`
+- **Colour HSV** `colour.hsv` · ch. 6
+- **Colour Lab** `colour.lab`
+- **Colour LCH** `colour.lch`
+- **Colour RGB** `colour.rgb`
+- **Colour RGB (0-1)** `colour.rgb_f`
+- **Colour Swatch** `colour.swatch` · ch. 6
+- **Colour XYZ** `colour.xyz`
+- **Custom Curve Preview** `disp.curve_preview`
+- **Custom Preview** `disp.custom_preview` · ch. 6
+- **Dot Display** `disp.dot`
+- **Gradient** `colour.gradient` · ch. 6
+- **Gradient Hatch** `disp.hatch_gradient`
+- **Legend** `disp.legend`
+- **Line Dimension** `disp.dim_line`
+- **Make2D** `disp.make2d`
+- **Marker Dimension** `disp.dim_marker`
+- **Mesh Corner Angles** `disp.dim_mesh_angles`
+- **Pattern Hatch** `disp.hatch_pattern`
+- **Point List** `disp.point_list` · ch. 10
+- **Point Order** `disp.point_order` · ch. 10
+- **Serial Dimension** `disp.dim_serial`
+- **Split AHSL** `colour.split_ahsl`
+- **Split AHSV** `colour.split_ahsv`
+- **Split ARGB** `colour.split_argb`
+- **Symbol Display** `disp.symbol`
+- **Vector Display** `disp.vector` · ch. 3, 12
+
+### Environment
+
+- **Code Sunlight on Windows** `env.sunlight_code`
+- **Field Diagram** `native:Environment/diagram.field`
+- **Radiation on Faces** `env.radiation_faces`
+- **Read EPW** `native:Environment/epw.read` · ch. 16
+- **Shadow** `native:Environment/sun.shadow` · ch. 16
+- **Sight Diagram** `native:Environment/diagram.sight`
+- **Sight Lines** `native:Environment/view.lines` · ch. 16
+- **Solar Radiation** `native:Environment/solar.radiation` · ch. 16
+- **Streamlines** `native:Environment/wind.streamlines`
+- **Sun Diagram** `native:Environment/diagram.sun`
+- **Sun Hours on Faces** `env.sun_hours_faces`
+- **Sun Path** `native:Environment/sun.path` · ch. 16
+- **Sun Position** `native:Environment/sun.position` · ch. 16
+- **Sunlight Hours** `native:Environment/sun.hours` · ch. 16
+- **Wind Comfort** `native:Environment/wind.comfort`
+- **Wind Diagram** `native:Environment/diagram.wind`
+- **Wind Field** `native:Environment/wind.field`
+- **Wind on Points** `env.wind_points`
+
+### Field
+
+- **Break Field** `field.break`
+- **Direction Display** `field.direction`
+- **Evaluate Field** `field.eval`
+- **Field Line** `field.streamline`
+- **Line Charge** `field.line`
+- **Merge Fields** `field.merge`
+- **Perpendicular Display** `field.perp`
+- **Point Charge** `field.point`
+- **Scalar Display** `field.scalar`
+- **Spin Force** `field.spin`
+- **Tensor Display** `field.tensor`
+- **Vector Force** `field.force`
+
+### Flow
+
+- **Crumple** `flow.crumple`
+- **Flow Blob** `flow.blob`
+- **Flow Check** `flow.check`
+- **Flow Loft** `flow.loft`
+- **Flow Ribbon** `flow.ribbon`
+- **Planarize** `flow.planarize`
+- **Ruled Sheet** `flow.ruled`
+- **Shell Roof** `flow.shell_roof`
+
+### Form
+
+- **Apply Form Style** `form.apply`
+- **Form Style** `form.style`
+
+### Generative
+
+- **Aggregate Parts** `agg.aggregate`
+- **Bundle Lines** `agent.bundle`
+- **Flock** `agent.flock`
+- **Iterated Function System** `gen.ifs`
+- **Phyllotaxis** `gen.phyllotaxis`
+- **Strange Attractor** `gen.attractor`
+- **Equal Distance** `gen.equal_distance`
+- **Membrane** `gen.membrane`
+- **Flat Panels** `gen.flat_panels`
+- **Trail Crawlers** `agent.crawl`
+
+### Grid
+
+- **Hexagonal Grid** `grid.hex`
+- **Populate 2D** `pop.2d` · ch. 19, 20
+- **Populate 3D** `pop.3d`
+- **Populate Geometry** `pop.geo`
+- **Radial Grid** `grid.radial`
+- **Random Cloud** `cloud.random`
+- **Rectangular Grid** `grid.rect`
+- **Spherical Cloud** `cloud.sphere`
+- **Square Grid** `grid.square` · ch. 4, 5, 6, 7, 11, 15
+- **Triangular Grid** `grid.tri`
+
+### Import
+
+- **Import 3DM** `import.3dm`
+- **Import Content** `import.content`
+- **Import Coordinates** `import.coords`
+- **Import Image** `import.image`
+- **Import PDB** `import.pdb`
+- **Import SHP** `import.shp`
+- **Object Details** `import.details`
+- **Read File** `import.readfile`
+
+### Input
+
+- **Button** `input.button`
+- **Colour Swatch** `input.colour`
+- **Context Bake** `ctx.bake`
+- **Context Print** `ctx.print`
+- **Data Dam** `input.dam`
+- **Data Input** `data.input`
+- **Data Output** `data.output`
+- **Evolutionary Solver** `solver.evolve`
+- **Fitness Landscape** `solver.landscape`
+- **Gene Pool** `input.genepool`
+- **Gradient** `input.gradient`
+- **Graph Mapper** `input.graphmapper`
+- **Image Preview** `input.imagepreview`
+- **Image Sampler** `input.imagesampler`
+- **MD Slider** `input.mdslider`
+- **Timeline** `input.timeline`
+- **Timer** `input.timer`
+- **Value List** `input.valuelist`
+- **Wedge** `wedge`
+
+### Intersect
+
+- **Boundary Volume** `x.boundary_volume`
+- **Clash** `x.clash`
+- **Collision Many to Many** `x.collision_many`
+- **Collision One to Many** `x.collision_one`
+- **Contour** `x.contour`
+- **Curve Self Intersections** `x.curve_self`
+- **Curve | Curve** `x.curve_curve`
+- **Curve | Plane** `x.curve_plane`
+- **Isovist** `x.isovist`
+- **Isovist Ray** `x.isovist_ray`
+- **Line | Line** `x.line_line`
+- **Line | Plane** `x.line_plane`
+- **Mesh Difference** `x.mesh_difference`
+- **Mesh Intersection** `x.mesh_intersection`
+- **Mesh Split** `x.mesh_split`
+- **Mesh Union** `x.mesh_union`
+- **Mesh | Curve** `x.mesh_curve`
+- **Mesh | Mesh** `x.mesh_mesh`
+- **Mesh | Plane** `x.mesh_plane`
+- **Mesh | Ray** `x.mesh_ray`
+- **Multiple Curves** `x.multi_curves`
+- **Plane Region** `x.plane_region`
+- **Plane | Plane** `x.plane_plane`
+- **Point Cloud Contour** `x.cloud_contour`
+- **Point Cloud Section** `x.cloud_section`
+- **Polysurface | Curve** `x.brep_curve`
+- **Polysurface | Line** `x.brep_line`
+- **Polysurface | Plane** `x.brep_plane`
+- **Polysurface | Polysurface** `x.brep_brep`
+- **Region Difference** `x.region_difference`
+- **Region Intersection** `x.region_intersection`
+- **Region Slits** `x.region_slits`
+- **Region Union** `x.region_union` · ch. 20
+- **Solid Difference** `x.solid_difference`
+- **Solid Intersection** `x.solid_intersection`
+- **Solid Union** `x.solid_union`
+- **Split Curve with Polysurfaces** `x.split_curve_brep`
+- **Split Polysurface** `x.split_brep`
+- **Surface Split** `x.surface_split`
+- **Surface | Curve** `x.surface_curve`
+- **Three Planes** `x.plane3`
+- **Trim with Regions** `x.trim_region`
+- **Trim with Solids** `x.trim_solid`
+
+### Jewelry
+
+- **Basket Setting** `hold.basket`
+- **Beads Along** `beads.along`
+- **Bezel** `jewelry.bezel`
+- **Bezel Setting** `hold.bezel`
+- **Casting Tree** `make.tree`
+- **Chain** `chain`
+- **Clasp** `clasp`
+- **Filigree** `filigree`
+- **Gallery** `hold.gallery`
+- **Gem** `jewelry.gem`
+- **Gem Cutter** `jewelry.gem_cutter`
+- **Gem From Surface** `gem.from_srf`
+- **Gem On Surface** `jewelry.gem_on_surface`
+- **Gem Report** `jewelry.gem_report`
+- **Gem Tools** `gem.tools`
+- **Gems On Curve** `jewelry.gems_on_curve`
+- **Groove** `cut.groove`
+- **Holes** `cut.hole`
+- **Jewelry Piece** `jewelry.piece`
+- **Metal Weight** `jewelry.metal_weight`
+- **Name Pendant** `name.pendant`
+- **Name Ring** `name.ring`
+- **Pave** `jewelry.pave`
+- **Plate Layout** `make.layout`
+- **Prongs** `jewelry.prongs`
+- **Prongs on Pieces** `hold.prongs`
+- **Ring Shank** `jewelry.ring_shank`
+- **Ring Size** `jewelry.ring_size`
+- **Rope** `rope`
+- **Stroke Check** `stroke.check`
+- **Whole Chain** `chain.whole`
+
+### Learn
+
+- **Gaussian Mixture** `learn.gmm`
+- **K-Means** `learn.kmeans`
+- **Linear Regression** `learn.linear`
+- **Nearest Neighbour Classify** `learn.knn`
+- **Polynomial Regression** `learn.polynomial`
+
+### List
+
+- **Character Sequence** `sets.charseq`
+- **Combine Data** `sets.combine`
+- **Cross Reference** `list.cross` · ch. 9
+- **Cull Index** `list.cull.index` · ch. 11
+- **Cull Nth** `sets.cullnth`
+- **Cull Pattern** `list.cull.pattern` · ch. 7, 11, 20
+- **Dispatch** `list.dispatch` · ch. 7
+- **Duplicate List** `list.duplicate` · ch. 10
+- **Fibonacci** `sets.fibonacci`
+- **Fill Gaps** `list.fill`
+- **Find Item** `list.find`
+- **First and Last** `list.first`
+- **Insert Items** `list.insert`
+- **Jitter** `sets.jitter`
+- **List** `list`
+- **List Item** `list.item` · ch. 9
+- **List Length** `list.length` · ch. 9, 10, 13
+- **Longest List** `sets.longest`
+- **Null Item** `sets.null`
+- **Partition List** `list.partition`
+- **Partition to Tree** `sets.partition` · ch. 11
+- **Pick and Choose** `sets.pickchoose`
+- **Pick by Pattern** `list.pick`
+- **Random Reduce** `sets.randomreduce`
+- **Range** `list.range` · ch. 6, 10, 12, 17, 19
+- **Remove Empty** `list.clean`
+- **Repeat List** `list.repeat` · ch. 10
+- **Replace Items** `list.replace`
+- **Reverse List** `list.reverse`
+- **Sequence** `sets.sequence`
+- **Series** `list.series` · ch. 2, 3, 5, 8, 9, 10, 13, 14, 16, 23
+- **Shift List** `list.shift` · ch. 11
+- **Shortest List** `sets.shortest`
+- **Shuffle List** `list.shuffle`
+- **Sift Pattern** `sets.sift`
+- **Sort List** `list.sort` · ch. 11
+- **Split List** `list.split`
+- **Stack Data** `sets.stack`
+- **Sub List** `list.sub` · ch. 11
+- **Unique Items** `list.unique`
+- **Weave** `list.weave` · ch. 11
+
+### Logic
+
+- **And** `logic.and` · ch. 7
+- **And 3** `gate.and3`
+- **Choose** `logic.filter` · ch. 7
+- **Choose List** `logic.stream`
+- **Equality** `logic.equal`
+- **Exclusive Or** `logic.xor`
+- **Gate** `logic.gate` · ch. 5
+- **Majority** `gate.majority`
+- **Not** `logic.not` · ch. 2, 7
+- **Not And** `gate.nand`
+- **Not Or** `gate.nor`
+- **Or** `logic.or`
+- **Or 3** `gate.or3`
+- **Route List** `logic.route`
+- **Same** `gate.xnor`
+
+### Math
+
+- **Absolute** `math.absolute`
+- **Addition** `math.add` · ch. 5, 23
+- **Arccosine** `math.acos`
+- **Arcsine** `math.asin`
+- **Arctangent** `math.atan2`
+- **Average** `math.average`
+- **Blur Numbers** `maths.blur`
+- **Bounds** `math.bounds` · ch. 4, 6, 12, 15
+- **Bounds 2D** `maths.bounds2d`
+- **Centroid** `maths.tri.centroid`
+- **Circumcentre** `maths.tri.circumcentre`
+- **Clamp** `math.clamp`
+- **Compare** `math.compare`
+- **Complex Arccosine** `maths.complex.acos`
+- **Complex Arcsine** `maths.complex.asin`
+- **Complex Arctangent** `maths.complex.atan`
+- **Complex Arithmetic** `maths.complex.op`
+- **Complex Conjugate** `maths.complex.conjugate`
+- **Complex Cosecant** `maths.complex.csc`
+- **Complex Cosine** `maths.complex.cos`
+- **Complex Cotangent** `maths.complex.cot`
+- **Complex Exponential** `maths.complex.exp`
+- **Complex from Polar** `maths.complex.fromPolar`
+- **Complex Logarithm** `maths.complex.log`
+- **Complex Modulus** `maths.complex.polar`
+- **Complex Secant** `maths.complex.sec`
+- **Complex Sine** `maths.complex.sin`
+- **Complex Square Root** `maths.complex.sqrt`
+- **Complex Tangent** `maths.complex.tan`
+- **Consecutive Domains** `maths.domain.consecutive`
+- **Construct Matrix** `maths.matrix.construct`
+- **Cosecant** `maths.csc`
+- **Cosine** `math.cos`
+- **Cotangent** `maths.cot`
+- **Cube** `maths.cube`
+- **Cube Root** `maths.cbrt`
+- **Deconstruct Matrix** `maths.matrix.deconstruct`
+- **Degrees** `math.degrees`
+- **Distribute Numbers** `numbers.distribute`
+- **Divide Domain** `maths.domain.divide`
+- **Divide Domain 2D** `maths.domain.divide2`
+- **Division** `math.divide`
+- **Domain** `math.domain` · ch. 6
+- **Domain Value** `math.domain.at`
+- **Epsilon** `maths.epsilon`
+- **Euler Number** `math.e`
+- **Evaluate** `maths.evaluate`
+- **Expression** `expression` · ch. 5, 13, 23
+- **Factorial** `maths.factorial`
+- **Find Domain** `maths.domain.find`
+- **Fit Sum** `numbers.fit_sum`
+- **Golden Ratio** `math.golden`
+- **Incentre** `maths.tri.incentre`
+- **Includes** `maths.domain.includes`
+- **Integer Division** `maths.intdiv`
+- **Interpolate Data** `maths.interpolate`
+- **Invert Matrix** `maths.matrix.invert`
+- **Larger Than** `maths.larger` · ch. 5
+- **Logarithm** `math.log`
+- **Logarithm 10** `maths.log10`
+- **Logarithm N** `maths.logn`
+- **Mass Addition** `maths.massadd`
+- **Mass Multiplication** `maths.massmul`
+- **Maximum** `math.max`
+- **Mean** `maths.mean`
+- **Minimum** `math.min`
+- **Modulus** `math.modulo`
+- **Multiplication** `math.multiply` · ch. 2, 4, 5, 17, 18, 19, 23
+- **Multiply Matrices** `maths.matrix.multiply`
+- **Negative** `math.negate`
+- **One Over X** `maths.inverse`
+- **Orthocentre** `maths.tri.orthocentre`
+- **Pi** `math.pi`
+- **Power** `math.power`
+- **Power of 10** `maths.pow10`
+- **Power of 2** `maths.pow2`
+- **Power of E** `maths.exp`
+- **Product** `math.product`
+- **Radians** `math.radians`
+- **Random** `math.random` · ch. 2, 10, 11, 20
+- **Relative Differences** `maths.reldiff`
+- **Remap** `math.remap` · ch. 4, 6, 12, 15
+- **Right Trigonometry** `maths.tri.right`
+- **Round** `math.round`
+- **Round to Multiple** `numbers.round_to` · ch. 5
+- **Secant** `maths.sec`
+- **Series Addition** `maths.seriesadd`
+- **Share by Weights** `numbers.share`
+- **Similarity** `maths.similar`
+- **Sinc** `maths.sinc`
+- **Sine** `math.sin`
+- **Smaller Than** `maths.smaller` · ch. 7
+- **Smooth Numbers** `maths.smooth`
+- **Snap Numbers** `numbers.snap`
+- **Square Root** `math.sqrt`
+- **Subtraction** `math.subtract`
+- **Sum** `math.sum`
+- **Swap Columns** `maths.matrix.swapcols`
+- **Swap Rows** `maths.matrix.swaprows`
+- **Symmetric Numbers** `numbers.symmetric`
+- **Tangent of Angle** `math.tan`
+- **Transpose Matrix** `maths.matrix.transpose`
+- **Triangle Trigonometry** `maths.tri.solve`
+- **Truncate** `maths.truncate`
+- **Weighted Average** `maths.wavg`
+
+### Mesh
+
+- **Align Vertices** `mesh.align_vertices`
+- **Bevel** `poly.bevel`
+- **Bevel Edges** `mesh.bevel_edges`
+- **Bevel Points** `mesh.bevel_points`
+- **Blur Mesh** `mesh.blur`
+- **Bridge Groups** `poly.bridge`
+- **Butterfly Subdivision** `mesh.butterfly`
+- **Catmull-Clark Subdivision** `mesh.catmull_clark` · ch. 20
+- **Chisel Facets** `mesh.facet`
+- **Construct Mesh** `mesh.construct`
+- **Convex Hull** `mesh.convex_hull_2d`
+- **Convex Hull 3D** `mesh.convex_hull_3d`
+- **Crystallise** `mesh.crystallise`
+- **Cull Faces** `mesh.cull_faces`
+- **Cull Vertices** `mesh.cull_vertices`
+- **Deconstruct Face** `mesh.deconstruct_face`
+- **Deconstruct Mesh** `mesh.deconstruct`
+- **Delaunay Edges** `mesh.delaunay_edges`
+- **Delaunay Mesh** `mesh.delaunay`
+- **Delete Faces** `mesh.delete_faces`
+- **Delete Vertices** `mesh.delete_vertices`
+- **Disjoint Mesh** `mesh.disjoint`
+- **Divide Triangles** `mesh.divide_triangles`
+- **Doo-Sabin Subdivision** `mesh.doo_sabin`
+- **Dual Mesh** `mesh.dual`
+- **Even Triangles** `mesh.tri_remesh` · ch. 20
+- **Exposure** `mesh.exposure`
+- **Extrude Faces** `poly.extrude`
+- **Face Boundaries** `mesh.face_boundaries`
+- **Face Circles** `mesh.face_circles`
+- **Face Frames** `mesh.frame` · ch. 20
+- **Face Properties** `mesh.face_props` · ch. 20
+- **Facet Dome** `mesh.facet_dome`
+- **Feature Lines** `mesh.feature_lines`
+- **Flip Mesh** `mesh.flip`
+- **Hair** `mesh.hair`
+- **Inset Faces** `poly.inset`
+- **Join Meshes** `mesh.join`
+- **Lattice Between** `mesh.lattice_between`
+- **Loop Subdivision** `mesh.loop` · ch. 20
+- **Mesh Box** `mesh.box` · ch. 16, 20
+- **Mesh Brep** `mesh.from_brep` · ch. 20, 23
+- **Mesh Closest Point** `mesh.closest_point`
+- **Mesh Colours** `mesh.colours`
+- **Mesh Edge Kinds** `mesh.edge_kinds`
+- **Mesh Edges** `mesh.edges`
+- **Mesh Eval** `mesh.eval`
+- **Mesh from Lines** `mesh.from_lines`
+- **Mesh from Polylines** `mesh.from_polylines`
+- **Mesh Inclusion** `mesh.inclusion`
+- **Mesh Plane** `mesh.plane`
+- **Mesh Pyramid** `mesh.pyramid` · ch. 20
+- **Mesh Quad** `mesh.quad_face`
+- **Mesh Shadow** `mesh.shadow`
+- **Mesh Sphere** `mesh.sphere`
+- **Mesh Spray** `mesh.spray`
+- **Mesh Surface** `mesh.surface_uv`
+- **Mesh Triangle** `mesh.triangle_face`
+- **Mesh Vertex Colours** `mesh.vertex_colours`
+- **MetaBall** `mesh.metaball`
+- **MetaBall through Point** `mesh.metaball_point`
+- **Occlusion** `mesh.occlusion`
+- **OcTree** `mesh.octree`
+- **Offset Mesh** `mesh.offset`
+- **Planarize Faces** `mesh.planarize`
+- **Pores** `mesh.pores`
+- **Proximity 2D** `mesh.proximity_2d`
+- **Proximity 3D** `mesh.proximity_3d`
+- **Quad Remesh** `mesh.quad_remesh`
+- **Quad Sphere** `mesh.sphere_quad`
+- **Quad Split** `mesh.quad_split`
+- **Quadrangulate Mesh** `mesh.quadrangulate`
+- **QuadTree** `mesh.quadtree`
+- **Repair Mesh** `poly.repair`
+- **Shortest Path on Mesh** `mesh.shortest_path`
+- **Sierpinski Triangles** `mesh.sierpinski`
+- **Simple Mesh** `mesh.simple`
+- **Smooth Mesh** `mesh.smooth`
+- **Split Faces** `poly.split`
+- **Split Mesh by Plane** `mesh.split_plane`
+- **Stellate** `mesh.stellate` · ch. 20
+- **Straightest Geodesics** `mesh.geodesic_rays`
+- **Substrate** `mesh.substrate`
+- **Thicken Mesh** `mesh.thicken` · ch. 20, 23
+- **Triangle Split** `mesh.triangle_split`
+- **Triangulate Mesh** `mesh.triangulate`
+- **Unfold for Making** `mesh.unfold`
+- **Unify Normals** `mesh.unify`
+- **Unweld Mesh** `mesh.unweld`
+- **Voronoi** `mesh.voronoi` · ch. 19
+- **Voronoi 3D** `mesh.voronoi_3d`
+- **Voronoi Cell** `mesh.voronoi_cell`
+- **Voronoi Groups** `mesh.voronoi_groups`
+- **Weave** `mesh.weave`
+- **Weld Mesh** `mesh.weld`
+
+### Model
+
+- **And Filter** `content.filter.and`
+- **Bake Layer Group** `bake.layer_group`
+- **Bake to File** `model.bake_file`
+- **Block Definition** `model.block`
+- **Block Instance** `model.block.instance`
+- **Bricks** `model.bricks`
+- **Contains Text Filter** `content.filter.contains`
+- **Content Identity** `content.identity`
+- **Convert Units** `model.convertunits`
+- **Display Attributes** `model.attr.display`
+- **Display Colour** `model.attr.colour`
+- **Duplicate Content** `content.duplicate`
+- **Earth Location** `model.location.set`
+- **Equality Filter** `content.filter.eq`
+- **Explode Object** `model.explode`
+- **Export Block Definition** `model.block.export`
+- **Filter Content** `content.filter`
+- **Filter Range** `filter.range`
+- **Greater Than Filter** `content.filter.gt`
+- **Group Content** `content.group`
+- **Hide Model Layer** `model.layer.hide`
+- **Import Block Definition** `model.block.import`
+- **Intersection Filter** `content.filter.intersection`
+- **Less Than Filter** `content.filter.lt`
+- **Match Text Filter** `content.filter.match`
+- **Model Layer** `model.layer`
+- **Model Object** `model.object`
+- **Model View** `view.model`
+- **Model Viewport** `view.viewport`
+- **Not Filter** `content.filter.not`
+- **Object Linetype** `model.attr.linetype`
+- **Or Filter** `content.filter.or`
+- **Order Content** `content.order`
+- **Pick from Model** `model.pick`
+- **Print Colour** `model.attr.printcolour`
+- **Print Width** `model.attr.printwidth`
+- **Query Block Definitions** `model.blocks`
+- **Query Directory** `content.dir`
+- **Query Layouts** `view.layouts`
+- **Query Model Layers** `model.layers`
+- **Query Model Location** `model.location`
+- **Query Model Objects** `model.objects`
+- **Query Named Views** `view.named`
+- **Query Objects by Key** `model.objects_by_key`
+- **Query Viewports** `view.viewports`
+- **Union Filter** `content.filter.union`
+- **Unit System** `model.units`
+- **User Text** `model.usertext`
+- **Visibility Attributes** `model.attr.visibility`
+- **Zoom Extents** `view.zoom`
+
+### Morph
+
+- **Bend Deform** `morph.bend`
+- **Blend Box** `morph.blendbox`
+- **Box Morph** `morph.box`
+- **Camera Obscura** `morph.camera`
+- **Conform** `morph.conform`
+- **Flow** `morph.flow`
+- **Maelstrom** `morph.maelstrom`
+- **Map to Surface** `morph.maptosrf`
+- **Mirror in Curve** `morph.mirror.curve`
+- **Mirror in Surface** `morph.mirror.surface`
+- **Morph to Mesh** `morph.tomesh`
+- **Point Deform** `morph.pointdeform`
+- **Spatial Deform** `morph.spatial`
+- **Splop** `morph.splop`
+- **Stretch** `morph.stretch`
+- **Surface Box** `morph.surfacebox`
+- **Surface Flow** `morph.sporph`
+- **Surface Morph** `morph.surface`
+- **Taper** `morph.taper`
+- **Tween Meshes** `tween.meshes`
+- **Tween through Curves** `tween.curves`
+- **Tween Values** `tween.values`
+- **Twist** `morph.twist`
+- **Twisted Box** `morph.twistedbox`
+
+### Music
+
+- **Bars and Beats** `music.bars`
+- **Bars to Bays** `music.map_bays`
+- **Density** `music.density`
+- **Density to Spacing** `music.map_density`
+- **Form** `music.form`
+- **Form to Sequence** `music.map_form`
+- **Interval Ratios** `music.intervals`
+- **Intervals to Ratios** `music.map_ratio`
+- **Motif Transforms** `music.map_motif`
+- **Motifs** `music.motifs`
+- **Music Events** `music.events`
+- **Notes and Rests** `music.map_solid_void`
+- **Phrases** `music.phrases`
+- **Pitch to Size** `music.map_pitch`
+- **Read Music** `music.read`
+- **Structure Summary** `music.summary`
+- **Time Layout** `music.map_time`
+- **Velocity to Thickness** `music.map_velocity`
+- **Voices to Layers** `music.map_voice`
+
+### Origami
+
+- **Crease Hinges** `fold.hinge`
+- **Crease Mesh** `fold.crease`
+- **Diagonal Grid** `fold.diagrid`
+- **Fold** `fold.fold`
+- **Miura-ori** `fold.miura`
+- **Thick Panels** `fold.thick`
+- **Unfold Drawing** `fold.unfold`
+- **Waterbomb** `fold.waterbomb`
+- **Yoshimura** `fold.yoshimura`
+
+### Panels
+
+- **Building Panels** `facade.panels`
+- **Cell Corners** `cells.corners` · ch. 18, 19
+- **Diamond Panels** `panel.diamond` · ch. 12, 18
+- **Hexagon Cells** `panel.hexagon` · ch. 18
+- **Planarize Panels** `panel.planarize` · ch. 18
+- **Quad Panels** `panel.quad`
+- **Random Quad Panels** `cells.random_quads`
+- **Staggered Panels** `panel.staggered`
+- **Surface Structure** `cells.structure` · ch. 18, 19
+- **Triangle Panels A** `panel.tri.a`
+- **Triangle Panels B** `panel.tri.b`
+
+### Params
+
+- **Boolean** `boolean` · ch. 2
+- **Geometry** `geometry`
+- **Integer** `integer`
+- **Number** `number` · ch. 2
+- **Panel** `panel` · ch. 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16
+- **Slider** `slider` · ch. 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 23
+- **Text** `text`
+
+### Physics
+
+- **Align Faces** `phys.align`
+- **Anchor** `phys.anchor` · ch. 20
+- **Anchor XYZ** `phys.anchor.xyz`
+- **Angle** `phys.angle`
+- **Angle Clamp** `phys.angle.clamp`
+- **Co-circular** `phys.cocircular`
+- **Co-linear** `phys.colinear`
+- **Co-planar** `phys.coplanar`
+- **Concentric** `phys.concentric`
+- **Conical** `phys.conical`
+- **Curve Collide** `phys.collide.curve`
+- **Developable** `phys.developable`
+- **Equal Length** `phys.length.equal`
+- **G2 Joint** `phys.g2`
+- **Ground** `phys.ground`
+- **Hinge** `phys.hinge`
+- **Isothermal** `phys.isothermal`
+- **Length** `phys.length`
+- **Length Snap** `phys.length.snap`
+- **Live Solver** `phys.live`
+- **Load** `phys.load` · ch. 20
+- **Mesh Check** `phys.mesh.check`
+- **Mesh Hinges** `phys.hinges`
+- **Mesh Springs** `phys.meshsprings` · ch. 20
+- **No Fold** `phys.nofold`
+- **On Curve** `phys.oncurve`
+- **On Mesh** `phys.onmesh`
+- **On Plane** `phys.onplane`
+- **On Surface** `phys.onsurface`
+- **Planar Collide** `phys.collide.plane`
+- **Planarize** `phys.planarize`
+- **Polygon Area** `phys.area`
+- **Pressure** `phys.pressure`
+- **Rigid Body** `phys.rigid`
+- **Rod** `phys.rod`
+- **Show** `phys.show` · ch. 20
+- **Smooth** `phys.smooth`
+- **Snap to Points** `phys.snap`
+- **Soap Film** `phys.soapfilm`
+- **Solid Collide** `phys.collide.solid`
+- **Solver** `phys.solver` · ch. 20
+- **Sphere Collide** `phys.collide`
+- **Volume** `phys.volume`
+- **Wind** `phys.wind`
+
+### Placing
+
+- **Balance** `balance`
+- **Basic Profile** `profile.basic`
+- **Cut For** `cut.for`
+- **Dome** `dome`
+- **Flow Onto** `wrap.onto`
+- **Hinge** `hinge`
+- **Hold** `hold`
+- **Hollow** `solid.hollow`
+- **Human Reference** `ref.human`
+- **Lattice** `lattice`
+- **Make Ready** `make.ready`
+- **Ornament** `ornament`
+- **Outline Points** `outline.points`
+- **Pack** `pack`
+- **Pattern Library** `pattern.library`
+- **Place Along** `place.along`
+- **Relief** `relief`
+- **Scale Keep** `scale.keep`
+- **Scale To** `scale.to`
+- **Surface Texture** `texture.surface`
+- **Text On** `text_on`
+- **Two Views** `form.two_views`
+
+### Plane
+
+- **Adjust Plane** `pl.adjust`
+- **Align Plane** `pl.align`
+- **Align Planes** `pl.align.many`
+- **Flip Plane** `pl.flip`
+- **Offset Plane** `pl.offset`
+- **Plane 3Pt** `pl.3pt` · ch. 18
+- **Plane Closest Point** `pl.closest`
+- **Plane Coordinates** `pl.coords`
+- **Plane Fit** `pl.fit`
+- **Plane from Line and Point** `pl.linept`
+- **Plane from Two Lines** `pl.2lines`
+- **Plane Origin** `pl.origin`
+- **Rotate Plane** `pl.rotate`
+
+### Point
+
+- **Barycentric Point** `pt.barycentric`
+- **Closest Points** `pt.closest.n`
+- **Cloud Closest Point** `pt.cloud.closest`
+- **Cull Duplicates** `pt.cull.dup`
+- **Deconstruct Point Cloud** `pt.cloud.deconstruct`
+- **Numbers to Points** `pt.from.numbers`
+- **Pick Points** `pt.pick`
+- **Point Cloud** `pt.cloud`
+- **Point Cylindrical** `pt.cylindrical` · ch. 3
+- **Point Groups** `pt.groups`
+- **Point Oriented** `pt.oriented`
+- **Point Polar** `pt.polar`
+- **Points by Region** `pt.pick.region`
+- **Points in Region** `pt.in.region`
+- **Points to Numbers** `pt.to.numbers`
+- **Points to Unit Square** `uv.unit_square`
+- **Project Point** `pt.project`
+- **Pull Point** `pt.pull`
+- **Reduce Point Cloud** `pt.cloud.reduce`
+- **Sort along Curve** `pt.sort.curve`
+- **Sort Points** `pt.sort`
+- **Text Tag** `pt.tag`
+- **Text Tag 3D** `pt.tag3d`
+- **To Polar** `pt.to.polar`
+
+### Scatter
+
+- **Cloner (Curve)** `cloner.curve`
+- **Cloner (Grid)** `cloner.grid`
+- **Cloner (Honeycomb)** `cloner.honeycomb`
+- **Cloner (Linear)** `cloner.linear`
+- **Cloner (Object)** `cloner.object`
+- **Cloner (Radial)** `cloner.radial`
+- **Cloner (Surface)** `cloner.surface`
+- **Copy to Points** `scatter.copy`
+- **Effector (Aim)** `effector.aim`
+- **Effector (Field)** `effector.field`
+- **Effector (Index)** `effector.index`
+- **Effector (Push)** `effector.push`
+- **Effector (Random)** `effector.random`
+- **Effector (Snap)** `effector.snap`
+- **Points along Curve** `scatter.curve`
+- **Scatter in Volume** `scatter.volume`
+- **Scatter on Surface** `scatter.surface`
+
+### Script
+
+- **JavaScript Script** `script.js` · ch. 14
+- **Python Script** `script` · ch. 14
+
+### SDF
+
+- **SDF Bend** `sdf.bend`
+- **SDF Blend** `sdf.blend`
+- **SDF Box** `sdf.box`
+- **SDF Capsule** `sdf.capsule`
+- **SDF Combine** `sdf.combine`
+- **SDF Cone** `sdf.cone`
+- **SDF Cylinder** `sdf.cylinder`
+- **SDF Expression** `sdf.expression`
+- **SDF Extrude** `sdf.extrude`
+- **SDF from Curve** `sdf.curve`
+- **SDF from Mesh** `sdf.from_mesh`
+- **SDF Info** `sdf.info`
+- **SDF Intersect** `sdf.intersect`
+- **SDF Mirror** `sdf.mirror`
+- **SDF Noise** `sdf.noise`
+- **SDF Offset** `sdf.offset`
+- **SDF Open Close** `sdf.morph`
+- **SDF Plane** `sdf.plane`
+- **SDF Radial Repeat** `sdf.radial`
+- **SDF Region** `sdf.region`
+- **SDF Repeat** `sdf.repeat`
+- **SDF Revolve** `sdf.revolve`
+- **SDF Round** `sdf.round`
+- **SDF Sample** `sdf.sample`
+- **SDF Shell** `sdf.shell`
+- **SDF Smooth** `sdf.smooth`
+- **SDF Smooth Union All** `sdf.union_all`
+- **SDF Sphere** `sdf.sphere`
+- **SDF Subtract** `sdf.subtract`
+- **SDF Taper** `sdf.taper`
+- **SDF To Mesh** `sdf.mesh`
+- **SDF Torus** `sdf.torus`
+- **SDF TPMS** `sdf.tpms`
+- **SDF TPMS Infill** `sdf.tpms_infill`
+- **SDF Twist** `sdf.twist`
+- **SDF Union** `sdf.union`
+
+### Sets
+
+- **Cartesian Product** `sets.cartesian`
+- **Create Set** `sets.create`
+- **Delete Consecutive** `sets.delconsec`
+- **Disjoint** `sets.disjoint`
+- **Find Similar Member** `sets.similar`
+- **Key Value Search** `sets.keyvalue`
+- **Member Index** `sets.memberindex`
+- **Replace Members** `sets.replacemembers`
+- **Set Difference** `sets.difference`
+- **Set Intersection** `sets.intersection`
+- **Set Majority** `sets.majority`
+- **Set Union** `sets.union`
+- **Subset** `sets.subset`
+- **Symmetric Difference** `sets.symdiff`
+
+### Shapes
+
+- **Boy Surface** `shape.boy`
+- **Catenoid** `shape.catenoid`
+- **Dini Surface** `shape.dini`
+- **Enneper Surface** `shape.enneper`
+- **Helicoid** `shape.helicoid`
+- **Hyperbolic Paraboloid** `shape.hypar`
+- **Klein Bottle** `shape.klein`
+- **Moebius Strip** `shape.mobius`
+- **Parametric Sphere** `shape.sphere`
+- **Parametric Torus** `shape.torus`
+- **Scherk Surface** `shape.scherk`
+- **Torus Knot** `shape.torusknot`
+
+### Structure
+
+- **Chebyshev Net** `struct.chebyshev`
+- **Conformal Lattice** `lattice.conformal`
+- **Diagrid** `struct.diagrid` · ch. 19
+- **Quad Truss** `struct.quadtruss`
+- **Reciprocal Frame** `struct.reciprocal`
+- **Space Truss** `struct.spacetruss` · ch. 19
+- **Stress Lines** `struct.stress_lines`
+- **Structure Funicular** `struct.funicular`
+- **Structure Layout** `struct.layout`
+- **Structure Suggest** `struct.suggest`
+
+### SubD
+
+- **Construct SubD** `subd.construct`
+- **Deconstruct SubD** `subd.deconstruct`
+- **Delete SubD Faces** `subd.delete`
+- **Extrude SubD Faces** `subd.extrude`
+- **Inset SubD Faces** `subd.inset`
+- **Mesh to SubD** `subd.from_mesh`
+- **Move SubD Vertices** `subd.move`
+- **Section Cage** `subd.section_cage`
+- **Set SubD Creases** `subd.crease`
+- **SubD Faces by Area** `subd.faces_area`
+- **SubD Faces by Index** `subd.faces_index`
+- **SubD Faces by Normal** `subd.faces_normal`
+- **SubD Parts in Box** `subd.in_box`
+- **SubD to Mesh** `subd.to_mesh`
+- **Subdivide SubD** `subd.subdivide`
+- **Tile Faces** `subd.tile_faces`
+- **Tile Unit** `subd.tile_unit`
+
+### Subnet
+
+- **Branch** `branch`
+- **Cache to Disk** `cache`
+- **Choose** `branch.choose`
+- **For Each** `foreach`
+- **Loop** `loop`
+- **Loop End** `loop.end`
+- **Loop Index** `loop.index`
+- **Loop Round** `loop.round`
+- **Loop Start** `loop.start`
+- **Loop Stop** `loop.stop`
+- **Piece** `loop.piece`
+- **Subnet** `subnet`
+- **Subnet Input** `subnet.in`
+- **Subnet Output** `subnet.out`
+
+### Surface
+
+- **Area** `srf.area`
+- **Area Moments** `sf.area_moments`
+- **Blend Surfaces** `hs.blendsrf`
+- **Boundary Surfaces** `sf.boundary` · ch. 18, 19, 20, 22
+- **Bounding Box** `srf.bbox`
+- **Bounding Box on Plane** `sf.bbox_plane`
+- **Box Corners** `sf.box_corners`
+- **Box from Rectangle** `sf.box_rect`
+- **Box from Two Points** `sf.box_2pt`
+- **Box Properties** `sf.box_props`
+- **Cap Holes** `sf.cap`
+- **Center Box** `sf.center_box` · ch. 16, 23
+- **Chamfer Edges** `hs.chamfer`
+- **Closed Edges** `sf.edges_closed`
+- **Closest Point on Surface** `srf.closest`
+- **Cone** `sf.cone`
+- **Control Point Loft** `sf.cp_loft`
+- **Convex Edges** `sf.edges_convex`
+- **Copy Trim** `sf.copy_trim`
+- **Curvature Colours** `sf.curvature_colours`
+- **Cylinder** `sf.cylinder`
+- **Deconstruct Box** `sf.box_deconstruct`
+- **Deconstruct Polysurface** `srf.deconstruct`
+- **Divide Surface** `srf.divide` · ch. 12
+- **Domain Box** `sf.domain_box`
+- **Draft Faces** `hs.draft`
+- **Edge Surface** `sf.edge`
+- **Edges by Direction** `sf.edges_direction`
+- **Edges by Faces** `sf.edges_faces`
+- **Edges by Length** `sf.edges_length`
+- **Edges by Points** `sf.edges_points`
+- **Edges by Straightness** `sf.edges_linearity`
+- **Evaluate Box** `sf.box_eval`
+- **Evaluate Surface** `srf.eval` · ch. 12, 19, 21
+- **Extrude** `sf.extrude` · ch. 4, 6, 8, 15, 19
+- **Extrude Along** `sf.extrude_along`
+- **Extrude Angled** `sf.extrude_angled`
+- **Extrude between Planes** `sf.extrude_linear`
+- **Extrude to Point** `sf.extrude_point`
+- **Fillet Edges** `sf.fillet_edges`
+- **Fit Loft** `sf.fit_loft`
+- **Flip Surface** `sf.flip`
+- **Four Point Surface** `sf.four_point` · ch. 18
+- **Fragment Patch** `sf.fragment_patch`
+- **Is Planar** `sf.is_planar`
+- **Iso Curve** `srf.iso` · ch. 12
+- **Isotrim** `sf.isotrim`
+- **Join Polysurfaces** `sf.join`
+- **Loft** `sf.loft` · ch. 2, 3, 12, 17, 19
+- **Match Surface** `hs.matchsrf`
+- **Merge Faces** `sf.merge_faces`
+- **Network Surface** `sf.network`
+- **Offset Surface** `sf.offset`
+- **Offset Surface Loose** `sf.offset_loose`
+- **Osculating Circles** `sf.osculating`
+- **Overall Bounds** `flat.bounds`
+- **Part Names** `hs.names`
+- **Patch** `sf.patch`
+- **Pipe** `sf.pipe` · ch. 8, 12, 18, 19, 20
+- **Pipe Variable** `sf.pipe_variable`
+- **Plane Surface** `srf.plane`
+- **Plane through Box** `sf.plane_box`
+- **Plane through Shape** `sf.plane_shape`
+- **Point in Solid** `sf.point_in_brep`
+- **Point in Trim** `sf.point_in_trim`
+- **Polysurface Edges** `sf.edges`
+- **Polysurface Topology** `sf.topology`
+- **Principal Curvature** `sf.principal`
+- **Quad Sphere** `sf.quad_sphere`
+- **Rail Revolve** `sf.rail_revolve`
+- **Retrim** `sf.retrim`
+- **Reverse Surface** `sf.reverse`
+- **Revolve** `sf.revolve`
+- **Ruled Surface** `sf.ruled`
+- **Shape in Solid** `sf.shape_in_brep`
+- **Shell** `hs.shell`
+- **Sphere** `sf.sphere` · ch. 1
+- **Sphere Fit** `sf.sphere_fit`
+- **Sphere through Four Points** `sf.sphere_4pt`
+- **Sum Surface** `sf.sum`
+- **Surface Control Points** `sf.control_points`
+- **Surface Curvature** `sf.curvature`
+- **Surface Dimensions** `sf.dimensions`
+- **Surface Domain** `srf.domain`
+- **Surface Frames** `sf.frames`
+- **Surface from Points** `sf.from_points`
+- **Surface Inflection** `sf.inflection`
+- **Sweep One Rail** `sf.sweep1`
+- **Sweep Two Rails** `sf.sweep2`
+- **Transpose Surface** `sf.transpose`
+- **Unroll Surface** `flat.unroll`
+- **Untrim** `sf.untrim`
+- **Variable Fillet** `hs.fillet.variable`
+- **Volume** `srf.volume`
+- **Volume Moments** `sf.volume_moments`
+- **Wireframe** `sf.wireframe`
+
+### Text
+
+- **Characters** `sets.text.chars`
+- **Concatenate** `text.concat`
+- **Format** `text.format`
+- **Join Text** `text.join`
+- **Match Text** `sets.text.match`
+- **Number to Text** `text.number` · ch. 2
+- **Replace Text** `text.replace`
+- **Segment Labels** `label.segments`
+- **Sort Text** `sets.text.sort`
+- **Split at Characters** `sets.text.splitany`
+- **Split Text** `text.split` · ch. 10
+- **Text Along Curve** `label.along_curve`
+- **Text Case** `text.case`
+- **Text Contains** `text.contains`
+- **Text Curves** `sets.text.curves`
+- **Text Distance** `sets.text.distance`
+- **Text Fragment** `sets.text.fragment`
+- **Text Length** `text.length` · ch. 2
+- **Trim Text** `sets.text.trim`
+
+### Time
+
+- **Add Time** `time.add`
+- **Combine Date and Time** `time.combine`
+- **Construct Date** `time.date`
+- **Construct Smooth Time** `time.smooth`
+- **Construct Time** `time.time`
+- **Date Range** `time.range`
+- **Deconstruct Date** `time.deconstruct`
+- **Interpolate Date** `time.interpolate`
+- **Time Between** `time.between`
+
+### Tracery
+
+- **Arc Chain** `tracery.arcChain`
+- **Bar Offset** `tracery.barOffset`
+- **Circle Divide** `tracery.circleDivide`
+- **Cusp** `tracery.cusp`
+- **Foil Ring** `tracery.foilRing`
+- **Mouchette** `tracery.mouchette`
+- **Subdivide** `tracery.subdivide`
+- **Tangent Circle** `tracery.tangentCircle`
+- **Tracery Check** `tracery.check`
+- **Tracery Cut** `tracery.cut`
+- **Tracery Map** `tracery.map`
+- **Tracery Solid** `tracery.solid`
+
+### Transform
+
+- **Box Array** `xform.array.box`
+- **Box Mapping** `xform.map.box`
+- **Compound** `xform.compound`
+- **Curve Array** `xform.array.curve`
+- **Group** `grp.make`
+- **Inverse Transform** `xform.inverse`
+- **Kaleidoscope** `xform.kaleidoscope`
+- **Lay Out Flat** `flat.layout`
+- **Linear Array** `xf.array.linear`
+- **Merge Group** `grp.merge`
+- **Mirror** `xf.mirror`
+- **Move** `xf.move` · ch. 3, 13, 14, 16, 17, 18, 19, 20, 23
+- **Move Away From** `xform.move.away`
+- **Move to Plane** `xform.move.plane`
+- **Named Group** `grp.named`
+- **Orient** `xf.orient`
+- **Orient Direction** `xform.orient.dir`
+- **Polar Array** `xf.array.polar`
+- **Project Along** `xform.project.along`
+- **Project to Plane** `xform.project` · ch. 18, 20
+- **Rectangle Mapping** `xform.map.rect`
+- **Rectangular Array** `xform.array.rect`
+- **Rotate** `xf.rotate` · ch. 17, 19
+- **Rotate about Axis** `xf.rotate.axis` · ch. 18
+- **Rotate about Line** `xform.rotate.line`
+- **Rotate Direction** `xform.rotate.dir`
+- **Scale** `xf.scale` · ch. 18
+- **Scale Non-Uniform** `xf.scale.nu`
+- **Shear** `xform.shear`
+- **Shear Angle** `xform.shear.angle`
+- **Split Group** `grp.split`
+- **Split Transform** `xform.split`
+- **Transform** `xform.apply`
+- **Triangle Mapping** `xform.map.tri`
+- **Ungroup** `grp.ungroup`
+
+### Tree
+
+- **Clean Tree** `trees.clean`
+- **Construct Path** `trees.path.construct`
+- **Deconstruct Path** `trees.path.deconstruct`
+- **Entwine** `tree.entwine`
+- **Explode Tree** `tree.explode`
+- **Flatten Tree** `tree.flatten` · ch. 13
+- **Flip Matrix** `tree.flip` · ch. 13
+- **Graft Tree** `tree.graft`
+- **Match Tree** `trees.match`
+- **Merge** `tree.merge` · ch. 18, 19, 22
+- **Null Check** `trees.nullcheck`
+- **Path Compare** `trees.path.compare`
+- **Path Mapper** `tree.pathmapper`
+- **Prune Tree** `trees.prune`
+- **Relative Item** `trees.relative`
+- **Relative Items** `trees.relative2`
+- **Replace Paths** `trees.replacepaths`
+- **Shift Paths** `trees.shiftpaths`
+- **Simplify Tree** `tree.simplify`
+- **Split Tree** `trees.split`
+- **Tree Branch** `tree.branch`
+- **Tree Item** `trees.item`
+- **Tree Statistics** `tree.stats` · ch. 13
+- **Trim Tree** `tree.trim`
+- **Unflatten Tree** `trees.unflatten`
+
+### Vector
+
+- **Angle Between** `vec.angle` · ch. 3
+- **Attractor** `attractor.value` · ch. 4, 18, 19, 20
+- **Average Point** `vec.average`
+- **Blend Colours** `col.blend`
+- **Closest Point** `vec.closest` · ch. 19
+- **Cross Product** `vec.cross` · ch. 3
+- **Deconstruct Plane** `vec.plane.deconstruct`
+- **Deconstruct Point** `vec.deconstruct` · ch. 3, 5, 13, 19
+- **Distance** `vec.distance` · ch. 4, 6, 7, 11, 12, 15, 19
+- **Divide Vector** `vector.divide`
+- **Dot Product** `vec.dot`
+- **Mid Point** `vec.mid` · ch. 2, 18
+- **Plane** `plane` · ch. 23
+- **Plane from Normal** `vec.plane.normal` · ch. 3, 8, 19
+- **Point** `point` · ch. 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 23
+- **Reverse Vector** `vec.reverse`
+- **Scale Vector** `vec.scale`
+- **Set Length** `vec.amplitude` · ch. 12, 18
+- **Solar Incidence** `vector.solar`
+- **Unit Vector** `vec.unit`
+- **Unit X** `vec.x`
+- **Unit Y** `vec.y`
+- **Unit Z** `vec.z` · ch. 3, 4, 6, 8, 13, 14, 15, 17, 23
+- **Vector** `vector` · ch. 16
+- **Vector Difference** `vec.subtract`
+- **Vector from Points** `vec.2pt` · ch. 3, 18
+- **Vector Length** `vec.length`
+- **Vector Sum** `vec.add`
+- **XY Plane** `vec.plane.xy` · ch. 2, 4, 6, 7, 8, 9, 11, 14, 15, 16, 17, 19
+- **XZ Plane** `vec.plane.xz`
+- **YZ Plane** `vec.plane.yz`
+

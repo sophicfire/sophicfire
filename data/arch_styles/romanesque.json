@@ -1,0 +1,113 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "romanesque",
+  "parent": "neutral",
+  "about": {
+    "name": "Romanesque",
+    "name_zh": "罗马风",
+    "period": "c. 1000 - 1200",
+    "region": "Western Europe",
+    "summary": "Thick masonry walls, small round-arched windows, blind arcades and pilaster strips, solid square towers, steep but heavy gable roofs.",
+    "summary_zh": "厚重的砌体墙，小的半圆拱窗，墙上的盲拱和壁柱条，方形的实塔，坡度不小但厚重的两坡顶。",
+    "principles": [
+      "Mass over lightness: walls are thick because they carry stone vaults, so windows stay small.",
+      "The round arch is everywhere: doors, windows, arcades, vaults.",
+      "Walls are articulated by flat pilaster strips and rows of small blind arches under the eaves.",
+      "Clear simple volumes added together: nave, aisles, apse, square towers, each legible from outside.",
+      "Deep portals with arches stepping in, carved with figures in the tympanum."
+    ],
+    "architects": ["Master Buschetto (Pisa)", "Gislebertus (sculptor, Autun)"],
+    "keywords": ["romanesque", "norman", "round arch", "blind arcade", "lombard band", "abbey", "罗马风", "罗曼式", "半圆拱", "盲拱", "修道院"],
+    "related": ["byzantine", "gothic", "ancient-roman"],
+    "works": [
+      {
+        "name": "Speyer Cathedral",
+        "year": "1030-1106",
+        "place": "Speyer, Germany",
+        "features": [
+          "paired square towers",
+          "a dwarf gallery of small arches under the eaves",
+          "groin-vaulted nave on massive piers"
+        ]
+      },
+      {
+        "name": "Pisa Cathedral",
+        "year": "1063-1118",
+        "place": "Pisa, Italy",
+        "features": ["a front of stacked open arcades on slender columns", "white marble with dark banding"],
+        "overrides": {"materials": {"wall": {"name": "white marble with dark bands", "colour": "#e8e3d8"}}}
+      },
+      {
+        "name": "Durham Cathedral",
+        "year": "1093-1133",
+        "place": "Durham, England",
+        "features": ["massive cylindrical piers incised with patterns", "early rib vaults", "a heavy crossing tower"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "module": 0.3,
+    "bay": 4.2,
+    "ground_height": 5.5,
+    "typical_height": 4.5,
+    "top_height": 4.5,
+    "wall": 1.2,
+    "window_shape": 2.2,
+    "ratios": ["ad-quadratum", "1:2"],
+    "bay_rule": "odd"
+  },
+  "composition": {
+    "window_arch": "round",
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.1,
+    "sill": 1.8,
+    "cornice": 0.25,
+    "cornice_height": 0.5
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": ["romanesque-arcade", "blind-arcade", "arched-window"],
+    "_gaps": [
+      "round-arched window opening (openings are still rectangular)",
+      "dwarf gallery under the eaves",
+      "Lombard bands",
+      "stepped round-arched portal",
+      "square crossing tower"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 35,
+    "overhang": 0.3,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {"name": "rubble and ashlar stone", "colour": "#b7a88f"},
+    "base": {"name": "ashlar", "colour": "#a99a80"},
+    "trim": {"name": "dressed stone", "colour": "#c7b99f"},
+    "glass": {"name": "small leaded glass", "colour": "#3a3c3b", "transparency": 0.3},
+    "frame": {"name": "iron", "colour": "#2e2c2a"},
+    "roof": {"name": "stone slate and lead", "colour": "#5f5d59"},
+    "plinth": {"name": "stone", "colour": "#9f927b"},
+    "prompt": "thick weathered stone, small round-arched windows, blind arcading under the eaves, overcast northern light"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "arched_openings", "min": 0.5, "what": "round-arched window heads", "what_zh": "窗头是半圆券"},
+      {"measure": "window_ratio", "max": 0.18, "what": "small openings in a heavy wall", "what_zh": "厚墙上的小窗"},
+      {"measure": "wall_thickness", "min": 0.8, "what": "thick walls", "what_zh": "厚墙"},
+      {"measure": "roof_pitch", "min": 25, "max": 45, "what": "moderate gable roofs", "what_zh": "中等坡度的双坡顶"}
+    ]
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "richard-rogers",
+  "parent": "high-tech",
+  "about": {
+    "name": "Richard Rogers",
+    "name_zh": "理查德·罗杰斯",
+    "aliases": [
+      "Rogers",
+      "Richard Rogers",
+      "Lord Rogers",
+      "Rogers Stirk Harbour + Partners",
+      "RSHP",
+      "罗杰斯",
+      "理查德·罗杰斯"
+    ],
+    "period": "1967-2021",
+    "region": "United Kingdom, worldwide",
+    "summary": "Everything turned inside out: lifts, stairs, ducts and pipes hung outside in bright colours, steel frames and cross bracing on show, clear open floors inside.",
+    "summary_zh": "一切由内而外翻出：电梯、楼梯、风管和管道挂在外面并涂上鲜亮颜色，钢框架和交叉支撑外露，内部楼层开敞无阻。",
+    "differs": "Inside out: big service towers stand outside the box at both ends and along the sides, the frame and its cross bracing are hung on the facade, colour marks each system. Against Foster the services and structure are shown, not hidden in one skin; against high-tech in general the towers are larger and the bracing is crossed over the whole face.",
+    "differs_zh": "里外翻转：大服务塔立在盒子两端和两侧，结构和交叉斜撑挂在立面上，每种系统一种颜色。和福斯特比，设备和结构是露出来的，不是藏在一层皮里；和一般高技派比，塔更大，交叉斜撑铺满整个立面。",
+    "principles": [
+      "Put the services outside so the floors inside stay free and can change.",
+      "Colour-code the systems: blue for air, green for water, yellow for electricity, red for movement.",
+      "Show how it is made: steel members, bracing, joints and castings are the expression.",
+      "The building is a kit of parts that can be added to and taken apart.",
+      "Public life comes first: a plaza, a street through, a building that serves the city."
+    ],
+    "architects": [
+      "Richard Rogers",
+      "Su Rogers",
+      "Graham Stirk",
+      "Ivan Harbour"
+    ],
+    "keywords": [
+      "richard rogers",
+      "rogers",
+      "罗杰斯",
+      "理查德·罗杰斯",
+      "centre pompidou",
+      "蓬皮杜中心",
+      "lloyd's building",
+      "劳埃德大厦",
+      "inside-out",
+      "colour-coded services",
+      "served spaces outside"
+    ],
+    "related": [
+      "high-tech",
+      "norman-foster",
+      "renzo-piano",
+      "constructivism"
+    ],
+    "works": [
+      {
+        "name": "Centre Pompidou",
+        "year": "1977",
+        "place": "Paris",
+        "features": [
+          "A glass box inside a white steel frame of cross bracing, coloured pipes and ducts on one side, an escalator tube zigzagging up the plaza side, with Renzo Piano"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "space-truss"
+            ]
+          },
+          "materials": {
+            "core": {
+              "name": "colour-coded ducts in blue, green and red",
+              "colour": "#2f6fb3"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "a steel cage of bracing",
+                "orientation": "crossed",
+                "spacing": 4.0,
+                "size": 0.3,
+                "offset": 1.5
+              },
+              {
+                "op": "service_towers",
+                "name": "coloured ducts and an escalator tube",
+                "placement": "sides",
+                "count": 6,
+                "size": 3.0,
+                "rise": 3.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Lloyd's Building",
+        "year": "1986",
+        "place": "London",
+        "features": [
+          "Stainless steel service towers with lifts and toilet pods clustered outside a tall glass atrium"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "stainless steel",
+              "colour": "#bfc1c2"
+            },
+            "core": {
+              "name": "stainless steel service towers",
+              "colour": "#b0b3b5"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "atrium",
+                "name": "a tall atrium under a glass vault",
+                "size": 0.4
+              },
+              {
+                "op": "service_towers",
+                "name": "steel service towers round the atrium block",
+                "placement": "corners",
+                "count": 6,
+                "size": 5.0,
+                "rise": 6.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Madrid Barajas Terminal 4",
+        "year": "2005",
+        "place": "Madrid",
+        "features": [
+          "A long rippling bamboo-lined roof on tree-like steel supports painted in a rainbow gradient along the terminal"
+        ],
+        "overrides": {
+          "elements": {
+            "canopy": 6.0,
+            "list": [
+              "membrane-canopy"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a long wavy roof on coloured tree columns",
+                "overhang": 6.0,
+                "thickness": 0.6,
+                "spacing": 9,
+                "column": 0.6,
+                "lift": 1.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Millennium Dome",
+        "year": "1999",
+        "place": "London",
+        "features": [
+          "A huge white fabric dome held up by yellow masts on cables"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "membrane-canopy"
+            ]
+          },
+          "materials": {
+            "metal": {
+              "name": "yellow steel masts",
+              "colour": "#e8b83a"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a membrane on yellow masts",
+                "overhang": 3.0,
+                "thickness": 0.3,
+                "spacing": 12,
+                "column": 0.5,
+                "lift": 4.0
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs and the practice's published project accounts (principles only)",
+      "Histories of British high-tech"
+    ]
+  },
+  "proportion": {
+    "bay": 7.2,
+    "ground_height": 6.0,
+    "typical_height": 4.5,
+    "top_height": 4.5
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.8
+  },
+  "elements": {
+    "column": 0.6,
+    "canopy": 3.0,
+    "list": [
+      "space-truss"
+    ],
+    "_gaps": [
+      "external lifts and escalator tubes",
+      "colour-coded ducts and pipes on the facade",
+      "external service towers",
+      "cross bracing on the facade"
+    ]
+  },
+  "materials": {
+    "metal": {
+      "name": "white steel frame",
+      "colour": "#eeeeec"
+    },
+    "core": {
+      "name": "red service towers",
+      "colour": "#c8392e"
+    },
+    "trim": {
+      "name": "blue ducts",
+      "colour": "#2d62b0"
+    },
+    "frame": {
+      "name": "green steel",
+      "colour": "#2f8f58"
+    },
+    "canopy": {
+      "name": "yellow steel",
+      "colour": "#e5b534"
+    },
+    "wall": {
+      "name": "glass and white steel",
+      "colour": "#d7dadb"
+    },
+    "prompt": "a glass box in a white steel frame with cross bracing, colour-coded ducts and pipes outside in blue, green, red and yellow, an escalator tube, a busy plaza"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.3,
+        "what": "frame and bracing outside the glass",
+        "what_zh": "结构和斜撑在玻璃外面"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.6,
+        "what": "clear glass behind the frame",
+        "what_zh": "结构后面是透明玻璃"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 5,
+        "what": "a flat top with towers rising",
+        "what_zh": "平顶，塔升出"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "max": 3,
+        "what": "towers against the box, not walls off it",
+        "what_zh": "塔贴着盒子，不是外伸的墙"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "service_towers",
+        "name": "service towers outside the box",
+        "placement": "ends",
+        "count": 4,
+        "size": 4.0,
+        "rise": 4.0
+      },
+      {
+        "op": "stick_lattice",
+        "name": "the frame and cross bracing on the facade",
+        "orientation": "crossed",
+        "spacing": 3.6,
+        "size": 0.3,
+        "offset": 1.2
+      },
+      {
+        "op": "louvres",
+        "name": "walkways and ducts at every floor",
+        "orientation": "horizontal",
+        "count": 1,
+        "depth": 1.2,
+        "offset": 1.2
+      }
+    ]
+  }
+}

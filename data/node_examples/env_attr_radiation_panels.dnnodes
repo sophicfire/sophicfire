@@ -1,0 +1,306 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 12
+     }
+    ],
+    "X Count": [
+     {
+      "i": 4
+     }
+    ],
+    "Y": [
+     {
+      "n": 12
+     }
+    ],
+    "Y Count": [
+     {
+      "i": 4
+     }
+    ],
+    "Z": [
+     {
+      "n": 36
+     }
+    ],
+    "Z Count": [
+     {
+      "i": 12
+     }
+    ]
+   },
+   "props": {
+    "metres": "X,Y,Z",
+    "name": "tower"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "A": [
+     {
+      "p": [-20, -30, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [20, -16, 15]
+     }
+    ]
+   },
+   "props": {
+    "metres": "A,B",
+    "name": "block"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "env.radiation_faces",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Latitude": [
+     {
+      "n": 31.199999999999999
+     }
+    ],
+    "Longitude": [
+     {
+      "n": 121.5
+     }
+    ],
+    "Sky Density": [
+     {
+      "i": 1
+     }
+    ],
+    "Time Zone": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "rad"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 1500
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 500
+     }
+    ]
+   },
+   "props": {
+    "name": "mid_from"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 1500
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 740
+     }
+    ]
+   },
+   "props": {
+    "name": "high_from"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "attr.code",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Code": [
+     {
+      "t": "# three panel grades by the year's radiation (kWh/m2)\n@grade:integer = 0\nif @radiation > A { @grade = 1 }\nif @radiation > B { @grade = 2 }\n@low:group = @grade == 0\n@mid:group = @grade == 1\n@high:group = @grade == 2\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "face"
+     }
+    ]
+   },
+   "props": {
+    "name": "grade"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "foreach:e07fc3be50d3b2f1",
+   "x": 780,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "By": [
+     {
+      "t": "group"
+     }
+    ]
+   },
+   "props": {
+    "name": "each",
+    "subnet.graph": "{\"format\":\"dnurbs-nodes\",\"version\":3,\"lengths\":\"model\",\"nodes\":[{\"id\":1,\"kind\":\"loop.piece\",\"x\":0,\"y\":0,\"props\":{\"name\":\"piece\"}},{\"id\":2,\"kind\":\"maths.evaluate:i\",\"x\":260,\"y\":0,\"values\":{\"Expression\":[{\"t\":\"i * 0.35\"}]},\"props\":{\"name\":\"depth\"}},{\"id\":3,\"kind\":\"attr.code\",\"x\":520,\"y\":0,\"values\":{\"Code\":[{\"t\":\"@P = P + N * A\"}],\"Domain\":[{\"t\":\"point\"}]},\"props\":{\"name\":\"push\"}},{\"id\":4,\"kind\":\"subnet.out\",\"x\":780,\"y\":0,\"props\":{\"name\":\"Panels\",\"type\":\"Any\"}}],\"links\":[{\"from\":1,\"out\":\"Piece\",\"to\":3,\"in\":\"Geometry\"},{\"from\":1,\"out\":\"Index\",\"to\":2,\"in\":\"i\"},{\"from\":2,\"out\":\"Result\",\"to\":3,\"in\":\"A\"},{\"from\":3,\"out\":\"Geometry\",\"to\":4,\"in\":\"Value\"}],\"groups\":[]}",
+    "subnet.ports": "{\"in\":[],\"out\":[{\"name\":\"Panels\",\"type\":\"Any\",\"node\":4}]}"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "mesh.join",
+   "x": 1040,
+   "y": 0,
+   "preview": false,
+   "mods": {
+    "in": {
+     "Meshes": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "joined"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "attr.colour",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Name": [
+     {
+      "t": "grade"
+     }
+    ]
+   },
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 3,
+   "in": "Mesh"
+  },
+  {
+   "from": 2,
+   "out": "Box",
+   "to": 3,
+   "in": "Context"
+  },
+  {
+   "from": 3,
+   "out": "Mesh",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 6,
+   "in": "A"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Geometry",
+   "to": 7,
+   "in": "Pieces"
+  },
+  {
+   "from": 7,
+   "out": "Panels",
+   "to": 8,
+   "in": "Meshes"
+  },
+  {
+   "from": 8,
+   "out": "Mesh",
+   "to": 9,
+   "in": "Geometry"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Tower and neighbour",
+   "members": [1, 2],
+   "note": "A 12 x 12 x 36 m tower of 3 m panels; a lower block to the south shades its foot.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Radiation on the panels",
+   "members": [3],
+   "note": "A year of sun and sky on each face, written as @radiation.",
+   "colour": "#e0a060"
+  },
+  {
+   "name": "Grades",
+   "members": [4, 5, 6],
+   "note": "Element Code: @grade and the groups low, mid, high from the two thresholds.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Each grade its depth",
+   "members": [7, 8, 9],
+   "note": "For Each by group: piece 0 (low) stays, mid moves out 0.35 m, high 0.7 m; joined again and coloured by grade.",
+   "colour": "#9db6d8"
+  }
+ ]
+}

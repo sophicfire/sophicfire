@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FilletCorners: an ink zigzag; each sharp corner it made is dashed, replaced by a blue tangent arc -->
+  <path d="M7.42 8.68 L9 5 L10.58 8.68 M13.42 15.32 L15 19 L16.58 15.32" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="1.3 1.2"/>
+  <path d="M3 19 L7.42 8.68 M10.58 8.68 L13.42 15.32 M16.58 15.32 L21 5" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round"/>
+  <path d="M7.42 8.68 A1.72 1.72 0 0 1 10.58 8.68 M13.42 15.32 A1.72 1.72 0 0 0 16.58 15.32" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+</svg>

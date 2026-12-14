@@ -1,0 +1,49 @@
+{
+ "id": "cn-kingfisher",
+ "hash": "a4d5a9e2340583b7",
+ "name": "Chinese kingfisher-blue colour work (diancui colour, no feathers)",
+ "name_zh": "点翠色（只取颜色和图案）",
+ "kind": "style",
+ "metal": "Gold 22K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 5.0099999999999998,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.5800000000000001,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.6099999999999999,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 42.829999999999998,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 15.449999999999999
+}

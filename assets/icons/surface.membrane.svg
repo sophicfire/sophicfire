@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Membrane (Sophicfire's own): a cloth drawn out to four anchors, its edges hollow, with a round hole -->
+  <path d="M2.8 6.2 Q12 10.6 20.6 2.8 Q16.4 12 21.2 19.6 Q12 14.4 4 21.2 Q8 12.6 2.8 6.2 Z" fill="#CFEBEE" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M2.8 6.2 Q10.4 11.4 21.2 19.6 M20.6 2.8 Q13.6 11.6 4 21.2" fill="none" stroke="#0E9AA7" stroke-width="1.1"/>
+  <ellipse cx="12.4" cy="12" rx="2.6" ry="2.2" fill="#FFFFFF" stroke="#0E9AA7" stroke-width="1.6"/>
+  <g fill="#1F6FEB" stroke="#FFFFFF" stroke-width="0.8"><circle cx="2.9" cy="6.2" r="1.9"/><circle cx="20.6" cy="3" r="1.9"/><circle cx="21" cy="19.6" r="1.9"/><circle cx="4" cy="21" r="1.9"/></g>
+</svg>

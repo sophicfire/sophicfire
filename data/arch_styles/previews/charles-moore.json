@@ -1,0 +1,15 @@
+{
+ "id": "charles-moore",
+ "hash": "1a4813d10ac5614b",
+ "name": "Charles Moore",
+ "name_zh": "查尔斯·摩尔",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "window_ratio: 0.261, allows at most 0.25 (0.0111 over)"
+ ],
+ "fit": "style_fit charles-moore: 3 of 4 pass\n  pass roof_pitch 35 (at least 25) - steep single-pitch roofs\n  pass round_openings 13 (at least 1) - big round cutouts in screens\n  FAIL window_ratio 0.261 (at most 0.25) - boarded walls, few windows; 0.261, allows at most 0.25 (0.0111 over)\n  pass wall_beyond_mass 3.3 (at least 0.5) - screen walls stand off the shed\n",
+ "seconds": 0.01
+}

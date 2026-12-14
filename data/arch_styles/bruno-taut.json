@@ -1,0 +1,280 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "bruno-taut",
+  "parent": "expressionism",
+  "about": {
+    "name": "Bruno Taut",
+    "name_zh": "布鲁诺·陶特",
+    "aliases": [
+      "Taut",
+      "布鲁诺·陶特",
+      "陶特"
+    ],
+    "period": "1914-1938",
+    "region": "Germany; Japan; Turkey",
+    "summary": "Utopian crystal domes on paper, then large housing estates in strong colour: plain blocks and rows in blue, red, yellow and green round shared gardens.",
+    "summary_zh": "纸上是乌托邦的水晶穹顶，建成的是大片色彩强烈的住宅区：朴素的楼和联排涂成蓝、红、黄、绿，围着共享花园。",
+    "principles": [
+      "Colour is a building material as cheap and strong as any: paint whole facades.",
+      "Housing for many as a garden city: rows and courts around shared green.",
+      "Glass and crystal as symbols of a better society (the early utopias).",
+      "Plain economical forms; the shape of the estate, not ornament, makes the place."
+    ],
+    "architects": [
+      "Bruno Taut",
+      "Martin Wagner"
+    ],
+    "keywords": [
+      "bruno taut",
+      "taut",
+      "glass pavilion",
+      "hufeisensiedlung",
+      "horseshoe estate",
+      "alpine architecture",
+      "陶特",
+      "玻璃馆",
+      "马蹄形住宅区",
+      "阿尔卑斯建筑"
+    ],
+    "related": [
+      "expressionism",
+      "modernist",
+      "bauhaus"
+    ],
+    "works": [
+      {
+        "name": "Glass Pavilion",
+        "year": "1914",
+        "place": "Cologne",
+        "features": [
+          "A small exhibition pavilion with a faceted pointed dome of coloured glass on a concrete ring, glass-brick walls and a stepped water cascade inside"
+        ]
+      },
+      {
+        "name": "Hufeisensiedlung (Horseshoe Estate)",
+        "year": "1930",
+        "place": "Berlin",
+        "features": [
+          "Three-storey rows bent into a horseshoe around a pond and a shared garden, plain rendered walls with stair towers in strong colour"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 10
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 10
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "rows round a shared garden",
+                "size": 0.45
+              },
+              {
+                "op": "service_towers",
+                "name": "stair towers in strong colour",
+                "placement": "sides",
+                "count": 3,
+                "size": 3,
+                "rise": 1
+              },
+              {
+                "op": "floor_ledges",
+                "name": "balcony slabs",
+                "depth": 1.2,
+                "thickness": 0.2,
+                "on": "court",
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Onkel Toms Hütte estate",
+        "year": "1932",
+        "place": "Berlin",
+        "features": [
+          "Rows of flats and houses among pine trees, each block painted a different strong colour, window frames in contrasting tones"
+        ]
+      },
+      {
+        "name": "Taut's own house",
+        "year": "1938",
+        "place": "Istanbul",
+        "features": [
+          "A house on a steep slope above the Bosphorus mixing Japanese and Turkish roofs, raised on a tower"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "hip",
+            "pitch": 30,
+            "overhang": 1.0
+          },
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "rows round a shared garden",
+                "size": 0.45
+              },
+              {
+                "op": "service_towers",
+                "name": "stair towers in strong colour",
+                "placement": "sides",
+                "count": 3,
+                "size": 3,
+                "rise": 1
+              },
+              {
+                "op": "floor_ledges",
+                "name": "balcony slabs",
+                "depth": 1.2,
+                "thickness": 0.2,
+                "on": "court",
+                "optional": true
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Taut's own published writings on glass and colour (principles only)",
+      "Histories of Weimar housing estates"
+    ],
+    "differs": "Housing for many: plain three-storey rows bent round a shared garden, stair towers and whole facades in strong colour; expressionism (his parent) is about the crystal form, here the estate's shape and the colour do the work.",
+    "differs_zh": "给很多人的住宅：三层的素的长条楼围着一块共享的园子，楼梯塔和整片立面刷强烈的颜色；他的父风格表现主义讲的是水晶形，这里靠住区的形和颜色。"
+  },
+  "proportion": {
+    "bay": 3.4,
+    "ground_height": 3.0,
+    "typical_height": 2.9,
+    "top_height": 2.9,
+    "window_shape": 1.2
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "none"
+    }
+  },
+  "composition": {
+    "tripartite": false,
+    "base_storeys": 0,
+    "string_course": false,
+    "cornice": 0.2,
+    "ends": "none",
+    "window_ratio": 0.24
+  },
+  "elements": {
+    "balconies": "alternate",
+    "balcony_depth": 1.2,
+    "list": [],
+    "_gaps": [
+      "faceted crystal glass dome",
+      "glass bricks",
+      "horseshoe-curved blocks",
+      "each block a different colour"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "blue colour-washed lime render",
+      "colour": "#2f5e9c"
+    },
+    "base": {
+      "name": "colour-washed render",
+      "colour": "#2a5389"
+    },
+    "trim": {
+      "name": "white lime render",
+      "colour": "#eeeae0"
+    },
+    "frame": {
+      "name": "red painted timber",
+      "colour": "#b23a2e"
+    },
+    "roof": {
+      "name": "flat bitumen roof",
+      "colour": "#6b6a66"
+    },
+    "prompt": "Bruno Taut housing estate, plain blocks painted strong blue, red and yellow, white window frames, shared garden with trees, bright Berlin day"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_share",
+        "min": 0.2,
+        "what": "rows round a shared garden",
+        "what_zh": "长条楼围着共享的园子"
+      },
+      {
+        "measure": "storeys",
+        "min": 2,
+        "max": 4,
+        "what": "two to four storeys",
+        "what_zh": "两到四层"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.12,
+        "max": 0.35,
+        "what": "plain punched windows",
+        "what_zh": "素的洞口窗"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat roofs on top",
+        "what_zh": "平顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 3,
+    "storeys_min": 2,
+    "storeys_max": 4,
+    "court_share": 0.45,
+    "size_min": 30,
+    "size_max": 200,
+    "what": "three-storey rows round a shared garden",
+    "what_zh": "三层的长条楼围着共享的园子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "name": "rows round a shared garden",
+        "size": 0.45
+      },
+      {
+        "op": "service_towers",
+        "name": "stair towers in strong colour",
+        "placement": "sides",
+        "count": 3,
+        "size": 3,
+        "rise": 1
+      },
+      {
+        "op": "floor_ledges",
+        "name": "balcony slabs",
+        "depth": 1.2,
+        "thickness": 0.2,
+        "on": "court",
+        "optional": true
+      }
+    ]
+  }
+}

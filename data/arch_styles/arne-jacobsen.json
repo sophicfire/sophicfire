@@ -1,0 +1,331 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "arne-jacobsen",
+  "parent": "international-style",
+  "about": {
+    "name": "Arne Jacobsen",
+    "name_zh": "阿恩·雅各布森",
+    "aliases": [
+      "Jacobsen",
+      "Arne Emil Jacobsen",
+      "雅各布森",
+      "阿尔内·雅各布森"
+    ],
+    "period": "1929-1971",
+    "region": "Denmark, United Kingdom, Germany",
+    "summary": "Slim slabs and long low boxes with a fine grey-green glass curtain grid, solid end walls of stone or dark panels, a low podium; earlier white seaside housing and later yellow brick colleges on a strict grid.",
+    "summary_zh": "纤细的板楼和低长方盒子，精细的灰绿色玻璃幕墙网格，两端是石材或深色板实墙，低矮裙房；早期是白色海滨住宅，后期是严格网格上的黄砖学院。",
+    "differs": "A slim slab with a very fine grey-green grid of glass and spandrel, closed by solid ends and set on a low podium. Against Mies the grid is fine both ways and the roof is cut clean (no roof plate, no deep fins); against the International Style there are no pilotis and no thick white bands.",
+    "differs_zh": "细长的板楼，外面是一张很细的灰绿色玻璃和窗间墙网格，两端用实墙收住，坐在低基座上。和密斯比，网格横竖都细，屋顶干净地收住（没有屋面板，没有深翼片）；和国际式比，不架空，没有粗白带。",
+    "principles": [
+      "One design from town plan to door handle: building, furniture, fittings and garden in one hand.",
+      "A thin, exact skin: a fine glass grid in green-grey tones, the slab kept slim and closed at its ends.",
+      "A strict module governs plan, facade and garden walls alike.",
+      "Calm and refinement over expression."
+    ],
+    "architects": [
+      "Arne Jacobsen",
+      "Erik Møller (Aarhus City Hall)",
+      "Otto Weitling"
+    ],
+    "keywords": [
+      "arne jacobsen",
+      "sas royal hotel",
+      "st catherine's college",
+      "bellavista",
+      "total design",
+      "雅各布森",
+      "阿恩·雅各布森",
+      "SAS皇家酒店",
+      "圣凯瑟琳学院"
+    ],
+    "related": [
+      "international-style",
+      "scandinavian",
+      "mid-century-modern",
+      "modernist"
+    ],
+    "works": [
+      {
+        "name": "Bellavista housing",
+        "year": "1934",
+        "place": "Klampenborg",
+        "features": [
+          "White rendered flats stepping in plan so every flat sees the sea, balconies with thin rails, flat roofs"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 3,
+                "shift": 2.0
+              }
+            ]
+          },
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.4,
+            "ends": "none"
+          },
+          "materials": {
+            "wall": {
+              "name": "white render",
+              "colour": "#f2f1ec"
+            }
+          },
+          "elements": {
+            "balconies": "all",
+            "balcony_depth": 1.2
+          },
+          "site": {
+            "grounding": "flush",
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stacked_cantilevers",
+                "name": "flats staggered for the sea view",
+                "mode": "shift",
+                "every": 1,
+                "shift": 1.0
+              },
+              {
+                "op": "floor_ledges",
+                "name": "white balcony slabs",
+                "depth": 1.2,
+                "thickness": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Aarhus City Hall",
+        "year": "1941",
+        "place": "Aarhus",
+        "features": [
+          "Marble-clad office blocks on a concrete frame grid, a slender open-frame clock tower, a glazed hall inside"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "grey Norwegian marble",
+              "colour": "#bdbab3"
+            }
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.35
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a grid of marble-clad frames",
+                "mode": "fins",
+                "spacing": 2.4,
+                "depth": 0.3,
+                "width": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Rødovre Town Hall",
+        "year": "1956",
+        "place": "Rødovre",
+        "features": [
+          "A long low box of grey-green glass and dark spandrels closed at each end by black stone walls"
+        ]
+      },
+      {
+        "name": "SAS Royal Hotel",
+        "year": "1960",
+        "place": "Copenhagen",
+        "features": [
+          "A slim tower of grey-green glass grid standing on a low horizontal podium, everything inside down to the cutlery designed with it"
+        ],
+        "overrides": {
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "composition",
+                "name": "a slim tower slab over a low podium",
+                "mode": "major_minor",
+                "share": 0.35,
+                "storeys": 1,
+                "shift": 0
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "fine mullions",
+                "mode": "fins",
+                "spacing": 1.0,
+                "depth": 0.12,
+                "width": 0.05
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "St Catherine's College",
+        "year": "1966",
+        "place": "Oxford",
+        "features": [
+          "Long parallel ranges of yellow brick and exposed concrete beams on one strict grid, glass bays between, garden walls on the same module"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "yellow brick",
+              "colour": "#c9a76c"
+            }
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.6
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "concrete frames on a strict module",
+                "mode": "fins",
+                "spacing": 3.0,
+                "depth": 0.3,
+                "width": 0.3
+              },
+              {
+                "op": "brick_bond",
+                "name": "yellow brick",
+                "bond": "stretcher",
+                "course": 0.3,
+                "levels": "ground"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs on Jacobsen (principles only)",
+      "Histories of Danish modern architecture (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 4.5,
+    "typical_height": 3.2,
+    "top_height": 3.2
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "window_ratio": 0.85,
+    "ends": "solid",
+    "corners": "solid"
+  },
+  "elements": {
+    "_gaps": [
+      "fine grey-green spandrel grid (only by colour)"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "grey-green glass spandrel",
+      "colour": "#5d726c"
+    },
+    "glass": {
+      "name": "grey-green glass",
+      "colour": "#566a66",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "anodised aluminium",
+      "colour": "#8f9493"
+    },
+    "base": {
+      "name": "black stone end walls",
+      "colour": "#2a2a2a"
+    },
+    "plinth": {
+      "name": "grey stone",
+      "colour": "#9a978f"
+    },
+    "prompt": "a slim slab with a fine grey-green glass grid, solid dark stone end walls, a low podium, Scandinavian overcast light"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.3,
+    "plinth_margin": 2.0
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.6,
+        "what": "a fine glass curtain",
+        "what_zh": "细密的玻璃幕"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.08,
+        "what": "a fine grid in both directions",
+        "what_zh": "横竖都细的网格"
+      },
+      {
+        "measure": "pilotis",
+        "max": 0.2,
+        "what": "no pilotis",
+        "what_zh": "不架空"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.4,
+        "what": "cut clean at the top",
+        "what_zh": "顶部干净收住"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "composition",
+        "name": "a slim slab over a low wide podium",
+        "mode": "major_minor",
+        "share": 0.35,
+        "storeys": 1,
+        "shift": 0
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "fine mullions",
+        "mode": "fins",
+        "spacing": 1.0,
+        "depth": 0.12,
+        "width": 0.05
+      },
+      {
+        "op": "floor_ledges",
+        "name": "fine spandrel lines at each floor",
+        "depth": 0.25,
+        "thickness": 0.12
+      }
+    ]
+  }
+}

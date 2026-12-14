@@ -1,0 +1,63 @@
+{
+  "id": "skylight-ridge",
+  "kind": "skylight",
+  "family": "modern",
+  "name": "Skylight",
+  "name_zh": "天窗",
+  "describe": "A glazed ridge skylight on a curb.",
+  "describe_zh": "带窗台的双坡玻璃天窗。",
+  "aliases": [
+    "skylight",
+    "skylights",
+    "天窗"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "kind": {
+      "type": "choice",
+      "choices": [
+        "ridge",
+        "pyramid",
+        "flat",
+        "slot"
+      ],
+      "default": "ridge",
+      "what": "its kind"
+    },
+    "width": {
+      "type": "number",
+      "default": 12,
+      "what": "its width"
+    },
+    "length": {
+      "type": "number",
+      "default": 24,
+      "what": "its length"
+    },
+    "height": {
+      "type": "number",
+      "default": 4,
+      "what": "the curb's height"
+    }
+  },
+  "instance": [
+    "kind",
+    "width",
+    "length"
+  ],
+  "recipe": {
+    "builder": "style.skylight",
+    "args": {
+      "kind": "$kind",
+      "width": "$width",
+      "length": "$length",
+      "height": "$height"
+    }
+  }
+}

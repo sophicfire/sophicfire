@@ -1,0 +1,102 @@
+{
+  "id": "reflecting-pool",
+  "index": 86,
+  "name": "A sheet of still water",
+  "name_zh": "一片浅水",
+  "what_zh": "纪念地的中间、尽端或屋顶上一片平静的浅水，隔开或倒映名字墙、圆堂、展厅。",
+  "found_by": {
+    "effect": [
+      "一片倒映天空的浅水",
+      "水对面一道名字墙",
+      "a still shallow pool reflecting the sky",
+      "a pool at the end of the hall"
+    ],
+    "situation": [
+      "纪念园、纪念馆、祈祷堂",
+      "火灾、灾难纪念",
+      "a memorial park or chapel"
+    ],
+    "problem": [
+      "要安静、要隔开",
+      "从远处看得见的一个面",
+      "quiet and distance without a wall"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion",
+      "low",
+      "public"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "reflecting_pool",
+      "where": "front",
+      "depth": [
+        0.2,
+        0.3
+      ],
+      "edge": "flush",
+      "gap": [
+        8,
+        12
+      ],
+      "width": [
+        2.6,
+        3.6
+      ],
+      "forecourt": true,
+      "causeway": true
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Chapel at the Foot of the São José Mountain Range",
+      "architects": "MACh Arquitetos",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1024564/chapel-at-the-foot-of-the-sao-jose-mountain-range-mach-arquitetos",
+      "learned": "Water held in the dished roof."
+    },
+    {
+      "name": "The ET-302 Memorial Park",
+      "architects": "Alebel Desta Consulting Architects and Engineers",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1028581/the-et-302-memorial-alebel-desta-consulting-architects-and-engineers",
+      "learned": "A pool in the sunken round graveyard."
+    },
+    {
+      "name": "Memorial Exhibition Hall for the Mianmao Road",
+      "architects": "Atelier Haode, School of Design, Shanghai Jiao Tong University",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1033499/memorial-exhibition-hall-design-for-the-mianmao-road-atelier-haode",
+      "learned": "A pool at the end of the exhibition shed."
+    },
+    {
+      "name": "Memorial to the Victims of the 2017 Forest Fires (Pedrógão Grande)",
+      "architects": "Eduardo Souto de Moura",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1002676/memorial-by-eduardo-souto-de-moura-for-the-victims-of-the-fire-in-portugal-is-inaugurated",
+      "learned": "A sheet of water between the road and the wall of names."
+    }
+  ],
+  "check": [
+    {
+      "measure": "site_share",
+      "min": 0.25,
+      "what": "a sheet of water as big as a good part of the hall",
+      "what_zh": "水面有房子的一大半"
+    }
+  ]
+}

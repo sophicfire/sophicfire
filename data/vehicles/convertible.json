@@ -1,0 +1,147 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "convertible",
+ "about": {
+  "name": "Convertible",
+  "name_zh": "敞篷车",
+  "family": "car",
+  "group": "car",
+  "aliases": [
+   "cabriolet",
+   "roadster",
+   "open car",
+   "敞篷",
+   "软顶车"
+  ],
+  "summary": "A car with no fixed roof: a framed windscreen, the cabin open above the belt, the top folded behind the seats.",
+  "summary_zh": "没有固定车顶：只有带框的风挡，腰线以上敞开，篷折在座椅后。",
+  "features": [
+   "no roof: only a windscreen above the belt",
+   "the people's heads above the body",
+   "a low deck behind the seats"
+  ],
+  "features_zh": [
+   "没有车顶：腰线以上只有风挡",
+   "人头露在车身上面",
+   "座椅后一个低的后盖"
+  ],
+  "differs_from": [
+   "against sports car: open above the belt",
+   "against sedan: no roof and no rear glass"
+  ],
+  "keywords": [
+   "convertible",
+   "cabriolet",
+   "open top",
+   "敞篷"
+  ],
+  "references": [],
+  "test": "wheelbase 2.62 m, length 4.55 m",
+  "test_zh": "轴距 2.62 米，车长 4.55 米"
+ },
+ "package": {
+  "form": "convertible",
+  "length": 4.55,
+  "width": 1.84,
+  "height": 1.32,
+  "wheelbase": 2.62,
+  "track": 1.58,
+  "wheel_d": 0.66,
+  "wheel_w": 0.235,
+  "front_overhang": 0.9,
+  "rear_overhang": 1.03,
+  "ground_clearance": 0.12,
+  "front_lip": 0.22,
+  "rear_lip": 0.34,
+  "axles": 2,
+  "max_steer": 35,
+  "arch_gap": 0.05,
+  "arch_width": 0.18,
+  "rows": 2,
+  "seats": [
+   2,
+   2
+  ],
+  "posture": "seated",
+  "h_point": 0.46,
+  "h30": 0.23,
+  "back_angle": 26,
+  "first_row": 1.45,
+  "row_pitch": 0.78,
+  "cowl": 0.62,
+  "roof_front": 1.18,
+  "roof_rear": 1.18,
+  "rear_glass_base": 1.18,
+  "belt": 0.92,
+  "roof": 0.0,
+  "nose": 0.64,
+  "deck": 0.95,
+  "tumblehome": 0.0,
+  "power_place": "front",
+  "power": [
+   0.62,
+   0.7,
+   0.52
+  ],
+  "luggage_place": "rear",
+  "luggage": [
+   0.7,
+   1.0,
+   0.35
+  ],
+  "a_pillar": 0.07,
+  "screen_bow": 0.13
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.1,
+  "rear_follows": 0.2,
+  "glass_follows": 0.7,
+  "min_front": 0.5,
+  "min_rear": 0.4
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "roof_share",
+    "max": 0.02,
+    "what": "no roof",
+    "what_zh": "没有车顶"
+   },
+   {
+    "measure": "glass_share",
+    "max": 0.33,
+    "what": "only a windscreen above the belt",
+    "what_zh": "腰线以上只有风挡"
+   },
+   {
+    "measure": "rows",
+    "min": 1,
+    "max": 2,
+    "what": "one or two rows",
+    "what_zh": "一到两排"
+   },
+   {
+    "measure": "height_width",
+    "max": 0.76,
+    "what": "low",
+    "what_zh": "低"
+   }
+  ]
+ },
+ "anatomy": {
+  "pillars": "A",
+  "screen_rake": [
+   50,
+   70
+  ],
+  "dash_to_axle": [
+   0.4,
+   0.9
+  ],
+  "cowl_height": [
+   0.4,
+   0.75
+  ]
+ }
+}

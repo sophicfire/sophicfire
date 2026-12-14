@@ -1,0 +1,291 @@
+{
+ "id": "a_style_04_chinese_hall",
+ "judgement": true,
+ "prompt": "A hall after the published proportions of traditional Chinese timber halls. Follow the published principles only; do not copy any particular building. Five bays wide (along X) and three bays deep (along Y): round columns of radius 200 to 300 on the grid lines, 6 x 4 = 24 columns, the middle bay the widest and the bays on either side equal in pairs (symmetric); the columns stand on a raised platform, a closed solid 450 to 1200 high on z 0 reaching at least 1000 beyond the column lines all round; a pitched roof (a closed solid above the columns, its planes at 20 to 35 degrees) whose eaves overhang the column lines by at least 1500 on all four sides.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "size_range": [
+     [
+      400,
+      600
+     ],
+     [
+      400,
+      600
+     ],
+     [
+      2500,
+      null
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      450,
+      null
+     ]
+    ],
+    "label": "24 columns r 200-300",
+    "count": 24,
+    "count_all": true
+   }
+  ],
+  "grid": [
+   {
+    "label": "six column lines along X: five bays, the middle widest, symmetric",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       400,
+       600
+      ],
+      [
+       400,
+       600
+      ],
+      [
+       2500,
+       null
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       450,
+       null
+      ]
+     ]
+    },
+    "axis": "x",
+    "lines": 6,
+    "symmetric": true,
+    "middle_widest": true
+   },
+   {
+    "label": "four column lines along Y: three bays deep",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       400,
+       600
+      ],
+      [
+       400,
+       600
+      ],
+      [
+       2500,
+       null
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       450,
+       null
+      ]
+     ]
+    },
+    "axis": "y",
+    "lines": 4
+   }
+  ],
+  "overhang": [
+   {
+    "label": "platform 1000+ beyond the columns",
+    "over": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       450,
+       1200
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    },
+    "under": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       400,
+       600
+      ],
+      [
+       400,
+       600
+      ],
+      [
+       2500,
+       null
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       450,
+       null
+      ]
+     ]
+    },
+    "depth": [
+     1000,
+     null
+    ]
+   },
+   {
+    "label": "eaves 1500+ beyond the columns",
+    "over": {
+     "kind": "Brep",
+     "min_range": [
+      null,
+      null,
+      [
+       3000,
+       null
+      ]
+     ],
+     "plan_long": [
+      17000,
+      null
+     ]
+    },
+    "under": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       400,
+       600
+      ],
+      [
+       400,
+       600
+      ],
+      [
+       2500,
+       null
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       450,
+       null
+      ]
+     ]
+    },
+    "depth": [
+     1500,
+     null
+    ]
+   }
+  ],
+  "each": [
+   {
+    "label": "roof planes at 20-35 degrees",
+    "of": {
+     "kind": "Brep",
+     "min_range": [
+      null,
+      null,
+      [
+       3000,
+       null
+      ]
+     ],
+     "plan_long": [
+      17000,
+      null
+     ]
+    },
+    "must": {
+     "has_faces": [
+      {
+       "type": "plane",
+       "pitch": [
+        20,
+        35
+       ],
+       "count": [
+        2,
+        null
+       ]
+      }
+     ]
+    },
+    "count": 1
+   }
+  ]
+ },
+ "reference": [
+  "Box -1500,-1500,0 18700,9500,0 600",
+  "Cylinder 0,0,600 250 3600",
+  "Cylinder 0,2000,600 250 3600",
+  "Cylinder 0,6000,600 250 3600",
+  "Cylinder 0,8000,600 250 3600",
+  "Cylinder 3300,0,600 250 3600",
+  "Cylinder 3300,2000,600 250 3600",
+  "Cylinder 3300,6000,600 250 3600",
+  "Cylinder 3300,8000,600 250 3600",
+  "Cylinder 6600,0,600 250 3600",
+  "Cylinder 6600,2000,600 250 3600",
+  "Cylinder 6600,6000,600 250 3600",
+  "Cylinder 6600,8000,600 250 3600",
+  "Cylinder 10600,0,600 250 3600",
+  "Cylinder 10600,2000,600 250 3600",
+  "Cylinder 10600,6000,600 250 3600",
+  "Cylinder 10600,8000,600 250 3600",
+  "Cylinder 13900,0,600 250 3600",
+  "Cylinder 13900,2000,600 250 3600",
+  "Cylinder 13900,6000,600 250 3600",
+  "Cylinder 13900,8000,600 250 3600",
+  "Cylinder 17200,0,600 250 3600",
+  "Cylinder 17200,2000,600 250 3600",
+  "Cylinder 17200,6000,600 250 3600",
+  "Cylinder 17200,8000,600 250 3600",
+  "Polyline -1800,-1800,4200 -1800,9800,4200 -1800,4000,7548.6316 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     26
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 20800"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "// Bays along X: the middle widest, the others equal in pairs; along Y: 2000, 4000, 2000.\nconst bx = [3300, 3300, 4000, 3300, 3300], by = [2000, 4000, 2000];\nconst xs = [0], ys = [0];\nfor (const b of bx) xs.push(xs[xs.length - 1] + b);\nfor (const b of by) ys.push(ys[ys.length - 1] + b);\nconst W = xs[xs.length - 1], D = ys[ys.length - 1];\nconst plinth = 600, column = 3600, overhang = 1800;\ndn.box([-1500, -1500, 0], [W + 1500, D + 1500, plinth]);\nfor (const x of xs) for (const y of ys) dn.cylinder([x, y, plinth], 250, column);\n// The roof: a gable section across Y, 30 degrees, extruded along X past both ends.\nconst eave = plinth + column, half = D / 2 + overhang;\nconst ridge = eave + half * Math.tan(dn.rad(30));\nconst section = dn.polyline([[-overhang, -overhang, eave], [-overhang, D + overhang, eave], [-overhang, D / 2, ridge]], {closed: true});\ndn.extrude(section, [W + 2 * overhang, 0, 0], {deleteInput: true});\nreturn {columns: xs.length * ys.length, ridge: ridge};"
+   }
+  }
+ ]
+}

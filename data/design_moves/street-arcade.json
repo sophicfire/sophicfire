@@ -1,0 +1,101 @@
+{
+  "id": "street-arcade",
+  "name": "A street arcade",
+  "name_zh": "骑楼 / 拱廊",
+  "what": "Sets the ground storey back behind piers and arches on the street, the floors above running out over the walk.",
+  "what_zh": "首层退后形成沿街的柱廊或拱廊，上面的楼层伸出盖住人行道。",
+  "found_by": {
+    "effect": [
+      "沿街一排拱廊，楼上压在廊子上面",
+      "下雨也能沿街走",
+      "a row of arches along the street with the floors above over them",
+      "a covered walk along the shops"
+    ],
+    "situation": [
+      "商业街、骑楼街",
+      "炎热多雨的城市",
+      "a shopping street",
+      "a hot, rainy city"
+    ],
+    "problem": [
+      "店铺门口要遮阳避雨",
+      "街道要连续的界面",
+      "shade and shelter at the shop fronts",
+      "a continuous street wall"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point"
+    ],
+    "storeys": [
+      2,
+      12
+    ],
+    "climate": [
+      "hot-humid",
+      "hot",
+      "temperate"
+    ],
+    "site": [
+      "street",
+      "urban"
+    ]
+  },
+  "steps": [
+    {
+      "op": "arcade",
+      "on": "front",
+      "depth": [
+        2.5,
+        4
+      ],
+      "spacing": [
+        3,
+        4.2
+      ],
+      "arch": {
+        "one_of": [
+          true,
+          false
+        ]
+      }
+    }
+  ],
+  "fixed": [
+    "柱距和沿街高度统一",
+    "one pier spacing and one height along the street"
+  ],
+  "pairs_with": [
+    "deep-floating-eaves",
+    "expressed-brick-bond"
+  ],
+  "conflicts_with": [
+    "lifted-on-columns"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "arcade",
+      "min": 1,
+      "what": "piers and arches along the street",
+      "what_zh": "沿街一排柱和拱"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Ospedale degli Innocenti",
+      "architects": "Filippo Brunelleschi",
+      "year": 1445,
+      "learned": "A light arcade of equal bays gives the square a calm, shaded edge."
+    },
+    {
+      "name": "Lingnan arcade streets (qilou)",
+      "architects": "traditional builders",
+      "year": "early 20th century",
+      "learned": "Homes over a covered walk: shops in the shade, the street one long room."
+    }
+  ]
+}

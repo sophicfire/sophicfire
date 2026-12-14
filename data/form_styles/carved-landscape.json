@@ -1,0 +1,89 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes.",
+  "id": "carved-landscape",
+  "parent": "isamu-noguchi",
+  "about": {
+    "name": "Carved landscape: terraces and basins",
+    "name_zh": "景观雕塑：台地和水盆",
+    "aliases": ["land sculpture", "earthwork", "terraced ground", "大地艺术", "台地", "景观雕塑"],
+    "family": "sculpture",
+    "period": "1960s- (contemporary)",
+    "summary": "The ground itself shaped: a broad low mass cut down in nested terraces and hollowed by a basin, so it reads as a place to stand in rather than an object.",
+    "summary_zh": "把地面本身做成雕塑：一块很宽很低的体量，往下切出一层层台地，再挖一个水盆，读起来是一个能站进去的地方，而不是一个物体。",
+    "features": [
+      "very wide and low, a piece of ground",
+      "terraces cut down in steps",
+      "a basin carved on the other side",
+      "flat levels",
+      "stone"
+    ],
+    "features_zh": [
+      "很宽很低，一块地面",
+      "往下切的台地",
+      "另一边挖一个水盆",
+      "平的层",
+      "石头"
+    ],
+    "principles": [
+      "The ground is the material: the work is wider than it is tall and joins the land round it.",
+      "Steps and terraces carved down into it, nested, so one descends into the work.",
+      "A basin or channel where water or light gathers.",
+      "Flat cut planes and crisp risers: the geometry of making, against the natural ground.",
+      "Scale of a landscape: it is walked into and sat on."
+    ],
+    "references": ["Isamu Noguchi", "land art (general)"],
+    "keywords": ["sculpture", "contemporary", "landscape", "land art", "terrace", "steps", "basin", "ground", "雕塑", "当代", "景观", "大地艺术", "台地", "台阶", "水盆", "地面"],
+    "related": ["isamu-noguchi", "steel-band"],
+    "differs_from": [
+      "against isamu-noguchi: the ground itself, terraced and stepped, not one stone object to walk round.",
+      "against steel-band: carved into a mass, not standing sheets.",
+      "against welded-plates: cut down from one mass, not assembled."
+    ],
+    "works": [
+      {"name": "Gardens, playgrounds and earthworks (1930s-)", "by": "Isamu Noguchi and others", "features": ["the ground cut into steps and mounds", "basins and channels"]}
+    ],
+    "sources": ["published writing on land art and sculptural gardens (public texts)", "garden and park guides"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [4, 3, 0.6],
+    "strength": 0.8,
+    "direction": "none",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "ground", "note": "broad and low, a piece of ground"},
+      {"op": "terrace", "name": "terraces", "count": 3, "depth": 0.22, "size": 0.8, "at": 0.35, "note": "three nested terraces cut down, toward one side"},
+      {"op": "carve", "name": "basin", "on": "top", "size": 0.3, "depth": 0.3, "at": 0.82, "note": "a basin at the other side"}
+    ]
+  },
+  "edges": {
+    "hard_share": 1,
+    "kind": "sharp",
+    "tiers": 0,
+    "first": 0.05,
+    "ratio": 0.5,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "matte",
+    "texture": "carved",
+    "colour": "#a39b8a",
+    "prompt": "terraced stone and grass ground, people sitting on the steps, water in the basin, long shadows, aerial three-quarter view"
+  },
+  "grounding": {
+    "ground": "embedded",
+    "scale": "landscape"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "upright", "max": 0.35, "what": "much wider than tall: ground", "what_zh": "比高宽得多：是地面"},
+      {"measure": "slab_levels", "min": 4, "what": "stepped down in terraces", "what_zh": "一层层台地"},
+      {"measure": "concave_share", "min": 0.005, "what": "a basin carved in", "what_zh": "挖出的水盆"},
+      {"measure": "planar_share", "min": 0.6, "what": "flat cut planes", "what_zh": "平的切面"}
+    ]
+  }
+}

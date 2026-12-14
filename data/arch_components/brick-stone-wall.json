@@ -1,0 +1,56 @@
+{
+  "id": "brick-stone-wall",
+  "kind": "wall",
+  "family": "chinese",
+  "name": "Brick-and-stone walling",
+  "name_zh": "出砖入石",
+  "describe": "Brick-and-stone walling (出砖入石): upright stones of uneven widths with bricks packed into the slanting gaps, plain brick bands between; bricks proud, stones set back. The module is a centimetre.",
+  "describe_zh": "出砖入石：大小不一的条石竖砌，斜缝里塞平砖，中间夹平砌的砖带；砖凸出、石凹进。模数 = 1 厘米。",
+  "aliases": [
+    "chuzhuanrushi",
+    "brick-and-stone",
+    "出砖入石"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 10,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 300,
+      "what": "the panel's width"
+    },
+    "height": {
+      "type": "number",
+      "default": 240,
+      "what": "its height"
+    },
+    "brick": {
+      "type": "number",
+      "default": 6,
+      "what": "a brick course"
+    },
+    "stone": {
+      "type": "number",
+      "default": 42,
+      "what": "a stone band's height"
+    }
+  },
+  "instance": [
+    "width",
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.brick_stone",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "brick": "$brick",
+      "stone": "$stone"
+    }
+  }
+}

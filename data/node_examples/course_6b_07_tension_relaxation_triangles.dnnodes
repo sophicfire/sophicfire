@@ -1,0 +1,307 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "rings_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "ring_planes"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "crv.circle",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Radius": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "rings"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sf.loft",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "tube"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "mesh.from_brep",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Density": [
+     {
+      "i": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "tube_mesh"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "mesh.triangle_split",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Level": [
+     {
+      "i": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "fine"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "mesh.weld",
+   "x": 1560,
+   "y": 0,
+   "values": {
+    "Tolerance": [
+     {
+      "n": 0.01
+     }
+    ]
+   },
+   "props": {
+    "name": "welded"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "slider",
+   "x": 0,
+   "y": 458,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "length_ratio"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "phys.meshsprings",
+   "x": 1820,
+   "y": 308,
+   "values": {
+    "Strength": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "springs"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "phys.anchor",
+   "x": 2080,
+   "y": 308,
+   "values": {
+    "Strength": [
+     {
+      "n": 10000
+     }
+    ]
+   },
+   "props": {
+    "name": "hold"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "phys.solver",
+   "x": 2340,
+   "y": 766,
+   "mods": {
+    "in": {
+     "Goals": [
+      "flatten"
+     ],
+     "Goals 2": [
+      "flatten"
+     ],
+     "Goals 4": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "solver"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "phys.show",
+   "x": 1820,
+   "y": 916,
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Circle",
+   "to": 4,
+   "in": "Curves"
+  },
+  {
+   "from": 4,
+   "out": "Surface",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Mesh",
+   "to": 6,
+   "in": "Mesh"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 7,
+   "in": "Mesh"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 9,
+   "in": "Mesh"
+  },
+  {
+   "from": 8,
+   "out": "Value",
+   "to": 9,
+   "in": "Factor"
+  },
+  {
+   "from": 9,
+   "out": "Naked",
+   "to": 10,
+   "in": "Point"
+  },
+  {
+   "from": 9,
+   "out": "Goals",
+   "to": 11,
+   "in": "Goals"
+  },
+  {
+   "from": 10,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 2"
+  },
+  {
+   "from": 7,
+   "out": "Mesh",
+   "to": 12,
+   "in": "Geometry"
+  },
+  {
+   "from": 12,
+   "out": "Goal",
+   "to": 11,
+   "in": "Goals 4"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Mesh",
+   "members": [1, 2, 3, 4, 5, 6, 7],
+   "note": "Your polysurface (an open tube between two rings stands in) meshed, split into triangles 3 times, welded.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Goals",
+   "members": [8, 9, 10],
+   "note": "Every edge a spring with rest length 0 (pure tension), the open edges held.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Solve",
+   "members": [12, 11],
+   "note": "The mesh relaxes to a tension form (here a catenoid-like waist).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

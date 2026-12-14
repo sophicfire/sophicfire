@@ -1,0 +1,275 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "santiago-calatrava",
+  "parent": "high-tech",
+  "about": {
+    "name": "Santiago Calatrava",
+    "name_zh": "圣地亚哥·卡拉特拉瓦",
+    "aliases": [
+      "Calatrava",
+      "Santiago Calatrava Valls",
+      "卡拉特拉瓦",
+      "卡拉特拉瓦建筑"
+    ],
+    "period": "1983-present",
+    "region": "Spain, Switzerland, worldwide",
+    "summary": "All-white skeletons: repeated ribs, arches and tapering struts like bones or wings, sometimes moving, over glass; structure is the whole image.",
+    "summary_zh": "通体白色的骨架：重复的肋、拱和收分的撑杆，像骨头或翅膀，有时还能动，覆在玻璃外；结构就是整个形象。",
+    "differs": "A white skeleton: deep tapering ribs repeated along the facades like bones, and a wing-like roof that folds up over the glass. Against Foster and Piano the structure is the whole image and it is sculpted; against Frei Otto it is rigid white bone, not a tensile membrane.",
+    "differs_zh": "白色的骨架：沿立面重复的、逐渐收细的深肋像骨头，屋顶像翅膀一样翻起盖在玻璃上。和福斯特、皮亚诺比，结构就是全部形象，而且是雕出来的；和弗雷·奥托比，它是刚性的白骨，不是受拉的膜。",
+    "principles": [
+      "Structure as anatomy: ribs, spines and tendons drawn from the body and from motion.",
+      "Repeat one rib along a curve so the building reads as a single gesture.",
+      "Parts may move: wings, sunshades and doors open and close.",
+      "White concrete and white steel, so light and shadow show the structure."
+    ],
+    "architects": [
+      "Santiago Calatrava"
+    ],
+    "keywords": [
+      "calatrava",
+      "卡拉特拉瓦",
+      "skeletal ribs",
+      "骨骼结构",
+      "Turning Torso",
+      "旋转大厦",
+      "City of Arts and Sciences",
+      "艺术科学城",
+      "Oculus",
+      "kinetic wings"
+    ],
+    "related": [
+      "high-tech",
+      "expressionism",
+      "parametric"
+    ],
+    "works": [
+      {
+        "name": "Lyon-Saint Exupéry TGV station",
+        "year": "1994",
+        "place": "Lyon",
+        "features": [
+          "A steel and glass hall whose roof rises like a bird with spread wings on a long ribbed vault"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "a bird-like steel roof",
+                "folds": 2,
+                "rise": 8.0,
+                "skew": 0.8,
+                "overhang": 4.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Milwaukee Art Museum Quadracci Pavilion",
+        "year": "2001",
+        "place": "Milwaukee",
+        "features": [
+          "A glass hall under a sunscreen of white fins that opens and closes like wings"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "a moving sunscreen of wings",
+                "folds": 2,
+                "rise": 6.0,
+                "skew": 0.7,
+                "overhang": 5.0
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "white ribs over the hall",
+                "mode": "fins",
+                "spacing": 2.0,
+                "depth": 2.5,
+                "width": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Turning Torso",
+        "year": "2005",
+        "place": "Malmö",
+        "features": [
+          "A tower of stacked cubes each turned a little on the one below, held by a white steel spine outside"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 5,
+                "shift": 2.0
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "twist",
+                "name": "a stack of turning blocks",
+                "angle": 90,
+                "per": "total",
+                "mode": "stepped"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "City of Arts and Sciences",
+        "year": "1998-2009",
+        "place": "Valencia",
+        "features": [
+          "White ribbed shells and arches over long reflecting pools, buildings like skeletons and eyes"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a long row of white ribs",
+                "mode": "fins",
+                "spacing": 3.0,
+                "depth": 3.0,
+                "width": 0.5
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 5.5
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "stagger",
+        "every": 1,
+        "shift": 0.6
+      }
+    ]
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.8
+  },
+  "elements": {
+    "column": 0.6,
+    "list": [
+      "brise-soleil"
+    ],
+    "_gaps": [
+      "white skeletal ribs, arches and tapering struts",
+      "kinetic wing sunshades",
+      "twisting towers"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white concrete",
+      "colour": "#f3f2ee"
+    },
+    "metal": {
+      "name": "white steel ribs",
+      "colour": "#f5f5f3"
+    },
+    "frame": {
+      "name": "white steel",
+      "colour": "#eeeeec"
+    },
+    "column": {
+      "name": "white concrete",
+      "colour": "#efeeea"
+    },
+    "trim": {
+      "name": "white steel",
+      "colour": "#f2f2f0"
+    },
+    "core": {
+      "name": "white concrete",
+      "colour": "#ecebe7"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3e5866",
+      "transparency": 0.25
+    },
+    "slab": {
+      "name": "white concrete",
+      "colour": "#ecebe7"
+    },
+    "prompt": "an all-white building of repeated curved ribs and arches like a skeleton, glass between, reflecting pool, deep blue sky and hard sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_folds",
+        "min": 2,
+        "what": "a winged, folded roof",
+        "what_zh": "翅膀般折起的屋顶"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "what": "the wing rises steeply",
+        "what_zh": "翼陡然升起"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 1.5,
+        "what": "ribs standing far out",
+        "what_zh": "肋远远伸出"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.6,
+        "what": "glass between the ribs",
+        "what_zh": "肋之间是玻璃"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "name": "lifted on tapering struts",
+        "storeys": 1,
+        "depth": 3.0
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "white ribs repeated like bones",
+        "mode": "fins",
+        "spacing": 2.4,
+        "depth": 2.0,
+        "width": 0.35
+      },
+      {
+        "op": "folded_roof",
+        "name": "a wing folding up over the glass",
+        "folds": 2,
+        "rise": 5.0,
+        "skew": 0.8,
+        "overhang": 3.0
+      }
+    ]
+  }
+}

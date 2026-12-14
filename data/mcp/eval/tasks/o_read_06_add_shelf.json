@@ -1,0 +1,270 @@
+{
+ "id": "o_read_06_add_shelf",
+ "category": "editing",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model is a bookcase of 12 separate boards with five loose shelves (15 thick) between its bottom board and its top board. Add a sixth shelf like the others and move the shelves up or down so that all seven gaps (bottom board to the first shelf, between shelves, last shelf to the top board) are equal, within 1. Nothing else changes.",
+ "setup": [
+  "Box 0,0,0 18,300,0 1500",
+  "Box 782,0,0 800,300,0 1500",
+  "Box 18,0,1482 782,300,1482 18",
+  "Box 18,0,80 782,300,80 18",
+  "Box 18,0,0 782,18,0 80",
+  "Box 18,290,98 782,300,98 1384",
+  "Box 18,0,315 782,290,315 15",
+  "Box 18,0,565 782,290,565 15",
+  "Box 18,0,815 782,290,815 15",
+  "Box 18,0,1065 782,290,1065 15",
+  "Box 18,0,1315 782,290,1315 15",
+  "Box 18,282,0 782,300,0 80",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 13,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "left side unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     18,
+     300,
+     1500
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "right side unchanged",
+    "min": [
+     782,
+     0,
+     0
+    ],
+    "size": [
+     18,
+     300,
+     1500
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "top unchanged",
+    "min": [
+     18,
+     0,
+     1482
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "bottom unchanged",
+    "min": [
+     18,
+     0,
+     80
+    ],
+    "size": [
+     764,
+     300,
+     18
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "plinth unchanged",
+    "min": [
+     18,
+     0,
+     0
+    ],
+    "size": [
+     764,
+     18,
+     80
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "back unchanged",
+    "min": [
+     18,
+     290,
+     98
+    ],
+    "size": [
+     764,
+     10,
+     1384
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "kick strip unchanged",
+    "min": [
+     18,
+     282,
+     0
+    ],
+    "size": [
+     764,
+     18,
+     80
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelves (5 kept or moved, 1 new)",
+    "count": 6,
+    "count_all": true,
+    "size": [
+     764,
+     290,
+     15
+    ],
+    "min_range": [
+     [
+      17.95,
+      18.05
+     ],
+     [
+      -0.05,
+      0.05
+     ],
+     null
+    ],
+    "tol": 0.05
+   }
+  ],
+  "gaps": [
+   {
+    "label": "seven equal gaps of 184.9 (bottom, shelves, top)",
+    "a": {
+     "size": [
+      764,
+      290,
+      15
+     ],
+     "tol": 0.05
+    },
+    "b": {
+     "size_range": [
+      [
+       763.9,
+       764.1
+      ],
+      null,
+      null
+     ]
+    },
+    "distance": [
+     184.35714285714286,
+     185.35714285714286
+    ],
+    "count": 7
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "Copy 0,0,0 0,0,1",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,290.357143",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     8
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,490.214286",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     9
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,690.071429",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     10
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,889.928571",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     11
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,1089.785714",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     13
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,1289.642857"
+ ]
+}

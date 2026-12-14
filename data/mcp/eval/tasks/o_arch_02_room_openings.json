@@ -1,0 +1,210 @@
+{
+ "id": "o_arch_02_room_openings",
+ "category": "architecture",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A room as one closed solid of walls: outside 6000 x 4000 from the origin, walls 200 thick and 2700 high standing on z 0, with a door opening 900 wide and 2100 high (from the floor) through one wall, and a window opening 1200 wide and 1200 high with its sill at 900 through another wall. Where along the walls they go is up to you, but each must be at least 300 from the room's inside corners.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "walls with a door and a window",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     6000,
+     4000,
+     2700
+    ],
+    "tol": 0.5,
+    "volume": {
+     "value": 9702000000,
+     "rel": 0.001
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "area": {
+       "value": 240000,
+       "rel": 0.001
+      },
+      "min_range": [
+       null,
+       null,
+       [
+        899.5,
+        900.5
+       ]
+      ],
+      "label": "window sill at z 900, 1200 wide"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "area": {
+       "value": 180000,
+       "rel": 0.001
+      },
+      "min_range": [
+       null,
+       null,
+       [
+        2099.5,
+        2100.5
+       ]
+      ],
+      "label": "door head at z 2100, 900 wide"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "area": {
+       "value": 240000,
+       "rel": 0.001
+      },
+      "min_range": [
+       null,
+       null,
+       [
+        2099.5,
+        2100.5
+       ]
+      ],
+      "label": "window head at z 2100"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 6000,4000,0 2700",
+  "Box 200,200,-10 5800,3800,-10 2720",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 1000,-10,0 1900,210,0 2100",
+  "Box 5790,1400,900 6010,2600,900 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 6000,4000,0 2700",
+  "Box 200,200,-10 5800,3800,-10 2720",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 1000,-10,-10 1900,210,-10 2110",
+  "Box 5790,1400,1000 6010,2600,1000 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

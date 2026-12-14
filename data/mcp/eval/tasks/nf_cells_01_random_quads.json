@@ -1,0 +1,161 @@
+{
+ "id": "nf_cells_01_random_quads",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a flat 40 x 20 rectangle surface on the XY plane centred on the origin, as a grid of 8 x 4 cells (5 x 5 each). Cut it into rectangular panels of random sizes, each 1 or 2 cells along each side, filling it with no gaps; use seed 7 so the result can be repeated. Bake the panels only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 28,
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "faces": 1,
+     "area": [
+      24.9,
+      100.1
+     ],
+     "size_range": [
+      [
+       4.99,
+       10.01
+      ],
+      [
+       4.99,
+       10.01
+      ],
+      [
+       0,
+       0.01
+      ]
+     ]
+    },
+    "count": 28,
+    "label": "panels of 1 to 2 cells each way"
+   }
+  ],
+  "objects": [
+   {
+    "label": "panels of two cells (seed 7 gives 4)",
+    "kind": "Brep",
+    "area": [
+     49.9,
+     50.1
+    ],
+    "count": 4,
+    "count_all": true
+   }
+  ],
+  "bbox": {
+   "min": [
+    -20,
+    -10,
+    0
+   ],
+   "max": [
+    20,
+    10,
+    0
+   ],
+   "tol": 0.01
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "srf.plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Width",
+    "value": "40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Height",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "cells.random_quads"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "U Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "V Count",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Max Size",
+    "value": "2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Seed",
+    "value": "7"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Surface",
+    "to": 2,
+    "in": "Surface"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ],
+    "out": "Panels"
+   }
+  }
+ ]
+}

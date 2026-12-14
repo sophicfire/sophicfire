@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Boss: a grey slab seen from above at a slant, a red post standing up out of its top face -->
+  <path d="M2 15 L12 11 L22 15 L12 19 Z" fill="#E8ECF1" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M2 15 V18 L12 22 L22 18 V15 M12 19 V22" fill="#D3D8DF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M8.5 15 V5.5 A3.5 1.6 0 0 1 15.5 5.5 V15 A3.5 1.6 0 0 1 8.5 15 Z" fill="#E5484D" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <ellipse cx="12" cy="5.5" rx="3.5" ry="1.6" fill="#F28B8E" stroke="#2B2F36" stroke-width="1.1"/>
+</svg>

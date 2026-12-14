@@ -1,0 +1,345 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "rem-koolhaas",
+  "parent": "deconstructivism",
+  "about": {
+    "name": "Rem Koolhaas (OMA)",
+    "name_zh": "雷姆·库哈斯（OMA）",
+    "aliases": [
+      "Koolhaas",
+      "Rem Koolhaas",
+      "OMA",
+      "Office for Metropolitan Architecture",
+      "库哈斯",
+      "雷姆·库哈斯",
+      "大都会建筑事务所"
+    ],
+    "period": "1975-present",
+    "region": "Netherlands, worldwide",
+    "summary": "Big stacked and shifted boxes that cantilever over a void, programme shown as blocks, cheap industrial materials (corrugated sheet, polycarbonate), slanted floors and loops.",
+    "summary_zh": "巨大的盒子错位堆叠，悬挑在虚空之上，功能以体块显露，廉价工业材料（波纹板、阳光板），倾斜楼板和环路。",
+    "differs": "Programme as big boxes stacked, shifted and cantilevered over a void that is cut right through. Against BIG and MVRDV the move is a stacking of different boxes, not a slope or a pixel field; against Tschumi there is no roof over the whole, the boxes themselves overhang.",
+    "differs_zh": "功能做成大盒子，堆叠、错开、悬挑在一个贯通的大洞上。和 BIG、MVRDV 比，手法是不同盒子的堆叠，不是斜坡或像素；和屈米比，没有罩住全部的大屋顶，悬出去的是盒子本身。",
+    "principles": [
+      "Bigness: past a certain size a building becomes a city and its outside can say nothing of its inside.",
+      "Programme drives form: stack the functions as boxes, shift them, and let the void between be the event.",
+      "The Manhattan lesson: culture of congestion, many lives layered in one block.",
+      "Cheap and direct materials, shown as they are; no fine finish.",
+      "Make a loop or ramp through the stacked parts so movement ties them together."
+    ],
+    "architects": [
+      "Rem Koolhaas",
+      "Madelon Vriesendorp",
+      "Elia Zenghelis",
+      "Zoe Zenghelis"
+    ],
+    "keywords": [
+      "koolhaas",
+      "rem koolhaas",
+      "oma",
+      "bigness",
+      "delirious new york",
+      "cctv",
+      "库哈斯",
+      "大都会建筑事务所",
+      "大裤衩",
+      "央视大楼",
+      "癫狂的纽约"
+    ],
+    "related": [
+      "deconstructivism",
+      "neo-modern",
+      "zaha-hadid",
+      "frank-gehry"
+    ],
+    "works": [
+      {
+        "name": "CCTV Headquarters",
+        "year": "2012",
+        "place": "Beijing",
+        "features": [
+          "Two leaning towers joined at the base and by a huge right-angled cantilever at the top into a loop, a diagonal grid on the glass"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 4,
+                "depth": 15.0,
+                "sides": "N"
+              }
+            ]
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.6
+          },
+          "materials": {
+            "wall": {
+              "name": "grey glass with diagonal steel grid",
+              "colour": "#5d6366"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pierced_void",
+                "name": "a loop cut through",
+                "width": 0.4,
+                "back": 0.15
+              },
+              {
+                "op": "stick_lattice",
+                "name": "a diagonal steel grid on the glass",
+                "orientation": "crossed",
+                "spacing": 3.0,
+                "size": 0.25,
+                "offset": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Seattle Central Library",
+        "year": "2004",
+        "place": "Seattle",
+        "features": [
+          "Stacked platforms shifted in all directions, wrapped together in one diamond-grid glass net"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.85
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 2,
+                "shift": 6.0
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "a diamond net over the glass",
+                "orientation": "crossed",
+                "spacing": 2.0,
+                "size": 0.15,
+                "offset": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Casa da Música",
+        "year": "2005",
+        "place": "Porto",
+        "features": [
+          "A faceted white concrete stone cut through by the main hall, glass at its two ends"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "carve",
+                "corner": "SW",
+                "width": 10,
+                "depth": 8,
+                "from": 2,
+                "to": -1
+              }
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "white concrete",
+              "colour": "#e6e4df"
+            }
+          },
+          "composition": {
+            "window": "S=curtain N=curtain E=none W=none"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pierced_void",
+                "name": "a hall cut through the faceted block",
+                "width": 0.3,
+                "back": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kunsthal",
+        "year": "1992",
+        "place": "Rotterdam",
+        "features": [
+          "A square box crossed by a ramp and a road, each side a different cheap material and column type"
+        ]
+      },
+      {
+        "name": "De Rotterdam",
+        "year": "2013",
+        "place": "Rotterdam",
+        "features": [
+          "Three towers whose upper and lower halves shift sideways off each other, a vertical city"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 10,
+                "shift": 4.0
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pierced_void",
+                "name": "a gap between stacked towers",
+                "width": 0.15,
+                "back": 0.3
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "The architect's own books on Manhattan and on size (principles only)",
+      "Histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 7.2,
+    "ground_height": 5.0,
+    "typical_height": 4.0,
+    "top_height": 4.0
+  },
+  "massing": {
+    "section": "split",
+    "ops": [
+      {
+        "op": "stack",
+        "count": 3,
+        "angle": 8,
+        "shift": 7,
+        "scale": 0.8,
+        "tilt": 14,
+        "share": 0.2
+      }
+    ],
+    "form": {
+      "kind": "none"
+    }
+  },
+  "composition": {
+    "window": "S=curtain N=punched E=ribbon W=curtain",
+    "window_ratio": 0.45,
+    "corners": "window",
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "perforated-panel"
+    ],
+    "_gaps": [
+      "corrugated sheet and polycarbonate cladding",
+      "internal ramps and loops shown on the facade",
+      "diagonal structural grid on the glass"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "corrugated aluminium and polycarbonate",
+      "colour": "#a9adb0"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#4a565d",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "black steel",
+      "colour": "#1f2022"
+    },
+    "metal": {
+      "name": "perforated aluminium",
+      "colour": "#b8bbbd"
+    },
+    "canopy": {
+      "name": "raw steel",
+      "colour": "#4b4d4f"
+    },
+    "prompt": "big stacked boxes shifted over a void, a huge cantilever, corrugated metal and polycarbonate, a diagonal steel grid on glass, a busy city, flat grey light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "cantilever",
+        "min": 4,
+        "what": "boxes stacked off-centre, cantilevering far",
+        "what_zh": "体块错位堆叠、大悬挑"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.4,
+        "what": "large plain faces of glass and panel",
+        "what_zh": "大面的玻璃和板面"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat-topped boxes",
+        "what_zh": "平顶盒子"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.15,
+        "what": "orthogonal boxes, not shards",
+        "what_zh": "正交的盒子，不是碎片"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pierced_void",
+        "name": "a void through the stack",
+        "width": 0.25,
+        "back": 0.12
+      },
+      {
+        "op": "perforated_panels",
+        "name": "a box in perforated metal",
+        "shape": "square",
+        "hole": 0.12,
+        "spacing": 0.3,
+        "panel": 3,
+        "offset": 0.3,
+        "levels": "upper",
+        "on": "N"
+      },
+      {
+        "op": "stick_lattice",
+        "name": "a diagonal structural grid on the glass",
+        "orientation": "crossed",
+        "spacing": 4.0,
+        "size": 0.3,
+        "offset": 0.2,
+        "on": "S"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data (schema.json). The grades and rules are from the Yingzao Fashi (1103, public), in our own words. The Song chi in metres is an estimate (studies give about 0.30 to 0.33 m); 1 chi = 10 cun.",
+  "id": "cai-fen",
+  "name": "Cai-fen module (Yingzao Fashi)",
+  "name_zh": "材分制（《营造法式》）",
+  "aliases": ["caifen", "cai", "yingzao", "材分", "材份制", "营造法式"],
+  "family": "module",
+  "summary": "Timber halls measured in fen: a cai (the standard timber section) is 15 fen high and 10 wide; eight grades of cai, chosen by the building's rank and size, set the fen in real length.",
+  "summary_zh": "木构以“分”为单位度量：一“材”（标准方木截面）高 15 分、宽 10 分；材分八等，按建筑的等级和间数选用，决定一分的实际长度。",
+  "principle": "Pick the grade; one fen is the cai's height / 15. Members and many spacings are given in fen, so a hall of another grade is the same design scaled.",
+  "ratios": [
+    {"name": "3:2", "value": 1.5, "what": "a cai's section, height over width (15 : 10 fen)"},
+    {"name": "21:15", "value": 1.4, "what": "a full cai (cai + qi, 21 fen) over a single cai"}
+  ],
+  "module": {
+    "chi_m": 0.312,
+    "chi_range_m": [0.30, 0.33],
+    "fen_per_cai": 15,
+    "cai_width_fen": 10,
+    "qi_fen": [6, 4],
+    "zucai_fen": 21,
+    "grades": [
+      {"grade": 1, "height_cun": 9.0, "width_cun": 6.0, "use": "halls of 9 to 11 bays", "use_zh": "殿身九间至十一间"},
+      {"grade": 2, "height_cun": 8.25, "width_cun": 5.5, "use": "halls of 5 to 7 bays", "use_zh": "殿身五间至七间"},
+      {"grade": 3, "height_cun": 7.5, "width_cun": 5.0, "use": "halls of 3 to 5 bays; hall-type (tingtang) buildings of 7 bays", "use_zh": "殿身三间至殿五间，或厅堂七间"},
+      {"grade": 4, "height_cun": 7.2, "width_cun": 4.8, "use": "halls of 3 bays; tingtang of 5 bays", "use_zh": "殿三间，厅堂五间"},
+      {"grade": 5, "height_cun": 6.6, "width_cun": 4.4, "use": "small halls of 3 bays; large tingtang of 3 bays", "use_zh": "殿小三间，厅堂大三间"},
+      {"grade": 6, "height_cun": 6.0, "width_cun": 4.0, "use": "pavilions and small tingtang", "use_zh": "亭榭或小厅堂"},
+      {"grade": 7, "height_cun": 5.25, "width_cun": 3.5, "use": "small halls and pavilions", "use_zh": "小殿及亭榭"},
+      {"grade": 8, "height_cun": 4.5, "width_cun": 3.0, "use": "caissons inside halls; small pavilions", "use_zh": "殿内藻井或小亭榭"}
+    ],
+    "rules": [
+      {"what": "A tingtang hall's columns are not taller than its bay is wide.", "what_zh": "厅堂柱高不越间之广。", "test": "column_height <= bay_width"},
+      {"what": "Roof rise of a palace hall (diange): one third of the depth between the eave purlins.", "what_zh": "殿阁举高：前后橑檐方心距离的三分之一。", "rise": 0.3333333333},
+      {"what": "Roof rise of a tingtang with tube tiles: a quarter of that depth, and 8% of it more.", "what_zh": "筒瓦厅堂：四分举一，每尺再加八分。", "rise": 0.27},
+      {"what": "Roof rise of a tingtang with flat tiles: a quarter, and 5% of it more.", "what_zh": "板瓦厅堂：四分举一，每尺再加五分。", "rise": 0.2625}
+    ]
+  },
+  "generate": {"kind": "module"},
+  "sources": ["Li Jie, Yingzao Fashi (1103), juan 4 (the cai system) and juan 5 (roof rise); public"],
+  "notes": ["A fen is 1.4 to 2.8 cm: any length is near a whole number of fen, so whole fen prove nothing. The report tests whole cai (15 fen) and the rules, and says how often chance gives as many."]
+}

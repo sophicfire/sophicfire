@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Options, View: a settings sheet with a slider, and an eye -->
+  <rect x="2.5" y="3" width="13" height="17" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><path d="M5 8 H13 M5 13 H13" stroke="#2B2F36" stroke-width="1"/><circle cx="8" cy="8" r="1.4" fill="#2B2F36"/><circle cx="11" cy="13" r="1.4" fill="#2B2F36"/><path d="M13.5 17 Q18 12.5 22.5 17 Q18 21.5 13.5 17 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/><circle cx="18" cy="17" r="1.6" fill="#2B2F36"/>
+</svg>

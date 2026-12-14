@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SDFFromObjects (DNURBS's own): a purple faceted ball at the top left, a blue arrow to the smooth orange shape -->
+  <path d="M6 2 L10 4 L10.5 8.5 L6.5 11 L2.5 9 L2 4.5 Z M6 2 L6.3 6.5 L10.5 8.5 M6.3 6.5 L2.5 9 M6.3 6.5 L2 4.5" fill="#B9A2F0" stroke="#7C4DDB" stroke-width="1" stroke-linejoin="round"/>
+  <g transform="translate(6 5) scale(0.75)"><path d="M4 18.5 V11.5 Q4 9.5 6 9.5 H9.2 Q9.6 5.2 13.5 5 Q18.3 5 18.5 9.6 Q18.6 11.8 17 13 V18.5 Q17 20.5 15 20.5 H6 Q4 20.5 4 18.5 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/><path d="M11.2 8.6 Q12.6 6.8 14.8 7.4" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/></g>
+  <path d="M8.5 12.5 L11 15 M8.2 15.2 L11 15 L11.2 12.2" fill="none" stroke="#1F6FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

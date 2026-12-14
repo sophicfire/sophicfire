@@ -1,0 +1,177 @@
+{
+ "id": "h_draw_01_plan_dims",
+ "category": "drawings",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a flat plan drawing of a plate: its outline (a rectangle) and two circles for holes. Dimension it in the Top view: the plate's length and its width, the distance between the two hole centres, and the diameter of each hole (five dimensions in all, lying on the XY plane).",
+ "setup": [
+  "Rectangle 0,0,0 100,60,0",
+  "Circle 25,30,0 5",
+  "Circle 70,30,0 8",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "kinds": {
+   "dimension": 5
+  },
+  "objects": [
+   {
+    "label": "length 100",
+    "kind": "dimension",
+    "value": {
+     "value": 100,
+     "tol": 0.01
+    }
+   },
+   {
+    "label": "width 60",
+    "kind": "dimension",
+    "value": {
+     "value": 60,
+     "tol": 0.01
+    }
+   },
+   {
+    "label": "hole centres 45 apart",
+    "kind": "dimension",
+    "value": {
+     "value": 45,
+     "tol": 0.01
+    }
+   },
+   {
+    "label": "hole diameter 10",
+    "kind": "dimension",
+    "value": {
+     "value": 10,
+     "tol": 0.01
+    }
+   },
+   {
+    "label": "hole diameter 16",
+    "kind": "dimension",
+    "value": {
+     "value": 16,
+     "tol": 0.01
+    }
+   },
+   {
+    "label": "drawing kept",
+    "kind": "curve",
+    "count": 3
+   }
+  ],
+  "bbox": {
+   "kind": "dimension",
+   "min_range": [
+    null,
+    null,
+    [
+     -0.01,
+     0.01
+    ]
+   ],
+   "max_range": [
+    null,
+    null,
+    [
+     -0.01,
+     0.01
+    ]
+   ],
+   "tol": 1
+  }
+ },
+ "reference": [
+  "Dim 0,0,0 100,0,0 50,-15,0",
+  "Dim 100,0,0 100,60,0 115,30,0",
+  "Dim 25,30,0 70,30,0 47.5,45,0",
+  "DimDiameter",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     40,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  "DimDiameter",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 3
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     85,
+     45,
+     0
+    ],
+    "view": "Top"
+   }
+  }
+ ],
+ "wrong": [
+  "Dim 0,0,0 100,0,0 50,-15,0",
+  "Dim 100,0,0 100,60,0 115,30,0",
+  "Dim 20,30,0 62,30,0 47.5,45,0",
+  "DimDiameter",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     40,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  "DimDiameter",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 3
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     85,
+     45,
+     0
+    ],
+    "view": "Top"
+   }
+  }
+ ]
+}

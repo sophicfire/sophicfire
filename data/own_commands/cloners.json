@@ -1,0 +1,8 @@
+{
+ "_note": "Card 62E (docs/commands/batch62_live_modeling.md, 62E): cloners and effectors. Cloner makes a cloner of the selected objects (its sources, used as variants), laid out Linear, Radial, Grid (1D-3D), Honeycomb, along a Curve, on a Surface (44A's scatter) or on an Object's points or faces; the clones are block instances. EditCloner changes its values and adds, changes, moves, turns off or removes effectors (Random, Index, Field, Aim, Push, Snap; each with Strength and a Mask field). BakeCloner makes the clones plain block instances or objects. Typed or through MCP (run_command, the cloners tool, the modifiers tool on a cloner). Tools > Live Modeling and the Live tab (declared in modifiers.json; BakeCloner on EditCloner's right click) (docs/commands/ui_placement.md).",
+ "commands": [
+  {"id": "tools.cloner", "name": "Cloner", "status": "done"},
+  {"id": "tools.edit_cloner", "name": "EditCloner", "status": "done"},
+  {"id": "tools.bake_cloner", "name": "BakeCloner", "status": "done"}
+ ]
+}

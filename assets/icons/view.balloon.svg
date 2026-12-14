@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BalloonDisplay (DNURBS's own, batch 18): a viewport frame with a glossy pink balloon in it, a bright white highlight and a soft reflection of the light box -->
+  <rect x="2" y="3" width="20" height="18" rx="1.5" fill="#E7E7E7" stroke="#2B2F36" stroke-width="1.5"/>
+  <ellipse cx="12" cy="12" rx="6" ry="6.4" fill="#E5579B" stroke="#2B2F36" stroke-width="1.2"/>
+  <ellipse cx="9.6" cy="9.3" rx="1.8" ry="1.2" fill="#FFFFFF" transform="rotate(-35 9.6 9.3)"/>
+  <path d="M14.5 15.5 C15.5 14.8 16.2 13.8 16.5 12.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1" stroke-linecap="round"/>
+</svg>

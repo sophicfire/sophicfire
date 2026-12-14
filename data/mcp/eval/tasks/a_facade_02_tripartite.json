@@ -1,0 +1,145 @@
+{
+ "id": "a_facade_02_tripartite",
+ "judgement": true,
+ "prompt": "A block 20000 wide (X), 12000 deep (Y) and 18000 high, its front facing south (-Y), composed in the classical three parts as separate closed solids: 'Base' (a plinth storey) from z 0 to 4500, 'Body' from 4500 to 16500 spanning x 0..20000, y 0..12000, and 'Crown' (a cornice) from 16500 to 18000. The base stands out 250 to 350 beyond the body on the front and both sides; the crown projects 600 to 900 beyond the body on the front and both sides. Base and crown are flush with the body at the back (y 12000).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 3,
+  "objects": [
+   {
+    "label": "body",
+    "name_matches": "^body",
+    "min": [
+     0,
+     0,
+     4500
+    ],
+    "max": [
+     20000,
+     12000,
+     16500
+    ],
+    "tol": 1
+   },
+   {
+    "label": "base from z 0 to 4500",
+    "name_matches": "^base",
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "max_range": [
+     null,
+     [
+      11999.5,
+      12000.5
+     ],
+     [
+      4499.5,
+      4500.5
+     ]
+    ]
+   },
+   {
+    "label": "crown from z 16500 to 18000",
+    "name_matches": "^crown",
+    "min_range": [
+     null,
+     null,
+     [
+      16499.5,
+      16500.5
+     ]
+    ],
+    "max_range": [
+     null,
+     [
+      11999.5,
+      12000.5
+     ],
+     [
+      17999.5,
+      18000.5
+     ]
+    ]
+   }
+  ],
+  "overhang": [
+   {
+    "label": "base stands out 250-350",
+    "over": {
+     "name_matches": "^base"
+    },
+    "under": {
+     "name_matches": "^body"
+    },
+    "sides": [
+     "S",
+     "E",
+     "W"
+    ],
+    "depth": [
+     250,
+     350
+    ]
+   },
+   {
+    "label": "crown projects 600-900",
+    "over": {
+     "name_matches": "^crown"
+    },
+    "under": {
+     "name_matches": "^body"
+    },
+    "sides": [
+     "S",
+     "E",
+     "W"
+    ],
+    "depth": [
+     600,
+     900
+    ]
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box -300,-300,0 20300,12000,0 4500",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "name": "Base"
+   }
+  },
+  "Box 0,0,4500 20000,12000,4500 12000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 2,
+    "name": "Body"
+   }
+  },
+  "Box -750,-750,16500 20750,12000,16500 1500",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 3,
+    "name": "Crown"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

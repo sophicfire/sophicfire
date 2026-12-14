@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- UnisolateLock: the same squares, the lock open -->
+  <rect x="10.5" y="2.5" width="7" height="7" fill="none" stroke="#2B2F36" stroke-width="1.5"/><rect x="14.5" y="6.5" width="7" height="7" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <rect x="2.5" y="11.5" width="9" height="9" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M19.0 16 V14 A2 2 0 0 1 23.0 14" fill="none" stroke="#2B2F36" stroke-width="1.4"/><rect x="13.5" y="16" width="7" height="5.5" rx="1" fill="#2B2F36"/>
+</svg>

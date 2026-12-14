@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AcceptOption (Sophicfire's own): the kept scheme solid with a check, the others struck through -->
+  <path d="M3 20 V12 L5.5 10.5 L8 12 V20 Z" fill="none" stroke="#B8BEC8" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M2.2 21 L8.8 9.6" stroke="#B8BEC8" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M10 20 V7 L13 5 L16 7 V20 Z" fill="#1E78D2" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M17.5 20 V13 H21.5 V20 Z" fill="none" stroke="#B8BEC8" stroke-width="1.1"/>
+  <path d="M17 21 L22 12" stroke="#B8BEC8" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M15.5 3.8 L17.6 5.8 L21.8 1.8" fill="none" stroke="#D6007F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

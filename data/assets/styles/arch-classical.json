@@ -1,0 +1,26 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "style",
+ "id": "arch-classical",
+ "name": "Classical",
+ "name_zh": "古典",
+ "category": "Architecture styles",
+ "category_zh": "建筑风格",
+ "tags": [
+  "architecture",
+  "建筑",
+  "古典",
+  "classical",
+  "柱式"
+ ],
+ "description": "Drop it on a mass: ArchStyle makes it a classical building (base, orders, cornice).",
+ "description_zh": "拖到一个体块上：ArchStyle 把它做成古典的楼（基座、柱式、檐口）。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: the architecture style classical (card 49A, data/arch_styles)",
+ "payload": {
+  "library": "arch",
+  "style": "classical"
+ }
+}

@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OffsetFace: an orange cylinder one size larger (the side face offset), the original ink-outlined inside it, a small ink arrow out from the side -->
+  <path d="M2.5 6 V18 A9.5 3.2 0 0 0 21.5 18 V6" fill="#E8762B" stroke="#E8762B" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="12" cy="6" rx="9.5" ry="3.2" fill="#F3B486" stroke="#E8762B" stroke-width="1.5"/>
+  <path d="M7 7.5 V16.5 A5 1.8 0 0 0 17 16.5 V7.5" fill="#FFFFFF" fill-opacity="0.75" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="12" cy="7.5" rx="5" ry="1.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M17.6 12.5 H21 M19.6 11.1 L21 12.5 L19.6 13.9" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

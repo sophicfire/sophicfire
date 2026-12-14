@@ -1,0 +1,84 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "tension",
+ "family": "ring",
+ "group": "close-relatives",
+ "about": {
+  "name": "Tension ring",
+  "name_zh": "张力镶戒",
+  "summary": "A thick band left open at the top; the stone is held between its two ends by their spring, its girdle in notches, with no claws.",
+  "summary_zh": "一条厚戒臂在顶上断开，石头靠两头的弹力夹住，腰线卡在槽里，没有爪。",
+  "features": [
+   "the band open at the top, the stone in the gap",
+   "no claws, no cup",
+   "a thick square section"
+  ],
+  "features_zh": [
+   "戒臂顶上断开，石头在缺口里",
+   "没有爪，没有杯镶",
+   "厚的方截面"
+  ],
+  "aliases": [
+   "tension set",
+   "张力镶",
+   "夹镶"
+  ],
+  "differs_from": [
+   "against a solitaire: no claws, the stone sits low in the band's gap",
+   "against a crossover: the ends meet the stone, they do not pass"
+  ]
+ },
+ "params": {
+  "ring_size": "US:7",
+  "metal": "Pt950",
+  "centre": 5.0,
+  "cut": "Round",
+  "band_width": 4.2,
+  "band_thickness": 3.0,
+  "grip": 0.35
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "tension",
+   "made_by": "RingSize, RingShank, BooleanDifference, GemCutter",
+   "relation": "a square band 3.6 x 3.0, opened at the top to the stone's width less 0.35 a side; a seat cut in each end"
+  },
+  {
+   "part": "centre",
+   "kind": "tension_stone",
+   "made_by": "Gem",
+   "relation": "the girdle at two-thirds of the band's thickness, 0.35 into each end"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 1,
+    "max": 1,
+    "what": "one stone",
+    "what_zh": "一颗石头"
+   },
+   {
+    "measure": "prongs",
+    "max": 0,
+    "what": "no claws",
+    "what_zh": "没有爪"
+   },
+   {
+    "measure": "bezels",
+    "max": 0,
+    "what": "no cup",
+    "what_zh": "没有包边"
+   },
+   {
+    "measure": "band_open",
+    "min": 0.02,
+    "max": 0.2,
+    "what": "the band open where the stone is",
+    "what_zh": "戒臂在石头处断开"
+   }
+  ]
+ }
+}

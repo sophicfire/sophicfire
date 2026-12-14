@@ -1,0 +1,62 @@
+{
+  "id": "pediment-classical",
+  "kind": "pediment",
+  "family": "classical",
+  "name": "Pediment",
+  "name_zh": "山花",
+  "describe": "A pediment: raking cornices over a tympanum, a gable roof behind (over a portico).",
+  "describe_zh": "山花：斜檐口和山花板，后面一个两坡顶（门廊上）。",
+  "aliases": [
+    "pediment",
+    "山花",
+    "三角楣"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 600,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "order": {
+      "type": "choice",
+      "choices": [
+        "tuscan",
+        "doric",
+        "ionic",
+        "corinthian",
+        "composite"
+      ],
+      "default": "ionic",
+      "what": "the order its cornice follows"
+    },
+    "width": {
+      "type": "number",
+      "default": 10,
+      "what": "across the cornices"
+    },
+    "pitch": {
+      "type": "angle",
+      "default": 15,
+      "what": "the slope"
+    },
+    "depth": {
+      "type": "number",
+      "default": 2,
+      "what": "the roof back to the wall"
+    }
+  },
+  "instance": [
+    "width"
+  ],
+  "recipe": {
+    "builder": "style.pediment",
+    "args": {
+      "order": "$order",
+      "width": "$width",
+      "pitch": "$pitch",
+      "depth": "$depth"
+    }
+  }
+}

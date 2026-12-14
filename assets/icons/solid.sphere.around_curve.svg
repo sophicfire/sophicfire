@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Sphere around a curve: the orange ball threaded on an ink curve through its centre -->
+  <circle cx="12" cy="12" r="8.5" fill="#E8762B" stroke="#2B2F36" stroke-width="1.5"/><ellipse cx="9.5" cy="8.8" rx="3.3" ry="2.3" fill="#FFFFFF" fill-opacity="0.35"/><ellipse cx="12" cy="12" rx="8.5" ry="3" fill="none" stroke="#2B2F36" stroke-width="1" stroke-opacity="0.55"/><path d="M1.5 16 C6 14, 9 12, 12 12 S18 10, 22.5 7" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#2B2F36"/>
+</svg>

@@ -1,0 +1,280 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "case-study-house",
+  "parent": "mid-century-modern",
+  "about": {
+    "name": "Case Study House Program",
+    "name_zh": "案例研究住宅计划",
+    "aliases": [
+      "Case Study House",
+      "Case Study Houses",
+      "Case Study House Program",
+      "CSH",
+      "案例研究住宅",
+      "案例研究住宅计划",
+      "Arts & Architecture Case Study Houses"
+    ],
+    "period": "1945-1966",
+    "region": "USA (Los Angeles area)",
+    "summary": "Model post-war houses commissioned by Arts & Architecture magazine: a light steel or timber frame of standard parts, an open plan, glass walls to the garden, a flat or very low roof and a carport, at modest cost.",
+    "summary_zh": "《艺术与建筑》杂志发起的战后示范住宅：标准构件做的轻钢或木框架，开放平面，朝花园的整面玻璃墙，平屋顶或很缓的屋顶，加一个车棚，造价不高。",
+    "differs": "The model post-war house: a light flat roof plate on thin steel posts reaching out over glass walls and a carport, on the ground, no pilotis. Its architects each push one part: Koenig the long glass span, Ellwood the exposed symmetric frame on a raised floor, the Eameses a fine factory-sash grid, Soriano the aluminium sunshade, Killingsworth the tall floating roof, Jones the low gable.",
+    "differs_zh": "战后样板住宅：细钢柱上一块轻薄的平屋面板，伸出玻璃墙和车棚，贴地、不架空。它的建筑师各推一点：柯尼希是长跨的玻璃，埃尔伍德是架高地面上外露的对称框架，伊姆斯夫妇是细密的工厂窗格，索里亚诺是铝遮阳，基林斯沃思是高而漂浮的屋顶，琼斯是低缓的双坡。",
+    "principles": [
+      "A light frame of steel or timber, made of standard and factory parts that could be repeated.",
+      "An open plan under one roof, rooms divided by storage and screens rather than walls.",
+      "Glass walls and sliding doors join the living room to a garden or terrace.",
+      "A flat or very low roof with a thin edge, a carport as part of the house.",
+      "Modest cost: a prototype for many houses, shown to the public as an example."
+    ],
+    "architects": [
+      "Richard Neutra",
+      "Charles Eames",
+      "Ray Eames",
+      "Eero Saarinen",
+      "Pierre Koenig",
+      "Craig Ellwood",
+      "Raphael Soriano",
+      "A. Quincy Jones",
+      "Edward Killingsworth",
+      "Buff and Hensman"
+    ],
+    "keywords": [
+      "case study house",
+      "案例研究住宅",
+      "csh",
+      "arts & architecture",
+      "艺术与建筑",
+      "John Entenza",
+      "约翰·恩坦扎",
+      "prefab steel house",
+      "预制钢住宅",
+      "carport",
+      "车棚"
+    ],
+    "related": [
+      "mid-century-modern",
+      "richard-neutra",
+      "rudolph-schindler",
+      "eero-saarinen",
+      "pierre-koenig",
+      "craig-ellwood",
+      "charles-and-ray-eames",
+      "raphael-soriano",
+      "a-quincy-jones",
+      "edward-killingsworth"
+    ],
+    "works": [
+      {
+        "name": "Case Study House No. 20 (Neutra)",
+        "year": "1948",
+        "place": "Pacific Palisades, Los Angeles",
+        "features": [
+          "A low timber-framed house by Richard Neutra, glass walls sliding open to a garden, a thin flat roof running out as eaves"
+        ],
+        "overrides": {
+          "materials": {
+            "frame": {
+              "name": "white-painted timber",
+              "colour": "#ecebe6"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a flat roof run out past the glass",
+                "overhang": 1.5,
+                "thickness": 0.2,
+                "spacing": 3.0,
+                "column": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Case Study House No. 28",
+        "year": "1966",
+        "place": "Thousand Oaks, California",
+        "features": [
+          "The last house built in the programme, by Buff and Hensman: a steel frame with brick walls round courts and glass between"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "brown brick",
+              "colour": "#7a5a46"
+            },
+            "brick": {
+              "name": "brown brick",
+              "colour": "#7a5a46"
+            }
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 5
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "a court inside the brick walls",
+                "size": 0.3
+              },
+              {
+                "op": "brick_bond",
+                "name": "brown brick walls",
+                "bond": "stretcher",
+                "course": 0.3
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Arts & Architecture magazine, the programme's announcements and house issues, 1945-1966 (principles only)",
+      "Published histories and photographic surveys of the Case Study Houses",
+      "Histories of the Case Study House programme and of Arts & Architecture magazine, 1945-1966 (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 2.9,
+    "typical_height": 2.9,
+    "top_height": 2.9,
+    "slab": 0.2,
+    "module": 1.2
+  },
+  "composition": {
+    "window": "S=curtain N=punched E=curtain W=punched",
+    "window_ratio": 0.6,
+    "corners": "window"
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 2.4,
+    "list": [
+      "ribbon-window"
+    ],
+    "_gaps": [
+      "a carport under the extended roof",
+      "single-storey houses (the comparison masses are two and four storeys)"
+    ]
+  },
+  "roof": {
+    "edge": "eave",
+    "edge_depth": 1.2,
+    "type": "flat",
+    "parapet": 0,
+    "overhang": 1.2,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "light plaster panels in a steel frame",
+      "colour": "#e7e4dc"
+    },
+    "frame": {
+      "name": "dark painted steel",
+      "colour": "#2a2b2d"
+    },
+    "metal": {
+      "name": "dark painted steel",
+      "colour": "#2a2b2d"
+    },
+    "roof": {
+      "name": "white gravel roof",
+      "colour": "#dedad2"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3a4950",
+      "transparency": 0.25
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#cfcac0"
+    },
+    "prompt": "a low steel-framed house with glass walls open to a garden and pool, thin flat roof with deep eaves, a carport, Southern California sun, palm trees"
+  },
+  "massing": {"ops": []},
+  "site": {"grounding": "flush", "terrain": "any"},
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.45,
+        "what": "glass walls to the garden",
+        "what_zh": "朝花园的玻璃墙"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.8,
+        "what": "the roof plate overhangs",
+        "what_zh": "屋面板挑出"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "thin steel posts",
+        "what_zh": "细钢柱"
+      },
+      {
+        "measure": "pilotis",
+        "max": 0.2,
+        "what": "on the ground",
+        "what_zh": "贴地"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 10,
+    "size_max": 30,
+    "what": "a one-storey house on a garden lot",
+    "what_zh": "花园地块上的一层住宅"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "thin_roof_slab",
+        "name": "a flat roof plate on thin steel posts",
+        "overhang": 1.2,
+        "thickness": 0.2,
+        "spacing": 3.0,
+        "column": 0.1
+      },
+      {
+        "op": "floor_ledges",
+        "name": "a carport roof run out at the ground",
+        "depth": 2.4,
+        "thickness": 0.15,
+        "levels": "ground",
+        "on": "front"
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "thin steel posts on the module",
+        "mode": "fins",
+        "spacing": 3.0,
+        "depth": 0.15,
+        "width": 0.1
+      }
+    ]
+  }
+}

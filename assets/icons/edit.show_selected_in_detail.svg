@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ShowSelectedInDetail: a view frame with an open eye, a yellow (selected) dot at the upper right -->
+  <rect x="3" y="4" width="18" height="16" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/><rect x="5" y="6.5" width="14" height="11" fill="none" stroke="#1F6FEB" stroke-width="1.4"/><path d="M6.5 12 Q12 6.5 17.5 12 Q12 17.5 6.5 12 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="#1F6FEB"/><circle cx="18.5" cy="5.5" r="3" fill="#F2C200" stroke="#2B2F36" stroke-width="1"/>
+</svg>

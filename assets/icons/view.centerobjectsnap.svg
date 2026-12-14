@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Cen: a circle, the marker at its centre (docs/commands/osnap_oneshot.md) -->
+  <circle cx="12" cy="12" r="8.5" fill="none" stroke="#2B2F36" stroke-width="1.75"/><rect x="9.5" y="9.5" width="5" height="5" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6"/>
+</svg>

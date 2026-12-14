@@ -1,0 +1,28 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "material",
+ "id": "clear-glass",
+ "name": "Clear glass",
+ "name_zh": "透明玻璃",
+ "category": "Materials",
+ "category_zh": "材质",
+ "tags": [
+  "material",
+  "材质",
+  "glass",
+  "玻璃",
+  "透明"
+ ],
+ "description": "Clear glass, mostly see-through.",
+ "description_zh": "透明玻璃，大部分透光。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own material record (card 71E)",
+ "payload": {
+  "colour": "#9fc2cf",
+  "metallic": 0,
+  "roughness": 0.05,
+  "opacity": 0.3
+ }
+}

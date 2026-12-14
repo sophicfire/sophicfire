@@ -1,0 +1,183 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "node_tool",
+ "id": "tool-prongsonoutline",
+ "name": "Prongs on an outline",
+ "name_zh": "轮廓取点放爪",
+ "category": "Node tools",
+ "category_zh": "节点工具",
+ "tags": [
+  "tool",
+  "工具",
+  "ProngsOnOutline"
+ ],
+ "description": "Prongs (or point fixings) at points taken from an outline by a rule.",
+ "description_zh": "",
+ "thumbnail": "",
+ "author": "Sophicfire (card 66N-1)",
+ "source": "saved from the node editor as a tool (card 71F)",
+ "payload": {
+  "tool": {
+   "format": "sophicfire-node-tool",
+   "version": 1,
+   "command": "ProngsOnOutline",
+   "name": "Prongs on an outline",
+   "name_zh": "轮廓取点放爪",
+   "description": "Prongs (or point fixings) at points taken from an outline by a rule.",
+   "description_zh": "",
+   "icon": "generated",
+   "menu": "",
+   "toolbar": false,
+   "live": false,
+   "author": "Sophicfire (card 66N-1)",
+   "inputs": [
+    {
+     "kind": "geometry",
+     "node": 1,
+     "name": "Piece",
+     "label": "Piece"
+    },
+    {
+     "kind": "geometry",
+     "node": 2,
+     "name": "Outline",
+     "label": "Outline"
+    },
+    {
+     "kind": "choice",
+     "node": 4,
+     "port": "Scale",
+     "name": "Scale",
+     "label": "Scale",
+     "default": "Auto",
+     "choices": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ],
+     "values": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 4,
+     "port": "Type",
+     "name": "Type",
+     "label": "Type",
+     "default": "Round",
+     "choices": [
+      "Round",
+      "Claw",
+      "V",
+      "Flat",
+      "Double",
+      "Bead",
+      "Button"
+     ],
+     "values": [
+      "Round",
+      "Claw",
+      "V",
+      "Flat",
+      "Double",
+      "Bead",
+      "Button"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 3,
+     "port": "Rule",
+     "name": "Rule",
+     "label": "Rule",
+     "default": "Six",
+     "choices": [
+      "Six",
+      "Cross",
+      "Symmetric",
+      "Diagonal",
+      "Count",
+      "Free"
+     ],
+     "values": [
+      "Six",
+      "Cross",
+      "Symmetric",
+      "Diagonal",
+      "Count",
+      "Free"
+     ]
+    }
+   ],
+   "graph": {
+    "format": "dnurbs-nodes",
+    "version": 3,
+    "lengths": "model",
+    "nodes": [
+     {
+      "id": 1,
+      "kind": "model.pick",
+      "x": 0,
+      "y": 0,
+      "preview": false,
+      "props": {
+       "name": "Piece"
+      }
+     },
+     {
+      "id": 2,
+      "kind": "model.pick",
+      "x": 0,
+      "y": 100,
+      "preview": false,
+      "props": {
+       "name": "Outline"
+      }
+     },
+     {
+      "id": 3,
+      "kind": "outline.points",
+      "x": 300,
+      "y": 100,
+      "preview": false
+     },
+     {
+      "id": 4,
+      "kind": "hold.prongs",
+      "x": 600,
+      "y": 0
+     }
+    ],
+    "links": [
+     {
+      "from": 2,
+      "out": "Geometry",
+      "to": 3,
+      "in": "Outline"
+     },
+     {
+      "from": 3,
+      "out": "Points",
+      "to": 4,
+      "in": "Points"
+     },
+     {
+      "from": 1,
+      "out": "Geometry",
+      "to": 4,
+      "in": "Placed"
+     }
+    ],
+    "groups": []
+   }
+  }
+ }
+}

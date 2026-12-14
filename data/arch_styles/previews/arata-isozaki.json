@@ -1,0 +1,15 @@
+{
+ "id": "arata-isozaki",
+ "hash": "bbe0794b5549b5ac",
+ "name": "Arata Isozaki",
+ "name_zh": "矶崎新",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "opening_density: 6.42, allows at most 2 (4.42 over)"
+ ],
+ "fit": "style_fit arata-isozaki: 3 of 4 pass\n  pass window_ratio 0.279 (at most 0.3) - solid faces on a square grid\n  pass skew_share 0 (at most 0.05) - pure orthogonal solids\n  pass roof_pitch 0.0822 (at most 3) - flat tops or a dome\n  FAIL opening_density 6.42 (at most 2) - a few square openings to the module; 6.42, allows at most 2 (4.42 over)\n",
+ "seconds": 0.02
+}

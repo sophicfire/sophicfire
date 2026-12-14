@@ -1,0 +1,13 @@
+{
+ "id": "antoni-gaudi",
+ "hash": "7e4b48b1a6dbfb02",
+ "name": "Antoni Gaudí",
+ "name_zh": "安东尼·高迪",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit antoni-gaudi: 4 of 4 pass\n  pass skew_share 0.547 (at least 0.5) - walls waving off any straight line\n  pass window_ratio 0.268 (at least 0.2, at most 0.5) - openings between the waves\n  pass roof_pitch 0 (at most 5) - a walkable roof with sculptures\n  pass wall_beyond_mass 1.2 (at least 1) - balconies standing out\n",
+ "seconds": 0.029999999999999999
+}

@@ -1,0 +1,130 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "tailfin",
+ "about": {
+  "name": "Tailfin era",
+  "name_zh": "尾翼时代",
+  "family": "language",
+  "group": "car-round",
+  "aliases": [
+   "fins",
+   "尾鳍"
+  ],
+  "period": "1950s",
+  "region": "America",
+  "summary": "Long, low and wide, a flat deck ending in fins rising from the rear wings, a bright spear of trim along the side.",
+  "summary_zh": "长、低、宽，平的后盖，后翼上立起尾鳍，侧面一道亮饰条。",
+  "principles": [
+   "longer and lower every year: the length is the show",
+   "the rear wings rise into fins as if the car could fly",
+   "bright trim draws one line from the front wing to the tail"
+  ],
+  "principles_zh": [
+   "一年比一年长、一年比一年低：长度就是排场",
+   "后翼升成尾鳍，像要飞起来",
+   "亮饰条从前翼一路画到车尾"
+  ],
+  "features": [
+   "fins on the rear wings",
+   "a long, flat rear deck",
+   "a chrome spear along each side",
+   "low for its length, wide track",
+   "round lamps"
+  ],
+  "features_zh": [
+   "后翼上有尾鳍",
+   "长而平的后盖",
+   "每侧一道镀铬饰条",
+   "相对长度很低，轮距宽",
+   "圆灯"
+  ],
+  "differs_from": [
+   "against streamline: fins and a long flat deck, not a tapering teardrop; the wheels show",
+   "against american-muscle: ornament and fins on a long low body, not a power bulge and haunches"
+  ],
+  "differs_from_zh": [
+   "对流线型：尾鳍和长平后盖，不是收尖的水滴；轮子露着",
+   "对美式肌肉车：长低车身上的装饰和尾鳍，不是引擎盖鼓包和后轮拱"
+  ],
+  "keywords": [
+   "tailfin",
+   "fins",
+   "chrome",
+   "1950s",
+   "jet age",
+   "尾翼",
+   "尾鳍",
+   "镀铬"
+  ],
+  "references": [
+   "Harley Earl: making the car longer and lower, styling as a show of motion (reference only; no vehicle reproduced)"
+  ],
+  "test": "sedan, convertible",
+  "test_zh": "sedan、convertible"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "sedan",
+   "convertible"
+  ],
+  "signature": "tailfins",
+  "moves": [
+   {
+    "move": "tailfins"
+   },
+   {
+    "move": "chrome_strakes",
+    "count": 1
+   },
+   {
+    "move": "low_roof",
+    "amount": 0.6
+   },
+   {
+    "move": "wide_stance"
+   },
+   {
+    "move": "round_lamps"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "fin_height",
+    "min": 0.1,
+    "what": "fins rising from the rear wings",
+    "what_zh": "后翼上立起尾鳍"
+   },
+   {
+    "measure": "strakes",
+    "min": 1,
+    "max": 1,
+    "what": "one bright spear along each side",
+    "what_zh": "每侧一道亮饰条"
+   },
+   {
+    "measure": "skirted_wheels",
+    "max": 0,
+    "what": "the wheels show",
+    "what_zh": "轮子露着"
+   },
+   {
+    "measure": "lamp_aspect",
+    "max": 2.2,
+    "what": "round lamps",
+    "what_zh": "圆灯"
+   }
+  ]
+ }
+}

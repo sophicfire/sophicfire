@@ -1,0 +1,54 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "model.layers",
+   "x": 0,
+   "y": 0,
+   "props": {
+    "name": "layers"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "text.join",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Separator": [
+     {
+      "t": ", "
+     }
+    ]
+   },
+   "props": {
+    "name": "names"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Layers",
+   "to": 2,
+   "in": "Texts"
+  }
+ ],
+ "groups": [
+  {
+   "name": "From the model",
+   "members": [1],
+   "note": "Model nodes read (and some change) the open model; this one only reads.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Names",
+   "members": [2],
+   "note": "One text.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

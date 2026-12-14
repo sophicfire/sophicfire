@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Detach trim (Untrim, KeepTrimObjects): the cut-off corner filled back in blue, and the trim edge lifted off beside the sheet as a curve of its own (solid blue, with end points) -->
+  <path d="M2 9 L14.5 5.5 L18 15 L5.5 18.5 Z" fill="#DCE7F7"/>
+  <path d="M15.9 9.8 L18 15 L11.6 16.8 Z" fill="#8DB7F2"/>
+  <path d="M2 9 L14.5 5.5 L18 15 L5.5 18.5 Z" fill="none" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M15.9 9.8 L11.6 16.8" stroke="#1F6FEB" stroke-width="1.2" stroke-dasharray="1.8 1.3"/>
+  <path d="M22.2 2.2 L19.2 7.1" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="22.2" cy="2.2" r="1.25" fill="#1F6FEB"/><circle cx="19.2" cy="7.1" r="1.25" fill="#1F6FEB"/>
+</svg>

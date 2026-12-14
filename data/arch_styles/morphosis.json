@@ -1,0 +1,279 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "morphosis",
+  "parent": "deconstructivism",
+  "about": {
+    "name": "Morphosis (Thom Mayne)",
+    "name_zh": "墨菲西斯（汤姆·梅恩）",
+    "aliases": [
+      "Morphosis",
+      "Thom Mayne",
+      "Mayne",
+      "汤姆·梅恩",
+      "梅恩",
+      "墨菲西斯",
+      "摩弗西斯"
+    ],
+    "period": "1972-present",
+    "region": "USA, worldwide",
+    "summary": "A glass building wrapped in a perforated metal veil that folds, lifts and tears open at entrances and stairs; assemblies of systems with sharp angled cuts.",
+    "summary_zh": "玻璃楼外面包一层穿孔金属外皮，在入口和楼梯处折起、掀开、撕裂；由多个系统拼装起来，带尖锐的斜切。",
+    "differs": "A glass building wrapped in a perforated metal veil that peels off and tears open at the entrance and the corner. Against Gehry the skin is a veil over glass, not solid metal sheet; against Nouvel the veil is lifted and torn rather than a calm second layer.",
+    "differs_zh": "玻璃楼外裹着一层穿孔金属罩，罩在入口和转角处翻起、撕开。和盖里比，表皮是罩在玻璃外的纱，不是实的金属板；和努维尔比，罩是掀起、撕开的，不是平静的第二层。",
+    "principles": [
+      "A building is an assembly of systems (skin, structure, circulation), each shown and layered.",
+      "A second skin of perforated metal shades the glass and is torn open where life happens inside.",
+      "Ground and building merge: lobbies lift, landscape folds up.",
+      "Performance (sun, air, energy) shapes the skin."
+    ],
+    "architects": [
+      "Thom Mayne"
+    ],
+    "keywords": [
+      "morphosis",
+      "thom mayne",
+      "汤姆·梅恩",
+      "墨菲西斯",
+      "41 Cooper Square",
+      "库珀联盟学院大楼",
+      "Perot Museum",
+      "佩罗自然科学博物馆",
+      "torn skin",
+      "撕开的表皮"
+    ],
+    "related": [
+      "deconstructivism",
+      "high-tech",
+      "parametric"
+    ],
+    "works": [
+      {
+        "name": "Caltrans District 7 Headquarters",
+        "year": "2004",
+        "place": "Los Angeles",
+        "features": [
+          "An office block wrapped in perforated aluminium panels that open and close with the sun, a solar wall on the south"
+        ]
+      },
+      {
+        "name": "San Francisco Federal Building",
+        "year": "2007",
+        "place": "San Francisco",
+        "features": [
+          "A thin slab with a perforated steel sun skin on one side, naturally ventilated, a sky garden cut through its middle"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "carve",
+                "corner": "SE",
+                "width": 12,
+                "depth": 8,
+                "from": 4,
+                "to": 6
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "perforated_panels",
+                "name": "a perforated steel sunscreen",
+                "shape": "square",
+                "hole": 0.25,
+                "spacing": 0.5,
+                "panel": 3,
+                "offset": 1.0,
+                "on": "S"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "41 Cooper Square",
+        "year": "2009",
+        "place": "New York",
+        "features": [
+          "A glass academic building behind a stainless perforated veil torn open over the entrance and a great stair"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "cut_corner",
+                "name": "a torn opening at the corner",
+                "corner": "SW",
+                "size": 0.35,
+                "levels": "1-4"
+              },
+              {
+                "op": "perforated_panels",
+                "name": "a perforated veil torn open",
+                "shape": "round",
+                "hole": 0.2,
+                "spacing": 0.4,
+                "panel": 2.5,
+                "offset": 0.8
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Perot Museum of Nature and Science",
+        "year": "2012",
+        "place": "Dallas",
+        "features": [
+          "A cube of textured stone panels on a landscaped podium, a glass escalator tube hanging off its face"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "ribbed precast stone",
+              "colour": "#a49680"
+            }
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.1
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "layered_courses",
+                "name": "ribbed precast stone",
+                "spacings": [
+                  0.3,
+                  0.6
+                ],
+                "depth": 0.05
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.5
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "SW",
+        "width": 8,
+        "depth": 5,
+        "from": 0,
+        "to": 2
+      },
+      {
+        "op": "cantilever",
+        "storeys": 1,
+        "depth": 3.0,
+        "sides": "S"
+      }
+    ]
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.6,
+    "corners": "window"
+  },
+  "elements": {
+    "canopy": 4.0,
+    "list": [
+      "perforated-panel"
+    ],
+    "_gaps": [
+      "perforated skin folded and torn open over entrances",
+      "glass stair tubes hung outside"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "stainless steel and glass",
+      "colour": "#a4aaae"
+    },
+    "metal": {
+      "name": "perforated stainless steel",
+      "colour": "#b6bbbe"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2b2d30"
+    },
+    "canopy": {
+      "name": "perforated steel",
+      "colour": "#9fa5a9"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3b4a53",
+      "transparency": 0.3
+    },
+    "prompt": "a glass building veiled in perforated stainless steel, the veil folding and tearing open over a dramatic entrance, low evening sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "cantilever",
+        "min": 1.0,
+        "what": "parts lifted and peeled out",
+        "what_zh": "部分抬起、掀出"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.2,
+        "what": "glass behind the veil",
+        "what_zh": "罩后面是玻璃"
+      },
+      {
+        "measure": "pilotis",
+        "min": 0.1,
+        "what": "the ground opened under the veil",
+        "what_zh": "罩下首层敞开"
+      },
+      {
+        "measure": "opening_density",
+        "max": 7,
+        "what": "the veil reads whole",
+        "what_zh": "罩是完整的"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "cut_corner",
+        "name": "the veil torn open at a corner",
+        "corner": "SW",
+        "size": 0.3,
+        "levels": "1-2"
+      },
+      {
+        "op": "perforated_panels",
+        "name": "a perforated metal veil",
+        "shape": "round",
+        "hole": 0.2,
+        "spacing": 0.45,
+        "panel": 3,
+        "offset": 0.8,
+        "levels": "upper"
+      },
+      {
+        "op": "floor_ledges",
+        "name": "a canopy peeled off at the entrance",
+        "depth": 3.0,
+        "thickness": 0.2,
+        "levels": "ground"
+      }
+    ]
+  }
+}

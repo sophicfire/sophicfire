@@ -1,0 +1,107 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "glider",
+ "about": {
+  "name": "Glider",
+  "name_zh": "滑翔机",
+  "family": "aircraft",
+  "group": "aircraft",
+  "aliases": [
+   "sailplane",
+   "滑翔机"
+  ],
+  "summary": "A slender pod-and-boom fuselage under a very long, narrow wing, a T-tail, no engine, the pilot reclined.",
+  "summary_zh": "细长的机身，上面一副又长又窄的机翼，T 形尾，没有发动机，飞行员半躺。",
+  "features": [
+   "a very long, narrow wing",
+   "no engine",
+   "a T-tail",
+   "one reclined seat"
+  ],
+  "features_zh": [
+   "机翼又长又窄",
+   "没有发动机",
+   "T 形尾",
+   "一个半躺的座位"
+  ],
+  "differs_from": [
+   "against light aircraft: no engine, the wing twice as slender, the span over twice the length"
+  ],
+  "keywords": [
+   "glider",
+   "sailplane",
+   "滑翔机"
+  ],
+  "references": [],
+  "test": "length 6.8 m, span 15 m",
+  "test_zh": "机长 6.8 米，翼展 15 米"
+ },
+ "package": {
+  "form": "glider",
+  "length": 6.8,
+  "width": 15.0,
+  "height": 1.4,
+  "fuselage_d": 0.85,
+  "span": 15.0,
+  "root_chord": 0.95,
+  "tip_chord": 0.38,
+  "sweep": 1,
+  "dihedral": 3,
+  "wing_x": 0.33,
+  "wing_z": 0.25,
+  "htail_span": 2.6,
+  "htail_root": 0.62,
+  "htail_tip": 0.34,
+  "htail_z": 1.0,
+  "vtail_h": 1.1,
+  "vtail_root": 1.05,
+  "vtail_tip": 0.5,
+  "tail_sweep": 25,
+  "engines": 0,
+  "gear": 0.15,
+  "rows": 1,
+  "abreast": 1,
+  "seats": [
+   1
+  ],
+  "posture": "reclined",
+  "first_row": 1.45,
+  "row_pitch": 0.9,
+  "h30": 0.1,
+  "back_angle": 58,
+  "power_place": "none",
+  "luggage_place": "none"
+ },
+ "rules": {
+  "main": "length",
+  "span_follows": 0.8
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "aspect_ratio",
+    "min": 18,
+    "what": "a very slender wing",
+    "what_zh": "机翼极细长"
+   },
+   {
+    "measure": "engines",
+    "max": 0,
+    "what": "no engine",
+    "what_zh": "没有发动机"
+   },
+   {
+    "measure": "span_length",
+    "min": 1.9,
+    "what": "the span about twice the length or more",
+    "what_zh": "翼展 ≥ 机长约两倍"
+   },
+   {
+    "measure": "htail_height",
+    "min": 0.8,
+    "what": "a T-tail",
+    "what_zh": "T 形尾"
+   }
+  ]
+ }
+}

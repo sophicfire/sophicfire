@@ -1,0 +1,89 @@
+{
+ "id": "b29_08_remove_fillet",
+ "category": "editing",
+ "source": "batch 29 task 8 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "The model has a box 40 x 30 x 20 whose four vertical edges are rounded R2. Remove one of the rounds (that corner sharp again, the other three stay), then push the top face up by 10.",
+ "setup": [
+  "Box 0,0,0 40,30,0 20",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "FilletEdge Radius=2",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     30,
+     30
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 35922.74333882308,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "RemoveFeature Chain=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "list_faces",
+   "args": {
+    "id": 1
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 1,
+    "faces": [
+     6
+    ],
+    "distance": 10
+   }
+  }
+ ]
+}

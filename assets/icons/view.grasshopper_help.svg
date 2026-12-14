@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- NodeEditorHelp (DNURBS's own): a node box with a link going in, and a blue round badge with a question mark -->
+  <path d="M2 9 C5 9 5 12 8 12" fill="none" stroke="#1F6FEB" stroke-width="1.5"/>
+  <rect x="8" y="8.6" width="7.4" height="7" rx="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <circle cx="8" cy="12" r="1.05" fill="#1F6FEB"/>
+  <circle cx="17" cy="7" r="5" fill="#1F6FEB" stroke="#2B2F36" stroke-width="1.2"/>
+  <path d="M15.2 5.6 C15.2 4.2 18.8 4.2 18.8 5.8 C18.8 7 17 7.1 17 8.4" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="17" cy="10.2" r="0.85" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,42 @@
+{
+ "id": "s49_05_image",
+ "category": "style49",
+ "source": "card 49F (docs/commands/batch49_styles.md)",
+ "budget": 5,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。/tmp/sf49f_facade.png 是一栋楼的正立面图（我自己画的，墙高 12.8 米，4 层；屋顶也在图上）。按这张图的风格（开间、层高、窗、窗墙比、对称、屋顶）写一份风格存进这个文档，然后用它把体块 1（24 × 14 米，15 米高）做成楼。",
+ "setup": [
+  "Box 0,0,0 24000,14000,0 15000"
+ ],
+ "reference": [
+  {
+   "tool": "reference_image",
+   "args": {
+    "op": "style",
+    "path": "/tmp/sf49f_facade.png",
+    "storeys": 4,
+    "id": "from-facade",
+    "keep": true
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ArchStyle Style=from-facade"
+   }
+  }
+ ]
+}

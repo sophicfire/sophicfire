@@ -1,0 +1,16 @@
+{
+ "id": "monastery-cloister",
+ "hash": "4c9b84ab68deacda",
+ "name": "Monastery cloister",
+ "name_zh": "修道院回廊",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "court_gallery: 0, needs at least 8 (8 short)",
+  "court_share: 0, needs at least 0.2 (0.2 short)"
+ ],
+ "fit": "style_fit monastery-cloister: 3 of 5 pass\n  FAIL court_gallery 0 (at least 8) - an arcaded walk round the court; 0, needs at least 8 (8 short)\n  FAIL court_share 0 (at least 0.2) - a large square garth; 0, needs at least 0.2 (0.2 short)\n  pass storeys 3 (at least 2) - ranges two storeys or more\n  pass ring_plan 0 (at most 0.8) - a square ring\n  pass window_ratio 0.0888 (at most 0.25) - thick walls with small openings\n",
+ "seconds": 0.01
+}

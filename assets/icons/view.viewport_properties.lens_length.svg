@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Viewport properties, Lens Length (batch 17): an ink camera body with a long lens, the view cone in blue, "mm" under it -->
+  <path d="M2.5 8.5 H11.5 V16.5 H2.5 Z M11.5 10 H15.5 V15 H11.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M15.5 10 L21.5 6.5 M15.5 15 L21.5 18.5" fill="none" stroke="#1F6FEB" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="7" cy="12.5" r="2" fill="none" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

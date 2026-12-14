@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Extend, Arc, ToPoint: an ink line, carried on by a blue arc leaving it smoothly, ending on a point square -->
+  <path d="M2 17 L10 17" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M10 17 Q19 17 19 6" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <rect x="17.4" y="4.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

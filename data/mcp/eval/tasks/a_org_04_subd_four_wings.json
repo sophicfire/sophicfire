@@ -1,0 +1,100 @@
+{
+ "id": "a_org_04_subd_four_wings",
+ "judgement": true,
+ "prompt": "An organic SubD pavilion: one closed, smooth SubD standing on z 0 with a central body about 6000 x 6000 and 4000 high, from whose upper half four wings grow out sideways, one towards each of +X, -X, +Y and -Y, so the whole form spans 11000 to 16000 in both X and Y while staying about 4000 high; the wings are part of the same smooth surface (no joins), and the plan reads as a four-armed shape, not a square.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "one closed smooth SubD with four wings",
+    "kind": "SubD",
+    "closed": true,
+    "size_range": [
+     [
+      11000,
+      16000
+     ],
+     [
+      11000,
+      16000
+     ],
+     [
+      3500,
+      4500
+     ]
+    ],
+    "plan_fill": [
+     0.2,
+     0.7
+    ],
+    "center": [
+     0,
+     0,
+     2000
+    ],
+    "tol": 800
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox -3000,-3000,0 3000,3000,0 4000",
+  "ExtrudeSubD",
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 22
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 18
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 14
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 10
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "4000"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

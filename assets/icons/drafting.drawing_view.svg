@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DrawingView (Sophicfire's own): a plan drawn from the model: thick black cut walls round a room, a door's leaf and its thin swing, a window's three thin lines in the bottom wall, the title's rule under it -->
+  <path d="M3 3 H21 V17 H3 Z M4.6 4.6 V15.4 H19.4 V4.6 Z" fill="#17191C" fill-rule="evenodd"/>
+  <rect x="7.4" y="15.2" width="5.6" height="2" fill="#FFFFFF"/>
+  <path d="M7.4 15.4 H13 M7.4 16.2 H13 M7.4 17 H13" stroke="#17191C" stroke-width="0.5"/>
+  <rect x="16" y="2.8" width="3.6" height="2" fill="#FFFFFF"/>
+  <path d="M16 4.6 V8.2" stroke="#17191C" stroke-width="0.9"/>
+  <path d="M16 8.2 A3.6 3.6 0 0 0 19.6 4.6" fill="none" stroke="#4A4F57" stroke-width="0.6"/>
+  <path d="M3 20.6 H12" stroke="#17191C" stroke-width="1.6"/>
+  <path d="M13.5 20.6 H16.5" stroke="#4A4F57" stroke-width="0.9"/>
+</svg>

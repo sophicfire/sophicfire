@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Section: an ink-outlined cylinder; a dashed ink line cuts down through it, the cut a blue outline -->
+  <path d="M5 6 V18 A7 2.5 0 0 0 19 18 V6" fill="#FFFFFF" fill-opacity="0.6" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="12" cy="6" rx="7" ry="2.5" fill="none" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M12 1 V23" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-dasharray="1.6 1.6"/>
+  <path d="M9 8.3 V20.4 M15 8.3 V20.4" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+</svg>

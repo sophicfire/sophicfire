@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- GCon: two ink curves meeting at a point, a small circle round the meeting point, a small "G" above it -->
+  <path d="M2 19 Q7 18 11 14" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 14 Q15 10 22 11" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="11" cy="14" r="2.3" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.4"/>
+  <path d="M10.6 3.2 A3 3 0 1 0 10.9 7.6 V5.8 H9" fill="none" stroke="#1F6FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,129 @@
+{
+  "id": "roof-lantern",
+  "index": 73,
+  "name": "A lantern rising from the roof",
+  "name_zh": "屋顶升起的采光塔、屋脊天光",
+  "what_zh": "屋顶中间升起一个或几个玻璃盒子，或屋脊一段抬起留出玻璃、百叶或通风缝；下面是大厅或深房间。",
+  "found_by": {
+    "effect": [
+      "屋顶中间升起一个高侧窗塔",
+      "屋脊一条天光",
+      "屋脊抬起通风",
+      "a glazed lantern over the central hall",
+      "a raised vented ridge"
+    ],
+    "situation": [
+      "幼儿园中央游戏厅",
+      "热带四坡亭子",
+      "小礼拜堂",
+      "a kindergarten round a central play hall",
+      "a small chapel",
+      "小教堂",
+      "a chapel in the woods",
+      "托儿所、学前班",
+      "a nursery or preschool"
+    ],
+    "problem": [
+      "进深大的中间要天光",
+      "热空气要从屋脊走",
+      "the middle of a deep plan is dark"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "house",
+      "pavilion",
+      "public"
+    ],
+    "storeys": [
+      1,
+      3
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "roof_lantern",
+      "at": "ridge",
+      "size": [
+        0.06,
+        0.12
+      ],
+      "length": [
+        0.3,
+        0.45
+      ]
+    }
+  ],
+  "status": "ready",
+  "workaround_zh": "平屋顶上用 layout 放一个小体块当采光塔；坡屋顶把屋脊一段 MoveFace 抬起再开缝。",
+  "cases": [
+    {
+      "name": "The Lodge House",
+      "architects": "MM++ architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1189408/the-lodge-house-mm-plus-plus-architects",
+      "learned": "A glazed strip along the ridge."
+    },
+    {
+      "name": "Kinderhaus Kreuzfeld",
+      "architects": "Innauer-Matt Architekten",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1031765/kinderhaus-kreuzfeld-innauer-matt-architekten",
+      "learned": "A clerestory tower over the central play hall."
+    },
+    {
+      "name": "Alto Anapati Preschool",
+      "architects": "Semillas, Marta Maccaglia",
+      "year": 2021,
+      "url": "https://www.archdaily.com/972190/alto-anapati-preschool-semillas",
+      "learned": "A ridge raised over the hip roof to let hot air out."
+    },
+    {
+      "name": "Multi-Childcare Crèche",
+      "architects": "Dominique Coulon & associés",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1028605/multi-childcare-creche-dominique-coulon-and-associes",
+      "learned": "A few light boxes of different heights on a flat roof."
+    },
+    {
+      "name": "The Chapel of St. Thérèse of Lisieux",
+      "architects": "Bull O'Sullivan Architecture",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034833/the-chapel-of-st-therese-of-lisieux-bull-osullivan-architecture",
+      "learned": "An orange slot of light along the ridge of a steep chapel."
+    },
+    {
+      "name": "Pavilion in Brolo Park",
+      "architects": "CN10 architetti",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1183571/pavilion-in-brolo-park-cn10-architetti",
+      "learned": "A square box rising through the ridge, one face sloped with panels."
+    }
+  ],
+  "check": [
+    {
+      "measure": "lantern_count",
+      "min": 1,
+      "what_zh": "屋顶上有采光塔或抬起的屋脊"
+    }
+  ],
+  "conflicts_with": [
+    "sawtooth-north-lights",
+    "planted-roof-terrace",
+    "folded-plate-roof"
+  ],
+  "variants_missing": [
+    {
+      "op": "roof_lantern.over_part",
+      "what": "a lantern over a named part (the hall) of the building, not only centre, ridge, scattered or place",
+      "cases": 1
+    }
+  ]
+}

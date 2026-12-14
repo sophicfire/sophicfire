@@ -1,0 +1,144 @@
+{
+ "id": "a_sun_02_window_wall_ratio",
+ "judgement": true,
+ "prompt": "An office block 24000 x 12000 from the origin (+Y is north), one storey: its outer walls one closed solid 300 thick and 3600 high on z 0. Openings are rectangular holes cut right through the wall solid (a door from the floor up, a window above a sill). Cut windows so that the window-to-wall ratio (window area over the whole facade's area, windows included) is 0.35 to 0.50 on the south facade, 0.15 to 0.25 on the north, and above 0 but at most 0.10 on the east and on the west.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "walls 24000 x 12000 x 3600",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     24000,
+     12000,
+     3600
+    ],
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "tol": 1
+   }
+  ],
+  "wwr": [
+   {
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "facing": "S",
+    "ratio": [
+     0.35,
+     0.5
+    ]
+   },
+   {
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "facing": "N",
+    "ratio": [
+     0.15,
+     0.25
+    ]
+   },
+   {
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "facing": "E",
+    "ratio": [
+     0.001,
+     0.1
+    ]
+   },
+   {
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "facing": "W",
+    "ratio": [
+     0.001,
+     0.1
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 24000,12000,0 3600",
+  "Box 300,300,-10 23700,11700,-10 3620",
+  "Box 1000,-10,900 4000,310,900 2000",
+  "Box 4800,-10,900 7800,310,900 2000",
+  "Box 8600,-10,900 11600,310,900 2000",
+  "Box 12400,-10,900 15400,310,900 2000",
+  "Box 16200,-10,900 19200,310,900 2000",
+  "Box 20000,-10,900 23000,310,900 2000",
+  "Box 2000,11690,900 4000,12010,900 2000",
+  "Box 8000,11690,900 10000,12010,900 2000",
+  "Box 14000,11690,900 16000,12010,900 2000",
+  "Box 20000,11690,900 22000,12010,900 2000",
+  "Box -10,5250,1000 310,6750,1000 1500",
+  "Box 23690,5250,1000 24010,6750,1000 1500",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

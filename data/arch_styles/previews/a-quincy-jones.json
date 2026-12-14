@@ -1,0 +1,13 @@
+{
+ "id": "a-quincy-jones",
+ "hash": "0da72f08e33b7cfa",
+ "name": "A. Quincy Jones",
+ "name_zh": "A·昆西·琼斯",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit a-quincy-jones: 4 of 4 pass\n  pass roof_pitch 8.21 (at least 5, at most 20) - low gable roofs\n  pass court_share 0.0328 (at least 0.03) - an open atrium\n  pass eave_overhang 1.4 (at least 1) - deep eaves\n  pass window_ratio 0.558 (at least 0.3) - glass end walls\n",
+ "seconds": 0.029999999999999999
+}

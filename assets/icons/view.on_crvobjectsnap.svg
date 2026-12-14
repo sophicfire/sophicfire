@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OnCrv: a blue curve (the one picked), the marker on it with two small arrows along it (docs/commands/osnap_oneshot.md) -->
+  <path d="M2.5 16 C7 4 15 22 21.5 8" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 6.6 L7.6 5.6 L8 8.3 M15.6 19.5 L16.4 16.9 L18.8 18.1" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.5" y="10.0" width="5" height="5" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6"/>
+</svg>

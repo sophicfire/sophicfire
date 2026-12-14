@@ -1,0 +1,302 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "mesh.delaunay_edges",
+  "trees.item"
+ ],
+ "case_global": 16651,
+ "seed": 1,
+ "shrink_tries": 17,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 2,
+     "kind": "mesh.delaunay_edges",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    },
+    {
+     "id": 7,
+     "kind": "trees.item",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Connectivity",
+     "to": 7,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "grid.hex",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Plane": [
+       {
+        "n": 1.0
+       }
+      ],
+      "Size": [
+       {
+        "t": ""
+       }
+      ],
+      "Extent X": [
+       {
+        "b": true
+       }
+      ],
+      "Extent Y": [
+       {
+        "i": -100000
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "mesh.delaunay_edges",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         -1e-09,
+         0.001,
+         0
+        ]
+       }
+      ],
+      "Plane": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "curve.pull",
+     "x": 440,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 4,
+     "kind": "curve.blend.pt",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Curve A": [
+       {
+        "n": 100.0
+       }
+      ],
+      "Point": [
+       {
+        "p": [
+         0.0,
+         0.001,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Point": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 5,
+     "kind": "number",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "sets.text.trim",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Text": [
+       {
+        "t": ""
+       }
+      ],
+      "Start": [
+       {
+        "b": false
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "trees.item",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Path": [
+       {
+        "t": "a b"
+       }
+      ]
+     }
+    },
+    {
+     "id": 8,
+     "kind": "curve.circle.fit",
+     "x": 1540,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         -1.0,
+         -1e+300,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 9,
+     "kind": "shape.helicoid",
+     "x": 1760,
+     "y": 0,
+     "preview": false,
+     "mods": {
+      "in": {
+       "V Count": [
+        "flatten"
+       ]
+      }
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Cells",
+     "to": 3,
+     "in": "Curve"
+    },
+    {
+     "from": 1,
+     "out": "Cells",
+     "to": 3,
+     "in": "Surface"
+    },
+    {
+     "from": 2,
+     "out": "Edges",
+     "to": 4,
+     "in": "Curve A"
+    },
+    {
+     "from": 1,
+     "out": "Cells",
+     "to": 4,
+     "in": "Curve B"
+    },
+    {
+     "from": 4,
+     "out": "Deviation",
+     "to": 5,
+     "in": "Value"
+    },
+    {
+     "from": 2,
+     "out": "Connectivity",
+     "to": 7,
+     "in": "Path"
+    },
+    {
+     "from": 5,
+     "out": "Value",
+     "to": 7,
+     "in": "Wrap"
+    },
+    {
+     "from": 8,
+     "out": "Deviation",
+     "to": 9,
+     "in": "Size"
+    },
+    {
+     "from": 7,
+     "out": "Item",
+     "to": 9,
+     "in": "Mesh"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 5,
+    "input": "Value",
+    "v": "inf"
+   },
+   {
+    "node": 7,
+    "input": "Wrap",
+    "v": "empty"
+   },
+   {
+    "node": 9,
+    "input": "Turns",
+    "v": "nans"
+   },
+   {
+    "node": 9,
+    "input": "Rise",
+    "v": "nan"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OrthoAngle (batch 17): rays from a white point at 0, 30, 60 and 90 degrees (ink), the 30-degree one in blue with an arc -->
+  <path d="M4.5 19.5 H21 M4.5 19.5 V3 M4.5 19.5 L12.75 5.2" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" opacity="0.6"/>
+  <path d="M4.5 19.5 L18.8 11.25" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M12.5 19.5 A8 8 0 0 0 11.43 15.5" fill="none" stroke="#1F6FEB" stroke-width="1.25"/>
+  <rect x="3" y="18" width="3" height="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

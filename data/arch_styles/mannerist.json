@@ -1,0 +1,74 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "mannerist",
+  "parent": "renaissance",
+  "about": {
+    "name": "Mannerism",
+    "name_zh": "手法主义",
+    "period": "c. 1520 - 1600",
+    "region": "Italy",
+    "summary": "Renaissance grammar used against itself: columns squeezed into recesses, keystones slipping, broken pediments, giant orders and tension.",
+    "summary_zh": "故意“用错”的文艺复兴语法：柱子塞进壁龛，拱心石下滑，断开的山花，巨柱式，带着紧张感。",
+    "principles": [
+      "Knowing the rules well enough to bend them: elements appear in unexpected places or sizes.",
+      "Giant orders spanning several storeys; columns recessed into the wall instead of standing out.",
+      "Broken and nested pediments, oversized keystones, rustication creeping over columns.",
+      "Ambiguity and tension rather than calm balance."
+    ],
+    "architects": [
+      "Michelangelo Buonarroti",
+      "Giulio Romano",
+      "Baldassare Peruzzi",
+      "Giacomo Barozzi da Vignola",
+      "Bartolomeo Ammannati"
+    ],
+    "keywords": ["mannerist", "mannerism", "giant order", "broken pediment", "手法主义", "巨柱式", "断山花"],
+    "related": ["renaissance", "baroque"],
+    "works": [
+      {
+        "name": "Palazzo Te",
+        "year": "1524-1534",
+        "place": "Mantua, Italy",
+        "features": [
+          "triglyphs that seem to slip out of the frieze",
+          "heavy rustication round smooth surfaces",
+          "playful breaking of rules"
+        ]
+      },
+      {
+        "name": "Laurentian Library vestibule",
+        "year": "1524-1559",
+        "place": "Florence, Italy",
+        "features": [
+          "paired columns sunk into the wall",
+          "a stair that pours down like lava",
+          "blind windows with tapering frames"
+        ]
+      },
+      {
+        "name": "Campidoglio palaces",
+        "year": "1538 onward",
+        "place": "Rome, Italy",
+        "features": ["a giant Corinthian order binding two storeys", "a trapezoid square around an oval pavement"],
+        "overrides": {
+          "composition": {"ends": "piers"},
+          "elements": {"list": ["pilaster", "corinthian", "cornice", "balustrade", "window-surround"]}
+        }
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "composition": {
+    "window_arch": "none",
+    "ends": "piers",
+    "cornice": 1.3
+  },
+  "elements": {
+    "list": ["pilaster", "corinthian", "cornice", "balustrade", "window-surround", "quoins"],
+    "_gaps": ["broken and nested pediments", "columns recessed into the wall", "dropped keystones"]
+  },
+  "materials": {
+    "wall": {"name": "stucco and stone", "colour": "#d3c29e"},
+    "base": {"name": "heavy rustication", "colour": "#9e8b69"}
+  }
+}

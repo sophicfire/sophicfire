@@ -1,0 +1,121 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "pierced",
+ "about": {
+  "name": "Pierced work",
+  "name_zh": "镂空（锯花）",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "techniques",
+  "region": "worldwide",
+  "aliases": [
+   "pierced",
+   "fretwork",
+   "openwork",
+   "镂空",
+   "锯花",
+   "透雕"
+  ],
+  "summary": "A flat sheet sawn through in a ring of petal openings and small round holes, the cut edges plain.",
+  "summary_zh": "一张平片锯穿，开出一圈花瓣形的孔和小圆孔，切边素净。",
+  "features": [
+   "a flat sheet cut through: petal openings round the middle",
+   "a ring of small round holes",
+   "plain cut edges: no beads, no wire",
+   "flat, one level"
+  ],
+  "features_zh": [
+   "平片锯穿：中间一圈花瓣形的孔",
+   "一圈小圆孔",
+   "切边素净：没有珠，没有丝",
+   "平的，一层"
+  ],
+  "principles": [
+   "The pattern is what is cut away.",
+   "One flat sheet, its edges left clean."
+  ],
+  "references": [
+   "Sawn openwork in sheet metal across many traditions (references only)"
+  ],
+  "keywords": [
+   "pierced",
+   "fretwork",
+   "openwork",
+   "镂空",
+   "锯花"
+  ],
+  "related": [
+   "filigree",
+   "inlay"
+  ],
+  "differs_from": [
+   "against filigree: holes in a flat sheet, not wire curls",
+   "against inlay: cut through, not drawn flush",
+   "against repousse: flat and open"
+  ],
+  "differs_from_zh": [
+   "对花丝：平片上的孔，不是丝卷",
+   "对金银错：切穿，不是齐平地画",
+   "对锤揲：平而通透"
+  ],
+  "principles_zh": [
+   "图案就是切掉的部分。",
+   "一块平片，边干净利落。"
+  ],
+  "typical": [
+   "pendants and brooches 20-40 mm, cuffs, earrings; sheet 0.6-1 mm, bars 0.5-0.8 mm"
+  ],
+  "typical_zh": [
+   "20–40 毫米的吊坠和胸针、宽镯、耳饰；片厚 0.6–1 毫米，梁 0.5–0.8 毫米"
+  ],
+  "materials": [
+   "gold or silver sheet, sawn with a jeweller's saw"
+  ],
+  "materials_zh": [
+   "金片或银片，用首饰锯锯出"
+  ]
+ },
+ "piece": {
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 0.8,
+    "holes": "fret",
+    "count": 8,
+    "keep": 0.22
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "open_share",
+    "min": 0.2,
+    "what": "cut through: at least a fifth of the outline open",
+    "what_zh": "锯穿：轮廓里 ≥ 1/5 是空的"
+   },
+   {
+    "measure": "wire_share",
+    "max": 0.0,
+    "what": "no wire",
+    "what_zh": "没有丝"
+   },
+   {
+    "measure": "bead_share",
+    "max": 0.0,
+    "what": "no beads",
+    "what_zh": "没有珠"
+   },
+   {
+    "measure": "relief_share",
+    "max": 0.0,
+    "what": "flat: nothing raised",
+    "what_zh": "平：没有凸起"
+   }
+  ]
+ }
+}

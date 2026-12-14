@@ -1,0 +1,16 @@
+{
+ "id": "kiyonori-kikutake",
+ "hash": "cc4ad665cf08eb1c",
+ "name": "Kiyonori Kikutake",
+ "name_zh": "菊竹清训",
+ "mass": "slab",
+ "made": true,
+ "passed": 1,
+ "total": 3,
+ "misses": [
+  "lattice_share: 0, needs at least 0.3 (0.3 short)",
+  "eave_overhang: 0, needs at least 1.5 (1.5 short)"
+ ],
+ "fit": "style_fit kiyonori-kikutake: 1 of 3 pass\n  pass pilotis 1 (at least 0.5) - the mass lifted on giant legs\n  FAIL lattice_share 0 (at least 0.3) - a screen of precast slats; 0, needs at least 0.3 (0.3 short)\n  FAIL eave_overhang 0 (at least 1.5) - a heavy roof overhang; 0, needs at least 1.5 (1.5 short)\n",
+ "seconds": 0.040000000000000001
+}

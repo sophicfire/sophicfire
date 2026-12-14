@@ -1,0 +1,16 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FlatPanels (Sophicfire's own): a bent sheet made of nine flat plates of three kinds, a gap between each -->
+  <g stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M2.4 6.4 L7.6 4 L7.6 9 L2.4 11.2 Z" fill="#0E9AA7"/>
+    <path d="M9.2 3.6 L14.8 3.6 L14.8 8.6 L9.2 8.6 Z" fill="#CFEBEE"/>
+    <path d="M16.4 4 L21.6 6.4 L21.6 11.2 L16.4 9 Z" fill="#0E9AA7"/>
+    <path d="M2.4 12.8 L7.6 10.6 L7.6 15.2 L2.4 17.2 Z" fill="#F0A93B"/>
+    <path d="M9.2 10.2 L14.8 10.2 L14.8 14.8 L9.2 14.8 Z" fill="#0E9AA7"/>
+    <path d="M16.4 10.6 L21.6 12.8 L21.6 17.2 L16.4 15.2 Z" fill="#CFEBEE"/>
+    <path d="M9.2 16.4 L14.8 16.4 L14.8 20.8 L9.2 20.8 Z" fill="#F0A93B"/>
+    <path d="M2.4 18.8 L7.6 16.8 L7.6 21 L2.4 22.4 Z" fill="#CFEBEE"/>
+    <path d="M16.4 16.8 L21.6 18.8 L21.6 22.4 L16.4 21 Z" fill="#0E9AA7"/>
+  </g>
+</svg>

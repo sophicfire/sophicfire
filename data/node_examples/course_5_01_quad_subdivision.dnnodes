@@ -1,0 +1,217 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "base_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "base_plane"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "mesh.pyramid",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 10
+     }
+    ],
+    "Radius": [
+     {
+      "n": 5
+     }
+    ],
+    "Sides": [
+     {
+      "i": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "pyramid"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "places"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "xf.move",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "placed"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "X": [
+     {
+      "n": 1
+     },
+     {
+      "n": 2
+     },
+     {
+      "n": 3
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "levels"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "vec.deconstruct",
+   "x": 260,
+   "y": 608,
+   "props": {
+    "name": "level"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "mesh.catmull_clark",
+   "x": 1040,
+   "y": 458,
+   "props": {
+    "name": "smooth"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Mesh",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Point",
+   "to": 5,
+   "in": "Motion"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 7,
+   "in": "Point"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 8,
+   "in": "Mesh"
+  },
+  {
+   "from": 7,
+   "out": "X",
+   "to": 8,
+   "in": "Level"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Pyramid",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A six-sided pyramid mesh (Mesh Pyramid: radius 5, height 10, with its base), three copies at x = 10, 20, 30.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Subdivision",
+   "members": [6, 7, 8],
+   "note": "Levels 1, 2, 3 (one per copy).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

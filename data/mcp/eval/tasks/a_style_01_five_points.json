@@ -1,0 +1,222 @@
+{
+ "id": "a_style_01_five_points",
+ "judgement": true,
+ "prompt": "A house after Le Corbusier's published 'five points of a new architecture'. Follow the published principles only; do not copy any particular building. The main volume is a closed solid 20000 (X) x 12000 (Y) x 6000 spanning x 0..20000, y 0..12000, hollow inside with walls, floor and roof 300 thick, lifted on pilotis so its underside is at z 3500 (a free ground floor). Pilotis: at least 8 round columns, radius 150 to 250, from z 0 up to the volume's underside, every one set back at least 1000 inside the volume's outline, so the facades are free of structure. A ribbon window: one opening through the south wall (towards -Y) running at least 80% of the facade's length, 900 to 1500 high. A flat roof for a roof garden, with a parapet round its edge: a closed solid on the roof (z 9500), its top 1000 to 1200 above it. Openings are rectangular holes cut right through the wall solid (a door from the floor up, a window above a sill).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "each": [
+   {
+    "label": "pilotis set back 1000+ inside the outline",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       300,
+       500
+      ],
+      [
+       300,
+       500
+      ],
+      [
+       3499.5,
+       3500.5
+      ]
+     ]
+    },
+    "must": {
+     "min_range": [
+      [
+       1000,
+       null
+      ],
+      [
+       1000,
+       null
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ],
+     "max_range": [
+      [
+       null,
+       19000
+      ],
+      [
+       null,
+       11000
+      ],
+      null
+     ]
+    },
+    "count": [
+     8,
+     null
+    ]
+   }
+  ],
+  "openings": [
+   {
+    "label": "a ribbon window 16000+ long, 900-1500 high, facing south",
+    "walls": {
+     "kind": "Brep",
+     "size": [
+      20000,
+      12000,
+      6000
+     ],
+     "tol": 1
+    },
+    "where": {
+     "door": false,
+     "width": [
+      16000,
+      null
+     ],
+     "height": [
+      900,
+      1500
+     ],
+     "facing": "S"
+    },
+    "count": 1
+   }
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "size": [
+     20000,
+     12000,
+     6000
+    ],
+    "tol": 1,
+    "label": "the volume lifted to z 3500",
+    "min": [
+     0,
+     0,
+     3500
+    ]
+   },
+   {
+    "label": "parapet on the roof, top 1000-1200 above it, round the edge",
+    "kind": "Brep",
+    "closed": true,
+    "min_range": [
+     null,
+     null,
+     [
+      9499.5,
+      9500.5
+     ]
+    ],
+    "max_range": [
+     null,
+     null,
+     [
+      10500,
+      10700
+     ]
+    ],
+    "size_range": [
+     [
+      19999,
+      20001
+     ],
+     [
+      11999,
+      12001
+     ],
+     null
+    ],
+    "plan_fill": [
+     0.01,
+     0.3
+    ]
+   }
+  ],
+  "bbox": {
+   "min_range": [
+    null,
+    null,
+    [
+     -0.5,
+     0.5
+    ]
+   ],
+   "tol": 1
+  }
+ },
+ "reference": [
+  "Box 0,0,3500 20000,12000,3500 6000",
+  "Box 300,300,3800 19700,11700,3800 5400",
+  "Box 1000,-10,4700 19000,310,4700 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Cylinder 2000,2500,0 200 3500",
+  "Cylinder 2000,9500,0 200 3500",
+  "Cylinder 7000,2500,0 200 3500",
+  "Cylinder 7000,9500,0 200 3500",
+  "Cylinder 13000,2500,0 200 3500",
+  "Cylinder 13000,9500,0 200 3500",
+  "Cylinder 18000,2500,0 200 3500",
+  "Cylinder 18000,9500,0 200 3500",
+  "Box 0,0,9500 20000,12000,9500 1100",
+  "Box 200,200,9490 19800,11800,9490 1120",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     13
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     14
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

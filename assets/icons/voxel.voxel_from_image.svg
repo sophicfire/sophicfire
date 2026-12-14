@@ -1,0 +1,18 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- VoxelFromImage (DNURBS's own): a small picture (a hill and a sun) at the top left, a blue arrow, and blocks standing at the bottom right -->
+  <rect x="1.5" y="1.5" width="9" height="8" rx="0.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2"/>
+  <path d="M1.5 9.5 L5 5.5 L7.5 7.5 L10.5 4.5 V9.5 Z" fill="#7DB35A"/>
+  <circle cx="4.2" cy="4" r="1.1" fill="#F2B233"/>
+  <path d="M6 11.5 V15 H9.5 M7.8 13.2 L9.5 15 L7.8 16.8" fill="none" stroke="#1F6FEB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.50 8.90 L19.62 10.70 L16.50 12.50 L13.38 10.70 Z" fill="#7FD3C8" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M13.38 10.70 L16.50 12.50 L16.50 16.10 L13.38 14.30 Z" fill="#3FA99C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M19.62 10.70 L16.50 12.50 L16.50 16.10 L19.62 14.30 Z" fill="#2C7F75" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M16.50 5.30 L19.62 7.10 L16.50 8.90 L13.38 7.10 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M13.38 7.10 L16.50 8.90 L16.50 12.50 L13.38 10.70 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M19.62 7.10 L16.50 8.90 L16.50 12.50 L19.62 10.70 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M19.62 10.70 L22.74 12.50 L19.62 14.30 L16.50 12.50 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M16.50 12.50 L19.62 14.30 L19.62 17.90 L16.50 16.10 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M22.74 12.50 L19.62 14.30 L19.62 17.90 L22.74 16.10 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BackgroundBitmap: a picture (hills and a sun) lying behind a dashed construction grid -->
+  <rect x="3.5" y="4.5" width="17" height="15" rx="1" fill="#EEF3F8" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M3.5 17 L9 11.5 L13 15 L16 12.5 L20.5 16.5" fill="none" stroke="#7FA2C4" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="16" cy="8.5" r="1.6" fill="#E8A93A"/>
+  <path d="M8.5 4.5 V19.5 M14.5 4.5 V19.5 M3.5 12.5 H20.5" stroke="#2B2F36" stroke-width="0.9" stroke-dasharray="1.5 1.5"/>
+</svg>

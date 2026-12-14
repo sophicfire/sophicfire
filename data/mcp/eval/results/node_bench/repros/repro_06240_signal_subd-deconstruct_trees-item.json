@@ -1,0 +1,194 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "subd.deconstruct",
+  "trees.item"
+ ],
+ "case_global": 6240,
+ "seed": 1,
+ "shrink_tries": 14,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 5,
+     "kind": "subd.deconstruct",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "trees.item",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 5,
+     "out": "Faces",
+     "to": 6,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "math.power",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 2,
+     "kind": "annot.angle",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Point A": [
+       {
+        "p": [
+         1000000000.0,
+         0.0,
+         0
+        ]
+       }
+      ],
+      "Point B": []
+     }
+    },
+    {
+     "id": 3,
+     "kind": "content.filter",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Filter": [
+       {
+        "t": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "gate.or3",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": []
+     }
+    },
+    {
+     "id": 5,
+     "kind": "subd.deconstruct",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "trees.item",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Path": [
+       {
+        "t": ""
+       }
+      ],
+      "Wrap": [
+       {
+        "n": 1000000000.0
+       },
+       {
+        "n": 10.0
+       },
+       {
+        "n": -1e-09
+       },
+       {
+        "n": 1000000000.0
+       },
+       {
+        "n": -1e-09
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "maths.truncate",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Numbers": [
+       {
+        "n": -1.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 8,
+     "kind": "trees.path.deconstruct",
+     "x": 1540,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Result",
+     "to": 2,
+     "in": "Point A"
+    },
+    {
+     "from": 1,
+     "out": "Result",
+     "to": 2,
+     "in": "Offset"
+    },
+    {
+     "from": 3,
+     "out": "Content",
+     "to": 5,
+     "in": "SubD"
+    },
+    {
+     "from": 5,
+     "out": "Faces",
+     "to": 6,
+     "in": "Path"
+    },
+    {
+     "from": 5,
+     "out": "Faces",
+     "to": 8,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ }
+}

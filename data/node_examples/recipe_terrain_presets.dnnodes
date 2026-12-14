@@ -1,0 +1,235 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "seed"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "terrain.preset",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Cell": [
+     {
+      "n": 2
+     }
+    ],
+    "Contours": [
+     {
+      "n": 4
+     }
+    ],
+    "Corner": [
+     {
+      "p": [0, 0, 0]
+     }
+    ],
+    "Height": [
+     {
+      "n": 22
+     }
+    ],
+    "Preset": [
+     {
+      "t": "hills"
+     }
+    ],
+    "Size": [
+     {
+      "n": 160
+     }
+    ]
+   },
+   "props": {
+    "metres": "Size,Height,Cell,Contours,Corner",
+    "name": "hills"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "terrain.preset",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Cell": [
+     {
+      "n": 2
+     }
+    ],
+    "Contours": [
+     {
+      "n": 4
+     }
+    ],
+    "Corner": [
+     {
+      "p": [180, 0, 0]
+     }
+    ],
+    "Height": [
+     {
+      "n": 22
+     }
+    ],
+    "Preset": [
+     {
+      "t": "valley"
+     }
+    ],
+    "Size": [
+     {
+      "n": 160
+     }
+    ]
+   },
+   "props": {
+    "metres": "Size,Height,Cell,Contours,Corner",
+    "name": "valley"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "terrain.preset",
+   "x": 260,
+   "y": 300,
+   "values": {
+    "Cell": [
+     {
+      "n": 2
+     }
+    ],
+    "Contours": [
+     {
+      "n": 4
+     }
+    ],
+    "Corner": [
+     {
+      "p": [0, 180, 0]
+     }
+    ],
+    "Height": [
+     {
+      "n": 22
+     }
+    ],
+    "Preset": [
+     {
+      "t": "island"
+     }
+    ],
+    "Size": [
+     {
+      "n": 160
+     }
+    ]
+   },
+   "props": {
+    "metres": "Size,Height,Cell,Contours,Corner",
+    "name": "island"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "terrain.preset",
+   "x": 260,
+   "y": 450,
+   "values": {
+    "Cell": [
+     {
+      "n": 2
+     }
+    ],
+    "Contours": [
+     {
+      "n": 4
+     }
+    ],
+    "Corner": [
+     {
+      "p": [180, 180, 0]
+     }
+    ],
+    "Height": [
+     {
+      "n": 22
+     }
+    ],
+    "Preset": [
+     {
+      "t": "river"
+     }
+    ],
+    "Size": [
+     {
+      "n": 160
+     }
+    ]
+   },
+   "props": {
+    "metres": "Size,Height,Cell,Contours,Corner",
+    "name": "river"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 2,
+   "in": "Seed"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 3,
+   "in": "Seed"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Seed"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 5,
+   "in": "Seed"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Four presets",
+   "members": [1, 2, 3, 4, 5],
+   "note": "hills, valley, island and river (a meandering river in its valley); Size, Height and Cell on each node.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

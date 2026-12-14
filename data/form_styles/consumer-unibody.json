@@ -1,0 +1,101 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): one-piece consumer electronics. Methods only, in our own words; no product's shape, dimensions or brand.",
+  "id": "consumer-unibody",
+  "parent": "neutral",
+  "about": {
+    "name": "One-piece consumer electronics",
+    "name_zh": "消费电子一体成型",
+    "aliases": ["unibody", "one-piece", "machined from one block", "一体成型", "整块切出", "消费电子"],
+    "family": "hard-surface",
+    "period": "2000s-",
+    "summary": "A slab that looks cut from one block: one big soft radius over every edge, a flush face set into the top, and one hairline parting line of even width.",
+    "summary_zh": "像从一整块料里切出来的扁块：每条边同一个大而软的圆角，顶面嵌一块齐平的面，侧面一条等宽的细缝。",
+    "features": [
+      "a thin slab, under a third as thick as it is wide",
+      "one big radius wraps every edge like a bar of soap: a single tier",
+      "a large nearly flush face on top, a thin border round it",
+      "a hairline round the side at mid-thickness",
+      "nothing stands out: no buttons, no holes"
+    ],
+    "features_zh": [
+      "很薄的扁板，厚度不到宽度的三分之一",
+      "一个大半径像肥皂一样包住所有边：只有一级",
+      "顶面一块几乎齐平的大面，四周一条细边",
+      "侧面厚度中间一条发丝缝绕一圈",
+      "什么都不凸出：没有按钮、没有孔"
+    ],
+    "principles": [
+      "One body, no visible fixings: the form reads as a single piece of material.",
+      "One radius for every edge, large and continuous (curvature-continuous where it can be), so the light slides round without a break.",
+      "Seams are hairlines of the same width all round, placed on the side at the half, never on the face one looks at.",
+      "The top carries one flush face with a narrow even border: the working surface, nothing raised.",
+      "Thin and flat: the slab is many times wider than it is thick."
+    ],
+    "references": ["contemporary consumer electronics design"],
+    "keywords": ["unibody", "one piece", "consumer electronics", "slab", "big radius", "G2", "hairline", "flush", "一体", "电子", "扁", "大圆角", "细缝"],
+    "related": ["restrained-industrial", "dieter-rams", "automotive-surface"],
+    "differs_from": [
+      "against restrained-industrial: there a thick block with radii stepping down in tiers and a panel pressed in deep; here a thin slab under one big radius, the top face flush, only a hairline round it.",
+      "against dieter-rams: there a crisp low box with a grid of holes and buttons; here nothing stands out or goes in.",
+      "against automotive-surface: there a long body with crisp feature lines drawn in toward one end; here an even slab with no line but the hairline."
+    ],
+    "works": [
+      {"name": "Machined-aluminium laptops and tablets (2000s-)", "by": "contemporary consumer electronics", "features": ["the case milled from one billet, so no edge needs a joint", "one large radius round the plan, the glass face set flush"]},
+      {"name": "Pocket music players (2000s)", "by": "contemporary consumer electronics", "features": ["a polished one-piece back curving into the front at a single radius"]}
+    ],
+    "sources": ["public talks and interviews on unibody manufacturing", "design press on milled aluminium enclosures"]
+  },
+  "massing": {
+    "base": "box",
+    "proportion": [3.2, 2.2, 0.55],
+    "strength": 0.5,
+    "direction": "long",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "slab", "note": "toward a wide thin slab"},
+      {"op": "fillet", "name": "one radius", "on": "vertical", "size": 0.9, "note": "the plan's corners: the big radius"},
+      {"op": "fillet", "name": "soft rims", "on": "remaining", "size": 0.42, "note": "every other edge soft, close to half the thickness"},
+      {"op": "groove", "name": "hairline", "axis": "short", "at": 0.5, "count": 1, "width": 0.018, "depth": 0.02, "finish": "none", "note": "one hairline of even width round the side"},
+      {"op": "recess", "name": "flush face", "on": "top", "depth": 0.025, "margin": 0.07, "optional": true, "note": "the working face set into the top, a narrow even border"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0,
+    "kind": "fillet",
+    "tiers": 1,
+    "first": 0.42,
+    "ratio": 1,
+    "min_radius": 0.3,
+    "continuity": "G2"
+  },
+  "seams": {
+    "density": "sparse",
+    "direction": "outline",
+    "width": 0.018,
+    "depth": 0.02,
+    "zone": "one",
+    "details": ["panel"]
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "satin",
+    "texture": "brushed",
+    "colour": "#b8bcc2",
+    "prompt": "bead-blasted anodised aluminium, a flush dark glass face, soft gradient light sliding round one big radius, product shot on a pale ground"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "hand"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "fillet_tiers", "max": 2, "what": "one big radius (a smaller second at most): no stepped tiers", "what_zh": "一级大圆角（最多再一级），不分很多级"},
+      {"measure": "max_radius", "min": 0.35, "what": "the radius is big against the thickness", "what_zh": "圆角相对厚度很大"},
+      {"measure": "hard_edge_share", "max": 0.12, "what": "almost no hard edge", "what_zh": "几乎没有硬边"},
+      {"measure": "flatness", "min": 2.5, "what": "a thin slab", "what_zh": "薄的扁块"},
+      {"measure": "fillet_share", "min": 0.3, "what": "soft all over: much of the surface is the one radius", "what_zh": "到处是软的：大部分表面是那一级圆角"}
+    ]
+  }
+}

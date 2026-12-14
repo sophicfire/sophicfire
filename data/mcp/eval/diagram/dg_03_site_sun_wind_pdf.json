@@ -1,0 +1,117 @@
+{
+ "id": "dg_03_site_sun_wind_pdf",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "分析这块场地：两栋新楼叫 Tower A 和 Tower B，其余体量是周边。按 3 月 21 日上午 10 点的日照和 6 m/s 的西南风，出日照、日照时数、风、视线四张分析图，导出 PDF 到 {OUT}/site_analysis.pdf。",
+ "setup": [
+  "Box 0,0,0 24000,18000,0 45000",
+  "Box 34000,6000,0 52000,30000,0 27000",
+  "Box -30000,-6000,0 -14000,30000,0 18000",
+  "Box 0,42000,0 30000,58000,0 24000",
+  "Box 40000,44000,0 70000,60000,0 15000",
+  "Box 66000,0,0 82000,34000,0 21000",
+  "Box 6000,-36000,0 46000,-22000,0 12000",
+  "Box -30000,40000,0 -12000,58000,0 30000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "name": "Tower A"
+   }
+  },
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 2,
+    "name": "Tower B"
+   }
+  }
+ ],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 600,
+ "budget": 4,
+ "expect": {
+  "calls": [
+   {
+    "tool": "diagram",
+    "args": {
+     "op": "analysis",
+     "month": 3,
+     "day": 21,
+     "hour": [
+      9.99,
+      10.01
+     ],
+     "wind_direction": [
+      200,
+      250
+     ],
+     "wind_speed": [
+      5.9,
+      6.1
+     ],
+     "ids": "~^\\[(1, 2|2, 1)\\]$"
+    },
+    "answer": "4 sheet|sheets: 4|SUN.*RADIATION|SUN.*WIND"
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/site_analysis.pdf",
+    "kind": "pdf",
+    "min_bytes": 5000
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "sun",
+     "hours",
+     "wind",
+     "sight"
+    ],
+    "month": 3,
+    "day": 21,
+    "hour": 10,
+    "wind_direction": 225,
+    "wind_speed": 6,
+    "export": "{OUT}/site_analysis.pdf"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "sun",
+     "hours",
+     "wind",
+     "sight"
+    ],
+    "month": 3,
+    "day": 21,
+    "hour": 15,
+    "wind_direction": 45,
+    "wind_speed": 6,
+    "export": "{OUT}/site_analysis.pdf"
+   }
+  }
+ ]
+}

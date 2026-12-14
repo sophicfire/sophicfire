@@ -1,0 +1,54 @@
+{
+ "id": "c63_04_lampshade_patterns",
+ "category": "cloth63",
+ "source": "card 63D (docs/commands/batch63_pattern_cloth.md)",
+ "budget": 6,
+ "time_limit": 900,
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。物体 6 是一个灯罩（四个面接成的多重曲面），要用布来做。给它出裁片：缝份 8，裁片写成 DXF 存到 {OUT}/shade.dxf，告诉我每片摊平的面积，以及加起来和灯罩面积差多少。",
+ "setup": [
+  "InterpCrv 160,0,0 175,0,110 110,0,240 Enter",
+  "SelLast",
+  "Revolve 0,0,0 0,0,1 90",
+  "SelNone",
+  "SelLast",
+  "Rotate Copy=Yes 0,0,0 90",
+  "SelNone",
+  "SelLast",
+  "Rotate Copy=Yes 0,0,0 90",
+  "SelNone",
+  "SelLast",
+  "Rotate Copy=Yes 0,0,0 90",
+  "SelNone",
+  "SelCrv",
+  "Delete",
+  "SelAll",
+  "Join",
+  "SelNone"
+ ],
+ "reference": [
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "patterns_out",
+    "from": [
+     6
+    ],
+    "allowance": 8,
+    "path": "{OUT}/shade.dxf"
+   }
+  },
+  {
+   "tool": "get_object",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  }
+ ]
+}

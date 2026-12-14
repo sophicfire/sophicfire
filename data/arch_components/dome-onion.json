@@ -1,0 +1,55 @@
+{
+  "id": "dome-onion",
+  "kind": "dome",
+  "family": "islamic",
+  "name": "Onion dome",
+  "name_zh": "洋葱形穹顶",
+  "describe": "An onion dome on a drum: swelling past the drum then drawn in to a point, a finial; the module is a foot.",
+  "describe_zh": "鼓座上的洋葱形穹顶：先鼓出鼓座再收成尖，顶饰；模数 = 1 英尺。",
+  "aliases": [
+    "onion-dome",
+    "dome",
+    "穹顶",
+    "洋葱顶"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "radius": {
+      "type": "number",
+      "default": 15,
+      "what": "its radius"
+    },
+    "drum": {
+      "type": "number",
+      "default": 8,
+      "what": "the drum's height"
+    },
+    "profile": {
+      "type": "choice",
+      "choices": [
+        "onion",
+        "pointed",
+        "hemisphere"
+      ],
+      "default": "onion",
+      "what": "its profile"
+    }
+  },
+  "instance": [
+    "radius"
+  ],
+  "recipe": {
+    "builder": "style.dome",
+    "args": {
+      "radius": "$radius",
+      "drum": "$drum",
+      "profile": "$profile"
+    }
+  }
+}

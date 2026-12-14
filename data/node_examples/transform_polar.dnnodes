@@ -1,0 +1,140 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "sf.center_box",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 1
+     }
+    ],
+    "Y": [
+     {
+      "n": 1
+     }
+    ],
+    "Z": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "box"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vector",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "out"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "xf.move",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "move"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 36
+     }
+    ],
+    "Min": [
+     {
+      "n": 2
+     }
+    ],
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "xf.array.polar",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Angle": [
+     {
+      "n": 360
+     }
+    ]
+   },
+   "props": {
+    "name": "array"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Box",
+   "to": 3,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Vector",
+   "to": 3,
+   "in": "Motion"
+  },
+  {
+   "from": 3,
+   "out": "Geometry",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 5,
+   "in": "Count"
+  }
+ ],
+ "groups": [
+  {
+   "name": "One piece",
+   "members": [1, 2, 3],
+   "note": "A box 2 x 2 x 8 at the origin, moved 10 along X.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Copies round",
+   "members": [4, 5],
+   "note": "Polar Array copies it count times over 360 degrees round the world Z axis.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

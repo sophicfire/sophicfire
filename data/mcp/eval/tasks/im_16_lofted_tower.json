@@ -1,0 +1,171 @@
+{
+ "id": "im_16_lofted_tower",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: a_fluid_01_lofted_tower",
+ "prompt": "The image {IMAGES}/im_16_lofted_tower.png shows an object, rendered by DNURBS. It is 60000 high. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the height you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [62022.631, -99236.209, 85820.368], target [0, 0, 30000], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "a_fluid_01_lofted_tower",
+  "view": "Perspective",
+  "known": {
+   "what": "height",
+   "axis": "z",
+   "value": 60000
+  },
+  "original": {
+   "size": [
+    19025.22,
+    15513.78,
+    60000
+   ],
+   "masses": 1,
+   "holes": 0,
+   "openings": 0
+  },
+  "points": "im_16_lofted_tower.points.json",
+  "file": "im_16_lofted_tower.png",
+  "camera": {
+   "eye": [
+    62022.631,
+    -99236.209,
+    85820.368
+   ],
+   "target": [
+    0.0,
+    0.0,
+    30000.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "envelope",
+     "methods": [
+      "loft"
+     ]
+    }
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    1
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "deviation": {
+    "mean": 0.02,
+    "p90": 0.05
+   },
+   "rotations": 1
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a smooth tower about 3.3 times as high as wide, its oval plan turning and narrowing as it rises",
+      "ratios": {
+       "whole.w/whole.h": 0.3
+      }
+     },
+     {
+      "level": "masses",
+      "what": "loft through four elliptical sections, each turned and smaller, capped",
+      "name": "envelope",
+      "params": {
+       "★sections": "4 ellipses"
+      },
+      "why": "the form is the sections: change one and loft again"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "Ellipse x4, Loft, Cap"
+     }
+    ]
+   }
+  },
+  "Ellipse Deformable=Yes 0,0,0 9000,0,0 0,6000,0",
+  "Ellipse Deformable=Yes 0,0,20000 8660.25,5000,20000 -3250,5629.17,20000",
+  "Ellipse Deformable=Yes 0,0,40000 4000,6928.2,40000 -4763.1,2750,40000",
+  "Ellipse Deformable=Yes 0,0,60000 0,6000,60000 -4000,0,60000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "Loft",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Cap"
+ ],
+ "wrong": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "an oval tower 60000 high"
+     },
+     {
+      "level": "masses",
+      "what": "extrude the bottom ellipse 60000 up, capped",
+      "name": "tower"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "Ellipse, ExtrudeCrv"
+     }
+    ]
+   }
+  },
+  "Ellipse 0,0,0 9000,0,0 0,6000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes 60000"
+ ],
+ "notes": "The wrong build is an extruded ellipse of the right height: a wrong forming method, and it does not turn or narrow."
+}

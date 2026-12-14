@@ -1,0 +1,137 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "filigree",
+ "about": {
+  "name": "Filigree",
+  "name_zh": "花丝",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "techniques",
+  "region": "worldwide; China, India, the Mediterranean",
+  "aliases": [
+   "filigree",
+   "wirework",
+   "花丝",
+   "累丝",
+   "掐丝"
+  ],
+  "summary": "An open lace of fine twisted wire: the outline drawn in a double wire and the field filled with curling scrolls, no sheet behind.",
+  "summary_zh": "细丝做的通透蕾丝：外轮廓用双股丝勾出，里面填满卷曲的花丝，背后没有底片。",
+  "features": [
+   "fine wire everywhere: the piece is wire, not sheet",
+   "the field filled with C and S scrolls",
+   "open: seen through between the scrolls",
+   "the outline drawn in a double wire"
+  ],
+  "features_zh": [
+   "到处是细丝：整件是丝不是片",
+   "里面填满 C 形和 S 形的卷丝",
+   "通透：卷丝之间看得穿",
+   "外轮廓用双股丝勾出"
+  ],
+  "principles": [
+   "Wire first: frame wire, then fill wire, soldered at the touching points.",
+   "Nothing behind: the light goes through."
+  ],
+  "references": [
+   "Chinese huasi (filigree) and Mediterranean, Indian and Portuguese wirework traditions (references only)"
+  ],
+  "keywords": [
+   "filigree",
+   "wire",
+   "scroll",
+   "open",
+   "花丝",
+   "累丝",
+   "掐丝"
+  ],
+  "related": [
+   "granulation",
+   "pierced"
+  ],
+  "differs_from": [
+   "against pierced: wire curls, not holes cut in a flat sheet",
+   "against granulation: wire, open, few beads",
+   "against repousse: no sheet at all",
+   "against cn-filigree-inlay: an open lace of C-scrolls, no stones crowning it",
+   "against akan-cast-gold: fine open wire, not thick cast threads on a solid dome"
+  ],
+  "differs_from_zh": [
+   "对镂空：丝的卷，不是平片上切的孔",
+   "对炸珠：丝、通透、珠少",
+   "对锤揲：完全没有片",
+   "对花丝镶嵌：通透的 C 形卷丝蕾丝，上面没有压顶的石头",
+   "对阿坎铸金：细而通透的丝，不是实心圆鼓上的粗铸线"
+  ],
+  "principles_zh": [
+   "丝优先：先框丝，再填丝，在相碰的点上焊。",
+   "背后什么也没有：光能透过去。"
+  ],
+  "typical": [
+   "pendants and brooches 20-40 mm, drop earrings, caged beads; frame wire 0.4-0.6 mm, fill wire 0.25-0.35 mm"
+  ],
+  "typical_zh": [
+   "20–40 毫米的吊坠和胸针、耳坠、镂空珠；框丝 0.4–0.6 毫米，填丝 0.25–0.35 毫米"
+  ],
+  "materials": [
+   "fine or sterling silver, 22K gold; twisted and flattened wire"
+  ],
+  "materials_zh": [
+   "纯银或 925 银、22K 金；绞丝、扁丝"
+  ]
+ },
+ "piece": {
+  "metal": "Ag925"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "oval",
+    "thickness": 0.5,
+    "holes": "open",
+    "width": 0.5
+   },
+   {
+    "move": "centre",
+    "cut": "Oval",
+    "share": 0.3,
+    "setting": "bezel",
+    "rise": 0.1
+   },
+   {
+    "move": "wire_scrolls",
+    "wire": 0.34,
+    "frame": "double"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "wire_share",
+    "min": 0.45,
+    "what": "fine wire covers at least half the front",
+    "what_zh": "细丝占正面 ≥ 一半"
+   },
+   {
+    "measure": "open_share",
+    "min": 0.2,
+    "what": "open between the wires",
+    "what_zh": "丝之间是空的"
+   },
+   {
+    "measure": "bead_share",
+    "max": 0.05,
+    "what": "few beads",
+    "what_zh": "珠子少"
+   },
+   {
+    "measure": "relief_share",
+    "max": 0.0,
+    "what": "no raised sheet",
+    "what_zh": "没有鼓起的片"
+   }
+  ]
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "id": "im_08_bridged_ring",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: a_org_10_bridged_ring",
+ "prompt": "The image {IMAGES}/im_08_bridged_ring.png shows an object, rendered by DNURBS. It is about 16000 long. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the length you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; its symmetry; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [25537.146, -26059.433, 19783.431], target [8000, 2000, 4000], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "a_org_10_bridged_ring",
+  "view": "Perspective",
+  "known": {
+   "what": "length",
+   "axis": "x",
+   "value": 16000
+  },
+  "original": {
+   "size": [
+    16000,
+    4000,
+    8000
+   ],
+   "masses": 1,
+   "holes": 1,
+   "openings": 0
+  },
+  "points": "im_08_bridged_ring.points.json",
+  "file": "im_08_bridged_ring.png",
+  "camera": {
+   "eye": [
+    25537.146,
+    -26059.433,
+    19783.431
+   ],
+   "target": [
+    8000.0,
+    2000.0,
+    4000.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "ring",
+     "methods": [
+      "subd"
+     ]
+    }
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    1
+   ],
+   "holes": [
+    1,
+    1
+   ],
+   "symmetry": {
+    "plane": "x",
+    "max": 0.02
+   },
+   "deviation": {
+    "mean": 0.04,
+    "p90": 0.1
+   },
+   "known_tol": 0.08
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a soft ring: a low base, two posts at its ends, a tube bridging them at the top; one hole through",
+      "ratios": {
+       "whole.w/whole.h": 2.0
+      }
+     },
+     {
+      "level": "masses",
+      "what": "SubD from blocks (base and two posts), then bridge the posts' inner faces at the top",
+      "name": "ring",
+      "why": "one smooth SubD; the hole comes from the bridge"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "intent subd_from_blocks, intent bridge"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "subd_from_blocks",
+    "blocks": [
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       16000,
+       4000,
+       2000
+      ]
+     },
+     {
+      "min": [
+       0,
+       0,
+       2000
+      ],
+      "max": [
+       4000,
+       4000,
+       8000
+      ]
+     },
+     {
+      "min": [
+       12000,
+       0,
+       2000
+      ],
+      "max": [
+       16000,
+       4000,
+       8000
+      ]
+     }
+    ],
+    "segments": 2
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "bridge",
+    "id": 1,
+    "from": {
+     "normal": [
+      1,
+      0,
+      0
+     ],
+     "box": {
+      "min": [
+       3000,
+       -1,
+       5000
+      ],
+      "max": [
+       5000,
+       5000,
+       8000
+      ]
+     }
+    },
+    "to": {
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "box": {
+      "min": [
+       11000,
+       -1,
+       5000
+      ],
+      "max": [
+       13000,
+       5000,
+       8000
+      ]
+     }
+    },
+    "segments": 3
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a U of soft blocks"
+     },
+     {
+      "level": "masses",
+      "what": "SubD from blocks: a base and two posts",
+      "name": "ring"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "intent subd_from_blocks"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "subd_from_blocks",
+    "blocks": [
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       16000,
+       4000,
+       2000
+      ]
+     },
+     {
+      "min": [
+       0,
+       0,
+       2000
+      ],
+      "max": [
+       4000,
+       4000,
+       8000
+      ]
+     },
+     {
+      "min": [
+       12000,
+       0,
+       2000
+      ],
+      "max": [
+       16000,
+       4000,
+       8000
+      ]
+     }
+    ],
+    "segments": 2
+   }
+  }
+ ],
+ "notes": "The wrong build has the right outline but no bridge: no hole through."
+}

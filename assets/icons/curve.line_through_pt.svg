@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- LineThroughPt: ink points scattered a little on both sides of a straight blue line fitted through them -->
+  <path d="M2.5 20.5 L21.5 3.5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="3.8" cy="16.6" r="1.7" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="10.3" cy="16.4" r="1.7" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="11.4" cy="9.4" r="1.7" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="18.4" cy="9.2" r="1.7" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+</svg>

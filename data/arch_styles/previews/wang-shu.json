@@ -1,0 +1,13 @@
+{
+ "id": "wang-shu",
+ "hash": "91399b75f153a8e9",
+ "name": "Wang Shu (Amateur Architecture Studio)",
+ "name_zh": "王澍（业余建筑工作室）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit wang-shu: 5 of 5 pass\n  pass roof_folds 4 (at least 3) - the roof breaks into several sloping planes folded against each other\n  pass roof_pitch 26.1 (at least 12, at most 40) - pitched, not flat: the folds rise at a real slope\n  pass wall_thickness 0.5 (at least 0.4) - thick masonry walls of reused tile and brick\n  pass window_ratio 0.107 (at most 0.25) - far more wall than glass\n  pass opening_variety 0.811 (at least 0.6) - openings of many sizes scattered over the wall\n",
+ "seconds": 0.02
+}

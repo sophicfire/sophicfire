@@ -1,0 +1,191 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "pt.to.numbers"
+ ],
+ "case_global": 4841,
+ "seed": 1,
+ "shrink_tries": 11,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "pt.to.numbers",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "Points",
+    "v": "emptyitem"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "pt.to.numbers",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 2,
+     "kind": "maths.sec",
+     "x": 220,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 3,
+     "kind": "sf.sphere",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Base": []
+     }
+    },
+    {
+     "id": 4,
+     "kind": "mesh.voronoi_groups",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 5,
+     "kind": "sdf.sphere",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "sdf.round",
+     "x": 1100,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 7,
+     "kind": "text.join",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Texts": [
+       {
+        "t": "a b"
+       }
+      ],
+      "Separator": [
+       {
+        "t": "{0;1}"
+       }
+      ]
+     }
+    },
+    {
+     "id": 8,
+     "kind": "curve.polygon",
+     "x": 1540,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Plane": [
+       {
+        "pl": [
+         1,
+         2,
+         3,
+         1,
+         1,
+         0,
+         0,
+         0,
+         1
+        ]
+       }
+      ],
+      "Fillet Radius": [
+       {
+        "n": -1e+300
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Numbers",
+     "to": 2,
+     "in": "Value"
+    },
+    {
+     "from": 2,
+     "out": "Result",
+     "to": 3,
+     "in": "Radius"
+    },
+    {
+     "from": 2,
+     "out": "Result",
+     "to": 4,
+     "in": "Generation 1"
+    },
+    {
+     "from": 3,
+     "out": "Sphere",
+     "to": 5,
+     "in": "Plane"
+    },
+    {
+     "from": 4,
+     "out": "Diagram 2",
+     "to": 6,
+     "in": "SDF"
+    },
+    {
+     "from": 2,
+     "out": "Result",
+     "to": 6,
+     "in": "Radius"
+    },
+    {
+     "from": 2,
+     "out": "Result",
+     "to": 8,
+     "in": "Segments"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 1,
+    "input": "Points",
+    "v": "emptyitem"
+   },
+   {
+    "node": 6,
+    "input": "Radius",
+    "v": "empty"
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "peter-behrens",
+ "hash": "657c5d64a548569b",
+ "name": "Peter Behrens",
+ "name_zh": "彼得·贝伦斯",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit peter-behrens: 4 of 4 pass\n  pass window_tall 2.2 (at least 2) - tall bays between piers\n  pass plinth_height 0.6 (at least 0.5) - on a granite base\n  pass roof_pitch 0.985 (at most 5) - a flat roof behind the gable\n  pass wall_thickness 0.5 (at least 0.5) - heavy piers and corners\n",
+ "seconds": 0
+}

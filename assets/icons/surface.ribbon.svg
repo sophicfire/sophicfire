@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Ribbon: an ink polyline; beside it a parallel blue polyline; the band between them filled light blue -->
+  <path d="M2.5 9 L9 4 L15 10 L21.5 5 L21.5 10.5 L15 15.5 L9 9.5 L2.5 14.5 Z" fill="#1F6FEB" fill-opacity="0.25" stroke="none"/>
+  <path d="M2.5 9 L9 4 L15 10 L21.5 5" fill="none" stroke="#2B2F36" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M2.5 14.5 L9 9.5 L15 15.5 L21.5 10.5" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Fabric (card 68A): a white swatch with its weave drawn as grey threads, its corner folded over, a red grain-line arrow along the warp (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M3 4 H18.6 L21 6.4 V20 H3 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.4 4.6 V19.4 M9.8 4.6 V19.4 M13.2 4.6 V19.4 M16.6 4.6 V19.4 M3.6 8 H20.4 M3.6 11.4 H20.4 M3.6 14.8 H20.4" fill="none" stroke="#C4C8CC" stroke-width="0.7"/><path d="M18.6 4 V6.4 H21 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><path d="M11.4 17.6 V7.2 M9.4 9.4 L11.4 7.2 L13.4 9.4 M9.4 15.4 L11.4 17.6 L13.4 15.4" fill="none" stroke="#E8472B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

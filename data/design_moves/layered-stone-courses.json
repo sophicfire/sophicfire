@@ -1,0 +1,88 @@
+{
+  "id": "layered-stone-courses",
+  "name": "Layered stone courses",
+  "name_zh": "叠层（层层叠起的石材）",
+  "what": "Lays the solid walls in thin stacked courses of uneven height, like layered stone.",
+  "what_zh": "实墙用高低不一的薄层叠起，像层层叠起的石头。",
+  "found_by": {
+    "effect": [
+      "墙像一层层叠起的薄石片",
+      "横向的细纹",
+      "walls of thin stacked stone layers",
+      "fine horizontal banding"
+    ],
+    "situation": [
+      "山地、温泉、博物馆",
+      "用本地石材",
+      "a mountain building, a spa or a museum",
+      "local stone"
+    ],
+    "problem": [
+      "墙面单调",
+      "想要和大地的联系",
+      "a blank wall feels empty",
+      "a tie to the earth"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "house",
+      "public",
+      "slab"
+    ],
+    "storeys": [
+      1,
+      6
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "layered_courses",
+      "spacings": [
+        0.15,
+        0.4
+      ],
+      "depth": [
+        0.03,
+        0.06
+      ],
+      "seed": "auto"
+    }
+  ],
+  "fixed": [
+    "一种石材",
+    "one stone"
+  ],
+  "pairs_with": [
+    "planted-roof-terrace",
+    "slits-of-light"
+  ],
+  "conflicts_with": [
+    "second-glass-skin"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "courses",
+      "min": 1,
+      "what": "layered courses on the walls",
+      "what_zh": "墙上有层叠的石纹"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Therme Vals",
+      "architects": "Peter Zumthor",
+      "year": 1996,
+      "learned": "Thin slabs of local stone stacked in bands of different heights make the walls feel quarried."
+    }
+  ]
+}

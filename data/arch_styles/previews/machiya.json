@@ -1,0 +1,17 @@
+{
+ "id": "machiya",
+ "hash": "814f54841a4ed206",
+ "name": "Machiya (town houses)",
+ "name_zh": "町家",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 5,
+ "misses": [
+  "storeys: 5, allows at most 1 (4 over)",
+  "columns: 0, needs at least 8 (8 short)",
+  "eave_overhang: 0.9, needs at least 1 (0.1 short)"
+ ],
+ "fit": "style_fit machiya: 2 of 5 pass\n  FAIL storeys 5 (at most 1) - one storey only; 5, allows at most 1 (4 over)\n  FAIL columns 0 (at least 8) - slender posts carrying a veranda round the rooms; 0, needs at least 8 (8 short)\n  FAIL eave_overhang 0.9 (at least 1) - deep eaves; 0.9, needs at least 1 (0.1 short)\n  pass roof_pitch 24 (at least 20, at most 40) - hip-and-gable roofs\n  pass window_ratio 0.515 (at least 0.3) - walls mostly sliding screens\n",
+ "seconds": 0.01
+}

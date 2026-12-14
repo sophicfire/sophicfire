@@ -1,0 +1,82 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "ear-cuff",
+ "family": "earrings",
+ "group": "close-relatives",
+ "about": {
+  "name": "Ear cuff",
+  "name_zh": "耳骨夹",
+  "summary": "A single open C of flat metal that clips over the ear's rim without a piercing, a line of small stones on its outer face.",
+  "summary_zh": "一只张开的 C 形扁金属，不用耳洞，夹在耳廓边上，外面一排小石。",
+  "features": [
+   "one piece, not a pair",
+   "an open C, the gap where the ear goes in",
+   "a flat wide band, no post"
+  ],
+  "features_zh": [
+   "一只，不成对",
+   "张开的 C，缺口卡耳朵",
+   "扁宽的环，没有耳针"
+  ],
+  "aliases": [
+   "cuff earring",
+   "耳夹",
+   "耳骨夹"
+  ],
+  "differs_from": [
+   "against a hoop: one, open, flat and wide, no post",
+   "against a ring: much smaller and open"
+  ]
+ },
+ "params": {
+  "metal": "18KY",
+  "diameter": 13.0,
+  "band_width": 3.2,
+  "band_thickness": 1.1,
+  "gap": 3.0,
+  "accent": 1.5
+ },
+ "parts": [
+  {
+   "part": "cuff",
+   "kind": "ear_cuff",
+   "made_by": "RingShank (flat), BooleanDifference",
+   "relation": "a flat C 3.2 wide, 1.1 thick, 13 inside, open 3 at one side"
+  },
+  {
+   "part": "stones",
+   "kind": "cuff_stones",
+   "made_by": "GemsOnCurve, Prongs (shared)",
+   "relation": "small stones along a third of its outer face"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "units",
+    "min": 1,
+    "max": 1,
+    "what": "one piece, not a pair",
+    "what_zh": "一只"
+   },
+   {
+    "measure": "band_open",
+    "min": 0.02,
+    "what": "open",
+    "what_zh": "张开"
+   },
+   {
+    "measure": "has_post",
+    "max": 0,
+    "what": "no post",
+    "what_zh": "没有耳针"
+   },
+   {
+    "measure": "inner_diameter",
+    "max": 20,
+    "what": "small: it fits an ear's rim",
+    "what_zh": "小：卡在耳廓上"
+   }
+  ]
+ }
+}

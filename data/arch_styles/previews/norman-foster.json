@@ -1,0 +1,13 @@
+{
+ "id": "norman-foster",
+ "hash": "6cde16a8888bb708",
+ "name": "Norman Foster",
+ "name_zh": "诺曼·福斯特",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit norman-foster: 4 of 4 pass\n  pass window_ratio 1 (at least 0.75) - an all-glass envelope\n  pass lattice_share 0.425 (at least 0.1) - a fine frame of mullions and blades\n  pass wall_beyond_mass 0 (at most 0.5) - nothing hung outside the envelope\n  pass roof_pitch 0.339 (at most 5) - a flat or smooth top\n",
+ "seconds": 0
+}

@@ -1,0 +1,62 @@
+{
+  "id": "entablature-classical",
+  "kind": "entablature",
+  "family": "classical",
+  "name": "Entablature",
+  "name_zh": "檐部",
+  "describe": "Architrave, frieze and cornice of an order from 48A moulding stacks, a quarter of the column high; Doric triglyphs and mutules, Ionic dentils, Corinthian modillions.",
+  "describe_zh": "柱式的檐部（额枋、檐壁、檐口），由 48A 线脚叠成，高为柱高的四分之一；多立克有三陇板，爱奥尼有齿饰，科林斯有托檐石。",
+  "aliases": [
+    "entablature",
+    "檐部"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 600,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "order": {
+      "type": "choice",
+      "choices": [
+        "tuscan",
+        "doric",
+        "ionic",
+        "corinthian",
+        "composite"
+      ],
+      "default": "ionic",
+      "what": "the order"
+    },
+    "height": {
+      "type": "number",
+      "default": 0,
+      "what": "in diameters (0: a quarter of the column)"
+    },
+    "length": {
+      "type": "number",
+      "default": 8,
+      "what": "its run"
+    },
+    "depth": {
+      "type": "number",
+      "default": 1,
+      "what": "how far back behind the architrave's face"
+    }
+  },
+  "instance": [
+    "order",
+    "length"
+  ],
+  "recipe": {
+    "builder": "style.entablature",
+    "args": {
+      "order": "$order",
+      "height": "$height",
+      "length": "$length",
+      "depth": "$depth"
+    }
+  }
+}

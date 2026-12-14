@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.curve_through (card DCUT-4): Through: the curve passes through the points clicked (red curve on the points) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M4 17 C7 4 12 4 12 12 S17 20 20 7" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="17" r="1.5" fill="#FFFFFF" stroke="#17191C" stroke-width="1"/><circle cx="12" cy="12" r="1.5" fill="#FFFFFF" stroke="#17191C" stroke-width="1"/><circle cx="20" cy="7" r="1.5" fill="#FFFFFF" stroke="#17191C" stroke-width="1"/>
+</svg>

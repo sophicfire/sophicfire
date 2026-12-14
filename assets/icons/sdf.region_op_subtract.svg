@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SDFRegion Op=Subtract (Sophicfire's own): the ball's shape scooped out of the grey slab, the ball dashed -->
+  <path d="M2 9 H6.8 A5.2 5.2 0 0 0 17.2 9 H22 V20.5 H2 Z" fill="#D5D9E0" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <circle cx="12" cy="8" r="5.2" fill="none" stroke="#F6B26B" stroke-width="1.5" stroke-dasharray="2 1.4"/>
+</svg>

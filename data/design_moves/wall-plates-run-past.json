@@ -1,0 +1,103 @@
+{
+  "id": "wall-plates-run-past",
+  "name": "Wall plates running past the mass",
+  "name_zh": "墙片伸出",
+  "what": "Stands wall plates that run on past the mass along its facades, or free in front of it.",
+  "what_zh": "立几片墙，沿着立面伸出体块之外，或者独立站在体块前面。",
+  "found_by": {
+    "effect": [
+      "几片墙从房子里伸出去，划出室外空间",
+      "墙比房子长",
+      "walls sliding out past the house into the landscape",
+      "walls longer than the house"
+    ],
+    "situation": [
+      "住宅、展馆",
+      "要把室外也组织进来",
+      "a house or pavilion",
+      "outdoor rooms made part of the plan"
+    ],
+    "problem": [
+      "房子和场地没有关系",
+      "想要一个安静的前院",
+      "the house ignores its site",
+      "a quiet walled forecourt"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "low",
+      "pavilion",
+      "slab"
+    ],
+    "storeys": [
+      1,
+      6
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "wall_plates",
+      "mode": "extend",
+      "beyond": [
+        3,
+        6
+      ],
+      "height": [
+        0.5,
+        1
+      ],
+      "count": {
+        "one_of": [
+          1,
+          2
+        ]
+      },
+      "thickness": [
+        0.3,
+        0.4
+      ]
+    }
+  ],
+  "fixed": [
+    "墙片薄而平整，不开洞",
+    "thin plain plates with no openings"
+  ],
+  "pairs_with": [
+    "thick-walls-deep-windows",
+    "slits-of-light"
+  ],
+  "conflicts_with": [
+    "second-glass-skin"
+  ],
+  "check": [
+    {
+      "measure": "wall_beyond_mass",
+      "min": 2,
+      "what": "wall plates run well past the mass",
+      "what_zh": "墙片伸出体块很远"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Barcelona Pavilion",
+      "architects": "Ludwig Mies van der Rohe",
+      "year": 1929,
+      "learned": "Free wall planes slide past the roof and lead you through: space flows between them."
+    },
+    {
+      "name": "Koshino House",
+      "architects": "Tadao Ando",
+      "year": 1984,
+      "learned": "A single wall run out from the house draws the landscape into the plan."
+    }
+  ]
+}

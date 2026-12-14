@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- WalkAbout step size small: five steps rising, the first 1 blue -->
+  <path d="M2 21.5 H22" stroke="#2B2F36" stroke-width="1.25"/><rect x="3" y="17.4" width="2.6" height="2.6" fill="#1F6FEB"/><rect x="7" y="14.8" width="2.6" height="5.2" fill="#C9CDD3"/><rect x="11" y="12.2" width="2.6" height="7.8" fill="#C9CDD3"/><rect x="15" y="9.6" width="2.6" height="10.4" fill="#C9CDD3"/><rect x="19" y="7" width="2.6" height="13" fill="#C9CDD3"/>
+</svg>

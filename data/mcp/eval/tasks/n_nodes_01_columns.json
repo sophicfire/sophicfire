@@ -1,0 +1,135 @@
+{
+ "id": "n_nodes_01_columns",
+ "category": "nodes",
+ "source": "new (batch 30)",
+ "prompt": "With nodes: columns along a line from 0,0,0 to 1000,0,0, one every 100 (both ends included): cylinders of radius 10 and length 300 standing on the points. Bake the cylinders only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 11,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     20,
+     20,
+     300
+    ],
+    "tol": 0.01,
+    "count": 11
+   }
+  ],
+  "bbox": {
+   "min": [
+    -10,
+    -10,
+    0
+   ],
+   "max": [
+    1010,
+    10,
+    300
+   ],
+   "tol": 0.01
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.line"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "End",
+    "value": "1000,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.divide.length"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Length",
+    "value": "100"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Line",
+    "to": 2,
+    "in": "Curve"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.cylinder"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Radius",
+    "value": "10"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Length",
+    "value": "300"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Points",
+    "to": 3,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ]
+   }
+  }
+ ]
+}

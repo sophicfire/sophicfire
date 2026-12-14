@@ -1,0 +1,78 @@
+{
+ "id": "l62_05_refs_shade",
+ "category": "live62",
+ "source": "card 62F (docs/commands/batch62_live_modeling.md)",
+ "budget": 7,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。物体 1 是一个窗（1200 宽、200 深、1600 高，放在原点）。在它右边做 3 个和它共用形状的副本（每个往 +x 挪 3000），以后改原来那个，副本都跟着变。只给最右边那个加一块遮阳板：在窗顶上，向外（-y 方向）挑出 600、厚 100、和窗一样宽。最后把原来那个窗加高到 2000：四个窗都要变成 2000 高，遮阳板要还在最右边那个的窗顶上。",
+ "setup": [
+  "Box 0,0,0 1200,200,0 1600"
+ ],
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Copy Reference=Yes 0,0,0 3000,0,0 6000,0,0 9000,0,0 Enter"
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Box 9000,-600,1600 10200,0,1600 100"
+   }
+  },
+  {
+   "tool": "relations",
+   "args": {
+    "op": "keep",
+    "ids": [
+     5,
+     4
+    ],
+    "relation": "contact",
+    "face_a": "bottom",
+    "face_b": "top"
+   }
+  },
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "edit_base",
+    "id": 1,
+    "on": true
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 1,
+    "faces": [
+     "top"
+    ],
+    "distance": 400,
+    "boolean": "none"
+   }
+  },
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "edit_base",
+    "id": 1,
+    "on": false
+   }
+  }
+ ]
+}

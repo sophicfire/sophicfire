@@ -1,0 +1,240 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "antoni-gaudi",
+  "parent": "art-nouveau",
+  "about": {
+    "name": "Antoni Gaudí",
+    "name_zh": "安东尼·高迪",
+    "aliases": [
+      "Gaudí",
+      "Gaudi",
+      "Antoni Gaudi",
+      "Antonio Gaudí",
+      "高迪"
+    ],
+    "period": "1883-1926",
+    "region": "Barcelona, Catalonia",
+    "summary": "Walls that undulate like rock or water, catenary arches, bone-like columns, broken-tile mosaic, sculpted chimneys on roof terraces.",
+    "summary_zh": "墙面像岩石或水波一样起伏，悬链线拱，骨头般的柱子，碎瓷片马赛克，屋顶平台上立着雕塑般的烟囱。",
+    "differs": "Walls that undulate like rock or water on every face, iron balconies, and sculpted chimneys and screens on the roof. Against Art Nouveau in general the wall itself is moulded, not ornament on a flat front; against Borromini the waves are free and organic, not geometric.",
+    "differs_zh": "每个面的墙都像岩石或水一样起伏，铁艺阳台，屋顶上是雕塑般的烟囱和挡墙。和一般新艺术比，墙本身被塑形，不是平立面上的装饰；和博罗米尼比，波是自由的、有机的，不是几何的。",
+    "principles": [
+      "Nature is the model: forms grow like trees, bones and shells; there are no straight lines in nature.",
+      "Find the structure by hanging chains: the catenary arch carries load in pure compression.",
+      "Colour and texture everywhere: broken ceramic tiles, iron, glass and rough stone.",
+      "The roof is a landscape of sculpted chimneys, vents and stair towers."
+    ],
+    "architects": [
+      "Antoni Gaudí"
+    ],
+    "keywords": [
+      "gaudi",
+      "gaudí",
+      "sagrada familia",
+      "casa mila",
+      "casa batllo",
+      "trencadis",
+      "catenary arch",
+      "高迪",
+      "圣家堂",
+      "米拉之家",
+      "巴特罗之家",
+      "碎瓷片马赛克"
+    ],
+    "related": [
+      "art-nouveau",
+      "expressionism",
+      "organic"
+    ],
+    "works": [
+      {
+        "name": "Casa Milà (La Pedrera)",
+        "year": "1912",
+        "place": "Barcelona",
+        "features": [
+          "A corner block of rippling pale stone like a quarried cliff, balconies of tangled seaweed-like iron, a roof terrace of helmeted chimney figures"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "rough pale limestone",
+              "colour": "#d8ccb3"
+            }
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.8
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "undulating_wall",
+                "name": "a stone front waving like a cliff",
+                "on": "all",
+                "amplitude": 1.5,
+                "waves": 3
+              },
+              {
+                "op": "roof_garden",
+                "name": "a roof of warrior chimneys",
+                "share": 0.4,
+                "screen": true,
+                "height": 3.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Casa Batlló",
+        "year": "1906",
+        "place": "Barcelona",
+        "features": [
+          "A remade town house: bone-like columns and mask balconies, a facade glittering with blue-green broken glass and tile, a scaled roof like a dragon's back"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "trencadís mosaic",
+              "colour": "#6f9eb0"
+            }
+          },
+          "roof": {
+            "type": "gable",
+            "pitch": 45
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "undulating_wall",
+                "name": "a front of bone-like piers",
+                "on": "front",
+                "amplitude": 0.8,
+                "waves": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sagrada Família",
+        "year": "1882-",
+        "place": "Barcelona",
+        "features": [
+          "A basilica of many tall perforated spires, branching tree-like columns inside, sculpted facades telling stories"
+        ]
+      },
+      {
+        "name": "Park Güell",
+        "year": "1914",
+        "place": "Barcelona",
+        "features": [
+          "A hillside park of rough-stone leaning viaducts, a hall of columns under a terrace edged by a long serpentine mosaic bench"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of Catalan Modernisme and studies of Gaudí's hanging-chain models (principles only)"
+    ]
+  },
+  "proportion": {
+    "ground_height": 4.4,
+    "wall": 0.6,
+    "window_shape": 1.4
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": false,
+    "vertical_align": false,
+    "cornice": 0,
+    "window_ratio": 0.4
+  },
+  "elements": {
+    "balconies": "all",
+    "balcony_depth": 0.8,
+    "_gaps": [
+      "undulating stone walls",
+      "catenary and parabolic arches",
+      "trencadís broken-tile mosaic",
+      "sculpted chimneys and stair towers on the roof",
+      "bone-like columns",
+      "perforated spires"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.9
+  },
+  "materials": {
+    "wall": {
+      "name": "pale undulating stone",
+      "colour": "#d9ccb0"
+    },
+    "trim": {
+      "name": "broken-tile mosaic",
+      "colour": "#4f8ea0"
+    },
+    "metal": {
+      "name": "forged iron",
+      "colour": "#2f2a26"
+    },
+    "balcony": {
+      "name": "forged iron",
+      "colour": "#2f2a26"
+    },
+    "prompt": "Gaudí building, rippling pale stone walls, seaweed-like iron balconies, broken-tile mosaic, sculpted chimneys on the roof, Barcelona sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "skew_share",
+        "min": 0.5,
+        "what": "walls waving off any straight line",
+        "what_zh": "墙偏离直线起伏"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.2,
+        "max": 0.5,
+        "what": "openings between the waves",
+        "what_zh": "波之间的洞口"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 5,
+        "what": "a walkable roof with sculptures",
+        "what_zh": "能走的屋顶上立着雕塑"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 1,
+        "what": "balconies standing out",
+        "what_zh": "阳台伸出"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "undulating_wall",
+        "name": "walls waving like rock or water",
+        "on": "all",
+        "amplitude": 1.2,
+        "waves": 3
+      },
+      {
+        "op": "roof_garden",
+        "name": "sculpted chimneys and screens on the roof",
+        "share": 0.3,
+        "screen": true,
+        "height": 2.5
+      },
+      {
+        "op": "floor_ledges",
+        "name": "wrought-iron balconies",
+        "depth": 0.8,
+        "thickness": 0.15
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+ "id": "a45_03_hillside_pad_trees",
+ "category": "arch45",
+ "source": "card 45G (docs/commands/batch45_plan.md)",
+ "budget": 4,
+ "time_limit": 1200,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。做一块 140 × 100 米的山坡（往北升高，平均坡度约 15%，带一点自然起伏）。在山坡中部平整出一块约 60 × 20 米的台地（挖方和填方大致平衡，挖方边坡 1:1.5、填方边坡 1:2），台地上放三栋住宅体块（每栋约 16 × 12 米、12 米高，底面落在台地上）。坡度大于 20° 的地方和台地、楼的位置不种树，其余地方按大约 8 米的间距撒树。都放进模型：地形放在图层 Terrain，三栋楼放在图层 Buildings，树放在图层 Trees。最后告诉我挖方和填方各多少立方米。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "ground",
+      "kind": "terrain.plane",
+      "set": {
+       "Corner": "0,0,0",
+       "Width": 140000,
+       "Length": 100000,
+       "Cell": 1000,
+       "Height": 8000,
+       "Grade": 0.15,
+       "Direction": 0
+      }
+     },
+     {
+      "name": "rough",
+      "kind": "terrain.noise",
+      "set": {
+       "Amplitude": 1500,
+       "Wavelength": 40000
+      }
+     },
+     {
+      "name": "pad",
+      "kind": "curve.rect",
+      "set": {
+       "Plane": "70000,50000,0",
+       "X Size": 60000,
+       "Y Size": 20000
+      }
+     },
+     {
+      "name": "level",
+      "kind": "terrain.grade"
+     },
+     {
+      "name": "h1",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "44000,44000,0",
+       "B": "60000,56000,12000"
+      }
+     },
+     {
+      "name": "h2",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "62000,44000,0",
+       "B": "78000,56000,12000"
+      }
+     },
+     {
+      "name": "h3",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "80000,44000,0",
+       "B": "96000,56000,12000"
+      }
+     },
+     {
+      "name": "houses",
+      "kind": "list"
+     },
+     {
+      "name": "sit",
+      "kind": "terrain.drape",
+      "set": {
+       "Mode": "sit",
+       "Sit": "lowest"
+      }
+     },
+     {
+      "name": "ok",
+      "kind": "terrain.mask",
+      "set": {
+       "Slope Max": 20,
+       "Distance": 3000,
+       "Falloff": 2000
+      }
+     },
+     {
+      "name": "trees",
+      "kind": "scatter.surface",
+      "set": {
+       "Count": 0,
+       "Spacing": 8000,
+       "Density": "mask",
+       "Seed": 1
+      }
+     }
+    ],
+    "links": [
+     "ground.Terrain -> rough.Terrain",
+     "rough.Terrain -> level.Terrain",
+     "pad.Rectangle -> level.Pads",
+     "h1.Box -> houses.A",
+     "h2.Box -> houses.B",
+     "h3.Box -> houses.C",
+     "level.Terrain -> sit.Terrain",
+     "houses.List -> sit.Geometry",
+     "level.Terrain -> ok.Terrain",
+     "pad.Rectangle -> ok.Avoid",
+     "ok.Terrain -> trees.Geometry"
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "level"
+    ],
+    "out": "Terrain",
+    "layer": "Terrain"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "sit"
+    ],
+    "out": "Geometry",
+    "layer": "Buildings"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "trees"
+    ],
+    "out": "Points",
+    "layer": "Trees"
+   }
+  }
+ ]
+}

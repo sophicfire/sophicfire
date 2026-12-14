@@ -1,0 +1,178 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "planar_trusses",
+  "name": "Planar trusses",
+  "name_zh": "平面桁架",
+  "family": "truss",
+  "always": false,
+  "summary": "Parallel trusses spanning one way, with purlins or a deck between.",
+  "summary_zh": "单向跨越的平行桁架，桁架间放檩条或楼板。",
+  "why": "a long flat or gently sloping roof spans one way cheaply on parallel trusses.",
+  "why_zh": "长的平屋面或缓坡屋面用平行桁架单向跨越最经济。",
+  "fit": {
+    "curvature": {
+      "positive": 0.1,
+      "negative": 0.0,
+      "single": 0.4,
+      "flat": 1.0
+    },
+    "span_m": {
+      "min": 8,
+      "best": [
+        15,
+        60
+      ],
+      "max": 120
+    },
+    "support": {
+      "edge": 1.0,
+      "points": 0.7,
+      "little": -0.5,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.5
+    },
+    "floors": 0.3,
+    "central_opening": 0.0,
+    "deviation": 0.3,
+    "mixed": -0.3,
+    "fragmented": 0.0
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 10
+      },
+      "text": "The {cantilever} cantilever: continue the trusses over the support (a back span about the same length).",
+      "text_zh": "悬挑 {cantilever}：桁架要伸过支座（后跨约同长）。"
+    },
+    {
+      "if": {
+        "feature": "share_flat",
+        "op": "<",
+        "value": 0.5
+      },
+      "text": "The form is curved (only {flat} flat): curved chords make every truss different.",
+      "text_zh": "形态是弯的（平的只占 {flat}）：弦杆弯曲会让每榀桁架都不同。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Forms curved both ways; two-way spans (a space frame is better).",
+      "text_zh": "双曲形态；双向跨越（空间网架更好）。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "steel",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Truss depth",
+          "member_zh": "桁架高",
+          "of": "span",
+          "divisor": [
+            10,
+            15
+          ],
+          "min_mm": 600
+        },
+        {
+          "member": "Truss spacing",
+          "member_zh": "桁架间距",
+          "of": "fixed",
+          "mm": [
+            3000,
+            6000
+          ]
+        }
+      ]
+    },
+    {
+      "material": "timber",
+      "sizes": [
+        {
+          "member": "Truss depth",
+          "member_zh": "桁架高",
+          "of": "span",
+          "divisor": [
+            8,
+            12
+          ],
+          "min_mm": 600
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Truss depth"
+        ],
+        "what": "the trusses' depth (ceiling to roof)",
+        "what_zh": "桁架高（吊顶到屋面）"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.33
+      },
+      "span_m": {
+        "max": 60
+      },
+      "panel_m": {
+        "min": 3,
+        "max": 8
+      },
+      "member_m": {
+        "max": 12
+      }
+    },
+    "continuous": [
+      "chord",
+      "purlin"
+    ]
+  },
+  "draw": {
+    "grid": "parallel lines in the long direction",
+    "spacing_m": [
+      3,
+      6
+    ],
+    "members": "trusses and purlins",
+    "supports": "columns or walls under the truss ends"
+  },
+  "references": [
+    {
+      "name": "Sainsbury Centre for Visual Arts, Norwich",
+      "author": "Foster Associates, Anthony Hunt",
+      "year": 1978,
+      "note": "Walls and roof in one depth of trusses.",
+      "note_zh": "墙和屋面在同一桁架高度里。",
+      "why": "One depth of trusses for walls and roof, with services inside it: what leaving the truss depth means.",
+      "why_zh": "墙和屋面是同一深度的桁架，设备放在里面：“留出桁架高度”就是这个意思。"
+    },
+    {
+      "name": "Centre Georges Pompidou, Paris",
+      "author": "Renzo Piano, Richard Rogers, Ove Arup & Partners",
+      "year": 1977,
+      "note": "Long-span floor trusses on cast gerberettes.",
+      "note_zh": "铸钢悬臂件上的大跨楼层桁架。",
+      "why": "Long-span floor trusses leave the floors free of columns; the structure is in plain sight outside.",
+      "why_zh": "大跨楼面桁架让楼层没有柱子，结构露在外面。"
+    },
+    {
+      "name": "Kansai International Airport Terminal",
+      "author": "Renzo Piano Building Workshop, Arup",
+      "year": 1994,
+      "note": "Asymmetric curved trusses over the departure hall.",
+      "note_zh": "出发大厅上方不对称的弧形桁架。",
+      "why": "Long trusses repeated bay after bay, their profile shaped by the air flow inside.",
+      "why_zh": "长桁架一跨一跨重复，剖面形状顺着里面的气流。"
+    }
+  ]
+}

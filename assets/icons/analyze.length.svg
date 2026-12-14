@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Length: an ink curve with a short tick at each end, a blue double arrow beneath it -->
+  <path d="M4 12 C8 3 15 15 20 6" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M4 9 V15 M20 3 V9" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M3.5 19.5 H20.5 M3.5 19.5 L6.5 17.3 M3.5 19.5 L6.5 21.7 M20.5 19.5 L17.5 17.3 M20.5 19.5 L17.5 21.7" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchPaint (DNURBS's own, decision 4): a light paint bucket tipped over, brick-red paint running out of it -->
+  <path d="M4 11 L11 4 L19 12 L12 19 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M4 11 L19 12" fill="none" stroke="#2B2F36" stroke-width="1"/>
+  <path d="M11 4 L8 1.5" fill="none" stroke="#2B2F36" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M19 12 C 21.5 13.5, 22 16, 21.5 18.5 C 21 20.5, 18.5 20.5, 18.5 18.5 C 18.5 16.5, 20 15.5, 19 12 Z" fill="#C8553A" stroke="#8E3A27" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M5.5 11.1 L18 12 L12 18 Z" fill="#C8553A" opacity="0.85"/>
+</svg>

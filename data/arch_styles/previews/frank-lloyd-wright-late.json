@@ -1,0 +1,15 @@
+{
+ "id": "frank-lloyd-wright-late",
+ "hash": "3a3c5eafb505c4ef",
+ "name": "Frank Lloyd Wright, late period (cantilevers and spirals)",
+ "name_zh": "弗兰克·劳埃德·赖特后期（悬挑与螺旋）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "eave_overhang: 0, needs at least 1.5 (1.5 short)"
+ ],
+ "fit": "style_fit frank-lloyd-wright-late: 3 of 4 pass\n  pass cantilever 8.44 (at least 2.5) - floors cantilevered far out\n  pass roof_pitch 0 (at most 3) - flat roofs\n  FAIL eave_overhang 0 (at least 1.5) - the trays run past the walls; 0, needs at least 1.5 (1.5 short)\n  pass window_wide 13.3 (at least 2) - long bands of glass between the trays\n",
+ "seconds": 0.01
+}

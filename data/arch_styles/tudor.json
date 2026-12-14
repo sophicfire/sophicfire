@@ -1,0 +1,107 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "tudor",
+  "parent": "neutral",
+  "about": {
+    "name": "Tudor and half-timbered",
+    "name_zh": "都铎和半木构",
+    "period": "c. 1485 - 1603 (Tudor Revival 1880 - 1940)",
+    "region": "England, northern France, Germany (Fachwerk)",
+    "summary": "Exposed oak frames filled with white plaster or brick, upper storeys jettied out over the street, steep gables, tall clustered brick chimneys, leaded casement windows.",
+    "summary_zh": "外露的橡木框架，填白灰或砖，上层向街挑出，陡的山墙，高的成组砖烟囱，铅条小格平开窗。",
+    "principles": [
+      "The timber frame is shown: dark posts, rails and braces, panels between them filled with plaster or brick.",
+      "Upper floors project (jetty) over the lower ones.",
+      "Steep roofs and many gables facing the street; tall decorative chimneys.",
+      "Mullioned windows in bands of small leaded panes; four-centred (Tudor) arches over doors."
+    ],
+    "architects": ["Robert Smythson (Elizabethan prodigy houses)", "Richard Norman Shaw (revival)"],
+    "keywords": [
+      "tudor",
+      "half-timbered",
+      "half timber",
+      "fachwerk",
+      "timber frame",
+      "jetty",
+      "elizabethan",
+      "mock tudor",
+      "都铎",
+      "半木构",
+      "木骨架",
+      "桁架墙"
+    ],
+    "related": ["cotswold", "arts-and-crafts", "gothic-perpendicular"],
+    "works": [
+      {
+        "name": "Little Moreton Hall",
+        "year": "1504-1610",
+        "place": "Cheshire, England",
+        "features": ["a crooked timber-framed house with patterned black and white panels", "a long gallery jettied on top"]
+      },
+      {
+        "name": "Hampton Court Palace (Tudor ranges)",
+        "year": "1515 onward",
+        "place": "London, England",
+        "features": ["red brick with stone trim", "clustered twisted chimneys", "Tudor-arched gatehouses"],
+        "overrides": {"materials": {"wall": {"name": "red brick with diaper pattern", "colour": "#9a4b36"}}}
+      },
+      {
+        "name": "Liberty department store (Tudor Revival)",
+        "year": "1924",
+        "place": "London, England",
+        "features": ["a half-timbered front built from old ship timbers"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 2.8,
+    "ground_height": 3.0,
+    "typical_height": 2.8,
+    "top_height": 2.6,
+    "wall": 0.3,
+    "window_shape": 0.6,
+    "ratios": ["1:2", "ad-quadratum"]
+  },
+  "massing": {
+    "ops": [{"op": "cantilever", "storeys": 1, "depth": 0.5, "sides": "all"}]
+  },
+  "composition": {
+    "tripartite": false,
+    "base_storeys": 1,
+    "base_window": "punched",
+    "symmetry": false,
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.22,
+    "sill": 0.9
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": [],
+    "_gaps": [
+      "exposed timber frame pattern on the walls (posts, rails, braces)",
+      "tall clustered chimneys",
+      "gables to the street",
+      "leaded casements"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 52,
+    "overhang": 0.4,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {"name": "white lime plaster panels", "colour": "#efebe1"},
+    "base": {"name": "brick plinth", "colour": "#8e4a36"},
+    "trim": {"name": "black oak", "colour": "#2c2621"},
+    "frame": {"name": "dark oak", "colour": "#2f2721"},
+    "glass": {"name": "leaded glass", "colour": "#3c4447", "transparency": 0.3},
+    "roof": {"name": "clay tile", "colour": "#7b4434"},
+    "prompt": "black and white half-timbered house, jettied upper floor, steep clay tile gables, tall brick chimneys, English village street"
+  }
+}

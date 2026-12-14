@@ -1,0 +1,311 @@
+{
+ "why": "STALL",
+ "kinds": [
+  "mesh.voronoi_3d"
+ ],
+ "case_global": 2824,
+ "seed": 1,
+ "shrink_tries": 10,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.voronoi_3d",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         1e+300,
+         0.001,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.voronoi_3d",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         1e+300,
+         0.001,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "x.line_line",
+     "x": 220,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 3,
+     "kind": "phys.hinge",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "p": [
+         1.0,
+         3.0,
+         0
+        ]
+       }
+      ],
+      "B": [
+       {
+        "p": [
+         10.0,
+         -1.0,
+         0
+        ]
+       }
+      ],
+      "D": [
+       {
+        "n": 0.0
+       }
+      ],
+      "Strength": [
+       {
+        "n": 3.0
+       }
+      ],
+      "Radians": [
+       {
+        "b": false
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "D": [
+        "reverse"
+       ],
+       "Radians": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 4,
+     "kind": "phys.anchor",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Point": [
+       {
+        "p": [
+         1.0,
+         0.001,
+         0
+        ]
+       }
+      ],
+      "Target": [
+       {
+        "p": [
+         1,
+         2,
+         3
+        ]
+       }
+      ],
+      "Strength": [
+       {
+        "n": 10.0
+       }
+      ],
+      "Hard": [
+       {
+        "b": false
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Strength": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 5,
+     "kind": "content.duplicate",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Name": [
+       {
+        "t": "x"
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "logic.or",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "B": [
+       {
+        "b": false
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "maths.truncate",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Numbers": [
+       {
+        "n": -1.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 8,
+     "kind": "vec.scale",
+     "x": 1540,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Vector": [
+       {
+        "v": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 9,
+     "kind": "srf.iso",
+     "x": 1760,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Parameter": [
+       {
+        "n": 100.0
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Boundary",
+     "to": 2,
+     "in": "B"
+    },
+    {
+     "from": 2,
+     "out": "Point A",
+     "to": 3,
+     "in": "A"
+    },
+    {
+     "from": 1,
+     "out": "Boundary",
+     "to": 3,
+     "in": "B"
+    },
+    {
+     "from": 2,
+     "out": "Point B",
+     "to": 3,
+     "in": "C"
+    },
+    {
+     "from": 2,
+     "out": "Parameter A",
+     "to": 3,
+     "in": "Radians"
+    },
+    {
+     "from": 2,
+     "out": "Point B",
+     "to": 4,
+     "in": "Target"
+    },
+    {
+     "from": 2,
+     "out": "Parameter B",
+     "to": 4,
+     "in": "Strength"
+    },
+    {
+     "from": 2,
+     "out": "Point A",
+     "to": 5,
+     "in": "Content"
+    },
+    {
+     "from": 4,
+     "out": "Goal",
+     "to": 5,
+     "in": "Name"
+    },
+    {
+     "from": 1,
+     "out": "Cells",
+     "to": 6,
+     "in": "B"
+    },
+    {
+     "from": 3,
+     "out": "Goal",
+     "to": 9,
+     "in": "Surface"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ }
+}

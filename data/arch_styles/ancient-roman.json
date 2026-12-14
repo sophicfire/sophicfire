@@ -1,0 +1,119 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "ancient-roman",
+  "parent": "classical",
+  "about": {
+    "name": "Ancient Roman",
+    "name_zh": "古罗马",
+    "period": "c. 500 BC - AD 476",
+    "region": "Roman Empire, Mediterranean",
+    "summary": "Concrete arches, vaults and domes dressed with Greek orders: a deep front portico, arched openings framed by columns, a podium.",
+    "summary_zh": "混凝土的拱、拱顶和穹顶，外面套希腊柱式：深的前门廊，柱子框着拱券，高台座。",
+    "principles": [
+      "Arch, vault and dome in concrete and brick carry the space; the orders are applied as a frame and a rhythm.",
+      "Temples stand on a high podium, entered only from the front through a deep portico.",
+      "The arch framed by half columns and an entablature (the arch order) repeats storey over storey.",
+      "Large interiors are composed on axes; symmetry and hierarchy organise whole complexes.",
+      "Corinthian and Composite orders are the favourites; surfaces are faced with marble or stucco over brick."
+    ],
+    "architects": ["Vitruvius", "Apollodorus of Damascus", "Rabirius"],
+    "keywords": [
+      "roman",
+      "ancient rome",
+      "imperial",
+      "podium",
+      "arch",
+      "vault",
+      "basilica",
+      "forum",
+      "corinthian",
+      "古罗马",
+      "罗马",
+      "拱券",
+      "穹顶",
+      "巴西利卡"
+    ],
+    "related": ["ancient-greek", "renaissance", "neoclassical", "romanesque"],
+    "works": [
+      {
+        "name": "Pantheon",
+        "year": "c. AD 125",
+        "place": "Rome, Italy",
+        "features": [
+          "a deep Corinthian portico in front of a great drum",
+          "a coffered concrete dome with an open eye at the top"
+        ]
+      },
+      {
+        "name": "Colosseum",
+        "year": "AD 70-80",
+        "place": "Rome, Italy",
+        "features": [
+          "an oval of stacked arcades",
+          "Tuscan, Ionic and Corinthian half columns storey above storey",
+          "a solid attic with pilasters"
+        ],
+        "overrides": {"elements": {"colonnade": "none", "list": ["arcade", "pilaster", "entablature", "cornice"]}}
+      },
+      {
+        "name": "Maison Carree",
+        "year": "c. 16 BC",
+        "place": "Nimes, France",
+        "features": ["a temple on a high podium", "a deep front portico, half columns engaged round the cella"]
+      }
+    ],
+    "sources": [
+      "General architectural history surveys and encyclopaedias (principles only, in our own words).",
+      "Vitruvius, De architectura (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.4,
+    "ground_height": 6.0,
+    "typical_height": 5.0,
+    "top_height": 4.5,
+    "wall": 0.8,
+    "window_shape": 1.8,
+    "ratios": ["golden", "1:2", "whole"]
+  },
+  "composition": {
+    "window_arch": "round",
+    "base_storeys": 1,
+    "base_window": "punched",
+    "base_projection": 0.3,
+    "cornice": 1.1,
+    "cornice_height": 1.0,
+    "window_ratio": 0.22
+  },
+  "elements": {
+    "colonnade": "entrance",
+    "colonnade_depth": 5.0,
+    "colonnade_storeys": 2,
+    "column": 1.2,
+    "list": ["corinthian", "entablature", "pediment", "cornice", "pilaster", "arched-window"],
+    "_gaps": [
+      "arch order (arches framed by half columns) as a facade system",
+      "drum and coffered dome",
+      "podium with front stair only"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.0
+  },
+  "materials": {
+    "wall": {"name": "travertine", "colour": "#dcd0b6"},
+    "base": {"name": "travertine podium", "colour": "#cdbf9f"},
+    "trim": {"name": "marble", "colour": "#ebe3d2"},
+    "column": {"name": "marble", "colour": "#ece5d6"},
+    "roof": {"name": "lead and bronze", "colour": "#7f8484"},
+    "plinth": {"name": "travertine", "colour": "#c7b896"},
+    "brick": {"name": "Roman brick", "colour": "#a8654a"},
+    "prompt": "travertine and marble, deep Corinthian portico, arches in strong Roman light, warm stone"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 2.0,
+    "plinth_margin": 1.0
+  }
+}

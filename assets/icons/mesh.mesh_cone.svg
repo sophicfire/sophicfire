@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshCone: the Cone shape in light grey, ink lines from the point and rings round its side -->
+  <path d="M12 3 L5.5 17.5 A6.5 2.5 0 0 0 18.5 17.5 Z" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M9.83 7.83 A2.17 0.83 0 0 0 14.17 7.83 M7.67 12.67 A4.33 1.67 0 0 0 16.33 12.67 M12 3 L6.37 18.75 M12 3 L9.25 19.77 M12 3 L14.75 19.77 M12 3 L17.63 18.75" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+</svg>

@@ -1,0 +1,52 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "object",
+ "id": "planter",
+ "name": "Planter with shrub",
+ "name_zh": "花池和灌木",
+ "category": "Landscape",
+ "category_zh": "景观",
+ "tags": [
+  "planter",
+  "shrub",
+  "花池",
+  "灌木",
+  "花箱",
+  "景观",
+  "plant",
+  "植物"
+ ],
+ "description": "A stone planter, 1200 square and 500 high, with a round shrub in it.",
+ "description_zh": "一个石花池，1200 见方、高 500，里面一丛圆灌木。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own simple design (card 71E), made from boxes, cylinders, spheres and cones",
+ "payload": {
+  "units": "mm",
+  "recipe": [
+   {
+    "box": [
+     -600,
+     -600,
+     0,
+     600,
+     600,
+     500
+    ],
+    "colour": "#b9b3a8",
+    "name": "planter"
+   },
+   {
+    "sphere": [
+     0,
+     0,
+     850,
+     520
+    ],
+    "colour": "#4c7a3f",
+    "name": "shrub"
+   }
+  ]
+ }
+}

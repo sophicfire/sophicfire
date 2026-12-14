@@ -1,0 +1,13 @@
+{
+ "id": "carlo-scarpa",
+ "hash": "908f54b10df321a8",
+ "name": "Carlo Scarpa",
+ "name_zh": "卡洛·斯卡帕",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit carlo-scarpa: 5 of 5 pass\n  pass terraces 2 (at least 2) - stepped profiles\n  pass round_openings 78 (at least 1) - round openings\n  pass slit_share 1 (at least 0.2) - long horizontal slits\n  pass window_ratio 0.14 (at most 0.3) - concrete and stone more than glass\n  pass roof_pitch 0 (at most 3) - flat roofs on top\n",
+ "seconds": 0.02
+}

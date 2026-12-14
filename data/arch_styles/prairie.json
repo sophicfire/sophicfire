@@ -1,0 +1,177 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "prairie",
+  "parent": "neutral",
+  "about": {
+    "name": "Prairie School (low hips and long bands)",
+    "name_zh": "草原学派（低坡四坡顶和长长的水平带）",
+    "period": "1900-1920",
+    "region": "United States (Midwest)",
+    "summary": "Low and long: a shallow hipped roof with very deep eaves, bands of casement windows, a raised base and a stone coping, horizontal lines everywhere.",
+    "summary_zh": "又低又长：坡度很缓、出檐很深的四坡顶，一排排平开窗，抬高的基座和石压顶，到处是水平线。",
+    "principles": [
+      "Horizontal like the prairie: low roofs, deep eaves, long sills and copings, the house hugging the ground.",
+      "Rooms flow round a central hearth; windows grouped in bands under the eaves.",
+      "A raised base on a plinth course, walls of long thin brick or render with wood trim.",
+      "Ornament abstracted from plants into geometric leaded glass and trim."
+    ],
+    "architects": [
+      "Frank Lloyd Wright (Prairie houses)",
+      "Walter Burley Griffin",
+      "Marion Mahony Griffin",
+      "George Grant Elmslie",
+      "William Gray Purcell",
+      "George W. Maher"
+    ],
+    "keywords": [
+      "prairie",
+      "prairie school",
+      "prairie style",
+      "hip roof",
+      "deep eaves",
+      "horizontal",
+      "robie",
+      "草原学派",
+      "草原式住宅",
+      "深檐",
+      "水平"
+    ],
+    "related": [
+      "organic",
+      "mid-century-modern"
+    ],
+    "works": [
+      {
+        "name": "Robie House",
+        "year": "1910",
+        "place": "Chicago",
+        "features": [
+          "Long low brick body, cantilevered roof eaves far beyond the walls, continuous bands of art glass"
+        ],
+        "overrides": {
+          "roof": {
+            "overhang": 3.0,
+            "pitch": 15
+          }
+        }
+      },
+      {
+        "name": "Unity Temple",
+        "year": "1908",
+        "place": "Oak Park, Illinois",
+        "features": [
+          "Cubic blocks of poured concrete with high clerestories and a flat overhanging roof"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0.2
+          }
+        }
+      },
+      {
+        "name": "Ward Willits House",
+        "year": "1902",
+        "place": "Highland Park, Illinois",
+        "features": [
+          "A cross plan of low wings round a hearth, stucco and dark timber strips"
+        ]
+      },
+      {
+        "name": "Frederick C. Robie neighbourhood houses (type)",
+        "year": "1905-1915",
+        "place": "Midwest suburbs",
+        "features": [
+          "Raised terraces with planters at the corners, a heavy stone coping"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of American domestic architecture and of the Prairie School (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.2,
+    "typical_height": 2.9,
+    "top_height": 2.9,
+    "slab": 0.3,
+    "wall": 0.35,
+    "ratios": [
+      "golden",
+      "1:2"
+    ],
+    "module": 1.2
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_projection": 0.15,
+    "string_course": true,
+    "window": "ribbon",
+    "window_ratio": 0.4,
+    "corners": "solid",
+    "sill": 1.0
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": [
+      "cantilever-slab",
+      "string-course"
+    ]
+  },
+  "roof": {
+    "edge": "eave",
+    "edge_depth": 2.0,
+    "type": "hip",
+    "pitch": 18,
+    "overhang": 2.4,
+    "fascia": 0.35
+  },
+  "materials": {
+    "wall": {
+      "name": "long tan brick",
+      "colour": "#b78d63"
+    },
+    "base": {
+      "name": "dark red brick",
+      "colour": "#7d4a33"
+    },
+    "trim": {
+      "name": "limestone coping",
+      "colour": "#d8ccb2"
+    },
+    "slab": {
+      "name": "stained timber band",
+      "colour": "#5b3a26"
+    },
+    "frame": {
+      "name": "dark stained oak",
+      "colour": "#3e2a1d"
+    },
+    "glass": {
+      "name": "art glass",
+      "colour": "#5a6650",
+      "transparency": 0.4
+    },
+    "roof": {
+      "name": "red clay tile",
+      "colour": "#7b3a2b"
+    },
+    "brick": {
+      "name": "long tan brick",
+      "colour": "#b78d63"
+    },
+    "prompt": "a long low house of tan Roman brick, very deep overhanging hipped roof, bands of leaded casement windows, wide lawn"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.5,
+    "plinth_margin": 1.5,
+    "terrain": "flat"
+  }
+}

@@ -1,0 +1,120 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "classic-runabout",
+ "about": {
+  "name": "Classic runabout",
+  "name_zh": "经典木质快艇",
+  "family": "language",
+  "group": "boat-period",
+  "aliases": [
+   "wooden runabout",
+   "木质快艇"
+  ],
+  "period": "1920s-1950s",
+  "region": "America and Europe",
+  "summary": "A low varnished hull showing its planks, a bow raked forward, the sheer springing up to it, a shallow bottom.",
+  "summary_zh": "低矮的清漆船体露出船板，船首前倾，舷线向船首翘起，船底浅。",
+  "principles": [
+   "wood shows how it is built: plank by plank",
+   "low and elegant on the water",
+   "the sheer line carries the eye to the bow"
+  ],
+  "principles_zh": [
+   "木头显出它是怎么造的：一块板一块板",
+   "低低地、优雅地贴在水上",
+   "舷线把视线带到船首"
+  ],
+  "features": [
+   "plank lines along the hull",
+   "a low freeboard",
+   "a raked stem",
+   "the sheer springing to the bow",
+   "a shallow deadrise"
+  ],
+  "features_zh": [
+   "船侧有船板线",
+   "干舷低",
+   "船首前倾",
+   "舷线向船首翘起",
+   "船底斜升角小"
+  ],
+  "differs_from": [
+   "against offshore: shallow, low and planked, not a deep-V hull with a high bow",
+   "against contemporary-boat: raked stem and springing sheer, not plumb and flat"
+  ],
+  "differs_from_zh": [
+   "对远洋竞速：浅、低、有船板，不是深 V 和高船首",
+   "对当代船：前倾的首柱、上翘的舷线，不是直首、平舷"
+  ],
+  "keywords": [
+   "runabout",
+   "wooden",
+   "varnished",
+   "classic",
+   "木质",
+   "经典快艇"
+  ],
+  "references": [],
+  "test": "speedboat",
+  "test_zh": "speedboat"
+ },
+ "language": {
+  "applies": [
+   "speedboat",
+   "yacht",
+   "sailboat"
+  ],
+  "test": [
+   "speedboat"
+  ],
+  "signature": "planking",
+  "moves": [
+   {
+    "move": "planking"
+   },
+   {
+    "move": "low_freeboard"
+   },
+   {
+    "move": "raked_stem",
+    "amount": 0.7
+   },
+   {
+    "move": "sheer_spring",
+    "amount": 0.8
+   },
+   {
+    "move": "deep_v",
+    "amount": -0.6
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "strakes",
+    "min": 3,
+    "what": "plank lines along the hull",
+    "what_zh": "船侧有船板线"
+   },
+   {
+    "measure": "deadrise",
+    "max": 18,
+    "what": "a shallow bottom",
+    "what_zh": "船底浅"
+   },
+   {
+    "measure": "stem_rake",
+    "min": 0.02,
+    "what": "a raked stem",
+    "what_zh": "船首前倾"
+   },
+   {
+    "measure": "freeboard_ratio",
+    "max": 0.12,
+    "what": "a low freeboard",
+    "what_zh": "干舷低"
+   }
+  ]
+ }
+}

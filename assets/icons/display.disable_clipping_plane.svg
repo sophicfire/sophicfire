@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DisableClippingPlane: the whole box solid again, the plate only dashed; below right a small switch turned off (its knob to the left, hollow) -->
+  <g fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M2.5 10.5 V17.5 H13.5 V10.5 H2.5 L5.5 7.5 H16.5 L13.5 10.5 M16.5 7.5 V14.5 L13.5 17.5"/>
+    <path d="M7.5 19 L7.5 6 L12 1.5 L12 14.5 Z" stroke-dasharray="1.6 1.4"/>
+  </g>
+  <rect x="12.5" y="15.5" width="9" height="5" rx="2.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <circle cx="15" cy="18" r="1.5" fill="#2B2F36"/>
+</svg>

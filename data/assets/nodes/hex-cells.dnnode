@@ -1,0 +1,38 @@
+{
+ "format": "dnurbs-node-kind",
+ "version": 1,
+ "kind": "subnet",
+ "name": "Hex Cells",
+ "category": "Assets",
+ "description": "A field of hexagonal cells (closed polylines) and how many there are; the size and the cells across and up are sliders inside.",
+ "assetVersion": 1,
+ "inputs": [],
+ "outputs": [
+  {"name": "Cells", "type": "Geometry", "node": 6},
+  {"name": "Count", "type": "Integer", "node": 7}
+ ],
+ "graph": {
+  "format": "dnurbs-nodes",
+  "version": 3,
+  "lengths": "model",
+  "nodes": [
+   {"id": 1, "kind": "slider", "x": 0, "y": 0, "values": {"Min": [{"n": 0.5}], "Max": [{"n": 50}], "Value": [{"n": 10}]}, "props": {"name": "size"}},
+   {"id": 2, "kind": "slider", "x": 0, "y": 150, "values": {"Min": [{"n": 1}], "Max": [{"n": 30}], "Value": [{"n": 6}]}, "props": {"name": "across"}},
+   {"id": 3, "kind": "slider", "x": 0, "y": 300, "values": {"Min": [{"n": 1}], "Max": [{"n": 30}], "Value": [{"n": 4}]}, "props": {"name": "up"}},
+   {"id": 4, "kind": "grid.hex", "x": 260, "y": 0, "props": {"name": "hex"}},
+   {"id": 5, "kind": "list.length", "x": 520, "y": 150, "props": {"name": "cells"}},
+   {"id": 8, "kind": "tree.flatten", "x": 260, "y": 200, "props": {"name": "one list"}},
+   {"id": 6, "kind": "subnet.out", "x": 780, "y": 0, "props": {"name": "Cells", "type": "Geometry"}},
+   {"id": 7, "kind": "subnet.out", "x": 780, "y": 150, "props": {"name": "Count", "type": "Integer"}}
+  ],
+  "links": [
+   {"from": 1, "out": "Value", "to": 4, "in": "Size"},
+   {"from": 2, "out": "Value", "to": 4, "in": "Extent X"},
+   {"from": 3, "out": "Value", "to": 4, "in": "Extent Y"},
+   {"from": 4, "out": "Cells", "to": 8, "in": "Tree"},
+   {"from": 8, "out": "Tree", "to": 5, "in": "List"},
+   {"from": 4, "out": "Cells", "to": 6, "in": "Value"},
+   {"from": 5, "out": "Length", "to": 7, "in": "Value"}
+  ]
+ }
+}

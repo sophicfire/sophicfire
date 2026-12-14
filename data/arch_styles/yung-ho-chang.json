@@ -1,0 +1,349 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "yung-ho-chang",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Yung Ho Chang (Atelier FCJZ)",
+    "name_zh": "张永和（非常建筑）",
+    "aliases": [
+      "Yung Ho Chang",
+      "张永和",
+      "Chang Yung Ho",
+      "Zhang Yonghe",
+      "Atelier FCJZ",
+      "FCJZ",
+      "非常建筑",
+      "非常建筑工作室",
+      "Lu Lijia",
+      "鲁力佳"
+    ],
+    "period": "1993-present",
+    "region": "China (Beijing, Shanghai)",
+    "summary": "Plain boxes whose structure, material and making are the whole idea: rammed earth, timber frames, concrete and glass used directly, a clear tectonic logic before any image.",
+    "summary_zh": "朴素的盒子，结构、材料和建造本身就是全部的想法：夯土、木框架、混凝土和玻璃直接用，先讲清建造的道理，再谈形象。",
+    "principles": [
+      "Basic architecture: start from site, structure, material and how it is built, not from style or symbol.",
+      "Let the tectonic logic show: one clear frame, one clear skin, joints that can be read.",
+      "Treat the city and the house at the same scale of thought: rooms, walls and courts as urban pieces.",
+      "Use local and cheap materials (rammed earth, timber, bamboo) inside a strictly modern order."
+    ],
+    "architects": [
+      "Yung Ho Chang",
+      "Lu Lijia"
+    ],
+    "keywords": [
+      "yung ho chang",
+      "张永和",
+      "fcjz",
+      "非常建筑",
+      "basic architecture",
+      "基本建筑",
+      "tectonic",
+      "建造",
+      "Split House",
+      "二分宅",
+      "Jishou Art Museum",
+      "吉首美术馆",
+      "Vertical Glass House",
+      "垂直玻璃宅"
+    ],
+    "related": [
+      "critical-regionalism",
+      "neo-modern",
+      "liu-jiakun",
+      "zhang-lei"
+    ],
+    "works": [
+      {
+        "name": "Split House",
+        "year": "2002",
+        "place": "Commune by the Great Wall, Beijing",
+        "features": [
+          "A house split into two wings of rammed earth and glue-laminated timber that open toward the hills, the gap between them a court"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "rammed earth",
+              "colour": "#b08d66"
+            },
+            "frame": {
+              "name": "glue-laminated timber",
+              "colour": "#8f6a46"
+            }
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "carve",
+                "corner": "SE",
+                "width": 6,
+                "depth": 5,
+                "from": 0,
+                "to": -1
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pierced_void",
+                "name": "the box split into two wings",
+                "width": 0.12,
+                "position": 0,
+                "back": 0.9,
+                "levels": "all",
+                "note": "a gap through the box parts two wings"
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "the timber or concrete frame shown",
+                "mode": "fins",
+                "spacing": 3.9,
+                "depth": 0.3,
+                "width": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Jishou Art Museum",
+        "year": "2019",
+        "place": "Jishou, Hunan",
+        "features": [
+          "A museum built as a covered bridge across a river: galleries on the deck, a public path under them, a steel truss under a stone-clad box"
+        ],
+        "overrides": {
+          "site": {
+            "grounding": "pilotis",
+            "terrain": "waterside"
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 0
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "sharp square openings",
+                "shape": "square",
+                "size": 1.8,
+                "spacing": 3.9,
+                "wall": 0.4
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "the timber or concrete frame shown",
+                "mode": "fins",
+                "spacing": 3.9,
+                "depth": 0.3,
+                "width": 0.3
+              },
+              {
+                "op": "pilotis",
+                "name": "a bridge lifted over the ground",
+                "storeys": 1,
+                "depth": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Vertical Glass House",
+        "year": "2013",
+        "place": "Xuhui, Shanghai",
+        "features": [
+          "A closed concrete box whose floors and roof are glass, so light falls vertically through the house rather than through the walls"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.08
+          },
+          "elements": {
+            "list": [
+              "skylight-ridge",
+              "board-marked-concrete"
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "fair-faced concrete",
+              "colour": "#b9b5ad"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "sharp square openings",
+                "shape": "square",
+                "size": 0.9,
+                "spacing": 6,
+                "wall": 0.4
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Yung Ho Chang's own published essays on basic architecture and building (principles only)",
+      "Monographs and interviews on Atelier FCJZ",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "Basic architecture: a plain box whose frame is shown as a regular grid of piers, split into two wings with a gap, sharp square openings to the module; Zhang Lei wraps a compact box in patterned brick, Ma Qingyun fills a concrete grid with river stone and opens a shop base, Liu Jiakun rings a court with a rough frame.",
+    "differs_zh": "“基本建筑”：素的盒子，框架按模数露成一排墩柱，盒子劈成两翼、中间一道缝，方洞按模数开得利落；张雷是砖表皮包紧凑盒子，马清运是混凝土格子填河卵石、底层开铺面，刘家琨是粗的框架围大院子。"
+  },
+  "proportion": {
+    "bay": 3.9,
+    "wall": 0.4,
+    "window_shape": 1.2,
+    "ratios": [
+      "1:1",
+      "1:2"
+    ]
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.28,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0,
+    "vertical_align": true
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [],
+    "_gaps": [
+      "a wing-and-gap plan opening to the landscape",
+      "a building spanning as a bridge"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "rammed earth and fair-faced concrete",
+      "colour": "#a99a86"
+    },
+    "base": {
+      "name": "fair-faced concrete",
+      "colour": "#a8a49c"
+    },
+    "plinth": {
+      "name": "fair-faced concrete",
+      "colour": "#a8a49c"
+    },
+    "frame": {
+      "name": "glue-laminated timber",
+      "colour": "#8a6a4a"
+    },
+    "timber": {
+      "name": "glue-laminated timber",
+      "colour": "#8a6a4a"
+    },
+    "roof": {
+      "name": "fair-faced concrete roof",
+      "colour": "#9f9b94"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#aaa69f"
+    },
+    "prompt": "a plain box of rammed earth and fair-faced concrete with a visible timber frame, sharp square windows, dry northern hills, clear winter light"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.1,
+        "max": 0.35,
+        "what": "sharp openings in a plain wall",
+        "what_zh": "素墙上利落的洞"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.35,
+        "what": "thick earth or concrete walls",
+        "what_zh": "厚的夯土墙或混凝土墙"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat plain top",
+        "what_zh": "平的素顶"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.05,
+        "what": "strictly orthogonal, on a module",
+        "what_zh": "严格正交，按模数"
+      },
+      {
+        "measure": "opening_variety",
+        "max": 0.5,
+        "what": "openings all of one size",
+        "what_zh": "洞口大小一致"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 6,
+    "size_min": 8,
+    "size_max": 50,
+    "what": "a plain box of one to six storeys",
+    "what_zh": "一到六层的素盒子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "sharp square openings",
+        "shape": "square",
+        "size": 1.8,
+        "spacing": 3.9,
+        "wall": 0.4
+      },
+      {
+        "op": "pierced_void",
+        "name": "the box split into two wings",
+        "width": 0.12,
+        "position": 0,
+        "back": 0.9,
+        "levels": "all",
+        "note": "a gap through the box parts two wings"
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "the timber or concrete frame shown",
+        "mode": "fins",
+        "spacing": 3.9,
+        "depth": 0.3,
+        "width": 0.3
+      }
+    ]
+  }
+}

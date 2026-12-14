@@ -1,0 +1,281 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 27
+     }
+    ]
+   },
+   "props": {
+    "name": "count_x"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 27
+     }
+    ]
+   },
+   "props": {
+    "name": "count_y"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "grid.square",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "X": [
+     {
+      "n": 9.6999999999999993
+     }
+    ],
+    "Y": [
+     {
+      "n": 5.2999999999999998
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "attractor"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 608,
+   "props": {
+    "name": "dist"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "math.multiply",
+   "x": 260,
+   "y": 758,
+   "props": {
+    "name": "span"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "math.divide",
+   "x": 780,
+   "y": 608,
+   "props": {
+    "name": "ratio"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "number",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "half"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "math.divide",
+   "x": 1040,
+   "y": 608,
+   "props": {
+    "name": "radius"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "crv.circle",
+   "x": 1300,
+   "y": 1516,
+   "props": {
+    "name": "circles"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent X"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent Y"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 6,
+   "in": "A"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 6,
+   "in": "B"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 7,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 7,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Distance",
+   "to": 8,
+   "in": "A"
+  },
+  {
+   "from": 7,
+   "out": "Result",
+   "to": 8,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "Result",
+   "to": 10,
+   "in": "A"
+  },
+  {
+   "from": 9,
+   "out": "Value",
+   "to": 10,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 11,
+   "in": "Plane"
+  },
+  {
+   "from": 10,
+   "out": "Result",
+   "to": 11,
+   "in": "Radius"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Grid",
+   "members": [1, 2, 3, 4],
+   "note": "Cell size and how many cells across and up: the circles sit on the grid points.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Attractor",
+   "members": [5, 6, 7, 8, 9, 10],
+   "note": "Distance from each grid point to the attractor, divided by the grid width and by 2: near it the circles are small.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Circles",
+   "members": [11],
+   "note": "One circle per grid point with that radius.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

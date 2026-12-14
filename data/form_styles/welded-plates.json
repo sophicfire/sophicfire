@@ -1,0 +1,87 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes.",
+  "id": "welded-plates",
+  "parent": "isamu-noguchi",
+  "about": {
+    "name": "Welded plate construction",
+    "name_zh": "钢板焊接的构成",
+    "aliases": ["welded steel", "constructed sculpture", "plates and beams", "焊接钢板", "构成", "板和梁", "Caro", "Anthony Caro", "Chillida", "Eduardo Chillida", "卡罗", "安东尼·卡罗", "奇利达"],
+    "family": "sculpture",
+    "period": "1960s- (contemporary)",
+    "summary": "Flat plates and a beam or two placed at different angles, lying, standing and leaning, welded where they meet and painted one colour, spreading low over the floor with no base.",
+    "summary_zh": "平板和一两根梁按不同的角度放：躺着、立着、斜靠，相交处焊上，刷成一种颜色，低低地在地面铺开，没有底座。",
+    "features": [
+      "flat steel plates placed by rules: lying, standing, leaning",
+      "a diagonal beam across them",
+      "welded into one, spreading low",
+      "all flat, thin",
+      "one strong colour"
+    ],
+    "features_zh": [
+      "按规则放的平钢板：躺、立、斜靠",
+      "一根斜梁搭过去",
+      "焊成一体，低低铺开",
+      "全是平的、薄的",
+      "一种强烈的颜色"
+    ],
+    "principles": [
+      "Built, not carved or cast: ready industrial parts (plates, beams) joined by welding.",
+      "Open composition in space: horizontal, vertical and diagonal parts answer each other; space runs through the whole.",
+      "No plinth: the work sits directly on the floor and spreads along it, at the viewer's level.",
+      "One colour over everything: the paint unifies the parts and takes away the weight of the steel.",
+      "Each part keeps its flatness: no bending; the angles do the work."
+    ],
+    "references": ["Anthony Caro", "Eduardo Chillida"],
+    "keywords": ["sculpture", "contemporary", "welded", "steel", "plates", "beams", "painted", "construction", "雕塑", "当代", "焊接", "钢", "板", "梁", "上色", "构成"],
+    "related": ["steel-band", "isamu-noguchi", "body-blocks"],
+    "differs_from": [
+      "against steel-band: many flat plates and beams welded into an open, low, painted composition; the bands are a few huge curved sheets standing by their weight.",
+      "against body-blocks: thin plates at many angles, not solid orthogonal blocks.",
+      "against isamu-noguchi: assembled from parts, not carved from one stone."
+    ],
+    "works": [
+      {"name": "Painted floor sculptures (1960s)", "by": "Anthony Caro", "features": ["plates and I-beams welded at angles, spread on the floor", "a single bright colour over all"]},
+      {"name": "Forged and welded iron forms", "by": "Eduardo Chillida", "features": ["heavy arms of iron interlocking round an empty centre"]}
+    ],
+    "sources": ["the sculptors' published interviews on construction and the floor (public texts)", "critical essays on 1960s British sculpture"]
+  },
+  "massing": {
+    "base": "any",
+    "strength": 0,
+    "direction": "long",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "plates", "name": "welded plates", "count": 6, "size": 0.03, "seed": 7, "note": "lying, standing and leaning plates and a diagonal beam over the shape's box, welded"}
+    ]
+  },
+  "edges": {
+    "hard_share": 1,
+    "kind": "sharp",
+    "tiers": 0,
+    "first": 0.05,
+    "ratio": 0.5,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "matte",
+    "texture": "smooth",
+    "colour": "#c23b2a",
+    "prompt": "steel plates and beams welded at angles, painted one bright flat colour, spread low on a gallery floor, no plinth, even light"
+  },
+  "grounding": {
+    "ground": "standing",
+    "scale": "furniture"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "planar_share", "min": 0.95, "what": "flat plates only", "what_zh": "只有平板"},
+      {"measure": "thickness_share", "max": 0.1, "what": "plates, not mass", "what_zh": "是板，不是体块"},
+      {"measure": "axis_aligned_share", "max": 0.85, "what": "parts at angles, some diagonal", "what_zh": "有斜放的部件"},
+      {"measure": "upright", "max": 1.0, "what": "spreads low", "what_zh": "低低地铺开"}
+    ]
+  }
+}

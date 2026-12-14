@@ -1,0 +1,72 @@
+{
+  "id": "lattice-door-chinese",
+  "kind": "door",
+  "family": "chinese",
+  "name": "Lattice doors (geshan)",
+  "name_zh": "格扇",
+  "describe": "Lattice doors (格扇): leaves of stiles and rails, a lattice core by rule over panels, paper behind.",
+  "describe_zh": "格扇门：边梃抹头，上部格心按规则（方格、斜方格、步步锦、直棂、套环），下部绦环板和裙板，后衬纸。",
+  "aliases": [
+    "lattice-doors",
+    "geshan",
+    "格扇",
+    "隔扇"
+  ],
+  "params": {
+    "grade": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "what": "the cai-fen grade: one module is a fen of it",
+      "what_zh": "材等：一个模数是这一等材的一分"
+    },
+    "width": {
+      "type": "number",
+      "default": 320,
+      "what": "the run of leaves"
+    },
+    "height": {
+      "type": "number",
+      "default": 280,
+      "what": "their height"
+    },
+    "leaves": {
+      "type": "integer",
+      "default": 4,
+      "what": "leaves"
+    },
+    "pattern": {
+      "type": "choice",
+      "choices": [
+        "square",
+        "diamond",
+        "stepped",
+        "vertical",
+        "ring"
+      ],
+      "default": "stepped",
+      "what": "the core's pattern"
+    },
+    "stile": {
+      "type": "number",
+      "default": 6,
+      "what": "the stiles' width"
+    }
+  },
+  "instance": [
+    "width",
+    "height",
+    "pattern"
+  ],
+  "recipe": {
+    "builder": "style.lattice_door",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "leaves": "$leaves",
+      "pattern": "$pattern",
+      "stile": "$stile"
+    }
+  }
+}

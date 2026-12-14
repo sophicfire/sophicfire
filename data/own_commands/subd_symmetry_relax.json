@@ -1,0 +1,14 @@
+{
+ "_note": "DNURBS's own SubD commands from docs/commands/subd_stitch_relax.md and subd_symmetry_edit.md (2026-11-14). Symmetry is Rhino's transform.symmetry, already in the registry; its button is listed here.",
+ "commands": [
+  {"id": "subd.sub_drelax", "name": "SubDRelax", "status": "done"},
+  {"id": "subd.sub_dmirror_copy", "name": "SubDMirrorCopy", "status": "done"}
+ ],
+ "buttons": {
+  "tb.dong_subd": [
+   {"left": "subd.sub_drelax", "right": null, "label": "Relax SubD points", "right_label": null},
+   {"left": "transform.symmetry", "right": null, "label": "Symmetry editing", "right_label": null},
+   {"left": "subd.sub_dmirror_copy", "right": null, "label": "Mirrored SubD copy", "right_label": null}
+  ]
+ }
+}

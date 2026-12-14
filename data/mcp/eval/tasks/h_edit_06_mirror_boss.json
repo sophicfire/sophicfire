@@ -1,0 +1,206 @@
+{
+ "id": "h_edit_06_mirror_boss",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a block 100 x 40 x 10 (from the origin) with a round boss on the left half of its top, and a hole through the boss and block. Add the same boss with its hole on the right half, mirrored about the block's middle (the plane x = 50), as part of the same one solid.",
+ "setup": [
+  "Box 0,0,0 100,40,0 10",
+  "Cylinder 25,20,10 8 15",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "RoundHole Diameter=6 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     25,
+     20,
+     25
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     40,
+     25
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 44618.1412,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 8,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       25,
+       20,
+       17.5
+      ],
+      "label": "left boss kept"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 8,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       75,
+       20,
+       17.5
+      ],
+      "label": "mirrored boss r8 at 75,20, z 10..25"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       25,
+       20,
+       12.5
+      ],
+      "label": "left hole kept"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       75,
+       20,
+       12.5
+      ],
+      "label": "mirrored hole d6 through at 75,20"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 75,20,10 8 15",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     4
+    ]
+   }
+  },
+  "BooleanUnion",
+  "RoundHole Diameter=6 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     75,
+     20,
+     25
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 70,20,10 8 15",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     4
+    ]
+   }
+  },
+  "BooleanUnion",
+  "RoundHole Diameter=6 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     70,
+     20,
+     25
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

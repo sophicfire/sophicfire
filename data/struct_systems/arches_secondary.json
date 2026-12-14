@@ -1,0 +1,211 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "arches_secondary",
+  "name": "Arches + secondary beams",
+  "name_zh": "拱 + 次梁",
+  "family": "arch",
+  "always": false,
+  "summary": "A row of arches following the form, with secondary beams or purlins between them.",
+  "summary_zh": "顺着形态的一排拱，拱之间放次梁或檩条。",
+  "why": "a vault-like form (curved one way) carries its load through arches along the curved direction.",
+  "why_zh": "筒形一类的形态（一个方向弯）可以沿弯曲方向用拱把荷载传下去。",
+  "fit": {
+    "curvature": {
+      "positive": 0.4,
+      "negative": -0.3,
+      "single": 1.0,
+      "flat": -0.6
+    },
+    "span_m": {
+      "min": 6,
+      "best": [
+        10,
+        80
+      ],
+      "max": 150
+    },
+    "rise_span": {
+      "min": 0.1,
+      "best": [
+        0.15,
+        0.6
+      ],
+      "max": 1.0
+    },
+    "support": {
+      "edge": 1.0,
+      "points": 0.4,
+      "little": -0.6,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.3
+    },
+    "floors": -0.2,
+    "central_opening": 0.2,
+    "deviation": -0.5,
+    "mixed": -0.3,
+    "fragmented": -0.3
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "rise_span",
+        "op": "<",
+        "value": 0.15
+      },
+      "text": "A flat arch (rise/span {rise_span}) pushes hard: ties or heavy abutments.",
+      "text_zh": "拱偏平（矢跨比 {rise_span}），推力大：要拉杆或厚重的拱脚。"
+    },
+    {
+      "if": {
+        "feature": "share_positive",
+        "op": ">",
+        "value": 0.5
+      },
+      "text": "Much of it curves both ways ({positive}): arches in one direction leave the other unused; a grid shell may be lighter.",
+      "text_zh": "大部分是双曲（{positive}）：只用一个方向的拱浪费了另一个方向；网壳可能更轻。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Saddles and flat roofs; forms whose sections change a lot along their length.",
+      "text_zh": "马鞍形和平屋面；沿长度方向截面变化很大的形态。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "steel",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Arch depth",
+          "member_zh": "拱截面高",
+          "of": "span",
+          "divisor": [
+            40,
+            60
+          ],
+          "min_mm": 200
+        },
+        {
+          "member": "Secondary beam depth",
+          "member_zh": "次梁高",
+          "of": "fixed",
+          "mm": [
+            200,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "material": "timber",
+      "sizes": [
+        {
+          "member": "Glulam arch depth",
+          "member_zh": "胶合木拱高",
+          "of": "span",
+          "divisor": [
+            25,
+            40
+          ],
+          "min_mm": 300
+        },
+        {
+          "member": "Secondary beam depth",
+          "member_zh": "次梁高",
+          "of": "fixed",
+          "mm": [
+            200,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "material": "concrete",
+      "sizes": [
+        {
+          "member": "Arch depth",
+          "member_zh": "拱截面高",
+          "of": "span",
+          "divisor": [
+            20,
+            35
+          ],
+          "min_mm": 300
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Arch depth",
+          "Glulam arch depth"
+        ],
+        "what": "the arches' depth",
+        "what_zh": "拱的截面高"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.3
+      },
+      "span_m": {
+        "max": 80
+      },
+      "rise_span": {
+        "min": 0.15
+      },
+      "panel_m": {
+        "min": 3,
+        "max": 8
+      }
+    },
+    "continuous": [
+      "arch",
+      "purlin"
+    ]
+  },
+  "draw": {
+    "grid": "arch lines in one direction",
+    "spacing_m": [
+      3,
+      8
+    ],
+    "members": "arches with purlins between",
+    "supports": "arch feet on the ground"
+  },
+  "references": [
+    {
+      "name": "St Pancras train shed, London",
+      "author": "William Henry Barlow",
+      "year": 1868,
+      "note": "Iron arches spanning about 73 m.",
+      "note_zh": "跨度约 73 米的铁拱。",
+      "why": "One wide iron arch carries the whole roof, tied under the platforms: arch plus purlins at its plainest.",
+      "why_zh": "一道很宽的铁拱撑起整个屋面，拉杆藏在站台下面：拱加檩条最直白的样子。"
+    },
+    {
+      "name": "Waterloo International Terminal",
+      "author": "Nicholas Grimshaw, Anthony Hunt",
+      "year": 1993,
+      "note": "Asymmetric three-pinned trussed arches.",
+      "note_zh": "不对称的三铰桁架拱。",
+      "why": "Each bay's trussed arch is different, following a curving, tapering plan: arches can fit an awkward site.",
+      "why_zh": "每一跨的桁架拱都不一样，顺着弯曲、渐窄的平面走：拱也能适应别扭的场地。"
+    },
+    {
+      "name": "Galerie des Machines, Paris",
+      "author": "Ferdinand Dutert, Victor Contamin",
+      "year": 1889,
+      "note": "Three-hinged steel arches over about 115 m (demolished).",
+      "note_zh": "三铰钢拱，跨约 115 米（已拆除）。",
+      "why": "Hinged arches with purlins between them covered one of the widest halls of its century.",
+      "why_zh": "铰接的拱加拱间的檩条，盖起那个世纪最宽的大厅之一。"
+    }
+  ]
+}

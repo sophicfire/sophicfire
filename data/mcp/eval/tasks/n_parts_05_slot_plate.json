@@ -1,0 +1,65 @@
+{
+ "id": "n_parts_05_slot_plate",
+ "category": "parts",
+ "source": "new (batch 30)",
+ "prompt": "A plate 100 x 40 x 8 from the origin with a through slot in the middle: 10 wide, 40 long from end to end (round ends of radius 5), running along X and centred at 50,20.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     40,
+     8
+    ],
+    "tol": 0.02,
+    "volume": {
+     "value": 28971.68146928204,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "notes": "BooleanDifference with cutters that overlap each other cancelled (batch 30); batch 31C unites the cutters itself, and the reference gives all three at once.",
+ "reference": [
+  "Box 0,0,0 100,40,0 8",
+  "Box 35,15,-1 65,25,-1 10",
+  "Cylinder 35,20,-1 5 10",
+  "Cylinder 65,20,-1 5 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

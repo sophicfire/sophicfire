@@ -1,0 +1,9 @@
+{
+  "_note": "Card 45H (docs/commands/procedural_architecture.md, 45H): ArchitectureTools opens the Architecture window, a grid of cards for batch 45's tools (roofs, streets and lots, buildings from masses, hillside pads, terrain presets, ImportOSM, tensile canopy, inflatable pavilion, kinetic facade, facade and paving tiling, ScatterBrush, ExplodedAssembly). Its icon is in the tool row under the viewports right after Analysis; also at the end of the Tools menu. List and Open=<key> work typed and through MCP's run_command.",
+  "commands": [
+    {"id": "tools.architecture_tools", "name": "ArchitectureTools", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.tools", "name": "ArchitectureTools", "label": "Architecture Tools...", "separator_before": true}
+  ]
+}

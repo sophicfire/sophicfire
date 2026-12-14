@@ -1,0 +1,15 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- VoxelEdit (DNURBS's own, batch 18): three blocks in two colours, two side by side and one on top, a blue plus at the top right -->
+  <path d="M10.50 4.30 L15.00 6.90 L10.50 9.50 L6.00 6.90 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="1.0" stroke-linejoin="round"/>
+  <path d="M6.00 6.90 L10.50 9.50 L10.50 14.70 L6.00 12.10 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="1.0" stroke-linejoin="round"/>
+  <path d="M15.00 6.90 L10.50 9.50 L10.50 14.70 L15.00 12.10 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="1.0" stroke-linejoin="round"/>
+  <path d="M10.50 -0.90 L15.00 1.70 L10.50 4.30 L6.00 1.70 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="1.0" stroke-linejoin="round"/>
+  <path d="M6.00 1.70 L10.50 4.30 L10.50 9.50 L6.00 6.90 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="1.0" stroke-linejoin="round"/>
+  <path d="M15.00 1.70 L10.50 4.30 L10.50 9.50 L15.00 6.90 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="1.0" stroke-linejoin="round"/>
+  <path d="M6.00 6.90 L10.50 9.50 L6.00 12.10 L1.49 9.50 Z" fill="#7FD3C8" stroke="#2B2F36" stroke-width="1.0" stroke-linejoin="round"/>
+  <path d="M1.49 9.50 L6.00 12.10 L6.00 17.30 L1.49 14.70 Z" fill="#3FA99C" stroke="#2B2F36" stroke-width="1.0" stroke-linejoin="round"/>
+  <path d="M10.50 9.50 L6.00 12.10 L6.00 17.30 L10.50 14.70 Z" fill="#2C7F75" stroke="#2B2F36" stroke-width="1.0" stroke-linejoin="round"/>
+  <path d="M19.5 2.5 V8.5 M16.5 5.5 H22.5" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

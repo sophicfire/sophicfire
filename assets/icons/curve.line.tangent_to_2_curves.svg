@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Line, tangent to two curves: two ink circles of different sizes, a blue line touching both across their tops -->
+  <circle cx="6" cy="15" r="4" fill="none" stroke="#2B2F36" stroke-width="1.5"/>
+  <circle cx="17" cy="14" r="5.5" fill="none" stroke="#2B2F36" stroke-width="1.5"/>
+  <line x1="5.4" y1="11.05" x2="17.8" y2="8.55" stroke="#1F6FEB" stroke-width="2.25" stroke-linecap="round"/>
+</svg>

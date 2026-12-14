@@ -1,0 +1,34 @@
+{
+ "id": "f61_02_mix",
+ "category": "form61",
+ "source": "card 61D (docs/commands/batch61_form_styles.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。实体 1 是一个团块（椭球）。把它做成有机硬表面，七分流线三分机械。",
+ "setup": [
+  "Ellipsoid 0,0,0 40,0,0 0,28,0 22"
+ ],
+ "reference": [
+  {
+   "tool": "find_styles",
+   "args": {
+    "kind": "form",
+    "query": "有机硬表面，七分流线三分机械"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "form_style",
+    "id": 1,
+    "style": "streamline",
+    "mix": "biomechanical 0.3"
+   }
+  }
+ ]
+}

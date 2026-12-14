@@ -1,0 +1,99 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): architectural (brutalist) hard surface on an object. Methods only, in our own words; no building's or object's shape or dimensions.",
+  "id": "brutalist-hard-surface",
+  "parent": "neutral",
+  "about": {
+    "name": "Brutalist hard surface",
+    "name_zh": "建筑化的硬表面（粗野主义）",
+    "aliases": ["brutalist object", "architectural hard surface", "monolithic", "粗野主义", "建筑化", "厚块深缝"],
+    "family": "hard-surface",
+    "period": "1950s-1970s",
+    "summary": "A heavy block left raw: every edge sharp, deep square seams cut right round it in a stepped rhythm, and one deep sunken opening.",
+    "summary_zh": "沉重的整块，原样留着：每条边都是锐边，几道深方缝绕体一周、节奏分明，一个深深凹进的口。",
+    "features": [
+      "one heavy block, no edge rounded at all",
+      "deep wide square cuts dividing it into piers",
+      "one deep square opening sunk into the top",
+      "big flat rough faces",
+      "stocky proportions"
+    ],
+    "features_zh": [
+      "沉重的一整块，没有一条边倒圆",
+      "又深又宽的方缝把它分成几段墩子",
+      "顶上一个很深的方口",
+      "大而平的粗面",
+      "敦实的比例"
+    ],
+    "principles": [
+      "Mass over surface: the object reads as one heavy block, as if cast in one pour.",
+      "No softening at all: edges stay sharp; weight comes from the hard light on flat faces.",
+      "Seams are deep and square, cut right round, like the joints between pours or courses; their depth is several times their width.",
+      "One deep sunken opening, its walls as thick as the seams are deep, so the shadow inside is black.",
+      "Proportions by bays: the seams divide the length by a simple ratio, not evenly."
+    ],
+    "references": ["post-war brutalist architecture (public histories)", "Le Corbusier (late work in raw concrete)"],
+    "keywords": ["brutalist", "brutalism", "monolithic", "concrete", "block", "deep seam", "raw", "architectural", "粗野", "混凝土", "厚块", "深缝", "建筑化"],
+    "related": ["military-heavy", "restrained-industrial"],
+    "differs_from": [
+      "against military-heavy: there plates, straps and bolts are added on and the corners chamfered; here nothing is added and nothing cut off: the block stays whole and the seams go into it.",
+      "against restrained-industrial: there every edge is softened and the one seam is fine; here every edge is sharp and the seams are deep."
+    ],
+    "works": [
+      {"name": "Raw-concrete public buildings (1950s-70s)", "by": "brutalist architecture", "features": ["board-marked concrete left as struck", "deep recessed openings in heavy walls", "horizontal joints marking each pour"]}
+    ],
+    "sources": ["public histories of brutalist architecture", "Reyner Banham, The New Brutalism (public text)"]
+  },
+  "massing": {
+    "base": "box",
+    "proportion": [2.2, 1.2, 1],
+    "strength": 0.45,
+    "direction": "long",
+    "symmetry": "mirror",
+    "ratio": "golden"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "heavy", "note": "toward a squat heavy block"},
+      {"op": "groove", "name": "bays", "axis": "long", "count": 2, "width": 0.1, "depth": 0.24, "finish": "none", "note": "one deep cut across at the golden cut", "at": 0.33},
+      {"op": "groove", "name": "pour joints", "axis": "short", "count": 2, "at": 0.3, "span": 0.4, "width": 0.05, "depth": 0.14, "finish": "none", "optional": true, "note": "two deep square joints right round, like pours (crossing the first cut: Groove may refuse a crossing, 34D's gap)"},
+      {"op": "recess", "name": "sunken opening", "on": "top", "depth": 0.32, "margin": 0.24, "finish": "none", "note": "one deep sunken opening, black inside"}
+    ]
+  },
+  "edges": {
+    "hard_share": 1,
+    "kind": "sharp",
+    "tiers": 0,
+    "first": 0,
+    "ratio": 1,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "seams": {
+    "density": "medium",
+    "direction": "orthogonal",
+    "width": 0.05,
+    "depth": 0.14,
+    "zone": "spread",
+    "details": ["recess"]
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "matte",
+    "texture": "rough",
+    "colour": "#9c9a94",
+    "prompt": "raw board-marked concrete, deep black shadow in the seams and the sunken opening, low raking sun, heavy and silent"
+  },
+  "grounding": {
+    "ground": "embedded",
+    "scale": "furniture"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "hard_edge_share", "min": 0.9, "what": "every edge sharp", "what_zh": "每条边都是锐边"},
+      {"measure": "fillet_tiers", "max": 0, "what": "nothing rounded", "what_zh": "不倒圆"},
+      {"measure": "seam_lines", "min": 1, "what": "deep seams right round", "what_zh": "绕体一周的深缝"},
+      {"measure": "planar_share", "min": 0.9, "what": "flat faces only, as cast", "what_zh": "全是平面，像浇出来的"},
+      {"measure": "fill", "min": 0.75, "what": "a heavy block", "what_zh": "沉重的整块"}
+    ]
+  }
+}

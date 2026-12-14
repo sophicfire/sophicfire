@@ -1,0 +1,274 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "mvrdv",
+  "parent": "neo-modern",
+  "about": {
+    "name": "MVRDV",
+    "name_zh": "MVRDV",
+    "aliases": [
+      "MVRDV",
+      "Winy Maas",
+      "Jacob van Rijs",
+      "Nathalie de Vries",
+      "Maas",
+      "威尼·马斯",
+      "MVRDV建筑事务所"
+    ],
+    "period": "1993-present",
+    "region": "Netherlands, worldwide",
+    "summary": "Boxes pulled out and stacked, flats hanging off a slab in coloured blocks, pixelated colour and holes, public routes on terraces; one bold data-driven move per building.",
+    "summary_zh": "体块被拉出来、叠起来，住宅单元以彩色盒子挂在板楼外，像素般的颜色和洞口，台阶上的公共路径；每栋楼一个由数据推出的大胆动作。",
+    "differs": "A pixel field: boxes pushed and pulled out of the block, stacked into terraces that make public routes, and a roof landscape. Against BIG the block is broken into cells, not one slope; against Koolhaas the units are small and many, not a few big programme boxes.",
+    "differs_zh": "像素场：盒子从体块里推出、拉出，叠成平台做公共路线，屋顶是景观。和 BIG 比，体块被打成小格，不是一个斜面；和库哈斯比，单元小而多，不是几个大功能盒子。",
+    "principles": [
+      "Datascape: let the numbers (sun, rules, programme) push the form into shape.",
+      "Stack programmes and landscapes vertically; density as a design material.",
+      "One clear move: cantilever the flats that do not fit, lift a block, hollow a mountain.",
+      "Bright colour and pixel-like units make each part legible."
+    ],
+    "architects": [
+      "Winy Maas",
+      "Jacob van Rijs",
+      "Nathalie de Vries"
+    ],
+    "keywords": [
+      "mvrdv",
+      "winy maas",
+      "威尼·马斯",
+      "datascape",
+      "数据景观",
+      "WoZoCo",
+      "Markthal",
+      "鹿特丹市场大厅",
+      "pixel facade",
+      "像素立面"
+    ],
+    "related": [
+      "neo-modern",
+      "big-bjarke-ingels",
+      "deconstructivism"
+    ],
+    "works": [
+      {
+        "name": "WoZoCo",
+        "year": "1997",
+        "place": "Amsterdam",
+        "features": [
+          "An elderly-housing slab with the flats that did not fit hanging out from the north side as large cantilevered boxes clad in timber, coloured balconies"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 3,
+                "depth": 8,
+                "sides": "N"
+              }
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "timber cladding",
+              "colour": "#a8774b"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stacked_cantilevers",
+                "name": "flats hung off the slab",
+                "mode": "shift",
+                "every": 3,
+                "shift": 4.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Dutch Pavilion Expo 2000",
+        "year": "2000",
+        "place": "Hanover",
+        "features": [
+          "Stacked Dutch landscapes, dunes, a forest and a pond floor above floor in an open frame"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "terraces",
+                "name": "landscapes stacked floor on floor",
+                "every": 1,
+                "depth": 2.0,
+                "on": "all",
+                "count": 3
+              },
+              {
+                "op": "roof_garden",
+                "name": "a pond and windmills on the roof",
+                "share": 0.6,
+                "screen": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Markthal",
+        "year": "2014",
+        "place": "Rotterdam",
+        "features": [
+          "A giant arch of flats over a covered market, the inside of the arch painted with a huge mural"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 60,
+            "overhang": 0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "a great arch open at both ends",
+                "shape": "round",
+                "size": 12,
+                "offset": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Valley",
+        "year": "2022",
+        "place": "Amsterdam",
+        "features": [
+          "Towers carved into stepped terraces and planted ledges, faced in rough stone below and mirrored glass above"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 4.0,
+    "typical_height": 3.0,
+    "top_height": 3.0
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "pixel",
+        "cell": 5,
+        "rule": "view sun push random",
+        "share": 0.06,
+        "by": "void",
+        "toward": "S",
+        "push": 2.5,
+        "seed": 4,
+        "colours": "#e8562a #e8562a #f0a830 #86b05a #f3f1ec"
+      }
+    ]
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.5,
+    "corners": "window",
+    "vertical_align": false
+  },
+  "elements": {
+    "balconies": "staggered",
+    "balcony_depth": 1.5,
+    "canopy": 0,
+    "list": [
+      "roof-terrace"
+    ],
+    "_gaps": [
+      "stacked landscapes between floors",
+      "giant arch and hollowed mountain forms"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white panels",
+      "colour": "#f0efec"
+    },
+    "balcony": {
+      "name": "bright coloured glass",
+      "colour": "#e2632e"
+    },
+    "frame": {
+      "name": "white aluminium",
+      "colour": "#e5e6e6"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#46565f",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "roof terrace",
+      "colour": "#b8b4ab"
+    },
+    "prompt": "a white housing slab with huge boxes cantilevered off one side, bright orange and green balconies, playful colours, clear Dutch sky"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "terraces",
+        "min": 2,
+        "what": "stepped terraces",
+        "what_zh": "退台"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.35,
+        "what": "large glass",
+        "what_zh": "大玻璃"
+      },
+      {
+        "measure": "opening_variety",
+        "min": 0.3,
+        "what": "cells of many sizes",
+        "what_zh": "大小不一的格子"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 5,
+        "what": "walkable flat terraces",
+        "what_zh": "能走的平台"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "terraces",
+        "name": "terraces stepping up as public routes",
+        "every": 2,
+        "depth": 3.0,
+        "on": "S",
+        "count": 4
+      },
+      {
+        "op": "stacked_cantilevers",
+        "name": "boxes pulled out of the slab",
+        "mode": "shift",
+        "every": 3,
+        "shift": 3.0,
+        "optional": true
+      },
+      {
+        "op": "roof_garden",
+        "name": "a landscape on the roof",
+        "share": 0.5,
+        "screen": false
+      }
+    ]
+  }
+}

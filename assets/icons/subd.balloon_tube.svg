@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BalloonTube (DNURBS's own, batch 18): a bent balloon tube with round ends (a thick pink stroke over an ink outline), a light shine along it, and the three clicked points on its centerline -->
+  <path d="M4.5 18.5 C4.5 9 12 7.5 13 12 C14 16.5 19.5 15 19.5 5.5" fill="none" stroke="#2B2F36" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4.5 18.5 C4.5 9 12 7.5 13 12 C14 16.5 19.5 15 19.5 5.5" fill="none" stroke="#E5579B" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3.6 15.5 C4 11.5 6.5 9.6 9.2 9.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.1" stroke-linecap="round"/>
+  <circle cx="4.5" cy="18.5" r="1.1" fill="#2B2F36"/>
+  <circle cx="13" cy="12" r="1.1" fill="#2B2F36"/>
+  <circle cx="19.5" cy="5.5" r="1.1" fill="#2B2F36"/>
+</svg>

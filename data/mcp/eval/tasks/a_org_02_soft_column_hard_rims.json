@@ -1,0 +1,78 @@
+{
+ "id": "a_org_02_soft_column_hard_rims",
+ "judgement": true,
+ "prompt": "An organic hard-surface column: one closed SubD standing on z 0, about 1200 x 1200 and 4000 high, soft (smooth, rounded) along its height but with crisp creased edges all round its top rim and its bottom rim (at least 8 creased edges in all, the rest smooth).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "SubD column with creased rims",
+    "kind": "SubD",
+    "closed": true,
+    "creased": [
+     8,
+     null
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -50,
+      50
+     ]
+    ],
+    "size_range": [
+     [
+      1000,
+      1400
+     ],
+     [
+      1000,
+      1400
+     ],
+     [
+      3800,
+      4200
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox 0,0,0 1200,1200,0 4000",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     1,
+     2,
+     9,
+     16,
+     22,
+     32,
+     37,
+     42,
+     6,
+     7,
+     13,
+     19,
+     26,
+     35,
+     40,
+     45
+    ]
+   }
+  },
+  "Crease"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

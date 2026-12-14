@@ -1,0 +1,28 @@
+{
+  "id": "tangent-fill",
+  "name": "Tangent fill",
+  "name_zh": "相切填充",
+  "summary": "Card 47C's recursive fill written as a grammar: n foils in a rim round a core; every gap the circles leave is filled with the circle touching its three sides, which leaves three smaller gaps, levels deep; circles narrower than 1.2 bars are left out.",
+  "summary_zh": "47C 的递归填充写成语法：外圈里 n 个叶饰围着中心圆；每个空隙放进和三边都相切的圆，又留下三个更小的空隙，填 levels 层；比 1.2 倍窗棂宽还小的圆不放。",
+  "params": [
+    {"name": "R", "value": 100, "what": "the rim's radius"},
+    {"name": "n", "value": 3, "what": "foils"},
+    {"name": "levels", "value": 2, "what": "how many times the gaps are filled"},
+    {"name": "bar", "value": 2.5, "what": "the bar's width"},
+    {"name": "rf", "value": "R*sin(pi/n)/(1+sin(pi/n))", "what": "a foil's radius (touching the rim and its neighbours)"}
+  ],
+  "axiom": [
+    {"kind": "circle", "name": "rim", "label": "rim", "r": "R", "container": true},
+    {"kind": "circle", "name": "foil", "label": "foil", "repeat": "n", "r": "rf",
+     "cx": "(R-rf)*cos(rad(90+360*i/n))", "cy": "(R-rf)*sin(rad(90+360*i/n))"},
+    {"kind": "circle", "name": "core", "label": "core", "r": "R-2*rf", "only_if": "R-2*rf-1.2*bar"},
+    {"kind": "gap", "label": "gap", "repeat": "n", "sides": ["rim", "foil[i]", "foil[i+1]"]},
+    {"kind": "gap", "label": "gap", "repeat": "n", "sides": ["foil[i]", "foil[i+1]", "core"]}
+  ],
+  "order": "oldest",
+  "rules": [
+    {"name": "fill", "label": "gap", "kind": "gap", "when": ["depth < levels"], "op": "fill",
+     "params": {"min_radius": "1.2*bar"}, "out": ["circle", "gap"]}
+  ],
+  "output": {"bars": "bar"}
+}

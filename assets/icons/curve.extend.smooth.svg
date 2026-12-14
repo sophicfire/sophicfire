@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Extend, Smooth: an ink free-form curve carried on in blue as smoothly as it bends, up to an upright ink boundary -->
+  <path d="M2 18 C5 18 7 10 11 10" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 10 C14 10 16 13 19 13" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <path d="M19.5 3 L19.5 21" stroke="#2B2F36" stroke-width="1.6"/>
+</svg>

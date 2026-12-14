@@ -1,0 +1,117 @@
+{
+ "id": "n_nodes_02_ring",
+ "category": "nodes",
+ "source": "new (batch 30)",
+ "prompt": "With nodes: 12 spheres of radius 3 evenly spaced on a circle of radius 50 centred at the origin in the XY plane. Bake the spheres only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 12,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     6,
+     6,
+     6
+    ],
+    "tol": 0.01,
+    "count": 12
+   }
+  ],
+  "bbox": {
+   "min": [
+    -53,
+    -53,
+    -3
+   ],
+   "max": [
+    53,
+    53,
+    3
+   ],
+   "tol": 0.05
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.circle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Radius",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.divide"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "12"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Circle",
+    "to": 2,
+    "in": "Curve"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.sphere"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Radius",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Points",
+    "to": 3,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ]
+   }
+  }
+ ]
+}

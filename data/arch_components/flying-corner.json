@@ -1,0 +1,63 @@
+{
+  "id": "flying-corner",
+  "kind": "eave",
+  "family": "chinese",
+  "name": "Upturned eave corner",
+  "name_zh": "翼角起翘",
+  "describe": "An upturned eave corner (翼角起翘 and 出冲): the eave lifting and reaching out towards the corner, the corner beam rising past it.",
+  "describe_zh": "翼角起翘和出冲：檐口近转角处逐渐升起并向外伸，角梁头翘出。",
+  "aliases": [
+    "flying-corners",
+    "upturned-eaves",
+    "翼角",
+    "翼角起翘"
+  ],
+  "params": {
+    "grade": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "what": "the cai-fen grade: one module is a fen of it",
+      "what_zh": "材等：一个模数是这一等材的一分"
+    },
+    "reach": {
+      "type": "number",
+      "default": 300,
+      "what": "how far along each eave it lifts"
+    },
+    "lift": {
+      "type": "number",
+      "default": 40,
+      "what": "how high the corner rises"
+    },
+    "push": {
+      "type": "number",
+      "default": 30,
+      "what": "how far it reaches out"
+    },
+    "thickness": {
+      "type": "number",
+      "default": 16,
+      "what": "the eave's thickness"
+    },
+    "pitch": {
+      "type": "angle",
+      "default": 30,
+      "what": "the roof's slope"
+    }
+  },
+  "instance": [
+    "lift"
+  ],
+  "recipe": {
+    "builder": "style.flying_corner",
+    "args": {
+      "reach": "$reach",
+      "lift": "$lift",
+      "push": "$push",
+      "thickness": "$thickness",
+      "pitch": "$pitch"
+    }
+  }
+}

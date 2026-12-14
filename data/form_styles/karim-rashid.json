@@ -1,0 +1,74 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): Karim Rashid as a reference only. His publicly stated principles and the method of a few well-known works, in our own words; never a product's shape, dimensions, brand or logo.",
+  "id": "karim-rashid",
+  "parent": "organic-essentialism",
+  "about": {
+    "name": "Karim Rashid",
+    "name_zh": "卡里姆·拉希德",
+    "aliases": ["Rashid", "blobject", "sensual minimalism", "拉希德", "软团块"],
+    "family": "organic-hard-surface",
+    "period": "1990s-",
+    "summary": "A squat closed blob, soft all round with no flat face, twisted once as a whole and swelling into a lobe at one end; one bright colour.",
+    "summary_zh": "矮胖封闭的软团块，四周都软、没有平面，整体拧一下，一头鼓出一个包；一种鲜艳的颜色。",
+    "features": [
+      "a squat closed blob (\"blobject\"): soft all round, no flat face",
+      "twisted once as a whole",
+      "a second, smaller bubble swelling out of one end and fused on",
+      "closed: no hole, no seam",
+      "one bright colour"
+    ],
+    "features_zh": [
+      "矮胖封闭的软团块（“blobject”）：四周都软，没有平面",
+      "整体拧一下",
+      "一头鼓出第二个小一点的泡，熔在一起",
+      "封闭：没有洞、没有缝",
+      "一种鲜艳的颜色"
+    ],
+    "principles": [
+      "Sensual minimalism: few elements, but soft, friendly and touchable rather than austere.",
+      "The blobject: a compact soft volume that one wants to pick up.",
+      "A gentle twist or pinch gives the blob a gesture, so it is not just a pebble.",
+      "Closed and whole: no openings, no seams, no hard edges.",
+      "Bright, optimistic colour (pinks, lime, magenta) in glossy plastics; design for the many, cheaply moulded."
+    ],
+    "references": ["Karim Rashid"],
+    "keywords": ["Rashid", "blobject", "sensual minimalism", "pink", "twist", "soft", "plastic", "拉希德", "软团块", "感性极简", "粉色", "拧"],
+    "related": ["organic-essentialism", "luigi-colani", "pierced-mass"],
+    "differs_from": [
+      "against organic-essentialism: the parent is a low pebble opened through, pale; here the blob is squat, closed, twisted, a second bubble fused on, brightly coloured.",
+      "against luigi-colani: Colani's forms are long and drawn out, bent like a body in motion; here the blob is compact, twisted and doubled.",
+      "against pierced-mass: there a squarish mass with a hole through; here closed bubbles and no hole."
+    ],
+    "works": [
+      {"name": "A moulded waste basket (1990s)", "by": "Karim Rashid", "features": ["one moulded skin pinched into a soft waist", "cheap, bright translucent plastic"]},
+      {"name": "A rocking lounge seat (2000s)", "by": "Karim Rashid", "features": ["a soft closed blob shaped to sit in", "one saturated colour all over"]}
+    ],
+    "sources": ["Karim Rashid, I Want to Change the World (public text)", "public interviews on sensual minimalism"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [1.5, 1.15, 1],
+    "direction": "none",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "squat"},
+      {"op": "body", "name": "blob", "round": 1.0, "nose": 0.5, "tail": 0.5, "swell": 0.15, "flat": 0.25, "note": "a squat soft blob, no flat face"},
+      {"op": "twist", "name": "gesture", "angle": 40},
+      {"op": "grow", "name": "lobe", "on": "end", "size": 0.55, "angle": 35, "note": "a lobe swelling out of one end"}
+    ]
+  },
+  "surface": {
+    "colour": "#e0218a",
+    "prompt": "glossy hot-pink moulded plastic, soft twisted blob, bright optimistic studio light, pop and friendly"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "elongation", "max": 2.2, "what": "squat", "what_zh": "矮胖"},
+      {"measure": "through_holes", "max": 0, "what": "closed", "what_zh": "封闭"},
+      {"measure": "hard_edge_share", "max": 0.35, "what": "soft all round (only the fused seam)", "what_zh": "四周都软（只有熔接处一道）"},
+      {"measure": "planar_share", "max": 0.15, "what": "no flat faces", "what_zh": "没有平面"}
+    ]
+  }
+}

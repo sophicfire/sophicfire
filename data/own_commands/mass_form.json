@@ -1,0 +1,9 @@
+{
+ "_note": "Card 59A (docs/commands/batch59_curved_architecture.md, 59A 体块形操作): MassForm makes masses that are not upright boxes from selected footprints (closed curves, or closed solids whose foot is used) by operations written in order: twist, lean, taper, pyramid, inverted, bend, round, ramp, pull, pixel, stack, path; true geometry (sloped walls sloped, a twist a twisted ruled surface). The node arch.mass does the same in a graph; styles name the same operations in massing.ops. At the end of the Architecture Objects submenu of the Sketch menu.",
+ "commands": [
+  {"id": "arch.mass_form", "name": "MassForm", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.arch_objects", "name": "MassForm", "label": "Mass Form", "separator_before": true}
+ ]
+}

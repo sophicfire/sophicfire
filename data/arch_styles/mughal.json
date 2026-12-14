@@ -1,0 +1,91 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "mughal",
+  "parent": "persian",
+  "about": {
+    "name": "Mughal",
+    "name_zh": "莫卧儿",
+    "period": "1526 - 1857",
+    "region": "Northern India, Pakistan, Bangladesh",
+    "summary": "Red sandstone and white marble on high plinths: a bulbous white dome, small domed kiosks (chhatris) on the roof, recessed pointed arches in rectangular frames, axial gardens with water.",
+    "summary_zh": "高台上的红砂石和白大理石：饱满的白色穹顶，屋顶上一个个小的亭子（查特里），矩形框里凹进去的尖拱，轴线上的水景花园。",
+    "principles": [
+      "Persian plan types (iwan, four-part garden) built in Indian stone and craft.",
+      "A high plinth lifts the building; symmetry on all axes; minarets or towers at the corners.",
+      "Bulbous double domes on drums, ringed by chhatris (open domed kiosks on columns).",
+      "Red sandstone inlaid with white marble, or white marble inlaid with coloured stones (pietra dura).",
+      "Gardens divided into four by water channels, the tomb or pavilion at the centre or end."
+    ],
+    "architects": ["Ustad Ahmad Lahauri", "Mirak Mirza Ghiyas", "Ustad Hamid"],
+    "keywords": [
+      "mughal",
+      "taj mahal",
+      "chhatri",
+      "red sandstone",
+      "white marble",
+      "pietra dura",
+      "charbagh",
+      "莫卧儿",
+      "泰姬陵",
+      "红砂石",
+      "白大理石"
+    ],
+    "related": ["persian", "hindu-temple", "ottoman"],
+    "works": [
+      {
+        "name": "Taj Mahal",
+        "year": "1632-1653",
+        "place": "Agra, India",
+        "features": [
+          "a white marble tomb on a square plinth with four minarets",
+          "a bulbous dome with four chhatris",
+          "a long garden with a water channel"
+        ],
+        "overrides": {"materials": {"wall": {"name": "white marble", "colour": "#f1eee8"}}}
+      },
+      {
+        "name": "Humayun's Tomb",
+        "year": "1565-1572",
+        "place": "Delhi, India",
+        "features": ["red sandstone with white marble trim", "a double dome on a high arcaded terrace"]
+      },
+      {
+        "name": "Fatehpur Sikri, Panch Mahal and Buland Darwaza",
+        "year": "1571-1585",
+        "place": "Uttar Pradesh, India",
+        "features": ["a five-storey open pavilion of columns", "a huge gateway iwan up a flight of steps"]
+      }
+    ],
+    "sources": ["General surveys of Islamic architecture (principles only, in our own words)."]
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window_ratio": 0.2,
+    "ends": "solid"
+  },
+  "elements": {
+    "list": ["iwan", "onion-dome", "pointed-arcade", "mashrabiya"],
+    "_gaps": ["chhatris (domed kiosks) on the roof corners", "corner minarets", "pietra dura inlay", "high arcaded plinth"]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.9
+  },
+  "materials": {
+    "wall": {"name": "red sandstone", "colour": "#a95a40"},
+    "base": {"name": "red sandstone", "colour": "#9c523a"},
+    "trim": {"name": "white marble inlay", "colour": "#f0ece4"},
+    "roof": {"name": "red sandstone roof terrace", "colour": "#b5684c"},
+    "dome": {"name": "white marble dome", "colour": "#efebe3"},
+    "plinth": {"name": "red sandstone", "colour": "#a15840"},
+    "stone": {"name": "white marble", "colour": "#eeeae2"},
+    "prompt": "Mughal red sandstone and white marble pavilion on a high plinth, bulbous dome, chhatris, garden water channel, golden dusk"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 2.5,
+    "plinth_margin": 6.0
+  }
+}

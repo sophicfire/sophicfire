@@ -1,0 +1,22 @@
+{
+ "id": "m64_03_metre_grid",
+ "category": "music64",
+ "source": "card 64E (docs/commands/batch64_music_space.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。{OUT}/motif.musicxml 是一首短曲。按它的拍号，给它的前 4 小节做一排柱网：沿 x 轴从原点起，一拍一个开间、每拍 1000 毫米，每小节强拍那一间宽 1.5 倍；柱子 400 见方、4 米高，立在 z = 0 上，每条开间线一根。",
+ "setup": [],
+ "reference": [
+  {"tool": "read_music", "args": {"op": "read", "path": "{OUT}/motif.musicxml", "name": "motif"}},
+  {"tool": "read_music", "args": {"op": "summary", "name": "motif"}},
+  {"tool": "nodes", "args": {"op": "build", "clear": true,
+   "nodes": [{"name": "mb", "kind": "music.map_bays", "set": {"Meter": "3/4*4", "Beat Length": 1000, "Downbeat": 1.5, "Column": 400, "Height": 4000}}],
+   "links": []}},
+  {"tool": "nodes", "args": {"op": "bake", "ids": ["mb"], "out": "Columns"}}
+ ]
+}

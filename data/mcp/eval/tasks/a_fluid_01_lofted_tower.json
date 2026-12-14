@@ -1,0 +1,143 @@
+{
+ "id": "a_fluid_01_lofted_tower",
+ "judgement": true,
+ "prompt": "A free-form tower of the fluid, parametric kind: one closed solid from z 0 to 60000 whose envelope is a smooth lofted surface through at least four plan sections that change size and turn as they rise, with a flat bottom and a flat top and no other flat faces. The bottom section is an ellipse 18000 along X by 12000 along Y centred on the origin; the top one an ellipse 8000 along X by 12000 along Y (turned a quarter turn) centred over it. The envelope must be smooth all round: no sharp upright or sloping edges anywhere.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "smooth lofted tower",
+    "kind": "Brep",
+    "closed": true,
+    "kinks": [
+     0,
+     0
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "size_range": [
+     null,
+     null,
+     [
+      59999,
+      60001
+     ]
+    ],
+    "has_faces": [
+     {
+      "label": "only the top and bottom flat",
+      "type": "plane",
+      "count": [
+       2,
+       2
+      ]
+     },
+     {
+      "label": "bottom ellipse 18000 x 12000",
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center_range": [
+       null,
+       null,
+       [
+        -0.5,
+        0.5
+       ]
+      ],
+      "size_range": [
+       [
+        17990,
+        18010
+       ],
+       [
+        11990,
+        12010
+       ],
+       null
+      ]
+     },
+     {
+      "label": "top ellipse 8000 x 12000",
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center_range": [
+       null,
+       null,
+       [
+        59999.5,
+        60000.5
+       ]
+      ],
+      "size_range": [
+       [
+        7990,
+        8010
+       ],
+       [
+        11990,
+        12010
+       ],
+       null
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Ellipse Deformable=Yes 0,0,0 9000,0,0 0,6000,0",
+  "Ellipse Deformable=Yes 0,0,20000 8660.25,5000,20000 -3250,5629.17,20000",
+  "Ellipse Deformable=Yes 0,0,40000 4000,6928.2,40000 -4763.1,2750,40000",
+  "Ellipse Deformable=Yes 0,0,60000 0,6000,60000 -4000,0,60000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "Loft",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Cap"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

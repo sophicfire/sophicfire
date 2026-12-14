@@ -1,0 +1,187 @@
+{
+ "id": "i_arch_02_columns_on_slab",
+ "category": "architecture",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has a floor slab (6000 x 4000 x 250 at the origin) and six round columns hovering at different heights (one partly sunk into the slab). Stand every column on the slab, its bottom on the slab's top, keeping each where it is in plan and its size unchanged.",
+ "setup": [
+  "Box 0,0,0 6000,4000,0 250",
+  "Cylinder 500,500,400 150 3000",
+  "Cylinder 3000,500,900 150 3000",
+  "Cylinder 5500,500,250 150 3000",
+  "Cylinder 500,3500,-100 150 3000",
+  "Cylinder 3000,3500,600 150 3000",
+  "Cylinder 5500,3500,1200 150 3000",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 7,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "slab unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     6000,
+     4000,
+     250
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column at 500,500 on z 250",
+    "min": [
+     350,
+     350,
+     250
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column at 3000,500 on z 250",
+    "min": [
+     2850,
+     350,
+     250
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column at 5500,500 on z 250",
+    "min": [
+     5350,
+     350,
+     250
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column at 500,3500 on z 250",
+    "min": [
+     350,
+     3350,
+     250
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column at 3000,3500 on z 250",
+    "min": [
+     2850,
+     3350,
+     250
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "column at 5500,3500 on z 250",
+    "min": [
+     5350,
+     3350,
+     250
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,400 0,0,250",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 0,0,900 0,0,250",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Move 0,0,-100 0,0,250",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "Move 0,0,600 0,0,250",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "Move 0,0,1200 0,0,250"
+ ]
+}

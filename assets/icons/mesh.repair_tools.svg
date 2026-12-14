@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RepairTools (the same panel as MeshRepair): a purple triangle mesh with a hole and a bandage across it -->
+  <path d="M3 18.5 L8 5 L13 18.5 Z M8 5 L18 5.5 L13 18.5 M18 5.5 L21.5 17 L13 18.5" fill="#EFE8FB" stroke="#7C4DDB" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M5.5 15 L18.5 9.5 L19.8 12.5 L6.8 18 Z" fill="#F5D7A8" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="11.5" cy="12.8" r="0.6" fill="#2B2F36"/>
+  <circle cx="13.3" cy="12.1" r="0.6" fill="#2B2F36"/>
+</svg>

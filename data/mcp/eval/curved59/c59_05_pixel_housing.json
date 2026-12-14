@@ -1,0 +1,46 @@
+{
+ "id": "c59_05_pixel_housing",
+ "category": "curved59",
+ "source": "card 59E-2 (docs/commands/batch59_curved_architecture.md)",
+ "budget": 5,
+ "time_limit": 1500,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "image": "c59_05.png",
+ "prompt": "模型是毫米。按参考图做一栋像素堆叠的住宅：45 × 15 米、30 米高的体块切成 5 米的格子，中间穿一个看景的洞，朝南一层层退台，有几格推出来，按怎么挖的上色（不是随机色）。把它做成住宅建筑。参考图在 {IMAGE}（我们自己画的示意图，只看形体和比例）。做完以后自己看一眼（截图）、检查一下，再交。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "mass",
+    "size": [
+     45000,
+     15000
+    ],
+    "height": 30000,
+    "ops": "pixel 5000 rule=view/sun/push share=0.06 by=void toward=S push=2500 seed=4 colours=#e8562a/#e8562a/#f0a830/#86b05a/#f3f1ec",
+    "building": true,
+    "function": "residential",
+    "floors": false
+   }
+  },
+  {
+   "tool": "check",
+   "args": {
+    "checks": [
+     "curved"
+    ]
+   }
+  },
+  {
+   "tool": "screenshot",
+   "args": {
+    "view": "Perspective"
+   }
+  }
+ ]
+}

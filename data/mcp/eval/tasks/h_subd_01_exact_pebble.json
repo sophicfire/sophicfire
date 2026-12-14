@@ -1,0 +1,58 @@
+{
+ "id": "h_subd_01_exact_pebble",
+ "category": "subd",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A smooth pebble: start from a SubD box with 1 x 1 x 1 faces, and turn it into a NURBS polysurface (only the polysurface left). The finished polysurface must measure exactly 60 x 40 x 20 (within 0.1), centred at the origin.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     60,
+     40,
+     20
+    ],
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "tol": 0.1
+   }
+  ]
+ },
+ "notes": "A SubD's smooth surface lies inside its cage: a 1 x 1 x 1 box's NURBS is 0.8395 of the cage on each axis (measured), so the cage is made 71.47 x 47.65 x 23.82. Rewards checking the result (31B check, or get_scene) and correcting it.",
+ "reference": [
+  "SubDBox XFaces=1 YFaces=1 ZFaces=1 -35.7351,-23.8234,-11.9117 35.7351,23.8234,-11.9117 23.8234",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ToNURBS DeleteInput=Yes"
+ ],
+ "wrong": [
+  "SubDBox XFaces=1 YFaces=1 ZFaces=1 -30,-20,-10 30,20,-10 20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ToNURBS DeleteInput=Yes"
+ ]
+}

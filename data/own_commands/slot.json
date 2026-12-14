@@ -1,0 +1,26 @@
+{
+  "_note": "docs/commands/slot.md (batch 32D): Slot, an obround slot cut into a face of a solid or drawn on the construction plane; a button after the hole buttons in the Solid Tools toolbars, and at the end of Solid > Solid Edit Tools > Holes.",
+  "commands": [
+    {
+      "id": "solid.slot",
+      "name": "Slot",
+      "status": "done"
+    }
+  ],
+  "buttons": {
+    "tb.solid_tools": [
+      {"left": "solid.slot", "right": null, "label": "Slot", "right_label": null}
+    ],
+    "tb.side.solid_tools": [
+      {"left": "solid.slot", "right": null, "label": "Slot", "right_label": null}
+    ]
+  },
+  "menu_items": [
+    {
+      "menu": "menu.solid_solid_edit_tools_holes",
+      "name": "Slot",
+      "label": "Slot",
+      "separator_before": false
+    }
+  ]
+}

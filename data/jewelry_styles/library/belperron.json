@@ -1,0 +1,124 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "belperron",
+ "parent": "retro",
+ "about": {
+  "name": "After Suzanne Belperron (principles)",
+  "name_zh": "参考 Suzanne Belperron（原则）",
+  "kind": "style",
+  "group": "designers",
+  "period": "1932-1955",
+  "region": "France",
+  "aliases": [
+   "belperron",
+   "suzanne belperron",
+   "贝尔佩龙"
+  ],
+  "summary": "The principles Suzanne Belperron spoke for, not her pieces: one bold sculpted volume, matt unpolished gold or a carved hardstone, a few stones sunk flush into it, form before glitter.",
+  "summary_zh": "取 Suzanne Belperron 公开说过的原则，不取她的作品：一个大胆雕出的体积，不抛光的哑光金或雕的硬石，几颗石头平嵌进去，先要形，再要光。",
+  "features": [
+   "one big swelling sculpted volume carries the piece",
+   "matt, unpolished high-carat gold (or carved hardstone)",
+   "stones sunk flush and scattered into the volume, never raised on claws",
+   "no frame, no border, no ornament on top"
+  ],
+  "features_zh": [
+   "一个大的鼓起的雕塑体积撑起整件",
+   "哑光、不抛光的高成色金（或雕的硬石）",
+   "石头平嵌、散落在体积里，从不用爪高高托起",
+   "没有框、没有边、上面没有装饰"
+  ],
+  "principles": [
+   "My style is my signature: the form should be recognisable without a mark.",
+   "Volume and texture first; stones serve the form."
+  ],
+  "principles_zh": [
+   "我的风格就是我的签名：不打标记也认得出。",
+   "先有体积和质感；石头服从形。"
+  ],
+  "references": [
+   "Suzanne Belperron (1900-1983), French jewellery designer: her stated principles (reference only; no piece reproduced)"
+  ],
+  "keywords": [
+   "belperron",
+   "sculptural",
+   "matt gold",
+   "volume",
+   "flush",
+   "chalcedony",
+   "贝尔佩龙",
+   "雕塑感",
+   "哑光金"
+  ],
+  "related": [
+   "retro",
+   "art-deco",
+   "peretti"
+  ],
+  "differs_from": [
+   "against retro: one matt swelling mass with flush stones, not polished rolled ribbons in a bow with a raised stone",
+   "against templier: soft swelling volume, matt gold; not flat hard planes with black",
+   "against peretti: heavy matt gold studded with flush stones, not a thin smooth polished silver form"
+  ],
+  "differs_from_zh": [
+   "对复古：一整块哑光鼓起的体积、平嵌的石头，不是抛光的卷筒蝴蝶结和高托的石头",
+   "对 Templier：柔软鼓起的体积、哑光金；不是平而硬的面加黑色",
+   "对 Peretti：厚重的哑光金、嵌满平镶石，不是薄而光滑抛光的银形"
+  ],
+  "typical": [
+   "domed cocktail rings, cuff bracelets, clip brooches 30-50 mm; volumes 4-10 mm high"
+  ],
+  "typical_zh": [
+   "圆顶鸡尾酒戒、宽镯、30–50 毫米的夹式胸针；体积高 4–10 毫米"
+  ],
+  "materials": [
+   "22K yellow gold, matt (virgin) finish; carved chalcedony and rock crystal; small sapphires, diamonds, citrines set flush"
+  ],
+  "materials_zh": [
+   "22K 黄金，哑光（不抛光）；雕的玉髓和水晶；小蓝宝、小钻、黄晶平镶"
+  ]
+ },
+ "piece": {
+  "metal": "22K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "mass",
+    "shape": "twin",
+    "height": 3.0,
+    "size": 0.95,
+    "stones": 5,
+    "stone_size": 1.5,
+    "stone": "Sapphire"
+   },
+   {
+    "move": "finish",
+    "finish": "matte",
+    "parts": "all"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "depth",
+    "min": 2.4,
+    "what": "deep: the metal stands at least 2.4 mm",
+    "what_zh": "厚：金属立起 ≥ 2.4 毫米"
+   },
+   {
+    "measure": "stone_count",
+    "min": 5,
+    "what": "at least 5 stones",
+    "what_zh": "至少 5 颗石头"
+   },
+   {
+    "measure": "bezels",
+    "min": 5,
+    "what": "at least 5 rims of metal round stones (cups, collars)",
+    "what_zh": "至少 5 个围住石头的金属边（杯、领）"
+   }
+  ]
+ }
+}

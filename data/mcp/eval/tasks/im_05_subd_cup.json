@@ -1,0 +1,154 @@
+{
+ "id": "im_05_subd_cup",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: b29_01_subd_cup",
+ "prompt": "The image {IMAGES}/im_05_subd_cup.png shows an object, rendered by DNURBS. It is about 90 high. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the height you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [170.086, -255.077, 187.39], target [10.663, 0, 43.909], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "b29_01_subd_cup",
+  "view": "Perspective",
+  "known": {
+   "what": "height",
+   "axis": "z",
+   "value": 90
+  },
+  "original": {
+   "size": [
+    107.456,
+    86.13,
+    93.817
+   ],
+   "masses": 1,
+   "holes": 0,
+   "openings": 0
+  },
+  "points": "im_05_subd_cup.points.json",
+  "file": "im_05_subd_cup.png",
+  "camera": {
+   "eye": [
+    170.086,
+    -255.077,
+    187.39
+   ],
+   "target": [
+    10.663,
+    0.0,
+    43.909
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "cup",
+     "methods": [
+      "subd",
+      "revolve"
+     ]
+    }
+   ],
+   "also": [
+    "sweep"
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    2
+   ],
+   "holes": [
+    0,
+    1
+   ],
+   "deviation": {
+    "mean": 0.04,
+    "p90": 0.1
+   },
+   "known_tol": 0.1,
+   "proportions_tol": 0.15
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a soft cup, round, open at the top, a stub handle growing out of one side halfway up"
+     },
+     {
+      "level": "masses",
+      "what": "a SubD cylinder (smooth cage), handle grown out of its side faces",
+      "name": "cup",
+      "params": {
+       "★radius": 40,
+       "★height": 90,
+       "★handle reach": 25
+      },
+      "why": "the handle grows from the same cage: no joins"
+     },
+     {
+      "level": "details",
+      "what": "open the top (delete the top faces), give the wall a thickness of 3"
+     },
+     {
+      "level": "commands",
+      "what": "SubDCylinder, select_parts + Delete, ExtrudeSubD Mode=Region, OffsetSubD Solid=Yes"
+     }
+    ]
+   }
+  },
+  "SubDCylinder Caps=Yes 0,0,0 40 90",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "faces": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ]
+   }
+  },
+  "Delete",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "faces": [
+     0,
+     8
+    ]
+   }
+  },
+  "ExtrudeSubD Mode=Region 25",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "OffsetSubD Solid=Yes 3",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

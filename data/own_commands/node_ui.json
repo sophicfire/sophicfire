@@ -1,0 +1,11 @@
+{
+ "_note": "Card 72A (docs/commands/batch72_node_ecosystem.md, 72A): a node graph's own window. NodeUI opens the window of a .dnnodes file (the path typed) or, with no path, of the node editor's graph: some of the graph's inputs as controls (sliders, number boxes, drop-downs, toggles, colours, files, pick in the model, buttons) in columns, tabs and folding groups, some of its results as numbers, text, tables, small charts and a small 3-D view; Edit Layout changes it, and the layout is kept in the graph. ToolPanel opens a node tool's window (card 71F): its Add to model runs the tool's command with the panel's values.",
+ "commands": [
+  {"id": "tools.node_ui", "name": "NodeUI", "status": "done"},
+  {"id": "tools.tool_panel", "name": "ToolPanel", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.tools", "name": "NodeUI", "label": "Node Graph Window..."},
+  {"menu": "menu.tools", "name": "ToolPanel", "label": "Node Tool Panel..."}
+ ]
+}

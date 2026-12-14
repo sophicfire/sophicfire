@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FilletEdge, edit: an orange block with a rounded edge; a double arrow on the rounding (its radius changed) -->
+  <path d="M3 21 V9 H11 A6 6 0 0 1 17 15 V21 Z" fill="#E8762B" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 15 L15.2 10.8" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.4 1.2"/><path d="M16.2 9.8 L21.5 4.5" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round"/><path d="M16 6.8 L16 10 L19.2 10 M18.5 4.3 L21.7 4.3 L21.7 7.5" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

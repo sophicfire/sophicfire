@@ -1,0 +1,287 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "trees.item"
+ ],
+ "case_global": 9938,
+ "seed": 1,
+ "shrink_tries": 13,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 9,
+     "kind": "trees.item",
+     "x": 1760,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 9,
+    "input": "Path",
+    "v": "empty"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "xf.mirror",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 2,
+     "kind": "shape.boy",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "U Count": [
+       {
+        "i": 1000
+       }
+      ],
+      "Mesh": [
+       {
+        "b": false
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "curve.nurbs",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Degree": [
+       {
+        "n": -1.0
+       },
+       {
+        "n": 1000000000.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "sdf.shell",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Thickness": [
+       {
+        "b": true
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "maths.seriesadd",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "xform.move.plane",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Below": [
+       {
+        "b": false
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "view.viewport",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Viewport": [
+       {
+        "t": ""
+       }
+      ],
+      "Location": [
+       {
+        "p": [
+         3.0,
+         1.0,
+         0
+        ]
+       }
+      ],
+      "Target": [
+       {
+        "p": [
+         1.0,
+         7.0,
+         0
+        ]
+       }
+      ],
+      "Perspective": [
+       {
+        "b": false
+       }
+      ],
+      "Lens": [
+       {
+        "n": 100.0
+       }
+      ],
+      "Apply": [
+       {
+        "b": false
+       }
+      ]
+     }
+    },
+    {
+     "id": 8,
+     "kind": "maths.similar",
+     "x": 1540,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "n": -1e+300
+       }
+      ],
+      "B": [
+       {
+        "n": 0.001
+       }
+      ],
+      "Threshold": [
+       {
+        "n": 100.0
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "A": [
+        "graft"
+       ]
+      }
+     }
+    },
+    {
+     "id": 9,
+     "kind": "trees.item",
+     "x": 1760,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Tree": [
+       {
+        "n": 7.0
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Transform",
+     "to": 2,
+     "in": "Plane"
+    },
+    {
+     "from": 1,
+     "out": "Geometry",
+     "to": 2,
+     "in": "Mesh"
+    },
+    {
+     "from": 2,
+     "out": "Shape",
+     "to": 3,
+     "in": "Points"
+    },
+    {
+     "from": 1,
+     "out": "Transform",
+     "to": 3,
+     "in": "Degree"
+    },
+    {
+     "from": 2,
+     "out": "Shape",
+     "to": 4,
+     "in": "SDF"
+    },
+    {
+     "from": 3,
+     "out": "Length",
+     "to": 5,
+     "in": "Start"
+    },
+    {
+     "from": 1,
+     "out": "Transform",
+     "to": 6,
+     "in": "Above"
+    },
+    {
+     "from": 5,
+     "out": "Series",
+     "to": 7,
+     "in": "Lens"
+    },
+    {
+     "from": 5,
+     "out": "Remainder",
+     "to": 8,
+     "in": "A"
+    },
+    {
+     "from": 5,
+     "out": "Remainder",
+     "to": 8,
+     "in": "Threshold"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 5,
+    "input": "Numbers",
+    "v": "nan"
+   },
+   {
+    "node": 9,
+    "input": "Path",
+    "v": "empty"
+   }
+  ]
+ }
+}

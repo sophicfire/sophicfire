@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Technical: a white box with a black outline, its inner edges thinner, and a thin intersection line where a small slab passes through its front -->
+  <path d="M4 9.5 L9 4.5 H20 V15.5 L15 20.5 H4 Z" fill="#FFFFFF"/>
+  <path d="M4 9.5 H15 V20.5 M15 9.5 L20 4.5" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1.5 17 H11 L13 15" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 14.5 H11 V17" fill="none" stroke="#111111" stroke-width="0.8" stroke-linecap="round"/>
+  <path d="M4 9.5 L9 4.5 H20 V15.5 L15 20.5 H4 Z" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

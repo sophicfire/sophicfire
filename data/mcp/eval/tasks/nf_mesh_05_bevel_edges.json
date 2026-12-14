@@ -1,0 +1,111 @@
+{
+ "id": "nf_mesh_05_bevel_edges",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a 20 x 20 x 20 box mesh with one face on each side, its corner at the origin. Bevel all its edges (each face shrunk a fifth of the way toward its centre, a strip along every edge and a face at every corner). Bake only the bevelled mesh: one closed mesh of 26 faces.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "label": "closed bevelled box, 26 faces",
+    "kind": "Mesh",
+    "closed": true,
+    "faces": 26,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     20
+    ],
+    "volume": [
+     7540,
+     7585
+    ],
+    "tol": 0.02
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.box"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "X",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Y",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Z",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.bevel_edges"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Amount",
+    "value": "0.2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Mesh",
+    "to": 2,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ],
+    "out": "Mesh"
+   }
+  }
+ ]
+}

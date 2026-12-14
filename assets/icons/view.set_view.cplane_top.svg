@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SetView, CPlane Top: a small cube, its top face blue, red and green axes beside it (the CPlane's side), and an eye -->
+  <path d="M5 9 L11 6 L17 9 L11 12 Z" fill="#1F6FEB" fill-opacity="0.8" stroke="#1F6FEB" stroke-width="0" /><path d="M5 9 L11 6 L17 9 L17 16 L11 19 L5 16 Z M5 9 L11 12 L17 9 M11 12 V19" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round" fill="none"/><path d="M2 22 H8" stroke="#D64045" stroke-width="1.6"/><path d="M2 22 V16" stroke="#1E9650" stroke-width="1.6"/><path d="M14.5 5 Q19 1 23.5 5 Q19 9 14.5 5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2"/><circle cx="19" cy="5" r="1.4" fill="#2B2F36"/>
+</svg>

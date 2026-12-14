@@ -1,0 +1,159 @@
+{
+ "id": "a_style_03_baroque_oval",
+ "judgement": true,
+ "prompt": "A church plan after the Baroque principle of the oval. Follow the published principles only; do not copy any particular building. Model each room as its own closed box named 'Room <name>' (for example 'Room Living'), filling the room's clear floor area from its floor up to its ceiling. The nave 'Room Nave' is an ellipse in plan, 24000 long along X and 16000 wide, centred on the origin, 15000 high on z 0. Four side chapels, each 'Room Chapel' with a round or oval plan and lower than the nave, stand outside the nave on its diagonals, placed symmetrically about both axes, each touching the nave.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "label": "elliptical nave 24000 x 16000",
+    "name_matches": "^room nave",
+    "plan_fill": [
+     0.775,
+     0.795
+    ],
+    "size": [
+     24000,
+     16000,
+     15000
+    ],
+    "center": [
+     0,
+     0,
+     7500
+    ],
+    "tol": 1
+   }
+  ],
+  "each": [
+   {
+    "label": "four chapels lower than the nave, curved in plan",
+    "of": {
+     "name_matches": "^room chapel"
+    },
+    "must": {
+     "plan_fill": [
+      0.7,
+      0.9
+     ],
+     "max_range": [
+      null,
+      null,
+      [
+       null,
+       14999
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    },
+    "count": 4
+   }
+  ],
+  "grid": [
+   {
+    "label": "chapels symmetric about the Y axis",
+    "of": {
+     "name_matches": "^room chapel"
+    },
+    "axis": "x",
+    "lines": 2,
+    "about": 0
+   },
+   {
+    "label": "chapels symmetric about the X axis",
+    "of": {
+     "name_matches": "^room chapel"
+    },
+    "axis": "y",
+    "lines": 2,
+    "about": 0
+   }
+  ],
+  "gaps": [
+   {
+    "label": "each chapel touches the nave",
+    "a": {
+     "name_matches": "^room chapel"
+    },
+    "b": {
+     "name_matches": "^room nave"
+    },
+    "state": [
+     "touch",
+     "intersect"
+    ],
+    "distance": [
+     0,
+     1
+    ],
+    "count": 4
+   }
+  ]
+ },
+ "reference": [
+  "Ellipse 0,0,0 12000,0,0 0,8000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 15000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 2,
+    "name": "Room Nave"
+   }
+  },
+  "Cylinder 10149.382,8153.0051,0 3000 9000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 3,
+    "name": "Room Chapel"
+   }
+  },
+  "Cylinder -10149.382,8153.0051,0 3000 9000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 4,
+    "name": "Room Chapel"
+   }
+  },
+  "Cylinder -10149.382,-8153.0051,0 3000 9000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 5,
+    "name": "Room Chapel"
+   }
+  },
+  "Cylinder 10149.382,-8153.0051,0 3000 9000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 6,
+    "name": "Room Chapel"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

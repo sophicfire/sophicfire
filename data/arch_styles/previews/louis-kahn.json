@@ -1,0 +1,15 @@
+{
+ "id": "louis-kahn",
+ "hash": "6498abceb47f4eff",
+ "name": "Louis Kahn",
+ "name_zh": "路易斯·康",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "roof_pitch: 28.2, allows at most 3 (25.2 over)"
+ ],
+ "fit": "style_fit louis-kahn: 4 of 5 pass\n  pass wall_thickness 1.95 (at least 0.6) - massive walls\n  pass round_openings 4 (at least 1) - large round holes cut in the walls\n  pass window_ratio 0.0981 (at most 0.25) - glass held back behind the wall\n  pass reveal_depth 1.88 (at least 0.5) - openings deep in the wall's thickness\n  FAIL roof_pitch 28.2 (at most 3) - flat tops over pure solids; 28.2, allows at most 3 (25.2 over)\n",
+ "seconds": 0.029999999999999999
+}

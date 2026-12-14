@@ -1,0 +1,229 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "buckminster-fuller",
+  "parent": "high-tech",
+  "about": {
+    "name": "Buckminster Fuller",
+    "name_zh": "巴克明斯特·富勒",
+    "aliases": [
+      "Bucky",
+      "R. Buckminster Fuller",
+      "Richard Buckminster Fuller",
+      "Fuller",
+      "富勒",
+      "巴克敏斯特·富勒"
+    ],
+    "period": "1927-1983",
+    "region": "USA",
+    "summary": "Triangulated metal shells and space frames, geodesic domes and light mass-produced dwellings; the most enclosure for the least material.",
+    "summary_zh": "三角形网格的金属壳和空间网架，测地线穹顶和轻型工业化住宅；用最少的材料围出最大的空间。",
+    "differs": "A geodesic dome rising over the building and a triangulated net of light struts wrapped round it: the most enclosure for the least material. Against Frei Otto the net is rigid and triangulated, not a hanging membrane; against Foster the structure is a visible lattice, not a smooth skin.",
+    "differs_zh": "一个测地线穹顶升在楼上，一层由轻杆组成的三角网裹着它：用最少的材料围最大的空间。和弗雷·奥托比，网是刚性的三角网，不是悬挂的膜；和福斯特比，结构是看得见的格网，不是光滑的皮。",
+    "principles": [
+      "Do more with less: reduce weight and material for each unit of shelter.",
+      "Triangles are the stable unit; geodesic and space frames spread loads in every direction.",
+      "Tensegrity: separate compression struts held in continuous tension.",
+      "Dwellings should be made like aircraft: factory-built, light, transportable."
+    ],
+    "architects": [
+      "Buckminster Fuller"
+    ],
+    "keywords": [
+      "buckminster fuller",
+      "bucky",
+      "富勒",
+      "geodesic dome",
+      "测地线穹顶",
+      "tensegrity",
+      "张拉整体",
+      "dymaxion",
+      "戴马克松",
+      "Montreal Biosphere",
+      "蒙特利尔生物圈"
+    ],
+    "related": [
+      "high-tech",
+      "frei-otto",
+      "metabolism"
+    ],
+    "works": [
+      {
+        "name": "Dymaxion House (Wichita House)",
+        "year": "1945",
+        "place": "Wichita (prototype)",
+        "features": [
+          "A round aluminium house hung from a central mast, a ventilator on top, made in an aircraft factory"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "polished aluminium",
+              "colour": "#c4c8ca"
+            }
+          },
+          "roof": {
+            "type": "hip",
+            "pitch": 15,
+            "overhang": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "dome",
+                "name": "a round metal house under a domed cap",
+                "size": 0.9,
+                "drum": 0.5,
+                "lantern": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Union Tank Car dome",
+        "year": "1958",
+        "place": "Baton Rouge",
+        "features": [
+          "A large geodesic dome of steel panels for a repair shop"
+        ]
+      },
+      {
+        "name": "US Pavilion, Expo 67 (Biosphere)",
+        "year": "1967",
+        "place": "Montreal",
+        "features": [
+          "A transparent geodesic sphere of steel tubes and acrylic cells, a light lattice from inside"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "dome",
+                "name": "a great geodesic sphere",
+                "size": 0.9,
+                "drum": 0,
+                "lantern": false
+              },
+              {
+                "op": "stick_lattice",
+                "name": "a double-layer strut net",
+                "orientation": "crossed",
+                "spacing": 1.2,
+                "size": 0.08,
+                "offset": 1.0,
+                "roof": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Fly's Eye Dome",
+        "year": "1965",
+        "place": "prototype",
+        "features": [
+          "A fibreglass dome pierced by round eye-like openings"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 6.0
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.8
+  },
+  "elements": {
+    "list": [
+      "space-truss"
+    ],
+    "_gaps": [
+      "geodesic domes and spheres",
+      "round house hung from a central mast",
+      "tensegrity structures"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "aluminium panels",
+      "colour": "#c0c4c6"
+    },
+    "metal": {
+      "name": "steel tubes",
+      "colour": "#d6d8d9"
+    },
+    "trim": {
+      "name": "steel nodes",
+      "colour": "#7f8487"
+    },
+    "frame": {
+      "name": "aluminium",
+      "colour": "#b2b6b9"
+    },
+    "glass": {
+      "name": "acrylic",
+      "colour": "#5b6a71",
+      "transparency": 0.3
+    },
+    "prompt": "a light triangulated steel and acrylic lattice shell glowing in the sun, aluminium panels, mid-century optimism, clear sky"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.28,
+        "what": "a net of struts over the whole",
+        "what_zh": "罩住全部的杆网"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.5,
+        "what": "light and transparent",
+        "what_zh": "轻而透明"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.25,
+        "what": "the net stands off the walls",
+        "what_zh": "杆网离开墙"
+      },
+      {
+        "measure": "wall_thickness",
+        "max": 0.3,
+        "what": "no heavy walls",
+        "what_zh": "没有厚墙"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "name": "lifted on a light frame",
+        "storeys": 1,
+        "depth": 2.0
+      },
+      {
+        "op": "dome",
+        "name": "a geodesic dome",
+        "size": 0.9,
+        "drum": 0,
+        "lantern": false
+      },
+      {
+        "op": "stick_lattice",
+        "name": "a triangulated net of light struts",
+        "orientation": "crossed",
+        "spacing": 1.5,
+        "size": 0.08,
+        "offset": 0.6,
+        "roof": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- NamedCPlane, Restore: a small plane, an arrow up out of a tray -->
+  <polygon points="2,11 8,7 18,7 12,11" fill="#1F6FEB" fill-opacity="0.18" stroke="#1F6FEB" stroke-width="1.1"/><path d="M2 11 L11.5 11" stroke="#D64045" stroke-width="1.4"/><path d="M2 11 L7.6 7.3" stroke="#1E9650" stroke-width="1.4"/><path d="M4 16 V21 H20 V16" stroke="#2B2F36" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M12 19 L12.0 15.0" stroke="#1F6FEB" stroke-width="1.6"/><path d="M12 12 L14.2 15.0 L9.8 15.0 Z" fill="#1F6FEB"/>
+</svg>

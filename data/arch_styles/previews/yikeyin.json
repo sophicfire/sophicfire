@@ -1,0 +1,17 @@
+{
+ "id": "yikeyin",
+ "hash": "c50fe4f35b8a2e2a",
+ "name": "Yunnan yikeyin (one seal)",
+ "name_zh": "云南一颗印",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 5,
+ "misses": [
+  "court_share: 0, needs at least 0.03 (0.03 short)",
+  "court_depth: not measured: no court",
+  "storeys: 4, allows at most 2 (2 over)"
+ ],
+ "fit": "style_fit yikeyin: 2 of 5 pass\n  FAIL court_share 0 (at least 0.03) - a small court inside; 0, needs at least 0.03 (0.03 short)\n  n/a  court_depth (at least 0.6) - the court deep and narrow; not measured: no court\n  pass window_ratio 0.0155 (at most 0.1) - blank outer walls\n  pass roof_pitch 27.7 (at least 20, at most 35) - clay tile roofs\n  FAIL storeys 4 (at most 2) - two storeys; 4, allows at most 2 (2 over)\n",
+ "seconds": 0
+}

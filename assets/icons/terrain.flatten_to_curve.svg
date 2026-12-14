@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- TerrainFlatten (DNURBS's own): rolling ground cut to a flat pad in the middle, the pad's edge marked by a blue curve, its sides sloping back to the ground -->
+  <path d="M2 21.5 V12 C4 9.5 5.5 10 6.5 11.5 L8.5 14.5 H15.5 L17.5 10.5 C18.5 8.5 20.5 8.5 22 10 V21.5 Z" fill="#7DB35A" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M8.5 14.5 H15.5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="8.5" cy="14.5" r="1.2" fill="#1F6FEB"/>
+  <circle cx="15.5" cy="14.5" r="1.2" fill="#1F6FEB"/>
+  <path d="M12 4 V11.5 M9.8 9.3 L12 11.5 L14.2 9.3" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,141 @@
+{
+ "id": "a_fluid_04_floors_from_envelope",
+ "judgement": true,
+ "setup": [
+  "Ellipse Deformable=Yes 0,0,0 9000,0,0 0,6000,0",
+  "Ellipse Deformable=Yes 0,0,20000 8000,0,20000 0,7000,20000",
+  "Ellipse Deformable=Yes 0,0,40000 6000,0,40000 0,6500,40000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "Loft",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Cap"
+ ],
+ "prompt": "The model holds a free-form tower: one closed solid from z 0 to 40000 (and the three section curves it was lofted through). Cut floor slabs from it: 9 slabs 300 thick with their tops at z 4000, 8000 ... 36000, each exactly the tower's own outline at its height (a slice of the tower, not a rectangle), as separate closed solids. Keep the tower as it is.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 10,
+  "objects": [
+   {
+    "label": "the tower kept",
+    "kind": "Brep",
+    "closed": true,
+    "size_range": [
+     null,
+     null,
+     [
+      39999,
+      40001
+     ]
+    ]
+   }
+  ],
+  "storeys": [
+   {
+    "label": "9 slabs 4000 apart (tops 4000 .. 36000)",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "at": "max",
+    "count": 9,
+    "height": [
+     3999,
+     4001
+    ]
+   }
+  ],
+  "each": [
+   {
+    "label": "slabs are slices of the tower (curved outline)",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "must": {
+     "closed": true,
+     "plan_fill": [
+      0.75,
+      0.82
+     ],
+     "plan_long": [
+      11000,
+      18000
+     ]
+    },
+    "count": 9
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Contour 0,0,4000 0,0,4001 4000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,0,-1 300"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

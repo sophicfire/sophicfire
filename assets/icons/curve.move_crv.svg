@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MoveCrv: a flat ink curve below, the same curve in blue above it, a green arrow square to them from one to the other -->
+  <path d="M2.5 19 Q7 14 12 18 Q16 21 21.5 16" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M2.5 8 Q7 3 12 7 Q16 10 21.5 5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 17 L12 9.5 M9.8 11.6 L12 9.2 L14.2 11.6" fill="none" stroke="#1E9E5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

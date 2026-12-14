@@ -1,0 +1,55 @@
+{
+ "id": "n_mesh_02_reduce",
+ "category": "mesh",
+ "source": "new (batch 30)",
+ "prompt": "A mesh sphere of radius 10 at the origin with 20 faces vertically and 40 around (800 faces); reduce it to about a quarter of its faces, keeping its shape.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "faces": [
+     150,
+     260
+    ],
+    "size_range": [
+     [
+      19,
+      20.2
+     ],
+     [
+      19,
+      20.2
+     ],
+     [
+      19,
+      20.2
+     ]
+    ]
+   }
+  ]
+ },
+ "notes": "ReduceMesh opened its Reduce window in the app and run_command did not answer (batch 30B); batch 31C: through MCP it works from its options without a window ('ReduceMesh Percent=25 Enter': 800 -> 200 faces), but its sphere comes out 19.94 x 19.85 x 20.114 (the poles move 0.057 out), just past the 20.1 bound here, so the reference keeps RebuildMesh. Whether the bound should be 20.2 is for the merge to decide. Merge of batch 31 (user, 2026-11-20): the bound is 20.2 on every axis, so ReduceMesh's result passes too.",
+ "reference": [
+  "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "RebuildMesh Type=Adjust FaceCount=200",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

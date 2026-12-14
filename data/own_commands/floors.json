@@ -1,0 +1,9 @@
+{
+ "_note": "Card 51A (docs/commands/batch51_light_bim.md, 51A 切片楼层): FloorsFromMass cuts floors out of selected closed masses (polysurfaces, extrusions, SubD, meshes) on 35A levels (or new ones from Ground, First, Typical, Count): each a 35A slab with mode mass, cut 1.2 m above its floor, its low-headroom part (under 2.2 m clear) listed apart and drawn in a light tone, cut again at every undo step's end when the mass or the storeys change. Selected curves divide the floors into 35A rooms. At the end of the Architecture Objects submenu of the Sketch menu.",
+ "commands": [
+  {"id": "arch.floors_from_mass", "name": "FloorsFromMass", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.arch_objects", "name": "FloorsFromMass", "label": "Floors From Mass", "separator_before": true}
+ ]
+}

@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Circle, Deformable: a blue circle inside a dashed ink control polygon of eight point squares (it can be pulled) -->
+  <path d="M12 2 L19 5 L22 12 L19 19 L12 22 L5 19 L2 12 L5 5 Z" fill="none" stroke="#2B2F36" stroke-width="0.9" stroke-dasharray="1.4 1.2"/>
+  <circle cx="12" cy="12" r="7.6" fill="none" stroke="#1F6FEB" stroke-width="2"/>
+  <rect x="10.6" y="0.6" width="2.8" height="2.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="20.6" y="10.6" width="2.8" height="2.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="10.6" y="20.6" width="2.8" height="2.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="0.6" y="10.6" width="2.8" height="2.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

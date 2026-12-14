@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ReplaceEdge: a light face; its old straight bottom edge dashed magenta, a blue arc taking its place -->
+  <path d="M3 17.5 V3.5 H21 V17.5" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M3 17.5 Q12 9 21 17.5" fill="#E8EBF0" stroke="none"/>
+  <path d="M3 17.5 H21" stroke="#E6008C" stroke-width="1.6" stroke-dasharray="1.8 1.5"/>
+  <path d="M3 17.5 Q12 25 21 17.5" fill="none" stroke="#1F6FEB" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="1.5" y="16" width="3" height="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="19.5" y="16" width="3" height="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

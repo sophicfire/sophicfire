@@ -1,0 +1,90 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "machiya",
+  "parent": "shoin",
+  "about": {
+    "name": "Machiya (town houses)",
+    "name_zh": "町家",
+    "period": "Edo to early 20th century",
+    "region": "Kyoto, Japanese historic towns",
+    "summary": "Narrow deep timber town houses: a street front of fine vertical lattices (degoshi), a low upper storey with mushiko windows, a single tiled roof facing the street, small courtyard gardens behind.",
+    "summary_zh": "窄而深的木构町屋：临街是细密的竖格子（出格子），低矮的二层开虫笼窗，一面朝街的瓦顶，后面是小坪庭。",
+    "principles": [
+      "Plots are narrow and deep (eel's beds): the front is a shop, living rooms behind, a small garden or storehouse at the back.",
+      "The street face is layered timber lattice, privacy by day and light out by night.",
+      "Two low storeys under one roof, a small eave between them, the upper storey low with clay-barred windows.",
+      "Fire walls of plaster and dark tile roofs in continuous rows."
+    ],
+    "architects": [],
+    "keywords": ["machiya", "kyomachiya", "townhouse", "degoshi", "lattice front", "kyoto", "町家", "京町家", "出格子", "虫笼窗", "京都"],
+    "related": ["shoin", "minka", "qilou"],
+    "works": [
+      {
+        "name": "Sannenzaka and Ninenzaka streets",
+        "year": "Edo to Taisho",
+        "place": "Kyoto",
+        "features": ["continuous rows of lattice fronts and tile roofs on a slope"]
+      },
+      {
+        "name": "Sumiya",
+        "year": "1641 onward",
+        "place": "Kyoto",
+        "features": ["a large lattice-fronted house of entertainment", "rooms round small gardens"]
+      },
+      {
+        "name": "Narai-juku post town",
+        "year": "Edo",
+        "place": "Shiojiri, Nagano",
+        "features": ["two-storey houses with projecting upper floors along one long street"]
+      }
+    ],
+    "sources": ["General surveys of Japanese architectural history (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 1.82,
+    "ground_height": 3.0,
+    "typical_height": 2.4,
+    "top_height": 2.4
+  },
+  "composition": {
+    "window": "lattice",
+    "window_ratio": 0.6
+  },
+  "elements": {
+    "colonnade": "none",
+    "canopy": 0.9,
+    "list": ["degoshi", "deep-eave"],
+    "_gaps": [
+      "degoshi placed on the street front (the type builds alone)",
+      "mushiko clay-barred upper windows",
+      "small eave between storeys (the canopy stands in at the entrance only)"
+    ]
+  },
+  "roof": {
+    "curve": 0.2,
+    "type": "gable",
+    "pitch": 24,
+    "overhang": 0.9
+  },
+  "materials": {
+    "wall": {"name": "dark stained timber and plaster", "colour": "#5b4636"},
+    "base": {"name": "plaster", "colour": "#d8d1c1"},
+    "frame": {"name": "bengara-red lattice", "colour": "#6b3a2a"},
+    "roof": {"name": "dark grey tile", "colour": "#3f4244"},
+    "canopy": {"name": "tile", "colour": "#3f4244"},
+    "prompt": "Kyoto machiya street, dark timber lattice fronts, low upper storey, tile roofs, paper lantern glow at dusk"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 5,
+    "size_max": 12,
+    "what": "narrow two-storey town houses side by side along the street",
+    "what_zh": "沿街并排的窄长两层町屋"
+  }
+}

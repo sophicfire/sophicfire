@@ -1,0 +1,36 @@
+{
+ "id": "b29_02_crease",
+ "category": "subd",
+ "source": "batch 29 task 2 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "Make a SubD box 0,0,0 to 10,10,10 with 2 x 2 x 2 faces. Crease one of its vertical edges (make it sharp), then remove the crease again.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "faces": 24,
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "tol": 1.5
+   }
+  ]
+ },
+ "judgement": true,
+ "notes": "The model cannot show a crease that was added and removed; it checks the box is left a clean 24-face SubD.",
+ "reference": [
+  "SubDBox XFaces=2 YFaces=2 ZFaces=2 0,0,0 10,10,0 10",
+  {
+   "tool": "list_edges",
+   "args": {
+    "id": 1
+   }
+  }
+ ]
+}

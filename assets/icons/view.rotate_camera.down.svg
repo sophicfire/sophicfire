@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RotateCamera, Down: a small camera and a blue arrow down -->
+  <rect x="3" y="12" width="10" height="7" rx="1.2" fill="none" stroke="#2B2F36" stroke-width="1.4"/><path d="M13 14 L17 12 V19 L13 17" fill="none" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/><path d="M19 2 L19.0 7.0" stroke="#1F6FEB" stroke-width="1.6"/><path d="M19 10 L16.8 7.0 L21.2 7.0 Z" fill="#1F6FEB"/>
+</svg>

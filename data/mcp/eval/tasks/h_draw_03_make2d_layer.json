@@ -1,0 +1,87 @@
+{
+ "id": "h_draw_03_make2d_layer",
+ "category": "drawings",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a part (one solid). Make a 2D drawing of it with Make2D from the Top view, then put all of the drawing's curves on a new layer named Drawing; the part stays on its layer Default.",
+ "setup": [
+  "Box 0,0,0 60,40,0 20",
+  "RoundHole Diameter=10 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     20,
+     20
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "part kept on Default",
+    "kind": "Brep",
+    "closed": true,
+    "layer": "Default",
+    "size": [
+     60,
+     40,
+     20
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "drawing curves on Drawing",
+    "kind": "curve",
+    "layer": "Drawing",
+    "count": [
+     5,
+     200
+    ],
+    "count_all": true,
+    "size_range": [
+     null,
+     null,
+     [
+      0,
+      0.001
+     ]
+    ]
+   }
+  ],
+  "layers": {
+   "Drawing": {
+    "objects": [
+     5,
+     200
+    ]
+   }
+  }
+ },
+ "notes": "Make2D puts its curves on layers Make2D::Top::Visible; the task wants them moved to Drawing.",
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Make2D View=CurrentView Enter",
+  "SelCrv",
+  "ChangeLayer New Drawing"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "n_subd_01_sphere",
+ "category": "subd",
+ "source": "new (batch 30)",
+ "prompt": "A SubD sphere (quad sphere) of radius 20 centred at the origin.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "min_range": [
+     [
+      -25,
+      -19
+     ],
+     [
+      -25,
+      -19
+     ],
+     [
+      -25,
+      -19
+     ]
+    ],
+    "size_range": [
+     [
+      38,
+      50
+     ],
+     [
+      38,
+      50
+     ],
+     [
+      38,
+      50
+     ]
+    ]
+   }
+  ]
+ },
+ "notes": "get_scene gives a SubD's control-net box, larger than its limit surface (a SubD sphere of radius 20 reads 49.5 across); the range takes either, in case batch 30C changes it.",
+ "reference": [
+  "SubDSphere Type=QuadSphere 0,0,0 20"
+ ]
+}

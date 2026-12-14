@@ -1,0 +1,198 @@
+{
+ "id": "o_fit_03_drawer",
+ "category": "parts",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model has a cabinet carcass 500 x 450 x 300 from the origin, boards 18 thick, open at the front (y 0). Make a drawer for it as one closed solid: an open-top box with walls and bottom 12 thick that fits the opening with a gap of 1 to 2 on the left, right and top, rests on the carcass bottom, has its front face flush with the carcass front (y 0) and is at least 300 deep. The carcass stays as it is.",
+ "setup": [
+  "Box 0,0,0 500,450,0 300",
+  "Shell Thickness=18",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     250,
+     0,
+     150
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "carcass unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     500,
+     450,
+     300
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "drawer",
+    "min_wall": [
+     11.8,
+     null
+    ],
+    "min_range": [
+     [
+      19,
+      20
+     ],
+     [
+      -0.01,
+      0.01
+     ],
+     [
+      17.99,
+      18.01
+     ]
+    ],
+    "max_range": [
+     [
+      480,
+      481
+     ],
+     null,
+     [
+      280,
+      281
+     ]
+    ],
+    "size_range": [
+     null,
+     [
+      300,
+      432
+     ],
+     null
+    ],
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "min_range": [
+       null,
+       null,
+       [
+        29.99,
+        30.01
+       ]
+      ],
+      "label": "drawer bottom 12 thick (floor at z 30)"
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   {
+    "label": "drawer rests on the carcass",
+    "a": {
+     "size": [
+      500,
+      450,
+      300
+     ],
+     "tol": 0.01
+    },
+    "b": {
+     "kind": "Brep"
+    },
+    "state": "touch"
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 19.5,0,18 480.5,400,18 262.5",
+  "Shell Thickness=12",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 2,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 18,0,18 482,400,18 264",
+  "Shell Thickness=12",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 2,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

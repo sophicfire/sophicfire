@@ -1,0 +1,17 @@
+{
+ "id": "rafael-moneo",
+ "hash": "f5b5896628a103f1",
+ "name": "Rafael Moneo",
+ "name_zh": "拉斐尔·莫内欧",
+ "mass": "slab",
+ "made": true,
+ "passed": 1,
+ "total": 4,
+ "misses": [
+  "window_tall: 0.05, needs at least 2 (1.95 short)",
+  "window_ratio: 0.277, allows at most 0.25 (0.0265 over)",
+  "roof_folds: 1, needs at least 2 (1 short)"
+ ],
+ "fit": "style_fit rafael-moneo: 1 of 4 pass\n  FAIL window_tall 0.05 (at least 2) - tall openings between cross walls; 0.05, needs at least 2 (1.95 short)\n  pass wall_thickness 0.6 (at least 0.5) - massive walls\n  FAIL window_ratio 0.277 (at most 0.25) - wall more than glass; 0.277, allows at most 0.25 (0.0265 over)\n  FAIL roof_folds 1 (at least 2) - lanterns on the roof; 1, needs at least 2 (1 short)\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,126 @@
+{
+  "id": "raked-piers",
+  "index": 37,
+  "name": "Few supports: raked legs, blade piers, one strut",
+  "name_zh": "少支点：斜腿、斜墩、单撑",
+  "what": "Carries a deck, a walkway or a roof on one to four raked legs or blade piers instead of a ring of columns, its end running far past the last support.",
+  "what_zh": "长平台、步道或屋盖只用一两组斜腿、斜墙墩或一个人字撑撑住，不要一圈周边柱，末端越过最后一个支点远远悬出。",
+  "found_by": {
+    "effect": [
+      "一条步道只靠一组 V 形斜腿",
+      "平台下几片斜墙墩",
+      "一根人字撑托起整片屋檐",
+      "落地的点很少，悬出去很远",
+      "a long deck held by one V of raked legs",
+      "a few leaning blade piers under a platform",
+      "a roof on a single strut"
+    ],
+    "situation": [
+      "观景步道、山顶观景平台",
+      "步行桥",
+      "后院的棚子",
+      "采石场边的眺望台",
+      "a lookout over a quarry or a valley",
+      "a footbridge",
+      "a hilltop viewing platform"
+    ],
+    "problem": [
+      "落地点要少，不破坏地面",
+      "屋盖下面不要一排柱子",
+      "结构本身就是造型",
+      "touch the ground in as few places as possible",
+      "no row of columns under the roof"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion",
+      "low"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "slope",
+      "forest",
+      "riverside",
+      "plot"
+    ]
+  },
+  "steps": [],
+  "fixed": [
+    "支点少，悬出长",
+    "few supports, long reach past them"
+  ],
+  "pairs_with": [
+    "ribbon-path",
+    "stacked-cantilevered-blocks"
+  ],
+  "conflicts_with": [
+    "thin-roof-on-slim-columns",
+    "lifted-on-columns"
+  ],
+  "check": [
+    {
+      "measure": "columns",
+      "max": 4,
+      "what": "few supports",
+      "what_zh": "支点少"
+    },
+    {
+      "measure": "cantilever",
+      "min": 4,
+      "what": "the end runs well past the last support",
+      "what_zh": "末端远远悬出"
+    }
+  ],
+  "status": "needs_op",
+  "missing": [
+    {
+      "op": "raked_piers",
+      "what": "1-4 raked supports (single, pair, V, A, blade) at given places along a deck, walkway or roof, tilted 10-35 degrees",
+      "cases": 4
+    },
+    {
+      "op": "thin_roof_slab.supports",
+      "what": "a roof slab carried by a core, a wall and a strut, or one corner piece instead of a ring of columns",
+      "cases": 3
+    }
+  ],
+  "workaround": "Draw the legs by hand: a Polyline for each leg's axis and Pipe, or a thin Box turned to the angle; for a roof, thin_roof_slab (thin-roof-on-slim-columns) and then delete the columns you do not want.",
+  "workaround_zh": "支撑用 Polyline + Pipe 或斜放的薄盒子手画；屋盖先用 thin_roof_slab（thin-roof-on-slim-columns），再删掉多余的柱子。",
+  "cases": [
+    {
+      "name": "Molina de Segura Pedestrian Bridge",
+      "architects": "FVAI",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1188208/molina-de-segura-pedestrian-bridge-fvai",
+      "learned": "Pairs of slim columns, one upright and one raked, under a deck."
+    },
+    {
+      "name": "Shenzhen Meishajian Viewing Platform",
+      "architects": "line+ studio",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034867/shenzhen-meishajian-viewing-platform-line-plus-studio",
+      "learned": "Two or three raked blade piers carry decks that cantilever far."
+    },
+    {
+      "name": "The Southern Lookout",
+      "architects": "AJC Architects",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1041345/the-southern-lookout-ajc-architects",
+      "learned": "One V of raked legs holds a long straight walkway out over the edge."
+    },
+    {
+      "name": "VyD Pavilion",
+      "architects": "ENNE Arquitectura",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1185865/vyd-pavilion-enne-arquitectura",
+      "learned": "A roof resting on a wall on one side and on a single A-shaped strut on the other."
+    }
+  ]
+}

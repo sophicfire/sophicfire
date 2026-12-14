@@ -1,0 +1,144 @@
+{
+ "id": "i_prod_03_drop_on_table",
+ "category": "product",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has a table slab (1200 x 600, its top at z 750) and four objects above or partly in it: a box, a cylinder, a sphere and a small box sunk into the slab. Drop each object straight down (or lift it) so that it rests on the table top (its lowest point at z 750), without moving any of them sideways or changing them.",
+ "setup": [
+  "Box 0,0,720 1200,600,720 30",
+  "Box 100,100,900 200,200,900 80",
+  "Cylinder 400,300,820 40 150",
+  "Sphere 700,300,1000 50",
+  "Box 950,400,740 1050,500,740 60",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 5,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "slab unchanged",
+    "min": [
+     0,
+     0,
+     720
+    ],
+    "size": [
+     1200,
+     600,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box on the table at 100,100",
+    "min": [
+     100,
+     100,
+     750
+    ],
+    "size": [
+     100,
+     100,
+     80
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder on the table at 400,300",
+    "min": [
+     360,
+     260,
+     750
+    ],
+    "size": [
+     80,
+     80,
+     150
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "sphere on the table at 700,300",
+    "min": [
+     650,
+     250,
+     750
+    ],
+    "size": [
+     100,
+     100,
+     100
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "small box lifted onto the table at 950,400",
+    "min": [
+     950,
+     400,
+     750
+    ],
+    "size": [
+     100,
+     100,
+     60
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,900 0,0,750",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 0,0,820 0,0,750",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 0,0,950 0,0,750",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Move 0,0,740 0,0,750"
+ ]
+}

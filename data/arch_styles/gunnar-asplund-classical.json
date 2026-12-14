@@ -1,0 +1,242 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Gunnar Asplund's Nordic classicism. Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "gunnar-asplund-classical",
+  "parent": "gunnar-asplund",
+  "about": {
+    "name": "Gunnar Asplund, classical period (Nordic classicism)",
+    "name_zh": "冈纳·阿斯普朗德古典时期（北欧古典主义）",
+    "aliases": [
+      "Asplund classical period",
+      "early Asplund",
+      "阿斯普朗德古典时期",
+      "阿斯普朗德早期"
+    ],
+    "period": "1915-1929",
+    "region": "Sweden",
+    "summary": "Small rendered classical buildings in ochre, pink or white, thin Tuscan columns, plain cornices, pyramid and cylinder roofs, small windows set in big plain walls.",
+    "summary_zh": "赭色、粉色或白色抹灰的小型古典建筑，细的托斯卡纳柱，朴素檐口，金字塔和圆筒屋顶，大面素墙上开小窗。",
+    "differs": "The small rural temple: a steep pyramid or hip roof over a low rendered block with a small portico of thin Tuscan columns and few small windows. Against his main manner the figure on top is a steep roof, not a drum; against his functionalist work everything is solid and small.",
+    "differs_zh": "乡间的小神庙：低矮抹灰体块上一个陡的金字塔或四坡顶，一个细托斯卡纳柱的小门廊，窗很少很小。和他的主要手法比，顶上的形是陡屋顶而不是圆鼓；和功能主义作品比，一切实而小。",
+    "principles": [
+      "Rural and Italian classicism mixed: a temple front made of timber and render.",
+      "Big plain wall, small windows, one strong figure (a drum, a pyramid) on top.",
+      "Ornament is sparse and witty, put on a door, a stair, a ceiling."
+    ],
+    "architects": [
+      "Gunnar Asplund"
+    ],
+    "keywords": [
+      "asplund classical",
+      "nordic classicism",
+      "swedish grace",
+      "woodland chapel",
+      "阿斯普朗德古典时期",
+      "北欧古典主义",
+      "林地礼拜堂"
+    ],
+    "related": [
+      "gunnar-asplund",
+      "gunnar-asplund-functionalist",
+      "neoclassical",
+      "scandinavian"
+    ],
+    "works": [
+      {
+        "name": "Woodland Chapel",
+        "year": "1920",
+        "place": "Stockholm",
+        "features": [
+          "A small chapel under a steep dark shingled pyramid roof, a low portico of slender white Tuscan columns in front, set among pines"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "hip",
+            "pitch": 45,
+            "overhang": 0.3
+          },
+          "materials": {
+            "roof": {
+              "name": "dark timber shingles",
+              "colour": "#3c3a35"
+            },
+            "wall": {
+              "name": "white render",
+              "colour": "#efece4"
+            }
+          },
+          "elements": {
+            "colonnade": "front",
+            "colonnade_storeys": 1
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "a few small windows",
+                "shape": "square",
+                "size": 0.9,
+                "spacing": 6,
+                "wall": 0.45
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Lister County Courthouse",
+        "year": "1921",
+        "place": "Sölvesborg",
+        "features": [
+          "A small white rendered court house of square plan, a round courtroom inside, a light classical entrance and a hipped roof"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "hip",
+            "pitch": 30,
+            "overhang": 0.4
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "regular small windows",
+                "shape": "tall",
+                "size": 1.1,
+                "spacing": 3.5,
+                "wall": 0.45
+              },
+              {
+                "op": "pediment",
+                "name": "a portico gable",
+                "width": 0.35,
+                "pitch": 20
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Skandia Cinema",
+        "year": "1923",
+        "place": "Stockholm",
+        "features": [
+          "A cinema inside a street block with a plain classical front, its hall dark blue with a starry ceiling and small balconies like a garden at night"
+        ]
+      },
+      {
+        "name": "Stockholm Public Library",
+        "year": "1928",
+        "place": "Stockholm",
+        "features": [
+          "A tall plain cylinder rising out of a low cubic block of orange render, a tall narrow entrance in the middle, small regular windows and a stripped band of ornament"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.15
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "rows of small windows",
+                "shape": "tall",
+                "size": 1.2,
+                "spacing": 3.0,
+                "wall": 0.5
+              },
+              {
+                "op": "dome",
+                "name": "a tall drum over the block",
+                "size": 0.7,
+                "drum": 8,
+                "lantern": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Studies of Nordic classicism 1910-1930 (principles only)",
+      "General histories of modern architecture (principles only)"
+    ]
+  },
+  "materials": {
+    "wall": {"name": "ochre lime render", "colour": "#d9b97c"},
+    "roof": {"name": "dark timber shingles", "colour": "#3c3a35"},
+    "column": {"name": "white painted timber", "colour": "#ece9e1"},
+    "prompt": "a small Nordic classical building in ochre and white render, slender Tuscan columns, a steep dark pyramid roof, pine forest, low winter sun"
+  },
+  "proportion": {"bay": 3.0, "ground_height": 3.6, "typical_height": 3.2, "top_height": 3.2, "window_shape": 1.4},
+  "composition": {"window": "punched", "window_ratio": 0.12, "cornice": 0.3, "symmetry": true, "entrance": "middle", "ends": "none"},
+  "elements": {"colonnade": "entrance", "colonnade_storeys": 1, "colonnade_depth": 2.5, "column": 0.35, "list": ["tuscan", "cornice"]},
+  "roof": {"type": "hip", "pitch": 40, "overhang": 0.4, "fascia": 0.25},
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 25,
+        "what": "a steep pyramid or hip roof",
+        "what_zh": "陡的金字塔或四坡顶"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.15,
+        "what": "few small windows",
+        "what_zh": "窗很少很小"
+      },
+      {
+        "measure": "columns",
+        "min": 2,
+        "what": "a small portico of thin columns",
+        "what_zh": "细柱的小门廊"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.4,
+        "what": "thick rendered walls",
+        "what_zh": "厚的抹灰墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 8,
+    "size_max": 30,
+    "what": "a small one- or two-storey pavilion",
+    "what_zh": "一两层的小亭阁"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "a few small windows in big plain walls",
+        "shape": "square",
+        "size": 1.0,
+        "spacing": 5,
+        "wall": 0.5
+      },
+      {
+        "op": "pediment",
+        "name": "a small temple front",
+        "width": 0.4,
+        "pitch": 22,
+        "depth": 0.6
+      },
+      {
+        "op": "layered_courses",
+        "name": "a plain stone base under the render",
+        "spacings": [
+          0.4,
+          0.4
+        ],
+        "depth": 0.02,
+        "levels": "ground"
+      }
+    ]
+  }
+}

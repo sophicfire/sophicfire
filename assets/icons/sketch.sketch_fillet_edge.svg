@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- sketch.sketch_fillet_edge (DNURBS's own, card SK-ROUND): a light Sketch block whose top front edge is rounded by blue flat facets -->
+  <path d="M3 9 L9 4 H21 V15 L15 20 H3 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M3 9 H11 M15 13 V20" fill="none" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M11 9 L13.4 9.6 L14.6 11.2 L15 13 L21 7 L20.6 5.2 L19.4 3.6 L17 4 Z" fill="#1E78D2" fill-opacity="0.3" stroke="#1E78D2" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M13.4 9.6 L19.4 3.6 M14.6 11.2 L20.6 5.2" fill="none" stroke="#1E78D2" stroke-width="0.8"/>
+</svg>

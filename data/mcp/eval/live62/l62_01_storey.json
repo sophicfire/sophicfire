@@ -1,0 +1,238 @@
+{
+ "id": "l62_01_storey",
+ "category": "live62",
+ "source": "card 62F (docs/commands/batch62_live_modeling.md)",
+ "budget": 2,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。这是一栋三层的小楼：四根柱子、三块楼板、每层南面一排窗。层高现在是 3.6 米，改成 4.2 米：柱子、楼板、窗都要跟着变。",
+ "setup": [
+  {
+   "tool": "params",
+   "args": {
+    "op": "define",
+    "name": "层高",
+    "value": 3600
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "define",
+    "name": "柱距",
+    "value": 8400
+   }
+  },
+  "Circle 0,0,0 300",
+  "Circle 0,8400,0 300",
+  "Circle 8400,0,0 300",
+  "Circle 8400,8400,0 300",
+  "History Record=Yes",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "ExtrudeCrv 10800",
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 5,
+    "history": "distance",
+    "expr": "层高 * 3"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 6,
+    "history": "distance",
+    "expr": "层高 * 3"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 7,
+    "history": "distance",
+    "expr": "层高 * 3"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 8,
+    "history": "distance",
+    "expr": "层高 * 3"
+   }
+  },
+  "Box -600,-600,3400 9000,9000,3400 200",
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 9,
+    "transform": "z",
+    "expr": "层高 * 1 - 200"
+   }
+  },
+  "Box -600,-600,7000 9000,9000,7000 200",
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 10,
+    "transform": "z",
+    "expr": "层高 * 2 - 200"
+   }
+  },
+  "Box -600,-600,10600 9000,9000,10600 200",
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 11,
+    "transform": "z",
+    "expr": "层高 * 3 - 200"
+   }
+  },
+  "Box 900,-400,900 2300,-300,900 1500",
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "add",
+    "id": 12,
+    "type": "Repeat",
+    "params": {
+     "Count": 3,
+     "Spacing": 2800,
+     "Axis": 0
+    }
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 12,
+    "transform": "z",
+    "expr": "层高 * 0 + 900"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 12,
+    "modifier": "m1.Spacing",
+    "expr": "柱距 / 3"
+   }
+  },
+  "Box 900,-400,4500 2300,-300,4500 1500",
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "add",
+    "id": 13,
+    "type": "Repeat",
+    "params": {
+     "Count": 3,
+     "Spacing": 2800,
+     "Axis": 0
+    }
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 13,
+    "transform": "z",
+    "expr": "层高 * 1 + 900"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 13,
+    "modifier": "m1.Spacing",
+    "expr": "柱距 / 3"
+   }
+  },
+  "Box 900,-400,8100 2300,-300,8100 1500",
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "add",
+    "id": 14,
+    "type": "Repeat",
+    "params": {
+     "Count": 3,
+     "Spacing": 2800,
+     "Axis": 0
+    }
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 14,
+    "transform": "z",
+    "expr": "层高 * 2 + 900"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "link",
+    "id": 14,
+    "modifier": "m1.Spacing",
+    "expr": "柱距 / 3"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "Hide"
+ ],
+ "reference": [
+  {
+   "tool": "params",
+   "args": {
+    "op": "list"
+   }
+  },
+  {
+   "tool": "params",
+   "args": {
+    "op": "set",
+    "name": "层高",
+    "value": 4200
+   }
+  }
+ ]
+}

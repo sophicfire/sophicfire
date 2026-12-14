@@ -1,0 +1,122 @@
+{
+ "id": "h_check_02_cup_200ml",
+ "category": "product",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A cylindrical cup as one closed solid on the Z axis, standing on z 0: inside radius 30, side wall 4 thick and bottom 4 thick, open at the top, sized so that its inside holds exactly 200 ml (200 000 cubic millimetres) when filled to the rim.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -34,
+     -34,
+     0
+    ],
+    "size": [
+     68,
+     68,
+     74.7355302630646
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 71415.6133,
+     "rel": 0.001
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 30,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       39.3677651315323
+      ],
+      "min": [
+       null,
+       null,
+       4
+      ],
+      "max": [
+       null,
+       null,
+       74.7355302630646
+      ],
+      "label": "inside r30 from z 4 to the rim (70.74 deep)"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "Inside depth 200000 / (pi * 30^2) = 70.736, so the rim is at z 74.736.",
+ "reference": [
+  "Cylinder 0,0,0 34 74.7355",
+  "Cylinder 0,0,4 30 80.7355",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 0,0,0 34 70.7355",
+  "Cylinder 0,0,4 30 80",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

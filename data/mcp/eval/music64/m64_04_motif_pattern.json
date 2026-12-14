@@ -1,0 +1,28 @@
+{
+ "id": "m64_04_motif_pattern",
+ "category": "music64",
+ "source": "card 64E (docs/commands/batch64_music_space.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。{OUT}/motif.musicxml 是一个母题和它的几种变奏。1 号物体是一个 L 形的基本形（闭合曲线，2000 宽）。用它做一组图案：母题每出现一次放一份，左边放在那次出现开始的拍 × 1000 毫米处（沿 x 轴）；按变奏变形——倒影上下翻、逆行左右翻、逆行倒影两样都翻、增值和减值按倍数放大缩小。基本形本身留着不动。",
+ "setup": [
+  "Polyline 0,-6000,0 2000,-6000,0 2000,-5700,0 600,-5700,0 600,-4800,0 0,-4800,0 0,-6000,0",
+  "SelNone"
+ ],
+ "reference": [
+  {"tool": "read_music", "args": {"op": "read", "path": "{OUT}/motif.musicxml", "name": "motif"}},
+  {"tool": "read_music", "args": {"op": "motifs", "name": "motif"}},
+  {"tool": "nodes", "args": {"op": "build", "clear": true,
+   "nodes": [{"name": "rd", "kind": "music.read", "set": {"Name": "motif"}},
+             {"name": "mo", "kind": "music.motifs"},
+             {"name": "base", "kind": "model.pick", "refs": {"object_ids": [1]}},
+             {"name": "mm", "kind": "music.map_motif", "set": {"Beat Length": 1000, "Pitch Step": 200, "Motif": 1}}],
+   "links": ["rd.Events -> mo.Events", "rd.Bars -> mo.Bars", "mo.Marks -> mm.Occurrences", "base.Geometry -> mm.Shape"]}},
+  {"tool": "nodes", "args": {"op": "bake", "ids": ["mm"]}}
+ ]
+}

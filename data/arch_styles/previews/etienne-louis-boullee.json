@@ -1,0 +1,15 @@
+{
+ "id": "etienne-louis-boullee",
+ "hash": "fd9d7d07221a9442",
+ "name": "Étienne-Louis Boullée",
+ "name_zh": "艾蒂安-路易·部雷",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "wall_over_roof: 1, needs at least 1.5 (0.5 short)"
+ ],
+ "fit": "style_fit etienne-louis-boullee: 3 of 4 pass\n  pass columns 24 (at least 12) - endless rows of columns\n  FAIL wall_over_roof 1 (at least 1.5) - a blank attic over the roof; 1, needs at least 1.5 (0.5 short)\n  pass wall_beyond_mass 7.37 (at least 4) - colonnades standing round the block\n  pass plinth_height 0.9 (at least 0.6) - on a podium\n",
+ "seconds": 0.029999999999999999
+}

@@ -1,0 +1,56 @@
+{
+ "id": "a45_02_mass_to_12f_hip",
+ "category": "arch45",
+ "source": "card 45G (docs/commands/batch45_plan.md)",
+ "budget": 2,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里有一个 36 × 14 米、39 米高的体块。把它做成一栋 12 层的住宅（要有楼板、外墙和窗、阳台这些），四坡屋顶，放进模型。",
+ "setup": [
+  "Box 0,0,0 36000,14000,0 39000"
+ ],
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "mass",
+      "kind": "model.pick",
+      "refs": {
+       "object_ids": [
+        1
+       ]
+      }
+     },
+     {
+      "name": "b",
+      "kind": "arch.building",
+      "set": {
+       "Function": "residential",
+       "Storeys": 12,
+       "Roof": "hip"
+      }
+     }
+    ],
+    "links": [
+     "mass.Geometry -> b.Masses"
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "b"
+    ]
+   }
+  }
+ ]
+}

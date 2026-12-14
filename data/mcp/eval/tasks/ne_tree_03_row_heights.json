@@ -1,0 +1,395 @@
+{
+ "id": "ne_tree_03_row_heights",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: 4 rows of 6 boxes, each box 2 x 2 in plan with its lower corner at (5i, 5j, 0) for i = 0 ... 5 along X and j = 0 ... 3 along Y. Every box in row j has the height 5*(j+1): 5, 10, 15, 20 (one height per row, given as a list of four numbers matched to the rows). Bake the 24 boxes only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 24,
+  "objects": [
+   {
+    "label": "row 0 box at (0,0), 5 tall",
+    "kind": "Brep",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     2,
+     2,
+     5
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "row 1 box at (10,5), 10 tall",
+    "kind": "Brep",
+    "min": [
+     10,
+     5,
+     0
+    ],
+    "size": [
+     2,
+     2,
+     10
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "row 2 box at (25,10), 15 tall",
+    "kind": "Brep",
+    "min": [
+     25,
+     10,
+     0
+    ],
+    "size": [
+     2,
+     2,
+     15
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "row 3 box at (25,15), 20 tall",
+    "kind": "Brep",
+    "min": [
+     25,
+     15,
+     0
+    ],
+    "size": [
+     2,
+     2,
+     20
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "row 3 box at (0,15), 20 tall",
+    "kind": "Brep",
+    "min": [
+     0,
+     15,
+     0
+    ],
+    "size": [
+     2,
+     2,
+     20
+    ],
+    "tol": 0.01
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "Brep",
+     "min_range": [
+      null,
+      [
+       -0.01,
+       0.01
+      ],
+      null
+     ]
+    },
+    "must": {
+     "size": [
+      2,
+      2,
+      5
+     ],
+     "tol": 0.01
+    },
+    "count": 6,
+    "label": "row 0: six boxes 5 tall"
+   },
+   {
+    "of": {
+     "kind": "Brep",
+     "min_range": [
+      null,
+      [
+       14.99,
+       15.01
+      ],
+      null
+     ]
+    },
+    "must": {
+     "size": [
+      2,
+      2,
+      20
+     ],
+     "tol": 0.01
+    },
+    "count": 6,
+    "label": "row 3: six boxes 20 tall"
+   }
+  ],
+  "bbox": {
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    27,
+    17,
+    20
+   ],
+   "tol": 0.01
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Step",
+    "value": "5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "number"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Value",
+    "value": "5;10;15;20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "Expression",
+    "value": "x+2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "expression"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 6,
+    "port": "Expression",
+    "value": "x+2"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.box_2pt"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Series",
+    "to": 4,
+    "in": "Y",
+    "mods": "graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 4,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 5,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Series",
+    "to": 6,
+    "in": "x"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 6,
+    "out": "Result",
+    "to": 7,
+    "in": "Y",
+    "mods": "graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Result",
+    "to": 7,
+    "in": "X"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Value",
+    "to": 7,
+    "in": "Z",
+    "mods": "graft"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Point",
+    "to": 8,
+    "in": "A"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 7,
+    "out": "Point",
+    "to": 8,
+    "in": "B"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     8
+    ]
+   }
+  }
+ ]
+}

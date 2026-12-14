@@ -1,0 +1,43 @@
+{
+  "id": "pinnacle-gothic",
+  "kind": "pinnacle",
+  "family": "medieval",
+  "name": "Pinnacle",
+  "name_zh": "小尖塔",
+  "describe": "A pinnacle: a square shaft with gablets, a spire with crockets on its edges, a finial.",
+  "describe_zh": "小尖塔：方形塔身四面小山墙，带卷叶饰的尖顶，顶饰。",
+  "aliases": [
+    "pinnacle",
+    "pinnacles",
+    "小尖塔"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 2,
+      "what": "the shaft's width"
+    },
+    "height": {
+      "type": "number",
+      "default": 12,
+      "what": "its whole height"
+    }
+  },
+  "instance": [
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.pinnacle",
+    "args": {
+      "width": "$width",
+      "height": "$height"
+    }
+  }
+}

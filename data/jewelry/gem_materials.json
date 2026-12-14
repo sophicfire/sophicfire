@@ -1,0 +1,80 @@
+{
+ "_note": "docs/commands/jewelry.md (batch 18): stone densities for GemReport's carats, in grams per cubic centimetre, typical published values (a carat is 0.2 g). Edit freely; a copy in <settings>/jewelry/gem_materials.json is read instead. Card 66C: \"colour\" is how each stone is shown (the viewport; line drawings use the same hue a step darker, so stones stay apart from the metal in greyscale).",
+ "materials": [
+  {
+   "id": "Diamond",
+   "density": 3.52,
+   "colour": "#d7e3ee"
+  },
+  {
+   "id": "Moissanite",
+   "density": 3.21,
+   "colour": "#dbe6e8"
+  },
+  {
+   "id": "CubicZirconia",
+   "density": 5.7,
+   "colour": "#e2e6ec"
+  },
+  {
+   "id": "Ruby",
+   "density": 4.0,
+   "colour": "#b3172f"
+  },
+  {
+   "id": "Sapphire",
+   "density": 4.0,
+   "colour": "#1f4fa8"
+  },
+  {
+   "id": "Emerald",
+   "density": 2.72,
+   "colour": "#1f8a55"
+  },
+  {
+   "id": "Aquamarine",
+   "density": 2.7,
+   "colour": "#7cc4d6"
+  },
+  {
+   "id": "Amethyst",
+   "density": 2.65,
+   "colour": "#8a4fb0"
+  },
+  {
+   "id": "Topaz",
+   "density": 3.53,
+   "colour": "#e0a542"
+  },
+  {
+   "id": "Garnet",
+   "density": 3.9,
+   "colour": "#7a1424"
+  },
+  {
+   "id": "Peridot",
+   "density": 3.34,
+   "colour": "#97b83a"
+  },
+  {
+   "id": "Tanzanite",
+   "density": 3.35,
+   "colour": "#4b4bb0"
+  },
+  {
+   "id": "Spinel",
+   "density": 3.6,
+   "colour": "#c23a64"
+  },
+  {
+   "id": "Tourmaline",
+   "density": 3.06,
+   "colour": "#d05a7c"
+  },
+  {
+   "id": "Opal",
+   "density": 2.1,
+   "colour": "#cfe0dc"
+  }
+ ]
+}

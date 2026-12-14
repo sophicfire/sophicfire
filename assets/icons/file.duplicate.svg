@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Duplicate: a page behind, a second page in front with a blue plus (a copy in a new window) -->
+  <path d="M3.5 2.75 H11.5 L14.5 5.75 V16.25 H3.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M8.5 7.75 H16.5 L19.5 10.75 V21.25 H8.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M16.5 7.75 V10.75 H19.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M14 13 V19 M11 16 H17" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+</svg>

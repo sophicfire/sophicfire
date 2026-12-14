@@ -1,0 +1,94 @@
+{
+  "id": "stepped-terraces",
+  "name": "Stepped terraces",
+  "name_zh": "退台",
+  "what": "Steps the upper storeys back on one or more sides, each roof a terrace for the floor above.",
+  "what_zh": "上层在一侧或几侧逐层退后，每层屋面成为上一层的露台。",
+  "found_by": {
+    "effect": [
+      "一层层往后退的露台，像梯田",
+      "每户都有自己的屋顶花园",
+      "terraces stepping back like a hillside",
+      "a roof garden for every home"
+    ],
+    "situation": [
+      "朝南的住宅",
+      "山坡或要降低沿街高度的地块",
+      "housing facing the sun",
+      "a hillside, or a street that wants a lower edge"
+    ],
+    "problem": [
+      "高楼压迫街道",
+      "每户都想要室外空间和阳光",
+      "a tall block overpowering the street",
+      "sun and outdoor space for every home"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "tower"
+    ],
+    "storeys": [
+      3,
+      30
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any",
+      "slope",
+      "urban"
+    ]
+  },
+  "steps": [
+    {
+      "op": "terraces",
+      "on": {
+        "one_of": [
+          "S",
+          "front"
+        ]
+      },
+      "every": 1,
+      "depth": [
+        2,
+        3
+      ],
+      "count": [
+        2,
+        4
+      ]
+    }
+  ],
+  "fixed": [
+    "每级退进的深度相同",
+    "each step back the same depth"
+  ],
+  "pairs_with": [
+    "planted-roof-terrace",
+    "continuous-balcony-bands"
+  ],
+  "conflicts_with": [
+    "stacked-cantilevered-blocks"
+  ],
+  "check": [
+    {
+      "measure": "terraces",
+      "min": 2,
+      "what": "several floors step back",
+      "what_zh": "几层逐层退台"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Mountain Dwellings",
+      "architects": "BIG",
+      "year": 2008,
+      "learned": "Homes stepped up a slope over parking, each with a garden on the roof below."
+    }
+  ]
+}

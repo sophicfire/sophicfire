@@ -1,0 +1,106 @@
+{
+ "id": "n43_04_wind_screens",
+ "budget": 3,
+ "time_limit": 900,
+ "prompt": "只用节点（MCP 的 nodes 工具）做，单位按米。两栋楼中间留 4 米的缝：西楼从 (-16,-6,0) 到 (-2,6,18)，东楼从 (2,-6,0) 到 (16,6,18)。北风（从北边吹来）10 米高处 6 m/s；在行人高度（1.5 米）算风，网格 2 米、快速档就行。凡是风速超过 5 m/s 的格点，立一块挡风板：1.8 米宽、1.5 米高的竖直矩形，中心在那个点，板面横着风向（挡住风）。",
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "west",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "-16,-6,0",
+       "B": "-2,6,18"
+      }
+     },
+     {
+      "name": "east",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "2,-6,0",
+       "B": "16,6,18"
+      }
+     },
+     {
+      "name": "wind",
+      "kind": "env.wind_points",
+      "set": {
+       "Direction": 0,
+       "Speed": 6,
+       "Quality": 1,
+       "Cell Size": 2
+      }
+     },
+     {
+      "name": "mark",
+      "kind": "attr.code",
+      "set": {
+       "Domain": "point",
+       "Code": "@s:group = @wind_speed > 5\n@c:vector = P\n@x:vector = normalize(cross(vec(0,0,1), @wind))"
+      }
+     },
+     {
+      "name": "keep",
+      "kind": "group.delete",
+      "set": {
+       "Group": "s",
+       "Invert": true
+      }
+     },
+     {
+      "name": "c",
+      "kind": "attr.get",
+      "set": {
+       "Name": "c"
+      }
+     },
+     {
+      "name": "x",
+      "kind": "attr.get",
+      "set": {
+       "Name": "x"
+      }
+     },
+     {
+      "name": "pl",
+      "kind": "plane",
+      "set": {
+       "Y Axis": "0,0,1"
+      }
+     },
+     {
+      "name": "screen",
+      "kind": "curve.rect",
+      "set": {
+       "X Size": 1.8,
+       "Y Size": 1.5
+      }
+     }
+    ],
+    "links": [
+     "west.Box -> wind.Buildings",
+     "east.Box -> wind.Buildings",
+     "wind.Points -> mark.Geometry",
+     "mark.Geometry -> keep.Geometry",
+     "keep.Geometry -> c.Geometry",
+     "keep.Geometry -> x.Geometry",
+     "c.Values -> pl.Origin",
+     "x.Values -> pl.X Axis",
+     "pl.Plane -> screen.Plane"
+    ]
+   }
+  }
+ ],
+ "category": "nodes43",
+ "source": "card 43D (docs/commands/batch43_plan.md)",
+ "setup": [],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ]
+}

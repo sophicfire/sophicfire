@@ -1,0 +1,15 @@
+{
+ "id": "diaojiaolou",
+ "hash": "31f9a57fe75ea56e",
+ "name": "Diaojiaolou (stilted houses)",
+ "name_zh": "西南吊脚楼",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "storeys: 4, allows at most 3 (1 over)"
+ ],
+ "fit": "style_fit diaojiaolou: 3 of 4 pass\n  pass pilotis 1 (at least 0.3) - half the house on stilts\n  pass roof_pitch 24.7 (at least 20, at most 40) - small pitched tile roofs\n  pass eave_overhang 1.21 (at least 0.8) - deep overhanging eaves\n  FAIL storeys 4 (at most 3) - two or three storeys; 4, allows at most 3 (1 over)\n",
+ "seconds": 0.01
+}

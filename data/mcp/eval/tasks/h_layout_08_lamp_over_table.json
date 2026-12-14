@@ -1,0 +1,48 @@
+{
+ "id": "h_layout_08_lamp_over_table",
+ "category": "architecture",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a table (a top and four legs, five solids). Hang a spherical lamp of radius 150 with its centre 700 above the middle of the table top's upper surface.",
+ "setup": [
+  "Box 1000,500,720 2600,1400,720 30",
+  "Box 1050,550,0 1100,600,0 720",
+  "Box 2500,550,0 2550,600,0 720",
+  "Box 1050,1300,0 1100,1350,0 720",
+  "Box 2500,1300,0 2550,1350,0 720",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 6,
+  "objects": [
+   {
+    "label": "lamp",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     1800,
+     950,
+     1450
+    ],
+    "size": [
+     300,
+     300,
+     300
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "reference": [
+  "Sphere 1800,950,1450 150"
+ ],
+ "wrong": [
+  "Sphere 1800,950,1420 150"
+ ]
+}

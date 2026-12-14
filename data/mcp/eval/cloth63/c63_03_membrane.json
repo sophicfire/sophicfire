@@ -1,0 +1,110 @@
+{
+ "id": "c63_03_membrane",
+ "category": "cloth63",
+ "source": "card 63D (docs/commands/batch63_pattern_cloth.md)",
+ "budget": 14,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。做一个四点张拉膜：一块 1000 × 1000 的方膜，四个角分别钉在 (460, 460, 750)、(-460, -460, 750)、(460, -460, 250)、(-460, 460, 250)（两高两低），不加力、不要地面。膜要绷紧但不能拉过头：cloth op=stretch 报的平均拉伸（on average）要在 0.5% 到 5% 之间。跑到静止，结果留在模型里，最后告诉我平均和最大拉伸。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "膜",
+    "rect": [
+     1000,
+     1000
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "膜",
+    "at": [
+     0,
+     0,
+     500
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "pin",
+    "piece": "膜",
+    "at": [
+     460,
+     460,
+     750
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "pin",
+    "piece": "膜",
+    "at": [
+     -460,
+     -460,
+     750
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "pin",
+    "piece": "膜",
+    "at": [
+     460,
+     -460,
+     250
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "pin",
+    "piece": "膜",
+    "at": [
+     -460,
+     460,
+     250
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "膜",
+    "shrink": 1.04
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "floor": false,
+    "seconds": 60
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "stretch",
+    "on": true
+   }
+  }
+ ]
+}

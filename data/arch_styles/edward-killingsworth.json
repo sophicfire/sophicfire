@@ -1,0 +1,241 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "edward-killingsworth",
+  "parent": "case-study-house",
+  "about": {
+    "name": "Edward Killingsworth",
+    "name_zh": "爱德华·基林斯沃思",
+    "aliases": [
+      "Edward Killingsworth",
+      "Killingsworth",
+      "Ed Killingsworth",
+      "爱德华·基林斯沃思",
+      "基林斯沃思",
+      "Killingsworth, Brady and Smith"
+    ],
+    "period": "1950s-1990s",
+    "region": "USA (Long Beach, Hawaii)",
+    "summary": "Tall, thin and calm: storey-high doors and glass under a thin floating flat roof, slender columns, symmetry and reflecting pools at the entrance.",
+    "summary_zh": "高、薄、安静：一层高的门和玻璃，上面一块薄薄的、像浮着的平屋顶，细柱，对称，入口前有倒影水池。",
+    "differs": "Tall and calm: storey-high doors and glass under a thin flat roof that floats on slender columns, symmetric, with pools at the entry. Against the other Case Study houses everything is taller and the roof is lifted clear; against Neutra the planes do not run past the corners, the roof simply hovers.",
+    "differs_zh": "高而安静：一层高的门和玻璃，上面一块薄平屋顶漂在细柱上，对称，入口有水池。和其他案例住宅比，一切更高，屋顶抬离开来；和诺伊特拉比，水平面不越过转角，屋顶只是悬着。",
+    "principles": [
+      "Height and lightness: tall doors and glass to the roof, so a small house feels generous.",
+      "A thin flat roof plate that seems to float over slender posts.",
+      "Symmetry and a formal approach, often across water.",
+      "Elegance from proportion and few materials, not ornament."
+    ],
+    "architects": [
+      "Edward Killingsworth",
+      "Jules Brady",
+      "Waugh Smith"
+    ],
+    "keywords": [
+      "edward killingsworth",
+      "基林斯沃思",
+      "Opdahl House",
+      "Case Study House No. 25",
+      "Case Study House No. 23",
+      "Kahala Hilton",
+      "reflecting pool",
+      "倒影池",
+      "floating roof",
+      "浮着的屋顶"
+    ],
+    "related": [
+      "case-study-house",
+      "craig-ellwood",
+      "mid-century-modern"
+    ],
+    "works": [
+      {
+        "name": "Opdahl House",
+        "year": "1957",
+        "place": "Long Beach, California",
+        "features": [
+          "A small house on a narrow lot made tall and calm: storey-high glass, a reflecting pool at the entrance, a thin flat roof"
+        ]
+      },
+      {
+        "name": "Case Study House No. 25",
+        "year": "1962",
+        "place": "Long Beach, California",
+        "features": [
+          "A canal-side house behind a very tall entrance door, an inner court with water, the living room open in glass to the canal"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 4
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "an entry court with water",
+                "size": 0.3
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a thin floating roof",
+                "overhang": 1.5,
+                "thickness": 0.15,
+                "spacing": 3.6,
+                "column": 0.15,
+                "lift": 0.8
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kahala Hilton",
+        "year": "1964",
+        "place": "Honolulu, Hawaii",
+        "features": [
+          "A resort hotel of slender columns, deep balconies and thin floor edges by the sea"
+        ],
+        "overrides": {
+          "elements": {
+            "balconies": "all",
+            "balcony_depth": 1.5
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "balconies with thin slabs",
+                "depth": 1.5,
+                "thickness": 0.2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs on Edward Killingsworth (principles only)",
+      "Histories of the Case Study House programme and of Arts & Architecture magazine, 1945-1966 (principles only)"
+    ]
+  },
+  "proportion": {
+    "ground_height": 3.4,
+    "typical_height": 3.4,
+    "top_height": 3.4,
+    "bay": 3.6
+  },
+  "composition": {
+    "window": "S=french N=punched E=french W=french",
+    "window_ratio": 0.6,
+    "symmetry": true,
+    "entrance": "middle",
+    "vertical_align": true
+  },
+  "elements": {
+    "canopy": 1.5,
+    "column": 0.2,
+    "_gaps": [
+      "reflecting pools at the entrance",
+      "very tall pivot doors"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0,
+    "overhang": 1.5,
+    "fascia": 0.12
+  },
+  "materials": {
+    "wall": {
+      "name": "white plaster",
+      "colour": "#f0eee8"
+    },
+    "frame": {
+      "name": "white-painted steel and timber",
+      "colour": "#e6e4de"
+    },
+    "roof": {
+      "name": "white roof",
+      "colour": "#e2dfd8"
+    },
+    "slab": {
+      "name": "white plaster soffit",
+      "colour": "#efede7"
+    },
+    "prompt": "a tall calm white house with storey-high glass doors under a thin floating flat roof, a reflecting pool at the entrance, palms, soft coastal light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_tall",
+        "min": 2.0,
+        "what": "storey-high doors and glass",
+        "what_zh": "一层高的门和玻璃"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1.2,
+        "what": "a roof floating far out",
+        "what_zh": "屋顶远远漂出"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "slender columns",
+        "what_zh": "细柱"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.05,
+        "what": "symmetric and calm",
+        "what_zh": "对称、安静"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 10,
+    "size_max": 40,
+    "what": "a tall one-storey house or low pavilion",
+    "what_zh": "高的一层住宅或低矮亭阁"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "name": "an entry court with a pool",
+        "size": 0.25
+      },
+      {
+        "op": "thin_roof_slab",
+        "name": "a thin flat roof floating on slender columns",
+        "overhang": 1.8,
+        "thickness": 0.15,
+        "spacing": 3.6,
+        "column": 0.15,
+        "lift": 0.8
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "tall slender posts between storey-high doors",
+        "mode": "fins",
+        "spacing": 3.6,
+        "depth": 0.2,
+        "width": 0.15
+      }
+    ]
+  }
+}

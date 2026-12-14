@@ -1,0 +1,103 @@
+{
+  "id": "slits-of-light",
+  "name": "Slits of light in solid walls",
+  "name_zh": "光缝",
+  "what": "Makes the walls solid but for narrow slits: upright, level or turning the corners.",
+  "what_zh": "墙做成实的，只开几道窄缝：竖的、横的，或在转角。",
+  "found_by": {
+    "effect": [
+      "一面实墙上划开几道窄窄的光缝",
+      "室内一道道光",
+      "a blank wall cut by a few narrow slits",
+      "blades of light inside"
+    ],
+    "situation": [
+      "博物馆、教堂、纪念馆",
+      "需要安静和集中的空间",
+      "a museum, a chapel or a memorial",
+      "a calm, inward space"
+    ],
+    "problem": [
+      "大窗太亮太散",
+      "想要有戏剧感的光",
+      "big windows are too bright and plain",
+      "dramatic light"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "public",
+      "low"
+    ],
+    "storeys": [
+      1,
+      12
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "light_slits",
+      "mode": {
+        "one_of": [
+          "vertical",
+          "horizontal",
+          "corner"
+        ]
+      },
+      "count": [
+        2,
+        4
+      ],
+      "width": [
+        0.2,
+        0.35
+      ],
+      "seed": "auto"
+    }
+  ],
+  "fixed": [
+    "缝很窄，墙面大面积是实的",
+    "the slits narrow, the wall mostly solid",
+    "斜着划过的缝（slash）留着原来的墙和窗，不算这条",
+    "slashes across an existing skin (light_slits mode=slash) keep its walls and windows: not this move"
+  ],
+  "pairs_with": [
+    "thick-walls-deep-windows",
+    "wall-plates-run-past"
+  ],
+  "conflicts_with": [
+    "second-glass-skin",
+    "scattered-windows"
+  ],
+  "check": [
+    {
+      "measure": "slit_share",
+      "min": 0.3,
+      "what": "most of the glass is in slits",
+      "what_zh": "大部分玻璃是窄缝"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Jewish Museum Berlin",
+      "architects": "Daniel Libeskind",
+      "year": 2001,
+      "learned": "Slashing cuts in a zinc skin: the openings carry the meaning."
+    },
+    {
+      "name": "Church of the Light",
+      "architects": "Tadao Ando",
+      "year": 1989,
+      "learned": "A cross cut in a concrete wall: the light is the only ornament."
+    }
+  ]
+}

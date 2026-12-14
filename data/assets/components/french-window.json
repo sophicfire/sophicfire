@@ -1,0 +1,26 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "component",
+ "id": "french-window",
+ "name": "French window",
+ "name_zh": "落地窗",
+ "category": "Windows",
+ "category_zh": "窗",
+ "tags": [
+  "window",
+  "窗",
+  "落地窗",
+  "french",
+  "facade",
+  "立面"
+ ],
+ "description": "A floor-to-ceiling window. Drop it on a wall.",
+ "description_zh": "从地到顶的落地窗。拖到墙上。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: component type facade-french (card 50A, data/arch_components)",
+ "payload": {
+  "type": "facade-french"
+ }
+}

@@ -1,0 +1,159 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "space_frame",
+  "name": "Space frame",
+  "name_zh": "空间网架",
+  "family": "truss",
+  "always": false,
+  "summary": "A double-layer grid of bars and nodes, stiff in two directions; good for wide flat or gently curved roofs.",
+  "summary_zh": "杆件和节点组成的双层网格，两个方向都刚；适合大面积的平屋面或微曲屋面。",
+  "why": "a wide, nearly flat roof on supports around it spans both ways as a space frame.",
+  "why_zh": "四周支承、接近平的大屋面可以用空间网架双向跨越。",
+  "fit": {
+    "curvature": {
+      "positive": 0.3,
+      "negative": 0.0,
+      "single": 0.3,
+      "flat": 1.0
+    },
+    "span_m": {
+      "min": 10,
+      "best": [
+        20,
+        100
+      ],
+      "max": 150
+    },
+    "support": {
+      "edge": 0.8,
+      "points": 0.8,
+      "little": -0.6,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.3
+    },
+    "floors": -0.3,
+    "central_opening": 0.0,
+    "deviation": 0.3,
+    "mixed": -0.2,
+    "fragmented": 0.0
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 8
+      },
+      "text": "The {cantilever} cantilever needs a deeper frame there.",
+      "text_zh": "悬挑 {cantilever}：那里网架要加高。"
+    },
+    {
+      "if": {
+        "feature": "share_flat",
+        "op": "<",
+        "value": 0.5
+      },
+      "text": "The form is curved (only {flat} flat): a curved double-layer frame gets many different nodes.",
+      "text_zh": "形态是弯的（平的只占 {flat}）：曲面双层网架的节点会很多种。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Strongly curved or irregular forms (many node types); small spans (too deep for nothing).",
+      "text_zh": "曲率大或不规则的形态（节点种类太多）；小跨度（白白占高度）。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "steel",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Frame depth",
+          "member_zh": "网架高",
+          "of": "span",
+          "divisor": [
+            15,
+            25
+          ],
+          "min_mm": 1000
+        },
+        {
+          "member": "Module",
+          "member_zh": "网格模数",
+          "of": "fixed",
+          "mm": [
+            1500,
+            3000
+          ]
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Frame depth"
+        ],
+        "what": "the frame's depth (ceiling to roof)",
+        "what_zh": "网架高（吊顶到屋面）"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.3
+      },
+      "support_spacing_m": {
+        "max": 50
+      },
+      "span_m": {
+        "max": 100
+      },
+      "panel_m": {
+        "min": 1.5,
+        "max": 4
+      },
+      "member_m": {
+        "max": 12
+      }
+    },
+    "panels": "cladding"
+  },
+  "draw": {
+    "grid": "square or triangular module in plan, two layers",
+    "members": "tubes and ball nodes",
+    "supports": "columns or edge beam"
+  },
+  "references": [
+    {
+      "name": "Festival Plaza roof, Expo 70, Osaka",
+      "author": "Kenzo Tange",
+      "year": 1970,
+      "note": "Large flat space frame lifted onto columns.",
+      "note_zh": "顶升到柱上的大面积平网架。",
+      "why": "A large flat space frame lifted onto a few columns: a deep, light roof spanning both ways.",
+      "why_zh": "大片平的空间网架抬到几根柱子上：又深又轻、双向受力的屋面。"
+    },
+    {
+      "name": "Jacob K. Javits Convention Center, New York",
+      "author": "I. M. Pei & Partners",
+      "year": 1986,
+      "note": "Space frame walls and roof.",
+      "note_zh": "空间网架的墙和屋面。",
+      "why": "Walls and roof of one space frame: one kind of node and member repeated.",
+      "why_zh": "墙和屋面是同一套空间网架：一种节点、一种杆件重复。"
+    },
+    {
+      "name": "Crystal Cathedral, Garden Grove",
+      "author": "Philip Johnson, John Burgee",
+      "year": 1980,
+      "note": "A white tubular space frame, glazed all over.",
+      "note_zh": "白色钢管空间网架，满铺玻璃。",
+      "why": "A whole hall, walls and roof, of one glazed space frame.",
+      "why_zh": "整个大厅，墙和屋面，都是一套玻璃空间网架。"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "streamline",
+ "about": {
+  "name": "Streamline",
+  "name_zh": "流线型",
+  "family": "language",
+  "group": "car-round",
+  "aliases": [
+   "streamlined",
+   "流线"
+  ],
+  "period": "1930s",
+  "region": "Europe and America",
+  "summary": "Bodies shaped like a falling drop: round in section, tapering to the tail, the rear wheels skirted, speed lines along the sides.",
+  "summary_zh": "像下落的水滴：截面圆，向车尾收尖，后轮被裙板遮住，侧面几道速度线。",
+  "principles": [
+   "the air should leave the body smoothly: a round front, a long tapering tail",
+   "wheels and lamps drawn into the body instead of standing out",
+   "lines along the body say speed even when it stands"
+  ],
+  "principles_zh": [
+   "气流要平顺地离开车身：圆的前部、长而收尖的尾部",
+   "轮子和灯收进车身，不往外凸",
+   "沿车身的线条，停着也显得快"
+  ],
+  "features": [
+   "a teardrop plan, the tail much narrower than the cabin",
+   "the rear wheels skirted",
+   "a fastback roof running to the tail",
+   "round sections, no crease",
+   "three speed lines along each side"
+  ],
+  "features_zh": [
+   "俯视像水滴，车尾比座舱窄得多",
+   "后轮有裙板",
+   "车顶一条线溜到车尾",
+   "截面圆，没有折线",
+   "每侧三道速度线"
+  ],
+  "differs_from": [
+   "against tailfin: rounded and tapering where the tailfin language is long, flat-decked and finned",
+   "against biodesign: a tapering tail, skirted wheels and speed lines; biodesign keeps a full tail and open wheels"
+  ],
+  "differs_from_zh": [
+   "对尾翼：圆而收尖；尾翼是长、平后盖、带鳍",
+   "对仿生：收尖的尾、遮住的后轮、速度线；仿生的尾部饱满、轮子露着"
+  ],
+  "keywords": [
+   "streamline",
+   "streamlined",
+   "teardrop",
+   "aerodynamic",
+   "1930s",
+   "流线型",
+   "水滴"
+  ],
+  "references": [
+   "Paul Jaray: bodies shaped from the airflow, a round front and a long tapering tail (reference only; no vehicle reproduced)",
+   "Norman Bel Geddes: streamlining as the shape of speed across everyday objects (reference only; no vehicle reproduced)"
+  ],
+  "test": "sedan, fastback",
+  "test_zh": "sedan、fastback"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "sedan",
+   "fastback"
+  ],
+  "signature": "teardrop_plan",
+  "moves": [
+   {
+    "move": "teardrop_plan"
+   },
+   {
+    "move": "wheel_spats"
+   },
+   {
+    "move": "fastback"
+   },
+   {
+    "move": "soft_volumes",
+    "amount": 0.7
+   },
+   {
+    "move": "chrome_strakes",
+    "count": 3
+   },
+   {
+    "move": "round_lamps"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "tail_taper",
+    "max": 0.8,
+    "what": "the plan narrows to the tail like a drop",
+    "what_zh": "俯视向车尾收成水滴"
+   },
+   {
+    "measure": "skirted_wheels",
+    "min": 2,
+    "what": "the rear wheels skirted",
+    "what_zh": "后轮被裙板遮住"
+   },
+   {
+    "measure": "strakes",
+    "min": 2,
+    "what": "speed lines along each side",
+    "what_zh": "每侧几道速度线"
+   },
+   {
+    "measure": "section_fullness",
+    "max": 0.965,
+    "what": "round sections",
+    "what_zh": "截面圆"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ClearClippingSections: the ink cube with its cut front left empty (thick ink outline, no fill); a red slash across the corner -->
+  <path d="M3 10 L9 4 L20 4 L14 10 M14 21 L20 15 L20 4" fill="none" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M3 10 H14 V21 H3 Z" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M15 22 L22.5 14.5" fill="none" stroke="#D93025" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="18.7" cy="18.2" r="4.5" fill="none" stroke="#D93025" stroke-width="1.6"/>
+</svg>

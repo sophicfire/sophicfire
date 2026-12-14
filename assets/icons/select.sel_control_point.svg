@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelControlPoint: an ink arrow; an ink curve with its dashed control polygon, the control points yellow squares -->
+  <path d="M11 11 C13 2 19 2 22.5 9" fill="none" stroke="#2B2F36" stroke-width="1.2"/><path d="M11 11 L13.5 3 L20 3 L22.5 9" fill="none" stroke="#8A9099" stroke-width="0.8" stroke-dasharray="1.4 1"/><rect x="9.6" y="9.6" width="2.8" height="2.8" fill="#F2C200" stroke="#2B2F36" stroke-width="0.7"/><rect x="12.1" y="1.6" width="2.8" height="2.8" fill="#F2C200" stroke="#2B2F36" stroke-width="0.7"/><rect x="18.6" y="1.6" width="2.8" height="2.8" fill="#F2C200" stroke="#2B2F36" stroke-width="0.7"/><rect x="21.1" y="7.6" width="2.8" height="2.8" fill="#F2C200" stroke="#2B2F36" stroke-width="0.7"/><path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

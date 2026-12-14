@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExtrudeSubD (grow group: grey body, blue what is added): a grey slab, a blue block grown out of its top, a blue arrow up -->
+  <rect x="2" y="16" width="20" height="5.5" rx="2" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/>
+  <path d="M6.5 16 V9.5 H17.5 V16" fill="#BBD3FB" stroke="#1F6FEB" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M6.5 9.5 H17.5" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M12 7.5 V1.8 M9.6 4.2 L12 1.8 L14.4 4.2" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

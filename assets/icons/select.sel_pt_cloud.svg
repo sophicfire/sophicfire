@@ -1,0 +1,28 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelPtCloud: the select arrow at the lower left, a small patch of yellow points at the upper right -->
+  <rect x="11.61" y="10.80" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="20.66" y="7.75" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="20.31" y="8.64" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="18.88" y="9.55" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="15.03" y="3.03" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="11.34" y="10.84" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="12.98" y="8.67" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="18.99" y="8.52" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="19.19" y="7.38" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="17.11" y="8.96" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="12.09" y="11.33" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="17.29" y="2.55" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="21.19" y="8.77" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="16.86" y="7.79" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="18.30" y="11.37" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="19.13" y="9.93" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="20.01" y="7.61" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="20.02" y="4.12" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="17.33" y="5.41" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="20.19" y="9.84" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="14.73" y="7.36" width="1.8" height="1.8" fill="#E6B800"/>
+  <rect x="16.33" y="6.99" width="1.8" height="1.8" fill="#E6B800"/>
+  <path d="M3 9 L3 22 L6.5 18.6 L9 23 L11 22 L8.6 17.6 L13.2 17.4 Z" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>

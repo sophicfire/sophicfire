@@ -1,0 +1,83 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "ottoman",
+  "parent": "persian",
+  "about": {
+    "name": "Ottoman",
+    "name_zh": "奥斯曼",
+    "period": "14th - 19th century (classical 16th)",
+    "region": "Turkey, the Balkans, the Levant",
+    "summary": "A great central dome on a cascade of half domes and small domes, pencil-thin minarets, grey lead roofs over pale stone, arcaded forecourts with domed bays.",
+    "summary_zh": "大的中央穹顶落在层层叠下的半穹顶和小穹顶上，铅笔一样细的宣礼塔，浅色石头上灰色铅皮屋面，前院一圈带小穹顶的券廊。",
+    "principles": [
+      "One unified domed space: the central dome is buttressed by half domes, which are buttressed by smaller domes, a pyramid of curves.",
+      "Pencil-shaped minarets with balconies frame the mass.",
+      "Fine ashlar stone, lead-covered domes, rows of windows in the dome base and tympana.",
+      "Forecourt with a domed arcade round a fountain, on the same axis as the prayer hall.",
+      "Houses: timber upper floors projecting over masonry ground floors, many windows, deep eaves."
+    ],
+    "architects": ["Mimar Sinan", "Sedefkar Mehmed Agha", "Mimar Hayreddin"],
+    "keywords": [
+      "ottoman",
+      "turkish",
+      "sinan",
+      "minaret",
+      "central dome",
+      "half dome",
+      "istanbul",
+      "奥斯曼",
+      "土耳其",
+      "锡南",
+      "宣礼塔",
+      "伊斯坦布尔"
+    ],
+    "related": ["byzantine", "persian", "mughal"],
+    "works": [
+      {
+        "name": "Suleymaniye Mosque",
+        "year": "1550-1557",
+        "place": "Istanbul, Turkey",
+        "features": [
+          "a central dome with two half domes on the axis",
+          "four minarets",
+          "a hillside complex of schools and baths"
+        ]
+      },
+      {
+        "name": "Selimiye Mosque",
+        "year": "1568-1575",
+        "place": "Edirne, Turkey",
+        "features": ["a single dome on eight piers covering the whole hall", "four very tall slender minarets"]
+      },
+      {
+        "name": "Sultan Ahmed Mosque (Blue Mosque)",
+        "year": "1609-1616",
+        "place": "Istanbul, Turkey",
+        "features": ["a dome on four half domes", "six minarets", "blue Iznik tiles inside"]
+      }
+    ],
+    "sources": ["General surveys of Islamic architecture (principles only, in our own words)."]
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window_ratio": 0.18
+  },
+  "elements": {
+    "list": ["pointed-arcade", "pointed-dome"],
+    "_gaps": ["cascade of half domes", "pencil minarets", "domed arcade forecourt"]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.6
+  },
+  "materials": {
+    "wall": {"name": "pale limestone ashlar", "colour": "#ddd3c0"},
+    "base": {"name": "limestone", "colour": "#cdc2ad"},
+    "trim": {"name": "limestone", "colour": "#e6ddcb"},
+    "roof": {"name": "stone roof terrace", "colour": "#cfc6b4"},
+    "dome": {"name": "lead", "colour": "#7c8487"},
+    "prompt": "Ottoman mosque, pale stone with grey lead domes cascading down, slender minarets, Bosphorus haze"
+  }
+}

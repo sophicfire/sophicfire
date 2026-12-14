@@ -1,0 +1,276 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "feng-jizhong",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Feng Jizhong",
+    "name_zh": "冯纪忠",
+    "aliases": [
+      "Feng Jizhong",
+      "冯纪忠",
+      "Jizhong Feng",
+      "Feng Ji-zhong",
+      "冯纪忠先生"
+    ],
+    "period": "1950-1990",
+    "region": "China (Shanghai, Wuhan)",
+    "summary": "Low pavilions and walls of grey brick, bamboo and thatch arranged as a sequence of spaces in a garden, a large curved thatched roof floating over open platforms; old and new side by side.",
+    "summary_zh": "灰砖、竹子和茅草的矮亭和墙，在园子里排成一串空间序列，一片弯曲的大茅草屋顶浮在开敞的台基上；新与旧并置。",
+    "principles": [
+      "New with the old: the new is made in the spirit of the old without copying it.",
+      "Spatial principle: design a sequence of spaces and views as one moves, as in a Chinese garden.",
+      "Use plain local materials (grey brick, bamboo, thatch, stone) and leave them honest.",
+      "Let walls and platforms guide movement; the roof floats free of the walls."
+    ],
+    "architects": [
+      "Feng Jizhong"
+    ],
+    "keywords": [
+      "feng jizhong",
+      "冯纪忠",
+      "Fangta Garden",
+      "方塔园",
+      "He Lou Xuan",
+      "何陋轩",
+      "与古为新",
+      "spatial principle",
+      "空间原理",
+      "Tongji",
+      "同济"
+    ],
+    "related": [
+      "critical-regionalism",
+      "jiangnan",
+      "chinese-courtyard",
+      "wang-shu"
+    ],
+    "works": [
+      {
+        "name": "Wuhan Eastern Lake Guesthouse",
+        "year": "1960",
+        "place": "Wuhan",
+        "features": [
+          "Low modern guest buildings in a lakeside landscape, plain walls and broad roofs"
+        ]
+      },
+      {
+        "name": "Fangta Garden",
+        "year": "1978-1982",
+        "place": "Songjiang, Shanghai",
+        "features": [
+          "A park around a Song pagoda: long grey brick walls, a sunken stone court and a north gate with a light steel-framed tile roof"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "grey brick",
+              "colour": "#7a7a76"
+            }
+          },
+          "roof": {
+            "type": "gable",
+            "pitch": 26,
+            "overhang": 1.2
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "wall_plates",
+                "name": "free garden walls guiding the walk",
+                "mode": "freestanding",
+                "count": 4,
+                "height": 0.5,
+                "offset": 4,
+                "thickness": 0.4
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a broad roof floating over the walls",
+                "depth": 1.8,
+                "thickness": 0.15
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "He Lou Xuan tea pavilion",
+        "year": "1986",
+        "place": "Songjiang, Shanghai",
+        "features": [
+          "A bamboo frame under a big curving thatched roof, floating over curved platforms at different levels, no walls"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "none",
+            "window_ratio": 0.05
+          },
+          "elements": {
+            "colonnade": "all",
+            "colonnade_depth": 1.5,
+            "column": 0.25
+          },
+          "roof": {
+            "type": "hip-and-gable",
+            "pitch": 35,
+            "overhang": 2.0
+          },
+          "materials": {
+            "roof": {
+              "name": "thatch",
+              "colour": "#9c8a64"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "an open side under the roof",
+                "width": 0.8,
+                "height": 2.2,
+                "levels": "ground",
+                "on": "S"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a broad roof floating over the walls",
+                "depth": 2.2,
+                "thickness": 0.15
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "A garden sequence: low free-standing grey brick walls guide the walk, a broad roof floats free over them, the sides open under it; Tong Ming keeps tight courts in the old fabric, Hua Li splits into small timber houses, Wang Shu folds the roof over heavy tile walls.",
+    "differs_zh": "园林的序列：低矮的独立灰砖墙引着人走，一片宽屋顶浮在墙上，屋顶下四面是开的；童明是老城里紧凑的院落，华黎是拆成几栋木板小房子，王澍是厚重的瓦爿墙上折屋面。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.6,
+    "typical_height": 3.3,
+    "top_height": 3.3
+  },
+  "composition": {
+    "window": "S=french E=punched W=punched N=punched",
+    "window_ratio": 0.3
+  },
+  "elements": {
+    "canopy": 1.5,
+    "list": [
+      "leak-windows"
+    ],
+    "_gaps": [
+      "curved thatched roof floating over open platforms",
+      "platforms at several levels as the plan"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 28,
+    "overhang": 1.5,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "grey brick",
+      "colour": "#7a7a76"
+    },
+    "brick": {
+      "name": "grey brick",
+      "colour": "#7a7a76"
+    },
+    "base": {
+      "name": "granite",
+      "colour": "#8a877f"
+    },
+    "plinth": {
+      "name": "granite",
+      "colour": "#8a877f"
+    },
+    "timber": {
+      "name": "bamboo",
+      "colour": "#a89060"
+    },
+    "frame": {
+      "name": "dark timber",
+      "colour": "#4d3b2b"
+    },
+    "roof": {
+      "name": "grey clay tile",
+      "colour": "#55585a"
+    },
+    "prompt": "long grey brick walls and a pavilion of bamboo under a big curving thatched roof, stone platforms, a garden pond and an old pagoda, soft Jiangnan light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_beyond_mass",
+        "min": 1,
+        "what": "free garden walls guide the walk",
+        "what_zh": "独立的园墙引着人走"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1.2,
+        "what": "a broad floating roof",
+        "what_zh": "一片宽而浮起的屋顶"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 35,
+        "what": "pitched tile roofs",
+        "what_zh": "坡瓦屋顶"
+      },
+      {
+        "measure": "storeys",
+        "max": 2,
+        "what": "low pavilions",
+        "what_zh": "低矮的亭轩"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "staggered",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "gallery": 1.5,
+    "size_min": 8,
+    "size_max": 20,
+    "what": "low pavilions of one or two storeys stepping through a garden",
+    "what_zh": "一两层的低矮亭轩在园子里错开"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "long_window",
+        "name": "an open side under the roof",
+        "width": 0.8,
+        "height": 2.2,
+        "levels": "ground",
+        "on": "S"
+      },
+      {
+        "op": "wall_plates",
+        "name": "free garden walls guiding the walk",
+        "mode": "freestanding",
+        "count": 4,
+        "height": 0.5,
+        "offset": 4,
+        "thickness": 0.4
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a broad roof floating over the walls",
+        "depth": 1.8,
+        "thickness": 0.15
+      }
+    ]
+  }
+}

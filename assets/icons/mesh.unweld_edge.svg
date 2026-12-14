@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- UnweldEdge: a grey fan of mesh triangles; the two faces along one edge pulled a little apart, each side of the edge its own blue line -->
+  <polygon points="12,12 16.5,4 7.5,4 3,12 7.5,20 16.5,20" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M12 12 L7.5 4 M12 12 L3 12 M12 12 L7.5 20" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+  <polygon points="12,10.8 16.5,2.8 21,10.8" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="12,13.2 21,13.2 16.5,21.2" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M12.6 10.8 H20.4" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.6 13.2 H20.4" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

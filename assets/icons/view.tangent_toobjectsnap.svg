@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Tan: a circle and a line touching it, the marker where it touches (docs/commands/osnap_oneshot.md) -->
+  <circle cx="10" cy="13" r="6.5" fill="none" stroke="#2B2F36" stroke-width="1.75"/><path d="M3 6.5 H21.5" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="6.5" r="1.6" fill="#2B2F36"/><rect x="7.5" y="4.0" width="5" height="5" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.6"/>
+</svg>

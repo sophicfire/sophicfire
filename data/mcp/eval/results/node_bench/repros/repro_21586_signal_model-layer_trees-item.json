@@ -1,0 +1,194 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "model.layer",
+  "trees.item"
+ ],
+ "case_global": 21586,
+ "seed": 1,
+ "shrink_tries": 17,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "model.layer",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Print Colour": [
+       {
+        "t": "999999"
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "trees.item",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Linetype",
+     "to": 5,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "model.layer",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Layer": [
+       {
+        "t": "0"
+       }
+      ],
+      "Hidden": [
+       {
+        "b": true
+       }
+      ],
+      "Locked": [
+       {
+        "b": true
+       }
+      ],
+      "Linetype": [
+       {
+        "t": "0"
+       }
+      ],
+      "Print Colour": [
+       {
+        "t": "999999"
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "vec.2pt",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Start": [
+       {
+        "p": [
+         -1e-09,
+         -1.0,
+         0
+        ]
+       }
+      ],
+      "End": [
+       {
+        "p": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "disp.cloud",
+     "x": 440,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 4,
+     "kind": "maths.complex.csc",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 5,
+     "kind": "trees.item",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Path": [
+       {
+        "t": "a b"
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "vec.distance",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "p": [
+         0.0,
+         10.0,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "A": [
+        "simplify"
+       ]
+      }
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Name",
+     "to": 3,
+     "in": "Colour"
+    },
+    {
+     "from": 1,
+     "out": "Linetype",
+     "to": 5,
+     "in": "Path"
+    },
+    {
+     "from": 1,
+     "out": "Name",
+     "to": 6,
+     "in": "B"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ }
+}

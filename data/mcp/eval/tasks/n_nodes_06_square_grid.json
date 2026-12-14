@@ -1,0 +1,84 @@
+{
+ "id": "n_nodes_06_square_grid",
+ "category": "nodes",
+ "source": "new (batch 30)",
+ "prompt": "With nodes: a grid of square cells of side 50, 4 along X and 4 along Y, from the origin. Bake only the 16 cells.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 16,
+  "objects": [
+   {
+    "kind": "curve",
+    "closed": true,
+    "size": [
+     50,
+     50,
+     0
+    ],
+    "tol": 0.01,
+    "count": 16
+   }
+  ],
+  "bbox": {
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    200,
+    200,
+    0
+   ],
+   "tol": 0.01
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "grid.square"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent X",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent Y",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     1
+    ],
+    "out": "Cells"
+   }
+  }
+ ]
+}

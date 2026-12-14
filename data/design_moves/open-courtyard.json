@@ -1,0 +1,117 @@
+{
+  "id": "open-courtyard",
+  "name": "An open courtyard",
+  "name_zh": "院子 / 天井",
+  "what": "Opens a court through the storeys, a light well when small.",
+  "what_zh": "在楼中间打开一个院子，小的时候是天井。",
+  "found_by": {
+    "effect": [
+      "楼中间围出一个露天的院子",
+      "房间都朝内院",
+      "a building wrapped round an open court",
+      "rooms looking in on a court",
+      "贴一侧的窄长天井巷",
+      "a long narrow court along one side"
+    ],
+    "situation": [
+      "城市里的住宅或学校",
+      "炎热地区要遮阴的室外空间",
+      "housing or a school in a city",
+      "shaded outdoor space in a hot place",
+      "窄长地块的老宅改酒店",
+      "a deep narrow plot in an old town"
+    ],
+    "problem": [
+      "大进深的楼中间没光",
+      "想要一个安静的内部世界",
+      "a deep plan with no light in its middle",
+      "a quiet world inside"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "point",
+      "courtyard",
+      "slab"
+    ],
+    "storeys": [
+      1,
+      8
+    ],
+    "climate": [
+      "hot",
+      "hot-dry",
+      "temperate"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "courtyard",
+      "size": [
+        0.3,
+        0.45
+      ]
+    }
+  ],
+  "fixed": [
+    "院子方正，四周一样高",
+    "a square court, the same height all round"
+  ],
+  "pairs_with": [
+    "raised-gable-walls",
+    "thick-walls-deep-windows"
+  ],
+  "conflicts_with": [
+    "pierced-void",
+    "glass-roofed-atrium"
+  ],
+  "check": [
+    {
+      "measure": "court_share",
+      "min": 0.05,
+      "what": "part of the plan is open to the sky inside the building",
+      "what_zh": "楼里有露天的院子"
+    }
+  ],
+  "status": "ready",
+  "variants_missing": [
+    {
+      "op": "courtyard.position",
+      "what": "a court along one side as a narrow lane (position: centre | side; shape: square | lane; its width in metres)",
+      "cases": 1
+    }
+  ],
+  "workaround": "The court in the middle runs; for a lane along one side, make the building two masses with the lane between them, or cut it with BooleanDifference.",
+  "workaround_zh": "院子在中间的能做；贴一侧的窄巷，把楼做成两个体块中间留巷，或 BooleanDifference 挖出来。",
+  "cases": [
+    {
+      "name": "Säynätsalo Town Hall",
+      "architects": "Alvar Aalto",
+      "year": 1952,
+      "learned": "Rooms round a raised court: the court is the building's quiet heart."
+    },
+    {
+      "name": "Sangath",
+      "architects": "Balkrishna Doshi",
+      "year": 1981,
+      "learned": "Courts and shade carry daily life in a hot climate."
+    },
+    {
+      "name": "Hotel Casa de las Abuelas",
+      "architects": "LANZA Atelier",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1183139/hotel-casa-de-las-abuelas-lanza-atelier",
+      "learned": "Not a court in the middle: a narrow lane court along one side, running the depth of the plot."
+    },
+    {
+      "name": "Umoya Boutique Hotel",
+      "architects": "SkreinStudios",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1030531/umoya-boutique-hotel-skreinstudios",
+      "learned": "A few pitched wings closing round one shared yard."
+    }
+  ]
+}

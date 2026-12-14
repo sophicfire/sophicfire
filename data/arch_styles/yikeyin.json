@@ -1,0 +1,123 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "yikeyin",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Yunnan yikeyin (one seal)",
+    "name_zh": "云南一颗印",
+    "period": "Ming and Qing, still built",
+    "region": "Central Yunnan (Kunming)",
+    "summary": "A compact square two-storey courtyard house like a seal: blank earth or brick walls outside, a small court inside, main hall with two wings, roofs sloping inward.",
+    "summary_zh": "方方正正像一颗印的两层合院：外面是不开窗的土墙或砖墙，里面一个小天井，正房带两厢，屋顶向内坡。",
+    "principles": [
+      "Square and closed: the outside is almost windowless earth or brick, against wind and thieves.",
+      "Three rooms in the main hall and two rooms in each wing ('three bays, four ears'), all two storeys round a tiny court.",
+      "Main roof double-pitched, wing roofs longer on the court side; an inverted entrance roof over the gate.",
+      "Compact enough to stand close in villages on the plateau."
+    ],
+    "architects": [],
+    "keywords": ["yikeyin", "yunnan", "kunming", "seal house", "one seal", "一颗印", "云南", "昆明", "三间四耳"],
+    "related": ["chinese-courtyard", "huizhou"],
+    "works": [
+      {
+        "name": "Kunming old city courtyard houses",
+        "year": "Qing",
+        "place": "Kunming, Yunnan",
+        "features": ["square closed blocks round tiny courts", "earth walls and grey tile"]
+      },
+      {
+        "name": "Tuanshan village houses",
+        "year": "Qing",
+        "place": "Jianshui, Yunnan",
+        "features": ["seal-type houses among larger courtyards", "carved timber fronts on the court"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.3,
+    "ground_height": 3.0,
+    "typical_height": 2.8,
+    "top_height": 2.8,
+    "wall": 0.5,
+    "window_shape": 1.0
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 6
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.05,
+    "sill": 1.6,
+    "ends": "solid",
+    "symmetry": true
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["tile-rolls"],
+    "_gaps": ["inward-sloping wing roofs", "tiny court smaller than the courtyard rule allows"]
+  },
+  "roof": {
+    "curve": 0.4,
+    "type": "gable",
+    "pitch": 28,
+    "overhang": 0.4
+  },
+  "materials": {
+    "wall": {"name": "rammed earth and adobe", "colour": "#bf9a72"},
+    "base": {"name": "dressed stone", "colour": "#8f8679"},
+    "trim": {"name": "timber", "colour": "#5c4130"},
+    "roof": {"name": "grey clay tile", "colour": "#4d5052"},
+    "plinth": {"name": "stone", "colour": "#968d80"},
+    "prompt": "compact square earth courtyard house on the Yunnan plateau, ochre walls, grey tile roofs, bright high-altitude light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_share",
+        "min": 0.03,
+        "what": "a small court inside",
+        "what_zh": "里面一个小院"
+      },
+      {
+        "measure": "court_depth",
+        "min": 0.6,
+        "what": "the court deep and narrow",
+        "what_zh": "院子深而窄"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.1,
+        "what": "blank outer walls",
+        "what_zh": "外墙几乎不开窗"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 35,
+        "what": "clay tile roofs",
+        "what_zh": "瓦屋顶"
+      },
+      {
+        "measure": "storeys",
+        "max": 2,
+        "what": "two storeys",
+        "what_zh": "两层"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "skywell",
+    "storeys": 2,
+    "storeys_min": 2,
+    "storeys_max": 2,
+    "court_share": 0.12,
+    "size_min": 10,
+    "size_max": 15,
+    "what": "a compact square two-storey house round one small court",
+    "what_zh": "方而紧凑的两层房子，围一个小天井"
+  }
+}

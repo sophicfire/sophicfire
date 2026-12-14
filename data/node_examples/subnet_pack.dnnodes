@@ -1,0 +1,87 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "subnet:601e90bd4c8198ae",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "sum_of_series",
+    "subnet.graph": "{\"format\":\"dnurbs-nodes\",\"version\":3,\"lengths\":\"model\",\"nodes\":[{\"id\":1,\"kind\":\"subnet.in\",\"x\":0,\"y\":0,\"props\":{\"name\":\"Count\",\"type\":\"Integer\"}},{\"id\":2,\"kind\":\"list.series\",\"x\":260,\"y\":0,\"values\":{\"Start\":[{\"n\":1}],\"Step\":[{\"n\":1}]},\"props\":{\"name\":\"series\"}},{\"id\":3,\"kind\":\"maths.massadd\",\"x\":520,\"y\":0,\"props\":{\"name\":\"total\"}},{\"id\":4,\"kind\":\"subnet.out\",\"x\":780,\"y\":0,\"props\":{\"name\":\"Sum\",\"type\":\"Number\"}}],\"links\":[{\"from\":1,\"out\":\"Value\",\"to\":2,\"in\":\"Count\"},{\"from\":2,\"out\":\"Series\",\"to\":3,\"in\":\"Values\"},{\"from\":3,\"out\":\"Result\",\"to\":4,\"in\":\"Value\"}],\"groups\":[]}",
+    "subnet.ports": "{\"in\":[{\"name\":\"Count\",\"type\":\"Integer\",\"node\":1}],\"out\":[{\"name\":\"Sum\",\"type\":\"Number\",\"node\":4}]}"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "panel",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 2,
+   "in": "Count"
+  },
+  {
+   "from": 2,
+   "out": "Sum",
+   "to": 3,
+   "in": "Data"
+  }
+ ],
+ "groups": [
+  {
+   "name": "In",
+   "members": [1],
+   "note": "How many numbers: 1, 2, 3 ... count.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Packed",
+   "members": [2],
+   "note": "Inside: Series, then Mass Addition. Right-click > Save as My Node keeps it as a node kind.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Out",
+   "members": [3],
+   "note": "The sum (55 for 10).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

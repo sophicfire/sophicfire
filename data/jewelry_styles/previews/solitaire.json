@@ -1,0 +1,22 @@
+{
+ "id": "solitaire",
+ "hash": "6f1a1af02672c0e8",
+ "name": "Solitaire ring",
+ "name_zh": "单钻戒",
+ "kind": "type",
+ "metal": "Platinum 950",
+ "passed": 4,
+ "total": 4,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 3.9700000000000002,
+   "carats": 1.095,
+   "stones": 1
+  }
+ ],
+ "seconds": 0.20000000000000001
+}

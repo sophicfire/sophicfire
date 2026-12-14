@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Sweep1: a teal skin carried along an ink rail, starting from an ink profile ring -->
+  <path d="M4 15.5 C9 15.5 10 3 20 2.5 L20 8.5 C13 9 11.5 21.5 4 21.5 Z" fill="#0E9AA7" fill-opacity="0.22" stroke="#0E9AA7" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M4 18.5 C10 18.5 11 5.8 21.5 5.5" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 1.6"/>
+  <ellipse cx="4" cy="18.5" rx="1.6" ry="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.75"/>
+</svg>

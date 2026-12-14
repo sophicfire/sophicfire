@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SetCurrentAnnotationStyle: a blue A on a card with an ink tick beside it -->
+  <rect x="2.5" y="4" width="12" height="16" rx="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/><text x="8.5" y="15.5" font-family="Helvetica, Arial" font-size="9" font-weight="bold" fill="#1F6FEB" text-anchor="middle">A</text><path d="M15.5 12.5 L18 15.5 L22 8" stroke="#2B2F36" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

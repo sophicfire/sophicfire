@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RoundHole (seen from above): a plate with one big blue round hole and ink centre marks -->
+  <rect x="2" y="5" width="20" height="14" rx="1.6" fill="#E8ECF1" stroke="#2B2F36" stroke-width="1.3"/>
+  <circle cx="12" cy="12" r="4.2" fill="#1F6FEB"/>
+  <path d="M12 6 V8.6 M12 15.4 V18 M5.8 12 H8.4 M15.6 12 H18.2" stroke="#2B2F36" stroke-width="1"/>
+</svg>

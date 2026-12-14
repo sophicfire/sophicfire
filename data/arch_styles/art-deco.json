@@ -1,0 +1,175 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "art-deco",
+  "parent": "neutral",
+  "about": {
+    "name": "Art Deco",
+    "name_zh": "装饰艺术",
+    "period": "c. 1920 - 1940",
+    "region": "France, United States, Shanghai, worldwide",
+    "summary": "Vertical piers running up to stepped setbacks and a spire, zigzag and sunburst ornament, rich materials, symmetry and glamour.",
+    "summary_zh": "竖向的墩一路升到层层退台和塔尖，锯齿和放射纹装饰，华贵的材料，对称而有魅力。",
+    "principles": [
+      "Verticality: continuous piers between recessed windows and darker spandrels.",
+      "Setbacks: the mass steps back in tiers towards a crown or spire.",
+      "Stylised geometric ornament (chevrons, sunbursts, fluting) at entrance, spandrels and crown.",
+      "Luxurious modern materials: polished stone, chrome, bronze, coloured terracotta, glass block.",
+      "Symmetry and a strong central axis."
+    ],
+    "architects": [
+      "William Van Alen",
+      "Raymond Hood",
+      "Shreve, Lamb and Harmon",
+      "Ely Jacques Kahn",
+      "Robert Mallet-Stevens",
+      "Laszlo Hudec",
+      "Palmer and Turner"
+    ],
+    "keywords": [
+      "art deco",
+      "deco",
+      "setback",
+      "spire",
+      "zigzag",
+      "sunburst",
+      "skyscraper",
+      "jazz age",
+      "shanghai bund",
+      "装饰艺术",
+      "装饰风",
+      "退台",
+      "塔尖",
+      "外滩"
+    ],
+    "related": ["streamline-moderne", "chicago-school", "vienna-secession"],
+    "works": [
+      {
+        "name": "Chrysler Building",
+        "year": "1928-1930",
+        "place": "New York, USA",
+        "features": [
+          "a crown of stainless steel arches with triangular windows",
+          "a needle spire",
+          "car-part ornament at the setbacks"
+        ]
+      },
+      {
+        "name": "Empire State Building",
+        "year": "1930-1931",
+        "place": "New York, USA",
+        "features": ["a broad base, a slim shaft of setbacks", "continuous metal mullion strips", "a mast at the top"]
+      },
+      {
+        "name": "Park Hotel",
+        "year": "1931-1934",
+        "place": "Shanghai, China",
+        "features": ["dark brown tile cladding", "a stepped tower with vertical ribs"]
+      },
+      {
+        "name": "Rockefeller Center (30 Rockefeller Plaza)",
+        "year": "1931-1933",
+        "place": "New York, USA",
+        "features": ["a thin slab with tiny setbacks", "limestone piers with recessed spandrels"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 4.2,
+    "ground_height": 5.5,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "wall": 0.45,
+    "window_shape": 1.6,
+    "ratios": ["golden", "1:2"]
+  },
+  "massing": {
+    "top": "crown",
+    "top_depth": 5,
+    "ops": [{"op": "setback", "from": -3, "depth": 3.0, "sides": "all"}]
+  },
+  "composition": {
+    "entry": "recess double",
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "shopfront",
+    "base_projection": 0.15,
+    "string_course": false,
+    "cornice": 0.0,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.36,
+    "sill": 0.9
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 2.0,
+    "list": ["art-deco-lines", "setback-spire"],
+    "_gaps": ["chevron and sunburst panels"]
+  },
+  "roof": {
+    "edge": "coping",
+    "type": "flat",
+    "parapet": 1.2
+  },
+  "materials": {
+    "wall": {"name": "pale limestone", "colour": "#ddd3bd"},
+    "base": {"name": "polished black granite", "colour": "#2c2b2b"},
+    "trim": {"name": "bronze and chrome", "colour": "#a68a55"},
+    "frame": {"name": "bronze", "colour": "#5e4b31"},
+    "canopy": {"name": "polished steel", "colour": "#9ea4a6"},
+    "metal": {"name": "stainless steel", "colour": "#c2c6c8"},
+    "prompt": "Art Deco tower, limestone piers rising to stepped setbacks and a steel spire, bronze entrance, sunset over the city"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "terraces",
+        "min": 2,
+        "what": "stepped setbacks toward the top",
+        "what_zh": "向上层层退台"
+      },
+      {
+        "measure": "window_tall",
+        "min": 2,
+        "what": "vertical bands of windows between piers",
+        "what_zh": "竖向窗带夹在墙垛之间"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat, stepped tops",
+        "what_zh": "平顶退台"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.05,
+        "what": "symmetrical and orthogonal",
+        "what_zh": "对称、正交"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "terraces",
+        "name": "ziggurat setbacks",
+        "every": 2,
+        "depth": 1.5,
+        "on": "all"
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "upright piers",
+        "mode": "fins",
+        "spacing": 1.2,
+        "depth": 0.25,
+        "width": 0.25
+      }
+    ]
+  }
+}

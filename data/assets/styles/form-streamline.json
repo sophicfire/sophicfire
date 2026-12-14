@@ -1,0 +1,27 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "style",
+ "id": "form-streamline",
+ "name": "Streamline",
+ "name_zh": "流线型",
+ "category": "Form languages",
+ "category_zh": "造型语言",
+ "tags": [
+  "form",
+  "造型",
+  "流线",
+  "streamline",
+  "organic",
+  "有机"
+ ],
+ "description": "Drop it on a solid: FormStyle makes it again as a streamlined body.",
+ "description_zh": "拖到一个实体上：FormStyle 把它重做成流线型。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: the form language streamline (card 61A, data/form_styles)",
+ "payload": {
+  "library": "form",
+  "style": "streamline"
+ }
+}

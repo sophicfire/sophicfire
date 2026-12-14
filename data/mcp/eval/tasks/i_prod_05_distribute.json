@@ -1,0 +1,135 @@
+{
+ "id": "i_prod_05_distribute",
+ "category": "product",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has five cylinders in a row along X, unevenly spaced. Space them evenly along X between the first and the last (those two stay where they are), keeping their order; nothing moves in Y or Z.",
+ "setup": [
+  "Cylinder 0,0,0 10 30",
+  "Cylinder 17,0,0 10 30",
+  "Cylinder 61,0,0 10 30",
+  "Cylinder 90,0,0 10 30",
+  "Cylinder 200,0,0 10 30",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 5,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder 1 centred at x 0",
+    "center": [
+     0,
+     0,
+     15
+    ],
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder 2 centred at x 50",
+    "center": [
+     50,
+     0,
+     15
+    ],
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder 3 centred at x 100",
+    "center": [
+     100,
+     0,
+     15
+    ],
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder 4 centred at x 150",
+    "center": [
+     150,
+     0,
+     15
+    ],
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder 5 centred at x 200",
+    "center": [
+     200,
+     0,
+     15
+    ],
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 17,0,0 50,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 61,0,0 100,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 90,0,0 150,0,0"
+ ]
+}

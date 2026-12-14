@@ -1,0 +1,24 @@
+{
+ "id": "m64_01_rondo_sequence",
+ "category": "music64",
+ "source": "card 64E (docs/commands/batch64_music_space.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。{OUT}/rondo.musicxml 是一首短曲。读它，按它的曲式做一个空间序列：一段一个体块，沿 x 轴从原点起按乐曲的顺序排开，每拍 1000 毫米长；第一段是入口、最后一段是回归、中间最强的一段是高潮（最高），其余是展开。",
+ "setup": [],
+ "reference": [
+  {"tool": "read_music", "args": {"op": "read", "path": "{OUT}/rondo.musicxml", "name": "rondo"}},
+  {"tool": "read_music", "args": {"op": "summary", "name": "rondo"}},
+  {"tool": "nodes", "args": {"op": "build", "clear": true,
+   "nodes": [{"name": "rd", "kind": "music.read", "set": {"Name": "rondo"}},
+             {"name": "fo", "kind": "music.form"},
+             {"name": "mf", "kind": "music.map_form", "set": {"Beat Length": 1000}}],
+   "links": ["rd.Events -> fo.Events", "rd.Bars -> fo.Bars", "fo.Sections -> mf.Sections", "rd.Events -> mf.Events"]}},
+  {"tool": "nodes", "args": {"op": "bake", "ids": ["mf"], "out": "Masses"}}
+ ]
+}

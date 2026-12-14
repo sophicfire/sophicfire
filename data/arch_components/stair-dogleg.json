@@ -1,0 +1,152 @@
+{
+  "id": "stair-dogleg",
+  "kind": "stair",
+  "name": "Dog-leg stair (two flights)",
+  "name_zh": "双跑楼梯",
+  "describe": "Two flights back beside each other with a landing between, placed by two points; SketchStairU makes it.",
+  "describe_zh": "两跑并排往回走、中间有平台的楼梯，两点放；SketchStairU 用它。",
+  "params": {
+    "style": {
+      "type": "choice",
+      "choices": [
+        "Solid",
+        "Slab",
+        "Stringers"
+      ],
+      "default": "Solid",
+      "what": "Solid, Slab or Stringers",
+      "what_zh": "实心、板式、梁式"
+    },
+    "stringer_type": {
+      "type": "choice",
+      "choices": [
+        "Rect",
+        "Channel"
+      ],
+      "default": "Rect",
+      "what": "stringers of a rectangle or a channel (C) section",
+      "what_zh": "梯梁断面：矩形或槽形"
+    },
+    "width": {
+      "type": "length",
+      "default": 1200,
+      "what": "flight width",
+      "what_zh": "梯段宽",
+      "min": 1
+    },
+    "riser": {
+      "type": "length",
+      "default": 170,
+      "what": "riser height",
+      "what_zh": "踏步高",
+      "min": 1
+    },
+    "tread": {
+      "type": "length",
+      "default": 280,
+      "what": "tread going",
+      "what_zh": "踏步宽",
+      "min": 1
+    },
+    "gap": {
+      "type": "length",
+      "default": 100,
+      "what": "between the two flights",
+      "what_zh": "两跑之间的缝",
+      "min": 0
+    },
+    "risers1": {
+      "type": "integer",
+      "default": 8,
+      "what": "risers of the first flight",
+      "what_zh": "第一跑踏步数",
+      "min": 1,
+      "max": 200
+    },
+    "risers2": {
+      "type": "integer",
+      "default": 8,
+      "what": "risers of the second flight",
+      "what_zh": "第二跑踏步数",
+      "min": 1,
+      "max": 200
+    },
+    "hand": {
+      "type": "choice",
+      "choices": [
+        "Right",
+        "Left"
+      ],
+      "default": "Right",
+      "what": "the second flight on the right or left of the first",
+      "what_zh": "第二跑在第一跑右边或左边"
+    },
+    "slab": {
+      "type": "length",
+      "default": 150,
+      "what": "slab or tread thickness",
+      "what_zh": "板厚 / 踏板厚",
+      "min": 1
+    },
+    "stringer_width": {
+      "type": "length",
+      "default": 50,
+      "what": "stringer width",
+      "what_zh": "梯梁宽",
+      "min": 1
+    },
+    "stringer_depth": {
+      "type": "length",
+      "default": 250,
+      "what": "stringer depth",
+      "what_zh": "梯梁高",
+      "min": 1
+    },
+    "rail_offset": {
+      "type": "length",
+      "default": 50,
+      "what": "rails in from the sides",
+      "what_zh": "扶手离边",
+      "min": 0
+    },
+    "rail_height": {
+      "type": "length",
+      "default": 900,
+      "what": "rail height over the nosings",
+      "what_zh": "扶手高（踏步前缘以上）",
+      "min": 0
+    },
+    "rails": {
+      "type": "boolean",
+      "default": true,
+      "what": "with rails",
+      "what_zh": "带扶手"
+    }
+  },
+  "instance": [
+    "width",
+    "risers1",
+    "risers2",
+    "hand"
+  ],
+  "recipe": {
+    "builder": "sketch.stair_u",
+    "args": {
+      "style": "$style",
+      "stringer_type": "$stringer_type",
+      "width": "$width",
+      "riser": "$riser",
+      "tread": "$tread",
+      "gap": "$gap",
+      "risers1": "$risers1",
+      "risers2": "$risers2",
+      "hand": "$hand",
+      "slab": "$slab",
+      "stringer_width": "$stringer_width",
+      "stringer_depth": "$stringer_depth",
+      "rail_offset": "$rail_offset",
+      "rail_height": "$rail_height",
+      "rails": "$rails"
+    }
+  }
+}

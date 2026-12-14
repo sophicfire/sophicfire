@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Line, both sides: a blue segment growing from a control point at its middle; ink arrowheads show
+       it reaching out equally both ways -->
+  <line x1="4" y1="20" x2="20" y2="4" stroke="#1F6FEB" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M7.2 20.6 L4 20 L3.4 16.8 M16.8 3.4 L20 4 L20.6 7.2" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="10" y="10" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

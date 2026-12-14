@@ -1,0 +1,235 @@
+{
+ "id": "a_chg_17_even_south_rhythm",
+ "category": "architecture",
+ "aspect": "order",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This one-storey house (14000 x 6000, +Y is north) is modelled with DNURBS's architecture objects: walls, rooms, doors and windows. Its three rooms lie in a row from west to east: Living, Study, Bedroom. Space the three south windows evenly along the facade (equal bays between them), keeping their number and size.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 1,
+    "storey_height": 3000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      14000,
+      6000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      5000,
+      200
+     ],
+     [
+      5000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      10000,
+      200
+     ],
+     [
+      10000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     2500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Study",
+    "use": "study",
+    "at": [
+     7500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bedroom",
+    "use": "bedroom",
+    "at": [
+     12000,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Living",
+    "side": "W",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Living",
+     "Study"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Study",
+     "Bedroom"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "window",
+    "wall": 2,
+    "along": 2000,
+    "width": 1500,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "window",
+    "wall": 2,
+    "along": 4000,
+    "width": 1500,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "window",
+    "wall": 2,
+    "along": 12000,
+    "width": 1500,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "N",
+    "wwr": 0.4,
+    "height": 1500,
+    "sill": 900
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "facades[S].rhythm",
+    "is": "equal"
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "facades[S].windows"
+   },
+   {
+    "path": "facades[S].wwr",
+    "tol": 0.002
+   },
+   {
+    "path": "facades[N].wwr",
+    "tol": 0.002
+   },
+   {
+    "path": "rooms[*].daylight"
+   },
+   {
+    "path": "rooms[*].area_m2",
+    "except": [],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "id": 15,
+    "params": {
+     "along": 7000
+    }
+   }
+  }
+ ],
+ "reference_plain": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     15
+    ]
+   }
+  },
+  "ArchSet Along=7000"
+ ]
+}

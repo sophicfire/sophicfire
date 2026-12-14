@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDEllipsoid: a wide pale teal egg shape with a blue dashed net over it -->
+  <ellipse cx="12" cy="12" rx="9.5" ry="6" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.75"/>
+  <polyline points="4,6.5 20,6.5 20,17.5 4,17.5 4,6.5" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <polyline points="12,4 12,20" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <rect x="2.9" y="5.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="18.9" y="5.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="18.9" y="16.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="2.9" y="16.4" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+</svg>

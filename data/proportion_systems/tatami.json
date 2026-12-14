@@ -1,0 +1,19 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data (schema.json).",
+  "id": "tatami",
+  "name": "Tatami and ken",
+  "name_zh": "榻榻米和间",
+  "aliases": ["ken", "畳"],
+  "family": "module",
+  "summary": "Rooms and bays in whole mats: a mat is about 0.91 x 1.82 m (1 : 2), two mats make a square; the column spacing (ken) is one mat long.",
+  "summary_zh": "房间和开间按整块席子计：一块约 0.91 × 1.82 米（1 : 2），两块成正方形；柱距（间）等于一块席的长边。",
+  "principle": "Lengths in half-ken (one mat's width); mats differ by region (about 0.88 to 0.955 m wide).",
+  "ratios": [
+    {"name": "1:2", "value": 2.0, "what": "one mat"},
+    {"name": "1:1", "value": 1.0, "what": "two mats"}
+  ],
+  "module": {"step_m": 0.91, "step_range_m": [0.88, 0.955]},
+  "generate": {"kind": "module"},
+  "sources": ["Japanese building practice, widely described"],
+  "notes": []
+}

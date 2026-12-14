@@ -1,0 +1,188 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "postmodern",
+  "parent": "classical",
+  "about": {
+    "name": "Postmodern (classical signs, pastel and wit)",
+    "name_zh": "后现代（古典符号、粉彩和机智）",
+    "period": "1965-1995",
+    "region": "United States, Europe, Japan",
+    "summary": "Classical parts used as signs: a big symmetrical front with a pediment and squat columns, square windows, a striped base, pastel colours, a touch of irony.",
+    "summary_zh": "把古典构件当符号用：对称的大立面，山花和粗矮的柱子，方窗，条纹的基座，粉彩色，带一点反讽。",
+    "principles": [
+      "Complexity and contradiction over purity: the building may be both one thing and another.",
+      "Communicate: historical and popular signs (pediments, keystones, arches, columns) at a new scale and in flat cut-out form.",
+      "Colour and pattern return: pastel render, striped stone, bright accents.",
+      "Context and the street front matter; the front may be a billboard laid on the box."
+    ],
+    "architects": [
+      "Robert Venturi and Denise Scott Brown",
+      "Michael Graves",
+      "Charles Moore",
+      "Philip Johnson (late)",
+      "James Stirling",
+      "Ricardo Bofill",
+      "Arata Isozaki",
+      "Terry Farrell",
+      "Hans Hollein"
+    ],
+    "keywords": [
+      "postmodern",
+      "post-modern",
+      "postmodernism",
+      "pastel",
+      "pediment",
+      "keystone",
+      "irony",
+      "decorated shed",
+      "后现代",
+      "后现代主义",
+      "符号",
+      "粉彩"
+    ],
+    "related": [
+      "classical",
+      "neo-rationalism",
+      "deconstructivism"
+    ],
+    "works": [
+      {
+        "name": "Vanna Venturi House",
+        "year": "1964",
+        "place": "Philadelphia",
+        "features": [
+          "A small house with a big split gable front, a broken lintel arch drawn on the wall, a chimney pushed off centre"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 35,
+            "overhang": 0.3
+          }
+        }
+      },
+      {
+        "name": "Portland Building",
+        "year": "1982",
+        "place": "Portland, Oregon",
+        "features": [
+          "A cubic tower with a cream face, giant brown pilasters and keystone, a blue-green base, small square windows"
+        ],
+        "overrides": {
+          "composition": {
+            "window_ratio": 0.18
+          }
+        }
+      },
+      {
+        "name": "Piazza d'Italia",
+        "year": "1978",
+        "place": "New Orleans",
+        "features": [
+          "Stage-set colonnades in steel and neon round a fountain map of Italy"
+        ]
+      },
+      {
+        "name": "Neue Staatsgalerie",
+        "year": "1984",
+        "place": "Stuttgart",
+        "features": [
+          "Stone-striped terraces round an open drum court, bright green window frames and pink and blue rails"
+        ]
+      }
+    ],
+    "sources": [
+      "Books on complexity and contradiction and on learning from the commercial strip, and histories of postmodern architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.4,
+    "window_shape": 1.0,
+    "ratios": [
+      "1:1",
+      "golden"
+    ]
+  },
+  "massing": {"top": "crown", "top_depth": 3.5},
+  "composition": {
+    "entry": "recess double",
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_projection": 0.2,
+    "string_course": true,
+    "cornice": 0.6,
+    "cornice_height": 0.8,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "vertical_align": true,
+    "window": "punched",
+    "window_ratio": 0.22,
+    "corners": "solid"
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "entrance",
+    "colonnade_storeys": 2,
+    "colonnade_depth": 2.5,
+    "column": 0.9,
+    "list": [
+      "tuscan",
+      "entablature",
+      "pediment",
+      "cornice",
+      "string-course",
+      "pilaster"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.9
+  },
+  "materials": {
+    "wall": {
+      "name": "cream render",
+      "colour": "#ecd9bd"
+    },
+    "base": {
+      "name": "teal render",
+      "colour": "#4f8f88"
+    },
+    "trim": {
+      "name": "terracotta red",
+      "colour": "#b8553f"
+    },
+    "column": {
+      "name": "salmon pink",
+      "colour": "#e09a86"
+    },
+    "stone": {
+      "name": "striped sandstone",
+      "colour": "#d8b48c"
+    },
+    "frame": {
+      "name": "bright green steel",
+      "colour": "#2f8f5a"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3b4a52",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "roof",
+      "colour": "#a49c90"
+    },
+    "plinth": {
+      "name": "teal render",
+      "colour": "#4f8f88"
+    },
+    "prompt": "a symmetrical facade in cream, salmon and teal render, a giant flat pediment and squat columns, small square windows, bright sun"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.4,
+    "plinth_margin": 1.2
+  }
+}

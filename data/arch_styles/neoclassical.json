@@ -1,0 +1,141 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "neoclassical",
+  "parent": "classical",
+  "about": {
+    "name": "Neoclassical",
+    "name_zh": "新古典",
+    "period": "c. 1750 - 1850",
+    "region": "Europe, Russia, North America",
+    "summary": "Severe, clean classical volumes after archaeology: plain walls, a correct free-standing colonnade or portico, little ornament, strong geometry.",
+    "summary_zh": "考古之后的严肃古典：平整的墙，标准的独立柱廊或门廊，很少的装饰，强的几何体。",
+    "principles": [
+      "Back to the sources: the orders copied correctly from Greek and Roman ruins, used structurally rather than as decoration.",
+      "Pure volumes (cube, cylinder, pyramid), large smooth walls, sharp edges.",
+      "A free-standing colonnade or portico as the main event; ornament reduced to a few panels and friezes.",
+      "Public buildings (museums, banks, parliaments) as temples of civic virtue."
+    ],
+    "architects": [
+      "Jacques-Germain Soufflot",
+      "Claude-Nicolas Ledoux",
+      "Etienne-Louis Boullee",
+      "John Soane",
+      "Karl Friedrich Schinkel",
+      "Leo von Klenze",
+      "Thomas Jefferson"
+    ],
+    "keywords": ["neoclassical", "neoclassicism", "colonnade", "portico", "museum", "severe", "新古典", "新古典主义", "柱廊"],
+    "related": ["classical", "greek-revival", "palladian", "beaux-arts"],
+    "works": [
+      {
+        "name": "Altes Museum",
+        "year": "1823-1830",
+        "place": "Berlin, Germany",
+        "features": ["a long Ionic colonnade across the whole front", "a domed rotunda hidden inside a cubic block"],
+        "overrides": {"elements": {"colonnade": "front", "colonnade_storeys": 2}}
+      },
+      {
+        "name": "Pantheon (Sainte-Genevieve)",
+        "year": "1758-1790",
+        "place": "Paris, France",
+        "features": ["a Corinthian portico", "a dome on a colonnaded drum", "walls left almost blank"]
+      },
+      {
+        "name": "Bank of England (Soane's rebuilding)",
+        "year": "1788-1833",
+        "place": "London, England",
+        "features": ["top-lit halls with shallow domes", "a blank outer screen wall with niches"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "window_shape": 1.8,
+    "ratios": ["golden", "1:1", "1:2"]
+  },
+  "composition": {
+    "cornice": 1.0,
+    "cornice_height": 1.0,
+    "ends": "solid",
+    "window_ratio": 0.2
+  },
+  "elements": {
+    "colonnade": "entrance",
+    "colonnade_storeys": 2,
+    "list": ["ionic", "entablature", "pediment", "cornice", "string-course", "window-surround"]
+  },
+  "roof": {"edge": "coping", "edge_depth": 0.1},
+  "materials": {
+    "wall": {"name": "pale sandstone", "colour": "#e6decb"},
+    "base": {"name": "granite", "colour": "#bbb3a3"},
+    "trim": {"name": "sandstone", "colour": "#efe8d8"},
+    "prompt": "severe pale stone neoclassical building, sharp Ionic colonnade, smooth walls, clear morning light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "a portico of columns",
+        "what_zh": "柱廊门廊"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.5,
+        "what": "tall windows in rows",
+        "what_zh": "成排的高窗"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.5,
+        "what": "a raised base under the walls",
+        "what_zh": "基座"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.05,
+        "what": "symmetrical and right-angled",
+        "what_zh": "对称、方正"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.15,
+        "max": 0.35,
+        "what": "regular rows of openings",
+        "what_zh": "整齐的窗列"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "composition",
+        "name": "a central block over two lower wings",
+        "mode": "centre_wings",
+        "share": 0.4
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "a giant order of flat pilasters",
+        "mode": "fins",
+        "spacing": 4.5,
+        "depth": 0.3,
+        "width": 0.7
+      },
+      {
+        "op": "pediment",
+        "name": "a portico's pediment",
+        "width": 0.3,
+        "pitch": 16
+      },
+      {
+        "op": "dome",
+        "name": "a low smooth dome over the middle",
+        "size": 0.42,
+        "drum": 1.5,
+        "lantern": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelUV: a grey control net, one row and one column of points yellow -->
+  <path d="M4 4 H20 M4 9.33 H20 M4 14.67 H20 M4 20 H20 M4 4 V20 M9.33 4 V20 M14.67 4 V20 M20 4 V20" fill="none" stroke="#9AA0A8" stroke-width="1"/>
+  <rect x="2.2" y="2.2" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="7.53" y="2.2" width="3.6" height="3.6" fill="#FFC800" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="12.87" y="2.2" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="18.2" y="2.2" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="2.2" y="7.53" width="3.6" height="3.6" fill="#FFC800" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="7.53" y="7.53" width="3.6" height="3.6" fill="#FFC800" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="12.87" y="7.53" width="3.6" height="3.6" fill="#FFC800" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="18.2" y="7.53" width="3.6" height="3.6" fill="#FFC800" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="2.2" y="12.87" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="7.53" y="12.87" width="3.6" height="3.6" fill="#FFC800" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="12.87" y="12.87" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="18.2" y="12.87" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="2.2" y="18.2" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="7.53" y="18.2" width="3.6" height="3.6" fill="#FFC800" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="12.87" y="18.2" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="18.2" y="18.2" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+</svg>

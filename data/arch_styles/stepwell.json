@@ -1,0 +1,61 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "stepwell",
+  "parent": "hindu-temple",
+  "about": {
+    "name": "Stepwells (vav, baoli)",
+    "name_zh": "印度阶梯井",
+    "period": "7th - 19th century",
+    "region": "Gujarat, Rajasthan, Delhi",
+    "summary": "Architecture sunk into the ground: long flights of steps and storeys of pillared galleries descending to water, cool and shaded, carved stone throughout.",
+    "summary_zh": "沉进地下的建筑：长长的台阶和一层层柱廊一直下到水面，阴凉，全是雕刻的石头。",
+    "principles": [
+      "The building is a void: terraces and colonnaded storeys step down below ground to the water table.",
+      "Symmetry along the long axis; pavilions over the stairs at each landing.",
+      "Steps on three sides (in square kunds) create a geometric pattern of tiny stairs.",
+      "Cool microclimate, gathering place, and shrine at once."
+    ],
+    "architects": [],
+    "keywords": ["stepwell", "vav", "baoli", "kund", "chand baori", "rani ki vav", "阶梯井", "阶梯水井", "月亮水井"],
+    "related": ["hindu-temple", "mughal"],
+    "works": [
+      {
+        "name": "Rani ki Vav",
+        "year": "c. 1063",
+        "place": "Patan, Gujarat",
+        "features": ["seven levels of carved galleries descending to the well", "hundreds of sculptures"]
+      },
+      {
+        "name": "Chand Baori",
+        "year": "9th century, galleries 18th",
+        "place": "Abhaneri, Rajasthan",
+        "features": ["thousands of small steps on three sides of a deep square pit", "arcaded storeys on the fourth"]
+      },
+      {
+        "name": "Adalaj Stepwell",
+        "year": "1499",
+        "place": "Gandhinagar, Gujarat",
+        "features": ["five storeys of pillared landings with octagonal openings"]
+      }
+    ],
+    "sources": ["General surveys of East, South-East and South Asian architecture (principles only, in our own words)."]
+  },
+  "massing": {
+    "ops": [{"op": "courtyard", "depth": 9}]
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 9
+  },
+  "elements": {
+    "colonnade": "all",
+    "colonnade_depth": 2.2,
+    "list": [],
+    "_gaps": ["below-ground terraces and stairs (needs 45D terrain cut)", "kund stair patterns", "pavilions over landings"]
+  },
+  "site": {
+    "grounding": "flush",
+    "plinth_height": 0.0,
+    "plinth_margin": 0.0
+  }
+}

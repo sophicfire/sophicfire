@@ -1,0 +1,16 @@
+{
+ "id": "hua-li",
+ "hash": "469f956749211bd7",
+ "name": "Hua Li (Trace Architecture Office)",
+ "name_zh": "华黎（迹·建筑事务所）",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "eave_overhang: 0.35, needs at least 0.4 (0.05 short)",
+  "storeys: 4, allows at most 3 (1 over)"
+ ],
+ "fit": "style_fit hua-li: 2 of 4 pass\n  pass roof_pitch 22.1 (at least 15, at most 35) - pitched roofs on small houses\n  pass lattice_share 0.65 (at least 0.3) - faces clad in timber boards and battens\n  FAIL eave_overhang 0.35 (at least 0.4) - modest timber eaves; 0.35, needs at least 0.4 (0.05 short)\n  FAIL storeys 4 (at most 3) - one to three storeys; 4, allows at most 3 (1 over)\n",
+ "seconds": 0.040000000000000001
+}

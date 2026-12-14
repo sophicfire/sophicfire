@@ -1,0 +1,269 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": -20
+     }
+    ],
+    "Y": [
+     {
+      "n": -15
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "cage_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "cage_plane"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "mesh.box",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 40
+     }
+    ],
+    "X Count": [
+     {
+      "i": 3
+     }
+    ],
+    "Y": [
+     {
+      "n": 30
+     }
+    ],
+    "Y Count": [
+     {
+      "i": 2
+     }
+    ],
+    "Z": [
+     {
+      "n": 12
+     }
+    ],
+    "Z Count": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "cage_box"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "mesh.edges",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "cage"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "curve.explode",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "segments"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "mesh.from_lines",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Max Sides": [
+     {
+      "i": 4
+     }
+    ],
+    "Tolerance": [
+     {
+      "n": 0.01
+     }
+    ]
+   },
+   "mods": {
+    "in": {
+     "Lines": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "net"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 478,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "level"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "mesh.loop",
+   "x": 1560,
+   "y": 328,
+   "props": {
+    "name": "smooth"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "slider",
+   "x": 0,
+   "y": 628,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": -5
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "height"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "mesh.stellate",
+   "x": 1820,
+   "y": 328,
+   "props": {
+    "name": "spikes"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Mesh",
+   "to": 4,
+   "in": "Mesh"
+  },
+  {
+   "from": 4,
+   "out": "Edges",
+   "to": 5,
+   "in": "Curve"
+  },
+  {
+   "from": 5,
+   "out": "Segments",
+   "to": 6,
+   "in": "Lines"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 8,
+   "in": "Mesh"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "Level"
+  },
+  {
+   "from": 8,
+   "out": "Mesh",
+   "to": 10,
+   "in": "Mesh"
+  },
+  {
+   "from": 9,
+   "out": "Value",
+   "to": 10,
+   "in": "Height"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Cage",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "Your cage of lines (a box's edges stand in), exploded into segments; every closed loop of up to 4 becomes a face.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Stellate",
+   "members": [7, 8, 9, 10],
+   "note": "Triangle subdivision (3 levels), then a pyramid 2 high on every face.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

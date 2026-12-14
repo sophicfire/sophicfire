@@ -1,0 +1,51 @@
+{
+  "_note": "docs/commands/ai_freeform.md (card 34D, hard surface): Groove (a parting line cut along a curve over several faces, its lips finished), Recess (a flat face pressed in or a pad raised, drafted walls, rim and floor finished), FilletChain (the edges round a face or a tangent chain, a radius spread along it) and MirrorFeature (a rib, or a boss with its hole, put again across a plane); each says what it measured (width, depth, the new faces' radius, G1 / G2).",
+  "commands": [
+    {
+      "id": "solid.groove",
+      "name": "Groove",
+      "status": "done"
+    },
+    {
+      "id": "solid.recess",
+      "name": "Recess",
+      "status": "done"
+    },
+    {
+      "id": "solid.fillet_chain",
+      "name": "FilletChain",
+      "status": "done"
+    },
+    {
+      "id": "solid.mirror_feature",
+      "name": "MirrorFeature",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.solid_fillet_edge",
+      "name": "FilletChain",
+      "label": "Fillet Chain",
+      "separator_before": true
+    },
+    {
+      "menu": "menu.solid_solid_edit_tools_faces",
+      "name": "Groove",
+      "label": "Groove",
+      "separator_before": true
+    },
+    {
+      "menu": "menu.solid_solid_edit_tools_faces",
+      "name": "Recess",
+      "label": "Recess",
+      "separator_before": false
+    },
+    {
+      "menu": "menu.solid_solid_edit_tools_faces",
+      "name": "MirrorFeature",
+      "label": "Mirror Feature",
+      "separator_before": false
+    }
+  ]
+}

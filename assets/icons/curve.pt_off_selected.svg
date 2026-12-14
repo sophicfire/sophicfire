@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PtOffSelected: a yellow (selected) curve whose control points are greyed and crossed, an ink curve below keeping its points -->
+  <path d="M3 10 C7 3 15 3 21 9" stroke="#F2C200" stroke-width="1.75" fill="none"/><rect x="2" y="8.5" width="3" height="3" fill="#FFFFFF" stroke="#B9BEC6" stroke-width="1.1"/><rect x="10.5" y="3" width="3" height="3" fill="#FFFFFF" stroke="#B9BEC6" stroke-width="1.1"/><rect x="19.5" y="7.5" width="3" height="3" fill="#FFFFFF" stroke="#B9BEC6" stroke-width="1.1"/><path d="M15.5 12.5 l5 5 M20.5 12.5 l-5 5" stroke="#D64545" stroke-width="1.5" stroke-linecap="round"/><path d="M3 20 C6 16 10 16 13 19.5" stroke="#2B2F36" stroke-width="1.5" fill="none"/><rect x="1.5" y="18.5" width="3" height="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><rect x="7" y="15" width="3" height="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

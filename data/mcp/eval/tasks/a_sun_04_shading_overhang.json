@@ -1,0 +1,147 @@
+{
+ "id": "a_sun_04_shading_overhang",
+ "judgement": true,
+ "prompt": "A south-facing wall (+Y is north): one closed solid 8000 long along X, 250 thick, 3500 high (x 0..8000, y 0..250, z 0..3500), with one window opening through it 3000 wide, sill at 900 and head at 2400. Add a horizontal shading canopy over the window, outside the wall: a closed solid named 'Shade', its underside between 2400 and 2600, at least as wide as the window, deep enough that the midsummer noon sun, 70 degrees above the horizon, never falls on the glass (down to the sill), yet shading no more than the top third of the window when the winter noon sun is 30 degrees high.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "openings": [
+   {
+    "label": "the window 3000 wide, sill 900, head 2400",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "width": [
+      2999,
+      3001
+     ],
+     "sill": [
+      899,
+      901
+     ],
+     "head": [
+      2399,
+      2401
+     ]
+    },
+    "count": 1
+   }
+  ],
+  "objects": [
+   {
+    "label": "shade underside 2400-2600",
+    "name_matches": "^shade",
+    "min_range": [
+     null,
+     null,
+     [
+      2400,
+      2600
+     ]
+    ]
+   }
+  ],
+  "shading": [
+   {
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "shade": {
+     "name_matches": "^shade"
+    },
+    "facing": "S",
+    "summer": 70,
+    "winter": 30,
+    "winter_max": 0.3334,
+    "label": "summer sun (70 degrees) kept off the glass, winter sun (30) on two thirds of it"
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 8000,250,0 3500",
+  "Box 2500,-10,900 5500,260,900 1500",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 2300,-700,2400 5700,0,2400 150",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 4,
+    "name": "Shade"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 8000,250,0 3500",
+  "Box 2500,-10,900 5500,260,900 1500",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 2300,-400,2400 5700,0,2400 150",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 4,
+    "name": "Shade"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

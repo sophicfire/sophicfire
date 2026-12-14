@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Weld: two grey mesh faces meeting at one edge, now one blue edge they share -->
+  <path d="M2 18 L6 6 H12 L8 18 Z" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M4 12 H10 M7 6 L5 18" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M8 18 L12 6 L20 8.5 L17 19.5 Z" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M10 12 L18.5 14 M16 7.25 L12.5 18.75" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M8 18 L12 6" fill="none" stroke="#1F6FEB" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

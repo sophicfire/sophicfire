@@ -1,0 +1,140 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "node_tool",
+ "id": "tool-groovebetween",
+ "name": "Groove between curves",
+ "name_zh": "双线开槽",
+ "category": "Node tools",
+ "category_zh": "节点工具",
+ "tags": [
+  "tool",
+  "工具",
+  "GrooveBetween"
+ ],
+ "description": "A groove's cutter between two picked curves.",
+ "description_zh": "",
+ "thumbnail": "",
+ "author": "Sophicfire (card 66N-1)",
+ "source": "saved from the node editor as a tool (card 71F)",
+ "payload": {
+  "tool": {
+   "format": "sophicfire-node-tool",
+   "version": 1,
+   "command": "GrooveBetween",
+   "name": "Groove between curves",
+   "name_zh": "双线开槽",
+   "description": "A groove's cutter between two picked curves.",
+   "description_zh": "",
+   "icon": "generated",
+   "menu": "",
+   "toolbar": false,
+   "live": false,
+   "author": "Sophicfire (card 66N-1)",
+   "inputs": [
+    {
+     "kind": "geometry",
+     "node": 2,
+     "name": "First",
+     "label": "First"
+    },
+    {
+     "kind": "geometry",
+     "node": 3,
+     "name": "Second",
+     "label": "Second"
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Scale",
+     "name": "Scale",
+     "label": "Scale",
+     "default": "Auto",
+     "choices": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ],
+     "values": [
+      "Auto",
+      "Jewelry",
+      "Product",
+      "Sculpture",
+      "Architecture"
+     ]
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Type",
+     "name": "Type",
+     "label": "Type",
+     "default": "Channel",
+     "choices": [
+      "Channel",
+      "Claw",
+      "BrightCut",
+      "Flow"
+     ],
+     "values": [
+      "Channel",
+      "Claw",
+      "BrightCut",
+      "Flow"
+     ]
+    }
+   ],
+   "graph": {
+    "format": "dnurbs-nodes",
+    "version": 3,
+    "lengths": "model",
+    "nodes": [
+     {
+      "id": 1,
+      "kind": "cut.groove",
+      "x": 600,
+      "y": 0
+     },
+     {
+      "id": 2,
+      "kind": "model.pick",
+      "x": 0,
+      "y": 0,
+      "preview": false,
+      "props": {
+       "name": "First"
+      }
+     },
+     {
+      "id": 3,
+      "kind": "model.pick",
+      "x": 0,
+      "y": 100,
+      "preview": false,
+      "props": {
+       "name": "Second"
+      }
+     }
+    ],
+    "links": [
+     {
+      "from": 2,
+      "out": "Geometry",
+      "to": 1,
+      "in": "Curve"
+     },
+     {
+      "from": 3,
+      "out": "Geometry",
+      "to": 1,
+      "in": "Second Curve"
+     }
+    ],
+    "groups": []
+   }
+  }
+ }
+}

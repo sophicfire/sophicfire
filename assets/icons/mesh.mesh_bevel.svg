@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- mesh.mesh_bevel (card MTOOLS): Mesh Bevel: a mesh block's corner edge rounded in segments (red facets) (Sophicfire's own, docs/commands/model_tools.md) -->
+  <path d="M3 21 L3 10 L6 10 L21 10 L21 21 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10 L4 6.5 L7 4 L21 4 L21 10 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10 L4 6.5 L7 4 M4 6.5 H21 M3 10 H21" fill="none" stroke="#E8472B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

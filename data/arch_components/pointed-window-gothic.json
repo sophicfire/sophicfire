@@ -1,0 +1,70 @@
+{
+  "id": "pointed-window-gothic",
+  "kind": "window",
+  "family": "medieval",
+  "name": "Pointed window (Gothic)",
+  "name_zh": "尖拱窗",
+  "describe": "A Gothic window: an equilateral pointed arch with moulded jambs, 47C tracery (two lancets and a foiled oculus), glass, a sloping sill; the module is a foot (300 mm).",
+  "describe_zh": "哥特尖拱窗：等边尖拱、线脚窗边，47C 花窗格（两个尖券加一个叶形圆窗），玻璃，斜窗台；模数 = 1 英尺（300 毫米）。",
+  "aliases": [
+    "pointed-window",
+    "pointed-arch-window",
+    "gothic-window",
+    "lancet-window",
+    "尖拱窗"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 6,
+      "what": "the opening's span"
+    },
+    "spring": {
+      "type": "number",
+      "default": 9,
+      "what": "the springing's height"
+    },
+    "depth": {
+      "type": "number",
+      "default": 2.5,
+      "what": "the wall's thickness"
+    },
+    "arch": {
+      "type": "choice",
+      "choices": [
+        "equilateral",
+        "lancet",
+        "drop"
+      ],
+      "default": "equilateral",
+      "what": "the arch"
+    },
+    "lights": {
+      "type": "integer",
+      "default": 2,
+      "what": "lights under the head (0 or 2)"
+    }
+  },
+  "instance": [
+    "width",
+    "spring",
+    "arch"
+  ],
+  "recipe": {
+    "builder": "style.pointed_window",
+    "args": {
+      "width": "$width",
+      "spring": "$spring",
+      "depth": "$depth",
+      "arch": "$arch",
+      "lights": "$lights"
+    }
+  }
+}

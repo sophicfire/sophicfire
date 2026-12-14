@@ -1,0 +1,58 @@
+{
+  "id": "beam-chinese",
+  "kind": "beam",
+  "family": "chinese",
+  "name": "Beam and plate (lan'e, pupai)",
+  "name_zh": "阑额和普拍方",
+  "describe": "A beam between eave columns (30 x 20 fen) and the plate laid flat on it.",
+  "describe_zh": "檐柱间的阑额（30 × 20 分）和平放其上的普拍方。",
+  "aliases": [
+    "e-fang",
+    "lan-e",
+    "beam",
+    "额枋",
+    "阑额"
+  ],
+  "params": {
+    "grade": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "what": "the cai-fen grade: one module is a fen of it",
+      "what_zh": "材等：一个模数是这一等材的一分"
+    },
+    "length": {
+      "type": "number",
+      "default": 300,
+      "what": "its run"
+    },
+    "height": {
+      "type": "number",
+      "default": 30,
+      "what": "its height"
+    },
+    "width": {
+      "type": "number",
+      "default": 20,
+      "what": "its width"
+    },
+    "plate": {
+      "type": "boolean",
+      "default": true,
+      "what": "the plate on it"
+    }
+  },
+  "instance": [
+    "length"
+  ],
+  "recipe": {
+    "builder": "style.beam",
+    "args": {
+      "length": "$length",
+      "height": "$height",
+      "width": "$width",
+      "plate": "$plate"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelDimCentermark: an ink arrow; an ink circle with a yellow centre cross -->
+  <circle cx="16.5" cy="7" r="5.5" fill="none" stroke="#2B2F36" stroke-width="1.1"/><path d="M13.5 7 H19.5 M16.5 4 V10" stroke="#F2C200" stroke-width="1.7"/><path d="M21 7 H23.5 M16.5 0.5 V2.5" stroke="#F2C200" stroke-width="1"/><path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

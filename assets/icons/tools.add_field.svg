@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AddField: a sphere shading from a red core to white at its rim inside a dashed falloff ring, and a red plus (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <defs><radialGradient id="gAddField" cx="0.42" cy="0.4" r="0.62"><stop offset="0" stop-color="#E8472B" stop-opacity="0.95"/><stop offset="0.55" stop-color="#E8472B" stop-opacity="0.35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/></radialGradient></defs><circle cx="10.5" cy="13" r="9" fill="none" stroke="#8A8F94" stroke-width="0.9" stroke-dasharray="1.6 1.2"/><circle cx="10.5" cy="13" r="6.4" fill="url(#gAddField)" stroke="#17191C" stroke-width="1.1"/><path d="M17.8 4.2 H22.2 M20 2 V6.4" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

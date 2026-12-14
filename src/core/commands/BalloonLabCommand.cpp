@@ -1,0 +1,725 @@
+// Copyright (c) 2026 Wendong Wang
+// SPDX-License-Identifier: MPL-2.0
+// BalloonLab (docs/commands/balloon.md, 修正 2026-11-17): the user's DONG BALLOON LAB's way of working inside DNURBS. The
+// balloons stay light while the lab runs (core/BalloonLab.h) and become DNURBS objects only at Convert (Enter with no
+// tube being drawn, or the panel's Convert button).
+//
+// As in the tool:
+// - Modes: Draw (D) clicks points, Enter finishes the tube (and goes on to Edit); Edit (E) drags the selected tube's
+//   points (a sphere's centre), in the plane facing the view; Move (M) drags the selected balloons, X± Y± Z± nudge them;
+//   Select (V) clicks to select, Shift (or Cmd) to add or take away.
+// - B: the break tool (click on a tube to cut it there, round ends both sides). J: join two tubes, or close one. R:
+//   rebuild the selected tubes' points. H: hide the selected, Shift+H show all. Delete: delete the selected. Cmd+Z, Cmd+Y
+//   (Cmd+Shift+Z): the lab's undo and redo (a point being drawn is taken back first).
+// - Tween, linear and polar arrays, mirror, duplicate, a sphere, colours, the brush's style on the selected: the panel's
+//   buttons (typed as words).
+// - Esc: the break tool off, else the tube being drawn dropped, else the selection cleared; with nothing of those, the
+//   lab is left. Its balloons are not lost: they are kept with the document after every change (Document::balloonLab,
+//   saved in the file), and the next BalloonLab goes on with them, however the lab ended (Esc, Leave, another command).
+//   Only Discard (asked first) and Convert empty it.
+
+#include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <cstdio>
+#include <fstream>
+#include <sstream>
+
+#include "core/Balloon.h"
+#include "core/BalloonLab.h"
+#include "core/Command.h"
+#include "core/Meshing.h"
+#include "core/PointInput.h"
+
+namespace dn {
+
+namespace {
+
+std::string lower(std::string t)
+{
+    std::transform(t.begin(), t.end(), t.begin(), [](unsigned char c) { return char(std::tolower(c)); });
+    return t;
+}
+bool starts(const std::string& word, const std::string& typed) { return !typed.empty() && lower(word).rfind(lower(typed), 0) == 0; }
+bool is(const std::string& word, const std::string& typed) { return lower(word) == lower(typed); }
+std::string num(double v)
+{
+    char b[48];
+    std::snprintf(b, sizeof b, "%.4g", v);
+    return b;
+}
+std::optional<bool> yesNoOf(const std::string& v)
+{
+    if (starts("Yes", v) || v == "1" || starts("On", v) || starts("True", v)) return true;
+    if (starts("No", v) || v == "0" || starts("Off", v) || starts("False", v)) return false;
+    return std::nullopt;
+}
+Step cont(Prompt p, std::string msg = {}) { return {Step::State::Continue, std::move(p), std::move(msg)}; }
+const char* planeName(int p) { return p == 1 ? "XY" : p == 2 ? "XZ" : p == 3 ? "YZ" : "CPlane"; }
+const ON_Color kDefault(33, 143, 134);  // the tool's first colour (teal)
+const ON_Color kPicked(255, 196, 0);    // selected balloons' outline
+// Whether the window's mouse ray passes within a dozen pixels of this point.
+bool rayThrough(const CommandContext& ctx, const ON_3dPoint& p)
+{
+    if (!ctx.cursorRay || !p.IsValid()) return false;
+    double t = 0;
+    if (!ctx.cursorRay->ClosestPointTo(p, &t)) return false;
+    const double px = ctx.pixelSize ? ctx.pixelSize(p) : 0;
+    const double tol = px > 0 ? 12 * px : 1e-3 * std::max(1.0, p.DistanceTo(ctx.cursorRay->from));
+    return ctx.cursorRay->PointAt(t).DistanceTo(p) <= tol;
+}
+
+}  // namespace
+
+class BalloonLabCommand : public Command {
+public:
+    const char* name() const override { return "BalloonLab"; }
+
+    Step start(CommandContext& ctx, const std::string& args) override
+    {
+        m_o = balloonSettings();
+        m_cplane = ctx.cplane;
+        // The balloons kept from before (not converted): the lab goes on with them.
+        std::string msg;
+        if (!ctx.doc.balloonLab().empty()) {
+            m_scene.load(ctx.doc.balloonLab());
+            const size_t n = m_scene.items().size();
+            msg = "The balloon lab goes on with its " + std::to_string(n) + (n == 1 ? " balloon." : " balloons.");
+            if (!m_scene.items().empty()) m_mode = Mode::Select;
+        }
+        m_kept = m_scene.revision();
+        std::string w;
+        std::istringstream in(args);
+        while (in >> w) word(ctx, w);
+        return saved(ctx, cont(prompt(), msg));
+    }
+
+    Step input(CommandContext& ctx, const Input& in) override { return saved(ctx, handled(ctx, in)); }
+
+    Preview preview(const CommandContext& ctx, const ON_3dPoint& cursor) const override
+    {
+        Preview pv;
+        for (const LabBalloon& b : m_scene.items()) {
+            if (b.hidden) continue;
+            pv.meshes.push_back({m_scene.mesh(b), b.color == ON_Color::UnsetColor ? kDefault : b.color});
+            if (!m_scene.isSelected(b.id)) continue;
+            PreviewMarks mk;
+            mk.color = kPicked;
+            mk.width = 2.4f;
+            if (b.sphere) {
+                mk.dots.push_back(b.center);
+                for (const ON_3dVector& n : {ON_3dVector::ZAxis, ON_3dVector::XAxis, ON_3dVector::YAxis})
+                    mk.curves.push_back(std::make_shared<ON_ArcCurve>(ON_Circle(ON_Plane(b.center, n), b.radius * 1.02)));
+            } else if (auto c = m_scene.centerline(b)) {
+                mk.curves.push_back(std::shared_ptr<const ON_Curve>(c.release()));
+            }
+            pv.marks.push_back(std::move(mk));
+            if (m_mode == Mode::Edit) {
+                if (b.sphere) pv.markers.push_back(b.center);
+                else pv.markers.insert(pv.markers.end(), b.points.begin(), b.points.end());
+            }
+        }
+        if (m_drag == Drag::Handle)
+            if (const LabBalloon* b = m_scene.find(m_dragId))
+                pv.dots.push_back(b->sphere ? b->center : b->points[size_t(std::clamp(m_handle, 0, int(b->points.size()) - 1))]);
+        // The tube being drawn, live through the cursor's point.
+        if (m_mode == Mode::Draw && !m_break) {
+            std::vector<ON_3dPoint> pts = m_pts;
+            if (cursor.IsValid() || ctx.cursorRay) {
+                const auto p = drawPoint(ctx, cursor);
+                if (p.first.IsValid()) {
+                    pts.push_back(p.first);
+                    pv.dots.push_back(p.first);
+                }
+            }
+            pv.markers.insert(pv.markers.end(), m_pts.begin(), m_pts.end());
+            const bool closed = m_o.closed && pts.size() >= 3;
+            if (pts.size() >= 2)
+                if (auto c = balloonCenterline(pts, closed, m_o.kind)) {
+                    const BalloonPath path = balloonPath(*c);
+                    pv.meshes.push_back({balloonTubeMesh(path, m_o.radius, true, true, 12), nextColor()});
+                    pv.curves.push_back(std::shared_ptr<const ON_Curve>(c.release()));
+                }
+        }
+        // The break tool: where the cut would be.
+        if (m_break && ctx.cursorRay)
+            if (const auto h = m_scene.hit(*ctx.cursorRay))
+                if (const LabBalloon* b = m_scene.find(int(h->id)); b && !b->sphere) {
+                    const BalloonPath& path = m_scene.path(*b);
+                    const double at = path.nearest(h->point);
+                    PreviewMarks cut;
+                    cut.color = ON_Color(230, 0, 140);
+                    cut.width = 3.2f;
+                    cut.dots = {path.pointAt(at - b->radius), path.pointAt(at + b->radius)};
+                    pv.marks.push_back(std::move(cut));
+                }
+        pv.readout = std::string(modeName()) + (m_break ? " · Break" : "") + " · " + std::to_string(m_scene.visibleCount()) + " balloons";
+        return pv;
+    }
+
+    // For the tests.
+    const BalloonLabScene& scene() const { return m_scene; }
+
+private:
+    enum class Mode { Draw, Edit, Move, Select };
+    enum class Drag { None, Click, Handle, Move };
+
+    const char* modeName() const
+    {
+        return m_mode == Mode::Draw ? "Draw" : m_mode == Mode::Edit ? "Edit" : m_mode == Mode::Move ? "Move" : "Select";
+    }
+    ON_Color nextColor() const
+    {
+        const ON_Color c = balloonSettings().color;
+        return c == ON_Color::UnsetColor ? kDefault : c;
+    }
+
+    Step saved(CommandContext& ctx, Step st)
+    {
+        // The balloons kept with the document after every change, so nothing is lost when the lab ends in any way (Esc,
+        // another command, closing the window: it is saved with the file). While a drag goes on the window is not told.
+        if (m_scene.revision() != m_kept || (m_quietKeep && m_drag == Drag::None)) {
+            ctx.doc.setBalloonLab(m_scene.items().empty() ? std::string() : m_scene.toJson(), m_drag == Drag::None);
+            m_quietKeep = m_drag != Drag::None;
+            m_kept = m_scene.revision();
+        }
+        BalloonSettings& r = balloonSettings();
+        r.radius = m_o.radius, r.kind = m_o.kind, r.plane = m_o.plane, r.offset = m_o.offset, r.snap = m_o.snap;
+        r.snapOffset = m_o.snapOffset, r.closed = m_o.closed, r.nurbs = m_o.nurbs, r.rebuild = m_o.rebuild;
+        return st;
+    }
+
+    Prompt prompt() const
+    {
+        Prompt p;
+        p.balloonLab = true;
+        p.wantsRay = true;
+        if (m_confirm) {
+            p.text = "Discard the balloon lab's " + std::to_string(m_scene.items().size()) +
+                     " balloons for good? (Enter: no, keep them)";
+            p.options = {{"Yes", ""}, {"No", ""}, {"Convert", ""}};
+            return p;
+        }
+        if (!m_pending.empty()) {
+            p.text = m_pending + " <" + valueOf(m_pending) + ">";
+            return p;
+        }
+        if (m_break) p.text = "Break: click on a tube where to cut it (B or Esc: done)";
+        else if (m_mode == Mode::Draw)
+            p.text = m_pts.empty() ? "Balloon lab, Draw: click points of a tube (Enter with none: Convert)"
+                                   : "Next point. Enter finishes the tube";
+        else if (m_mode == Mode::Edit) p.text = "Balloon lab, Edit: drag the selected tube's points (Enter: Convert)";
+        else if (m_mode == Mode::Move) p.text = "Balloon lab, Move: drag the selected balloons (Enter: Convert)";
+        else p.text = "Balloon lab, Select: click balloons, Shift adds (Enter: Convert)";
+        p.options = {{"Mode", modeName()},
+                     {"Radius", valueOf("Radius")},
+                     {"Curve", valueOf("Curve")},
+                     {"Plane", valueOf("Plane")},
+                     {"Offset", valueOf("Offset")},
+                     {"SnapToBalloons", valueOf("SnapToBalloons")},
+                     {"SnapOffset", valueOf("SnapOffset")},
+                     {"Closed", valueOf("Closed")},
+                     {"Output", valueOf("Output")},
+                     {"Convert", ""}};
+        return p;
+    }
+
+    std::string valueOf(const std::string& o) const
+    {
+        if (o == "Radius") return num(m_o.radius);
+        if (o == "Curve") return balloonCurveName(m_o.kind);
+        if (o == "Plane") return planeName(m_o.plane);
+        if (o == "Offset") return num(m_o.offset);
+        if (o == "SnapToBalloons") return m_o.snap ? "Yes" : "No";
+        if (o == "SnapOffset") return num(m_o.snapOffset);
+        if (o == "Closed") return m_o.closed ? "Yes" : "No";
+        if (o == "Output") return m_o.nurbs ? "NURBS" : "SubD";
+        if (o == "PointCount") return std::to_string(m_o.rebuild);
+        return {};
+    }
+
+    // A setting: false with `why` when the value is not one.
+    bool set(const std::string& o, const std::string& v, std::string& why)
+    {
+        if (o == "Radius" || o == "Offset" || o == "SnapOffset") {
+            const auto n = parseNumber(v);
+            if (!n || (o == "Radius" && !(*n > 0))) return why = o == "Radius" ? "Type a radius more than 0." : "Type a number.", false;
+            (o == "Radius" ? m_o.radius : o == "Offset" ? m_o.offset : m_o.snapOffset) = *n;
+            return true;
+        }
+        if (o == "Curve") {
+            const auto k = balloonCurveNamed(v);
+            if (!k) return why = "Choose CatmullRom, Centripetal or Chordal.", false;
+            m_o.kind = *k;
+            return true;
+        }
+        if (o == "Plane") {
+            const std::string l = lower(v);
+            if (starts("CPlane", v)) m_o.plane = 0;
+            else if (l == "xy") m_o.plane = 1;
+            else if (l == "xz") m_o.plane = 2;
+            else if (l == "yz") m_o.plane = 3;
+            else return why = "Choose CPlane, XY, XZ or YZ.", false;
+            return true;
+        }
+        if (o == "SnapToBalloons" || o == "Closed") {
+            const auto b = yesNoOf(v);
+            if (!b) return why = "Choose Yes or No.", false;
+            (o == "Closed" ? m_o.closed : m_o.snap) = *b;
+            return true;
+        }
+        if (o == "Output") {
+            if (starts("SubD", v)) m_o.nurbs = false;
+            else if (starts("NURBS", v)) m_o.nurbs = true;
+            else return why = "Choose SubD or NURBS.", false;
+            return true;
+        }
+        if (o == "PointCount") {
+            const auto n = parseNumber(v);
+            if (!n || std::abs(*n - std::round(*n)) > 1e-9 || *n < 2 || *n > 128) return why = "Type a whole number from 2 to 128.", false;
+            m_o.rebuild = int(std::lround(*n));
+            return true;
+        }
+        if (o == "Mode") {
+            if (starts("Draw", v)) setMode(Mode::Draw);
+            else if (starts("Edit", v)) setMode(Mode::Edit);
+            else if (starts("Move", v)) setMode(Mode::Move);
+            else if (starts("Select", v)) setMode(Mode::Select);
+            else return why = "Choose Draw, Edit, Move or Select.", false;
+            return true;
+        }
+        why = "Unknown option.";
+        return false;
+    }
+
+    void setMode(Mode m)
+    {
+        m_mode = m;
+        m_break = false;
+        if (m != Mode::Draw) m_pts.clear();
+    }
+
+    ON_Plane drawPlane(const CommandContext& ctx) const
+    {
+        ON_Plane p = m_o.plane == 1 ? ON_xy_plane : m_o.plane == 3 ? ON_yz_plane : ctx.cplane;
+        if (m_o.plane == 2) p = ON_Plane(ON_3dPoint::Origin, ON_3dVector::XAxis, ON_3dVector::ZAxis);
+        p.origin += m_o.offset * p.zaxis;
+        p.UpdateEquation();
+        return p;
+    }
+
+    // Where a point goes: on a balloon (SnapToBalloons), else where the mouse ray meets the drawing plane; a point given
+    // without a ray (typed) as it is. The second: whether it is on a balloon.
+    std::pair<ON_3dPoint, bool> drawPoint(const CommandContext& ctx, const ON_3dPoint& given) const
+    {
+        if (ctx.cursorRay) {
+            if (m_o.snap)
+                if (const auto h = m_scene.hit(*ctx.cursorRay, m_o.snapOffset)) return {h->point, true};
+            double t = 0;
+            if (ON_Intersect(*ctx.cursorRay, drawPlane(ctx), &t)) return {ctx.cursorRay->PointAt(t), false};
+        }
+        if (given.IsValid()) return {given, false};
+        return {ON_3dPoint::UnsetPoint, false};
+    }
+
+    Step handled(CommandContext& ctx, const Input& in)
+    {
+        m_cplane = ctx.cplane;
+        if (m_confirm) {  // Discard? Only Yes throws the balloons away.
+            if (in.kind == Input::Kind::Text && starts("Yes", in.text)) {
+                m_scene.clear();
+                return {Step::State::Cancelled, {}, "The balloon lab's balloons were discarded."};
+            }
+            if (in.kind == Input::Kind::Text && starts("Convert", in.text)) {
+                m_confirm = false;
+                return convert(ctx);
+            }
+            m_confirm = false;
+            return cont(prompt(), "Kept.");
+        }
+        if (in.kind == Input::Kind::Escape) {
+            if (!m_pending.empty()) m_pending.clear();
+            else if (m_drag != Drag::None) m_drag = Drag::None;
+            else if (m_break) m_break = false;
+            else if (!m_pts.empty()) m_pts.clear();
+            else if (!m_scene.selected().empty()) m_scene.select({});
+            else return leave();
+            return cont(prompt());
+        }
+        if (!m_pending.empty()) {
+            const std::string o = m_pending;
+            m_pending.clear();
+            if (in.kind != Input::Kind::Text) return cont(prompt());
+            std::string why;
+            if (!set(o, in.text, why)) return cont(prompt(), why);
+            return cont(prompt());
+        }
+        if (in.kind == Input::Kind::Enter) {
+            if (m_mode == Mode::Draw && !m_pts.empty()) {
+                const std::string msg = finishTube();  // first: it changes the mode the prompt shows
+                return cont(prompt(), msg);
+            }
+            return convert(ctx);
+        }
+        if (in.kind == Input::Kind::Text) {
+            if (m_mode == Mode::Draw)
+                if (auto p = parsePoint(in.text, ctx.cplane, ctx.lastPoint)) {
+                    m_pts.push_back(*p);
+                    ctx.lastPoint = *p;
+                    return cont(prompt());
+                }
+            std::string msg = word(ctx, in.text);
+            if (msg == "\x01convert") return convert(ctx);
+            if (msg == "\x01leave") return leave();
+            if (msg == "\x01discard") {
+                if (m_scene.items().empty()) return {Step::State::Cancelled, {}, "The balloon lab was left; it had no balloons."};
+                m_pts.clear();
+                m_break = false;
+                m_confirm = true;
+                return cont(prompt());
+            }
+            return cont(prompt(), msg);
+        }
+        if (in.kind == Input::Kind::Point && in.point.IsValid()) {
+            // A click that did not come as a press and release (a typed or AI click): as a click there.
+            const std::optional<ON_Line> keep = ctx.cursorRay;
+            if (!rayThrough(ctx, in.point)) ctx.cursorRay.reset();  // a ray left from an earlier move is not this click's
+            const std::string msg = click(ctx, in.point, false);
+            ctx.cursorRay = keep;
+            return cont(prompt(), msg);
+        }
+        if (in.kind == Input::Kind::Drag) return cont(prompt(), drag(ctx, in));
+        return cont(prompt());
+    }
+
+    // A word typed (or a panel button): what it did, for the history line.
+    std::string word(CommandContext& ctx, const std::string& text)
+    {
+        const auto eq = text.find('=');
+        const std::string key = eq == std::string::npos ? text : text.substr(0, eq);
+        const std::string value = eq == std::string::npos ? std::string() : text.substr(eq + 1);
+        BalloonSettings& st = balloonSettings();
+        std::string why;
+        auto count = [](int n, const char* one, const char* many) { return std::to_string(n) + " " + (n == 1 ? one : many); };
+        // Modes and tools.
+        for (const char* m : {"Draw", "Edit", "Move", "Select"})
+            if (is(m, key) && value.empty()) {
+                set("Mode", m, why);
+                return {};
+            }
+        if (is("Mode", key) && value.empty()) {
+            setMode(Mode((int(m_mode) + 1) % 4));
+            return {};
+        }
+        if (is("Break", key)) {
+            m_break = !m_break;
+            m_pts.clear();
+            return m_break ? "Break: click on a tube." : "";
+        }
+        if (is("Join", key) || is("Close", key)) {
+            const bool tangent = !value.empty() ? starts("Tangent", value) : true;
+            if (!m_scene.joinSelected(tangent ? BalloonBridge::Tangent : BalloonBridge::Straight, &why)) return why;
+            return "Joined.";
+        }
+        if (is("Rebuild", key)) {
+            if (!value.empty() && !set("PointCount", value, why)) return why;
+            const int n = m_scene.rebuildSelected(m_o.rebuild);
+            return n ? count(n, "tube", "tubes") + " rebuilt with " + std::to_string(m_o.rebuild) + " points." : "Select tubes to rebuild.";
+        }
+        if (is("Hide", key)) return count(m_scene.hideSelected(), "balloon", "balloons") + " hidden.";
+        if (is("ShowAll", key) || is("Show", key)) return count(m_scene.showAll(), "balloon", "balloons") + " shown.";
+        if (is("Delete", key)) return count(m_scene.deleteSelected(), "balloon", "balloons") + " deleted.";
+        if (is("SelectAll", key)) {
+            std::vector<int> all;
+            for (const LabBalloon& b : m_scene.items())
+                if (!b.hidden) all.push_back(b.id);
+            m_scene.select(all);
+            return {};
+        }
+        if (is("SelectNone", key)) {
+            m_scene.select({});
+            return {};
+        }
+        if (is("Undo", key)) {
+            if (!m_pts.empty()) {  // a point being drawn first, as the tool does
+                m_pts.pop_back();
+                return "The last point taken back.";
+            }
+            return m_scene.undo() ? "Undone (in the lab)." : "Nothing to undo in the lab.";
+        }
+        if (is("Redo", key)) return m_scene.redo() ? "Redone (in the lab)." : "Nothing to redo in the lab.";
+        if (is("Tween", key)) {
+            if (!value.empty())
+                if (const auto n = parseNumber(value)) st.tweenCount = std::clamp(int(std::lround(*n)), 1, 32);
+            const int n = m_scene.tweenSelected(st.tweenCount, &why);
+            return n ? count(n, "in-between balloon", "in-between balloons") + "." : why;
+        }
+        if (is("ArrayLinear", key)) {
+            const int n = m_scene.arrayLinear(st.arraySpacing * balloonAxis(st.arrayAxis), st.arrayCount);
+            return n ? count(n, "copy", "copies") + "." : "Select balloons to copy.";
+        }
+        if (is("ArrayPolar", key)) {
+            const int n = m_scene.arrayPolar(ON_Line(st.center, st.center + balloonAxis(st.polarAxis)), st.polarCount);
+            return n ? count(n, "copy", "copies") + " round the centre." : "Select balloons to copy.";
+        }
+        if (is("Mirror", key)) {
+            int a = st.mirrorAxis;
+            if (is("Y", value)) a = 1;
+            else if (is("Z", value)) a = 2;
+            else if (is("X", value)) a = 0;
+            st.mirrorAxis = a;
+            const int n = m_scene.mirror(ON_Plane(st.center, balloonAxis(a)));
+            return n ? count(n, "balloon", "balloons") + " mirrored." : "Select balloons to mirror.";
+        }
+        if (is("Duplicate", key)) {
+            const double d = std::max(0.1, 1.5 * m_o.radius);
+            const int n = m_scene.duplicate(ON_3dVector(d, d, 0));
+            return n ? count(n, "copy", "copies") + "." : "Select balloons to duplicate.";
+        }
+        if (is("Sphere", key)) {
+            // At the selection's middle (an eye on a tube), else at the drawing plane's origin.
+            const ON_BoundingBox bb = m_scene.box(m_scene.selected());
+            const ON_3dPoint c = !m_scene.selected().empty() && bb.IsValid() ? bb.Center() : drawPlane(ctx).origin;
+            m_scene.addSphere(c, m_o.radius * 1.4, st.color);
+            return "A sphere added (drag it in Move or Edit).";
+        }
+        if (is("Nudge", key)) {
+            if (value.size() != 2) return "Nudge=X+ (X-, Y+, Y-, Z+, Z-).";
+            const int a = std::toupper(static_cast<unsigned char>(value[0])) - 'X';
+            if (a < 0 || a > 2) return "Nudge=X+ (X-, Y+, Y-, Z+, Z-).";
+            const double step = value[1] == '-' ? -m_nudge : m_nudge;
+            const int n = m_scene.moveSelected(ON_Xform::TranslationTransformation(step * balloonAxis(a)));
+            return n ? std::string() : "Select balloons to nudge.";
+        }
+        if (is("NudgeStep", key)) {
+            if (const auto n = parseNumber(value); n && *n > 0) m_nudge = *n;
+            return {};
+        }
+        if (is("Color", key) || is("Colour", key)) {
+            const auto c = balloonColorOf(value);
+            if (!c) return "Type #rrggbb, r,g,b, a swatch's number (1-12) or ByLayer.";
+            st.color = *c;
+            const int n = m_scene.colorSelected(*c);
+            return n ? count(n, "balloon", "balloons") + " coloured." : std::string();
+        }
+        if (is("ApplyStyle", key)) {
+            const int n = m_scene.styleSelected(m_o.radius, st.color);
+            return n ? "The brush's radius and colour on " + count(n, "balloon", "balloons") + "." : "Select balloons.";
+        }
+        if (is("Import", key)) {
+            std::ifstream f(value, std::ios::binary);
+            if (!f) return "Could not open " + value + ".";
+            std::stringstream ss;
+            ss << f.rdbuf();
+            const int n = m_scene.importJson(ss.str(), &why);
+            return n ? count(n, "balloon", "balloons") + " read into the lab." : why;
+        }
+        if (is("Convert", key)) return "\x01convert";
+        if (is("Leave", key)) return "\x01leave";
+        if (is("Discard", key)) return "\x01discard";
+        // The settings.
+        for (const char* o : {"Radius", "Curve", "Plane", "Offset", "SnapToBalloons", "SnapOffset", "Closed", "Output", "PointCount"})
+            if (is(o, key) || (key.size() >= 2 && starts(o, key) && !is("S", key))) {
+                if (value.empty()) {
+                    // Switches turn over; the others ask.
+                    const std::string k = o;
+                    if (k == "SnapToBalloons") m_o.snap = !m_o.snap;
+                    else if (k == "Closed") m_o.closed = !m_o.closed;
+                    else if (k == "Output") m_o.nurbs = !m_o.nurbs;
+                    else if (k == "Curve") m_o.kind = BalloonCurve((int(m_o.kind) + 1) % 3);
+                    else if (k == "Plane") m_o.plane = (m_o.plane + 1) % 4;
+                    else m_pending = k;
+                    return {};
+                }
+                if (!set(o, value, why)) return why;
+                return {};
+            }
+        return "Unknown option.";
+    }
+
+    std::string finishTube()
+    {
+        const bool closed = m_o.closed;
+        if (m_pts.size() < (closed ? 3u : 2u)) return closed ? "A loop needs at least 3 points." : "A tube needs at least 2 points.";
+        LabBalloon b;
+        b.points = m_pts;
+        b.closed = closed;
+        b.kind = m_o.kind;
+        b.radius = m_o.radius;
+        b.color = balloonSettings().color == ON_Color::UnsetColor ? kDefault : balloonSettings().color;
+        m_scene.record();
+        const int id = m_scene.add(std::move(b));
+        m_scene.select({id});
+        m_pts.clear();
+        m_mode = Mode::Edit;  // as the tool: drag its points next
+        return "Tube made; drag its points (Edit), or D to draw another.";
+    }
+
+    // Esc with nothing else to drop, the panel's Leave: the lab ends, its balloons kept for the next BalloonLab.
+    Step leave()
+    {
+        if (m_scene.items().empty()) return {Step::State::Cancelled, {}, "The balloon lab was left."};
+        return {Step::State::Cancelled, {},
+                "The balloon lab was left; its " + std::to_string(m_scene.items().size()) +
+                    (m_scene.items().size() == 1 ? " balloon is" : " balloons are") +
+                    " kept (BalloonLab goes on with them, saved with the file; Convert makes them objects)."};
+    }
+
+    Step convert(CommandContext& ctx)
+    {
+        if (!m_pts.empty()) finishTube();
+        if (m_scene.items().empty()) return {Step::State::Done, {}, "The balloon lab was left; it had no balloons."};
+        std::string report;
+        const auto ids = m_scene.convert(ctx.doc, m_o.nurbs, &report);
+        std::vector<ObjectId> tubes;
+        for (auto id : ids)
+            if (const Object* o = ctx.doc.find(id); o && o->geometry && balloonInfo(*o->geometry)) tubes.push_back(id);
+        ctx.doc.setSelection(tubes);
+        m_scene.clear();  // made: nothing left to keep
+        return {Step::State::Done, {}, "Converted: " + report};
+    }
+
+    // ---- the mouse
+
+    std::string click(CommandContext& ctx, const ON_3dPoint& at, bool shift)
+    {
+        if (m_break) {
+            if (!ctx.cursorRay) return "Click on a tube.";
+            const auto h = m_scene.hit(*ctx.cursorRay);
+            if (!h) return "Click on a tube.";
+            std::string why;
+            return m_scene.breakAt(int(h->id), h->point, &why) ? "Broken (round ends both sides)." : why;
+        }
+        if (m_mode == Mode::Draw) {
+            const auto p = drawPoint(ctx, at);
+            if (!p.first.IsValid()) return {};
+            m_pts.push_back(p.first);
+            ctx.lastPoint = p.first;
+            return p.second ? "On a balloon." : "";
+        }
+        std::optional<BalloonHit> h;
+        if (ctx.cursorRay) h = m_scene.hit(*ctx.cursorRay);
+        if (!h) {
+            if (!shift) m_scene.select({});
+            return {};
+        }
+        if (shift) m_scene.toggle(int(h->id));
+        else m_scene.select({int(h->id)});
+        return {};
+    }
+
+    // The selected balloons' point nearest the ray, within 10 pixels: (balloon, index; -1 a sphere's centre).
+    std::optional<std::pair<int, int>> handleUnder(const CommandContext& ctx) const
+    {
+        if (!ctx.cursorRay) return std::nullopt;
+        std::optional<std::pair<int, int>> best;
+        double bestD = 1e300;
+        auto test = [&](int id, int k, const ON_3dPoint& p) {
+            double t = 0;
+            if (!ctx.cursorRay->ClosestPointTo(p, &t)) return;
+            const double d = ctx.cursorRay->PointAt(t).DistanceTo(p);
+            const double px = ctx.pixelSize ? ctx.pixelSize(p) : 0;
+            const double tol = px > 0 ? 10 * px : 0.02 * std::max(1.0, p.DistanceTo(ctx.cursorRay->from));
+            if (d <= tol && d < bestD) bestD = d, best = std::make_pair(id, k);
+        };
+        for (int id : m_scene.selected()) {
+            const LabBalloon* b = m_scene.find(id);
+            if (!b || b->hidden) continue;
+            if (b->sphere) test(id, -1, b->center);
+            for (size_t k = 0; k < b->points.size(); ++k) test(id, int(k), b->points[k]);
+        }
+        return best;
+    }
+
+    std::string drag(CommandContext& ctx, const Input& in)
+    {
+        const bool shift = in.text.find("shift") != std::string::npos;
+        const bool isClick = in.text.find("click") != std::string::npos;
+        if (!ctx.cursorRay) return {};
+        const ON_Line ray = *ctx.cursorRay;
+        ON_3dVector look = ray.Direction();
+        look.Unitize();
+        if (in.part == 0) {
+            m_drag = Drag::Click;
+            if (m_break || m_mode == Mode::Draw || m_mode == Mode::Select) return {};
+            if (m_mode == Mode::Edit)
+                if (const auto hd = handleUnder(ctx)) {
+                    const LabBalloon* b = m_scene.find(hd->first);
+                    m_dragId = hd->first;
+                    m_handle = hd->second;
+                    const ON_3dPoint p = hd->second < 0 ? b->center : b->points[size_t(hd->second)];
+                    m_plane = ON_Plane(p, look);
+                    m_drag = Drag::Handle;
+                    m_moved = false;
+                    return {};
+                }
+            if (m_mode == Mode::Move)
+                if (const auto h = m_scene.hit(ray)) {
+                    if (!m_scene.isSelected(int(h->id))) {
+                        if (shift) m_scene.toggle(int(h->id));
+                        else m_scene.select({int(h->id)});
+                    }
+                    m_plane = ON_Plane(h->point, look);
+                    m_last = h->point;
+                    m_drag = Drag::Move;
+                    m_moved = false;
+                    return {};
+                }
+            return {};
+        }
+        auto onPlane = [&](ON_3dPoint& out) {
+            double t = 0;
+            if (!ON_Intersect(ray, m_plane, &t)) return false;
+            out = ray.PointAt(t);
+            return true;
+        };
+        if (m_drag == Drag::Handle) {
+            ON_3dPoint p;
+            if (onPlane(p))
+                if (const LabBalloon* b = m_scene.find(m_dragId)) {
+                    if (!m_moved) m_scene.record(), b = m_scene.find(m_dragId);  // recorded once it really moves
+                    m_moved = true;
+                    LabBalloon n = *b;
+                    if (m_handle < 0) n.center = p;
+                    else n.points[size_t(m_handle)] = p;
+                    m_scene.replace(n);
+                }
+            if (in.part == 2) m_drag = Drag::None;
+            return {};
+        }
+        if (m_drag == Drag::Move) {
+            ON_3dPoint p;
+            if (onPlane(p) && p.DistanceTo(m_last) > 0) {
+                if (!m_moved) m_scene.record();
+                m_scene.moveSelected(ON_Xform::TranslationTransformation(p - m_last), false);
+                m_last = p;
+                m_moved = true;
+            }
+            if (in.part == 2) m_drag = Drag::None;
+            return {};
+        }
+        if (in.part == 2) {
+            m_drag = Drag::None;
+            if (isClick) return click(ctx, in.point, shift);
+        }
+        return {};
+    }
+
+    BalloonLabScene m_scene;
+    BalloonSettings m_o;
+    ON_Plane m_cplane = ON_xy_plane;
+    Mode m_mode = Mode::Draw;
+    bool m_break = false, m_confirm = false, m_moved = false, m_quietKeep = false;
+    int m_kept = 0;
+    std::vector<ON_3dPoint> m_pts;
+    std::string m_pending;
+    Drag m_drag = Drag::None;
+    int m_dragId = 0, m_handle = 0;
+    ON_Plane m_plane;
+    ON_3dPoint m_last;
+    double m_nudge = 0.1;
+};
+
+}  // namespace dn
+
+DN_COMMAND("BalloonLab", dn::BalloonLabCommand())

@@ -1,0 +1,296 @@
+{
+ "why": "MEM",
+ "kinds": [
+  "crv.divide.length",
+  "crv.line"
+ ],
+ "case_global": 16009,
+ "shrink_tries": 14,
+ "still_fails": true,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "crv.line",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Start": [
+       {
+        "p": [
+         -1e+300,
+         10.0,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 8,
+     "kind": "crv.divide.length",
+     "x": 1540,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Line",
+     "to": 8,
+     "in": "Curve"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "crv.line",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Start": [
+       {
+        "p": [
+         -1e+300,
+         10.0,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "xform.orient.dir",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Direction B": [
+       {
+        "v": [
+         1e+300,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Direction A": [
+        "graft"
+       ]
+      }
+     }
+    },
+    {
+     "id": 3,
+     "kind": "xform.array.box",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Plane": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0
+        ]
+       }
+      ],
+      "X Count": [
+       {
+        "p": [
+         1,
+         2,
+         3
+        ]
+       }
+      ],
+      "Y Count": [
+       {
+        "i": -1
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "curve.blend.pt",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 5,
+     "kind": "sdf.union",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "n": 10.0
+       }
+      ],
+      "Blend": [
+       {
+        "n": 3.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "tree.flatten",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Tree": [
+       {
+        "n": 3.0
+       }
+      ],
+      "Path": [
+       {
+        "t": "sin(x)"
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "sets.text.fragment",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Start": [
+       {
+        "i": 0
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Count": [
+        "graft"
+       ]
+      }
+     }
+    },
+    {
+     "id": 8,
+     "kind": "crv.divide.length",
+     "x": 1540,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Line",
+     "to": 2,
+     "in": "Geometry"
+    },
+    {
+     "from": 1,
+     "out": "Line",
+     "to": 2,
+     "in": "Point A"
+    },
+    {
+     "from": 2,
+     "out": "Geometry",
+     "to": 3,
+     "in": "Z Count"
+    },
+    {
+     "from": 2,
+     "out": "Transform",
+     "to": 4,
+     "in": "Curve A"
+    },
+    {
+     "from": 2,
+     "out": "Geometry",
+     "to": 4,
+     "in": "Point"
+    },
+    {
+     "from": 1,
+     "out": "Line",
+     "to": 5,
+     "in": "A"
+    },
+    {
+     "from": 4,
+     "out": "Deviation",
+     "to": 5,
+     "in": "B"
+    },
+    {
+     "from": 4,
+     "out": "Deviation",
+     "to": 5,
+     "in": "Blend"
+    },
+    {
+     "from": 6,
+     "out": "Tree",
+     "to": 7,
+     "in": "Start"
+    },
+    {
+     "from": 3,
+     "out": "Transform",
+     "to": 7,
+     "in": "Count"
+    },
+    {
+     "from": 1,
+     "out": "Line",
+     "to": 8,
+     "in": "Curve"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 3,
+    "input": "Z Spacing",
+    "v": "nan"
+   },
+   {
+    "node": 7,
+    "input": "Text",
+    "v": "-inf"
+   }
+  ]
+ }
+}

@@ -1,0 +1,347 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "zhang-lei",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Zhang Lei (AZL Architects)",
+    "name_zh": "张雷（张雷联合建筑事务所）",
+    "aliases": [
+      "Zhang Lei",
+      "张雷",
+      "Lei Zhang",
+      "AZL Architects",
+      "AZL",
+      "Atelier Zhanglei",
+      "张雷联合建筑事务所"
+    ],
+    "period": "2001-present",
+    "region": "China (Nanjing, Zhejiang)",
+    "summary": "Compact concrete and brick boxes with thin slits and few deep openings; in villages, old rammed-earth houses rebuilt with care for new public use.",
+    "summary_zh": "紧凑的混凝土和砖的盒子，开细缝和少量很深的洞口；在乡村，小心地把旧夯土房改成新的公共用途。",
+    "principles": [
+      "A compact box and one decisive cut: a slit, a gap, a deep opening.",
+      "Material as the expression: concrete cast in thin layers, brick laid in its own patterns.",
+      "Rebuild the village with its own houses: keep the earth walls and timber roofs, renew what is inside.",
+      "Architecture is about time: build so that it weathers into the place."
+    ],
+    "architects": [
+      "Zhang Lei"
+    ],
+    "keywords": [
+      "zhang lei",
+      "张雷",
+      "azl",
+      "张雷联合建筑事务所",
+      "Concrete Slit House",
+      "混凝土缝之宅",
+      "Brick House",
+      "砖房",
+      "Avant-Garde Ruralation Library",
+      "先锋云夕图书馆",
+      "ruralation",
+      "乡村复兴"
+    ],
+    "related": [
+      "critical-regionalism",
+      "minimalism",
+      "yung-ho-chang"
+    ],
+    "works": [
+      {
+        "name": "Concrete Slit House",
+        "year": "2007",
+        "place": "Nanjing",
+        "features": [
+          "A small concrete house cast in thin horizontal layers, cut through by long narrow slits that bring in light"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.1
+          },
+          "materials": {
+            "wall": {
+              "name": "layered fair-faced concrete",
+              "colour": "#aaa69e"
+            }
+          },
+          "elements": {
+            "list": [
+              "light-slot",
+              "board-marked-concrete"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "small deep square openings",
+                "shape": "square",
+                "size": 1.1,
+                "spacing": 2.4,
+                "wall": 0.5,
+                "on": "long"
+              },
+              {
+                "op": "light_slits",
+                "name": "one decisive vertical slit",
+                "mode": "horizontal",
+                "count": 3,
+                "width": 0.3,
+                "wall": 0.5
+              },
+              {
+                "op": "layered_courses",
+                "name": "concrete cast in thin layers",
+                "spacings": [
+                  0.12,
+                  0.3
+                ],
+                "depth": 0.03
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Brick House",
+        "year": "2007",
+        "place": "Nanjing",
+        "features": [
+          "A small house of brick laid in its own changing pattern, a few deep openings in the solid walls"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "grey brick",
+              "colour": "#77706a"
+            },
+            "brick": {
+              "name": "grey brick",
+              "colour": "#77706a"
+            }
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.12
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "small deep square openings",
+                "shape": "square",
+                "size": 1.1,
+                "spacing": 2.4,
+                "wall": 0.5,
+                "on": "long"
+              },
+              {
+                "op": "brick_bond",
+                "name": "an open patterned brick band",
+                "bond": "decorative",
+                "cell": 0.5,
+                "on": "all",
+                "levels": "all"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Avant-Garde Ruralation Library",
+        "year": "2015",
+        "place": "Daijiashan, Tonglu, Zhejiang",
+        "features": [
+          "An old rammed-earth village house kept as a shell and rebuilt inside as a bookshop, a new timber roof with a skylight"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 28,
+            "overhang": 0.6
+          },
+          "materials": {
+            "wall": {
+              "name": "old rammed earth",
+              "colour": "#a98256"
+            },
+            "roof": {
+              "name": "grey tile",
+              "colour": "#5d5f61"
+            }
+          },
+          "elements": {
+            "list": [
+              "skylight-ridge"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "small deep square openings",
+                "shape": "square",
+                "size": 1.1,
+                "spacing": 2.4,
+                "wall": 0.5,
+                "on": "long"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "the new timber roof's eave",
+                "depth": 0.6,
+                "thickness": 0.15
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Zhang Lei's own interviews and published statements on the work (principles only)",
+      "Articles on AZL Architects",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "A compact single box that never steps: its identity is the skin, brick laid in its own changing bonds with an open patterned band, many small deep openings and one decisive slit; Zhang Ke terraces the mass into the ground with ramps and low stone walls, Yung Ho Chang shows a frame and splits the box in two.",
+    "differs_zh": "一个紧凑、不退台的盒子，身份在表皮：砖按自己的砌法变化，有一段镂空花砌，密的小深洞，一道决断的光缝；张轲是把体量退成台地、加坡道和石墙伸进地里，张永和是露出框架、把盒子劈成两半。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "wall": 0.35,
+    "window_shape": 1.0
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "S=ribbon N=punched E=none W=punched",
+    "window_ratio": 0.12,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0,
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "light-slot",
+      "board-marked-concrete"
+    ],
+    "_gaps": [
+      "concrete cast in thin visible layers",
+      "brick bond patterns"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "grey clay brick in header bond",
+      "colour": "#aca8a0"
+    },
+    "base": {
+      "name": "fair-faced concrete",
+      "colour": "#a29e97"
+    },
+    "plinth": {
+      "name": "fair-faced concrete",
+      "colour": "#a29e97"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2e2f31"
+    },
+    "roof": {
+      "name": "concrete roof slab",
+      "colour": "#a4a099"
+    },
+    "slab": {
+      "name": "fair-faced concrete",
+      "colour": "#a9a59e"
+    },
+    "prompt": "a compact fair-faced concrete house cut by long thin slits of light, a few deep square openings, a quiet southern Chinese garden, soft overcast light",
+    "brick": {
+      "name": "grey clay brick",
+      "colour": "#77706a"
+    }
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "opening_density",
+        "min": 3,
+        "what": "many small deep openings",
+        "what_zh": "很多小而深的洞"
+      },
+      {
+        "measure": "terraces",
+        "max": 1,
+        "what": "one compact box that does not step",
+        "what_zh": "一个紧凑的盒子，不退台"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.35,
+        "what": "thick brick or concrete walls",
+        "what_zh": "厚的砖墙或混凝土墙"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "solid more than open",
+        "what_zh": "实多于虚"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 10,
+        "what": "a flat or barely sloping top",
+        "what_zh": "平顶或微坡"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 3,
+    "storeys_min": 1,
+    "storeys_max": 6,
+    "size_min": 8,
+    "size_max": 30,
+    "what": "a compact box of one to six storeys",
+    "what_zh": "一到六层的紧凑盒子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "small deep square openings",
+        "shape": "square",
+        "size": 1.1,
+        "spacing": 2.4,
+        "wall": 0.5,
+        "on": "long"
+      },
+      {
+        "op": "light_slits",
+        "name": "one decisive vertical slit",
+        "mode": "vertical",
+        "count": 1,
+        "width": 0.3,
+        "wall": 0.5
+      },
+      {
+        "op": "brick_bond",
+        "name": "an open patterned brick band",
+        "bond": "decorative",
+        "cell": 0.5,
+        "on": "short",
+        "levels": "upper"
+      }
+    ]
+  }
+}

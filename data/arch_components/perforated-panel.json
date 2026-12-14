@@ -1,0 +1,62 @@
+{
+  "id": "perforated-panel",
+  "kind": "panel",
+  "family": "modern",
+  "name": "Perforated panel",
+  "name_zh": "穿孔板",
+  "describe": "A perforated metal panel: round holes on a staggered grid.",
+  "describe_zh": "穿孔金属板：交错排列的圆孔。",
+  "aliases": [
+    "perforated-panel",
+    "perforated",
+    "穿孔板"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 24,
+      "what": "its width"
+    },
+    "height": {
+      "type": "number",
+      "default": 30,
+      "what": "its height"
+    },
+    "hole": {
+      "type": "number",
+      "default": 0.8,
+      "what": "a hole's diameter"
+    },
+    "spacing": {
+      "type": "number",
+      "default": 1.6,
+      "what": "between holes"
+    },
+    "thickness": {
+      "type": "number",
+      "default": 0.3,
+      "what": "the plate"
+    }
+  },
+  "instance": [
+    "hole",
+    "spacing"
+  ],
+  "recipe": {
+    "builder": "style.perforated",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "hole": "$hole",
+      "spacing": "$spacing",
+      "thickness": "$thickness"
+    }
+  }
+}

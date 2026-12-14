@@ -1,0 +1,13 @@
+{
+ "id": "chinese-courtyard",
+ "hash": "d96d663b34384c45",
+ "name": "Chinese courtyard (hip-and-gable roof)",
+ "name_zh": "中式合院（歇山顶）",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.040000000000000001
+}

@@ -1,0 +1,400 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "chain_a"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "chain_b"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "crv.line",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "chain"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 2
+     }
+    ],
+    "Value": [
+     {
+      "n": 30
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "crv.divide",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "points"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "crv.polyline",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "links_line"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "curve.explode",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "segments"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "list.item",
+   "x": 780,
+   "y": 758,
+   "values": {
+    "Index": [
+     {
+      "i": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "ends"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "list.item",
+   "x": 780,
+   "y": 908,
+   "values": {
+    "Index": [
+     {
+      "i": -1
+     }
+    ]
+   },
+   "props": {
+    "name": "ends_b"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "slider",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": -2
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.20000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "load"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 758,
+   "props": {
+    "name": "force"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "phys.anchor",
+   "x": 1040,
+   "y": 758,
+   "values": {
+    "Strength": [
+     {
+      "n": 1000
+     }
+    ]
+   },
+   "props": {
+    "name": "hold_a"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "phys.anchor",
+   "x": 1040,
+   "y": 908,
+   "values": {
+    "Strength": [
+     {
+      "n": 1000
+     }
+    ]
+   },
+   "props": {
+    "name": "hold_b"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "phys.load",
+   "x": 780,
+   "y": 1058,
+   "props": {
+    "name": "weight"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "phys.length",
+   "x": 1300,
+   "y": 608,
+   "values": {
+    "Strength": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "springs"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "phys.solver",
+   "x": 1560,
+   "y": 1366,
+   "mods": {
+    "in": {
+     "Goals": [
+      "flatten"
+     ],
+     "Goals 2": [
+      "flatten"
+     ],
+     "Goals 3": [
+      "flatten"
+     ],
+     "Goals 4": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "solver"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Start"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 3,
+   "in": "End"
+  },
+  {
+   "from": 3,
+   "out": "Line",
+   "to": 5,
+   "in": "Curve"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 5,
+   "in": "Count"
+  },
+  {
+   "from": 5,
+   "out": "Points",
+   "to": 6,
+   "in": "Points"
+  },
+  {
+   "from": 6,
+   "out": "Polyline",
+   "to": 7,
+   "in": "Curve"
+  },
+  {
+   "from": 5,
+   "out": "Points",
+   "to": 8,
+   "in": "List"
+  },
+  {
+   "from": 5,
+   "out": "Points",
+   "to": 9,
+   "in": "List"
+  },
+  {
+   "from": 8,
+   "out": "Item",
+   "to": 12,
+   "in": "Point"
+  },
+  {
+   "from": 9,
+   "out": "Item",
+   "to": 13,
+   "in": "Point"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 11,
+   "in": "Factor"
+  },
+  {
+   "from": 5,
+   "out": "Points",
+   "to": 14,
+   "in": "Points"
+  },
+  {
+   "from": 11,
+   "out": "Vector",
+   "to": 14,
+   "in": "Force"
+  },
+  {
+   "from": 7,
+   "out": "Segments",
+   "to": 15,
+   "in": "Line"
+  },
+  {
+   "from": 14,
+   "out": "Goal",
+   "to": 16,
+   "in": "Goals"
+  },
+  {
+   "from": 12,
+   "out": "Goal",
+   "to": 16,
+   "in": "Goals 2"
+  },
+  {
+   "from": 13,
+   "out": "Goal",
+   "to": 16,
+   "in": "Goals 3"
+  },
+  {
+   "from": 15,
+   "out": "Goal",
+   "to": 16,
+   "in": "Goals 4"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Chain",
+   "members": [1, 2, 3, 4, 5, 6, 7],
+   "note": "Your curve (a 40 long line stands in) divided into 30, cut into segments at the points.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Goals",
+   "members": [8, 9, 12, 13, 10, 11, 14, 15],
+   "note": "Both ends held; a load of 0.2 along Z on every point; every segment a spring that keeps its length.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Solve",
+   "members": [16],
+   "note": "The solver runs until the shape stops moving: a catenary.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

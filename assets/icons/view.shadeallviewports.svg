@@ -1,0 +1,15 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Shadeallviewports: four small viewport frames, each with a half-shaded sphere -->
+  <g fill="none" stroke="#5B6270" stroke-width="1">
+    <rect x="1.5" y="1.5" width="9.5" height="9.5" rx="1"/><rect x="13" y="1.5" width="9.5" height="9.5" rx="1"/>
+    <rect x="1.5" y="13" width="9.5" height="9.5" rx="1"/><rect x="13" y="13" width="9.5" height="9.5" rx="1"/>
+  </g>
+  <g>
+    <path d="M6.25 3 A3.25 3.25 0 0 1 6.25 9.5 Z" fill="#B5BAC2"/><circle cx="6.25" cy="6.25" r="3.25" fill="none" stroke="#2B2F36" stroke-width="1"/>
+    <path d="M17.75 3 A3.25 3.25 0 0 1 17.75 9.5 Z" fill="#B5BAC2"/><circle cx="17.75" cy="6.25" r="3.25" fill="none" stroke="#2B2F36" stroke-width="1"/>
+    <path d="M6.25 14.5 A3.25 3.25 0 0 1 6.25 21 Z" fill="#B5BAC2"/><circle cx="6.25" cy="17.75" r="3.25" fill="none" stroke="#2B2F36" stroke-width="1"/>
+    <path d="M17.75 14.5 A3.25 3.25 0 0 1 17.75 21 Z" fill="#B5BAC2"/><circle cx="17.75" cy="17.75" r="3.25" fill="none" stroke="#2B2F36" stroke-width="1"/>
+  </g>
+</svg>

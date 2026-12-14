@@ -1,0 +1,377 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "oscar-niemeyer",
+  "parent": "tropical-modernism",
+  "about": {
+    "name": "Oscar Niemeyer",
+    "name_zh": "奥斯卡·尼迈耶",
+    "aliases": [
+      "Niemeyer",
+      "Oscar Ribeiro de Almeida Niemeyer Soares Filho",
+      "尼迈耶",
+      "奥斯卡·尼梅耶尔",
+      "尼迈尔"
+    ],
+    "period": "1940-2012",
+    "region": "Brazil",
+    "summary": "White concrete in free curves: slabs and ramps that bend, domes and bowls, shaped columns touching the ground lightly, long horizontal sun breakers, buildings floating over water and esplanades.",
+    "summary_zh": "白色混凝土的自由曲线：弯曲的楼板和坡道，穹顶和碗，造型柱轻轻点地，长长的水平遮阳板，建筑漂在水面和大广场上。",
+    "principles": [
+      "The free curve, of the mountains, the rivers and the body, against the right angle.",
+      "Structure is the architecture: when the frame is finished the building is finished.",
+      "Lightness: big spans and columns that taper to a point make heavy concrete seem to float.",
+      "A white form standing alone on a wide open ground or a reflecting pool."
+    ],
+    "architects": [
+      "Oscar Niemeyer",
+      "Lúcio Costa (Brasília plan)",
+      "Joaquim Cardozo (engineer)"
+    ],
+    "keywords": [
+      "niemeyer",
+      "oscar niemeyer",
+      "brasilia",
+      "pampulha",
+      "free curve",
+      "alvorada",
+      "尼迈耶",
+      "巴西利亚",
+      "潘普利亚",
+      "自由曲线",
+      "黎明宫"
+    ],
+    "related": [
+      "tropical-modernism",
+      "modernist",
+      "expressionism",
+      "le-corbusier"
+    ],
+    "works": [
+      {
+        "name": "Church of Saint Francis of Assisi, Pampulha",
+        "year": "1943",
+        "place": "Belo Horizonte",
+        "features": [
+          "A row of parabolic concrete vaults of different heights, the back clad in a painted tile mural, a free-standing bell tower beside a lake"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "site": {
+            "grounding": "flush",
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "lifted lightly on shaped columns",
+                "storeys": 1,
+                "depth": 4
+              },
+              {
+                "op": "louvres",
+                "name": "long horizontal sun breakers",
+                "orientation": "horizontal",
+                "count": 2,
+                "depth": 0.8
+              },
+              {
+                "op": "dome",
+                "name": "a dome or bowl on the roof",
+                "size": 0.4,
+                "drum": 0,
+                "lantern": false,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Casa das Canoas",
+        "year": "1953",
+        "place": "Rio de Janeiro",
+        "features": [
+          "A free-form thin roof slab on slender columns over a glass living floor, a granite boulder running through, the bedrooms tucked below into the slope"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0,
+            "overhang": 2.0
+          },
+          "site": {
+            "grounding": "flush",
+            "terrain": "slope"
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.8
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "lifted lightly on shaped columns",
+                "storeys": 1,
+                "depth": 4
+              },
+              {
+                "op": "louvres",
+                "name": "long horizontal sun breakers",
+                "orientation": "horizontal",
+                "count": 2,
+                "depth": 0.8
+              },
+              {
+                "op": "dome",
+                "name": "a dome or bowl on the roof",
+                "size": 0.4,
+                "drum": 0,
+                "lantern": false,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Palácio da Alvorada",
+        "year": "1958",
+        "place": "Brasília",
+        "features": [
+          "A long glass box behind a colonnade of white columns shaped like inverted arches that barely touch the ground, set on a pool"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "elements": {
+            "colonnade": "all",
+            "colonnade_storeys": 2,
+            "colonnade_depth": 4.0
+          },
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 0.5,
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "lifted lightly on shaped columns",
+                "storeys": 1,
+                "depth": 4
+              },
+              {
+                "op": "louvres",
+                "name": "long horizontal sun breakers",
+                "orientation": "horizontal",
+                "count": 2,
+                "depth": 0.8
+              },
+              {
+                "op": "dome",
+                "name": "a dome or bowl on the roof",
+                "size": 0.4,
+                "drum": 0,
+                "lantern": false,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Copan Building",
+        "year": "1966",
+        "place": "São Paulo",
+        "features": [
+          "A huge serpentine slab of flats, its whole curved face wrapped in continuous horizontal concrete sun breakers"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "elements": {
+            "list": [
+              "brise-soleil",
+              "cantilever-slab"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "lifted lightly on shaped columns",
+                "storeys": 1,
+                "depth": 4
+              },
+              {
+                "op": "louvres",
+                "name": "long horizontal sun breakers",
+                "orientation": "horizontal",
+                "count": 2,
+                "depth": 0.8
+              },
+              {
+                "op": "dome",
+                "name": "a dome or bowl on the roof",
+                "size": 0.4,
+                "drum": 0,
+                "lantern": false,
+                "optional": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "National Congress",
+        "year": "1960",
+        "place": "Brasília",
+        "features": [
+          "A long low platform carrying an upturned bowl and a dome, two thin office slabs joined by a bridge rising behind"
+        ],
+        "overrides": {
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 2.0,
+            "plinth_margin": 10.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "lifted lightly on shaped columns",
+                "storeys": 1,
+                "depth": 4
+              },
+              {
+                "op": "louvres",
+                "name": "long horizontal sun breakers",
+                "orientation": "horizontal",
+                "count": 2,
+                "depth": 0.8
+              },
+              {
+                "op": "dome",
+                "name": "a dome or bowl on the roof",
+                "size": 0.4,
+                "drum": 0,
+                "lantern": false,
+                "optional": true
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Oscar Niemeyer's own published writings and interviews (principles only)",
+      "Histories of Brazilian modern architecture (principles only)"
+    ],
+    "differs": "White concrete in free curves, lifted lightly on shaped columns, horizontal sun breakers and domes or bowls on the roof; Le Corbusier's pilotis carry orthogonal boxes, Barragán's walls are closed and coloured.",
+    "differs_zh": "白色混凝土的自由曲线，轻轻地被异形柱抬起，水平遮阳板，屋顶上放穹顶或碗；柯布西耶的架空柱上是方盒子，巴拉甘的墙是封闭的、有颜色的。"
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 5.0
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "shell",
+      "supports": 4,
+      "rise": 1.1,
+      "edge": 0.85,
+      "nudge": 0.6,
+      "thickness": 0.4
+    }
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.6
+  },
+  "elements": {
+    "column": 0.7,
+    "list": [
+      "pilotis",
+      "brise-soleil"
+    ],
+    "_gaps": [
+      "free-curved slabs and walls",
+      "domes and bowls on the roof",
+      "columns shaped as inverted arches or tapering to a point",
+      "curved ramps"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white painted concrete",
+      "colour": "#f5f4f0"
+    },
+    "column": {
+      "name": "white painted concrete",
+      "colour": "#f5f4f0"
+    },
+    "plinth": {
+      "name": "reflecting pool",
+      "colour": "#4c7a8c"
+    },
+    "prompt": "white concrete in free curves on slender tapering columns, long horizontal sun breakers, a wide esplanade and a still reflecting pool, blue sky, hard tropical sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "curved_share",
+        "min": 0.25,
+        "what": "free curves",
+        "what_zh": "自由曲线"
+      },
+      {
+        "measure": "pilotis",
+        "min": 0.2,
+        "what": "lifted lightly on columns",
+        "what_zh": "轻轻地被柱子抬起"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.1,
+        "what": "horizontal sun breakers",
+        "what_zh": "水平遮阳板"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "name": "lifted lightly on shaped columns",
+        "storeys": 1,
+        "depth": 4
+      },
+      {
+        "op": "louvres",
+        "name": "long horizontal sun breakers",
+        "orientation": "horizontal",
+        "count": 2,
+        "depth": 0.8
+      },
+      {
+        "op": "dome",
+        "name": "a dome or bowl on the roof",
+        "size": 0.4,
+        "drum": 0,
+        "lantern": false,
+        "optional": true
+      }
+    ]
+  }
+}

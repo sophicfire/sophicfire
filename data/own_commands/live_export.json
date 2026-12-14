@@ -1,0 +1,9 @@
+{
+ "_note": "Card 71B (docs/commands/batch71_blender_unreal.md, 71B): a folder kept in step with the model for Blender and Unreal. LiveExport Folder=... Format=Usd|Gltf turns it on (the selected objects, a layer, or every shown object), LiveExport Off turns it off; each change is written within a second, only the objects that changed (USD: a root .usda referencing one .usda per object; glTF: one .glb per object), each file through a temporary file and a rename. Typed, or through MCP (export op=live, Full permission). File > Live Sync... after Export USD..., and an icon in the AI row under the viewports after AI Render (docs/commands/ui_placement.md).",
+ "commands": [
+  {"id": "file.live_export", "name": "LiveExport", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.file", "name": "LiveExport", "label": "Live Sync...", "after": "file.export_with_origin"}
+ ]
+}

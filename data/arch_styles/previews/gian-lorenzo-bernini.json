@@ -1,0 +1,15 @@
+{
+ "id": "gian-lorenzo-bernini",
+ "hash": "39a946dd528457a8",
+ "name": "Gian Lorenzo Bernini",
+ "name_zh": "吉安·洛伦佐·贝尼尼",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "curved_share: 0, needs at least 0.2 (0.2 short)"
+ ],
+ "fit": "style_fit gian-lorenzo-bernini: 3 of 4 pass\n  FAIL curved_share 0 (at least 0.2) - a curved embracing front; 0, needs at least 0.2 (0.2 short)\n  pass window_tall 2.5 (at least 1.5) - tall framed windows\n  pass wall_over_roof 1.2 (at least 0.6) - a balustrade over the cornice\n  pass skew_share 0.773 (at least 0.2) - the plan swings off the street\n",
+ "seconds": 0.029999999999999999
+}

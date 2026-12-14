@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OffsetSrf: an ink-outlined curved surface below; a teal copy floats parallel above it; two small ink arrows between -->
+  <path d="M2 20 Q7 15.5 12 17.5 Q17 19.5 22 15 L19 12.5 Q14 17 9 15 Q4.5 13 2 17 Z" fill="#FFFFFF" fill-opacity="0.6" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M2 10 Q7 5.5 12 7.5 Q17 9.5 22 5 L19 2.5 Q14 7 9 5 Q4.5 3 2 7 Z" fill="#0E9AA7" fill-opacity="0.35" stroke="#0E9AA7" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M7 15.2 V9.6 M5.6 11 L7 9.6 L8.4 11 M16 16.6 V11 M14.6 12.4 L16 11 L17.4 12.4" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

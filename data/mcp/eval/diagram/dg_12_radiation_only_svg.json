@@ -1,0 +1,96 @@
+{
+ "id": "dg_12_radiation_only_svg",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "Tower A 和 Tower B（其余是周边）在北京（39.9N, 116.4E）。不要日照时数，改看全年辐射：只出辐射这一张图，导出 SVG 到 {OUT}/radiation.svg。",
+ "setup": [
+  "Box 0,0,0 24000,18000,0 45000",
+  "Box 34000,6000,0 52000,30000,0 27000",
+  "Box -30000,-6000,0 -14000,30000,0 18000",
+  "Box 0,42000,0 30000,58000,0 24000",
+  "Box 40000,44000,0 70000,60000,0 15000",
+  "Box 66000,0,0 82000,34000,0 21000",
+  "Box 6000,-36000,0 46000,-22000,0 12000",
+  "Box -30000,40000,0 -12000,58000,0 30000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "name": "Tower A"
+   }
+  },
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 2,
+    "name": "Tower B"
+   }
+  }
+ ],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 600,
+ "budget": 3,
+ "expect": {
+  "calls": [
+   {
+    "tool": "diagram",
+    "args": {
+     "op": "analysis",
+     "analyses": [
+      "radiation"
+     ],
+     "latitude": [
+      39.5,
+      40.3
+     ]
+    }
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/radiation.svg",
+    "kind": "svg"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "radiation"
+    ],
+    "latitude": 39.9,
+    "longitude": 116.4,
+    "time_zone": 8,
+    "export": "{OUT}/radiation.svg"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "hours"
+    ],
+    "latitude": 39.9,
+    "longitude": 116.4,
+    "export": "{OUT}/radiation.svg"
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExportWithOrigin: the Export page and arrow, with a red and green axis pair at the page's lower left (the base point to the origin) -->
+  <path d="M6.5 2.75 H13.5 L17 6.25 V17.25 H6.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M13.5 2.75 V6.25 H17" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M10 10.5 H21.5 M18.5 7.5 L21.5 10.5 L18.5 13.5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3 21 H10" stroke="#D64545" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M3 21 V14" stroke="#3A9D4A" stroke-width="1.75" stroke-linecap="round"/>
+  <circle cx="3" cy="21" r="1.6" fill="#2B2F36"/>
+</svg>

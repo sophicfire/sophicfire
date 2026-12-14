@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchMakeComponent (DNURBS's own, decision 4): a light block with a small blue key beside it -->
+  <path d="M2 8 L9 4.5 L16 8 V17 L9 20.5 L2 17 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M2 8 L9 11.5 L16 8 M9 11.5 V20.5" fill="none" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M9 11.5 L16 8 V17 L9 20.5 Z" fill="#E4E2DC" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="18.5" cy="14.5" r="2.6" fill="#FFFFFF" stroke="#1E78D2" stroke-width="1.6"/>
+  <path d="M18.5 17.1 V22.5 M18.5 20.3 H20.6 M18.5 22.2 H20" fill="none" stroke="#1E78D2" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

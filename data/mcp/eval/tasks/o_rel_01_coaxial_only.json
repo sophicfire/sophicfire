@@ -1,0 +1,157 @@
+{
+ "id": "o_rel_01_coaxial_only",
+ "category": "organising",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model has ten cylinders standing upright. Some share a vertical axis with another cylinder (one stands above the other on the same axis); others stand alone. Delete every cylinder that does not share its axis with another one, and leave the rest exactly as they are.",
+ "setup": [
+  "Cylinder 0,0,0 10 30",
+  "Cylinder 0,0,40 6 20",
+  "Cylinder 50,0,0 8 25",
+  "Cylinder 80,0,0 8 25",
+  "Cylinder 80,0,30 5 15",
+  "Cylinder 0,60,0 12 10",
+  "Cylinder 40,60,0 7 40",
+  "Cylinder 40,60,45 7 10",
+  "Cylinder 90,60,10 9 20",
+  "Cylinder 120,0,0 6 30",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 6,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 10 at 0,0 z 0 kept",
+    "min": [
+     -10,
+     -10,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 6 at 0,0 z 40 kept",
+    "min": [
+     -6,
+     -6,
+     40
+    ],
+    "size": [
+     12,
+     12,
+     20
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 8 at 80,0 z 0 kept",
+    "min": [
+     72,
+     -8,
+     0
+    ],
+    "size": [
+     16,
+     16,
+     25
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 5 at 80,0 z 30 kept",
+    "min": [
+     75,
+     -5,
+     30
+    ],
+    "size": [
+     10,
+     10,
+     15
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 7 at 40,60 z 0 kept",
+    "min": [
+     33,
+     53,
+     0
+    ],
+    "size": [
+     14,
+     14,
+     40
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 7 at 40,60 z 45 kept",
+    "min": [
+     33,
+     53,
+     45
+    ],
+    "size": [
+     14,
+     14,
+     10
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     6,
+     9,
+     10
+    ]
+   }
+  },
+  "Delete"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     6,
+     9,
+     10,
+     4
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

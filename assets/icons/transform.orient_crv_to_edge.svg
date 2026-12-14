@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- OrientCrvToEdge: an ink box edge running across; a green ellipse (a circle seen at a slant) stands square to it, its centre a dot on the edge -->
+  <path d="M2.5 17.5 L21.5 13.5" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M2.5 17.5 L2.5 21.5 M21.5 13.5 L21.5 17.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <ellipse cx="12" cy="10" rx="3.6" ry="6.5" transform="rotate(-12 12 10)" fill="none" stroke="#1E9E5A" stroke-width="1.75"/>
+  <circle cx="12" cy="15.5" r="1.4" fill="#1E9E5A"/>
+</svg>

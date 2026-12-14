@@ -1,0 +1,20 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "nodes": [
+  {"id": 1, "kind": "model.pick", "x": 0, "y": 0, "preview": false, "props": {"name": "Shape"}},
+  {"id": 2, "kind": "number", "x": 0, "y": 80, "preview": false, "values": {"Value": [{"n": 500}]}, "props": {"name": "Height"}},
+  {"id": 3, "kind": "input.valuelist", "x": 0, "y": 160, "preview": false,
+   "props": {"name": "Size", "valuelist.items": "Small=1\nMedium=1.5\nLarge=2", "valuelist.selected": "0"}},
+  {"id": 4, "kind": "vector", "x": 300, "y": 80, "preview": false, "values": {"X": [{"n": 0}], "Y": [{"n": 0}]}},
+  {"id": 5, "kind": "xf.scale", "x": 300, "y": 0, "preview": false},
+  {"id": 6, "kind": "xf.move", "x": 600, "y": 0}
+ ],
+ "links": [
+  {"from": 2, "out": "Value", "to": 4, "in": "Z"},
+  {"from": 1, "out": "Geometry", "to": 5, "in": "Geometry"},
+  {"from": 3, "out": "Value", "to": 5, "in": "Factor"},
+  {"from": 5, "out": "Geometry", "to": 6, "in": "Geometry"},
+  {"from": 4, "out": "Vector", "to": 6, "in": "Motion"}
+ ]
+}

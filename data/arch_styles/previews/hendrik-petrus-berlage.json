@@ -1,0 +1,15 @@
+{
+ "id": "hendrik-petrus-berlage",
+ "hash": "21f240edff6c0a4c",
+ "name": "Hendrik Petrus Berlage",
+ "name_zh": "亨德里克·彼得鲁斯·贝尔拉赫",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "roof_pitch: 19.5, needs at least 25 (5.53 short)"
+ ],
+ "fit": "style_fit hendrik-petrus-berlage: 3 of 4 pass\n  FAIL roof_pitch 19.5 (at least 25) - steep roofs; 19.5, needs at least 25 (5.53 short)\n  pass round_openings 9 (at least 1) - round arches\n  pass window_ratio 0.171 (at most 0.25) - flat brick walls\n  pass curved_share 0 (at most 0.05) - plain straight masses\n",
+ "seconds": 0.02
+}

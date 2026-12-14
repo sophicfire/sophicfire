@@ -1,0 +1,6 @@
+{
+ "_note": "Grid and snapping (docs/commands/grid_snap.md, batch 17): Snap turns Grid Snap on or off (the status bar's Grid Snap, F9). DNURBS's own name for it.",
+ "commands": [
+  {"id": "view.snap", "name": "Snap", "status": "done"}
+ ]
+}

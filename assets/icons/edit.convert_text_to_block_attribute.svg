@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ConvertTextToBlockAttribute: an ink letter A on the left, an arrow, and on the right the same A inside a field's angle brackets -->
+  <path d="M2.5 13.5 L5.5 4.5 L8.5 13.5 M3.6 10.5 H7.4" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 9 H14 M12.5 7.3 L14.3 9 L12.5 10.7" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14.5" y="13.5" width="8" height="8" rx="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M17 15.5 L15.8 17.5 L17 19.5 M20 15.5 L21.2 17.5 L20 19.5" fill="none" stroke="#1F6FEB" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.5 15.3 V19.7" stroke="#1F6FEB" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M6 16 C6 19.5 9 20.5 12.5 18.5" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-dasharray="1.5 1.5" stroke-linecap="round"/>
+</svg>

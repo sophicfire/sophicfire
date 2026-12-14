@@ -1,0 +1,127 @@
+{
+  "id": "fine-stick-screen",
+  "name": "A screen of fine sticks",
+  "name_zh": "细杆格栅",
+  "what": "Wraps the facades in a screen of fine sticks: upright, level, crossed or random.",
+  "what_zh": "用细木杆或细钢杆做一层格栅，包住立面：竖的、横的、交叉或随机。",
+  "found_by": {
+    "effect": [
+      "整栋楼包着一层细细的木杆",
+      "像竹帘一样的立面",
+      "a building wrapped in a veil of fine sticks",
+      "a facade like a bamboo blind"
+    ],
+    "situation": [
+      "林间或水边的小型公共建筑",
+      "图书馆、茶室、展馆",
+      "a small building by woods or water",
+      "a library, tea house or pavilion"
+    ],
+    "problem": [
+      "墙太实太重",
+      "要遮阳又想通透",
+      "the walls feel heavy",
+      "shade that stays light and open"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "house",
+      "pavilion",
+      "slab",
+      "point"
+    ],
+    "storeys": [
+      1,
+      8
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "stick_lattice",
+      "orientation": {
+        "one_of": [
+          "vertical",
+          "crossed"
+        ]
+      },
+      "spacing": [
+        0.25,
+        0.45
+      ],
+      "size": [
+        0.05,
+        0.08
+      ],
+      "offset": [
+        0.4,
+        0.8
+      ]
+    }
+  ],
+  "fixed": [
+    "杆件粗细一致",
+    "sticks of one size"
+  ],
+  "pairs_with": [
+    "thin-roof-on-slim-columns",
+    "deep-floating-eaves"
+  ],
+  "conflicts_with": [
+    "swing-shutter-screen",
+    "perforated-screen-panels"
+  ],
+  "check": [
+    {
+      "measure": "lattice_share",
+      "min": 0.4,
+      "what": "most of the facade is screened by sticks",
+      "what_zh": "立面大部分被细杆格栅遮住"
+    }
+  ],
+  "status": "ready",
+  "variants_missing": [
+    {
+      "op": "region",
+      "what": "the screen given only some bays (the service ones) or a part of a facade",
+      "cases": 6
+    }
+  ],
+  "workaround": "A screen over whole facades runs; for some bays only, see alternating-bays or draw the slats there by hand.",
+  "workaround_zh": "整面立面的格栅能做；只给部分开间的，见 alternating-bays 或手画。",
+  "cases": [
+    {
+      "name": "Liyuan Library",
+      "architects": "Li Xiaodong",
+      "year": 2011,
+      "learned": "Bundled sticks wrap a small glass box: the screen is shade, texture and the building's face."
+    },
+    {
+      "name": "Eichler Homes",
+      "architects": "A. Quincy Jones",
+      "year": 1950,
+      "learned": "Thin upright battens screen the street side of a glass house."
+    },
+    {
+      "name": "Finch Bay Hotel (new room wing)",
+      "architects": "Alfredo Ribadeneira Arquitectos",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1185929/finch-bay-hotel-alfredo-ribadeneira-arquitectos",
+      "learned": "Upright timber slats only on the stair and bathroom bays, the rooms left in glass."
+    },
+    {
+      "name": "Clouhaus Hotel",
+      "architects": "RooMoo Design Studio",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1035841/clouhaus-hotel-roomoo-design-studio",
+      "learned": "Bamboo grilles in white frames, part of each facade."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "tripartite",
+  "name": "Tripartite plan",
+  "name_zh": "三段式平面",
+  "summary": "A small plan grammar by ratios: a rectangle divided along its width 1 : 2 : 1 into two wings and a hall, the wings into rooms and a stair, the hall into a portico, a hall and a back room. A start for plan grammars (a villa plan grammar is later), not a style.",
+  "summary_zh": "一个按比例划分的小平面语法：矩形沿宽向 1 : 2 : 1 分成两翼和中厅，两翼分成房间和楼梯，中厅分成门廊、大厅和后室。是平面语法的起点（别墅式的平面语法以后做），不是某种风格。",
+  "params": [
+    {"name": "W", "value": 32, "what": "the plan's width"},
+    {"name": "D", "value": 20, "what": "the plan's depth"}
+  ],
+  "axiom": [
+    {"kind": "rectangle", "label": "plan", "x0": 0, "y0": 0, "x1": "W", "y1": "D"}
+  ],
+  "order": "oldest",
+  "rules": [
+    {"name": "bands", "label": "plan", "op": "divide", "params": {"ratios": [1, 2, 1], "axis": "x"}, "out": ["wing", "hall", "wing"]},
+    {"name": "rooms", "label": "wing", "op": "divide", "params": {"ratios": [2, 1, 2], "axis": "y"}, "out": ["room", "stair", "room"]},
+    {"name": "hall", "label": "hall", "op": "divide", "params": {"ratios": [1, 2.5, 1.2], "axis": "y"}, "out": ["portico", "salone", "back"]}
+  ]
+}

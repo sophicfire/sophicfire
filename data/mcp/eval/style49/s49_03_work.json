@@ -1,0 +1,32 @@
+{
+ "id": "s49_03_work",
+ "category": "style49",
+ "source": "card 49F (docs/commands/batch49_styles.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "The model is in millimetres. Mass 1 (24 x 14 m, 15 m high) should become a house that takes after Frank Lloyd Wright's Fallingwater: his manner and that work's own features, on this mass (not a copy of the house).",
+ "setup": [
+  "Box 0,0,0 24000,14000,0 15000"
+ ],
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ArchStyle Work=Fallingwater"
+   }
+  }
+ ]
+}

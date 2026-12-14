@@ -1,0 +1,77 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "collar",
+ "family": "collar",
+ "group": "close-relatives",
+ "about": {
+  "name": "Collar (torque)",
+  "name_zh": "项圈",
+  "summary": "A rigid ring of round wire worn close round the neck, open at the front, each end finished with a stone in a cup.",
+  "summary_zh": "一圈硬的圆丝贴着脖子戴，前面开口，两头各一颗包镶的石头。",
+  "features": [
+   "rigid, a neck's size",
+   "open at the front",
+   "the ends finished (a stone in a cup each)"
+  ],
+  "features_zh": [
+   "硬的，脖子的大小",
+   "前面开口",
+   "两头收口（各一颗包镶石）"
+  ],
+  "aliases": [
+   "torque",
+   "torc",
+   "neck ring",
+   "项圈"
+  ],
+  "differs_from": [
+   "against an open cuff: a neck's size, round wire",
+   "against a necklace: rigid, no chain"
+  ]
+ },
+ "params": {
+  "metal": "18KY",
+  "inner": 128.0,
+  "oval": 0.9,
+  "wire": 2.8,
+  "gap": 36.0,
+  "end_stone": 6.0
+ },
+ "parts": [
+  {
+   "part": "wire",
+   "kind": "collar",
+   "made_by": "Pipe along an oval",
+   "relation": "a round wire 3.2 thick along an oval 128 x 115 inside, open 36 at the front"
+  },
+  {
+   "part": "ends",
+   "kind": "collar_ends",
+   "made_by": "Gem, Bezel",
+   "relation": "a 6 mm stone in a cup on each end, facing forward"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "inner_diameter",
+    "min": 100,
+    "what": "a neck's size",
+    "what_zh": "脖子的大小"
+   },
+   {
+    "measure": "band_open",
+    "min": 0.04,
+    "what": "open at the front",
+    "what_zh": "前面开口"
+   },
+   {
+    "measure": "stone_count",
+    "min": 2,
+    "max": 2,
+    "what": "a stone at each end",
+    "what_zh": "两头各一颗石头"
+   }
+  ]
+ }
+}

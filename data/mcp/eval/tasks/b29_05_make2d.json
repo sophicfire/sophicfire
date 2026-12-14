@@ -1,0 +1,75 @@
+{
+ "id": "b29_05_make2d",
+ "category": "drawings",
+ "source": "batch 29 task 5 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "A part: a box 60 x 40 x 20 from the origin with a vertical through hole of diameter 10 at its centre. Make a 2D drawing of it with Make2D showing the top, front and side views (the drawing lies flat beside the part).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     60,
+     40,
+     20
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 46429.203673205106,
+     "rel": 0.002
+    }
+   },
+   {
+    "label": "drawing curves",
+    "kind": "curve",
+    "count": [
+     12,
+     400
+    ]
+   }
+  ],
+  "count": [
+   13,
+   400
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 60,40,0 20",
+  "Cylinder 30,20,-5 5 30",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Make2D View=FourViews Enter"
+ ]
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BooleanUnion: a square and a circle on its corner become one orange shape (the result) -->
+  <path d="M3 9 H9 A6 6 0 1 1 15 15 V21 H3 Z" fill="#E8762B" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

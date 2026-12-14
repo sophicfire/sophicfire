@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Terrain (DNURBS's own, batch 15): a slab of ground seen from the side, its top rolling over two hills, grid lines through it -->
+  <path d="M2 21 V14 C4.5 9.5 7.5 9.5 10 13 C12.5 16.5 15.5 7.5 22 9.5 V21 Z" fill="#7DB35A" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M6.5 11.2 V21 M11 14.2 V21 M15.5 11.5 V21 M2 17.5 H22" fill="none" stroke="#2B2F36" stroke-width="0.7" opacity="0.45"/>
+  <path d="M2 21 H22" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/>
+</svg>

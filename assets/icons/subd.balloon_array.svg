@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BalloonArray (DNURBS's own, 2026-11-17): one pink balloon tube and two lighter copies beside it, stepped along a dashed arrow -->
+  <path d="M5 20 L8 6" fill="none" stroke="#2B2F36" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M5 20 L8 6" fill="none" stroke="#E5579B" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M11 20 L14 6" fill="none" stroke="#2B2F36" stroke-width="5.2" stroke-linecap="round" stroke-opacity="0.55"/>
+  <path d="M11 20 L14 6" fill="none" stroke="#F09CC3" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M17 20 L20 6" fill="none" stroke="#2B2F36" stroke-width="5.2" stroke-linecap="round" stroke-opacity="0.35"/>
+  <path d="M17 20 L20 6" fill="none" stroke="#F8C9DE" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M3 23 L21 23" fill="none" stroke="#2F7BEA" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+  <path d="M19 21.4 L21.4 23 L19 24.6" fill="none" stroke="#2F7BEA" stroke-width="1.2"/>
+</svg>

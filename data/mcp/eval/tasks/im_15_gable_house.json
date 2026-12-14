@@ -1,0 +1,193 @@
+{
+ "id": "im_15_gable_house",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: a_roof_01_gable",
+ "prompt": "The image {IMAGES}/im_15_gable_house.png shows an object, rendered by DNURBS. It is 10600 long, roof included. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the length you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; its symmetry; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [18997.936, -18896.698, 15533.568], target [5000, 3500, 2935.425], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "a_roof_01_gable",
+  "view": "Perspective",
+  "known": {
+   "what": "length",
+   "axis": "x",
+   "value": 10600
+  },
+  "original": {
+   "size": [
+    10600,
+    8200,
+    5870.85
+   ],
+   "masses": 2,
+   "holes": 0,
+   "openings": 0
+  },
+  "points": "im_15_gable_house.points.json",
+  "file": "im_15_gable_house.png",
+  "camera": {
+   "eye": [
+    18997.936,
+    -18896.698,
+    15533.568
+   ],
+   "target": [
+    5000.0,
+    3500.0,
+    2935.425
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "house",
+     "methods": [
+      "primitive",
+      "extrude"
+     ]
+    },
+    {
+     "label": "roof",
+     "methods": [
+      "extrude",
+      "loft",
+      "primitive"
+     ]
+    }
+   ]
+  },
+  "image_model": {
+   "masses": [
+    2,
+    2
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "symmetry": {
+    "plane": "x",
+    "max": 0.01
+   },
+   "deviation": {
+    "mean": 0.02,
+    "p90": 0.05
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a box house with a gable roof sitting on it: the ridge along the long side, eaves overhanging all round",
+      "ratios": {
+       "whole.w/whole.h": 1.8
+      }
+     },
+     {
+      "level": "masses",
+      "what": "a box",
+      "name": "house",
+      "params": {
+       "★length": 10000,
+       "depth": 7000,
+       "★wall height": 3000
+      }
+     },
+     {
+      "level": "masses",
+      "what": "a triangular section extruded along the ridge",
+      "name": "roof",
+      "params": {
+       "★pitch": 35,
+       "overhang": 600
+      },
+      "depends": [
+       "house"
+      ],
+      "why": "the pitch is the section's apex: one curve"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "Box, Polyline section, ExtrudeCrv Solid=Yes"
+     }
+    ]
+   }
+  },
+  "Box 0,0,0 10000,7000,0 3000",
+  "Polyline -300,-600,3000 -300,7600,3000 -300,3500,5870.8509 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 10600"
+ ],
+ "change": {
+  "prompt": "Make the roof steeper: pitched 45 degrees instead of 35, the eaves where they are. Change the model you built; keep everything else as it is.",
+  "reference": [
+   {
+    "tool": "select",
+    "args": {
+     "ids": [
+      3
+     ]
+    }
+   },
+   "Delete",
+   "Polyline -300,-600,3000 -300,7600,3000 -300,3500,7100 Close",
+   {
+    "tool": "select",
+    "args": {
+     "ids": [
+      4
+     ]
+    }
+   },
+   "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 10600"
+  ],
+  "expect": {
+   "changed": [
+    {
+     "path": "whole.size.z",
+     "by": [
+      1100,
+      1350
+     ],
+     "label": "ridge about 1230 higher"
+    }
+   ],
+   "unchanged": [
+    {
+     "path": "whole.size.x",
+     "tol": 1
+    },
+    {
+     "path": "whole.size.y",
+     "tol": 1
+    },
+    {
+     "path": "whole.count"
+    },
+    {
+     "path": "whole.min.z",
+     "tol": 1
+    }
+   ]
+  }
+ }
+}

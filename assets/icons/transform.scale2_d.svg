@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Scale2D: a flat plate stretched in its own plane, height unchanged -->
+  <path d="M3 17 L9 13.5 L15 15.5 L9 19 Z" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="2 1.5" stroke-linejoin="round"/>
+  <path d="M2.5 17 L12 11.5 L21.5 14.5 L12 20.5 Z" fill="none" stroke="#1E9E5A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12 9 V3.5 M10 5.5 L12 3.5 L14 5.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <path d="M10.4 4.2 L13.6 7.4 M13.6 4.2 L10.4 7.4" stroke="#D64545" stroke-width="1.25" stroke-linecap="round"/>
+</svg>

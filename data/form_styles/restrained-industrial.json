@@ -1,0 +1,103 @@
+{
+  "_note": "Card 61A seed, made the library's own in card 61B (docs/commands/batch61_form_styles.md): restrained industrial design. Methods only, in our own words; no product's shape or dimensions.",
+  "id": "restrained-industrial",
+  "parent": "neutral",
+  "about": {
+    "name": "Restrained industrial",
+    "name_zh": "工业产品的克制派",
+    "aliases": ["restrained hard surface", "less but better", "克制", "工业克制"],
+    "family": "hard-surface",
+    "period": "1950s-",
+    "summary": "A thick block of golden proportion: generous corner radii stepping down in tiers, one clear split line round it at the golden cut and one large plain panel pressed into the top; nothing else.",
+    "summary_zh": "黄金比的厚块：平面转角大圆角、口沿和底沿逐级变小，黄金分割处一条清楚的分缝绕一圈，顶面一块大而平的凹进面板；此外什么都没有。",
+    "features": [
+      "a thick golden-proportioned block (r^2 : r : 1), not a slab or a long bar",
+      "generous plan corners, the rims a tier smaller, the foot smaller again: radii in visible tiers",
+      "one clear level split line round the body at the golden cut",
+      "one large plain panel pressed into the top, deep enough to cast a shadow line",
+      "nothing else: no small parts, no holes, the faces flat"
+    ],
+    "features_zh": [
+      "黄金比的厚块（r²:r:1），不是扁板也不是长条",
+      "平面转角一级大圆角，口沿小一级，底沿再小一级：圆角分级看得见",
+      "黄金分割处一条清楚的水平分缝绕一圈",
+      "顶面压进一块大而平的面板，深到有一圈阴影线",
+      "此外什么都没有：没有小零件、没有孔，面是平的"
+    ],
+    "principles": [
+      "Few elements, each with a reason: nothing is added for decoration.",
+      "Radii come in tiers: the plan corners the biggest, the rims of the faces a size smaller, the foot smaller again; big ones first.",
+      "One split line, straight and level, where the body would part; it sits at the minor part of a golden cut, not in the middle.",
+      "Details gather on one face (one recessed panel, deep enough to cast a shadow line); the rest stays plain and flat.",
+      "Surfaces stay flat or simply curved; the light shows the tiers of the radii, not ornament."
+    ],
+    "references": ["Dieter Rams", "Hans Gugelot"],
+    "keywords": ["hard surface", "industrial", "product", "restrained", "minimal", "tiered radius", "split line", "golden section", "硬表面", "工业", "产品", "克制", "分缝"],
+    "related": ["dieter-rams", "consumer-unibody", "brutalist-hard-surface"],
+    "differs_from": [
+      "against dieter-rams: Rams's own language is a low box with one small radius and a strict grid of perforations beside a field of buttons; here a thick golden block, generous radii in tiers, one split line and one plain panel, and no small parts at all.",
+      "against consumer-unibody: there a thin slab under one big radius with a flush face; here a thick block whose radii step down in tiers and whose panel is pressed in deep.",
+      "against brutalist-hard-surface: there nothing is rounded and the cuts are deep; here every edge is softened and the one split line is fine."
+    ],
+    "works": [
+      {"name": "Radio and record player cabinets (1950s-60s)", "by": "Dieter Rams", "features": ["a plain box opened by one recessed control panel", "a small even radius on every corner, nothing else"]},
+      {"name": "Modular kitchen appliances (1950s-60s)", "by": "Hans Gugelot", "features": ["one body carries several parts that fit by the same few radii", "the parting line placed where the parts come apart"]}
+    ],
+    "sources": ["Dieter Rams, ten principles for good design (public talks and texts)", "Ulm School of Design teaching on systematic product form (public histories)"]
+  },
+  "massing": {
+    "base": "box",
+    "proportion": [2.618, 1.618, 1],
+    "tiers": [0.8, 0.15, 0.05],
+    "direction": "long",
+    "symmetry": "mirror",
+    "ratio": "golden"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "golden block", "note": "a thick block of r^2 : r : 1 (golden): the long side kept, the others grown to it"},
+      {"op": "fillet", "name": "plan corners", "on": "vertical", "tier": 1, "note": "the biggest radius first, generous: the corners seen from above"},
+      {"op": "fillet", "name": "top rim", "on": "top", "tier": 2, "note": "the top face's rim a tier smaller"},
+      {"op": "fillet", "name": "foot", "on": "bottom", "tier": 3, "note": "the foot smaller again"},
+      {"op": "groove", "name": "split line", "axis": "short", "divide": "massing", "count": 1, "width": 0.035, "depth": 0.045, "finish": "none", "note": "one level parting line round the body at the golden cut's minor part (0.38 up), wide enough to read"},
+      {"op": "recess", "name": "panel", "on": "top", "depth": 0.1, "margin": 0.16, "optional": true, "note": "one large plain panel pressed into the top, deep enough that its wall casts a shadow line"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0.05,
+    "kind": "fillet",
+    "tiers": 3,
+    "first": 0.5,
+    "ratio": 0.3,
+    "min_radius": 0.03,
+    "continuity": "G1"
+  },
+  "seams": {
+    "density": "sparse",
+    "direction": "orthogonal",
+    "width": 0.03,
+    "depth": 0.03,
+    "zone": "one",
+    "details": ["recess"]
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "matte",
+    "texture": "smooth",
+    "colour": "#d9d6cf",
+    "prompt": "matte off-white plastic and brushed aluminium, soft even studio light, calm and precise, one shadow line round the recessed panel"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "hand"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "fillet_tiers", "min": 2, "what": "radii in visible tiers, the corners the biggest", "what_zh": "圆角分级，转角最大"},
+      {"measure": "flatness", "max": 1.9, "what": "a thick block, not a slab", "what_zh": "厚块，不是扁板"},
+      {"measure": "seam_lines", "min": 1, "max": 2, "what": "one (at most two) clear split lines", "what_zh": "一到两条清楚的分缝线"},
+      {"measure": "recesses", "min": 1, "what": "one recessed panel", "what_zh": "一块凹进面板"},
+      {"measure": "pits", "max": 0, "what": "no holes or small parts", "what_zh": "没有孔、没有小零件"}
+    ]
+  }
+}

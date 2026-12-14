@@ -1,0 +1,176 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "yaodong",
+  "parent": "neutral",
+  "about": {
+    "name": "Yaodong (cave dwellings)",
+    "name_zh": "陕北窑洞",
+    "period": "Bronze Age onward, still lived in",
+    "region": "Loess Plateau: northern Shaanxi, Shanxi, Gansu, Henan",
+    "summary": "Barrel-vaulted rooms dug into loess cliffs or built of stone or brick and covered with earth: a row of arched fronts with big lattice windows, a flat earth roof above.",
+    "summary_zh": "挖进黄土崖或用石、砖砌成再覆土的拱形窑：一排拱形的窑脸和大的窗格，上面是平的土顶。",
+    "principles": [
+      "The earth itself is the building: thick loess keeps rooms warm in winter and cool in summer.",
+      "Each room is one long barrel vault; fronts are arches filled with timber lattice and paper, a door at one side.",
+      "Three kinds: dug into a cliff, sunk round a pit courtyard, or free-standing stone vaults covered in earth (kuyao).",
+      "Rows of vaults face south round a yard; the flat roof above is often a field or a threshing floor."
+    ],
+    "architects": [],
+    "keywords": [
+      "yaodong",
+      "cave dwelling",
+      "loess",
+      "barrel vault",
+      "yan'an",
+      "shaanbei",
+      "窑洞",
+      "陕北",
+      "黄土",
+      "靠崖窑",
+      "下沉式窑洞",
+      "箍窑"
+    ],
+    "related": ["jinzhong-compound", "tibetan"],
+    "works": [
+      {
+        "name": "Yangjialing and Zaoyuan caves",
+        "year": "1930s-1940s",
+        "place": "Yan'an, Shaanxi",
+        "features": ["rows of stone-faced cliff caves with lattice windows"]
+      },
+      {
+        "name": "Sunken courtyard villages (dikengyuan)",
+        "year": "traditional",
+        "place": "Sanmenxia, Henan",
+        "features": ["square pits dug into flat loess with rooms round the pit walls", "a ramp down to the court"]
+      },
+      {
+        "name": "Jiang family manor",
+        "year": "1874-1886",
+        "place": "Mizhi, Shaanxi",
+        "features": ["stone-vaulted caves on terraces with a fortified gate"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.6,
+    "typical_height": 3.4,
+    "top_height": 3.4,
+    "wall": 1.0,
+    "window_shape": 0.9
+  },
+  "composition": {
+    "window_arch": "round",
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "solid",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "lattice",
+    "window_ratio": 0.5,
+    "sill": 0.6,
+    "cornice": 0.3,
+    "cornice_height": 0.4
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "none",
+    "list": ["lattice-doors"],
+    "_gaps": [
+      "arched cave fronts (openings are rectangular)",
+      "barrel vaults inside",
+      "dug-in (cliff and pit) forms with 45D terrain"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {"name": "loess with dressed stone facing", "colour": "#c4a27a"},
+    "base": {"name": "dressed stone", "colour": "#a99579"},
+    "trim": {"name": "stone", "colour": "#b8a385"},
+    "frame": {"name": "timber lattice", "colour": "#5d4128"},
+    "glass": {"name": "paper window", "colour": "#eadfc4", "transparency": 0.15},
+    "roof": {"name": "compacted loess", "colour": "#bf9c71"},
+    "plinth": {"name": "stone", "colour": "#9c8a70"},
+    "prompt": "row of loess cave dwellings with arched lattice fronts, red paper cuts in the windows, yellow earth hills, dry winter light"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "slope"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "storeys",
+        "max": 1,
+        "what": "one storey of vaults",
+        "what_zh": "一层的窑"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.15,
+        "what": "rooms round a yard",
+        "what_zh": "窑围着院子"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.8,
+        "what": "very thick earth walls",
+        "what_zh": "很厚的土墙"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat earth roof",
+        "what_zh": "平的土屋顶"
+      },
+      {
+        "measure": "round_openings",
+        "min": 1,
+        "what": "arched fronts",
+        "what_zh": "拱形的窑脸"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 1,
+    "court_share": 0.45,
+    "ring_depth": 6,
+    "size_min": 12,
+    "size_max": 30,
+    "what": "one storey of vaulted rooms round a yard",
+    "what_zh": "一层的拱窑围着院子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "big_holes",
+        "name": "an arched front to each vault",
+        "shape": "round",
+        "size": 3.0,
+        "offset": 0.8,
+        "thickness": 1.0,
+        "on": "all"
+      },
+      {
+        "op": "deep_openings",
+        "name": "deep doors and windows in the earth",
+        "shape": "square",
+        "size": 1.2,
+        "spacing": 3.6,
+        "wall": 1.0
+      }
+    ]
+  }
+}

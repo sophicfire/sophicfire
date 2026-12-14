@@ -1,0 +1,132 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "cn-fine-filigree",
+ "parent": "filigree",
+ "about": {
+  "name": "Chinese fine filigree (leisi)",
+  "name_zh": "累丝",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "china",
+  "period": "Tang to Qing",
+  "region": "China",
+  "aliases": [
+   "leisi",
+   "fine filigree",
+   "累丝",
+   "垒丝"
+  ],
+  "summary": "Gold built up wire on wire into an open three-dimensional lattice: tiny coils piled in tiers into a domed cage, sprinkled with granules, no sheet and no stone.",
+  "summary_zh": "金丝一根根垒起来成通透的立体网：细小的卷丝分层垒成穹顶般的笼，上面撒小金珠，没有底片、没有石头。",
+  "features": [
+   "an open lattice of tiny coils, seen through",
+   "piled in tiers into a three-dimensional dome",
+   "granules sprinkled on the wires' crossings",
+   "no sheet and no stone"
+  ],
+  "features_zh": [
+   "细小卷丝组成的通透网格，看得穿",
+   "分层垒成立体的穹顶",
+   "丝的交点上撒小金珠",
+   "没有底片、没有石头"
+  ],
+  "principles": [
+   "Build up, do not cut away: the form is piled from wire.",
+   "Lightness and openness show the skill."
+  ],
+  "principles_zh": [
+   "垒起来，不切掉：形是丝堆出来的。",
+   "轻和透显出功夫。"
+  ],
+  "references": [
+   "Chinese leisi (fine piled filigree) from the Tang to the Qing dynasties (tradition reference)"
+  ],
+  "keywords": [
+   "leisi",
+   "fine filigree",
+   "lattice",
+   "granules",
+   "累丝",
+   "垒丝",
+   "镂空"
+  ],
+  "related": [
+   "cn-filigree-inlay",
+   "filigree",
+   "granulation"
+  ],
+  "differs_from": [
+   "against cn-filigree-inlay: an open domed lattice with granules, no stones, petals not filled",
+   "against filigree: piled in tiers into a dome, with granules; not one flat layer of C-scrolls in a frame",
+   "against etruscan-revival: no sheet ground at all"
+  ],
+  "differs_from_zh": [
+   "对花丝镶嵌：通透的穹顶网加金珠，没有石头，花瓣不填",
+   "对花丝：分层垒成穹顶、带金珠；不是框里一层平的 C 形卷丝",
+   "对伊特鲁里亚复兴：完全没有底片"
+  ],
+  "typical": [
+   "hair ornaments, pendants and caged beads 15-40 mm; wire 0.2-0.3 mm, granules 0.3-0.4 mm"
+  ],
+  "typical_zh": [
+   "发饰、15–40 毫米的吊坠和镂空珠；丝 0.2–0.3 毫米，金珠 0.3–0.4 毫米"
+  ],
+  "materials": [
+   "24K or 22K gold, or fine silver gilt"
+  ],
+  "materials_zh": [
+   "24K、22K 金，或鎏金纯银"
+  ]
+ },
+ "piece": {
+  "metal": "24K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 0.4,
+    "holes": "open",
+    "width": 0.4
+   },
+   {
+    "move": "wire_scrolls",
+    "wire": 0.22,
+    "frame": "double"
+   },
+   {
+    "move": "grain_lines",
+    "pattern": "rings",
+    "bead": 0.32
+   },
+   {
+    "move": "grain_lines",
+    "pattern": "edge",
+    "bead": 0.3
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "straight_share",
+    "max": 0.19,
+    "what": "rounded: flat faces at most 0.19",
+    "what_zh": "圆润：平面 ≤ 0.19"
+   },
+   {
+    "measure": "open_share",
+    "min": 0.49,
+    "what": "open: at least 0.49 of the outline seen through",
+    "what_zh": "通透：外轮廓里 ≥ 0.49 看得穿"
+   },
+   {
+    "measure": "bead_share",
+    "min": 0.3,
+    "what": "beads cover at least 0.3 of the front",
+    "what_zh": "珠占正面 ≥ 0.3"
+   }
+  ]
+ }
+}

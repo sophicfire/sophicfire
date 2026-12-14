@@ -1,0 +1,49 @@
+{
+ "id": "art-smith",
+ "hash": "b24ddc35f5990b59",
+ "name": "After Art Smith (principles)",
+ "name_zh": "参考 Art Smith（原则）",
+ "kind": "style",
+ "metal": "Brass",
+ "passed": 16,
+ "total": 16,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 2.25,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 1.3999999999999999,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 1.49,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 20.260000000000002,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 0.25
+}

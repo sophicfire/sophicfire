@@ -1,0 +1,329 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "i-m-pei",
+  "parent": "neo-modern",
+  "about": {
+    "name": "I. M. Pei",
+    "name_zh": "贝聿铭",
+    "aliases": [
+      "Pei",
+      "IM Pei",
+      "I.M. Pei",
+      "Ieoh Ming Pei",
+      "贝聿铭",
+      "贝氏"
+    ],
+    "period": "1955-2008",
+    "region": "United States, Europe, Asia",
+    "summary": "Pure geometric solids, sharp triangles and squares, clad in tight pale stone, cut by a few deep openings, with a skylit atrium under a glass space frame.",
+    "summary_zh": "纯粹的几何体，锐利的三角形和方形，紧密的浅色石材贴面，开几道深洞口，中间是玻璃空间网架下的天光中庭。",
+    "differs": "Pure geometric solids in tight pale stone, a corner cut to a knife edge, few deep openings and a skylit atrium under a glass frame. Against Botta there is no slot and no stripe, the prism stays whole and smooth; against Rossi the openings are few and large, not a grid.",
+    "differs_zh": "纯几何实体，贴得很紧的浅色石材，一角切成刀刃，少数深洞口，中间一个玻璃网架下的天光中庭。和博塔比，没有缝、没有条纹，棱柱完整光滑；和罗西比，洞口少而大，不是网格。",
+    "principles": [
+      "Geometry first: the square and the triangle decide plan and mass, the corner is sharpened to an edge.",
+      "Light is the material of the interior: a great skylit court under a glass space frame.",
+      "One fine stone, cut and jointed with great precision, for the whole building.",
+      "Fit the site and its history: a new form that keeps the old axis, scale or roofline."
+    ],
+    "architects": [
+      "I. M. Pei",
+      "Pei Cobb Freed & Partners",
+      "Henry N. Cobb"
+    ],
+    "keywords": [
+      "pei",
+      "i. m. pei",
+      "im pei",
+      "louvre pyramid",
+      "east building",
+      "bank of china tower",
+      "贝聿铭",
+      "卢浮宫金字塔",
+      "国家美术馆东馆",
+      "中银大厦",
+      "苏州博物馆"
+    ],
+    "related": [
+      "neo-modern",
+      "modernist",
+      "minimalism",
+      "high-tech"
+    ],
+    "works": [
+      {
+        "name": "Everson Museum of Art",
+        "year": "1968",
+        "place": "Syracuse",
+        "features": [
+          "Four cantilevered concrete gallery blocks of bush-hammered aggregate around a central skylit court"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "bush-hammered concrete",
+              "colour": "#a49c8e"
+            }
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 1,
+                "depth": 4.0,
+                "sides": "S N"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stacked_cantilevers",
+                "name": "concrete boxes cantilevered over the base",
+                "mode": "cross",
+                "every": 1,
+                "shift": 4.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "National Gallery of Art, East Building",
+        "year": "1978",
+        "place": "Washington, D.C.",
+        "features": [
+          "Two triangles cut from a trapezoid site, pink marble walls meeting at a knife-edge corner, a skylit atrium under a triangular space frame"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "carve",
+                "corner": "SE",
+                "width": 10,
+                "depth": 10,
+                "from": 0,
+                "to": -1
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "cut_corner",
+                "name": "a triangular plan's knife edge",
+                "corner": "SE",
+                "size": 0.45
+              },
+              {
+                "op": "atrium",
+                "name": "a glass space-frame atrium",
+                "size": 0.45
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Louvre Pyramid",
+        "year": "1989",
+        "place": "Paris",
+        "features": [
+          "A glass pyramid on a fine steel cable net in the middle of the palace court, smaller pyramids and pools around it, the entrance hall below ground"
+        ]
+      },
+      {
+        "name": "Bank of China Tower",
+        "year": "1990",
+        "place": "Hong Kong",
+        "features": [
+          "A glass tower of four triangular shafts stopping at different heights, the cross bracing drawn on the skin in metal"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.9
+          },
+          "materials": {
+            "wall": {
+              "name": "blue-grey glass",
+              "colour": "#4f6070"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "diagonal bracing drawn on the glass",
+                "orientation": "crossed",
+                "spacing": 6,
+                "size": 0.4,
+                "offset": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Suzhou Museum",
+        "year": "2006",
+        "place": "Suzhou",
+        "features": [
+          "White walls and dark grey stone roofs in sharp geometric shapes around a water garden, rock shapes cut from stone slices on a white wall"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 10
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 10
+          },
+          "roof": {
+            "type": "hip",
+            "pitch": 30,
+            "overhang": 0.2
+          },
+          "materials": {
+            "wall": {
+              "name": "white render",
+              "colour": "#f4f3ef"
+            },
+            "roof": {
+              "name": "dark grey granite",
+              "colour": "#4a4d51"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "a garden court",
+                "size": 0.4
+              },
+              {
+                "op": "folded_roof",
+                "name": "folded geometric roofs",
+                "folds": 4,
+                "rise": 2.5,
+                "skew": 0.3,
+                "overhang": 0.2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs and interviews with Pei (principles only)",
+      "General histories of modern architecture (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 6.0,
+    "window_shape": 2.0,
+    "ratios": [
+      "1:1",
+      "root2"
+    ]
+  },
+  "massing": {
+    "section": "atrium",
+    "ops": []
+  },
+  "composition": {
+    "entry": "recess double",
+    "window": "punched",
+    "window_ratio": 0.18,
+    "corners": "solid",
+    "ends": "solid",
+    "vertical_align": true
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "skylight"
+    ],
+    "_gaps": [
+      "triangular plans and knife-edge corners",
+      "glass pyramid",
+      "glass space-frame atrium roof"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "pale pink limestone",
+      "colour": "#e2d4c4"
+    },
+    "frame": {
+      "name": "grey aluminium",
+      "colour": "#9a9d9f"
+    },
+    "plinth": {
+      "name": "pale granite paving",
+      "colour": "#c9c2b6"
+    },
+    "prompt": "pure geometric volumes clad in pale pink stone, a knife-edge corner, a few deep openings, a glass space-frame skylight, clear sky"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.3,
+    "plinth_margin": 6.0
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "smooth stone solids",
+        "what_zh": "光滑的石材实体"
+      },
+      {
+        "measure": "reveal_depth",
+        "min": 0.3,
+        "what": "a few openings set deep",
+        "what_zh": "少数洞口退得深"
+      },
+      {
+        "measure": "opening_variety",
+        "max": 0.1,
+        "what": "openings all alike",
+        "what_zh": "洞口一样"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat tops",
+        "what_zh": "平顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "cut_corner",
+        "name": "a corner cut to a knife edge",
+        "corner": "SE",
+        "size": 0.4
+      },
+      {
+        "op": "atrium",
+        "name": "a skylit atrium under a glass frame",
+        "size": 0.4
+      },
+      {
+        "op": "deep_openings",
+        "name": "a few deep openings",
+        "shape": "tall",
+        "size": 2.0,
+        "spacing": 8,
+        "wall": 0.5
+      }
+    ]
+  }
+}

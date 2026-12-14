@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Arc by start, end and a point on it: a blue arc with control points at both ends and one on top -->
+  <path d="M4 17 A8 8 0 0 1 20 17" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <rect x="2" y="15" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="18" y="15" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="10" y="7" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

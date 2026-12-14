@@ -1,0 +1,44 @@
+{
+ "id": "n_subd_04_to_nurbs",
+ "category": "subd",
+ "source": "new (batch 30)",
+ "prompt": "Make a SubD box from 0,0,0 to 20,20,20 with 2 x 2 x 2 faces and turn it into a NURBS polysurface (only the polysurface left).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size_range": [
+     [
+      15,
+      20.1
+     ],
+     [
+      15,
+      20.1
+     ],
+     [
+      15,
+      20.1
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=2 YFaces=2 ZFaces=2 0,0,0 20,20,0 20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ToNURBS DeleteInput=Yes"
+ ]
+}

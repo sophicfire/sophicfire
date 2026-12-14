@@ -1,0 +1,87 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "bezel-pendant",
+ "about": {
+  "name": "Bezel pendant",
+  "name_zh": "包镶吊坠",
+  "kind": "type",
+  "group": "other-types",
+  "aliases": [
+   "bezel pendant",
+   "collet pendant",
+   "包镶吊坠",
+   "单石吊坠"
+  ],
+  "summary": "One oval stone closed in a rim of metal, hung from a bail.",
+  "summary_zh": "一颗椭圆石头被一圈金属包住，挂在扣头下。",
+  "features": [
+   "a rim of metal closes all round the stone",
+   "no claws",
+   "one stone, a bail above"
+  ],
+  "features_zh": [
+   "一圈金属把石头整个包住",
+   "没有爪",
+   "一颗石头，上面一个扣头"
+  ],
+  "keywords": [
+   "bezel",
+   "collet",
+   "pendant",
+   "包镶"
+  ],
+  "related": [
+   "stud",
+   "drop"
+  ],
+  "differs_from": [
+   "against stud: one piece hung from a bail, the stone in a closed rim, not claws",
+   "against drop: no stone above, one rim only"
+  ]
+ },
+ "piece": {
+  "on": "pendant",
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "centre",
+    "cut": "Oval",
+    "size": 8,
+    "length": 10.5,
+    "setting": "bezel",
+    "rise": 0.0
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "bezels",
+    "min": 1,
+    "what": "the stone sits in a closed rim",
+    "what_zh": "石头在一圈包边里"
+   },
+   {
+    "measure": "prongs",
+    "max": 0,
+    "what": "no claws",
+    "what_zh": "没有爪"
+   },
+   {
+    "measure": "stone_count",
+    "min": 1,
+    "max": 1,
+    "what": "one stone",
+    "what_zh": "一颗石头"
+   },
+   {
+    "measure": "units",
+    "max": 1,
+    "what": "one piece",
+    "what_zh": "单件"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Plan: the gridded plane square on, facing you -->
+  <rect x="4" y="4" width="16" height="16" fill="#1F6FEB" fill-opacity="0.15" stroke="#1F6FEB" stroke-width="1.2"/><path d="M4 9.3 H20 M4 14.6 H20 M9.3 4 V20 M14.6 4 V20" stroke="#1F6FEB" stroke-width="0.6" stroke-opacity="0.7"/><path d="M4 20 H17" stroke="#D64045" stroke-width="1.6"/><path d="M4 20 V7" stroke="#1E9650" stroke-width="1.6"/>
+</svg>

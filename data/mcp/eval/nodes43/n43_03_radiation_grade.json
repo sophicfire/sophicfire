@@ -1,0 +1,65 @@
+{
+ "id": "n43_03_radiation_grade",
+ "budget": 3,
+ "time_limit": 900,
+ "prompt": "只用节点（MCP 的 nodes 工具）做，单位按米。一座塔是网格盒子 12 × 12 × 36 米，分 4 × 4 × 12 格。算它每块面一年的太阳辐射（上海：北纬 31.2、东经 121.5、东八区；没有气象文件），给每块面写一个整数属性 grade：辐射不超过 400 kWh/m² 是 0，不超过 800 是 1，超过 800 是 2；最后按 grade 给塔上色预览。",
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "tower",
+      "kind": "mesh.box",
+      "set": {
+       "X": 12,
+       "Y": 12,
+       "Z": 36,
+       "X Count": 4,
+       "Y Count": 4,
+       "Z Count": 12
+      }
+     },
+     {
+      "name": "rad",
+      "kind": "env.radiation_faces",
+      "set": {
+       "Latitude": 31.2,
+       "Longitude": 121.5,
+       "Time Zone": 8
+      }
+     },
+     {
+      "name": "grade",
+      "kind": "attr.code",
+      "set": {
+       "Domain": "face",
+       "Code": "@grade:integer = 0\nif @radiation > 400 { @grade = 1 }\nif @radiation > 800 { @grade = 2 }"
+      }
+     },
+     {
+      "name": "show",
+      "kind": "attr.colour",
+      "set": {
+       "Name": "grade"
+      }
+     }
+    ],
+    "links": [
+     "tower.Mesh -> rad.Mesh",
+     "rad.Mesh -> grade.Geometry",
+     "grade.Geometry -> show.Geometry"
+    ]
+   }
+  }
+ ],
+ "category": "nodes43",
+ "source": "card 43D (docs/commands/batch43_plan.md)",
+ "setup": [],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ]
+}

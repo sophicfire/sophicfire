@@ -1,0 +1,336 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Frank Lloyd Wright's late period. Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "frank-lloyd-wright-late",
+  "parent": "organic",
+  "about": {
+    "name": "Frank Lloyd Wright, late period (cantilevers and spirals)",
+    "name_zh": "弗兰克·劳埃德·赖特后期（悬挑与螺旋）",
+    "aliases": [
+      "late Wright",
+      "Frank Lloyd Wright late period",
+      "赖特后期",
+      "赖特晚期"
+    ],
+    "period": "1935-1959",
+    "region": "United States",
+    "summary": "Concrete terraces cantilevered from stone cores over water, streamlined brick bands with glass tubing, tall mushroom columns, spirals, circles and hexagons.",
+    "summary_zh": "混凝土平台从石砌核心挑出到水面上，流线型的砖带配玻璃管带窗，细高的蘑菇柱，螺旋、圆和六边形。",
+    "differs": "Floors cantilevered as concrete trays from a stone core, rising past each other; ledges run far out and the roof is flat. Against the Prairie and Usonian houses the eaves are gone: what reaches out is the floor itself, and the core is rough layered stone.",
+    "differs_zh": "楼板像混凝土托盘一样从石材核心挑出，彼此错开上升；挑台伸得很远，屋顶是平的。和草原、美国风住宅比，没有出檐：伸出去的是楼板本身，核心是粗糙的叠层石。",
+    "principles": [
+      "Cantilever from a core like branches from a trunk: the floors reach out, the corners open.",
+      "One continuous form: ramps, curves and spirals instead of stacked boxes.",
+      "Geometry as a seed: circles, triangles and hexagons generate whole buildings.",
+      "Light from above and through glass bands; Cherokee red as the signature colour."
+    ],
+    "architects": [
+      "Frank Lloyd Wright"
+    ],
+    "keywords": [
+      "late wright",
+      "guggenheim",
+      "johnson wax",
+      "price tower",
+      "mushroom columns",
+      "cherokee red",
+      "赖特后期",
+      "古根海姆",
+      "约翰逊制蜡公司",
+      "蘑菇柱"
+    ],
+    "related": [
+      "frank-lloyd-wright",
+      "organic",
+      "frank-lloyd-wright-usonian",
+      "streamline-moderne"
+    ],
+    "works": [
+      {
+        "name": "Fallingwater",
+        "year": "1939",
+        "place": "Mill Run, Pennsylvania",
+        "features": [
+          "Pale concrete terraces cantilevered over a waterfall from a core of rough layered stone, glass between them"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 1,
+                "depth": 4.0,
+                "sides": "S E"
+              },
+              {
+                "op": "stagger",
+                "every": 1,
+                "shift": 2.5
+              }
+            ]
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.35,
+            "overhang": 0
+          },
+          "materials": {
+            "wall": {
+              "name": "rough layered sandstone",
+              "colour": "#8f846f"
+            },
+            "slab": {
+              "name": "ochre concrete",
+              "colour": "#e3d6b4"
+            }
+          },
+          "site": {
+            "grounding": "flush",
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "terraces cantilevered over the water",
+                "depth": 3.5,
+                "thickness": 0.5
+              },
+              {
+                "op": "service_towers",
+                "name": "a stone chimney core",
+                "placement": "ends",
+                "count": 1,
+                "size": 4,
+                "rise": 3
+              },
+              {
+                "op": "layered_courses",
+                "name": "rough layered stone",
+                "spacings": [
+                  0.1,
+                  0.35
+                ],
+                "depth": 0.05
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Johnson Wax Headquarters",
+        "year": "1939",
+        "place": "Racine, Wisconsin",
+        "features": [
+          "Rounded brick walls with bands of glass tubing, a hall of tall slender mushroom columns under a glowing ceiling"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.2,
+            "corners": "solid"
+          },
+          "materials": {
+            "wall": {
+              "name": "Cherokee red brick",
+              "colour": "#a24b35"
+            },
+            "base": {
+              "name": "red brick",
+              "colour": "#93432f"
+            }
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "bands of glass tubing",
+                "height": 0.9,
+                "width": 0.9,
+                "at": "top"
+              },
+              {
+                "op": "brick_bond",
+                "name": "Cherokee red brick",
+                "bond": "stretcher",
+                "course": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Solomon R. Guggenheim Museum",
+        "year": "1959",
+        "place": "New York",
+        "features": [
+          "A white spiral widening as it rises, a continuous ramp inside around a top-lit void"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.1
+          },
+          "materials": {
+            "wall": {
+              "name": "white painted concrete",
+              "colour": "#ece9e1"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "a thin slot of glass",
+                "height": 0.4,
+                "width": 0.95
+              },
+              {
+                "op": "floor_ledges",
+                "name": "a band of the ramp on each floor",
+                "depth": 0.8,
+                "thickness": 1.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Price Tower",
+        "year": "1956",
+        "place": "Bartlesville, Oklahoma",
+        "features": [
+          "A tower whose floors cantilever from four inner walls like branches from a trunk, copper louvres and green copper panels"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "plan": {
+            "type": "point"
+          },
+          "materials": {
+            "wall": {
+              "name": "patinated copper panels",
+              "colour": "#5f8a78"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "floors cantilevered from the core",
+                "depth": 1.5,
+                "thickness": 0.3
+              },
+              {
+                "op": "louvres",
+                "name": "copper fins",
+                "orientation": "vertical",
+                "spacing": 1.2,
+                "depth": 0.5
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Wright's own published writings (principles only)",
+      "Histories of mid-century American architecture"
+    ]
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "cantilever",
+        "storeys": 1,
+        "depth": 3.5,
+        "sides": "S"
+      },
+      {
+        "op": "stagger",
+        "every": 1,
+        "shift": 2.5
+      }
+    ]
+  },
+  "elements": {
+    "_gaps": [
+      "spiral ramp volume",
+      "dendriform mushroom columns",
+      "glass tube clerestory bands",
+      "circle and hexagon based plans"
+    ]
+  },
+  "materials": {
+    "frame": {"name": "Cherokee red steel", "colour": "#8a2f1f"},
+    "wall": {"name": "rough layered sandstone", "colour": "#8f846f"},
+    "slab": {"name": "ochre concrete", "colour": "#e3d6b4"},
+    "prompt": "late Frank Lloyd Wright, pale ochre concrete terraces cantilevered from rough layered stone over water, Cherokee red window frames, autumn woods"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "cantilever",
+        "min": 2.5,
+        "what": "floors cantilevered far out",
+        "what_zh": "楼板远远悬挑"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat roofs",
+        "what_zh": "平屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1.5,
+        "what": "the trays run past the walls",
+        "what_zh": "托盘伸出墙外"
+      },
+      {
+        "measure": "window_wide",
+        "min": 2,
+        "what": "long bands of glass between the trays",
+        "what_zh": "托盘之间长条的玻璃"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "floor_ledges",
+        "name": "concrete trays cantilevered from the core",
+        "depth": 3.0,
+        "thickness": 0.5
+      },
+      {
+        "op": "service_towers",
+        "name": "a stone core rising over the roof",
+        "placement": "ends",
+        "count": 1,
+        "size": 4.5,
+        "rise": 3.0
+      },
+      {
+        "op": "layered_courses",
+        "name": "rough stone in thin layers",
+        "spacings": [
+          0.1,
+          0.35
+        ],
+        "depth": 0.05
+      }
+    ]
+  }
+}

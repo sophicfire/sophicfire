@@ -1,0 +1,95 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "streamline-moderne",
+  "parent": "neutral",
+  "about": {
+    "name": "Streamline Moderne",
+    "name_zh": "流线型现代",
+    "period": "c. 1930 - 1945",
+    "region": "United States, Europe, coastal resorts",
+    "summary": "Smooth white rendered bodies with rounded corners, horizontal speed lines, bands of windows wrapping the curves, portholes and glass block.",
+    "summary_zh": "平滑的白色抹灰体，圆角，水平的速度线，绕过圆角的带形窗，舷窗和玻璃砖。",
+    "principles": [
+      "The look of speed: aerodynamic curves borrowed from ships, trains and aircraft.",
+      "Horizontal emphasis: long ledges, thin bands, three parallel speed lines.",
+      "Rounded corners with windows bending round them; flat roofs with railings like a ship's deck.",
+      "Smooth white or pastel render, chrome, glass block; ornament reduced to lines."
+    ],
+    "architects": ["Erich Mendelsohn", "Serge Chermayeff", "Wurdeman and Becket", "Henry Hohauser", "Robert Derrah"],
+    "keywords": [
+      "streamline",
+      "streamline moderne",
+      "ocean liner",
+      "rounded corner",
+      "glass block",
+      "miami beach",
+      "流线型",
+      "流线型现代",
+      "圆角",
+      "玻璃砖",
+      "邮轮风格"
+    ],
+    "related": ["art-deco", "modernist"],
+    "works": [
+      {
+        "name": "De La Warr Pavilion",
+        "year": "1935",
+        "place": "Bexhill-on-Sea, England",
+        "features": ["long horizontal white bands facing the sea", "a fully glazed semicircular stair tower"]
+      },
+      {
+        "name": "Pan-Pacific Auditorium (facade)",
+        "year": "1935",
+        "place": "Los Angeles, USA",
+        "features": ["four tall rounded fins with flagpoles", "horizontal banding"]
+      },
+      {
+        "name": "Coca-Cola Bottling Plant",
+        "year": "1936-1937",
+        "place": "Los Angeles, USA",
+        "features": ["an older factory dressed as an ocean liner", "portholes, rails and a bridge deck"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.8,
+    "typical_height": 3.1,
+    "top_height": 3.0,
+    "wall": 0.3,
+    "ratios": ["golden"]
+  },
+  "composition": {
+    "entry": "canopy",
+    "entry_reach": 2.4,
+    "tripartite": false,
+    "string_course": false,
+    "cornice": 0.35,
+    "cornice_height": 0.2,
+    "symmetry": false,
+    "vertical_align": true,
+    "corners": "window",
+    "window": "ribbon",
+    "window_ratio": 0.38
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.6,
+    "list": ["cantilever"],
+    "_gaps": ["rounded corners (plans keep their corners)", "speed lines", "portholes", "glass block"]
+  },
+  "roof": {
+    "edge": "coping",
+    "type": "flat",
+    "parapet": 0.9
+  },
+  "materials": {
+    "wall": {"name": "smooth white render", "colour": "#f4f2ec"},
+    "base": {"name": "render", "colour": "#ece8de"},
+    "trim": {"name": "pastel aqua render", "colour": "#9fd0c8"},
+    "frame": {"name": "chrome steel", "colour": "#a9afb2"},
+    "canopy": {"name": "white concrete", "colour": "#f0eee8"},
+    "prompt": "Streamline Moderne building, rounded white corners, horizontal bands of windows, aqua trim, palm trees, Miami sun"
+  }
+}

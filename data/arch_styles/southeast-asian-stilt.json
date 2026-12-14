@@ -1,0 +1,162 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "southeast-asian-stilt",
+  "parent": "neutral",
+  "about": {
+    "name": "South-East Asian stilt houses",
+    "name_zh": "东南亚高脚屋",
+    "period": "traditional, still built",
+    "region": "Thailand, Malaysia, Indonesia, the Philippines, Cambodia, Yunnan (Dai)",
+    "summary": "Timber houses raised on posts above flood and damp, with steep overhanging roofs of thatch or tile, walls of plank or woven bamboo, open verandas and gables with crossed finials.",
+    "summary_zh": "架在柱子上避开洪水和潮气的木房子，陡而出挑大的茅草或瓦顶，木板或竹编的墙，开敞的前廊，山墙顶有交叉的博风。",
+    "principles": [
+      "Lift the floor: ventilation underneath, safety from floods and animals, a shaded work space below.",
+      "Steep roofs shed monsoon rain; deep overhangs shade the walls; gaps and lattices let air through.",
+      "Light materials: hardwood posts, plank or bamboo walls, thatch, palm leaf or tile.",
+      "Expandable by adding units: verandas, kitchen and sleeping blocks joined by platforms.",
+      "Gable ends are marked by crossed or upswept finials (Thai kalae, Minangkabau horns, Toraja boats)."
+    ],
+    "architects": [],
+    "keywords": [
+      "stilt house",
+      "kampung",
+      "rumah",
+      "thai house",
+      "dai bamboo house",
+      "minangkabau",
+      "toraja",
+      "nipa hut",
+      "高脚屋",
+      "干栏",
+      "傣族竹楼",
+      "马来屋",
+      "泰式"
+    ],
+    "related": ["diaojiaolou", "qilou"],
+    "works": [
+      {
+        "name": "Jim Thompson House",
+        "year": "1959",
+        "place": "Bangkok, Thailand",
+        "features": ["six traditional teak houses joined on stilts", "steep tiled roofs with curved gable finials"]
+      },
+      {
+        "name": "Rumah gadang (Minangkabau houses)",
+        "year": "traditional",
+        "place": "West Sumatra, Indonesia",
+        "features": ["sweeping saddle roofs rising to horn-like points", "carved painted walls"]
+      },
+      {
+        "name": "Dai bamboo houses",
+        "year": "traditional",
+        "place": "Xishuangbanna, Yunnan",
+        "features": ["a stilted bamboo and timber house with a big hip-and-gable roof", "an open veranda and drying deck"]
+      }
+    ],
+    "sources": ["General surveys of East, South-East and South Asian architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 2.6,
+    "typical_height": 2.8,
+    "top_height": 2.8,
+    "wall": 0.1,
+    "window_shape": 1.0
+  },
+  "massing": {
+    "ops": [{"op": "pilotis", "storeys": 1, "depth": 1.5}]
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "lattice",
+    "window_ratio": 0.35,
+    "sill": 0.6
+  },
+  "elements": {
+    "balconies": "all",
+    "balcony_depth": 1.5,
+    "canopy": 0,
+    "column": 0.25,
+    "list": ["timber-battens"],
+    "_gaps": [
+      "crossed gable finials",
+      "thatch and palm leaf roofs",
+      "saddle-shaped (curved ridge) roofs",
+      "woven bamboo walls"
+    ]
+  },
+  "roof": {
+    "type": "hip-and-gable",
+    "pitch": 45,
+    "overhang": 1.4,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {"name": "teak planks", "colour": "#7d5534"},
+    "base": {"name": "timber", "colour": "#6e4a2d"},
+    "trim": {"name": "teak", "colour": "#6a4529"},
+    "column": {"name": "hardwood posts", "colour": "#5f4027"},
+    "frame": {"name": "teak", "colour": "#5a3a22"},
+    "roof": {"name": "palm thatch and clay tile", "colour": "#7a5a3a"},
+    "balcony": {"name": "teak deck", "colour": "#80583a"},
+    "slab": {"name": "timber floor", "colour": "#8a6342"},
+    "prompt": "teak stilt house with steep roofs and carved gable finials, palms, monsoon clouds, warm humid light"
+  },
+  "site": {
+    "grounding": "pilotis",
+    "terrain": "waterside"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "pilotis",
+        "min": 0.3,
+        "what": "raised on posts",
+        "what_zh": "架在柱上"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 35,
+        "what": "a steep roof",
+        "what_zh": "陡屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1,
+        "what": "a big overhanging roof",
+        "what_zh": "大出檐"
+      },
+      {
+        "measure": "storeys",
+        "max": 2,
+        "what": "one living floor over the posts",
+        "what_zh": "柱上一层住人"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 2,
+    "storeys_max": 2,
+    "size_min": 6,
+    "size_max": 14,
+    "what": "one timber living floor over an open storey of posts",
+    "what_zh": "一层柱子架空，上面一层木房"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_eaves",
+        "name": "steep overhanging eaves",
+        "depth": 1.4,
+        "thickness": 0.2
+      }
+    ]
+  }
+}

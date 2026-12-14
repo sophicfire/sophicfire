@@ -1,0 +1,516 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_y"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_x"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_y"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "surface"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "u_count"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 908,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "v_count"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "cells.corners",
+   "x": 780,
+   "y": 458,
+   "values": {
+    "Diamond": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "cells"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "tree.merge",
+   "x": 1040,
+   "y": 1216,
+   "mods": {
+    "in": {
+     "A": [
+      "graft"
+     ],
+     "B": [
+      "graft"
+     ],
+     "C": [
+      "graft"
+     ],
+     "D": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "corners"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "crv.polyline",
+   "x": 1300,
+   "y": 1216,
+   "values": {
+    "Closed": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "outline"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "slider",
+   "x": 0,
+   "y": 1816,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.29999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "opening"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "xf.scale",
+   "x": 1560,
+   "y": 1216,
+   "mods": {
+    "in": {
+     "Center": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "inner"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "slider",
+   "x": 0,
+   "y": 1966,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "depth"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "vec.amplitude",
+   "x": 1040,
+   "y": 1366,
+   "mods": {
+    "in": {
+     "Vector": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "out"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "xf.move",
+   "x": 1820,
+   "y": 1216,
+   "props": {
+    "name": "inner_out"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "tree.merge",
+   "x": 2080,
+   "y": 1216,
+   "props": {
+    "name": "sections"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "sf.loft",
+   "x": 2340,
+   "y": 1216,
+   "props": {
+    "name": "frame"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 8,
+   "in": "Surface"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 8,
+   "in": "U Count"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "V Count"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 9,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "B",
+   "to": 9,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "C",
+   "to": 9,
+   "in": "C"
+  },
+  {
+   "from": 8,
+   "out": "D",
+   "to": 9,
+   "in": "D"
+  },
+  {
+   "from": 9,
+   "out": "Tree",
+   "to": 10,
+   "in": "Points"
+  },
+  {
+   "from": 10,
+   "out": "Polyline",
+   "to": 12,
+   "in": "Geometry"
+  },
+  {
+   "from": 8,
+   "out": "Mid",
+   "to": 12,
+   "in": "Center"
+  },
+  {
+   "from": 11,
+   "out": "Value",
+   "to": 12,
+   "in": "Factor"
+  },
+  {
+   "from": 8,
+   "out": "Normal",
+   "to": 14,
+   "in": "Vector"
+  },
+  {
+   "from": 13,
+   "out": "Value",
+   "to": 14,
+   "in": "Length"
+  },
+  {
+   "from": 12,
+   "out": "Geometry",
+   "to": 15,
+   "in": "Geometry"
+  },
+  {
+   "from": 14,
+   "out": "Vector",
+   "to": 15,
+   "in": "Motion"
+  },
+  {
+   "from": 10,
+   "out": "Polyline",
+   "to": 16,
+   "in": "A"
+  },
+  {
+   "from": 15,
+   "out": "Geometry",
+   "to": 16,
+   "in": "B"
+  },
+  {
+   "from": 16,
+   "out": "Tree",
+   "to": 17,
+   "in": "Curves"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Cells",
+   "members": [6, 7, 8],
+   "note": "Diamond cells of the surface: corners A, B, C, D, middle and normal.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Frames",
+   "members": [9, 10, 11, 12, 13, 14, 15, 16, 17],
+   "note": "Each diamond's outline, a copy scaled to 0.3 about its middle and pushed out 2 along the normal; the two lofted.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

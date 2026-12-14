@@ -1,0 +1,118 @@
+{
+ "id": "o_asm_04_stool",
+ "category": "product",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A three-legged stool as separate closed solids: a round seat 350 across and 30 thick, centred on the Z axis, its top at z 450; and three round legs 30 across standing on z 0 and reaching the seat's underside, evenly spaced on one circle round the Z axis, each leg at least 20 in from the seat's edge. Legs touch the seat; nothing overlaps.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 4,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "seat",
+    "min": [
+     -175,
+     -175,
+     420
+    ],
+    "size": [
+     350,
+     350,
+     30
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg",
+    "count": 3,
+    "size": [
+     30,
+     30,
+     420
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "tol": 0.05
+   }
+  ],
+  "patterns": [
+   {
+    "objects": {
+     "kind": "Brep",
+     "size": [
+      30,
+      30,
+      420
+     ],
+     "tol": 0.05
+    },
+    "count": 3,
+    "ring": {
+     "center": [
+      0,
+      0,
+      null
+     ],
+     "radius": [
+      40,
+      140
+     ],
+     "even": true,
+     "tol_deg": 0.5
+    }
+   }
+  ],
+  "gaps": [
+   {
+    "label": "legs carry the seat",
+    "a": {
+     "size": [
+      30,
+      30,
+      420
+     ],
+     "tol": 0.05
+    },
+    "b": {
+     "size": [
+      350,
+      350,
+      30
+     ],
+     "tol": 0.05
+    },
+    "state": "touch",
+    "count": 3
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Cylinder 0,0,420 175 30",
+  "Cylinder 0,130,0 15 420",
+  "Cylinder -112.583302,-65,0 15 420",
+  "Cylinder 112.583302,-65,0 15 420"
+ ],
+ "wrong": [
+  "Cylinder 0,0,420 175 30",
+  "Cylinder 0,150,0 15 420",
+  "Cylinder -129.903811,-75,0 15 420",
+  "Cylinder 129.903811,-75,0 15 420"
+ ]
+}

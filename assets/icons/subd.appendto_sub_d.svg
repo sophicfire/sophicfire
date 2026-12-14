@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AppendtoSubD (grow group): a grey rounded SubD, a mesh square joined onto it filled blue, a blue plus -->
+  <rect x="2" y="5" width="12" height="14" rx="4" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/><rect x="11" y="9" width="9" height="9" fill="#BBD3FB" stroke="#1F6FEB" stroke-width="1.6"/><path d="M19 1.8 V7.2 M16.3 4.5 H21.7" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

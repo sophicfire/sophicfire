@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- EditField: the red-cored field sphere above a falloff ramp (white to red) with a slider knob on it (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <defs><radialGradient id="gEditField" cx="0.42" cy="0.4" r="0.62"><stop offset="0" stop-color="#E8472B" stop-opacity="0.95"/><stop offset="0.55" stop-color="#E8472B" stop-opacity="0.35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/></radialGradient></defs><defs><linearGradient id="gEditRamp" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8472B"/></linearGradient></defs><circle cx="12" cy="8.6" r="6.6" fill="url(#gEditField)" stroke="#17191C" stroke-width="1.1"/><rect x="2.5" y="18" width="19" height="3.2" rx="1.6" fill="url(#gEditRamp)" stroke="#17191C" stroke-width="1"/><rect x="13.2" y="16.4" width="3" height="6.4" rx="0.8" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1"/>
+</svg>

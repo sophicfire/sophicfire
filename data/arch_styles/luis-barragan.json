@@ -1,0 +1,308 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "luis-barragan",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Luis Barragán",
+    "name_zh": "路易斯·巴拉甘",
+    "aliases": [
+      "Barragán",
+      "Barragan",
+      "Luis Barragan",
+      "Luis Ramiro Barragán Morfín",
+      "巴拉甘",
+      "路易斯·巴拉干"
+    ],
+    "period": "1940-1980",
+    "region": "Mexico",
+    "summary": "Tall plain walls of thick render in pink, ochre and violet, almost no windows to the street, roof terraces enclosed by high walls, courts with water troughs and still pools.",
+    "summary_zh": "高大朴素的厚抹灰墙，粉红、赭黄、紫色，向街几乎不开窗，屋顶平台被高墙围起，院子里有水槽和静水池。",
+    "principles": [
+      "Walls make silence: big plain planes, few openings, the street shut out and the sky let in.",
+      "Colour is a material: whole walls in strong earth and flower colours, changing with the light.",
+      "Water, a garden and a hidden court give serenity; you reach them by a turning, dim path.",
+      "Light is let in sparingly, through one large window or a slot, falling on a coloured wall."
+    ],
+    "architects": [
+      "Luis Barragán",
+      "Mathias Goeritz (Satellite Towers)"
+    ],
+    "keywords": [
+      "barragan",
+      "barragán",
+      "luis barragan",
+      "emotional architecture",
+      "pink wall",
+      "cuadra san cristobal",
+      "巴拉甘",
+      "情感建筑",
+      "粉色墙",
+      "圣克里斯托瓦尔马厩"
+    ],
+    "related": [
+      "critical-regionalism",
+      "minimalism",
+      "spanish-colonial",
+      "mediterranean"
+    ],
+    "works": [
+      {
+        "name": "Casa Barragán",
+        "year": "1948",
+        "place": "Mexico City",
+        "features": [
+          "A plain grey-brown street front with a few windows, behind it a tall living room with one large cross-mullioned window to a wild garden, a roof terrace closed by high coloured walls"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "grey-brown render",
+              "colour": "#8f8073"
+            }
+          },
+          "composition": {
+            "window": "S=curtain N=punched E=none W=none",
+            "window_ratio": 0.15
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "a few large square windows",
+                "shape": "square",
+                "size": 2.2,
+                "spacing": 10,
+                "wall": 0.5,
+                "reveal": 0.2
+              },
+              {
+                "op": "courtyard",
+                "name": "a walled patio",
+                "size": 0.4
+              },
+              {
+                "op": "tall_parapet",
+                "name": "roof terrace walled high",
+                "height": 2.8,
+                "openings": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Capuchinas Chapel",
+        "year": "1960",
+        "place": "Tlalpan",
+        "features": [
+          "A small convent chapel behind a plain wall, a court with a still water mirror, inside warm golden light from hidden openings and a gilded lattice screen"
+        ]
+      },
+      {
+        "name": "Cuadra San Cristóbal",
+        "year": "1968",
+        "place": "Los Clubes, Mexico City",
+        "features": [
+          "Stables and a house among free-standing walls in pink, magenta and earth red, a big pool fed by a spout from a high wall"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "plan": {
+            "type": "free"
+          },
+          "materials": {
+            "wall": {
+              "name": "magenta render",
+              "colour": "#c1446d"
+            }
+          },
+          "site": {
+            "terrain": "flat"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "a few large square windows",
+                "shape": "square",
+                "size": 2.2,
+                "spacing": 10,
+                "wall": 0.5,
+                "reveal": 0.2
+              },
+              {
+                "op": "wall_plates",
+                "name": "free-standing coloured walls",
+                "mode": "freestanding",
+                "count": 5,
+                "height": 1.4,
+                "offset": 3,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Casa Gilardi",
+        "year": "1976",
+        "place": "Mexico City",
+        "features": [
+          "A narrow city house behind a pink street wall, a yellow corridor of light slots leading to an indoor pool with a free-standing red column"
+        ]
+      }
+    ],
+    "sources": [
+      "Luis Barragán's own published writings and interviews (principles only)",
+      "Monographs on Barragán (principles only)"
+    ],
+    "differs": "Tall free-standing walls as high as the house or higher, thick coloured render, a walled patio and a roof terrace closed by high walls, almost no windows; Siza's walls are low and white and lead the eye out, Correa's tall walls frame open-to-sky rooms round a court in sandstone or whitewash, Ando's walls are grey concrete with slits.",
+    "differs_zh": "独立的高墙，和房子一样高甚至更高，厚的彩色抹灰，围墙内的院子，屋顶平台被高墙围住，几乎不开窗；西扎的墙是低的白墙、把视线引出去，柯里亚的高墙围着向天开敞的房间、用砂岩或白灰，安藤的墙是带光缝的灰色混凝土。"
+  },
+  "proportion": {
+    "bay": 4.0,
+    "window_shape": 1.0,
+    "wall": 0.6
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "depth": 7
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=punched E=none W=none N=punched",
+    "window_ratio": 0.1,
+    "base_storeys": 0,
+    "base_projection": 0
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "light-slot",
+      "roof-terrace"
+    ],
+    "_gaps": [
+      "free-standing coloured screen walls",
+      "water troughs and spouts",
+      "large cross-mullioned window"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.6
+  },
+  "materials": {
+    "wall": {
+      "name": "rose-pink lime render",
+      "colour": "#d77c8b"
+    },
+    "base": {
+      "name": "earth red render",
+      "colour": "#a9503e"
+    },
+    "trim": {
+      "name": "ochre yellow render",
+      "colour": "#e0a531"
+    },
+    "frame": {
+      "name": "dark timber",
+      "colour": "#4a3526"
+    },
+    "plinth": {
+      "name": "volcanic stone paving",
+      "colour": "#5b5550"
+    },
+    "roof": {
+      "name": "terracotta tile terrace",
+      "colour": "#b8704f"
+    },
+    "prompt": "tall plain walls of thick render in pink, ochre and violet, almost no windows, a still pool and a water trough, jacaranda, strong Mexican sun and deep shadow"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_beyond_mass",
+        "min": 1,
+        "what": "free-standing coloured walls extend beyond the house",
+        "what_zh": "独立的彩色墙伸出房子"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.15,
+        "what": "big blank walls, few windows",
+        "what_zh": "大面实墙，窗很少"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.1,
+        "what": "a walled patio open to the sky",
+        "what_zh": "围墙内露天的院子"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "flat roofs behind parapets",
+        "what_zh": "女儿墙后的平屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.2,
+        "what": "no eaves at the roof's edge",
+        "what_zh": "无出檐"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "court_share": 0.3,
+    "size_min": 12,
+    "size_max": 40,
+    "what": "walled houses of one to three storeys round a patio",
+    "what_zh": "一到三层、围墙内围着院子的房子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "a few large square windows",
+        "shape": "square",
+        "size": 2.2,
+        "spacing": 10,
+        "wall": 0.5,
+        "reveal": 0.2
+      },
+      {
+        "op": "courtyard",
+        "name": "a walled patio",
+        "size": 0.4
+      },
+      {
+        "op": "wall_plates",
+        "name": "free-standing coloured walls",
+        "mode": "freestanding",
+        "count": 3,
+        "height": 1.15,
+        "offset": 3,
+        "thickness": 0.4
+      },
+      {
+        "op": "tall_parapet",
+        "name": "roof terrace walled high",
+        "height": 2.8,
+        "openings": 0
+      }
+    ]
+  }
+}

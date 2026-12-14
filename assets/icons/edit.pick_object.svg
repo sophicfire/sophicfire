@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Status bar, pick mode Object (key 0): the whole box picked, filled blue (card 77R) -->
+  <path d="M12 2.5 L21 7.2 V16.8 L12 21.5 L3 16.8 V7.2 Z" fill="#1F6FEB" fill-opacity="0.35" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/><path d="M3 7.2 L12 12 L21 7.2 M12 12 V21.5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,881 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "origin"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "base"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.rect",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "X Size": [
+     {
+      "n": 20
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 40
+     }
+    ]
+   },
+   "props": {
+    "name": "plan_box"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "pop.2d",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Seed": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "spots"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 3.2000000000000002
+     }
+    ]
+   },
+   "props": {
+    "name": "r_min"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 5.9000000000000004
+     }
+    ]
+   },
+   "props": {
+    "name": "r_max"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "list.length",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "spot_count"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "math.random",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Seed": [
+     {
+      "i": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "radii"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "crv.circle",
+   "x": 1560,
+   "y": 0,
+   "props": {
+    "name": "circles"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "x.region_union",
+   "x": 1820,
+   "y": 0,
+   "props": {
+    "name": "plan"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "slider",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "height"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 908,
+   "props": {
+    "name": "up"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "xf.move",
+   "x": 2080,
+   "y": 758,
+   "props": {
+    "name": "raised"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "sf.boundary",
+   "x": 2340,
+   "y": 758,
+   "props": {
+    "name": "roof_face"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "mesh.from_brep",
+   "x": 2600,
+   "y": 758,
+   "values": {
+    "Density": [
+     {
+      "i": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "roof_mesh"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "mesh.tri_remesh",
+   "x": 2860,
+   "y": 758,
+   "values": {
+    "Iterations": [
+     {
+      "i": 10
+     }
+    ],
+    "Length": [
+     {
+      "n": 1.2
+     }
+    ]
+   },
+   "props": {
+    "name": "roof_fine"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "phys.meshsprings",
+   "x": 3120,
+   "y": 758,
+   "values": {
+    "Factor": [
+     {
+      "n": 0.80000000000000004
+     }
+    ],
+    "Strength": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "springs"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "slider",
+   "x": 0,
+   "y": 1508,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.14000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "lift"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 1058,
+   "props": {
+    "name": "lift_v"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "phys.load",
+   "x": 3120,
+   "y": 908,
+   "props": {
+    "name": "push"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "phys.anchor",
+   "x": 3380,
+   "y": 758,
+   "values": {
+    "Strength": [
+     {
+      "n": 10000
+     }
+    ]
+   },
+   "props": {
+    "name": "hold"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "phys.show",
+   "x": 3120,
+   "y": 1058,
+   "props": {
+    "name": "show"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "phys.solver",
+   "x": 3640,
+   "y": 758,
+   "mods": {
+    "in": {
+     "Goals": [
+      "flatten"
+     ],
+     "Goals 2": [
+      "flatten"
+     ],
+     "Goals 3": [
+      "flatten"
+     ],
+     "Goals 4": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "solver"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "mesh.loop",
+   "x": 3900,
+   "y": 1816,
+   "values": {
+    "Level": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "roof_loop"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "slider",
+   "x": 0,
+   "y": 2716,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.29999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "frame_w"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "mesh.frame",
+   "x": 4160,
+   "y": 1816,
+   "values": {
+    "By Ratio": [
+     {
+      "b": true
+     }
+    ],
+    "Joints": [
+     {
+      "t": "Node"
+     }
+    ]
+   },
+   "props": {
+    "name": "roof_frame"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "mesh.catmull_clark",
+   "x": 4420,
+   "y": 1816,
+   "values": {
+    "Level": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "roof"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "slider",
+   "x": 0,
+   "y": 3924,
+   "values": {
+    "Max": [
+     {
+      "n": 60
+     }
+    ],
+    "Min": [
+     {
+      "n": 2
+     }
+    ],
+    "Value": [
+     {
+      "n": 14
+     }
+    ]
+   },
+   "props": {
+    "name": "column_count"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "crv.divide",
+   "x": 2340,
+   "y": 3024,
+   "props": {
+    "name": "column_tops"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "list.cull.pattern",
+   "x": 2600,
+   "y": 3024,
+   "values": {
+    "Pattern": [
+     {
+      "b": true
+     },
+     {
+      "b": false
+     }
+    ]
+   },
+   "props": {
+    "name": "every_other"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 3324,
+   "props": {
+    "name": "ground"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "xform.project",
+   "x": 2860,
+   "y": 3024,
+   "props": {
+    "name": "feet"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "crv.line",
+   "x": 3120,
+   "y": 3324,
+   "props": {
+    "name": "columns_line"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "slider",
+   "x": 0,
+   "y": 4074,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.29999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "column_r"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "sf.pipe",
+   "x": 3380,
+   "y": 3024,
+   "values": {
+    "Caps": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "columns"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Rectangle",
+   "to": 5,
+   "in": "Region"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 5,
+   "in": "Count"
+  },
+  {
+   "from": 5,
+   "out": "Population",
+   "to": 8,
+   "in": "List"
+  },
+  {
+   "from": 8,
+   "out": "Length",
+   "to": 9,
+   "in": "Count"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 9,
+   "in": "Start"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 9,
+   "in": "End"
+  },
+  {
+   "from": 5,
+   "out": "Population",
+   "to": 10,
+   "in": "Plane"
+  },
+  {
+   "from": 9,
+   "out": "Numbers",
+   "to": 10,
+   "in": "Radius"
+  },
+  {
+   "from": 10,
+   "out": "Circle",
+   "to": 11,
+   "in": "Curves"
+  },
+  {
+   "from": 12,
+   "out": "Value",
+   "to": 13,
+   "in": "Factor"
+  },
+  {
+   "from": 11,
+   "out": "Result",
+   "to": 14,
+   "in": "Geometry"
+  },
+  {
+   "from": 13,
+   "out": "Vector",
+   "to": 14,
+   "in": "Motion"
+  },
+  {
+   "from": 14,
+   "out": "Geometry",
+   "to": 15,
+   "in": "Curves"
+  },
+  {
+   "from": 15,
+   "out": "Surfaces",
+   "to": 16,
+   "in": "Geometry"
+  },
+  {
+   "from": 16,
+   "out": "Mesh",
+   "to": 17,
+   "in": "Geometry"
+  },
+  {
+   "from": 17,
+   "out": "Mesh",
+   "to": 18,
+   "in": "Mesh"
+  },
+  {
+   "from": 19,
+   "out": "Value",
+   "to": 20,
+   "in": "Factor"
+  },
+  {
+   "from": 17,
+   "out": "Mesh",
+   "to": 21,
+   "in": "Points"
+  },
+  {
+   "from": 20,
+   "out": "Vector",
+   "to": 21,
+   "in": "Force"
+  },
+  {
+   "from": 18,
+   "out": "Naked",
+   "to": 22,
+   "in": "Point"
+  },
+  {
+   "from": 17,
+   "out": "Mesh",
+   "to": 23,
+   "in": "Geometry"
+  },
+  {
+   "from": 18,
+   "out": "Goals",
+   "to": 24,
+   "in": "Goals"
+  },
+  {
+   "from": 21,
+   "out": "Goal",
+   "to": 24,
+   "in": "Goals 2"
+  },
+  {
+   "from": 22,
+   "out": "Goal",
+   "to": 24,
+   "in": "Goals 3"
+  },
+  {
+   "from": 23,
+   "out": "Goal",
+   "to": 24,
+   "in": "Goals 4"
+  },
+  {
+   "from": 24,
+   "out": "Geometry",
+   "to": 25,
+   "in": "Mesh"
+  },
+  {
+   "from": 25,
+   "out": "Mesh",
+   "to": 27,
+   "in": "Mesh"
+  },
+  {
+   "from": 26,
+   "out": "Value",
+   "to": 27,
+   "in": "Width"
+  },
+  {
+   "from": 27,
+   "out": "Mesh",
+   "to": 28,
+   "in": "Mesh"
+  },
+  {
+   "from": 14,
+   "out": "Geometry",
+   "to": 30,
+   "in": "Curve"
+  },
+  {
+   "from": 29,
+   "out": "Value",
+   "to": 30,
+   "in": "Count"
+  },
+  {
+   "from": 30,
+   "out": "Points",
+   "to": 31,
+   "in": "List"
+  },
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 32,
+   "in": "Origin"
+  },
+  {
+   "from": 31,
+   "out": "List",
+   "to": 33,
+   "in": "Geometry"
+  },
+  {
+   "from": 32,
+   "out": "Plane",
+   "to": 33,
+   "in": "Plane"
+  },
+  {
+   "from": 31,
+   "out": "List",
+   "to": 34,
+   "in": "Start"
+  },
+  {
+   "from": 33,
+   "out": "Geometry",
+   "to": 34,
+   "in": "End"
+  },
+  {
+   "from": 34,
+   "out": "Line",
+   "to": 36,
+   "in": "Curve"
+  },
+  {
+   "from": 35,
+   "out": "Value",
+   "to": 36,
+   "in": "Radius"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Plan",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+   "note": "20 random circles (radius 3.2 to 5.9) in a 20 x 40 rectangle, merged into one outline.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Inflate",
+   "members": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+   "note": "The outline raised 3, filled, meshed in even triangles; edge springs 0.8 of their length, a lift on every point, the edge held.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Roof",
+   "members": [25, 26, 27, 28],
+   "note": "The found roof subdivided, every face opened to a frame, smoothed once (quads); not thickened (Thicken Mesh finds near-zero walls on this frame).",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Columns",
+   "members": [29, 30, 31, 32, 33, 34, 35, 36],
+   "note": "Every other of 14 points on the raised edge, a column straight down to the ground (the original bent them as curves).",
+   "colour": "#d8c27a"
+  }
+ ]
+}

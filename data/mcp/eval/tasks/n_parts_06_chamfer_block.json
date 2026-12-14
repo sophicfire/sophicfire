@@ -1,0 +1,56 @@
+{
+ "id": "n_parts_06_chamfer_block",
+ "category": "parts",
+ "source": "new (batch 30)",
+ "prompt": "A cube of side 30 from the origin with its four top edges chamfered 3 x 3.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     30,
+     30,
+     30
+    ],
+    "tol": 0.02,
+    "faces": 10,
+    "volume": [
+     26460.0,
+     26500.0
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 30,30,0 30",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "ChamferEdge Distance=3 Style=Equal",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

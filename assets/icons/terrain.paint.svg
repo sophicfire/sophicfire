@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- TerrainPaint (DNURBS's own): pale ground with a stripe painted road grey and a patch painted grass green, a small round brush above -->
+  <path d="M2 21.5 V15 C6 12.5 9 12.5 12 14 C15 15.5 18 12.5 22 13 V21.5 Z" fill="#E8E1CF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M9.5 13.1 C11 13.4 12 14 13 14.5 L11.5 21.5 H7.5 Z" fill="#8A8A8A"/>
+  <path d="M15 14.4 C17 13.3 19.5 12.7 22 13 V21.5 H14 Z" fill="#5E9E3A"/>
+  <path d="M2 21.5 V15 C6 12.5 9 12.5 12 14 C15 15.5 18 12.5 22 13 V21.5 Z" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M13.5 2.5 L18.5 7.5" fill="none" stroke="#2B2F36" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M10.5 6.5 C11.5 5.5 13 5.5 14 6.5 C15 7.5 15 9 14 10 C12.5 11.5 9.5 11 9 11 C9 10.5 8.5 7.5 10.5 6.5 Z" fill="#5E9E3A" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

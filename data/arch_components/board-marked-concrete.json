@@ -1,0 +1,70 @@
+{
+  "id": "board-marked-concrete",
+  "kind": "panel",
+  "family": "modern",
+  "name": "Board-marked concrete",
+  "name_zh": "清水混凝土",
+  "describe": "Board-marked concrete: form panels with fine joints, the board lines, and tie holes in a grid on each panel.",
+  "describe_zh": "清水混凝土：模板分格的细缝、木模板纹、每块板上一组对拉螺栓孔。",
+  "aliases": [
+    "board-marked-concrete",
+    "exposed-concrete",
+    "fair-faced-concrete",
+    "清水混凝土",
+    "模板分格"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 54,
+      "what": "the wall's width"
+    },
+    "height": {
+      "type": "number",
+      "default": 30,
+      "what": "its height"
+    },
+    "panel_width": {
+      "type": "number",
+      "default": 18,
+      "what": "a form panel's width"
+    },
+    "panel_height": {
+      "type": "number",
+      "default": 9,
+      "what": "its height"
+    },
+    "board": {
+      "type": "number",
+      "default": 1.5,
+      "what": "a board's height"
+    },
+    "tie_radius": {
+      "type": "number",
+      "default": 0.15,
+      "what": "a tie hole's radius"
+    }
+  },
+  "instance": [
+    "width",
+    "height"
+  ],
+  "recipe": {
+    "builder": "style.board_concrete",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "panel_width": "$panel_width",
+      "panel_height": "$panel_height",
+      "board": "$board",
+      "tie_radius": "$tie_radius"
+    }
+  }
+}

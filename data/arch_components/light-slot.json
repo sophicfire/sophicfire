@@ -1,0 +1,61 @@
+{
+  "id": "light-slot",
+  "kind": "skylight",
+  "family": "modern",
+  "name": "Light slot",
+  "name_zh": "光缝",
+  "describe": "A long narrow light slot in a roof, flush glass on a low curb.",
+  "describe_zh": "屋面上细长的光缝，低窗台上平玻璃。",
+  "aliases": [
+    "light-slot",
+    "light-slots",
+    "光缝"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "kind": {
+      "type": "choice",
+      "choices": [
+        "ridge",
+        "pyramid",
+        "flat",
+        "slot"
+      ],
+      "default": "slot",
+      "what": "its kind"
+    },
+    "width": {
+      "type": "number",
+      "default": 3,
+      "what": "its width"
+    },
+    "length": {
+      "type": "number",
+      "default": 60,
+      "what": "its length"
+    },
+    "height": {
+      "type": "number",
+      "default": 2,
+      "what": "the curb's height"
+    }
+  },
+  "instance": [
+    "length"
+  ],
+  "recipe": {
+    "builder": "style.skylight",
+    "args": {
+      "kind": "$kind",
+      "width": "$width",
+      "length": "$length",
+      "height": "$height"
+    }
+  }
+}

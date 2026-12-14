@@ -1,0 +1,73 @@
+{
+  "id": "shoji",
+  "kind": "screen",
+  "family": "japanese",
+  "name": "Shoji",
+  "name_zh": "障子",
+  "describe": "A shoji (障子): a frame, a fine grid of kumiko, paper behind it, a solid panel at the foot.",
+  "describe_zh": "障子：边框、细格子（组子）、背后的纸、下部腰板。",
+  "aliases": [
+    "shoji",
+    "障子"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 303,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 3,
+      "what": "its width"
+    },
+    "height": {
+      "type": "number",
+      "default": 5.8,
+      "what": "its height"
+    },
+    "rows": {
+      "type": "integer",
+      "default": 7,
+      "what": "rows of panes"
+    },
+    "columns": {
+      "type": "integer",
+      "default": 3,
+      "what": "columns"
+    },
+    "frame": {
+      "type": "number",
+      "default": 0.1,
+      "what": "the frame"
+    },
+    "kumiko": {
+      "type": "number",
+      "default": 0.03,
+      "what": "the grid's bars"
+    },
+    "koshi": {
+      "type": "number",
+      "default": 0.8,
+      "what": "the panel at the foot"
+    }
+  },
+  "instance": [
+    "rows",
+    "columns"
+  ],
+  "recipe": {
+    "builder": "style.shoji",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "rows": "$rows",
+      "columns": "$columns",
+      "frame": "$frame",
+      "kumiko": "$kumiko",
+      "koshi": "$koshi"
+    }
+  }
+}

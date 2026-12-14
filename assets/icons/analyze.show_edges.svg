@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ShowEdges: an ink box without its top; the opening's rim thick magenta, a magenta dot at two of its corners -->
+  <path d="M3 9 V19 L11 23 L21 18 V8" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M11 13 V23" stroke="#2B2F36" stroke-width="1.4"/>
+  <path d="M3 9 L13 4 L21 8 L11 13 Z" fill="#9AA1AC" fill-opacity="0.55" stroke="#E6008C" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="3" cy="9" r="2" fill="#E6008C" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="21" cy="8" r="2" fill="#E6008C" stroke="#FFFFFF" stroke-width="0.8"/>
+</svg>

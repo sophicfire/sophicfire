@@ -1,0 +1,176 @@
+{
+  "id": "pivoting-facade-units",
+  "index": 9,
+  "name": "Facade of pivoting units",
+  "name_zh": "可转动的立面单元",
+  "what": "Makes a screen of storey-high units that pivot (leaves, doors, fins), each turned to an angle drawn from a state distribution: some shut, some half open, some wide open.",
+  "what_zh": "立面是一片片一层高、能转动的单元（门扇、门墙、百叶片），每片的转角按状态分布取：有的关、有的半开、有的全开。",
+  "found_by": {
+    "effect": [
+      "一排木门扇有的关、有的斜开",
+      "竖向百叶有的正对有的斜着",
+      "整面墙是一扇扇能转开的门",
+      "panels swung open at different angles",
+      "a wall of doors that pivot open",
+      "vertical fins turned to different angles"
+    ],
+    "situation": [
+      "热带城市临街住宅",
+      "热带度假客房",
+      "低层办公楼的遮阳",
+      "乡村教室",
+      "a tropical resort room wing",
+      "a rural classroom that opens to the yard",
+      "an office facade with turning fins"
+    ],
+    "problem": [
+      "要整面打开又能关起来遮阳",
+      "立面要每天不同",
+      "open the whole wall yet close it against sun and rain",
+      "a facade that changes with its users"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "low",
+      "pavilion",
+      "slab"
+    ],
+    "storeys": [
+      1,
+      4
+    ],
+    "climate": [
+      "hot",
+      "hot-humid"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "stick_lattice",
+      "orientation": "vertical",
+      "offset": [
+        0.3,
+        0.6
+      ],
+      "spacing": [
+        0.14,
+        0.2
+      ],
+      "size": [
+        0.04,
+        0.06
+      ],
+      "depth": 0.08,
+      "shutters": {
+        "width": [
+          0.9,
+          1.4
+        ],
+        "hinge": "random"
+      },
+      "state": {
+        "unit": "leaf",
+        "states": [
+          {
+            "name": "shut",
+            "angle": 0,
+            "share": 0.35
+          },
+          {
+            "name": "half",
+            "angle": [
+              30,
+              60
+            ],
+            "share": 0.45
+          },
+          {
+            "name": "open",
+            "angle": [
+              80,
+              95
+            ],
+            "share": 0.2
+          }
+        ],
+        "seed": "auto"
+      }
+    }
+  ],
+  "fixed": [
+    "单元一层高",
+    "单元宽度一样",
+    "each unit a storey high",
+    "all units one width"
+  ],
+  "pairs_with": [
+    "thin-roof-on-slim-columns",
+    "wavy-roof",
+    "deep-floating-eaves"
+  ],
+  "conflicts_with": [
+    "resident-awnings",
+    "swing-shutter-screen",
+    "fine-stick-screen"
+  ],
+  "check": [
+    {
+      "measure": "lattice_share",
+      "min": 0.2,
+      "what": "the facade is made of turning units",
+      "what_zh": "立面由可转动的单元组成"
+    },
+    {
+      "measure": "reach_out",
+      "kind": "lattice",
+      "min": 0.8,
+      "what": "opened units turn out past the screen",
+      "what_zh": "打开的单元转出屏外"
+    }
+  ],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "pivot_units",
+      "what": "units that are the wall itself (no screen in front), a centre pivot, upright fins that turn, runs of 2-8 units at one angle",
+      "cases": 4
+    }
+  ],
+  "workaround": "Runs now as a slat screen just off the wall whose leaves are hinged at an edge and swing out; a wall made of the doors themselves, a centre pivot and turning fins cannot be made yet.",
+  "workaround_zh": "现在做成离墙不远的一层竖条屏，门扇边铰外翻；门本身就是墙、中轴转、百叶片转动还做不出来。",
+  "cases": [
+    {
+      "name": "The Lodge House",
+      "architects": "MM++ architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1189408/the-lodge-house-mm-plus-plus-architects",
+      "learned": "Leaves of a slat screen just off the wall, about three in ten swung open at random."
+    },
+    {
+      "name": "Rural School in Oaxaca",
+      "architects": "Territorio Estudio",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1023159/rural-school-in-oaxaca-territorio-estudio",
+      "learned": "The wall itself is timber doors turning on a centre pivot."
+    },
+    {
+      "name": "Bowi Concept Hotel",
+      "architects": "L-ARA Arquitetura",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1189455/bowi-concept-hotel-l-ara-arquitetura",
+      "learned": "Storey-high doors as the wall, shut, half or fully open in about 30/50/20, in small groups."
+    },
+    {
+      "name": "Gabriel Faria Lima Corporate",
+      "architects": "Perkins&Will",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1030666/gabriel-faria-lima-corporate-perkins-and-will-sao-paulo",
+      "learned": "Turning upright fins, closed, angled or open in about 50/30/20, in runs at one angle."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "sun-louvres",
+  "name": "Sun louvres",
+  "name_zh": "百叶",
+  "what": "Hangs louvres in front of the facades: level blades, upright fins or an egg-crate of both.",
+  "what_zh": "在立面前挂遮阳百叶：横向板、竖向鳍板，或两者组成的格子。",
+  "found_by": {
+    "effect": [
+      "立面前一层水平遮阳板",
+      "格子一样的遮阳构件",
+      "horizontal sun blades across the facade",
+      "an egg-crate of sun shades"
+    ],
+    "situation": [
+      "炎热地区的办公楼、学校",
+      "朝南或朝西的立面",
+      "an office or school in a hot place",
+      "a south or west facade"
+    ],
+    "problem": [
+      "夏天太热太亮",
+      "要遮阳又不挡景",
+      "too hot and bright in summer",
+      "shade without losing the view"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "public"
+    ],
+    "storeys": [
+      2,
+      30
+    ],
+    "climate": [
+      "hot",
+      "hot-humid",
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "louvres",
+      "orientation": {
+        "one_of": [
+          "horizontal",
+          "vertical",
+          "eggcrate"
+        ]
+      },
+      "depth": [
+        0.4,
+        0.8
+      ],
+      "spacing": [
+        0.8,
+        1.4
+      ],
+      "offset": [
+        0.1,
+        0.3
+      ]
+    }
+  ],
+  "fixed": [
+    "百叶间距一致",
+    "one spacing throughout"
+  ],
+  "pairs_with": [
+    "lifted-on-columns",
+    "planted-roof-terrace"
+  ],
+  "conflicts_with": [
+    "second-glass-skin"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "louvre",
+      "min": 1,
+      "what": "louvres hung on the facade",
+      "what_zh": "立面上挂了百叶"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Ministry of Education and Health building, Rio de Janeiro",
+      "architects": "Lúcio Costa, Oscar Niemeyer and team",
+      "year": 1943,
+      "learned": "Movable blades over a whole glass facade: shade made into the building's face."
+    }
+  ]
+}

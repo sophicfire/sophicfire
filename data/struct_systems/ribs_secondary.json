@@ -1,0 +1,202 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "ribs_secondary",
+  "name": "Ribs + secondary beams",
+  "name_zh": "肋 + 次梁",
+  "family": "ribs",
+  "always": false,
+  "summary": "Curved ribs (beams bent to the form) carry the roof in bending and arching, with secondary members between.",
+  "summary_zh": "顺形弯曲的肋（梁）以弯曲加拱作用承重，肋间放次构件。",
+  "why": "ribs follow almost any curved form and work in bending where the form is not a pure arch.",
+  "why_zh": "肋几乎能顺着任何曲面，形态不是纯拱的地方靠弯曲工作。",
+  "fit": {
+    "curvature": {
+      "positive": 0.6,
+      "negative": 0.5,
+      "single": 0.9,
+      "flat": -0.2
+    },
+    "span_m": {
+      "min": 5,
+      "best": [
+        8,
+        50
+      ],
+      "max": 80
+    },
+    "rise_span": {
+      "min": 0.05,
+      "best": [
+        0.1,
+        0.8
+      ],
+      "max": 1.5
+    },
+    "support": {
+      "edge": 0.8,
+      "points": 0.5,
+      "little": -0.3,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.5
+    },
+    "floors": 0.0,
+    "central_opening": 0.2,
+    "deviation": -0.2,
+    "mixed": 0.2,
+    "fragmented": -0.2
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "span_m",
+        "op": ">",
+        "value": 50
+      },
+      "text": "Ribs over {span} get deep: consider trussed ribs.",
+      "text_zh": "跨度 {span} 时肋会很高：考虑桁架肋。"
+    },
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 6
+      },
+      "text": "The {cantilever} cantilever: the ribs must continue back over a support.",
+      "text_zh": "悬挑 {cantilever}：肋要伸过支座往回延伸。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Very long spans in bending; forms with no clear direction for the ribs.",
+      "text_zh": "受弯的超大跨度；肋找不到明确方向的形态。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "steel",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Rib depth",
+          "member_zh": "肋高",
+          "of": "span",
+          "divisor": [
+            20,
+            30
+          ],
+          "min_mm": 250
+        },
+        {
+          "member": "Secondary beam depth",
+          "member_zh": "次梁高",
+          "of": "fixed",
+          "mm": [
+            150,
+            300
+          ]
+        }
+      ]
+    },
+    {
+      "material": "timber",
+      "sizes": [
+        {
+          "member": "Glulam rib depth",
+          "member_zh": "胶合木肋高",
+          "of": "span",
+          "divisor": [
+            15,
+            25
+          ],
+          "min_mm": 300
+        }
+      ]
+    },
+    {
+      "material": "concrete",
+      "sizes": [
+        {
+          "member": "Rib depth",
+          "member_zh": "肋高",
+          "of": "span",
+          "divisor": [
+            15,
+            20
+          ],
+          "min_mm": 300
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Rib depth",
+          "Glulam rib depth"
+        ],
+        "what": "the ribs' depth",
+        "what_zh": "肋高"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.5
+      },
+      "support_spacing_m": {
+        "max": 30
+      },
+      "span_m": {
+        "max": 50
+      },
+      "panel_m": {
+        "min": 2,
+        "max": 6
+      }
+    },
+    "continuous": [
+      "rib",
+      "secondary beam"
+    ]
+  },
+  "draw": {
+    "grid": "ribs along the main curvature or a given direction",
+    "spacing_m": [
+      2,
+      6
+    ],
+    "members": "curved beams with secondary beams",
+    "supports": "rib feet or edge beam"
+  },
+  "references": [
+    {
+      "name": "Palazzetto dello Sport, Rome",
+      "author": "Pier Luigi Nervi",
+      "year": 1957,
+      "note": "Ribbed concrete dome of precast pieces on Y-shaped buttresses.",
+      "note_zh": "预制构件拼成的带肋混凝土穹顶，落在 Y 形斜撑上。",
+      "why": "Precast ribs woven into a pattern carry the dome down to slanting props; the ribs are the ceiling.",
+      "why_zh": "预制肋编成图案，把穹顶传到斜撑上；肋就是顶棚。"
+    },
+    {
+      "name": "Sydney Opera House",
+      "author": "Jørn Utzon, Ove Arup & Partners",
+      "year": 1973,
+      "note": "Shells built as precast concrete ribs from one sphere.",
+      "note_zh": "以同一球面切出的预制混凝土肋建成的壳。",
+      "why": "The free shells were made into ribs cut from one sphere so they could be precast: a buildable answer.",
+      "why_zh": "自由的壳被改成从同一个球面上切出的肋，才能预制：可建造的答案。"
+    },
+    {
+      "name": "Oriente Station, Lisbon",
+      "author": "Santiago Calatrava",
+      "year": 1998,
+      "note": "Steel ribs branching like trees over the platforms.",
+      "note_zh": "站台上方像树一样分叉的钢肋。",
+      "why": "Branching ribs carry a light glass roof laid between them.",
+      "why_zh": "分叉的肋托起铺在肋间的轻玻璃屋面。"
+    }
+  ]
+}

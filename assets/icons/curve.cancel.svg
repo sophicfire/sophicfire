@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Cancel: back to the plain pointer (stop the command, drop the selection) -->
+  <path d="M6 3 V18.5 L9.75 14.75 L12.5 20.75 L15 19.6 L12.25 13.75 H17.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

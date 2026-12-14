@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Expand along World X: a box with two blue arrows pulling out along X (the globe: world axes) -->
+  <rect x="7.4" y="8.8" width="9.2" height="6.4" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M5.7 12 L1.2 12 M3.8 9.4 L1.2 12 L3.8 14.6" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.3 12 L22.8 12 M20.2 14.6 L22.8 12 L20.2 9.4" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2 2 L6 7 M6 2 L2 7" fill="none" stroke="#D64045" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#2B2F36" stroke-width="0.9"><circle cx="19.5" cy="4.5" r="3" fill="#FFFFFF"/><ellipse cx="19.5" cy="4.5" rx="1.35" ry="3"/><path d="M16.5 4.5 H22.5"/></g>
+</svg>

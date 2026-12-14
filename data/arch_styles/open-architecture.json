@@ -1,0 +1,286 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "open-architecture",
+  "parent": "neo-modern",
+  "about": {
+    "name": "OPEN Architecture",
+    "name_zh": "OPEN建筑事务所",
+    "aliases": [
+      "OPEN Architecture",
+      "OPEN建筑事务所",
+      "OPEN建筑",
+      "Li Hu",
+      "李虎",
+      "Huang Wenjing",
+      "黄文菁"
+    ],
+    "period": "2008-present",
+    "region": "China (Beijing)",
+    "summary": "White and raw concrete volumes cut by large openings, roofs that become gardens and farms, sometimes a shell buried in a dune or a rock-like chamber for sound and light.",
+    "summary_zh": "白色和清水混凝土的体量，开着大洞，屋顶变成花园和农场；有时是埋在沙丘里的壳，或者一块收声收光的岩石般的房间。",
+    "principles": [
+      "Architecture as a social and ecological act: give back ground, gardens and public space.",
+      "Roofs and terraces as landscape: farms, gardens and stands on top of the building.",
+      "Strong simple volumes in concrete, opened by a few large cut-outs that frame sky and view.",
+      "Work with nature's forces: dune, wind, sound, light; let them shape the form."
+    ],
+    "architects": [
+      "Li Hu",
+      "Huang Wenjing"
+    ],
+    "keywords": [
+      "open architecture",
+      "OPEN建筑",
+      "li hu",
+      "李虎",
+      "huang wenjing",
+      "黄文菁",
+      "Garden School",
+      "四中房山校区",
+      "UCCA Dune Art Museum",
+      "沙丘美术馆",
+      "Chapel of Sound",
+      "Tank Shanghai",
+      "油罐艺术中心"
+    ],
+    "related": [
+      "neo-modern",
+      "steven-holl",
+      "eco-passive"
+    ],
+    "works": [
+      {
+        "name": "Garden School (Beijing No.4 High School, Fangshan)",
+        "year": "2014",
+        "place": "Fangshan, Beijing",
+        "features": [
+          "A school whose roofs are farm plots and gardens, classrooms set above an open ground of halls and courts"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "roof-terrace",
+              "green-balcony"
+            ]
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": -1,
+                "depth": 3,
+                "sides": "S"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "terraces",
+                "name": "terraces stepping down to the south",
+                "every": 2,
+                "depth": 3,
+                "on": "S"
+              },
+              {
+                "op": "roof_garden",
+                "name": "roofs as farms and gardens",
+                "share": 0.8,
+                "screen": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "UCCA Dune Art Museum",
+        "year": "2018",
+        "place": "Aranya, Qinhuangdao",
+        "features": [
+          "A gallery buried under a sand dune by the sea, cave-like concrete shells inside, only skylights and openings to the beach showing"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "none"
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "elements": {
+            "list": [
+              "skylight-ridge"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "very large cut-outs through the mass",
+                "shape": "round",
+                "size": 4,
+                "offset": 2,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Chapel of Sound",
+        "year": "2021",
+        "place": "Chengde, Hebei",
+        "features": [
+          "A small open-air concert hall like a rock of layered concrete with mountain aggregate, open to sky and valley"
+        ]
+      },
+      {
+        "name": "Tank Shanghai",
+        "year": "2019",
+        "place": "Xuhui, Shanghai",
+        "features": [
+          "Old fuel tanks turned into galleries round a park, a new public ground over the services"
+        ]
+      }
+    ],
+    "sources": [
+      "OPEN Architecture's own published statements and talks (principles only)",
+      "Articles and monographs on OPEN Architecture",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "Strong pale concrete volumes opened by a few very large cut-outs, terraces stepping down and roofs planted as farms; URBANUS veils its boxes in perforated metal and cuts the ground floor, Ma Yansong's forms flow rather than stand as cut solids.",
+    "differs_zh": "浅色混凝土的强体量，开几个很大的洞，退台往下走，屋顶种成农田；都市实践是穿孔金属罩盒子、切开首层，马岩松的形是流动的，不是被切开的实体。"
+  },
+  "proportion": {
+    "bay": 6.0,
+    "typical_height": 3.9
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "NE",
+        "width": 10,
+        "depth": 6,
+        "from": 1,
+        "to": -1
+      }
+    ]
+  },
+  "composition": {
+    "window": "S=curtain N=punched E=punched W=punched",
+    "window_ratio": 0.35,
+    "corners": "solid",
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "roof-terrace",
+      "board-marked-concrete"
+    ],
+    "_gaps": [
+      "shells and caves under a dune",
+      "large round cut-outs through the mass"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {
+      "name": "white and fair-faced concrete",
+      "colour": "#d6d3cc"
+    },
+    "slab": {
+      "name": "white concrete",
+      "colour": "#dcd9d2"
+    },
+    "frame": {
+      "name": "light grey steel",
+      "colour": "#a9aaa9"
+    },
+    "roof": {
+      "name": "planted roof garden",
+      "colour": "#7d8f5c"
+    },
+    "plant": {
+      "name": "roof farm planting",
+      "colour": "#5d7f3c"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#465861",
+      "transparency": 0.25
+    },
+    "prompt": "pale concrete volumes with large cut-out openings and planted roof gardens, children on the terraces, clear northern sky"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "terraces",
+        "min": 1,
+        "what": "terraces stepping down",
+        "what_zh": "退台"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.12,
+        "max": 0.5,
+        "what": "solid planes with large cut-outs",
+        "what_zh": "实的大面上开大洞"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat planted roofs",
+        "what_zh": "平的种植屋面"
+      },
+      {
+        "measure": "opening_variety",
+        "min": 0.5,
+        "what": "a few very large openings among small ones",
+        "what_zh": "小洞之间有几个很大的洞"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 4,
+    "storeys_min": 2,
+    "storeys_max": 8,
+    "size_min": 15,
+    "size_max": 90,
+    "what": "pale volumes of two to eight storeys with planted roofs",
+    "what_zh": "两到八层、屋顶种植的浅色体量"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "big_holes",
+        "name": "very large cut-outs through the mass",
+        "shape": "mixed",
+        "size": 7,
+        "offset": 2,
+        "thickness": 0.4
+      },
+      {
+        "op": "terraces",
+        "name": "terraces stepping down to the south",
+        "every": 2,
+        "depth": 3,
+        "on": "S"
+      },
+      {
+        "op": "roof_garden",
+        "name": "roofs as farms and gardens",
+        "share": 0.6,
+        "screen": false
+      }
+    ]
+  }
+}

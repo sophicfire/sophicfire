@@ -1,0 +1,100 @@
+{
+  "id": "screen-wall-with-big-holes",
+  "name": "A screen wall with big holes",
+  "name_zh": "大圆洞 / 方洞",
+  "what": "Stands a screen wall in front of the facade cut with large round or square holes.",
+  "what_zh": "在立面前立一道墙，墙上开大圆洞或大方洞。",
+  "found_by": {
+    "effect": [
+      "立面前一道墙，上面开着大圆洞",
+      "透过大洞看到后面的窗和阳台",
+      "a screen wall in front cut with huge round holes",
+      "windows glimpsed through big openings"
+    ],
+    "situation": [
+      "炎热地区的公共建筑或住宅",
+      "要一个强烈的立面形象",
+      "a public building or house in a hot place",
+      "a strong facade image"
+    ],
+    "problem": [
+      "阳光太强，窗要退到阴影里",
+      "想要一个纪念性的立面",
+      "too much sun: the glass must sit in shade",
+      "a monumental face"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "public",
+      "low"
+    ],
+    "storeys": [
+      1,
+      12
+    ],
+    "climate": [
+      "hot",
+      "hot-dry",
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "big_holes",
+      "shape": {
+        "one_of": [
+          "round",
+          "square"
+        ]
+      },
+      "size": [
+        3,
+        5
+      ],
+      "offset": [
+        1.5,
+        2.5
+      ],
+      "thickness": [
+        0.4,
+        0.5
+      ]
+    }
+  ],
+  "fixed": [
+    "洞的大小一致，排列整齐",
+    "holes of one size in a clear order"
+  ],
+  "pairs_with": [
+    "walled-roof-terrace",
+    "thick-walls-deep-windows"
+  ],
+  "conflicts_with": [
+    "second-glass-skin",
+    "perforated-screen-panels"
+  ],
+  "check": [
+    {
+      "measure": "reach_out",
+      "kind": "screen",
+      "min": 1.2,
+      "what": "the screen wall stands out in front of the facade",
+      "what_zh": "前面立着一道开洞的墙"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Indian Institute of Management, Ahmedabad",
+      "architects": "Louis Kahn",
+      "year": 1974,
+      "learned": "Great round holes in brick screens shade the rooms behind and give the walls their scale."
+    }
+  ]
+}

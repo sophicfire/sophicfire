@@ -1,0 +1,60 @@
+{
+ "id": "n_parts_08_half_tube",
+ "category": "parts",
+ "source": "new (batch 30)",
+ "prompt": "Half of a tube: outer radius 25, inner radius 20, standing on the XY plane from z 0 to 100 on the Z axis, cut lengthwise so only the half with x >= 0 is left (one closed solid).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     -25,
+     0
+    ],
+    "size": [
+     25,
+     50,
+     100
+    ],
+    "tol": 0.02,
+    "volume": {
+     "value": 35342.917352885175,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Tube 0,0,0 25 20 100",
+  "Box -30,-30,-1 0,30,-1 102",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

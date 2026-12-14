@@ -1,0 +1,17 @@
+{
+ "id": "sanaa",
+ "hash": "1aa2ed04bafc5980",
+ "name": "SANAA (Kazuyo Sejima and Ryue Nishizawa)",
+ "name_zh": "SANAA（妹岛和世与西泽立卫）",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 5,
+ "misses": [
+  "window_ratio: 0.127, needs at least 0.6 (0.473 short)",
+  "curved_share: 0, needs at least 0.25 (0.25 short)",
+  "eave_overhang: 1.83, allows at most 0.5 (1.33 over)"
+ ],
+ "fit": "style_fit sanaa: 2 of 5 pass\n  FAIL window_ratio 0.127 (at least 0.6) - glass all round, the inside seen through; 0.127, needs at least 0.6 (0.473 short)\n  FAIL curved_share 0 (at least 0.25) - a soft, rounded outline; 0, needs at least 0.25 (0.25 short)\n  pass roof_pitch 0 (at most 2) - one thin flat roof plate\n  pass wall_thickness 0.12 (at most 0.25) - very thin walls and columns\n  FAIL eave_overhang 1.83 (at most 0.5) - no heavy cornice: the edge is a line; 1.83, allows at most 0.5 (1.33 over)\n",
+ "seconds": 0.13
+}

@@ -1,0 +1,9 @@
+{
+  "_note": "Card CMDFIX2 (problems met while an AI modeled a car with commands): ExtractSubDFaces makes the picked SubD faces a SubD of their own (Delete=Yes|No, Separate=No|Yes, the name, colour and user text carried). In the SubD menu after Expand Edges; no toolbar button, so no icon.",
+  "commands": [
+    {"id": "subd.extract_sub_d_faces", "name": "ExtractSubDFaces", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.sub_d", "name": "ExtractSubDFaces", "label": "Extract SubD Faces", "after": "subd.sub_dexpand_edges"}
+  ]
+}

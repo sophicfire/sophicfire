@@ -1,0 +1,30 @@
+{
+  "_note": "Card 59B (docs/commands/batch59_curved_architecture.md, 59B): flowing forms and shells for curved architecture. Surface > Flowing Forms: FlowLoft (sections rebuilt to one structure, one smooth face), FlowRibbon (a band ground - wall - roof), ShellRoof (a thin shell on supports nudged toward the compression-only form), RuledSrf (ruled surface between two curves), Crumple (crumpled skin of cold-bent and folded panels), Planarize (flat panels with the deviation said), FlowCheck (the quality guard). SubD > Flow Blob: FlowBlob (blocks to a soft SubD at the blocks' size). FlowCheck also at the end of Analyze.",
+  "commands": [
+    {"id": "surface.flow_loft", "name": "FlowLoft", "status": "done"},
+    {"id": "surface.flow_ribbon", "name": "FlowRibbon", "status": "done"},
+    {"id": "surface.shell_roof", "name": "ShellRoof", "status": "done"},
+    {"id": "surface.ruled_srf", "name": "RuledSrf", "status": "done"},
+    {"id": "surface.crumple", "name": "Crumple", "status": "done"},
+    {"id": "surface.planarize", "name": "Planarize", "status": "done"},
+    {"id": "subd.flow_blob", "name": "FlowBlob", "status": "done"},
+    {"id": "analyze.flow_check", "name": "FlowCheck", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.surface_flowing_forms", "label": "Flowing Forms", "parent": "menu.surface", "separator_before": true, "items": [
+      {"name": "FlowLoft", "label": "Flow Loft"},
+      {"name": "FlowRibbon", "label": "Flow Ribbon"},
+      {"name": "ShellRoof", "label": "Shell Roof"},
+      {"separator": true},
+      {"name": "RuledSrf", "label": "Ruled Surface"},
+      {"name": "Crumple", "label": "Crumple"},
+      {"name": "Planarize", "label": "Planarize"},
+      {"separator": true},
+      {"name": "FlowCheck", "label": "Flow Check"}
+    ]}
+  ],
+  "menu_items": [
+    {"menu": "menu.sub_d", "name": "FlowBlob", "label": "Flow Blob", "separator_before": true},
+    {"menu": "menu.analyze", "name": "FlowCheck", "label": "Flow Check"}
+  ]
+}

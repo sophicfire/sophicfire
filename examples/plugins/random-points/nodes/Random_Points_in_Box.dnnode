@@ -1,0 +1,32 @@
+{
+ "format": "dnurbs-node-kind",
+ "version": 1,
+ "name": "Random Points in Box",
+ "description": "Points at random in the box between corners a and b; the same seed gives the same points.",
+ "language": "python",
+ "inputs": [
+  {
+   "name": "a",
+   "type": "Point"
+  },
+  {
+   "name": "b",
+   "type": "Point"
+  },
+  {
+   "name": "count",
+   "type": "Integer"
+  },
+  {
+   "name": "seed",
+   "type": "Integer"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "points",
+   "type": "Point"
+  }
+ ],
+ "code": "import random\nrng = random.Random(seed)\nlo = [min(a[i], b[i]) for i in range(3)]\nhi = [max(a[i], b[i]) for i in range(3)]\npoints = [tuple(rng.uniform(lo[i], hi[i]) for i in range(3)) for _ in range(max(0, int(count or 0)))]\n"
+}

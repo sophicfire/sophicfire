@@ -1,0 +1,116 @@
+{
+ "id": "dg_08_context_layer",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "Project 图层上的两栋楼做风（西南风 6 m/s）和视线分析；周边环境只用 Context 图层（Ground 图层上的地坪不算周边）。导出 {OUT}/wind_sight.pdf。",
+ "setup": [
+  "Box 0,0,0 24000,18000,0 45000",
+  "Box 34000,6000,0 52000,30000,0 27000",
+  "Box -30000,-6000,0 -14000,30000,0 18000",
+  "Box 0,42000,0 30000,58000,0 24000",
+  "Box 40000,44000,0 70000,60000,0 15000",
+  "Box 66000,0,0 82000,34000,0 21000",
+  "Box 6000,-36000,0 46000,-22000,0 12000",
+  "Box -30000,40000,0 -12000,58000,0 30000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "ChangeLayer New Project",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "ChangeLayer New Context",
+  "Box -40000,-46000,-600 92000,68000,-600 600",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     9
+    ]
+   }
+  },
+  "ChangeLayer New Ground",
+  "SelNone"
+ ],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 600,
+ "budget": 4,
+ "expect": {
+  "calls": [
+   {
+    "tool": "diagram",
+    "args": {
+     "op": "analysis",
+     "analyses": "~wind.*sight|sight.*wind",
+     "ids": "~^\\[(1, 2|2, 1)\\]$",
+     "context_layer": "~^context$"
+    }
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/wind_sight.pdf",
+    "kind": "pdf"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "wind",
+     "sight"
+    ],
+    "context_layer": "Context",
+    "wind_direction": 225,
+    "wind_speed": 6,
+    "export": "{OUT}/wind_sight.pdf"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "wind",
+     "sight"
+    ],
+    "wind_direction": 225,
+    "wind_speed": 6,
+    "export": "{OUT}/wind_sight.pdf"
+   }
+  }
+ ],
+ "expect_alt": "context_ids [3..8] instead of context_layer also passes (judged by hand)"
+}

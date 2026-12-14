@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ShrinkWrap: two grey parts (a box and a ball, overlapping), one purple film drawn tight round both -->
+  <path d="M3 7.5 C 3 4.5, 6 3.5, 9.5 4 C 13 4.5, 14 7, 16.5 8 C 20.5 9.5, 22 12, 21.5 15.5 C 21 19.5, 17.5 21, 14 20.5 C 10.5 20, 9 18.5, 6 17.5 C 3 16.5, 3 13, 3 7.5 Z" fill="#E6DDFB" fill-opacity="0.7" stroke="#7C4DDB" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="4.5" y="5.5" width="8" height="10" rx="0.8" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.2"/>
+  <circle cx="15.5" cy="14.5" r="4.5" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.2"/>
+</svg>

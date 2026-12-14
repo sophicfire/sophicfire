@@ -1,0 +1,13 @@
+{
+ "id": "li-xiaodong",
+ "hash": "8dbc7eb2d07ba00f",
+ "name": "Li Xiaodong",
+ "name_zh": "李晓东",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit li-xiaodong: 4 of 4 pass\n  pass lattice_share 0.738 (at least 0.5) - a screen of thin timber sticks wraps the mass\n  pass wall_thickness 0.2 (at most 0.3) - light walls: the screen, not masonry, makes the face\n  pass roof_pitch 0 (at most 12) - a low or flat roof line kept quiet under the sticks\n  pass window_ratio 0.71 (at least 0.25) - much glass behind the screen, the light filtered through\n",
+ "seconds": 0.040000000000000001
+}

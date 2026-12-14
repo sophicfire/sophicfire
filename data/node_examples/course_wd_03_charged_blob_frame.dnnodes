@@ -1,0 +1,542 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 8
+     },
+     {
+      "n": -6
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": 6
+     }
+    ],
+    "Z": [
+     {
+      "n": 4
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "charges_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "charge_planes"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "math.random",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Count": [
+     {
+      "i": 3
+     }
+    ],
+    "End": [
+     {
+      "n": 6
+     }
+    ],
+    "Seed": [
+     {
+      "i": 4
+     }
+    ],
+    "Start": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "charge_r"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sdf.sphere",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "blobs"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "X": [
+     {
+      "n": -12
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": 14
+     }
+    ],
+    "Y": [
+     {
+      "n": -6
+     },
+     {
+      "n": 2
+     },
+     {
+      "n": -2
+     },
+     {
+      "n": 6
+     }
+    ],
+    "Z": [
+     {
+      "n": 2
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 3
+     },
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "path_pts"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "path"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 2.5
+     }
+    ]
+   },
+   "props": {
+    "name": "path_r"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "sdf.curve",
+   "x": 520,
+   "y": 150,
+   "props": {
+    "name": "tube"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "tree.merge",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "all_sdf"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "slider",
+   "x": 0,
+   "y": 600,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 2.5
+     }
+    ]
+   },
+   "props": {
+    "name": "blend"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "sdf.union_all",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "blob"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "slider",
+   "x": 0,
+   "y": 1658,
+   "values": {
+    "Max": [
+     {
+      "n": 160
+     }
+    ],
+    "Min": [
+     {
+      "n": 16
+     }
+    ],
+    "Value": [
+     {
+      "n": 72
+     }
+    ]
+   },
+   "props": {
+    "name": "resolution"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "sdf.mesh",
+   "x": 1300,
+   "y": 908,
+   "props": {
+    "name": "blob_mesh"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "vec.plane.xy",
+   "x": 0,
+   "y": 1808,
+   "props": {
+    "name": "cut_plane"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "mesh.split_plane",
+   "x": 1560,
+   "y": 908,
+   "props": {
+    "name": "cut"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "slider",
+   "x": 0,
+   "y": 1958,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1.5
+     }
+    ]
+   },
+   "props": {
+    "name": "edge"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "mesh.tri_remesh",
+   "x": 1820,
+   "y": 908,
+   "values": {
+    "Iterations": [
+     {
+      "i": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "even"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "slider",
+   "x": 0,
+   "y": 3466,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.29999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "frame_w"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "mesh.frame",
+   "x": 2080,
+   "y": 2266,
+   "values": {
+    "By Ratio": [
+     {
+      "b": true
+     }
+    ],
+    "Joints": [
+     {
+      "t": "Node"
+     }
+    ]
+   },
+   "props": {
+    "name": "framed"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "mesh.catmull_clark",
+   "x": 2340,
+   "y": 2266,
+   "values": {
+    "Level": [
+     {
+      "i": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "smooth"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 4,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Numbers",
+   "to": 4,
+   "in": "Radius"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 6,
+   "in": "Points"
+  },
+  {
+   "from": 6,
+   "out": "Curve",
+   "to": 8,
+   "in": "Curves"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "Radius"
+  },
+  {
+   "from": 4,
+   "out": "SDF",
+   "to": 9,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "SDF",
+   "to": 9,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Tree",
+   "to": 11,
+   "in": "SDFs"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 11,
+   "in": "Blend"
+  },
+  {
+   "from": 11,
+   "out": "SDF",
+   "to": 13,
+   "in": "SDF"
+  },
+  {
+   "from": 12,
+   "out": "Value",
+   "to": 13,
+   "in": "Resolution"
+  },
+  {
+   "from": 13,
+   "out": "Mesh",
+   "to": 15,
+   "in": "Mesh"
+  },
+  {
+   "from": 14,
+   "out": "Plane",
+   "to": 15,
+   "in": "Plane"
+  },
+  {
+   "from": 15,
+   "out": "Above",
+   "to": 17,
+   "in": "Geometry"
+  },
+  {
+   "from": 16,
+   "out": "Value",
+   "to": 17,
+   "in": "Length"
+  },
+  {
+   "from": 17,
+   "out": "Dual",
+   "to": 19,
+   "in": "Mesh"
+  },
+  {
+   "from": 18,
+   "out": "Value",
+   "to": 19,
+   "in": "Width"
+  },
+  {
+   "from": 19,
+   "out": "Mesh",
+   "to": 20,
+   "in": "Mesh"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Charges",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+   "note": "Three point charges (spheres of random size 3 to 6) and a curve charge (a tube 2.5 round a curve), melted together with blend 2.5 (the original used metaball charges and an evolutionary radius picker).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Remesh",
+   "members": [12, 13, 14, 15, 16, 17],
+   "note": "Meshed, cut by the ground plane (the part above kept), remeshed into even triangles 1.5 long.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Frame",
+   "members": [18, 19, 20],
+   "note": "The dual mesh (hexagon-like cells) opened to frames, smoothed twice; not thickened (Thicken Mesh finds near-zero walls on this frame).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

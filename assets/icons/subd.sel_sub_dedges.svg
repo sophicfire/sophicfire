@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelSubDEdges (selection group): a grey rounded SubD with its net edges drawn yellow, an ink arrow cursor -->
+  <rect x="2" y="2" width="15" height="15" rx="4" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/><path d="M9.5 2.5 V16.5 M2.5 9.5 H16.5" fill="none" stroke="#F2C200" stroke-width="2.4" stroke-linecap="round"/><path d="M14 13 L14 22 L16.4 19.6 L18.4 23 L19.8 22.2 L17.8 18.8 L21 18.6 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

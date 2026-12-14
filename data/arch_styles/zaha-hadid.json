@@ -1,0 +1,318 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied. Sub-styles: zaha-hadid-early, zaha-hadid-late.",
+  "id": "zaha-hadid",
+  "parent": "parametric",
+  "about": {
+    "name": "Zaha Hadid",
+    "name_zh": "扎哈·哈迪德",
+    "aliases": [
+      "Hadid",
+      "Zaha",
+      "Zaha Hadid Architects",
+      "ZHA",
+      "Dame Zaha Hadid",
+      "扎哈",
+      "哈迪德",
+      "扎哈·哈迪德建筑事务所"
+    ],
+    "period": "1977-2016",
+    "region": "United Kingdom, worldwide",
+    "summary": "Long sweeping volumes in motion: sharp angled shards in the early work, later smooth continuous white shells where floor, wall and roof flow into one, long cantilevers and horizontal striations.",
+    "summary_zh": "流动的长体量：早期是锐利的斜向碎片，后期是光滑连续的白色壳体，地面、墙和屋顶流为一体，长悬挑和水平条纹。",
+    "differs": "One long sweeping volume in motion, striated by floor bands, with long cantilevers. Her early work breaks the sweep into sharp tilted shards with knife-edge canopies; her late work smooths it into a white shell where wall and roof are one. Against Gehry the form is one continuous flow, not a crumpled cluster.",
+    "differs_zh": "一条长长的、在动的体块，被楼层横带划出纹理，带长悬挑。早期把流线打碎成倾斜的锐利碎片和刀刃般的雨棚；后期磨成墙和屋顶连成一体的白色壳。和盖里比，形是一条连续的流，不是揉皱的一簇。",
+    "principles": [
+      "Space in motion: lines of force from the site (roads, paths, the land) are pulled through the building.",
+      "No right angles where an angle or a curve will do; the ground plane lifts and folds into the building.",
+      "Early: explode the box into flying planes and shards, as in her Suprematist paintings.",
+      "Later: a continuous smooth skin, floor turning into wall turning into roof, with bands that follow the flow.",
+      "Long cantilevers and lifted volumes make the building look weightless."
+    ],
+    "architects": [
+      "Zaha Hadid",
+      "Patrik Schumacher"
+    ],
+    "keywords": [
+      "zaha hadid",
+      "zaha",
+      "hadid",
+      "扎哈",
+      "扎哈·哈迪德",
+      "queen of the curve",
+      "曲线女王",
+      "suprematist painting",
+      "zha"
+    ],
+    "related": [
+      "parametric",
+      "deconstructivism",
+      "zaha-hadid-early",
+      "zaha-hadid-late",
+      "rem-koolhaas"
+    ],
+    "works": [
+      {
+        "name": "Vitra Fire Station",
+        "year": "1993",
+        "place": "Weil am Rhein",
+        "features": [
+          "Sharp concrete planes slicing past one another like a frozen explosion, a knife-thin canopy"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 1,
+                "shift": 4.0
+              },
+              {
+                "op": "cantilever",
+                "storeys": 1,
+                "depth": 6.0,
+                "sides": "W"
+              }
+            ]
+          },
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.25
+          },
+          "materials": {
+            "wall": {
+              "name": "smooth grey concrete",
+              "colour": "#bdbbb6"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "a knife-edge canopy",
+                "depth": 4.0,
+                "thickness": 0.2,
+                "levels": "top"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "MAXXI",
+        "year": "2010",
+        "place": "Rome",
+        "features": [
+          "Long curving concrete tubes of gallery crossing and overlapping, the top one cantilevering over the entrance, light from roof fins"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 2,
+                "depth": 8.0,
+                "sides": "S"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "a long glass slot",
+                "height": 0.8,
+                "width": 0.9,
+                "at": "top"
+              },
+              {
+                "op": "floor_ledges",
+                "name": "long concrete bands",
+                "depth": 0.6,
+                "thickness": 0.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Heydar Aliyev Center",
+        "year": "2012",
+        "place": "Baku",
+        "features": [
+          "A white surface rising from the plaza and folding continuously into walls and roof, no edge between them"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "S=curtain N=none E=none W=curtain",
+            "window_ratio": 0.4
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "fine bands on a white shell",
+                "depth": 0.2,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Galaxy SOHO",
+        "year": "2012",
+        "place": "Beijing",
+        "features": [
+          "Four domed rounded volumes linked by bridges, wrapped in continuous white bands at every floor"
+        ]
+      },
+      {
+        "name": "London Aquatics Centre",
+        "year": "2012",
+        "place": "London",
+        "features": [
+          "A long wave roof landing on two points, glass walls underneath"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0,
+            "overhang": 5.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "a wave roof edge",
+                "depth": 1.0,
+                "thickness": 0.4,
+                "levels": "top"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "The architect's published talks, paintings and monographs (principles only)",
+      "Histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 5.0,
+    "typical_height": 3.8,
+    "top_height": 4.0
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "sweep",
+      "sections": 9,
+      "rise": 1.0,
+      "width": 0.95,
+      "swell": 0.25,
+      "sway": 4,
+      "top": 0.45,
+      "twist": 30
+    }
+  },
+  "composition": {
+    "facade": "curtainwall",
+    "window": "ribbon",
+    "window_ratio": 0.5,
+    "corners": "window",
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 3.0,
+    "list": [
+      "cantilever-slab"
+    ],
+    "_gaps": [
+      "sharp angled plane shards"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white glass-fibre concrete",
+      "colour": "#f0f0ee"
+    },
+    "slab": {
+      "name": "white bands",
+      "colour": "#f6f6f4"
+    },
+    "glass": {
+      "name": "dark glass",
+      "colour": "#33414a",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "white aluminium",
+      "colour": "#e4e5e5"
+    },
+    "canopy": {
+      "name": "white",
+      "colour": "#f2f2f0"
+    },
+    "plinth": {
+      "name": "white plaza",
+      "colour": "#e8e7e3"
+    },
+    "prompt": "long sweeping white volumes in motion, horizontal bands flowing round rounded corners, a long cantilever, dark ribbon glass, a plaza lifting into the building, golden hour"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "curved_share",
+        "min": 0.5,
+        "what": "long curved sweeping surfaces",
+        "what_zh": "长的弯曲流线面"
+      },
+      {
+        "measure": "tilted_share",
+        "min": 0.15,
+        "what": "walls leaning in the flow",
+        "what_zh": "墙随流动倾斜"
+      },
+      {
+        "measure": "cantilever",
+        "min": 0.6,
+        "what": "bands and canopies cantilevering",
+        "what_zh": "横带和雨棚悬挑"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.1,
+        "what": "glass in the bands",
+        "what_zh": "横带里的玻璃"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "floor_ledges",
+        "name": "horizontal striations of the floors",
+        "depth": 0.8,
+        "thickness": 0.35
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a long cantilevered canopy",
+        "depth": 2.5,
+        "thickness": 0.25
+      },
+      {
+        "op": "louvres",
+        "name": "fine blades following the bands",
+        "orientation": "horizontal",
+        "count": 2,
+        "depth": 0.3
+      }
+    ]
+  }
+}

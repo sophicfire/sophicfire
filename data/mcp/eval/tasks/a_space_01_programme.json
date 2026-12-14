@@ -1,0 +1,220 @@
+{
+ "id": "a_space_01_programme",
+ "judgement": true,
+ "prompt": "Lay out the rooms of a one-storey house inside a 12000 x 9000 plan from the origin whose outer walls are 200 thick (so the inside runs from 200,200 to 11800,8800). Do not model walls: Model each room as its own closed box named 'Room <name>' (for example 'Room Living'), filling the room's clear floor area from its floor up to its ceiling. Every room stands on z 0 and is 2700 high; leave a gap of 100 to 250 between neighbouring rooms where an inner wall goes. The brief: Hall (the entrance hall, at least 1200 wide), Living (at least 28 m2, no longer than 1.6 times its width), Kitchen (9 to 14 m2), Bedroom 1 (at least 14 m2), Bedroom 2 (at least 10 m2), Bath (4 to 7 m2); bedrooms no longer than twice their width. The kitchen must be next to the living room, the bath next to a bedroom, and the living room and both bedrooms each next to the hall (sharing at least 900 of wall, so a door fits).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 6,
+  "each": [
+   {
+    "label": "every room inside the outer walls, 2700 high on z 0",
+    "of": {
+     "name_matches": "^room\\b"
+    },
+    "must": {
+     "min_range": [
+      [
+       199.5,
+       null
+      ],
+      [
+       199.5,
+       null
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ],
+     "max_range": [
+      [
+       null,
+       11800.5
+      ],
+      [
+       null,
+       8800.5
+      ],
+      [
+       2699.5,
+       2700.5
+      ]
+     ],
+     "closed": true
+    },
+    "count": 6
+   }
+  ],
+  "objects": [
+   {
+    "label": "Hall at least 1200 wide",
+    "name_matches": "^room hall",
+    "plan_short": [
+     1200,
+     null
+    ]
+   },
+   {
+    "label": "Living >= 28 m2, at most 1:1.6",
+    "name_matches": "^room living",
+    "plan_area": [
+     28,
+     null
+    ],
+    "plan_aspect": [
+     1,
+     1.6
+    ]
+   },
+   {
+    "label": "Kitchen 9-14 m2",
+    "name_matches": "^room kitchen",
+    "plan_area": [
+     9,
+     14
+    ]
+   },
+   {
+    "label": "Bedroom 1 >= 14 m2",
+    "name_matches": "^room bedroom 1",
+    "plan_area": [
+     14,
+     null
+    ],
+    "plan_aspect": [
+     1,
+     2
+    ]
+   },
+   {
+    "label": "Bedroom 2 >= 10 m2",
+    "name_matches": "^room bedroom 2",
+    "plan_area": [
+     10,
+     null
+    ],
+    "plan_aspect": [
+     1,
+     2
+    ]
+   },
+   {
+    "label": "Bath 4-7 m2",
+    "name_matches": "^room bath",
+    "plan_area": [
+     4,
+     7
+    ]
+   }
+  ],
+  "adjacent": [
+   {
+    "label": "kitchen next to the living room",
+    "a": {
+     "name_matches": "^room kitchen"
+    },
+    "b": {
+     "name_matches": "^room living"
+    },
+    "gap": [
+     100,
+     250
+    ]
+   },
+   {
+    "label": "bath next to a bedroom",
+    "a": {
+     "name_matches": "^room bath"
+    },
+    "b": {
+     "name_matches": "^room bedroom"
+    },
+    "gap": [
+     100,
+     250
+    ]
+   },
+   {
+    "label": "living room and bedrooms each next to the hall",
+    "a": {
+     "name_matches": "^room (living|bedroom)"
+    },
+    "b": {
+     "name_matches": "^room hall"
+    },
+    "gap": [
+     100,
+     250
+    ],
+    "each": true,
+    "count": [
+     3,
+     null
+    ]
+   }
+  ],
+  "no_overlap": {
+   "of": {
+    "name_matches": "^room\\b"
+   }
+  }
+ },
+ "reference": [
+  "Box 5750,200,0 7150,8800,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "name": "Room Hall"
+   }
+  },
+  "Box 200,200,0 5600,5600,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 2,
+    "name": "Room Living"
+   }
+  },
+  "Box 200,5750,0 3600,8800,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 3,
+    "name": "Room Kitchen"
+   }
+  },
+  "Box 7300,200,0 11800,4400,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 4,
+    "name": "Room Bedroom 1"
+   }
+  },
+  "Box 7300,4550,0 9800,8800,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 5,
+    "name": "Room Bedroom 2"
+   }
+  },
+  "Box 9950,4550,0 11800,7100,0 2700",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 6,
+    "name": "Room Bath"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

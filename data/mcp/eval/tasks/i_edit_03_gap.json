@@ -1,0 +1,102 @@
+{
+ "id": "i_edit_03_gap",
+ "category": "editing",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has two blocks on the floor: a bigger one at the origin (50 x 40 x 30) and a smaller one to its right (30 x 30 x 20, from x 70). Move the smaller block along X towards the bigger one until the gap between them is exactly 0.5. Nothing else moves.",
+ "setup": [
+  "Box 0,0,0 50,40,0 30",
+  "Box 70,5,0 100,35,0 20",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "bigger block unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     50,
+     40,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "smaller block from x 50.5",
+    "min": [
+     50.5,
+     5,
+     0
+    ],
+    "size": [
+     30,
+     30,
+     20
+    ],
+    "tol": 0.01
+   }
+  ],
+  "gaps": [
+   {
+    "a": {
+     "size": [
+      50,
+      40,
+      30
+     ],
+     "tol": 0.01
+    },
+    "b": {
+     "size": [
+      30,
+      30,
+      20
+     ],
+     "tol": 0.01
+    },
+    "distance": [
+     0.49,
+     0.51
+    ],
+    "state": "clear"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 70,5,0 50.5,5,0"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 70,5,0 50,5,0"
+ ]
+}

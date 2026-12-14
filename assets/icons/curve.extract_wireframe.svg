@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExtractWireframe: a see-through box drawn only in blue lines: the hidden edges thin and dashed -->
+  <path d="M3.5 9 L10 5.5 L20.5 7.5 M10 5.5 V15.5 M10 15.5 L3.5 19 M10 15.5 L20.5 17.5" fill="none" stroke="#1F6FEB" stroke-width="1" stroke-dasharray="1.6 1.2"/>
+  <path d="M3.5 9 L14 11 L20.5 7.5 V17.5 L14 21 L3.5 19 Z M14 11 V21" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/>
+</svg>

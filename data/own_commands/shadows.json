@@ -1,0 +1,12 @@
+{
+ "_note": "Shadows (docs/commands/shadows.md): sun shadows in the viewports, DNURBS's own.",
+ "commands": [
+  {"id": "display.shadows", "name": "Shadows", "status": "done"},
+  {"id": "display.shadow_settings", "name": "ShadowSettings", "status": "done"}
+ ],
+ "buttons": {
+  "tb.display": [
+   {"left": "display.shadows", "right": "display.shadow_settings", "label": "Shadows on / off", "right_label": "Shadow settings (date, time, place)"}
+  ]
+ }
+}

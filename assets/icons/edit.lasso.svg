@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Lasso (selection, yellow): an ink freehand loop round three yellow points, two grey points left outside; the loop's tail ends at the ink cursor -->
+  <path d="M7 5 C12 2 19.5 3.5 19.5 9 C19.5 14 14 15.5 10 15 C5.5 14.5 3 12 3.5 8.5 C3.8 6.8 5.2 5.8 7 5 Z" fill="#FFF6CC" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M10 15 C9 17 9.5 18.5 11.5 19" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <circle cx="8" cy="9" r="1.6" fill="#F2C200" stroke="#2B2F36" stroke-width="0.9"/>
+  <circle cx="12.5" cy="7" r="1.6" fill="#F2C200" stroke="#2B2F36" stroke-width="0.9"/>
+  <circle cx="14.5" cy="11.5" r="1.6" fill="#F2C200" stroke="#2B2F36" stroke-width="0.9"/>
+  <circle cx="21" cy="15.5" r="1.2" fill="#C4C8CE" stroke="#8A9099" stroke-width="0.8"/>
+  <circle cx="4" cy="17.5" r="1.2" fill="#C4C8CE" stroke="#8A9099" stroke-width="0.8"/>
+  <path d="M12 16.5 V22.5 L13.7 20.9 L14.9 23.3 L16 22.8 L14.8 20.4 L17.1 20.4 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,152 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "gothic",
+  "parent": "neutral",
+  "about": {
+    "name": "Gothic",
+    "name_zh": "哥特",
+    "period": "c. 1140 - 1520",
+    "region": "Europe",
+    "summary": "A tall stone skeleton: pointed arches, buttresses and pinnacles outside, big traceried windows between them, steep roofs.",
+    "summary_zh": "高耸的石头骨架：尖拱、外面的扶壁和小尖塔，扶壁之间是大的花窗，陡屋顶。",
+    "principles": [
+      "Structure as a skeleton: pointed arches and rib vaults gather the loads into piers, buttresses take the thrust outside.",
+      "Because the wall no longer carries, it opens into tall windows filled with stone tracery and coloured glass.",
+      "Verticality: bays are tall and narrow, everything points upward, pinnacles finish every buttress.",
+      "The bay is the unit: one window between two buttresses, repeated.",
+      "Roofs are steep; the west front has a great rose window between towers."
+    ],
+    "architects": ["Abbot Suger (patron)", "Villard de Honnecourt", "Peter Parler"],
+    "keywords": [
+      "gothic",
+      "pointed arch",
+      "buttress",
+      "flying buttress",
+      "pinnacle",
+      "tracery",
+      "rose window",
+      "cathedral",
+      "哥特",
+      "尖拱",
+      "飞扶壁",
+      "花窗",
+      "玫瑰窗",
+      "大教堂"
+    ],
+    "related": ["gothic-early", "gothic-high", "gothic-flamboyant", "gothic-perpendicular", "gothic-revival", "romanesque"],
+    "works": [
+      {
+        "name": "Basilica of Saint-Denis, choir",
+        "year": "1140-1144",
+        "place": "Saint-Denis, France",
+        "features": ["thin piers and rib vaults", "a ring of chapels opened into one band of light"]
+      },
+      {
+        "name": "Chartres Cathedral",
+        "year": "1194-1220",
+        "place": "Chartres, France",
+        "features": ["three-storey elevation with tall clerestory", "flying buttresses", "large rose windows"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "module": 0.3,
+    "bay": 4.8,
+    "ground_height": 7.0,
+    "typical_height": 6.0,
+    "top_height": 6.0,
+    "wall": 0.9,
+    "window_shape": 3.0,
+    "ratios": ["ad-triangulum", "ad-quadratum"],
+    "bay_rule": "odd"
+  },
+  "composition": {
+    "window_arch": "pointed",
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.4,
+    "sill": 1.2,
+    "cornice": 0.3,
+    "cornice_height": 0.4
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": ["buttress", "pinnacle", "pointed-window", "rose-window"],
+    "_gaps": [
+      "pointed-arch openings in the facade (the tracery stands in a rectangular hole)",
+      "rib vaults",
+      "twin west towers and spires"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 55,
+    "overhang": 0.25,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "limestone", "colour": "#cfc6b3"},
+    "base": {"name": "limestone", "colour": "#c2b8a3"},
+    "trim": {"name": "carved limestone", "colour": "#dcd4c2"},
+    "glass": {"name": "stained glass", "colour": "#36456a", "transparency": 0.25},
+    "frame": {"name": "stone tracery", "colour": "#d5ccb9"},
+    "roof": {"name": "lead", "colour": "#5c6366"},
+    "stone": {"name": "limestone", "colour": "#d6cdb9"},
+    "plinth": {"name": "stone", "colour": "#b5ab96"},
+    "prompt": "pale limestone cathedral, tall traceried windows, buttresses and pinnacles, steep lead roof, cool light"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "arched_openings",
+        "min": 0.5,
+        "what": "arched (pointed) window heads, not flat lintels",
+        "what_zh": "窗头是尖券，不是平过梁"
+      },
+      {
+        "measure": "window_tall",
+        "min": 3,
+        "what": "tall, narrow pointed windows",
+        "what_zh": "高窄的尖券窗"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 45,
+        "what": "steep roofs",
+        "what_zh": "陡峭的屋顶"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.2,
+        "what": "walls opened up between the piers",
+        "what_zh": "扶壁间的墙被打开"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "buttresses and piers",
+        "what_zh": "扶壁和墩柱"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "vertical_ribs",
+        "name": "buttresses",
+        "mode": "buttress",
+        "spacing": 5.5
+      }
+    ]
+  }
+}

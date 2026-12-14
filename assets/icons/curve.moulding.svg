@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Moulding (card 58E): a white bar seen at an angle, its end a stepped and curved section with a red ogee member, swept back along a grey dashed path (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M3 9 L14 3.4 L21.4 3.4 L10.4 9 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1" stroke-linejoin="round"/><path d="M10.4 9 L21.4 3.4 L21.4 14.6 L10.4 20.2 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1" stroke-linejoin="round"/><path d="M3 9 H10.4 V11 C8 11 8.4 14.2 6 14.2 C6 16 10.4 15.6 10.4 18 V20.2 H3 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.4 11 C8 11 8.4 14.2 6 14.2 C6 16 10.4 15.6 10.4 18" fill="none" stroke="#E8472B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 22 L22 12.4" fill="none" stroke="#8A8F94" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.2 1"/>
+</svg>

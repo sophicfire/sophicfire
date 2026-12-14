@@ -1,0 +1,13 @@
+{
+ "id": "frank-lloyd-wright-prairie",
+ "hash": "a472d90803159d5b",
+ "name": "Frank Lloyd Wright, Prairie period (low hipped houses)",
+ "name_zh": "弗兰克·劳埃德·赖特草原时期（低坡四坡顶住宅）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit frank-lloyd-wright-prairie: 5 of 5 pass\n  pass eave_overhang 2.62 (at least 2) - very deep low eaves\n  pass roof_pitch 4.48 (at least 3, at most 20) - a low hipped roof under flat eaves\n  pass window_wide 21.2 (at least 2.5) - windows in long bands of casements\n  pass plinth_height 0.834 (at least 0.4) - on a raised base\n  pass cantilever 4.05 (at least 1.5) - the eaves of each storey run out far\n",
+ "seconds": 0
+}

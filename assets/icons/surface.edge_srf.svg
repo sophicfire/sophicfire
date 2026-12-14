@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- EdgeSrf: four ink edge curves meeting in a loop, the teal surface (as PlanarSrf) filling it; small ink dots at the corners -->
+  <path d="M3 18 C7 20 13 19.5 17 21 C18 16 19.5 10 21 7 C16 5.5 10 6 6 3 C5 8 3.5 13 3 18 Z" fill="#0E9AA7" fill-opacity="0.35" stroke="none"/>
+  <path d="M3 18 C7 20 13 19.5 17 21 M17 21 C18 16 19.5 10 21 7 M21 7 C16 5.5 10 6 6 3 M6 3 C5 8 3.5 13 3 18" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/>
+  <circle cx="3" cy="18" r="1.5" fill="#2B2F36"/>
+  <circle cx="17" cy="21" r="1.5" fill="#2B2F36"/>
+  <circle cx="21" cy="7" r="1.5" fill="#2B2F36"/>
+  <circle cx="6" cy="3" r="1.5" fill="#2B2F36"/>
+</svg>

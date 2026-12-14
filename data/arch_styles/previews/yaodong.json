@@ -1,0 +1,16 @@
+{
+ "id": "yaodong",
+ "hash": "7a7fe4e796f134a0",
+ "name": "Yaodong (cave dwellings)",
+ "name_zh": "陕北窑洞",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "storeys: 3, allows at most 1 (2 over)",
+  "court_share: 0, needs at least 0.15 (0.15 short)"
+ ],
+ "fit": "style_fit yaodong: 3 of 5 pass\n  FAIL storeys 3 (at most 1) - one storey of vaults; 3, allows at most 1 (2 over)\n  FAIL court_share 0 (at least 0.15) - rooms round a yard; 0, needs at least 0.15 (0.15 short)\n  pass wall_thickness 1 (at least 0.8) - very thick earth walls\n  pass roof_pitch 0 (at most 3) - a flat earth roof\n  pass round_openings 132 (at least 1) - arched fronts\n",
+ "seconds": 0.01
+}

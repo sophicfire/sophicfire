@@ -1,0 +1,253 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "leon-battista-alberti",
+  "parent": "renaissance",
+  "about": {
+    "name": "Leon Battista Alberti",
+    "name_zh": "莱昂·巴蒂斯塔·阿尔伯蒂",
+    "aliases": [
+      "Alberti",
+      "Leone Battista Alberti",
+      "阿尔伯蒂",
+      "阿尔贝蒂"
+    ],
+    "period": "1446-1472",
+    "region": "Florence, Rimini, Mantua, Italy",
+    "summary": "A flat wall ordered by superimposed pilasters and entablatures, church fronts as Roman triumphal arches and temples, inlaid marble geometry.",
+    "summary_zh": "平整墙面用层层壁柱和檐部来组织，教堂正面做成罗马凯旋门和神庙，大理石镶出几何图案。",
+    "differs": "A flat wall ordered by superimposed flat pilasters and entablatures into a grid, its front a temple pediment over one great arch. Against Brunelleschi there is no loose arcade: the order is drawn on the wall; against Michelangelo the pilasters are shallow and storey by storey, not giant.",
+    "differs_zh": "平墙用一层层叠起的扁壁柱和檐部排成网格，正面是一个大拱上压着神庙山花。和布鲁内莱斯基比，没有独立的拱廊，秩序画在墙上；和米开朗基罗比，壁柱浅、按层叠，不是巨柱式。",
+    "principles": [
+      "Beauty is the agreement of all parts, so that nothing can be added or taken away without making it worse.",
+      "Put the ancient orders on the wall as a grid of pilasters, one order per storey.",
+      "Give a church front the form of a temple or a triumphal arch: a big central arch between smaller bays.",
+      "Proportions in simple whole-number ratios, like the intervals of music."
+    ],
+    "architects": [
+      "Leon Battista Alberti",
+      "Bernardo Rossellino"
+    ],
+    "keywords": [
+      "alberti",
+      "concinnitas",
+      "de re aedificatoria",
+      "palazzo rucellai",
+      "triumphal arch facade",
+      "阿尔伯蒂",
+      "建筑论",
+      "鲁切拉伊宫",
+      "凯旋门立面"
+    ],
+    "related": [
+      "renaissance",
+      "filippo-brunelleschi",
+      "classical",
+      "mannerist"
+    ],
+    "works": [
+      {
+        "name": "Palazzo Rucellai",
+        "year": "1451",
+        "place": "Florence",
+        "features": [
+          "A flat drafted-stone wall gridded by three storeys of shallow pilasters and entablatures, paired arched windows in every bay, a strong top cornice"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "pilaster",
+              "entablature",
+              "cornice",
+              "arched-window"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "three orders of flat pilasters",
+                "mode": "fins",
+                "spacing": 3.6,
+                "depth": 0.15,
+                "width": 0.5
+              },
+              {
+                "op": "floor_ledges",
+                "name": "an entablature at each storey",
+                "depth": 0.3,
+                "thickness": 0.45
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Santa Maria Novella, facade",
+        "year": "1470",
+        "place": "Florence",
+        "features": [
+          "A white and green marble front of squares and circles, a classical upper temple joined to the wide lower storey by big scrolls"
+        ]
+      },
+      {
+        "name": "Tempio Malatestiano",
+        "year": "1450s",
+        "place": "Rimini",
+        "features": [
+          "An unfinished church wrapped in a Roman shell: a triumphal-arch front and deep arched niches along the sides on a high base"
+        ]
+      },
+      {
+        "name": "Sant'Andrea",
+        "year": "1472",
+        "place": "Mantua",
+        "features": [
+          "A front that is a temple and a triumphal arch at once, a giant arch under a pediment, a nave of chapels between great piers"
+        ],
+        "overrides": {
+          "composition": {
+            "ends": "piers"
+          },
+          "elements": {
+            "colonnade": "none",
+            "list": [
+              "pilaster",
+              "pediment",
+              "entablature",
+              "cornice"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "a triumphal arch in a temple front",
+                "shape": "round",
+                "size": 7.0,
+                "offset": 1.0,
+                "thickness": 0.8,
+                "on": "front"
+              },
+              {
+                "op": "pediment",
+                "name": "a temple pediment",
+                "on": "front",
+                "width": 0.6,
+                "pitch": 18
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Alberti's own treatise on building (principles only)",
+      "General histories of Renaissance architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "window_shape": 1.6,
+    "ratios": [
+      "whole",
+      "1:1",
+      "1:2",
+      "2:3"
+    ]
+  },
+  "composition": {
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "piers",
+    "string_course": true,
+    "window_ratio": 0.22
+  },
+  "elements": {
+    "list": [
+      "pilaster",
+      "entablature",
+      "pediment",
+      "cornice",
+      "string-course"
+    ],
+    "_gaps": [
+      "scroll volutes linking a narrow upper storey to a wide lower one",
+      "triumphal-arch front (big arch between narrow bays)",
+      "inlaid two-colour marble geometry"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "white marble and drafted stone",
+      "colour": "#ebe6da"
+    },
+    "trim": {
+      "name": "green serpentine marble",
+      "colour": "#3e5a48"
+    },
+    "prompt": "flat stone wall ordered by stacked pilasters and entablatures, inlaid white and green marble, Renaissance piazza, soft light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "round_openings",
+        "min": 1,
+        "what": "a great arch",
+        "what_zh": "一个大拱"
+      },
+      {
+        "measure": "cantilever",
+        "min": 0.1,
+        "what": "an entablature at every storey",
+        "what_zh": "每层一道檐部"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.25,
+        "what": "a classical cornice",
+        "what_zh": "古典檐口"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.37,
+        "what": "a flat wall with few openings",
+        "what_zh": "少开口的平墙"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "vertical_ribs",
+        "name": "flat pilasters storey by storey",
+        "mode": "fins",
+        "spacing": 4.0,
+        "depth": 0.2,
+        "width": 0.6
+      },
+      {
+        "op": "floor_ledges",
+        "name": "an entablature at each storey",
+        "depth": 0.35,
+        "thickness": 0.45
+      },
+      {
+        "op": "big_holes",
+        "name": "one great arch in the front",
+        "shape": "round",
+        "size": 6.0,
+        "offset": 0.8,
+        "thickness": 0.6,
+        "on": "front",
+        "levels": "ground"
+      },
+      {
+        "op": "pediment",
+        "name": "a temple pediment over the front",
+        "on": "front",
+        "width": 0.5,
+        "pitch": 18
+      }
+    ]
+  }
+}

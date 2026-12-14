@@ -1,0 +1,92 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes.",
+  "id": "slice-stack",
+  "parent": "henry-moore",
+  "about": {
+    "name": "Slices stacked and turned",
+    "name_zh": "切片堆叠、扭转",
+    "aliases": ["stacked sections", "twisted stack", "profile morph", "切片堆叠", "扭转挤出", "轮廓渐变", "Cragg", "Tony Cragg", "克拉格", "托尼·克拉格"],
+    "family": "sculpture",
+    "period": "1980s- (contemporary)",
+    "summary": "A body built from many thin sections stacked up, each turned, swelled and shifted a little more than the one below, so the form twists and its profile changes as it rises.",
+    "summary_zh": "一个由很多薄片叠起来的形，每一片都比下面那片多转一点、多鼓一点、多错一点，所以整个形一边上升一边扭，轮廓一路在变。",
+    "features": [
+      "standing, cut into many thin slices",
+      "each slice turned a little more than the one under it: a visible twist",
+      "the middle swelling, the profile changing from foot to top",
+      "swaying sideways",
+      "stacked slabs, one rhythm"
+    ],
+    "features_zh": [
+      "立着，切成许多薄片",
+      "每片比下面一片多转一点：看得见的扭",
+      "中间鼓，轮廓从脚到顶在变",
+      "左右摆",
+      "一层层的板，一种节奏"
+    ],
+    "principles": [
+      "The form is a sequence of sections: it is read as slices, one after another, like contour lines stacked.",
+      "Each section turns a little against the one below: the whole twists without any one step being large.",
+      "The profile changes along the stack (swells, narrows, its proportion stretches): one form grows into another.",
+      "The slices stay visible as lines; or, for the smooth version, one surface is drawn through the turned sections.",
+      "Upright, like something growing or a column of thought, never a static block."
+    ],
+    "references": ["Tony Cragg"],
+    "keywords": ["sculpture", "contemporary", "slices", "stack", "twist", "profile", "sections", "morph", "雕塑", "当代", "切片", "堆叠", "扭转", "轮廓", "截面", "渐变"],
+    "related": ["henry-moore", "serial-stack", "open-lattice"],
+    "differs_from": [
+      "against henry-moore: built from parallel slices that turn, not carved with openings; it rises instead of lying down.",
+      "against serial-stack: the slices are sections of one changing form and touch each other; the serial stack repeats identical separate units with equal gaps.",
+      "against open-lattice: solid slices following a body, not an open frame of equal cells."
+    ],
+    "works": [
+      {"name": "Stacked and twisted sculptures (1990s-)", "by": "Tony Cragg", "features": ["many cross-sections stacked, each turned against the last", "profiles that change along the height so faces seem to appear and vanish"]}
+    ],
+    "sources": [
+      "the sculptor's interviews and statements on material, sections and form (public texts)",
+      "exhibition catalogue essays on stacked and twisted works"
+    ]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [1.8, 1.2, 1],
+    "strength": 0.5,
+    "direction": "vertical",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "column", "note": "toward a column's proportion"},
+      {"op": "stand", "name": "upright", "note": "the long side up: the slices stack upward"},
+      {"op": "slice_stack", "name": "turned slices", "axis": "z", "count": 18, "angle": 70, "swell": 0.28, "morph": 0.5, "shift": 0.3, "note": "18 slices, turning 70 degrees over the stack, swelling in the middle, the profile stretching and swaying"}
+    ]
+  },
+  "edges": {
+    "hard_share": 1,
+    "kind": "sharp",
+    "tiers": 0,
+    "first": 0.1,
+    "ratio": 0.5,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "satin",
+    "texture": "smooth",
+    "colour": "#9a6a44",
+    "prompt": "stacked slices of bronze, wood or painted fibreglass, the slice lines catching the light, a twisting silhouette against a white gallery wall"
+  },
+  "grounding": {
+    "ground": "standing",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "slab_levels", "min": 10, "what": "read as many parallel slices", "what_zh": "读得出很多平行的切片"},
+      {"measure": "twist", "min": 25, "what": "the sections turn as they rise", "what_zh": "截面一路转"},
+      {"measure": "pieces", "min": 8, "what": "built from separate slices", "what_zh": "由分开的切片组成"},
+      {"measure": "upright", "min": 1.1, "what": "it rises", "what_zh": "向上长"}
+    ]
+  }
+}

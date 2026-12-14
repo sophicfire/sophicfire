@@ -1,0 +1,49 @@
+{
+ "id": "edwardian",
+ "hash": "b58a4a9893623f75",
+ "name": "Edwardian",
+ "name_zh": "爱德华时期",
+ "kind": "style",
+ "metal": "Platinum 950",
+ "passed": 20,
+ "total": 20,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 6.2400000000000002,
+   "carats": 0.24299999999999999,
+   "stones": 29
+  },
+  {
+   "piece": "pendant",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 3.6000000000000001,
+   "carats": 0.72699999999999998,
+   "stones": 44
+  },
+  {
+   "piece": "earrings",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 3.6099999999999999,
+   "carats": 0.76500000000000001,
+   "stones": 62
+  },
+  {
+   "piece": "bangle",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 50.32,
+   "carats": 0.68200000000000005,
+   "stones": 22
+  }
+ ],
+ "seconds": 9.4100000000000001
+}

@@ -1,0 +1,15 @@
+{
+ "id": "open-architecture",
+ "hash": "fbc5a5f398448e1b",
+ "name": "OPEN Architecture",
+ "name_zh": "OPEN建筑事务所",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "terraces: 0, needs at least 1 (1 short)"
+ ],
+ "fit": "style_fit open-architecture: 3 of 4 pass\n  FAIL terraces 0 (at least 1) - terraces stepping down; 0, needs at least 1 (1 short)\n  pass window_ratio 0.264 (at least 0.12, at most 0.5) - solid planes with large cut-outs\n  pass roof_pitch 0 (at most 3) - flat planted roofs\n  pass opening_variety 0.545 (at least 0.5) - a few very large openings among small ones\n",
+ "seconds": 0
+}

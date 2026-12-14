@@ -1,0 +1,70 @@
+{
+  "id": "tile-roof-chinese",
+  "kind": "roof",
+  "family": "chinese",
+  "name": "Tile rolls and ridge",
+  "name_zh": "瓦垄和屋脊",
+  "describe": "A tiled slope: rolls of tiles (瓦垄) running down it and a main ridge with end ornaments; buildings put them on every slope of the roof.",
+  "describe_zh": "瓦屋面：顺坡的瓦垄和带吻兽的正脊；楼上每个坡面都铺。",
+  "aliases": [
+    "tile-rolls",
+    "tile-ridges",
+    "wa-long",
+    "瓦垄",
+    "屋脊"
+  ],
+  "params": {
+    "grade": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "what": "the cai-fen grade: one module is a fen of it",
+      "what_zh": "材等：一个模数是这一等材的一分"
+    },
+    "width": {
+      "type": "number",
+      "default": 400,
+      "what": "along the eave"
+    },
+    "slope": {
+      "type": "number",
+      "default": 300,
+      "what": "up the slope"
+    },
+    "pitch": {
+      "type": "angle",
+      "default": 30,
+      "what": "the slope"
+    },
+    "thickness": {
+      "type": "number",
+      "default": 16,
+      "what": "the roof's thickness"
+    },
+    "roll_pitch": {
+      "type": "number",
+      "default": 22,
+      "what": "rolls this far apart"
+    },
+    "roll": {
+      "type": "number",
+      "default": 6,
+      "what": "a roll's radius"
+    }
+  },
+  "instance": [
+    "roll_pitch"
+  ],
+  "recipe": {
+    "builder": "style.tile_roof",
+    "args": {
+      "width": "$width",
+      "slope": "$slope",
+      "pitch": "$pitch",
+      "thickness": "$thickness",
+      "roll_pitch": "$roll_pitch",
+      "roll": "$roll"
+    }
+  }
+}

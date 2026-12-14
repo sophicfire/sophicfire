@@ -1,0 +1,137 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "minnan-red-brick",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Minnan red brick houses (hongzhuancuo)",
+    "name_zh": "闽南红砖厝",
+    "period": "Ming and Qing",
+    "region": "Southern Fujian, Taiwan",
+    "summary": "Red brick and granite courtyard houses with swallowtail ridges curving up at the ends, mixed brick-and-stone walls, carved stone and brick on the front.",
+    "summary_zh": "红砖和花岗石的合院，屋脊两端像燕尾一样翘起，出砖入石的墙，正面满是石雕砖雕。",
+    "principles": [
+      "Red: red facing brick laid in patterns, red tile; white granite at the base, frames and columns.",
+      "The swallowtail ridge: the main ridge curves and splits upward at both ends.",
+      "Walls of mixed stone and brick (chuzhuan rushi), reusing rubble after storms and wars.",
+      "A recessed entrance bay with carved stone panels; symmetrical courtyards (cuo) behind."
+    ],
+    "architects": [],
+    "keywords": [
+      "minnan",
+      "hokkien",
+      "red brick",
+      "swallowtail ridge",
+      "chuzhuan rushi",
+      "quanzhou",
+      "闽南",
+      "红砖厝",
+      "燕尾脊",
+      "出砖入石",
+      "泉州",
+      "皇宫起"
+    ],
+    "related": ["lingnan", "chinese-courtyard", "qilou"],
+    "works": [
+      {
+        "name": "Cai family old houses (Cai Shi Gu Cuo)",
+        "year": "1867-1911",
+        "place": "Nan'an, Fujian",
+        "features": ["a village of red brick courtyards in rows", "swallowtail ridges and carved stone"]
+      },
+      {
+        "name": "Lin family mansion and garden",
+        "year": "1847-1893",
+        "place": "Banqiao, Taiwan",
+        "features": ["red brick halls round courts", "a garden of pavilions"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.9,
+    "ground_height": 4.4,
+    "typical_height": 3.4,
+    "top_height": 3.4,
+    "wall": 0.45,
+    "window_shape": 1.0
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.12,
+    "sill": 1.1,
+    "ends": "solid",
+    "base_storeys": 1,
+    "tripartite": false
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["chuzhuanrushi", "tile-rolls", "platform"],
+    "_gaps": [
+      "swallowtail (yanwei) ridge ends",
+      "brick-and-stone walling placed on facades (the type builds alone)",
+      "recessed carved entrance bay (shou kou)"
+    ]
+  },
+  "roof": {
+    "curve": 0.6,
+    "type": "gable",
+    "pitch": 26,
+    "overhang": 0.4,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "red facing brick", "colour": "#b4492e"},
+    "base": {"name": "white granite", "colour": "#d5d0c4"},
+    "trim": {"name": "carved granite", "colour": "#cbc5b6"},
+    "roof": {"name": "red clay tile", "colour": "#a5452d"},
+    "frame": {"name": "dark timber", "colour": "#46302a"},
+    "plinth": {"name": "granite", "colour": "#c9c4b8"},
+    "brick": {"name": "red brick", "colour": "#b4492e"},
+    "stone": {"name": "granite", "colour": "#cfc9bc"},
+    "prompt": "Minnan red brick courtyard house, swallowtail ridges sweeping up, white granite base, carved stone, bright Fujian sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_count",
+        "min": 2,
+        "what": "two courts one behind the other",
+        "what_zh": "前后两进院"
+      },
+      {
+        "measure": "storeys",
+        "max": 2,
+        "what": "one or two storeys",
+        "what_zh": "一两层"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 32,
+        "what": "red tile roofs",
+        "what_zh": "红瓦屋顶"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.15,
+        "what": "few windows",
+        "what_zh": "窗很少"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "court_share": 0.15,
+    "ring_depth": 6,
+    "courts": 2,
+    "size_min": 15,
+    "size_max": 35,
+    "what": "one storey of red brick halls round two courts, one behind the other",
+    "what_zh": "一层的红砖房子，前后两进院"
+  }
+}

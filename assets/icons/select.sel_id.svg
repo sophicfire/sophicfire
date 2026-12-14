@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelID: an ink arrow; a yellow tag with an ink number sign on it -->
+  <path d="M11.5 2.5 H19 L23 7 L19 11.5 H11.5 Z" fill="#FFF6CC" stroke="#F2C200" stroke-width="1.6" stroke-linejoin="round"/><circle cx="19.6" cy="7" r="1" fill="#2B2F36"/><path d="M14 4.6 L13.3 9.4 M16.2 4.6 L15.5 9.4 M12.6 5.9 H17 M12.3 8.1 H16.7" stroke="#2B2F36" stroke-width="0.9"/><path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

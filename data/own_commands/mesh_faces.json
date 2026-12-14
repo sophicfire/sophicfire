@@ -1,0 +1,18 @@
+{
+  "_note": "docs/commands/ai_native_schema.md (batch 30 card C): DeleteMeshFaces deletes a mesh's faces (picked with Ctrl+Shift or select_parts first, or clicked while it asks); at the end of the Mesh menu.",
+  "commands": [
+    {
+      "id": "mesh.delete_mesh_faces",
+      "name": "DeleteMeshFaces",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.mesh",
+      "name": "DeleteMeshFaces",
+      "label": "Delete Mesh Faces",
+      "separator_before": true
+    }
+  ]
+}

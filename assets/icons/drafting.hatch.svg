@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Hatch: an ink frame filled with blue parallel slanted lines -->
+  <path d="M4 8 L7 5 M4 12 L11 5 M4 16 L15 5 M5 19 L19 5 M9 19 L20 8 M13 19 L20 12 M17 19 L20 16" stroke="#1F6FEB" stroke-width="1.3" fill="none"/>
+  <rect x="4" y="5" width="16" height="14" fill="none" stroke="#2B2F36" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,338 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "kengo-kuma",
+  "parent": "new-vernacular",
+  "about": {
+    "name": "Kengo Kuma",
+    "name_zh": "隈研吾",
+    "aliases": [
+      "Kuma",
+      "Kuma Kengo",
+      "Kengo Kuma and Associates",
+      "KKAA",
+      "隈研吾建筑都市设计事务所",
+      "隈"
+    ],
+    "period": "1990-present",
+    "region": "Japan, East Asia, worldwide",
+    "summary": "A light box dissolved behind fine slats of wood, bamboo or stone, with low roofs and deep thin eaves, so the building reads as a cloud of small pieces rather than an object.",
+    "summary_zh": "用细密的木条、竹条或石片把体量化开，低矮的屋顶和又深又薄的檐口，建筑读起来像一片细小构件组成的云，而不是一个物体。",
+    "principles": [
+      "Erase the object: break the mass into many small pieces of one local material (particles) so light and view pass through.",
+      "Layer slats, louvres and screens in front of glass; the skin filters rather than encloses.",
+      "Keep the building low and close to the ground and landscape; long thin eaves draw a horizontal shadow line.",
+      "Use local craft and joinery; small sticks interlock into larger structures."
+    ],
+    "architects": [
+      "Kengo Kuma"
+    ],
+    "keywords": [
+      "kengo kuma",
+      "kuma",
+      "隈研吾",
+      "particlization",
+      "粒子化",
+      "anti-object",
+      "负建筑",
+      "louvred skin",
+      "格栅表皮"
+    ],
+    "related": [
+      "new-vernacular",
+      "critical-regionalism",
+      "minimalism",
+      "sukiya"
+    ],
+    "works": [
+      {
+        "name": "Great (Bamboo) Wall house",
+        "year": "2002",
+        "place": "Beijing, near the Great Wall",
+        "features": [
+          "A long low glass house wrapped in thin bamboo poles as walls and screens, following the slope of the hill"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0.1
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "horizontal slats in layers",
+                "orientation": "horizontal",
+                "spacing": 0.3,
+                "size": 0.06,
+                "offset": 0.5,
+                "depth": 0.12
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a deep thin eave at every floor",
+                "at": "storeys",
+                "depth": 1.6,
+                "thickness": 0.12
+              },
+              {
+                "op": "louvres",
+                "name": "vertical timber louvres at the ground",
+                "orientation": "vertical",
+                "spacing": 0.45,
+                "depth": 0.3,
+                "levels": "ground"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Nezu Museum",
+        "year": "2009",
+        "place": "Tokyo",
+        "features": [
+          "A large low tiled pitched roof with a very deep thin eave over glass walls, entered along a path lined with bamboo"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 25,
+            "overhang": 2.5,
+            "fascia": 0.1
+          },
+          "materials": {
+            "roof": {
+              "name": "dark grey tile",
+              "colour": "#3e4144"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "horizontal slats in layers",
+                "orientation": "horizontal",
+                "spacing": 0.3,
+                "size": 0.06,
+                "offset": 0.5,
+                "depth": 0.12
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a deep thin eave at every floor",
+                "at": "storeys",
+                "depth": 1.6,
+                "thickness": 0.12
+              },
+              {
+                "op": "louvres",
+                "name": "vertical timber louvres at the ground",
+                "orientation": "vertical",
+                "spacing": 0.45,
+                "depth": 0.3,
+                "levels": "ground"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "China Academy of Art Folk Art Museum",
+        "year": "2015",
+        "place": "Hangzhou",
+        "features": [
+          "Small rhomboid units with old roof tiles stepping down a tea-field slope, walls screened by tiles hung on wires"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "roof": {
+            "type": "gable",
+            "pitch": 20,
+            "overhang": 0.8
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "horizontal slats in layers",
+                "orientation": "horizontal",
+                "spacing": 0.3,
+                "size": 0.06,
+                "offset": 0.5,
+                "depth": 0.12
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a deep thin eave at every floor",
+                "at": "storeys",
+                "depth": 1.6,
+                "thickness": 0.12
+              },
+              {
+                "op": "louvres",
+                "name": "vertical timber louvres at the ground",
+                "orientation": "vertical",
+                "spacing": 0.45,
+                "depth": 0.3,
+                "levels": "ground"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Japan National Stadium",
+        "year": "2019",
+        "place": "Tokyo",
+        "features": [
+          "Stacked rings of eaves faced in timber louvres, planting on the top tier, the bowl kept low in its park"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "Small timber pieces stacked in layers: horizontal slats over the face and a deep thin eave at every floor, so the mass dissolves into lines; Li Xiaodong veils one box in vertical sticks without eaves, Shigeru Ban builds with the tubes and beams themselves under one big hat roof.",
+    "differs_zh": "把小的木构件一层层叠起来：立面横向的木条，每层一道薄而深的檐，体量化成一道道线；李晓东是竖的细杆罩一个盒子、不出檐，坂茂是用纸管和梁本身作结构、上面一顶大帽子屋顶。"
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.6,
+    "typical_height": 3.2,
+    "top_height": 3.2,
+    "slab": 0.25,
+    "wall": 0.25,
+    "window_shape": 1.6
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.6,
+    "corners": "window",
+    "base_storeys": 0,
+    "base_projection": 0,
+    "vertical_align": true
+  },
+  "elements": {
+    "canopy": 1.5,
+    "list": [],
+    "_gaps": [
+      "slats and louvres over every face and the roof soffit, not only alternate bays",
+      "stacked interlocking timber brackets"
+    ]
+  },
+  "roof": {
+    "edge": "eave",
+    "edge_depth": 1.5,
+    "type": "gable",
+    "pitch": 18,
+    "overhang": 1.8,
+    "fascia": 0.1
+  },
+  "materials": {
+    "wall": {
+      "name": "pale cedar boards",
+      "colour": "#c49a6c"
+    },
+    "timber": {
+      "name": "cedar slats",
+      "colour": "#b98b5a"
+    },
+    "frame": {
+      "name": "thin dark steel",
+      "colour": "#2f3032"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3d4a50",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "thin standing-seam metal roof",
+      "colour": "#6a6c6e"
+    },
+    "base": {
+      "name": "grey stone",
+      "colour": "#8a8780"
+    },
+    "plinth": {
+      "name": "gravel",
+      "colour": "#9d998f"
+    },
+    "prompt": "a low glass building veiled in thin vertical cedar slats, a long thin eave casting a sharp shadow, bamboo garden, soft diffuse light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.6,
+        "what": "thin timber louvres cover most of the facade",
+        "what_zh": "细木条百叶覆盖大部分立面"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1,
+        "what": "low, deep eaves",
+        "what_zh": "压低的深出檐"
+      },
+      {
+        "measure": "wall_thickness",
+        "max": 0.3,
+        "what": "nothing heavy: thin walls behind the sticks",
+        "what_zh": "不显重：杆件后面是薄墙"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 25,
+        "what": "a shallow roof with a thin edge",
+        "what_zh": "缓坡屋面，檐口薄"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 3,
+    "storeys_min": 1,
+    "storeys_max": 8,
+    "size_min": 8,
+    "size_max": 70,
+    "what": "timber-veiled buildings of one to eight storeys",
+    "what_zh": "一到八层、木条包裹的楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "stick_lattice",
+        "name": "horizontal slats in layers",
+        "orientation": "horizontal",
+        "spacing": 0.3,
+        "size": 0.06,
+        "offset": 0.5,
+        "depth": 0.12
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a deep thin eave at every floor",
+        "at": "storeys",
+        "depth": 1.6,
+        "thickness": 0.12
+      },
+      {
+        "op": "louvres",
+        "name": "vertical timber louvres at the ground",
+        "orientation": "vertical",
+        "spacing": 0.45,
+        "depth": 0.3,
+        "levels": "ground"
+      }
+    ]
+  }
+}

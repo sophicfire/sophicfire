@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PolygonCount: a small purple mesh with "#" in ink beside it (counting its faces) -->
+  <rect x="2" y="7" width="10" height="10" fill="#E6DDFB" stroke="#7C4DDB" stroke-width="1.25"/>
+  <path d="M7.00 7 V17 M2 12.00 H12 M2.00 12.00 L7.00 7.00 M2.00 17.00 L7.00 12.00 M7.00 12.00 L12.00 7.00 M7.00 17.00 L12.00 12.00 " stroke="#7C4DDB" stroke-width="0.8" fill="none"/>
+  <path d="M16 8 L15 18 M20 8 L19 18 M14 11 H22 M13.5 15 H21.5" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

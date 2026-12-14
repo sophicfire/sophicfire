@@ -1,0 +1,108 @@
+{
+  "_note": "Card 49A seed style. Principles in our own words from the commonly described points of early modern architecture; no building copied.",
+  "id": "modernist",
+  "parent": "neutral",
+  "about": {
+    "name": "Modernist (pilotis and ribbon windows)",
+    "name_zh": "现代主义（底层架空、带形窗）",
+    "period": "1920-1960",
+    "region": "International",
+    "summary": "A white volume lifted on slender columns, long horizontal windows running round the corners, a flat roof.",
+    "summary_zh": "白色的体块架在细柱上，水平的带形窗绕过转角，平屋顶。",
+    "principles": [
+      "The building is lifted on slender columns; the ground runs on underneath it, the entrance a glass box set back.",
+      "The frame carries the floors, so the wall is free: long horizontal windows run the length of the facade and turn the corners.",
+      "A flat roof, a thin edge, no cornice and no ornament.",
+      "Smooth white surfaces; the volume reads as one clean shape."
+    ],
+    "architects": ["Le Corbusier (early white period)", "Walter Gropius", "Mies van der Rohe (European period)"],
+    "keywords": ["modernist", "modern", "modernism", "international style", "pilotis", "ribbon window", "white", "bauhaus", "现代主义", "现代", "国际式", "底层架空", "带形窗", "白色"],
+    "related": [],
+    "sources": ["Commonly described points of early modern architecture in architectural history books (principles only)."]
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 3.8,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "slab": 0.25,
+    "wall": 0.25,
+    "ratios": ["golden", "modulor"]
+  },
+  "massing": {
+    "ops": [
+      {"op": "pilotis", "storeys": 1, "depth": 3.0}
+    ]
+  },
+  "plan": {
+    "type": "free"
+  },
+  "composition": {
+    "entry": "canopy",
+    "window": "ribbon",
+    "window_ratio": 0.42,
+    "corners": "window",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "column": 0.4,
+    "list": ["pilotis", "ribbon-window", "roof-terrace"]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.45
+  },
+  "materials": {
+    "wall": {"name": "white render", "colour": "#f3f2ee"},
+    "glass": {"name": "glass", "colour": "#2c3740", "transparency": 0.3},
+    "frame": {"name": "steel", "colour": "#24272a"},
+    "column": {"name": "white concrete", "colour": "#eeede8"},
+    "slab": {"name": "white concrete", "colour": "#e6e5e0"},
+    "core": {"name": "render", "colour": "#d9d7d2"},
+    "roof": {"name": "roof terrace", "colour": "#cfccc6"},
+    "prompt": "smooth white render, long dark ribbon windows, thin columns casting crisp shadows, clear sky"
+  },
+  "site": {
+    "grounding": "pilotis"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "pilotis",
+        "min": 0.5,
+        "what": "lifted on columns",
+        "what_zh": "底层架空"
+      },
+      {
+        "measure": "window_wide",
+        "min": 3,
+        "what": "ribbon windows",
+        "what_zh": "带形窗"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.3,
+        "what": "no ornament and no cornice",
+        "what_zh": "没有装饰和檐口"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "roof_garden",
+        "name": "the flat roof made a terrace",
+        "share": 0.3,
+        "screen": false
+      }
+    ]
+  }
+}

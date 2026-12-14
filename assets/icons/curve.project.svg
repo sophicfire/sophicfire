@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Project: an ink curve above; three dashed ink arrows straight down onto a light grey curved surface,
+       where the projected curve is blue -->
+  <path d="M2 18 Q12 12.5 22 18 L22 22 Q12 16.5 2 22 Z" fill="#D9DCE1" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M4.5 4 C8 1.8 10 5.8 12 4 C14 2.2 16.5 5.5 19.5 3.5" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M6 6.5 V12.2 M12 6.5 V11 M18 6.5 V12.2" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-dasharray="1.4 1.4"/>
+  <path d="M4.6 11.4 L6 13.2 L7.4 11.4 M10.6 10.2 L12 12 L13.4 10.2 M16.6 11.4 L18 13.2 L19.4 11.4" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4.5 18.6 C8 16.5 10 19.6 12 18 C14 16.4 16.5 19.4 19.5 17.4" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+</svg>

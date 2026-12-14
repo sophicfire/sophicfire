@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelLine: an ink arrow; a yellow straight line with its two ends -->
+  <path d="M11 10.5 L21.5 3" stroke="#F2C200" stroke-width="2.25" stroke-linecap="round"/><circle cx="11" cy="10.5" r="1.4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/><circle cx="21.5" cy="3" r="1.4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

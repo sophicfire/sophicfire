@@ -1,0 +1,133 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "wedge",
+ "about": {
+  "name": "Wedge",
+  "name_zh": "楔形",
+  "family": "language",
+  "group": "car-angular",
+  "aliases": [
+   "folded paper",
+   "折纸风格"
+  ],
+  "period": "1970s",
+  "region": "Italy and Europe",
+  "summary": "A doorstop in profile: a knife-low nose, the line rising straight to a high, cut tail, the windscreen laid almost flat.",
+  "summary_zh": "侧面像门挡：刀一样低的车头，一条直线升到高而截平的车尾，风挡几乎平躺。",
+  "principles": [
+   "one straight line from the nose to the tail, rising",
+   "flat planes and sharp edges, drawn with a ruler",
+   "the windscreen continues the bonnet's slope"
+  ],
+  "principles_zh": [
+   "从车头到车尾一条上升的直线",
+   "平面和锐边，像用尺子画的",
+   "风挡接着引擎盖的斜度"
+  ],
+  "features": [
+   "the top rises from a low nose to a high tail",
+   "a windscreen raked flat",
+   "flat sides with tight creases",
+   "slim lamp bands",
+   "low overall"
+  ],
+  "features_zh": [
+   "车顶从低车头升到高车尾",
+   "风挡很平",
+   "平的侧面、紧的折线",
+   "细长的灯带",
+   "整体很低"
+  ],
+  "differs_from": [
+   "against hard-edge: the whole profile tilts nose-down; hard-edge keeps a level high belt and deep body",
+   "against electric-minimal: sharp and angular with a raked screen, where electric minimalism is smooth and closed"
+  ],
+  "differs_from_zh": [
+   "对硬边：整个侧面向前倾；硬边的腰线是平而高的，车身厚",
+   "对电动极简：尖锐有棱、风挡平躺；电动极简是光顺、封闭的"
+  ],
+  "keywords": [
+   "wedge",
+   "folded paper",
+   "angular",
+   "1970s",
+   "楔形",
+   "折纸"
+  ],
+  "references": [
+   "Marcello Gandini: the wedge as a single rising line, flat planes and sharp edges (reference only; no vehicle reproduced)",
+   "Giorgetto Giugiaro: folded-paper surfaces, rational and drawn with straight lines (reference only; no vehicle reproduced)"
+  ],
+  "test": "sports-car, sedan",
+  "test_zh": "sports-car、sedan"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "sports-car",
+   "sedan"
+  ],
+  "signature": "wedge",
+  "moves": [
+   {
+    "move": "wedge",
+    "amount": 1.6
+   },
+   {
+    "move": "wedge_line"
+   },
+   {
+    "move": "raked_windscreen",
+    "amount": 1.4
+   },
+   {
+    "move": "crease",
+    "amount": 0.7
+   },
+   {
+    "move": "slim_lamps"
+   },
+   {
+    "move": "low_roof",
+    "amount": 0.5
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "wedge_angle",
+    "min": 5.5,
+    "what": "the top rises from a low nose to a high tail",
+    "what_zh": "车顶从低车头升到高车尾"
+   },
+   {
+    "measure": "screen_rake",
+    "max": 26,
+    "what": "a windscreen laid back flat",
+    "what_zh": "风挡平躺"
+   },
+   {
+    "measure": "plan_corner",
+    "min": 0.95,
+    "what": "tight plan corners, flat panels",
+    "what_zh": "俯视转角硬、面平"
+   },
+   {
+    "measure": "grille_open",
+    "min": 1,
+    "what": "an open intake under the nose",
+    "what_zh": "车头下有开口的进气口"
+   }
+  ]
+ }
+}

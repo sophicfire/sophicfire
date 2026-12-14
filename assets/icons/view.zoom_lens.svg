@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ZoomLens: a lens barrel getting longer, blue arrows out of both ends -->
+  <rect x="7" y="8" width="10" height="8" rx="1.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.6"/><path d="M9.5 8 V16 M14.5 8 V16" stroke="#2B2F36" stroke-width="1"/><path d="M6 12 H2.5 M2.5 12 l2 -2 M2.5 12 l2 2 M18 12 H21.5 M21.5 12 l-2 -2 M21.5 12 l-2 2" stroke="#1F6FEB" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

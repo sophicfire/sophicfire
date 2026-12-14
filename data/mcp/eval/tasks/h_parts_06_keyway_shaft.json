@@ -1,0 +1,144 @@
+{
+ "id": "h_parts_06_keyway_shaft",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A shaft of diameter 30 lying along the X axis from x 0 to 120 (its axis on the X axis: y 0, z 0). Cut a keyway into its top: 8 wide (y -4..4), its flat floor 4 below the top of the shaft, running from x 40 to x 80 with square ends. One closed solid.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     -15,
+     -15
+    ],
+    "size": [
+     120,
+     30,
+     30
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 83600.5133,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 15,
+       "tol": 0.01
+      },
+      "axis": [
+       1,
+       0,
+       0
+      ],
+      "label": "shaft r15 along X"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "min": [
+       40,
+       -4,
+       11
+      ],
+      "max": [
+       80,
+       4,
+       11
+      ],
+      "count": 1,
+      "label": "keyway floor x 40..80, y -4..4 at z 11"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 15 120",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Rotate3D 0,0,0 0,1,0 90",
+  "Box 40,-4,11 80,4,11 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 0,0,0 15 120",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Rotate3D 0,0,0 0,1,0 90",
+  "Box 40,-4,10 80,4,10 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

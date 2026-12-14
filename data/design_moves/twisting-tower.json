@@ -1,0 +1,82 @@
+{
+  "id": "twisting-tower",
+  "name": "A twisting tower",
+  "name_zh": "扭转",
+  "what": "Twists the mass about its upright axis, smoothly or in steps floor by floor.",
+  "what_zh": "体块绕竖轴扭转，连续或逐层转动。",
+  "found_by": {
+    "effect": [
+      "一座拧起来的塔",
+      "每层都转一点角度",
+      "a tower that twists as it rises",
+      "each floor turned a little more"
+    ],
+    "situation": [
+      "城市地标塔楼",
+      "要从各个方向看都不一样",
+      "a landmark tower",
+      "a building that changes as you walk round it"
+    ],
+    "problem": [
+      "方塔太呆板",
+      "想让每层看到不同的景",
+      "a square tower is dull",
+      "each floor a different view"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "point",
+      "tower"
+    ],
+    "storeys": [
+      6,
+      80
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "twist",
+      "angle": [
+        20,
+        45
+      ],
+      "per": "total",
+      "mode": "true"
+    }
+  ],
+  "fixed": [
+    "每层平面形状不变，只转角度",
+    "each floor the same shape, only turned"
+  ],
+  "pairs_with": [
+    "continuous-balcony-bands"
+  ],
+  "conflicts_with": [
+    "stacked-cantilevered-blocks",
+    "stepped-terraces"
+  ],
+  "check": [
+    {
+      "measure": "curved_share",
+      "min": 0.5,
+      "what": "the facade is warped by the twist",
+      "what_zh": "立面被扭成曲面"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Absolute Towers",
+      "architects": "MAD Architects",
+      "year": 2012,
+      "learned": "Floors of one oval shape each turned a little: the tower reads as one soft twist."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "n_org_02_lock",
+ "category": "organising",
+ "source": "new (batch 30)",
+ "prompt": "The model has a box (0,0,0 to 10,10,10) and a sphere (radius 5 at 30,5,5). Lock the box so it cannot be selected; the sphere stays free.",
+ "setup": [
+  "Box 0,0,0 10,10,0 10",
+  "Sphere 30,5,5 5",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "locked": true,
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "min": [
+     25,
+     0,
+     0
+    ],
+    "locked": false,
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Lock"
+ ]
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Layer, On, All: three layers, each with its bulb lit -->
+  <rect x="2.5" y="4" width="12" height="4.5" rx="0.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><circle cx="19" cy="6.25" r="2.1" fill="#F2C200" stroke="#2B2F36" stroke-width="1.1"/><rect x="2.5" y="10" width="12" height="4.5" rx="0.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><circle cx="19" cy="12.25" r="2.1" fill="#F2C200" stroke="#2B2F36" stroke-width="1.1"/><rect x="2.5" y="16" width="12" height="4.5" rx="0.8" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><circle cx="19" cy="18.25" r="2.1" fill="#F2C200" stroke="#2B2F36" stroke-width="1.1"/>
+</svg>

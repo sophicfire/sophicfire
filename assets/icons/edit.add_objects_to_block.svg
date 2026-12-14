@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AddObjectsToBlock: a grey cube, a green round plus at its lower right -->
+  <path d="M10 2 L17.5 5.75 L10 9.5 L2.5 5.75 Z" fill="#E4E7EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.5 5.75 L10 9.5 V18.125 L2.5 14.375 Z" fill="#C9CDD3" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M17.5 5.75 L10 9.5 V18.125 L17.5 14.375 Z" fill="#AEB4BC" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><circle cx="18" cy="18" r="5" fill="#2E9E4F"/><path d="M18 15 V21 M15 18 H21" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

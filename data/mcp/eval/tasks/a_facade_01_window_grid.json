@@ -1,0 +1,185 @@
+{
+ "id": "a_facade_01_window_grid",
+ "judgement": true,
+ "prompt": "A four-storey facade: one closed wall solid 18000 long along X, 300 thick (y 0..300) and 14000 high on z 0; the floors are at z 0, 3500, 7000 and 10500. Openings are rectangular holes cut right through the wall solid (a door from the floor up, a window above a sill). Cut windows 1500 wide and 1800 high in a regular grid: five on every floor, in the same five columns on every floor (each window right above the one below), each sill 900 above its floor.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "the facade wall",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     18000,
+     300,
+     14000
+    ],
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "tol": 1
+   }
+  ],
+  "openings": [
+   {
+    "label": "20 windows 1500 x 1800 in 5 columns and 4 rows",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "door": false,
+     "width": [
+      1499,
+      1501
+     ],
+     "height": [
+      1799,
+      1801
+     ]
+    },
+    "count": 20,
+    "columns": 5,
+    "rows": 4
+   },
+   {
+    "label": "sills 900 above each floor",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "sill": [
+      899,
+      901
+     ]
+    },
+    "count": 5
+   },
+   {
+    "label": "first-floor sills at 4400",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "sill": [
+      4399,
+      4401
+     ]
+    },
+    "count": 5
+   },
+   {
+    "label": "top-floor sills at 11400",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "sill": [
+      11399,
+      11401
+     ]
+    },
+    "count": 5
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 18000,300,0 14000",
+  "Box 1050,-10,900 2550,310,900 1800",
+  "Box 4650,-10,900 6150,310,900 1800",
+  "Box 8250,-10,900 9750,310,900 1800",
+  "Box 11850,-10,900 13350,310,900 1800",
+  "Box 15450,-10,900 16950,310,900 1800",
+  "Box 1050,-10,4400 2550,310,4400 1800",
+  "Box 4650,-10,4400 6150,310,4400 1800",
+  "Box 8250,-10,4400 9750,310,4400 1800",
+  "Box 11850,-10,4400 13350,310,4400 1800",
+  "Box 15450,-10,4400 16950,310,4400 1800",
+  "Box 1050,-10,7900 2550,310,7900 1800",
+  "Box 4650,-10,7900 6150,310,7900 1800",
+  "Box 8250,-10,7900 9750,310,7900 1800",
+  "Box 11850,-10,7900 13350,310,7900 1800",
+  "Box 15450,-10,7900 16950,310,7900 1800",
+  "Box 1050,-10,11400 2550,310,11400 1800",
+  "Box 4650,-10,11400 6150,310,11400 1800",
+  "Box 8250,-10,11400 9750,310,11400 1800",
+  "Box 11850,-10,11400 13350,310,11400 1800",
+  "Box 15450,-10,11400 16950,310,11400 1800",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "const wall = dn.box([0, 0, 0], [18000, 300, 14000]);\nconst floors = [0, 3500, 7000, 10500], columns = [1050, 4650, 8250, 11850, 15450];\nconst cuts = [];\nfor (const f of floors) for (const x of columns) cuts.push(dn.box([x, -10, f + 900], [x + 1500, 310, f + 2700]));\nconst w = dn.difference(wall, cuts);\nconst g = dn.get(w);\nif (!g.closed) throw new Error('the wall is not closed');\nreturn {wall: w.id, size: g.size, windows: cuts.length};"
+   }
+  }
+ ]
+}

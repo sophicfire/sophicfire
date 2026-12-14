@@ -1,0 +1,140 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own published principles; references only: no building's plan, dimensions, text or images copied. Sub-styles: le-corbusier-white, le-corbusier-late.",
+  "id": "le-corbusier",
+  "parent": "international-style",
+  "about": {
+    "name": "Le Corbusier",
+    "name_zh": "勒·柯布西耶",
+    "aliases": ["Corbusier", "Charles-Édouard Jeanneret", "Jeanneret", "柯布西耶", "柯布", "勒·柯布西埃"],
+    "period": "1920-1965",
+    "region": "France, Switzerland, India",
+    "summary": "A white prism lifted on slender columns, a free plan and a free facade with long horizontal windows, a garden on the roof; later raw concrete, sculpted roofs and deep sun breakers.",
+    "summary_zh": "细柱托起的白色棱柱体，自由平面、自由立面、横向长窗，屋顶上是花园；后期转向粗混凝土、雕塑般的屋顶和很深的遮阳格。",
+    "differs": "Against the plain modernist box he adds the tools of a promenade and a climate: a ramp up the front, deep egg-crate sun breakers on the sun side and a roof garden with free curved screens; his white villas keep the box smooth (no sun breakers), his late work turns it to raw board-marked concrete.",
+    "differs_zh": "和一般现代主义方盒子比，他多了漫步和气候的手段：正面一条坡道、向阳面很深的格子遮阳、屋顶花园里自由弯曲的挡墙；白色时期的别墅把盒子保持光滑（不加遮阳），后期改用带木模痕的粗混凝土。",
+    "principles": [
+      "The house stands on columns: the ground runs on underneath, the body floats.",
+      "The frame carries the floors, so the plan and the facade are free; walls go where rooms need them.",
+      "Windows run the length of the facade in horizontal bands; the roof is a terrace and a garden.",
+      "Measure by a scale of the human body (a series of related lengths) and check facades with regulating lines.",
+      "Promenade: a ramp or stair leads you through the building and shows it piece by piece."
+    ],
+    "architects": ["Le Corbusier", "Pierre Jeanneret"],
+    "keywords": ["le corbusier", "corbusier", "jeanneret", "five points", "modulor", "architectural promenade", "勒·柯布西耶", "柯布西耶", "柯布", "新建筑五点", "模度", "建筑漫步"],
+    "related": ["le-corbusier-white", "le-corbusier-late", "international-style", "modernist", "brutalism"],
+    "works": [
+      {
+        "name": "Villa Savoye",
+        "year": "1931",
+        "place": "Poissy",
+        "features": ["A nearly square white box on thin columns over a recessed curved ground floor, one ribbon window wrapping every side, a ramp rising to a roof solarium"],
+        "overrides": {"massing": {"ops": [{"op": "pilotis", "storeys": 1, "depth": 3.0}]}, "composition": {"window": "ribbon", "window_ratio": 0.4}, "moves": {"ops": [{"op": "pilotis", "name": "lifted on thin columns", "storeys": 1, "depth": 3.5}, {"op": "roof_garden", "name": "a roof solarium with curved screens", "share": 0.5, "screen": true, "height": 2.5}, {"op": "ramp", "name": "a ramp from the ground to the roof", "on": "front", "width": 2.0, "to": 2}]}}
+      },
+      {
+        "name": "Unité d'Habitation",
+        "year": "1952",
+        "place": "Marseille",
+        "features": ["A long raw-concrete slab on massive tapering columns, deep loggias with coloured side walls, a shopping street halfway up, a roof terrace with sculpted vents"]
+      },
+      {
+        "name": "Notre-Dame du Haut",
+        "year": "1955",
+        "place": "Ronchamp",
+        "features": ["Thick curving white walls pierced by small deep windows of many sizes, a dark upturned roof floating on a slot of light"]
+      },
+      {
+        "name": "Sainte-Marie de La Tourette",
+        "year": "1960",
+        "place": "Éveux",
+        "features": ["A concrete courtyard monastery on a slope: cells in a ring on top, irregular glass rhythms below, the building on posts where the ground falls"]
+      }
+    ],
+    "sources": ["Le Corbusier's own published books on architecture and the measured scale (principles only)", "General histories of modern architecture"]
+  },
+  "proportion": {
+    "bay": 5.0,
+    "ground_height": 3.6,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "slab": 0.25,
+    "wall": 0.25,
+    "window_shape": 0.4,
+    "ratios": ["modulor", "golden", "regulating-lines"]
+  },
+  "massing": {"ops": [{"op": "pilotis", "storeys": 1, "depth": 3.0}]},
+  "plan": {"type": "free"},
+  "composition": {"window": "ribbon", "window_ratio": 0.4, "corners": "window", "vertical_align": true},
+  "elements": {"balconies": "none", "canopy": 0, "column": 0.35, "list": ["pilotis", "ribbon-window", "roof-terrace"], "_gaps": ["curved free walls of the ground floor and the roof solarium", "ramps as a facade element"]},
+  "roof": {"type": "flat", "parapet": 0.6},
+  "materials": {
+    "wall": {"name": "white render", "colour": "#f2f1ec"},
+    "glass": {"name": "glass", "colour": "#2c3740", "transparency": 0.35},
+    "frame": {"name": "dark steel", "colour": "#24272a"},
+    "column": {"name": "white render", "colour": "#eeede8"},
+    "slab": {"name": "white render", "colour": "#e6e5e0"},
+    "core": {"name": "pale render", "colour": "#d9d7d2"},
+    "roof": {"name": "roof terrace", "colour": "#c9c4ba"},
+    "plinth": {"name": "grass", "colour": "#6d8a4e"},
+    "prompt": "white rendered prism on slender pilotis, long horizontal ribbon windows, roof garden, green lawn, clear morning light"
+  },
+  "site": {"grounding": "pilotis", "terrain": "any"},
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "pilotis",
+        "min": 0.6,
+        "what": "the ground storey stands open on columns",
+        "what_zh": "首层架空在柱子上"
+      },
+      {
+        "measure": "window_wide",
+        "min": 3,
+        "what": "long horizontal windows",
+        "what_zh": "长条水平窗"
+      },
+      {
+        "measure": "columns",
+        "min": 6,
+        "what": "a free grid of slender columns",
+        "what_zh": "自由的细柱网"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof used as a garden",
+        "what_zh": "平屋顶当屋顶花园"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "name": "lifted on columns",
+        "storeys": 1,
+        "depth": 3
+      },
+      {
+        "op": "louvres",
+        "name": "brise-soleil on the sun side",
+        "orientation": "eggcrate",
+        "depth": 0.9,
+        "thickness": 0.15,
+        "spacing": 2.4,
+        "on": "S"
+      },
+      {
+        "op": "roof_garden",
+        "name": "a roof garden with curved screens",
+        "share": 0.4,
+        "screen": true
+      },
+      {
+        "op": "ramp",
+        "name": "a ramp up to the first floor",
+        "on": "front",
+        "width": 2.4
+      }
+    ]
+  }
+}

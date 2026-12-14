@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.mirror_z (card DCUT-3): Mirror Z: the cut copied to the far side (top and bottom of the block), red (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M4 9 L12 13 L12 20 L4 16 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13 L20 9 L20 16 L12 20 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9 L12 5 L20 9 L12 13 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.8 9 L12 7.4 L15.2 9 L12 10.6 Z" fill="#D3D6D2" stroke="#E8472B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 12.5 L12 16.75 L20.5 12.5" fill="none" stroke="#8A8F94" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.6 1.4"/><path d="M12 17.5 V21" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22.4 L10.5 20.3 L13.5 20.3 Z" fill="#E8472B"/>
+</svg>

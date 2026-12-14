@@ -1,0 +1,167 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "diaojiaolou",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Diaojiaolou (stilted houses)",
+    "name_zh": "西南吊脚楼",
+    "period": "traditional, still built",
+    "region": "Western Hunan, Guizhou, Chongqing, Guangxi (Miao, Tujia, Dong)",
+    "summary": "Timber houses half on the slope and half on stilts, upper floors with projecting galleries and curved railings, small grey tile or bark roofs with upturned corners.",
+    "summary_zh": "木房子一半落在坡上一半架在柱子上，上层有挑出的走廊和弯的美人靠，小青瓦或树皮顶，翘角。",
+    "principles": [
+      "Build on steep ground without levelling it: the front stands on tall timber posts over the slope or water.",
+      "All timber frame (chuandou): posts and through-tenons, plank walls, no masonry above the base.",
+      "Projecting upper galleries with curved seat railings (meirenkao) for drying and sitting.",
+      "Light roofs with modest upturned corners; open ground level for animals and storage."
+    ],
+    "architects": [],
+    "keywords": [
+      "diaojiaolou",
+      "stilt house",
+      "stilts",
+      "miao",
+      "tujia",
+      "dong",
+      "fenghuang",
+      "chuandou",
+      "吊脚楼",
+      "苗族",
+      "土家族",
+      "侗族",
+      "穿斗",
+      "美人靠",
+      "凤凰"
+    ],
+    "related": ["southeast-asian-stilt", "chinese-courtyard"],
+    "works": [
+      {
+        "name": "Fenghuang riverside houses",
+        "year": "Qing",
+        "place": "Fenghuang, Hunan",
+        "features": ["a row of stilt houses lining the Tuo river", "galleries over the water"]
+      },
+      {
+        "name": "Xijiang Thousand Miao Village",
+        "year": "traditional",
+        "place": "Leishan, Guizhou",
+        "features": ["hundreds of timber houses up a hillside", "open galleries with seat railings"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.0,
+    "typical_height": 2.8,
+    "top_height": 2.6,
+    "wall": 0.12,
+    "window_shape": 0.8
+  },
+  "massing": {
+    "ops": [{"op": "pilotis", "storeys": 1, "depth": 2.0}]
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "lattice",
+    "window_ratio": 0.45,
+    "ends": "none",
+    "symmetry": false,
+    "corners": "solid"
+  },
+  "elements": {
+    "colonnade": "none",
+    "balconies": "all",
+    "balcony_depth": 1.0,
+    "column": 0.28,
+    "list": ["tile-rolls", "flying-corners", "lattice-doors"],
+    "_gaps": [
+      "stilts of different lengths down a slope (45D terrain)",
+      "curved seat railings (meirenkao)",
+      "chuandou timber frame shown on the wall"
+    ]
+  },
+  "roof": {
+    "curve": 0.4,
+    "type": "hip-and-gable",
+    "pitch": 30,
+    "overhang": 1.0,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "oiled fir planks", "colour": "#8a5f3c"},
+    "base": {"name": "rubble stone", "colour": "#7d776e"},
+    "trim": {"name": "fir", "colour": "#6f4b2f"},
+    "column": {"name": "fir posts", "colour": "#7a5233"},
+    "frame": {"name": "fir lattice", "colour": "#5c3f28"},
+    "roof": {"name": "small grey clay tile", "colour": "#4a4c4d"},
+    "balcony": {"name": "fir", "colour": "#7b5535"},
+    "prompt": "timber stilt houses on a misty riverbank, dark oiled fir walls, small grey tile roofs, galleries over the water"
+  },
+  "site": {
+    "grounding": "pilotis",
+    "terrain": "slope"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "pilotis",
+        "min": 0.3,
+        "what": "half the house on stilts",
+        "what_zh": "半边房子在吊脚上"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 40,
+        "what": "small pitched tile roofs",
+        "what_zh": "小的坡瓦屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.8,
+        "what": "deep overhanging eaves",
+        "what_zh": "深出檐"
+      },
+      {
+        "measure": "storeys",
+        "max": 3,
+        "what": "two or three storeys",
+        "what_zh": "两三层"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 2,
+    "storeys_max": 3,
+    "size_min": 6,
+    "size_max": 14,
+    "what": "small timber houses of two or three storeys on stilts",
+    "what_zh": "两三层、架在木柱上的小木房"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_eaves",
+        "name": "deep timber eaves",
+        "depth": 1.0,
+        "thickness": 0.12
+      },
+      {
+        "op": "louvres",
+        "name": "timber railings of the galleries",
+        "orientation": "vertical",
+        "spacing": 0.25,
+        "depth": 0.05,
+        "levels": "upper",
+        "on": "front"
+      }
+    ]
+  }
+}

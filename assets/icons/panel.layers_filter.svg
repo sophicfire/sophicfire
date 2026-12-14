@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Layers panel, Filter: an ink funnel over three short list rows, only the middle row passing through below it -->
+  <path d="M3 3.5 H21 L14 11.5 V17 L10 19.5 V11.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M6.5 6.5 H17.5" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M16 20.5 H21.5" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M16 16.5 H21.5" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round"/>
+</svg>

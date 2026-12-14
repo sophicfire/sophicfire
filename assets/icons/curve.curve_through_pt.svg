@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CurveThroughPt: four ink point objects (round dots) and a smooth blue curve running through each of them -->
+  <path d="M3 17 C4.5 11 6.5 8.5 8.5 8.5 C11 8.5 11.5 15.5 14 15.5 C16.5 15.5 18.5 9 21 6.5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="3" cy="17" r="1.9" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="8.5" cy="8.5" r="1.9" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="14" cy="15.5" r="1.9" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="21" cy="6.5" r="1.9" fill="#2B2F36" stroke="#FFFFFF" stroke-width="0.8"/>
+</svg>

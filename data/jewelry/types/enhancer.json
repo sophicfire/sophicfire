@@ -1,0 +1,89 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "enhancer",
+ "family": "pendant",
+ "group": "close-relatives",
+ "about": {
+  "name": "Bail enhancer",
+  "name_zh": "坠扣",
+  "summary": "A hinged U-shaped bail that clips over a chain or a strand of pearls; its front set with a graduated row of stones, a loop below to hang a pendant.",
+  "summary_zh": "一个带铰链的 U 形扣，可以夹在链子或珍珠串上；正面一排由大到小的石头，下面一个圈可以再挂吊坠。",
+  "features": [
+   "a U-shaped hinged bail, open behind",
+   "a graduated row of stones down its front",
+   "a loop below"
+  ],
+  "features_zh": [
+   "U 形带铰链的扣，后面能打开",
+   "正面一排由大到小的石头",
+   "下面一个小圈"
+  ],
+  "aliases": [
+   "enhancer",
+   "clip bail",
+   "坠扣",
+   "夹扣"
+  ],
+  "differs_from": [
+   "against a pendant: it holds a chain, it does not hang from one",
+   "against an ear cuff: a U on a hinge, not an open C"
+  ]
+ },
+ "params": {
+  "metal": "18KW",
+  "chain": 1.6,
+  "height": 16.0,
+  "width": 4.2,
+  "accent": 2.4,
+  "count": 5
+ },
+ "parts": [
+  {
+   "part": "frame",
+   "kind": "enhancer",
+   "made_by": "(plate) + Pipe",
+   "relation": "a front strip 16 x 4.2 curving over at the top into a back wire; a hinge pin at the bottom"
+  },
+  {
+   "part": "stones",
+   "kind": "enhancer_stones",
+   "made_by": "GemsOnCurve, Prongs (shared)",
+   "relation": "five stones down the front, 2.4 at the top to 1.6 at the bottom"
+  },
+  {
+   "part": "loop",
+   "kind": "enhancer_loop",
+   "made_by": "(torus)",
+   "relation": "a loop under the hinge"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 4,
+    "max": 7,
+    "what": "a short row of stones",
+    "what_zh": "一短排石头"
+   },
+   {
+    "measure": "stone_spread",
+    "min": 1.12,
+    "what": "graduated sizes",
+    "what_zh": "大小渐变"
+   },
+   {
+    "measure": "front_ratio",
+    "min": 2.5,
+    "what": "long and narrow",
+    "what_zh": "细长"
+   },
+   {
+    "measure": "bezels",
+    "max": 0,
+    "what": "small stones on beads, no rims",
+    "what_zh": "小石用珠钉，不包边"
+   }
+  ]
+ }
+}

@@ -1,0 +1,283 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "peter-behrens",
+  "parent": "neoclassical",
+  "about": {
+    "name": "Peter Behrens",
+    "name_zh": "彼得·贝伦斯",
+    "aliases": [
+      "Behrens",
+      "彼得·贝伦斯",
+      "贝伦斯"
+    ],
+    "period": "1907-1936",
+    "region": "Germany",
+    "summary": "Industrial classicism: huge glass walls between heavy piers, battered solid corners and a temple-like gable; a corporate whole from factory to logo.",
+    "summary_zh": "工业古典主义：巨大的玻璃墙立在厚重的墩柱之间，收分的实心转角和神庙般的山墙；从工厂到标志都是统一的企业形象。",
+    "differs": "Industrial classicism: big glass walls between heavy solid piers, a temple-like gable over the front. Against neoclassicism in general the piers are plain and the glass huge; against Berlage the material is concrete and glass, not brick and arches.",
+    "differs_zh": "工业古典：厚重实墩之间是大玻璃墙，正面上一个神庙般的山墙。和一般新古典比，墩子朴素、玻璃巨大；和贝尔拉赫比，材料是混凝土和玻璃，不是砖和拱。",
+    "principles": [
+      "Give industry the dignity of a temple: the factory as monument.",
+      "Steel and glass carry the walls; the heavy corners only show permanence.",
+      "Classicism stripped to its rhythm: piers, a cornice line, a strong base, no orders.",
+      "Design the whole company: buildings, products, type and logo in one hand."
+    ],
+    "architects": [
+      "Peter Behrens"
+    ],
+    "keywords": [
+      "behrens",
+      "aeg turbine factory",
+      "industrial classicism",
+      "aeg",
+      "贝伦斯",
+      "AEG透平机车间",
+      "工业古典主义",
+      "德意志制造联盟"
+    ],
+    "related": [
+      "neoclassical",
+      "modernist",
+      "expressionism",
+      "chicago-school"
+    ],
+    "works": [
+      {
+        "name": "AEG Turbine Factory",
+        "year": "1909",
+        "place": "Berlin",
+        "features": [
+          "A long hall with tall glass walls set between steel piers on pin joints, massive battered concrete corners, a polygonal gable at the end"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.65,
+            "ends": "solid",
+            "cornice": 0.4
+          },
+          "elements": {
+            "colonnade": "none",
+            "list": [
+              "cornice"
+            ]
+          },
+          "roof": {
+            "type": "gable",
+            "pitch": 25,
+            "overhang": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "steel piers between glass bays",
+                "mode": "buttress",
+                "spacing": 9.0,
+                "depth": 1.0,
+                "width": 0.6
+              },
+              {
+                "op": "pediment",
+                "name": "a polygonal gable",
+                "on": "front",
+                "width": 1.0,
+                "pitch": 25,
+                "depth": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "German Embassy",
+        "year": "1913",
+        "place": "Saint Petersburg",
+        "features": [
+          "A granite front with a giant row of plain columns through three storeys, small square windows behind"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "front",
+            "colonnade_storeys": 3,
+            "column": 1.2,
+            "list": [
+              "tuscan",
+              "entablature",
+              "cornice"
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "red granite",
+              "colour": "#8a5a4c"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a giant order of plain columns",
+                "mode": "fins",
+                "spacing": 3.0,
+                "depth": 0.8,
+                "width": 0.9
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Hoechst Administration Building",
+        "year": "1924",
+        "place": "Frankfurt-Höchst",
+        "features": [
+          "A brick office block with a bridge and tower, its entrance hall of coloured brick piers stepping up to the light"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "dark clinker brick",
+              "colour": "#5f3a2c"
+            }
+          },
+          "composition": {
+            "ends": "piers"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "brick_bond",
+                "name": "dark clinker brick",
+                "bond": "stretcher",
+                "course": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "New Ways",
+        "year": "1926",
+        "place": "Northampton",
+        "features": [
+          "A small white house with a flat roof and a pointed window bay over the door"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of the Deutscher Werkbund and early modern industrial architecture (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 5.0,
+    "ground_height": 5.0,
+    "window_shape": 2.2,
+    "ratios": [
+      "1:2",
+      "golden"
+    ]
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "string_course": false,
+    "cornice": 0.5,
+    "cornice_height": 0.8,
+    "ends": "solid",
+    "corners": "solid",
+    "window_ratio": 0.45
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": [
+      "cornice"
+    ],
+    "_gaps": [
+      "polygonal gable",
+      "battered concrete corners"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.8
+  },
+  "materials": {
+    "wall": {
+      "name": "grey concrete render",
+      "colour": "#b8b3a8"
+    },
+    "base": {
+      "name": "granite",
+      "colour": "#8c8780"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2a2d2f"
+    },
+    "glass": {
+      "name": "factory glass",
+      "colour": "#3a444a",
+      "transparency": 0.3
+    },
+    "prompt": "Peter Behrens industrial temple, tall glass walls between steel piers, heavy battered grey corners, stripped cornice, Berlin overcast light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_tall",
+        "min": 2.0,
+        "what": "tall bays between piers",
+        "what_zh": "墩子之间的高开间"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.5,
+        "what": "on a granite base",
+        "what_zh": "坐在花岗岩基座上"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 5,
+        "what": "a flat roof behind the gable",
+        "what_zh": "山墙后平屋顶"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.5,
+        "what": "heavy piers and corners",
+        "what_zh": "厚重的墩和转角"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "vertical_ribs",
+        "name": "heavy solid piers between the glass",
+        "mode": "buttress",
+        "spacing": 5.0,
+        "depth": 1.0,
+        "width": 1.0
+      },
+      {
+        "op": "pediment",
+        "name": "a temple-like gable over the front",
+        "on": "front",
+        "width": 1.0,
+        "pitch": 25,
+        "depth": 0.6
+      },
+      {
+        "op": "layered_courses",
+        "name": "a granite base",
+        "spacings": [
+          0.4,
+          0.6
+        ],
+        "depth": 0.05,
+        "levels": "ground"
+      }
+    ]
+  }
+}

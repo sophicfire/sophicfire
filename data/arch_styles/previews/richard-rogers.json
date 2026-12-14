@@ -1,0 +1,15 @@
+{
+ "id": "richard-rogers",
+ "hash": "a2626bb0fb84e387",
+ "name": "Richard Rogers",
+ "name_zh": "理查德·罗杰斯",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "wall_beyond_mass: 4, allows at most 3 (1 over)"
+ ],
+ "fit": "style_fit richard-rogers: 3 of 4 pass\n  pass lattice_share 0.53 (at least 0.3) - frame and bracing outside the glass\n  pass window_ratio 0.701 (at least 0.6) - clear glass behind the frame\n  pass roof_pitch 0 (at most 5) - a flat top with towers rising\n  FAIL wall_beyond_mass 4 (at most 3) - towers against the box, not walls off it; 4, allows at most 3 (1 over)\n",
+ "seconds": 0.01
+}

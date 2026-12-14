@@ -1,0 +1,87 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "moorish",
+  "parent": "persian",
+  "about": {
+    "name": "Moorish",
+    "name_zh": "摩尔",
+    "period": "8th - 15th century (revival 19th)",
+    "region": "Al-Andalus (Spain, Portugal), Morocco",
+    "summary": "Horseshoe and lobed arches on slender columns round courts with pools and fountains, carved stucco and tile dadoes inside, plain walls and low tiled roofs outside.",
+    "summary_zh": "细柱上的马蹄拱和多叶拱围着有水池和喷泉的院子，里面是雕花灰泥和瓷砖墙裙，外面是朴素的墙和低坡瓦顶。",
+    "principles": [
+      "Horseshoe arches, often striped in red brick and white stone; lobed and interlaced arches for richer places.",
+      "Plain, almost blind outer walls; all richness inside around patios with water.",
+      "Walls dissolve into carved stucco lace above glazed tile (zellige) dadoes; wooden ceilings and muqarnas domes.",
+      "Gardens and courts organised by water: pools, channels, fountains."
+    ],
+    "architects": [],
+    "keywords": [
+      "moorish",
+      "andalusian",
+      "alhambra",
+      "horseshoe arch",
+      "zellige",
+      "patio",
+      "mudejar",
+      "摩尔",
+      "安达卢西亚",
+      "阿尔罕布拉",
+      "马蹄拱"
+    ],
+    "related": ["persian", "maghreb-courtyard", "spanish-colonial"],
+    "works": [
+      {
+        "name": "Great Mosque of Cordoba",
+        "year": "784-987",
+        "place": "Cordoba, Spain",
+        "features": ["a forest of columns carrying double tiers of striped horseshoe arches"]
+      },
+      {
+        "name": "Alhambra, Court of the Lions",
+        "year": "1362-1391",
+        "place": "Granada, Spain",
+        "features": [
+          "slender columns round a court with a fountain",
+          "pavilions projecting into the court",
+          "stucco muqarnas vaults"
+        ]
+      },
+      {
+        "name": "Alcazar of Seville (Mudejar palace)",
+        "year": "1364 onward",
+        "place": "Seville, Spain",
+        "features": ["courtyards with lobed arches and tile dadoes", "sunken gardens"]
+      }
+    ],
+    "sources": ["General surveys of Islamic architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.2,
+    "ground_height": 4.2,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "wall": 0.7
+  },
+  "composition": {
+    "window_arch": "horseshoe",
+    "window": "punched",
+    "window_ratio": 0.08
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["horseshoe-arcade", "mashrabiya"],
+    "_gaps": ["arcades round the inside of the courtyard", "striped voussoirs", "lobed arches", "zellige dadoes"]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 22,
+    "overhang": 0.5
+  },
+  "materials": {
+    "wall": {"name": "ochre lime render", "colour": "#d9b98c"},
+    "trim": {"name": "glazed tile", "colour": "#2f6f6a"},
+    "roof": {"name": "terracotta tile", "colour": "#b0613f"},
+    "prompt": "Moorish courtyard, slender columns and horseshoe arches, carved stucco, tiled dado, fountain, Andalusian sun"
+  }
+}

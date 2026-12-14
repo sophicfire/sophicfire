@@ -1,0 +1,169 @@
+{
+ "_note": "docs/commands/jewelry.md (batch 18): metal densities for MetalWeight, in grams per cubic centimetre, typical published values (alloys vary by maker: use your supplier's). Edit freely; a copy in <settings>/jewelry/metals.json is read instead. Card 66C: \"colour\" is how each metal is shown (the viewport Rendered mode, the line drawings two-tone parts); \"finishes\" are the surface finishes a jewelry move can give the metal (size: mm of a hammer facet, a brushing line pitch, a grain; shade: how much darker it reads).",
+ "metals": [
+  {
+   "id": "24K",
+   "name": "Fine gold 24K",
+   "density": 19.32,
+   "colour": "#e8b83a"
+  },
+  {
+   "id": "22K",
+   "name": "Gold 22K yellow",
+   "density": 17.8,
+   "colour": "#e3b94c"
+  },
+  {
+   "id": "18KY",
+   "name": "Gold 18K yellow",
+   "density": 15.5,
+   "colour": "#dcb65a"
+  },
+  {
+   "id": "18KW",
+   "name": "Gold 18K white",
+   "density": 15.8,
+   "colour": "#d9d8d2"
+  },
+  {
+   "id": "18KR",
+   "name": "Gold 18K rose",
+   "density": 15.2,
+   "colour": "#d9a184"
+  },
+  {
+   "id": "14KY",
+   "name": "Gold 14K yellow",
+   "density": 13.1,
+   "colour": "#d6b56a"
+  },
+  {
+   "id": "14KW",
+   "name": "Gold 14K white",
+   "density": 13.4,
+   "colour": "#d3d2cc"
+  },
+  {
+   "id": "14KR",
+   "name": "Gold 14K rose",
+   "density": 13.0,
+   "colour": "#d29c84"
+  },
+  {
+   "id": "10KY",
+   "name": "Gold 10K yellow",
+   "density": 11.6,
+   "colour": "#cfb178"
+  },
+  {
+   "id": "9KY",
+   "name": "Gold 9K yellow",
+   "density": 11.2,
+   "colour": "#ccb07e"
+  },
+  {
+   "id": "Pt950",
+   "name": "Platinum 950",
+   "density": 20.7,
+   "colour": "#d2d3d4"
+  },
+  {
+   "id": "Pd950",
+   "name": "Palladium 950",
+   "density": 11.8,
+   "colour": "#c8c7c2"
+  },
+  {
+   "id": "Ag925",
+   "name": "Sterling silver 925",
+   "density": 10.36,
+   "colour": "#dedfe0"
+  },
+  {
+   "id": "Ag999",
+   "name": "Fine silver 999",
+   "density": 10.49,
+   "colour": "#e2e3e4"
+  },
+  {
+   "id": "Ti",
+   "name": "Titanium",
+   "density": 4.51,
+   "colour": "#a9a7a2"
+  },
+  {
+   "id": "Steel316L",
+   "name": "Stainless steel 316L",
+   "density": 8.0,
+   "colour": "#bfc0c1"
+  },
+  {
+   "id": "Brass",
+   "name": "Brass",
+   "density": 8.5,
+   "colour": "#d2b469"
+  },
+  {
+   "id": "Bronze",
+   "name": "Bronze",
+   "density": 8.8,
+   "colour": "#b98a52"
+  },
+  {
+   "id": "Wax",
+   "name": "Casting wax",
+   "density": 1.0,
+   "colour": "#5f8a9c"
+  }
+ ],
+ "finishes": [
+  {
+   "id": "polished",
+   "name": "Polished",
+   "name_zh": "抛光",
+   "what": "mirror bright, sharp reflections",
+   "size": 0,
+   "shade": 0
+  },
+  {
+   "id": "matte",
+   "name": "Matte",
+   "name_zh": "哑光",
+   "what": "soft and even, no reflections",
+   "size": 0.15,
+   "shade": 0.04
+  },
+  {
+   "id": "hammered",
+   "name": "Hammered",
+   "name_zh": "锤纹",
+   "what": "small shallow facets from a round-faced hammer",
+   "size": 1.6,
+   "shade": 0
+  },
+  {
+   "id": "brushed",
+   "name": "Brushed",
+   "name_zh": "拉丝",
+   "what": "fine parallel lines from an abrasive wheel (satin)",
+   "size": 0.25,
+   "shade": 0.03
+  },
+  {
+   "id": "sandblast",
+   "name": "Sandblast",
+   "name_zh": "喷砂",
+   "what": "an even fine grain, frosted",
+   "size": 0.12,
+   "shade": 0.06
+  },
+  {
+   "id": "oxidised",
+   "name": "Oxidised",
+   "name_zh": "做旧",
+   "what": "blackened, the high points rubbed back bright",
+   "size": 0.6,
+   "shade": 0.62
+  }
+ ]
+}

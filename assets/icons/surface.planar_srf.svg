@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PlanarSrf: an ink closed outline lying flat, filled with a teal face; an inner outline stays open as a hole -->
+  <path d="M2.5 19.5 L8.5 5.5 H21.5 L15.5 19.5 Z" fill="#0E9AA7" fill-opacity="0.35" stroke="#2B2F36" stroke-width="1.75" stroke-linejoin="round"/>
+  <ellipse cx="12" cy="12.5" rx="4" ry="2.9" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

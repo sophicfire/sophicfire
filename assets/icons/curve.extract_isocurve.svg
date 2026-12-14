@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExtractIsocurve: a light grey curved surface with faint parameter lines; the one through the clicked point lifted off in blue -->
+  <path d="M3 9 C8 6 14 10 21 6 L19 18 C14 21 8 17 4 20 Z" fill="#D9DCE1" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M8.2 7.9 L7.4 18.3 M15.6 8.1 L14.9 18.6" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-dasharray="1.2 1.2"/>
+  <path d="M3.5 14.3 C8.5 11.5 14 15.3 20 12" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="11.6" cy="13.3" r="1.7" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.3"/>
+</svg>

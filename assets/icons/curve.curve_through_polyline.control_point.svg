@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CurveThroughPolyline, Control point: a grey polyline with ink corners; a blue curve with the corners as its control points, touching only the two ends -->
+  <path d="M3 19 L8 5 L14 19 L21 5" fill="none" stroke="#9AA0A8" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M3 19 C6 10 9.5 9.5 11 12 C12.5 14.5 16 14 21 5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <rect x="1.4" y="17.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="6.4" y="3.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="12.4" y="17.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="19.4" y="3.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

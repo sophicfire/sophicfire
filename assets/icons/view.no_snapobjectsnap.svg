@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- NoSnap: a magnet with a red cross over it (docs/commands/osnap_oneshot.md) -->
+  <g transform="translate(0 1.5) scale(0.85)"><path d="M7 4 V11.5 A5 5 0 0 0 17 11.5 V4" fill="none" stroke="#2B2F36" stroke-width="3.2"/><path d="M5.4 4 H8.6 M15.4 4 H18.6" stroke="#C9CDD3" stroke-width="3"/></g><path d="M13.5 13.5 L20.5 20.5 M20.5 13.5 L13.5 20.5" fill="none" stroke="#D64545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

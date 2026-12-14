@@ -1,0 +1,172 @@
+{
+  "id": "flared-columns",
+  "index": 57,
+  "name": "Columns that open at the head, in a grid",
+  "name_zh": "柱头张开的柱子成柱林",
+  "what_zh": "柱头张开成圆盘、喇叭、四道拱、倒伞壳或分叉，按格子重复，拼成整片屋面。",
+  "found_by": {
+    "effect": [
+      "柱子顶上张开像蘑菇或伞",
+      "一片柱林撑着大屋顶",
+      "檐口一排拱",
+      "columns opening out like trees or umbrellas",
+      "a forest of columns under one big roof"
+    ],
+    "situation": [
+      "航站楼、长途汽车站、地铁枢纽",
+      "清真寺礼拜厅、禅堂",
+      "an airport or station hall",
+      "a prayer hall"
+    ],
+    "problem": [
+      "大跨少柱",
+      "柱子要有样子",
+      "a wide span with few columns",
+      "the structure should be the look"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "long",
+      "public"
+    ],
+    "storeys": [
+      1,
+      3
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any",
+      "urban"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "composition.window": {
+          "one_of": [
+            "open",
+            "curtain"
+          ]
+        }
+      }
+    },
+    {
+      "op": "column_forest",
+      "kind": {
+        "one_of": [
+          "flared",
+          "umbrella",
+          "branching",
+          "arched"
+        ]
+      },
+      "bay": [
+        10,
+        18
+      ],
+      "shaft": [
+        0.5,
+        0.9
+      ],
+      "capital": [
+        0.35,
+        0.55
+      ],
+      "overhang": [
+        1.5,
+        4
+      ],
+      "fit": {
+        "bay": {
+          "of": "short",
+          "share": [
+            0.28,
+            0.38
+          ],
+          "min": 6,
+          "max": 18
+        }
+      }
+    }
+  ],
+  "check": [
+    {
+      "measure": "columns",
+      "min": 4,
+      "what_zh": "一片柱子（大厅里更多）"
+    },
+    {
+      "measure": "shaped_columns",
+      "min": 0.9,
+      "what_zh": "柱头都有形"
+    },
+    {
+      "measure": "capital_span",
+      "min": 0.25,
+      "what_zh": "柱头撑开到柱距的四分之一以上"
+    }
+  ],
+  "status": "ready",
+  "workaround_zh": "thin_roof_slab 给柱网和大屋面；柱头张开要手工：一根柱 Revolve 一条外撇的截面再阵列。",
+  "cases": [
+    {
+      "name": "Jami At-Taqwa Mosque Cibinong",
+      "architects": "Ismail Solehudin Architecture",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034505/jami-at-taqwa-mosque-cibinong-ismail-solehudin-architecture",
+      "learned": "White columns opening into discs carry the brick hall over an open ground floor."
+    },
+    {
+      "name": "Plage des Nations Mosque",
+      "architects": "OUALALOU+CHOI",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1186057/plage-des-nations-mosque-oualalou-plus-choi",
+      "learned": "A row of upturned umbrella shells whose edges drop into pointed arches, lattice in the arches."
+    },
+    {
+      "name": "Mahamudra Hall (Mahamudra Meditation Center)",
+      "architects": "ABARI",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1033587/mahamudra-hall-abari",
+      "learned": "Bamboo bundles rise from brick piers and branch out to carry the roof."
+    },
+    {
+      "name": "King Abdullah Financial District Metro Station",
+      "architects": "Zaha Hadid Architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1024201/king-abdullah-financial-district-metro-station-zaha-hadid-architects",
+      "learned": "A row of small white mushroom canopies at the entrance."
+    },
+    {
+      "name": "Techo International Airport",
+      "architects": "Foster + Partners",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1035264/techo-international-airport-cambodia-foster-plus-partners",
+      "learned": "Each column opens into four arches; the units join into one vaulted roof, the eave a row of pointed arches, a few bays raised as a crown."
+    },
+    {
+      "name": "Deauville Terminal Saint-Gatien-des-Bois",
+      "architects": "Ferrier Marchetti Studio",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1031268/deauville-terminal-saint-gatien-des-bois-ferrier-marchetti-studio",
+      "learned": "Timber columns open into four curved ribs, showing as a row of arches on the front."
+    },
+    {
+      "name": "Metropolitan Station Lublin",
+      "architects": "Tremend Architecture Studio",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1013516/metropolitan-station-lublin-tremend-architecture-studio",
+      "learned": "Perforated white trumpet columns hold a thin, almost flat hipped roof far out."
+    },
+    {
+      "name": "South Sanlin Station of Shanghai Airport Link",
+      "architects": "TJAD Original Design Studio",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1027512/south-sanlin-station-of-shanghai-airport-link-tjad-original-design-studio",
+      "learned": "White tree columns branch four to six ways in a sunken hall."
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+ "id": "h_layout_05_column_grid",
+ "category": "architecture",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A grid of columns: square columns 300 x 300 and 3000 high standing on z 0, one at each crossing of a grid of 4 axes along X spaced 6000 apart and 3 axes along Y spaced 7500 apart, the whole grid centred on the origin.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 12,
+  "objects": [
+   {
+    "label": "column at -9000,-7500",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     -9000,
+     -7500,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at -9000,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     -9000,
+     0,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at -9000,7500",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     -9000,
+     7500,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at -3000,-7500",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     -3000,
+     -7500,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at -3000,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     -3000,
+     0,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at -3000,7500",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     -3000,
+     7500,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at 3000,-7500",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     3000,
+     -7500,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at 3000,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     3000,
+     0,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at 3000,7500",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     3000,
+     7500,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at 9000,-7500",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     9000,
+     -7500,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at 9000,0",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     9000,
+     0,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   },
+   {
+    "label": "column at 9000,7500",
+    "kind": "Brep",
+    "closed": true,
+    "center": [
+     9000,
+     7500,
+     1500
+    ],
+    "size": [
+     300,
+     300,
+     3000
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "reference": [
+  "Box -9150,-7650,0 -8850,-7350,0 3000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Array 4 3 1 6000 7500 Enter"
+ ],
+ "wrong": [
+  "Box -150,-150,0 150,150,0 3000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Array 4 3 1 6000 7500 Enter"
+ ]
+}

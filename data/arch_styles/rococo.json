@@ -1,0 +1,79 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "rococo",
+  "parent": "baroque",
+  "about": {
+    "name": "Rococo",
+    "name_zh": "洛可可",
+    "period": "c. 1730 - 1770",
+    "region": "France, Bavaria, Austria",
+    "summary": "Baroque made light and playful: pale pastel walls, delicate shell and scroll ornament, slender pilasters, big windows; the drama moves indoors.",
+    "summary_zh": "变轻变俏的巴洛克：淡彩的墙，精巧的贝壳和卷草装饰，细的壁柱，大窗；戏剧感搬进了室内。",
+    "principles": [
+      "Lightness over weight: thin pilasters, large windows, pale colours (white with pastel blue, pink, green, gold).",
+      "Ornament is asymmetrical shell-and-scroll (rocaille), concentrated round windows and inside.",
+      "Exteriors often stay restrained; interiors flow with curved corners and mirrors."
+    ],
+    "architects": [
+      "Johann Michael Fischer",
+      "Dominikus Zimmermann",
+      "Francois de Cuvillies",
+      "Germain Boffrand",
+      "Bartolomeo Rastrelli"
+    ],
+    "keywords": ["rococo", "rocaille", "pastel", "late baroque", "洛可可", "贝壳装饰", "淡彩"],
+    "related": ["baroque", "neoclassical"],
+    "works": [
+      {
+        "name": "Wieskirche",
+        "year": "1745-1754",
+        "place": "Steingaden, Germany",
+        "features": ["a plain exterior hiding a white and gold interior", "oval main space with paired columns"]
+      },
+      {
+        "name": "Amalienburg",
+        "year": "1734-1739",
+        "place": "Munich, Germany",
+        "features": ["a single-storey pavilion with a bowed centre", "silver and pale blue mirrored room"]
+      },
+      {
+        "name": "Sanssouci",
+        "year": "1745-1747",
+        "place": "Potsdam, Germany",
+        "features": [
+          "a long single-storey palace on vineyard terraces",
+          "carved figures between tall windows",
+          "a low central dome"
+        ],
+        "overrides": {"elements": {"colonnade": "none"}}
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "window_shape": 2.4
+  },
+  "composition": {
+    "window": "french",
+    "window_ratio": 0.42,
+    "cornice": 0.8
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["pilaster", "cornice", "balustrade", "window-surround"],
+    "_gaps": ["rocaille shell ornament", "curved window heads", "bowed central bay"]
+  },
+  "roof": {
+    "type": "mansard",
+    "pitch": 28,
+    "overhang": 0.3
+  },
+  "materials": {
+    "wall": {"name": "pastel stucco", "colour": "#eed9cf"},
+    "base": {"name": "pale stucco", "colour": "#e4cfc3"},
+    "trim": {"name": "white stucco", "colour": "#fbf7ef"},
+    "roof": {"name": "slate and copper", "colour": "#6a7d7a"},
+    "frame": {"name": "white painted timber", "colour": "#f1efe8"},
+    "prompt": "pale pink and white rococo pavilion, tall French windows, delicate ornament, garden light"
+  }
+}

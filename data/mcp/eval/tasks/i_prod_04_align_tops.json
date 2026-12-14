@@ -1,0 +1,118 @@
+{
+ "id": "i_prod_04_align_tops",
+ "category": "product",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has four boxes in a row of different heights (one of them stands on a 10 high step that is not modelled, so its bottom is at z 10). Move the boxes up so that all their tops line up with the highest top, without moving any sideways or changing their sizes.",
+ "setup": [
+  "Box 0,0,0 40,40,0 40",
+  "Box 60,0,0 100,40,0 65",
+  "Box 120,0,10 160,40,10 50",
+  "Box 180,0,0 220,40,0 80",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 4,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box 1: top at z 80",
+    "min": [
+     0,
+     0,
+     40
+    ],
+    "size": [
+     40,
+     40,
+     40
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box 2: top at z 80",
+    "min": [
+     60,
+     0,
+     15
+    ],
+    "size": [
+     40,
+     40,
+     65
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box 3: top at z 80",
+    "min": [
+     120,
+     0,
+     30
+    ],
+    "size": [
+     40,
+     40,
+     50
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box 4: top at z 80",
+    "min": [
+     180,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     80
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Move 0,0,40 0,0,80",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,65 0,0,80",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 0,0,60 0,0,80"
+ ]
+}

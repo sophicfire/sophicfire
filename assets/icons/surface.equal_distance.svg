@@ -1,0 +1,21 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- EqualDistance (Sophicfire's own): a surface patch in equal-distance bands about two start points, the bands folding where they meet halfway -->
+  <defs><clipPath id="patch"><path d="M4 5.5 Q12 2.2 20 5.5 Q22.2 12 20 18.5 Q12 21.8 4 18.5 Q1.8 12 4 5.5 Z"/></clipPath></defs>
+  <g clip-path="url(#patch)">
+    <path d="M4 5.5 Q12 2.2 20 5.5 Q22.2 12 20 18.5 Q12 21.8 4 18.5 Q1.8 12 4 5.5 Z" fill="#CFEBEE"/>
+    <path d="M12 3.52 A9.6 9.6 0 1 0 12 20.48 Z" fill="#0E9AA7"/>
+    <path d="M12 3.52 A9.6 9.6 0 1 1 12 20.48 Z" fill="#0E9AA7"/>
+    <path d="M12 5.63 A7.8 7.8 0 1 0 12 18.37 Z" fill="#CFEBEE"/>
+    <path d="M12 5.63 A7.8 7.8 0 1 1 12 18.37 Z" fill="#CFEBEE"/>
+    <path d="M12 8.03 A6.0 6.0 0 1 0 12 15.97 Z" fill="#0E9AA7"/>
+    <path d="M12 8.03 A6.0 6.0 0 1 1 12 15.97 Z" fill="#0E9AA7"/>
+    <circle cx="7.5" cy="12" r="4.2" fill="#CFEBEE"/>
+    <circle cx="16.5" cy="12" r="4.2" fill="#CFEBEE"/>
+    <circle cx="7.5" cy="12" r="2.4" fill="#0E9AA7"/>
+    <circle cx="16.5" cy="12" r="2.4" fill="#0E9AA7"/>
+  </g>
+  <path d="M4 5.5 Q12 2.2 20 5.5 Q22.2 12 20 18.5 Q12 21.8 4 18.5 Q1.8 12 4 5.5 Z" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <g fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"><rect x="6.2" y="10.7" width="2.6" height="2.6"/><rect x="15.2" y="10.7" width="2.6" height="2.6"/></g>
+</svg>

@@ -1,0 +1,132 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 8
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "a"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "list.series",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Count": [
+     {
+      "i": 6
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "b"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "sets.union",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "union"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sets.intersection",
+   "x": 260,
+   "y": 150,
+   "props": {
+    "name": "common"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sets.create",
+   "x": 260,
+   "y": 300,
+   "props": {
+    "name": "distinct"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 3,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Series",
+   "to": 3,
+   "in": "B"
+  },
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 4,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Series",
+   "to": 4,
+   "in": "B"
+  },
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 5,
+   "in": "List"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Two lists",
+   "members": [1, 2],
+   "note": "A: 0, 2, 4 ... 14. B: 0, 3, 6 ... 15.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Set nodes",
+   "members": [3, 4, 5],
+   "note": "Each takes whole lists. Intersection: 0, 6, 12.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

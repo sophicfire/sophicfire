@@ -1,0 +1,397 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": -20
+     },
+     {
+      "n": 0
+     },
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "levels"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "level_planes"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.ellipse",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Radius 1": [
+     {
+      "n": 18
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 14
+     }
+    ],
+    "Radius 2": [
+     {
+      "n": 12
+     },
+     {
+      "n": 22
+     },
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "ellipses"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sf.loft",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "skin"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.cap",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "form"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 458,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "centre"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 458,
+   "props": {
+    "name": "centre_plane"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "slider",
+   "x": 0,
+   "y": 608,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 75
+     }
+    ]
+   },
+   "props": {
+    "name": "reach"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "sf.sphere",
+   "x": 520,
+   "y": 458,
+   "props": {
+    "name": "ball"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "slider",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "Max": [
+     {
+      "n": 200
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 46
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "pop.3d",
+   "x": 780,
+   "y": 458,
+   "values": {
+    "Seed": [
+     {
+      "i": 9
+     }
+    ]
+   },
+   "props": {
+    "name": "directions"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.2pt",
+   "x": 1040,
+   "y": 458,
+   "props": {
+    "name": "normals"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "vec.plane.normal",
+   "x": 1300,
+   "y": 308,
+   "props": {
+    "name": "cut_planes"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "x.brep_plane",
+   "x": 1560,
+   "y": 1066,
+   "props": {
+    "name": "sections"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "slider",
+   "x": 0,
+   "y": 1666,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.40000000000000002
+     }
+    ]
+   },
+   "props": {
+    "name": "radius"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "sf.pipe",
+   "x": 1820,
+   "y": 1066,
+   "props": {
+    "name": "pipes"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Ellipse",
+   "to": 4,
+   "in": "Curves"
+  },
+  {
+   "from": 4,
+   "out": "Surface",
+   "to": 5,
+   "in": "Polysurface"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 7,
+   "in": "Origin"
+  },
+  {
+   "from": 7,
+   "out": "Plane",
+   "to": 9,
+   "in": "Base"
+  },
+  {
+   "from": 8,
+   "out": "Value",
+   "to": 9,
+   "in": "Radius"
+  },
+  {
+   "from": 9,
+   "out": "Sphere",
+   "to": 11,
+   "in": "Region"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 11,
+   "in": "Count"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 12,
+   "in": "Start"
+  },
+  {
+   "from": 11,
+   "out": "Population",
+   "to": 12,
+   "in": "End"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 13,
+   "in": "Origin"
+  },
+  {
+   "from": 12,
+   "out": "Vector",
+   "to": 13,
+   "in": "Normal"
+  },
+  {
+   "from": 5,
+   "out": "Polysurface",
+   "to": 14,
+   "in": "Shape"
+  },
+  {
+   "from": 13,
+   "out": "Plane",
+   "to": 14,
+   "in": "Plane"
+  },
+  {
+   "from": 14,
+   "out": "Curves",
+   "to": 16,
+   "in": "Curve"
+  },
+  {
+   "from": 15,
+   "out": "Value",
+   "to": 16,
+   "in": "Radius"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Form",
+   "members": [1, 2, 3, 4, 5],
+   "note": "Your lofted form (a capped loft through three ellipses stands in).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Planes",
+   "members": [6, 7, 8, 9, 10, 11, 12, 13],
+   "note": "46 random points in a sphere; a plane through the centre square to each.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Sections",
+   "members": [14, 15, 16],
+   "note": "The form cut by every plane, each section piped 0.4 round.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

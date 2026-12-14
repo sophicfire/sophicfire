@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AddMissingBlockAttributeKeys: a grey block cube with an ink tag hanging from it; a green plus on the tag (a key added) -->
+  <path d="M9 2.5 L15.5 5.5 L9 8.5 L2.5 5.5 Z" fill="#E4E7EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.5 5.5 L9 8.5 V15.5 L2.5 12.5 Z" fill="#C9CDD3" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M15.5 5.5 L9 8.5 V15.5 L15.5 12.5 Z" fill="#AEB4BC" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M15.5 12.5 L17.5 14.5" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M15 15.5 L19 14 L22 17 L20.5 21.5 L14.5 21.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M18 16 V20.5 M15.75 18.25 H20.25" stroke="#1E9E5A" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

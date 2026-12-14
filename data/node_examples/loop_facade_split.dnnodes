@@ -1,0 +1,176 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "srf.plane",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 18
+     }
+    ],
+    "Width": [
+     {
+      "n": 32
+     }
+    ]
+   },
+   "props": {
+    "name": "facade"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xz",
+   "x": 0,
+   "y": 0,
+   "props": {
+    "name": "xz"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 200
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "smallest"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "rounds"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "loop:0625b943018ae106",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "split",
+    "subnet.graph": "{\"format\":\"dnurbs-nodes\",\"version\":3,\"lengths\":\"model\",\"nodes\":[{\"id\":1,\"kind\":\"subnet.in\",\"x\":0,\"y\":0,\"props\":{\"name\":\"Panels\",\"type\":\"Geometry\"}},{\"id\":2,\"kind\":\"subnet.in\",\"x\":0,\"y\":150,\"props\":{\"name\":\"Smallest\",\"type\":\"Number\"}},{\"id\":3,\"kind\":\"loop.index\",\"x\":0,\"y\":300,\"props\":{\"name\":\"round\"}},{\"id\":4,\"kind\":\"foreach:37617ca995f25862\",\"x\":260,\"y\":0,\"props\":{\"name\":\"each\",\"subnet.graph\":\"{\\\"format\\\":\\\"dnurbs-nodes\\\",\\\"version\\\":3,\\\"lengths\\\":\\\"model\\\",\\\"nodes\\\":[{\\\"id\\\":1,\\\"kind\\\":\\\"loop.piece\\\",\\\"x\\\":0,\\\"y\\\":0,\\\"props\\\":{\\\"name\\\":\\\"piece\\\"}},{\\\"id\\\":2,\\\"kind\\\":\\\"subnet.in\\\",\\\"x\\\":0,\\\"y\\\":150,\\\"props\\\":{\\\"name\\\":\\\"Smallest\\\",\\\"type\\\":\\\"Number\\\"}},{\\\"id\\\":3,\\\"kind\\\":\\\"subnet.in\\\",\\\"x\\\":0,\\\"y\\\":300,\\\"props\\\":{\\\"name\\\":\\\"Round\\\",\\\"type\\\":\\\"Number\\\"}},{\\\"id\\\":4,\\\"kind\\\":\\\"srf.area\\\",\\\"x\\\":260,\\\"y\\\":0,\\\"props\\\":{\\\"name\\\":\\\"area\\\"}},{\\\"id\\\":5,\\\"kind\\\":\\\"maths.evaluate:a,m,i,r\\\",\\\"x\\\":520,\\\"y\\\":0,\\\"values\\\":{\\\"Expression\\\":[{\\\"t\\\":\\\"a > m * 4 and (i + r) % 3 != 2\\\"}]},\\\"props\\\":{\\\"name\\\":\\\"split_it\\\"}},{\\\"id\\\":6,\\\"kind\\\":\\\"branch:28fbe4802129c3ce\\\",\\\"x\\\":780,\\\"y\\\":0,\\\"props\\\":{\\\"name\\\":\\\"choose_side\\\",\\\"subnet.graph\\\":\\\"{\\\\\\\"format\\\\\\\":\\\\\\\"dnurbs-nodes\\\\\\\",\\\\\\\"version\\\\\\\":3,\\\\\\\"lengths\\\\\\\":\\\\\\\"model\\\\\\\",\\\\\\\"nodes\\\\\\\":[{\\\\\\\"id\\\\\\\":1,\\\\\\\"kind\\\\\\\":\\\\\\\"subnet.in\\\\\\\",\\\\\\\"x\\\\\\\":0,\\\\\\\"y\\\\\\\":0,\\\\\\\"props\\\\\\\":{\\\\\\\"name\\\\\\\":\\\\\\\"Panel\\\\\\\",\\\\\\\"type\\\\\\\":\\\\\\\"Geometry\\\\\\\"}},{\\\\\\\"id\\\\\\\":2,\\\\\\\"kind\\\\\\\":\\\\\\\"sf.isotrim\\\\\\\",\\\\\\\"x\\\\\\\":260,\\\\\\\"y\\\\\\\":0,\\\\\\\"values\\\\\\\":{\\\\\\\"U End\\\\\\\":[{\\\\\\\"n\\\\\\\":0.5},{\\\\\\\"n\\\\\\\":1},{\\\\\\\"n\\\\\\\":0.5},{\\\\\\\"n\\\\\\\":1}],\\\\\\\"U Start\\\\\\\":[{\\\\\\\"n\\\\\\\":0},{\\\\\\\"n\\\\\\\":0.5},{\\\\\\\"n\\\\\\\":0},{\\\\\\\"n\\\\\\\":0.5}],\\\\\\\"V End\\\\\\\":[{\\\\\\\"n\\\\\\\":0.5},{\\\\\\\"n\\\\\\\":0.5},{\\\\\\\"n\\\\\\\":1},{\\\\\\\"n\\\\\\\":1}],\\\\\\\"V Start\\\\\\\":[{\\\\\\\"n\\\\\\\":0},{\\\\\\\"n\\\\\\\":0},{\\\\\\\"n\\\\\\\":0.5},{\\\\\\\"n\\\\\\\":0.5}]},\\\\\\\"props\\\\\\\":{\\\\\\\"name\\\\\\\":\\\\\\\"quarters\\\\\\\"}},{\\\\\\\"id\\\\\\\":3,\\\\\\\"kind\\\\\\\":\\\\\\\"branch.choose\\\\\\\",\\\\\\\"x\\\\\\\":520,\\\\\\\"y\\\\\\\":0,\\\\\\\"props\\\\\\\":{\\\\\\\"name\\\\\\\":\\\\\\\"pick\\\\\\\"}},{\\\\\\\"id\\\\\\\":4,\\\\\\\"kind\\\\\\\":\\\\\\\"subnet.out\\\\\\\",\\\\\\\"x\\\\\\\":780,\\\\\\\"y\\\\\\\":0,\\\\\\\"props\\\\\\\":{\\\\\\\"name\\\\\\\":\\\\\\\"Panels\\\\\\\",\\\\\\\"type\\\\\\\":\\\\\\\"Geometry\\\\\\\"}}],\\\\\\\"links\\\\\\\":[{\\\\\\\"from\\\\\\\":1,\\\\\\\"out\\\\\\\":\\\\\\\"Value\\\\\\\",\\\\\\\"to\\\\\\\":2,\\\\\\\"in\\\\\\\":\\\\\\\"Surface\\\\\\\"},{\\\\\\\"from\\\\\\\":2,\\\\\\\"out\\\\\\\":\\\\\\\"Surface\\\\\\\",\\\\\\\"to\\\\\\\":3,\\\\\\\"in\\\\\\\":\\\\\\\"If True\\\\\\\"},{\\\\\\\"from\\\\\\\":1,\\\\\\\"out\\\\\\\":\\\\\\\"Value\\\\\\\",\\\\\\\"to\\\\\\\":3,\\\\\\\"in\\\\\\\":\\\\\\\"If False\\\\\\\"},{\\\\\\\"from\\\\\\\":3,\\\\\\\"out\\\\\\\":\\\\\\\"Value\\\\\\\",\\\\\\\"to\\\\\\\":4,\\\\\\\"in\\\\\\\":\\\\\\\"Value\\\\\\\"}],\\\\\\\"groups\\\\\\\":[]}\\\",\\\"subnet.ports\\\":\\\"{\\\\\\\"in\\\\\\\":[{\\\\\\\"name\\\\\\\":\\\\\\\"Panel\\\\\\\",\\\\\\\"type\\\\\\\":\\\\\\\"Geometry\\\\\\\",\\\\\\\"node\\\\\\\":1}],\\\\\\\"out\\\\\\\":[{\\\\\\\"name\\\\\\\":\\\\\\\"Panels\\\\\\\",\\\\\\\"type\\\\\\\":\\\\\\\"Geometry\\\\\\\",\\\\\\\"node\\\\\\\":4}]}\\\"}},{\\\"id\\\":7,\\\"kind\\\":\\\"subnet.out\\\",\\\"x\\\":1040,\\\"y\\\":0,\\\"props\\\":{\\\"name\\\":\\\"Panels\\\",\\\"type\\\":\\\"Geometry\\\"}}],\\\"links\\\":[{\\\"from\\\":1,\\\"out\\\":\\\"Piece\\\",\\\"to\\\":4,\\\"in\\\":\\\"Geometry\\\"},{\\\"from\\\":4,\\\"out\\\":\\\"Area\\\",\\\"to\\\":5,\\\"in\\\":\\\"a\\\"},{\\\"from\\\":2,\\\"out\\\":\\\"Value\\\",\\\"to\\\":5,\\\"in\\\":\\\"m\\\"},{\\\"from\\\":1,\\\"out\\\":\\\"Index\\\",\\\"to\\\":5,\\\"in\\\":\\\"i\\\"},{\\\"from\\\":3,\\\"out\\\":\\\"Value\\\",\\\"to\\\":5,\\\"in\\\":\\\"r\\\"},{\\\"from\\\":5,\\\"out\\\":\\\"Result\\\",\\\"to\\\":6,\\\"in\\\":\\\"Condition\\\"},{\\\"from\\\":1,\\\"out\\\":\\\"Piece\\\",\\\"to\\\":6,\\\"in\\\":\\\"Panel\\\"},{\\\"from\\\":6,\\\"out\\\":\\\"Panels\\\",\\\"to\\\":7,\\\"in\\\":\\\"Value\\\"}],\\\"groups\\\":[]}\",\"subnet.ports\":\"{\\\"in\\\":[{\\\"name\\\":\\\"Smallest\\\",\\\"type\\\":\\\"Number\\\",\\\"node\\\":2},{\\\"name\\\":\\\"Round\\\",\\\"type\\\":\\\"Number\\\",\\\"node\\\":3}],\\\"out\\\":[{\\\"name\\\":\\\"Panels\\\",\\\"type\\\":\\\"Geometry\\\",\\\"node\\\":7}]}\"}},{\"id\":5,\"kind\":\"subnet.out\",\"x\":520,\"y\":0,\"props\":{\"name\":\"Panels\",\"type\":\"Geometry\"}}],\"links\":[{\"from\":1,\"out\":\"Value\",\"to\":4,\"in\":\"Pieces\"},{\"from\":2,\"out\":\"Value\",\"to\":4,\"in\":\"Smallest\"},{\"from\":3,\"out\":\"Index\",\"to\":4,\"in\":\"Round\"},{\"from\":4,\"out\":\"Panels\",\"to\":5,\"in\":\"Value\"}],\"groups\":[]}",
+    "subnet.ports": "{\"in\":[{\"name\":\"Panels\",\"type\":\"Geometry\",\"node\":1},{\"name\":\"Smallest\",\"type\":\"Number\",\"node\":2}],\"out\":[{\"name\":\"Panels\",\"type\":\"Geometry\",\"node\":5}]}"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "list.length",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "how_many"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "panel",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "count"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 1,
+   "in": "Plane"
+  },
+  {
+   "from": 1,
+   "out": "Surface",
+   "to": 5,
+   "in": "Panels"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 5,
+   "in": "Smallest"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 5,
+   "in": "Max Iterations"
+  },
+  {
+   "from": 5,
+   "out": "Panels",
+   "to": 6,
+   "in": "List"
+  },
+  {
+   "from": 6,
+   "out": "Length",
+   "to": 7,
+   "in": "Data"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Facade",
+   "members": [1, 2, 3, 4],
+   "note": "One 32 x 18 panel standing on the XZ plane, the smallest panel area worth splitting (a panel splits when it is over four times this), and how many rounds.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Split, round after round",
+   "members": [5],
+   "note": "Loop (state Panels) > For Each (each panel; Piece gives it and its index) > Branch (Condition: big enough and its turn; If True: four Isotrim quarters, If False: the panel itself). Double-click to go in at each level.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Panels",
+   "members": [6, 7],
+   "note": "How many panels the facade ended with.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

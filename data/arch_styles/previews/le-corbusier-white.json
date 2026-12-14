@@ -1,0 +1,13 @@
+{
+ "id": "le-corbusier-white",
+ "hash": "d661cbcea10f740d",
+ "name": "Le Corbusier, white period (purist villas)",
+ "name_zh": "勒·柯布西耶白色时期（纯粹主义别墅）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit le-corbusier-white: 5 of 5 pass\n  pass pilotis 1 (at least 0.6) - the ground storey stands open on thin columns\n  pass window_wide 14.8 (at least 3) - ribbon windows edge to edge\n  pass lattice_share 0.035 (at most 0.05) - a smooth box: no sun breakers\n  pass window_ratio 0.311 (at least 0.2, at most 0.5) - more white wall than glass\n  pass roof_pitch 0 (at most 3) - a flat roof terrace\n",
+ "seconds": 0
+}

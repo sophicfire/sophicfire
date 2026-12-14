@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Extend: an ink line and an ink arc, each carried on in blue up to an upright ink boundary -->
+  <path d="M20 2.5 V21.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M2.5 8.5 H9.5" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round"/>
+  <path d="M9.5 8.5 H20" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <path d="M3 20.5 Q6 14 11 14.5" fill="none" stroke="#2B2F36" stroke-width="2" stroke-linecap="round"/>
+  <path d="M11 14.5 Q16 15 20 18.5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="20" cy="8.5" r="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <circle cx="20" cy="18.5" r="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

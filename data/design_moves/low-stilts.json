@@ -1,0 +1,105 @@
+{
+  "id": "low-stilts",
+  "index": 6,
+  "name": "Raised on low posts",
+  "name_zh": "矮桩架空",
+  "what": "Lifts the house half a metre to a metre and a half off the ground on a grid of slim posts under a deck, a few steps up to it.",
+  "what_zh": "楼面离地半米到一米半，下面一排细桩托着平台，地面在房子下面连续流过，几步台阶上去。",
+  "found_by": {
+    "effect": [
+      "楼面离地不到一层高，下面一排细木桩",
+      "地面在房子下面连续流过",
+      "a floor lifted a metre or so on slim posts",
+      "the ground running on under the house"
+    ],
+    "situation": [
+      "河边、林地，会涨水或潮湿",
+      "不能做基础的场地",
+      "riverside or forest land that floods or stays damp",
+      "a site that cannot take foundations",
+      "岩石山坡上的散落客房",
+      "cabins among boulders on a rocky slope"
+    ],
+    "problem": [
+      "防潮、防虫、通风，又不想做出一层完整的架空层",
+      "keep damp and insects out without a whole open storey"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "house",
+      "low",
+      "pavilion"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "hot-humid",
+      "hot",
+      "temperate"
+    ],
+    "site": [
+      "riverside",
+      "forest",
+      "coast",
+      "slope"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "site.grounding": "pilotis",
+        "site.post_height": [
+          0.5,
+          1.6
+        ],
+        "site.deck": {
+          "one_of": [
+            "1.2",
+            "2.0"
+          ]
+        }
+      }
+    }
+  ],
+  "fixed": [
+    "桩按柱网落",
+    "只抬起一点，不是一整层架空",
+    "posts on the bay grid",
+    "lifted a little, never a full open storey"
+  ],
+  "pairs_with": [
+    "umbrella-roof",
+    "lattice-rail-veranda"
+  ],
+  "conflicts_with": [
+    "lifted-on-columns"
+  ],
+  "check": [
+    {
+      "measure": "plinth_height",
+      "min": 0.45,
+      "what": "the walls start off the ground",
+      "what_zh": "墙离地半米以上"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Casa Pouso das Castanheiras",
+      "architects": "Dimitri Buriti",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1189433/casa-pouso-das-castanheiras-dimitri-buriti",
+      "learned": "About 1.4 m of slim timber posts on the bay grid under a deck: dry and airy, never a full open storey."
+    },
+    {
+      "name": "Mountain Shelters",
+      "architects": "Filipe Pina",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1036884/mountain-shelters-filipe-pina",
+      "learned": "A cabin on a deck a metre wider than itself, on low posts of half a metre or so set between the boulders."
+    }
+  ]
+}

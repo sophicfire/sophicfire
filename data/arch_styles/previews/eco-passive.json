@@ -1,0 +1,13 @@
+{
+ "id": "eco-passive",
+ "hash": "849767cbda3cc9b9",
+ "name": "Eco and passive house (compact, green, timber)",
+ "name_zh": "生态和被动式（紧凑、绿化、木构）",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.02
+}

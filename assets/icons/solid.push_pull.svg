@@ -1,0 +1,15 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PushPull: an ink cube with a blue block pulled up out of the middle of its top, a blue up-and-down arrow beside it -->
+  <path d="M2 11.5 L11 16 L11 23.5 L2 19 Z" fill="#F1F3F6"/>
+  <path d="M11 16 L20 11.5 L20 19 L11 23.5 Z" fill="#E1E5EB"/>
+  <path d="M2 11.5 L11 7 L20 11.5 L11 16 Z" fill="#F7F8FA"/>
+  <path d="M2 11.5 L2 19 L11 23.5 L20 19 L20 11.5 M11 16 L11 23.5 M2 11.5 L11 7 L20 11.5 L11 16 Z" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+  <path d="M7.22 11.5 L11.0 13.39 L11.0 9.19 L7.22 7.3 Z" fill="#5E97EE"/>
+  <path d="M11.0 13.39 L14.78 11.5 L14.78 7.3 L11.0 9.19 Z" fill="#1F6FEB"/>
+  <path d="M7.22 7.3 L11.0 5.41 L14.78 7.3 L11.0 9.19 Z" fill="#9CC1F5"/>
+  <path d="M7.22 11.5 L7.22 7.3 L11.0 5.41 L14.78 7.3 L14.78 11.5 M7.22 7.3 L11.0 9.19 L14.78 7.3 M11.0 9.19 L11.0 13.39 M7.22 11.5 L11.0 13.39 L14.78 11.5" stroke="#1F6FEB" stroke-width="1" stroke-linejoin="round" fill="none"/>
+  <path d="M21.5 2.6 V9.4" stroke="#1F6FEB" stroke-width="1.5"/>
+  <path d="M21.5 0.6 L19.7 3.4 H23.3 Z M21.5 11.4 L19.7 8.6 H23.3 Z" fill="#1F6FEB"/>
+</svg>

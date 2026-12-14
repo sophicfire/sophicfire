@@ -1,0 +1,15 @@
+{
+ "id": "frei-otto",
+ "hash": "0396d11eb85c184f",
+ "name": "Frei Otto",
+ "name_zh": "弗雷·奥托",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "eave_overhang: 1.27, needs at least 1.5 (0.225 short)"
+ ],
+ "fit": "style_fit frei-otto: 3 of 4 pass\n  pass roof_folds 4 (at least 3) - a roof of many rising and falling folds\n  FAIL eave_overhang 1.27 (at least 1.5) - the membrane far over the walls; 1.27, needs at least 1.5 (0.225 short)\n  pass window_ratio 0.878 (at least 0.5) - light glass walls under the roof\n  pass roof_pitch 38 (at least 10) - a pitched, tented roof\n",
+ "seconds": 0
+}

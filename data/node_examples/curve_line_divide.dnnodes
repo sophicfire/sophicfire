@@ -1,0 +1,158 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "a"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 30
+     }
+    ],
+    "Y": [
+     {
+      "n": 10
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "b"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "crv.line",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "line"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 30
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "count"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "crv.divide",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "divide"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "crv.length",
+   "x": 520,
+   "y": 150,
+   "props": {
+    "name": "length"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Start"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 3,
+   "in": "End"
+  },
+  {
+   "from": 3,
+   "out": "Line",
+   "to": 5,
+   "in": "Curve"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 5,
+   "in": "Count"
+  },
+  {
+   "from": 3,
+   "out": "Line",
+   "to": 6,
+   "in": "Curve"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Ends",
+   "members": [1, 2],
+   "note": "Two points: change their X, Y, Z on the nodes.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "The line and what is read from it",
+   "members": [3, 4, 5, 6],
+   "note": "Divide Curve gives count+1 points (both ends included) with tangents; Curve Length gives the length.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

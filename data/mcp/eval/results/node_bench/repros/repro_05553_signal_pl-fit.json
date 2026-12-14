@@ -1,0 +1,176 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "pl.fit"
+ ],
+ "case_global": 5553,
+ "seed": 1,
+ "shrink_tries": 10,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 4,
+     "kind": "pl.fit",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 4,
+    "input": "Points",
+    "v": "emptyitem"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.facet_dome",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Centre": [
+       {
+        "p": [
+         2.5,
+         7.0,
+         0
+        ]
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Points": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 2,
+     "kind": "input.imagepreview",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Width": [
+       {
+        "n": 100.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "disp.vector",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Anchor": [
+       {
+        "p": [
+         10.0,
+         -1e+300,
+         0
+        ]
+       }
+      ],
+      "Colour": [
+       {
+        "n": -1.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "pl.fit",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 5,
+     "kind": "panel",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "phys.meshsprings",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Factor": [
+       {
+        "n": 1000000000.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "math.sum",
+     "x": 1320,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Height",
+     "to": 3,
+     "in": "Anchor"
+    },
+    {
+     "from": 5,
+     "out": "Data",
+     "to": 6,
+     "in": "Mesh"
+    },
+    {
+     "from": 2,
+     "out": "Height",
+     "to": 6,
+     "in": "Strength"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 2,
+    "input": "Resolution",
+    "v": "inf"
+   },
+   {
+    "node": 4,
+    "input": "Points",
+    "v": "emptyitem"
+   },
+   {
+    "node": 7,
+    "input": "Numbers",
+    "v": "inf"
+   }
+  ]
+ }
+}

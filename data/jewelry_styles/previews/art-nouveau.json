@@ -1,0 +1,49 @@
+{
+ "id": "art-nouveau",
+ "hash": "9eca5a7cd16ee165",
+ "name": "Art Nouveau",
+ "name_zh": "新艺术",
+ "kind": "style",
+ "metal": "Gold 18K yellow",
+ "passed": 20,
+ "total": 20,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 5.0199999999999996,
+   "carats": 0.22,
+   "stones": 1
+  },
+  {
+   "piece": "pendant",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 3.23,
+   "carats": 0.74399999999999999,
+   "stones": 1
+  },
+  {
+   "piece": "earrings",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 3.3500000000000001,
+   "carats": 0.76100000000000001,
+   "stones": 2
+  },
+  {
+   "piece": "bangle",
+   "passed": 5,
+   "total": 5,
+   "misses": [],
+   "grams": 38.590000000000003,
+   "carats": 0.74399999999999999,
+   "stones": 1
+  }
+ ],
+ "seconds": 24.170000000000002
+}

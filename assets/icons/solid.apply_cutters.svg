@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ApplyCutters (card DCUT): a block with its pocket made for good, and a red tick: the live cuts baked into the shape (Sophicfire's own) -->
+  <path d="M3.5 12.5 L12 16.75 L12 22 L3.5 17.75 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 16.75 L20.5 12.5 L20.5 17.75 L12 22 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M3.5 12.5 L12 8.25 L20.5 12.5 L12 16.75 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.6 12.5 L12 10.8 L15.4 12.5 L12 14.2 Z" fill="#8E9390" stroke="#17191C" stroke-width="0.9" stroke-linejoin="round"/><path d="M8.6 12.5 L12 10.8 L15.4 12.5 L15.4 13.6 L12 11.9 L8.6 13.6 Z" fill="#5C615E" stroke="none"/><path d="M13.5 5.2 L16.2 7.8 L21.5 1.9" fill="none" stroke="#E8472B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

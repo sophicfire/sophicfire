@@ -1,0 +1,98 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "scandinavian",
+  "parent": "neutral",
+  "about": {
+    "name": "Scandinavian vernacular",
+    "name_zh": "斯堪的纳维亚",
+    "period": "traditional, 18th - 19th century and today",
+    "region": "Sweden, Norway, Denmark, Finland",
+    "summary": "Simple steep-roofed timber houses clad in vertical boards painted falu red, ochre or white, white trim at corners and windows, sod or tile roofs, compact and calm.",
+    "summary_zh": "简单的陡屋顶木房子，竖向木板刷成法伦红、赭黄或白色，转角和窗框是白色，草皮或瓦屋顶，紧凑安静。",
+    "principles": [
+      "One simple gabled volume, compact against the cold, with little overhang.",
+      "Board-and-batten or log walls painted in iron-oxide red (falu), ochre, or white; corners and window frames picked out in white.",
+      "Windows evenly placed, divided into small panes; a simple porch at the door.",
+      "Sod roofs on log houses in Norway; tile or slate elsewhere."
+    ],
+    "architects": [],
+    "keywords": [
+      "scandinavian",
+      "nordic",
+      "falu red",
+      "swedish house",
+      "norwegian",
+      "sod roof",
+      "board and batten",
+      "斯堪的纳维亚",
+      "北欧",
+      "法伦红",
+      "瑞典红房子"
+    ],
+    "related": ["alpine-chalet", "farmhouse"],
+    "works": [
+      {
+        "name": "Skansen open-air museum houses",
+        "year": "18th - 19th century",
+        "place": "Stockholm, Sweden",
+        "features": ["red-painted farmhouses and manors gathered from across Sweden"]
+      },
+      {
+        "name": "Bryggen",
+        "year": "rebuilt after 1702",
+        "place": "Bergen, Norway",
+        "features": ["a row of tall timber gables to the harbour in red, ochre and white"]
+      },
+      {
+        "name": "Borgund stave church",
+        "year": "c. 1180-1250",
+        "place": "Laerdal, Norway",
+        "features": ["stacked steep timber roofs with dragon heads", "tarred black shingles"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 2.8,
+    "ground_height": 2.8,
+    "typical_height": 2.6,
+    "top_height": 2.5,
+    "wall": 0.25,
+    "window_shape": 1.3
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.18,
+    "sill": 0.8,
+    "cornice": 0.1,
+    "cornice_height": 0.25
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.0,
+    "list": ["timber-battens"],
+    "_gaps": ["white corner boards and window trims", "sod roof"]
+  },
+  "roof": {
+    "edge": "flush",
+    "type": "gable",
+    "pitch": 40,
+    "overhang": 0.35,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {"name": "falu red painted boards", "colour": "#8e2e22"},
+    "base": {"name": "granite", "colour": "#8d8c88"},
+    "trim": {"name": "white painted timber", "colour": "#f2f0ea"},
+    "frame": {"name": "white painted timber", "colour": "#f4f2ec"},
+    "roof": {"name": "black clay tile", "colour": "#2f3133"},
+    "canopy": {"name": "white timber", "colour": "#f2f0ea"},
+    "prompt": "falu red timber house with white trim, black tile roof, birch trees, low northern sun on a lake"
+  }
+}

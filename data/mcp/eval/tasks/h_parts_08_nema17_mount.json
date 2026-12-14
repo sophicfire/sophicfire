@@ -1,0 +1,333 @@
+{
+ "id": "h_parts_08_nema17_mount",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A motor mount plate for a NEMA 17 stepper motor: 60 x 60 x 5, centred on the origin in plan (z 0..5), its four vertical corner edges rounded R5; a central through hole of diameter 22 for the motor's pilot; and four through holes of diameter 3.4 for M3 screws on the motor's standard 31 mm square pattern, centred on the plate.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -30,
+     -30,
+     0
+    ],
+    "size": [
+     60,
+     60,
+     5
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 15810.4515,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 5,
+       "tol": 0.01
+      },
+      "count": 4,
+      "label": "four corner rounds R5",
+      "ring": {
+       "center": [
+        0,
+        0,
+        null
+       ],
+       "radius": {
+        "value": 38.890872965260115,
+        "tol": 0.05
+       },
+       "even": true,
+       "tol_deg": 0.1
+      }
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 11,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       0,
+       0,
+       2.5
+      ],
+      "label": "pilot hole d22 at the centre"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 1.7,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       -15.5,
+       -15.5,
+       2.5
+      ],
+      "label": "M3 hole at -15.5,-15.5"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 1.7,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       -15.5,
+       15.5,
+       2.5
+      ],
+      "label": "M3 hole at -15.5,15.5"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 1.7,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       15.5,
+       -15.5,
+       2.5
+      ],
+      "label": "M3 hole at 15.5,-15.5"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 1.7,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       15.5,
+       15.5,
+       2.5
+      ],
+      "label": "M3 hole at 15.5,15.5"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box -30,-30,0 30,30,0 5",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "FilletEdge Radius=5",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=22 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     0,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=3.4 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     15.5,
+     15.5,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -15.5,
+     15.5,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -15.5,
+     -15.5,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     15.5,
+     -15.5,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box -30,-30,0 30,30,0 5",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "FilletEdge Radius=5",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=22 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     0,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=3.4 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     31,
+     0,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     31,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     -31,
+     0,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     -31,
+     5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

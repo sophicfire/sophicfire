@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DragMode: a small axis triad at the lower left, a control point dragged up and right along an arrow -->
+  <path d="M4 20 H11 M4 20 V13" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M4 20 L1.8 22.2" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M10 14 L18.5 5.5" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="2 1.6"/>
+  <path d="M14.5 4.5 H19.5 V9.5" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="7.6" y="13.1" width="3.8" height="3.8" fill="#F2C200" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

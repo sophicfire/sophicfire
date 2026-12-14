@@ -1,0 +1,15 @@
+{
+ "id": "mario-botta",
+ "hash": "2493494420966392",
+ "name": "Mario Botta",
+ "name_zh": "马里奥·博塔",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "slit_share: 0.119, needs at least 0.3 (0.181 short)"
+ ],
+ "fit": "style_fit mario-botta: 3 of 4 pass\n  pass window_ratio 0.108 (at most 0.15) - a nearly blind solid\n  pass wall_thickness 0.6 (at least 0.5) - massive walls\n  FAIL slit_share 0.119 (at least 0.3) - light through one slot; 0.119, needs at least 0.3 (0.181 short)\n  pass skew_share 0 (at most 0.1) - a symmetrical solid\n",
+ "seconds": 0.029999999999999999
+}

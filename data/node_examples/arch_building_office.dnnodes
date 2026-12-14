@@ -1,0 +1,113 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "X Size": [
+     {
+      "n": 64
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 18
+     }
+    ]
+   },
+   "props": {
+    "metres": "X Size,Y Size",
+    "name": "plan"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "sf.box_rect",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Height": [
+     {
+      "n": 33
+     }
+    ]
+   },
+   "props": {
+    "metres": "Height",
+    "name": "mass"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "arch.building",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Function": [
+     {
+      "t": "office"
+     }
+    ],
+    "Setback Above": [
+     {
+      "i": -1
+     }
+    ],
+    "Setback Depth": [
+     {
+      "n": 3
+     }
+    ],
+    "Setback Sides": [
+     {
+      "t": "S"
+     }
+    ],
+    "Storeys": [
+     {
+      "i": 8
+     }
+    ]
+   },
+   "props": {
+    "metres": "Setback Depth",
+    "name": "office"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Rectangle",
+   "to": 2,
+   "in": "Rectangle"
+  },
+  {
+   "from": 2,
+   "out": "Box",
+   "to": 3,
+   "in": "Masses"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Mass",
+   "members": [1, 2],
+   "note": "A 64 x 18 m slab plan pushed up.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Building Rules",
+   "members": [3],
+   "note": "Office: 4.8 m lobby, 4.0 m storeys, 8.4 m curtain-wall bays, two cores, a south terrace on the top storey.",
+   "colour": "#9db6d8"
+  }
+ ]
+}

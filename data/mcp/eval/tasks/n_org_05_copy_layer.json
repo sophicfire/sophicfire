@@ -1,0 +1,60 @@
+{
+ "id": "n_org_05_copy_layer",
+ "category": "organising",
+ "source": "new (batch 30)",
+ "prompt": "The model has a box on layer Default. Put a copy of it, in the same place, on a new layer Backup (the original stays on Default).",
+ "setup": [
+  "Box 0,0,0 10,10,0 10",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "layer": "Default",
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "layer": "Backup",
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  "-Layer New Backup Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "CopyToLayer Backup"
+ ]
+}

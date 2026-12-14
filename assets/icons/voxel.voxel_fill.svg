@@ -1,0 +1,30 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- VoxelFill (DNURBS's own): a big block of eight small orange blocks, the top middle one blue (filled in), a blue arrow pointing down into it -->
+  <path d="M12.00 4.90 L15.98 7.20 L12.00 9.50 L8.02 7.20 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.02 7.20 L12.00 9.50 L12.00 14.10 L8.02 11.80 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M15.98 7.20 L12.00 9.50 L12.00 14.10 L15.98 11.80 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M12.00 0.30 L15.98 2.60 L12.00 4.90 L8.02 2.60 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.02 2.60 L12.00 4.90 L12.00 9.50 L8.02 7.20 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M15.98 2.60 L12.00 4.90 L12.00 9.50 L15.98 7.20 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M15.98 7.20 L19.97 9.50 L15.98 11.80 L12.00 9.50 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M12.00 9.50 L15.98 11.80 L15.98 16.40 L12.00 14.10 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M19.97 9.50 L15.98 11.80 L15.98 16.40 L19.97 14.10 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.02 7.20 L12.00 9.50 L8.02 11.80 L4.03 9.50 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M4.03 9.50 L8.02 11.80 L8.02 16.40 L4.03 14.10 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M12.00 9.50 L8.02 11.80 L8.02 16.40 L12.00 14.10 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M15.98 2.60 L19.97 4.90 L15.98 7.20 L12.00 4.90 Z" fill="#9EC5FF" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M12.00 4.90 L15.98 7.20 L15.98 11.80 L12.00 9.50 Z" fill="#5B93E8" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M19.97 4.90 L15.98 7.20 L15.98 11.80 L19.97 9.50 Z" fill="#3B6FC0" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.02 2.60 L12.00 4.90 L8.02 7.20 L4.03 4.90 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M4.03 4.90 L8.02 7.20 L8.02 11.80 L4.03 9.50 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M12.00 4.90 L8.02 7.20 L8.02 11.80 L12.00 9.50 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M12.00 9.50 L15.98 11.80 L12.00 14.10 L8.02 11.80 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.02 11.80 L12.00 14.10 L12.00 18.70 L8.02 16.40 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M15.98 11.80 L12.00 14.10 L12.00 18.70 L15.98 16.40 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M12.00 4.90 L15.98 7.20 L12.00 9.50 L8.02 7.20 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M8.02 7.20 L12.00 9.50 L12.00 14.10 L8.02 11.80 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M15.98 7.20 L12.00 9.50 L12.00 14.10 L15.98 11.80 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M20.5 1.5 V6.5 M18.7 4.7 L20.5 6.5 L22.3 4.7" fill="none" stroke="#1F6FEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

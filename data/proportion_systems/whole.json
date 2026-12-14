@@ -1,0 +1,21 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data (schema.json). A style may name one of these ratios alone (\"1:2\", \"2:3\" ...): that ratio of this system.",
+  "id": "whole",
+  "name": "Whole-number ratios",
+  "name_zh": "整数比",
+  "aliases": ["simple", "commensurable", "musical", "整数比例"],
+  "family": "ratio",
+  "summary": "Rectangles of small whole-number ratios, measurable in a common unit: the square 1:1, the double square 1:2, 2:3, 3:4, 3:5.",
+  "summary_zh": "小整数比的矩形，各边能用同一个单位量尽：正方形 1:1、双正方形 1:2、2:3、3:4、3:5。",
+  "principle": "Both sides whole multiples of one unit; the ratios of the musical consonances (octave, fifth, fourth) were a common reason given for them.",
+  "ratios": [
+    {"name": "1:1", "value": 1.0, "what": "square"},
+    {"name": "1:2", "value": 2.0, "what": "double square"},
+    {"name": "2:3", "value": 1.5, "what": "a fifth"},
+    {"name": "3:4", "value": 1.3333333333, "what": "a fourth"},
+    {"name": "3:5", "value": 1.6666666667, "what": "near the golden section"}
+  ],
+  "generate": {"kind": "ratio"},
+  "sources": ["Vitruvius, De architectura, book III; Alberti, De re aedificatoria, book IX (public texts)"],
+  "notes": ["Squares and double squares turn up everywhere by chance: count them against the random baseline."]
+}

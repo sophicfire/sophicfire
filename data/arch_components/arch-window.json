@@ -1,0 +1,66 @@
+{
+  "id": "arch-window",
+  "kind": "window",
+  "name": "Window (architecture object)",
+  "name_zh": "窗（建筑物体）",
+  "describe": "A window object hanging in a 35A wall (ArchWindow): a frame round a single pane, its sill above the wall's foot, made again when its wall moves or its type changes.",
+  "describe_zh": "挂在 35A 墙上的窗物体（ArchWindow）：一圈框加一块玻璃，窗台从墙脚量，墙动了或类型改了就重建。",
+  "params": {
+    "width": {
+      "type": "length",
+      "default": 1200,
+      "what": "width",
+      "what_zh": "宽",
+      "min": 1
+    },
+    "height": {
+      "type": "length",
+      "default": 1500,
+      "what": "height",
+      "what_zh": "高",
+      "min": 1
+    },
+    "sill": {
+      "type": "length",
+      "default": 900,
+      "what": "sill above the wall's foot",
+      "what_zh": "窗台高（从墙脚量）",
+      "min": 0
+    },
+    "frame_width": {
+      "type": "length",
+      "default": 50,
+      "what": "frame width (at most a quarter of the width)",
+      "what_zh": "框宽（最多宽度的四分之一）",
+      "min": 1
+    },
+    "frame_depth": {
+      "type": "length",
+      "default": 100,
+      "what": "frame depth (at most the wall's thickness)",
+      "what_zh": "框深（最多墙厚）",
+      "min": 1
+    },
+    "glass": {
+      "type": "length",
+      "default": 10,
+      "what": "pane thickness",
+      "what_zh": "玻璃厚",
+      "min": 1
+    }
+  },
+  "instance": [
+    "width",
+    "height",
+    "sill"
+  ],
+  "recipe": {
+    "builder": "arch.opening",
+    "args": {
+      "door": false,
+      "frame_width": "$frame_width",
+      "frame_depth": "$frame_depth",
+      "glass": "$glass"
+    }
+  }
+}

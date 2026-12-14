@@ -1,0 +1,428 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 6.2999999999999998
+     }
+    ],
+    "Y": [
+     {
+      "n": 12.4
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "attractor"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "grid.square",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Extent X": [
+     {
+      "i": 20
+     }
+    ],
+    "Extent Y": [
+     {
+      "i": 20
+     }
+    ],
+    "Size": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "attractor.value",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Invert": [
+     {
+      "b": true
+     }
+    ],
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Range": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "near"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "math.multiply",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "radius"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "crv.circle",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "circles"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "number",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "Value": [
+     {
+      "n": 30
+     }
+    ]
+   },
+   "props": {
+    "name": "offset_x"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "point",
+   "x": 260,
+   "y": 758,
+   "props": {
+    "name": "wave_at"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "grid.square",
+   "x": 520,
+   "y": 758,
+   "values": {
+    "Extent X": [
+     {
+      "i": 20
+     }
+    ],
+    "Extent Y": [
+     {
+      "i": 20
+     }
+    ],
+    "Size": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_grid"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "point",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "X": [
+     {
+      "n": 40.299999999999997
+     }
+    ],
+    "Y": [
+     {
+      "n": 8.5999999999999996
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_attractor"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "slider",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Value": [
+     {
+      "n": 3.5
+     }
+    ]
+   },
+   "props": {
+    "name": "wavelength"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "slider",
+   "x": 0,
+   "y": 1508,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_size"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "attractor.value",
+   "x": 780,
+   "y": 758,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": -1
+     }
+    ],
+    "Range": [
+     {
+      "n": 40
+     }
+    ]
+   },
+   "props": {
+    "name": "wave"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "math.multiply",
+   "x": 1040,
+   "y": 608,
+   "props": {
+    "name": "wave_radius"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "math.absolute",
+   "x": 1300,
+   "y": 608,
+   "props": {
+    "name": "wave_abs"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "crv.circle",
+   "x": 1560,
+   "y": 608,
+   "props": {
+    "name": "wave_circles"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 3,
+   "out": "Points",
+   "to": 4,
+   "in": "Point"
+  },
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 4,
+   "in": "Attractors"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 3,
+   "out": "Points",
+   "to": 6,
+   "in": "Plane"
+  },
+  {
+   "from": 5,
+   "out": "Result",
+   "to": 6,
+   "in": "Radius"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "X"
+  },
+  {
+   "from": 8,
+   "out": "Point",
+   "to": 9,
+   "in": "Plane"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 13,
+   "in": "Point"
+  },
+  {
+   "from": 10,
+   "out": "Point",
+   "to": 13,
+   "in": "Attractors"
+  },
+  {
+   "from": 11,
+   "out": "Value",
+   "to": 13,
+   "in": "Wave"
+  },
+  {
+   "from": 13,
+   "out": "Value",
+   "to": 14,
+   "in": "A"
+  },
+  {
+   "from": 12,
+   "out": "Value",
+   "to": 14,
+   "in": "B"
+  },
+  {
+   "from": 14,
+   "out": "Result",
+   "to": 15,
+   "in": "Value"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 16,
+   "in": "Plane"
+  },
+  {
+   "from": 15,
+   "out": "Result",
+   "to": 16,
+   "in": "Radius"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Attractor",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "Value 0 at the attractor to 1 at 20 away, times 0.5: the radius.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Attractor wave",
+   "members": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+   "note": "The second grid 30 along; the value ripples with a wavelength (its size taken whatever its sign).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

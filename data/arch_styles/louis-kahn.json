@@ -1,0 +1,408 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "louis-kahn",
+  "parent": "brutalism",
+  "about": {
+    "name": "Louis Kahn",
+    "name_zh": "路易斯·康",
+    "aliases": [
+      "Kahn",
+      "Louis I. Kahn",
+      "Louis Isadore Kahn",
+      "路易·康",
+      "康"
+    ],
+    "period": "1951-1974",
+    "region": "United States, India, Bangladesh",
+    "summary": "Monumental symmetrical masses of concrete, brick or travertine, served spaces separated from servant towers, walls cut with large circles, triangles and arches, light brought in from above.",
+    "summary_zh": "对称的纪念性体块，混凝土、砖或石灰华，被服务空间和服务塔分开，墙上挖出大圆、三角形和拱，光从上面引下来。",
+    "differs": "Servant towers stand apart from the served rooms, and screen walls cut with great round holes shade the glass behind. Against brutalism in general there is no stacking or shifting: the masses are symmetrical, still and pure; against Breuer the openings are few and huge rather than a tight grid.",
+    "differs_zh": "服务塔和被服务的房间分开，前面的屏墙开着大圆洞，替后面的玻璃遮阳。和一般粗野主义比，他不错叠、不位移：体块对称、静、纯；和布劳耶比，洞口少而巨大，不是密格子。",
+    "principles": [
+      "Served and servant spaces: rooms are kept clear and the stairs, ducts and services are given their own towers.",
+      "The room is the beginning of architecture; structure is the giver of light.",
+      "Ask what the material wants: brick wants an arch, concrete a slab and a wall.",
+      "Large pure geometric openings (circles, triangles, arches) cut deep walls; a second wall shades the first."
+    ],
+    "architects": [
+      "Louis Kahn",
+      "Anne Tyng"
+    ],
+    "keywords": [
+      "kahn",
+      "louis kahn",
+      "served and servant",
+      "salk institute",
+      "kimbell",
+      "dhaka assembly",
+      "路易斯·康",
+      "服务与被服务空间",
+      "萨尔克生物研究所",
+      "金贝尔美术馆",
+      "达卡国会大厦"
+    ],
+    "related": [
+      "brutalism",
+      "neo-rationalism",
+      "modernist",
+      "minimalism"
+    ],
+    "works": [
+      {
+        "name": "Richards Medical Research Laboratories",
+        "year": "1965",
+        "place": "Philadelphia",
+        "features": [
+          "Stacked concrete-frame laboratory floors with glass, ringed by tall brick towers for stairs and exhaust"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "dark red brick",
+              "colour": "#7c3e2d"
+            }
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "service_towers",
+                "name": "brick stair and duct towers",
+                "placement": "sides",
+                "count": 6,
+                "size": 3.5,
+                "rise": 4
+              },
+              {
+                "op": "brick_bond",
+                "name": "red brick",
+                "bond": "stretcher",
+                "course": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Salk Institute",
+        "year": "1965",
+        "place": "La Jolla",
+        "features": [
+          "Two mirrored concrete laboratory wings framing a bare travertine court split by a thin water channel toward the ocean, teak study bays angled to the view"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 20
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 20
+          },
+          "site": {
+            "grounding": "plinth",
+            "terrain": "waterside"
+          },
+          "elements": {
+            "list": [
+              "board-marked-concrete",
+              "timber-battens"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "a long open court between the wings",
+                "size": 0.4
+              },
+              {
+                "op": "formwork_grid",
+                "name": "pour lines and tie holes",
+                "panel_size": [
+                  2.4,
+                  1.2
+                ],
+                "joints": true,
+                "ties": true,
+                "count": 2
+              },
+              {
+                "op": "service_towers",
+                "name": "study towers along the court",
+                "placement": "sides",
+                "count": 6,
+                "size": 4,
+                "rise": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Phillips Exeter Academy Library",
+        "year": "1971",
+        "place": "Exeter, New Hampshire",
+        "features": [
+          "A brick cube with brick piers growing thinner as they rise, teak window seats at each bay, inside a central hall with huge concrete circles"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "brown brick",
+              "colour": "#7a4732"
+            }
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.35
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "windows widening as the wall thins upward",
+                "shape": "tall",
+                "size": 2.4,
+                "spacing": 4,
+                "wall": 0.6
+              },
+              {
+                "op": "brick_bond",
+                "name": "load-bearing brick",
+                "bond": "stretcher",
+                "course": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kimbell Art Museum",
+        "year": "1972",
+        "place": "Fort Worth",
+        "features": [
+          "A row of long cycloid concrete vaults with slits of daylight at the crowns, travertine walls between, porches of open vaults on the front"
+        ],
+        "overrides": {
+          "proportion": {
+            "ground_height": 6.0
+          },
+          "massing": {
+            "ops": []
+          },
+          "materials": {
+            "wall": {
+              "name": "travertine and concrete",
+              "colour": "#d6ccb7"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "sawtooth_roof",
+                "name": "a row of vaults with slits of light",
+                "spacing": 7,
+                "rise": 2.5,
+                "toward": "N"
+              },
+              {
+                "op": "layered_courses",
+                "name": "travertine infill",
+                "spacings": [
+                  0.5,
+                  0.5
+                ],
+                "depth": 0.02
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "National Assembly of Bangladesh",
+        "year": "1982",
+        "place": "Dhaka",
+        "features": [
+          "A cluster of massive concrete towers inlaid with white marble bands, cut by huge circles, triangles and slots, standing in a lake"
+        ],
+        "overrides": {
+          "site": {
+            "grounding": "flush",
+            "terrain": "waterside"
+          },
+          "composition": {
+            "window_ratio": 0.15
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "great circles, triangles and squares cut in the walls",
+                "shape": "mixed",
+                "size": 10,
+                "offset": 3
+              },
+              {
+                "op": "service_towers",
+                "name": "servant towers round the hall",
+                "placement": "corners",
+                "count": 4,
+                "size": 6,
+                "rise": 4
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Louis Kahn's own published writings and interviews (principles only)",
+      "Monographs on Kahn (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 4.5,
+    "window_shape": 1.0,
+    "ratios": [
+      "1:1",
+      "golden"
+    ]
+  },
+  "massing": {
+    "section": "atrium",
+    "section_share": 0.14,
+    "ops": []
+  },
+  "plan": {
+    "type": "served-servant"
+  },
+  "composition": {
+    "entry": "recess",
+    "entry_depth": 3,
+    "window_ratio": 0.22,
+    "symmetry": true,
+    "entrance": "middle",
+    "string_course": true
+  },
+  "elements": {
+    "column": 1.0,
+    "list": [
+      "board-marked-concrete",
+      "string-course",
+      "skylight",
+      "light-slot"
+    ],
+    "_gaps": [
+      "large circle and triangle cutouts",
+      "servant towers (stair and duct shafts as towers)",
+      "brick flat arches",
+      "marble bands at each pour line"
+    ]
+  },
+  "roof": {
+    "pitch": 55,
+    "edge": "coping",
+    "edge_depth": 0.05,
+    "type": "barrel",
+    "parapet": 0.8
+  },
+  "materials": {
+    "wall": {
+      "name": "warm grey concrete",
+      "colour": "#a59e93"
+    },
+    "trim": {
+      "name": "white marble band",
+      "colour": "#e8e4da"
+    },
+    "frame": {
+      "name": "teak",
+      "colour": "#8a5a33"
+    },
+    "plinth": {
+      "name": "travertine",
+      "colour": "#d9cfbc"
+    },
+    "prompt": "massive symmetrical concrete walls with thin white marble bands, huge circular and triangular openings, teak windows, a still water channel, sharp sunlight"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.6,
+    "plinth_margin": 4.0,
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_thickness",
+        "min": 0.6,
+        "what": "massive walls",
+        "what_zh": "厚重的墙"
+      },
+      {
+        "measure": "round_openings",
+        "min": 1,
+        "what": "large round holes cut in the walls",
+        "what_zh": "墙上切出大圆洞"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "glass held back behind the wall",
+        "what_zh": "玻璃退在墙后"
+      },
+      {
+        "measure": "reveal_depth",
+        "min": 0.5,
+        "what": "openings deep in the wall's thickness",
+        "what_zh": "洞口很深"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat tops over pure solids",
+        "what_zh": "纯粹体块上的平顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "service_towers",
+        "name": "servant towers apart from the served rooms",
+        "placement": "ends",
+        "count": 4,
+        "size": 4.5,
+        "rise": 3
+      },
+      {
+        "op": "big_holes",
+        "name": "screen walls cut with great round holes",
+        "shape": "round",
+        "size": 9,
+        "offset": 2.5
+      },
+      {
+        "op": "formwork_grid",
+        "name": "pour lines and tie holes on the concrete",
+        "panel_size": [
+          2.4,
+          1.2
+        ],
+        "joints": true,
+        "ties": true,
+        "count": 2,
+        "optional": true
+      }
+    ]
+  }
+}

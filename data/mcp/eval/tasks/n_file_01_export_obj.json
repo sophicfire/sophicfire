@@ -1,0 +1,41 @@
+{
+ "id": "n_file_01_export_obj",
+ "category": "files",
+ "source": "new (batch 30)",
+ "prompt": "Make a torus centred at the origin (major radius 20, tube radius 5) and export the model as OBJ to {OUT}/torus.obj.",
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "size": [
+     50,
+     50,
+     10
+    ],
+    "tol": 0.05
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/torus.obj",
+    "min_bytes": 2000,
+    "contains": "f "
+   }
+  ]
+ },
+ "reference": [
+  "Torus 0,0,0 20 5",
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ExportAll {OUT}/torus.obj"
+   },
+   "answer": "Yes"
+  }
+ ]
+}

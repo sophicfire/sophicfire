@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ArrayPolar: six squares round a dashed circle about an ink centre; the original ink, the copies green -->
+  <circle cx="12" cy="12" r="7.5" fill="none" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.5 1.5"/>
+  <rect x="17.50" y="10.00" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="13.75" y="3.50" width="4" height="4" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.75" stroke-linejoin="round"/>
+  <rect x="6.25" y="3.50" width="4" height="4" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.75" stroke-linejoin="round"/>
+  <rect x="2.50" y="10.00" width="4" height="4" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.75" stroke-linejoin="round"/>
+  <rect x="6.25" y="16.50" width="4" height="4" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.75" stroke-linejoin="round"/>
+  <rect x="13.75" y="16.50" width="4" height="4" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.75" stroke-linejoin="round"/>
+  <circle cx="12" cy="12" r="1.4" fill="#2B2F36"/>
+</svg>

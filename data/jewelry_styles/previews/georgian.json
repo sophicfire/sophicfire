@@ -1,0 +1,49 @@
+{
+ "id": "georgian",
+ "hash": "25fb554656cca767",
+ "name": "Georgian",
+ "name_zh": "乔治时期",
+ "kind": "style",
+ "metal": "Gold 18K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 3.2200000000000002,
+   "carats": 0.02,
+   "stones": 18
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 0.65000000000000002,
+   "carats": 0.066000000000000003,
+   "stones": 18
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 0.81999999999999995,
+   "carats": 0.068000000000000005,
+   "stones": 36
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 34.700000000000003,
+   "carats": 0.066000000000000003,
+   "stones": 18
+  }
+ ],
+ "seconds": 1.3899999999999999
+}

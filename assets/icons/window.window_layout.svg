@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- WindowLayout: a window divided into a side bar, two viewports and a panel column -->
+  <rect x="2" y="3" width="20" height="18" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.4"/>
+  <path d="M2 6.5 H22" stroke="#2B2F36" stroke-width="1.1"/>
+  <rect x="2.6" y="7" width="3" height="13.4" fill="#C9CDD3"/>
+  <rect x="17.5" y="7" width="3.9" height="13.4" fill="#C9D7EA"/>
+  <path d="M5.6 6.5 V21 M17.5 6.5 V21 M5.6 13.8 H17.5 M11.5 6.5 V21" stroke="#2B2F36" stroke-width="1"/>
+</svg>

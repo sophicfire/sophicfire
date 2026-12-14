@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PointGrid: a 4 x 3 grid of blue points, the base corner an ink control square -->
+  <g fill="#1F6FEB">
+    <circle cx="8.5" cy="5" r="1.5"/><circle cx="13.5" cy="5" r="1.5"/><circle cx="18.5" cy="5" r="1.5"/><circle cx="3.5" cy="5" r="1.5"/>
+    <circle cx="3.5" cy="11.5" r="1.5"/><circle cx="8.5" cy="11.5" r="1.5"/><circle cx="13.5" cy="11.5" r="1.5"/><circle cx="18.5" cy="11.5" r="1.5"/>
+    <circle cx="8.5" cy="18" r="1.5"/><circle cx="13.5" cy="18" r="1.5"/><circle cx="18.5" cy="18" r="1.5"/>
+  </g>
+  <rect x="2" y="16.5" width="3" height="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M3.5 21.5 H21" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.2 1.4" fill="none"/>
+</svg>

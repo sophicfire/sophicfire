@@ -1,0 +1,63 @@
+{
+ "id": "n_edit_03_cut_cylinder",
+ "category": "editing",
+ "source": "new (batch 30)",
+ "prompt": "The model has a block (box 0,0,0 to 40,40,20) and a cylinder (radius 8 on the vertical axis through 20,20, from z -5 to 25). Cut the cylinder out of the block, leaving a block with a round hole.",
+ "setup": [
+  "Box 0,0,0 40,40,0 20",
+  "Cylinder 20,20,-5 8 30",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     20
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 27978.761403405064,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

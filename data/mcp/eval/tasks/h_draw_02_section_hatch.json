@@ -1,0 +1,162 @@
+{
+ "id": "h_draw_02_section_hatch",
+ "category": "drawings",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A block 60 x 40 x 30 from the origin with a vertical through hole of diameter 20 at the centre of its top. Draw its section on the vertical plane y = 20 (through the hole's axis) and fill the section's regions with a solid hatch. Keep the block.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "block with hole",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     60,
+     40,
+     30
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 62575.222,
+     "rel": 0.002
+    }
+   },
+   {
+    "label": "section regions 20 x 30 at y 20",
+    "kind": "curve",
+    "closed": true,
+    "count": 2,
+    "length": {
+     "value": 100,
+     "tol": 0.1
+    },
+    "min_range": [
+     null,
+     [
+      19.99,
+      20.01
+     ],
+     null
+    ],
+    "max_range": [
+     null,
+     [
+      19.99,
+      20.01
+     ],
+     null
+    ]
+   },
+   {
+    "label": "hatch",
+    "kind": "Hatch",
+    "count": [
+     1,
+     2
+    ],
+    "min_range": [
+     null,
+     [
+      19.99,
+      20.01
+     ],
+     [
+      -0.1,
+      0.1
+     ]
+    ],
+    "max_range": [
+     null,
+     [
+      19.99,
+      20.01
+     ],
+     [
+      29.9,
+      30.1
+     ]
+    ]
+   }
+  ],
+  "bbox": {
+   "kind": "Hatch",
+   "min": [
+    0,
+    20,
+    0
+   ],
+   "max": [
+    60,
+    20,
+    30
+   ],
+   "tol": 0.1
+  }
+ },
+ "reference": [
+  "Box 0,0,0 60,40,0 30",
+  "RoundHole Diameter=20 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     20,
+     30
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Section 0,20,0 60,20,0 Enter",
+  "SelCrv",
+  "Hatch Solid Enter"
+ ],
+ "wrong": [
+  "Box 0,0,0 60,40,0 30",
+  "RoundHole Diameter=20 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     20,
+     30
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Section 0,10,0 60,10,0 Enter",
+  "SelCrv",
+  "Hatch Solid Enter"
+ ]
+}

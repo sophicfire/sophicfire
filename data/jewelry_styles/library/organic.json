@@ -1,0 +1,128 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "organic",
+ "about": {
+  "name": "Organic",
+  "name_zh": "有机风格",
+  "kind": "style",
+  "group": "modern",
+  "period": "1960-today",
+  "region": "worldwide",
+  "aliases": [
+   "organic",
+   "nature",
+   "biomorphic",
+   "有机",
+   "自然形"
+  ],
+  "summary": "Grown, not built: soft swelling nodules and pebbles of cast metal melted into one another, a smooth flowing outline, polished highs, no straight line.",
+  "summary_zh": "长出来的，不是搭出来的：铸造的柔软鼓包和卵石熔在一起，外轮廓流畅，高处抛光，没有直线。",
+  "features": [
+   "soft swelling nodules melted together",
+   "no straight line or flat face",
+   "a flowing, rounded outline",
+   "polished highs, the hollows a little matt"
+  ],
+  "features_zh": [
+   "柔软的鼓包熔在一起",
+   "没有直线和平面",
+   "流动、圆润的外轮廓",
+   "高处抛光，凹处略哑"
+  ],
+  "principles": [
+   "Let the form grow from wax or from nature: seed pods, pebbles, water.",
+   "Weight in the hand, soft to the touch."
+  ],
+  "principles_zh": [
+   "让形从蜡或自然里长出来：种荚、卵石、水。",
+   "拿在手里有分量，摸着柔和。"
+  ],
+  "references": [
+   "Organic, nature-derived jewellery since the 1960s (period reference)"
+  ],
+  "keywords": [
+   "organic",
+   "nature",
+   "pebble",
+   "cast",
+   "flowing",
+   "有机",
+   "卵石",
+   "流动"
+  ],
+  "related": [
+   "brutalist",
+   "minimal",
+   "studio",
+   "peretti"
+  ],
+  "differs_from": [
+   "against brutalist: soft rounded swellings and polish, not angular dark shards",
+   "against minimal: a full swelling form, not an empty thin line",
+   "against studio: cast volume, not flat cut sheet"
+  ],
+  "differs_from_zh": [
+   "对粗野主义：柔软圆润、抛光，不是有棱角的暗碎片",
+   "对极简：饱满鼓起的形，不是空的细线",
+   "对工作室首饰：铸造的体积，不是平剪片"
+  ],
+  "typical": [
+   "pebble rings, seed-pod pendants 20-40 mm, cast cuffs; nodules 3-8 mm"
+  ],
+  "typical_zh": [
+   "卵石戒、20–40 毫米的种荚吊坠、铸造宽镯；鼓包 3–8 毫米"
+  ],
+  "materials": [
+   "18K yellow gold or silver, cast from wax; polished and matt; a pearl now and then"
+  ],
+  "materials_zh": [
+   "18K 黄金或银，蜡模铸造；抛光加哑光；偶尔一颗珍珠"
+  ]
+ },
+ "piece": {
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "whiplash",
+    "thickness": 0.8,
+    "size": 0.82
+   },
+   {
+    "move": "organic_cast",
+    "count": 10,
+    "height": 1.7,
+    "seed": 11
+   },
+   {
+    "move": "finish",
+    "finish": "matte",
+    "parts": "plate"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "open_share",
+    "max": 0.03,
+    "what": "closed: at most 0.03 of the outline open",
+    "what_zh": "封闭：外轮廓里开口 ≤ 0.03"
+   },
+   {
+    "measure": "tiers",
+    "max": 1,
+    "what": "at most 1 flat levels",
+    "what_zh": "平台最多 1 层"
+   },
+   {
+    "measure": "depth",
+    "min": 1.31,
+    "what": "deep: the metal stands at least 1.31 mm",
+    "what_zh": "厚：金属立起 ≥ 1.31 毫米"
+   }
+  ]
+ }
+}

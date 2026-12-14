@@ -1,0 +1,49 @@
+{
+ "id": "repousse",
+ "hash": "289a8b6cd1ac4d64",
+ "name": "Repoussé and chasing",
+ "name_zh": "錾刻（锤揲）",
+ "kind": "style",
+ "metal": "Sterling silver 925",
+ "passed": 16,
+ "total": 16,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 3.7999999999999998,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 3.4500000000000002,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 3.75,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 27.030000000000001,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 0.81000000000000005
+}

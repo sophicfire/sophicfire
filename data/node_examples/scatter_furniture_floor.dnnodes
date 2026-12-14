@@ -1,0 +1,204 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.plane",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 18
+     }
+    ],
+    "Height Count": [
+     {
+      "i": 4
+     }
+    ],
+    "Width": [
+     {
+      "n": 30
+     }
+    ],
+    "Width Count": [
+     {
+      "i": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "plate"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "scatter.surface",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Count": [
+     {
+      "i": 0
+     }
+    ],
+    "Seed": [
+     {
+      "i": 2
+     }
+    ],
+    "Spacing": [
+     {
+      "n": 2.6000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "spots"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "attr.code",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Code": [
+     {
+      "t": "# no desks in the core (8 x 6 m) or within 1 m of the edge\nif abs(P.x) < 4 and abs(P.y) < 3 { remove() }\nif abs(P.x) > 14 or abs(P.y) > 8 { remove() }\n@rot = 90 * floor(rand(1) * 4)\n@variant:integer = abs(P.x) > 9\n@colour:colour = lerp(vec(0.3, 0.5, 0.9), vec(0.9, 0.5, 0.2), @variant)\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "point"
+     }
+    ]
+   },
+   "props": {
+    "name": "arrange"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "A": [
+     {
+      "p": [-0.80000000000000004, -0.40000000000000002, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [0.80000000000000004, 0.40000000000000002, 0.75]
+     }
+    ]
+   },
+   "props": {
+    "name": "desk"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.cylinder",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Length": [
+     {
+      "n": 0.75
+     }
+    ],
+    "Radius": [
+     {
+      "n": 0.69999999999999996
+     }
+    ]
+   },
+   "props": {
+    "name": "table"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "scatter.copy",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Block Name": [
+     {
+      "t": "Furniture"
+     }
+    ],
+    "Mode": [
+     {
+      "t": "instances"
+     }
+    ]
+   },
+   "props": {
+    "name": "furniture"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 2,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Points",
+   "to": 3,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Box",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Cylinder",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 3,
+   "out": "Geometry",
+   "to": 6,
+   "in": "Points"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Floor and positions",
+   "members": [1, 2],
+   "note": "A floor plate; points 2.6 m apart all over it.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Arrange",
+   "members": [3],
+   "note": "Element Code: remove() in the core and at the edge; @rot one of 0/90/180/270; @variant 1 (meeting table) toward the ends; @colour by kind.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Furniture blocks",
+   "members": [4, 5, 6],
+   "note": "A desk and a round table as two blocks, an instance at each point.",
+   "colour": "#9db6d8"
+  }
+ ]
+}

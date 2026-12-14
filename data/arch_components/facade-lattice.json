@@ -1,0 +1,65 @@
+{
+  "id": "facade-lattice",
+  "kind": "window",
+  "name": "Lattice screen (facade)",
+  "name_zh": "格扇（立面）",
+  "describe": "49A's lattice openings: tall openings of small square-ish panes between the columns, a solid panel below the transom (Chinese and Japanese screens).",
+  "describe_zh": "49A 的格扇：柱间高窗，小方格玻璃，横档以下为实板（中式、日式格扇）。",
+  "params": {
+    "reveal": {
+      "type": "length",
+      "default": 100,
+      "what": "the frame set back from the wall's face",
+      "what_zh": "框退进墙面的深度",
+      "min": 0
+    },
+    "frame_depth": {
+      "type": "length",
+      "default": 80,
+      "what": "frame depth",
+      "what_zh": "框深",
+      "min": 1
+    },
+    "frame_width": {
+      "type": "length",
+      "default": 70,
+      "what": "frame width",
+      "what_zh": "框宽",
+      "min": 1
+    },
+    "mullion": {
+      "type": "length",
+      "default": 60,
+      "what": "mullions and transoms",
+      "what_zh": "竖梃和横档宽",
+      "min": 1
+    },
+    "pane_width": {
+      "type": "length",
+      "default": 420,
+      "what": "panes about this wide",
+      "what_zh": "玻璃大约这么宽",
+      "min": 100
+    },
+    "pane_width_tall": {
+      "type": "length",
+      "default": 600,
+      "what": "panes on buildings of more than four storeys",
+      "what_zh": "四层以上建筑的玻璃宽",
+      "min": 100
+    }
+  },
+  "instance": [],
+  "recipe": {
+    "builder": "facade.opening",
+    "args": {
+      "layout": "lattice",
+      "reveal": "$reveal",
+      "frame_depth": "$frame_depth",
+      "frame_width": "$frame_width",
+      "mullion": "$mullion",
+      "pane_width": "$pane_width",
+      "pane_width_tall": "$pane_width_tall"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+ "id": "a_fluid_14_match_g2_roofs",
+ "judgement": true,
+ "setup": [
+  "SrfPt 0,0,0 12000,0,0 12000,10000,0 0,10000,0",
+  "SrfPt 12000,0,0 22000,0,4000 22000,10000,4000 12000,10000,0"
+ ],
+ "prompt": "The model holds two roof surfaces meeting at a crease along x 12000: a flat one (x 0 to 12000, z 0) and one sloping up to z 4000 at x 22000. Make the sloping one meet the flat one curvature-continuously (G2) along their shared edge, changing only the sloping one (its far edge stays at x 22000, z 4000), then join the two into one polysurface. The seam must read G2.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "joined roof, the seam G2",
+    "kind": "Brep",
+    "closed": false,
+    "faces": [
+     2,
+     2
+    ],
+    "g2_seams": [
+     1,
+     1
+    ],
+    "g0_seams": [
+     0,
+     0
+    ],
+    "size_range": [
+     [
+      21990,
+      22010
+     ],
+     [
+      9990,
+      10010
+     ],
+     [
+      3990,
+      4010
+     ]
+    ],
+    "has_faces": [
+     {
+      "label": "the flat part unchanged",
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "size_range": [
+       [
+        11990,
+        12010
+       ],
+       [
+        9990,
+        10010
+       ],
+       [
+        0,
+        0.01
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "match",
+    "edge": {
+     "id": 2,
+     "edge": 3
+    },
+    "to": {
+     "id": 1,
+     "edge": 1
+    },
+    "continuity": "G2"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "Join"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder curved-architecture tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

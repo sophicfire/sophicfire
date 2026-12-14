@@ -1,0 +1,315 @@
+{
+ "why": "STALL",
+ "kinds": [
+  "mesh.voronoi_3d",
+  "sf.cone"
+ ],
+ "case_global": 4602,
+ "seed": 1,
+ "shrink_tries": 10,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "sf.cone",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Base": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0
+        ]
+       }
+      ],
+      "Radius": [
+       {
+        "n": 1000000000.0
+       }
+      ],
+      "Length": [
+       {
+        "n": 3.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "mesh.voronoi_3d",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         -1.0,
+         10.0,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Cone",
+     "to": 2,
+     "in": "Box"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "sf.cone",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Base": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0
+        ]
+       }
+      ],
+      "Radius": [
+       {
+        "n": 1000000000.0
+       }
+      ],
+      "Length": [
+       {
+        "n": 3.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "mesh.voronoi_3d",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         -1.0,
+         10.0,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "xform.project",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Geometry": [
+       {
+        "n": -1e+300
+       },
+       {
+        "n": 1000000000.0
+       },
+       {
+        "n": -1.0
+       },
+       {
+        "n": 1.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "mesh.quadrangulate",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 5,
+     "kind": "annot.angle",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Center": [
+       {
+        "p": [
+         -1e-09,
+         -1e+300,
+         0
+        ]
+       }
+      ],
+      "Offset": [
+       {
+        "b": true
+       }
+      ],
+      "Style": [
+       {
+        "t": "{"
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Point B": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 6,
+     "kind": "sdf.subtract",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Blend": [
+       {
+        "n": 0.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "morph.stretch",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "mods": {
+      "in": {
+       "Rigid": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 8,
+     "kind": "vec.cross",
+     "x": 1540,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "B": [
+       {
+        "v": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Tip",
+     "to": 2,
+     "in": "Points"
+    },
+    {
+     "from": 1,
+     "out": "Cone",
+     "to": 2,
+     "in": "Box"
+    },
+    {
+     "from": 2,
+     "out": "Cells",
+     "to": 3,
+     "in": "Geometry"
+    },
+    {
+     "from": 2,
+     "out": "Boundary",
+     "to": 3,
+     "in": "Plane"
+    },
+    {
+     "from": 1,
+     "out": "Tip",
+     "to": 4,
+     "in": "Mesh"
+    },
+    {
+     "from": 4,
+     "out": "Mesh",
+     "to": 5,
+     "in": "Point B"
+    },
+    {
+     "from": 3,
+     "out": "Geometry",
+     "to": 5,
+     "in": "Style"
+    },
+    {
+     "from": 3,
+     "out": "Transform",
+     "to": 7,
+     "in": "Axis"
+    },
+    {
+     "from": 6,
+     "out": "SDF",
+     "to": 8,
+     "in": "B"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 5,
+    "input": "Point A",
+    "v": "emptyitem"
+   }
+  ]
+ }
+}

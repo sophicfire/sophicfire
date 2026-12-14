@@ -1,0 +1,49 @@
+{
+ "id": "a45_06_courtyard_canopy",
+ "category": "arch45",
+ "source": "card 45G (docs/commands/batch45_plan.md)",
+ "budget": 2,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。四栋 15 米高的楼围出一个 24 × 24 米的内院（院子是 x 8–32 米、y 8–32 米）。在院子上方做一个张拉膜顶棚，盖住院子的大部分；膜的最低点离地不少于 4 米，最高点不超过 12 米；膜和桅杆都在院子里（拉索可以拉到周围的楼上）。放进模型。",
+ "setup": [
+  "Box 0,0,0 40000,8000,0 15000",
+  "Box 0,32000,0 40000,40000,0 15000",
+  "Box 0,8000,0 8000,32000,0 15000",
+  "Box 32000,8000,0 40000,32000,0 15000"
+ ],
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "c",
+      "kind": "recipe.canopy",
+      "set": {
+       "Corners": 4,
+       "Span": 20000,
+       "High": 11000,
+       "Low": 4500,
+       "Plane": "20000,20000,0"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "c"
+    ]
+   }
+  }
+ ]
+}

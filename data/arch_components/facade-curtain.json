@@ -1,0 +1,57 @@
+{
+  "id": "facade-curtain",
+  "kind": "window",
+  "name": "Curtain wall (facade)",
+  "name_zh": "幕墙（立面）",
+  "describe": "Building Rules' curtain wall: nearly the whole bay glazed in panes about 1.4 m wide, the ground storey down to the slab.",
+  "describe_zh": "规则建筑的幕墙：几乎整个开间是玻璃，分格约 1.4 米，首层落到楼板。",
+  "params": {
+    "reveal": {
+      "type": "length",
+      "default": 60,
+      "what": "the frame set back from the wall's face",
+      "what_zh": "框退进墙面的深度",
+      "min": 0
+    },
+    "frame_depth": {
+      "type": "length",
+      "default": 80,
+      "what": "frame depth",
+      "what_zh": "框深",
+      "min": 1
+    },
+    "frame_width": {
+      "type": "length",
+      "default": 70,
+      "what": "frame width",
+      "what_zh": "框宽",
+      "min": 1
+    },
+    "mullion": {
+      "type": "length",
+      "default": 70,
+      "what": "mullions and transoms",
+      "what_zh": "竖梃和横档宽",
+      "min": 1
+    },
+    "pane_width": {
+      "type": "length",
+      "default": 1400,
+      "what": "panes about this wide",
+      "what_zh": "玻璃大约这么宽",
+      "min": 100
+    }
+  },
+  "instance": [],
+  "recipe": {
+    "builder": "facade.opening",
+    "args": {
+      "layout": "curtain",
+      "reveal": "$reveal",
+      "frame_depth": "$frame_depth",
+      "frame_width": "$frame_width",
+      "mullion": "$mullion",
+      "pane_width": "$pane_width"
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+ "id": "dg_09_section_through_atrium",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "画一张这栋楼的剖面图解：剖切线是南北向的竖直面，穿过中庭中间（x = 20000），保留西半边、从东往西看；在中庭底层放一个人。导出 {OUT}/section.png。",
+ "setup": [
+  "Box 0,0,0 40000,30000,0 24000",
+  "Box 14000,9000,4000 26000,21000,4000 30000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box -20000,40000,0 60000,52000,0 15000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     4
+    ],
+    "role": "context"
+   }
+  }
+ ],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 900,
+ "budget": 12,
+ "expect": {
+  "objects": [
+   {
+    "kind": "ClippingPlaneSurface",
+    "count": [
+     1,
+     null
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "role": "person",
+    "count": [
+     1,
+     null
+    ]
+   }
+  ],
+  "draw": {
+   "args": {
+    "view": "section",
+    "source": "model"
+   },
+   "tiles": [
+    1,
+    1
+   ],
+   "checks_pass": true
+  },
+  "calls": [
+   {
+    "tool": "diagram",
+    "args": {
+     "view": "section",
+     "export": "~section\\.png"
+    }
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/section.png",
+    "kind": "png"
+   }
+  ]
+ },
+ "reference": [
+  "ClippingPlane Vertical",
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "20000,-5000,-2000"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "20000,35000,-2000"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "text": "30000"
+   }
+  },
+  "Point 17000,15000,4000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     6
+    ],
+    "role": "person"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "source": "model",
+    "view": "section",
+    "title": "SECTION  剖面",
+    "caption": "南北向剖切穿过中庭，从东往西看",
+    "export": "{OUT}/section.png"
+   }
+  }
+ ],
+ "wrong": [
+  "Point 17000,15000,4000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     5
+    ],
+    "role": "person"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "source": "model",
+    "view": "section",
+    "export": "{OUT}/section.png"
+   }
+  }
+ ]
+}

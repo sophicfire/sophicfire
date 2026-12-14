@@ -1,0 +1,67 @@
+{
+ "id": "b27_14_handrail",
+ "category": "architecture",
+ "source": "batch 27/28 task 14 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A handrail: a round pipe of radius 20 along the polyline 0,0,900 -> 3000,0,900 -> 3000,2000,1800.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "count": [
+     1,
+     3
+    ]
+   }
+  ],
+  "bbox": {
+   "kind": "Brep",
+   "min_range": [
+    [
+     -20.5,
+     0.5
+    ],
+    [
+     -20.5,
+     -19.5
+    ],
+    [
+     879.5,
+     880.5
+    ]
+   ],
+   "max_range": [
+    [
+     3019.5,
+     3020.5
+    ],
+    [
+     2000,
+     2030
+    ],
+    [
+     1810,
+     1840
+    ]
+   ]
+  }
+ },
+ "reference": [
+  "Polyline 0,0,900 3000,0,900 3000,2000,1800 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Pipe Flat 20 20 Enter"
+ ]
+}

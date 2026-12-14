@@ -1,0 +1,190 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "sf.quad_sphere"
+ ],
+ "case_global": 22413,
+ "seed": 1,
+ "shrink_tries": 9,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 3,
+     "kind": "sf.quad_sphere",
+     "x": 440,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 3,
+    "input": "Radius",
+    "v": "inf"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "x.plane_plane",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "Length": [
+       {
+        "n": 1e+300
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "mesh.delete_faces",
+     "x": 220,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 3,
+     "kind": "sf.quad_sphere",
+     "x": 440,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 4,
+     "kind": "maths.tri.circumcentre",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Point A": [
+       {
+        "p": [
+         7.0,
+         0.001,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "morph.twistedbox",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Corner E": [
+       {
+        "p": [
+         1e+300,
+         1000000000.0,
+         0
+        ]
+       }
+      ],
+      "Corner H": [
+       {
+        "n": -1e-09
+       },
+       {
+        "n": 100.0
+       },
+       {
+        "n": -1e+300
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "maths.intdiv",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "i": 3
+       }
+      ],
+      "B": [
+       {
+        "i": -1
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Mesh",
+     "to": 4,
+     "in": "Point C"
+    },
+    {
+     "from": 4,
+     "out": "Circumcentre",
+     "to": 5,
+     "in": "Corner B"
+    },
+    {
+     "from": 4,
+     "out": "Circumcentre",
+     "to": 5,
+     "in": "Corner C"
+    },
+    {
+     "from": 4,
+     "out": "Circumcentre",
+     "to": 5,
+     "in": "Corner H"
+    },
+    {
+     "from": 2,
+     "out": "Mesh",
+     "to": 6,
+     "in": "B"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 3,
+    "input": "Radius",
+    "v": "inf"
+   }
+  ]
+ }
+}

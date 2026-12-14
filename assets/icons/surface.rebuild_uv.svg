@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RebuildUV: a surface; its control point rows in one direction redone, in blue (the other direction left as it was) -->
+  <path d="M3 17 L8 5 L21 7 L17 19 Z" fill="#E4E7EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M4.6 13 L18.4 15 M6.3 9 L19.7 11" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M5.6 12.1 h1.8 v1.8 h-1.8 Z M11.1 12.9 h1.8 v1.8 h-1.8 Z M16.6 13.7 h1.8 v1.8 h-1.8 Z M7.3 8.1 h1.8 v1.8 h-1.8 Z M12.8 8.9 h1.8 v1.8 h-1.8 Z M18 9.7 h1.8 v1.8 h-1.8 Z" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+</svg>

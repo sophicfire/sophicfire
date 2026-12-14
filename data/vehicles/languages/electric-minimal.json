@@ -1,0 +1,139 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "electric-minimal",
+ "about": {
+  "name": "Electric minimalism",
+  "name_zh": "电动极简",
+  "family": "language",
+  "group": "car-angular",
+  "aliases": [
+   "ev minimal",
+   "电动车极简"
+  ],
+  "period": "2010s-2020s",
+  "region": "global",
+  "summary": "A clean, closed front with one lamp band across it, short overhangs, smooth flanks and flush handles: nothing that does not need to be there.",
+  "summary_zh": "干净封闭的车头，一条贯穿的灯带，短悬，侧面光顺，门把手齐平：不需要的东西都没有。",
+  "principles": [
+   "no engine to cool: the front is closed",
+   "light as one line across the width",
+   "the battery in the floor: wheels at the corners, the cabin forward",
+   "every detail flush with the skin"
+  ],
+  "principles_zh": [
+   "没有发动机要散热：车头封闭",
+   "灯是一条横贯的线",
+   "电池在地板里：轮子在四角，座舱前移",
+   "所有细节都和车皮齐平"
+  ],
+  "features": [
+   "no grille opening",
+   "one lamp band nearly the full width",
+   "short overhangs",
+   "flush door handles",
+   "the cabin forward"
+  ],
+  "features_zh": [
+   "没有格栅开口",
+   "一条几乎全宽的灯带",
+   "短悬",
+   "齐平的门把手",
+   "座舱前移"
+  ],
+  "differs_from": [
+   "against wedge: smooth and closed, the screen not laid flat, no creases",
+   "against hard-edge: clean soft flanks and a closed face, not creases and flares"
+  ],
+  "differs_from_zh": [
+   "对楔形：光顺封闭，风挡不平躺，没有折线",
+   "对硬边：侧面干净柔和、车脸封闭，不是折线和外扩轮拱"
+  ],
+  "keywords": [
+   "electric",
+   "minimal",
+   "ev",
+   "clean",
+   "light bar",
+   "电动",
+   "极简"
+  ],
+  "references": [
+   "Dieter Rams: as little design as possible, every detail for a reason (an industrial designer's principles) (reference only; no vehicle reproduced)"
+  ],
+  "test": "sedan, hatchback",
+  "test_zh": "sedan、hatchback"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "sedan",
+   "hatchback"
+  ],
+  "signature": "closed_grille",
+  "moves": [
+   {
+    "move": "closed_grille"
+   },
+   {
+    "move": "light_bar"
+   },
+   {
+    "move": "short_overhangs"
+   },
+   {
+    "move": "flush_handles"
+   },
+   {
+    "move": "cab_forward",
+    "amount": 0.6
+   },
+   {
+    "move": "soft_volumes",
+    "amount": 0.3
+   },
+   {
+    "move": "arc_roof"
+   },
+   {
+    "move": "aero_wheels"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "grille_open",
+    "max": 0,
+    "what": "a closed front, no grille opening",
+    "what_zh": "车头封闭，没有格栅开口"
+   },
+   {
+    "measure": "lamp_gap",
+    "max": 0.35,
+    "what": "one lamp band nearly the full width",
+    "what_zh": "一条几乎全宽的灯带"
+   },
+   {
+    "measure": "handle_depth",
+    "max": 0.032,
+    "what": "flush door handles",
+    "what_zh": "门把手齐平"
+   },
+   {
+    "measure": "front_overhang_ratio",
+    "max": 0.3,
+    "what": "short overhangs",
+    "what_zh": "短悬"
+   }
+  ]
+ }
+}

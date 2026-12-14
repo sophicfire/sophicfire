@@ -1,0 +1,122 @@
+{
+ "_note": "Card 68A (docs/commands/batch68_garments.md): fabric presets for the cloth solve. warp, weft and bias are stretch stiffnesses (0..1, 1 the stiffest) along the grain line, across it and at 45 degrees; bending_length is the cantilever bending length in cm (how far a strip sticks out before it bends: long for stiff fabrics, short for soft ones); weight in g/m2, thickness in mm, friction 0..1. Typical values in our own words and rounding, editable: a copy at <settings>/garment/fabrics.json wins over the built-in one. Each pattern piece's grain line (batch 63) sets its warp direction.",
+ "fabrics": [
+  {
+   "id": "cotton_poplin",
+   "name": "Cotton poplin",
+   "name_zh": "棉府绸",
+   "about": "A smooth, tight plain weave: crisp, holds a shape, gives little.",
+   "warp": 0.9,
+   "weft": 0.85,
+   "bias": 0.45,
+   "bending_length": 2.2,
+   "weight": 115,
+   "thickness": 0.25,
+   "friction": 0.45
+  },
+  {
+   "id": "denim",
+   "name": "Denim",
+   "name_zh": "牛仔布",
+   "about": "A heavy twill: stiff, a few large folds that stand away from the body.",
+   "warp": 1.0,
+   "weft": 0.95,
+   "bias": 0.6,
+   "bending_length": 4.0,
+   "weight": 400,
+   "thickness": 0.8,
+   "friction": 0.55
+  },
+  {
+   "id": "knit",
+   "name": "Knit jersey",
+   "name_zh": "针织",
+   "about": "Looped yarn: stretches across far more than along, soft and clinging.",
+   "warp": 0.45,
+   "weft": 0.2,
+   "bias": 0.3,
+   "bending_length": 2.2,
+   "weight": 180,
+   "thickness": 0.6,
+   "friction": 0.5
+  },
+  {
+   "id": "silk",
+   "name": "Silk",
+   "name_zh": "丝绸",
+   "about": "A fine, slippery weave: falls close, many small soft folds.",
+   "warp": 0.8,
+   "weft": 0.75,
+   "bias": 0.25,
+   "bending_length": 1.2,
+   "weight": 70,
+   "thickness": 0.15,
+   "friction": 0.25
+  },
+  {
+   "id": "chiffon",
+   "name": "Chiffon",
+   "name_zh": "雪纺",
+   "about": "Very light and sheer: floats and ripples into many small folds.",
+   "warp": 0.7,
+   "weft": 0.65,
+   "bias": 0.2,
+   "bending_length": 1.0,
+   "weight": 40,
+   "thickness": 0.1,
+   "friction": 0.3
+  },
+  {
+   "id": "wool_coating",
+   "name": "Wool coating",
+   "name_zh": "羊毛呢",
+   "about": "A thick felted wool: heavy, soft but firm, rounded folds.",
+   "warp": 0.9,
+   "weft": 0.85,
+   "bias": 0.5,
+   "bending_length": 3.4,
+   "weight": 450,
+   "thickness": 2.0,
+   "friction": 0.6
+  },
+  {
+   "id": "leather",
+   "name": "Leather",
+   "name_zh": "皮革",
+   "about": "A hide: stiff in every direction, folds in a few wide bends.",
+   "warp": 0.95,
+   "weft": 0.95,
+   "bias": 0.85,
+   "bending_length": 5.0,
+   "weight": 900,
+   "thickness": 1.2,
+   "friction": 0.7
+  },
+  {
+   "id": "canvas",
+   "name": "Canvas",
+   "name_zh": "帆布",
+   "about": "A heavy plain weave: stiff, boxy, angular folds.",
+   "warp": 1.0,
+   "weft": 1.0,
+   "bias": 0.7,
+   "bending_length": 4.5,
+   "weight": 350,
+   "thickness": 0.7,
+   "friction": 0.6
+  },
+  {
+   "id": "tulle",
+   "name": "Tulle",
+   "name_zh": "纱",
+   "about": "An open net: very light but crisp, stands out and puffs.",
+   "warp": 0.5,
+   "weft": 0.5,
+   "bias": 0.4,
+   "bending_length": 2.6,
+   "weight": 25,
+   "thickness": 0.2,
+   "friction": 0.35
+  }
+ ]
+}

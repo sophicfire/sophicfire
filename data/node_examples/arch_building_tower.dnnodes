@@ -1,0 +1,135 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "X Size": [
+     {
+      "n": 27
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 24
+     }
+    ]
+   },
+   "props": {
+    "metres": "X Size,Y Size",
+    "name": "plan"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "sf.box_rect",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Height": [
+     {
+      "n": 56
+     }
+    ]
+   },
+   "props": {
+    "metres": "Height",
+    "name": "mass"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 40
+     }
+    ],
+    "Min": [
+     {
+      "n": 6
+     }
+    ],
+    "Value": [
+     {
+      "n": 18
+     }
+    ]
+   },
+   "props": {
+    "name": "storeys"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "arch.building",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Function": [
+     {
+      "t": "residential"
+     }
+    ],
+    "Setback Above": [
+     {
+      "i": -3
+     }
+    ],
+    "Setback Depth": [
+     {
+      "n": 2.3999999999999999
+     }
+    ]
+   },
+   "props": {
+    "metres": "Setback Depth",
+    "name": "tower"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Rectangle",
+   "to": 2,
+   "in": "Rectangle"
+  },
+  {
+   "from": 2,
+   "out": "Box",
+   "to": 4,
+   "in": "Masses"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Storeys"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Mass",
+   "members": [1, 2, 3],
+   "note": "A plan and a height (any closed solid works: 45B's masses, a box, a tapered tower); the storeys slider drives Building Rules.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Building Rules",
+   "members": [4],
+   "note": "Residential: 3.6 m ground floor, 3.0 m storeys, 3.6 m bays, balconies south, the top three storeys stepped back 2.4 m. Every part on its own output and layer, faces with orientation and bay.",
+   "colour": "#c9a7d8"
+  }
+ ]
+}

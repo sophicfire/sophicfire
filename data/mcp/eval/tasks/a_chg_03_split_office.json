@@ -1,0 +1,194 @@
+{
+ "id": "a_chg_03_split_office",
+ "category": "architecture",
+ "aspect": "space",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This office floor (32000 x 12000, +Y is north) is modelled with DNURBS's architecture objects: a corridor along its length with three offices on each side (Office 1, 3, 5 south, 2, 4, 6 north), each with a door onto the corridor, and one way out at the corridor's west end. Split Office 3 into two offices of at least 15 m2 each, Office 3 and Office 3B, each with its own door (at least 800 wide) onto the corridor; leave the other rooms as they are.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "layout",
+    "size": [
+     32000,
+     12000
+    ],
+    "exits": 1,
+    "exit_width": 1200,
+    "door_width": 800,
+    "rooms": [
+     {
+      "name": "Corridor",
+      "corridor": true,
+      "width": 1800
+     },
+     {
+      "name": "Office 1",
+      "area": 20,
+      "connect": [
+       "Corridor"
+      ]
+     },
+     {
+      "name": "Office 2",
+      "area": 20,
+      "connect": [
+       "Corridor"
+      ]
+     },
+     {
+      "name": "Office 3",
+      "area": 20,
+      "connect": [
+       "Corridor"
+      ]
+     },
+     {
+      "name": "Office 4",
+      "area": 20,
+      "connect": [
+       "Corridor"
+      ]
+     },
+     {
+      "name": "Office 5",
+      "area": 20,
+      "connect": [
+       "Corridor"
+      ]
+     },
+     {
+      "name": "Office 6",
+      "area": 20,
+      "connect": [
+       "Corridor"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "rooms[Office 3].area_m2",
+    "range": [
+     15,
+     null
+    ]
+   },
+   {
+    "path": "rooms[Office 3B].area_m2",
+    "range": [
+     15,
+     null
+    ]
+   },
+   {
+    "path": "rooms[Office 3B].depth",
+    "range": [
+     2,
+     2
+    ],
+    "label": "Office 3B opens onto the corridor"
+   },
+   {
+    "path": "rooms[Office 3].depth",
+    "range": [
+     2,
+     2
+    ],
+    "label": "Office 3 still opens onto the corridor"
+   },
+   {
+    "path": "summary.unreached",
+    "range": [
+     0,
+     0
+    ]
+   }
+  ],
+  "changed": [
+   {
+    "path": "rooms#",
+    "by": [
+     1,
+     1
+    ],
+    "label": "one room more"
+   },
+   {
+    "path": "rooms[Office 3].area_m2",
+    "ratio": [
+     0.3,
+     0.7
+    ],
+    "label": "Office 3 gave up a part"
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "rooms[*].area_m2",
+    "except": [
+     "Office 3",
+     "Office 3B"
+    ],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup (all but Office 3, Office 3B)"
+   },
+   {
+    "path": "summary.exits"
+   },
+   {
+    "path": "summary.walls_box.size",
+    "label": "the outside size of the building as after the setup"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      14500,
+      200
+     ],
+     [
+      14500,
+      4900
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Office 3B",
+    "use": "office",
+    "at": [
+     12500,
+     2500
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Office 3B",
+     "Corridor"
+    ],
+    "width": 800
+   }
+  }
+ ],
+ "notes": "Layout puts Office 3 at x 10800..21200 with its door in the middle (16000); a partition at x 14500 leaves the door (and the room's own point) in the east part, which keeps the name."
+}

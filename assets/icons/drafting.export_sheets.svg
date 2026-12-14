@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExportSheets (Sophicfire's own): two sheets one behind the other, each with its border and title block; an arrow leaving them to the right (written out as pages) -->
+  <rect x="5" y="2.5" width="13" height="10" fill="#FFFFFF" stroke="#4A4F57" stroke-width="0.9"/>
+  <rect x="2" y="6" width="13" height="10" fill="#FFFFFF" stroke="#17191C" stroke-width="1"/>
+  <path d="M10 13.5 H15 M10 13.5 V16" stroke="#17191C" stroke-width="0.6"/>
+  <path d="M3.5 7.5 H8.5 V12 H3.5 Z M4.4 8.4 V11.1 H7.6 V8.4 Z" fill="#17191C" fill-rule="evenodd"/>
+  <path d="M11 19.5 H20.5 M18 17 L20.8 19.5 L18 22" fill="none" stroke="#E8472B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

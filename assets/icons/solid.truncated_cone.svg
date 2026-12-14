@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- TruncatedCone: an ink base circle on the ground, an orange frustum with a lighter top -->
+  <ellipse cx="12" cy="18.5" rx="9.5" ry="3.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="2 1.5"/>
+  <path d="M8 6 L5 17.5 A7 2.6 0 0 0 19 17.5 L16 6" fill="#E8762B" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="12" cy="6" rx="4" ry="1.7" fill="#F3B486" stroke="#2B2F36" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,49 @@
+{
+  "id": "secession-grid",
+  "kind": "ornament",
+  "family": "decorative",
+  "name": "Secession grid",
+  "name_zh": "分离派方格",
+  "describe": "A Vienna Secession grid: small square tiles in bands round a panel's edge and a sparse field, a frame.",
+  "describe_zh": "维也纳分离派方格：板边几圈小方块，中间稀疏点缀，一圈边框。",
+  "aliases": [
+    "secession-grid",
+    "squares",
+    "分离派方格"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 30,
+      "what": "its width"
+    },
+    "height": {
+      "type": "number",
+      "default": 20,
+      "what": "its height"
+    },
+    "cell": {
+      "type": "number",
+      "default": 1,
+      "what": "the grid"
+    }
+  },
+  "instance": [
+    "cell"
+  ],
+  "recipe": {
+    "builder": "style.secession_grid",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "cell": "$cell"
+    }
+  }
+}

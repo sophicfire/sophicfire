@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BlockEdit: a grey cube with a blue pencil across its lower right -->
+  <path d="M10 2 L17.5 5.75 L10 9.5 L2.5 5.75 Z" fill="#E4E7EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M2.5 5.75 L10 9.5 V18.125 L2.5 14.375 Z" fill="#C9CDD3" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M17.5 5.75 L10 9.5 V18.125 L17.5 14.375 Z" fill="#AEB4BC" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/><path d="M14.5 21.5 L13.6 23 L15.3 22.6 L22.6 15.3 L21.4 14.1 Z" fill="#1F6FEB" stroke="#2B2F36" stroke-width="0.9" stroke-linejoin="round"/><path d="M20.2 15.3 L21.4 16.5" stroke="#FFFFFF" stroke-width="0.9"/>
+</svg>

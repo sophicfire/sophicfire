@@ -1,0 +1,74 @@
+{
+ "id": "a_org_05_named_roof_thicken",
+ "judgement": true,
+ "prompt": "Make a smooth SubD pavilion: a closed SubD from a 12000 x 9000 x 6000 cage (3 x 3 faces in plan, 2 high) from the origin. Name the nine control-net faces on its top 'roof' (a SubD face group), then thicken just that roof group 400 outward (a thicker roof layer, the rest of the body unchanged). The roof faces keep the name.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "label": "pavilion with a thickened 'roof' group (an even layer: 6300-6500 high)",
+    "face_groups": {
+     "roof": [
+      9,
+      null
+     ]
+    },
+    "size_range": [
+     [
+      11900,
+      12100
+     ],
+     [
+      8900,
+      9100
+     ],
+     [
+      6300,
+      6500
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=3 YFaces=3 ZFaces=2 0,0,0 12000,9000,0 6000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "faces": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "name": "roof"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "thicken",
+    "id": 1,
+    "group": "roof",
+    "thickness": 400
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder organic tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "b27_13_bowl",
+ "category": "product",
+ "source": "batch 27/28 task 13 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A bowl: the lower half of a sphere of radius 50 centred at the origin (z from -50 to 0), hollowed with a 3 mm wall, open at the top.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -50,
+     -50,
+     -50
+    ],
+    "size": [
+     100,
+     100,
+     50
+    ],
+    "tol": 0.1,
+    "volume": {
+     "value": 44353.005083380696,
+     "rel": 0.01
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Sphere 0,0,0 50",
+  "Box -60,-60,0 60,60,0 60",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Shell Thickness=3",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 3,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

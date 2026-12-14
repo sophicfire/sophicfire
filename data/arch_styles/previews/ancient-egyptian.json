@@ -1,0 +1,13 @@
+{
+ "id": "ancient-egyptian",
+ "hash": "68ebe019c364c373",
+ "name": "Ancient Egyptian",
+ "name_zh": "古埃及",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0
+}

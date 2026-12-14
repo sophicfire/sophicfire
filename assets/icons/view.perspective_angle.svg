@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PerspectiveAngle: two ink rays from a point with a blue arc for the angle -->
+  <path d="M3 12 L21 4 M3 12 L21 20" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/><path d="M11 8.5 A9 9 0 0 1 11 15.5" stroke="#1F6FEB" stroke-width="1.8" fill="none"/><circle cx="3" cy="12" r="1.5" fill="#2B2F36"/>
+</svg>

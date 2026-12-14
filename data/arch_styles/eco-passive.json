@@ -1,0 +1,173 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "eco-passive",
+  "parent": "neutral",
+  "about": {
+    "name": "Eco and passive house (compact, green, timber)",
+    "name_zh": "生态和被动式（紧凑、绿化、木构）",
+    "period": "1990-present",
+    "region": "Germany, Austria, Scandinavia, international",
+    "summary": "A compact, well-insulated volume clad in timber, triple-glazed windows sized by orientation, planted balconies on the sunny side, a solar roof.",
+    "summary_zh": "紧凑、保温很好的体块，木材外挂，三层玻璃的窗按朝向定大小，向阳一面是种满植物的阳台，屋顶装太阳能板。",
+    "principles": [
+      "Compact form and a continuous thick insulated envelope without thermal bridges; airtight, with heat-recovery ventilation.",
+      "Windows by orientation: large to the sun with shading, small to the north.",
+      "Renewable and low-carbon materials: timber frame or mass timber, natural cladding, green roofs and facades.",
+      "Produce energy on site: solar panels on a roof pitched to the sun, rainwater kept."
+    ],
+    "architects": [
+      "Wolfgang Feist (Passivhaus standard)",
+      "Bill Dunster",
+      "Stefano Boeri",
+      "Ken Yeang",
+      "Snøhetta",
+      "Architype",
+      "Baumschlager Eberle"
+    ],
+    "keywords": [
+      "eco",
+      "ecological",
+      "passive house",
+      "passivhaus",
+      "green building",
+      "sustainable",
+      "solar",
+      "mass timber",
+      "vertical forest",
+      "生态",
+      "被动式",
+      "绿色建筑",
+      "可持续",
+      "垂直森林",
+      "木构"
+    ],
+    "related": [
+      "new-vernacular",
+      "critical-regionalism",
+      "tropical-modernism"
+    ],
+    "works": [
+      {
+        "name": "Bosco Verticale",
+        "year": "2014",
+        "place": "Milan",
+        "features": [
+          "Two towers whose staggered concrete balconies carry trees and shrubs all the way up"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "green-balcony"
+            ]
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 1.0
+          }
+        }
+      },
+      {
+        "name": "BedZED",
+        "year": "2002",
+        "place": "Hackington, London",
+        "features": [
+          "Terraces with sun spaces facing south, colourful wind cowls on the roofs, timber and brick"
+        ]
+      },
+      {
+        "name": "Passive House Darmstadt-Kranichstein",
+        "year": "1991",
+        "place": "Darmstadt",
+        "features": [
+          "A plain row of four houses, very thick walls and windows sized by orientation"
+        ]
+      },
+      {
+        "name": "Mjøstårnet",
+        "year": "2019",
+        "place": "Brumunddal",
+        "features": [
+          "A tall timber tower of glulam frame and cross-laminated timber, timber cladding"
+        ]
+      }
+    ],
+    "sources": [
+      "Published passive house design principles and histories of sustainable architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.2,
+    "typical_height": 3.0,
+    "top_height": 3.0,
+    "slab": 0.35,
+    "wall": 0.5,
+    "window_shape": 1.3
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "window": "S=french E=punched W=punched N=punched",
+    "window_ratio": 0.32,
+    "corners": "solid",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.0,
+    "list": [
+      "timber-battens",
+      "green-balcony"
+    ]
+  },
+  "roof": {
+    "type": "shed",
+    "pitch": 15,
+    "overhang": 0.6,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "larch cladding",
+      "colour": "#a77a4c"
+    },
+    "timber": {
+      "name": "larch battens",
+      "colour": "#b4865a"
+    },
+    "metal": {
+      "name": "steel brackets",
+      "colour": "#3b3d40"
+    },
+    "frame": {
+      "name": "timber-aluminium",
+      "colour": "#57493a"
+    },
+    "glass": {
+      "name": "triple glazing",
+      "colour": "#334047",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "solar panels",
+      "colour": "#22303d"
+    },
+    "plant": {
+      "name": "planting",
+      "colour": "#4c7a3a"
+    },
+    "slab": {
+      "name": "timber and concrete",
+      "colour": "#c3b49b"
+    },
+    "balcony": {
+      "name": "concrete planters",
+      "colour": "#bdb6aa"
+    },
+    "prompt": "a compact timber-clad building with larch battens, planted balconies spilling greenery, a dark solar roof, soft daylight"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

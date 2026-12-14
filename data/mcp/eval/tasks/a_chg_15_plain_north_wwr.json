@@ -1,0 +1,126 @@
+{
+ "id": "a_chg_15_plain_north_wwr",
+ "category": "architecture",
+ "aspect": "solid_void",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This one-storey office block (24000 x 12000, 3600 high, +Y is north) is plain geometry, no architecture objects: one closed wall solid 300 thick with its windows cut through it as rectangular holes (2000 high on a 900 sill on the long sides). Raise the north facade's window-to-wall ratio to between 0.22 and 0.25 with more windows like the north ones already there; leave the other facades as they are.",
+ "setup": [
+  "Box 0,0,0 24000,12000,0 3600",
+  "Box 300,300,-10 23700,11700,-10 3620",
+  "Box 1000,-10,900 4000,310,900 2000",
+  "Box 4800,-10,900 7800,310,900 2000",
+  "Box 8600,-10,900 11600,310,900 2000",
+  "Box 12400,-10,900 15400,310,900 2000",
+  "Box 16200,-10,900 19200,310,900 2000",
+  "Box 20000,-10,900 23000,310,900 2000",
+  "Box 2000,11690,900 4000,12010,900 2000",
+  "Box 8000,11690,900 10000,12010,900 2000",
+  "Box 14000,11690,900 16000,12010,900 2000",
+  "Box 20000,11690,900 22000,12010,900 2000",
+  "Box -10,5250,1000 310,6750,1000 1500",
+  "Box 23690,5250,1000 24010,6750,1000 1500",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "facades[N].wwr",
+    "range": [
+     0.22,
+     0.25
+    ]
+   }
+  ],
+  "changed": [
+   {
+    "path": "facades[N].windows",
+    "by": [
+     1,
+     2
+    ]
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "facades[S].wwr",
+    "tol": 0.002
+   },
+   {
+    "path": "facades[E].wwr",
+    "tol": 0.002
+   },
+   {
+    "path": "facades[W].wwr",
+    "tol": 0.002
+   },
+   {
+    "path": "summary.walls_box.size",
+    "label": "the outside size of the building as after the setup"
+   }
+  ]
+ },
+ "reference": [
+  "Box 5000,11690,900 7000,12010,900 2000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     15
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     16
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "notes": "Plain geometry: the reference cuts one more 2000 x 2000 window (wwr 0.185 -> 0.231)."
+}

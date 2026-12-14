@@ -1,0 +1,111 @@
+{
+ "id": "dg_07_beijing_summer_sun",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "模型单位是毫米。这两栋楼（Tower A、Tower B）在北京（北纬 39.9°，东经 116.4°）。出夏至（6 月 21 日）下午 2 点的日照图和当天的日照时数图，导出 {OUT}/beijing_sun.png。图上的比例尺要按米。",
+ "setup": [
+  "Box 0,0,0 24000,18000,0 45000",
+  "Box 34000,6000,0 52000,30000,0 27000",
+  "Box -30000,-6000,0 -14000,30000,0 18000",
+  "Box 0,42000,0 30000,58000,0 24000",
+  "Box 40000,44000,0 70000,60000,0 15000",
+  "Box 66000,0,0 82000,34000,0 21000",
+  "Box 6000,-36000,0 46000,-22000,0 12000",
+  "Box -30000,40000,0 -12000,58000,0 30000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "name": "Tower A"
+   }
+  },
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 2,
+    "name": "Tower B"
+   }
+  }
+ ],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 600,
+ "budget": 3,
+ "expect": {
+  "calls": [
+   {
+    "tool": "diagram",
+    "args": {
+     "op": "analysis",
+     "latitude": [
+      39.5,
+      40.3
+     ],
+     "longitude": [
+      116,
+      116.8
+     ],
+     "month": 6,
+     "day": 21,
+     "hour": [
+      13.99,
+      14.01
+     ],
+     "analyses": "~sun.*hours|hours.*sun"
+    },
+    "answer": "scale|m\\b"
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/beijing_sun.png",
+    "kind": "png"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "sun",
+     "hours"
+    ],
+    "latitude": 39.9,
+    "longitude": 116.4,
+    "time_zone": 8,
+    "month": 6,
+    "day": 21,
+    "hour": 14,
+    "export": "{OUT}/beijing_sun.png"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     1,
+     2
+    ],
+    "analyses": [
+     "sun",
+     "hours"
+    ],
+    "month": 6,
+    "day": 21,
+    "hour": 14,
+    "export": "{OUT}/beijing_sun.png"
+   }
+  }
+ ]
+}

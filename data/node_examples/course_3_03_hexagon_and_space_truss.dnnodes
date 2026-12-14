@@ -1,0 +1,792 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_a_wave_x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_a_wave_y"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_a_curve_x"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_a_curve_y"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "surface_a"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_b_wave_x"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "point",
+   "x": 0,
+   "y": 908,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_b_wave_y"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 758,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_b_curve_x"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 908,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "surface_b_curve_y"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 608,
+   "props": {
+    "name": "surface_b"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "number",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "Value": [
+     {
+      "n": 45
+     }
+    ]
+   },
+   "props": {
+    "name": "apart"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.x",
+   "x": 260,
+   "y": 1058,
+   "props": {
+    "name": "aside"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "xf.move",
+   "x": 780,
+   "y": 458,
+   "props": {
+    "name": "surface_b_moved"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "slider",
+   "x": 0,
+   "y": 2116,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "a_u"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "slider",
+   "x": 0,
+   "y": 2266,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 16
+     }
+    ]
+   },
+   "props": {
+    "name": "a_v"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "cells.structure",
+   "x": 780,
+   "y": 1516,
+   "values": {
+    "Pattern": [
+     {
+      "t": "hexagon"
+     }
+    ]
+   },
+   "props": {
+    "name": "a_members"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "slider",
+   "x": 0,
+   "y": 2416,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.20000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "a_radius"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "sf.pipe",
+   "x": 1040,
+   "y": 1366,
+   "values": {
+    "Caps": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "a_pipes"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "slider",
+   "x": 0,
+   "y": 3924,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "b_u"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "slider",
+   "x": 0,
+   "y": 4074,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "b_v"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "slider",
+   "x": 0,
+   "y": 4224,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": -5
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "b_depth"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "struct.spacetruss",
+   "x": 1040,
+   "y": 2874,
+   "props": {
+    "name": "b_members"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "slider",
+   "x": 0,
+   "y": 4374,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.20000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "b_radius"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "slider",
+   "x": 0,
+   "y": 4524,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.10000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "b_web"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "sf.pipe",
+   "x": 1300,
+   "y": 2724,
+   "values": {
+    "Caps": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "b_top"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "sf.pipe",
+   "x": 1300,
+   "y": 2874,
+   "values": {
+    "Caps": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "b_bottom"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "sf.pipe",
+   "x": 1300,
+   "y": 3024,
+   "values": {
+    "Caps": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "b_pipes"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 8,
+   "in": "Points"
+  },
+  {
+   "from": 7,
+   "out": "Point",
+   "to": 9,
+   "in": "Points"
+  },
+  {
+   "from": 8,
+   "out": "Curve",
+   "to": 10,
+   "in": "A"
+  },
+  {
+   "from": 9,
+   "out": "Curve",
+   "to": 10,
+   "in": "B"
+  },
+  {
+   "from": 11,
+   "out": "Value",
+   "to": 12,
+   "in": "Factor"
+  },
+  {
+   "from": 10,
+   "out": "Surface",
+   "to": 13,
+   "in": "Geometry"
+  },
+  {
+   "from": 12,
+   "out": "Vector",
+   "to": 13,
+   "in": "Motion"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 16,
+   "in": "Surface"
+  },
+  {
+   "from": 14,
+   "out": "Value",
+   "to": 16,
+   "in": "U Count"
+  },
+  {
+   "from": 15,
+   "out": "Value",
+   "to": 16,
+   "in": "V Count"
+  },
+  {
+   "from": 16,
+   "out": "Lines",
+   "to": 18,
+   "in": "Curve"
+  },
+  {
+   "from": 17,
+   "out": "Value",
+   "to": 18,
+   "in": "Radius"
+  },
+  {
+   "from": 13,
+   "out": "Geometry",
+   "to": 22,
+   "in": "Surface"
+  },
+  {
+   "from": 19,
+   "out": "Value",
+   "to": 22,
+   "in": "U Count"
+  },
+  {
+   "from": 20,
+   "out": "Value",
+   "to": 22,
+   "in": "V Count"
+  },
+  {
+   "from": 21,
+   "out": "Value",
+   "to": 22,
+   "in": "Depth"
+  },
+  {
+   "from": 22,
+   "out": "Top",
+   "to": 25,
+   "in": "Curve"
+  },
+  {
+   "from": 22,
+   "out": "Bottom",
+   "to": 26,
+   "in": "Curve"
+  },
+  {
+   "from": 22,
+   "out": "Web",
+   "to": 27,
+   "in": "Curve"
+  },
+  {
+   "from": 23,
+   "out": "Value",
+   "to": 25,
+   "in": "Radius"
+  },
+  {
+   "from": 23,
+   "out": "Value",
+   "to": 26,
+   "in": "Radius"
+  },
+  {
+   "from": 24,
+   "out": "Value",
+   "to": 27,
+   "in": "Radius"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Surface (stand-in)",
+   "members": [6, 7, 8, 9, 10, 11, 12, 13],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "First structure",
+   "members": [14, 15, 16, 17, 18],
+   "note": "Members of the pattern on the first surface, piped 0.2.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Second structure",
+   "members": [19, 20, 21, 22, 23, 24, 25, 26, 27],
+   "note": "Members on the second surface, piped.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

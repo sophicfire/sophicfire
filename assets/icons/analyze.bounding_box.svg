@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BoundingBox: an ink ball and a small cylinder inside a blue dashed box, a blue dot on one of its corners -->
+  <path d="M2.5 8 L8 3.5 H21.5 V16 L16 20.5 H2.5 Z M2.5 8 H16 V20.5 M16 8 L21.5 3.5" fill="none" stroke="#1F6FEB" stroke-width="1.3" stroke-dasharray="2 1.4" stroke-linejoin="round"/>
+  <circle cx="7.6" cy="14.6" r="3.6" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.4"/>
+  <path d="M7.6 11 C9.2 12.6 9.2 16.6 7.6 18.2" fill="none" stroke="#2B2F36" stroke-width="0.9"/>
+  <path d="M12.6 9.6 V15.4 C12.6 16.4 17.4 16.4 17.4 15.4 V9.6" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.4"/>
+  <ellipse cx="15" cy="9.6" rx="2.4" ry="1" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.4"/>
+  <circle cx="21.5" cy="3.5" r="1.7" fill="#1F6FEB"/>
+</svg>

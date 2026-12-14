@@ -1,0 +1,15 @@
+{
+ "id": "georgian",
+ "hash": "22a0b6b9f3185a31",
+ "name": "Georgian",
+ "name_zh": "乔治式",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "columns: 0, needs at least 4 (4 short)"
+ ],
+ "fit": "style_fit georgian: 4 of 5 pass\n  FAIL columns 0 (at least 4) - a colonnade or portico; 0, needs at least 4 (4 short)\n  pass window_tall 1.7 (at least 1.5) - upright windows\n  pass eave_overhang 1.9 (at least 0.3) - a projecting cornice\n  pass plinth_height 0.75 (at least 0.5) - a raised base under the walls\n  pass window_ratio 0.215 (at most 0.35) - more wall than window\n",
+ "seconds": 0.01
+}

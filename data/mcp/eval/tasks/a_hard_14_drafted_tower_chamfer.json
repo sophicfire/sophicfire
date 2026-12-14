@@ -1,0 +1,113 @@
+{
+ "id": "a_hard_14_drafted_tower_chamfer",
+ "judgement": true,
+ "prompt": "A tapering tower cast in a demouldable precast mould: one closed solid 40000 high from z 0, its plan 30000 x 20000 at the base (from the origin), every side leaning inward by the same amount so the top is 24000 x 14000 centred over the base (each side drafted at least 4 degrees off the vertical), and the whole top edge chamfered 1000.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "drafted tower with a chamfered top",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     30000,
+     20000,
+     40000
+    ],
+    "tol": 2,
+    "draft": {
+     "min": [
+      4.1,
+      4.5
+     ]
+    },
+    "has_faces": [
+     {
+      "label": "ten flat faces (4 sides, 4 chamfers, top, bottom)",
+      "type": "plane",
+      "count": [
+       10,
+       10
+      ]
+     },
+     {
+      "label": "a flat top at 40000",
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center_range": [
+       null,
+       null,
+       [
+        39999.5,
+        40000.5
+       ]
+      ],
+      "size_range": [
+       [
+        21000,
+        23500
+       ],
+       [
+        11000,
+        13500
+       ],
+       null
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Rectangle 0,0,0 30000,20000,0",
+  "Rectangle 3000,3000,40000 27000,17000,40000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "Loft Style=Straight Closed=No",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Cap",
+  {
+   "tool": "intent",
+   "args": {
+    "op": "fillet_chain",
+    "id": 3,
+    "face": 4,
+    "radius": 1000,
+    "finish": "chamfer"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

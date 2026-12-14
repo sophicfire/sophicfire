@@ -1,0 +1,48 @@
+{
+ "id": "b27_20_push_top",
+ "category": "editing",
+ "source": "batch 27/28 task 20 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "The model has a box 40 x 40 x 20 (from the origin). Push its top face down by 5, so the same object is 15 high.",
+ "setup": [
+  "Box 0,0,0 40,40,0 20"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     15
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 24000,
+     "rel": 0.001
+    }
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 1,
+    "faces": [
+     1
+    ],
+    "distance": -5
+   }
+  }
+ ]
+}

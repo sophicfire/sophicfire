@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.mode_cut (card DCUT-3): Cut: a block with a pocket taken out of its top (red rim) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M3.5 9.5 L12 13.75 L12 20.75 L3.5 16.5 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.75 L20.5 9.5 L20.5 16.5 L12 20.75 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 9.5 L12 5.25 L20.5 9.5 L12 13.75 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 9.5 L12 7.5 L16 9.5 L12 11.5 Z" fill="#D3D6D2" stroke="#E8472B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 9.5 L8 11 L12 13 L16 11 L16 9.5" fill="none" stroke="#17191C" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

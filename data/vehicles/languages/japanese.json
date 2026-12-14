@@ -1,0 +1,126 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "japanese",
+ "about": {
+  "name": "Japanese",
+  "name_zh": "日本",
+  "family": "language",
+  "group": "car-regions",
+  "aliases": [
+   "japan",
+   "日式"
+  ],
+  "period": "1990s-2020s",
+  "region": "Japan",
+  "summary": "Precise and compact: a roof that floats on blacked-out pillars, one sharp character line rising along the side, slim lamps.",
+  "summary_zh": "精确紧凑：车顶浮在涂黑的柱子上，侧面一条锐利的特征线向后升起，细长的灯。",
+  "principles": [
+   "space and the pause between things matter as much as the things",
+   "one precise cut rather than many lines",
+   "compact outside, generous inside"
+  ],
+  "principles_zh": [
+   "物与物之间的空和停顿，和物本身一样重要",
+   "一刀精确的切，而不是很多线",
+   "外面紧凑，里面宽敞"
+  ],
+  "features": [
+   "a floating roof: the glass runs on past the rear pillar",
+   "one character line, rising to the rear",
+   "slim lamps",
+   "compact proportions"
+  ],
+  "features_zh": [
+   "悬浮车顶：玻璃跑过后柱",
+   "一条向后升起的特征线",
+   "细长的灯",
+   "紧凑的比例"
+  ],
+  "differs_from": [
+   "against german-functional: a floating roof and a rising cut line, not a plain upright glasshouse",
+   "against biodesign: one crisp line and a floating roof on a calm body, not a soft swelling skin"
+  ],
+  "differs_from_zh": [
+   "对德国功能主义：悬浮车顶和升起的切线，不是平实直立的玻璃房",
+   "对仿生：平静车身上一条利落的线和悬浮车顶，不是柔软鼓胀的皮"
+  ],
+  "keywords": [
+   "japanese",
+   "japan",
+   "compact",
+   "precise",
+   "日本",
+   "日式"
+  ],
+  "references": [
+   "Kenji Ekuan: the beauty of small, well-made things and of the space around them (an industrial designer's writings) (reference only; no vehicle reproduced)"
+  ],
+  "test": "hatchback, sedan",
+  "test_zh": "hatchback、sedan"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "hatchback",
+   "sedan"
+  ],
+  "signature": "floating_roof",
+  "moves": [
+   {
+    "move": "floating_roof"
+   },
+   {
+    "move": "rising_cut"
+   },
+   {
+    "move": "slim_lamps"
+   },
+   {
+    "move": "cab_forward",
+    "amount": 0.3
+   },
+   {
+    "move": "short_overhangs",
+    "amount": 0.4
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "c_pillar",
+    "max": 0.04,
+    "what": "a floating roof: the glass runs on past the rear pillar",
+    "what_zh": "悬浮车顶：玻璃跑过后柱"
+   },
+   {
+    "measure": "strakes",
+    "min": 1,
+    "max": 1,
+    "what": "one character line",
+    "what_zh": "一条特征线"
+   },
+   {
+    "measure": "strake_rise",
+    "min": 0.06,
+    "what": "the line rises to the rear",
+    "what_zh": "这条线向后升起"
+   },
+   {
+    "measure": "lamp_aspect",
+    "min": 3,
+    "what": "slim lamps",
+    "what_zh": "细长的灯"
+   }
+  ]
+ }
+}

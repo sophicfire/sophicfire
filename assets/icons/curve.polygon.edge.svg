@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Polygon by an edge: a blue pentagon with control points at both ends of its bottom edge -->
+  <path d="M12.00 4.00 L3.82 9.94 L6.95 19.56 L17.05 19.56 L20.18 9.94 Z" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="4.95" y="17.56" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="15.05" y="17.56" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

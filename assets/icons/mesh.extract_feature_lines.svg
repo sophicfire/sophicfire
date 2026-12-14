@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExtractFeatureLines: a grey faceted block (triangle edges thin); blue lines lifted off along its sharp edges -->
+  <path d="M3 9 L11 4.5 L21 8 L21 17 L13 21.5 L3 18 Z" fill="#E6E8EB" stroke="#8A9099" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M3 9 L13 12.5 L21 8 M13 12.5 V21.5 M3 9 L8 15.5 L13 12.5 M8 15.5 L3 18 M8 15.5 L13 21.5 M13 12.5 L17 17 L21 8 M17 17 L13 21.5 M17 17 L21 17 M11 4.5 L13 12.5" fill="none" stroke="#B3B8BF" stroke-width="0.6"/>
+  <path d="M3 9 L13 12.5 L21 8 M13 12.5 V21.5" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="13" cy="12.5" r="1.4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+</svg>

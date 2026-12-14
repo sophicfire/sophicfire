@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelChain, G0: blue straight pieces meeting at sharp corners (ends touching is enough), white joint dots, ink "G0" -->
+  <path d="M2.5 13 L7.5 6 L12.5 12 L17.5 5 L21.5 11" fill="none" stroke="#1F6FEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="7.5" cy="6" r="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <circle cx="12.5" cy="12" r="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <circle cx="17.5" cy="5" r="1.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <text x="12" y="22.3" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" fill="#2B2F36">G0</text>
+</svg>

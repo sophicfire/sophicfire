@@ -1,0 +1,304 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "tong-ming",
+  "parent": "new-vernacular",
+  "about": {
+    "name": "Tong Ming (TM Studio)",
+    "name_zh": "童明（童明工作室）",
+    "aliases": [
+      "Tong Ming",
+      "童明",
+      "Ming Tong",
+      "TM Studio",
+      "童明工作室"
+    ],
+    "period": "2000s-present",
+    "region": "China (Shanghai, Suzhou)",
+    "summary": "Careful work inside the old Jiangnan city: dark brick boxes and timber rooms slipped into the lanes and garden fabric of Suzhou, old walls kept, white render and grey tile around them.",
+    "summary_zh": "在江南老城里小心地做：深色砖盒子和木房间插进苏州的街巷和园林肌理，保留老墙，周围是白墙灰瓦。",
+    "principles": [
+      "Work within the historic fabric: keep its walls, lanes and scale, repair rather than replace.",
+      "The garden as a way of making space: turning paths, framed views, rooms opening to small courts.",
+      "A box within a box: a dark brick or timber volume set inside an old shell or court.",
+      "Research and practice together: urban study of the old city guides each small intervention."
+    ],
+    "architects": [
+      "Tong Ming"
+    ],
+    "keywords": [
+      "tong ming",
+      "童明",
+      "tm studio",
+      "童明工作室",
+      "Dongs' House Restaurant",
+      "董氏义庄",
+      "Pingjiang Road",
+      "平江路",
+      "Suquan Yuan",
+      "苏泉苑",
+      "box within a box",
+      "盒中盒"
+    ],
+    "related": [
+      "new-vernacular",
+      "jiangnan",
+      "atelier-deshaus"
+    ],
+    "works": [
+      {
+        "name": "Dongs' House Restaurant",
+        "year": "2004",
+        "place": "Pingjiang Road, Suzhou",
+        "features": [
+          "An old courtyard dwelling on a canal street repaired and opened up for a restaurant, its walls and lane scale kept, new timber rooms inside"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 5
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 5
+          },
+          "composition": {
+            "window": "lattice",
+            "window_ratio": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "small courts kept in the old fabric",
+                "size": 0.3
+              },
+              {
+                "op": "stick_lattice",
+                "name": "timber lattice to the court",
+                "orientation": "crossed",
+                "spacing": 0.3,
+                "size": 0.05,
+                "offset": 0.15,
+                "levels": "upper",
+                "on": "court"
+              },
+              {
+                "op": "deep_eaves",
+                "name": "grey tile eaves",
+                "depth": 0.6,
+                "thickness": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Suquan Yuan",
+        "year": "2007",
+        "place": "Suzhou",
+        "features": [
+          "A club building made as a dark brick box with a timber box slid into it, set in a new garden over a former car park"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0.3
+          },
+          "materials": {
+            "wall": {
+              "name": "dark brick",
+              "colour": "#4f4c4a"
+            }
+          },
+          "elements": {
+            "list": [
+              "timber-battens"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "brick_bond",
+                "name": "a dark brick box",
+                "bond": "stretcher",
+                "course": 0.45,
+                "levels": "all"
+              },
+              {
+                "op": "stick_lattice",
+                "name": "timber lattice to the court",
+                "orientation": "crossed",
+                "spacing": 0.3,
+                "size": 0.05,
+                "offset": 0.15,
+                "levels": "upper",
+                "on": "court"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Tong Ming's own published urban research and essays on the Jiangnan city and garden (principles only)",
+      "Project descriptions of TM Studio's works",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "Inside the old Jiangnan fabric: low courts under grey-tile pitched roofs, a dark brick box slid in below and timber lattice to the court; Atelier Deshaus uses separate white flat volumes, Neri&Hu a crisp eaveless gable, Feng Jizhong free-standing garden walls and one floating roof.",
+    "differs_zh": "在江南老城的肌理里：灰瓦坡顶下的低矮院落，下面塞进一个深色砖盒子，朝院子是木格；大舍是分开的白色平顶体量，如恩是没有出檐的利落双坡，冯纪忠是独立的园墙和一片浮起来的屋顶。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "wall": 0.35,
+    "window_shape": 1.6
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "depth": 6
+      }
+    ]
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 6
+  },
+  "composition": {
+    "window": "S=lattice E=punched W=punched N=punched",
+    "window_ratio": 0.22,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0
+  },
+  "elements": {
+    "canopy": 0.4,
+    "list": [
+      "timber-battens",
+      "leak-window"
+    ],
+    "_gaps": [
+      "a box slid inside an old shell"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 28,
+    "overhang": 0.5,
+    "fascia": 0.1
+  },
+  "materials": {
+    "wall": {
+      "name": "white lime render with dark brick",
+      "colour": "#e8e5de"
+    },
+    "brick": {
+      "name": "dark grey brick",
+      "colour": "#55524f"
+    },
+    "base": {
+      "name": "grey granite",
+      "colour": "#7b7973"
+    },
+    "plinth": {
+      "name": "grey granite",
+      "colour": "#7b7973"
+    },
+    "roof": {
+      "name": "grey clay tile",
+      "colour": "#55585b"
+    },
+    "timber": {
+      "name": "dark timber",
+      "colour": "#6a4e36"
+    },
+    "frame": {
+      "name": "dark timber",
+      "colour": "#5b432f"
+    },
+    "prompt": "a dark brick box and timber rooms set among white-walled grey-tile Suzhou houses by a canal, a small garden court, soft rainy Jiangnan light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "max": 35,
+        "what": "grey-tile pitched roofs",
+        "what_zh": "灰瓦坡顶"
+      },
+      {
+        "measure": "court_share",
+        "min": 0.05,
+        "what": "small courts",
+        "what_zh": "小院子"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.4,
+        "what": "eaves of clay tile",
+        "what_zh": "瓦檐"
+      },
+      {
+        "measure": "storeys",
+        "max": 3,
+        "what": "low: one to three storeys",
+        "what_zh": "低：一到三层"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.03,
+        "what": "timber lattice to the court",
+        "what_zh": "朝院子有木格"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "court_share": 0.25,
+    "ring_depth": 6,
+    "size_min": 12,
+    "size_max": 40,
+    "what": "one to three storeys round small courts in an old town",
+    "what_zh": "老城里一到三层、围着小院"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "name": "small courts kept in the old fabric",
+        "size": 0.3
+      },
+      {
+        "op": "brick_bond",
+        "name": "a dark brick box",
+        "bond": "stretcher",
+        "course": 0.45,
+        "levels": "lower"
+      },
+      {
+        "op": "stick_lattice",
+        "name": "timber lattice to the court",
+        "orientation": "crossed",
+        "spacing": 0.3,
+        "size": 0.05,
+        "offset": 0.15,
+        "levels": "upper",
+        "on": "court"
+      },
+      {
+        "op": "deep_eaves",
+        "name": "grey tile eaves",
+        "depth": 0.6,
+        "thickness": 0.12
+      }
+    ]
+  }
+}

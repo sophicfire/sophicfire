@@ -1,0 +1,77 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "hoop",
+ "about": {
+  "name": "Hoop earrings",
+  "name_zh": "耳圈",
+  "kind": "type",
+  "group": "other-types",
+  "aliases": [
+   "hoop",
+   "hoops",
+   "耳环",
+   "圈形耳环"
+  ],
+  "summary": "A pair of plain round tubes bent into open circles.",
+  "summary_zh": "一对光身的圆管弯成的圈。",
+  "features": [
+   "a pair",
+   "an open ring of round wire, the middle empty",
+   "no stone"
+  ],
+  "features_zh": [
+   "成对",
+   "一圈圆管，中间是空的",
+   "没有石头"
+  ],
+  "keywords": [
+   "hoop",
+   "huggie",
+   "耳圈"
+  ],
+  "related": [
+   "stud",
+   "drop"
+  ],
+  "differs_from": [
+   "against stud and drop: no stone, the open ring is the piece"
+  ]
+ },
+ "piece": {
+  "on": "earrings",
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "hoop",
+    "diameter": 12,
+    "width": 2.0,
+    "thickness": 1.6,
+    "profile": "Round"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "units",
+    "min": 2,
+    "what": "a pair",
+    "what_zh": "一对"
+   },
+   {
+    "measure": "open_share",
+    "min": 0.5,
+    "what": "the middle is open: at least half the outline empty",
+    "what_zh": "中间是空的：轮廓里 ≥ 一半是空"
+   },
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "no stone",
+    "what_zh": "没有石头"
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes.",
+  "id": "open-lattice",
+  "parent": "constantin-brancusi",
+  "about": {
+    "name": "Open lattice by a rule",
+    "name_zh": "按规则生成的开放格架",
+    "aliases": ["open cubes", "modular lattice", "serial grid", "开放立方体", "模数格架", "LeWitt", "Sol LeWitt", "勒维特", "索尔·勒维特"],
+    "family": "sculpture",
+    "period": "1960s- (contemporary)",
+    "summary": "The volume becomes an open lattice of equal cubic cells, only their edges built as square bars, the cells present wherever the rule (here: the shape's volume) says.",
+    "summary_zh": "体积变成一个由相等立方格子组成的开放格架，只做格子的棱，方截面的杆，哪一格在由规则定（这里：形体的体积）。",
+    "features": [
+      "the volume as an open lattice of equal cubic cells",
+      "square bars on every cell edge, nothing else",
+      "see-through: almost no volume",
+      "strict repetition by one rule",
+      "white"
+    ],
+    "features_zh": [
+      "体量变成等大立方格的开放格架",
+      "每条格棱一根方杆，别的什么都没有",
+      "通透：几乎没有体积",
+      "按一条规则严格重复",
+      "白色"
+    ],
+    "principles": [
+      "The idea is the machine that makes the work: a simple rule decides every cell; the result follows without taste.",
+      "One module, repeated: an open cube, all cells equal, the bars a fixed share of the cell.",
+      "Open, not solid: only the edges are built, so the grid is seen through itself.",
+      "White and plain, no material expression; the system is the subject.",
+      "Complete or incomplete by the rule: the cells that are missing are as important as those present."
+    ],
+    "references": ["Sol LeWitt"],
+    "keywords": [
+      "sculpture",
+      "contemporary",
+      "minimal",
+      "conceptual",
+      "modular",
+      "lattice",
+      "open cube",
+      "grid",
+      "rule",
+      "雕塑",
+      "当代",
+      "极简",
+      "观念",
+      "模数",
+      "格架",
+      "开放立方体",
+      "规则"
+    ],
+    "related": ["serial-stack", "body-blocks", "slice-stack"],
+    "differs_from": [
+      "against body-blocks: open frames of equal cells, not solid blocks of several sizes.",
+      "against serial-stack: a three-dimensional grid of open cells, not closed units repeated along one line.",
+      "against constantin-brancusi: the repetition of a module replaces the one essential form."
+    ],
+    "works": [
+      {"name": "Open modular cube structures (1960s-)", "by": "Sol LeWitt", "features": ["the edges of equal cubes as white square bars", "complete and incomplete variations by a stated rule"]}
+    ],
+    "sources": ["the artist's published paragraphs and sentences on conceptual art (public texts)", "exhibition catalogues on serial and modular works"]
+  },
+  "massing": {
+    "base": "any",
+    "strength": 0,
+    "direction": "none",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "lattice", "name": "open cells", "size": 0.5, "width": 0.1, "weld": false, "note": "cells half the smallest side, bars a tenth of a cell, kept as touching bars (welding them is slow and the Boolean fails on the faces lying on each other: a gap)"}
+    ]
+  },
+  "edges": {
+    "hard_share": 1,
+    "kind": "sharp",
+    "tiers": 0,
+    "first": 0.05,
+    "ratio": 0.5,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "matte",
+    "texture": "smooth",
+    "colour": "#f0efe9",
+    "prompt": "white painted square bars forming open cubes, a clean white gallery, crisp shadows of the grid on the floor"
+  },
+  "grounding": {
+    "ground": "standing",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "repeat", "min": 6, "what": "one bar module repeated many times", "what_zh": "同一根杆重复很多次"},
+      {"measure": "axis_aligned_share", "min": 0.95, "what": "square bars on a grid", "what_zh": "网格上的方杆"},
+      {"measure": "thickness_share", "max": 0.08, "what": "bars, not mass", "what_zh": "杆，不是体块"}
+    ]
+  }
+}

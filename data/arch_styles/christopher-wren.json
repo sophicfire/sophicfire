@@ -1,0 +1,252 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "christopher-wren",
+  "parent": "baroque",
+  "about": {
+    "name": "Christopher Wren",
+    "name_zh": "克里斯托弗·雷恩",
+    "aliases": [
+      "Wren",
+      "Sir Christopher Wren",
+      "雷恩",
+      "克里斯托弗·列恩",
+      "列恩"
+    ],
+    "period": "1666-1715",
+    "region": "London, England",
+    "summary": "Restrained English Baroque: red brick with white Portland stone dressings, tall sash windows, hipped roofs, domes and stacked classical steeples.",
+    "summary_zh": "克制的英国巴洛克：红砖配白色波特兰石边饰，高高的推拉窗，四坡屋顶，穹顶和层层叠起的古典尖塔。",
+    "differs": "Red brick with white stone dressings, tall sash windows in a calm grid, a hipped roof, and towers or a dome rising over it. Against Italian Baroque the walls stay flat and the drama is on the skyline; against Bernini and Borromini there is no curved wall at all.",
+    "differs_zh": "红砖墙加白石线脚，平静的网格里一排排高的推拉窗，四坡屋顶，上面升起塔楼或圆顶。和意大利巴洛克比，墙是平的，戏剧性在天际线上；和贝尼尼、博罗米尼比，完全没有弯墙。",
+    "principles": [
+      "Geometry and structure first: the beauty that comes from proportion is natural, the rest is custom.",
+      "Red brick walls, white stone at the corners, around windows and in the cornice.",
+      "Many small churches each with its own steeple, built up from classical tiers to mark the skyline.",
+      "Large works ordered by paired columns and a dome over the crossing."
+    ],
+    "architects": [
+      "Christopher Wren",
+      "Nicholas Hawksmoor"
+    ],
+    "keywords": [
+      "wren",
+      "st paul's cathedral",
+      "city churches",
+      "english baroque",
+      "portland stone",
+      "雷恩",
+      "圣保罗大教堂",
+      "英国巴洛克",
+      "波特兰石"
+    ],
+    "related": [
+      "baroque",
+      "georgian",
+      "palladian",
+      "classical"
+    ],
+    "works": [
+      {
+        "name": "St Paul's Cathedral",
+        "year": "1710",
+        "place": "London",
+        "features": [
+          "A Portland stone cathedral with a two-storey front of paired columns between west towers and a great dome on a colonnaded drum"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "Portland stone",
+              "colour": "#e6e0d2"
+            }
+          },
+          "elements": {
+            "colonnade": "entrance",
+            "colonnade_storeys": 2,
+            "list": [
+              "composite",
+              "entablature",
+              "pediment",
+              "cornice",
+              "balustrade"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "dome",
+                "name": "a dome on a colonnaded drum",
+                "size": 0.6,
+                "drum": 5.0,
+                "lantern": true
+              },
+              {
+                "op": "service_towers",
+                "name": "twin west towers",
+                "placement": "ends",
+                "count": 2,
+                "size": 5.0,
+                "rise": 12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Hampton Court Palace, east and south ranges",
+        "year": "1690s",
+        "place": "Richmond, London",
+        "features": [
+          "Long red brick ranges with stone dressings, round windows in the upper storey, a stone centrepiece with pilasters"
+        ]
+      },
+      {
+        "name": "Royal Hospital Chelsea",
+        "year": "1692",
+        "place": "London",
+        "features": [
+          "Brick wings round an open court with a Tuscan portico and a small lantern at the centre"
+        ]
+      },
+      {
+        "name": "St Mary-le-Bow, steeple",
+        "year": "1680",
+        "place": "London",
+        "features": [
+          "A city church tower that rises through stacked colonnaded stages into a slim stone spire"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "service_towers",
+                "name": "a stacked classical steeple",
+                "placement": "ends",
+                "count": 1,
+                "size": 5.0,
+                "rise": 15
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Histories of English architecture and Wren's own surviving notes on design (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 4.2,
+    "typical_height": 3.8,
+    "window_shape": 2.0,
+    "ratios": [
+      "golden",
+      "1:2"
+    ]
+  },
+  "composition": {
+    "tripartite": false,
+    "base_storeys": 0,
+    "string_course": true,
+    "cornice": 0.8,
+    "cornice_height": 0.7,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "solid",
+    "window_ratio": 0.28
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": [
+      "quoins",
+      "cornice",
+      "pediment",
+      "window-surround",
+      "string-course"
+    ],
+    "_gaps": [
+      "sash windows",
+      "stacked classical church steeples",
+      "dome on a colonnaded drum"
+    ]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 30,
+    "overhang": 0.5,
+    "fascia": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "red brick",
+      "colour": "#9a4a35"
+    },
+    "trim": {
+      "name": "Portland stone",
+      "colour": "#e5e0d2"
+    },
+    "brick": {
+      "name": "red brick",
+      "colour": "#9a4a35"
+    },
+    "roof": {
+      "name": "lead and slate",
+      "colour": "#5c6266"
+    },
+    "prompt": "red brick English Baroque range with white Portland stone dressings, tall sash windows, hipped slate roof, a dome and steeples beyond, grey London sky"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 20,
+        "what": "a hipped roof",
+        "what_zh": "四坡屋顶"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.8,
+        "what": "tall sash windows",
+        "what_zh": "高的推拉窗"
+      },
+      {
+        "measure": "curved_share",
+        "max": 0.05,
+        "what": "flat walls",
+        "what_zh": "平墙"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.3,
+        "what": "a stone cornice",
+        "what_zh": "石檐口"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "service_towers",
+        "name": "towers rising at the ends",
+        "placement": "ends",
+        "count": 2,
+        "size": 4.0,
+        "rise": 10
+      },
+      {
+        "op": "brick_bond",
+        "name": "red brick in Flemish courses",
+        "bond": "stretcher",
+        "course": 0.3
+      },
+      {
+        "op": "pediment",
+        "name": "a stone pediment over the centre",
+        "on": "front",
+        "width": 0.3,
+        "pitch": 20
+      }
+    ]
+  }
+}

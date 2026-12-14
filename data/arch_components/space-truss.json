@@ -1,0 +1,64 @@
+{
+  "id": "space-truss",
+  "kind": "truss",
+  "family": "modern",
+  "name": "Exposed space truss",
+  "name_zh": "外露钢管桁架",
+  "describe": "An exposed tube truss in the high-tech manner: a triangular section of chords, diagonals and nodes.",
+  "describe_zh": "高技派的外露钢管桁架：三角形截面的弦杆、腹杆和节点球。",
+  "aliases": [
+    "exposed-structure",
+    "high-tech-truss",
+    "truss",
+    "外露结构",
+    "高技派杆件"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "length": {
+      "type": "number",
+      "default": 120,
+      "what": "its length"
+    },
+    "depth": {
+      "type": "number",
+      "default": 12,
+      "what": "its depth"
+    },
+    "bays": {
+      "type": "integer",
+      "default": 8,
+      "what": "bays"
+    },
+    "chord": {
+      "type": "number",
+      "default": 0.6,
+      "what": "a chord's radius"
+    },
+    "web": {
+      "type": "number",
+      "default": 0.35,
+      "what": "a diagonal's radius"
+    }
+  },
+  "instance": [
+    "length",
+    "bays"
+  ],
+  "recipe": {
+    "builder": "style.space_truss",
+    "args": {
+      "length": "$length",
+      "depth": "$depth",
+      "bays": "$bays",
+      "chord": "$chord",
+      "web": "$web"
+    }
+  }
+}

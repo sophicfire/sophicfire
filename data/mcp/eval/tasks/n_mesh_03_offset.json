@@ -1,0 +1,62 @@
+{
+ "id": "n_mesh_03_offset",
+ "category": "mesh",
+ "source": "new (batch 30)",
+ "prompt": "A mesh sphere of radius 10 at the origin, and an offset copy of it 2 outwards (keep both).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "size_range": [
+     [
+      19.5,
+      20.1
+     ],
+     [
+      19.5,
+      20.1
+     ],
+     [
+      19.5,
+      20.1
+     ]
+    ]
+   },
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "size_range": [
+     [
+      23.5,
+      24.1
+     ],
+     [
+      23.5,
+      24.1
+     ],
+     [
+      23.5,
+      24.1
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "MeshSphere VerticalFaces=12 AroundFaces=24 0,0,0 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "OffsetMesh 2"
+ ]
+}

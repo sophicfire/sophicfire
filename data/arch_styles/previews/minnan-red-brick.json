@@ -1,0 +1,16 @@
+{
+ "id": "minnan-red-brick",
+ "hash": "7b452158467657da",
+ "name": "Minnan red brick houses (hongzhuancuo)",
+ "name_zh": "闽南红砖厝",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "court_count: 0, needs at least 2 (2 short)",
+  "storeys: 3, allows at most 2 (1 over)"
+ ],
+ "fit": "style_fit minnan-red-brick: 2 of 4 pass\n  FAIL court_count 0 (at least 2) - two courts one behind the other; 0, needs at least 2 (2 short)\n  FAIL storeys 3 (at most 2) - one or two storeys; 3, allows at most 2 (1 over)\n  pass roof_pitch 25.8 (at least 20, at most 32) - red tile roofs\n  pass window_ratio 0.141 (at most 0.15) - few windows\n",
+ "seconds": 0
+}

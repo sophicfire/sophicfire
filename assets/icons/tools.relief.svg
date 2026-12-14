@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Relief: a white slab seen from above at an angle, red waves standing out on its top face (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M1.8 13 L12 7.6 L22.2 13 L12 18.4 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M1.8 13 L12 18.4 L12 21 L1.8 15.6 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 18.4 L22.2 13 L22.2 15.6 L12 21 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M5.6 12.2 Q8 9.6 10.2 11.4 T14.8 10.6" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.4 14.6 Q9.8 12 12 13.8 T16.6 13" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.2 17 Q11.6 14.4 13.8 16.2 T18.4 15.4" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

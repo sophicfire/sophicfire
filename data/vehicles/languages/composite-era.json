@@ -1,0 +1,111 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "composite-era",
+ "about": {
+  "name": "Composite era",
+  "name_zh": "复合材料时代",
+  "family": "language",
+  "group": "air-period",
+  "aliases": [
+   "modern aircraft",
+   "当代飞机"
+  ],
+  "period": "2000s-2020s",
+  "region": "global",
+  "summary": "Long, slender composite wings of high aspect ratio, upturned winglets, moderate sweep, smooth shapes.",
+  "summary_zh": "复合材料的细长大展弦比机翼，上翘的翼梢小翼，中等后掠，形体光顺。",
+  "principles": [
+   "a long thin wing for less fuel: composite makes it possible",
+   "the wing tip turned up to spend less energy in its vortex",
+   "smooth, joint-free surfaces"
+  ],
+  "principles_zh": [
+   "长而薄的翼省油：复合材料才做得到",
+   "翼梢上翘，少耗在翼尖涡里的能量",
+   "光顺、没有接缝的面"
+  ],
+  "features": [
+   "winglets",
+   "an aspect ratio well above its period's",
+   "moderate sweep",
+   "a smooth, drawn-out nose"
+  ],
+  "features_zh": [
+   "翼梢小翼",
+   "展弦比明显更大",
+   "中等后掠",
+   "光顺修长的机头"
+  ],
+  "differs_from": [
+   "against early-jet: a long high-aspect wing with winglets, less sweep",
+   "against piston-era: slender wing and winglets, a drawn-out nose"
+  ],
+  "differs_from_zh": [
+   "对早期喷气：大展弦比长翼加翼梢小翼，后掠小一些",
+   "对活塞时代：细长翼和翼梢小翼，修长的机头"
+  ],
+  "keywords": [
+   "composite",
+   "winglet",
+   "efficient",
+   "modern",
+   "复合材料",
+   "翼梢小翼"
+  ],
+  "references": [
+   "Burt Rutan: composite structures and unconventional, efficient layouts (public talks) (reference only; no vehicle reproduced)"
+  ],
+  "test": "airliner, business-jet, light-aircraft",
+  "test_zh": "airliner、business-jet、light-aircraft"
+ },
+ "language": {
+  "applies": [
+   "airliner",
+   "business-jet",
+   "light-aircraft",
+   "glider"
+  ],
+  "test": [
+   "airliner",
+   "business-jet",
+   "light-aircraft"
+  ],
+  "signature": "winglets",
+  "moves": [
+   {
+    "move": "high_aspect_wing"
+   },
+   {
+    "move": "winglets"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "winglets",
+    "min": 2,
+    "what": "winglets",
+    "what_zh": "翼梢小翼"
+   },
+   {
+    "measure": "aspect_ratio",
+    "min": 9.5,
+    "what": "a long, slender wing",
+    "what_zh": "细长的机翼"
+   },
+   {
+    "measure": "sweep",
+    "max": 32,
+    "what": "moderate sweep",
+    "what_zh": "中等后掠"
+   },
+   {
+    "measure": "nose_bluntness",
+    "max": 0.75,
+    "what": "a drawn-out nose",
+    "what_zh": "修长的机头"
+   }
+  ]
+ }
+}

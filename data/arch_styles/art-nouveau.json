@@ -1,0 +1,126 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "art-nouveau",
+  "parent": "neutral",
+  "about": {
+    "name": "Art Nouveau",
+    "name_zh": "新艺术运动",
+    "period": "c. 1890 - 1914",
+    "region": "Belgium, France, Spain (Modernisme), Central Europe",
+    "summary": "Organic whiplash curves in iron, stone and glass: flowing window shapes, plant-like balconies and brackets, ornament that grows out of structure.",
+    "summary_zh": "铁、石、玻璃里有机的鞭绳曲线：流动的窗形，植物一样的阳台和托架，从结构里长出来的装饰。",
+    "principles": [
+      "Nature as the source: stems, leaves, waves, the whiplash line.",
+      "New materials shown and shaped: wrought iron and glass curved into structure and ornament at once.",
+      "The whole is designed as one work, from facade to door handle.",
+      "Openings and edges flow; few straight lines at the important places."
+    ],
+    "architects": [
+      "Victor Horta",
+      "Hector Guimard",
+      "Henry van de Velde",
+      "Antoni Gaudi",
+      "Lluis Domenech i Montaner",
+      "Odon Lechner",
+      "Fyodor Schekhtel"
+    ],
+    "keywords": [
+      "art nouveau",
+      "jugendstil",
+      "modernisme",
+      "stile liberty",
+      "whiplash",
+      "organic",
+      "wrought iron",
+      "新艺术",
+      "新艺术运动",
+      "青年风格",
+      "鞭绳曲线",
+      "铁艺"
+    ],
+    "related": ["vienna-secession", "art-deco", "arts-and-crafts"],
+    "works": [
+      {
+        "name": "Hotel Tassel",
+        "year": "1893-1894",
+        "place": "Brussels, Belgium",
+        "features": ["a bowed central bay of iron and glass", "iron columns that branch like plants inside"]
+      },
+      {
+        "name": "Casa Batllo",
+        "year": "1904-1906",
+        "place": "Barcelona, Spain",
+        "features": [
+          "a facade like a skin of coloured tiles",
+          "bone-like balconies and columns",
+          "a scaled roof like a dragon's back"
+        ]
+      },
+      {
+        "name": "Castel Beranger",
+        "year": "1895-1898",
+        "place": "Paris, France",
+        "features": ["mixed brick and stone with sinuous iron balconies"]
+      },
+      {
+        "name": "Paris Metro entrances",
+        "year": "1900-1912",
+        "place": "Paris, France",
+        "features": ["cast iron stems carrying glass canopies"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.4,
+    "ground_height": 4.2,
+    "typical_height": 3.4,
+    "top_height": 3.2,
+    "wall": 0.45,
+    "window_shape": 1.6,
+    "ratios": ["golden"]
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "shopfront",
+    "base_projection": 0.05,
+    "string_course": false,
+    "cornice": 0.6,
+    "cornice_height": 0.5,
+    "symmetry": true,
+    "entrance": "middle",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "french",
+    "window_ratio": 0.42,
+    "sill": 0.3
+  },
+  "elements": {
+    "balconies": "all",
+    "balcony_depth": 0.6,
+    "canopy": 1.2,
+    "list": ["art-nouveau-ironwork"],
+    "_gaps": [
+      "curved and horseshoe-shaped window heads",
+      "bowed bays",
+      "whiplash ironwork placed on balconies (the type builds alone)",
+      "mosaic and tile skins"
+    ]
+  },
+  "roof": {
+    "type": "mansard",
+    "pitch": 30,
+    "overhang": 0.3
+  },
+  "materials": {
+    "wall": {"name": "cream stone and glazed brick", "colour": "#e3d6b9"},
+    "base": {"name": "stone", "colour": "#c8b691"},
+    "trim": {"name": "carved stone", "colour": "#ede3cc"},
+    "frame": {"name": "green painted iron", "colour": "#3d5a4b"},
+    "balcony": {"name": "wrought iron", "colour": "#2e3e36"},
+    "metal": {"name": "wrought iron", "colour": "#2e3e36"},
+    "roof": {"name": "slate and zinc", "colour": "#56615f"},
+    "prompt": "Art Nouveau facade, flowing wrought iron balconies, curved stone window frames, green ironwork, Brussels street"
+  }
+}

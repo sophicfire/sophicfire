@@ -1,0 +1,17 @@
+{
+ "id": "minka",
+ "hash": "f17f36176a65e0d1",
+ "name": "Minka (folk houses)",
+ "name_zh": "日本民家",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 5,
+ "misses": [
+  "storeys: 4, allows at most 1 (3 over)",
+  "columns: 0, needs at least 8 (8 short)",
+  "roof_pitch: 52, allows at most 40 (12 over)"
+ ],
+ "fit": "style_fit minka: 2 of 5 pass\n  FAIL storeys 4 (at most 1) - one storey only; 4, allows at most 1 (3 over)\n  FAIL columns 0 (at least 8) - slender posts carrying a veranda round the rooms; 0, needs at least 8 (8 short)\n  pass eave_overhang 1.2 (at least 1) - deep eaves\n  FAIL roof_pitch 52 (at least 20, at most 40) - hip-and-gable roofs; 52, allows at most 40 (12 over)\n  pass window_ratio 0.425 (at least 0.3) - walls mostly sliding screens\n",
+ "seconds": 0.01
+}

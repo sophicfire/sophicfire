@@ -1,0 +1,243 @@
+{
+ "why": "STALL",
+ "kinds": [
+  "mesh.voronoi_3d"
+ ],
+ "case_global": 68,
+ "seed": 1,
+ "shrink_tries": 10,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.voronoi_3d",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         -1e+300,
+         1e+300,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.voronoi_3d",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         -1e+300,
+         1e+300,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "xform.move.away",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Distance": [
+       {
+        "n": -1.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "sf.bbox_plane",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Content": [
+       {
+        "n": 10.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "curve.tangent.point",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Point": [
+       {
+        "p": [
+         3.0,
+         1e-300,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "phys.anchor.xyz",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Point": [
+       {
+        "p": [
+         -1e-09,
+         1000000000.0,
+         0
+        ]
+       }
+      ],
+      "Z": [
+       {
+        "b": true
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "X": [
+        "simplify"
+       ]
+      }
+     }
+    },
+    {
+     "id": 6,
+     "kind": "sf.extrude_linear",
+     "x": 1100,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 7,
+     "kind": "pt.to.polar",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "mods": {
+      "in": {
+       "Point": [
+        "reverse"
+       ]
+      }
+     }
+    },
+    {
+     "id": 8,
+     "kind": "x.region_intersection",
+     "x": 1540,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Cells",
+     "to": 2,
+     "in": "Emitter"
+    },
+    {
+     "from": 1,
+     "out": "Boundary",
+     "to": 4,
+     "in": "Circle"
+    },
+    {
+     "from": 1,
+     "out": "Cells",
+     "to": 5,
+     "in": "X"
+    },
+    {
+     "from": 2,
+     "out": "Transform",
+     "to": 5,
+     "in": "Z"
+    },
+    {
+     "from": 1,
+     "out": "Boundary",
+     "to": 5,
+     "in": "Strength"
+    },
+    {
+     "from": 1,
+     "out": "Boundary",
+     "to": 6,
+     "in": "Profile"
+    },
+    {
+     "from": 2,
+     "out": "Transform",
+     "to": 6,
+     "in": "Profile Plane"
+    },
+    {
+     "from": 1,
+     "out": "Cells",
+     "to": 6,
+     "in": "Axis"
+    },
+    {
+     "from": 4,
+     "out": "Tangent 1",
+     "to": 8,
+     "in": "A"
+    },
+    {
+     "from": 2,
+     "out": "Transform",
+     "to": 8,
+     "in": "B"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 3,
+    "input": "Union",
+    "v": "emptyitem"
+   },
+   {
+    "node": 6,
+    "input": "Axis Plane",
+    "v": "nans"
+   }
+  ]
+ }
+}

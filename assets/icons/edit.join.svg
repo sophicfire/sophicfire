@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Join: two interlocking pieces fitted together (one blue, one white); works for curves and surfaces alike -->
+  <path d="M2.5 6.5 H12 V9.8 A2.2 2.2 0 0 1 12 14.2 V17.5 H2.5 Z" fill="#1F6FEB" stroke="#2B2F36" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M12 6.5 H21.5 V17.5 H12 V14.2 A2.2 2.2 0 0 0 12 9.8 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.75" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- AutoAlignCPlane sticky: the grid on the slanted plate, held by an amber pin -->
+  <path d="M3 15 L13 9 L21 13 L11 19 Z" fill="none" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.5 15.5 L15.5 9.5 M8.5 17 L18.5 11 M8 12 L16 16 M10.5 10.5 L18.5 14.5" fill="none" stroke="#2B2F36" stroke-width="0.9" stroke-opacity="0.65"/><path d="M12 14 L14.5 7" stroke="#2B2F36" stroke-width="1.4" stroke-linecap="round"/><circle cx="15" cy="5" r="2.8" fill="#E8A93A" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

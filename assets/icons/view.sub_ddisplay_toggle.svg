@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDDisplayToggle: left half an ink-outlined smooth rounded shape, right half the same shown as its flat ink control box, a round double arrow between -->
+  <path d="M12 4 H8 A5 5 0 0 0 3 9 V15 A5 5 0 0 0 8 20 H12" fill="none" stroke="#2B2F36" stroke-width="1.75"/>
+  <path d="M12 4 H21 V20 H12" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="1.6 1.1"/>
+  <path d="M9.5 10 A3 3 0 0 1 14.5 10 M13.5 8.8 L14.5 10 L15.6 8.9 M14.5 14 A3 3 0 0 1 9.5 14 M10.5 15.2 L9.5 14 L8.4 15.1" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

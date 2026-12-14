@@ -1,0 +1,15 @@
+{
+ "id": "tong-ming",
+ "hash": "ffbde462d19aa7b5",
+ "name": "Tong Ming (TM Studio)",
+ "name_zh": "童明（童明工作室）",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "storeys: 4, allows at most 3 (1 over)"
+ ],
+ "fit": "style_fit tong-ming: 4 of 5 pass\n  pass roof_pitch 25.6 (at least 20, at most 35) - grey-tile pitched roofs\n  pass court_share 0.0543 (at least 0.05) - small courts\n  pass eave_overhang 0.6 (at least 0.4) - eaves of clay tile\n  FAIL storeys 4 (at most 3) - low: one to three storeys; 4, allows at most 3 (1 over)\n  pass lattice_share 0.71 (at least 0.03) - timber lattice to the court\n",
+ "seconds": 0.040000000000000001
+}

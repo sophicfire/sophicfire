@@ -1,0 +1,106 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "props": {
+    "name": "centre"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "field.point",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Charge": [
+     {
+      "n": 1
+     }
+    ],
+    "Decay": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "field"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "grid.square",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Extent X": [
+     {
+      "i": 6
+     }
+    ],
+    "Extent Y": [
+     {
+      "i": 6
+     }
+    ],
+    "Size": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "field.eval",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "eval"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Point"
+  },
+  {
+   "from": 3,
+   "out": "Points",
+   "to": 4,
+   "in": "Point"
+  },
+  {
+   "from": 2,
+   "out": "Field",
+   "to": 4,
+   "in": "Field"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Field",
+   "members": [1, 2],
+   "note": "A charge at the origin.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Sample",
+   "members": [3, 4],
+   "note": "Strength falls off with distance (Decay).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

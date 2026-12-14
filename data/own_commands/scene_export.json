@@ -1,0 +1,11 @@
+{
+ "_note": "Card 71A (docs/commands/batch71_blender_unreal.md, 71A): the model sent to Blender, Unreal and other renderers. ExportGltf writes the selected objects as glTF 2.0 (.glb, or .gltf with a .bin beside it), ExportUsd as USD text (.usda) or a usdz package (.usdz); both our own writers, the file read back and compared at once. Typed (the file's whole path on the command line) or through MCP (the export tool, Full permission); File > Export's window also offers the four endings. File > Export glTF... and Export USD..., after Export With Origin... (docs/commands/ui_placement.md).",
+ "commands": [
+  {"id": "file.export_gltf", "name": "ExportGltf", "status": "done"},
+  {"id": "file.export_usd", "name": "ExportUsd", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.file", "name": "ExportGltf", "label": "Export glTF...", "after": "file.export_with_origin"},
+  {"menu": "menu.file", "name": "ExportUsd", "label": "Export USD...", "after": "file.export_gltf"}
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "b27_11_ring",
+ "category": "product",
+ "source": "batch 27/28 task 11 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A ring: a torus centred at the origin lying in the XY plane, major radius 10 mm, tube radius 1.5 mm.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -11.5,
+     -11.5,
+     -1.5
+    ],
+    "size": [
+     23,
+     23,
+     3
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 444.1321980490211,
+     "rel": 0.005
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Torus 0,0,0 10 1.5"
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "business-jet",
+ "about": {
+  "name": "Business jet",
+  "name_zh": "公务机",
+  "family": "aircraft",
+  "group": "jets",
+  "aliases": [
+   "bizjet",
+   "private jet",
+   "corporate jet",
+   "公务机",
+   "私人飞机"
+  ],
+  "summary": "A small jet: a slim fuselage, a swept low wing, two engines on the rear fuselage beside a T-tail.",
+  "summary_zh": "小型喷气机：细机身，后掠下单翼，两台发动机装在后机身两侧，T 形尾翼。",
+  "features": [
+   "two engines on the rear fuselage",
+   "a T-tail",
+   "a small cabin, two seats abreast",
+   "under 25 m"
+  ],
+  "features_zh": [
+   "两台发动机在后机身",
+   "T 形尾",
+   "小客舱，一排两座",
+   "< 25 米"
+  ],
+  "differs_from": [
+   "against airliner: the engines by the tail, a T-tail, far smaller, a few people"
+  ],
+  "keywords": [
+   "business jet",
+   "private jet",
+   "公务机"
+  ],
+  "references": [],
+  "test": "length 20 m, span 19 m",
+  "test_zh": "机长 20 米，翼展 19 米"
+ },
+ "package": {
+  "form": "bizjet",
+  "length": 20.0,
+  "width": 19.0,
+  "height": 6.0,
+  "fuselage_d": 2.4,
+  "span": 19.0,
+  "root_chord": 3.6,
+  "tip_chord": 1.1,
+  "sweep": 28,
+  "dihedral": 3,
+  "wing_x": 0.4,
+  "wing_z": -0.38,
+  "htail_span": 7.0,
+  "htail_root": 2.0,
+  "htail_tip": 0.9,
+  "htail_z": 1.0,
+  "vtail_h": 3.4,
+  "vtail_root": 3.4,
+  "vtail_tip": 1.8,
+  "tail_sweep": 40,
+  "engines": 2,
+  "engine_d": 1.1,
+  "engine_l": 3.0,
+  "gear": 0.7,
+  "rows": 4,
+  "abreast": 2,
+  "seats": [
+   2
+  ],
+  "posture": "seated",
+  "first_row": 5.0,
+  "row_pitch": 1.25,
+  "h30": 0.42,
+  "back_angle": 15,
+  "power_place": "tail",
+  "luggage_place": "hold",
+  "luggage": [
+   1.8,
+   1.2,
+   1.0
+  ]
+ },
+ "rules": {
+  "main": "length",
+  "span_follows": 0.6
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "engines_aft",
+    "min": 1,
+    "what": "engines on the rear fuselage",
+    "what_zh": "发动机在后机身"
+   },
+   {
+    "measure": "htail_height",
+    "min": 0.8,
+    "what": "a T-tail",
+    "what_zh": "T 形尾"
+   },
+   {
+    "measure": "length",
+    "max": 25,
+    "what": "under 25 m",
+    "what_zh": "< 25 米"
+   },
+   {
+    "measure": "people",
+    "max": 19,
+    "what": "nineteen people or fewer",
+    "what_zh": "≤ 19 人"
+   }
+  ]
+ }
+}

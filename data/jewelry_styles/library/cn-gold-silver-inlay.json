@@ -1,0 +1,127 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "cn-gold-silver-inlay",
+ "parent": "inlay",
+ "about": {
+  "name": "Chinese gold and silver inlay (jinyincuo)",
+  "name_zh": "金银错",
+  "kind": "style",
+  "group": "china",
+  "period": "Warring States to Han",
+  "region": "China",
+  "aliases": [
+   "jinyincuo",
+   "cuo jin yin",
+   "金银错",
+   "错金银"
+  ],
+  "summary": "Broad, flowing cloud scrolls of gold and fine lines of silver inlaid level into a dark bronze ground: the lines swell and taper and end in hooks. At a glance (Chinese jinyincuo, not Western damascene): a dark bronze ground almost covered by broad gold cloud scrolls that swell and taper into hooks, thin silver lines beside them, no key border.",
+  "summary_zh": "宽而流动的金色云气纹和细的银线，平嵌在暗色青铜底上：线条由粗到细，收在钩上。 一眼认（是中国金银错，不是西方错金）：暗青铜底，宽的金云气纹几乎铺满，由粗到细收成钩，旁边是细银线，没有回纹边。",
+  "features": [
+   "a dark bronze ground",
+   "broad gold scrolls that swell and taper, ending in hooks",
+   "fine silver lines beside them: two metals",
+   "all level with the face, nothing raised"
+  ],
+  "features_zh": [
+   "暗色的青铜底",
+   "宽的金色卷云，由粗到细，收在钩上",
+   "旁边是细的银线：两种金属",
+   "全部和面齐平，没有凸起"
+  ],
+  "principles": [
+   "Cut the channel, hammer the gold and silver in, grind level: the drawing is in the metals' colours.",
+   "Lines move like clouds and qi: swelling, thinning, turning."
+  ],
+  "principles_zh": [
+   "先刻槽，再把金银捶进去，磨平：画在金属的颜色里。",
+   "线像云气一样走：鼓起、变细、回转。"
+  ],
+  "references": [
+   "Chinese jinyincuo (gold and silver inlay) on bronze of the Warring States and Han periods (tradition reference)"
+  ],
+  "keywords": [
+   "jinyincuo",
+   "inlay",
+   "bronze",
+   "cloud scroll",
+   "金银错",
+   "错金",
+   "云气纹"
+  ],
+  "related": [
+   "inlay",
+   "cn-chasing",
+   "mokume-gane"
+  ],
+  "differs_from": [
+   "against inlay: broad swelling gold scrolls and silver lines on dark bronze, no key band",
+   "against mokume-gane: drawn scrolls inlaid in a ground, not the whole surface banded like wood grain",
+   "against cn-chasing: flat, two metals, no raised relief"
+  ],
+  "differs_from_zh": [
+   "对一般的金银错：暗青铜上宽而鼓的金卷云和银线，没有回纹带",
+   "对木目金：底上嵌的是画出的卷云，不是整个面像木纹一样分层",
+   "对錾刻：平的、两种金属，没有浮雕"
+  ],
+  "typical": [
+   "belt hooks, plaques, pendants and bangles 25-80 mm; gold scrolls 0.6-2 mm wide, silver lines 0.2-0.3 mm"
+  ],
+  "typical_zh": [
+   "带钩、牌、25–80 毫米的吊坠和手镯；金卷云宽 0.6–2 毫米，银线 0.2–0.3 毫米"
+  ],
+  "materials": [
+   "bronze ground (patinated dark), 24K gold and fine silver inlay"
+  ],
+  "materials_zh": [
+   "青铜底（做旧发暗），24K 金和纯银嵌"
+  ]
+ },
+ "piece": {
+  "metal": "Bronze"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "oval",
+    "thickness": 1.0,
+    "size": 0.95
+   },
+   {
+    "move": "cloud_inlay",
+    "metal": "24K",
+    "metal2": "Ag999"
+   },
+   {
+    "move": "oxidised",
+    "parts": "plate",
+    "note": "the bronze ground darkened"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "inlay_share",
+    "min": 0.14,
+    "max": 0.21,
+    "what": "lines set level in the face cover 0.14 to 0.21 of it",
+    "what_zh": "齐平的嵌线占 0.14–0.21"
+   },
+   {
+    "measure": "straight_share",
+    "min": 0.5,
+    "max": 0.73,
+    "what": "mostly flat faces (0.5 to 0.73)",
+    "what_zh": "多为平面（0.5–0.73）"
+   },
+   {
+    "measure": "wire_share",
+    "max": 0,
+    "what": "little wire (at most 0 of the front)",
+    "what_zh": "丝少（≤ 0）"
+   }
+  ]
+ }
+}

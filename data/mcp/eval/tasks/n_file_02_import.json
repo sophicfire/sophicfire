@@ -1,0 +1,47 @@
+{
+ "id": "n_file_02_import",
+ "category": "files",
+ "source": "new (batch 30)",
+ "prompt": "Import the OBJ file {OUT}/part.obj into the model (it holds a box 10 x 10 x 5).",
+ "setup": [
+  "Box 0,0,0 10,10,0 5",
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ExportAll {OUT}/part.obj"
+   },
+   "answer": "Yes"
+  },
+  "SelAll",
+  "Delete"
+ ],
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Mesh",
+    "size": [
+     10,
+     10,
+     5
+    ],
+    "tol": 0.01
+   }
+  ],
+  "count": [
+   1,
+   2
+  ]
+ },
+ "reference": [
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "Import {OUT}/part.obj"
+   }
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "street-wall-screen-top",
+  "index": 3,
+  "name": "Street wall with a lattice top",
+  "name_zh": "墙顶花格的临街围墙",
+  "what": "Runs a solid wall along the street with its upper part a lattice of square cells in the same material.",
+  "what_zh": "临街一道实墙，上段换成同材同色的方格花格，透气透光但看不进去。",
+  "found_by": {
+    "effect": [
+      "临街一道实墙，上半段换成镂空砖花格",
+      "透一点光、透气，但看不进去",
+      "a street wall whose top is a brick lattice",
+      "air and a little light through the wall, no views in",
+      "围墙比屋顶还高，从街上只看到墙和门",
+      "a wall higher than the roof, only a wall and a door from the street"
+    ],
+    "situation": [
+      "临街住宅或院落",
+      "炎热气候需要通风",
+      "a house or courtyard on a street",
+      "a hot climate that needs cross air"
+    ],
+    "problem": [
+      "临街要私密，又不想要一堵死墙",
+      "privacy from the street without a dead wall"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "cluster",
+      "house",
+      "courtyard"
+    ],
+    "storeys": [
+      1,
+      3
+    ],
+    "climate": [
+      "hot",
+      "hot-dry"
+    ],
+    "site": [
+      "street",
+      "plot"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "plan.group_enclosure": "wall",
+        "plan.group_screen": [
+          0.35,
+          0.45
+        ],
+        "plan.group_screen_cell": [
+          0.18,
+          0.22
+        ]
+      }
+    }
+  ],
+  "fixed": [
+    "实墙和花格同材同色",
+    "花格只在墙顶，下段始终是实墙",
+    "wall and lattice in one material and colour",
+    "the lower part always solid"
+  ],
+  "pairs_with": [
+    "heavy-boxes-light-pavilion"
+  ],
+  "conflicts_with": [],
+  "check": [],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "wall_plates.screen_top",
+      "what": "a lattice top on a free wall plate (only the group's enclosing wall has one now)",
+      "cases": 1
+    },
+    {
+      "op": "group_enclosure.cover",
+      "what": "a roof over one side of the walled yard only, the wall rising over it (the yard as a room)",
+      "cases": 1
+    }
+  ],
+  "workaround": "Only the enclosure wall of a group of masses takes the lattice top; on one mass, use wall plates without it.",
+  "workaround_zh": "现在只有多体块组团的围墙能做花格墙顶；单个体块时只能用不带花格的墙片。",
+  "cases": [
+    {
+      "name": "Almajara House",
+      "architects": "Annona",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189575/almajara-house-annona",
+      "learned": "About six tenths solid wall, four tenths lattice of small square cells on top, the same render: private yet breathing."
+    },
+    {
+      "name": "VyD Pavilion",
+      "architects": "ENNE Arquitectura",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1185865/vyd-pavilion-enne-arquitectura",
+      "learned": "The variant without a lattice: a brick wall round a yard that is the room, rising a little over the roof that covers one side."
+    },
+    {
+      "name": "Umoya Boutique Hotel",
+      "architects": "SkreinStudios",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1030531/umoya-boutique-hotel-skreinstudios",
+      "learned": "A white wall round a few pitched wings and their yard, the wall the street front."
+    }
+  ]
+}

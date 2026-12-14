@@ -1,0 +1,129 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "repousse",
+ "about": {
+  "name": "Repoussé and chasing",
+  "name_zh": "錾刻（锤揲）",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "techniques",
+  "region": "worldwide; China, Persia, Europe",
+  "aliases": [
+   "repousse",
+   "chasing",
+   "repoussé",
+   "錾刻",
+   "锤揲",
+   "錾花"
+  ],
+  "summary": "A closed sheet pushed up from behind into smooth raised leaves and bosses round a central boss.",
+  "summary_zh": "一张闭合的金属片从背面敲起，形成光滑鼓起的叶片和凸包，中间一个大凸包。",
+  "features": [
+   "smooth raised domes and leaves cover the face",
+   "a closed sheet, no openings",
+   "no beads, no wire",
+   "big soft relief, not small detail"
+  ],
+  "features_zh": [
+   "光滑鼓起的叶片和凸包盖满正面",
+   "闭合的片，没有镂空",
+   "没有珠也没有丝",
+   "大的软起伏，不是细小的细节"
+  ],
+  "principles": [
+   "Push the sheet up from behind, then define from the front.",
+   "The relief is soft and continuous: leaves, petals, bosses."
+  ],
+  "references": [
+   "Chinese zanke (chasing) and repoussé traditions in silver and gold (references only)"
+  ],
+  "keywords": [
+   "repousse",
+   "chasing",
+   "relief",
+   "boss",
+   "錾刻",
+   "锤揲",
+   "浮雕"
+  ],
+  "related": [
+   "granulation",
+   "inlay"
+  ],
+  "differs_from": [
+   "against granulation: a few big smooth domes, not many tiny beads",
+   "against inlay: raised high, not flat with flush lines",
+   "against pierced: closed",
+   "against cn-chasing: high smooth domes on a plain ground; not low relief on a punched ring ground"
+  ],
+  "differs_from_zh": [
+   "对炸珠：几个大而光的鼓包，不是很多小珠",
+   "对金银错：凸得高，不是平的、带齐平的线",
+   "对镂空：封闭",
+   "对錾刻：光底上高而光的鼓包；不是鱼子地上的浅浮雕"
+  ],
+  "principles_zh": [
+   "从背面把片顶起来，再从正面修出形。",
+   "浮雕柔和连续：叶、花瓣、鼓包。"
+  ],
+  "typical": [
+   "bangles, plaques and pendants 20-60 mm; sheet 0.6-1 mm, domes 0.8-2 mm high"
+  ],
+  "typical_zh": [
+   "20–60 毫米的手镯、牌和吊坠；片厚 0.6–1 毫米，鼓包高 0.8–2 毫米"
+  ],
+  "materials": [
+   "silver and gold sheet; pitch-backed while worked"
+  ],
+  "materials_zh": [
+   "银片、金片；加工时背面垫胶"
+  ]
+ },
+ "piece": {
+  "metal": "Ag925"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "cushion",
+    "thickness": 0.8,
+    "size": 0.95
+   },
+   {
+    "move": "domes",
+    "pattern": "flower",
+    "count": 6,
+    "height": 1.0
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "relief_share",
+    "min": 0.3,
+    "what": "raised relief covers at least three tenths of the face",
+    "what_zh": "鼓起的浮雕占正面 ≥ 3/10"
+   },
+   {
+    "measure": "bead_share",
+    "max": 0.02,
+    "what": "no beads",
+    "what_zh": "没有珠"
+   },
+   {
+    "measure": "wire_share",
+    "max": 0.02,
+    "what": "no wire",
+    "what_zh": "没有丝"
+   },
+   {
+    "measure": "open_share",
+    "max": 0.1,
+    "what": "a closed sheet",
+    "what_zh": "闭合的片"
+   }
+  ]
+ }
+}

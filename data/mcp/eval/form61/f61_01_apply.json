@@ -1,0 +1,33 @@
+{
+ "id": "f61_01_apply",
+ "category": "form61",
+ "source": "card 61D (docs/commands/batch61_form_styles.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。实体 1 是一个 120 × 40 × 24 的长方块。把它做成硬表面，像工业产品那样克制：少而准的分缝、转角大圆角往下一级级变小、一块凹进面板。做完看一眼，告诉我它的判据过了几条。",
+ "setup": [
+  "Box 0,0,0 120,40,0 24"
+ ],
+ "reference": [
+  {
+   "tool": "find_styles",
+   "args": {
+    "kind": "form",
+    "query": "做成硬表面，像工业产品那样克制"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "form_style",
+    "id": 1,
+    "style": "restrained-industrial"
+   }
+  }
+ ]
+}

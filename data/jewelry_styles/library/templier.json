@@ -1,0 +1,115 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "templier",
+ "parent": "art-deco",
+ "about": {
+  "name": "After Raymond Templier (principles)",
+  "name_zh": "参考 Raymond Templier（原则）",
+  "kind": "style",
+  "group": "designers",
+  "period": "1925-1940",
+  "region": "France",
+  "aliases": [
+   "templier",
+   "raymond templier",
+   "machine age",
+   "坦普利耶"
+  ],
+  "summary": "The machine-age principles Raymond Templier wrote about, not his pieces: flat planes of white metal set against black at different heights, composed off-centre like a modern painting, stones only as a thin line of light.",
+  "summary_zh": "取 Raymond Templier 写过的机器时代原则，不取他的作品：白金属的平面和黑色的面在不同高度上对比，偏心构图像现代画，石头只是一道细光线。",
+  "features": [
+   "flat rectangular planes overlapping at different heights",
+   "off-centre, asymmetric composition",
+   "black against white metal (onyx, enamel or lacquer)",
+   "stones as one thin straight line, no centre stone"
+  ],
+  "features_zh": [
+   "长方的平面在不同高度上交叠",
+   "偏心、不对称的构图",
+   "白金属对黑色（缟玛瑙、珐琅或漆）",
+   "石头是一道细直线，没有主石"
+  ],
+  "principles": [
+   "The jewel follows the age of machines and speed: clean planes, straight lines, no ornament for its own sake.",
+   "Balance by weight, not by mirror symmetry."
+  ],
+  "principles_zh": [
+   "首饰跟着机器和速度的时代：干净的面、直线，不为装饰而装饰。",
+   "靠分量平衡，不靠镜像对称。"
+  ],
+  "references": [
+   "Raymond Templier (1891-1968), French modernist jeweller: his published views on the machine age (reference only; no piece reproduced)"
+  ],
+  "keywords": [
+   "templier",
+   "modernist",
+   "machine age",
+   "planes",
+   "onyx",
+   "asymmetric",
+   "装饰艺术",
+   "现代主义",
+   "平面"
+  ],
+  "related": [
+   "art-deco",
+   "retro"
+  ],
+  "differs_from": [
+   "against art-deco: asymmetric overlapping planes with black, a single line of stones; not mirror-symmetric tiers with a step-cut centre and calibre frame",
+   "against belperron: flat hard planes, polished, black and white; not a matt swelling gold mass"
+  ],
+  "differs_from_zh": [
+   "对装饰艺术：不对称的交叠平面加黑色，一道石线；不是镜像对称的台阶、阶梯切主石和槽镶边框",
+   "对 Belperron：平而硬的面，抛光，黑白；不是哑光鼓起的金块"
+  ],
+  "typical": [
+   "brooches and clips 40-60 mm, wide rings, cigarette-case-like bracelets; plates 1-1.5 mm, tier steps 0.6-1 mm"
+  ],
+  "typical_zh": [
+   "40–60 毫米的胸针和夹、宽戒、烟盒般的手镯；板 1–1.5 毫米，层差 0.6–1 毫米"
+  ],
+  "materials": [
+   "platinum and white gold, polished; black onyx, black enamel or lacquer; small round and baguette diamonds"
+  ],
+  "materials_zh": [
+   "铂金和白金，抛光；黑缟玛瑙、黑珐琅或漆；小圆钻和长阶梯钻"
+  ]
+ },
+ "piece": {
+  "metal": "Pt950"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "planes",
+    "count": 3,
+    "height": 0.7,
+    "black": 1,
+    "size": 1.0
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "straight_share",
+    "min": 0.88,
+    "what": "mostly flat faces (at least 0.88)",
+    "what_zh": "多为平面（≥ 0.88）"
+   },
+   {
+    "measure": "stone_count",
+    "max": 7,
+    "what": "at most 7 stones",
+    "what_zh": "最多 7 颗石头"
+   },
+   {
+    "measure": "tiers",
+    "min": 3,
+    "what": "built in at least 3 flat levels",
+    "what_zh": "至少 3 层平台"
+   }
+  ]
+ }
+}

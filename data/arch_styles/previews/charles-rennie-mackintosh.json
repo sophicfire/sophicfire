@@ -1,0 +1,15 @@
+{
+ "id": "charles-rennie-mackintosh",
+ "hash": "8bbe6345f930df27",
+ "name": "Charles Rennie Mackintosh",
+ "name_zh": "查尔斯·雷尼·麦金托什",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "opening_density: 5.56, allows at most 2.5 (3.06 over)"
+ ],
+ "fit": "style_fit charles-rennie-mackintosh: 3 of 4 pass\n  pass roof_pitch 55 (at least 40) - a steep roof\n  pass window_ratio 0.038 (at most 0.2) - plain walls, few windows\n  pass wall_thickness 0.55 (at least 0.45) - thick roughcast walls\n  FAIL opening_density 5.56 (at most 2.5) - few windows; 5.56, allows at most 2.5 (3.06 over)\n",
+ "seconds": 0.01
+}

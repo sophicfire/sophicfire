@@ -1,0 +1,109 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "piston-era",
+ "about": {
+  "name": "Piston era",
+  "name_zh": "活塞时代",
+  "family": "language",
+  "group": "air-period",
+  "aliases": [
+   "propeller era",
+   "螺旋桨时代"
+  ],
+  "period": "1930s-1950s",
+  "region": "global",
+  "summary": "Straight, unswept tapered wings, a blunt round nose cowling a radial engine, a short stout fuselage.",
+  "summary_zh": "平直不后掠的梯形翼，圆钝的机头罩着星形发动机，粗短的机身。",
+  "principles": [
+   "the propeller pulls at low speed: no sweep is needed",
+   "the engine and its cooling shape the nose",
+   "sturdy and simple to build"
+  ],
+  "principles_zh": [
+   "螺旋桨在低速拉：不需要后掠",
+   "发动机和散热决定机头",
+   "结实、好造"
+  ],
+  "features": [
+   "wings straight, sweep under 5 degrees",
+   "a blunt round nose",
+   "a moderate aspect ratio",
+   "no winglets"
+  ],
+  "features_zh": [
+   "机翼平直，后掠小于 5 度",
+   "圆钝的机头",
+   "中等的展弦比",
+   "没有翼梢小翼"
+  ],
+  "differs_from": [
+   "against composite-era: blunt nose and straight short wings, no winglets, no long slender wing"
+  ],
+  "differs_from_zh": [
+   "对复合材料时代：钝机头、平直短翼，没有翼梢小翼、没有细长翼"
+  ],
+  "keywords": [
+   "piston",
+   "propeller",
+   "radial",
+   "1940s",
+   "活塞",
+   "螺旋桨"
+  ],
+  "references": [],
+  "test": "light-aircraft",
+  "test_zh": "light-aircraft"
+ },
+ "language": {
+  "applies": [
+   "airliner",
+   "business-jet",
+   "light-aircraft",
+   "glider"
+  ],
+  "test": [
+   "light-aircraft"
+  ],
+  "signature": "straight_wing",
+  "moves": [
+   {
+    "move": "straight_wing"
+   },
+   {
+    "move": "blunt_nose"
+   },
+   {
+    "move": "high_aspect_wing",
+    "amount": -0.6
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "sweep",
+    "max": 5,
+    "what": "straight wings",
+    "what_zh": "机翼平直"
+   },
+   {
+    "measure": "nose_bluntness",
+    "min": 0.8,
+    "what": "a blunt round nose",
+    "what_zh": "圆钝的机头"
+   },
+   {
+    "measure": "winglets",
+    "max": 0,
+    "what": "no winglets",
+    "what_zh": "没有翼梢小翼"
+   },
+   {
+    "measure": "aspect_ratio",
+    "max": 8,
+    "what": "a moderate aspect ratio",
+    "what_zh": "中等的展弦比"
+   }
+  ]
+ }
+}

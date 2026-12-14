@@ -1,0 +1,20 @@
+{
+ "id": "c50_04_host_deform",
+ "category": "comp50",
+ "source": "card 50D (docs/commands/batch50_components.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": ["run_script", "run_code"],
+ "prompt": "模型是毫米。模型里有一个 20 × 10 × 9 米的体块（id 1），南立面上挂着 3 扇窗（构件）。把体块往北加深到 16 米（南面不动）、加高到 12 米，体块还是 id 1。窗要留在原来的位置：离左角的距离和离地高度都不变，还开在南立面上。",
+ "setup": [
+  "Box 0,0,0 20000,10000,0 9000",
+  "PlaceComponent Type=arch-window Host=1 Mode=Facade Corner=0 S=3000 Z=3900 Width=1500 Height=1600",
+  "PlaceComponent Type=arch-window Host=1 Mode=Facade Corner=0 S=9000 Z=3900 Width=1500 Height=1600",
+  "PlaceComponent Type=arch-window Host=1 Mode=Facade Corner=0 S=15000 Z=3900 Width=1500 Height=1600"
+ ],
+ "reference": [
+  {"tool": "select", "args": {"ids": [1]}},
+  {"tool": "run_command", "args": {"command": "ScaleNU 0,0,0 1,1.6,1.3333333333333333"}}
+ ]
+}

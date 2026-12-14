@@ -1,0 +1,107 @@
+{
+  "id": "arcade-classical",
+  "kind": "arcade",
+  "family": "classical",
+  "name": "Arcade (loggia)",
+  "name_zh": "券廊",
+  "describe": "A loggia: round arches on columns, archivolts; the module is the column's width.",
+  "describe_zh": "券廊：柱上一串半圆拱，带拱边线脚；模数 = 柱宽。",
+  "aliases": [
+    "arcade",
+    "loggia",
+    "券廊"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 600,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "arch": {
+      "type": "choice",
+      "choices": [
+        "semicircular",
+        "equilateral",
+        "lancet",
+        "drop",
+        "segmental",
+        "three-centred",
+        "five-centred",
+        "ogee",
+        "tudor",
+        "horseshoe"
+      ],
+      "default": "semicircular",
+      "what": "the arch"
+    },
+    "bays": {
+      "type": "integer",
+      "default": 5,
+      "what": "arches"
+    },
+    "span": {
+      "type": "number",
+      "default": 5,
+      "what": "each arch's span"
+    },
+    "pier": {
+      "type": "number",
+      "default": 1,
+      "what": "a pier's (or column's) width"
+    },
+    "spring": {
+      "type": "number",
+      "default": 6,
+      "what": "the springing's height"
+    },
+    "rise": {
+      "type": "number",
+      "default": 0,
+      "what": "the arch's rise (0: the type's)"
+    },
+    "depth": {
+      "type": "number",
+      "default": 1.4,
+      "what": "its thickness"
+    },
+    "support": {
+      "type": "choice",
+      "choices": [
+        "pier",
+        "column"
+      ],
+      "default": "column",
+      "what": "on piers or columns"
+    },
+    "archivolt": {
+      "type": "number",
+      "default": 0.35,
+      "what": "the band round each arch"
+    },
+    "blind": {
+      "type": "boolean",
+      "default": false,
+      "what": "a blind arcade"
+    }
+  },
+  "instance": [
+    "bays"
+  ],
+  "recipe": {
+    "builder": "style.arcade",
+    "args": {
+      "arch": "$arch",
+      "bays": "$bays",
+      "span": "$span",
+      "pier": "$pier",
+      "spring": "$spring",
+      "rise": "$rise",
+      "depth": "$depth",
+      "support": "$support",
+      "archivolt": "$archivolt",
+      "blind": "$blind"
+    }
+  }
+}

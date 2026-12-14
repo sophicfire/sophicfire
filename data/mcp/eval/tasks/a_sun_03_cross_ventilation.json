@@ -1,0 +1,147 @@
+{
+ "id": "a_sun_03_cross_ventilation",
+ "judgement": true,
+ "prompt": "A row of three flats, side by side along X, the plan running from y 0 (south) to y 9400 (north): each flat one room 5000 wide and 9000 deep inside; outer walls and the walls between flats 200 thick, all one closed solid 3000 high on z 0. Model each room as its own closed box named 'Room <name>' (for example 'Room Living'), filling the room's clear floor area from its floor up to its ceiling. Name them 'Room Flat 1' to 'Room Flat 3', 3000 high on z 0. Every flat must be cross-ventilated: windows (at least 1200 wide, sill 900) in both its south wall and its north wall. Openings are rectangular holes cut right through the wall solid (a door from the floor up, a window above a sill).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "label": "three flats 5000 x 9000",
+    "name_matches": "^room flat",
+    "size_range": [
+     [
+      4999,
+      5001
+     ],
+     [
+      8999,
+      9001
+     ],
+     [
+      2999,
+      3001
+     ]
+    ],
+    "count": 3
+   }
+  ],
+  "cross_vent": [
+   {
+    "label": "every flat open to both north and south",
+    "rooms": {
+     "name_matches": "^room\\b"
+    },
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "count": 3
+   }
+  ],
+  "openings": [
+   {
+    "label": "windows at least 1200 wide, sill 900",
+    "walls": {
+     "kind": "Brep",
+     "openings_count": [
+      1,
+      null
+     ]
+    },
+    "where": {
+     "door": false,
+     "width": [
+      1200,
+      null
+     ],
+     "sill": [
+      899,
+      901
+     ]
+    },
+    "count": [
+     6,
+     null
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 15800,9400,0 3000",
+  "Box 200,200,-10 5200,9200,-10 3020",
+  "Box 5400,200,-10 10400,9200,-10 3020",
+  "Box 10600,200,-10 15600,9200,-10 3020",
+  "Box 1700,-10,900 3500,210,900 1400",
+  "Box 6900,-10,900 8700,210,900 1400",
+  "Box 12100,-10,900 13900,210,900 1400",
+  "Box 2000,9190,900 3200,9410,900 1200",
+  "Box 7200,9190,900 8400,9410,900 1200",
+  "Box 12400,9190,900 13600,9410,900 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 200,200,0 5200,9200,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 12,
+    "name": "Room Flat 1"
+   }
+  },
+  "Box 5400,200,0 10400,9200,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 13,
+    "name": "Room Flat 2"
+   }
+  },
+  "Box 10600,200,0 15600,9200,0 3000",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 14,
+    "name": "Room Flat 3"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

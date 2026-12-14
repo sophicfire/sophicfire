@@ -1,0 +1,100 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes. A modern parent.",
+  "id": "barbara-hepworth",
+  "parent": "neutral",
+  "about": {
+    "name": "Barbara Hepworth: upright form, one clean opening",
+    "name_zh": "芭芭拉·赫普沃斯：立起的形，一个干净的洞",
+    "aliases": ["Hepworth", "赫普沃斯", "pierced upright", "立起的穿孔形", "Barbara Hepworth", "芭芭拉·赫普沃斯"],
+    "family": "sculpture",
+    "period": "1930s-1970s (modern)",
+    "region": "Britain",
+    "summary": "A thin upright slab, wide in front and thin from the side, opened by one clean round hole through its face with strings drawn taut across it; edges round, faces taut.",
+    "summary_zh": "一块立着的薄板，正面宽、侧面薄，正面一个干净的圆洞前后贯通，洞里拉着张紧的弦；边圆、面绷。",
+    "features": [
+      "upright and thin: a standing slab, wide in front and thin from the side",
+      "one clean round hole right through its face",
+      "strings drawn taut across the hole",
+      "edges rounded, faces taut",
+      "symmetric about its upright middle"
+    ],
+    "features_zh": [
+      "立着、薄：一块站立的板，正面宽、侧面薄",
+      "正面中间一个干净的圆洞前后贯通",
+      "洞里拉着一排张紧的弦",
+      "边圆，面绷",
+      "以竖向的中线对称"
+    ],
+    "principles": [
+      "The form stands: it is upright like a person in a landscape, and taller than it is wide.",
+      "One opening, placed with care, often near the middle: the hole is a second form inside the first, with the light inside it.",
+      "Taut, nearly geometric surfaces: smoother and more symmetrical than a carved landscape; the curves are pulled tight.",
+      "Inside and outside are both finished: the hole's walls are worked as carefully as the outside (often a different colour or finish).",
+      "Strings across the opening make the space visible: lines of tension between two walls, fanning or crossing."
+    ],
+    "references": ["Barbara Hepworth"],
+    "keywords": ["sculpture", "modern", "upright", "pierced", "hole", "strings", "taut", "stone", "雕塑", "现代", "立起", "穿孔", "弦", "绷紧", "石"],
+    "related": ["henry-moore", "pierced-mass", "mirror-void", "constantin-brancusi", "line-net"],
+    "differs_from": [
+      "against henry-moore: one opening in a thin upright slab, taut and symmetrical; Moore's masses recline, bend and open in several places.",
+      "against mirror-void: the opening goes right through a thin slab and one looks through it; the mirror void is a blind hollow in a pebble.",
+      "against constantin-brancusi: a thin slab with a hole and strings; Brancusi's form is one closed round column tapering up.",
+      "against line-net: lines are only an accent across a solid's opening; the net is made of lines alone."
+    ],
+    "works": [
+      {"name": "Pierced and strung forms (series, 1930s-1960s)", "by": "Barbara Hepworth", "features": ["one hole through a carved block, its inside painted or polished", "strings stretched across the hole"]},
+      {"name": "Upright single forms (series)", "by": "Barbara Hepworth", "features": ["a standing slab-like form with one opening, read like a figure in a landscape"]}
+    ],
+    "sources": [
+      "the sculptor's published statements on carving, the pierced form and landscape (public texts)",
+      "monographs and exhibition catalogues on British modern sculpture"
+    ]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [1.6, 1.15, 0.42],
+    "direction": "vertical",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "slab"},
+      {"op": "stand", "name": "upright"},
+      {"op": "hole", "name": "opening", "axis": "short", "size": 0.55, "note": "one clean hole through the thin side"},
+      {"op": "fillet", "name": "taut", "on": "all", "tier": 1},
+      {"op": "strings", "name": "strings", "axis": "short", "count": 9, "width": 0.015, "optional": true}
+    ]
+  },
+  "edges": {
+    "hard_share": 0,
+    "kind": "fillet",
+    "tiers": 1,
+    "first": 0.22,
+    "ratio": 0.5,
+    "min_radius": 0.1,
+    "continuity": "G1"
+  },
+  "seams": {
+    "density": "none",
+    "zone": "none"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "satin",
+    "texture": "carved",
+    "colour": "#cfc6b4",
+    "prompt": "pale carved stone or bronze, the inside of the opening painted a soft white or blue, taut strings catching the light, garden light"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "through_holes", "min": 1, "max": 1, "what": "one clean hole", "what_zh": "一个干净的洞"},
+      {"measure": "upright", "min": 1.2, "what": "upright", "what_zh": "立着"},
+      {"measure": "flatness", "min": 2, "what": "a thin slab", "what_zh": "薄板"},
+      {"measure": "hard_edge_share", "max": 0.12, "what": "edges rounded", "what_zh": "边圆"}
+    ]
+  }
+}

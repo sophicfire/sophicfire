@@ -1,0 +1,313 @@
+{
+ "id": "o_asm_03_bolt_stack",
+ "category": "parts",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "Two plates lie stacked (z 0..10 and 10..20), each with a 9 mm hole on one vertical axis. Bolt them together with separate closed solids: an M8 bolt as one solid (a round shank 8 across through both holes, sticking out at least 5 below the bottom plate, and a hexagonal head 13 across the flats and 5.3 high resting on the top plate) and a hexagonal nut (13 across the flats, 6.5 high, with an 8 mm hole) on the shank, tight under the bottom plate. The plates stay as they are, and nothing overlaps.",
+ "setup": [
+  "Box 0,0,0 60,40,0 10",
+  "Box 0,0,10 60,40,10 10",
+  "RoundHole Diameter=9 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     20,
+     20
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     20,
+     10
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 4,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "bottom plate",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     10
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 23363.82748764807,
+     "rel": 0.002
+    }
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "top plate",
+    "min": [
+     0,
+     0,
+     10
+    ],
+    "size": [
+     60,
+     40,
+     10
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 23363.82748764807,
+     "rel": 0.002
+    }
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "bolt",
+    "max_range": [
+     null,
+     null,
+     [
+      25.29,
+      25.31
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      null,
+      -5
+     ]
+    ],
+    "size_sorted_range": [
+     [
+      12.95,
+      13.05
+     ],
+     [
+      14.95,
+      15.06
+     ],
+     [
+      30.3,
+      null
+     ]
+    ],
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 4,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       30,
+       20,
+       null
+      ],
+      "tol": 0.01,
+      "label": "shank r 4 on the holes' axis"
+     }
+    ]
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "nut",
+    "max_range": [
+     null,
+     null,
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "size_sorted_range": [
+     [
+      6.49,
+      6.51
+     ],
+     [
+      12.95,
+      13.05
+     ],
+     [
+      14.95,
+      15.06
+     ]
+    ],
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 4,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       30,
+       20,
+       null
+      ],
+      "tol": 0.01,
+      "label": "nut hole r 4 on the axis"
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   {
+    "label": "head on the top plate",
+    "a": {
+     "max_range": [
+      null,
+      null,
+      [
+       25.29,
+       25.31
+      ]
+     ]
+    },
+    "b": {
+     "min": [
+      0,
+      0,
+      10
+     ],
+     "size": [
+      60,
+      40,
+      10
+     ],
+     "tol": 0.01
+    },
+    "state": "touch"
+   },
+   {
+    "label": "nut under the bottom plate",
+    "a": {
+     "max_range": [
+      null,
+      null,
+      [
+       -0.01,
+       0.01
+      ]
+     ]
+    },
+    "b": {
+     "min": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      60,
+      40,
+      10
+     ],
+     "tol": 0.01
+    },
+    "state": "touch"
+   }
+  ],
+  "no_overlap": {
+   "volume": 0.5
+  }
+ },
+ "reference": [
+  "Cylinder 30,20,-12 4 32",
+  "Polygon NumSides=6 30,20,20 37.505553,20,20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 5.3",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     5
+    ]
+   }
+  },
+  "BooleanUnion",
+  "Polygon NumSides=6 30,20,-6.5 37.505553,20,-6.5",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 6.5",
+  "Cylinder 30,20,-10 4 15",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     8
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     9
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

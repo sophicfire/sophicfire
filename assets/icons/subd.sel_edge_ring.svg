@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelEdgeRing (selection group): a grey tube with short yellow edges side by side all round it, an ink arrow cursor -->
+  <path d="M2 5 A7 2 0 0 1 16 5 V17 A7 2 0 0 1 2 17 Z" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/><path d="M2 5 A7 2 0 0 0 16 5" fill="none" stroke="#8A9099" stroke-width="1.1"/><path d="M4 9.5 V14.5 M9 10.8 V15.8 M14 9.5 V14.5" fill="none" stroke="#F2C200" stroke-width="2.6" stroke-linecap="round"/><path d="M14 13 L14 22 L16.4 19.6 L18.4 23 L19.8 22.2 L17.8 18.8 L21 18.6 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

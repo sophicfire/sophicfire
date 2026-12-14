@@ -1,0 +1,205 @@
+{
+ "id": "i_prod_06_grille_holes",
+ "category": "product",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The speaker's top panel in the model is 80 x 60 x 3 from the origin. Drill a grille through it: 12 holes of diameter 4 in 3 rows of 4, 10 apart both ways (centre to centre), the grid centred on the panel. One solid.",
+ "setup": [
+  "Box 0,0,0 80,60,0 3",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     80,
+     60,
+     3
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 13947.6107,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "count": 12,
+      "label": "12 d4 holes"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       null,
+       30,
+       null
+      ],
+      "count": 4,
+      "tol": 0.05,
+      "row": {
+       "spacing": {
+        "value": 10,
+        "tol": 0.05
+       },
+       "axis": "x"
+      },
+      "label": "middle row: 4 on y 30, 10 apart"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       25,
+       null,
+       null
+      ],
+      "count": 3,
+      "tol": 0.05,
+      "row": {
+       "spacing": {
+        "value": 10,
+        "tol": 0.05
+       },
+       "axis": "y"
+      },
+      "label": "first column: 3 on x 25, 10 apart"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       25,
+       20,
+       1.5
+      ],
+      "tol": 0.05,
+      "label": "a corner hole at 25,20 (grid centred)"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       55,
+       40,
+       1.5
+      ],
+      "tol": 0.05,
+      "label": "the opposite corner at 55,40"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 25,20,-1 2 5",
+  "Cylinder 35,20,-1 2 5",
+  "Cylinder 45,20,-1 2 5",
+  "Cylinder 55,20,-1 2 5",
+  "Cylinder 25,30,-1 2 5",
+  "Cylinder 35,30,-1 2 5",
+  "Cylinder 45,30,-1 2 5",
+  "Cylinder 55,30,-1 2 5",
+  "Cylinder 25,40,-1 2 5",
+  "Cylinder 35,40,-1 2 5",
+  "Cylinder 45,40,-1 2 5",
+  "Cylinder 55,40,-1 2 5",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "const panel = dn.objects({kind: '*'})[0];\nconst holes = [];\nfor (const y of [20, 30, 40]) for (const x of [25, 35, 45, 55]) holes.push(dn.cylinder([x, y, -1], 2, 5));\nconst p = dn.difference(panel, holes);\nreturn dn.get(p).volume;"
+   }
+  }
+ ]
+}

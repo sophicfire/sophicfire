@@ -1,0 +1,331 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "kenzo-tange",
+  "parent": "brutalism",
+  "about": {
+    "name": "Kenzo Tange",
+    "name_zh": "丹下健三",
+    "aliases": [
+      "Tange",
+      "Tange Kenzō",
+      "Kenzō Tange",
+      "丹下",
+      "丹下健三"
+    ],
+    "period": "1949-1991",
+    "region": "Japan",
+    "summary": "Concrete post and beam frames read like a Japanese timber temple: exposed beam ends, balcony rails as horizontal bands on every floor, the whole raised on pilotis; later cylindrical cores with bridges and great suspended roofs.",
+    "summary_zh": "混凝土梁柱框架读起来像日本木构寺院：外露的梁头，每层的阳台栏板成为水平带，整体架空在柱子上；后期是圆筒核心筒加连桥，以及巨大的悬索屋顶。",
+    "principles": [
+      "Japanese tradition in concrete: posts, beams and rafters expressed as in a timber frame, not copied in shape.",
+      "Lift the building on pilotis to open a public ground and an axis to a monument.",
+      "Structure as symbol: cores, bridges and suspended roofs show how the city could grow.",
+      "Function, structure and symbol together, with no part left purely decorative."
+    ],
+    "architects": [
+      "Kenzo Tange",
+      "Tange Laboratory"
+    ],
+    "keywords": [
+      "tange",
+      "kenzo tange",
+      "丹下健三",
+      "hiroshima peace memorial",
+      "yoyogi",
+      "kagawa prefectural office",
+      "广岛和平纪念馆",
+      "代代木体育馆",
+      "香川县厅舍"
+    ],
+    "related": [
+      "brutalism",
+      "metabolism",
+      "japanese-temple",
+      "kunio-maekawa"
+    ],
+    "works": [
+      {
+        "name": "Hiroshima Peace Memorial Museum",
+        "year": "1955",
+        "place": "Hiroshima",
+        "features": [
+          "A long low hall on tall concrete pilotis with vertical concrete louvres, set on an axis through an arch to the ruined dome"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 0
+              }
+            ]
+          },
+          "elements": {
+            "list": [
+              "pilotis",
+              "brise-soleil"
+            ]
+          },
+          "proportion": {
+            "ground_height": 6.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "lifted on pilotis over a public ground",
+                "storeys": 1,
+                "depth": 3
+              },
+              {
+                "op": "floor_ledges",
+                "name": "paired beam and balcony bands",
+                "depth": 1.4,
+                "thickness": 0.45
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "beam ends like rafters",
+                "mode": "fins",
+                "spacing": 1.5,
+                "depth": 0.6,
+                "width": 0.25,
+                "levels": "upper"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kagawa Prefectural Office",
+        "year": "1958",
+        "place": "Takamatsu",
+        "features": [
+          "A tower whose concrete beams and balcony rails make paired horizontal bands on every floor, beam ends showing like rafters, over a lifted podium"
+        ],
+        "overrides": {
+          "elements": {
+            "balconies": "all",
+            "balcony_depth": 1.4
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "lifted on pilotis over a public ground",
+                "storeys": 1,
+                "depth": 3
+              },
+              {
+                "op": "floor_ledges",
+                "name": "paired beam and balcony bands",
+                "depth": 1.4,
+                "thickness": 0.45
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "beam ends like rafters",
+                "mode": "fins",
+                "spacing": 1.5,
+                "depth": 0.6,
+                "width": 0.25,
+                "levels": "upper"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "St. Mary's Cathedral",
+        "year": "1964",
+        "place": "Tokyo",
+        "features": [
+          "Eight hyperbolic-paraboloid walls rising to a cross of skylights, clad in stainless steel"
+        ]
+      },
+      {
+        "name": "Yoyogi National Gymnasium",
+        "year": "1964",
+        "place": "Tokyo",
+        "features": [
+          "Two arenas under suspended roofs hung from cables between concrete masts, curling into spirals like shells"
+        ]
+      },
+      {
+        "name": "Yamanashi Press and Broadcasting Center",
+        "year": "1966",
+        "place": "Kofu",
+        "features": [
+          "Round concrete shaft cores standing in a grid, office floors spanning between them as bridges, gaps left for growth"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 2,
+                "shift": 2.0
+              }
+            ]
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.6
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "lifted on pilotis over a public ground",
+                "storeys": 1,
+                "depth": 3
+              },
+              {
+                "op": "floor_ledges",
+                "name": "paired beam and balcony bands",
+                "depth": 1.4,
+                "thickness": 0.45
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "beam ends like rafters",
+                "mode": "fins",
+                "spacing": 1.5,
+                "depth": 0.6,
+                "width": 0.25,
+                "levels": "upper"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Kenzo Tange's own published writings and interviews (principles only)",
+      "Histories of post-war Japanese architecture (principles only)"
+    ],
+    "differs": "A concrete post-and-beam frame read like a timber temple: lifted on pilotis, balcony and beam bands on every floor with beam ends showing; Maekawa sits low with brown tile walls and one deep eave, Kikutake lifts one huge mass on a few giant legs.",
+    "differs_zh": "混凝土梁柱框架读起来像木构寺庙：架空柱抬起来，每层是梁和阳台的横带，梁头露出来；前川国男是低低地坐在地上、褐色面砖墙、一道深檐，菊竹清训是几根巨腿抬一个大体量。"
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 5.5,
+    "typical_height": 3.4
+  },
+  "massing": {
+    "top": "overhang",
+    "top_depth": 3.0,
+    "top_storeys": 2,
+    "ops": [
+      {
+        "op": "pilotis",
+        "storeys": 1,
+        "depth": 3.0
+      }
+    ]
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.5,
+    "corners": "solid",
+    "ends": "solid"
+  },
+  "elements": {
+    "balconies": "all",
+    "balcony_depth": 1.2,
+    "column": 1.0,
+    "list": [
+      "pilotis",
+      "cantilever-slab",
+      "board-marked-concrete"
+    ],
+    "_gaps": [
+      "exposed beam ends like rafters",
+      "suspension roofs",
+      "cylindrical service cores with bridging floors"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "balcony": {
+      "name": "raw concrete rails",
+      "colour": "#908c84"
+    },
+    "prompt": "a concrete post and beam frame with exposed beam ends and balcony rails as bands on every floor, raised on pilotis over an open plaza, Japanese pines, soft overcast light",
+    "wall": {
+      "name": "raw board-marked concrete",
+      "colour": "#9a968e"
+    },
+    "column": {
+      "name": "raw concrete",
+      "colour": "#8f8b84"
+    }
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "pilotis",
+        "min": 0.4,
+        "what": "lifted on pilotis",
+        "what_zh": "架空柱抬起"
+      },
+      {
+        "measure": "cantilever",
+        "min": 1,
+        "what": "beam and balcony bands stand out",
+        "what_zh": "梁和阳台的带挑出"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "the frame's columns show",
+        "what_zh": "框架柱露出来"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof slab on top",
+        "what_zh": "平顶"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 6,
+    "storeys_min": 2,
+    "storeys_max": 20,
+    "size_min": 15,
+    "size_max": 100,
+    "what": "civic buildings of two to twenty storeys",
+    "what_zh": "两到二十层的公共楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "name": "lifted on pilotis over a public ground",
+        "storeys": 1,
+        "depth": 3
+      },
+      {
+        "op": "floor_ledges",
+        "name": "paired beam and balcony bands",
+        "depth": 1.4,
+        "thickness": 0.45
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "beam ends like rafters",
+        "mode": "fins",
+        "spacing": 1.5,
+        "depth": 0.6,
+        "width": 0.25,
+        "levels": "upper"
+      }
+    ]
+  }
+}

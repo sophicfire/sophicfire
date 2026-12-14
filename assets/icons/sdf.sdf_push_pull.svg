@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SDFPushPull (DNURBS's own): a rounded orange box, its top face lifted (dashed old top), a blue arrow up from it -->
+  <path d="M4 12 L10 9 L20 12 L14 15 Z" fill="#FBD3A6" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M4 12 V18 L14 21 V15 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M14 15 V21 L20 18 V12 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M4 15.5 L14 18.5 L20 15.5" fill="none" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.5 1.2"/>
+  <path d="M12 11.5 V2.5 M9.3 5.2 L12 2.5 L14.7 5.2" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

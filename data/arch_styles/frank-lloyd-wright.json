@@ -1,0 +1,236 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied. Sub-styles: frank-lloyd-wright-prairie, frank-lloyd-wright-usonian, frank-lloyd-wright-late.",
+  "id": "frank-lloyd-wright",
+  "parent": "prairie",
+  "about": {
+    "name": "Frank Lloyd Wright",
+    "name_zh": "弗兰克·劳埃德·赖特",
+    "aliases": [
+      "Wright",
+      "FLW",
+      "Frank Lincoln Wright",
+      "赖特",
+      "弗兰克·劳埃德·赖特",
+      "弗兰克·赖特",
+      "莱特"
+    ],
+    "period": "1893-1959",
+    "region": "United States",
+    "summary": "Long low houses hugging the ground under deep sheltering eaves, bands of art-glass windows, a broad hearth at the centre; later concrete cantilevers over water, one-storey Usonian houses and spirals.",
+    "summary_zh": "贴地的低长住宅，深远的屋檐庇护着，成排的艺术玻璃窗，中心是宽大的壁炉；后期有挑在水上的混凝土悬挑、单层的美国风住宅和螺旋。",
+    "differs": "His synthesis: a low hip roof with deep eaves, floors run out as ledges and long brick courses, all in one horizontal family. His Prairie houses push the eaves to every storey on a raised base; his Usonian houses drop to one flat-roofed storey of boards and brick; his late work cantilevers concrete trays from a stone core.",
+    "differs_zh": "他的综合：低坡四坡顶加深出檐，楼板伸出成挑台，砖层长长地连起来，都是同一种水平感。草原住宅把出檐做到每一层、坐在高起的台基上；美国风住宅降到一层平顶、木板和砖；后期作品从石材核心挑出混凝土平台。",
+    "principles": [
+      "Break the box: walls become screens, rooms flow into each other and out to the land.",
+      "Stress the horizontal: low roofs with deep eaves, long bands of windows and sills tie the house to the ground.",
+      "The hearth is the core: a big chimney anchors the plan, wings reach out from it.",
+      "Building, furniture, glass and landscape designed as one; materials shown in their nature."
+    ],
+    "architects": [
+      "Frank Lloyd Wright"
+    ],
+    "keywords": [
+      "frank lloyd wright",
+      "wright",
+      "flw",
+      "taliesin",
+      "robie house",
+      "guggenheim",
+      "johnson wax",
+      "赖特",
+      "弗兰克·劳埃德·赖特",
+      "塔里埃森",
+      "罗比住宅",
+      "古根海姆博物馆"
+    ],
+    "related": [
+      "frank-lloyd-wright-prairie",
+      "frank-lloyd-wright-usonian",
+      "frank-lloyd-wright-late",
+      "prairie",
+      "organic"
+    ],
+    "works": [
+      {
+        "name": "Robie House",
+        "year": "1910",
+        "place": "Chicago",
+        "features": [
+          "A long brick house of layered horizontals, low hipped roofs cantilevering far over terraces, bands of art-glass windows, a central chimney"
+        ]
+      },
+      {
+        "name": "Fallingwater",
+        "year": "1939",
+        "place": "Mill Run, Pennsylvania",
+        "features": [
+          "Pale concrete terraces cantilevered over a waterfall from a core of rough layered stone, glass between them"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 1,
+                "depth": 4.0,
+                "sides": "S"
+              },
+              {
+                "op": "stagger",
+                "every": 1,
+                "shift": 2.5
+              }
+            ]
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.35,
+            "overhang": 0
+          },
+          "materials": {
+            "wall": {
+              "name": "rough layered sandstone",
+              "colour": "#8f846f"
+            },
+            "slab": {
+              "name": "ochre concrete",
+              "colour": "#e3d6b4"
+            }
+          },
+          "site": {
+            "grounding": "flush",
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "concrete terraces cantilevered over the water",
+                "depth": 3.0,
+                "thickness": 0.5
+              },
+              {
+                "op": "layered_courses",
+                "name": "rough layered stone at the core",
+                "spacings": [
+                  0.1,
+                  0.35
+                ],
+                "depth": 0.05,
+                "on": "N"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Jacobs House",
+        "year": "1937",
+        "place": "Madison, Wisconsin",
+        "features": [
+          "A one-storey L-shaped house of brick and horizontal boards under a flat roof, glass doors opening to the garden, a carport"
+        ]
+      },
+      {
+        "name": "Solomon R. Guggenheim Museum",
+        "year": "1959",
+        "place": "New York",
+        "features": [
+          "A white spiral widening as it rises, a continuous ramp inside around a top-lit void"
+        ]
+      },
+      {
+        "name": "Johnson Wax Headquarters",
+        "year": "1939",
+        "place": "Racine, Wisconsin",
+        "features": [
+          "Rounded brick walls with bands of glass tubing, a hall of tall slender mushroom columns under a glowing ceiling"
+        ]
+      }
+    ],
+    "sources": [
+      "Wright's own published writings and lectures (principles only)",
+      "Biographies and histories of American architecture"
+    ]
+  },
+  "proportion": {
+    "window_shape": 0.6
+  },
+  "composition": {
+    "window_ratio": 0.42,
+    "symmetry": false
+  },
+  "elements": {
+    "list": [
+      "cantilever-slab",
+      "string-course"
+    ],
+    "_gaps": [
+      "broad central chimney",
+      "cruciform and pinwheel plans",
+      "planters and urns on low piers",
+      "art-glass patterns"
+    ]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 15,
+    "overhang": 2.8,
+    "fascia": 0.35
+  },
+  "materials": {
+    "prompt": "Frank Lloyd Wright prairie house, long tan Roman brick, very deep low hipped eaves, bands of geometric art-glass windows, a broad chimney, wide lawn"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 1.5,
+        "what": "wide low eaves float far out",
+        "what_zh": "宽而低的出檐远远伸出"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 5,
+        "max": 25,
+        "what": "low hipped roofs",
+        "what_zh": "低缓的四坡屋面"
+      },
+      {
+        "measure": "window_wide",
+        "min": 2,
+        "what": "bands of windows under the eaves",
+        "what_zh": "檐下连续的窗带"
+      },
+      {
+        "measure": "cantilever",
+        "min": 1,
+        "what": "terraces and floors cantilever",
+        "what_zh": "平台和楼板悬挑"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_eaves",
+        "name": "far-reaching low eaves",
+        "depth": 2.4,
+        "thickness": 0.3
+      },
+      {
+        "op": "floor_ledges",
+        "name": "horizontal bands",
+        "depth": 0.8,
+        "thickness": 0.3,
+        "levels": "upper"
+      },
+      {
+        "op": "brick_bond",
+        "name": "long low brick courses",
+        "bond": "stretcher",
+        "course": 0.35
+      }
+    ]
+  }
+}

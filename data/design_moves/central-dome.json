@@ -1,0 +1,94 @@
+{
+  "id": "central-dome",
+  "name": "A central dome",
+  "name_zh": "穹顶",
+  "what": "Raises a dome on a drum over the middle of the roof.",
+  "what_zh": "在屋顶中央立一个带鼓座的穹顶。",
+  "found_by": {
+    "effect": [
+      "屋顶中间一个圆顶",
+      "对称的中心",
+      "a dome over the middle of the building",
+      "a symmetric centre"
+    ],
+    "situation": [
+      "纪念性的公共建筑、宗教建筑",
+      "古典或新古典的楼",
+      "a monumental or religious building",
+      "a classical or neoclassical building"
+    ],
+    "problem": [
+      "要一个清楚的中心",
+      "要从远处认出来",
+      "a clear centre",
+      "recognisable from afar"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "point",
+      "public",
+      "slab"
+    ],
+    "storeys": [
+      1,
+      8
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "dome",
+      "size": [
+        0.4,
+        0.6
+      ],
+      "drum": [
+        1,
+        3
+      ],
+      "lantern": {
+        "one_of": [
+          true,
+          false
+        ]
+      }
+    }
+  ],
+  "fixed": [
+    "平面对称",
+    "a symmetric plan"
+  ],
+  "pairs_with": [
+    "front-pediment",
+    "major-minor-volumes"
+  ],
+  "conflicts_with": [
+    "folded-plate-roof",
+    "sawtooth-north-lights",
+    "thin-roof-on-slim-columns"
+  ],
+  "check": [
+    {
+      "measure": "rise_over_roof",
+      "kind": "dome",
+      "min": 3,
+      "what": "the dome rises well over the roof",
+      "what_zh": "穹顶高出屋面很多"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Villa Almerico Capra (La Rotonda)",
+      "architects": "Andrea Palladio",
+      "year": 1570,
+      "learned": "A low dome over a square of four porticoes marks the centre from every side."
+    }
+  ]
+}

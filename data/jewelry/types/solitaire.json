@@ -1,0 +1,57 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "solitaire",
+ "family": "ring",
+ "entry": "solitaire",
+ "group": "ring-types",
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "band_strands",
+    "max": 1,
+    "what": "one band up to the head, not split",
+    "what_zh": "一条戒臂托到戒头，不分叉"
+   }
+  ]
+ },
+ "params": {
+  "ring_size": "US:7",
+  "metal": "Pt950",
+  "centre": 6.5,
+  "cut": "Round",
+  "profile": "D",
+  "band_width": 2.0,
+  "band_thickness": 1.6,
+  "top_width": 2.2,
+  "top_thickness": 1.7,
+  "prongs": 4,
+  "rise": 0.6
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "shank",
+   "made_by": "RingSize, RingShank",
+   "relation": "a slim D band, 2.0 wide at the palm widening to 2.2 under the head; 1.6-1.7 thick"
+  },
+  {
+   "part": "centre",
+   "kind": "move",
+   "made_by": "Gem, Prongs",
+   "move": {
+    "move": "centre",
+    "size": "$centre",
+    "cut": "$cut",
+    "setting": "prongs",
+    "prongs": "$prongs",
+    "rise": "$rise",
+    "head": "basket"
+   },
+   "relation": "the stone's girdle 0.6 of its width over the band; four claws on a basket under it"
+  }
+ ],
+ "relations": [
+  "the head is as wide as the stone; the band is about a third of it",
+  "setting height (finger to table) about the stone's width"
+ ]
+}

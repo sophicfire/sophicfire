@@ -1,0 +1,15 @@
+{
+ "id": "mies-van-der-rohe-european",
+ "hash": "8317f2139246d8e7",
+ "name": "Mies van der Rohe, European period (free plan and rich stone)",
+ "name_zh": "密斯·凡·德·罗欧洲时期（自由平面与名贵石材）",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "eave_overhang: 0.8, needs at least 1 (0.2 short)"
+ ],
+ "fit": "style_fit mies-van-der-rohe-european: 4 of 5 pass\n  pass wall_beyond_mass 4.5 (at least 1) - walls slide out past the glass box\n  FAIL eave_overhang 0.8 (at least 1) - the roof plate overhangs the glass; 0.8, needs at least 1 (0.2 short)\n  pass plinth_height 0.5 (at least 0.4) - the floor flush on a stone podium\n  pass window_ratio 0.691 (at least 0.45) - full-height glass between the walls\n  pass pilotis 0 (at most 0.2) - no pilotis\n",
+ "seconds": 0
+}

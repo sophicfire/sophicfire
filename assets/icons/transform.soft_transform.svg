@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SoftTransform (transform, green): a row of control points on a line; the middle one pulled up by an ink arrow, its neighbours following less and less, a smooth green bump through them -->
+  <path d="M2.5 19.5 H21.5" fill="none" stroke="#8A9099" stroke-width="1" stroke-dasharray="1.5 1.5"/>
+  <path d="M2.5 19.5 C6.5 19.5 7 7.5 12 7.5 C17 7.5 17.5 19.5 21.5 19.5" fill="none" stroke="#1E9E5A" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M12 6 V1.8 M10.2 3.6 L12 1.8 L13.8 3.6" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="10.5" y="6" width="3" height="3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="6.4" y="12.1" width="2.6" height="2.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <rect x="15" y="12.1" width="2.6" height="2.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <rect x="3.1" y="17.2" width="2.4" height="2.4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="18.5" y="17.2" width="2.4" height="2.4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+</svg>

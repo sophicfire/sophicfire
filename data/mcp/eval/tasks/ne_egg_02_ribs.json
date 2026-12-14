@@ -1,0 +1,496 @@
+{
+ "id": "ne_egg_02_ribs",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: ribs of an egg-crate from a sphere of radius 50 centred on the origin: the sections at x = -40, -20, 0, 20, 40 made into flat closed plates 2 thick (from the section plane toward +X), and the sections at y = -40, -20, 0, 20, 40 likewise (2 thick toward +Y). Bake the 10 plates only (no slits needed).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 10,
+  "objects": [
+   {
+    "label": "plate x -40",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -40,
+     -30.0,
+     -30.0
+    ],
+    "size": [
+     2,
+     60.0,
+     60.0
+    ],
+    "volume": [
+     5626.5924,
+     5683.1411
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "plate x -20",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -20,
+     -45.8258,
+     -45.8258
+    ],
+    "size": [
+     2,
+     91.6515,
+     91.6515
+    ],
+    "volume": [
+     13128.7157,
+     13260.6626
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "plate x 0",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     -50.0,
+     -50.0
+    ],
+    "size": [
+     2,
+     100.0,
+     100.0
+    ],
+    "volume": [
+     15629.4235,
+     15786.5031
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "plate x 20",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     20,
+     -45.8258,
+     -45.8258
+    ],
+    "size": [
+     2,
+     91.6515,
+     91.6515
+    ],
+    "volume": [
+     13128.7157,
+     13260.6626
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "plate x 40",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     40,
+     -30.0,
+     -30.0
+    ],
+    "size": [
+     2,
+     60.0,
+     60.0
+    ],
+    "volume": [
+     5626.5924,
+     5683.1411
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "plate y -40",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -30.0,
+     -40,
+     -30.0
+    ],
+    "size": [
+     60.0,
+     2,
+     60.0
+    ],
+    "volume": [
+     5626.5924,
+     5683.1411
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "plate y -20",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -45.8258,
+     -20,
+     -45.8258
+    ],
+    "size": [
+     91.6515,
+     2,
+     91.6515
+    ],
+    "volume": [
+     13128.7157,
+     13260.6626
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "plate y 0",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -50.0,
+     0,
+     -50.0
+    ],
+    "size": [
+     100.0,
+     2,
+     100.0
+    ],
+    "volume": [
+     15629.4235,
+     15786.5031
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "plate y 20",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -45.8258,
+     20,
+     -45.8258
+    ],
+    "size": [
+     91.6515,
+     2,
+     91.6515
+    ],
+    "volume": [
+     13128.7157,
+     13260.6626
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "plate y 40",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -30.0,
+     40,
+     -30.0
+    ],
+    "size": [
+     60.0,
+     2,
+     60.0
+    ],
+    "volume": [
+     5626.5924,
+     5683.1411
+    ],
+    "tol": 0.05
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.sphere"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Radius",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X",
+    "value": "-40;-20;0;20;40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Y",
+    "value": "-40;-20;0;20;40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "X Axis",
+    "value": "0,1,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Y Axis",
+    "value": "0,0,1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "X Axis",
+    "value": "1,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "Y Axis",
+    "value": "0,0,1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "x.brep_plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "x.brep_plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.extrude"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 10,
+    "port": "Direction",
+    "value": "2,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.extrude"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 11,
+    "port": "Direction",
+    "value": "0,2,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Point",
+    "to": 4,
+    "in": "Origin"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Point",
+    "to": 5,
+    "in": "Origin"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Sphere",
+    "to": 6,
+    "in": "Shape"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Sphere",
+    "to": 7,
+    "in": "Shape"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Plane",
+    "to": 6,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Plane",
+    "to": 7,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 6,
+    "out": "Curves",
+    "to": 8,
+    "in": "Curves"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 7,
+    "out": "Curves",
+    "to": 9,
+    "in": "Curves"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 8,
+    "out": "Surfaces",
+    "to": 10,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 9,
+    "out": "Surfaces",
+    "to": 11,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     10
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     11
+    ]
+   }
+  }
+ ]
+}

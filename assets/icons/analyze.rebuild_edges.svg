@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RebuildEdges: a light grey box with an ink outline, one edge a magenta dash; a green curved arrow beside it -->
+  <path d="M2 8 L9 4.5 L16 8 V16 L9 19.5 L2 16 Z M2 8 L9 11.5 L16 8 M9 11.5 V19.5" fill="#E8EBF0" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M16 8 V16" stroke="#E6008C" stroke-width="2.4" stroke-dasharray="2 1.6"/>
+  <path d="M18.5 19 A5 5 0 0 0 20.5 9" fill="none" stroke="#1E9E4A" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M17.6 9.6 L20.8 8.2 L21.7 11.6" fill="none" stroke="#1E9E4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

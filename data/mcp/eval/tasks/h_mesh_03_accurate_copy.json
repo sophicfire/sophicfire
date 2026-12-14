@@ -1,0 +1,63 @@
+{
+ "id": "h_mesh_03_accurate_copy",
+ "category": "mesh",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a NURBS sphere of radius 50. Make a closed mesh copy of it, in the same place, with between 1000 and 3000 faces and a volume within 1% of the sphere's (523 599); keep the sphere.",
+ "setup": [
+  "Sphere 0,0,500 50",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 2,
+  "objects": [
+   {
+    "label": "sphere kept",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     100,
+     100,
+     100
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "mesh copy",
+    "kind": "Mesh",
+    "closed": true,
+    "faces": [
+     1000,
+     3000
+    ],
+    "volume": [
+     518363.01,
+     528834.99
+    ],
+    "center": [
+     0,
+     0,
+     500
+    ],
+    "tol": 0.5
+   }
+  ]
+ },
+ "notes": "Rewards checking: Mesh Coarse is too rough, Mesh Fine has 16 000 faces; a coarse mesh's volume is several % under.",
+ "reference": [
+  "MeshSphere VerticalFaces=24 AroundFaces=48 0,0,500 50"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Mesh Coarse Enter"
+ ]
+}

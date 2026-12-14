@@ -1,0 +1,16 @@
+{
+ "id": "high-tech",
+ "hash": "3c04ba60f2e38c7e",
+ "name": "High-tech (exposed structure and services)",
+ "name_zh": "高技派（外露的结构和设备）",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "lattice_share: 0.00625, needs at least 0.3 (0.294 short)",
+  "columns: 0, needs at least 4 (4 short)"
+ ],
+ "fit": "style_fit high-tech: 2 of 4 pass\n  FAIL lattice_share 0.00625 (at least 0.3) - exposed structure and fins on the face; 0.00625, needs at least 0.3 (0.294 short)\n  pass window_ratio 1 (at least 0.5) - much glass on the face\n  FAIL columns 0 (at least 4) - visible steel columns; 0, needs at least 4 (4 short)\n  pass roof_pitch 0 (at most 5) - a flat or barely sloped roof\n",
+ "seconds": 0.01
+}

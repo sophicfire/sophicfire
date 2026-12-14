@@ -1,0 +1,230 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "john-soane",
+  "parent": "neoclassical",
+  "about": {
+    "name": "John Soane",
+    "name_zh": "约翰·索恩",
+    "aliases": [
+      "Soane",
+      "Sir John Soane",
+      "索恩",
+      "约翰·索恩爵士"
+    ],
+    "period": "1788-1833",
+    "region": "London, England",
+    "summary": "Classicism stripped to lines: incised grooves instead of mouldings, shallow saucer domes, top light, layered arches and mirrors.",
+    "summary_zh": "把古典减到只剩线条：用刻槽代替线脚，浅浅的碟形穹顶，顶光，层层叠叠的拱和镜子。",
+    "differs": "Classicism reduced to lines: incised grooves in plain stone or brick walls, blind deep arches instead of windows, shallow saucer domes and lantern lights on top. Against neoclassicism in general there are no pilasters or porticoes; against Ledoux the walls are thin and lined, not rusticated masses.",
+    "differs_zh": "古典简化成线：平整的石墙或砖墙上刻出槽线，用深的盲拱代替窗，顶上是浅碟形圆顶和天窗。和一般新古典比，没有壁柱和门廊；和勒杜比，墙薄、刻线，不是粗石块体。",
+    "principles": [
+      "Reduce the orders to their essentials: a pier with a few incised lines can stand for a pilaster.",
+      "Light from above: lanterns and hidden skylights, a mysterious play of light.",
+      "Layer space with hanging arches and shallow domes so that rooms seem to float.",
+      "Outside, plain walls of brick or stone with very little relief."
+    ],
+    "architects": [
+      "John Soane"
+    ],
+    "keywords": [
+      "soane",
+      "sir john soane's museum",
+      "bank of england",
+      "dulwich picture gallery",
+      "incised lines",
+      "索恩",
+      "索恩博物馆",
+      "英格兰银行",
+      "达利奇画廊"
+    ],
+    "related": [
+      "neoclassical",
+      "greek-revival",
+      "georgian"
+    ],
+    "works": [
+      {
+        "name": "Bank of England",
+        "year": "1788-1833",
+        "place": "London",
+        "features": [
+          "A windowless screen wall round a city block with blind openings and a corner like a small temple, banking halls inside lit from domes"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "none",
+            "window_ratio": 0.05
+          },
+          "elements": {
+            "list": [
+              "tuscan",
+              "cornice"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "a blind screen wall",
+                "shape": "tall",
+                "size": 1.6,
+                "spacing": 4.0,
+                "wall": 0.7,
+                "reveal": 0.8
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sir John Soane's Museum",
+        "year": "1812-1824",
+        "place": "London",
+        "features": [
+          "A brick terrace house with a projecting stone loggia of incised piers, inside a maze of top-lit rooms and casts"
+        ]
+      },
+      {
+        "name": "Dulwich Picture Gallery",
+        "year": "1817",
+        "place": "London",
+        "features": [
+          "A low brick gallery with lantern roof lights, stripped arches and piers with incised grooves, a mausoleum in the middle"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "London stock brick",
+              "colour": "#b48a5f"
+            }
+          },
+          "elements": {
+            "list": [
+              "skylight",
+              "string-course"
+            ]
+          },
+          "composition": {
+            "window_ratio": 0.08
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "brick_bond",
+                "name": "stock brick",
+                "bond": "stretcher",
+                "course": 0.3
+              },
+              {
+                "op": "sawtooth_roof",
+                "name": "lantern lights over the galleries",
+                "teeth": 4,
+                "rise": 1.5,
+                "toward": "N"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Pitzhanger Manor",
+        "year": "1804",
+        "place": "Ealing, London",
+        "features": [
+          "A small villa front with four free-standing columns carrying statues against a flat brick wall"
+        ]
+      }
+    ],
+    "sources": [
+      "Soane's own lectures and descriptions of his house (principles only)",
+      "Histories of English neoclassicism"
+    ]
+  },
+  "proportion": {
+    "window_shape": 1.7
+  },
+  "composition": {
+    "cornice": 0.4,
+    "cornice_height": 0.5,
+    "ends": "piers",
+    "string_course": true,
+    "window_ratio": 0.18
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": [
+      "string-course",
+      "cornice",
+      "skylight"
+    ],
+    "_gaps": [
+      "incised groove lines instead of mouldings",
+      "shallow saucer domes and lantern lights",
+      "hanging segmental arches"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "Portland stone and stock brick",
+      "colour": "#d9cfba"
+    },
+    "prompt": "stripped classical stone front with incised lines in place of mouldings, shallow domes and lanterns, top light, quiet London light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.12,
+        "what": "mostly blind walls",
+        "what_zh": "大多是盲墙"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.4,
+        "what": "thick walls",
+        "what_zh": "厚墙"
+      },
+      {
+        "measure": "reveal_depth",
+        "min": 0.3,
+        "what": "openings set deep",
+        "what_zh": "洞口退得很深"
+      },
+      {
+        "measure": "columns",
+        "max": 2,
+        "what": "no columns on the front",
+        "what_zh": "正面没有柱子"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "deep blind arches",
+        "shape": "tall",
+        "size": 1.4,
+        "spacing": 5.0,
+        "wall": 0.5,
+        "reveal": 0.6
+      },
+      {
+        "op": "layered_courses",
+        "name": "incised groove lines",
+        "spacings": [
+          0.6,
+          0.6
+        ],
+        "depth": 0.02
+      },
+      {
+        "op": "dome",
+        "name": "a shallow saucer dome with a lantern",
+        "size": 0.35,
+        "drum": 0.5,
+        "lantern": true
+      }
+    ]
+  }
+}

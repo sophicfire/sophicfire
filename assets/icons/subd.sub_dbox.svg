@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDBox: a rounded box (pale teal, teal outline) inside its square blue dashed control net with white control points at the corners -->
+  <rect x="5" y="5" width="14" height="14" rx="5" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.75"/>
+  <polyline points="3,3 21,3 21,21 3,21 3,3" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <polyline points="12,3 12,21" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <polyline points="3,12 21,12" fill="none" stroke="#1F6FEB" stroke-width="0.9" stroke-dasharray="1.6 1.1" stroke-linejoin="round"/>
+  <rect x="1.9" y="1.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="19.9" y="1.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="19.9" y="19.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+  <rect x="1.9" y="19.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="0.9"/>
+</svg>

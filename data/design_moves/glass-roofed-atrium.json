@@ -1,0 +1,87 @@
+{
+  "id": "glass-roofed-atrium",
+  "name": "A glass-roofed atrium",
+  "name_zh": "中庭",
+  "what": "Opens an atrium through the upper storeys under a glass roof.",
+  "what_zh": "在上部楼层打开一个中庭，顶上是玻璃屋顶。",
+  "found_by": {
+    "effect": [
+      "几层通高的中庭，顶上一片玻璃",
+      "从楼里往上看到天",
+      "an atrium several storeys high under a glass roof",
+      "looking up through the building to the sky"
+    ],
+    "situation": [
+      "办公楼、商场、博物馆",
+      "大进深的公共建筑",
+      "an office, a shopping hall or a museum",
+      "a deep public building"
+    ],
+    "problem": [
+      "大楼中间暗、找不到方向",
+      "想要一个大家都看得见的中心",
+      "a deep building is dark and confusing inside",
+      "a centre everyone can see"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "point",
+      "slab",
+      "public"
+    ],
+    "storeys": [
+      3,
+      40
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "atrium",
+      "size": [
+        0.25,
+        0.4
+      ]
+    }
+  ],
+  "fixed": [
+    "玻璃顶平",
+    "a flat glass roof"
+  ],
+  "pairs_with": [
+    "second-glass-skin"
+  ],
+  "conflicts_with": [
+    "open-courtyard"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "skylight",
+      "min": 1,
+      "what": "a glass roof over the atrium",
+      "what_zh": "中庭上有玻璃顶"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "National Gallery of Art, East Building",
+      "architects": "I. M. Pei",
+      "year": 1978,
+      "learned": "A great top-lit court is the room everyone meets in."
+    },
+    {
+      "name": "HSBC Main Building",
+      "architects": "Norman Foster",
+      "year": 1986,
+      "learned": "An atrium through the floors brings daylight deep into a tall office."
+    }
+  ]
+}

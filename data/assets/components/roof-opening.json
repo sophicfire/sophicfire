@@ -1,0 +1,27 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "component",
+ "id": "roof-opening",
+ "name": "Roof opening (skylight)",
+ "name_zh": "屋顶洞口（天窗）",
+ "category": "Roof",
+ "category_zh": "屋顶",
+ "tags": [
+  "skylight",
+  "天窗",
+  "roof",
+  "屋顶",
+  "opening",
+  "洞口",
+  "采光"
+ ],
+ "description": "A plain opening. Drop it on a roof: it is placed in plan and the roof is cut, as a skylight's hole; on a wall it is a plain opening.",
+ "description_zh": "一个素洞口。拖到屋顶上：按平面落位，屋顶被切开，就是天窗的洞；拖到墙上就是墙上的洞口。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: component type sketch-opening (card 50A, data/arch_components)",
+ "payload": {
+  "type": "sketch-opening"
+ }
+}

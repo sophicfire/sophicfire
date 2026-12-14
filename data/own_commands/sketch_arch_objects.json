@@ -1,0 +1,43 @@
+{
+ "_note": "docs/commands/arch_objects_semantics.md (card 35A): architecture objects whose parameters live in the 3dm file and whose geometry follows them: levels, grid lines, walls (joined at their corners), doors and windows hosted in walls, rooms (spaces closed by walls), slabs, stairs between levels and roofs on walls; batch 53 adds columns, beams, railings and curtain walls, and makes a building by rule into these objects (docs/commands/batch53_plan.md). A submenu of the Sketch menu, after the Sketch architectural tools (Setting Out ... Roofs).",
+ "commands": [
+  {"id": "arch.arch_level", "name": "ArchLevel", "status": "done"},
+  {"id": "arch.arch_grid", "name": "ArchGrid", "status": "done"},
+  {"id": "arch.arch_wall", "name": "ArchWall", "status": "done"},
+  {"id": "arch.arch_door", "name": "ArchDoor", "status": "done"},
+  {"id": "arch.arch_window", "name": "ArchWindow", "status": "done"},
+  {"id": "arch.arch_room", "name": "ArchRoom", "status": "done"},
+  {"id": "arch.arch_slab", "name": "ArchSlab", "status": "done"},
+  {"id": "arch.arch_stair", "name": "ArchStair", "status": "done"},
+  {"id": "arch.arch_roof", "name": "ArchRoof", "status": "done"},
+  {"id": "arch.arch_column", "name": "ArchColumn", "status": "done"},
+  {"id": "arch.arch_beam", "name": "ArchBeam", "status": "done"},
+  {"id": "arch.arch_railing", "name": "ArchRailing", "status": "done"},
+  {"id": "arch.arch_curtain_wall", "name": "ArchCurtainWall", "status": "done"},
+  {"id": "arch.arch_from_building", "name": "ArchFromBuilding", "status": "done"},
+  {"id": "arch.arch_set", "name": "ArchSet", "status": "done"},
+  {"id": "arch.arch_release", "name": "ArchRelease", "status": "done"}
+ ],
+ "menus": [
+  {"id": "menu.arch_objects", "label": "Architecture Objects", "parent": "menu.sketch", "separator_before": true, "items": [
+   {"name": "ArchLevel", "label": "Level"},
+   {"name": "ArchGrid", "label": "Grid Line"},
+   {"name": "ArchWall", "label": "Wall"},
+   {"name": "ArchDoor", "label": "Door in Wall"},
+   {"name": "ArchWindow", "label": "Window in Wall"},
+   {"name": "ArchRoom", "label": "Room"},
+   {"name": "ArchSlab", "label": "Floor Slab"},
+   {"name": "ArchStair", "label": "Stair Between Levels"},
+   {"name": "ArchRoof", "label": "Roof on Walls"},
+   {"name": "ArchColumn", "label": "Column"},
+   {"name": "ArchBeam", "label": "Beam Between Columns"},
+   {"name": "ArchRailing", "label": "Railing on Stair, Slab or Path"},
+   {"name": "ArchCurtainWall", "label": "Curtain Wall"},
+   {"separator": true},
+   {"name": "ArchFromBuilding", "label": "Building to Objects"},
+   {"separator": true},
+   {"name": "ArchSet", "label": "Change Parameters"},
+   {"name": "ArchRelease", "label": "Make Plain Geometry"}
+  ]}
+ ]
+}

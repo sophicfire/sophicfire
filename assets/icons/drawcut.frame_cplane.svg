@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.frame_cplane (card MTOOLS): Mirror in the construction plane's frame: a grid plane with its axes in red through the object's middle (Sophicfire's own, docs/commands/model_tools.md) -->
+  <path d="M2 16 L9 20 L22 15 L15 11 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 18 L18.5 13 M12 13.5 L15.5 17.5" fill="none" stroke="#8A8F94" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.6 1.4"/><ellipse cx="12" cy="10" rx="8" ry="4.6" transform="rotate(-30 12 10)" fill="none" stroke="#17191C" stroke-width="1.1"/><path d="M8.5 15.5 L15.5 15.5" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15.5 L12 6" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

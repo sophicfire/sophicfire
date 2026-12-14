@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchFollowMe (DNURBS's own, decision 4): a light L-shaped profile standing at the start of a curved blue path it follows -->
+  <path d="M7 20 C 11 21, 17 19, 21 13" fill="none" stroke="#1E78D2" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M18.6 12.8 L21.4 12.4 L21.2 15.2" fill="none" stroke="#1E78D2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3 21 V5 H6.5 V17.5 H11 V21 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M6.5 17.5 L3 21" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-dasharray="1.2 1"/>
+</svg>

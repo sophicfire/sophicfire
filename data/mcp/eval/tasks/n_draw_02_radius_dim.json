@@ -1,0 +1,59 @@
+{
+ "id": "n_draw_02_radius_dim",
+ "category": "drawings",
+ "source": "new (batch 30)",
+ "prompt": "Draw a circle of radius 25 at the origin and give it a radius dimension.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "curve",
+    "closed": true,
+    "length": {
+     "value": 157.07963267948966,
+     "rel": 0.001
+    }
+   },
+   {
+    "kind": "dimension",
+    "count": 1
+   }
+  ]
+ },
+ "reference": [
+  "Circle 0,0,0 25",
+  "DimRadius",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     25,
+     0,
+     0
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     40,
+     20,
+     0
+    ],
+    "view": "Top"
+   }
+  }
+ ]
+}

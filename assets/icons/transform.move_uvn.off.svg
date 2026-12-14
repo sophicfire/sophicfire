@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MoveUVN off: the U, V, N arrows of a point, struck through in red -->
+  <path d="M8 16 H20" fill="none" stroke="#1E9E5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 13.5 L20 16 L17.5 18.5" fill="none" stroke="#1E9E5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16 V4" fill="none" stroke="#1E9E5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 6.5 L8 4 L10.5 6.5" fill="none" stroke="#1E9E5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16 L3 21" fill="none" stroke="#1E9E5A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17.6 L3 21 L6.4 21" fill="none" stroke="#1E9E5A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.2" y="14.2" width="3.6" height="3.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><path d="M3.5 3.5 L20.5 20.5" stroke="#D64545" stroke-width="2" stroke-linecap="round"/>
+</svg>

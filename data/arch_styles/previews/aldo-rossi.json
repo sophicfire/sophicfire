@@ -1,0 +1,13 @@
+{
+ "id": "aldo-rossi",
+ "hash": "89b4ed22930e1121",
+ "name": "Aldo Rossi",
+ "name_zh": "阿尔多·罗西",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit aldo-rossi: 5 of 5 pass\n  pass window_tall 1 (at most 1.25) - square windows\n  pass opening_density 11.6 (at least 2) - a dense regular grid\n  pass opening_variety 0 (at most 0.2) - every window the same\n  pass columns 14 (at least 4) - blade piers along the front\n  pass roof_pitch 0.697 (at most 3) - a flat roof\n",
+ "seconds": 0.02
+}

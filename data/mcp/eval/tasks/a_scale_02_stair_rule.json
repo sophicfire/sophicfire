@@ -1,0 +1,75 @@
+{
+ "id": "a_scale_02_stair_rule",
+ "judgement": true,
+ "prompt": "A straight stair as one closed solid, 1100 wide, rising from the floor (z 0) to an upper floor at z 2800 (its top tread level with z 2800). Size the steps by the step rule: all risers equal and between 150 and 180, goings between 260 and 300, and twice the riser plus the going between 600 and 650.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "stair 1100 wide from z 0 to 2800",
+    "kind": "Brep",
+    "closed": true,
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "size_sorted_range": [
+     [
+      1099,
+      1101
+     ],
+     [
+      2799,
+      2801
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "label": "risers 150-180, goings 260-300, 2R+G 600-650",
+    "rise": [
+     150,
+     180
+    ],
+    "going": [
+     260,
+     300
+    ],
+    "rule": [
+     600,
+     650
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 0,0,0 0,0,175 280,0,175 280,0,350 560,0,350 560,0,525 840,0,525 840,0,700 1120,0,700 1120,0,875 1400,0,875 1400,0,1050 1680,0,1050 1680,0,1225 1960,0,1225 1960,0,1400 2240,0,1400 2240,0,1575 2520,0,1575 2520,0,1750 2800,0,1750 2800,0,1925 3080,0,1925 3080,0,2100 3360,0,2100 3360,0,2275 3640,0,2275 3640,0,2450 3920,0,2450 3920,0,2625 4200,0,2625 4200,0,2800 4480,0,2800 4480,0,0 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 1100"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

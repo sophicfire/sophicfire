@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDRelax (join and tidy group: grey body, green result): crooked grey points pulled onto a smooth green row on a grey block -->
+  <rect x="2" y="12" width="20" height="9.5" rx="2" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/><path d="M3 9 C8 5.5, 16 5.5, 21 9" fill="none" stroke="#1E9E5A" stroke-width="2.2" stroke-linecap="round"/><circle cx="5" cy="3.5" r="1.4" fill="#FFFFFF" stroke="#8A9099" stroke-width="1"/><circle cx="12" cy="10.5" r="1.4" fill="#FFFFFF" stroke="#8A9099" stroke-width="1"/><circle cx="19" cy="3.5" r="1.4" fill="#FFFFFF" stroke="#8A9099" stroke-width="1"/><circle cx="5" cy="7.7" r="1.7" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.3"/><circle cx="12" cy="6.4" r="1.7" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.3"/><circle cx="19" cy="7.7" r="1.7" fill="#FFFFFF" stroke="#1E9E5A" stroke-width="1.3"/>
+</svg>

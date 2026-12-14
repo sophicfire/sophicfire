@@ -1,0 +1,17 @@
+{
+  "_note": "Card 49A: the neutral style. Nothing set: Building Rules' own defaults by function (45C). A root for styles that want to start from those.",
+  "id": "neutral",
+  "about": {
+    "name": "Neutral (by function)",
+    "name_zh": "中性（按功能）",
+    "period": "any",
+    "region": "any",
+    "summary": "No style: storeys, bays and windows by the building's function, as Building Rules does on its own.",
+    "summary_zh": "不带风格：层高、开间、窗按功能，和“建筑规则”自己的默认一样。",
+    "principles": [
+      "Storey heights, bays and window ratios follow the function (homes, offices, shops).",
+      "Windows by orientation; balconies on the sunny side of homes."
+    ],
+    "keywords": ["neutral", "default", "none", "plain", "默认", "中性", "无风格"]
+  }
+}

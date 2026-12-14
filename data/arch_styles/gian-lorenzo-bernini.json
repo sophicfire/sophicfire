@@ -1,0 +1,239 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "gian-lorenzo-bernini",
+  "parent": "baroque",
+  "about": {
+    "name": "Gian Lorenzo Bernini",
+    "name_zh": "吉安·洛伦佐·贝尼尼",
+    "aliases": [
+      "Bernini",
+      "Giovanni Lorenzo Bernini",
+      "贝尔尼尼",
+      "贝尼尼"
+    ],
+    "period": "1624-1680",
+    "region": "Rome, Italy",
+    "summary": "Theatre in stone: giant orders over a rusticated base, oval spaces, embracing colonnades, statues on the skyline.",
+    "summary_zh": "石头里的戏剧：粗石基座上的巨柱式，椭圆形空间，环抱的柱廊，天际线上立着雕像。",
+    "differs": "Theatre in stone: a concave front that opens its arms to the approach, a giant order of pilasters over a rusticated base, a balustrade along the top. Against Borromini the wall bends in one broad gesture, not rippling in and out; against Michelangelo the drama is in the curve that embraces the visitor.",
+    "differs_zh": "石头的剧场：凹进的正面向来人张开双臂，粗石基座上一层巨柱式壁柱，顶上一道栏杆。和博罗米尼比，墙是一个大手势的弯，不是一进一出地起伏；和米开朗基罗比，张力在拥抱来人的曲线里。",
+    "principles": [
+      "Architecture, sculpture and light work together as one scene for the person entering.",
+      "A palace front: a rusticated base, a giant order over the upper storeys, a balustrade with statues.",
+      "Embrace the visitor: curved colonnades or concave wings open towards the approach.",
+      "Hidden light from above falls on the focal point."
+    ],
+    "architects": [
+      "Gian Lorenzo Bernini"
+    ],
+    "keywords": [
+      "bernini",
+      "st peter's square",
+      "colonnade arms",
+      "baldacchino",
+      "sant'andrea al quirinale",
+      "贝尼尼",
+      "圣彼得广场",
+      "柱廊",
+      "华盖"
+    ],
+    "related": [
+      "baroque",
+      "francesco-borromini",
+      "michelangelo",
+      "classical"
+    ],
+    "works": [
+      {
+        "name": "St Peter's Square colonnades",
+        "year": "1667",
+        "place": "Rome",
+        "features": [
+          "Two curved arms of free-standing Tuscan columns four deep, a flat entablature with statues, embracing an oval square"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "all",
+            "colonnade_storeys": 2,
+            "column": 1.4,
+            "list": [
+              "tuscan",
+              "entablature",
+              "balustrade"
+            ]
+          },
+          "composition": {
+            "window": "none"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "cloister",
+                "name": "arms of free-standing columns round a square",
+                "size": 0.7,
+                "gallery": 4.0,
+                "spacing": 3.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sant'Andrea al Quirinale",
+        "year": "1670",
+        "place": "Rome",
+        "features": [
+          "A small oval church, a tall pedimented front framing a semicircular porch on columns, curved walls reaching out to the street"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "fan_plan",
+                "name": "an oval behind a convex porch",
+                "angle": 40,
+                "inner": 0.7,
+                "toward": "S"
+              },
+              {
+                "op": "pediment",
+                "name": "a temple front",
+                "on": "front",
+                "width": 0.4,
+                "pitch": 16
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Palazzo Chigi-Odescalchi",
+        "year": "1664",
+        "place": "Rome",
+        "features": [
+          "A palace front with giant pilasters over a plain base and a balustrade on top, the model for many later palaces"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "none"
+          },
+          "composition": {
+            "ends": "piers"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a giant order over a rusticated base",
+                "mode": "fins",
+                "spacing": 4.5,
+                "depth": 0.4,
+                "width": 0.9,
+                "levels": "upper"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Baldacchino of St Peter's",
+        "year": "1633",
+        "place": "Rome",
+        "features": [
+          "A bronze canopy on four twisted columns standing under the dome over the altar"
+        ]
+      }
+    ],
+    "sources": [
+      "Biographies and histories of Roman Baroque architecture (principles only)"
+    ]
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "ends": "piers",
+    "symmetry": true,
+    "entrance": "middle"
+  },
+  "elements": {
+    "list": [
+      "composite",
+      "pilaster",
+      "entablature",
+      "cornice",
+      "balustrade",
+      "window-surround"
+    ],
+    "_gaps": [
+      "oval plans",
+      "curved arms of free-standing columns",
+      "statues on the balustrade",
+      "concave wings opening to the approach"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "travertine",
+      "colour": "#d8ccb1"
+    },
+    "base": {
+      "name": "rusticated travertine",
+      "colour": "#bfb193"
+    },
+    "prompt": "travertine Baroque palace, giant pilasters over a rusticated base, statues on the balustrade, sweeping colonnades, golden Roman light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "curved_share",
+        "min": 0.2,
+        "what": "a curved embracing front",
+        "what_zh": "弯曲环抱的正面"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.5,
+        "what": "tall framed windows",
+        "what_zh": "竖高的带框窗"
+      },
+      {
+        "measure": "wall_over_roof",
+        "min": 0.6,
+        "what": "a balustrade over the cornice",
+        "what_zh": "檐口上的栏杆"
+      },
+      {
+        "measure": "skew_share",
+        "min": 0.2,
+        "what": "the plan swings off the street",
+        "what_zh": "平面从街道转开"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "fan_plan",
+        "name": "a concave front opening its arms",
+        "angle": 50,
+        "inner": 0.6,
+        "toward": "S"
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "a giant order over the base",
+        "mode": "fins",
+        "spacing": 5.0,
+        "depth": 0.5,
+        "width": 1.1
+      },
+      {
+        "op": "tall_parapet",
+        "name": "a balustrade along the top",
+        "height": 1.2,
+        "openings": 0,
+        "thickness": 0.3
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "served-and-servant-towers",
+  "name": "Service towers apart from the served spaces",
+  "name_zh": "服务塔和被服务空间分开",
+  "what": "Stands solid towers for stairs and services apart from the open rooms, at the ends or corners, rising over the roof.",
+  "what_zh": "把楼梯和设备做成独立的实心塔，放在端头或转角，高出屋面，和开敞的主要空间分开。",
+  "found_by": {
+    "effect": [
+      "几座实心的塔立在楼的四角",
+      "塔比屋顶高出一截",
+      "solid towers standing at the corners",
+      "towers rising above the roof"
+    ],
+    "situation": [
+      "实验楼、办公楼",
+      "需要大而开敞的平面",
+      "a laboratory or office",
+      "large open floors"
+    ],
+    "problem": [
+      "楼梯和管井把平面切碎",
+      "想让结构和设备读得清楚",
+      "stairs and ducts chop up the plan",
+      "a building whose services read clearly"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "public"
+    ],
+    "storeys": [
+      3,
+      30
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "service_towers",
+      "placement": {
+        "one_of": [
+          "ends",
+          "corners"
+        ]
+      },
+      "size": [
+        3,
+        4.5
+      ],
+      "rise": [
+        2,
+        4
+      ]
+    }
+  ],
+  "fixed": [
+    "塔是实心的，主体是开敞的",
+    "towers solid, the main body open"
+  ],
+  "pairs_with": [
+    "expressed-brick-bond",
+    "slits-of-light"
+  ],
+  "conflicts_with": [
+    "central-dome"
+  ],
+  "check": [
+    {
+      "measure": "rise_over_roof",
+      "kind": "tower",
+      "min": 1.5,
+      "what": "the towers rise over the roof",
+      "what_zh": "服务塔高出屋面"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Richards Medical Research Laboratories",
+      "architects": "Louis Kahn",
+      "year": 1960,
+      "learned": "Brick towers for air and stairs stand apart from the open labs they serve."
+    }
+  ]
+}

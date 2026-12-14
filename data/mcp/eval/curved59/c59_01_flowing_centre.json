@@ -1,0 +1,46 @@
+{
+ "id": "c59_01_flowing_centre",
+ "category": "curved59",
+ "source": "card 59E-2 (docs/commands/batch59_curved_architecture.md)",
+ "budget": 6,
+ "time_limit": 1500,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "image": "c59_01.png",
+ "prompt": "模型是毫米。按参考图做一个流动的文化中心：低矮的一栋，大约 60 米长、35 米进深、18 米高，整个外壳是一个光顺流动的形体（不是盒子），两头收低，中间鼓起、往一边飘。把它做成建筑（楼层、贴着形体的墙、窗）。参考图在 {IMAGE}（我们自己画的示意图，只看形体和比例）。做完以后自己看一眼（截图）、检查一下，再交。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "mass",
+    "size": [
+     60000,
+     35000
+    ],
+    "height": 18000,
+    "form": "flow sections=6 swell=0.12 sway=4000 waves=1 top=0.7 round=8000",
+    "building": true,
+    "function": "retail",
+    "floors": false
+   }
+  },
+  {
+   "tool": "check",
+   "args": {
+    "checks": [
+     "curved"
+    ]
+   }
+  },
+  {
+   "tool": "screenshot",
+   "args": {
+    "view": "Perspective"
+   }
+  }
+ ]
+}

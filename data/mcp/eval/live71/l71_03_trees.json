@@ -1,0 +1,79 @@
+{
+ "id": "l71_03_trees",
+ "category": "live71",
+ "source": "card 71G (docs/commands/batch71_blender_unreal.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。场地是一块 40 × 30 米、厚 300 的板（id 1，从原点开始）。用资产库在板上种 5 棵圆树冠的树，沿南边 y = 2000 一排，从 x = 4000 开始每隔 8 米一棵。树要站在板面上。",
+ "setup": [
+  "Box 0,0,0 40000,30000,0 300",
+  "SelNone"
+ ],
+ "reference": [
+  {
+   "tool": "assets",
+   "args": {
+    "op": "place",
+    "asset": "builtin:tree-round",
+    "at": [
+     4000,
+     2000,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "assets",
+   "args": {
+    "op": "place",
+    "asset": "builtin:tree-round",
+    "at": [
+     12000,
+     2000,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "assets",
+   "args": {
+    "op": "place",
+    "asset": "builtin:tree-round",
+    "at": [
+     20000,
+     2000,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "assets",
+   "args": {
+    "op": "place",
+    "asset": "builtin:tree-round",
+    "at": [
+     28000,
+     2000,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "assets",
+   "args": {
+    "op": "place",
+    "asset": "builtin:tree-round",
+    "at": [
+     36000,
+     2000,
+     0
+    ]
+   }
+  }
+ ]
+}

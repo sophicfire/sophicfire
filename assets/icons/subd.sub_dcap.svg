@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDCap (grow group): a grey tube whose open top loop is closed by one new blue face -->
+  <path d="M4 7 V18 A8 2.5 0 0 0 20 18 V7" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/><ellipse cx="12" cy="7" rx="8" ry="2.6" fill="#BBD3FB" stroke="#1F6FEB" stroke-width="2"/>
+</svg>

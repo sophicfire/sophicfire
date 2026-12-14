@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Support: a ring buoy -->
+  <circle cx="12" cy="12" r="9" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <circle cx="12" cy="12" r="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M8.5 4.7 A9 9 0 0 1 15.5 4.7 L13.6 8.3 A4 4 0 0 0 10.4 8.3 Z M8.5 19.3 A9 9 0 0 0 15.5 19.3 L13.6 15.7 A4 4 0 0 1 10.4 15.7 Z
+           M4.7 8.5 A9 9 0 0 0 4.7 15.5 L8.3 13.6 A4 4 0 0 1 8.3 10.4 Z M19.3 8.5 A9 9 0 0 1 19.3 15.5 L15.7 13.6 A4 4 0 0 0 15.7 10.4 Z"
+        fill="#D64545" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+</svg>

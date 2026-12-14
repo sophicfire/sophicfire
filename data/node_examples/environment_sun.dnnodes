@@ -1,0 +1,211 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "native:Environment/sun.path",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Day Step": [
+     {
+      "i": 30
+     }
+    ],
+    "Latitude": [
+     {
+      "n": 31.199999999999999
+     }
+    ],
+    "Longitude": [
+     {
+      "n": 121.5
+     }
+    ],
+    "Radius": [
+     {
+      "n": 30
+     }
+    ],
+    "Time Zone": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "path"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 18
+     }
+    ],
+    "Min": [
+     {
+      "n": 6
+     }
+    ],
+    "Value": [
+     {
+      "n": 15
+     }
+    ]
+   },
+   "props": {
+    "name": "hour"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "native:Environment/sun.position",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Day": [
+     {
+      "i": 21
+     }
+    ],
+    "Latitude": [
+     {
+      "n": 31.199999999999999
+     }
+    ],
+    "Longitude": [
+     {
+      "n": 121.5
+     }
+    ],
+    "Month": [
+     {
+      "i": 12
+     }
+    ],
+    "Time Zone": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "sun"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sf.center_box",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "X": [
+     {
+      "n": 4
+     }
+    ],
+    "Y": [
+     {
+      "n": 3
+     }
+    ],
+    "Z": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "house"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "vector",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Z": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "up"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "xf.move",
+   "x": 260,
+   "y": 150,
+   "props": {
+    "name": "lift"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "native:Environment/sun.shadow",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "shadow"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "Hour"
+  },
+  {
+   "from": 4,
+   "out": "Box",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Vector",
+   "to": 6,
+   "in": "Motion"
+  },
+  {
+   "from": 6,
+   "out": "Geometry",
+   "to": 7,
+   "in": "Geometry"
+  },
+  {
+   "from": 3,
+   "out": "Vector",
+   "to": 7,
+   "in": "Sun"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Where and when",
+   "members": [1, 2, 3],
+   "note": "Shanghai (31.2 N, 121.5 E, UTC+8). Sun Path: one day a month; Sun Position: 21 December at hour.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Shadow",
+   "members": [4, 5, 6, 7],
+   "note": "A box standing on the ground; Shadow gives the outline on the XY plane and its area. Drag the hour.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

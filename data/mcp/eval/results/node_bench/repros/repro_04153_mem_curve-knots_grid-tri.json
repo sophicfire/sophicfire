@@ -1,0 +1,201 @@
+{
+ "why": "MEM",
+ "kinds": [
+  "curve.knots",
+  "grid.tri"
+ ],
+ "case_global": 4153,
+ "seed": 1,
+ "shrink_tries": 15,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "curve.knots",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Count": [
+       {
+        "i": 100000
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "grid.tri",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Knots",
+     "to": 2,
+     "in": "Extent Y"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "curve.knots",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Count": [
+       {
+        "i": 100000
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "grid.tri",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Size": [
+       {
+        "n": 1.0
+       }
+      ],
+      "Extent X": [
+       {
+        "n": 1e-300
+       },
+       {
+        "n": 1e-300
+       },
+       {
+        "n": 7.0
+       },
+       {
+        "n": 100.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "model.layer",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Layer": [
+       {
+        "t": "x*2"
+       }
+      ],
+      "Hidden": [
+       {
+        "b": false
+       }
+      ],
+      "Locked": [
+       {
+        "b": true
+       }
+      ],
+      "Print Colour": [
+       {
+        "t": "999999"
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "subd.to_mesh",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Level": []
+     }
+    },
+    {
+     "id": 5,
+     "kind": "x.isovist_ray",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Start": [
+       {
+        "p": [
+         1e-300,
+         0.001,
+         0
+        ]
+       }
+      ],
+      "Obstacles": [
+       {
+        "n": 7.0
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Knots",
+     "to": 2,
+     "in": "Size"
+    },
+    {
+     "from": 1,
+     "out": "Knots",
+     "to": 2,
+     "in": "Extent Y"
+    },
+    {
+     "from": 2,
+     "out": "Cells",
+     "to": 3,
+     "in": "Print Colour"
+    },
+    {
+     "from": 2,
+     "out": "Cells",
+     "to": 4,
+     "in": "SubD"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 2,
+    "input": "Extent Y",
+    "v": "nans"
+   },
+   {
+    "node": 5,
+    "input": "Radius",
+    "v": "emptyitem"
+   }
+  ]
+ }
+}

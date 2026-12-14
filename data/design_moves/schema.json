@@ -1,0 +1,62 @@
+{
+  "_note": "Card 74A (docs/commands/batch74_design_moves_library.md): the format of a design move. One file per move in data/design_moves/ (this file is the format, not a move), named after its id. A move is a method, never a work: cases are references in our own words (no plans, sizes or images). Steps are the executor's ops (describe_style name=moves) and style fields; a number may be a range [lo, hi] and a word a choice {\"one_of\": [...]}, drawn with a seed; awnings and stick_lattice take a state block (73A's state distribution). Lengths in metres, shares 0..1, angles in degrees. An entry is checked when the library is read: a wrong key or value is named with what may go there.",
+  "version": 1,
+  "top": {
+    "id": {"type": "string", "required": true, "what": "the move's key: lower case words with - (\"resident-awnings\")"},
+    "name": {"type": "string", "required": true, "what": "English name"},
+    "name_zh": {"type": "string", "required": true, "what": "Chinese name"},
+    "what": {"type": "string", "what": "one sentence: what it does to a building"},
+    "what_zh": {"type": "string", "what": "the same in Chinese"},
+    "found_by": {"type": "object", "required": true, "what": "how a client asks for it, in their own words (not the op's name), Chinese and English phrases",
+      "fields": {
+        "effect": {"type": "array", "required": true, "what": "the look they want (\"colourful awnings pulled down to different heights\", \"立面上一格一格的彩色遮阳篷\")"},
+        "situation": {"type": "array", "required": true, "what": "where it suits (\"renovating a slab block\", \"老旧板式住宅改造\")"},
+        "problem": {"type": "array", "required": true, "what": "what it answers (\"a uniform facade feels dead\", \"统一的立面单调\")"}
+      }},
+    "applies": {"type": "object", "required": true, "what": "where it fits",
+      "fields": {
+        "typology": {"type": "array", "what": "building types", "values": ["any", "slab", "point", "tower", "house", "low", "long", "cluster", "pavilion", "courtyard", "public", "bridge"]},
+        "storeys": {"type": "array", "what": "[least, most] storeys"},
+        "climate": {"type": "array", "what": "climates", "values": ["any", "temperate", "hot", "hot-humid", "hot-dry", "cold"]},
+        "site": {"type": "array", "what": "sites", "values": ["any", "urban", "street", "slope", "riverside", "forest", "desert", "coast", "plot", "campus", "village"]}
+      }},
+    "steps": {"type": "array", "required": true, "what": "the executor's steps in order: {\"op\": ..., its parameters, \"state\": {...}} or {\"set\": {\"layer.field\": value}}; a needs_op entry may have none (or a stopgap). Card 74D: a step's \"fit\": {\"<length>\": {\"of\": \"long\" | \"short\" | \"height\", \"share\": [lo, hi], \"min\": m, \"max\": m}} draws that length as a share of the mass it goes on (apply_move, intent op=design) instead of the written range"},
+    "fixed": {"type": "array", "what": "what stays the same while the rest varies (the ground the signature stands on)"},
+    "pairs_with": {"type": "array", "what": "ids of moves it goes well with"},
+    "conflicts_with": {"type": "array", "what": "ids of moves it must not be used with (either side naming it is enough)"},
+    "check": {"type": "array", "what": "how to see it was done: measures computed on the building (describe_move name=schema lists them)",
+      "items": {
+        "measure": {"type": "string", "required": true, "what": "an architecture measure (check style_fit kind=arch) or one of the library's own"},
+        "kind": {"type": "string", "what": "kind_count, reach_out, rise_over_roof: the pieces' kind (a prefix: awning, lattice, ledge, louvre ...)"},
+        "min": {"type": "number", "what": "at least"},
+        "max": {"type": "number", "what": "at most"},
+        "fit": {"type": "object", "what": "card 74D: min from the mass it is built on, {\"of\": \"long\" | \"short\" | \"height\", \"share\": 0.07, \"min\": m, \"max\": m} (min = share x that side, kept within min and max); the written min holds when the size is unknown"},
+        "what": {"type": "string", "what": "the trait in our words"},
+        "what_zh": {"type": "string", "what": "the same in Chinese"}
+      }},
+    "status": {"type": "enum", "required": true, "values": ["ready", "partial", "needs_op"], "what": "ready: the signature runs (variants it lacks in variants_missing); partial: some of the signature runs, the rest in missing; needs_op: the executor cannot make it yet"},
+    "missing": {"type": "array", "what": "what the executor lacks for it",
+      "items": {
+        "op": {"type": "string", "required": true, "what": "the op (or op.parameter) it needs"},
+        "what": {"type": "string", "required": true, "what": "what that op would do"},
+        "cases": {"type": "integer", "required": true, "what": "how many cases need it (a card opens at 3, or when the user names it)"}
+      }},
+    "variants_missing": {"type": "array", "what": "card 74I: variants of it the executor cannot make yet while its signature runs (a ready entry may have them; missing is for the signature itself)",
+      "items": {
+        "op": {"type": "string", "required": true, "what": "the op (or op.parameter) the variant needs"},
+        "what": {"type": "string", "required": true, "what": "what that op would do"},
+        "cases": {"type": "integer", "required": true, "what": "how many cases need it (a card opens at 3, or when the user names it)"}
+      }},
+    "workaround": {"type": "string", "what": "what to do until the op exists (a script, a near move), or tell the client it cannot be made yet"},
+    "workaround_zh": {"type": "string", "what": "the same in Chinese"},
+    "cases": {"type": "array", "required": true, "what": "where it was learned, at least one",
+      "items": {
+        "name": {"type": "string", "required": true, "what": "the project or work"},
+        "architects": {"type": "string", "what": "who (a name or a list)"},
+        "year": {"type": "number", "what": "when (a year, or a span as text)"},
+        "url": {"type": "string", "what": "a public page about it"},
+        "learned": {"type": "string", "required": true, "what": "what it teaches, in our own words (never its plan, sizes or images)"}
+      }},
+    "index": {"type": "integer", "what": "its number in docs/案例笔记/手法索引.md, when it came from there"}
+  }
+}

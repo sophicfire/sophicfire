@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDSweep2 (create group, teal like the primitives): two ink rails, a teal SubD band swept between them along their length -->
+  <path d="M3 6 C8 3, 16 3, 21 6 V18 C16 15, 8 15, 3 18 Z" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6 C8 3, 16 3, 21 6 M3 18 C8 15, 16 15, 21 18" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/><path d="M8 4.5 V16.5 M16 4.5 V16.5" fill="none" stroke="#0E9AA7" stroke-width="0.9"/>
+</svg>

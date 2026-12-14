@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- GroupsToCreases: two coloured patches meeting along a thick blue crease line with small crease ticks -->
+  <path d="M2.5 5 L12 3 V21 L2.5 18.5 Z" fill="#9ED3A2" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12 3 L21.5 5.5 V19 L12 21 Z" fill="#F4C26B" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12 3 V21" fill="none" stroke="#1F6FEB" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M9.6 7 L14.4 8 M9.6 12 L14.4 12 M9.6 17 L14.4 16" fill="none" stroke="#1F6FEB" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

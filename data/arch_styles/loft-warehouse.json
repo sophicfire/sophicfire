@@ -1,0 +1,166 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "loft-warehouse",
+  "parent": "neutral",
+  "about": {
+    "name": "Loft and warehouse conversion (brick, steel windows)",
+    "name_zh": "仓库改造风（loft：红砖和钢窗）",
+    "period": "1970-present (in buildings of 1850-1930)",
+    "region": "New York, London, Berlin, industrial cities",
+    "summary": "A former warehouse or factory kept as found: red brick piers and walls, big multi-pane steel windows in even bays, a flat roof with water tanks, new glass added on top.",
+    "summary_zh": "原样保留的旧仓库或厂房：红砖的墙和墩，开间均匀的大号多格钢窗，平屋顶上有水箱，顶上加一层新的玻璃。",
+    "principles": [
+      "Keep the industrial shell: brick, cast-iron or concrete frame, timber floors, high ceilings shown as they are.",
+      "Large regular steel windows with small panes in every bay; brick piers between.",
+      "New work light and clearly different: glass and steel rooftop additions, new stairs and balconies of steel.",
+      "Open floors for living and working; the patina of the old building valued."
+    ],
+    "architects": [
+      "Converted by many (references: Herzog & de Meuron at Tate Modern, Carlo Scarpa for adaptive reuse in general)",
+      "Lacaton & Vassal (transformation)",
+      "Wang Shu (reuse of materials)",
+      "Benjamin Thompson (Faneuil Hall Marketplace)",
+      "Herzog & de Meuron (Elbphilharmonie on a warehouse)"
+    ],
+    "keywords": [
+      "loft",
+      "warehouse",
+      "warehouse conversion",
+      "factory",
+      "industrial",
+      "adaptive reuse",
+      "brick",
+      "steel windows",
+      "仓库改造",
+      "厂房改造",
+      "工业风",
+      "红砖",
+      "钢窗"
+    ],
+    "related": [
+      "new-vernacular",
+      "high-tech"
+    ],
+    "works": [
+      {
+        "name": "Tate Modern (conversion)",
+        "year": "2000",
+        "place": "London",
+        "features": [
+          "A brick power station kept whole, a glass light beam added along its roof, the turbine hall left as an indoor street"
+        ]
+      },
+      {
+        "name": "SoHo cast-iron loft buildings (type)",
+        "year": "1850-1890s; converted 1970s on",
+        "place": "New York",
+        "features": [
+          "Cast-iron fronts of repeated arched bays, tall windows, lofts behind"
+        ]
+      },
+      {
+        "name": "798 Art District factory halls",
+        "year": "1950s; converted 2000s",
+        "place": "Beijing",
+        "features": [
+          "Saw-tooth roofed concrete halls with north lights, kept as galleries"
+        ]
+      },
+      {
+        "name": "Zollverein Coal Mine buildings",
+        "year": "1932; converted 1990s-2000s",
+        "place": "Essen",
+        "features": [
+          "Steel-framed brick infill halls, red frames, a long escalator added"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of adaptive reuse and of nineteenth- and early twentieth-century industrial buildings (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 4.8,
+    "typical_height": 4.0,
+    "top_height": 4.0,
+    "slab": 0.35,
+    "wall": 0.5,
+    "window_shape": 1.1
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "setback",
+        "from": -1,
+        "depth": 2.5
+      }
+    ]
+  },
+  "composition": {
+    "window_arch": "segmental",
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "shopfront",
+    "cornice": 0.35,
+    "cornice_height": 0.6,
+    "window": "punched",
+    "window_ratio": 0.5,
+    "corners": "solid",
+    "ends": "piers",
+    "vertical_align": true,
+    "sill": 0.8,
+    "attic_storeys": 1,
+    "attic_window": "curtain"
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": [
+      "string-course"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.9
+  },
+  "materials": {
+    "wall": {
+      "name": "old red brick",
+      "colour": "#8c3f2c"
+    },
+    "base": {
+      "name": "dark brick",
+      "colour": "#5a2f24"
+    },
+    "trim": {
+      "name": "stone and painted iron",
+      "colour": "#3d3b39"
+    },
+    "brick": {
+      "name": "old red brick",
+      "colour": "#8c3f2c"
+    },
+    "frame": {
+      "name": "black steel window frames",
+      "colour": "#1f2022"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3a4549",
+      "transparency": 0.35
+    },
+    "roof": {
+      "name": "tar roof",
+      "colour": "#4a4846"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#a8a196"
+    },
+    "prompt": "a red brick warehouse with big black multi-pane steel windows, a glass rooftop addition, cobbled street, soft grey light"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

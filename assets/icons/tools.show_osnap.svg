@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ShowOsnap (docs/commands/osnap_more.md): a small magnet above an open eye: the osnap row shown -->
+  <path d="M8.5 2.5 V7 A3.5 3.5 0 0 0 15.5 7 V2.5" fill="none" stroke="#2B2F36" stroke-width="2.4"/>
+  <path d="M7.3 2.5 H9.7 M14.3 2.5 H16.7" stroke="#C9CDD3" stroke-width="2.2"/>
+  <path d="M2.5 17 Q12 9 21.5 17 Q12 25 2.5 17 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="12" cy="17" r="2.6" fill="#2B2F36"/>
+</svg>

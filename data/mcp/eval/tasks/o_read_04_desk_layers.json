@@ -1,0 +1,333 @@
+{
+ "id": "o_read_04_desk_layers",
+ "category": "organising",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model is a desk of 14 separate solids (a top, legs, a back panel, side rails, a drawer with its front and handle, and a monitor shelf on two supports). Sort its parts onto new layers by what they are: Legs (the four legs), Top, Drawer (the drawer box, its front and its handle), Frame (the back panel and the two side rails) and Shelf (the monitor shelf and its two supports). Do not move or change any part.",
+ "setup": [
+  "Box 0,0,710 1600,800,710 30",
+  "Box 50,50,0 100,100,0 710",
+  "Box 1500,50,0 1550,100,0 710",
+  "Box 50,700,0 100,750,0 710",
+  "Box 1500,700,0 1550,750,0 710",
+  "Box 100,740,300 1500,750,300 410",
+  "Box 60,100,100 90,700,100 50",
+  "Box 1510,100,100 1540,700,100 50",
+  "Box 1100,60,560 1450,650,560 140",
+  "Box 1095,40,555 1455,60,555 150",
+  "Box 1240,25,620 1310,40,620 20",
+  "Box 400,600,740 420,780,740 120",
+  "Box 1180,600,740 1200,780,740 120",
+  "Box 380,600,860 1220,780,860 18",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 14,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "top on Top",
+    "min": [
+     0,
+     0,
+     710
+    ],
+    "tol": 0.05,
+    "layer": "Top"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg on Legs",
+    "min": [
+     50,
+     50,
+     0
+    ],
+    "tol": 0.05,
+    "layer": "Legs"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg on Legs",
+    "min": [
+     1500,
+     50,
+     0
+    ],
+    "tol": 0.05,
+    "layer": "Legs"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg on Legs",
+    "min": [
+     50,
+     700,
+     0
+    ],
+    "tol": 0.05,
+    "layer": "Legs"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg on Legs",
+    "min": [
+     1500,
+     700,
+     0
+    ],
+    "tol": 0.05,
+    "layer": "Legs"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "back panel on Frame",
+    "min": [
+     100,
+     740,
+     300
+    ],
+    "tol": 0.05,
+    "layer": "Frame"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "rail on Frame",
+    "min": [
+     60,
+     100,
+     100
+    ],
+    "tol": 0.05,
+    "layer": "Frame"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "rail on Frame",
+    "min": [
+     1510,
+     100,
+     100
+    ],
+    "tol": 0.05,
+    "layer": "Frame"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "drawer box on Drawer",
+    "min": [
+     1100,
+     60,
+     560
+    ],
+    "tol": 0.05,
+    "layer": "Drawer"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "front on Drawer",
+    "min": [
+     1095,
+     40,
+     555
+    ],
+    "tol": 0.05,
+    "layer": "Drawer"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "handle on Drawer",
+    "min": [
+     1240,
+     25,
+     620
+    ],
+    "tol": 0.05,
+    "layer": "Drawer"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "support on Shelf",
+    "min": [
+     400,
+     600,
+     740
+    ],
+    "tol": 0.05,
+    "layer": "Shelf"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "support on Shelf",
+    "min": [
+     1180,
+     600,
+     740
+    ],
+    "tol": 0.05,
+    "layer": "Shelf"
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf on Shelf",
+    "min": [
+     380,
+     600,
+     860
+    ],
+    "tol": 0.05,
+    "layer": "Shelf"
+   }
+  ],
+  "layers": {
+   "Legs": {
+    "objects": 4
+   },
+   "Top": {
+    "objects": 1
+   },
+   "Drawer": {
+    "objects": 3
+   },
+   "Frame": {
+    "objects": 3
+   },
+   "Shelf": {
+    "objects": 3
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "ChangeLayer New Legs",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ChangeLayer New Top",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "ChangeLayer New Drawer",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "ChangeLayer New Frame",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "ChangeLayer New Shelf"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "ChangeLayer New Legs",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ChangeLayer New Top",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     9,
+     10
+    ]
+   }
+  },
+  "ChangeLayer New Drawer",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6,
+     7,
+     8,
+     11
+    ]
+   }
+  },
+  "ChangeLayer New Frame",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "ChangeLayer New Shelf"
+ ]
+}

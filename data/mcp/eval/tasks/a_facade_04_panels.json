@@ -1,0 +1,126 @@
+{
+ "id": "a_facade_04_panels",
+ "judgement": true,
+ "prompt": "Clad a facade 12000 wide and 6000 high, lying in the XZ plane at y 0 (x 0..12000, z 0..6000), with flat panels in front of it (on the -Y side, touching y 0): closed solids 50 thick on a 1200 x 1500 module, ten across and four up, with an open joint of 20 between neighbouring panels and 10 at the outline (so each panel is 1180 x 1480).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 40,
+  "objects": [
+   {
+    "kind": "Brep",
+    "size": [
+     1180,
+     50,
+     1480
+    ],
+    "tol": 0.5,
+    "label": "40 panels 1180 x 50 x 1480",
+    "count": 40,
+    "count_all": true
+   }
+  ],
+  "bbox": {
+   "min": [
+    10,
+    -50,
+    10
+   ],
+   "max": [
+    11990,
+    0,
+    5990
+   ],
+   "tol": 0.5
+  },
+  "grid": [
+   {
+    "label": "ten columns 1200 apart",
+    "of": {
+     "kind": "Brep",
+     "size": [
+      1180,
+      50,
+      1480
+     ],
+     "tol": 0.5
+    },
+    "axis": "x",
+    "lines": 10,
+    "spacing": [
+     1199.5,
+     1200.5
+    ]
+   },
+   {
+    "label": "four rows 1500 apart",
+    "of": {
+     "kind": "Brep",
+     "size": [
+      1180,
+      50,
+      1480
+     ],
+     "tol": 0.5
+    },
+    "axis": "z",
+    "lines": 4,
+    "spacing": [
+     1499.5,
+     1500.5
+    ]
+   }
+  ],
+  "gaps": [
+   {
+    "label": "20 joints between neighbours",
+    "a": {
+     "kind": "Brep",
+     "size": [
+      1180,
+      50,
+      1480
+     ],
+     "tol": 0.5
+    },
+    "b": {
+     "kind": "Brep",
+     "size": [
+      1180,
+      50,
+      1480
+     ],
+     "tol": 0.5
+    },
+    "distance": [
+     19.9,
+     20.1
+    ],
+    "state": "clear",
+    "count": [
+     66,
+     null
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 10,-50,10 1190,0,10 1480",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Array 10 1 4 1200 0 1500 Enter"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

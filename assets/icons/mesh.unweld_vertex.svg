@@ -1,0 +1,17 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- UnweldVertex: a grey fan of mesh triangles pulled a little apart from its middle vertex; each face has its own blue dot there -->
+  <polygon points="11.01,11.41 2.01,11.41 6.51,3.41" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="10.065" cy="10.8533" r="1" fill="#1F6FEB"/>
+  <polygon points="12.00,10.83 7.50,2.83 16.50,2.83" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="12" cy="9.70667" r="1" fill="#1F6FEB"/>
+  <polygon points="12.99,11.41 17.49,3.41 21.99,11.41" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="13.935" cy="10.8533" r="1" fill="#1F6FEB"/>
+  <polygon points="12.99,12.59 21.99,12.59 17.49,20.59" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="13.935" cy="13.1467" r="1" fill="#1F6FEB"/>
+  <polygon points="12.00,13.17 16.50,21.17 7.50,21.17" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="12" cy="14.2933" r="1" fill="#1F6FEB"/>
+  <polygon points="11.01,12.59 6.51,20.59 2.01,12.59" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="10.065" cy="13.1467" r="1" fill="#1F6FEB"/>
+</svg>

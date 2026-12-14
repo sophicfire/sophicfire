@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PlaceTarget: a blue target with a small downward arrow placing it -->
+  <circle cx="12" cy="15" r="3.2" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.4"/><path d="M7.300000000000001 15 H16.7 M12 10.3 V19.7" stroke="#1F6FEB" stroke-width="1.1"/><path d="M12 3 V9 M12 9 l-2.2 -2.4 M12 9 l2.2 -2.4" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+</svg>

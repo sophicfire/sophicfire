@@ -1,0 +1,222 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "high-tech",
+  "parent": "modernist",
+  "about": {
+    "name": "High-tech (exposed structure and services)",
+    "name_zh": "高技派（外露的结构和设备）",
+    "period": "1970-present",
+    "region": "United Kingdom, France, Hong Kong, international",
+    "summary": "A glass envelope with its steel structure, trusses and services worn on the outside, a lightweight frame over the roof, tensile canopies, silver and primary colours.",
+    "summary_zh": "玻璃外壳，钢结构、桁架和设备穿在外面，屋顶上一层轻的钢架，张拉膜雨棚，银色加原色。",
+    "principles": [
+      "Show the structure and the services: trusses, ties, nodes, ducts, lifts and stairs outside the envelope.",
+      "Light, precise, factory-made parts assembled on site; the joint is the ornament.",
+      "Flexible open floors: everything fixed pushed to the edges so the inside can change.",
+      "Steel, glass and fabric; silver with colour coding of the services."
+    ],
+    "architects": [
+      "Richard Rogers",
+      "Norman Foster",
+      "Renzo Piano",
+      "Michael Hopkins",
+      "Nicholas Grimshaw",
+      "Jean Prouvé (precursor)",
+      "Santiago Calatrava (associated)"
+    ],
+    "keywords": [
+      "high-tech",
+      "high tech",
+      "hi-tech",
+      "exposed structure",
+      "exposed services",
+      "truss",
+      "steel and glass",
+      "tensile",
+      "高技派",
+      "高科技风格",
+      "外露结构",
+      "钢结构"
+    ],
+    "related": [
+      "constructivism",
+      "metabolism",
+      "neo-modern",
+      "parametric"
+    ],
+    "works": [
+      {
+        "name": "Centre Pompidou",
+        "year": "1977",
+        "place": "Paris",
+        "features": [
+          "A clear-span box with its steel frame, braced cross-ties and colour-coded ducts and escalator tubes on the outside, a sloping square in front"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain"
+          }
+        }
+      },
+      {
+        "name": "Lloyd's building",
+        "year": "1986",
+        "place": "London",
+        "features": [
+          "Stainless service towers with lifts and toilet pods clustered round a glass atrium block"
+        ]
+      },
+      {
+        "name": "HSBC Main Building",
+        "year": "1985",
+        "place": "Hong Kong",
+        "features": [
+          "Floors hung from great suspension trusses on paired masts, an open public floor beneath"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sainsbury Centre for Visual Arts",
+        "year": "1978",
+        "place": "Norwich",
+        "features": [
+          "One long shed whose walls and roof are a deep lattice truss filled with panels"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of British and French architecture after 1970 (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 7.2,
+    "ground_height": 5.0,
+    "typical_height": 4.0,
+    "top_height": 4.5,
+    "slab": 0.3,
+    "ratios": [
+      "1:2"
+    ]
+  },
+  "massing": {
+    "section": "atrium",
+    "ops": []
+  },
+  "composition": {
+    "entry": "canopy",
+    "entry_reach": 4.0,
+    "window": "curtain",
+    "window_ratio": 0.85,
+    "corners": "window",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "column": 0.5,
+    "list": [
+      "space-truss",
+      "membrane-canopy"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.3
+  },
+  "materials": {
+    "wall": {
+      "name": "silver aluminium panel",
+      "colour": "#b8bcc0"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#46565f",
+      "transparency": 0.25
+    },
+    "frame": {
+      "name": "silver aluminium",
+      "colour": "#9fa4a8"
+    },
+    "metal": {
+      "name": "white steel tubes",
+      "colour": "#e9eaea"
+    },
+    "trim": {
+      "name": "blue nodes",
+      "colour": "#2a5db0"
+    },
+    "core": {
+      "name": "red service towers",
+      "colour": "#c43a2f"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#c9c8c4"
+    },
+    "roof": {
+      "name": "roof",
+      "colour": "#9a9b9c"
+    },
+    "prompt": "a glass box with white steel trusses and colour-coded services outside, tensile fabric canopy, silver and primary colours, bright day"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.3,
+        "what": "exposed structure and fins on the face",
+        "what_zh": "立面上外露的结构和翼片"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.5,
+        "what": "much glass on the face",
+        "what_zh": "大量玻璃"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "visible steel columns",
+        "what_zh": "外露的钢柱"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 5,
+        "what": "a flat or barely sloped roof",
+        "what_zh": "平或微坡屋面"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "service_towers",
+        "name": "service towers outside",
+        "placement": "sides",
+        "count": 4,
+        "size": 3,
+        "rise": 2
+      },
+      {
+        "op": "louvres",
+        "name": "sun-shading blades",
+        "orientation": "horizontal",
+        "count": 2,
+        "depth": 0.8
+      }
+    ]
+  }
+}

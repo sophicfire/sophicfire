@@ -1,0 +1,11 @@
+{
+ "commands": [
+  {"id": "sketch.sketch_line", "name": "SketchLine", "status": "partial"},
+  {"id": "sketch.sketch_rectangle", "name": "SketchRectangle", "status": "partial"},
+  {"id": "sketch.sketch_push_pull", "name": "SketchPushPull", "status": "done"},
+  {"id": "sketch.sketch_eraser", "name": "SketchEraser", "status": "partial"},
+  {"id": "sketch.sketch_to_polysurface", "name": "SketchToPolysurface", "status": "done"},
+  {"id": "sketch.sketch_from_polysurface", "name": "SketchFromPolysurface", "status": "done"}
+ ],
+ "buttons": {}
+}

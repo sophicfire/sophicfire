@@ -1,0 +1,22 @@
+{
+ "id": "hoop",
+ "hash": "4db3b0f8a3cbbd59",
+ "name": "Hoop earrings",
+ "name_zh": "耳圈",
+ "kind": "type",
+ "metal": "Gold 18K yellow",
+ "passed": 3,
+ "total": 3,
+ "pieces": [
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.6400000000000001,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 0.050000000000000003
+}

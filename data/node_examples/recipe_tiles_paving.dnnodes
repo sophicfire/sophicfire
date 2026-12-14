@@ -1,0 +1,96 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "seed"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "tile.wfc",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Columns": [
+     {
+      "i": 22
+     }
+    ],
+    "Rows": [
+     {
+      "i": 14
+     }
+    ],
+    "Rules": [
+     {
+      "t": "paving"
+     }
+    ],
+    "Width": [
+     {
+      "n": 1.2
+     }
+    ]
+   },
+   "props": {
+    "metres": "Width",
+    "name": "paving"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "panel",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "report"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 2,
+   "in": "Seed"
+  },
+  {
+   "from": 2,
+   "out": "Report",
+   "to": 3,
+   "in": "Data"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Paving by rules",
+   "members": [1, 2, 3],
+   "note": "22 x 14 cells of 1.2 m; another seed, another plaza.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "id": "im_11_bracket",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: b27_12_bracket",
+ "prompt": "The image {IMAGES}/im_11_bracket.png shows an object, rendered by DNURBS. It is 60 long. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the length you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [108.894, -106.23, 91.005], target [30, 20, 20], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "b27_12_bracket",
+  "view": "Perspective",
+  "known": {
+   "what": "length",
+   "axis": "x",
+   "value": 60
+  },
+  "original": {
+   "size": [
+    60,
+    40,
+    40
+   ],
+   "masses": 1,
+   "holes": 1,
+   "openings": 0
+  },
+  "points": "im_11_bracket.points.json",
+  "file": "im_11_bracket.png",
+  "camera": {
+   "eye": [
+    108.894,
+    -106.23,
+    91.005
+   ],
+   "target": [
+    30.0,
+    20.0,
+    20.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "bracket",
+     "methods": [
+      "extrude",
+      "primitive",
+      "cut"
+     ]
+    }
+   ],
+   "also": [
+    "cut"
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    1
+   ],
+   "holes": [
+    1,
+    1
+   ],
+   "deviation": {
+    "mean": 0.02,
+    "p90": 0.05
+   },
+   "rotations": 4
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "an L bracket: a flat leg and an upright leg of one thickness, as deep as the upright is high; one round hole through the upright leg"
+     },
+     {
+      "level": "masses",
+      "what": "extrude the L section through the depth",
+      "name": "bracket",
+      "params": {
+       "★thickness": 6,
+       "depth": 40
+      }
+     },
+     {
+      "level": "details",
+      "what": "a through hole across the upright leg, centred on its depth, in its upper half",
+      "params": {
+       "★hole diameter": 6
+      },
+      "inputs": [
+       "the upright leg's outer face"
+      ]
+     },
+     {
+      "level": "commands",
+      "what": "Polyline, ExtrudeCrv Solid=Yes, RoundHole Depth=Through"
+     }
+    ]
+   }
+  },
+  "Polyline 0,0,0 60,0,0 60,0,6 6,0,6 6,0,40 0,0,40 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 40",
+  "RoundHole Diameter=6 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     0,
+     20,
+     25
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "an L bracket"
+     },
+     {
+      "level": "masses",
+      "what": "extrude the L section",
+      "name": "bracket"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "Polyline, ExtrudeCrv"
+     }
+    ]
+   }
+  },
+  "Polyline 0,0,0 60,0,0 60,0,6 6,0,6 6,0,40 0,0,40 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,1,0 40"
+ ],
+ "notes": "The wrong build has the right L but no hole."
+}

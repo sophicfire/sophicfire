@@ -1,0 +1,54 @@
+{
+  "_note": "Batch 57 (docs/commands/batch57_plan.md, 出图和排版): architectural line drawings and sheets made from the model. Card 57A: DrawingView keeps plan, section and elevation drawings (cut walls filled black, doors with their swing, windows as three lines, what is seen beyond by weight, the ground line), draws them again from the model each time and can lay one flat in the model. Card 57C: DrawingSheet lays drawings (at their scale), diagram views and pictures on A0-A4 sheets with a border, title block and scale bar, and can put a sheet on a page layout. On the Drafting tab and at the end of the Drafting menu, after Diagram Views. Card 57D: ExportSheets writes the sheets as one multi-page vector PDF, SVG files or PNG pictures.",
+  "commands": [
+    {
+      "id": "drafting.drawing_view",
+      "name": "DrawingView",
+      "status": "done"
+    },
+    {
+      "id": "drafting.drawing_sheet",
+      "name": "DrawingSheet",
+      "status": "done"
+    },
+    {
+      "id": "drafting.export_sheets",
+      "name": "ExportSheets",
+      "status": "done"
+    }
+  ],
+  "buttons": {
+    "tb.drafting": [
+      {
+        "left": "drafting.drawing_view",
+        "label": "Drawing View"
+      },
+      {
+        "left": "drafting.drawing_sheet",
+        "label": "Drawing Sheet"
+      },
+      {
+        "left": "drafting.export_sheets",
+        "label": "Export Sheets"
+      }
+    ]
+  },
+  "menu_items": [
+    {
+      "menu": "menu.drafting",
+      "name": "DrawingView",
+      "label": "Drawing View",
+      "separator_before": true
+    },
+    {
+      "menu": "menu.drafting",
+      "name": "DrawingSheet",
+      "label": "Drawing Sheet"
+    },
+    {
+      "menu": "menu.drafting",
+      "name": "ExportSheets",
+      "label": "Export Sheets"
+    }
+  ]
+}

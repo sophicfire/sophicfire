@@ -1,0 +1,337 @@
+{
+ "id": "im_14_twisting_tower",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: a_param_01_twisting_tower",
+ "prompt": "The image {IMAGES}/im_14_twisting_tower.png shows an object, rendered by DNURBS. It is 76300 high. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the height you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [86242.169, -137987.471, 115767.952], target [0, 0, 38150], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "a_param_01_twisting_tower",
+  "view": "Perspective",
+  "known": {
+   "what": "height",
+   "axis": "z",
+   "value": 76300
+  },
+  "original": {
+   "size": [
+    33941.2,
+    33941.2,
+    76300
+   ],
+   "masses": 20,
+   "holes": 0,
+   "openings": 0
+  },
+  "points": "im_14_twisting_tower.points.json",
+  "file": "im_14_twisting_tower.png",
+  "camera": {
+   "eye": [
+    86242.169,
+    -137987.471,
+    115767.952
+   ],
+   "target": [
+    0.0,
+    0.0,
+    38150.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "floor plates",
+     "methods": [
+      "array",
+      "primitive",
+      "extrude"
+     ]
+    }
+   ]
+  },
+  "image_model": {
+   "masses": [
+    20,
+    20
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "deviation": {
+    "mean": 0.02,
+    "p90": 0.05
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a tower of 20 equal square floor plates, evenly spaced, each turned a little more than the one below"
+     },
+     {
+      "level": "masses",
+      "what": "one plate repeated up the axis by a node graph: a series of heights and a series of angles",
+      "name": "floor plates",
+      "params": {
+       "★count": 20,
+       "★turn per floor": 3,
+       "spacing": 4000
+      },
+      "why": "count and twist are slider values"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "nodes: list.series x2, point, sf.center_box, xf.rotate, bake"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "150"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Step",
+    "value": "4000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Count",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Series",
+    "to": 2,
+    "in": "Z"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.center_box"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "X",
+    "value": "12000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Y",
+    "value": "12000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Z",
+    "value": "150"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Point",
+    "to": 3,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "list.series"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Start",
+    "value": "0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Step",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Count",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "xf.rotate"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Box",
+    "to": 5,
+    "in": "Geometry"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Series",
+    "to": 5,
+    "in": "Angle"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     5
+    ]
+   }
+  }
+ ],
+ "change": {
+  "prompt": "Make it 25 floors instead of 20, the same spacing and the same turn per floor. Change the model you built; keep everything else as it is.",
+  "reference": [
+   {
+    "tool": "nodes",
+    "args": {
+     "op": "set",
+     "id": 1,
+     "port": "Count",
+     "value": "25"
+    }
+   },
+   {
+    "tool": "nodes",
+    "args": {
+     "op": "set",
+     "id": 4,
+     "port": "Count",
+     "value": "25"
+    }
+   },
+   {
+    "tool": "nodes",
+    "args": {
+     "op": "bake",
+     "ids": [
+      5
+     ],
+     "replace": true
+    }
+   }
+  ],
+  "expect": {
+   "changed": [
+    {
+     "path": "whole.count",
+     "by": [
+      5,
+      5
+     ],
+     "label": "five more plates"
+    },
+    {
+     "path": "whole.size.z",
+     "by": [
+      19500,
+      20500
+     ],
+     "label": "five spacings higher"
+    }
+   ],
+   "unchanged": [
+    {
+     "path": "whole.min.z",
+     "tol": 1
+    }
+   ],
+   "semantics": [
+    {
+     "path": "objects[*].size.z",
+     "range": [
+      299,
+      301
+     ],
+     "label": "every plate 300 thick"
+    }
+   ]
+  }
+ }
+}

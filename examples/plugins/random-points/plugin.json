@@ -1,0 +1,20 @@
+{
+  "format": "dnurbs-plugin",
+  "id": "random-points",
+  "name": "Random Points",
+  "version": "1.0.0",
+  "author": "DNURBS contributors",
+  "description": "Scatters random points inside a box: a command that asks for the box and how many, and a node that does the same in the node editor.",
+  "min_dnurbs": "0.0.1",
+  "tier": "modeling",
+  "commands": [
+    {
+      "name": "RandomPointsInBox",
+      "label": "Random Points in Box",
+      "tooltip": "Random points in a box: pick two corners, type how many",
+      "script": "random_points.py",
+      "icon": "icons/random_points.svg"
+    }
+  ],
+  "nodes": "nodes"
+}

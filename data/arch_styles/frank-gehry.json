@@ -1,0 +1,310 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "frank-gehry",
+  "parent": "deconstructivism",
+  "about": {
+    "name": "Frank Gehry",
+    "name_zh": "弗兰克·盖里",
+    "aliases": [
+      "Gehry",
+      "Frank O. Gehry",
+      "Frank Owen Gehry",
+      "盖里",
+      "弗兰克·盖瑞",
+      "盖瑞"
+    ],
+    "period": "1970-present",
+    "region": "United States, worldwide",
+    "summary": "Billowing curved volumes of titanium or stainless steel sheet bursting from plain boxes of stone or render, like crumpled paper or a fish.",
+    "summary_zh": "钛板或不锈钢板包裹的翻卷曲面体量从朴素的石材或抹灰盒子中迸发，像揉皱的纸或一条鱼。",
+    "differs": "Billowing metal volumes burst out of plain boxes, the pieces slid apart and set against each other. Against Zaha Hadid the curves are crumpled and clustered, not one continuous sweep with bands; against Morphosis the skin is solid sheet metal, not a perforated veil.",
+    "differs_zh": "鼓胀的金属体块从朴素的盒子里冲出来，几块彼此错开、并置。和哈迪德比，曲面是揉皱、成簇的，不是一整条带横纹的流线；和墨菲西斯比，表皮是实的金属板，不是穿孔的罩。",
+    "principles": [
+      "Start from many rough hand models; the sketch's energy is kept into the built form.",
+      "Curved free volumes in shining metal sheet are set against simple boxes of stone or render.",
+      "Early work uses cheap everyday materials (chain-link, plywood, corrugated metal) as art.",
+      "Movement and the fish: forms that seem caught in motion.",
+      "Computer tools (from aircraft design) make the free form buildable and economic."
+    ],
+    "architects": [
+      "Frank Gehry"
+    ],
+    "keywords": [
+      "frank gehry",
+      "gehry",
+      "盖里",
+      "弗兰克·盖里",
+      "guggenheim bilbao",
+      "毕尔巴鄂古根海姆",
+      "titanium",
+      "钛板",
+      "dancing house",
+      "跳舞的房子",
+      "chain-link",
+      "walt disney concert hall"
+    ],
+    "related": [
+      "deconstructivism",
+      "parametric",
+      "rem-koolhaas",
+      "zaha-hadid",
+      "expressionism"
+    ],
+    "works": [
+      {
+        "name": "Guggenheim Museum Bilbao",
+        "year": "1997",
+        "place": "Bilbao",
+        "features": [
+          "Swirling titanium-clad curved volumes and glass walls by the river, joined to blocks of yellow limestone"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "titanium sheet",
+              "colour": "#b8b6ae"
+            },
+            "base": {
+              "name": "yellow limestone",
+              "colour": "#cfb98a"
+            }
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "composition",
+                "name": "metal volumes clustered against a stone block",
+                "mode": "juxtaposed",
+                "shift": 6
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Walt Disney Concert Hall",
+        "year": "2003",
+        "place": "Los Angeles",
+        "features": [
+          "Sails of brushed stainless steel curving up and out over the street"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "brushed stainless steel",
+              "colour": "#c9cacb"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "composition",
+                "name": "steel sails rising over a base",
+                "mode": "juxtaposed",
+                "shift": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Gehry Residence",
+        "year": "1978",
+        "place": "Santa Monica",
+        "features": [
+          "An ordinary pink bungalow wrapped and broken open by corrugated metal, chain-link and tilted glass cubes"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 25,
+            "overhang": 0.4
+          },
+          "materials": {
+            "wall": {
+              "name": "corrugated metal and chain-link",
+              "colour": "#9ea1a2"
+            },
+            "base": {
+              "name": "pink painted bungalow",
+              "colour": "#d7a9a0"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "chain-link and raw framing wrapped round an old house",
+                "orientation": "crossed",
+                "spacing": 0.6,
+                "size": 0.04,
+                "offset": 0.8
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Dancing House",
+        "year": "1996",
+        "place": "Prague",
+        "features": [
+          "Two towers, a pinched glass one leaning against a solid one with wavy window rows, on a corner"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.25,
+            "vertical_align": false
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "composition",
+                "name": "two towers leaning into each other",
+                "mode": "juxtaposed",
+                "shift": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Fondation Louis Vuitton",
+        "year": "2014",
+        "place": "Paris",
+        "features": [
+          "Curved glass sails over white concrete blocks in a park, like a ship under sail"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and documentaries on the architect (principles only)",
+      "Histories of contemporary architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 4.8,
+    "ground_height": 5.0
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "cluster",
+      "blocks": 4,
+      "variation": 0.7,
+      "billow": 0.6,
+      "twist": 22,
+      "seed": 2
+    }
+  },
+  "composition": {
+    "window": "S=curtain N=punched E=curtain W=punched",
+    "window_ratio": 0.35,
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 4.0,
+    "list": [],
+    "_gaps": [
+      "chain-link screens"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0
+  },
+  "materials": {
+    "wall": {
+      "name": "titanium sheet",
+      "colour": "#b7bcc1"
+    },
+    "base": {
+      "name": "limestone",
+      "colour": "#cdb98e"
+    },
+    "metal": {
+      "name": "stainless steel",
+      "colour": "#c9cacb"
+    },
+    "canopy": {
+      "name": "stainless steel",
+      "colour": "#c9cacb"
+    },
+    "roof": {
+      "name": "titanium sheet",
+      "colour": "#b3b1a9"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#465660",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "silver steel",
+      "colour": "#9da1a4"
+    },
+    "prompt": "billowing curved volumes of shining titanium sheet bursting from limestone blocks, glass walls, a river, afternoon sun glinting on metal"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "skew_share",
+        "min": 0.12,
+        "what": "volumes turned against each other",
+        "what_zh": "体块彼此转开"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 0.7,
+        "what": "pieces slid out of the block",
+        "what_zh": "部件从体块滑出"
+      },
+      {
+        "measure": "opening_variety",
+        "min": 0.3,
+        "what": "openings of many kinds",
+        "what_zh": "各种各样的开口"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.5,
+        "what": "metal and stone more than glass",
+        "what_zh": "金属和石材多于玻璃"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "composition",
+        "name": "metal volumes slid apart against a plain block",
+        "mode": "juxtaposed"
+      },
+      {
+        "op": "stick_lattice",
+        "name": "chain-link over a plain base",
+        "orientation": "crossed",
+        "spacing": 0.6,
+        "size": 0.03,
+        "offset": 0.8,
+        "levels": "ground",
+        "optional": true
+      },
+      {
+        "op": "layered_courses",
+        "name": "a plain stone block at the base",
+        "spacings": [
+          0.5,
+          0.7
+        ],
+        "depth": 0.02,
+        "levels": "ground",
+        "optional": true
+      }
+    ]
+  }
+}

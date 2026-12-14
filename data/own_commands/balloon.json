@@ -1,0 +1,176 @@
+{
+  "_note": "docs/commands/balloon.md (batch 18): balloon tubes after the user's DONG BALLOON LAB, and a real Inflate. SubD > Balloon, and a Balloon tab after SubD Tools (next to Sculpt). BalloonDisplay (view.balloon) sets the active viewport to the Balloon display mode (MainWindowDisplayMore). 修正 2026-11-17: the Balloon panel (BalloonPanel, MainWindowBalloon.cpp) after DONG BALLOON LAB's panel, with BalloonTween, BalloonArray, BalloonMirror and BalloonColor. 修正 2026-11-17 (2): BalloonLab, the standalone tool's way of working, converted to DNURBS objects at the end.",
+  "commands": [
+    {
+      "id": "subd.balloon_tube",
+      "name": "BalloonTube",
+      "status": "done"
+    },
+    {
+      "id": "subd.balloon_break",
+      "name": "BalloonBreak",
+      "status": "done"
+    },
+    {
+      "id": "subd.balloon_join",
+      "name": "BalloonJoin",
+      "status": "done"
+    },
+    {
+      "id": "subd.inflate",
+      "name": "Inflate",
+      "status": "done"
+    },
+    {
+      "id": "view.balloon",
+      "name": "BalloonDisplay",
+      "status": "done"
+    },
+    {
+      "id": "subd.balloon_tween",
+      "name": "BalloonTween",
+      "status": "done"
+    },
+    {
+      "id": "subd.balloon_array",
+      "name": "BalloonArray",
+      "status": "done"
+    },
+    {
+      "id": "subd.balloon_mirror",
+      "name": "BalloonMirror",
+      "status": "done"
+    },
+    {
+      "id": "subd.balloon_color",
+      "name": "BalloonColor",
+      "status": "done"
+    },
+    {
+      "id": "subd.balloon_panel",
+      "name": "BalloonPanel",
+      "status": "done"
+    },
+    {
+      "id": "subd.balloon_lab",
+      "name": "BalloonLab",
+      "status": "done"
+    }
+  ],
+  "menus": [
+    {
+      "id": "menu.sub_d_balloon",
+      "label": "Balloon",
+      "parent": "menu.sub_d",
+      "separator_before": true,
+      "items": [
+        {
+          "name": "BalloonLab",
+          "label": "Balloon Lab"
+        },
+        {
+          "name": "BalloonPanel",
+          "label": "Balloon Panel"
+        },
+        {
+          "separator": true
+        },
+        {
+          "name": "BalloonTube",
+          "label": "Balloon Tube"
+        },
+        {
+          "name": "BalloonBreak",
+          "label": "Break Balloon"
+        },
+        {
+          "name": "BalloonJoin",
+          "label": "Join Balloons"
+        },
+        {
+          "name": "BalloonTween",
+          "label": "Tween Balloons"
+        },
+        {
+          "name": "BalloonArray",
+          "label": "Array Balloons"
+        },
+        {
+          "name": "BalloonMirror",
+          "label": "Mirror Balloons"
+        },
+        {
+          "name": "BalloonColor",
+          "label": "Balloon Colour"
+        },
+        {
+          "separator": true
+        },
+        {
+          "name": "Inflate",
+          "label": "Inflate"
+        },
+        {
+          "separator": true
+        },
+        {
+          "name": "BalloonDisplay",
+          "label": "Balloon Display Mode"
+        }
+      ]
+    }
+  ],
+  "toolbar_tabs": [
+    {
+      "id": "tb.balloon",
+      "label": "Balloon",
+      "after": "tb.sub_d_tools",
+      "buttons": [
+        {
+          "name": "BalloonLab",
+          "label": "Balloon lab: draw and edit balloons as in DONG BALLOON LAB, Convert at the end"
+        },
+        {
+          "name": "BalloonPanel",
+          "label": "Balloon panel: the balloon tools and settings in one place"
+        },
+        {
+          "name": "BalloonTube",
+          "label": "Balloon tube: click points, Enter (round ends; snaps onto balloons)"
+        },
+        {
+          "name": "BalloonBreak",
+          "label": "Break a balloon tube where clicked (round ends both sides)"
+        },
+        {
+          "name": "BalloonJoin",
+          "label": "Join two balloon tubes, or close one into a loop"
+        },
+        {
+          "name": "BalloonTween",
+          "label": "In-between balloons of two tubes or two spheres"
+        },
+        {
+          "name": "BalloonArray",
+          "label": "Copies of balloons in a row or round a centre"
+        },
+        {
+          "name": "BalloonMirror",
+          "label": "Mirrored copies of balloons"
+        },
+        {
+          "name": "BalloonColor",
+          "label": "Colour balloons (and the next tube)"
+        },
+        {
+          "name": "Inflate",
+          "label": "Inflate a closed planar curve or face like a pillow"
+        },
+        {
+          "name": "BalloonDisplay",
+          "label": "Balloon display mode (glossy, display only)"
+        }
+      ]
+    }
+  ]
+}

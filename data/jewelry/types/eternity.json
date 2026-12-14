@@ -1,0 +1,50 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "eternity",
+ "family": "ring",
+ "entry": "eternity",
+ "group": "ring-types",
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "inner_diameter",
+    "max": 30,
+    "what": "a finger's size",
+    "what_zh": "手指的大小"
+   }
+  ]
+ },
+ "params": {
+  "ring_size": "US:7",
+  "metal": "Pt950",
+  "accent": 2.4,
+  "cover": "full",
+  "profile": "Flat",
+  "band_width": 3.2,
+  "band_thickness": 1.8
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "shank",
+   "made_by": "RingSize, RingShank",
+   "relation": "a flat band a little wider than the stones"
+  },
+  {
+   "part": "stones",
+   "kind": "move",
+   "made_by": "GemsOnCurve, Prongs (shared)",
+   "move": {
+    "move": "band_stones",
+    "size": "$accent",
+    "gap": 0.18,
+    "cover": "$cover",
+    "setting": "shared"
+   },
+   "relation": "one size of stone all round the band (full) or over its top half (half), shared claws between"
+  }
+ ],
+ "relations": [
+  "the stone count follows the ring size (a full eternity cannot be resized)"
+ ]
+}

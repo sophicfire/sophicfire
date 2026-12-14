@@ -1,0 +1,358 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "sheet_plane"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "srf.plane",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 30
+     }
+    ],
+    "Width": [
+     {
+      "n": 30
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "mesh.from_brep",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Density": [
+     {
+      "i": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet_mesh"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "mesh.triangle_split",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Level": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "fine"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "phys.meshsprings",
+   "x": 1300,
+   "y": 0,
+   "props": {
+    "name": "corners"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 458,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "length_ratio"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "phys.meshsprings",
+   "x": 1300,
+   "y": 458,
+   "values": {
+    "Strength": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "springs"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "slider",
+   "x": 0,
+   "y": 608,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": -2
+     }
+    ],
+    "Value": [
+     {
+      "n": 5
+     }
+    ]
+   },
+   "props": {
+    "name": "load"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 458,
+   "props": {
+    "name": "force"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "phys.load",
+   "x": 1300,
+   "y": 608,
+   "props": {
+    "name": "weight"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "phys.anchor",
+   "x": 1560,
+   "y": 308,
+   "values": {
+    "Strength": [
+     {
+      "n": 10000
+     }
+    ]
+   },
+   "props": {
+    "name": "hold"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "phys.solver",
+   "x": 1820,
+   "y": 916,
+   "mods": {
+    "in": {
+     "Goals": [
+      "flatten"
+     ],
+     "Goals 2": [
+      "flatten"
+     ],
+     "Goals 3": [
+      "flatten"
+     ],
+     "Goals 4": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "solver"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "phys.show",
+   "x": 1300,
+   "y": 1366,
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Surface",
+   "to": 4,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Mesh",
+   "to": 5,
+   "in": "Mesh"
+  },
+  {
+   "from": 5,
+   "out": "Mesh",
+   "to": 6,
+   "in": "Mesh"
+  },
+  {
+   "from": 5,
+   "out": "Mesh",
+   "to": 8,
+   "in": "Mesh"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "Factor"
+  },
+  {
+   "from": 9,
+   "out": "Value",
+   "to": 10,
+   "in": "Factor"
+  },
+  {
+   "from": 5,
+   "out": "Mesh",
+   "to": 11,
+   "in": "Points"
+  },
+  {
+   "from": 10,
+   "out": "Vector",
+   "to": 11,
+   "in": "Force"
+  },
+  {
+   "from": 6,
+   "out": "Corners",
+   "to": 12,
+   "in": "Point"
+  },
+  {
+   "from": 8,
+   "out": "Goals",
+   "to": 13,
+   "in": "Goals"
+  },
+  {
+   "from": 11,
+   "out": "Goal",
+   "to": 13,
+   "in": "Goals 2"
+  },
+  {
+   "from": 12,
+   "out": "Goal",
+   "to": 13,
+   "in": "Goals 3"
+  },
+  {
+   "from": 5,
+   "out": "Mesh",
+   "to": 14,
+   "in": "Geometry"
+  },
+  {
+   "from": 14,
+   "out": "Goal",
+   "to": 13,
+   "in": "Goals 4"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Mesh",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "Your surface (a 30 x 30 square stands in) meshed and split into triangles 3 times; its corners as anchors.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Goals",
+   "members": [7, 8, 9, 10, 11, 12],
+   "note": "Every mesh edge a spring (rest = its length x the ratio), a load along Z on every point, the anchor points held.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Solve",
+   "members": [14, 13],
+   "note": "The mesh handed in with Show comes out of the solver in its found form.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

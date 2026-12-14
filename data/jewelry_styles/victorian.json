@@ -1,0 +1,145 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "victorian",
+ "about": {
+  "name": "Victorian cluster",
+  "name_zh": "维多利亚时期（群镶）",
+  "kind": "style",
+  "group": "periods",
+  "period": "1837-1901",
+  "region": "Britain",
+  "aliases": [
+   "victorian",
+   "cluster",
+   "维多利亚",
+   "群镶"
+  ],
+  "summary": "A rosette: a ring of near-equal stones each in its own closed collet round a centre one, on a closed domed gold back. At a glance (Victorian, not Georgian): a round, symmetric rosette packed on one domed gold disc, no stems and no leaves, the cups plain round gold.",
+  "summary_zh": "一朵玫瑰花：一圈差不多大的石头围着中心的一颗，每颗都在自己的闭合杯形包镶里，底下是闭合的鼓起金面。 一眼认（是维多利亚，不是乔治）：一朵圆而对称的团花挤在一整块鼓起的金圆面上，没有枝、没有叶，杯是素的圆金杯。",
+  "features": [
+   "a rosette of eight near-equal stones round a centre",
+   "every stone in its own closed collet",
+   "a closed gold back, gently domed",
+   "no openings"
+  ],
+  "features_zh": [
+   "八颗差不多大的石头围着中心一颗，像玫瑰花",
+   "每颗都在自己的杯形包镶里",
+   "闭合的金底，微微鼓起",
+   "没有镂空"
+  ],
+  "principles": [
+   "Stones close together, each in its own cup.",
+   "The metal is closed and rounded, worked as one dome."
+  ],
+  "references": [
+   "British jewellery of the mid and late 19th century (period reference)"
+  ],
+  "keywords": [
+   "victorian",
+   "cluster",
+   "rosette",
+   "collet",
+   "维多利亚",
+   "群镶",
+   "玫瑰"
+  ],
+  "related": [
+   "edwardian",
+   "art-nouveau"
+  ],
+  "differs_from": [
+   "against edwardian: the stones round the centre are large and each in a collet, the back closed, no lace or milgrain",
+   "against art-nouveau: symmetric rosette, many stones",
+   "against georgian: round cups packed on a closed gold dome, star-set stones in it; not crimped silver cups on stems in a spray"
+  ],
+  "differs_from_zh": [
+   "对爱德华：主石周围的石头大、各坐一个杯，背面封闭，没有蕾丝和珠边",
+   "对新艺术：对称的团花，石头多",
+   "对乔治时期：封闭金鼓面上挤满的圆杯，鼓面里有星镶；不是枝上压齿的银杯组成的花枝"
+  ],
+  "principles_zh": [
+   "石头挨得很近，每颗坐在自己的杯里。",
+   "金属封闭而圆，做成一个整体的鼓面。"
+  ],
+  "typical": [
+   "cluster rings and brooches, domed lockets 25-40 mm, bangles with a cluster top; cups 2-4 mm"
+  ],
+  "typical_zh": [
+   "群镶戒和胸针、25–40 毫米的圆鼓吊盒、顶上群镶的手镯；杯 2–4 毫米"
+  ],
+  "materials": [
+   "15K and 18K yellow gold, polished domes; garnets, turquoise, pearls, old-cut diamonds"
+  ],
+  "materials_zh": [
+   "15K、18K 黄金，抛光的鼓面；石榴石、绿松石、珍珠、老式切钻石"
+  ]
+ },
+ "piece": {
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 0.9,
+    "size": 0.95
+   },
+   {
+    "move": "domes",
+    "pattern": "single",
+    "height": 0.45
+   },
+   {
+    "move": "centre",
+    "share": 0.34,
+    "setting": "collet",
+    "rise": 0.2
+   },
+   {
+    "move": "cluster",
+    "count": 8,
+    "ratio": 0.55
+   },
+   {
+    "move": "star_set",
+    "where": "ring",
+    "count": 6,
+    "radius": 0.78,
+    "size": 1.1,
+    "rays": 6,
+    "height": 0.45,
+    "note": "star-set stones in the gold dome"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "bezels",
+    "min": 7,
+    "what": "every stone in its own collet: seven or more rims",
+    "what_zh": "每颗都在杯形包镶里：≥ 7 个包边"
+   },
+   {
+    "measure": "side_stones",
+    "min": 6,
+    "what": "a ring of large stones round the centre",
+    "what_zh": "主石外一圈大石"
+   },
+   {
+    "measure": "stone_spread",
+    "max": 2.2,
+    "what": "the stones near equal",
+    "what_zh": "石头差不多大"
+   },
+   {
+    "measure": "open_share",
+    "max": 0.15,
+    "what": "closed: nothing seen through",
+    "what_zh": "闭合：没有镂空"
+   }
+  ]
+ }
+}

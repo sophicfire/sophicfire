@@ -1,0 +1,383 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.plane",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 40
+     }
+    ],
+    "Height Count": [
+     {
+      "i": 8
+     }
+    ],
+    "Width": [
+     {
+      "n": 60
+     }
+    ],
+    "Width Count": [
+     {
+      "i": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "site"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "attr.code",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Code": [
+     {
+      "t": "# denser toward the north edge\n@d = fit(y, -20, 20, 0.15, 1)\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "face"
+     }
+    ]
+   },
+   "props": {
+    "name": "paint"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "scatter.surface",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Count": [
+     {
+      "i": 0
+     }
+    ],
+    "Density": [
+     {
+      "t": "d"
+     }
+    ],
+    "Seed": [
+     {
+      "i": 3
+     }
+    ],
+    "Spacing": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "spots"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "attr.random",
+   "x": 780,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Name": [
+     {
+      "t": "variant"
+     }
+    ],
+    "Seed": [
+     {
+      "i": 5
+     }
+    ],
+    "Type": [
+     {
+      "t": "integer"
+     }
+    ]
+   },
+   "props": {
+    "name": "which"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "attr.random",
+   "x": 1040,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Max": [
+     {
+      "n": 1.3
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.69999999999999996
+     }
+    ],
+    "Name": [
+     {
+      "t": "scale"
+     }
+    ],
+    "Seed": [
+     {
+      "i": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "sf.sphere",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Base": [
+     {
+      "pl": [0, 0, 3, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "Radius": [
+     {
+      "n": 1.8
+     }
+    ]
+   },
+   "props": {
+    "name": "round_tree"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "sf.cylinder",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Length": [
+     {
+      "n": 6
+     }
+    ],
+    "Radius": [
+     {
+      "n": 0.90000000000000002
+     }
+    ]
+   },
+   "props": {
+    "name": "tall_tree"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "scatter.copy",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Block Name": [
+     {
+      "t": "Tree"
+     }
+    ],
+    "Mode": [
+     {
+      "t": "instances"
+     }
+    ],
+    "Orient": [
+     {
+      "t": "none"
+     }
+    ]
+   },
+   "props": {
+    "name": "trees"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "scatter.surface",
+   "x": 260,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Count": [
+     {
+      "i": 40
+     }
+    ],
+    "Seed": [
+     {
+      "i": 11
+     }
+    ]
+   },
+   "props": {
+    "name": "walkers"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "A": [
+     {
+      "p": [-0.25, -0.14999999999999999, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [0.25, 0.14999999999999999, 1.7]
+     }
+    ]
+   },
+   "props": {
+    "name": "person"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "scatter.copy",
+   "x": 520,
+   "y": 150,
+   "values": {
+    "Block Name": [
+     {
+      "t": "Person"
+     }
+    ],
+    "Mode": [
+     {
+      "t": "instances"
+     }
+    ],
+    "Orient": [
+     {
+      "t": "none"
+     }
+    ]
+   },
+   "props": {
+    "name": "people"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 2,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Geometry",
+   "to": 3,
+   "in": "Geometry"
+  },
+  {
+   "from": 3,
+   "out": "Points",
+   "to": 4,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Geometry",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 6,
+   "out": "Sphere",
+   "to": 8,
+   "in": "Geometry"
+  },
+  {
+   "from": 7,
+   "out": "Cylinder",
+   "to": 8,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 8,
+   "in": "Points"
+  },
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 9,
+   "in": "Geometry"
+  },
+  {
+   "from": 10,
+   "out": "Box",
+   "to": 11,
+   "in": "Geometry"
+  },
+  {
+   "from": 9,
+   "out": "Points",
+   "to": 11,
+   "in": "Points"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Site and density",
+   "members": [1, 2],
+   "note": "A flat site; @d on each face, 0.15 at the south edge to 1 at the north.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Tree spots",
+   "members": [3, 4, 5],
+   "note": "As many points as fit 3 m apart where d is 1 (up to 4 times further where it is low); then a variant (0 or 1) and a scale for each.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Trees and people as blocks",
+   "members": [6, 7, 8, 9, 10, 11],
+   "note": "Two tree shapes (variants) and a person, copied as block instances: the Definitions output holds the blocks, Bake puts blocks and instances in the model.",
+   "colour": "#9db6d8"
+  }
+ ]
+}

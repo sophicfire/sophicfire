@@ -1,0 +1,26 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "component",
+ "id": "lattice-doors",
+ "name": "Lattice doors",
+ "name_zh": "格扇门",
+ "category": "Doors",
+ "category_zh": "门",
+ "tags": [
+  "door",
+  "门",
+  "格扇",
+  "格扇门",
+  "中式",
+  "chinese"
+ ],
+ "description": "A row of lattice door leaves. Drop it on a wall.",
+ "description_zh": "一排格扇门扇。拖到墙上。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: component type lattice-door-chinese (card 50A, data/arch_components)",
+ "payload": {
+  "type": "lattice-door-chinese"
+ }
+}

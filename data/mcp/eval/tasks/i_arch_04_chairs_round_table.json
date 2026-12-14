@@ -1,0 +1,174 @@
+{
+ "id": "i_arch_04_chairs_round_table",
+ "category": "architecture",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has a table block (1600 x 900 x 750 at the origin) and four chair blocks (450 x 450 x 450) standing to one side. Place one chair at the middle of each of the table's four sides, on the floor, 100 clear of the table's edge. The table and the chairs' sizes do not change.",
+ "setup": [
+  "Box 0,0,0 1600,900,0 750",
+  "Box 3000,0,0 3450,450,0 450",
+  "Box 3600,0,0 4050,450,0 450",
+  "Box 4200,0,0 4650,450,0 450",
+  "Box 4800,0,0 5250,450,0 450",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 5,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "table unchanged",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     1600,
+     900,
+     750
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "chair centred at 800,-325",
+    "center": [
+     800,
+     -325,
+     225
+    ],
+    "size": [
+     450,
+     450,
+     450
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "chair centred at 800,1225",
+    "center": [
+     800,
+     1225,
+     225
+    ],
+    "size": [
+     450,
+     450,
+     450
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "chair centred at -325,450",
+    "center": [
+     -325,
+     450,
+     225
+    ],
+    "size": [
+     450,
+     450,
+     450
+    ],
+    "tol": 0.5
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "chair centred at 1925,450",
+    "center": [
+     1925,
+     450,
+     225
+    ],
+    "size": [
+     450,
+     450,
+     450
+    ],
+    "tol": 0.5
+   }
+  ],
+  "gaps": [
+   {
+    "label": "each chair 100 clear of the table",
+    "a": {
+     "size": [
+      1600,
+      900,
+      750
+     ],
+     "tol": 0.5
+    },
+    "b": {
+     "size": [
+      450,
+      450,
+      450
+     ],
+     "tol": 0.5
+    },
+    "distance": [
+     99.5,
+     100.5
+    ],
+    "state": "clear",
+    "count": [
+     4,
+     4
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 3000,0,0 575,-550,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 3600,0,0 575,1000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 4200,0,0 -550,225,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Move 4800,0,0 1700,225,0"
+ ]
+}

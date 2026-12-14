@@ -1,0 +1,27 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "node_group",
+ "id": "circle-points",
+ "name": "Points on a circle",
+ "name_zh": "圆上等分点",
+ "category": "Curves",
+ "category_zh": "曲线",
+ "tags": [
+  "circle",
+  "points",
+  "divide",
+  "圆",
+  "等分",
+  "点",
+  "curve"
+ ],
+ "description": "A subnet node giving a circle and the points dividing it into equal arcs. Drag it into the node editor.",
+ "description_zh": "一个子网节点，给出一个圆和把它等分的点。拖进节点编辑器。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own node group (card 71E)",
+ "payload": {
+  "file": "circle-points.dnnode"
+ }
+}

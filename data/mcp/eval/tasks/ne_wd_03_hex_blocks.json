@@ -1,0 +1,144 @@
+{
+ "id": "ne_wd_03_hex_blocks",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a 4 x 4 grid of regular hexagonal cells with sides of 5 on the XY plane, each made a closed block 3 tall standing on z 0. Bake the 16 blocks only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 16,
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "closed": true,
+     "size_sorted_range": [
+      [
+       2.99,
+       3.01
+      ],
+      [
+       8.65,
+       8.67
+      ],
+      [
+       9.99,
+       10.01
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       -0.01,
+       0.01
+      ]
+     ],
+     "volume": [
+      194.7557,
+      194.9557
+     ]
+    },
+    "count": 16,
+    "label": "hexagonal blocks, side 5, 3 tall"
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "grid.hex"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size",
+    "value": "5"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent X",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent Y",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.extrude"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Direction",
+    "value": "0,0,3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.cap"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Cells",
+    "to": 2,
+    "in": "Base"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Extrusion",
+    "to": 3,
+    "in": "Polysurface"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ],
+    "out": "Polysurface"
+   }
+  }
+ ]
+}

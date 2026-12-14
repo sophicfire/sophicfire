@@ -1,0 +1,13 @@
+{
+ "id": "claude-nicolas-ledoux",
+ "hash": "79ae3730801308a9",
+ "name": "Claude-Nicolas Ledoux",
+ "name_zh": "克洛德-尼古拉·勒杜",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit claude-nicolas-ledoux: 4 of 4 pass\n  pass wall_thickness 0.8 (at least 0.6) - massive walls\n  pass window_ratio 0.0834 (at most 0.15) - small openings\n  pass reveal_depth 0.495 (at least 0.4) - openings deep in the wall\n  pass columns 10 (at least 2) - a stocky portico\n",
+ "seconds": 0.02
+}

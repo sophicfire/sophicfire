@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Rendered: a red box lit from the upper left on a pale sky, its shadow falling on the ground, no edges drawn -->
+  <rect x="1" y="1" width="22" height="22" rx="2" fill="#DCE8F3"/>
+  <path d="M1 18 H23 V21 Q23 23 21 23 H3 Q1 23 1 21 Z" fill="#E9E7E1"/>
+  <path d="M15 20.5 L22 20.5 L20 18 L20 15.5 Z" fill="#6E7076" opacity="0.45"/>
+  <path d="M4 9.5 L9 4.5 H20 L15 9.5 Z" fill="#F07A6A"/>
+  <path d="M4 9.5 H15 V20.5 H4 Z" fill="#D9432F"/>
+  <path d="M15 9.5 L20 4.5 V15.5 L15 20.5 Z" fill="#9C2C1F"/>
+</svg>

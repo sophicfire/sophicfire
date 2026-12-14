@@ -1,0 +1,357 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "renzo-piano",
+  "parent": "high-tech",
+  "about": {
+    "name": "Renzo Piano",
+    "name_zh": "伦佐·皮亚诺",
+    "aliases": [
+      "Piano",
+      "Renzo Piano Building Workshop",
+      "RPBW",
+      "皮亚诺",
+      "伦佐·皮亚诺",
+      "皮阿诺"
+    ],
+    "period": "1971-present",
+    "region": "Italy, worldwide",
+    "summary": "Light, finely crafted structure: a thin floating roof of many repeated parts over a low glass box, terracotta or timber screens, careful daylight from above.",
+    "summary_zh": "轻盈而精致的构造：许多重复构件组成的薄浮动屋顶罩在低矮玻璃盒上，赤陶或木格栅，来自上方的细致天光。",
+    "differs": "A thin floating roof of repeated light parts lifted over a low glass box, the walls screened by fine terracotta or timber rods. Against Foster the roof is a separate canopy and the screens are warm materials; against Rogers nothing heavy is hung outside, only fine rods.",
+    "differs_zh": "由很多轻巧的重复构件做成的薄屋顶，抬起漂在低矮的玻璃盒子上，墙外是细的陶棍或木条。和福斯特比，屋顶是另外一层，屏是温暖的材料；和罗杰斯比，外面不挂重的东西，只有细棍。",
+    "principles": [
+      "The craft of building: design the piece (a leaf, a ferrocement shell, a ceramic rod) and repeat it.",
+      "A light floating roof that controls daylight for the rooms below.",
+      "Lightness against weight: thin steel, glass and timber, and the sky seen through.",
+      "Natural materials used precisely: terracotta rods, timber louvres, stone.",
+      "Fit to place and climate; the building listens to the wind, the light and the city."
+    ],
+    "architects": [
+      "Renzo Piano"
+    ],
+    "keywords": [
+      "renzo piano",
+      "皮亚诺",
+      "伦佐·皮亚诺",
+      "building workshop",
+      "menil collection",
+      "梅尼尔收藏馆",
+      "tjibaou",
+      "terracotta rods",
+      "赤陶杆",
+      "the shard",
+      "碎片大厦",
+      "floating roof"
+    ],
+    "related": [
+      "high-tech",
+      "richard-rogers",
+      "norman-foster",
+      "critical-regionalism"
+    ],
+    "works": [
+      {
+        "name": "Menil Collection",
+        "year": "1987",
+        "place": "Houston",
+        "features": [
+          "A long low grey timber-clad gallery under a roof of repeated curved ferrocement leaves filtering the sun, thin white steel columns"
+        ],
+        "overrides": {
+          "proportion": {
+            "typical_height": 4.5
+          },
+          "materials": {
+            "wall": {
+              "name": "grey cypress boards",
+              "colour": "#8b8c88"
+            }
+          },
+          "elements": {
+            "list": [
+              "skylight",
+              "brise-soleil"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "ferrocement leaves over the galleries",
+                "overhang": 2.5,
+                "thickness": 0.3,
+                "spacing": 6,
+                "column": 0.25,
+                "lift": 0.5
+              },
+              {
+                "op": "stick_lattice",
+                "name": "grey cypress boards",
+                "orientation": "horizontal",
+                "spacing": 0.15,
+                "size": 0.03,
+                "offset": 0.1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Jean-Marie Tjibaou Cultural Centre",
+        "year": "1998",
+        "place": "Nouméa",
+        "features": [
+          "A row of tall curved timber shells of slats, open at the top, following the forms of local huts"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "iroko timber slats",
+              "colour": "#8a6a48"
+            }
+          },
+          "elements": {
+            "list": [
+              "timber-battens"
+            ]
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "tall curved timber slat shells",
+                "orientation": "vertical",
+                "spacing": 0.4,
+                "size": 0.08,
+                "offset": 1.0,
+                "roof": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "The Shard",
+        "year": "2012",
+        "place": "London",
+        "features": [
+          "A thin glass spire of leaning shards that stop short of meeting, the top open to the air"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": 2,
+                "depth": 1.5,
+                "sides": "all"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "double_skin",
+                "name": "shards of glass leaning inward",
+                "offset": 0.5,
+                "module": 1.5,
+                "walkways": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Centre Pompidou",
+        "year": "1977",
+        "place": "Paris",
+        "features": [
+          "A glass box inside a white steel frame with coloured services outside, with Richard Rogers"
+        ],
+        "overrides": {
+          "elements": {
+            "list": [
+              "space-truss"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stick_lattice",
+                "name": "an exposed steel cage",
+                "orientation": "crossed",
+                "spacing": 4.0,
+                "size": 0.3,
+                "offset": 1.5
+              },
+              {
+                "op": "service_towers",
+                "name": "coloured ducts on the face",
+                "placement": "sides",
+                "count": 6,
+                "size": 3.0,
+                "rise": 3.0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Fondation Beyeler",
+        "year": "1997",
+        "place": "Riehen",
+        "features": [
+          "Long parallel red porphyry walls under a floating glass roof, the end open to a pond"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "red porphyry",
+              "colour": "#7b3f35"
+            }
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a glass roof floating on stone walls",
+                "overhang": 3.5,
+                "thickness": 0.3,
+                "spacing": 7,
+                "column": 0.2,
+                "lift": 0.8
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "The architect's own published accounts of his workshop and projects (principles only)",
+      "Monographs on contemporary Italian architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 5.0,
+    "typical_height": 4.0,
+    "top_height": 5.0
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.6
+  },
+  "elements": {
+    "canopy": 2.0,
+    "column": 0.3,
+    "list": [
+      "brise-soleil",
+      "skylight"
+    ],
+    "_gaps": [
+      "thin floating roof of repeated leaves",
+      "terracotta rod screens"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0,
+    "overhang": 2.0,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "terracotta rod screen",
+      "colour": "#c07a55"
+    },
+    "metal": {
+      "name": "white steel",
+      "colour": "#ecedec"
+    },
+    "frame": {
+      "name": "white steel",
+      "colour": "#e4e5e5"
+    },
+    "roof": {
+      "name": "white ferrocement leaves",
+      "colour": "#e7e5df"
+    },
+    "timber": {
+      "name": "timber louvres",
+      "colour": "#9c7650"
+    },
+    "core": {
+      "name": "terracotta",
+      "colour": "#c07a55"
+    },
+    "prompt": "a low glass gallery under a thin floating roof of repeated white leaves filtering daylight, terracotta rod screens, slender white steel columns, soft light",
+    "trim": {
+      "name": "white steel and terracotta rods",
+      "colour": "#e9e6df"
+    }
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 2.0,
+        "what": "a floating roof far over the walls",
+        "what_zh": "漂浮的屋顶远远盖过墙"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.4,
+        "what": "walls screened by fine rods",
+        "what_zh": "墙外细棍屏"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "slender columns under the roof",
+        "what_zh": "屋顶下的细柱"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a thin flat roof",
+        "what_zh": "薄平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "thin_roof_slab",
+        "name": "a thin roof floating over the box",
+        "overhang": 3.0,
+        "thickness": 0.25,
+        "spacing": 6,
+        "column": 0.3,
+        "lift": 1.5
+      },
+      {
+        "op": "stick_lattice",
+        "name": "fine terracotta rods",
+        "orientation": "horizontal",
+        "spacing": 0.2,
+        "size": 0.05,
+        "offset": 0.35,
+        "levels": "below_top"
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "a fine steel frame",
+        "mode": "fins",
+        "spacing": 6.0,
+        "depth": 0.2,
+        "width": 0.15
+      }
+    ]
+  }
+}

@@ -1,0 +1,372 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 36
+     }
+    ]
+   },
+   "props": {
+    "name": "count_x"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 37
+     }
+    ]
+   },
+   "props": {
+    "name": "count_y"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "grid.hex",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "X": [
+     {
+      "n": 26.300000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 26.399999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "ratio_a"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "point",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "X": [
+     {
+      "n": 9.6999999999999993
+     }
+    ],
+    "Y": [
+     {
+      "n": 5.2999999999999998
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "ratio_b"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 608,
+   "props": {
+    "name": "ratio_da"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "vec.distance",
+   "x": 520,
+   "y": 758,
+   "props": {
+    "name": "ratio_db"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "math.min",
+   "x": 780,
+   "y": 608,
+   "props": {
+    "name": "ratio_near"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "slider",
+   "x": 0,
+   "y": 1358,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 28
+     }
+    ]
+   },
+   "props": {
+    "name": "ratio_div"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "math.divide",
+   "x": 1040,
+   "y": 608,
+   "props": {
+    "name": "ratio"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "xf.scale",
+   "x": 1300,
+   "y": 1666,
+   "props": {
+    "name": "scale"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "math.pi",
+   "x": 1300,
+   "y": 1816,
+   "props": {
+    "name": "angle"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "xf.rotate",
+   "x": 1560,
+   "y": 1666,
+   "values": {
+    "Radians": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "turn"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent X"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent Y"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 7,
+   "in": "A"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 7,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 8,
+   "in": "A"
+  },
+  {
+   "from": 6,
+   "out": "Point",
+   "to": 8,
+   "in": "B"
+  },
+  {
+   "from": 7,
+   "out": "Distance",
+   "to": 9,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "Distance",
+   "to": 9,
+   "in": "B"
+  },
+  {
+   "from": 9,
+   "out": "Result",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Cells",
+   "to": 12,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 12,
+   "in": "Center"
+  },
+  {
+   "from": 11,
+   "out": "Result",
+   "to": 12,
+   "in": "Factor"
+  },
+  {
+   "from": 11,
+   "out": "Result",
+   "to": 13,
+   "in": "Factor"
+  },
+  {
+   "from": 12,
+   "out": "Geometry",
+   "to": 14,
+   "in": "Geometry"
+  },
+  {
+   "from": 13,
+   "out": "Result",
+   "to": 14,
+   "in": "Angle"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 14,
+   "in": "Plane"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Hexagonal grid",
+   "members": [1, 2, 3, 4],
+   "note": "Cell size and cells across and up.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Two attractors",
+   "members": [5, 6, 7, 8, 9, 10, 11],
+   "note": "Distance to the nearer attractor over the divider.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Cells",
+   "members": [12, 13, 14],
+   "note": "Each hexagon scaled about its centre and turned by pi times the value.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

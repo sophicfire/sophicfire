@@ -1,0 +1,32 @@
+{
+ "id": "s49_01_apply",
+ "category": "style49",
+ "source": "card 49F (docs/commands/batch49_styles.md)",
+ "budget": 3,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。模型里有一个 24 × 14 米、15 米高的体块（id 1）。把它做成一栋路易斯·康（Louis Kahn）风格的楼。",
+ "setup": [
+  "Box 0,0,0 24000,14000,0 15000"
+ ],
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ArchStyle Style=Kahn"
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "_note": "Card 71E (docs/commands/batch71_blender_unreal.md, 71E): the asset library. AssetLibrary opens the Asset Library window (a category tree, a grid of thumbnails, search in Chinese and English and by tags; drag an asset onto a viewport to place it seated on the face below, onto the node editor to make a node group a node; double-click to read about it). SaveAsAsset saves the selected objects as an asset (name, category, tags; into your own library or this document). Window > Panels and an icon in the AI row under the viewports after Architecture; Edit > Save as Asset... after Object Properties... (docs/commands/ui_placement.md); MCP's assets tool (op=list|find|place|save) does the same for AI clients.",
+ "commands": [
+  {"id": "window.asset_library", "name": "AssetLibrary", "status": "done"},
+  {"id": "edit.save_as_asset", "name": "SaveAsAsset", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.window_panels", "name": "AssetLibrary", "label": "Asset Library", "separator_before": true},
+  {"menu": "menu.edit", "name": "SaveAsAsset", "label": "Save as Asset...", "after": "edit.properties"}
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "james-stirling",
+ "hash": "f92fb1583c941760",
+ "name": "James Stirling",
+ "name_zh": "詹姆斯·斯特林",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit james-stirling: 5 of 5 pass\n  pass plinth_height 1 (at least 0.8) - on a raised base\n  pass opening_variety 0.556 (at least 0.4) - parts and openings of many sizes\n  pass window_ratio 0.311 (at least 0.12, at most 0.4) - masonry with some glass\n  pass wall_beyond_mass 1 (at least 0.5) - a ramp standing out of the front\n  pass roof_pitch 0 (at most 3) - flat roofs\n",
+ "seconds": 0.01
+}

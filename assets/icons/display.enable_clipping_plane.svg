@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- EnableClippingPlane: a plate cutting a box, the cut-away half dashed; below right a small switch turned on (its knob to the right, filled) -->
+  <g fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M2.5 10.5 V17.5 H9.5 M2.5 10.5 L5.5 7.5 H9.5"/>
+    <path d="M9.5 7.5 H13.5 L16.5 4.5 V11.5 M13.5 7.5 V11" stroke-dasharray="1.6 1.4"/>
+  </g>
+  <path d="M7.5 19 L7.5 6 L12 1.5 L12 14.5 Z" fill="#E6E8EB" fill-opacity="0.85" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="12.5" y="15.5" width="9" height="5" rx="2.5" fill="#2B2F36"/>
+  <circle cx="19" cy="18" r="1.7" fill="#FFFFFF"/>
+</svg>

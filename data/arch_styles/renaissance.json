@@ -1,0 +1,108 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "renaissance",
+  "parent": "classical",
+  "about": {
+    "name": "Italian Renaissance",
+    "name_zh": "文艺复兴",
+    "period": "c. 1400 - 1550",
+    "region": "Italy, then Europe",
+    "summary": "Calm, measured palazzo fronts: rusticated ground floor, smoother upper floors, arched or pedimented windows in even rows, a big crowning cornice.",
+    "summary_zh": "平静、按比例量出来的府邸立面：粗石首层，往上越来越平整，成排的拱窗或带山花的窗，一道大的压顶檐口。",
+    "principles": [
+      "Architecture as measured harmony: simple whole-number ratios and the square and circle govern plan and facade.",
+      "The Roman orders return as a correct grammar, superposed floor by floor.",
+      "The palazzo front: rustication heaviest at the ground and smoothing upwards, one strong cornice in proportion to the whole height.",
+      "Regular bays, every window the same, the door on the axis.",
+      "Centralised plans and domes for churches; arcades on slender columns for loggias."
+    ],
+    "architects": ["Filippo Brunelleschi", "Leon Battista Alberti", "Michelozzo", "Donato Bramante", "Giuliano da Sangallo"],
+    "keywords": [
+      "renaissance",
+      "italian renaissance",
+      "palazzo",
+      "rustication",
+      "loggia",
+      "quattrocento",
+      "文艺复兴",
+      "府邸",
+      "粗石",
+      "敞廊"
+    ],
+    "related": ["classical", "mannerist", "palladian", "ancient-roman"],
+    "works": [
+      {
+        "name": "Ospedale degli Innocenti",
+        "year": "1419-1427",
+        "place": "Florence, Italy",
+        "features": ["a long loggia of round arches on slender columns", "square bays, windows centred over the arches"],
+        "overrides": {"elements": {"colonnade": "front", "list": ["arcade", "corinthian", "window-surround"]}}
+      },
+      {
+        "name": "Palazzo Medici Riccardi",
+        "year": "1444-1460",
+        "place": "Florence, Italy",
+        "features": [
+          "rustication from rough to smooth up the facade",
+          "paired arched windows",
+          "a very large cornice for the whole height"
+        ]
+      },
+      {
+        "name": "Palazzo Rucellai",
+        "year": "1446-1451",
+        "place": "Florence, Italy",
+        "features": ["superposed flat pilasters on every storey", "a grid of pilasters and entablatures over smooth ashlar"],
+        "overrides": {"composition": {"ends": "piers"}}
+      },
+      {
+        "name": "Tempietto of San Pietro in Montorio",
+        "year": "c. 1502",
+        "place": "Rome, Italy",
+        "features": ["a small round temple ringed by Doric columns under a dome"]
+      }
+    ],
+    "sources": [
+      "General architectural history surveys and encyclopaedias (principles only, in our own words).",
+      "Alberti, De re aedificatoria (as a historical text, principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 4.2,
+    "ground_height": 5.5,
+    "typical_height": 4.6,
+    "top_height": 4.2,
+    "window_shape": 1.9,
+    "ratios": ["whole", "1:2", "2:3", "golden"]
+  },
+  "composition": {
+    "window_arch": "round",
+    "base_storeys": 1,
+    "base_projection": 0.2,
+    "cornice": 1.6,
+    "cornice_height": 1.4,
+    "ends": "none",
+    "corners": "solid",
+    "window_ratio": 0.26
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["corinthian", "cornice", "string-course", "window-surround", "quoins"],
+    "_gaps": ["graduated rustication (rough at the bottom, smoother up)", "paired arched windows under one arch (bifora)"]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 18,
+    "overhang": 1.2,
+    "fascia": 0.3
+  },
+  "materials": {
+    "wall": {"name": "pietra forte ashlar", "colour": "#c9b48f"},
+    "base": {"name": "rusticated stone", "colour": "#a8936e"},
+    "trim": {"name": "pietra serena", "colour": "#9e9b92"},
+    "roof": {"name": "terracotta tile", "colour": "#b0674a"},
+    "column": {"name": "pietra serena", "colour": "#a7a49b"},
+    "frame": {"name": "timber", "colour": "#4a3a2c"},
+    "prompt": "warm Florentine stone palazzo, rusticated base, deep cornice, terracotta roof, Tuscan afternoon light"
+  }
+}

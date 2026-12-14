@@ -1,0 +1,190 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "new-vernacular",
+  "parent": "neutral",
+  "about": {
+    "name": "New vernacular (local roofs and materials, made new)",
+    "name_zh": "新乡土（当地的屋顶和材料，用新的方式做）",
+    "period": "1980-present",
+    "region": "Worldwide (East Asia, South Asia, Africa, Latin America, Europe)",
+    "summary": "Pitched roofs and walls of local earth, brick, tile and timber, built with today's means: thick textured walls, timber screens, deep eaves, courtyards.",
+    "summary_zh": "坡屋顶，当地的土、砖、瓦和木头砌的墙，用今天的方法建：厚实有肌理的墙，木格栅，深檐，院子。",
+    "principles": [
+      "Learn from the local way of building (roof forms, courtyards, walls, shade) and from local craftsmen, without copying old houses.",
+      "Use what is near: rammed earth, recycled brick and tile, bamboo, timber, stone; show their texture.",
+      "Climate first: deep eaves, thick walls, screens, courtyards and cross-ventilation.",
+      "Simple modern volumes and structure under the traditional roof and materials."
+    ],
+    "architects": [
+      "Wang Shu and Lu Wenyu (Amateur Architecture Studio)",
+      "Francis Kéré",
+      "Anna Heringer",
+      "Laurie Baker",
+      "Hassan Fathy",
+      "Liu Jiakun",
+      "Li Xiaodong",
+      "Marina Tabassum",
+      "Vo Trong Nghia"
+    ],
+    "keywords": [
+      "new vernacular",
+      "vernacular",
+      "neo-vernacular",
+      "rammed earth",
+      "local materials",
+      "recycled tile",
+      "bamboo",
+      "rural",
+      "新乡土",
+      "乡土",
+      "夯土",
+      "回收瓦",
+      "竹"
+    ],
+    "related": [
+      "critical-regionalism",
+      "eco-passive",
+      "chinese-courtyard"
+    ],
+    "works": [
+      {
+        "name": "Ningbo History Museum",
+        "year": "2008",
+        "place": "Ningbo",
+        "features": [
+          "A cliff-like block whose walls are a patchwork of salvaged bricks and tiles and bamboo-formed concrete, cut by deep openings"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "flat",
+            "parapet": 0.6
+          },
+          "materials": {
+            "wall": {
+              "name": "salvaged brick and tile",
+              "colour": "#8a7766"
+            }
+          }
+        }
+      },
+      {
+        "name": "Gando Primary School",
+        "year": "2001",
+        "place": "Gando",
+        "features": [
+          "Compressed earth block walls under a separate raised metal roof that lets air through"
+        ]
+      },
+      {
+        "name": "METI School",
+        "year": "2005",
+        "place": "Rudrapur",
+        "features": [
+          "Earth walls on the ground floor, a light bamboo upper floor, built by hand with the village"
+        ]
+      },
+      {
+        "name": "Xiangshan Campus of China Academy of Art",
+        "year": "2004-2007",
+        "place": "Hangzhou",
+        "features": [
+          "Long buildings with grey recycled tile walls and steep or folding roofs round courts and hills"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 35
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Writings by the architects on local building and histories of contemporary architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.6,
+    "typical_height": 3.3,
+    "top_height": 3.3,
+    "slab": 0.3,
+    "wall": 0.6,
+    "window_shape": 1.5
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "depth": 7
+      }
+    ]
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 7
+  },
+  "composition": {
+    "window": "S=lattice E=punched W=punched N=punched",
+    "window_ratio": 0.25,
+    "corners": "solid",
+    "base_storeys": 1,
+    "base_projection": 0.1
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.2,
+    "list": [
+      "timber-battens"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 30,
+    "overhang": 1.2,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "rammed earth",
+      "colour": "#b48a62"
+    },
+    "base": {
+      "name": "rubble stone",
+      "colour": "#7a7166"
+    },
+    "timber": {
+      "name": "weathered timber",
+      "colour": "#8a6a4a"
+    },
+    "metal": {
+      "name": "steel",
+      "colour": "#3b3b3b"
+    },
+    "frame": {
+      "name": "timber",
+      "colour": "#6d5038"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3b4448",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "grey recycled tile",
+      "colour": "#5b5d5f"
+    },
+    "plinth": {
+      "name": "rubble stone",
+      "colour": "#7a7166"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#b6ad9e"
+    },
+    "prompt": "rammed earth and recycled tile walls, a deep grey tile roof, timber screens, a courtyard with a tree, warm hazy light"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "any"
+  }
+}

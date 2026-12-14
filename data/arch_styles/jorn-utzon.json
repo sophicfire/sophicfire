@@ -1,0 +1,376 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "jorn-utzon",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Jørn Utzon",
+    "name_zh": "约恩·伍重",
+    "aliases": [
+      "Utzon",
+      "Jorn Utzon",
+      "Jørn Oberg Utzon",
+      "伍重",
+      "乌松",
+      "约恩·乌松"
+    ],
+    "period": "1945-2008",
+    "region": "Denmark, Australia, Spain, Kuwait",
+    "summary": "A heavy stone or concrete platform with light roofs floating over it, buildings added from repeated pavilions and courtyard houses, yellow brick and tiled monopitch roofs.",
+    "summary_zh": "厚重的石头或混凝土台基，上面浮着轻盈的屋顶；建筑由重复的亭子和院宅叠加而成，黄砖和瓦的单坡顶。",
+    "principles": [
+      "Platform and plateau: a solid raised ground below, a light roof floating above, like clouds over a plain.",
+      "Additive architecture: grow the building from repeated parts, like a forest from trees.",
+      "Find forms in nature and old cultures (Mayan platforms, Chinese temple roofs) and build them with industry.",
+      "Courtyard houses that turn their backs to the street and open to a private garden."
+    ],
+    "architects": [
+      "Jørn Utzon",
+      "Ove Arup (engineering, Sydney Opera House)"
+    ],
+    "keywords": [
+      "utzon",
+      "jorn utzon",
+      "jørn utzon",
+      "platform and plateau",
+      "additive architecture",
+      "sydney opera house",
+      "伍重",
+      "台基与高原",
+      "加法建筑",
+      "悉尼歌剧院"
+    ],
+    "related": [
+      "critical-regionalism",
+      "scandinavian",
+      "expressionism",
+      "alvar-aalto"
+    ],
+    "works": [
+      {
+        "name": "Kingo Houses",
+        "year": "1958",
+        "place": "Helsingør",
+        "features": [
+          "A chain of L-shaped yellow-brick courtyard houses following the land, each with tile monopitch roofs and a walled garden"
+        ],
+        "overrides": {
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 5
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 5
+              }
+            ]
+          },
+          "site": {
+            "grounding": "flush",
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "light roofs floating like sails",
+                "folds": 3,
+                "rise": 4,
+                "skew": 0.3,
+                "overhang": 1.5
+              },
+              {
+                "op": "courtyard",
+                "name": "a walled garden court",
+                "size": 0.3
+              },
+              {
+                "op": "composition",
+                "name": "pavilions added side by side",
+                "mode": "juxtaposed",
+                "shift": 3,
+                "storeys": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Can Lis",
+        "year": "1972",
+        "place": "Mallorca",
+        "features": [
+          "Separate pavilions of local sandstone on a cliff edge, each room's deep window set outside the wall to frame the sea"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.3
+          },
+          "materials": {
+            "wall": {
+              "name": "honey sandstone",
+              "colour": "#d4b27a"
+            }
+          },
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "light roofs floating like sails",
+                "folds": 3,
+                "rise": 4,
+                "skew": 0.3,
+                "overhang": 1.5
+              },
+              {
+                "op": "courtyard",
+                "name": "a walled garden court",
+                "size": 0.3
+              },
+              {
+                "op": "composition",
+                "name": "pavilions added side by side",
+                "mode": "juxtaposed",
+                "shift": 3,
+                "storeys": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sydney Opera House",
+        "year": "1973",
+        "place": "Sydney",
+        "features": [
+          "White tiled concrete shells like sails over a great granite-clad platform reached by a broad stair, on a point in the harbour"
+        ],
+        "overrides": {
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 3.0,
+            "plinth_margin": 10.0,
+            "terrain": "waterside"
+          },
+          "materials": {
+            "roof": {
+              "name": "white glazed tiles",
+              "colour": "#f2f0e8"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "light roofs floating like sails",
+                "folds": 3,
+                "rise": 4,
+                "skew": 0.3,
+                "overhang": 1.5
+              },
+              {
+                "op": "courtyard",
+                "name": "a walled garden court",
+                "size": 0.3
+              },
+              {
+                "op": "composition",
+                "name": "pavilions added side by side",
+                "mode": "juxtaposed",
+                "shift": 3,
+                "storeys": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Bagsværd Church",
+        "year": "1976",
+        "place": "Bagsværd",
+        "features": [
+          "A plain shed of white precast panels and glazed roof lights outside, inside a billowing concrete ceiling like clouds"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.2
+          },
+          "materials": {
+            "wall": {
+              "name": "white precast concrete",
+              "colour": "#ecebe5"
+            }
+          },
+          "elements": {
+            "list": [
+              "skylight"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "folded_roof",
+                "name": "light roofs floating like sails",
+                "folds": 3,
+                "rise": 4,
+                "skew": 0.3,
+                "overhang": 1.5
+              },
+              {
+                "op": "courtyard",
+                "name": "a walled garden court",
+                "size": 0.3
+              },
+              {
+                "op": "composition",
+                "name": "pavilions added side by side",
+                "mode": "juxtaposed",
+                "shift": 3,
+                "storeys": 1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Jørn Utzon's own published writings and interviews (principles only)",
+      "Monographs on Utzon (principles only)"
+    ],
+    "differs": "A heavy platform below and light roofs floating above like sails, pavilions added side by side round walled courts in yellow brick; Aalto bends walls and fans the plan, Siza turns smooth white planes.",
+    "differs_zh": "下面是厚重的台座，上面是像帆一样浮着的轻屋顶，一个个亭子并排加上去、围着带墙的院子，黄砖；阿尔托是弯墙、扇形平面，西扎是光滑的白面转折。"
+  },
+  "proportion": {
+    "bay": 3.6
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "free"
+  },
+  "composition": {
+    "window": "S=curtain E=punched W=punched N=punched",
+    "window_ratio": 0.3,
+    "base_storeys": 0
+  },
+  "elements": {
+    "list": [
+      "skylight"
+    ],
+    "_gaps": [
+      "shell roofs (sails)",
+      "additive repeated pavilions",
+      "deep windows set outside the wall"
+    ]
+  },
+  "roof": {
+    "type": "shed",
+    "pitch": 18,
+    "overhang": 0.4
+  },
+  "materials": {
+    "wall": {
+      "name": "yellow brick",
+      "colour": "#c9a66b"
+    },
+    "brick": {
+      "name": "yellow brick",
+      "colour": "#c9a66b"
+    },
+    "roof": {
+      "name": "ochre clay tile",
+      "colour": "#a87d4d"
+    },
+    "plinth": {
+      "name": "sandstone platform",
+      "colour": "#cdb48a"
+    },
+    "base": {
+      "name": "sandstone",
+      "colour": "#cdb48a"
+    },
+    "prompt": "a heavy sandstone platform with light roofs floating over it, yellow brick pavilions with tiled monopitch roofs, walled gardens, bright sky over the sea"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 1.5,
+    "plinth_margin": 5.0,
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "plinth_height",
+        "min": 1,
+        "what": "a heavy platform below",
+        "what_zh": "下面是厚重的台座"
+      },
+      {
+        "measure": "roof_folds",
+        "min": 2,
+        "what": "light roofs floating like sails",
+        "what_zh": "像帆一样浮起的轻屋顶"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 8,
+        "what": "sloping roofs",
+        "what_zh": "坡的屋顶"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.35,
+        "what": "brick walls more than glass",
+        "what_zh": "砖墙多于玻璃"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "court_share": 0.3,
+    "size_min": 12,
+    "size_max": 40,
+    "what": "courtyard houses or pavilions of one to three storeys on a platform",
+    "what_zh": "台座上一到三层的院宅或亭子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "folded_roof",
+        "name": "light roofs floating like sails",
+        "folds": 3,
+        "rise": 4,
+        "skew": 0.3,
+        "overhang": 1.5
+      },
+      {
+        "op": "courtyard",
+        "name": "a walled garden court",
+        "size": 0.3
+      },
+      {
+        "op": "composition",
+        "name": "pavilions added side by side",
+        "mode": "juxtaposed",
+        "shift": 3,
+        "storeys": 1
+      }
+    ]
+  }
+}

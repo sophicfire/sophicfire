@@ -1,0 +1,15 @@
+{
+ "id": "c50_01_box_windows",
+ "category": "comp50",
+ "source": "card 50D (docs/commands/batch50_components.md)",
+ "budget": 2,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": ["run_script", "run_code"],
+ "prompt": "模型是毫米。模型里有一个 24 × 12 米、12 米高的体块（id 1，每层 3 米）。在它的南立面二层开 4 扇 1.5 × 1.8 米的窗，窗台 0.9 米，第一扇的左边离左角 2 米，中到中间距 5 米；北立面首层正中开一扇 1.2 × 2.4 米的门。门窗都要是挂在体块上的构件（体块改了会跟着走）。",
+ "setup": ["Box 0,0,0 24000,12000,0 12000"],
+ "reference": [
+  {"tool": "intent", "args": {"op": "openings", "host": 1, "say": "second floor, south facade, 2 m from the left corner, four windows 5 m apart", "width": 1500, "height": 1800, "sill": 900}},
+  {"tool": "intent", "args": {"op": "openings", "host": 1, "say": "ground floor, north facade, door", "width": 1200, "height": 2400}}
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 40
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.050000000000000003
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.29999999999999999
+     }
+    ]
+   },
+   "props": {
+    "name": "frequency"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 5
+     }
+    ]
+   },
+   "props": {
+    "name": "height"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "expression",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Expression": [
+     {
+      "t": "sin(x*a)*b"
+     }
+    ]
+   },
+   "props": {
+    "name": "wave"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "pt"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "crv.interp",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "curve"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 4,
+   "in": "x"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "a"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "b"
+  },
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 5,
+   "in": "X"
+  },
+  {
+   "from": 4,
+   "out": "Result",
+   "to": 5,
+   "in": "Z"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 6,
+   "in": "Points"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Numbers",
+   "members": [1, 2, 3],
+   "note": "Series makes 40 numbers; the two sliders are the wave's frequency and height.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Formula",
+   "members": [4],
+   "note": "Expression runs once per number: x is the series, a and b the sliders.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Points and curve",
+   "members": [5, 6],
+   "note": "Each number gives a point (X the number, Z the height); Interpolate takes the whole list and draws one curve through it.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

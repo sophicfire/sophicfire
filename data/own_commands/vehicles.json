@@ -1,0 +1,77 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): Vehicle makes a vehicle category's package in one step (core/Vehicle.h, data/vehicles/): the ground, the wheels and their arches (or wings, tail, engines, rotors; or hull, keel, mast), people at their hip points, power and luggage, the body's and the glass's envelopes; the wheelbase (or length) dragged and the overhangs, cabin, span or beam follow the category's rules; Edit makes it again, Check runs check vehicle_package; history follows a line it stands on and MCP set_history_value. One command so far: a menu item, Tools > Vehicle Package..., after Pattern & Cloth (docs/commands/ui_placement.md); a Vehicle tab when 67B-67E add more. Card 67C: VehiclePart (Vehicle Part=KIND) places one parametric part (wheel, lamp, grille, mirror, handle, wiper, curved glass, rotor, propeller, nacelle, landing gear, window row, portholes, mast, sail, rail; core/VehicleParts.h) on the selected body's face by its name, with history; Tools > Vehicle Part... after Vehicle Package...; the package fits the parts itself (Parts=full|basic|none). Card 67D: VehicleStyle (Vehicle Language=ID) shapes a package by a form language (core/VehicleLanguage.h, data/vehicles/languages/): a selected package made again in it, or the language's first test category; Tools > Vehicle Language... after Vehicle Part... (three vehicle commands: no Vehicle tab yet). Card 67E: VehicleDesign opens the Vehicle window (category and form language, proportion sliders, languages side by side, the package and reflection checks, Build in the model; src/VehicleWindow.h); Tools > Vehicle Design... after Vehicle Language...; with four vehicle commands they get their own Vehicles toolbar tab after Jewelry (docs/commands/ui_placement.md).",
+ "commands": [
+  {
+   "id": "tools.vehicle",
+   "name": "Vehicle",
+   "status": "done"
+  },
+  {
+   "id": "tools.vehicle_part",
+   "name": "VehiclePart",
+   "status": "done"
+  },
+  {
+   "id": "tools.vehicle_style",
+   "name": "VehicleStyle",
+   "status": "done"
+  },
+  {
+   "id": "tools.vehicle_design",
+   "name": "VehicleDesign",
+   "status": "done"
+  }
+ ],
+ "menu_items": [
+  {
+   "menu": "menu.tools",
+   "name": "Vehicle",
+   "label": "Vehicle Package...",
+   "after": "menu.tools_pattern_cloth"
+  },
+  {
+   "menu": "menu.tools",
+   "name": "VehiclePart",
+   "label": "Vehicle Part...",
+   "after": "tools.vehicle"
+  },
+  {
+   "menu": "menu.tools",
+   "name": "VehicleStyle",
+   "label": "Vehicle Language...",
+   "after": "tools.vehicle_part"
+  },
+  {
+   "menu": "menu.tools",
+   "name": "VehicleDesign",
+   "label": "Vehicle Design...",
+   "after": "tools.vehicle_style"
+  }
+ ],
+ "toolbar_tabs": [
+  {
+   "id": "tb.vehicle",
+   "label": "Vehicles",
+   "after": "tb.jewelry",
+   "buttons": [
+    {
+     "name": "VehicleDesign",
+     "label": "Vehicle window: a category and its form language, proportion sliders, side by side, checks"
+    },
+    {
+     "name": "Vehicle",
+     "label": "Vehicle package: wheels, people, power and luggage, the body surface, by category"
+    },
+    {
+     "name": "VehicleStyle",
+     "label": "Vehicle form language: the selected package made again in a language"
+    },
+    {
+     "name": "VehiclePart",
+     "label": "Vehicle part: a wheel, lamp, grille, mirror ... on a face of the selected body"
+    }
+   ],
+   "hidden": true
+  }
+ ]
+}

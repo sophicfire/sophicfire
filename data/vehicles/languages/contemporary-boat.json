@@ -1,0 +1,101 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "contemporary-boat",
+ "about": {
+  "name": "Contemporary boat",
+  "name_zh": "当代船",
+  "family": "language",
+  "group": "boat-period",
+  "aliases": [
+   "modern boat",
+   "现代船"
+  ],
+  "period": "2010s-2020s",
+  "region": "global",
+  "summary": "A plumb vertical stem for the longest waterline, a flat straight sheer, high topsides, a hard chine.",
+  "summary_zh": "直立的首柱，水线最长；平直的舷线，高侧舷，硬折角线。",
+  "principles": [
+   "the longest waterline in the length: a vertical bow",
+   "calm horizontal lines",
+   "volume inside first"
+  ],
+  "principles_zh": [
+   "同样船长里最长的水线：直立的船首",
+   "平静的水平线",
+   "先保证里面的空间"
+  ],
+  "features": [
+   "a plumb stem",
+   "a flat sheer",
+   "no plank lines",
+   "a hull standing high"
+  ],
+  "features_zh": [
+   "直立的首柱",
+   "平的舷线",
+   "没有船板线",
+   "船体高"
+  ],
+  "differs_from": [
+   "against offshore: plumb and flat, not raked and springing",
+   "against classic-runabout: plumb, flat and high, no planks"
+  ],
+  "differs_from_zh": [
+   "对远洋竞速：直首、平舷，不是前倾、上翘",
+   "对经典木质快艇：直首、平舷、高，没有船板"
+  ],
+  "keywords": [
+   "contemporary",
+   "plumb bow",
+   "modern",
+   "vertical bow",
+   "当代",
+   "直首"
+  ],
+  "references": [],
+  "test": "speedboat, yacht",
+  "test_zh": "speedboat、yacht"
+ },
+ "language": {
+  "applies": [
+   "speedboat",
+   "yacht",
+   "sailboat"
+  ],
+  "test": [
+   "speedboat",
+   "yacht"
+  ],
+  "signature": "plumb_bow",
+  "moves": [
+   {
+    "move": "plumb_bow"
+   },
+   {
+    "move": "flat_sheer"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stem_rake",
+    "max": 0.015,
+    "what": "a plumb stem",
+    "what_zh": "直立的首柱"
+   },
+   {
+    "measure": "sheer_spring",
+    "max": 0.08,
+    "what": "a flat sheer",
+    "what_zh": "平的舷线"
+   },
+   {
+    "measure": "strakes",
+    "max": 0,
+    "what": "no plank lines",
+    "what_zh": "没有船板线"
+   }
+  ]
+ }
+}

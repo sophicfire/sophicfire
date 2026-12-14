@@ -1,0 +1,11 @@
+{
+ "commands": [
+  {"id": "display.sketchdisplaymode", "name": "Sketchdisplaymode", "status": "done"},
+  {"id": "display.setallviewportsto_sketchdisplaymode", "name": "SetallviewportstoSketchdisplaymode", "status": "done"}
+ ],
+ "buttons": {
+  "tb.display": [
+   {"left": "display.sketchdisplaymode", "right": "display.setallviewportsto_sketchdisplaymode", "label": "Sketch viewport", "right_label": "Set all viewport displays to Sketch"}
+  ]
+ }
+}

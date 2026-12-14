@@ -1,0 +1,95 @@
+{
+ "id": "c63_06_softer",
+ "category": "cloth63",
+ "source": "card 63D (docs/commands/batch63_pattern_cloth.md)",
+ "budget": 8,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。球上盖着一块布，刚才跑过一次，布太硬了、褶子太少。把布改软一些（刚度降到 0.4 以下），再跑一次让它落到静止，然后看一眼结果。只改参数，不要动布料网格。",
+ "setup": [
+  "Sphere 0,0,300 150",
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "布",
+    "rect": [
+     600,
+     600
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "布",
+    "force": -120
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "布",
+    "at": [
+     0,
+     0,
+     470
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "params": {
+     "stiffness": 0.9
+    }
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "seconds": 40
+   }
+  }
+ ],
+ "reference": [
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "params": {
+     "stiffness": 0.3
+    }
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "seconds": 60
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "seconds": 60,
+    "from_last": true
+   }
+  },
+  {
+   "tool": "screenshot",
+   "args": {
+    "view": "Perspective"
+   }
+  }
+ ]
+}

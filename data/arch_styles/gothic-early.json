@@ -1,0 +1,53 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "gothic-early",
+  "parent": "gothic",
+  "about": {
+    "name": "Early Gothic",
+    "name_zh": "早期哥特",
+    "period": "c. 1140 - 1250",
+    "region": "France, England (Early English)",
+    "summary": "Lancet windows in pairs and threes, plain buttresses, a still heavy wall with sharp pointed openings.",
+    "summary_zh": "成对或三个一组的尖头窗，朴素的扶壁，墙还比较厚，开口尖而窄。",
+    "principles": [
+      "Narrow lancets, alone or grouped, without much tracery: plate tracery cut through the wall at most.",
+      "Buttresses are simple stepped piers; flying buttresses appear but are heavy.",
+      "More wall than glass still; the vertical line is already the theme."
+    ],
+    "architects": ["William of Sens", "Elias of Dereham"],
+    "keywords": ["early gothic", "early english", "lancet", "plate tracery", "早期哥特", "早期英式", "尖头窗"],
+    "related": ["gothic", "gothic-high", "romanesque"],
+    "works": [
+      {
+        "name": "Salisbury Cathedral",
+        "year": "1220-1258",
+        "place": "Salisbury, England",
+        "features": ["groups of tall lancets", "one long unified building", "a later very tall spire"]
+      },
+      {
+        "name": "Laon Cathedral",
+        "year": "c. 1160-1230",
+        "place": "Laon, France",
+        "features": ["four-storey elevation", "deep porches on the west front", "open towers"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 4.2,
+    "window_shape": 3.5
+  },
+  "composition": {
+    "window_ratio": 0.22
+  },
+  "elements": {
+    "list": ["buttress", "pinnacle", "lancet-window"],
+    "_gaps": ["grouped lancets under one hood"]
+  },
+  "roof": {
+    "pitch": 50
+  },
+  "materials": {
+    "wall": {"name": "grey limestone", "colour": "#c4bdaf"}
+  }
+}

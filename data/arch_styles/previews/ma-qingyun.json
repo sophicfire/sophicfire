@@ -1,0 +1,13 @@
+{
+ "id": "ma-qingyun",
+ "hash": "baee5a597b3a825a",
+ "name": "Ma Qingyun (MADA s.p.a.m.)",
+ "name_zh": "马清运（马达思班）",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit ma-qingyun: 4 of 4 pass\n  pass wall_thickness 0.45 (at least 0.35) - stone infill as deep as the frame\n  pass window_ratio 0.176 (at least 0.12, at most 0.45) - openings set in a regular grid\n  pass roof_pitch 0 (at most 3) - a flat roof slab on top\n  pass opening_variety 0 (at most 0.5) - every bay alike\n",
+ "seconds": 0
+}

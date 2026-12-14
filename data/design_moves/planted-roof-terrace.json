@@ -1,0 +1,89 @@
+{
+  "id": "planted-roof-terrace",
+  "name": "A planted roof terrace",
+  "name_zh": "屋顶花园",
+  "what": "Plants the roof: raised beds, a pergola, and free curved screen walls.",
+  "what_zh": "屋顶种上植物：种植池、花架和自由的曲线墙。",
+  "found_by": {
+    "effect": [
+      "屋顶上有花园和花架",
+      "屋顶也是一层可以用的地面",
+      "a garden on the roof with a pergola",
+      "the roof used as a ground"
+    ],
+    "situation": [
+      "城市住宅、公寓",
+      "地面空间不够",
+      "city housing or flats",
+      "not enough ground space"
+    ],
+    "problem": [
+      "屋顶浪费了",
+      "想要绿化和室外活动",
+      "a wasted roof",
+      "green and outdoor life up top"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "house"
+    ],
+    "storeys": [
+      1,
+      30
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "roof_garden",
+      "share": [
+        0.3,
+        0.5
+      ],
+      "height": [
+        2,
+        3
+      ],
+      "screen": true
+    }
+  ],
+  "fixed": [
+    "屋顶平",
+    "a flat roof"
+  ],
+  "pairs_with": [
+    "lifted-on-columns",
+    "stepped-terraces"
+  ],
+  "conflicts_with": [
+    "folded-plate-roof",
+    "raised-gable-walls",
+    "sawtooth-north-lights"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "garden",
+      "min": 1,
+      "what": "planting beds on the roof",
+      "what_zh": "屋顶上有种植池"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Unité d'Habitation",
+      "architects": "Le Corbusier",
+      "year": 1952,
+      "learned": "The roof is a terrace for everyone: a track, a pool and free sculptural shapes."
+    }
+  ]
+}

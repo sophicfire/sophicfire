@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Pyramid: a dashed polygon on the ground, an orange pyramid with two sides showing -->
+  <path d="M2.5 17.5 L8 21 H17 L21.5 15.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="2 1.5"/>
+  <path d="M12 3 L4.5 16.5 L13.5 20 Z" fill="#E8762B" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M12 3 L13.5 20 L19.5 14.5 Z" fill="#F3B486" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

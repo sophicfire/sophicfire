@@ -1,0 +1,15 @@
+{
+ "id": "karl-friedrich-schinkel",
+ "hash": "2a8ae74f15c21b86",
+ "name": "Karl Friedrich Schinkel",
+ "name_zh": "卡尔·弗里德里希·申克尔",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "plinth_height: 0, needs at least 1.2 (1.2 short)"
+ ],
+ "fit": "style_fit karl-friedrich-schinkel: 4 of 5 pass\n  pass columns 38 (at least 8) - a long colonnade\n  FAIL plinth_height 0 (at least 1.2) - on a high podium; 0, needs at least 1.2 (1.2 short)\n  pass roof_pitch 0 (at most 3) - a flat roof behind an attic\n  pass wall_over_roof 1.1 (at least 1) - a plain attic\n  pass window_ratio 0.238 (at most 0.3) - solid walls behind the columns\n",
+ "seconds": 0.02
+}

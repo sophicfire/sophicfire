@@ -1,0 +1,51 @@
+{
+ "id": "b29_09_move_hole",
+ "category": "editing",
+ "source": "batch 29 task 9 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "The model has a plate 80 x 60 x 5 with four through holes of diameter 6 at 10,10 / 70,10 / 10,50 / 70,50. Move the hole at 10,10 by 10 mm along +X (to 20,10).",
+ "setup": [
+  "Rectangle 0,0,0 80,60,0",
+  "Circle 10,10,0 3",
+  "Circle 70,10,0 3",
+  "Circle 10,50,0 3",
+  "Circle 70,50,0 3",
+  "SelAll",
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 5",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     80,
+     60,
+     5
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 23434.513322353836,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "list_edges",
+   "args": {
+    "id": 6
+   }
+  }
+ ]
+}

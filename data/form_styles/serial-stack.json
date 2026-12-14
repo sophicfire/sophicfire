@@ -1,0 +1,86 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes.",
+  "id": "serial-stack",
+  "parent": "constantin-brancusi",
+  "about": {
+    "name": "Identical units with equal gaps",
+    "name_zh": "相同单元、等距重复",
+    "aliases": ["stack", "serial units", "specific objects", "堆叠单元", "等距重复", "特定物体", "Judd", "Donald Judd", "贾德", "唐纳德·贾德"],
+    "family": "sculpture",
+    "period": "1960s- (contemporary)",
+    "summary": "One unit repeated, identical, one above the other with gaps equal to the unit, no composition and no base: order without hierarchy.",
+    "summary_zh": "一个单元重复若干次，完全相同，一个在另一个上面，间隔等于单元本身，没有构图也没有底座：有秩序、没有主次。",
+    "features": [
+      "one unit repeated, identical",
+      "stacked up a wall at equal gaps, each gap the unit's own height",
+      "nothing turned, nothing changed between them",
+      "the space between counts as much as the units",
+      "industrial finish"
+    ],
+    "features_zh": [
+      "一个单元重复，一模一样",
+      "沿墙向上堆，间距相等，间距等于单元自己的高",
+      "单元之间不转、不变",
+      "空隙和单元一样重要",
+      "工业的表面"
+    ],
+    "principles": [
+      "One thing after another: the units are identical and their order has no centre and no climax.",
+      "The gap equals the unit: space and object have the same measure.",
+      "No base, no composition: the units hang on the wall or stand on the floor directly.",
+      "Industrial making: precise, smooth, made to a drawing, colour belonging to the material.",
+      "The repetition can run by a numeric series instead of equal steps (a 48D rhythm)."
+    ],
+    "references": ["Donald Judd"],
+    "keywords": ["sculpture", "contemporary", "minimal", "stack", "series", "repetition", "units", "equal gaps", "雕塑", "当代", "极简", "堆叠", "系列", "重复", "单元", "等距"],
+    "related": ["open-lattice", "slice-stack", "body-blocks"],
+    "differs_from": [
+      "against slice-stack: identical separate units with equal gaps, nothing turns or changes; the slice stack is one changing form whose slices touch.",
+      "against open-lattice: closed units along one line, not a grid of open cells.",
+      "against body-blocks: one unit size, gaps between, no body."
+    ],
+    "works": [
+      {"name": "Wall stacks (1960s-)", "by": "Donald Judd", "features": ["identical box units one above another on a wall, gaps equal to a unit's height"]},
+      {"name": "Progressions (1960s-)", "by": "Donald Judd", "features": ["units and gaps along a bar following a numeric series"]}
+    ],
+    "sources": ["the artist's published essay on specific objects and later writings (public texts)", "museum texts on the stacks and progressions"]
+  },
+  "massing": {
+    "base": "any",
+    "strength": 0,
+    "direction": "vertical",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "stack", "name": "units", "axis": "z", "count": 6, "scale": 0.45, "gap": 1.0, "note": "the shape made a unit and repeated six times up, gaps equal to the unit"}
+    ]
+  },
+  "edges": {
+    "hard_share": 1,
+    "kind": "sharp",
+    "tiers": 0,
+    "first": 0.05,
+    "ratio": 0.5,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "satin",
+    "texture": "smooth",
+    "colour": "#b5713e",
+    "prompt": "identical units of copper or coloured plexiglass and steel, evenly spaced up a white wall, precise industrial finish, even light"
+  },
+  "grounding": {
+    "ground": "hanging",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "pieces", "min": 4, "what": "several separate units", "what_zh": "几个分开的单元"},
+      {"measure": "repeat", "min": 4, "what": "the units are identical", "what_zh": "单元完全相同"},
+      {"measure": "twist", "max": 3, "what": "nothing turns", "what_zh": "不转"}
+    ]
+  }
+}

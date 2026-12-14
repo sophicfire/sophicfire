@@ -1,0 +1,21 @@
+{
+ "title": "The motif and its variations: a tracery panel",
+ "score": "motif",
+ "nodes": [
+  {"name": "score", "kind": "music.read", "set": {"Name": "motif"}},
+  {"name": "motifs", "kind": "music.motifs"},
+  {"name": "base", "kind": "crv.polyline", "set": {"Points": [[0, 0, 0], [2900, 0, 0], [2900, 1600, 0], [1900, 1600, 0], [1900, 800, 0], [0, 800, 0]], "Closed": true}},
+  {"name": "copies", "kind": "music.map_motif", "set": {"Beat Length": 500, "Pitch Step": 150, "Motif": 1}},
+  {"name": "rail_low", "kind": "crv.polyline", "set": {"Points": [[-600, 0, 0], [26200, 0, 0]]}},
+  {"name": "rail_high", "kind": "crv.polyline", "set": {"Points": [[-600, 2400, 0], [26200, 2400, 0]]}},
+  {"name": "frame", "kind": "crv.polyline", "set": {"Points": [[-600, -2200, 0], [26200, -2200, 0], [26200, 4200, 0], [-600, 4200, 0]], "Closed": true}},
+  {"name": "panel", "kind": "tracery.cut", "set": {"Mode": "frame", "Bar": 90, "Frame": 250}},
+  {"name": "relief", "kind": "sf.extrude", "set": {"Direction": [0, 0, 120]}}
+ ],
+ "links": ["score.Events -> motifs.Events", "score.Bars -> motifs.Bars", "motifs.Marks -> copies.Occurrences", "base.Polyline -> copies.Shape",
+           "copies.Shapes -> panel.Curves", "rail_low.Polyline -> panel.Curves", "rail_high.Polyline -> panel.Curves",
+           "frame.Polyline -> panel.Boundary", "panel.Bars -> relief.Base"],
+ "bake": [{"id": "relief"}],
+ "expect": {"relief.": [1, 50]},
+ "views": ["Top", "Perspective"]
+}

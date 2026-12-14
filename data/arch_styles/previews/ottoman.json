@@ -1,0 +1,13 @@
+{
+ "id": "ottoman",
+ "hash": "49ed8e08bd6d4271",
+ "name": "Ottoman",
+ "name_zh": "奥斯曼",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.01
+}

@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CollapseMeshEdge: a grey fan of mesh triangles; one edge blue, with two blue arrowheads on it meeting at its middle -->
+  <polygon points="3.00,12.00 7.50,4.00 16.50,4.00 21.00,12.00 16.50,20.00 7.50,20.00" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M12 12 L3 12 M12 12 L7.5 4 M12 12 L16.5 4 M12 12 L21 12 M12 12 L16.5 20 M12 12 L7.5 20" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M12 12 H21" fill="none" stroke="#1F6FEB" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="16.20,12.00 12.60,9.40 12.60,14.60" fill="#1F6FEB"/>
+  <polygon points="16.80,12.00 20.40,9.40 20.40,14.60" fill="#1F6FEB"/>
+</svg>

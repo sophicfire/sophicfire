@@ -1,0 +1,114 @@
+{
+  "id": "scattered-windows",
+  "name": "Windows of many sizes, scattered",
+  "name_zh": "大小不一的洞口",
+  "what": "Cuts openings of many sizes scattered off any grid.",
+  "what_zh": "开大小不一的洞口，不按网格，散落在墙上。",
+  "found_by": {
+    "effect": [
+      "墙上大大小小的窗散落着",
+      "不规则的窗洞",
+      "windows of many sizes scattered over the wall",
+      "openings off any grid",
+      "白墙上一个个砖块大小的小方孔，越往上越密",
+      "small brick-sized holes, denser towards the top of the wall"
+    ],
+    "situation": [
+      "教堂、美术馆、住宅",
+      "想要有趣光影的室内",
+      "a chapel, a gallery or a house",
+      "interiors with playful light",
+      "湿热气候不装空调的社区建筑",
+      "a hot humid place with no air conditioning"
+    ],
+    "problem": [
+      "整齐的窗太呆板",
+      "想让每个房间的光都不一样",
+      "a regular grid of windows is dull",
+      "different light in every room",
+      "热空气要从墙顶出去",
+      "let the hot air out at the top of the wall"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "house",
+      "low"
+    ],
+    "storeys": [
+      1,
+      12
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "scattered_openings",
+      "density": [
+        1.5,
+        3
+      ],
+      "sizes": [
+        0.25,
+        2.2
+      ],
+      "wall": [
+        0.3,
+        0.5
+      ],
+      "seed": "auto"
+    }
+  ],
+  "fixed": [
+    "墙面一种材料、一种颜色",
+    "one wall material, one colour"
+  ],
+  "pairs_with": [
+    "thick-walls-deep-windows",
+    "carved-corner"
+  ],
+  "conflicts_with": [
+    "single-long-window",
+    "second-glass-skin"
+  ],
+  "check": [
+    {
+      "measure": "opening_variety",
+      "min": 0.4,
+      "what": "the windows differ a lot in size",
+      "what_zh": "窗的大小差别很大"
+    }
+  ],
+  "status": "ready",
+  "variants_missing": [
+    {
+      "op": "scattered_openings.gradient",
+      "what": "the openings' density changing with height (from, to along z) and snapped to brick courses; sizes down to 0.2 m",
+      "cases": 1
+    }
+  ],
+  "workaround": "Openings of many sizes scattered evenly run; for vents getting denser upward, write scattered_openings twice in a style's moves (levels upper at a higher density), or array small holes by hand.",
+  "workaround_zh": "均匀散开的大小洞口能做；越往上越密的通风孔，现在在风格的 moves 里写两次 scattered_openings（levels upper 密度高），或手动阵列小孔。",
+  "cases": [
+    {
+      "name": "Chapel of Notre-Dame du Haut",
+      "architects": "Le Corbusier",
+      "year": 1955,
+      "learned": "Deep openings of many sizes scattered over a thick wall make a wall of coloured light."
+    },
+    {
+      "name": "Kushtia Neighborhood Mosque",
+      "architects": "Ahsan Habib, Chinton Architects",
+      "year": 2022,
+      "url": "https://www.archdaily.com/1025782/kushtia-neighborhood-mosque-ahsan-habib-plus-chinton-architects",
+      "learned": "Brick-sized vents scattered over a white wall, few low down and many near the top where the hot air leaves."
+    }
+  ]
+}

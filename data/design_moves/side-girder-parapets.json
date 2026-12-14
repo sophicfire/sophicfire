@@ -1,0 +1,169 @@
+{
+  "id": "side-girder-parapets",
+  "index": 104,
+  "name": "A bridge whose side girders are its parapets",
+  "name_zh": "两侧的梁就是栏板的桥",
+  "what": "A footbridge whose structure is on its two sides: trusses, box girders or deep side plates are also the parapets; the deck is thin, with hardly a beam under it; their top line flat or swelling at mid-span.",
+  "what_zh": "步行桥的结构放在两侧：桁架、箱梁或侧板同时是栏板，桥面薄，桥下几乎没有梁；上沿平直或在跨中拱起。",
+  "found_by": {
+    "effect": [
+      "白色桁架当栏杆的步行桥",
+      "两侧木箱梁就是栏板",
+      "桥身微微拱起",
+      "桁架上沿在跨中拱起",
+      "a footbridge whose trusses are its railings",
+      "a slim deck between two deep side beams"
+    ],
+    "situation": [
+      "公园、运河、溪流上的步行桥、自行车桥",
+      "城市滨水",
+      "a footbridge over a canal or a stream"
+    ],
+    "problem": [
+      "桥下要净空、桥面要薄",
+      "结构就是造型",
+      "keep the deck thin and the clearance free"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "bridge"
+    ],
+    "storeys": [
+      1,
+      1
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "riverside",
+      "urban",
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "bridge",
+      "shape": {
+        "one_of": [
+          "arch",
+          "arch",
+          "straight"
+        ]
+      },
+      "web": {
+        "one_of": [
+          "truss",
+          "solid",
+          "slats"
+        ]
+      },
+      "top": {
+        "one_of": [
+          "arch",
+          "flat"
+        ]
+      },
+      "material": {
+        "one_of": [
+          "white",
+          "timber",
+          "weathering",
+          "green"
+        ]
+      },
+      "parapet": [
+        1.1,
+        1.4
+      ],
+      "wall": [
+        0.2,
+        0.4
+      ],
+      "fit": {
+        "swell": {
+          "of": "long",
+          "share": [
+            0.02,
+            0.05
+          ],
+          "min": 0.4,
+          "max": 3
+        },
+        "rise": {
+          "of": "long",
+          "share": [
+            0.02,
+            0.035
+          ],
+          "min": 0.2,
+          "max": 2
+        }
+      }
+    }
+  ],
+  "fixed": [
+    "结构在两侧，桥下没有大梁",
+    "两侧一样",
+    "the structure on the two sides, none under the deck",
+    "both sides alike"
+  ],
+  "pairs_with": [
+    "raked-piers"
+  ],
+  "conflicts_with": [],
+  "check": [
+    {
+      "measure": "parapet_height",
+      "min": 1.1,
+      "what": "the sides stand up as parapets",
+      "what_zh": "两侧立起来当栏板"
+    },
+    {
+      "measure": "span",
+      "min": 8,
+      "what": "a span",
+      "what_zh": "有跨度"
+    }
+  ],
+  "status": "ready",
+  "missing": [],
+  "cases": [
+    {
+      "name": "The Southern Lookout (Hornsby Quarry)",
+      "architects": "AJC Architects",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1041345/the-southern-lookout-ajc-architects",
+      "learned": "A weathering steel box girder walkway whose deep sides are the parapets."
+    },
+    {
+      "name": "Reimei Kobashi Pedestrian Bridge",
+      "architects": "Hoshino Architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1038462/reimei-kobashi-pedestrian-bridge-hoshino-architects",
+      "learned": "Two white triangular trusses as parapets, their top chords arching at mid-span."
+    },
+    {
+      "name": "The Pedestrian Bridge across the River Rinža",
+      "architects": "dans arhitekti",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1054009/the-pedestrian-bridge-across-the-river-rinza-dans-arhitekti",
+      "learned": "Solid timber box girders clad in upright larch boards, the deck gently arched."
+    },
+    {
+      "name": "Bois Canal Footbridge",
+      "architects": "A.TM",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1034556/bois-canal-footbridge-oatmeal-studio",
+      "learned": "Two pale green precast L-pieces on the old stone abutments, their sides moulded."
+    },
+    {
+      "name": "Mezzovico Pedestrian and Bicycle Footbridge Renovation",
+      "architects": "Enrico Sassi Architetto",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1017720/mezzovico-pedestrian-and-bicycle-footbridge-renovation-enrico-sassi-architetto",
+      "learned": "An old steel truss wrapped in new arched weathering steel sides."
+    }
+  ]
+}

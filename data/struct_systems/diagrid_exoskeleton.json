@@ -1,0 +1,169 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "diagrid_exoskeleton",
+  "name": "Diagrid / exoskeleton",
+  "name_zh": "斜交网格（diagrid）、外骨架",
+  "family": "frame",
+  "always": false,
+  "summary": "A grid of diagonal members on the outer surface carrying gravity and wind together.",
+  "summary_zh": "外表面上的斜交杆件网格，竖向荷载和风一起承担。",
+  "why": "a tall or rounded volume with floors can carry itself on a diagonal grid on its skin.",
+  "why_zh": "有楼层的高或圆润体量可以靠表皮上的斜交网格承重。",
+  "fit": {
+    "curvature": {
+      "positive": 0.6,
+      "negative": 0.4,
+      "single": 0.6,
+      "flat": 0.3
+    },
+    "span_m": {
+      "min": 5,
+      "best": [
+        10,
+        60
+      ],
+      "max": 100
+    },
+    "support": {
+      "edge": 1.0,
+      "points": 0.2,
+      "little": -0.2,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.6
+    },
+    "floors": 0.8,
+    "central_opening": 0.0,
+    "deviation": 0.2,
+    "mixed": 0.3,
+    "fragmented": -0.3
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "floors",
+        "op": "==",
+        "value": 0
+      },
+      "text": "Without floors inside, the diagrid has nothing to tie its rings: add ring beams.",
+      "text_zh": "里面没有楼层时斜交网格没有东西箍住：要加环梁。"
+    },
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 8
+      },
+      "text": "The {cantilever} cantilever concentrates force in a few diagonals: thicken them there.",
+      "text_zh": "悬挑 {cantilever} 让力集中在几根斜杆：那里加大。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Low, wide roofs without floors; forms whose surface is not continuous.",
+      "text_zh": "没有楼层的低而宽的屋顶；表面不连续的形态。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "steel",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Diagonal member size",
+          "member_zh": "斜杆截面",
+          "of": "fixed",
+          "mm": [
+            300,
+            800
+          ]
+        },
+        {
+          "member": "Module height (two to six storeys)",
+          "member_zh": "模数高度（两到六层）",
+          "of": "fixed",
+          "mm": [
+            8000,
+            24000
+          ]
+        }
+      ]
+    },
+    {
+      "material": "concrete",
+      "sizes": [
+        {
+          "member": "Diagonal member size",
+          "member_zh": "斜杆截面",
+          "of": "fixed",
+          "mm": [
+            400,
+            1000
+          ]
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Diagonal member size"
+        ],
+        "what": "the diagonals' depth in the facade zone",
+        "what_zh": "立面里斜杆的截面"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.6
+      },
+      "panel_m": {
+        "min": 8,
+        "max": 30
+      },
+      "member_m": {
+        "max": 18
+      }
+    },
+    "continuous": [
+      "ring"
+    ],
+    "panels": "glass"
+  },
+  "draw": {
+    "grid": "diagonal grid on the surface, angle 60 to 70 degrees",
+    "members": "diagonals and ring beams at the floors",
+    "supports": "on the ground ring"
+  },
+  "references": [
+    {
+      "name": "30 St Mary Axe, London",
+      "author": "Foster + Partners, Arup",
+      "year": 2004,
+      "note": "Diagrid on a curved tower.",
+      "note_zh": "曲面塔楼上的斜交网格。",
+      "why": "The diagonal grid takes gravity and wind together on a curved tower, so the floors need few columns.",
+      "why_zh": "斜交网格同时承担重力和风，曲面塔楼里柱子很少。"
+    },
+    {
+      "name": "Prada Aoyama, Tokyo",
+      "author": "Herzog & de Meuron",
+      "year": 2003,
+      "note": "Rhomboid structural grid as the facade.",
+      "note_zh": "菱形结构网格就是立面。",
+      "why": "Structure, facade and window frame are one rhomboid grid.",
+      "why_zh": "结构、立面和窗框是同一张菱形网格。"
+    },
+    {
+      "name": "Hearst Tower, New York",
+      "author": "Foster + Partners, WSP Cantor Seinuk",
+      "year": 2006,
+      "note": "A diagrid tower rising from an older stone base.",
+      "note_zh": "从老石头基座上升起的斜交网格塔楼。",
+      "why": "The triangles take load and wind together; its designers report noticeably less steel than a usual frame.",
+      "why_zh": "三角形同时承担荷载和风；设计方说用钢明显比普通框架少。"
+    }
+  ]
+}

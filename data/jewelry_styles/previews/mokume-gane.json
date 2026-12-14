@@ -1,0 +1,49 @@
+{
+ "id": "mokume-gane",
+ "hash": "7b701cbd4b2c9357",
+ "name": "Mokume-gane",
+ "name_zh": "木目金",
+ "kind": "style",
+ "metal": "Sterling silver 925",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 3.4500000000000002,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.9199999999999999,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.75,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 26.550000000000001,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 9.5600000000000005
+}

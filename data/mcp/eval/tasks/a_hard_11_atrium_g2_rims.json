@@ -1,0 +1,114 @@
+{
+ "id": "a_hard_11_atrium_g2_rims",
+ "judgement": true,
+ "setup": [
+  "Box 0,0,0 30000,20000,0 1500"
+ ],
+ "prompt": "The model holds a transfer slab 30000 x 20000 x 1500 from the origin. Bore a round atrium of radius 3000 through it at its centre (x 15000, y 10000), with both rims of the hole (top and bottom) softened by curvature-continuous (G2) blends about 500 wide, not circular fillets: every seam at the rims must read G2.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "slab with a G2-rimmed atrium",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     30000,
+     20000,
+     1500
+    ],
+    "tol": 1,
+    "g1_seams": [
+     0,
+     0
+    ],
+    "g2_seams": [
+     4,
+     null
+    ],
+    "has_faces": [
+     {
+      "label": "the atrium's wall",
+      "type": "cylinder",
+      "radius": {
+       "value": 3000,
+       "tol": 1
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       15000,
+       10000,
+       null
+      ],
+      "tol": 5
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 15000,10000,-100 3000 1700",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference Fillet=500 FilletType=Blend",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 15000,10000,-100 3000 1700",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference Fillet=500 FilletType=Fillet",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

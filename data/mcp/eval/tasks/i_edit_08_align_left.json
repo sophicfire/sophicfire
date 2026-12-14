@@ -1,0 +1,144 @@
+{
+ "id": "i_edit_08_align_left",
+ "category": "editing",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has five boxes of different widths stacked one behind the other along Y, their left sides ragged. Line them up on their left sides (their -X faces) with the box that is furthest left, without moving any of them in Y or Z or changing their sizes.",
+ "setup": [
+  "Box 13,0,0 43,30,0 20",
+  "Box 0,40,0 50,70,0 20",
+  "Box 27,80,0 47,110,0 20",
+  "Box 8,120,0 48,150,0 20",
+  "Box 40,160,0 65,190,0 20",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 5,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box 1: left side at x 0",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     30,
+     30,
+     20
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box 2: left side at x 0",
+    "min": [
+     0,
+     40,
+     0
+    ],
+    "size": [
+     50,
+     30,
+     20
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box 3: left side at x 0",
+    "min": [
+     0,
+     80,
+     0
+    ],
+    "size": [
+     20,
+     30,
+     20
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box 4: left side at x 0",
+    "min": [
+     0,
+     120,
+     0
+    ],
+    "size": [
+     40,
+     30,
+     20
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box 5: left side at x 0",
+    "min": [
+     0,
+     160,
+     0
+    ],
+    "size": [
+     25,
+     30,
+     20
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Move 13,0,0 0,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 27,0,0 0,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 8,0,0 0,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Move 40,0,0 0,0,0"
+ ]
+}

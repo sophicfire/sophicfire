@@ -1,0 +1,75 @@
+{
+ "id": "n43_02_dark_faces",
+ "budget": 3,
+ "time_limit": 900,
+ "prompt": "只用节点（MCP 的 nodes 工具）做，单位按米。一座塔是网格盒子：10 × 10 × 30 米，每个方向分 2 × 2 × 6 格（底面中心在原点，从 z=0 起）；它南边有一栋 20 米高的楼，从 (-10,-30,0) 到 (10,-18,20)。用上海（北纬 31.2、东经 121.5、东八区）12 月 21 日一天、每小时一个太阳方向，算塔上每个面的直射日照小时数，写在面上；把不到 2 小时的面放进一个叫 dark 的面组。",
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "path",
+      "kind": "native:Environment/sun.path",
+      "set": {
+       "Latitude": 31.2,
+       "Longitude": 121.5,
+       "Time Zone": 8,
+       "Start Month": 12,
+       "Start Day": 21,
+       "End Month": 12,
+       "End Day": 21
+      }
+     },
+     {
+      "name": "tower",
+      "kind": "mesh.box",
+      "set": {
+       "X": 10,
+       "Y": 10,
+       "Z": 30,
+       "X Count": 2,
+       "Y Count": 2,
+       "Z Count": 6
+      }
+     },
+     {
+      "name": "block",
+      "kind": "sf.box_2pt",
+      "set": {
+       "A": "-10,-30,0",
+       "B": "10,-18,20"
+      }
+     },
+     {
+      "name": "hours",
+      "kind": "env.sun_hours_faces"
+     },
+     {
+      "name": "dark",
+      "kind": "attr.code",
+      "set": {
+       "Domain": "face",
+       "Code": "@dark:group = @sun_hours < 2"
+      }
+     }
+    ],
+    "links": [
+     "tower.Mesh -> hours.Mesh",
+     "block.Box -> hours.Context",
+     "path.Vectors -> hours.Sun",
+     "hours.Mesh -> dark.Geometry"
+    ]
+   }
+  }
+ ],
+ "category": "nodes43",
+ "source": "card 43D (docs/commands/batch43_plan.md)",
+ "setup": [],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ]
+}

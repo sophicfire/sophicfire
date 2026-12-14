@@ -1,0 +1,298 @@
+{
+ "id": "ne_wd_02_mesh_contours",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a mesh sphere of radius 20 centred on the origin, cut by horizontal planes at z = -15, -10, -5, 0, 5, 10, 15 (contours of a mesh). Bake the 7 contour polylines only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "Point"
+  ],
+  "count": 7,
+  "objects": [
+   {
+    "label": "contour z -15",
+    "kind": "curve",
+    "closed": true,
+    "size_range": [
+     [
+      25.1346,
+      26.4675
+     ],
+     [
+      25.1346,
+      26.4675
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -15.01,
+      -14.99
+     ]
+    ]
+   },
+   {
+    "label": "contour z -10",
+    "kind": "curve",
+    "closed": true,
+    "size_range": [
+     [
+      32.909,
+      34.651
+     ],
+     [
+      32.909,
+      34.651
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -10.01,
+      -9.99
+     ]
+    ]
+   },
+   {
+    "label": "contour z -5",
+    "kind": "curve",
+    "closed": true,
+    "size_range": [
+     [
+      36.7933,
+      38.7398
+     ],
+     [
+      36.7933,
+      38.7398
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -5.01,
+      -4.99
+     ]
+    ]
+   },
+   {
+    "label": "contour z 0",
+    "kind": "curve",
+    "closed": true,
+    "size_range": [
+     [
+      38.0,
+      40.01
+     ],
+     [
+      38.0,
+      40.01
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.01,
+      0.01
+     ]
+    ]
+   },
+   {
+    "label": "contour z 5",
+    "kind": "curve",
+    "closed": true,
+    "size_range": [
+     [
+      36.7933,
+      38.7398
+     ],
+     [
+      36.7933,
+      38.7398
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      4.99,
+      5.01
+     ]
+    ]
+   },
+   {
+    "label": "contour z 10",
+    "kind": "curve",
+    "closed": true,
+    "size_range": [
+     [
+      32.909,
+      34.651
+     ],
+     [
+      32.909,
+      34.651
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      9.99,
+      10.01
+     ]
+    ]
+   },
+   {
+    "label": "contour z 15",
+    "kind": "curve",
+    "closed": true,
+    "size_range": [
+     [
+      25.1346,
+      26.4675
+     ],
+     [
+      25.1346,
+      26.4675
+     ],
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      14.99,
+      15.01
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.sphere"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Radius",
+    "value": "20"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Z",
+    "value": "-15;-10;-5;0;5;10;15"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "x.mesh_plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Point",
+    "to": 3,
+    "in": "Origin"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Mesh",
+    "to": 4,
+    "in": "Mesh"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Plane",
+    "to": 4,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     4
+    ],
+    "out": "Curves"
+   }
+  }
+ ]
+}

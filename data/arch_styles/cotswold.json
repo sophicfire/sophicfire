@@ -1,0 +1,86 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "cotswold",
+  "parent": "neutral",
+  "about": {
+    "name": "Cotswold stone cottage",
+    "name_zh": "科茨沃尔德石屋",
+    "period": "16th - 19th century",
+    "region": "Cotswolds, England",
+    "summary": "Honey-coloured limestone cottages with steep stone-slate roofs, gabled dormers, stone mullioned windows with drip moulds, tall chimneys on the gables.",
+    "summary_zh": "蜂蜜色的石灰石小屋，陡的石板瓦屋顶，带山墙的老虎窗，石竖棂窗上有滴水线脚，山墙上高烟囱。",
+    "principles": [
+      "Everything of the local oolitic limestone: walls, roof slates, mullions.",
+      "Very steep roofs (to keep the heavy stone slates watertight), graded from large slates at the eaves to small at the ridge.",
+      "Gabled dormers break the eaves; chimneys stand on the gable ends.",
+      "Windows of two or three lights divided by stone mullions under a hood mould."
+    ],
+    "architects": [],
+    "keywords": [
+      "cotswold",
+      "cotswolds",
+      "stone cottage",
+      "limestone",
+      "stone slate",
+      "english village",
+      "bibury",
+      "科茨沃尔德",
+      "石屋",
+      "英国乡村"
+    ],
+    "related": ["tudor", "arts-and-crafts"],
+    "works": [
+      {
+        "name": "Arlington Row",
+        "year": "1380, converted 17th century",
+        "place": "Bibury, England",
+        "features": ["a row of weavers' cottages with steep stone-slate roofs and dormers"]
+      },
+      {
+        "name": "Chipping Campden High Street",
+        "year": "14th - 17th century",
+        "place": "Gloucestershire, England",
+        "features": ["a curving street of stone houses with gables and bay windows"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 2.8,
+    "typical_height": 2.6,
+    "top_height": 2.4,
+    "wall": 0.55,
+    "window_shape": 0.8
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": false,
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.16,
+    "sill": 0.8
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": [],
+    "_gaps": ["gabled dormers", "stone mullions and hood moulds", "gable-end chimneys", "graded stone slates"]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 55,
+    "overhang": 0.15,
+    "fascia": 0.1
+  },
+  "materials": {
+    "wall": {"name": "honey oolitic limestone", "colour": "#d6b77d"},
+    "base": {"name": "limestone", "colour": "#c7a76d"},
+    "trim": {"name": "dressed limestone", "colour": "#dfc38c"},
+    "frame": {"name": "painted timber", "colour": "#e8e2d2"},
+    "roof": {"name": "Cotswold stone slate", "colour": "#8d826d"},
+    "prompt": "honey-coloured Cotswold stone cottages, steep stone slate roofs with dormers, roses round the door, soft English light"
+  }
+}

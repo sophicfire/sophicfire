@@ -1,0 +1,15 @@
+{
+ "id": "edward-killingsworth",
+ "hash": "72d245d2abedb255",
+ "name": "Edward Killingsworth",
+ "name_zh": "爱德华·基林斯沃思",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "window_tall: 1.11, needs at least 2 (0.894 short)"
+ ],
+ "fit": "style_fit edward-killingsworth: 3 of 4 pass\n  FAIL window_tall 1.11 (at least 2) - storey-high doors and glass; 1.11, needs at least 2 (0.894 short)\n  pass eave_overhang 1.8 (at least 1.2) - a roof floating far out\n  pass columns 60 (at least 4) - slender columns\n  pass skew_share 0 (at most 0.05) - symmetric and calm\n",
+ "seconds": 0.01
+}

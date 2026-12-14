@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.preset_ring (card DCUT-4): Ring cut: a red ring groove (an annulus) in a block's top (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M3 9 L12 13.5 L12 21.5 L3 17 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.5 L21 9 L21 17 L12 21.5 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 9 L12 4.5 L21 9 L12 13.5 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9 A7 3.5 0 1 1 19 9 A7 3.5 0 1 1 5 9 Z" fill="#D3D6D2" stroke="#E8472B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 9 A3.5 1.75 0 1 1 15.5 9 A3.5 1.75 0 1 1 8.5 9 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

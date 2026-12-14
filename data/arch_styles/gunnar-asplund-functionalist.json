@@ -1,0 +1,267 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Gunnar Asplund's functionalist period. Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "gunnar-asplund-functionalist",
+  "parent": "modernist",
+  "about": {
+    "name": "Gunnar Asplund, functionalist period (light frames and glass)",
+    "name_zh": "冈纳·阿斯普朗德功能主义时期（轻框架与玻璃）",
+    "aliases": [
+      "Asplund functionalist period",
+      "late Asplund",
+      "阿斯普朗德功能主义时期",
+      "阿斯普朗德后期"
+    ],
+    "period": "1930-1940",
+    "region": "Sweden",
+    "summary": "Light steel frames and large glass walls with thin flat roofs and canopies, masts and lettering; later plain stone volumes with a great open loggia of square columns, a modern frame with classical calm.",
+    "summary_zh": "轻钢框架、大玻璃墙、薄平屋顶和雨棚，旗杆和字牌；后期是朴素的石材体块加一个方柱大敞廊，现代框架带着古典的安静。",
+    "differs": "A light shown frame: thin flat roof plates and canopies on slender steel columns over big glass walls, standing on the ground. Against Le Corbusier and modernism there are no pilotis or ribbon bands of render; against his classical work everything is open and thin.",
+    "differs_zh": "外露的轻框架：细钢柱上薄薄的平屋面板和雨棚，下面是大玻璃墙，楼贴地。和柯布西耶、一般现代主义比，不架空，也没有抹灰的带形窗；和他的古典作品比，一切开敞而纤细。",
+    "principles": [
+      "From 1930 the frame is light and shown: thin columns, glass, canopies, a festive openness.",
+      "Keep the classical sense of order in plain modern elements: a regular grid, a calm loggia, an axis to the landscape.",
+      "Materials stay warm: timber inside, pale stone outside, never only white render."
+    ],
+    "architects": [
+      "Gunnar Asplund"
+    ],
+    "keywords": [
+      "asplund functionalist",
+      "stockholm exhibition",
+      "acceptera",
+      "woodland crematorium",
+      "阿斯普朗德功能主义",
+      "斯德哥尔摩博览会",
+      "林地火葬场"
+    ],
+    "related": [
+      "gunnar-asplund",
+      "gunnar-asplund-classical",
+      "modernist",
+      "scandinavian"
+    ],
+    "works": [
+      {
+        "name": "Stockholm Exhibition",
+        "year": "1930",
+        "place": "Stockholm",
+        "features": [
+          "Light steel and glass pavilions, open frames, flagpoles and signs, the first full statement of functionalism in Sweden"
+        ]
+      },
+      {
+        "name": "Gothenburg Law Courts extension",
+        "year": "1937",
+        "place": "Gothenburg",
+        "features": [
+          "A new wing beside an old classical court house matching its cornice and bay rhythm with a plain grid of windows, a glazed hall with timber galleries inside"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.35,
+            "symmetry": false
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a calm modern frame",
+                "mode": "fins",
+                "spacing": 3.6,
+                "depth": 0.15,
+                "width": 0.3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "State Bacteriological Laboratory",
+        "year": "1937",
+        "place": "Stockholm",
+        "features": [
+          "Plain light-rendered laboratory blocks with long regular window rows, flat roofs, set in a park"
+        ]
+      },
+      {
+        "name": "Woodland Crematorium",
+        "year": "1940",
+        "place": "Stockholm",
+        "features": [
+          "A great open loggia of plain square columns under a flat roof beside a granite cross, the chapels low and stone-faced, approached across a long rising lawn"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "front",
+            "colonnade_storeys": 1,
+            "column": 0.6
+          },
+          "materials": {
+            "wall": {
+              "name": "pale granite",
+              "colour": "#c4beb2"
+            },
+            "column": {
+              "name": "white stone",
+              "colour": "#e9e6de"
+            }
+          },
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 0.6,
+            "plinth_margin": 6.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a great open loggia of square columns",
+                "overhang": 4,
+                "thickness": 0.6,
+                "spacing": 4.5,
+                "column": 0.6
+              },
+              {
+                "op": "layered_courses",
+                "name": "pale stone",
+                "spacings": [
+                  0.5,
+                  0.7
+                ],
+                "depth": 0.02
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs on Asplund (principles only)",
+      "Histories of Swedish functionalism (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 4.0,
+    "typical_height": 3.3,
+    "top_height": 3.3,
+    "ratios": [
+      "golden",
+      "1:2"
+    ]
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "window": "S=curtain N=ribbon E=ribbon W=ribbon",
+    "window_ratio": 0.55,
+    "corners": "window"
+  },
+  "elements": {
+    "canopy": 2.0,
+    "column": 0.25,
+    "list": [
+      "ribbon-window",
+      "cantilever-slab"
+    ],
+    "_gaps": [
+      "flagpoles and masts",
+      "large lettering signs",
+      "open square-column loggia"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "pale grey render",
+      "colour": "#e6e4de"
+    },
+    "frame": {
+      "name": "light grey steel",
+      "colour": "#9aa0a3"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3d4b52",
+      "transparency": 0.25
+    },
+    "canopy": {
+      "name": "white canvas and steel",
+      "colour": "#f0eee8"
+    },
+    "slab": {
+      "name": "white concrete",
+      "colour": "#e8e6e0"
+    },
+    "prompt": "light steel and glass pavilion with thin flat roofs and canopies, flagpoles, pale grey render, summer light over water"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.45,
+        "what": "big glass walls",
+        "what_zh": "大玻璃墙"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1.0,
+        "what": "thin roof plates overhanging",
+        "what_zh": "薄屋面板挑出"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "slender steel columns",
+        "what_zh": "细钢柱"
+      },
+      {
+        "measure": "pilotis",
+        "max": 0.3,
+        "what": "on the ground",
+        "what_zh": "落地"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "flat roofs",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "thin_roof_slab",
+        "name": "a thin roof plate on slender steel columns",
+        "overhang": 2.0,
+        "thickness": 0.2,
+        "spacing": 4.5,
+        "column": 0.2
+      },
+      {
+        "op": "floor_ledges",
+        "name": "festive canopies at the ground floor",
+        "depth": 1.8,
+        "thickness": 0.12,
+        "levels": "ground"
+      },
+      {
+        "op": "service_towers",
+        "name": "a tall slender mast",
+        "placement": "corners",
+        "count": 1,
+        "size": 2.0,
+        "rise": 8
+      }
+    ]
+  }
+}

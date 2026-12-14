@@ -1,0 +1,112 @@
+{
+  "id": "stair-straight",
+  "kind": "stair",
+  "name": "Straight stair",
+  "name_zh": "直跑楼梯",
+  "describe": "One straight flight placed by two points (start of the first riser, the way up): solid, on a slab, two stringers or one; SketchStair makes it.",
+  "describe_zh": "两点放的一跑直楼梯（第一级起点、上行方向）：实心、板式、双梁或单梁；SketchStair 用它。",
+  "params": {
+    "style": {
+      "type": "choice",
+      "choices": [
+        "Solid",
+        "Slab",
+        "Stringers",
+        "Mono"
+      ],
+      "default": "Solid",
+      "what": "Solid (filled), Slab (a sloping slab), Stringers (two), Mono (one in the middle)",
+      "what_zh": "实心、板式、双梁、单梁"
+    },
+    "width": {
+      "type": "length",
+      "default": 1200,
+      "what": "width",
+      "what_zh": "梯宽",
+      "min": 1
+    },
+    "riser": {
+      "type": "length",
+      "default": 170,
+      "what": "riser height",
+      "what_zh": "踏步高",
+      "min": 1
+    },
+    "tread": {
+      "type": "length",
+      "default": 280,
+      "what": "tread going",
+      "what_zh": "踏步宽",
+      "min": 1
+    },
+    "risers": {
+      "type": "integer",
+      "default": 12,
+      "what": "number of risers",
+      "what_zh": "踏步数",
+      "min": 1,
+      "max": 200
+    },
+    "slab": {
+      "type": "length",
+      "default": 150,
+      "what": "slab or tread thickness",
+      "what_zh": "板厚 / 踏板厚",
+      "min": 1
+    },
+    "stringer_width": {
+      "type": "length",
+      "default": 50,
+      "what": "stringer width",
+      "what_zh": "梯梁宽",
+      "min": 1
+    },
+    "stringer_depth": {
+      "type": "length",
+      "default": 250,
+      "what": "stringer depth",
+      "what_zh": "梯梁高",
+      "min": 1
+    },
+    "rail_offset": {
+      "type": "length",
+      "default": 50,
+      "what": "rails in from the sides",
+      "what_zh": "扶手离边",
+      "min": 0
+    },
+    "rail_height": {
+      "type": "length",
+      "default": 900,
+      "what": "rail height over the nosings",
+      "what_zh": "扶手高（踏步前缘以上）",
+      "min": 0
+    },
+    "rails": {
+      "type": "boolean",
+      "default": true,
+      "what": "with rails",
+      "what_zh": "带扶手"
+    }
+  },
+  "instance": [
+    "width",
+    "risers"
+  ],
+  "recipe": {
+    "builder": "sketch.stair",
+    "args": {
+      "style": "$style",
+      "width": "$width",
+      "riser": "$riser",
+      "tread": "$tread",
+      "risers": "$risers",
+      "slab": "$slab",
+      "stringer_width": "$stringer_width",
+      "stringer_depth": "$stringer_depth",
+      "rail_offset": "$rail_offset",
+      "rail_height": "$rail_height",
+      "rails": "$rails"
+    }
+  }
+}

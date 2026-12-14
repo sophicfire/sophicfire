@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshDocumentProperties: a curved patch cut into a purple display mesh, a gear at the lower right -->
+  <path d="M2.5 15 Q8 4 15.5 3.5 L15.5 9 Q10 9.5 7.5 15.5 Z" fill="#EDE6FB" stroke="#7C4DDB" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M5 15.2 Q9.5 6.5 15.5 6.2 M7.4 8.2 L10.6 14 M11.2 4.6 L12.6 11.4 M4.2 11.6 L8.8 12.3 M8.6 6 L15.5 9" fill="none" stroke="#7C4DDB" stroke-width="1"/>
+  <g transform="translate(17 17)"><circle r="4.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/><path d="M0 -6.2 V-4.6 M0 4.6 V6.2 M-6.2 0 H-4.6 M4.6 0 H6.2 M-4.4 -4.4 L-3.3 -3.3 M3.3 3.3 L4.4 4.4 M-4.4 4.4 L-3.3 3.3 M3.3 -3.3 L4.4 -4.4" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/><circle r="1.6" fill="#2B2F36"/></g>
+</svg>

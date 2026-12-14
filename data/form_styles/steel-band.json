@@ -1,0 +1,108 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes. The band move (61C) makes developable plates: also usable for batch 59's curved buildings (a band as a pavilion wall).",
+  "id": "steel-band",
+  "parent": "isamu-noguchi",
+  "about": {
+    "name": "Bent steel bands and leaning plates",
+    "name_zh": "可展开的钢板弯带、倾斜的板",
+    "aliases": ["steel plate", "rolled band", "leaning plates", "钢板", "弯带", "斜靠的板", "Serra", "Richard Serra", "塞拉", "理查德·塞拉"],
+    "family": "sculpture",
+    "period": "1970s- (contemporary)",
+    "summary": "Huge sheets of steel, each bent in one direction only, standing on their own weight and leaning slightly, with narrow passages between them that one walks through.",
+    "summary_zh": "巨大的钢板，每一块只在一个方向上弯，靠自身的重量站着、微微倾斜，板之间留出窄的通道，人从中间走过。",
+    "features": [
+      "two tall bands of plate, each bent one way only (developable)",
+      "curving against each other, narrow in the middle and wide at the ends",
+      "leaning slightly",
+      "thin as sheet: no volume",
+      "weathering steel"
+    ],
+    "features_zh": [
+      "两条高钢带，各只在一个方向弯（可展开）",
+      "反向弯，中间窄、两头宽",
+      "微微倾斜",
+      "薄得像板：没有体积",
+      "耐候钢"
+    ],
+    "principles": [
+      "Only developable surfaces: a sheet can be rolled, never stretched; every vertical line on the band is straight.",
+      "Weight and balance are the subject: the plates stand by their own mass and a slight lean, no base, no fixings shown.",
+      "The space between the plates is the work: a passage that narrows and opens as one walks.",
+      "One material, one colour: weathering steel left to rust, no paint, no added detail.",
+      "Scale beyond the body: the plates are taller than a person and longer than a room."
+    ],
+    "references": ["Richard Serra"],
+    "keywords": [
+      "sculpture",
+      "contemporary",
+      "steel",
+      "plate",
+      "band",
+      "developable",
+      "lean",
+      "walk-in",
+      "weathering steel",
+      "雕塑",
+      "当代",
+      "钢板",
+      "弯带",
+      "可展",
+      "倾斜",
+      "走进去",
+      "耐候钢"
+    ],
+    "related": ["welded-plates", "crumpled-sheet", "isamu-noguchi"],
+    "differs_from": [
+      "against welded-plates: a few huge self-standing plates bent in one direction, not many flat plates and beams welded into an open composition; no paint.",
+      "against crumpled-sheet: large smooth developable bands, no creases; the crumpled sheet is many small panels folded on diagonals.",
+      "against isamu-noguchi: thin sheet at walk-in scale, not a carved stone."
+    ],
+    "works": [
+      {"name": "Curved and leaning plate sculptures (1980s-)", "by": "Richard Serra", "features": ["a single steel sheet rolled into a standing band, people walk beside or between", "plates propped against each other, held by weight"]}
+    ],
+    "sources": [
+      "the sculptor's published writings and interviews on weight, balance and the viewer's walk (public texts)",
+      "engineering articles on rolling large steel plates"
+    ]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [3, 1, 0.5],
+    "strength": 0,
+    "direction": "long",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "band", "name": "bands", "count": 2, "height": 0.35, "size": 0.03, "bend": 0.55, "gap": 0.9, "angle": 4, "note": "two standing bands curving opposite ways, leaning a little: the walk between them narrows and opens"}
+    ]
+  },
+  "edges": {
+    "hard_share": 1,
+    "kind": "sharp",
+    "tiers": 0,
+    "first": 0.05,
+    "ratio": 0.5,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "matte",
+    "texture": "rough",
+    "colour": "#7a4126",
+    "prompt": "rusted weathering steel plates taller than a person, a narrow curved passage between them, a visitor for scale, raking evening light"
+  },
+  "grounding": {
+    "ground": "standing",
+    "scale": "walk-in"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "developable_share", "min": 0.95, "what": "only surfaces bent from flat sheet", "what_zh": "只有平板弯得出的面"},
+      {"measure": "thickness_share", "max": 0.05, "what": "thin plate, not mass", "what_zh": "是薄板，不是体块"},
+      {"measure": "planar_share", "max": 0.6, "what": "curved bands, not flat plates", "what_zh": "弯的带子，不是平板"},
+      {"measure": "fillet_share", "max": 0.02, "what": "no rounding, cut edges", "what_zh": "不倒圆，切边"}
+    ]
+  }
+}

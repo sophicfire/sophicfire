@@ -1,0 +1,97 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "palladian",
+  "parent": "classical",
+  "about": {
+    "name": "Palladian",
+    "name_zh": "帕拉第奥式",
+    "period": "c. 1540 - 1580 (revivals 1715 - 1800)",
+    "region": "Veneto, England, North America",
+    "summary": "A compact symmetrical villa on a raised base, a temple-front portico on the main floor, proportions by simple ratios, low hipped roof.",
+    "summary_zh": "紧凑对称的别墅坐在高起的基座上，主层是神庙式门廊，比例按简单的比，低坡的四坡顶。",
+    "principles": [
+      "Room sizes and facades follow simple ratios (1:1, 2:3, 3:5, the square and its diagonal), repeated through the whole house.",
+      "Strict bilateral symmetry about the axis of the portico and the central hall.",
+      "The temple front (portico with pediment) is given to the house; the main floor is raised above a service base.",
+      "The Palladian window (serliana): an arched centre light flanked by two lower square ones.",
+      "Plain surfaces in stucco; decoration reserved for the portico and window frames."
+    ],
+    "architects": ["Andrea Palladio", "Inigo Jones", "Lord Burlington", "Colen Campbell", "William Kent", "Thomas Jefferson"],
+    "keywords": ["palladian", "palladio", "villa", "serliana", "venetian window", "temple front", "帕拉第奥", "别墅", "神庙式门廊"],
+    "related": ["renaissance", "georgian", "neoclassical", "classical"],
+    "works": [
+      {
+        "name": "Villa Rotonda (Villa Almerico Capra)",
+        "year": "1567-1592",
+        "place": "Vicenza, Italy",
+        "features": [
+          "a square block with the same Ionic portico on all four sides",
+          "a central round hall under a low dome",
+          "on a hilltop seen from every side"
+        ],
+        "overrides": {"elements": {"colonnade": "front"}}
+      },
+      {
+        "name": "Villa Emo",
+        "year": "c. 1559",
+        "place": "Fanzolo, Italy",
+        "features": ["a central house with a recessed portico", "long low farm wings (barchesse) to each side"]
+      },
+      {
+        "name": "Chiswick House",
+        "year": "1726-1729",
+        "place": "London, England",
+        "features": ["a compact villa with a portico and an octagonal dome", "a revival of the ideas in England"]
+      },
+      {
+        "name": "Monticello",
+        "year": "1768-1809",
+        "place": "Charlottesville, USA",
+        "features": ["red brick with white portico and dome", "the villa idea adapted to an American hilltop"],
+        "overrides": {"materials": {"wall": {"name": "red brick", "colour": "#9c4e38"}}}
+      }
+    ],
+    "sources": [
+      "General architectural history surveys and encyclopaedias (principles only, in our own words).",
+      "Palladio, I quattro libri dell'architettura (as a historical text, principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.2,
+    "typical_height": 5.2,
+    "top_height": 3.6,
+    "window_shape": 1.9,
+    "ratios": ["whole", "1:1", "2:3", "3:5", "root2"],
+    "bay_rule": "odd"
+  },
+  "composition": {
+    "base_storeys": 1,
+    "base_window": "punched",
+    "base_projection": 0.1,
+    "cornice": 0.7,
+    "cornice_height": 0.6,
+    "ends": "none",
+    "window_ratio": 0.22
+  },
+  "elements": {
+    "colonnade": "entrance",
+    "colonnade_storeys": 2,
+    "column": 0.7,
+    "list": ["ionic", "entablature", "pediment", "cornice", "window-surround"],
+    "_gaps": ["serliana (Palladian window)", "portico raised on the piano nobile with a wide stair"]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 22,
+    "overhang": 0.7,
+    "fascia": 0.3
+  },
+  "materials": {
+    "wall": {"name": "white lime stucco", "colour": "#efe9dc"},
+    "base": {"name": "stucco", "colour": "#e2d9c6"},
+    "roof": {"name": "terracotta tile", "colour": "#b26d50"},
+    "column": {"name": "stuccoed brick", "colour": "#f4f0e6"},
+    "prompt": "white stucco villa with an Ionic portico, low terracotta hip roof, cypresses, soft Veneto light"
+  }
+}

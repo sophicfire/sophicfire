@@ -1,0 +1,112 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "radius"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "crv.circle",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "circle"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "sf.extrude",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Direction": [
+     {
+      "v": [3, 0, 15]
+     }
+    ]
+   },
+   "props": {
+    "name": "lean"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sf.center_box",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Base": [
+     {
+      "pl": [20, 0, 4, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X": [
+     {
+      "n": 4
+     }
+    ],
+    "Y": [
+     {
+      "n": 4
+     }
+    ],
+    "Z": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "handles.pin": "1",
+    "name": "box"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 2,
+   "in": "Radius"
+  },
+  {
+   "from": 2,
+   "out": "Circle",
+   "to": 3,
+   "in": "Base"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Select a node, drag its handles",
+   "members": [1, 2, 3, 4],
+   "note": "The circle shows a ring (its radius, from the slider); the extrusion a square at its vector's tip; the box its three arrows, always.",
+   "colour": "#e8cf7a"
+  }
+ ]
+}

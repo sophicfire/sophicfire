@@ -1,0 +1,1038 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     },
+     {
+      "n": 40
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 6
+     },
+     {
+      "n": -3
+     },
+     {
+      "n": 5
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_x"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     },
+     {
+      "n": 10
+     },
+     {
+      "n": 20
+     },
+     {
+      "n": 30
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 4
+     },
+     {
+      "n": -4
+     },
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "wave_y"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_x"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.nurbs",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Degree": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "curve_y"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.sum",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "surface"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "u_count"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 908,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 12
+     }
+    ]
+   },
+   "props": {
+    "name": "v_count"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "cells.corners",
+   "x": 780,
+   "y": 458,
+   "props": {
+    "name": "cells"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "vec.2pt",
+   "x": 1040,
+   "y": 2274,
+   "props": {
+    "name": "ab"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "vec.2pt",
+   "x": 1040,
+   "y": 2424,
+   "props": {
+    "name": "ad"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "vec.cross",
+   "x": 1300,
+   "y": 2274,
+   "props": {
+    "name": "n_abd"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "vec.plane.normal",
+   "x": 1560,
+   "y": 2274,
+   "props": {
+    "name": "plane_abd"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "xform.project",
+   "x": 1820,
+   "y": 2274,
+   "props": {
+    "name": "c_flat"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "vec.2pt",
+   "x": 1040,
+   "y": 2574,
+   "props": {
+    "name": "ac"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "vec.cross",
+   "x": 1300,
+   "y": 2424,
+   "props": {
+    "name": "n_abc"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "vec.plane.normal",
+   "x": 1560,
+   "y": 2424,
+   "props": {
+    "name": "plane_abc"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "xform.project",
+   "x": 1820,
+   "y": 2424,
+   "props": {
+    "name": "d_flat"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "vec.2pt",
+   "x": 2080,
+   "y": 2274,
+   "props": {
+    "name": "d_move"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "vec.dot",
+   "x": 2340,
+   "y": 2274,
+   "props": {
+    "name": "outward"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "math.compare",
+   "x": 2600,
+   "y": 2274,
+   "values": {
+    "B": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "is_out"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "list.pick",
+   "x": 2860,
+   "y": 2274,
+   "props": {
+    "name": "c_pick"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "list.pick",
+   "x": 2860,
+   "y": 2424,
+   "props": {
+    "name": "d_pick"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "srf.closest",
+   "x": 1040,
+   "y": 3332,
+   "props": {
+    "name": "mid_uv"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "point",
+   "x": 1300,
+   "y": 3182,
+   "props": {
+    "name": "uv"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "vec.deconstruct",
+   "x": 1560,
+   "y": 3182,
+   "props": {
+    "name": "map_1"
+   }
+  },
+  {
+   "id": 26,
+   "kind": "vec.deconstruct",
+   "x": 1560,
+   "y": 3332,
+   "props": {
+    "name": "map_2"
+   }
+  },
+  {
+   "id": 27,
+   "kind": "xf.scale",
+   "x": 3120,
+   "y": 2882,
+   "props": {
+    "name": "c_in"
+   }
+  },
+  {
+   "id": 28,
+   "kind": "xf.scale",
+   "x": 3120,
+   "y": 3032,
+   "props": {
+    "name": "d_in"
+   }
+  },
+  {
+   "id": 29,
+   "kind": "tree.merge",
+   "x": 3380,
+   "y": 1216,
+   "mods": {
+    "in": {
+     "A": [
+      "graft"
+     ],
+     "B": [
+      "graft"
+     ],
+     "C": [
+      "graft"
+     ],
+     "D": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "corners"
+   }
+  },
+  {
+   "id": 30,
+   "kind": "crv.polyline",
+   "x": 3640,
+   "y": 1216,
+   "values": {
+    "Closed": [
+     {
+      "b": true
+     }
+    ]
+   },
+   "props": {
+    "name": "outline"
+   }
+  },
+  {
+   "id": 31,
+   "kind": "vec.mid",
+   "x": 3380,
+   "y": 1366,
+   "props": {
+    "name": "mid"
+   }
+  },
+  {
+   "id": 32,
+   "kind": "tree.merge",
+   "x": 3640,
+   "y": 1366,
+   "mods": {
+    "in": {
+     "B": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "inner_pts"
+   }
+  },
+  {
+   "id": 33,
+   "kind": "mesh.delaunay",
+   "x": 3900,
+   "y": 1216,
+   "props": {
+    "name": "tris"
+   }
+  },
+  {
+   "id": 34,
+   "kind": "mesh.face_boundaries",
+   "x": 4160,
+   "y": 1216,
+   "props": {
+    "name": "tri_edges"
+   }
+  },
+  {
+   "id": 35,
+   "kind": "curve.polygon.center",
+   "x": 4420,
+   "y": 1216,
+   "props": {
+    "name": "tri_centre"
+   }
+  },
+  {
+   "id": 36,
+   "kind": "slider",
+   "x": 0,
+   "y": 1816,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.10000000000000001
+     }
+    ]
+   },
+   "props": {
+    "name": "small"
+   }
+  },
+  {
+   "id": 37,
+   "kind": "slider",
+   "x": 0,
+   "y": 1966,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.69999999999999996
+     }
+    ]
+   },
+   "props": {
+    "name": "large"
+   }
+  },
+  {
+   "id": 38,
+   "kind": "math.remap",
+   "x": 1820,
+   "y": 1516,
+   "values": {
+    "Source End": [
+     {
+      "n": 1
+     }
+    ],
+    "Source Start": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "opening"
+   }
+  },
+  {
+   "id": 39,
+   "kind": "xf.scale",
+   "x": 4680,
+   "y": 1216,
+   "mods": {
+    "in": {
+     "Factor": [
+      "graft"
+     ]
+    }
+   },
+   "props": {
+    "name": "holes"
+   }
+  },
+  {
+   "id": 40,
+   "kind": "tree.merge",
+   "x": 4940,
+   "y": 1216,
+   "props": {
+    "name": "with_holes"
+   }
+  },
+  {
+   "id": 41,
+   "kind": "sf.boundary",
+   "x": 5200,
+   "y": 1216,
+   "props": {
+    "name": "panel"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Points"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Points"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 4,
+   "out": "Curve",
+   "to": 5,
+   "in": "B"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 8,
+   "in": "Surface"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 8,
+   "in": "U Count"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "V Count"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 9,
+   "in": "Start"
+  },
+  {
+   "from": 8,
+   "out": "B",
+   "to": 9,
+   "in": "End"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 10,
+   "in": "Start"
+  },
+  {
+   "from": 8,
+   "out": "D",
+   "to": 10,
+   "in": "End"
+  },
+  {
+   "from": 9,
+   "out": "Vector",
+   "to": 11,
+   "in": "A"
+  },
+  {
+   "from": 10,
+   "out": "Vector",
+   "to": 11,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 12,
+   "in": "Origin"
+  },
+  {
+   "from": 11,
+   "out": "Cross",
+   "to": 12,
+   "in": "Normal"
+  },
+  {
+   "from": 8,
+   "out": "C",
+   "to": 13,
+   "in": "Geometry"
+  },
+  {
+   "from": 12,
+   "out": "Plane",
+   "to": 13,
+   "in": "Plane"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 14,
+   "in": "Start"
+  },
+  {
+   "from": 8,
+   "out": "C",
+   "to": 14,
+   "in": "End"
+  },
+  {
+   "from": 9,
+   "out": "Vector",
+   "to": 15,
+   "in": "A"
+  },
+  {
+   "from": 14,
+   "out": "Vector",
+   "to": 15,
+   "in": "B"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 16,
+   "in": "Origin"
+  },
+  {
+   "from": 15,
+   "out": "Cross",
+   "to": 16,
+   "in": "Normal"
+  },
+  {
+   "from": 8,
+   "out": "D",
+   "to": 17,
+   "in": "Geometry"
+  },
+  {
+   "from": 16,
+   "out": "Plane",
+   "to": 17,
+   "in": "Plane"
+  },
+  {
+   "from": 8,
+   "out": "D",
+   "to": 18,
+   "in": "Start"
+  },
+  {
+   "from": 17,
+   "out": "Geometry",
+   "to": 18,
+   "in": "End"
+  },
+  {
+   "from": 18,
+   "out": "Vector",
+   "to": 19,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "Normal",
+   "to": 19,
+   "in": "B"
+  },
+  {
+   "from": 19,
+   "out": "Dot",
+   "to": 20,
+   "in": "A"
+  },
+  {
+   "from": 20,
+   "out": "Larger",
+   "to": 21,
+   "in": "Pattern"
+  },
+  {
+   "from": 8,
+   "out": "C",
+   "to": 21,
+   "in": "If Yes"
+  },
+  {
+   "from": 13,
+   "out": "Geometry",
+   "to": 21,
+   "in": "If No"
+  },
+  {
+   "from": 20,
+   "out": "Larger",
+   "to": 22,
+   "in": "Pattern"
+  },
+  {
+   "from": 17,
+   "out": "Geometry",
+   "to": 22,
+   "in": "If Yes"
+  },
+  {
+   "from": 8,
+   "out": "D",
+   "to": 22,
+   "in": "If No"
+  },
+  {
+   "from": 8,
+   "out": "Mid",
+   "to": 23,
+   "in": "Point"
+  },
+  {
+   "from": 5,
+   "out": "Surface",
+   "to": 23,
+   "in": "Surface"
+  },
+  {
+   "from": 23,
+   "out": "U",
+   "to": 24,
+   "in": "X"
+  },
+  {
+   "from": 23,
+   "out": "V",
+   "to": 24,
+   "in": "Y"
+  },
+  {
+   "from": 24,
+   "out": "Point",
+   "to": 25,
+   "in": "Point"
+  },
+  {
+   "from": 24,
+   "out": "Point",
+   "to": 26,
+   "in": "Point"
+  },
+  {
+   "from": 21,
+   "out": "List",
+   "to": 27,
+   "in": "Geometry"
+  },
+  {
+   "from": 8,
+   "out": "B",
+   "to": 27,
+   "in": "Center"
+  },
+  {
+   "from": 25,
+   "out": "X",
+   "to": 27,
+   "in": "Factor"
+  },
+  {
+   "from": 22,
+   "out": "List",
+   "to": 28,
+   "in": "Geometry"
+  },
+  {
+   "from": 21,
+   "out": "List",
+   "to": 28,
+   "in": "Center"
+  },
+  {
+   "from": 26,
+   "out": "Y",
+   "to": 28,
+   "in": "Factor"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 29,
+   "in": "A"
+  },
+  {
+   "from": 8,
+   "out": "B",
+   "to": 29,
+   "in": "B"
+  },
+  {
+   "from": 27,
+   "out": "Geometry",
+   "to": 29,
+   "in": "C"
+  },
+  {
+   "from": 28,
+   "out": "Geometry",
+   "to": 29,
+   "in": "D"
+  },
+  {
+   "from": 29,
+   "out": "Tree",
+   "to": 30,
+   "in": "Points"
+  },
+  {
+   "from": 8,
+   "out": "A",
+   "to": 31,
+   "in": "A"
+  },
+  {
+   "from": 27,
+   "out": "Geometry",
+   "to": 31,
+   "in": "B"
+  },
+  {
+   "from": 29,
+   "out": "Tree",
+   "to": 32,
+   "in": "A"
+  },
+  {
+   "from": 31,
+   "out": "Point",
+   "to": 32,
+   "in": "B"
+  },
+  {
+   "from": 32,
+   "out": "Tree",
+   "to": 33,
+   "in": "Points"
+  },
+  {
+   "from": 33,
+   "out": "Mesh",
+   "to": 34,
+   "in": "Mesh"
+  },
+  {
+   "from": 34,
+   "out": "Boundaries",
+   "to": 35,
+   "in": "Polyline"
+  },
+  {
+   "from": 34,
+   "out": "Boundaries",
+   "to": 39,
+   "in": "Geometry"
+  },
+  {
+   "from": 35,
+   "out": "Area Center",
+   "to": 39,
+   "in": "Center"
+  },
+  {
+   "from": 25,
+   "out": "X",
+   "to": 38,
+   "in": "Value"
+  },
+  {
+   "from": 36,
+   "out": "Value",
+   "to": 38,
+   "in": "Target Start"
+  },
+  {
+   "from": 37,
+   "out": "Value",
+   "to": 38,
+   "in": "Target End"
+  },
+  {
+   "from": 38,
+   "out": "Result",
+   "to": 39,
+   "in": "Factor"
+  },
+  {
+   "from": 30,
+   "out": "Polyline",
+   "to": 40,
+   "in": "A"
+  },
+  {
+   "from": 39,
+   "out": "Geometry",
+   "to": 40,
+   "in": "B"
+  },
+  {
+   "from": 40,
+   "out": "Tree",
+   "to": 41,
+   "in": "Curves"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface (stand-in)",
+   "members": [1, 2, 3, 4, 5],
+   "note": "A wavy curve slid along another: a stand-in for your surface (pick it from the model in its place).",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Cells",
+   "members": [6, 7, 8],
+   "note": "Quad cells of the surface: corners A, B, C, D.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Flat",
+   "members": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+   "note": "C pulled into the plane of A, B, D; D into the plane of A, B, C; the one that moves outward (along the normal) is used, so panels stay in front.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Pictures (stand-ins)",
+   "members": [23, 24, 25, 26, 27, 28],
+   "note": "U and V of each cell's middle stand in for two pictures' brightness: swap in Image Sampler nodes. C slides toward B, D toward C.",
+   "colour": "#c0b0e0"
+  },
+  {
+   "name": "Panels with holes",
+   "members": [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41],
+   "note": "Each flat panel's corners and a middle point triangulated (Delaunay); the triangles shrunk (0.1 to 0.7 by the picture) are holes in the panel.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

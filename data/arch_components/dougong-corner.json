@@ -1,0 +1,48 @@
+{
+  "id": "dougong-corner",
+  "kind": "bracket",
+  "family": "chinese",
+  "name": "Bracket set (dougong, corner)",
+  "name_zh": "斗拱（转角铺作）",
+  "describe": "A bracket set (转角铺作) by the cai-fen rules: bearing block 32 fen, arms one cai (15 fen) high crossing in it, small blocks, one arm reaching 30 fen out, the eave purlin; sized by the grade.",
+  "describe_zh": "转角铺作：栌斗 32 分见方，栱高一材（15 分）十字相交，散斗，华栱出跳 30 分，撩檐方；尺寸随材等。",
+  "aliases": [
+    "dougong-corner",
+    "转角"
+  ],
+  "params": {
+    "grade": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "what": "the cai-fen grade: one module is a fen of it",
+      "what_zh": "材等：一个模数是这一等材的一分"
+    },
+    "jumps": {
+      "type": "integer",
+      "default": 1,
+      "what": "arms reaching out (1: four puzuo, 2: five)"
+    },
+    "kind": {
+      "type": "choice",
+      "choices": [
+        "column",
+        "between",
+        "corner"
+      ],
+      "default": "corner",
+      "what": "on a column, between columns, or at a corner"
+    }
+  },
+  "instance": [
+    "jumps"
+  ],
+  "recipe": {
+    "builder": "style.bracket_set",
+    "args": {
+      "jumps": "$jumps",
+      "kind": "$kind"
+    }
+  }
+}

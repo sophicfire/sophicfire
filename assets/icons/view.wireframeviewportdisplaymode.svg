@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Wireframe: a cube drawn as wire only, every edge showing, the back ones too -->
+  <path d="M9 4.5 V15.5 H20 M9 15.5 L4 20.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 9.5 H15 V20.5 H4 Z M4 9.5 L9 4.5 H20 L15 9.5 M20 4.5 V15.5 L15 20.5" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

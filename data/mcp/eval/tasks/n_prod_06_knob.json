@@ -1,0 +1,35 @@
+{
+ "id": "n_prod_06_knob",
+ "category": "product",
+ "source": "new (batch 30)",
+ "prompt": "A knob as one solid: a cylinder of radius 10 from z 0 to 20 on the Z axis with a sphere of radius 14 centred at 0,0,26 joined on top.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -14,
+     -14,
+     0
+    ],
+    "size": [
+     28,
+     28,
+     40
+    ],
+    "tol": 0.05
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 10 20",
+  "Sphere 0,0,26 14",
+  "SelAll",
+  "BooleanUnion"
+ ]
+}

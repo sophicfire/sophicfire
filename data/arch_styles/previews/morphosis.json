@@ -1,0 +1,15 @@
+{
+ "id": "morphosis",
+ "hash": "b89da1a20e1b2293",
+ "name": "Morphosis (Thom Mayne)",
+ "name_zh": "墨菲西斯（汤姆·梅恩）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "opening_density: 9.38, allows at most 7 (2.38 over)"
+ ],
+ "fit": "style_fit morphosis: 3 of 4 pass\n  pass cantilever 1.37 (at least 1) - parts lifted and peeled out\n  pass window_ratio 0.956 (at least 0.2) - glass behind the veil\n  pass pilotis 0.643 (at least 0.1) - the ground opened under the veil\n  FAIL opening_density 9.38 (at most 7) - the veil reads whole; 9.38, allows at most 7 (2.38 over)\n",
+ "seconds": 1.6599999999999999
+}

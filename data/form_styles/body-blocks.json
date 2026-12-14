@@ -1,0 +1,91 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes. The user's own Archetype x Body Politics skill was an idea for the method (blocks of a few sizes, larger at the core); nothing copied from any artist's work.",
+  "id": "body-blocks",
+  "parent": "henry-moore",
+  "about": {
+    "name": "Body as blocks",
+    "name_zh": "体素和方块化的身体",
+    "aliases": ["block body", "voxel body", "blocky figure", "方块人", "体块化", "体素", "Gormley", "Antony Gormley", "葛姆雷", "安东尼·葛姆雷"],
+    "family": "sculpture",
+    "period": "1990s- (contemporary)",
+    "summary": "A standing, figure-like volume leaning and widening like a body, rebuilt of orthogonal blocks of a few sizes, big at the core and small at the edges, with gaps between; a stepped, uneven outline.",
+    "summary_zh": "一个立着、像人的体量，像身体那样倾、变宽，由几种尺寸的正交方块重建，中心大、边上小，块间留缝；轮廓台阶状、不规整。",
+    "features": [
+      "a standing figure-like volume",
+      "rebuilt entirely of orthogonal blocks of a few sizes: big at the core, small at the edges",
+      "gaps between the blocks",
+      "the outline stepped and uneven, leaning and widening like a body, never a plain column",
+      "dark iron"
+    ],
+    "features_zh": [
+      "立着的、像人的体量",
+      "整个由几种尺寸的正交方块重建：中心大、边上小",
+      "块与块之间留缝",
+      "轮廓是台阶状、不规整的，像身体那样倾、变宽，从不是一根直柱",
+      "深色铁"
+    ],
+    "principles": [
+      "The volume, not the surface: the body is the space it takes, measured in blocks.",
+      "Only right angles: every face is square to the others; no curve survives.",
+      "A few block sizes: large blocks at the core, smaller ones toward the edges, where the body thins.",
+      "Upright, still, at the size of a person: the figure is present by its mass and posture alone.",
+      "Material heavy and plain: cast iron or steel blocks, the joints between them visible."
+    ],
+    "references": ["Antony Gormley"],
+    "keywords": ["sculpture", "contemporary", "blocks", "voxel", "body", "figure", "cubes", "iron", "雕塑", "当代", "方块", "体素", "身体", "人形", "铸铁"],
+    "related": ["open-lattice", "serial-stack", "henry-moore"],
+    "differs_from": [
+      "against open-lattice: solid blocks of several sizes filling a leaning, widening figure; the lattice is open frames of equal cells in a plain box.",
+      "against serial-stack: the blocks differ in size and fill one stepped body; the serial stack repeats one unit with gaps.",
+      "against henry-moore: all right angles and no openings; it stands up."
+    ],
+    "works": [
+      {"name": "Block figures (2000s-)", "by": "Antony Gormley", "features": ["a body's volume as stacked rectangular blocks", "the posture read from the masses alone"]}
+    ],
+    "sources": ["the sculptor's published talks and interviews on the body as space (public texts)", "the user's own Archetype x Body Politics skill (method only)"]
+  },
+  "massing": {
+    "base": "blocks",
+    "proportion": [2.2, 1.1, 1],
+    "strength": 0.5,
+    "direction": "vertical",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "figure"},
+      {"op": "stand", "name": "upright"},
+      {"op": "taper", "name": "shoulders", "scale": 1.6, "axis": "z", "note": "wider at the top, like shoulders over a narrow foot"},
+      {"op": "bend", "name": "stance", "angle": 22},
+      {"op": "voxelize", "name": "blocks", "size": 0.2, "count": 3, "gap": 0.05}
+    ]
+  },
+  "edges": {
+    "hard_share": 1,
+    "kind": "sharp",
+    "tiers": 0,
+    "first": 0.05,
+    "ratio": 0.5,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "surface": {
+    "tension": "flat",
+    "finish": "matte",
+    "texture": "cast",
+    "colour": "#4b4845",
+    "prompt": "dark cast iron blocks, visible joints, a single standing figure of blocks in an empty concrete room, soft side light"
+  },
+  "grounding": {
+    "ground": "standing",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "axis_aligned_share", "min": 0.95, "what": "only right angles", "what_zh": "只有直角"},
+      {"measure": "pieces", "min": 8, "what": "built from many blocks", "what_zh": "由很多方块组成"},
+      {"measure": "upright", "min": 1.1, "what": "it stands", "what_zh": "立着"},
+      {"measure": "fillet_share", "max": 0.01, "what": "no curve survives", "what_zh": "没有曲面"}
+    ]
+  }
+}

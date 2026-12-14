@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RemoveGuide: the teal dashed guide line corner to corner, a red cross over its middle -->
+  <path d="M1 21 L21 1" stroke="#0E9AA7" stroke-width="1.5" stroke-dasharray="2.5 2" stroke-linecap="round" fill="none"/><path d="M15 15 l6 6 M21 15 l-6 6" stroke="#D64545" stroke-width="1.75" stroke-linecap="round"/>
+</svg>

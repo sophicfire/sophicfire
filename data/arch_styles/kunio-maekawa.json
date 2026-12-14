@@ -1,0 +1,254 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "kunio-maekawa",
+  "parent": "brutalism",
+  "about": {
+    "name": "Kunio Maekawa",
+    "name_zh": "前川国男",
+    "aliases": [
+      "Maekawa",
+      "Maekawa Kunio",
+      "前川",
+      "前川國男"
+    ],
+    "period": "1935-1986",
+    "region": "Japan",
+    "summary": "Low spreading concrete halls under deep upturned eaves, walls clad in brown fired tiles cast into the concrete, plazas and forecourts leading in.",
+    "summary_zh": "低矮舒展的混凝土厅堂，上面是很深的上翘檐口，墙面是浇进混凝土里的褐色烧制面砖，前面有广场和前庭引人进入。",
+    "principles": [
+      "A building must last and weather well: tiles cast into concrete (the uchikomi method) protect the wall and age warmly.",
+      "Deep heavy eaves and a strong roof line, a modern echo of the Japanese roof.",
+      "Public buildings open to a forecourt, the plaza continuing into the foyer.",
+      "Technical honesty and craft over novelty."
+    ],
+    "architects": [
+      "Kunio Maekawa",
+      "MID Dōjinsha"
+    ],
+    "keywords": [
+      "maekawa",
+      "kunio maekawa",
+      "uchikomi tile",
+      "tokyo bunka kaikan",
+      "前川国男",
+      "打入瓷砖",
+      "东京文化会馆",
+      "东京都美术馆"
+    ],
+    "related": [
+      "brutalism",
+      "kenzo-tange",
+      "le-corbusier-late",
+      "modernist"
+    ],
+    "works": [
+      {
+        "name": "Kyoto Kaikan",
+        "year": "1960",
+        "place": "Kyoto",
+        "features": [
+          "Concert halls around a courtyard under a long, deep, upturned concrete eave, brown tiled walls below"
+        ]
+      },
+      {
+        "name": "Tokyo Bunka Kaikan",
+        "year": "1961",
+        "place": "Tokyo",
+        "features": [
+          "A festival hall in Ueno Park with a huge upturned concrete eave over a glass foyer, curved shell forms of the halls rising above"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_eaves",
+                "name": "one deep upturned concrete eave",
+                "depth": 3.0,
+                "thickness": 1.0
+              },
+              {
+                "op": "brick_bond",
+                "name": "brown fired tiles cast into the concrete",
+                "bond": "stack",
+                "course": 0.3
+              },
+              {
+                "op": "composition",
+                "name": "a hall and a lower wing round a forecourt",
+                "mode": "major_minor",
+                "share": 0.35,
+                "storeys": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Tokyo Metropolitan Art Museum",
+        "year": "1975",
+        "place": "Tokyo",
+        "features": [
+          "Low gallery blocks largely sunk into the ground, walls in rust-brown fired tiles, a sunken plaza between them"
+        ],
+        "overrides": {
+          "site": {
+            "grounding": "flush",
+            "terrain": "flat"
+          },
+          "composition": {
+            "window_ratio": 0.15
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_eaves",
+                "name": "one deep upturned concrete eave",
+                "depth": 3.0,
+                "thickness": 1.0
+              },
+              {
+                "op": "brick_bond",
+                "name": "brown fired tiles cast into the concrete",
+                "bond": "stack",
+                "course": 0.3
+              },
+              {
+                "op": "composition",
+                "name": "a hall and a lower wing round a forecourt",
+                "mode": "major_minor",
+                "share": 0.35,
+                "storeys": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kumamoto Prefectural Museum of Art",
+        "year": "1976",
+        "place": "Kumamoto",
+        "features": [
+          "Brown tiled pavilions with deep eaves inside a castle park, set low among the trees"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of post-war Japanese architecture (principles only)",
+      "Monographs on Maekawa (principles only)"
+    ],
+    "differs": "Low and grounded: brown fired tiles cast into the walls, one heavy deep concrete eave, a hall with a lower wing round a forecourt; Tange lifts his frames on pilotis with beam bands.",
+    "differs_zh": "低、贴地：墙面是打进混凝土的褐色烧面砖，一道厚重的深混凝土檐，一个大厅带一翼低的围出前广场；丹下健三是架空柱抬起框架、有梁带。"
+  },
+  "proportion": {
+    "bay": 4.5,
+    "ground_height": 5.5
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "window_ratio": 0.3,
+    "base_storeys": 1,
+    "base_window": "curtain"
+  },
+  "elements": {
+    "canopy": 3.0,
+    "column": 1.0,
+    "list": [
+      "board-marked-concrete"
+    ],
+    "_gaps": [
+      "deep upturned concrete eave",
+      "fired tiles cast into concrete"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "overhang": 2.0,
+    "fascia": 1.2,
+    "parapet": 0
+  },
+  "materials": {
+    "wall": {
+      "name": "brown fired tile cladding",
+      "colour": "#86492d"
+    },
+    "trim": {
+      "name": "raw concrete eave",
+      "colour": "#8f8b83"
+    },
+    "plinth": {
+      "name": "brown clay tile paving",
+      "colour": "#7a4a33"
+    },
+    "prompt": "low concrete halls under deep upturned eaves, walls of brown fired tiles, a glass foyer opening to a paved forecourt, park trees, soft light"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 2,
+        "what": "one deep heavy eave",
+        "what_zh": "一道深而厚的檐"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.35,
+        "what": "tiled walls more than glass",
+        "what_zh": "面砖墙多于玻璃"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 5,
+        "what": "a flat roof behind the eave",
+        "what_zh": "檐后是平屋顶"
+      },
+      {
+        "measure": "pilotis",
+        "max": 0.1,
+        "what": "sits low on the ground",
+        "what_zh": "低低地坐在地上"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 3,
+    "storeys_min": 1,
+    "storeys_max": 5,
+    "size_min": 15,
+    "size_max": 90,
+    "what": "low public halls of one to five storeys",
+    "what_zh": "一到五层的低矮公共大厅"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_eaves",
+        "name": "one deep upturned concrete eave",
+        "depth": 3.0,
+        "thickness": 1.0
+      },
+      {
+        "op": "brick_bond",
+        "name": "brown fired tiles cast into the concrete",
+        "bond": "stack",
+        "course": 0.3
+      },
+      {
+        "op": "composition",
+        "name": "a hall and a lower wing round a forecourt",
+        "mode": "major_minor",
+        "share": 0.35,
+        "storeys": 1
+      }
+    ]
+  }
+}

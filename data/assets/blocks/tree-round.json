@@ -1,0 +1,61 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "block",
+ "id": "tree-round",
+ "name": "Tree (round crown)",
+ "name_zh": "树（圆树冠）",
+ "category": "Landscape",
+ "category_zh": "景观",
+ "tags": [
+  "tree",
+  "树",
+  "乔木",
+  "景观",
+  "植物",
+  "plant",
+  "round"
+ ],
+ "description": "A simple tree, 5 m high: a trunk and a round crown. Placed as a block, so many trees share one definition.",
+ "description_zh": "一棵简单的树，高 5 米：树干和圆树冠。作为图块放，很多棵共用一个定义。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own simple design (card 71E), made from boxes, cylinders, spheres and cones",
+ "payload": {
+  "units": "mm",
+  "block": "Tree round",
+  "recipe": [
+   {
+    "cylinder": [
+     0,
+     0,
+     0,
+     140,
+     2600
+    ],
+    "colour": "#7a5a3c",
+    "name": "trunk"
+   },
+   {
+    "sphere": [
+     0,
+     0,
+     3300,
+     1600
+    ],
+    "colour": "#5f8f4e",
+    "name": "crown"
+   },
+   {
+    "sphere": [
+     500,
+     300,
+     2700,
+     1000
+    ],
+    "colour": "#4c7a3f",
+    "name": "crown"
+   }
+  ]
+ }
+}

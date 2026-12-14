@@ -1,0 +1,13 @@
+{
+ "id": "chicago-school",
+ "hash": "de8601f09dec38ed",
+ "name": "Chicago School",
+ "name_zh": "芝加哥学派",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0
+}

@@ -1,0 +1,56 @@
+{
+  "_note": "docs/commands/jewelry.md (batch 18): DNURBS's own jewelry commands. A Jewelry menu after Mesh and a Jewelry toolbar tab after Terrain (tools/registry/build_registry.py: own menus and toolbar_tabs). Card 66A (docs/commands/batch66_jewelry_language.md): JewelryStyle, the Jewelry window (types and styles side by side on the test pieces, built into the model), its own menu item at the end of the Jewelry menu and its own button, first on the Jewelry tab and with its name beside the icon (the user, 2026-12-14: easily missed among the others; icon jewelry.style, docs/commands/ui_placement.md). Card 66B: JewelryPiece, a whole piece of a type in one step (ring size, centre stone, metal, a style; Read, Edit, size sets), its own menu item and button after JewelryStyle (icon jewelry.piece).",
+  "commands": [
+    {"id": "jewelry.ring_size", "name": "RingSize", "status": "done"},
+    {"id": "jewelry.ring_shank", "name": "RingShank", "status": "done"},
+    {"id": "jewelry.gem", "name": "Gem", "status": "done"},
+    {"id": "jewelry.gem_on_surface", "name": "GemOnSurface", "status": "done"},
+    {"id": "jewelry.gems_on_curve", "name": "GemsOnCurve", "status": "done"},
+    {"id": "jewelry.cutter", "name": "GemCutter", "status": "done"},
+    {"id": "jewelry.gem_report", "name": "GemReport", "status": "done"},
+    {"id": "jewelry.metal_weight", "name": "MetalWeight", "status": "done"},
+    {"id": "jewelry.pave", "name": "Pave", "status": "done"},
+    {"id": "jewelry.prongs", "name": "Prongs", "status": "done"},
+    {"id": "jewelry.bezel", "name": "Bezel", "status": "done"},
+    {"id": "jewelry.style", "name": "JewelryStyle", "status": "done"},
+    {"id": "jewelry.piece", "name": "JewelryPiece", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.jewelry", "label": "Jewelry", "after": "menu.mesh", "items": [
+      {"name": "RingSize", "label": "Ring Size"},
+      {"name": "RingShank", "label": "Ring Shank"},
+      {"separator": true},
+      {"name": "Gem", "label": "Gem"},
+      {"name": "GemOnSurface", "label": "Gem on Surface"},
+      {"name": "GemsOnCurve", "label": "Gems on Curve"},
+      {"name": "Pave", "label": "Pave"},
+      {"separator": true},
+      {"name": "Prongs", "label": "Prongs"},
+      {"name": "Bezel", "label": "Bezel"},
+      {"name": "GemCutter", "label": "Gem Cutter"},
+      {"separator": true},
+      {"name": "GemReport", "label": "Gem Report"},
+      {"name": "MetalWeight", "label": "Metal Weight"},
+      {"separator": true},
+      {"name": "JewelryStyle", "label": "Jewelry Types and Styles..."},
+      {"name": "JewelryPiece", "label": "Jewelry Piece"}
+    ]}
+  ],
+  "toolbar_tabs": [
+    {"id": "tb.jewelry", "label": "Jewelry", "after": "tb.terrain", "buttons": [
+      {"name": "JewelryStyle", "caption": "Jewelry Styles", "label": "Jewelry types and styles: compare them side by side, build one into the model"},
+      {"name": "RingSize", "separator_before": true, "label": "Ring size: the inner circle of a ring (US, EU, UK, JP, HK, CN)"},
+      {"name": "RingShank", "label": "Ring shank round an inner circle (D, flat, round, knife, square or your own section)"},
+      {"name": "Gem", "label": "Gem: a faceted stone of 12 cuts"},
+      {"name": "GemOnSurface", "label": "Gems on a surface, standing on its normal"},
+      {"name": "GemsOnCurve", "label": "A row of gems along a curve"},
+      {"name": "Pave", "label": "Pave: gems packed over a face"},
+      {"name": "Prongs", "label": "Prongs for gems (shared between neighbours in pave)"},
+      {"name": "Bezel", "label": "Bezel: a rim of metal round a gem"},
+      {"name": "GemCutter", "label": "Cutters for gem seats (stepped seat and through hole)"},
+      {"name": "GemReport", "label": "Gem report: counts and carats"},
+      {"name": "MetalWeight", "label": "Metal weight of solids"},
+      {"name": "JewelryPiece", "label": "Jewelry piece: a whole ring, pendant, earrings, bracelet, brooch or collar in one step, at any size"}
+    ]}
+  ]
+}

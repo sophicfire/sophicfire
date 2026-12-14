@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.preset_panel_gap (card MTOOLS): Panel gaps: a shell split into three panels by red gaps, like a mecha's armour (Sophicfire's own, docs/commands/model_tools.md) -->
+  <path d="M3 18 Q3 6 12 5 Q21 6 21 18 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 5.6 Q8 12 9.5 18 M15 5.6 Q16.5 12 14.5 18" fill="none" stroke="#E8472B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

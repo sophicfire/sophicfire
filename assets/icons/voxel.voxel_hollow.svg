@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- VoxelHollow (DNURBS's own): one big orange block whose top has a square opening, its inside empty and dark -->
+  <path d="M12.00 3.50 L19.36 7.75 L12.00 12.00 L4.64 7.75 Z" fill="#F6B26B" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M4.64 7.75 L12.00 12.00 L12.00 20.50 L4.64 16.25 Z" fill="#E08A3C" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M19.36 7.75 L12.00 12.00 L12.00 20.50 L19.36 16.25 Z" fill="#B8682A" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M12.00 5.62 L15.68 7.75 L12.00 9.88 L8.32 7.75 Z" fill="#4A3A2E" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12.00 5.62 L15.68 7.75 L15.68 11.57 L12.00 9.45 Z" fill="#8A5A30" opacity="0.9"/>
+  <path d="M12.00 5.62 L8.32 7.75 L8.32 11.57 L12.00 9.45 Z" fill="#6E4728" opacity="0.9"/>
+</svg>

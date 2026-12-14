@@ -1,0 +1,59 @@
+{
+ "id": "b27_19_top_edges",
+ "category": "parts",
+ "source": "batch 27/28 task 19 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "A box 50 x 30 x 20 mm with a corner at the origin; round its four top edges with radius 3 (the vertical edges stay sharp).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     50,
+     30,
+     20
+    ],
+    "tol": 0.05,
+    "faces": [
+     10,
+     14
+    ],
+    "volume": {
+     "value": 29690.973355292324,
+     "rel": 0.003
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 50,30,0 20",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "edges": [
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "FilletEdge Radius=3",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

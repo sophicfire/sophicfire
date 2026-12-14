@@ -1,0 +1,127 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "hard-edge",
+ "about": {
+  "name": "Hard-edge",
+  "name_zh": "硬边",
+  "family": "language",
+  "group": "car-angular",
+  "aliases": [
+   "edge design",
+   "锐边"
+  ],
+  "period": "2000s",
+  "region": "Europe",
+  "summary": "Big flat panels meeting in tight creases, a high level belt with shallow glass, flared arches cut sharp.",
+  "summary_zh": "大块平板在紧的折线处相交，高而平的腰线、浅的车窗，轮拱外扩、切得硬。",
+  "principles": [
+   "surfaces held taut between sharp lines",
+   "a heavy, protective body under a narrow band of glass",
+   "the wheels shown in their own strong arches"
+  ],
+  "principles_zh": [
+   "面在锐利的线之间绷紧",
+   "厚重、护人的车身上压一条窄窗带",
+   "轮子在自己有力的轮拱里"
+  ],
+  "features": [
+   "section boxy below the belt",
+   "a high belt, shallow glass",
+   "flared arches",
+   "slim, angular lamps",
+   "a level top, not a wedge"
+  ],
+  "features_zh": [
+   "腰线下截面方",
+   "腰线高，车窗浅",
+   "外扩的轮拱",
+   "细长有角的灯",
+   "顶线是平的，不是楔形"
+  ],
+  "differs_from": [
+   "against wedge: level and deep-bodied, not tilted nose-down; the screen stays upright enough",
+   "against german-functional: little glass and heavy creases where functionalism is airy and restrained"
+  ],
+  "differs_from_zh": [
+   "对楔形：平而厚，不前倾；风挡不那么平",
+   "对德国功能主义：玻璃少、折线重；功能主义通透、克制"
+  ],
+  "keywords": [
+   "hard edge",
+   "creased",
+   "crisp",
+   "2000s",
+   "angular",
+   "硬边",
+   "折线"
+  ],
+  "references": [
+   "the period's published design talks on taut surfaces and sharp feature lines (reference only; no vehicle reproduced)"
+  ],
+  "test": "sedan, suv",
+  "test_zh": "sedan、suv"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "sedan",
+   "suv"
+  ],
+  "signature": "crease",
+  "moves": [
+   {
+    "move": "crease"
+   },
+   {
+    "move": "high_belt",
+    "amount": 1.4
+   },
+   {
+    "move": "fender_flares"
+   },
+   {
+    "move": "slim_lamps"
+   },
+   {
+    "move": "long_line"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "plan_corner",
+    "min": 0.97,
+    "what": "square plan corners, tight creases",
+    "what_zh": "俯视转角方、折线紧"
+   },
+   {
+    "measure": "glass_share",
+    "max": 0.3,
+    "what": "a high belt, shallow glass",
+    "what_zh": "腰线高、车窗浅"
+   },
+   {
+    "measure": "flare_front",
+    "min": 0.03,
+    "what": "flared arches",
+    "what_zh": "轮拱外扩"
+   },
+   {
+    "measure": "screen_rake",
+    "min": 25,
+    "what": "the windscreen not laid flat (not a wedge)",
+    "what_zh": "风挡不平躺（不是楔形）"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Dim: a horizontal and a vertical dimension (it makes either, as pulled): ink extension lines, blue dimension lines with filled arrows -->
+  <path d="M2.00 21.20 L2.00 14.80" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round"/><path d="M15.00 21.20 L15.00 14.80" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round"/><path d="M2.00 16.00 L15.00 16.00" stroke="#1F6FEB" stroke-width="1.4"/><path d="M2.00 16.00 L4.40 15.10 L4.40 16.90 Z" fill="#1F6FEB"/><path d="M15.00 16.00 L12.60 16.90 L12.60 15.10 Z" fill="#1F6FEB"/><text x="8.50" y="12.80" font-family="Helvetica, Arial" font-size="5.5" font-weight="bold" fill="#2B2F36" text-anchor="middle" dominant-baseline="middle" transform="rotate(0.0 8.50 12.80)">12</text><path d="M15.80 22.00 L22.20 22.00" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round"/><path d="M15.80 6.00 L22.20 6.00" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round"/><path d="M21.00 22.00 L21.00 6.00" stroke="#1F6FEB" stroke-width="1.4"/><path d="M21.00 22.00 L20.10 19.60 L21.90 19.60 Z" fill="#1F6FEB"/><path d="M21.00 6.00 L21.90 8.40 L20.10 8.40 Z" fill="#1F6FEB"/>
+</svg>

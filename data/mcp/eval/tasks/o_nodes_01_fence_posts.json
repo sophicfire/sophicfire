@@ -1,0 +1,246 @@
+{
+ "id": "o_nodes_01_fence_posts",
+ "category": "nodes",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "With nodes: fence posts 100 x 100 x 1200 standing on z 0 along a line in y 0..100 from x 0 to x 15000: the first post's left side at x 0, the last post's right side at x 15000, evenly spaced, with no more than 1900 clear between neighbouring posts. Bake the posts.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "first post",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     100,
+     1200
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "last post",
+    "min": [
+     14900,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     100,
+     1200
+    ],
+    "tol": 0.01
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "size": [
+      100,
+      100,
+      1200
+     ],
+     "min_range": [
+      null,
+      [
+       -0.01,
+       0.01
+      ],
+      [
+       -0.01,
+       0.01
+      ]
+     ],
+     "tol": 0.01
+    },
+    "count": [
+     9,
+     null
+    ],
+    "label": "posts 100 x 100 x 1200 on the line"
+   }
+  ],
+  "gaps": [
+   {
+    "label": "neighbours 1900 or less apart",
+    "a": {
+     "kind": "Brep"
+    },
+    "b": {
+     "kind": "Brep"
+    },
+    "distance": [
+     0.1,
+     1900
+    ],
+    "count": [
+     8,
+     null
+    ]
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.box_2pt"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "A",
+    "value": "0,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "B",
+    "value": "100,100,1200"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "xf.array.linear"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Direction",
+    "value": "1862.5,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "9"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Box",
+    "to": 2,
+    "in": "Geometry"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ]
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.box_2pt"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "A",
+    "value": "0,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "B",
+    "value": "100,100,1200"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "xf.array.linear"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Direction",
+    "value": "2128.571,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Box",
+    "to": 2,
+    "in": "Geometry"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ]
+   }
+  }
+ ]
+}

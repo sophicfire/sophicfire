@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- sketch.sketch_rafters (DNURBS's own, sketch_1001 cards): a sloping blue roof line with light rafters hanging under it down the slope -->
+  <path d="M3 21 L10 10 L12 11 L5 22 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M8 21 L15 10 L17 11 L10 22 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M13 21 L20 10 L22 11 L15 22 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M2 19 L9 8 H21" fill="none" stroke="#1E78D2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

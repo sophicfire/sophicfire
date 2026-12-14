@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SaveClippingSectionCPlanes: the hatched blue section; at the top right an ink grid (a construction plane) with a red and a green axis from its corner -->
+  <path d="M2 10 H14 V22 H2 Z" fill="#1F6FEB" fill-opacity="0.22"/>
+  <clipPath id="c"><path d="M2 10 H14 V22 H2 Z"/></clipPath>
+  <path d="M0 14 L6 8 M0 19 L11 8 M1 23 L15 9 M6 23 L16 13 M11 23 L16 18" fill="none" stroke="#1F6FEB" stroke-width="1.1" clip-path="url(#c)"/>
+  <path d="M2 10 H14 V22 H2 Z" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M13.5 2.5 H22.5 V9.5 H13.5 Z M16.5 2.5 V9.5 M19.5 2.5 V9.5 M13.5 6 H22.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.9"/>
+  <path d="M13.5 9.5 H18" stroke="#D93025" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M13.5 9.5 V5" stroke="#1E8E3E" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

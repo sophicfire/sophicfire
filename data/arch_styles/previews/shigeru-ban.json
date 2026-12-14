@@ -1,0 +1,15 @@
+{
+ "id": "shigeru-ban",
+ "hash": "a574304fd789267c",
+ "name": "Shigeru Ban",
+ "name_zh": "坂茂",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "eave_overhang: 1.63, needs at least 2 (0.373 short)"
+ ],
+ "fit": "style_fit shigeru-ban: 3 of 4 pass\n  pass columns 139 (at least 6) - stout tube columns\n  FAIL eave_overhang 1.63 (at least 2) - one big hat roof; 1.63, needs at least 2 (0.373 short)\n  pass window_ratio 1 (at least 0.4) - walls that open fully\n  pass lattice_share 0.493 (at least 0.1) - a wall of tubes\n",
+ "seconds": 0.01
+}

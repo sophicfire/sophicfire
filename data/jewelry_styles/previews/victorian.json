@@ -1,0 +1,49 @@
+{
+ "id": "victorian",
+ "hash": "5a898c4ada7ec7a5",
+ "name": "Victorian cluster",
+ "name_zh": "维多利亚时期（群镶）",
+ "kind": "style",
+ "metal": "Gold 18K yellow",
+ "passed": 16,
+ "total": 16,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 5.8700000000000001,
+   "carats": 0.34499999999999997,
+   "stones": 15
+  },
+  {
+   "piece": "pendant",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 5.2300000000000004,
+   "carats": 1.089,
+   "stones": 15
+  },
+  {
+   "piece": "earrings",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 5.6200000000000001,
+   "carats": 1.1459999999999999,
+   "stones": 30
+  },
+  {
+   "piece": "bangle",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 40.649999999999999,
+   "carats": 1.089,
+   "stones": 15
+  }
+ ],
+ "seconds": 54.310000000000002
+}

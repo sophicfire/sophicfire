@@ -1,0 +1,275 @@
+{
+ "id": "a_chg_02_merge_bedrooms",
+ "category": "architecture",
+ "aspect": "space",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This one-storey house (14000 x 6000, +Y is north) is modelled with DNURBS's architecture objects. Its three rooms lie in a row from west to east: Living, Bed 1, Bed 2. Take out the wall between Bed 1 and Bed 2 so that they become one large bedroom, and name it Master. Keep the living room and all the windows as they are.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 1,
+    "storey_height": 3000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      14000,
+      6000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      5000,
+      200
+     ],
+     [
+      5000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      9500,
+      200
+     ],
+     [
+      9500,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     2500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bed 1",
+    "use": "bedroom",
+    "at": [
+     7000,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bed 2",
+    "use": "bedroom",
+    "at": [
+     12000,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Living",
+    "side": "S",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Living",
+     "Bed 1"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Bed 1",
+     "Bed 2"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "S",
+    "wwr": 0.3,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "N",
+    "wwr": 0.3,
+    "height": 1500,
+    "sill": 900
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "rooms[Master].area_m2",
+    "range": [
+     48.5,
+     49.5
+    ],
+    "label": "Master is both bedrooms and the wall's strip (49 m2)"
+   },
+   {
+    "path": "rooms#",
+    "range": [
+     2,
+     2
+    ],
+    "label": "two rooms: Living and Master"
+   },
+   {
+    "path": "summary.unreached",
+    "range": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "rooms[Master].daylight",
+    "is": true
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "rooms[Living].area_m2",
+    "tol": 0.05
+   },
+   {
+    "path": "summary.windows"
+   },
+   {
+    "path": "summary.exits"
+   },
+   {
+    "path": "facades[*].wwr",
+    "tol": 0.001,
+    "label": "every facade's window-to-wall ratio as after the setup"
+   },
+   {
+    "path": "summary.walls_box.size",
+    "label": "the outside size of the building as after the setup"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "Delete",
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "id": "Bed 1",
+    "params": {
+     "name": "Master"
+    }
+   }
+  }
+ ],
+ "reference_plain": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "Delete",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     9
+    ]
+   }
+  },
+  "ArchSet Name=Master"
+ ],
+ "reference_intent": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "delete",
+    "between": [
+     "Bed 1",
+     "Bed 2"
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "set",
+    "id": "Bed 1",
+    "params": {
+     "name": "Master"
+    }
+   }
+  }
+ ],
+ "notes": "Deleting the wall merges the two rooms (35A: the larger keeps its name, Bed 1) and takes its door with it. Card 36A: reference_intent makes the change with the new intents (2 calls)."
+}

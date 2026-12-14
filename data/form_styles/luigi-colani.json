@@ -1,0 +1,74 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): Luigi Colani as a reference only. His publicly stated principles and the method of a few well-known works, in our own words; never a product's shape, dimensions, brand or logo.",
+  "id": "luigi-colani",
+  "parent": "streamline",
+  "about": {
+    "name": "Luigi Colani",
+    "name_zh": "路易吉·科拉尼",
+    "aliases": ["Colani", "biodynamic", "biodesign", "科拉尼", "生物动力学"],
+    "family": "organic-hard-surface",
+    "period": "1950s-2010s",
+    "summary": "A full swelling body bent along its length like a body in motion, fat in the middle and drawn in at both ends, its far end lifted and swung aside; one skin, no seam, nothing symmetric.",
+    "summary_zh": "饱满鼓胀的体沿长向弯成一条弧，像在动；中段鼓、两头收，后端抬起、甩向一边；一张皮，没有缝，什么都不对称。",
+    "features": [
+      "a full, swelling body: fat in the middle, drawn in at both ends",
+      "bent along its length like a body in motion, a little twisted",
+      "one skin: no seam, no hard edge, no flat face",
+      "the far end lifted and swung aside, as if running",
+      "never symmetric: it leans and swings to one side"
+    ],
+    "features_zh": [
+      "饱满鼓胀的体：中段鼓、两头收",
+      "沿长向弯成一条弧，像在动，带一点拧",
+      "一张皮：没有缝、没有硬边、没有平面",
+      "后端抬起、甩向一边，像在跑",
+      "从不对称：往一边倾、往一边甩"
+    ],
+    "principles": [
+      "Nature has no straight lines: the form is curved everywhere, as a body or a drop of water is.",
+      "Biodynamic: the shape follows flow and the human body at once; it swells where there is mass and draws out where it moves.",
+      "Asymmetry is allowed: the form bends and leans in the direction of motion.",
+      "One skin, no seam, no edge: the whole is one smooth volume.",
+      "Bold, saturated colour on glossy surfaces."
+    ],
+    "references": ["Luigi Colani"],
+    "keywords": ["Colani", "biodynamic", "bio-design", "swelling", "flowing", "no straight line", "科拉尼", "生物动力学", "鼓胀", "流动"],
+    "related": ["streamline", "karim-rashid", "ergonomic-sport"],
+    "differs_from": [
+      "against streamline: the parent is a straight teardrop on a flat underside; here the body swells, lifts its far end and swings it aside as if moving.",
+      "against karim-rashid: Rashid's blob is squat and closed, with a second bubble fused on; Colani's body is long, bent and drawn out.",
+      "against ergonomic-sport: there one crisp sole line and a raised pad say how it is held; here no line survives anywhere."
+    ],
+    "works": [
+      {"name": "Aerodynamic truck and car studies (1970s-80s)", "by": "Luigi Colani", "features": ["the whole vehicle one swelling teardrop, cab and body melted together", "no flat panel anywhere"]},
+      {"name": "A camera body with a moulded grip (1980s)", "by": "Luigi Colani", "features": ["the body swelled into the shape of the holding hand", "controls sunk into the soft surface"]},
+      {"name": "Kitchen and tableware (1970s)", "by": "Luigi Colani", "features": ["vessels as continuous swelling skins, handle and body one curve"]}
+    ],
+    "sources": ["Luigi Colani's public statements on biodynamic design", "public exhibition catalogues of his work"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [3, 1.35, 1.1],
+    "direction": "long",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "full body"},
+      {"op": "body", "name": "one skin", "round": 1.0, "nose": 0.4, "tail": 0.35, "scale": 0.5, "swell": 0.6, "lift": 1.4, "shift": 2.0, "note": "one round swelling skin, fat in the middle, the far end lifted and swung aside: bent like a body in motion"},
+      {"op": "twist", "name": "lean", "angle": 18, "optional": true}
+    ]
+  },
+  "surface": {
+    "colour": "#e0662a",
+    "prompt": "glossy saturated orange fibreglass, swelling surfaces with long liquid reflections, no seams, bright 1970s studio light"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "hard_edge_share", "max": 0.03, "what": "no hard edges", "what_zh": "没有硬边"},
+      {"measure": "planar_share", "max": 0.06, "what": "no flat faces", "what_zh": "没有平面"},
+      {"measure": "symmetry_planes", "max": 1, "what": "not symmetric", "what_zh": "不对称"},
+      {"measure": "seam_lines", "max": 0, "what": "no seams", "what_zh": "没有缝"}
+    ]
+  }
+}

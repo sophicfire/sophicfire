@@ -1,0 +1,16 @@
+{
+ "id": "art-deco",
+ "hash": "7f698639d58635a5",
+ "name": "Art Deco",
+ "name_zh": "装饰艺术",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "terraces: 0, needs at least 2 (2 short)",
+  "window_tall: 1.48, needs at least 2 (0.517 short)"
+ ],
+ "fit": "style_fit art-deco: 2 of 4 pass\n  FAIL terraces 0 (at least 2) - stepped setbacks toward the top; 0, needs at least 2 (2 short)\n  FAIL window_tall 1.48 (at least 2) - vertical bands of windows between piers; 1.48, needs at least 2 (0.517 short)\n  pass roof_pitch 0 (at most 3) - flat, stepped tops\n  pass skew_share 0 (at most 0.05) - symmetrical and orthogonal\n",
+ "seconds": 0.01
+}

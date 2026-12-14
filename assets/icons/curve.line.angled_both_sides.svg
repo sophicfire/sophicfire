@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Line, angled, both sides: a dashed ink reference line across the middle, a blue line crossing it at an angle through a control point in its middle, an ink arc for the angle -->
+  <line x1="2" y1="13" x2="22" y2="13" stroke="#2B2F36" stroke-width="1.4" stroke-dasharray="2.5 1.6"/>
+  <line x1="5" y1="21" x2="19" y2="5" stroke="#1F6FEB" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M18.5 13 A6.5 6.5 0 0 0 16.4 8.2" fill="none" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="10" y="11" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

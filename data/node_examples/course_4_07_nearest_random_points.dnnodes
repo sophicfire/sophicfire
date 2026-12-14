@@ -1,0 +1,410 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "width"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "depth"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "upper_width"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "upper_depth"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 600,
+   "values": {
+    "Max": [
+     {
+      "n": 10
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 5
+     }
+    ]
+   },
+   "props": {
+    "name": "height"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 750,
+   "values": {
+    "Max": [
+     {
+      "n": 200
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 100
+     }
+    ]
+   },
+   "props": {
+    "name": "count_low"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 900,
+   "values": {
+    "Max": [
+     {
+      "n": 200
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 100
+     }
+    ]
+   },
+   "props": {
+    "name": "count_high"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "point",
+   "x": 0,
+   "y": 1050,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     }
+    ],
+    "Y": [
+     {
+      "n": 5
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "low_at"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "point",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 10
+     }
+    ],
+    "Y": [
+     {
+      "n": 5
+     }
+    ]
+   },
+   "props": {
+    "name": "high_at"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "curve.rect",
+   "x": 260,
+   "y": 150,
+   "props": {
+    "name": "low"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "curve.rect",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "high"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "pop.2d",
+   "x": 520,
+   "y": 150,
+   "values": {
+    "Seed": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "scatter_low"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "pop.2d",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Seed": [
+     {
+      "i": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "scatter_high"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "vec.closest",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "nearest"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "crv.line",
+   "x": 1300,
+   "y": 0,
+   "props": {
+    "name": "links"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 8,
+   "out": "Point",
+   "to": 10,
+   "in": "Plane"
+  },
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 10,
+   "in": "X Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 10,
+   "in": "Y Size"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 9,
+   "in": "Z"
+  },
+  {
+   "from": 9,
+   "out": "Point",
+   "to": 11,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 11,
+   "in": "X Size"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 11,
+   "in": "Y Size"
+  },
+  {
+   "from": 10,
+   "out": "Rectangle",
+   "to": 12,
+   "in": "Region"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 12,
+   "in": "Count"
+  },
+  {
+   "from": 11,
+   "out": "Rectangle",
+   "to": 13,
+   "in": "Region"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 13,
+   "in": "Count"
+  },
+  {
+   "from": 13,
+   "out": "Population",
+   "to": 14,
+   "in": "Point"
+  },
+  {
+   "from": 12,
+   "out": "Population",
+   "to": 14,
+   "in": "Points"
+  },
+  {
+   "from": 14,
+   "out": "Point",
+   "to": 15,
+   "in": "Start"
+  },
+  {
+   "from": 13,
+   "out": "Population",
+   "to": 15,
+   "in": "End"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Two layers",
+   "members": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+   "note": "20 x 10 rectangles, the upper one 5 up; 100 random points in each.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Nearest",
+   "members": [14, 15],
+   "note": "For each upper point the nearest lower point; a line between.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

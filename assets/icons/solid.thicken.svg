@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Thicken: an ink-outlined curved surface on top, an orange body of the same shape under it with its front side showing, a small ink arrow down for the thickness -->
+  <path d="M2 11 Q7 6.5 12 8.5 Q17 10.5 22 6 V12 Q17 16.5 12 14.5 Q7 12.5 2 17 Z" fill="#E8762B" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M2 11 Q7 6.5 12 8.5 Q17 10.5 22 6" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M2 11 Q7 6.5 12 8.5 Q17 10.5 22 6 L19.5 3.5 Q14.5 8 9.5 6 Q5 4 2 8 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M12 16.5 V21 M10.6 19.6 L12 21 L13.4 19.6" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,239 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "charles-and-ray-eames",
+  "parent": "case-study-house",
+  "about": {
+    "name": "Charles and Ray Eames",
+    "name_zh": "查尔斯和蕾·伊姆斯",
+    "aliases": [
+      "Charles and Ray Eames",
+      "Eames",
+      "Charles Eames",
+      "Ray Eames",
+      "伊姆斯",
+      "伊姆斯夫妇",
+      "查尔斯·伊姆斯",
+      "蕾·伊姆斯"
+    ],
+    "period": "1941-1978",
+    "region": "USA (Los Angeles)",
+    "summary": "A house put together from catalogue steel parts: a light frame, factory windows and a grid of coloured and white panels, two boxes with a court between them against a row of trees.",
+    "summary_zh": "用产品目录上的钢构件拼起来的住宅：轻钢框架、工厂窗和彩色、白色板拼成的网格，两个盒子中间夹一个院子，背靠一排树。",
+    "differs": "A frame of catalogue steel filled with a fine grid of factory sash, glass and coloured panels; the roof edge cut flush, no overhang. Against Koenig and Ellwood the facade is a dense grid of small panes, not big sheets between columns; against Soriano there is no overhang or sunshade.",
+    "differs_zh": "目录里买来的钢构件做框，里面填满细密的工厂窗格、玻璃和彩色板；屋檐齐平，不挑出。和柯尼希、埃尔伍德比，立面是密密的小格，不是柱间的大块玻璃；和索里亚诺比，没有挑檐和遮阳。",
+    "principles": [
+      "Use what industry already makes: stock steel sections, factory sash, standard deck.",
+      "A light, quick frame whose grid becomes the facade, filled with glass, translucent and coloured panels.",
+      "The house as a container for living and collecting, changeable inside.",
+      "Design as one practice across furniture, film, exhibitions and buildings."
+    ],
+    "architects": [
+      "Charles Eames",
+      "Ray Eames"
+    ],
+    "keywords": [
+      "charles eames",
+      "ray eames",
+      "伊姆斯",
+      "Eames House",
+      "伊姆斯住宅",
+      "Case Study House No. 8",
+      "Entenza House",
+      "恩坦扎住宅",
+      "off-the-shelf parts",
+      "现成构件",
+      "coloured panels",
+      "彩色板"
+    ],
+    "related": [
+      "case-study-house",
+      "eero-saarinen",
+      "de-stijl"
+    ],
+    "works": [
+      {
+        "name": "Eames House",
+        "year": "1949",
+        "place": "Pacific Palisades, Los Angeles",
+        "features": [
+          "Case Study House No. 8: two steel-framed boxes, home and studio, in a line with a court between, their faces a grid of glass, white and coloured panels, a meadow in front and eucalyptus behind"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "lattice",
+            "window_ratio": 0.55
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "carve",
+                "corner": "SE",
+                "width": 5,
+                "depth": 11,
+                "from": 0,
+                "to": -1
+              }
+            ]
+          },
+          "materials": {
+            "frame": {
+              "name": "black steel",
+              "colour": "#1c1c1e"
+            },
+            "wall": {
+              "name": "white and coloured panels",
+              "colour": "#e9e5dc"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "a court between two boxes",
+                "size": 0.3
+              },
+              {
+                "op": "stick_lattice",
+                "name": "factory sash with coloured panels",
+                "orientation": "crossed",
+                "spacing": 0.75,
+                "size": 0.05,
+                "offset": 0.1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Entenza House",
+        "year": "1949",
+        "place": "Pacific Palisades, Los Angeles",
+        "features": [
+          "Case Study House No. 9, with Eero Saarinen: a low square steel-framed house with a flat roof, closed to the street and open in glass to the garden"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "S=curtain N=none E=punched W=punched",
+            "window_ratio": 0.4
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a steel frame",
+                "mode": "fins",
+                "spacing": 2.3,
+                "depth": 0.12,
+                "width": 0.1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "The Eameses' own published films, talks and writing on design (principles only)",
+      "Monographs on the Eames Office",
+      "Histories of the Case Study House programme and of Arts & Architecture magazine, 1945-1966 (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 2.3
+  },
+  "composition": {
+    "window": "lattice",
+    "window_ratio": 0.5,
+    "corners": "solid",
+    "vertical_align": true
+  },
+  "elements": {
+    "canopy": 0,
+    "_gaps": [
+      "a grid of coloured panels (one wall colour only)",
+      "the house's built-in collection and furniture"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0,
+    "overhang": 0,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "white panels with red, blue and black ones",
+      "colour": "#e4ded2"
+    },
+    "frame": {
+      "name": "black steel",
+      "colour": "#1c1c1e"
+    },
+    "metal": {
+      "name": "black steel",
+      "colour": "#1c1c1e"
+    },
+    "timber": {
+      "name": "black steel sash",
+      "colour": "#1c1c1e"
+    },
+    "roof": {
+      "name": "steel deck",
+      "colour": "#cfcbc2"
+    },
+    "prompt": "a two-box steel house with a grid facade of glass, white, red, blue and black panels, a meadow in front and tall eucalyptus behind, dappled sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.3,
+        "what": "a dense grid of sash bars",
+        "what_zh": "密的窗格"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.35,
+        "max": 0.7,
+        "what": "glass and panels in the grid",
+        "what_zh": "网格里玻璃和板"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.3,
+        "what": "no overhang",
+        "what_zh": "不挑檐"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "name": "a court between two boxes",
+        "size": 0.3
+      },
+      {
+        "op": "stick_lattice",
+        "name": "a fine grid of factory sash",
+        "orientation": "crossed",
+        "spacing": 1.2,
+        "size": 0.04,
+        "offset": 0.1
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "the light steel frame",
+        "mode": "fins",
+        "spacing": 2.3,
+        "depth": 0.12,
+        "width": 0.1
+      }
+    ]
+  }
+}

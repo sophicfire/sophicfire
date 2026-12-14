@@ -1,0 +1,13 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshBooleanIntersection: two mesh balls outlined in ink; the part they share blue -->
+  <path d="M10.204 6.612 A6.5 6.5 0 0 1 13.796 17.388 A6.5 6.5 0 0 1 10.204 6.612 Z" fill="#CFE0FB" stroke="none"/>
+  <g fill="none" stroke="#2B2F36" stroke-width="0.7">
+    <ellipse cx="9" cy="13" rx="6.5" ry="2.3"/><ellipse cx="9" cy="13" rx="2.6" ry="6.5"/>
+    <ellipse cx="15" cy="11" rx="6.5" ry="2.3"/><ellipse cx="15" cy="11" rx="2.6" ry="6.5"/>
+  </g>
+  <circle cx="9" cy="13" r="6.5" fill="none" stroke="#2B2F36" stroke-width="1.25"/>
+  <circle cx="15" cy="11" r="6.5" fill="none" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M10.204 6.612 A6.5 6.5 0 0 1 13.796 17.388 A6.5 6.5 0 0 1 10.204 6.612 Z" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

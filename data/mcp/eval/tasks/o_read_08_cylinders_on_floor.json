@@ -1,0 +1,454 @@
+{
+ "id": "o_read_08_cylinders_on_floor",
+ "category": "editing",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model has twelve upright cylinders of different sizes floating at different heights (some partly below z 0). Stand every cylinder on the floor (its bottom on z 0) without moving any of them sideways or changing their sizes.",
+ "setup": [
+  "Cylinder -300,-200,40 30 120",
+  "Cylinder -100,-220,0 25 80",
+  "Cylinder 100,-180,75 20 150",
+  "Cylinder 300,-210,-20 35 90",
+  "Cylinder -310,0,12 15 60",
+  "Cylinder -90,20,33 40 200",
+  "Cylinder 110,-10,150 30 100",
+  "Cylinder 290,10,5 20 70",
+  "Cylinder -280,200,60 25 130",
+  "Cylinder -100,190,-45 30 110",
+  "Cylinder 90,210,18 35 90",
+  "Cylinder 300,220,90 20 160",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 12,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 30 at -300,-200 on z 0",
+    "min": [
+     -330,
+     -230,
+     0
+    ],
+    "size": [
+     60,
+     60,
+     120
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 25 at -100,-220 on z 0",
+    "min": [
+     -125,
+     -245,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     80
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 20 at 100,-180 on z 0",
+    "min": [
+     80,
+     -200,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     150
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 35 at 300,-210 on z 0",
+    "min": [
+     265,
+     -245,
+     0
+    ],
+    "size": [
+     70,
+     70,
+     90
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 15 at -310,0 on z 0",
+    "min": [
+     -325,
+     -15,
+     0
+    ],
+    "size": [
+     30,
+     30,
+     60
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 40 at -90,20 on z 0",
+    "min": [
+     -130,
+     -20,
+     0
+    ],
+    "size": [
+     80,
+     80,
+     200
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 30 at 110,-10 on z 0",
+    "min": [
+     80,
+     -40,
+     0
+    ],
+    "size": [
+     60,
+     60,
+     100
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 20 at 290,10 on z 0",
+    "min": [
+     270,
+     -10,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     70
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 25 at -280,200 on z 0",
+    "min": [
+     -305,
+     175,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     130
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 30 at -100,190 on z 0",
+    "min": [
+     -130,
+     160,
+     0
+    ],
+    "size": [
+     60,
+     60,
+     110
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 35 at 90,210 on z 0",
+    "min": [
+     55,
+     175,
+     0
+    ],
+    "size": [
+     70,
+     70,
+     90
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder r 20 at 300,220 on z 0",
+    "min": [
+     280,
+     200,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     160
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,60",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,40",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,75",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,45",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,30",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,100",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,50",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     8
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,35",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     9
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,65",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     10
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,55",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     11
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,45",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     12
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,80"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,120",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,80",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,150",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,90",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,60",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,100",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     8
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,70",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     9
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,130",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     10
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,110",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     11
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,90",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     12
+    ]
+   }
+  },
+  "SetPt SetX=No SetY=No SetZ=Yes 0,0,160"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "let moved = 0;\nfor (const o of dn.objects()) {\n  const low = o.min[2];\n  if (Math.abs(low) > 1e-6) { dn.move(o.id, [0, 0, -low]); moved++; }\n}\nreturn moved + ' moved';"
+   }
+  }
+ ]
+}

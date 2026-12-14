@@ -1,0 +1,14 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelConnected (selection, yellow): four curves joined end to end, all yellow (taken one after another from the picked one, which has the ink cursor), ink joint dots; a separate grey curve not joined -->
+  <path d="M2.5 15 Q4 9.5 8 10" fill="none" stroke="#F2C200" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M8 10 L12.5 6.5" fill="none" stroke="#F2C200" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M12.5 6.5 Q17 3 20.5 6" fill="none" stroke="#F2C200" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M20.5 6 L19.5 12" fill="none" stroke="#F2C200" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="8" cy="10" r="1.3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <circle cx="12.5" cy="6.5" r="1.3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <circle cx="20.5" cy="6" r="1.3" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"/>
+  <path d="M15 21 Q18.5 16.5 22 18.5" fill="none" stroke="#8A9099" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M4.5 14 V20 L6.2 18.4 L7.4 20.8 L8.5 20.3 L7.3 17.9 L9.6 17.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

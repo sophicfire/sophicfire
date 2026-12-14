@@ -1,0 +1,705 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 0.17999999999999999
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.029999999999999999
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.059999999999999998
+     }
+    ]
+   },
+   "props": {
+    "metres": "Min,Max,Value",
+    "name": "frame_width"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "text.format",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Format": [
+     {
+      "t": "frame_width={0}"
+     }
+    ]
+   },
+   "props": {
+    "name": "params"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "arch.component",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Type": [
+     {
+      "t": "arch-window"
+     }
+    ]
+   },
+   "props": {
+    "name": "window"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "curve.rect",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Plane": [
+     {
+      "pl": [4.5, 3, 0, 1, 0, 0, 0, 1, 0]
+     }
+    ],
+    "X Size": [
+     {
+      "n": 9
+     }
+    ],
+    "Y Size": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "metres": "Plane,X Size,Y Size",
+    "name": "box_plan"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sf.box_rect",
+   "x": 260,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Height": [
+     {
+      "n": 4.2000000000000002
+     }
+    ]
+   },
+   "props": {
+    "metres": "Height",
+    "name": "box"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "arch.place",
+   "x": 780,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Mode": [
+     {
+      "t": "facade"
+     }
+    ],
+    "S": [
+     {
+      "n": 1.8
+     },
+     {
+      "n": 4.5
+     },
+     {
+      "n": 7.2000000000000002
+     }
+    ],
+    "Z": [
+     {
+      "n": 1.2
+     }
+    ]
+   },
+   "props": {
+    "metres": "S,Z",
+    "name": "on_box"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 4.5
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.5
+     }
+    ],
+    "Value": [
+     {
+      "n": 1.8
+     }
+    ]
+   },
+   "props": {
+    "metres": "Min,Max,Value",
+    "name": "bulge"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "expression",
+   "x": 260,
+   "y": 300,
+   "values": {
+    "Expression": [
+     {
+      "t": "-x"
+     }
+    ]
+   },
+   "props": {
+    "name": "south"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "point",
+   "x": 520,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 19
+     }
+    ]
+   },
+   "props": {
+    "metres": "X",
+    "name": "apex"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "curve.arc.3pt",
+   "x": 780,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "A": [
+     {
+      "p": [13, 0, 0]
+     }
+    ],
+    "C": [
+     {
+      "p": [25, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "A,C",
+    "name": "front"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "crv.polyline",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Points": [
+     {
+      "p": [25, 0, 0]
+     },
+     {
+      "p": [26.5, 0, 0]
+     },
+     {
+      "p": [26.5, 7, 0]
+     },
+     {
+      "p": [11.5, 7, 0]
+     },
+     {
+      "p": [11.5, 0, 0]
+     },
+     {
+      "p": [13, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Points",
+    "name": "back"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "list",
+   "x": 1040,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "outline_parts"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "crv.join",
+   "x": 1300,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "outline"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "sf.extrude",
+   "x": 1560,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Direction": [
+     {
+      "v": [0, 0, 4.2000000000000002]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Direction",
+    "name": "walls"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "sf.cap",
+   "x": 1820,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "curved"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "arch.place",
+   "x": 2080,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Mode": [
+     {
+      "t": "facade"
+     }
+    ],
+    "S": [
+     {
+      "n": 3.8999999999999999
+     },
+     {
+      "n": 7.8499999999999996
+     },
+     {
+      "n": 11.800000000000001
+     }
+    ],
+    "Z": [
+     {
+      "n": 1.2
+     }
+    ]
+   },
+   "props": {
+    "metres": "S,Z",
+    "name": "on_curve"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "crv.polyline",
+   "x": 0,
+   "y": 600,
+   "preview": false,
+   "values": {
+    "Closed": [
+     {
+      "b": true
+     }
+    ],
+    "Points": [
+     {
+      "p": [29.5, 0, 0]
+     },
+     {
+      "p": [29.5, 7, 0]
+     },
+     {
+      "p": [29.5, 7, 3]
+     },
+     {
+      "p": [29.5, 3.5, 5.5]
+     },
+     {
+      "p": [29.5, 0, 3]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Points",
+    "name": "gable"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "sf.extrude",
+   "x": 260,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Direction": [
+     {
+      "v": [9, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Direction",
+    "name": "house_walls"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "sf.cap",
+   "x": 520,
+   "y": 300,
+   "preview": false,
+   "props": {
+    "name": "house"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "arch.place",
+   "x": 780,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Mode": [
+     {
+      "t": "plan"
+     }
+    ],
+    "X": [
+     {
+      "n": 31.699999999999999
+     },
+     {
+      "n": 34
+     },
+     {
+      "n": 36.299999999999997
+     }
+    ],
+    "Y": [
+     {
+      "n": 1.75
+     }
+    ]
+   },
+   "props": {
+    "metres": "X,Y",
+    "name": "on_roof"
+   }
+  },
+  {
+   "id": 21,
+   "kind": "panel",
+   "x": 2340,
+   "y": 0,
+   "props": {
+    "name": "where"
+   }
+  },
+  {
+   "id": 22,
+   "kind": "list",
+   "x": 2340,
+   "y": 150,
+   "preview": false,
+   "props": {
+    "name": "hosts"
+   }
+  },
+  {
+   "id": 23,
+   "kind": "disp.custom_preview",
+   "x": 2600,
+   "y": 0,
+   "values": {
+    "Colour": [
+     {
+      "c": "#eeebe4"
+     }
+    ]
+   },
+   "props": {
+    "name": "show_hosts"
+   }
+  },
+  {
+   "id": 24,
+   "kind": "list",
+   "x": 2340,
+   "y": 300,
+   "preview": false,
+   "props": {
+    "name": "windows"
+   }
+  },
+  {
+   "id": 25,
+   "kind": "disp.custom_preview",
+   "x": 2600,
+   "y": 150,
+   "values": {
+    "Colour": [
+     {
+      "c": "#7a828c"
+     }
+    ]
+   },
+   "props": {
+    "name": "show_windows"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 2,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Text",
+   "to": 3,
+   "in": "Parameters"
+  },
+  {
+   "from": 4,
+   "out": "Rectangle",
+   "to": 5,
+   "in": "Rectangle"
+  },
+  {
+   "from": 5,
+   "out": "Box",
+   "to": 6,
+   "in": "Host"
+  },
+  {
+   "from": 3,
+   "out": "Type",
+   "to": 6,
+   "in": "Component"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "x"
+  },
+  {
+   "from": 8,
+   "out": "Result",
+   "to": 9,
+   "in": "Y"
+  },
+  {
+   "from": 9,
+   "out": "Point",
+   "to": 10,
+   "in": "B"
+  },
+  {
+   "from": 10,
+   "out": "Arc",
+   "to": 12,
+   "in": "A"
+  },
+  {
+   "from": 11,
+   "out": "Polyline",
+   "to": 12,
+   "in": "B"
+  },
+  {
+   "from": 12,
+   "out": "List",
+   "to": 13,
+   "in": "Curves"
+  },
+  {
+   "from": 13,
+   "out": "Curves",
+   "to": 14,
+   "in": "Base"
+  },
+  {
+   "from": 14,
+   "out": "Extrusion",
+   "to": 15,
+   "in": "Polysurface"
+  },
+  {
+   "from": 15,
+   "out": "Polysurface",
+   "to": 16,
+   "in": "Host"
+  },
+  {
+   "from": 3,
+   "out": "Type",
+   "to": 16,
+   "in": "Component"
+  },
+  {
+   "from": 17,
+   "out": "Polyline",
+   "to": 18,
+   "in": "Base"
+  },
+  {
+   "from": 18,
+   "out": "Extrusion",
+   "to": 19,
+   "in": "Polysurface"
+  },
+  {
+   "from": 19,
+   "out": "Polysurface",
+   "to": 20,
+   "in": "Host"
+  },
+  {
+   "from": 3,
+   "out": "Type",
+   "to": 20,
+   "in": "Component"
+  },
+  {
+   "from": 16,
+   "out": "Placements",
+   "to": 21,
+   "in": "Data"
+  },
+  {
+   "from": 6,
+   "out": "Host",
+   "to": 22,
+   "in": "A"
+  },
+  {
+   "from": 16,
+   "out": "Host",
+   "to": 22,
+   "in": "B"
+  },
+  {
+   "from": 20,
+   "out": "Host",
+   "to": 22,
+   "in": "C"
+  },
+  {
+   "from": 22,
+   "out": "List",
+   "to": 23,
+   "in": "Geometry"
+  },
+  {
+   "from": 6,
+   "out": "Components",
+   "to": 24,
+   "in": "A"
+  },
+  {
+   "from": 16,
+   "out": "Components",
+   "to": 24,
+   "in": "B"
+  },
+  {
+   "from": 20,
+   "out": "Components",
+   "to": 24,
+   "in": "C"
+  },
+  {
+   "from": 24,
+   "out": "List",
+   "to": 25,
+   "in": "Geometry"
+  }
+ ],
+ "groups": [
+  {
+   "name": "The window type",
+   "members": [1, 2, 3],
+   "note": "Component Type: arch-window with its frame width from the slider (Format writes frame_width=60; lengths in the model's units). Drag it: all nine windows change, they are one type.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "On a box",
+   "members": [4, 5, 6],
+   "note": "A 9 x 6 x 4.2 m box. Facade placement: S along the south wall from its south-west corner, Z the sill; the box is solid, so each window sits in a 300 deep recess.",
+   "colour": "#a7c8d8"
+  },
+  {
+   "name": "On a curved facade",
+   "members": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 21],
+   "note": "An arc through three points between two short straight returns, closed by a polyline, extruded and capped. bulge moves the arc's middle point south. S is measured along the section from the south-west corner (the returns keep that corner sharp however deep the arc), so the panel shows the same S and Z whatever the bulge.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "On a pitched roof",
+   "members": [17, 18, 19, 20],
+   "note": "A gable section extruded 9 m and capped. Plan placement: X and Y put straight down onto the south slope, so the same window type becomes three skylights lying in the roof.",
+   "colour": "#d8a7a7"
+  },
+  {
+   "name": "How it looks",
+   "members": [22, 23, 24, 25],
+   "note": "Custom Preview: the three hosts with their openings in pale stone, the nine windows in slate grey, the way a model reads. Bake keeps the colours.",
+   "colour": "#c9c9c9"
+  }
+ ]
+}

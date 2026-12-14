@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Stitch (join group: grey bodies, green where they join): two grey pieces with a gap, green stitches across it, green points on both edges -->
+  <rect x="1.5" y="4" width="8.5" height="16" rx="2.5" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/>
+  <rect x="14" y="4" width="8.5" height="16" rx="2.5" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/>
+  <path d="M8.5 7.5 L15.5 9.5 M8.5 11 L15.5 13 M8.5 14.5 L15.5 16.5" fill="none" stroke="#1E9E5A" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10 6 V18 M14 6 V18" fill="none" stroke="#1E9E5A" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+ "id": "peter-eisenman",
+ "hash": "56df54455a4ead75",
+ "name": "Peter Eisenman",
+ "name_zh": "彼得·埃森曼",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit peter-eisenman: 4 of 4 pass\n  pass cantilever 1.2 (at least 0.5) - blocks slid off each other\n  pass lattice_share 0.387 (at least 0.2) - an open scaffold grid\n  pass window_ratio 0.0999 (at most 0.4) - a mostly solid box\n  pass curved_share 0 (at most 0.05) - no curves\n",
+ "seconds": 0
+}

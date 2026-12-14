@@ -1,0 +1,102 @@
+{
+ "id": "a_org_13_seat_dimple",
+ "judgement": true,
+ "prompt": "A soft bench: one closed SubD on a 6000 x 3000 x 1500 cage (3 x 3 faces in plan, 1 high) from the origin, with its seat pressed in: the middle top control face pushed down 500 so the top dips into a smooth hollow (concave or saddle-shaped there) while the form stays symmetric both ways.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "label": "bench with a seat hollow",
+    "size_range": [
+     [
+      5800,
+      6100
+     ],
+     [
+      2800,
+      3100
+     ],
+     [
+      1300,
+      1600
+     ]
+    ],
+    "curvature": {
+     "concave": [
+      0.02,
+      null
+     ],
+     "convex": [
+      0.05,
+      null
+     ]
+    }
+   }
+  ],
+  "symmetry": [
+   {
+    "label": "symmetric about x = 3000",
+    "of": {
+     "kind": "SubD"
+    },
+    "plane": "x",
+    "deviation": [
+     0,
+     5
+    ]
+   },
+   {
+    "label": "symmetric about y = 1500",
+    "of": {
+     "kind": "SubD"
+    },
+    "plane": "y",
+    "deviation": [
+     0,
+     5
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=3 YFaces=3 ZFaces=1 0,0,0 6000,3000,0 1500",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "kind": "faces",
+    "where": {
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "box": {
+      "min": [
+       2500,
+       1000,
+       1400
+      ],
+      "max": [
+       3500,
+       2000,
+       1600
+      ]
+     }
+    }
+   }
+  },
+  "Move 0,0,0 0,0,-500"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder organic tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

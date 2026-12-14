@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Circle by diameter: a blue circle; a thin ink diameter between two control points on the rim -->
+  <circle cx="12" cy="12" r="8.5" fill="none" stroke="#1F6FEB" stroke-width="2"/>
+  <path d="M3.5 12 H20.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="1.6 1.6"/>
+  <rect x="1.5" y="10" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="18.5" y="10" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+ "id": "oscar-niemeyer",
+ "hash": "35c7b673aef7a90e",
+ "name": "Oscar Niemeyer",
+ "name_zh": "奥斯卡·尼迈耶",
+ "mass": "slab",
+ "made": true,
+ "passed": 1,
+ "total": 3,
+ "misses": [
+  "curved_share: 0, needs at least 0.25 (0.25 short)",
+  "lattice_share: 0.0289, needs at least 0.1 (0.0711 short)"
+ ],
+ "fit": "style_fit oscar-niemeyer: 1 of 3 pass\n  FAIL curved_share 0 (at least 0.25) - free curves; 0, needs at least 0.25 (0.25 short)\n  pass pilotis 1 (at least 0.2) - lifted lightly on columns\n  FAIL lattice_share 0.0289 (at least 0.1) - horizontal sun breakers; 0.0289, needs at least 0.1 (0.0711 short)\n",
+ "seconds": 0.96999999999999997
+}

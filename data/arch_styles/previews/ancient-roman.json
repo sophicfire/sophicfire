@@ -1,0 +1,15 @@
+{
+ "id": "ancient-roman",
+ "hash": "0fc9f5ea3d8c105a",
+ "name": "Ancient Roman",
+ "name_zh": "古罗马",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "plinth_height: 0, needs at least 0.5 (0.5 short)"
+ ],
+ "fit": "style_fit ancient-roman: 4 of 5 pass\n  pass columns 14 (at least 4) - a colonnade or portico\n  pass window_tall 1.81 (at least 1.5) - upright windows\n  pass eave_overhang 1.36 (at least 0.3) - a projecting cornice\n  FAIL plinth_height 0 (at least 0.5) - a raised base under the walls; 0, needs at least 0.5 (0.5 short)\n  pass window_ratio 0.25 (at most 0.35) - more wall than window\n",
+ "seconds": 0.02
+}

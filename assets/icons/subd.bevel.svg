@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Bevel (grow group): the corner of a grey block whose top edge became a narrow new blue face -->
+  <path d="M3 21 V9 L7 5 H21 V21 Z" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 9 L7 5 H21 V9 Z" fill="#BBD3FB" stroke="#1F6FEB" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

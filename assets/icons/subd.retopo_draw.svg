@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- RetopoDraw: a grey rounded form; over it a band of blue quads drawn by an ink pen along a curved stroke -->
+  <path d="M3 17 C3 9 8 3.5 13 3.5 C18.5 3.5 21.5 8 21.5 13 C21.5 18 18 21 12.5 21 C7 21 3 20 3 17 Z" fill="#E6E8EB" stroke="#8A9099" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M4.5 15 C7 11.5 10 10 13.5 10.5 L14.6 14 C11.5 13.6 9 14.6 6.8 17.4 Z" fill="#BBD3FB" stroke="#1F6FEB" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M7.2 12.6 L9.2 15.4 M10.2 10.8 L11.6 14.1" fill="none" stroke="#1F6FEB" stroke-width="1"/>
+  <path d="M13.5 10.5 C15.5 10.8 16.8 11.6 17.6 12.6" fill="none" stroke="#1F6FEB" stroke-width="1" stroke-dasharray="1.4 1.1"/>
+  <path d="M17.2 12.9 L21.4 4.6 L23 5.4 L18.8 13.7 L17 14.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

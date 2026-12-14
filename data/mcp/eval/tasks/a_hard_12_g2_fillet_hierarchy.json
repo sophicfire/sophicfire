@@ -1,0 +1,165 @@
+{
+ "id": "a_hard_12_g2_fillet_hierarchy",
+ "judgement": true,
+ "prompt": "A tower 30000 x 20000 in plan from the origin and 40000 high, one closed solid, with a hierarchy of curvature-continuous rounds: its four upright corners G2-rounded taking about 5000 of each side (no circular arcs), and its whole top edge all round blended G2 about 1500 wide into the flat roof. No seam where a round meets a flat side or the roof may be merely tangent (G1): they must read G2. Only the bottom outline stays sharp.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "G2 corners and a G2 crown",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     30000,
+     20000,
+     40000
+    ],
+    "tol": 5,
+    "kinks": [
+     0,
+     0
+    ],
+    "naked_edges": [
+     0,
+     0
+    ],
+    "sharp_edges": [
+     8,
+     8
+    ],
+    "g2_seams": [
+     32,
+     null
+    ],
+    "g1_seams": [
+     0,
+     0
+    ],
+    "has_faces": [
+     {
+      "label": "no circular (cylinder) rounds",
+      "type": "cylinder",
+      "count": [
+       0,
+       0
+      ]
+     },
+     {
+      "label": "a flat roof at 40000",
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center_range": [
+       null,
+       null,
+       [
+        39999.5,
+        40000.5
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Rectangle 0,0,0 30000,20000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "FilletCorners Continuity=Curvature 5000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 40000",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 2,
+    "edges": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "BlendEdge Distance=1500",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Rectangle 0,0,0 30000,20000,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "FilletCorners Continuity=Arc 5000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 40000",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 2,
+    "edges": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "FilletEdge Radius=1500",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

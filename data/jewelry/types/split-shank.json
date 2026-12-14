@@ -1,0 +1,93 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "split-shank",
+ "family": "ring",
+ "group": "close-relatives",
+ "about": {
+  "name": "Split-shank ring",
+  "name_zh": "分叉戒臂",
+  "summary": "One band that parts into two strands at the shoulders and meets the head as a V, holding a single raised stone.",
+  "summary_zh": "一条戒臂在肩部分成两股，像 V 一样托到戒头，上面一颗高起的主石。",
+  "features": [
+   "the band splits in two at the shoulders",
+   "the strands open to the head's width",
+   "one raised centre stone"
+  ],
+  "features_zh": [
+   "戒臂在肩部分成两股",
+   "两股张开到戒头那么宽",
+   "一颗高起的主石"
+  ],
+  "aliases": [
+   "split band",
+   "分叉戒",
+   "分臂戒"
+  ],
+  "differs_from": [
+   "against a solitaire: two strands up the shoulders, not one",
+   "against a crossover: both strands rise to one head"
+  ]
+ },
+ "params": {
+  "ring_size": "US:7",
+  "metal": "18KY",
+  "centre": 6.5,
+  "cut": "Round",
+  "wire": 1.6,
+  "split": 2.1,
+  "rise": 0.55,
+  "split_angle": 2.0
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "split_shank",
+   "made_by": "RingSize, Pipe along two paths",
+   "relation": "one round strand 1.6 thick below; from 115 degrees off the top two strands, 4.2 apart at the head"
+  },
+  {
+   "part": "centre",
+   "kind": "move",
+   "made_by": "Gem, Prongs",
+   "move": {
+    "move": "centre",
+    "size": "$centre",
+    "cut": "$cut",
+    "setting": "prongs",
+    "prongs": 4,
+    "rise": "$rise",
+    "head": "basket"
+   },
+   "relation": "the centre raised between the strands"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 1,
+    "max": 1,
+    "what": "one stone",
+    "what_zh": "一颗石头"
+   },
+   {
+    "measure": "band_strands",
+    "min": 2,
+    "what": "two strands at the shoulders",
+    "what_zh": "肩部两股"
+   },
+   {
+    "measure": "centre_rise",
+    "min": 0.35,
+    "what": "the stone raised over the band",
+    "what_zh": "石头高出戒臂"
+   },
+   {
+    "measure": "mirror",
+    "min": 0.85,
+    "what": "mirror symmetric",
+    "what_zh": "左右对称"
+   }
+  ]
+ }
+}

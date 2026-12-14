@@ -1,0 +1,111 @@
+{
+ "id": "h_org_01_layers_by_height",
+ "category": "organising",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has five boxes of different heights. Put every box taller than 50 on a new layer Tall and lock that layer; put the others on a new layer Short (left unlocked).",
+ "setup": [
+  "Box 0,0,0 20,20,0 30",
+  "Box 40,0,0 60,20,0 80",
+  "Box 80,0,0 100,20,0 45",
+  "Box 120,0,0 140,20,0 120",
+  "Box 160,0,0 180,20,0 60",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 5,
+  "layers": {
+   "Tall": {
+    "objects": 3,
+    "locked": true
+   },
+   "Short": {
+    "objects": 2,
+    "locked": false
+   }
+  },
+  "objects": [
+   {
+    "label": "30 high on Short",
+    "kind": "Brep",
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.01,
+    "layer": "Short"
+   },
+   {
+    "label": "80 high on Tall",
+    "kind": "Brep",
+    "size": [
+     20,
+     20,
+     80
+    ],
+    "tol": 0.01,
+    "layer": "Tall"
+   },
+   {
+    "label": "45 high on Short",
+    "kind": "Brep",
+    "size": [
+     20,
+     20,
+     45
+    ],
+    "tol": 0.01,
+    "layer": "Short"
+   },
+   {
+    "label": "120 high on Tall",
+    "kind": "Brep",
+    "size": [
+     20,
+     20,
+     120
+    ],
+    "tol": 0.01,
+    "layer": "Tall"
+   },
+   {
+    "label": "60 high on Tall",
+    "kind": "Brep",
+    "size": [
+     20,
+     20,
+     60
+    ],
+    "tol": 0.01,
+    "layer": "Tall"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     4,
+     5
+    ]
+   }
+  },
+  "ChangeLayer New Tall",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     3
+    ]
+   }
+  },
+  "ChangeLayer New Short",
+  "-Layer Lock Tall Enter"
+ ]
+}

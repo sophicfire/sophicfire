@@ -1,0 +1,169 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "timber_gridshell_bent",
+  "name": "Elastically bent timber grid shell",
+  "name_zh": "弹性弯曲木网壳",
+  "family": "gridshell",
+  "always": false,
+  "summary": "Straight thin timber laths laid flat as a grid, then bent into shape and locked with bracing.",
+  "summary_zh": "直的细木条先平铺成网格，再弯成形态并用斜撑锁住。",
+  "why": "a smooth, gently curved form can be reached by bending straight laths (geodesic grid).",
+  "why_zh": "光顺、曲率不大的形态可以用直木条弯出来（测地线网格）。",
+  "fit": {
+    "curvature": {
+      "positive": 0.9,
+      "negative": 0.8,
+      "single": 0.7,
+      "flat": -0.8
+    },
+    "span_m": {
+      "min": 6,
+      "best": [
+        10,
+        40
+      ],
+      "max": 60
+    },
+    "rise_span": {
+      "min": 0.1,
+      "best": [
+        0.15,
+        0.5
+      ],
+      "max": 0.8
+    },
+    "support": {
+      "edge": 1.0,
+      "points": 0.1,
+      "little": -0.8,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "max": 0.15
+    },
+    "floors": -0.8,
+    "central_opening": -0.3,
+    "deviation": -0.8,
+    "mixed": -0.4,
+    "fragmented": -0.8
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "span_m",
+        "op": ">",
+        "value": 40
+      },
+      "text": "A {span} span is beyond most bent grid shells built: plan a double layer and full-scale tests.",
+      "text_zh": "跨度 {span} 超出大多数已建的弯曲网壳：做双层并做足尺试验。"
+    },
+    {
+      "if": {
+        "feature": "support",
+        "op": "==",
+        "value": "points"
+      },
+      "text": "Point supports concentrate force in thin laths: an edge beam is needed.",
+      "text_zh": "点支承让细木条受力集中：要加边梁。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Sharp curvature (the laths break), creases, cantilevers, floors inside.",
+      "text_zh": "曲率太急（木条会断）、折痕、悬挑、里面有楼层。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "timber",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Lath section (two to four layers)",
+          "member_zh": "木条截面（两到四层）",
+          "of": "fixed",
+          "mm": [
+            40,
+            60
+          ]
+        },
+        {
+          "member": "Grid spacing",
+          "member_zh": "网格间距",
+          "of": "fixed",
+          "mm": [
+            500,
+            1500
+          ]
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Lath section (two to four layers)"
+        ],
+        "what": "one lath; two to four layers make the grid about twice this deep",
+        "what_zh": "一根木条；两到四层叠起来，网格大约两倍这么高"
+      }
+    ],
+    "checks": {
+      "cantilever_ratio": {
+        "max": 0.15
+      },
+      "support_spacing_m": {
+        "max": 20
+      },
+      "span_m": {
+        "max": 40
+      },
+      "rise_span": {
+        "min": 0.15
+      },
+      "panel_m": {
+        "min": 0.4,
+        "max": 1.8
+      }
+    },
+    "panels": "membrane",
+    "continuous": [
+      "lath"
+    ]
+  },
+  "draw": {
+    "grid": "geodesic",
+    "members": "timber laths in layers",
+    "supports": "continuous edge beam"
+  },
+  "references": [
+    {
+      "name": "Multihalle Mannheim",
+      "author": "Frei Otto, Carlfried Mutschler",
+      "year": 1975,
+      "note": "Large lattice of bent hemlock laths.",
+      "note_zh": "大面积的弯曲铁杉木条网格。",
+      "why": "Laths laid out flat as a grid, then pushed up into shape: the bent grid shell at its largest.",
+      "why_zh": "木条先平铺成网格再顶起成形：弯曲木网壳里最大的一个。"
+    },
+    {
+      "name": "Weald and Downland Gridshell",
+      "author": "Edward Cullinan, Buro Happold",
+      "year": 2002,
+      "note": "Oak laths bent on site.",
+      "note_zh": "现场弯成的橡木条网壳。",
+      "why": "Oak laths bent on site into a double-curved roof: a small modern bent grid shell.",
+      "why_zh": "橡木条在现场弯成双曲屋面：一个小的现代弯曲木网壳。"
+    },
+    {
+      "name": "Savill Garden Gridshell, Windsor",
+      "author": "Glenn Howells Architects, Buro Happold",
+      "year": 2006,
+      "note": "A wavy larch grid with a timber edge ring.",
+      "note_zh": "波浪形的落叶松网格，加木质边圈。",
+      "why": "Bent larch laths in a long wavy roof: light, long, made of thin timber.",
+      "why_zh": "弯曲的落叶松木条做成长长的波浪屋面：又轻又长，用的是细木条。"
+    }
+  ]
+}

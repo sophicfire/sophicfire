@@ -1,0 +1,13 @@
+{
+ "id": "marcel-breuer",
+ "hash": "31aacfe42516250a",
+ "name": "Marcel Breuer",
+ "name_zh": "马塞尔·布劳耶",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit marcel-breuer: 4 of 4 pass\n  pass lattice_share 0.342 (at least 0.3) - a deep grid of window frames\n  pass cantilever 3.67 (at least 1) - the storeys step out over the base\n  pass window_ratio 0.136 (at most 0.4) - more frame than glass\n  pass round_openings 0 (at most 0.5) - no great round holes\n",
+ "seconds": 0.01
+}

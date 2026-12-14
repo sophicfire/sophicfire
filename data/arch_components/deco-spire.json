@@ -1,0 +1,55 @@
+{
+  "id": "deco-spire",
+  "kind": "tower",
+  "family": "decorative",
+  "name": "Art Deco setback spire",
+  "name_zh": "装饰艺术退台塔尖",
+  "describe": "An Art Deco crown: tiers setting back, fins at their corners and faces, a needle spire.",
+  "describe_zh": "装饰艺术塔冠：层层退台，转角和各面竖肋，顶上一根针尖。",
+  "aliases": [
+    "setback-spire",
+    "deco-spire",
+    "退台塔尖"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "base": {
+      "type": "number",
+      "default": 60,
+      "what": "the lowest tier's width"
+    },
+    "height": {
+      "type": "number",
+      "default": 160,
+      "what": "its whole height"
+    },
+    "setback": {
+      "type": "number",
+      "default": 0.78,
+      "what": "each tier this much of the one below"
+    },
+    "tiers": {
+      "type": "integer",
+      "default": 4,
+      "what": "tiers"
+    }
+  },
+  "instance": [
+    "tiers"
+  ],
+  "recipe": {
+    "builder": "style.deco_spire",
+    "args": {
+      "base": "$base",
+      "height": "$height",
+      "setback": "$setback",
+      "tiers": "$tiers"
+    }
+  }
+}

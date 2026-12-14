@@ -1,0 +1,13 @@
+{
+ "id": "tibetan",
+ "hash": "f5f127934e7eaa18",
+ "name": "Tibetan (diaofang)",
+ "name_zh": "藏式碉房",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.01
+}

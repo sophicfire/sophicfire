@@ -1,0 +1,44 @@
+{
+  "id": "sketch-opening",
+  "kind": "opening",
+  "name": "Plain opening",
+  "name_zh": "洞口",
+  "describe": "A plain rectangular opening cut into a Sketch face, through the solid or a depth in; SketchOpening makes it.",
+  "describe_zh": "在草图面上切一个矩形洞，穿透或切进一定深度；SketchOpening 用它。",
+  "params": {
+    "width": {
+      "type": "length",
+      "default": 900,
+      "what": "width",
+      "what_zh": "宽",
+      "min": 1
+    },
+    "height": {
+      "type": "length",
+      "default": 2100,
+      "what": "height",
+      "what_zh": "高",
+      "min": 1
+    },
+    "depth": {
+      "type": "length",
+      "default": 200,
+      "what": "depth when there is no far side",
+      "what_zh": "没有背面时切进的深度",
+      "min": 1
+    }
+  },
+  "instance": [
+    "width",
+    "height",
+    "depth"
+  ],
+  "recipe": {
+    "builder": "sketch.opening",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "depth": "$depth"
+    }
+  }
+}

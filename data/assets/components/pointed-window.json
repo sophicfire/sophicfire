@@ -1,0 +1,27 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "component",
+ "id": "pointed-window",
+ "name": "Pointed window",
+ "name_zh": "尖拱窗",
+ "category": "Windows",
+ "category_zh": "窗",
+ "tags": [
+  "window",
+  "窗",
+  "尖拱窗",
+  "gothic",
+  "哥特",
+  "arch",
+  "拱"
+ ],
+ "description": "A window with a pointed arch head. Drop it on a wall.",
+ "description_zh": "尖拱顶的窗。拖到墙上。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: component type pointed-window-gothic (card 50A, data/arch_components)",
+ "payload": {
+  "type": "pointed-window-gothic"
+ }
+}

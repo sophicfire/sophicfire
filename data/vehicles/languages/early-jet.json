@@ -1,0 +1,102 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "early-jet",
+ "about": {
+  "name": "Early jet",
+  "name_zh": "早期喷气",
+  "family": "language",
+  "group": "air-period",
+  "aliases": [
+   "jet age",
+   "喷气时代"
+  ],
+  "period": "1950s-1960s",
+  "region": "global",
+  "summary": "Wings and tail swept steeply back, a long slender fuselage, clean wing tips.",
+  "summary_zh": "机翼和尾翼大后掠，机身细长，翼梢干净。",
+  "principles": [
+   "sweep the wing to fly near the speed of sound",
+   "a slim fuselage for less drag",
+   "the new speed shown in every line"
+  ],
+  "principles_zh": [
+   "机翼后掠，才能接近音速飞",
+   "细的机身，阻力小",
+   "每条线都显出新的速度"
+  ],
+  "features": [
+   "a leading edge swept 33 degrees or more",
+   "a slender fuselage",
+   "a moderate aspect ratio",
+   "no winglets"
+  ],
+  "features_zh": [
+   "前缘后掠 33 度以上",
+   "细长的机身",
+   "中等的展弦比",
+   "没有翼梢小翼"
+  ],
+  "differs_from": [
+   "against composite-era: more sweep and a shorter wing, no winglets"
+  ],
+  "differs_from_zh": [
+   "对复合材料时代：后掠更大、翼更短，没有翼梢小翼"
+  ],
+  "keywords": [
+   "jet",
+   "swept",
+   "jet age",
+   "1950s",
+   "喷气",
+   "后掠"
+  ],
+  "references": [
+   "Dietrich Kuchemann: the swept wing for flight near the speed of sound (published aerodynamics) (reference only; no vehicle reproduced)"
+  ],
+  "test": "airliner, business-jet",
+  "test_zh": "airliner、business-jet"
+ },
+ "language": {
+  "applies": [
+   "airliner",
+   "business-jet",
+   "light-aircraft",
+   "glider"
+  ],
+  "test": [
+   "airliner",
+   "business-jet"
+  ],
+  "signature": "swept_wing",
+  "moves": [
+   {
+    "move": "swept_wing"
+   },
+   {
+    "move": "slender_fuselage"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "sweep",
+    "min": 33,
+    "what": "wings swept 33 degrees or more",
+    "what_zh": "前缘后掠 33 度以上"
+   },
+   {
+    "measure": "winglets",
+    "max": 0,
+    "what": "no winglets",
+    "what_zh": "没有翼梢小翼"
+   },
+   {
+    "measure": "aspect_ratio",
+    "max": 9.5,
+    "what": "a moderate aspect ratio",
+    "what_zh": "中等的展弦比"
+   }
+  ]
+ }
+}

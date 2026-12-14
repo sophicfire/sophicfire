@@ -1,0 +1,89 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "solitaire-pendant",
+ "family": "pendant",
+ "group": "close-relatives",
+ "about": {
+  "name": "Solitaire pendant",
+  "name_zh": "单石吊坠",
+  "summary": "One stone on four claws in a small basket, hanging from a bail by a jump ring; nothing else.",
+  "summary_zh": "一颗石头四爪镶在小篮托上，用一个小圈挂在瓜子扣上，没有别的。",
+  "features": [
+   "one stone on claws",
+   "a small open basket behind it",
+   "a bail above"
+  ],
+  "features_zh": [
+   "一颗爪镶的石头",
+   "后面一个小篮托",
+   "上面一个扣"
+  ],
+  "aliases": [
+   "drop pendant",
+   "单钻吊坠"
+  ],
+  "differs_from": [
+   "against a bezel pendant: claws, not a rim",
+   "against a halo pendant: no small stones round it"
+  ]
+ },
+ "params": {
+  "metal": "18KW",
+  "chain": 1.6,
+  "centre": 6.5,
+  "cut": "Round",
+  "prongs": 4
+ },
+ "parts": [
+  {
+   "part": "centre",
+   "kind": "move",
+   "made_by": "Gem, Prongs",
+   "move": {
+    "move": "centre",
+    "size": "$centre",
+    "cut": "$cut",
+    "setting": "prongs",
+    "prongs": "$prongs",
+    "rise": 0.3,
+    "head": "basket"
+   },
+   "relation": "the stone on four claws over a basket"
+  },
+  {
+   "part": "bail",
+   "kind": "bail",
+   "made_by": "(torus) + jump ring",
+   "relation": "a jump ring through the top claw's loop; a bail 4.6 high for a 1.6 chain"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "min": 1,
+    "max": 1,
+    "what": "one stone",
+    "what_zh": "一颗石头"
+   },
+   {
+    "measure": "prongs",
+    "min": 3,
+    "what": "on claws",
+    "what_zh": "爪镶"
+   },
+   {
+    "measure": "bezels",
+    "max": 0,
+    "what": "no rim round it",
+    "what_zh": "没有包边"
+   },
+   {
+    "measure": "has_bail",
+    "min": 1,
+    "what": "a bail",
+    "what_zh": "有扣"
+   }
+  ]
+ }
+}

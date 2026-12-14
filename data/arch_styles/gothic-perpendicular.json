@@ -1,0 +1,70 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "gothic-perpendicular",
+  "parent": "gothic",
+  "about": {
+    "name": "Perpendicular Gothic",
+    "name_zh": "垂直式哥特",
+    "period": "c. 1350 - 1540",
+    "region": "England",
+    "summary": "A grid of straight vertical mullions and horizontal transoms over huge windows, flatter four-centred arches, fan vaults, battlements.",
+    "summary_zh": "巨大的窗上是笔直的竖棂和横档组成的格子，较平的四心拱，扇形拱顶，顶上雉堞。",
+    "principles": [
+      "Straight verticals rule: mullions run unbroken from sill to arch, crossed by transoms into panels.",
+      "The same panel grid covers windows and walls alike (panelling).",
+      "Arches flatten into four-centred shapes; roofs are lower, hidden behind battlements.",
+      "Fan vaults inside spread like inverted cones of ribs."
+    ],
+    "architects": ["William Ramsey", "Henry Yevele", "John Wastell", "Reginald Ely"],
+    "keywords": [
+      "perpendicular",
+      "english gothic",
+      "fan vault",
+      "panel tracery",
+      "tudor arch",
+      "battlement",
+      "垂直式",
+      "英国哥特",
+      "扇形拱顶",
+      "雉堞"
+    ],
+    "related": ["gothic", "tudor", "gothic-revival"],
+    "works": [
+      {
+        "name": "King's College Chapel",
+        "year": "1446-1515",
+        "place": "Cambridge, England",
+        "features": ["one long box of tall grid-traceried windows", "corner turrets", "a fan vault the whole length"]
+      },
+      {
+        "name": "Gloucester Cathedral, choir and cloister",
+        "year": "c. 1337-1377",
+        "place": "Gloucester, England",
+        "features": ["panelling laid over older walls", "an enormous east window", "early fan vaults in the cloister"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 5.4,
+    "window_shape": 2.2
+  },
+  "composition": {
+    "window_arch": "tudor",
+    "window": "punched",
+    "window_ratio": 0.62,
+    "corners": "solid"
+  },
+  "elements": {
+    "list": ["buttress", "pinnacle", "pointed-window"],
+    "_gaps": ["four-centred arch", "panel tracery grid", "battlements", "corner turrets"]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.2
+  },
+  "materials": {
+    "wall": {"name": "honey limestone", "colour": "#d3c29c"},
+    "roof": {"name": "lead", "colour": "#646a6c"}
+  }
+}

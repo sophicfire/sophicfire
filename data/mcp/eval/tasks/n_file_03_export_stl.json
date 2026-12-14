@@ -1,0 +1,40 @@
+{
+ "id": "n_file_03_export_stl",
+ "category": "files",
+ "source": "new (batch 30)",
+ "prompt": "Make a cylinder of radius 10 and height 30 on the XY plane at the origin and export it as STL to {OUT}/cylinder.stl.",
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "size": [
+     20,
+     20,
+     30
+    ],
+    "tol": 0.01
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/cylinder.stl",
+    "min_bytes": 500
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 10 30",
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ExportAll {OUT}/cylinder.stl"
+   },
+   "answer": "Yes"
+  }
+ ]
+}

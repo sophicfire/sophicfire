@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SDFAdd (DNURBS's own): an orange rounded box, a light ball overlapping its corner with a soft seam, a blue plus -->
+  <rect x="2.5" y="9" width="11" height="11" rx="2.2" fill="#F6B26B" stroke="#2B2F36" stroke-width="1.25"/>
+  <circle cx="14" cy="10" r="5" fill="#FBD3A6" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="2 1.2"/>
+  <path d="M10.4 13.6 Q11.6 15 13.6 14.8" fill="none" stroke="#B8682A" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M20 15.5 V21.5 M17 18.5 H23" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round"/>
+</svg>

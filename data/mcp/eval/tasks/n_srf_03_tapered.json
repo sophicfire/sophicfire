@@ -1,0 +1,58 @@
+{
+ "id": "n_srf_03_tapered",
+ "category": "curves_surfaces",
+ "source": "new (batch 30)",
+ "prompt": "A tapered block: a square 20 x 20 from the origin extruded 10 up with sides drawn in at 10 degrees, capped into a closed solid.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     10
+    ],
+    "tol": 0.02,
+    "volume": {
+     "value": 3336.1470160004915,
+     "rel": 0.003
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Plane 0,0,0 20,20,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeSrfTapered DraftAngle=10 10",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

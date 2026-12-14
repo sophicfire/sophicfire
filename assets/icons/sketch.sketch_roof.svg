@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- sketch.sketch_roof (DNURBS's own, card 75E): a hip roof over an L-shaped plan seen from above: ridges and hips in ink, the valley in red -->
+  <path d="M2 2 H22 V10 H10 V22 H2 Z" fill="#FAF8F2" stroke="#17191C" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M2 2 L6 6 L6 18 L2 22 Z" fill="#E4E2DC" stroke="none"/>
+  <path d="M22 2 L18 6 L22 10 Z" fill="#E4E2DC" stroke="none"/>
+  <path d="M2 2 H22 V10 H10 V22 H2 Z" fill="none" stroke="#17191C" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M6 6 H18 M6 6 V18 M2 2 L6 6 M22 2 L18 6 L22 10 M2 22 L6 18 L10 22" fill="none" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 10 L6 6" fill="none" stroke="#E8472B" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,306 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "francis-kere",
+  "parent": "new-vernacular",
+  "about": {
+    "name": "Diébédo Francis Kéré",
+    "name_zh": "迪埃贝多·弗朗西斯·凯雷",
+    "aliases": [
+      "Kéré",
+      "Kere",
+      "Francis Kéré",
+      "Francis Kere",
+      "Diebedo Francis Kere",
+      "Kéré Architecture",
+      "凯雷",
+      "弗朗西斯·凯雷"
+    ],
+    "period": "2001-present",
+    "region": "Burkina Faso, West and East Africa, Europe",
+    "summary": "Thick earth or clay walls with coloured shutters under a light corrugated metal roof that floats on a steel truss above the ceiling, wide eaves shading everything.",
+    "summary_zh": "厚实的夯土或压缩土砖墙，彩色的窗板，上面一层轻薄的波纹金属屋顶架在钢桁架上、和室内吊顶分开，宽檐把一切罩在阴影里。",
+    "principles": [
+      "Build with the community and with what is there: compressed earth blocks, clay, eucalyptus, steel rods.",
+      "Two roofs: an outer light metal roof floats above a perforated clay ceiling, so hot air escapes between them.",
+      "Deep shade and cross ventilation instead of machines; ventilation towers where needed.",
+      "Colour in shutters and screens, made locally, brings life to plain earth walls."
+    ],
+    "architects": [
+      "Diébédo Francis Kéré"
+    ],
+    "keywords": [
+      "kéré",
+      "kere",
+      "凯雷",
+      "Gando",
+      "甘多小学",
+      "compressed earth block",
+      "压缩土砖",
+      "floating roof",
+      "漂浮屋顶",
+      "Burkina Faso",
+      "布基纳法索"
+    ],
+    "related": [
+      "new-vernacular",
+      "african-earth",
+      "eco-passive"
+    ],
+    "works": [
+      {
+        "name": "Gando Primary School",
+        "year": "2001",
+        "place": "Gando",
+        "features": [
+          "A long single-storey bar of compressed earth block classrooms under a corrugated metal roof lifted on light steel trusses"
+        ]
+      },
+      {
+        "name": "Lycée Schorge",
+        "year": "2016",
+        "place": "Koudougou",
+        "features": [
+          "Clay classrooms around a courtyard, ringed by a screen of eucalyptus sticks, wind towers above the roofs"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 8
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 8
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a light metal roof floating on trusses",
+                "overhang": 2.5,
+                "thickness": 0.15,
+                "spacing": 3.6,
+                "column": 0.15,
+                "lift": 1.0
+              },
+              {
+                "op": "stick_lattice",
+                "name": "a screen of eucalyptus sticks",
+                "orientation": "vertical",
+                "spacing": 0.2,
+                "size": 0.06,
+                "offset": 1.5,
+                "levels": "ground"
+              },
+              {
+                "op": "service_towers",
+                "name": "ventilation towers",
+                "placement": "ends",
+                "count": 2,
+                "size": 2.5,
+                "rise": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Serpentine Pavilion 2017",
+        "year": "2017",
+        "place": "London",
+        "features": [
+          "A large steel roof like a tree canopy over curved walls of blue timber blocks, rain gathered through its centre"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "indigo timber blocks",
+              "colour": "#2f4f8f"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a light metal roof floating on trusses",
+                "overhang": 2.5,
+                "thickness": 0.15,
+                "spacing": 3.6,
+                "column": 0.15,
+                "lift": 1.0
+              },
+              {
+                "op": "stick_lattice",
+                "name": "a screen of eucalyptus sticks",
+                "orientation": "vertical",
+                "spacing": 0.2,
+                "size": 0.06,
+                "offset": 1.5,
+                "levels": "ground"
+              },
+              {
+                "op": "service_towers",
+                "name": "ventilation towers",
+                "placement": "ends",
+                "count": 2,
+                "size": 2.5,
+                "rise": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Startup Lions Campus",
+        "year": "2021",
+        "place": "Turkana",
+        "features": [
+          "Local stone buildings with tall ventilation towers like termite mounds"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "Two roofs: a light metal roof floats on trusses well above thick earth walls, a stick screen and ventilation towers around; Laurie Baker builds tiled roofs straight on brick jali walls, Murcutt raises a thin metal pavilion.",
+    "differs_zh": "两层屋顶：轻的金属屋顶架在桁架上，高高浮在厚土墙上面，四周是细杆的屏和通风塔；劳里·贝克是瓦屋顶直接压在花砖墙上，马库特是抬起来的一层薄金属亭子。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "ground_height": 3.6,
+    "typical_height": 3.2,
+    "top_height": 3.6,
+    "wall": 0.45,
+    "window_shape": 1.2
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.22,
+    "corners": "solid",
+    "vertical_align": true
+  },
+  "elements": {
+    "canopy": 2.0,
+    "list": [],
+    "_gaps": [
+      "second metal roof floating on trusses above the ceiling",
+      "ventilation towers",
+      "perforated clay ceiling vaults"
+    ]
+  },
+  "roof": {
+    "type": "shed",
+    "pitch": 8,
+    "overhang": 2.2,
+    "fascia": 0.1
+  },
+  "materials": {
+    "wall": {
+      "name": "compressed earth block",
+      "colour": "#b5764b"
+    },
+    "frame": {
+      "name": "blue painted steel shutters",
+      "colour": "#2f5fa0"
+    },
+    "timber": {
+      "name": "eucalyptus sticks",
+      "colour": "#8b6a45"
+    },
+    "metal": {
+      "name": "steel trusses",
+      "colour": "#5a5e61"
+    },
+    "roof": {
+      "name": "corrugated steel sheet",
+      "colour": "#a6a9aa"
+    },
+    "base": {
+      "name": "laterite stone",
+      "colour": "#8a5a3c"
+    },
+    "plinth": {
+      "name": "red earth",
+      "colour": "#a7643f"
+    },
+    "prompt": "red-brown earth-block walls with bright blue and yellow metal shutters under a thin corrugated roof floating on steel trusses, wide shade, dusty savanna light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 1.5,
+        "what": "a roof floating far out",
+        "what_zh": "屋顶浮出很远"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.1,
+        "what": "a stick screen",
+        "what_zh": "细杆的屏"
+      },
+      {
+        "measure": "columns",
+        "min": 4,
+        "what": "the floating roof's supports",
+        "what_zh": "浮起屋顶的支撑"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.3,
+        "what": "thick earth walls",
+        "what_zh": "厚土墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 8,
+    "size_max": 14,
+    "what": "long one- or two-storey bars",
+    "what_zh": "一两层的长条"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "thin_roof_slab",
+        "name": "a light metal roof floating on trusses",
+        "overhang": 2.5,
+        "thickness": 0.15,
+        "spacing": 3.6,
+        "column": 0.15,
+        "lift": 1.0
+      },
+      {
+        "op": "stick_lattice",
+        "name": "a screen of eucalyptus sticks",
+        "orientation": "vertical",
+        "spacing": 0.2,
+        "size": 0.06,
+        "offset": 1.5,
+        "levels": "ground"
+      },
+      {
+        "op": "service_towers",
+        "name": "ventilation towers",
+        "placement": "ends",
+        "count": 2,
+        "size": 2.5,
+        "rise": 4
+      }
+    ]
+  }
+}

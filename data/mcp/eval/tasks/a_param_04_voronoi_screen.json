@@ -1,0 +1,156 @@
+{
+ "id": "a_param_04_voronoi_screen",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a Voronoi pattern for a facade screen, 30 cells filling a rectangle 12000 x 4000 in the XY plane centred on the origin (x -6000..6000, y -2000..2000), from 30 points spread inside it (any seed). Bake the 30 cells only (closed flat curves).",
+ "expect": {
+  "count": 30,
+  "each": [
+   {
+    "label": "30 closed flat cells",
+    "of": {
+     "kind": "curve"
+    },
+    "must": {
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       0,
+       0.01
+      ]
+     ],
+     "plan_long": [
+      300,
+      6000
+     ]
+    },
+    "count": 30
+   }
+  ],
+  "bbox": {
+   "min": [
+    -6000,
+    -2000,
+    0
+   ],
+   "max": [
+    6000,
+    2000,
+    0
+   ],
+   "tol": 1
+  },
+  "spread": [
+   {
+    "label": "cells of varied size (a Voronoi, not a grid)",
+    "of": {
+     "kind": "curve"
+    },
+    "value": "length",
+    "ratio": [
+     1.2,
+     null
+    ],
+    "count": 30
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "X Size",
+    "value": "12000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Y Size",
+    "value": "4000"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "pop.2d"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Rectangle",
+    "to": 2,
+    "in": "Region"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "mesh.voronoi"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Population",
+    "to": 3,
+    "in": "Points"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Rectangle",
+    "to": 3,
+    "in": "Boundary"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     3
+    ]
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "templier",
+ "hash": "e283def04794b1b9",
+ "name": "After Raymond Templier (principles)",
+ "name_zh": "参考 Raymond Templier（原则）",
+ "kind": "style",
+ "metal": "Platinum 950",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 5.1600000000000001,
+   "carats": 0.016,
+   "stones": 4
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.7599999999999998,
+   "carats": 0.028000000000000001,
+   "stones": 7
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 2.7400000000000002,
+   "carats": 0.040000000000000001,
+   "stones": 10
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 48.719999999999999,
+   "carats": 0.028000000000000001,
+   "stones": 7
+  }
+ ],
+ "seconds": 0.11
+}

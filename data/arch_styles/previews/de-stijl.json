@@ -1,0 +1,16 @@
+{
+ "id": "de-stijl",
+ "hash": "fd92ba71b9acc9a9",
+ "name": "De Stijl (planes and primary colours)",
+ "name_zh": "风格派（板片和三原色）",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "pilotis: 0, needs at least 0.5 (0.5 short)",
+  "window_wide: 1.74, needs at least 3 (1.26 short)"
+ ],
+ "fit": "style_fit de-stijl: 2 of 4 pass\n  FAIL pilotis 0 (at least 0.5) - lifted on columns; 0, needs at least 0.5 (0.5 short)\n  FAIL window_wide 1.74 (at least 3) - ribbon windows; 1.74, needs at least 3 (1.26 short)\n  pass roof_pitch 0 (at most 3) - a flat roof\n  pass eave_overhang 0 (at most 0.3) - no ornament and no cornice\n",
+ "seconds": 0.01
+}

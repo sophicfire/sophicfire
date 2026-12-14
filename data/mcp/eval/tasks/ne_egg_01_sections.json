@@ -1,0 +1,375 @@
+{
+ "id": "ne_egg_01_sections",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a sphere of radius 50 centred on the origin, cut by the five planes x = -40, -20, 0, 20, 40 and the five planes y = -40, -20, 0, 20, 40 (the ribs of an egg-crate). Bake the 10 section curves only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "Point"
+  ],
+  "count": 10,
+  "objects": [
+   {
+    "label": "section x -40, r 30.00",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     -40,
+     -30.0,
+     -30.0
+    ],
+    "size": [
+     0,
+     60.0,
+     60.0
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "section x -20, r 45.83",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     -20,
+     -45.8258,
+     -45.8258
+    ],
+    "size": [
+     0,
+     91.6515,
+     91.6515
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "section x 0, r 50.00",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     0,
+     -50.0,
+     -50.0
+    ],
+    "size": [
+     0,
+     100.0,
+     100.0
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "section x 20, r 45.83",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     20,
+     -45.8258,
+     -45.8258
+    ],
+    "size": [
+     0,
+     91.6515,
+     91.6515
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "section x 40, r 30.00",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     40,
+     -30.0,
+     -30.0
+    ],
+    "size": [
+     0,
+     60.0,
+     60.0
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "section y -40, r 30.00",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     -30.0,
+     -40,
+     -30.0
+    ],
+    "size": [
+     60.0,
+     0,
+     60.0
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "section y -20, r 45.83",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     -45.8258,
+     -20,
+     -45.8258
+    ],
+    "size": [
+     91.6515,
+     0,
+     91.6515
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "section y 0, r 50.00",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     -50.0,
+     0,
+     -50.0
+    ],
+    "size": [
+     100.0,
+     0,
+     100.0
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "section y 20, r 45.83",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     -45.8258,
+     20,
+     -45.8258
+    ],
+    "size": [
+     91.6515,
+     0,
+     91.6515
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "section y 40, r 30.00",
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     -30.0,
+     40,
+     -30.0
+    ],
+    "size": [
+     60.0,
+     0,
+     60.0
+    ],
+    "tol": 0.05
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "sf.sphere"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Radius",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "X",
+    "value": "-40;-20;0;20;40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "point"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 3,
+    "port": "Y",
+    "value": "-40;-20;0;20;40"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "X Axis",
+    "value": "0,1,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 4,
+    "port": "Y Axis",
+    "value": "0,0,1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "X Axis",
+    "value": "1,0,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 5,
+    "port": "Y Axis",
+    "value": "0,0,1"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "x.brep_plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "x.brep_plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Point",
+    "to": 4,
+    "in": "Origin"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Point",
+    "to": 5,
+    "in": "Origin"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Sphere",
+    "to": 6,
+    "in": "Shape"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Sphere",
+    "to": 7,
+    "in": "Shape"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 4,
+    "out": "Plane",
+    "to": 6,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 5,
+    "out": "Plane",
+    "to": 7,
+    "in": "Plane"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     6
+    ],
+    "out": "Curves"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     7
+    ],
+    "out": "Curves"
+   }
+  }
+ ]
+}

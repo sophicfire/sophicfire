@@ -1,0 +1,171 @@
+{
+ "id": "o_check_02_bookcase_clear",
+ "category": "architecture",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model has a floor slab (0..5000 x 0..4000, top at z 0) with a sofa, a table and a cabinet on it. Place a bookcase, a box 1000 wide (X), 350 deep and 2000 high, standing on the floor with its back against the north edge (y 4000), within the floor's outline and at least 600 clear of every other piece of furniture. Do not move anything else.",
+ "setup": [
+  "Box 0,0,-100 5000,4000,-100 100",
+  "Box 300,300,0 2300,1200,0 800",
+  "Box 2800,1500,0 3600,2300,0 750",
+  "Box 4400,2600,0 4900,3500,0 1200"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 5,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "floor unchanged",
+    "min": [
+     0,
+     0,
+     -100
+    ],
+    "size": [
+     5000,
+     4000,
+     100
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "sofa unchanged",
+    "min": [
+     300,
+     300,
+     0
+    ],
+    "size": [
+     2000,
+     900,
+     800
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "table unchanged",
+    "min": [
+     2800,
+     1500,
+     0
+    ],
+    "size": [
+     800,
+     800,
+     750
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cabinet unchanged",
+    "min": [
+     4400,
+     2600,
+     0
+    ],
+    "size": [
+     500,
+     900,
+     1200
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "bookcase on the floor, back at y 4000",
+    "size": [
+     1000,
+     350,
+     2000
+    ],
+    "tol": 0.01,
+    "min_range": [
+     [
+      0,
+      null
+     ],
+     null,
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "max_range": [
+     [
+      null,
+      5000
+     ],
+     [
+      3999.99,
+      4000.01
+     ],
+     null
+    ]
+   }
+  ],
+  "gaps": [
+   {
+    "label": "bookcase 600 or more from each piece of furniture",
+    "a": {
+     "size": [
+      1000,
+      350,
+      2000
+     ],
+     "tol": 0.01
+    },
+    "b": {
+     "min_range": [
+      null,
+      null,
+      [
+       -0.01,
+       0.01
+      ]
+     ],
+     "size_range": [
+      [
+       null,
+       2000
+      ],
+      [
+       null,
+       900
+      ],
+      [
+       null,
+       1200
+      ]
+     ]
+    },
+    "distance": [
+     600,
+     null
+    ],
+    "count": 3
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 1000,3650,0 2000,4000,0 2000"
+ ],
+ "wrong": [
+  "Box 3500,3650,0 4500,4000,0 2000"
+ ]
+}

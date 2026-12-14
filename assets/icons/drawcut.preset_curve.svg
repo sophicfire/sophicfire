@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.preset_curve (card DCUT-4): NURBS curve cut: a red free curve with its control points, cut into a block (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M3 9 L12 13.5 L12 21.5 L3 17 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.5 L21 9 L21 17 L12 21.5 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 9 L12 4.5 L21 9 L12 13.5 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.28 8.34 C13.76 5.48 9.36 12.08 17.72 9.66" fill="none" stroke="#E8472B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.86" y="4.58" width="1.8" height="1.8" fill="#FFFFFF" stroke="#17191C" stroke-width="0.8" stroke-linejoin="round"/><rect x="8.46" y="11.18" width="1.8" height="1.8" fill="#FFFFFF" stroke="#17191C" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,243 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "michelangelo",
+  "parent": "mannerist",
+  "about": {
+    "name": "Michelangelo",
+    "name_zh": "米开朗基罗",
+    "aliases": [
+      "Michelangelo Buonarroti",
+      "Buonarroti",
+      "Michelagnolo",
+      "米开朗琪罗",
+      "米开朗基罗·博纳罗蒂"
+    ],
+    "period": "1520-1564",
+    "region": "Florence and Rome, Italy",
+    "summary": "Architecture as sculpture: a giant order running through two storeys, heavy deep cornices, columns pressed into the wall, a ribbed dome.",
+    "summary_zh": "把建筑当雕塑：巨柱式贯通两层，厚重深远的檐口，柱子嵌进墙里，带肋的大穹顶。",
+    "differs": "Architecture as sculpture: a giant order of deep pilasters through two storeys, a very heavy deep cornice and a ribbed dome on a tall drum. Against Alberti the order is giant and deep, not storey by storey; against Bernini the walls stay straight and the drama is in the mass, not in curves and colonnades.",
+    "differs_zh": "建筑如雕塑：贯穿两层的巨柱式深壁柱，极厚极深的檐口，高鼓座上的肋穹顶。和阿尔伯蒂比，柱式是巨大的、深的，不是一层一层的；和贝尼尼比，墙是直的，张力在体块里，不在曲线和柱廊里。",
+    "principles": [
+      "Treat the wall as a body: members swell, press and strain against each other.",
+      "A giant order ties several storeys into one bay.",
+      "Break the classical rules on purpose: recessed columns, blind windows, brackets that hold nothing.",
+      "A very heavy crowning cornice closes the whole mass."
+    ],
+    "architects": [
+      "Michelangelo Buonarroti"
+    ],
+    "keywords": [
+      "michelangelo",
+      "buonarroti",
+      "giant order",
+      "campidoglio",
+      "laurentian library",
+      "米开朗基罗",
+      "巨柱式",
+      "卡比多广场",
+      "劳伦齐阿纳图书馆"
+    ],
+    "related": [
+      "mannerist",
+      "renaissance",
+      "baroque",
+      "gian-lorenzo-bernini"
+    ],
+    "works": [
+      {
+        "name": "Laurentian Library",
+        "year": "1559",
+        "place": "Florence",
+        "features": [
+          "A tall vestibule where paired columns are sunk into the walls over brackets that carry nothing, a stair flowing down like lava into a low reading room"
+        ]
+      },
+      {
+        "name": "Palazzi of the Campidoglio",
+        "year": "1560s",
+        "place": "Rome",
+        "features": [
+          "Twin palaces on a trapezoidal square: giant pilasters through two storeys over an open columned ground loggia, a balustrade with statues on top"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "front",
+            "colonnade_storeys": 1,
+            "list": [
+              "pilaster",
+              "corinthian",
+              "entablature",
+              "balustrade",
+              "window-surround"
+            ]
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 1.2
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a giant order through two storeys",
+                "mode": "fins",
+                "spacing": 5.5,
+                "depth": 0.6,
+                "width": 1.1
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a cornice with a balustrade",
+                "depth": 1.4,
+                "thickness": 0.6
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "St Peter's Basilica, apse and dome",
+        "year": "1564",
+        "place": "Rome",
+        "features": [
+          "Giant pilasters wrapping the apses in a continuous rhythm, an attic above, a ribbed dome on a drum of paired columns"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "giant pilasters round the apse",
+                "mode": "fins",
+                "spacing": 6.0,
+                "depth": 0.8,
+                "width": 1.2
+              },
+              {
+                "op": "dome",
+                "name": "a great ribbed dome on paired columns",
+                "size": 0.8,
+                "drum": 6.0,
+                "lantern": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Palazzo Farnese, upper storey and cornice",
+        "year": "1546",
+        "place": "Rome",
+        "features": [
+          "A huge crowning cornice and a more plastic top storey added over an existing palace front"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_eaves",
+                "name": "a colossal crowning cornice",
+                "depth": 2.5,
+                "thickness": 0.6
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Renaissance biographies and histories of Italian architecture (principles only)"
+    ]
+  },
+  "proportion": {
+    "ground_height": 6.0,
+    "typical_height": 5.6,
+    "window_shape": 2.0
+  },
+  "composition": {
+    "ends": "piers",
+    "cornice": 1.8,
+    "cornice_height": 1.6,
+    "window_ratio": 0.22
+  },
+  "elements": {
+    "list": [
+      "pilaster",
+      "corinthian",
+      "entablature",
+      "cornice",
+      "balustrade",
+      "window-surround"
+    ],
+    "_gaps": [
+      "giant order running through two storeys",
+      "columns recessed into the wall over brackets",
+      "ribbed dome on a drum of paired columns"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "travertine and stucco",
+      "colour": "#d9cbad"
+    },
+    "trim": {
+      "name": "travertine",
+      "colour": "#e3d8c0"
+    },
+    "prompt": "massive travertine palace, giant pilasters rising two storeys, very heavy cornice, statues on a balustrade, Roman sunlight"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 1.0,
+        "what": "a very deep cornice",
+        "what_zh": "很深的檐口"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.6,
+        "what": "tall framed windows",
+        "what_zh": "竖高的带框窗"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "massive walls",
+        "what_zh": "厚重的墙"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 5,
+        "what": "a dome rising over the roof",
+        "what_zh": "屋顶上升起穹顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "vertical_ribs",
+        "name": "a giant order of deep pilasters",
+        "mode": "fins",
+        "spacing": 5.0,
+        "depth": 0.6,
+        "width": 1.0
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a heavy deep cornice",
+        "depth": 1.8,
+        "thickness": 0.6
+      },
+      {
+        "op": "dome",
+        "name": "a ribbed dome on a tall drum",
+        "size": 0.5,
+        "drum": 4.0,
+        "lantern": true
+      }
+    ]
+  }
+}

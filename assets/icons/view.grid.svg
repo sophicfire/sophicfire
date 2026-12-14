@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Grid (batch 17): a square of grid lines, the middle ones thicker, the red and green axes from the middle -->
+  <rect x="3.5" y="3.5" width="17" height="17" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M7.75 3.5 V20.5 M16.25 3.5 V20.5 M3.5 7.75 H20.5 M3.5 16.25 H20.5" fill="none" stroke="#2B2F36" stroke-width="0.75" opacity="0.55"/>
+  <path d="M12 12 H20.5" fill="none" stroke="#D64545" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M12 12 V3.5" fill="none" stroke="#1E9E5A" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M3.5 12 H12 M12 12 V20.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+</svg>

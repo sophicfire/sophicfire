@@ -1,0 +1,15 @@
+{
+ "id": "michelangelo",
+ "hash": "0be1736dde23d7ef",
+ "name": "Michelangelo",
+ "name_zh": "米开朗基罗",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "window_ratio: 0.281, allows at most 0.25 (0.0314 over)"
+ ],
+ "fit": "style_fit michelangelo: 3 of 4 pass\n  pass eave_overhang 1.6 (at least 1) - a very deep cornice\n  pass window_tall 2.19 (at least 1.6) - tall framed windows\n  FAIL window_ratio 0.281 (at most 0.25) - massive walls; 0.281, allows at most 0.25 (0.0314 over)\n  pass roof_pitch 16.2 (at least 5) - a dome rising over the roof\n",
+ "seconds": 0
+}

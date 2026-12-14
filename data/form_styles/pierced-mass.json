@@ -1,0 +1,94 @@
+{
+  "_note": "Card 61A seed (the sculpture library is card 61C): the pierced mass of modern sculpture. Methods only, in our own words; never a work's outline, proportions or dimensions.",
+  "id": "pierced-mass",
+  "parent": "neutral",
+  "about": {
+    "name": "Pierced mass",
+    "name_zh": "挖洞贯通的团块",
+    "aliases": ["pierced form", "穿孔团块", "挖洞贯通"],
+    "family": "sculpture",
+    "period": "1930s-",
+    "summary": "A compact, nearly cubic mass opened by one very large hole right through it from the side, so it reads as a thick ring; the hole as soft as the outside, nothing else.",
+    "summary_zh": "紧凑、近乎方的团块，被一个很大的洞从侧面横穿，读起来是一个厚环；洞口和外面一样软，此外什么都没有。",
+    "features": [
+      "a compact, nearly cubic mass",
+      "one very large hole right through it from the side: a thick ring",
+      "the hole as soft as the outside, inside running into outside",
+      "no other detail",
+      "calm and symmetric"
+    ],
+    "features_zh": [
+      "紧凑、近乎方的团块",
+      "一个很大的洞从侧面横穿：成一个厚环",
+      "洞口和外面一样软，里外连成一片",
+      "没有别的细节",
+      "安静、对称"
+    ],
+    "principles": [
+      "One mass, compact rather than long; the hole is as important as the material round it.",
+      "The opening goes right through: one can look through the form, and light passes.",
+      "No hard edge anywhere: one generous radius runs over the outside and into the hole.",
+      "Flat faces give way to swelling ones; what is left flat reads as a resting surface."
+    ],
+    "references": ["Barbara Hepworth", "Henry Moore"],
+    "keywords": ["sculpture", "pierced", "hole", "void", "mass", "soft", "organic", "雕塑", "穿孔", "洞", "团块", "内外连续"],
+    "related": ["henry-moore", "barbara-hepworth", "organic-essentialism", "mirror-void"],
+    "differs_from": [
+      "against henry-moore: Moore's mass is long, reclining and bent, opened by holes of unequal size; here one compact squarish mass and one very large hole: a thick ring.",
+      "against barbara-hepworth: there a thin upright slab with a clean hole and strings; here a thick, nearly cubic mass lying down.",
+      "against organic-essentialism: there a low flat pebble opened from above, with a bowl; here a squarish mass pierced from the side.",
+      "against mirror-void: there the hollow is blind; here one sees right through."
+    ],
+    "works": [
+      {"name": "Pierced forms (1930s)", "by": "Barbara Hepworth", "features": ["a single block opened by one round hole", "the hole's walls as smooth as the outside"]},
+      {"name": "Reclining figures with openings", "by": "Henry Moore", "features": ["the mass broken by voids that read as part of the form", "landscape-like swelling surfaces"]}
+    ],
+    "sources": ["Barbara Hepworth's published statements on piercing the form", "Henry Moore's notes on sculpture (public texts)"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [1.3, 1.1, 1],
+    "direction": "none",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "compact"},
+      {"op": "body", "name": "soft mass", "round": 0.45, "nose": 0.4, "tail": 0.4, "flat": 0.3, "note": "one soft compact mass, squarish in section, soft all over"},
+      {"op": "hole", "name": "opening", "axis": "mid", "size": 0.64, "note": "one very large hole across, from the side"},
+      {"op": "fillet", "name": "soft rim", "on": "rim", "size": 0.07, "optional": true, "note": "the hole's rim softened"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0,
+    "kind": "fillet",
+    "tiers": 1,
+    "first": 0.32,
+    "ratio": 0.5,
+    "min_radius": 0.15,
+    "continuity": "G1"
+  },
+  "seams": {
+    "density": "none",
+    "zone": "none"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "satin",
+    "texture": "carved",
+    "colour": "#b9a98e",
+    "prompt": "polished stone or patinated bronze, raking daylight through the opening, quiet garden setting"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "through_holes", "min": 1, "max": 1, "what": "one hole right through", "what_zh": "一个贯通的洞"},
+      {"measure": "planar_share", "max": 0.1, "what": "soft all over: no flat face", "what_zh": "处处都软：没有平面"},
+      {"measure": "elongation", "max": 1.6, "what": "compact, nearly cubic", "what_zh": "紧凑、近乎方"},
+      {"measure": "fill", "max": 0.8, "what": "a large part of it open", "what_zh": "一大块是空的"}
+    ]
+  }
+}

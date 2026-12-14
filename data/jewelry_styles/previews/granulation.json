@@ -1,0 +1,49 @@
+{
+ "id": "granulation",
+ "hash": "4b2af6b6a575bed4",
+ "name": "Granulation",
+ "name_zh": "炸珠（金珠粒）",
+ "kind": "style",
+ "metal": "Gold 22K yellow",
+ "passed": 16,
+ "total": 16,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 5.3300000000000001,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "pendant",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 3.5699999999999998,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "earrings",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 3.6299999999999999,
+   "carats": 0,
+   "stones": 0
+  },
+  {
+   "piece": "bangle",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 43.869999999999997,
+   "carats": 0,
+   "stones": 0
+  }
+ ],
+ "seconds": 10.26
+}

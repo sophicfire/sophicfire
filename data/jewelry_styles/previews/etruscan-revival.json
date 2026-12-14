@@ -1,0 +1,49 @@
+{
+ "id": "etruscan-revival",
+ "hash": "67f505f38081c876",
+ "name": "Etruscan revival",
+ "name_zh": "伊特鲁里亚复兴",
+ "kind": "style",
+ "metal": "Gold 22K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 5.6299999999999999,
+   "carats": 0.088999999999999996,
+   "stones": 1
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 4.29,
+   "carats": 0.29999999999999999,
+   "stones": 1
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 4.8499999999999996,
+   "carats": 0.307,
+   "stones": 2
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 44.600000000000001,
+   "carats": 0.29999999999999999,
+   "stones": 1
+  }
+ ],
+ "seconds": 28.079999999999998
+}

@@ -1,0 +1,8 @@
+{
+ "_note": "Card 50B (docs/commands/components.md section 7): components placed by real lengths. PlaceComponent puts a window, door or opening type on a host (35A wall, closed polysurface, extrusion, Sketch solid) by facade coordinates (S along the section, Z above a level or the base), plan coordinates (X, Y straight down) or a free point; MoveComponent changes a placement; ComponentPlacement lists every placement with its state and why. Typed or through MCP run_command; no menu item yet (50C puts placement into the architecture tools).",
+ "commands": [
+  {"id": "tools.place_component", "name": "PlaceComponent", "status": "done"},
+  {"id": "tools.move_component", "name": "MoveComponent", "status": "done"},
+  {"id": "tools.component_placement", "name": "ComponentPlacement", "status": "done"}
+ ]
+}

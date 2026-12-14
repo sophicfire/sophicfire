@@ -1,0 +1,15 @@
+{
+ "id": "neo-modern",
+ "hash": "dfbed8b57fdf725f",
+ "name": "Neo-modern (white grids and double skins)",
+ "name_zh": "新现代（白色网格和双层表皮）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "window_wide: 1.41, needs at least 3 (1.59 short)"
+ ],
+ "fit": "style_fit neo-modern: 3 of 4 pass\n  pass pilotis 1 (at least 0.5) - lifted on columns\n  FAIL window_wide 1.41 (at least 3) - ribbon windows; 1.41, needs at least 3 (1.59 short)\n  pass roof_pitch 0 (at most 3) - a flat roof\n  pass eave_overhang 0 (at most 0.3) - no ornament and no cornice\n",
+ "seconds": 0.01
+}

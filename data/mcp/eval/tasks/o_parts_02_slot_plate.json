@@ -1,0 +1,210 @@
+{
+ "id": "o_parts_02_slot_plate",
+ "category": "parts",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A mounting plate 100 x 60 x 8 from the origin with two adjustment slots right through it for M6 bolts: each slot 6.4 wide and 25 long end to end with round ends, running along X, centred on y 30, the slots' centres at x 30 and x 70.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "notes": "Its reference build uses the Slot command (batch 32D); the task can also be done without it.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "plate with two slots",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     60,
+     8
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 45580.64145963585,
+     "rel": 0.001
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       19.1,
+       30,
+       4
+      ],
+      "tol": 0.05,
+      "count": 1,
+      "label": "round end r 3.2 (half a cylinder, its box centred at x 19.1)"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       40.9,
+       30,
+       4
+      ],
+      "tol": 0.05,
+      "count": 1,
+      "label": "round end r 3.2 (half a cylinder, its box centred at x 40.9)"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       59.1,
+       30,
+       4
+      ],
+      "tol": 0.05,
+      "count": 1,
+      "label": "round end r 3.2 (half a cylinder, its box centred at x 59.1)"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       80.9,
+       30,
+       4
+      ],
+      "tol": 0.05,
+      "count": 1,
+      "label": "round end r 3.2 (half a cylinder, its box centred at x 80.9)"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "size_range": [
+       [
+        18.59,
+        18.61
+       ],
+       [
+        -0.01,
+        0.01
+       ],
+       [
+        7.99,
+        8.01
+       ]
+      ],
+      "count": 4,
+      "label": "straight sides 18.6 long"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 100,60,0 8",
+  "Slot Length=25 Width=6.4 Depth=Through Angle=0",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     30,
+     8
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     70,
+     30,
+     8
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 100,60,0 8",
+  "Slot Length=31.4 Width=6.4 Depth=Through Angle=0",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     30,
+     8
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     70,
+     30,
+     8
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

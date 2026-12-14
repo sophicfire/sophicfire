@@ -1,0 +1,138 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry style, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "retro",
+ "about": {
+  "name": "Retro (1940s)",
+  "name_zh": "复古（1940 年代）",
+  "kind": "style",
+  "group": "periods",
+  "period": "1935-1950",
+  "region": "America and Europe",
+  "aliases": [
+   "retro",
+   "cocktail",
+   "1940s",
+   "复古",
+   "四十年代"
+  ],
+  "summary": "Big gold volumes: thick rolled ribbons tied in a bow, fanned pleats, one stone at the knot, a little off balance.",
+  "summary_zh": "大体积的金：粗的卷筒像丝带打成结，旁边扇形的褶，结上一颗石头，略不对称。",
+  "features": [
+   "thick rolled tubes of metal, like ribbon",
+   "a bow: two loops, one larger",
+   "fanned pleats",
+   "few stones: one at the knot",
+   "heavy and deep"
+  ],
+  "features_zh": [
+   "粗的金属卷筒，像丝带",
+   "蝴蝶结：两个圈，一大一小",
+   "扇形的褶",
+   "石头少：结上一颗",
+   "厚重、立体"
+  ],
+  "principles": [
+   "The gold is the volume: rolls and pleats, polished, little stone.",
+   "A bow or a scroll, drawn large and a little off balance."
+  ],
+  "references": [
+   "American and French cocktail jewellery of the 1940s in rose and yellow gold (period reference)"
+  ],
+  "keywords": [
+   "retro",
+   "cocktail",
+   "bow",
+   "scroll",
+   "rose gold",
+   "复古",
+   "蝴蝶结",
+   "卷筒"
+  ],
+  "related": [
+   "art-deco",
+   "art-nouveau"
+  ],
+  "differs_from": [
+   "against art-deco: big rounded volumes, not flat steps",
+   "against art-nouveau: thick tubes in a bow, deep and heavy, no thin whiplash lines on a smooth enamel face",
+   "against edwardian: heavy, closed, few stones",
+   "against belperron: polished rolled ribbons in a bow with a raised stone; not one matt swelling mass with flush stones"
+  ],
+  "differs_from_zh": [
+   "对装饰艺术：大而圆的体积，不是平的台阶",
+   "对新艺术：粗的卷筒打成结，厚重，没有光滑珐琅面上的细鞭线",
+   "对爱德华：厚重、封闭、石头少",
+   "对 Belperron：抛光的卷筒蝴蝶结、高托的石头；不是哑光鼓起的一整块、平嵌的石头"
+  ],
+  "principles_zh": [
+   "金就是体积：卷筒和褶，抛光，石头少。",
+   "一个蝴蝶结或卷轴，画得大，略不平衡。"
+  ],
+  "typical": [
+   "bow and scroll clips 35-60 mm, cocktail rings with one large stone, chunky bracelets; rolls 2-3 mm thick"
+  ],
+  "typical_zh": [
+   "35–60 毫米的蝴蝶结和卷轴夹、一颗大石的鸡尾酒戒、粗手链；卷筒厚 2–3 毫米"
+  ],
+  "materials": [
+   "14K and 18K rose and yellow gold, polished; synthetic rubies, citrines, aquamarines, small diamonds"
+  ],
+  "materials_zh": [
+   "14K、18K 玫瑰金和黄金，抛光；合成红宝、黄晶、海蓝宝、小钻"
+  ]
+ },
+ "piece": {
+  "metal": "18KR"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "bow",
+    "thickness": 1.0,
+    "size": 0.8
+   },
+   {
+    "move": "centre",
+    "share": 0.3,
+    "setting": "prongs",
+    "prongs": 4,
+    "rise": 0.45,
+    "head": "basket"
+   },
+   {
+    "move": "ribbons",
+    "pattern": "both",
+    "radius": 1.25
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "scroll_share",
+    "min": 0.35,
+    "what": "thick rolled ribbons cover much of the front",
+    "what_zh": "粗卷筒占正面很多"
+   },
+   {
+    "measure": "depth",
+    "min": 2.0,
+    "what": "deep: the metal stands at least 2 mm thick",
+    "what_zh": "立体：金属厚 ≥ 2 毫米"
+   },
+   {
+    "measure": "stone_count",
+    "max": 3,
+    "what": "few stones",
+    "what_zh": "石头少"
+   },
+   {
+    "measure": "straight_share",
+    "max": 0.4,
+    "what": "few flat faces: the metal is rounded",
+    "what_zh": "平面少：金属是圆的"
+   }
+  ]
+ }
+}

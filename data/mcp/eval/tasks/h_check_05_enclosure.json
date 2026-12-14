@@ -1,0 +1,181 @@
+{
+ "id": "h_check_05_enclosure",
+ "category": "product",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "An enclosure for electronics as two separate closed solids: outside 100 x 60 x 40 from the origin, split at z 30 into a base (z 0..30) and a lid (z 30..40). Both are hollow with walls 2 thick all round; the base is open at its top and the lid is open at its bottom.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "label": "base",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     60,
+     30
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 29472,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "min": [
+       2,
+       2,
+       2
+      ],
+      "max": [
+       98,
+       58,
+       2
+      ],
+      "count": 1,
+      "label": "base's inside floor at z 2"
+     }
+    ]
+   },
+   {
+    "label": "lid",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     30
+    ],
+    "size": [
+     100,
+     60,
+     10
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 16992,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "min": [
+       2,
+       2,
+       38
+      ],
+      "max": [
+       98,
+       58,
+       38
+      ],
+      "count": 1,
+      "label": "lid's inside ceiling at z 38"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 100,60,0 30",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "Box 0,0,30 100,60,30 10",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 2,
+     "face": 0
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 100,60,0 40",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 1
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

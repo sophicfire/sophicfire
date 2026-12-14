@@ -1,0 +1,13 @@
+{
+ "id": "pierre-koenig",
+ "hash": "e2dd3a57f6284b6b",
+ "name": "Pierre Koenig",
+ "name_zh": "皮埃尔·柯尼希",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit pierre-koenig: 4 of 4 pass\n  pass window_ratio 0.656 (at least 0.65) - walls almost all glass\n  pass cantilever 1.87 (at least 1.5) - roof and floor cantilevered out\n  pass eave_overhang 1.5 (at least 1.2) - a deep roof overhang\n  pass roof_pitch 0 (at most 2) - a flat roof\n",
+ "seconds": 0
+}

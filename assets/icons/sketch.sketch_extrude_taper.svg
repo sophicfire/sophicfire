@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- sketch.sketch_extrude_taper (DNURBS's own, sketch_1001 cards): a light block narrowing upward: the top face smaller than the base -->
+  <path d="M3 16 L12 20.5 L21 16 L12 11.5 Z" fill="#E4E2DC" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M3 16 L7 7 L12 9.3 L12 20.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M12 20.5 V9.3 L17 7 L21 16 Z" fill="#E4E2DC" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M7 7 L12 9.3 L17 7 L12 4.7 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M12 4.7 V2.5" fill="none" stroke="#1E78D2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1"/>
+</svg>

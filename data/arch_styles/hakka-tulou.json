@@ -1,0 +1,163 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "hakka-tulou",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Hakka tulou",
+    "name_zh": "客家土楼",
+    "period": "12th - 20th century, mostly Ming and Qing",
+    "region": "Western Fujian (Yongding, Nanjing counties)",
+    "summary": "A fortress of rammed earth: a thick ring or square wall of three to five storeys, almost blind outside, timber galleries facing a central courtyard, a deep tiled roof round it all.",
+    "summary_zh": "夯土的堡垒：三到五层高的厚土墙围成圆形或方形，外面几乎不开窗，里面一圈圈木走廊朝向中心院子，一圈大出檐的瓦顶。",
+    "principles": [
+      "Defence and community: a whole clan lives in one ring building with one gate.",
+      "Rammed earth walls over a metre thick at the base, stone foundation; the ground floors have no outside windows, small loopholes higher up.",
+      "Rooms are identical cells round the ring, reached by continuous timber galleries on the court side.",
+      "A continuous tiled roof with a deep overhang protects the earth walls from rain.",
+      "The ancestral hall stands at the centre of the court."
+    ],
+    "architects": [],
+    "keywords": ["tulou", "hakka", "earth building", "rammed earth", "round house", "fujian", "土楼", "客家", "夯土", "圆楼", "方楼", "永定"],
+    "related": ["weiwu", "chinese-courtyard"],
+    "works": [
+      {
+        "name": "Chengqi Lou",
+        "year": "1709",
+        "place": "Yongding, Fujian",
+        "features": ["four concentric rings, the outer one four storeys", "hundreds of rooms off galleries"]
+      },
+      {
+        "name": "Tianluokeng cluster",
+        "year": "1796-1966",
+        "place": "Nanjing County, Fujian",
+        "features": ["one square and four round and oval tulou on a slope"]
+      },
+      {
+        "name": "Zhencheng Lou",
+        "year": "1912",
+        "place": "Yongding, Fujian",
+        "features": ["a round outer ring with a Western-style inner hall"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.4,
+    "typical_height": 2.9,
+    "top_height": 2.9,
+    "wall": 1.2,
+    "window_shape": 1.3
+  },
+  "massing": {
+    "ops": [{"op": "courtyard", "depth": 7}]
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 7
+  },
+  "composition": {
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "base_storeys": 2,
+    "base_window": "none",
+    "window": "punched",
+    "window_ratio": 0.05,
+    "sill": 1.4,
+    "ends": "none",
+    "corners": "solid"
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["tile-rolls"],
+    "_gaps": ["round plan (masses are kept as drawn)", "inner timber galleries on the court side", "single fortified gate"]
+  },
+  "roof": {
+    "type": "hip",
+    "pitch": 26,
+    "overhang": 2.0,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {"name": "rammed earth", "colour": "#b88e62"},
+    "base": {"name": "rammed earth", "colour": "#b08760"},
+    "trim": {"name": "timber", "colour": "#5d4532"},
+    "roof": {"name": "grey tile", "colour": "#4f5253"},
+    "frame": {"name": "timber", "colour": "#4b3829"},
+    "glass": {"name": "dark loophole", "colour": "#2a2420", "transparency": 0.2},
+    "plinth": {"name": "river stone", "colour": "#8f8a80"},
+    "prompt": "Hakka earth fortress, thick ochre rammed earth walls with tiny windows, deep grey tile eaves, terraced green hills"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.5,
+    "plinth_margin": 0.2,
+    "terrain": "slope"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_share",
+        "min": 0.15,
+        "what": "a ring of rooms round a large court (under the wide eaves)",
+        "what_zh": "一圈房间围着大院子（宽檐遮去一圈）"
+      },
+      {
+        "measure": "ring_plan",
+        "min": 0.85,
+        "what": "a round plan",
+        "what_zh": "圆形平面"
+      },
+      {
+        "measure": "storeys",
+        "min": 3,
+        "what": "three storeys or more",
+        "what_zh": "三层或更高"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.1,
+        "what": "few small windows high up",
+        "what_zh": "高处少量小窗"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1,
+        "what": "wide eaves over the earth walls",
+        "what_zh": "宽屋檐护着土墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "round",
+    "storeys": 4,
+    "storeys_min": 3,
+    "storeys_max": 5,
+    "court_share": 0.4,
+    "size_min": 24,
+    "size_max": 70,
+    "what": "a round ring of rooms three to five storeys high round one court",
+    "what_zh": "三到五层的圆环，房间一圈围着一个院子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "small high windows",
+        "shape": "square",
+        "size": 0.6,
+        "spacing": 4,
+        "wall": 1.0,
+        "levels": "upper"
+      },
+      {
+        "op": "deep_eaves",
+        "name": "deep eaves round the ring",
+        "depth": 1.5
+      }
+    ]
+  }
+}

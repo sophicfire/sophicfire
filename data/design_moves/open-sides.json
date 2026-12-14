@@ -1,0 +1,134 @@
+{
+  "id": "open-sides",
+  "index": 89,
+  "name": "Open on every side",
+  "name_zh": "四面开敞：外圈没有墙",
+  "what_zh": "外圈只有柱、楼板边、栏杆或一把大屋顶，没有墙也没有玻璃，人从任何一边进来。",
+  "found_by": {
+    "effect": [
+      "大屋顶直接落在柱子上",
+      "四面没有墙",
+      "每层一圈开敞走廊",
+      "a big roof on columns with no walls",
+      "open on every side"
+    ],
+    "situation": [
+      "集市棚、农贸市场",
+      "热带公园亭",
+      "多层市政市场",
+      "a market hall",
+      "a park shelter in a hot climate"
+    ],
+    "problem": [
+      "遮雨遮阳又四面通风",
+      "四面进人",
+      "shade and rain cover with air from every side"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "pavilion",
+      "low",
+      "public"
+    ],
+    "storeys": [
+      1,
+      5
+    ],
+    "climate": [
+      "hot",
+      "hot-humid",
+      "temperate"
+    ],
+    "site": [
+      "any",
+      "village",
+      "urban"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "composition.window": "open"
+      }
+    },
+    {
+      "op": "thin_roof_slab",
+      "overhang": [
+        1,
+        3
+      ],
+      "thickness": [
+        0.2,
+        0.4
+      ],
+      "spacing": [
+        4,
+        8
+      ],
+      "column": [
+        0.15,
+        0.3
+      ]
+    }
+  ],
+  "check": [
+    {
+      "measure": "open_sides",
+      "min": 3,
+      "what": "no walls on three sides or more",
+      "what_zh": "三面以上没有墙"
+    },
+    {
+      "measure": "columns",
+      "min": 4,
+      "what": "the roof stands on columns",
+      "what_zh": "屋顶落在柱上"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Tepoztlán Market",
+      "architects": "Laboratorio Regional de Arquitectura, Ramírez Suárez Arquitectos",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1034254/tepoztlan-market-laboratorio-regional-de-arquitectura-plus-ramirez-suarez-arquitectos",
+      "learned": "Four to five storeys of open stall galleries round a tall hall."
+    },
+    {
+      "name": "Missillac Market Hall",
+      "architects": "LAUS architectes",
+      "year": 2023,
+      "url": "https://www.archdaily.com/1030743/missillac-market-hall-laus-architectes",
+      "learned": "A timber market roof on crossed columns, no walls."
+    },
+    {
+      "name": "Xiafu Farmers' Market",
+      "architects": "Xiang Architects",
+      "year": 2018,
+      "url": "https://www.archdaily.com/912100/xiafu-farmers-market-bengo-studio",
+      "learned": "Tile roofs floating on slim steel columns over open stalls."
+    },
+    {
+      "name": "People Pavilion, Elevated Ground",
+      "architects": "sp/n, nerd studio",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1017495/people-pavilion-elevated-ground-sp-n",
+      "learned": "Only some fifty slim posts and benches under a sagging roof."
+    },
+    {
+      "name": "Grotto Observation Park Pavilion",
+      "architects": "RAD+ar (Research Artistic Design + architecture)",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1188282/grotto-observation-park-pavilion-rad-plus-ar-research-artistic-design-plus-architecture",
+      "learned": "Three shifted floors, open all round."
+    },
+    {
+      "name": "Chaka Salt Lake Tourist Railway Station",
+      "architects": "THAD SUP Atelier",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1037244/chaka-salt-lake-tourist-railway-station-thad-sup-atelier",
+      "learned": "Platforms open on every side under a big shell."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+ "_note": "Languages (docs/commands/languages.md): Language picks the interface's language, used from the next start (also Settings > General > Language). DNURBS's own.",
+ "commands": [
+  {"id": "tools.language", "name": "Language", "status": "done"}
+ ]
+}

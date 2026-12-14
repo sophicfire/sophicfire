@@ -1,0 +1,524 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "X": [
+     {
+      "n": 0
+     }
+    ],
+    "Y": [
+     {
+      "n": 0
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet_at"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "vec.plane.xy",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "sheet_plane"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "srf.plane",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 20
+     }
+    ],
+    "Width": [
+     {
+      "n": 30
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "mesh.from_brep",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Density": [
+     {
+      "i": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "sheet_mesh"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "mesh.triangle_split",
+   "x": 1040,
+   "y": 0,
+   "values": {
+    "Level": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "fine"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "mesh.weld",
+   "x": 1300,
+   "y": 0,
+   "values": {
+    "Tolerance": [
+     {
+      "n": 0.01
+     }
+    ]
+   },
+   "props": {
+    "name": "welded"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 458,
+   "values": {
+    "Max": [
+     {
+      "n": 5
+     }
+    ],
+    "Min": [
+     {
+      "n": -5
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "gravity"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "vec.z",
+   "x": 260,
+   "y": 458,
+   "props": {
+    "name": "down"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "vec.reverse",
+   "x": 520,
+   "y": 458,
+   "props": {
+    "name": "down_r"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "phys.load",
+   "x": 1560,
+   "y": 308,
+   "props": {
+    "name": "weight"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "slider",
+   "x": 0,
+   "y": 608,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.5
+     }
+    ]
+   },
+   "props": {
+    "name": "spacing"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "slider",
+   "x": 0,
+   "y": 758,
+   "values": {
+    "Max": [
+     {
+      "n": 100
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "tension"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "phys.meshsprings",
+   "x": 1560,
+   "y": 458,
+   "props": {
+    "name": "springs"
+   }
+  },
+  {
+   "id": 14,
+   "kind": "point",
+   "x": 0,
+   "y": 908,
+   "values": {
+    "X": [
+     {
+      "n": -15
+     },
+     {
+      "n": 15
+     }
+    ],
+    "Y": [
+     {
+      "n": -10
+     }
+    ],
+    "Z": [
+     {
+      "n": 8
+     },
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "anchor_a"
+   }
+  },
+  {
+   "id": 15,
+   "kind": "point",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "X": [
+     {
+      "n": -15
+     },
+     {
+      "n": 15
+     }
+    ],
+    "Y": [
+     {
+      "n": 10
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     },
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "anchor_b"
+   }
+  },
+  {
+   "id": 16,
+   "kind": "crv.line",
+   "x": 260,
+   "y": 608,
+   "props": {
+    "name": "anchor_lines"
+   }
+  },
+  {
+   "id": 17,
+   "kind": "tree.merge",
+   "x": 260,
+   "y": 758,
+   "props": {
+    "name": "anchor_pts"
+   }
+  },
+  {
+   "id": 18,
+   "kind": "phys.snap",
+   "x": 1820,
+   "y": 308,
+   "values": {
+    "Strength": [
+     {
+      "n": 1000
+     }
+    ]
+   },
+   "mods": {
+    "in": {
+     "Targets": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "snap"
+   }
+  },
+  {
+   "id": 19,
+   "kind": "phys.solver",
+   "x": 2080,
+   "y": 1366,
+   "mods": {
+    "in": {
+     "Goals": [
+      "flatten"
+     ],
+     "Goals 2": [
+      "flatten"
+     ],
+     "Goals 3": [
+      "flatten"
+     ],
+     "Goals 4": [
+      "flatten"
+     ]
+    }
+   },
+   "props": {
+    "name": "solver"
+   }
+  },
+  {
+   "id": 20,
+   "kind": "phys.show",
+   "x": 1560,
+   "y": 1666,
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 2,
+   "in": "Origin"
+  },
+  {
+   "from": 2,
+   "out": "Plane",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 3,
+   "out": "Surface",
+   "to": 4,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Mesh",
+   "to": 5,
+   "in": "Mesh"
+  },
+  {
+   "from": 5,
+   "out": "Mesh",
+   "to": 6,
+   "in": "Mesh"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "Factor"
+  },
+  {
+   "from": 8,
+   "out": "Vector",
+   "to": 9,
+   "in": "Vector"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 10,
+   "in": "Points"
+  },
+  {
+   "from": 9,
+   "out": "Vector",
+   "to": 10,
+   "in": "Force"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 13,
+   "in": "Mesh"
+  },
+  {
+   "from": 11,
+   "out": "Value",
+   "to": 13,
+   "in": "Factor"
+  },
+  {
+   "from": 12,
+   "out": "Value",
+   "to": 13,
+   "in": "Strength"
+  },
+  {
+   "from": 14,
+   "out": "Point",
+   "to": 16,
+   "in": "Start"
+  },
+  {
+   "from": 15,
+   "out": "Point",
+   "to": 16,
+   "in": "End"
+  },
+  {
+   "from": 14,
+   "out": "Point",
+   "to": 17,
+   "in": "A"
+  },
+  {
+   "from": 15,
+   "out": "Point",
+   "to": 17,
+   "in": "B"
+  },
+  {
+   "from": 13,
+   "out": "Corners",
+   "to": 18,
+   "in": "Point"
+  },
+  {
+   "from": 17,
+   "out": "Tree",
+   "to": 18,
+   "in": "Targets"
+  },
+  {
+   "from": 10,
+   "out": "Goal",
+   "to": 19,
+   "in": "Goals"
+  },
+  {
+   "from": 13,
+   "out": "Goals",
+   "to": 19,
+   "in": "Goals 2"
+  },
+  {
+   "from": 18,
+   "out": "Goal",
+   "to": 19,
+   "in": "Goals 3"
+  },
+  {
+   "from": 6,
+   "out": "Mesh",
+   "to": 20,
+   "in": "Geometry"
+  },
+  {
+   "from": 20,
+   "out": "Goal",
+   "to": 19,
+   "in": "Goals 4"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Mesh",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "A surface (a 30 x 20 sheet stands in) meshed and split into triangles (3 levels), welded.",
+   "colour": "#b0c8e0"
+  },
+  {
+   "name": "Goals",
+   "members": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+   "note": "Gravity down on every point; every edge a spring with rest 0.5 of its length, strength 10; the mesh corners pulled to the nearest end of two anchor lines (two ends high, two low).",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Solve",
+   "members": [20, 19],
+   "note": "A saddle-like membrane under tension and gravity.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

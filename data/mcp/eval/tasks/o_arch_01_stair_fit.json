@@ -1,0 +1,140 @@
+{
+ "id": "o_arch_01_stair_fit",
+ "category": "architecture",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A straight stair from the floor (z 0) up to a landing at z 2800, climbing along +Y from y 0, 1000 wide (x 0..1000): every step a separate closed box exactly one riser high and exactly one tread (going) deep along Y (each box starts in Y where the one below ends, so they do not overlap in plan), all risers equal and between 160 and 180, every tread (going) between 260 and 300, each step resting on the one below (touching, not overlapping) and the top step's upper face at z 2800.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "bbox": {
+   "min_range": [
+    [
+     -0.05,
+     0.05
+    ],
+    [
+     -0.05,
+     0.05
+    ],
+    [
+     -0.05,
+     0.05
+    ]
+   ],
+   "max_range": [
+    [
+     999.95,
+     1000.05
+    ],
+    null,
+    [
+     2799.95,
+     2800.05
+    ]
+   ],
+   "tol": 0.05
+  },
+  "kinds": {
+   "Brep": [
+    16,
+    17
+   ]
+  },
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "closed": true,
+     "size_range": [
+      [
+       999.95,
+       1000.05
+      ],
+      [
+       260,
+       300.01
+      ],
+      [
+       160,
+       180.01
+      ]
+     ]
+    },
+    "count": [
+     16,
+     17
+    ],
+    "label": "every step 1000 wide, going 260..300, riser 160..180"
+   }
+  ],
+  "gaps": [
+   {
+    "label": "each step rests on the one below",
+    "a": {
+     "kind": "Brep"
+    },
+    "b": {
+     "kind": "Brep"
+    },
+    "state": "touch",
+    "count": [
+     15,
+     null
+    ]
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 0,0,0 1000,280,0 175",
+  "Box 0,280,175 1000,560,175 175",
+  "Box 0,560,350 1000,840,350 175",
+  "Box 0,840,525 1000,1120,525 175",
+  "Box 0,1120,700 1000,1400,700 175",
+  "Box 0,1400,875 1000,1680,875 175",
+  "Box 0,1680,1050 1000,1960,1050 175",
+  "Box 0,1960,1225 1000,2240,1225 175",
+  "Box 0,2240,1400 1000,2520,1400 175",
+  "Box 0,2520,1575 1000,2800,1575 175",
+  "Box 0,2800,1750 1000,3080,1750 175",
+  "Box 0,3080,1925 1000,3360,1925 175",
+  "Box 0,3360,2100 1000,3640,2100 175",
+  "Box 0,3640,2275 1000,3920,2275 175",
+  "Box 0,3920,2450 1000,4200,2450 175",
+  "Box 0,4200,2625 1000,4480,2625 175"
+ ],
+ "wrong": [
+  "Box 0,0,0 1000,250,0 175",
+  "Box 0,250,175 1000,500,175 175",
+  "Box 0,500,350 1000,750,350 175",
+  "Box 0,750,525 1000,1000,525 175",
+  "Box 0,1000,700 1000,1250,700 175",
+  "Box 0,1250,875 1000,1500,875 175",
+  "Box 0,1500,1050 1000,1750,1050 175",
+  "Box 0,1750,1225 1000,2000,1225 175",
+  "Box 0,2000,1400 1000,2250,1400 175",
+  "Box 0,2250,1575 1000,2500,1575 175",
+  "Box 0,2500,1750 1000,2750,1750 175",
+  "Box 0,2750,1925 1000,3000,1925 175",
+  "Box 0,3000,2100 1000,3250,2100 175",
+  "Box 0,3250,2275 1000,3500,2275 175",
+  "Box 0,3500,2450 1000,3750,2450 175",
+  "Box 0,3750,2625 1000,4000,2625 175"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "const rise = 2800 / 16, going = 280;\nfor (let i = 0; i < 16; i++) dn.box([0, i * going, i * rise], [1000, (i + 1) * going, (i + 1) * rise]);\nreturn {risers: 16, rise: rise};"
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DupEdge: a light grey surface; one of its edges copied off as a blue curve, set a little apart -->
+  <path d="M3 14 C8 11 14 15 21 11 L18 20 C13 22.5 8 19 4 21 Z" fill="#D9DCE1" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M3 8 C8 5 14 9 21 5" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 9.5 V12" fill="none" stroke="#2B2F36" stroke-width="1" stroke-dasharray="1.2 1.2"/>
+</svg>

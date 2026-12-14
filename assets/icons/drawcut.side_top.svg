@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.side_top (card DCUT-3): Side Top: the rims at the face rounded (red, top) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <path d="M3 5 L8 5 L8 16 L16 16 L16 5 L21 5 L21 20 L3 20 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 5 Q8 5 8 7.5 M16 7.5 Q16 5 18.5 5" fill="none" stroke="#E8472B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ArrayHole (seen from above): two rows of three holes, the first ink (the one picked), the rest blue -->
+  <rect x="2" y="5" width="20" height="14" rx="1.6" fill="#E8ECF1" stroke="#2B2F36" stroke-width="1.3"/>
+  <circle cx="6.5" cy="9.2" r="2" fill="#2B2F36"/>
+  <circle cx="12" cy="9.2" r="2" fill="#1F6FEB"/>
+  <circle cx="17.5" cy="9.2" r="2" fill="#1F6FEB"/>
+  <circle cx="6.5" cy="14.8" r="2" fill="#1F6FEB"/>
+  <circle cx="12" cy="14.8" r="2" fill="#1F6FEB"/>
+  <circle cx="17.5" cy="14.8" r="2" fill="#1F6FEB"/>
+</svg>

@@ -1,0 +1,15 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Ellipse, Deformable: a blue ellipse inside a dashed ink control polygon of white control points -->
+  <path d="M12 3.5 L20 6 L22.5 12 L20 18 L12 20.5 L4 18 L1.5 12 L4 6 Z" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1.6 1.6" fill="none"/>
+  <ellipse cx="12" cy="12" rx="8.5" ry="5.8" stroke="#1F6FEB" stroke-width="2" fill="none"/>
+  <rect x="10.4" y="1.9" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="18.4" y="4.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="20.9" y="10.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="18.4" y="16.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="10.4" y="18.9" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="2.4" y="16.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="-0.1" y="10.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="2.4" y="4.4" width="3.2" height="3.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

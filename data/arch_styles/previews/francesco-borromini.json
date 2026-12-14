@@ -1,0 +1,13 @@
+{
+ "id": "francesco-borromini",
+ "hash": "5d3ef4155a010a85",
+ "name": "Francesco Borromini",
+ "name_zh": "弗朗切斯科·博罗米尼",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit francesco-borromini: 4 of 4 pass\n  pass skew_share 0.661 (at least 0.3) - walls rippling off the axes\n  pass opening_variety 1.02 (at least 0.8) - openings of many sizes\n  pass plinth_height 0.6 (at least 0.5) - on a base\n  pass window_ratio 0.315 (at most 0.35) - more wall than window\n",
+ "seconds": 0.029999999999999999
+}

@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelLight: an ink arrow; a yellow light bulb with an ink screw base and short rays -->
+  <path d="M16 2.5 C12.6 2.5 10.6 5 10.6 7.6 C10.6 9.6 12 10.8 12.8 12 V13.5 H19.2 V12 C20 10.8 21.4 9.6 21.4 7.6 C21.4 5 19.4 2.5 16 2.5 Z" fill="#F2C200" fill-opacity="0.45" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13.2 15.2 H18.8 M13.8 16.9 H18.2" stroke="#2B2F36" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M8.6 3.4 L9.8 4.2 M23.4 3.4 L22.2 4.2 M8.4 8.2 H9.6 M23.6 8.2 H22.4" stroke="#F2C200" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

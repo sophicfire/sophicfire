@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PackageManager: an open box, its flaps up -->
+  <path d="M4.5 10.5 H19.5 V20.5 H4.5 Z" fill="#E8A93A" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M4.5 10.5 L2.5 6.5 H9.5 L11 10.5 M19.5 10.5 L21.5 6.5 H14.5 L13 10.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M9.5 14.5 H14.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+</svg>

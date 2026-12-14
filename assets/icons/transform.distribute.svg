@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Distribute: three green blocks evenly apart; two ink double arrows below mark the equal spacing -->
+  <rect x="2" y="4" width="5" height="9" fill="#BFE6CF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <rect x="9.5" y="4" width="5" height="9" fill="#BFE6CF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <rect x="17" y="4" width="5" height="9" fill="#BFE6CF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <path d="M4.5 18 H12 M12 18 H19.5 M4.5 15.5 V20.5 M12 15.5 V20.5 M19.5 15.5 V20.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M6.8 16.6 L5 18 L6.8 19.4 M9.7 16.6 L11.5 18 L9.7 19.4 M14.3 16.6 L12.5 18 L14.3 19.4 M17.2 16.6 L19 18 L17.2 19.4" fill="none" stroke="#2B2F36" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

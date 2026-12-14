@@ -1,0 +1,128 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "node_tool",
+ "id": "tool-flowontoband",
+ "name": "Flow onto a band",
+ "name_zh": "流动到环上",
+ "category": "Node tools",
+ "category_zh": "节点工具",
+ "tags": [
+  "tool",
+  "工具",
+  "FlowOntoBand"
+ ],
+ "description": "Flows the picked straight design onto a ring, bangle or Moebius band.",
+ "description_zh": "",
+ "thumbnail": "",
+ "author": "Sophicfire (card 66N-1)",
+ "source": "saved from the node editor as a tool (card 71F)",
+ "payload": {
+  "tool": {
+   "format": "sophicfire-node-tool",
+   "version": 1,
+   "command": "FlowOntoBand",
+   "name": "Flow onto a band",
+   "name_zh": "流动到环上",
+   "description": "Flows the picked straight design onto a ring, bangle or Moebius band.",
+   "description_zh": "",
+   "icon": "generated",
+   "menu": "",
+   "toolbar": false,
+   "live": false,
+   "author": "Sophicfire (card 66N-1)",
+   "inputs": [
+    {
+     "kind": "geometry",
+     "node": 2,
+     "name": "Design",
+     "label": "Design"
+    },
+    {
+     "kind": "choice",
+     "node": 1,
+     "port": "Onto",
+     "name": "Onto",
+     "label": "Onto",
+     "default": "Ring",
+     "choices": [
+      "Ring",
+      "Bangle",
+      "Mobius",
+      "Curve",
+      "Surface"
+     ],
+     "values": [
+      "Ring",
+      "Bangle",
+      "Mobius",
+      "Curve",
+      "Surface"
+     ]
+    },
+    {
+     "kind": "number",
+     "node": 3,
+     "name": "Diameter",
+     "label": "Diameter",
+     "default": "0"
+    }
+   ],
+   "graph": {
+    "format": "dnurbs-nodes",
+    "version": 3,
+    "lengths": "model",
+    "nodes": [
+     {
+      "id": 1,
+      "kind": "wrap.onto",
+      "x": 600,
+      "y": 0
+     },
+     {
+      "id": 2,
+      "kind": "model.pick",
+      "x": 0,
+      "y": 0,
+      "preview": false,
+      "props": {
+       "name": "Design"
+      }
+     },
+     {
+      "id": 3,
+      "kind": "number",
+      "x": 0,
+      "y": 100,
+      "preview": false,
+      "values": {
+       "Value": [
+        {
+         "n": 0
+        }
+       ]
+      },
+      "props": {
+       "name": "Diameter"
+      }
+     }
+    ],
+    "links": [
+     {
+      "from": 2,
+      "out": "Geometry",
+      "to": 1,
+      "in": "Design"
+     },
+     {
+      "from": 3,
+      "out": "Value",
+      "to": 1,
+      "in": "Diameter"
+     }
+    ],
+    "groups": []
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelVolumePipe: a light blue see-through pipe lying across (end rings dashed at the back), its dashed centre curve, a small ink box inside it -->
+  <path d="M4 7 H20 A2.6 5 0 0 1 20 17 H4" fill="#EAF2FF" stroke="#1F6FEB" stroke-width="1.6" stroke-linejoin="round"/>
+  <ellipse cx="4" cy="12" rx="2.6" ry="5" fill="#EAF2FF" stroke="#1F6FEB" stroke-width="1.6"/>
+  <path d="M20 7 A2.6 5 0 0 0 20 17" fill="none" stroke="#1F6FEB" stroke-width="1" stroke-dasharray="1.6 1.1"/>
+  <path d="M4 12 H21" stroke="#2B2F36" stroke-width="0.9" stroke-dasharray="1.6 1.1"/>
+  <path d="M10 10.5 L12.5 9.3 L15 10.5 V13.4 L12.5 14.6 L10 13.4 Z M10 10.5 L12.5 11.7 L15 10.5 M12.5 11.7 V14.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+</svg>

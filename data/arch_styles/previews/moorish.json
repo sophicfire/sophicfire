@@ -1,0 +1,13 @@
+{
+ "id": "moorish",
+ "hash": "4faf0ded58cc57bd",
+ "name": "Moorish",
+ "name_zh": "摩尔",
+ "mass": "slab",
+ "made": true,
+ "passed": 0,
+ "total": 0,
+ "misses": [],
+ "fit": "the style lists no recognition criteria (recognition.criteria)",
+ "seconds": 0.01
+}

@@ -1,0 +1,48 @@
+{
+  "_note": "Card 49A seed style: a child of classical, written as its differences only (the inheritance proof). The full library is 49C.",
+  "id": "beaux-arts",
+  "parent": "classical",
+  "about": {
+    "name": "Beaux-Arts (mansard)",
+    "name_zh": "布杂（孟莎顶）",
+    "period": "1850-1920",
+    "region": "France, and city centres everywhere",
+    "summary": "Classical, grander: a two-storey base, a deeper cornice and a steep mansard roof with its attic.",
+    "summary_zh": "更隆重的古典：两层的基座、更深的檐口、陡的孟莎屋顶。",
+    "principles": [
+      "Everything classical, scaled up for the city: a base two storeys high.",
+      "A steep mansard roof holds the top storey; the cornice is deep."
+    ],
+    "keywords": ["beaux-arts", "beaux arts", "mansard", "haussmann", "布杂", "孟莎", "巴黎"],
+    "related": ["classical", "second-empire", "neoclassical"],
+    "architects": ["Charles Garnier", "Henri Labrouste", "Charles Follen McKim", "Richard Morris Hunt", "Carrere and Hastings", "Paul Philippe Cret"],
+    "works": [
+      {"name": "Palais Garnier (Paris Opera)", "year": "1861-1875", "place": "Paris, France",
+       "features": ["a loggia of paired columns over an arcaded base", "a green copper dome and gilded figures", "a grand stair at the heart of the plan"]},
+      {"name": "New York Public Library", "year": "1902-1911", "place": "New York, USA",
+       "features": ["a white marble front of paired Corinthian columns and arches", "terraces and stairs to the avenue"],
+       "overrides": {"roof": {"type": "flat", "parapet": 1.0}}},
+      {"name": "Haussmann apartment blocks", "year": "1853-1870", "place": "Paris, France",
+       "features": ["a two-storey base", "continuous iron balconies on the second and fifth floors", "a zinc mansard storey"],
+       "overrides": {"elements": {"balconies": "alternate"}}}
+    ],
+    "sources": ["General architectural history surveys on the Ecole des Beaux-Arts (principles only, in our own words)."]
+  },
+  "composition": {
+    "base_storeys": 2,
+    "cornice": 1.2
+  },
+  "elements": {
+    "list": ["corinthian", "entablature", "pediment", "cornice", "string-course", "balustrade", "quoins", "window-surround"]
+  },
+  "roof": {
+    "edge": "coping",
+    "edge_depth": 0.12,
+    "type": "mansard",
+    "pitch": 30,
+    "overhang": 0.4
+  },
+  "materials": {
+    "roof": {"name": "zinc and slate", "colour": "#5f6a73"}
+  }
+}

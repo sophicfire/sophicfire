@@ -1,0 +1,166 @@
+{
+ "id": "a_hard_07_core_drum_mirror",
+ "judgement": true,
+ "setup": [
+  "Box 0,0,0 40000,20000,0 1000",
+  "Cylinder 10000,10000,1000 3000 6000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "Cylinder 10000,10000,-100 1500 7200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 4
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "prompt": "The model holds a podium slab 40000 x 20000 x 1000 from the origin with a round drum (radius 3000, 6000 high) standing on it at x 10000, y 10000, and a shaft (radius 1500) bored through the drum and the slab. Add the same drum with its shaft at the mirror position across the slab's middle (x 30000, y 10000), so the part is symmetric about the plane x = 20000. It stays one closed solid.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "slab with two drums and shafts",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     40000,
+     20000,
+     7000
+    ],
+    "tol": 1,
+    "volume": {
+     "value": 1040331837999.6193,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "label": "drum at x 10000",
+      "type": "cylinder",
+      "radius": {
+       "value": 3000,
+       "tol": 1
+      },
+      "center": [
+       10000,
+       10000,
+       null
+      ],
+      "tol": 5
+     },
+     {
+      "label": "drum at x 30000",
+      "type": "cylinder",
+      "radius": {
+       "value": 3000,
+       "tol": 1
+      },
+      "center": [
+       30000,
+       10000,
+       null
+      ],
+      "tol": 5
+     },
+     {
+      "label": "shaft at x 30000",
+      "type": "cylinder",
+      "radius": {
+       "value": 1500,
+       "tol": 1
+      },
+      "center": [
+       30000,
+       10000,
+       null
+      ],
+      "tol": 5
+     }
+    ]
+   }
+  ],
+  "symmetry": [
+   {
+    "label": "symmetric about x = 20000",
+    "of": {
+     "kind": "Brep"
+    },
+    "plane": "x",
+    "deviation": [
+     0,
+     5
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 30000,10000,1000 3000 6000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5,
+     6
+    ]
+   }
+  },
+  "BooleanUnion",
+  "Cylinder 30000,10000,-100 1500 7200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 8
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

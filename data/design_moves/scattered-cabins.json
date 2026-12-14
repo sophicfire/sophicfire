@@ -1,0 +1,88 @@
+{
+  "id": "scattered-cabins",
+  "index": 41,
+  "name": "One cabin, scattered",
+  "name_zh": "同一小屋散放",
+  "what": "Places three to five identical small buildings far apart across a site, each turned a little to its own view.",
+  "what_zh": "同一种小屋或旧房在坡上、田里散开放，各转一个角度，彼此相距远大于自身。",
+  "found_by": {
+    "effect": [
+      "三座一样的小屋散在巨石之间",
+      "田野里三栋白墙农房各自一块大屋顶",
+      "几间小木屋各朝各的景",
+      "identical cabins scattered across a hillside",
+      "small huts each turned to its own view"
+    ],
+    "situation": [
+      "山地庄园、营地",
+      "乡村书店、民宿",
+      "a hillside estate or a camp",
+      "a village guesthouse or bookshop in old farmhouses"
+    ],
+    "problem": [
+      "多间客房不想合成一栋楼",
+      "每间有自己的景",
+      "rooms that should not be one building",
+      "every room its own view and privacy"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "cluster",
+      "house",
+      "pavilion"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "any",
+      "cold"
+    ],
+    "site": [
+      "slope",
+      "village",
+      "forest"
+    ]
+  },
+  "steps": [],
+  "fixed": [
+    "每间完全一样",
+    "every cabin the same"
+  ],
+  "pairs_with": [
+    "low-stilts",
+    "umbrella-roof"
+  ],
+  "conflicts_with": [
+    "long-building-segments"
+  ],
+  "check": [],
+  "status": "needs_op",
+  "missing": [
+    {
+      "op": "repeat_unit",
+      "what": "one unit repeated n times by a rule: scattered (spacing, turn, follow the terrain), stepping down, in groups, along a line",
+      "cases": 5
+    }
+  ],
+  "workaround": "Make one cabin, then Copy it and Rotate each copy a little (or write a layout with each cabin and its turn); apply the same style to all of them.",
+  "workaround_zh": "先做一间，Copy 后每个 Rotate 一点（或逐个写 layout，带 rotate）；全部用同一个风格。",
+  "cases": [
+    {
+      "name": "Mountain Shelters",
+      "architects": "Filipe Pina",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1036884/mountain-shelters-filipe-pina",
+      "learned": "Three identical cabins among boulders, each turned toward its own view."
+    },
+    {
+      "name": "Librairie Avant-garde in Shangri-La",
+      "architects": "Zhaoyang Architects",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1027841/librairie-avant-grade-in-shangri-la-zhaoyang-architects",
+      "learned": "Three old farmhouses far apart in a field, one roof idea for all."
+    }
+  ]
+}

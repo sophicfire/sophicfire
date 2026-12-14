@@ -1,0 +1,139 @@
+{
+ "id": "im_03_moulding",
+ "category": "image",
+ "source": "card 35L-D (docs/commands/ai_modeling_logic.md); original: b27_18_moulding",
+ "prompt": "The image {IMAGES}/im_03_moulding.png shows an object, rendered by DNURBS. It is 2000 long. Rebuild it in DNURBS (units: the model's, millimetres). First read the image and submit your plan with the plan tool as steps by level (relations, masses, details, commands: get_guide logic), then build it as planned; check each level against the image if you like (view_proportions, reference_image). Keep all four levels in the plan, the details level too: write {\"level\": \"details\", \"what\": \"none\"} when the object has none. Judged: the plan (all four levels, in order, given before the build; each mass's forming method); the length you are given; the overall proportions of the model's box; how many separate solids it is (one per mass the image shows); the holes through it; how far its surface lies from the original's. The image was drawn by DNURBS in its Perspective view (800 x 578 px) with the camera eye [2914.703, -3043.525, 1753.233], target [1000, 20, 30], lens 50: set_camera with it, then reference_image op=overlay and view_proportions image= compare the image with your model.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "image": {
+  "from": "b27_18_moulding",
+  "view": "Perspective",
+  "known": {
+   "what": "length",
+   "axis": "x",
+   "value": 2000
+  },
+  "original": {
+   "size": [
+    2000,
+    40,
+    60
+   ],
+   "masses": 1,
+   "holes": 0,
+   "openings": 2
+  },
+  "points": "im_03_moulding.points.json",
+  "file": "im_03_moulding.png",
+  "camera": {
+   "eye": [
+    2914.703,
+    -3043.525,
+    1753.233
+   ],
+   "target": [
+    1000.0,
+    20.0,
+    30.0
+   ],
+   "lens": 50
+  }
+ },
+ "expect": {
+  "plan": {
+   "masses": [
+    {
+     "label": "moulding",
+     "methods": [
+      "sweep",
+      "extrude"
+     ]
+    }
+   ]
+  },
+  "image_model": {
+   "masses": [
+    1,
+    1
+   ],
+   "holes": [
+    0,
+    0
+   ],
+   "deviation": {
+    "mean": 0.006,
+    "p90": 0.015
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "plan",
+   "args": {
+    "steps": [
+     {
+      "level": "relations",
+      "what": "a long straight bar of one rectangular section, about 30 times as long as it is high"
+     },
+     {
+      "level": "masses",
+      "what": "sweep the section along a straight rail",
+      "name": "moulding",
+      "params": {
+       "★rail": "a line 2000 long",
+       "section": "40 x 60"
+      },
+      "why": "a different rail or section is one curve"
+     },
+     {
+      "level": "details",
+      "what": "none"
+     },
+     {
+      "level": "commands",
+      "what": "Line, Polyline section, Sweep1"
+     }
+    ]
+   }
+  },
+  "Line 0,0,0 2000,0,0",
+  "Polyline 0,0,0 0,40,0 0,40,60 0,0,60 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Sweep1",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [],
+    "mode": "none"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "object": {
+     "id": 2
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

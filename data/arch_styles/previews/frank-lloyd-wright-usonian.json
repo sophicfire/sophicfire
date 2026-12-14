@@ -1,0 +1,13 @@
+{
+ "id": "frank-lloyd-wright-usonian",
+ "hash": "d8f8b979ddec1d0d",
+ "name": "Frank Lloyd Wright, Usonian period (one-storey houses)",
+ "name_zh": "弗兰克·劳埃德·赖特美国风时期（单层住宅）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit frank-lloyd-wright-usonian: 5 of 5 pass\n  pass eave_overhang 0.9 (at least 0.8) - the flat roof cantilevers far out\n  pass roof_pitch 0 (at most 3) - a flat roof\n  pass window_wide 17.3 (at least 3) - long clerestory bands\n  pass plinth_height 0 (at most 0.2) - on the ground, no base\n  pass window_ratio 0.254 (at least 0.25) - glass doors to the garden\n",
+ "seconds": 0.01
+}

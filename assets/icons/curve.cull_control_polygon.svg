@@ -1,0 +1,15 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- CullControlPolygon: a control net over a dome: the front half's lines and points dark ink, the back half's pale -->
+  <path d="M3 17 Q12 2 21 17" fill="none" stroke="#0E9AA7" stroke-width="1.6"/>
+  <path d="M5 9 L12 5 L19 9" fill="none" stroke="#C3C7CE" stroke-width="1" stroke-dasharray="1.4 1.2"/>
+  <path d="M3 17 L7 13 L12 11 L17 13 L21 17 M7 13 L5 9 M12 11 L12 5 M17 13 L19 9" fill="none" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="3.9" y="7.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#C3C7CE" stroke-width="1"/>
+  <rect x="10.9" y="3.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#C3C7CE" stroke-width="1"/>
+  <rect x="17.9" y="7.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#C3C7CE" stroke-width="1"/>
+  <rect x="5.9" y="11.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <rect x="10.9" y="9.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <rect x="15.9" y="11.9" width="2.2" height="2.2" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <path d="M2 21 L22 21" stroke="#2B2F36" stroke-width="1.2"/>
+</svg>

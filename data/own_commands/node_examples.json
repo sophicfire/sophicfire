@@ -1,0 +1,14 @@
+{
+  "_note": "Card 40E (docs/commands/batch40_plan.md, docs/commands/nodes.md): NodeExamples opens the node example library (data/node_examples, our own graphs, one or more per node category, each with comment frames). On the node editor toolbar and in the Help menu; the node editor's Templates menu opens it too.",
+  "commands": [
+    {"id": "tools.node_examples", "name": "NodeExamples", "status": "done"}
+  ],
+  "buttons": {
+    "tb.grasshopper": [
+      {"left": "tools.node_examples", "label": "Node Examples"}
+    ]
+  },
+  "menu_items": [
+    {"menu": "menu.help", "name": "NodeExamples", "label": "Node Examples", "separator_before": true}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+ "_note": "Layout templates (docs/commands/layouts_details.md, 修正：模版): the page shown saved as a template for NewLayout Template=. DNURBS's own.",
+ "commands": [
+  {"id": "view.save_layout_template", "name": "SaveLayoutTemplate", "status": "done"}
+ ]
+}

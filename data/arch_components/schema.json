@@ -1,0 +1,603 @@
+{
+  "_note": "Card 50A (docs/commands/components.md, docs/commands/batch50_components.md): the format of a component type. One file per type in data/arch_components/ (this file is the format, not a type). A type is data: what the component is, its type parameters with their defaults, which of them an instance may set for itself, and the recipe: which of DNURBS's own modelling functions makes it (a builder below) and what each of the builder's arguments is (a parameter, written \"$key\", or a fixed value). Lengths are written in millimetres and turned into the model's units where they are used. A type is checked when it is read: a wrong key or value is named with what may go there. Keys starting with _ are notes.",
+  "_note_49b": "Card 49B (docs/commands/style_components.md): the style.* builders are the style components (core/arch/StyleParts.h). Their sizes are in modules: a type's module parameter (a length in millimetres: a classical order's lower diameter, a foot, a shaku, a decimetre) or, for the Chinese timber parts, its grade (the cai-fen grade 1 to 8: one module is a fen, a fifteenth of that grade's cai, read from data/proportion_systems/cai-fen.json).",
+  "version": 1,
+  "top": {
+    "id": {"type": "string", "required": true, "what": "the type's key: lower case words with - (\"arch-window\")"},
+    "kind": {"type": "enum", "required": true, "values": ["window", "door", "opening", "frame", "louvre", "grille", "screen", "stair", "order", "pilaster", "entablature", "cornice", "pediment", "balustrade", "arcade", "surround", "quoin", "platform", "bracket", "column", "beam", "gable", "eave", "roof", "gate", "wall", "buttress", "pinnacle", "shading", "panel", "skylight", "slab", "truss", "skin", "balcony", "membrane", "veranda", "dome", "iwan", "ironwork", "ornament", "tower"], "what": "what it is"},
+    "name": {"type": "string", "required": true, "what": "English name"},
+    "name_zh": {"type": "string", "required": true, "what": "Chinese name"},
+    "describe": {"type": "string", "required": true, "what": "one sentence for an AI: what it is and where it is used"},
+    "describe_zh": {"type": "string", "what": "the same in Chinese"},
+    "params": {"type": "params", "required": true, "what": "the type parameters, in the order shown: key -> a parameter (below)"},
+    "instance": {"type": "array", "items": {"type": "string"}, "what": "keys of params an instance (a placed door or window) may set for itself; the rest come from the type"},
+    "recipe": {"type": "recipe", "required": true, "what": "{\"builder\": one of the builders below, \"args\": {argument: \"$param\" or a fixed value}}"},
+    "duplicated_from": {"type": "string", "what": "a document type duplicated from another: that type's id"},
+    "family": {"type": "enum", "values": ["classical", "chinese", "medieval", "modern", "japanese", "islamic", "decorative"], "what": "card 49B: the style family of a style component"},
+    "aliases": {"type": "array", "items": {"type": "string"}, "what": "card 49B: other names a style's elements.list may give it (\"ionic\", \"斗拱\")"},
+    "origin": {"type": "enum", "values": ["library", "document"], "what": "set when kept in a document: library (a library type saved with the file, as it was) or document (edited or duplicated there)"}
+  },
+  "param": {
+    "type": {"type": "enum", "required": true, "values": ["length", "number", "integer", "angle", "choice", "boolean"], "what": "length: millimetres, in the model's units where used; angle: degrees"},
+    "default": {"type": "any", "required": true, "what": "a number (length, number, integer, angle), true/false (boolean) or one of choices"},
+    "choices": {"type": "array", "items": {"type": "string"}, "what": "choice: the words it takes"},
+    "min": {"type": "number", "what": "the least it may be (lengths in millimetres)"},
+    "max": {"type": "number", "what": "the most it may be"},
+    "what": {"type": "string", "what": "what it is"},
+    "what_zh": {"type": "string"}
+  },
+  "builders": {
+    "sketch.frame": {
+      "what": "s1001::buildFrame: a frame round a Sketch face's outline (a door: without its lowest edge). SketchWindowFrame, SketchDoorFrame.",
+      "args": {
+        "door": {"type": "boolean"},
+        "style": {"type": "choice", "choices": ["Plain", "Bevel", "Step"]},
+        "width": {"type": "length"}, "depth": {"type": "length"}, "width2": {"type": "length"}, "depth2": {"type": "length"},
+        "location": {"type": "choice", "choices": ["Front", "Middle", "Back"]}
+      }
+    },
+    "sketch.through_wall": {
+      "what": "s1001::cutWindowOrDoor: an opening cut straight through a Sketch wall, its frame in the middle of the wall. SketchWindow, SketchDoor (placed by the click, Left, Right and Sill).",
+      "args": {
+        "door": {"type": "boolean"},
+        "width": {"type": "length"}, "height": {"type": "length"},
+        "frame": {"type": "boolean"},
+        "frame_style": {"type": "choice", "choices": ["Plain", "Bevel", "Step"]},
+        "frame_width": {"type": "length"}, "frame_depth": {"type": "length"}
+      }
+    },
+    "sketch.opening": {
+      "what": "s1001::cutOpening: a plain opening into a Sketch face, through the solid or depth in. SketchOpening.",
+      "args": {"width": {"type": "length"}, "height": {"type": "length"}, "depth": {"type": "length"}}
+    },
+    "sketch.panel_divide": {
+      "what": "s1001::buildPanelDivide: a frame with rows x columns of panes on a rectangular face. SketchPanelDivide.",
+      "args": {
+        "rows": {"type": "integer"}, "columns": {"type": "integer"}, "divider": {"type": "length"},
+        "style": {"type": "choice", "choices": ["Plain", "Bevel", "Step"]},
+        "width": {"type": "length"}, "depth": {"type": "length"}, "width2": {"type": "length"}, "depth2": {"type": "length"},
+        "location": {"type": "choice", "choices": ["Front", "Middle", "Back"]}
+      }
+    },
+    "sketch.louvres": {
+      "what": "s1001::buildLouvres: slats across a rectangular face. SketchLouvres.",
+      "args": {
+        "direction": {"type": "choice", "choices": ["Horizontal", "Vertical"]},
+        "depth": {"type": "length"}, "thickness": {"type": "length"}, "spacing": {"type": "length"}, "angle": {"type": "angle"},
+        "location": {"type": "choice", "choices": ["Front", "Middle", "Back"]}
+      }
+    },
+    "sketch.grille": {
+      "what": "s1001::buildGrille: bars both ways, or rings and spokes. SketchGrille.",
+      "args": {
+        "shape": {"type": "choice", "choices": ["Rectangular", "Circular"]},
+        "bar_width": {"type": "length"}, "bar_depth": {"type": "length"}, "spacing": {"type": "length"}, "spacing_y": {"type": "length"},
+        "spokes": {"type": "integer"},
+        "location": {"type": "choice", "choices": ["Front", "Middle", "Back"]}
+      }
+    },
+    "sketch.screen": {
+      "what": "s1001::buildScreen: a panel of the face's shape with a grid of (turned) rectangular holes. SketchScreen.",
+      "args": {
+        "opening_width": {"type": "length"}, "opening_height": {"type": "length"}, "column_spacing": {"type": "length"}, "row_spacing": {"type": "length"},
+        "angle": {"type": "angle"}, "thickness": {"type": "length"},
+        "location": {"type": "choice", "choices": ["Front", "Middle", "Back"]}
+      }
+    },
+    "sketch.stair": {
+      "what": "s1001::buildFlight: one straight flight from two points. SketchStair.",
+      "args": {
+        "style": {"type": "choice", "choices": ["Solid", "Slab", "Stringers", "Mono"]},
+        "width": {"type": "length"}, "riser": {"type": "length"}, "tread": {"type": "length"}, "risers": {"type": "integer"},
+        "slab": {"type": "length"}, "stringer_width": {"type": "length"}, "stringer_depth": {"type": "length"},
+        "rail_offset": {"type": "length"}, "rail_height": {"type": "length"}, "rails": {"type": "boolean"}
+      }
+    },
+    "sketch.stair_u": {
+      "what": "s1001::buildStairU: two flights back beside each other with a landing between (dog-leg). SketchStairU.",
+      "args": {
+        "style": {"type": "choice", "choices": ["Solid", "Slab", "Stringers"]},
+        "stringer_type": {"type": "choice", "choices": ["Rect", "Channel"]},
+        "width": {"type": "length"}, "riser": {"type": "length"}, "tread": {"type": "length"}, "gap": {"type": "length"},
+        "risers1": {"type": "integer"}, "risers2": {"type": "integer"},
+        "hand": {"type": "choice", "choices": ["Right", "Left"]},
+        "slab": {"type": "length"}, "stringer_width": {"type": "length"}, "stringer_depth": {"type": "length"},
+        "rail_offset": {"type": "length"}, "rail_height": {"type": "length"}, "rails": {"type": "boolean"}
+      }
+    },
+    "sketch.spiral": {
+      "what": "s1001::buildSpiral: steps turning round a pole. SketchSpiralStair.",
+      "args": {
+        "width": {"type": "length"}, "riser": {"type": "length"}, "angle": {"type": "angle"}, "risers": {"type": "integer"},
+        "thickness": {"type": "length"}, "pole": {"type": "length"},
+        "rail_offset": {"type": "length"}, "rail_height": {"type": "length"}, "rails": {"type": "boolean"},
+        "turn": {"type": "choice", "choices": ["Right", "Left"]}
+      }
+    },
+    "arch.opening": {
+      "what": "A 35A door or window object in a wall (ArchDoor, ArchWindow): a frame (a window's round its glass, a door's without a bottom) and a door leaf or a pane, made again whenever its wall or its type changes. The frame is at most a quarter of the opening's width wide and at most the wall's thickness deep.",
+      "args": {
+        "door": {"type": "boolean"},
+        "frame_width": {"type": "length"}, "frame_depth": {"type": "length"},
+        "leaf": {"type": "length", "optional": true, "what": "the door leaf's thickness (doors)"},
+        "glass": {"type": "length", "optional": true, "what": "the pane's thickness (windows)"}
+      }
+    },
+    "facade.opening": {
+      "what": "45C's facade openings (Building Rules, arch.building): the layout rule places and sizes the openings of each bay; the frame is one solid with a hole for each pane, set back in the reveal.",
+      "args": {
+        "layout": {"type": "choice", "choices": ["punched", "french", "door", "curtain", "ribbon", "shopfront", "lattice"]},
+        "reveal": {"type": "length", "what": "how far the frame stands back from the wall's face"},
+        "frame_depth": {"type": "length"}, "frame_width": {"type": "length"}, "mullion": {"type": "length"},
+        "pane_width": {"type": "length", "what": "panes are about this wide"},
+        "pane_width_tall": {"type": "length", "optional": true, "what": "on buildings of more than four storeys"}
+      }
+    },
+    "style.order": {
+      "what": "A classical column of an order: base, shaft (entasis, flutes), capital (48A volutes on the Ionic and Composite), in lower diameters (the module). StyleParts column().",
+      "args": {
+        "order": {"type": "choice", "choices": ["tuscan", "doric", "ionic", "corinthian", "composite"], "what": "the order"},
+        "height": {"type": "number", "what": "the column's height in diameters (0: the order's: 7, 8, 9, 10, 10)"},
+        "base": {"type": "choice", "choices": ["auto", "attic", "tuscan", "none"], "what": "the base"},
+        "flutes": {"type": "integer", "what": "flutes (-1: the order's)"},
+        "pilaster": {"type": "boolean", "what": "a flat pilaster against the wall"}
+      }
+    },
+    "style.entablature": {
+      "what": "An entablature (architrave, frieze, cornice) from 48A moulding stacks, triglyphs, dentils or modillions by the order; in diameters.",
+      "args": {
+        "order": {"type": "choice", "choices": ["tuscan", "doric", "ionic", "corinthian", "composite"], "what": "the order"},
+        "height": {"type": "number", "what": "in diameters (0: a quarter of the column)"},
+        "length": {"type": "number", "what": "its run"},
+        "depth": {"type": "number", "what": "how far back behind the architrave's face"}
+      }
+    },
+    "style.pediment": {
+      "what": "A pediment: raking cornices on a tympanum, a gable roof behind; in diameters.",
+      "args": {
+        "order": {"type": "choice", "choices": ["tuscan", "doric", "ionic", "corinthian", "composite"], "what": "the order its cornice follows"},
+        "width": {"type": "number", "what": "across the cornices"},
+        "pitch": {"type": "angle", "what": "the slope"},
+        "depth": {"type": "number", "what": "the roof back to the wall"}
+      }
+    },
+    "style.cornice": {
+      "what": "A cornice alone (the entablature's top) on a straight run; in diameters.",
+      "args": {
+        "order": {"type": "choice", "choices": ["tuscan", "doric", "ionic", "corinthian", "composite"], "what": "the order"},
+        "length": {"type": "number", "what": "its run"},
+        "height": {"type": "number", "what": "its height"},
+        "depth": {"type": "number", "what": "how far back"}
+      }
+    },
+    "style.balustrade": {
+      "what": "A balustrade: plinth, vase balusters, rail, pedestals.",
+      "args": {
+        "length": {"type": "number", "what": "its run"},
+        "height": {"type": "number", "what": "its height"},
+        "pedestal": {"type": "number", "what": "pedestals about this far apart"}
+      }
+    },
+    "style.arcade": {
+      "what": "An arcade on piers or columns (48A arches and a horseshoe), archivolts; blind: a relief on a wall.",
+      "args": {
+        "arch": {"type": "choice", "choices": ["semicircular", "equilateral", "lancet", "drop", "segmental", "three-centred", "five-centred", "ogee", "tudor", "horseshoe"], "what": "the arch"},
+        "bays": {"type": "integer", "what": "arches"},
+        "span": {"type": "number", "what": "each arch's span"},
+        "pier": {"type": "number", "what": "a pier's (or column's) width"},
+        "spring": {"type": "number", "what": "the springing's height"},
+        "rise": {"type": "number", "what": "the arch's rise (0: the type's)"},
+        "depth": {"type": "number", "what": "its thickness"},
+        "support": {"type": "choice", "choices": ["pier", "column"], "what": "on piers or columns"},
+        "archivolt": {"type": "number", "what": "the band round each arch"},
+        "blind": {"type": "boolean", "what": "a blind arcade"}
+      }
+    },
+    "style.window_surround": {
+      "what": "A window surround: an architrave band, a sill, a head (cornice, triangular or segmental pediment); an arched opening with a keystone.",
+      "args": {
+        "width": {"type": "number", "what": "the opening's width"},
+        "height": {"type": "number", "what": "its height"},
+        "band": {"type": "number", "what": "the band's width"},
+        "projection": {"type": "number", "what": "how far it stands out"},
+        "head": {"type": "choice", "choices": ["none", "cornice", "triangular", "segmental"], "what": "the head"},
+        "arch": {"type": "choice", "choices": ["none", "semicircular", "equilateral", "lancet", "drop", "segmental", "three-centred", "five-centred", "ogee", "tudor", "horseshoe"], "what": "an arched opening"},
+        "sill": {"type": "boolean", "what": "a sill"},
+        "keystone": {"type": "boolean", "what": "a keystone (arched)"}
+      }
+    },
+    "style.quoins": {
+      "what": "Quoins at a corner: alternately long and short blocks on the two faces.",
+      "args": {
+        "height": {"type": "number", "what": "how high they run"},
+        "long": {"type": "number", "what": "a long block"},
+        "short": {"type": "number", "what": "a short block"},
+        "projection": {"type": "number", "what": "how far they stand out"},
+        "joint": {"type": "number", "what": "the joint between courses"},
+        "depth": {"type": "number", "what": "how far into the wall"}
+      }
+    },
+    "style.platform": {
+      "what": "A Chinese platform (台基): base course, body, coping slabs, corner stones, front steps with side stones; in fen.",
+      "args": {
+        "width": {"type": "number", "what": "across"},
+        "depth": {"type": "number", "what": "front to back"},
+        "height": {"type": "number", "what": "its height"},
+        "steps": {"type": "boolean", "what": "steps in front"},
+        "step_width": {"type": "number", "what": "the steps' width"}
+      }
+    },
+    "style.bracket_set": {
+      "what": "A bracket set (斗拱) by the cai-fen rules in fen: a bearing block, crossing arms one cai high, small blocks, one or two arms reaching 30 fen each, an eave purlin.",
+      "args": {
+        "jumps": {"type": "integer", "what": "arms reaching out (1: four puzuo, 2: five)"},
+        "kind": {"type": "choice", "choices": ["column", "between", "corner"], "what": "on a column, between columns, or at a corner"}
+      }
+    },
+    "style.eave_column": {
+      "what": "An eave column (檐柱) on a stone base (柱础), narrowing a little, its top rounded back (卷杀); in fen.",
+      "args": {
+        "diameter": {"type": "number", "what": "across"},
+        "height": {"type": "number", "what": "its height"},
+        "base": {"type": "boolean", "what": "a stone base"}
+      }
+    },
+    "style.beam": {
+      "what": "A beam between columns (阑额, 30 x 20 fen) and the plate laid flat on it (普拍方).",
+      "args": {
+        "length": {"type": "number", "what": "its run"},
+        "height": {"type": "number", "what": "its height"},
+        "width": {"type": "number", "what": "its width"},
+        "plate": {"type": "boolean", "what": "the plate on it"}
+      }
+    },
+    "style.queti": {
+      "what": "Que-ti (雀替): a pair of brackets under a beam either side of a column, their undersides curving up.",
+      "args": {
+        "length": {"type": "number", "what": "each bracket's length"},
+        "height": {"type": "number", "what": "its height"},
+        "thickness": {"type": "number", "what": "its thickness"},
+        "gap": {"type": "number", "what": "the column between them"}
+      }
+    },
+    "style.lattice_door": {
+      "what": "Lattice doors (格扇): leaves with stiles and rails, a lattice core by rule (square, diamond, stepped, upright, rings), panels below, paper behind.",
+      "args": {
+        "width": {"type": "number", "what": "the run of leaves"},
+        "height": {"type": "number", "what": "their height"},
+        "leaves": {"type": "integer", "what": "leaves"},
+        "pattern": {"type": "choice", "choices": ["square", "diamond", "stepped", "vertical", "ring"], "what": "the core's pattern"},
+        "stile": {"type": "number", "what": "the stiles' width"}
+      }
+    },
+    "style.gable_wall": {
+      "what": "A stepped gable wall (马头墙, 封火山墙): level steps rising over the roof, a little tiled roof on each, the outer ends turned up.",
+      "args": {
+        "length": {"type": "number", "what": "along the wall"},
+        "height": {"type": "number", "what": "at its ends"},
+        "tiers": {"type": "integer", "what": "levels each side (with the top)"},
+        "pitch": {"type": "angle", "what": "the roof it stands over"},
+        "thickness": {"type": "number", "what": "the wall's thickness"},
+        "above": {"type": "number", "what": "how far it stands over the roof"}
+      }
+    },
+    "style.flying_corner": {
+      "what": "An upturned eave corner (翼角起翘): the eave lifting and reaching out towards the corner, the corner beam's end rising past it; shown on a hip corner.",
+      "args": {
+        "reach": {"type": "number", "what": "how far along each eave it lifts"},
+        "lift": {"type": "number", "what": "how high the corner rises"},
+        "push": {"type": "number", "what": "how far it reaches out"},
+        "thickness": {"type": "number", "what": "the eave's thickness"},
+        "pitch": {"type": "angle", "what": "the roof's slope"}
+      }
+    },
+    "style.tile_roof": {
+      "what": "A tiled roof slope: rolls of tiles (瓦垄) running down it, a ridge with end ornaments.",
+      "args": {
+        "width": {"type": "number", "what": "along the eave"},
+        "slope": {"type": "number", "what": "up the slope"},
+        "pitch": {"type": "angle", "what": "the slope"},
+        "thickness": {"type": "number", "what": "the roof's thickness"},
+        "roll_pitch": {"type": "number", "what": "rolls this far apart"},
+        "roll": {"type": "number", "what": "a roll's radius"}
+      }
+    },
+    "style.hanging_gate": {
+      "what": "A hanging-flower gate (垂花门): posts, short posts hanging from cantilevered beams with lotus buds, a tiled gable roof, doors, steps.",
+      "args": {
+        "span": {"type": "number", "what": "between the posts"},
+        "height": {"type": "number", "what": "to the beams"},
+        "reach": {"type": "number", "what": "how far the beams reach out"}
+      }
+    },
+    "style.leak_window": {
+      "what": "A leak window (漏窗): a wall panel with an opening of a shape filled with bars by rule, a frame, a tiled coping.",
+      "args": {
+        "wall_width": {"type": "number", "what": "the wall's width"},
+        "wall_height": {"type": "number", "what": "its height"},
+        "thickness": {"type": "number", "what": "its thickness"},
+        "size": {"type": "number", "what": "the opening's size"},
+        "centre": {"type": "number", "what": "the opening's middle above the foot"},
+        "shape": {"type": "choice", "choices": ["round", "hexagon", "octagon", "square"], "what": "the opening's shape"},
+        "pattern": {"type": "choice", "choices": ["diamond", "square", "ring", "stepped", "vertical"], "what": "the bars' pattern"}
+      }
+    },
+    "style.brick_stone": {
+      "what": "Brick-and-stone walling (出砖入石): bands of upright stones of uneven widths, bricks packed in the slanting gaps, plain brick bands between; bricks proud, stones set back.",
+      "args": {
+        "width": {"type": "number", "what": "the panel's width"},
+        "height": {"type": "number", "what": "its height"},
+        "brick": {"type": "number", "what": "a brick course"},
+        "stone": {"type": "number", "what": "a stone band's height"}
+      }
+    },
+    "style.pointed_window": {
+      "what": "A Gothic pointed window: moulded jambs and arch, 47C tracery (two lancets and a foiled oculus), glass, a sloping sill, in a wall panel.",
+      "args": {
+        "width": {"type": "number", "what": "the opening's span"},
+        "spring": {"type": "number", "what": "the springing's height"},
+        "depth": {"type": "number", "what": "the wall's thickness"},
+        "arch": {"type": "choice", "choices": ["equilateral", "lancet", "drop"], "what": "the arch"},
+        "lights": {"type": "integer", "what": "lights under the head (0 or 2)"}
+      }
+    },
+    "style.rose_window": {
+      "what": "A rose window: 47C tracery in a circle (rotating petals, foils, fish bladders, filled), a moulded ring, glass, in a wall panel.",
+      "args": {
+        "radius": {"type": "number", "what": "the circle's radius"},
+        "depth": {"type": "number", "what": "the wall's thickness"},
+        "motif": {"type": "choice", "choices": ["petals", "foils", "mouchettes", "fill", "star"], "what": "the tracery"},
+        "count": {"type": "integer", "what": "how many round"},
+        "bar": {"type": "number", "what": "the bars' width as a part of the diameter"}
+      }
+    },
+    "style.buttress": {
+      "what": "A buttress stepping back in stages, weathered at each set-off, a pinnacle on the last.",
+      "args": {
+        "height": {"type": "number", "what": "its height"},
+        "width": {"type": "number", "what": "its width"},
+        "depth": {"type": "number", "what": "how far it stands out at its foot"},
+        "stages": {"type": "integer", "what": "stages"},
+        "pinnacle": {"type": "boolean", "what": "a pinnacle on top"}
+      }
+    },
+    "style.flying_buttress": {
+      "what": "A flying buttress: a pier with a pinnacle standing out from the wall, a flyer on an arch from the pier up to the wall.",
+      "args": {
+        "span": {"type": "number", "what": "from the wall to the pier"},
+        "pier_height": {"type": "number", "what": "the pier's height"},
+        "pier_width": {"type": "number", "what": "its width"},
+        "pier_depth": {"type": "number", "what": "its depth"},
+        "wall_height": {"type": "number", "what": "where the flyer meets the wall"},
+        "flyer": {"type": "number", "what": "the flyer's thickness"},
+        "width": {"type": "number", "what": "the flyer's width"}
+      }
+    },
+    "style.pinnacle": {
+      "what": "A pinnacle: a square shaft with gablets, a spire with crockets, a finial.",
+      "args": {
+        "width": {"type": "number", "what": "the shaft's width"},
+        "height": {"type": "number", "what": "its whole height"}
+      }
+    },
+    "style.post": {
+      "what": "A plain post (pilotis): round, square, cross or H.",
+      "args": {
+        "shape": {"type": "choice", "choices": ["round", "square", "cross", "h"], "what": "its section"},
+        "size": {"type": "number", "what": "across"},
+        "height": {"type": "number", "what": "its height"}
+      }
+    },
+    "style.sun_breaker": {
+      "what": "A sun breaker (brise-soleil): upright fins and level shelves crossing in front of the wall.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "height": {"type": "number", "what": "its height"},
+        "depth": {"type": "number", "what": "how far it stands out"},
+        "thickness": {"type": "number", "what": "the fins' thickness"},
+        "spacing_x": {"type": "number", "what": "between fins"},
+        "spacing_z": {"type": "number", "what": "between shelves"}
+      }
+    },
+    "style.board_concrete": {
+      "what": "Board-marked concrete: form panels with fine joints, the boards' edges, tie holes in a grid on each panel.",
+      "args": {
+        "width": {"type": "number", "what": "the wall's width"},
+        "height": {"type": "number", "what": "its height"},
+        "panel_width": {"type": "number", "what": "a form panel's width"},
+        "panel_height": {"type": "number", "what": "its height"},
+        "board": {"type": "number", "what": "a board's height"},
+        "tie_radius": {"type": "number", "what": "a tie hole's radius"}
+      }
+    },
+    "style.skylight": {
+      "what": "A skylight on a curb: a glazed ridge, a pyramid, flat glass, or a long narrow light slot.",
+      "args": {
+        "kind": {"type": "choice", "choices": ["ridge", "pyramid", "flat", "slot"], "what": "its kind"},
+        "width": {"type": "number", "what": "its width"},
+        "length": {"type": "number", "what": "its length"},
+        "height": {"type": "number", "what": "the curb's height"}
+      }
+    },
+    "style.cantilever": {
+      "what": "A cantilevered slab thinning to its edge, a glass balustrade on it.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "depth": {"type": "number", "what": "how far it reaches"},
+        "root": {"type": "number", "what": "its thickness at the wall"},
+        "edge": {"type": "number", "what": "at its edge"},
+        "rail": {"type": "boolean", "what": "a glass balustrade"}
+      }
+    },
+    "style.space_truss": {
+      "what": "An exposed tube truss (high tech): chords, diagonals, nodes where they meet.",
+      "args": {
+        "length": {"type": "number", "what": "its length"},
+        "depth": {"type": "number", "what": "its depth"},
+        "bays": {"type": "integer", "what": "bays"},
+        "chord": {"type": "number", "what": "a chord's radius"},
+        "web": {"type": "number", "what": "a diagonal's radius"}
+      }
+    },
+    "style.double_skin": {
+      "what": "A double skin: a second glass skin out from the wall, mullions, a grated walkway at each floor, brackets.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "height": {"type": "number", "what": "its height"},
+        "gap": {"type": "number", "what": "between the skins"},
+        "storey": {"type": "number", "what": "a storey's height (times three)"},
+        "pane": {"type": "number", "what": "a pane's width"}
+      }
+    },
+    "style.perforated": {
+      "what": "A perforated panel: a plate with round holes on a staggered grid.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "height": {"type": "number", "what": "its height"},
+        "hole": {"type": "number", "what": "a hole's diameter"},
+        "spacing": {"type": "number", "what": "between holes"},
+        "thickness": {"type": "number", "what": "the plate"}
+      }
+    },
+    "style.battens": {
+      "what": "Timber battens over a wall, on two rails.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "height": {"type": "number", "what": "its height"},
+        "batten": {"type": "number", "what": "a batten's width"},
+        "depth": {"type": "number", "what": "its depth"},
+        "gap": {"type": "number", "what": "between battens"},
+        "direction": {"type": "choice", "choices": ["vertical", "horizontal"], "what": "which way they run"}
+      }
+    },
+    "style.green_balcony": {
+      "what": "A green balcony: a slab, a planter along its edge, plants, a glass rail.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "depth": {"type": "number", "what": "how far it reaches"},
+        "thickness": {"type": "number", "what": "the slab"},
+        "planter": {"type": "number", "what": "the planter's height"}
+      }
+    },
+    "style.membrane": {
+      "what": "A tensile membrane: a saddle of fabric between two high and two low corners, masts and stays.",
+      "args": {
+        "span": {"type": "number", "what": "its span"},
+        "high": {"type": "number", "what": "the high corners"},
+        "low": {"type": "number", "what": "the low corners"}
+      }
+    },
+    "style.engawa": {
+      "what": "An engawa (缘侧): a raised timber veranda of boards on short posts, an edge beam, a step stone.",
+      "args": {
+        "length": {"type": "number", "what": "its length"},
+        "depth": {"type": "number", "what": "its depth"},
+        "height": {"type": "number", "what": "the deck's height"}
+      }
+    },
+    "style.deep_eave": {
+      "what": "A deep eave: a thin roof plate reaching far out, exposed rafters under it, a fascia.",
+      "args": {
+        "length": {"type": "number", "what": "along the wall"},
+        "depth": {"type": "number", "what": "how far it reaches"},
+        "pitch": {"type": "angle", "what": "its slope"},
+        "rafters": {"type": "number", "what": "between rafters"}
+      }
+    },
+    "style.shoji": {
+      "what": "A shoji (障子): a frame, a fine grid of kumiko, paper behind, a solid panel at the foot.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "height": {"type": "number", "what": "its height"},
+        "rows": {"type": "integer", "what": "rows of panes"},
+        "columns": {"type": "integer", "what": "columns"},
+        "frame": {"type": "number", "what": "the frame"},
+        "kumiko": {"type": "number", "what": "the grid's bars"},
+        "koshi": {"type": "number", "what": "the panel at the foot"}
+      }
+    },
+    "style.degoshi": {
+      "what": "A projecting lattice (出格子): a shallow box of fine upright slats in front of a window, a small roof board.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "height": {"type": "number", "what": "its height"},
+        "projection": {"type": "number", "what": "how far it stands out"},
+        "slat": {"type": "number", "what": "a slat"},
+        "spacing": {"type": "number", "what": "between slats"}
+      }
+    },
+    "style.earth_wall": {
+      "what": "An earth wall over a band of upright boards held by battens (腰板), a rail between, posts either side.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "height": {"type": "number", "what": "its height"},
+        "koshi": {"type": "number", "what": "the boards' height"},
+        "board": {"type": "number", "what": "between battens"}
+      }
+    },
+    "style.dome": {
+      "what": "A dome on a drum: onion, pointed or hemispherical, a finial.",
+      "args": {
+        "radius": {"type": "number", "what": "its radius"},
+        "drum": {"type": "number", "what": "the drum's height"},
+        "profile": {"type": "choice", "choices": ["onion", "pointed", "hemisphere"], "what": "its profile"}
+      }
+    },
+    "style.iwan": {
+      "what": "An iwan: a tall frame (pishtaq) round a pointed arch with a band round it, a vaulted hall behind open to the front.",
+      "args": {
+        "width": {"type": "number", "what": "the frame's width"},
+        "height": {"type": "number", "what": "its height"},
+        "depth": {"type": "number", "what": "the hall's depth"},
+        "frame": {"type": "number", "what": "the frame's width round the arch"},
+        "arch": {"type": "choice", "choices": ["semicircular", "equilateral", "lancet", "drop", "segmental", "three-centred", "five-centred", "ogee", "tudor", "horseshoe"], "what": "the arch"}
+      }
+    },
+    "style.mashrabiya": {
+      "what": "A mashrabiya: a lattice screen of turned spindles on a square grid, a bead at each crossing, a frame (no star patterns).",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "height": {"type": "number", "what": "its height"},
+        "cell": {"type": "number", "what": "the grid"},
+        "bar": {"type": "number", "what": "a spindle"}
+      }
+    },
+    "style.ironwork": {
+      "what": "Art Nouveau ironwork: a railing whose bays hold whiplash curves ending in spirals.",
+      "args": {
+        "length": {"type": "number", "what": "its length"},
+        "height": {"type": "number", "what": "its height"},
+        "bar": {"type": "number", "what": "the bar"},
+        "bays": {"type": "integer", "what": "bays"}
+      }
+    },
+    "style.deco_fins": {
+      "what": "Art Deco piers: upright fins up a facade, their tops stepping down from the middle.",
+      "args": {
+        "width": {"type": "number", "what": "the facade's width"},
+        "height": {"type": "number", "what": "its height"},
+        "depth": {"type": "number", "what": "how far the fins stand out"},
+        "fin": {"type": "number", "what": "a fin's width"},
+        "fins": {"type": "integer", "what": "fins"},
+        "steps": {"type": "integer", "what": "steps in their tops"}
+      }
+    },
+    "style.deco_spire": {
+      "what": "An Art Deco setback crown: tiers stepping in, fins at their corners and faces, a needle.",
+      "args": {
+        "base": {"type": "number", "what": "the lowest tier's width"},
+        "height": {"type": "number", "what": "its whole height"},
+        "setback": {"type": "number", "what": "each tier this much of the one below"},
+        "tiers": {"type": "integer", "what": "tiers"}
+      }
+    },
+    "style.secession_grid": {
+      "what": "A Secession grid: a panel of small square tiles in bands round its edge and a sparse field, a frame.",
+      "args": {
+        "width": {"type": "number", "what": "its width"},
+        "height": {"type": "number", "what": "its height"},
+        "cell": {"type": "number", "what": "the grid"}
+      }
+    }
+  }
+}

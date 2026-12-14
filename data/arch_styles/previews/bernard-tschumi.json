@@ -1,0 +1,13 @@
+{
+ "id": "bernard-tschumi",
+ "hash": "000afe66b938401f",
+ "name": "Bernard Tschumi",
+ "name_zh": "伯纳德·屈米",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit bernard-tschumi: 4 of 4 pass\n  pass eave_overhang 2.05 (at least 2) - a roof far over the box\n  pass columns 16 (at least 4) - the roof on its own columns\n  pass window_ratio 0.653 (at least 0.4) - glass walls\n  pass skew_share 0 (at most 0.1) - an orthogonal grid\n",
+ "seconds": 0
+}

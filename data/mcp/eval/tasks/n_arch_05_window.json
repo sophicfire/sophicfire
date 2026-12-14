@@ -1,0 +1,63 @@
+{
+ "id": "n_arch_05_window",
+ "category": "architecture",
+ "source": "new (batch 30)",
+ "prompt": "A wall 5000 long, 200 thick, 3000 high along X from the origin (y 0..200) with a window opening 1200 wide and 1500 high, its sill at 900 and its left side 1900 from the wall's start (x 1900..3100), right through the wall.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     5000,
+     200,
+     3000
+    ],
+    "tol": 1,
+    "volume": {
+     "value": 2640000000,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 5000,200,0 3000",
+  "Box 1900,-10,900 3100,210,900 1500",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

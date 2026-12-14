@@ -1,0 +1,13 @@
+{
+ "id": "zaha-hadid-early",
+ "hash": "27ad503c565e6026",
+ "name": "Zaha Hadid, early period (shards)",
+ "name_zh": "扎哈·哈迪德早期（锐利碎片）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit zaha-hadid-early: 5 of 5 pass\n  pass tilted_share 0.295 (at least 0.2) - tilted planes\n  pass wall_beyond_mass 10.9 (at least 3) - planes flying out past the mass\n  pass slit_share 0.538 (at least 0.4) - long level slots\n  pass window_ratio 0.317 (at most 0.4) - mostly solid planes\n  pass curved_share 0 (at most 0.1) - no rounded surfaces\n",
+ "seconds": 1.02
+}

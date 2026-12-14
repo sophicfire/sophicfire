@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDApplyLevel (display and convert group): a grey dashed control box, an ink arrow, the same shape as a teal SubD with its finer grid baked in -->
+  <rect x="1.5" y="6" width="8" height="12" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.3" stroke-dasharray="1.6 1.1"/><path d="M10.5 12 H13.2 M12 10.6 L13.5 12 L12 13.4" fill="none" stroke="#2B2F36" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="14.5" y="6" width="8" height="12" rx="3" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.6"/><path d="M18.5 6 V18 M14.5 10 H22.5 M14.5 14 H22.5" fill="none" stroke="#0E9AA7" stroke-width="0.9"/>
+</svg>

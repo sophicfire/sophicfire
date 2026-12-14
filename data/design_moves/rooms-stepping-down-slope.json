@@ -1,0 +1,76 @@
+{
+  "id": "rooms-stepping-down-slope",
+  "index": 10,
+  "name": "Small rooms stepping down a slope",
+  "name_zh": "小单元顺坡错落",
+  "what": "A row of small rooms each a little lower than the one before, jogged in plan, the last turned toward the view.",
+  "what_zh": "几间小房子一间比一间低，顺着坡往下走，平面左右错开，最末一间转个角度。",
+  "found_by": {
+    "effect": [
+      "几间小房子一间比一间低，顺着坡往下走",
+      "平面上左右错开，最末一间转个角度",
+      "small rooms stepping down a slope, jogged in plan",
+      "the last room turned toward the view"
+    ],
+    "situation": [
+      "坡地上的民宿、村落加建、山地小住宅",
+      "a guesthouse or village addition on a slope"
+    ],
+    "problem": [
+      "坡地不想大填大挖",
+      "新房子要融进老村子",
+      "no big cut and fill on the slope",
+      "new rooms that sit into an old village"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "cluster",
+      "low"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "hot-dry",
+      "any"
+    ],
+    "site": [
+      "slope",
+      "village"
+    ]
+  },
+  "steps": [],
+  "fixed": [
+    "单元宽度、高度、材料不变",
+    "every room the same width, height and material"
+  ],
+  "pairs_with": [
+    "nubian-vaults-and-frieze",
+    "scattered-cabins"
+  ],
+  "conflicts_with": [
+    "long-building-segments"
+  ],
+  "check": [],
+  "status": "needs_op",
+  "missing": [
+    {
+      "op": "repeat_unit",
+      "what": "one unit repeated n times by a rule: stepping down a slope (drop, jog, the last turned, following the terrain), scattered, in groups, along a line",
+      "cases": 5
+    }
+  ],
+  "workaround": "Lay the rooms out as separate masses by hand, each lower and offset, then apply a style to all of them.",
+  "workaround_zh": "手工把各间做成单独的体块，逐个降低、错开，再统一套风格。",
+  "cases": [
+    {
+      "name": "Ayujidda Nubian Guesthouse",
+      "architects": "Farah Faheem Studio",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1189353/ayujidda-nubian-guesthouse-farah-faheem-studio",
+      "learned": "Each room 0.4-1.4 m lower than the last and jogged 0.5-1 m in plan; the last one turned 20-40 degrees to the view."
+    }
+  ]
+}

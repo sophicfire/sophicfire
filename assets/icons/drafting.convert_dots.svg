@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ConvertDots: a blue rounded dot label, an ink arrow, and an ink A -->
+  <rect x="2" y="4" width="10" height="7" rx="3.5" fill="#1F6FEB"/><text x="7" y="9.6" font-family="Helvetica, Arial" font-size="5.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text><path d="M7 13 V18 H11 M11 18 l-2 -1.6 M11 18 l-2 1.6" stroke="#2B2F36" stroke-width="1.3" fill="none" stroke-linecap="round"/><text x="17" y="21" font-family="Helvetica, Arial" font-size="10" font-weight="bold" fill="#2B2F36" text-anchor="middle">A</text>
+</svg>

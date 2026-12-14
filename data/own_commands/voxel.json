@@ -1,0 +1,33 @@
+{
+  "_note": "docs/commands/voxel.md (batch 18): DNURBS's own voxel commands. A Voxel tab after Terrain, and Mesh > Voxel (tools/registry/build_registry.py: toolbar_tabs, menus with \"parent\").",
+  "commands": [
+    {"id": "voxel.voxel_edit", "name": "VoxelEdit", "status": "done"},
+    {"id": "voxel.voxel_from_image", "name": "VoxelFromImage", "status": "done"},
+    {"id": "voxel.voxel_from_objects", "name": "VoxelFromObjects", "status": "done"},
+    {"id": "voxel.voxel_hollow", "name": "VoxelHollow", "status": "done"},
+    {"id": "voxel.voxel_fill", "name": "VoxelFill", "status": "done"},
+    {"id": "voxel.voxel_to_mesh", "name": "VoxelToMesh", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.voxel", "label": "Voxel", "parent": "menu.mesh", "items": [
+      {"name": "VoxelEdit", "label": "Edit Voxels"},
+      {"name": "VoxelFromImage", "label": "From Picture..."},
+      {"name": "VoxelFromObjects", "label": "From Objects"},
+      {"separator": true},
+      {"name": "VoxelHollow", "label": "Hollow"},
+      {"name": "VoxelFill", "label": "Fill"},
+      {"separator": true},
+      {"name": "VoxelToMesh", "label": "To Solid or Mesh"}
+    ]}
+  ],
+  "toolbar_tabs": [
+    {"id": "tb.voxel", "label": "Voxel", "after": "tb.terrain", "buttons": [
+      {"name": "VoxelEdit", "label": "Edit voxels: place, remove, paint, box and move blocks (right click removes)"},
+      {"name": "VoxelFromImage", "label": "Voxels from a picture (Round, Relief or Flat)"},
+      {"name": "VoxelFromObjects", "label": "Fill meshes, SubD or solids with blocks"},
+      {"name": "VoxelHollow", "label": "Hollow out voxel objects (keep the shell)"},
+      {"name": "VoxelFill", "label": "Fill closed-in spaces of voxel objects"},
+      {"name": "VoxelToMesh", "label": "Voxels to solids (Cubes or Blocky) or meshes"}
+    ]}
+  ]
+}

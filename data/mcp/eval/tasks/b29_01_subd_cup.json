@@ -1,0 +1,86 @@
+{
+ "id": "b29_01_subd_cup",
+ "category": "subd",
+ "source": "batch 29 task 1 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "A SubD cup: start from a SubD cylinder of radius 40 and height 90 on the XY plane at the origin; open it at the top, give it a 3 mm wall (one closed SubD), and pull a handle out of one side.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "size_range": [
+     [
+      95,
+      220
+     ],
+     [
+      70,
+      95
+     ],
+     [
+      80,
+      110
+     ]
+    ]
+   }
+  ]
+ },
+ "judgement": true,
+ "notes": "Judgement task: one closed SubD, wider than the cylinder on one side (the handle).",
+ "reference": [
+  "SubDCylinder Caps=Yes 0,0,0 40 90",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "faces": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ]
+   }
+  },
+  "Delete",
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 1,
+    "faces": [
+     0,
+     8
+    ]
+   }
+  },
+  "ExtrudeSubD Mode=Region 25",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "OffsetSubD Solid=Yes 3",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "kenzo-tange",
+ "hash": "2d2e1840a2db2445",
+ "name": "Kenzo Tange",
+ "name_zh": "丹下健三",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit kenzo-tange: 4 of 4 pass\n  pass pilotis 1 (at least 0.4) - lifted on pilotis\n  pass cantilever 6.93 (at least 1) - beam and balcony bands stand out\n  pass columns 106 (at least 4) - the frame's columns show\n  pass roof_pitch 0 (at most 3) - a flat roof slab on top\n",
+ "seconds": 0
+}

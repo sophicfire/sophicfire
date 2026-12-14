@@ -1,0 +1,110 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes. The scholar's rock criteria (瘦漏透皱, slender, leaking, see-through, wrinkled) are written as rules. The wrinkled skin is Boolean scallops now; after batch 54 it can be an SDF smooth difference and noise (第 54 批之后改用 SDF).",
+  "id": "steel-rock",
+  "parent": "henry-moore",
+  "about": {
+    "name": "Stainless-steel scholar's rock",
+    "name_zh": "不锈钢“假山石”",
+    "aliases": ["scholar's rock", "artificial rock", "steel rock", "假山石", "供石", "太湖石", "不锈钢假山", "Zhan Wang", "展望"],
+    "family": "sculpture",
+    "period": "1990s- (contemporary)",
+    "region": "China",
+    "summary": "An upright rock, slender and heavier at the top, pierced through in several directions and wrinkled all over with scallops, its skin mirror-polished steel.",
+    "summary_zh": "一块立着的石头，瘦、上重下轻，在几个方向上被打穿，满身皱褶和凹坑，皮是镜面不锈钢。",
+    "features": [
+      "upright and slender, heavier at the top than the foot",
+      "pitted all over with scallops (wrinkled)",
+      "holes through it in two directions (see-through)",
+      "worn soft edges",
+      "mirror steel"
+    ],
+    "features_zh": [
+      "立着、瘦，上重下轻",
+      "满身凹坑（皱）",
+      "两个方向的洞（透）",
+      "磨软的边",
+      "镜面不锈钢"
+    ],
+    "principles": [
+      "瘦 slender: upright, taller than wide, the top as heavy as the middle or heavier, standing on a narrower foot.",
+      "透 see-through: holes right through in more than one direction, so the light comes through from several sides.",
+      "漏 leaking: openings that run down through the body, as if water had worn them.",
+      "皱 wrinkled: the whole skin folded and scalloped, no flat face anywhere.",
+      "The classical rock remade as a mirror: polished steel hammered over the form, reflecting the city round it."
+    ],
+    "references": ["Zhan Wang"],
+    "keywords": [
+      "sculpture",
+      "contemporary",
+      "rock",
+      "scholar's rock",
+      "stainless steel",
+      "mirror",
+      "holes",
+      "wrinkled",
+      "雕塑",
+      "当代",
+      "假山",
+      "供石",
+      "太湖石",
+      "不锈钢",
+      "镜面",
+      "瘦漏透皱"
+    ],
+    "related": ["henry-moore", "mirror-void", "crumpled-sheet"],
+    "differs_from": [
+      "against henry-moore: upright and top-heavy, many smaller openings in several directions and scallops all over; Moore lies down with a few large smooth openings.",
+      "against mirror-void: many holes and dents, no single deep void.",
+      "against crumpled-sheet: a solid rock with holes; the crumpled sheet is a skin of folded panels."
+    ],
+    "works": [
+      {"name": "Stainless-steel rocks (series, 1990s-)", "by": "Zhan Wang", "features": ["polished steel sheet hammered over a garden rock", "the rock's holes and folds kept, its surface a mirror"]}
+    ],
+    "sources": ["the artist's interviews on the artificial rock series (public texts)", "classical Chinese texts on judging garden rocks (瘦、漏、透、皱), public domain"]
+  },
+  "massing": {
+    "base": "blob",
+    "proportion": [1.8, 1.2, 1],
+    "strength": 0.7,
+    "direction": "vertical",
+    "symmetry": "none"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "slender"},
+      {"op": "stand", "name": "upright"},
+      {"op": "fillet", "name": "worn", "on": "all", "tier": 1},
+      {"op": "taper", "name": "top heavy", "scale": 1.35, "axis": "z"},
+      {"op": "dent", "name": "wrinkles", "count": 10, "size": 0.6, "depth": 0.7, "seed": 3},
+      {"op": "hole", "name": "see-through", "axis": "short", "size": 0.38, "at": 0.64},
+      {"op": "hole", "name": "second way", "axis": "mid", "size": 0.3, "at": 0.34}
+    ]
+  },
+  "edges": {
+    "hard_share": 0.3,
+    "kind": "mixed",
+    "tiers": 0,
+    "first": 0.1,
+    "ratio": 0.5,
+    "min_radius": 0,
+    "continuity": "G0"
+  },
+  "surface": {
+    "tension": "relaxed",
+    "finish": "mirror",
+    "texture": "forged",
+    "colour": "#c5cad0",
+    "prompt": "hammered mirror-polished stainless steel rock with holes and folds, reflecting a garden and city, on a low stone plinth, bright daylight"
+  },
+  "grounding": {
+    "ground": "base",
+    "scale": "body"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "through_holes", "min": 1, "what": "透: pierced right through", "what_zh": "透：打穿"},
+      {"measure": "concave_share", "min": 0.06, "what": "皱: scalloped all over", "what_zh": "皱：满身凹坑"},
+      {"measure": "upright", "min": 1.2, "what": "瘦: tall and slender", "what_zh": "瘦：高而瘦"}
+    ]
+  }
+}

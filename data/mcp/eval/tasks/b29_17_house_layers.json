@@ -1,0 +1,86 @@
+{
+ "id": "b29_17_house_layers",
+ "category": "organising",
+ "source": "batch 29 task 17 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "The model has a small house: walls, a door, a window and a roof (four solids). Put the walls on a layer Walls, the door and window on a layer Openings, and the roof on a layer Roof; lock the Roof layer.",
+ "setup": [
+  "Box 0,0,0 6000,4000,0 3000",
+  "Box 2550,-50,0 3450,0,0 2100",
+  "Box 600,-50,900 1800,0,900 1200",
+  "Polyline 0,0,3000 0,2000,4500 0,4000,3000 Close",
+  "SelLast",
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 6000",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 4,
+  "objects": [
+   {
+    "kind": "Brep",
+    "layer": "Walls",
+    "size": [
+     6000,
+     4000,
+     3000
+    ],
+    "tol": 1
+   },
+   {
+    "kind": "Brep",
+    "layer": "Openings",
+    "count": 2
+   },
+   {
+    "kind": "Brep",
+    "layer": "Roof",
+    "min_range": [
+     null,
+     null,
+     [
+      2990,
+      3010
+     ]
+    ]
+   }
+  ],
+  "layers": {
+   "Roof": {
+    "locked": true
+   }
+  }
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ChangeLayer New Walls",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3
+    ]
+   }
+  },
+  "ChangeLayer New Openings",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "ChangeLayer New Roof",
+  "-Layer Lock Roof Enter"
+ ]
+}

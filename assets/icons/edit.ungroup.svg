@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Ungroup: the same three shapes; the blue box broken into corner pieces drifting outwards -->
+  <path d="M1.5 6.5 V3.5 Q1.5 2 3 2 H6.5 M17.5 2 H21 Q22.5 2 22.5 3.5 V6.5 M22.5 18 V21 Q22.5 22.5 21 22.5 H17.5 M6.5 22.5 H3 Q1.5 22.5 1.5 21 V18" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round"/>
+  <rect x="6" y="7" width="4.5" height="4.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <circle cx="15.8" cy="9.2" r="2.4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M8.5 17.8 L11 13.6 L13.5 17.8 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+ "id": "hakka-tulou",
+ "hash": "2ab54fe6592bd9a6",
+ "name": "Hakka tulou",
+ "name_zh": "客家土楼",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "court_share: 0, needs at least 0.15 (0.15 short)",
+  "ring_plan: 0, needs at least 0.85 (0.85 short)"
+ ],
+ "fit": "style_fit hakka-tulou: 3 of 5 pass\n  FAIL court_share 0 (at least 0.15) - a ring of rooms round a large court (under the wide eaves); 0, needs at least 0.15 (0.15 short)\n  FAIL ring_plan 0 (at least 0.85) - a round plan; 0, needs at least 0.85 (0.85 short)\n  pass storeys 4 (at least 3) - three storeys or more\n  pass window_ratio 0.0177 (at most 0.1) - few small windows high up\n  pass eave_overhang 2.24 (at least 1) - wide eaves over the earth walls\n",
+ "seconds": 0.01
+}

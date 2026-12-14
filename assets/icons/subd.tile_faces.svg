@@ -1,0 +1,15 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- TileFaces (DNURBS's own, batch 23): a low-poly 2 x 2 cage seen at a slant (blue dashed net, control points at its corners), each of its four faces holding a small cyan ring tile -->
+  <path d="M2.5 15.5 L12 20.5 L21.5 15.5 L12 10.5 Z M7.25 18 L16.75 13 M7.25 13 L16.75 18" fill="#E6F6F7" stroke="#1F6FEB" stroke-width="1.1" stroke-dasharray="2 1.3" stroke-linejoin="round"/>
+  <g fill="#BFE9EC" stroke="#0E9AA7" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M12 11.6 L14.6 13 L14.6 11.4 L12 10 L9.4 11.4 L9.4 13 Z"/>
+    <path d="M7.25 14.1 L9.85 15.5 L9.85 13.9 L7.25 12.5 L4.65 13.9 L4.65 15.5 Z"/>
+    <path d="M16.75 14.1 L19.35 15.5 L19.35 13.9 L16.75 12.5 L14.15 13.9 L14.15 15.5 Z"/>
+    <path d="M12 16.6 L14.6 18 L14.6 16.4 L12 15 L9.4 16.4 L9.4 18 Z"/>
+  </g>
+  <path d="M12 2.5 L16 4.6 L16 7.4 L12 9.5 L8 7.4 L8 4.6 Z" fill="#0E9AA7" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M12 4.6 L13.9 5.6 L13.9 6.5 L12 7.4 L10.1 6.5 L10.1 5.6 Z" fill="#FFFFFF"/>
+  <g fill="#FFFFFF" stroke="#2B2F36" stroke-width="1"><rect x="1.5" y="14.5" width="2" height="2"/><rect x="20.5" y="14.5" width="2" height="2"/><rect x="11" y="19.5" width="2" height="2"/></g>
+</svg>

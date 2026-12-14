@@ -1,0 +1,76 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "minka",
+  "parent": "shoin",
+  "about": {
+    "name": "Minka (folk houses)",
+    "name_zh": "日本民家",
+    "period": "Edo and earlier, rural",
+    "region": "Rural Japan (gassho houses in Shirakawa-go, Gokayama)",
+    "summary": "Farmhouses under enormous steep thatched roofs on heavy timber frames, an earth-floored work area and raised living floor, smoke from the hearth drying the thatch.",
+    "summary_zh": "粗大木构架上的巨大陡峭茅草屋顶，土间作业区和架高的起居地面，地炉的烟熏着茅草。",
+    "principles": [
+      "The roof is steep and massive: thatch sheds snow and rain; in gassho houses the attic holds silkworm farming.",
+      "Heavy irregular timbers, often curved beams used as found.",
+      "Half the floor is beaten earth (doma) for work and cooking, half raised timber around the sunken hearth (irori).",
+      "Few, small openings; deep eaves; the house sits low in the landscape."
+    ],
+    "architects": [],
+    "keywords": ["minka", "farmhouse", "gassho", "thatch", "shirakawa-go", "irori", "民家", "合掌造", "茅草", "白川乡"],
+    "related": ["shoin", "machiya", "farmhouse"],
+    "works": [
+      {
+        "name": "Shirakawa-go gassho houses",
+        "year": "Edo",
+        "place": "Gifu",
+        "features": ["very steep thatched gables like hands in prayer", "three to four attic levels"]
+      },
+      {
+        "name": "Yoshijima House",
+        "year": "1907",
+        "place": "Takayama, Gifu",
+        "features": ["a merchant house with a tall exposed timber frame and a light-filled hall"]
+      }
+    ],
+    "sources": ["General surveys of Japanese architectural history (principles only, in our own words)."]
+  },
+  "proportion": {
+    "ground_height": 3.2,
+    "typical_height": 2.6,
+    "top_height": 2.6
+  },
+  "composition": {
+    "window": "lattice",
+    "window_ratio": 0.25
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": ["earth-wall", "shoji"],
+    "_gaps": ["thatch thickness and soft ridge", "exposed curved beams"]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 52,
+    "overhang": 1.2,
+    "fascia": 0.6
+  },
+  "materials": {
+    "wall": {"name": "earth plaster and dark timber", "colour": "#7b6650"},
+    "roof": {"name": "rice straw thatch", "colour": "#8f7a55"},
+    "frame": {"name": "dark timber", "colour": "#3e3026"},
+    "prompt": "Japanese gassho farmhouse with a very steep thatched roof, snow in the fields, dark timber, smoke from the hearth"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 8,
+    "size_max": 20,
+    "what": "one farmhouse under one big roof",
+    "what_zh": "一座大屋顶下的农家"
+  }
+}

@@ -1,0 +1,338 @@
+{
+ "id": "h_parts_01_boss_plate",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A mounting plate as one closed solid: 100 x 60 x 8 from the origin (x 0..100, y 0..60, z 0..8). On its top, centred on the plate, a round boss of diameter 24 standing 12 high (its top at z 20). A through hole of diameter 12 runs down the boss's axis through boss and plate. Four through holes of diameter 6.5 in the plate, each centred 8 from the two nearest plate edges.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     60,
+     20
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 50104.8671,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 12,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       50,
+       30,
+       14
+      ],
+      "min": [
+       38,
+       18,
+       8
+      ],
+      "max": [
+       62,
+       42,
+       20
+      ],
+      "label": "boss d24 at 50,30, z 8..20"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 6,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       50,
+       30,
+       10
+      ],
+      "min": [
+       44,
+       24,
+       0
+      ],
+      "max": [
+       56,
+       36,
+       20
+      ],
+      "label": "bore d12 through boss and plate"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.25,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       8,
+       8,
+       4
+      ],
+      "label": "hole d6.5 at 8,8"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.25,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       92,
+       8,
+       4
+      ],
+      "label": "hole d6.5 at 92,8"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.25,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       8,
+       52,
+       4
+      ],
+      "label": "hole d6.5 at 8,52"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.25,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       92,
+       52,
+       4
+      ],
+      "label": "hole d6.5 at 92,52"
+     },
+     {
+      "type": "cylinder",
+      "count": 6,
+      "label": "no other round faces"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 100,60,0 8",
+  "Cylinder 50,30,8 12 12",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "RoundHole Diameter=12 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     50,
+     30,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=6.5 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     8,
+     8,
+     8
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     92,
+     8,
+     8
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     8,
+     52,
+     8
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     92,
+     52,
+     8
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 100,60,0 8",
+  "Cylinder 50,30,8 12 12",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2
+    ]
+   }
+  },
+  "BooleanUnion",
+  "RoundHole Diameter=12 Depth=12 Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     50,
+     30,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=6.5 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     8,
+     8,
+     8
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     92,
+     8,
+     8
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     8,
+     52,
+     8
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     92,
+     52,
+     8
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

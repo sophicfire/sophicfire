@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Set2-PointPerspective: a tall box drawn in two-point perspective, its upright edges blue and straight up -->
+  <path d="M4 7 L12 4.5 L20 7 M4 17 L12 19.5 L20 17" stroke="#2B2F36" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M4 7 V17 M12 4.5 V19.5 M20 7 V17" stroke="#1F6FEB" stroke-width="1.8"/>
+</svg>

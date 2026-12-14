@@ -1,0 +1,373 @@
+{
+ "id": "o_read_01_desk_taller",
+ "category": "editing",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model is a desk of 14 separate solids (a top, legs, a back panel, side rails, a drawer with its front and handle, and a monitor shelf on two supports). Make the desk 40 taller (the top's upper face from z 740 to 780): the top keeps its thickness; everything that hangs from the top or stands on it moves up with it unchanged; the legs get longer and still stand on the floor; the side rails stay where they are.",
+ "setup": [
+  "Box 0,0,710 1600,800,710 30",
+  "Box 50,50,0 100,100,0 710",
+  "Box 1500,50,0 1550,100,0 710",
+  "Box 50,700,0 100,750,0 710",
+  "Box 1500,700,0 1550,750,0 710",
+  "Box 100,740,300 1500,750,300 410",
+  "Box 60,100,100 90,700,100 50",
+  "Box 1510,100,100 1540,700,100 50",
+  "Box 1100,60,560 1450,650,560 140",
+  "Box 1095,40,555 1455,60,555 150",
+  "Box 1240,25,620 1310,40,620 20",
+  "Box 400,600,740 420,780,740 120",
+  "Box 1180,600,740 1200,780,740 120",
+  "Box 380,600,860 1220,780,860 18",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 14,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "top up 40",
+    "min": [
+     0,
+     0,
+     750
+    ],
+    "size": [
+     1600,
+     800,
+     30
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg front left longer",
+    "min": [
+     50,
+     50,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     750
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg front right longer",
+    "min": [
+     1500,
+     50,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     750
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg back left longer",
+    "min": [
+     50,
+     700,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     750
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "leg back right longer",
+    "min": [
+     1500,
+     700,
+     0
+    ],
+    "size": [
+     50,
+     50,
+     750
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "back panel moved up 40",
+    "min": [
+     100,
+     740,
+     340
+    ],
+    "size": [
+     1400,
+     10,
+     410
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "left side rail unchanged",
+    "min": [
+     60,
+     100,
+     100
+    ],
+    "size": [
+     30,
+     600,
+     50
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "right side rail unchanged",
+    "min": [
+     1510,
+     100,
+     100
+    ],
+    "size": [
+     30,
+     600,
+     50
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "drawer box up 40",
+    "min": [
+     1100,
+     60,
+     600
+    ],
+    "size": [
+     350,
+     590,
+     140
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "drawer front up 40",
+    "min": [
+     1095,
+     40,
+     595
+    ],
+    "size": [
+     360,
+     20,
+     150
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "handle up 40",
+    "min": [
+     1240,
+     25,
+     660
+    ],
+    "size": [
+     70,
+     15,
+     20
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf support left up 40",
+    "min": [
+     400,
+     600,
+     780
+    ],
+    "size": [
+     20,
+     180,
+     120
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "shelf support right up 40",
+    "min": [
+     1180,
+     600,
+     780
+    ],
+    "size": [
+     20,
+     180,
+     120
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "monitor shelf up 40",
+    "min": [
+     380,
+     600,
+     900
+    ],
+    "size": [
+     840,
+     180,
+     18
+    ],
+    "tol": 0.05
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     6,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,40",
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 2,
+    "faces": [
+     1
+    ],
+    "distance": 40
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 3,
+    "faces": [
+     1
+    ],
+    "distance": 40
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 4,
+    "faces": [
+     1
+    ],
+    "distance": 40
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 5,
+    "faces": [
+     1
+    ],
+    "distance": 40
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,40",
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 2,
+    "faces": [
+     1
+    ],
+    "distance": 40
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 3,
+    "faces": [
+     1
+    ],
+    "distance": 40
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 4,
+    "faces": [
+     1
+    ],
+    "distance": 40
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 5,
+    "faces": [
+     1
+    ],
+    "distance": 40
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "commands": [
+  {"id": "subd.mode_object", "name": "SubDModeObject", "status": "done"},
+  {"id": "subd.mode_vertex", "name": "SubDModeVertex", "status": "done"},
+  {"id": "subd.mode_edge", "name": "SubDModeEdge", "status": "done"},
+  {"id": "subd.mode_face", "name": "SubDModeFace", "status": "done"},
+  {"id": "subd.sub_dpanel", "name": "SubDPanel", "status": "done"},
+  {"id": "subd.sub_dapply_level", "name": "SubDApplyLevel", "status": "done"}
+ ]
+}

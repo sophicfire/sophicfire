@@ -1,0 +1,245 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "erich-mendelsohn",
+  "parent": "streamline-moderne",
+  "about": {
+    "name": "Erich Mendelsohn",
+    "name_zh": "埃里希·门德尔松",
+    "aliases": [
+      "Mendelsohn",
+      "Eric Mendelsohn",
+      "门德尔松",
+      "孟德尔松"
+    ],
+    "period": "1920-1953",
+    "region": "Germany, England, Palestine, USA",
+    "summary": "Dynamic bands: long horizontal strips of glass and stone that sweep round rounded corners, glazed stair drums, an early sculpted tower.",
+    "summary_zh": "动感的条带：长长的玻璃和石材水平带绕过圆角，玻璃楼梯圆筒，早期还有雕塑般的塔。",
+    "differs": "Speed: long horizontal bands of stone and glass that run round rounded corners, with a glass stair tower against them. Against streamline moderne in general the bands are deep ledges, not painted lines; against the International Style the corners are rounded and the movement is horizontal.",
+    "differs_zh": "速度：石材和玻璃的长水平带绕过圆角，旁边立一个玻璃楼梯塔。和一般流线型摩登比，横带是深挑檐，不是画上去的线；和国际式比，转角是圆的，动势是水平的。",
+    "principles": [
+      "Architecture as movement: horizontal bands accelerate the eye round the corner.",
+      "Steel and concrete allow the corner to dissolve into curved glass.",
+      "A vertical glass drum for the stair answers the long horizontals.",
+      "Sketch fast: the whole form comes from a few sweeping lines."
+    ],
+    "architects": [
+      "Erich Mendelsohn",
+      "Serge Chermayeff"
+    ],
+    "keywords": [
+      "mendelsohn",
+      "einstein tower",
+      "schocken",
+      "de la warr pavilion",
+      "门德尔松",
+      "爱因斯坦塔",
+      "朔肯百货",
+      "德拉沃馆"
+    ],
+    "related": [
+      "streamline-moderne",
+      "expressionism",
+      "modernist",
+      "international-style"
+    ],
+    "works": [
+      {
+        "name": "Einstein Tower",
+        "year": "1921",
+        "place": "Potsdam",
+        "features": [
+          "A small observatory tower moulded as one flowing shape, deep-set windows in rounded reveals, rendered smooth over brick"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.15
+          },
+          "materials": {
+            "wall": {
+              "name": "ochre render",
+              "colour": "#e2d3ad"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "deep moulded window openings",
+                "shape": "wide",
+                "size": 1.4,
+                "spacing": 4,
+                "wall": 0.6
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Schocken Department Store Chemnitz",
+        "year": "1930",
+        "place": "Chemnitz",
+        "features": [
+          "A curved street front of continuous bands of glass and light stone, each storey stepping back a little near the top"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": -2,
+                "depth": 1.5,
+                "sides": "front"
+              }
+            ]
+          },
+          "composition": {
+            "window_ratio": 0.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "bands stepping back at the top",
+                "depth": 0.5,
+                "thickness": 0.45
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Schocken Department Store Stuttgart",
+        "year": "1928",
+        "place": "Stuttgart",
+        "features": [
+          "Horizontal bands of travertine and glass meeting a semicircular glass stair tower at the corner"
+        ]
+      },
+      {
+        "name": "De La Warr Pavilion",
+        "year": "1935",
+        "place": "Bexhill-on-Sea",
+        "features": [
+          "A long white pavilion on the sea front with a glass-walled semicircular stair and long horizontal windows"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "white render",
+              "colour": "#f4f3ee"
+            }
+          },
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "white balcony bands",
+                "depth": 1.5,
+                "thickness": 0.25
+              },
+              {
+                "op": "service_towers",
+                "name": "a glazed stair drum",
+                "placement": "ends",
+                "count": 1,
+                "size": 6,
+                "rise": 1.5
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Histories of modern architecture and published sketches by the architect (principles only)"
+    ]
+  },
+  "composition": {
+    "window_ratio": 0.48,
+    "window": "ribbon",
+    "corners": "window"
+  },
+  "elements": {
+    "canopy": 1.2,
+    "_gaps": [
+      "rounded corners with curved glass",
+      "semicircular glass stair drums",
+      "moulded sculptural volumes"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "travertine bands",
+      "colour": "#d9cfb9"
+    },
+    "trim": {
+      "name": "travertine",
+      "colour": "#d4c9b2"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2c2f31"
+    },
+    "prompt": "Mendelsohn department store, sweeping horizontal bands of glass and travertine around a rounded corner, glass stair drum, evening lights"
+  },
+  "massing": {"ops": [{"op": "round", "radius": 3}]},
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_wide",
+        "min": 3,
+        "what": "long horizontal window bands",
+        "what_zh": "长条水平窗带"
+      },
+      {
+        "measure": "cantilever",
+        "min": 0.3,
+        "what": "bands project at every floor",
+        "what_zh": "每层横带挑出"
+      },
+      {
+        "measure": "terraces",
+        "min": 1,
+        "what": "the top bands stepping back",
+        "what_zh": "顶部横带退台"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "terraces",
+        "name": "the top bands stepping back",
+        "every": 2,
+        "depth": 1.5,
+        "count": 2,
+        "on": "front"
+      },
+      {
+        "op": "floor_ledges",
+        "name": "stone bands sweeping round",
+        "depth": 0.45,
+        "thickness": 0.4
+      },
+      {
+        "op": "service_towers",
+        "name": "a glass stair tower against the bands",
+        "placement": "ends",
+        "count": 1,
+        "size": 5,
+        "rise": 2.5
+      }
+    ]
+  }
+}

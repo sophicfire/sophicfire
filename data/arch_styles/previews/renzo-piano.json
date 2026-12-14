@@ -1,0 +1,13 @@
+{
+ "id": "renzo-piano",
+ "hash": "d62d97b5d53777e5",
+ "name": "Renzo Piano",
+ "name_zh": "伦佐·皮亚诺",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit renzo-piano: 4 of 4 pass\n  pass eave_overhang 3 (at least 2) - a floating roof far over the walls\n  pass lattice_share 0.823 (at least 0.4) - walls screened by fine rods\n  pass columns 118 (at least 4) - slender columns under the roof\n  pass roof_pitch 0 (at most 3) - a thin flat roof\n",
+ "seconds": 0.01
+}

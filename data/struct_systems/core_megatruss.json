@@ -1,0 +1,169 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "core_megatruss",
+  "name": "Core + mega-truss cantilever",
+  "name_zh": "核心筒 + 巨型桁架悬挑",
+  "family": "frame",
+  "always": false,
+  "summary": "A stiff core or a few big supports, with storey-deep trusses carrying the overhanging parts.",
+  "summary_zh": "刚性核心筒或少数几个大支座，层高那么深的桁架托起悬挑部分。",
+  "why": "a volume touching the ground over a small part with a long overhang needs a core and storey-deep trusses.",
+  "why_zh": "只有一小块落地、悬挑很长的体量需要核心筒加层高桁架。",
+  "fit": {
+    "curvature": {
+      "positive": 0.2,
+      "negative": 0.2,
+      "single": 0.3,
+      "flat": 0.6
+    },
+    "span_m": {
+      "min": 5,
+      "best": [
+        10,
+        60
+      ],
+      "max": 100
+    },
+    "support": {
+      "edge": 0.0,
+      "points": 0.6,
+      "little": 1.0,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "min": 0.5
+    },
+    "floors": 0.8,
+    "central_opening": 0.0,
+    "deviation": 0.3,
+    "mixed": 0.2,
+    "fragmented": 0.0
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "cantilever_ratio",
+        "op": ">",
+        "value": 2
+      },
+      "text": "The cantilever is {cantilever_ratio}× its back span: the core needs a counterweight or anchoring and the trusses go back over it.",
+      "text_zh": "悬挑是后跨的 {cantilever_ratio} 倍：核心筒要配重或锚固，桁架要伸过核心筒。"
+    },
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 30
+      },
+      "text": "A {cantilever} cantilever is a major structure: vibration and deflection lead the design.",
+      "text_zh": "悬挑 {cantilever} 是重大结构：振动和挠度主导设计。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Forms supported all round (no overhang to carry); thin roofs.",
+      "text_zh": "四周都落地的形态（没有悬挑要托）；薄屋面。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "steel",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Cantilever truss depth",
+          "member_zh": "悬挑桁架高",
+          "of": "cantilever",
+          "divisor": [
+            5,
+            8
+          ],
+          "min_mm": 2500
+        },
+        {
+          "member": "Core wall thickness",
+          "member_zh": "核心筒墙厚",
+          "of": "fixed",
+          "mm": [
+            300,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "material": "concrete",
+      "sizes": [
+        {
+          "member": "Transfer girder depth",
+          "member_zh": "转换梁高",
+          "of": "cantilever",
+          "divisor": [
+            4,
+            6
+          ],
+          "min_mm": 2000
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Cantilever truss depth",
+          "Transfer girder depth"
+        ],
+        "what": "the cantilever trusses' depth (a storey or two)",
+        "what_zh": "悬挑桁架高（一到两层）"
+      }
+    ],
+    "checks": {
+      "cantilever_m": {
+        "max": 30
+      },
+      "member_m": {
+        "max": 12
+      }
+    },
+    "continuous": [
+      "chord",
+      "beam",
+      "core"
+    ]
+  },
+  "draw": {
+    "grid": "trusses in the long direction at the cantilever, one or two storeys deep",
+    "members": "core walls and trusses",
+    "supports": "the core and the few support points"
+  },
+  "references": [
+    {
+      "name": "CCTV Headquarters, Beijing",
+      "author": "OMA, Arup",
+      "year": 2012,
+      "note": "Two towers joined by a cantilevered bridge on a diagrid tube.",
+      "note_zh": "两座塔楼由悬挑的连接体相连，外筒是斜交网格。",
+      "why": "A huge cantilever at height carried by a continuous tube whose diagonals thicken where the forces are.",
+      "why_zh": "高处的大悬挑靠一个连续的筒承担，斜杆在受力大的地方更密。"
+    },
+    {
+      "name": "Shenzhen Stock Exchange",
+      "author": "OMA",
+      "year": 2013,
+      "note": "A raised podium cantilevering around the tower.",
+      "note_zh": "架空的裙楼绕塔楼悬挑。",
+      "why": "A podium lifted high on the tower and cantilevering on all sides from the core and its trusses.",
+      "why_zh": "裙房被抬到塔楼半空，靠核心筒和桁架向四面悬挑。"
+    },
+    {
+      "name": "Johnson Wax Research Tower, Racine",
+      "author": "Frank Lloyd Wright",
+      "year": 1950,
+      "note": "Floors cantilevered from one central core.",
+      "note_zh": "楼板从一根中央核心筒悬挑出去。",
+      "why": "Floors growing from a single core like branches from a trunk: the core-and-cantilever idea at its plainest.",
+      "why_zh": "楼板像树枝一样从一根核心长出：核心加悬挑最直白的样子。"
+    }
+  ]
+}

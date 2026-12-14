@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SubDSweep1 (create group, teal like the primitives): an ink path curving up to the right, an ink section ring at its start, a teal SubD tube swept along it -->
+  <path d="M5 19 C9 19, 12 15, 13 11 C14 7, 16 5, 20 5" fill="none" stroke="#0E9AA7" stroke-width="7" stroke-linecap="round"/><path d="M5 19 C9 19, 12 15, 13 11 C14 7, 16 5, 20 5" fill="none" stroke="#CDEFF1" stroke-width="4.4" stroke-linecap="round"/><path d="M5 19 C9 19, 12 15, 13 11 C14 7, 16 5, 20 5" fill="none" stroke="#2B2F36" stroke-width="1" stroke-linecap="round"/><ellipse cx="4.6" cy="19" rx="1.6" ry="3.6" fill="none" stroke="#2B2F36" stroke-width="1.5"/>
+</svg>

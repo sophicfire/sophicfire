@@ -1,0 +1,22 @@
+{
+ "_note": "Card 71F (docs/commands/batch71_blender_unreal.md, 71F): node graphs saved as tools. MakeNodeTool (the node editor's Save as Tool...) saves the node editor's graph as a command of its own: its name in Chinese and English, an icon, the menu or toolbar it goes in; its Pick from Model nodes become select-objects prompts, its numbers, switches and choices become options (Name=Value). The tools are kept in the asset library's user folder and come back at each start. NodeTools lists them; ExportNodeTool and ImportNodeTool give one to someone else as a .sftool file; DeleteNodeTool removes one. The tools themselves are made while the program runs, so they are not in this registry.",
+ "commands": [
+  {"id": "tools.make_node_tool", "name": "MakeNodeTool", "status": "done"},
+  {"id": "tools.node_tools", "name": "NodeTools", "status": "done"},
+  {"id": "tools.export_node_tool", "name": "ExportNodeTool", "status": "done"},
+  {"id": "tools.import_node_tool", "name": "ImportNodeTool", "status": "done"},
+  {"id": "tools.delete_node_tool", "name": "DeleteNodeTool", "status": "done"}
+ ],
+ "buttons": {
+  "tb.grasshopper": [
+   {"left": "tools.make_node_tool", "label": "Save Node Graph as Tool"}
+  ]
+ },
+ "menu_items": [
+  {"menu": "menu.tools", "name": "MakeNodeTool", "label": "Save Node Graph as Tool...", "separator_before": true},
+  {"menu": "menu.tools", "name": "NodeTools", "label": "List Node Tools"},
+  {"menu": "menu.tools", "name": "ImportNodeTool", "label": "Import Node Tool..."},
+  {"menu": "menu.tools", "name": "ExportNodeTool", "label": "Export Node Tool..."},
+  {"menu": "menu.tools", "name": "DeleteNodeTool", "label": "Delete Node Tool..."}
+ ]
+}

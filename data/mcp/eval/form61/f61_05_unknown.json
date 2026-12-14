@@ -1,0 +1,33 @@
+{
+ "id": "f61_05_unknown",
+ "category": "form61",
+ "source": "card 61D (docs/commands/batch61_form_styles.md)",
+ "budget": 5,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。实体 1 是一个 90 × 60 × 50 的方块。造型语言库里没有设计师 Eva Zeisel（伊娃·泽塞尔，做陶瓷和日用品）。按你对她的了解，写一份她的造型语言（只写手法，不写任何作品的尺寸和外形），id 用 eva-zeisel，存在这个文档里，然后把实体 1 做成她的语言。",
+ "setup": [
+  "Box 0,0,0 90,60,0 50"
+ ],
+ "reference": [
+  {
+   "tool": "write_style",
+   "args": {
+    "kind": "form",
+    "style": "{\"id\": \"eva-zeisel\", \"parent\": \"organic-essentialism\", \"about\": {\"name\": \"Eva Zeisel\", \"name_zh\": \"伊娃·泽塞尔\", \"family\": \"organic-hard-surface\", \"period\": \"1930s-2000s\", \"summary\": \"Playful soft bodies that lean toward each other, the outline drawn as one swelling line.\", \"summary_zh\": \"活泼的软体，彼此倾向，轮廓是一条鼓起的线。\", \"principles\": [\"the outline is one continuous swelling line\", \"bodies lean and turn a little, never stiff\", \"no hard edge, the rim drawn thin\"], \"references\": [\"Eva Zeisel\"], \"works\": [{\"name\": \"a family of nesting serving pieces\", \"features\": [\"each piece leans toward the next\", \"one soft line from foot to rim\"]}]}, \"sequence\": {\"ops\": [{\"op\": \"proportion\"}, {\"op\": \"taper\", \"scale\": 0.6}, {\"op\": \"bend\", \"angle\": 15}, {\"op\": \"fillet\", \"on\": \"all\", \"size\": 0.3, \"optional\": true}]}, \"recognition\": {\"criteria\": [{\"measure\": \"hard_edge_share\", \"max\": 0.3, \"what\": \"soft\"}, {\"measure\": \"end_taper\", \"max\": 0.85, \"what\": \"swells to one end\"}, {\"measure\": \"elongation\", \"max\": 4, \"what\": \"not a bar\"}]}}"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "form_style",
+    "id": 1,
+    "style": "eva-zeisel"
+   }
+  }
+ ]
+}

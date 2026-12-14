@@ -1,0 +1,273 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "slider",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.10000000000000001
+     }
+    ],
+    "Value": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "size"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 36
+     }
+    ]
+   },
+   "props": {
+    "name": "count_x"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 50
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 37
+     }
+    ]
+   },
+   "props": {
+    "name": "count_y"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "grid.square",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "grid"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "point",
+   "x": 0,
+   "y": 1058,
+   "values": {
+    "X": [
+     {
+      "n": 6.2999999999999998
+     },
+     {
+      "n": 18.399999999999999
+     },
+     {
+      "n": 30.199999999999999
+     },
+     {
+      "n": 12.6
+     },
+     {
+      "n": 28.100000000000001
+     }
+    ],
+    "Y": [
+     {
+      "n": 30.300000000000001
+     },
+     {
+      "n": 20.600000000000001
+     },
+     {
+      "n": 8.4000000000000004
+     },
+     {
+      "n": 6.2000000000000002
+     },
+     {
+      "n": 30.699999999999999
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "attractors"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "vec.closest",
+   "x": 520,
+   "y": 608,
+   "props": {
+    "name": "nearest"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "slider",
+   "x": 0,
+   "y": 1208,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 16
+     }
+    ]
+   },
+   "props": {
+    "name": "divider"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "math.divide",
+   "x": 780,
+   "y": 608,
+   "props": {
+    "name": "radius"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "crv.circle",
+   "x": 1040,
+   "y": 1516,
+   "props": {
+    "name": "circles"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Value",
+   "to": 4,
+   "in": "Size"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent X"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Extent Y"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 6,
+   "in": "Point"
+  },
+  {
+   "from": 5,
+   "out": "Point",
+   "to": 6,
+   "in": "Points"
+  },
+  {
+   "from": 6,
+   "out": "Distance",
+   "to": 8,
+   "in": "A"
+  },
+  {
+   "from": 7,
+   "out": "Value",
+   "to": 8,
+   "in": "B"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 9,
+   "in": "Plane"
+  },
+  {
+   "from": 8,
+   "out": "Result",
+   "to": 9,
+   "in": "Radius"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Grid",
+   "members": [1, 2, 3, 4],
+   "note": "Cell size and cells across and up.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Attractors",
+   "members": [5, 6, 7, 8],
+   "note": "Closest Point gives the distance to the nearest attractor; divided by the slider it is the radius.",
+   "colour": "#e0a0a0"
+  },
+  {
+   "name": "Circles",
+   "members": [9],
+   "note": "One circle per grid point.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

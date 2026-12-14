@@ -1,0 +1,63 @@
+{
+ "id": "a_org_01_subd_pavilion",
+ "judgement": true,
+ "prompt": "An organic pavilion: one closed SubD, a smooth pebble-like hollow shell about 12000 x 9000 in plan and 5000 to 6000 high (outside), with walls 200 to 400 thick everywhere (a closed shell with a sealed hollow inside, e.g. a SubD offset into a solid). Nothing else in the model.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "closed SubD shell, walls 200-400",
+    "kind": "SubD",
+    "closed": true,
+    "mean_thickness": [
+     200,
+     400
+    ],
+    "size_sorted_range": [
+     [
+      5000,
+      6000
+     ],
+     [
+      8500,
+      10000
+     ],
+     [
+      11500,
+      13000
+     ]
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox 0,0,0 12000,9000,0 5000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "OffsetSubD Solid=Yes 300",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Delete"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

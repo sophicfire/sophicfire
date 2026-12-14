@@ -1,0 +1,16 @@
+{
+ "title": "The rondo: its form as a sequence of buildings",
+ "score": "rondo",
+ "nodes": [
+  {"name": "score", "kind": "music.read", "set": {"Name": "rondo"}},
+  {"name": "form", "kind": "music.form"},
+  {"name": "path", "kind": "crv.interp", "set": {"Points": [[0, 0, 0], [36000, 14000, 0], [72000, 19000, 0], [108000, 14000, 0], [144000, 0, 0]]}},
+  {"name": "sequence", "kind": "music.map_form", "set": {"Beat Length": 1500, "Width": 9000, "Height": 7000, "Gap": 4000}},
+  {"name": "buildings", "kind": "arch.building", "set": {"Function": "office", "Detail": "simple"}}
+ ],
+ "links": ["score.Events -> form.Events", "score.Bars -> form.Bars", "form.Sections -> sequence.Sections", "score.Events -> sequence.Events",
+           "path.Curve -> sequence.Path", "sequence.Masses -> buildings.Masses"],
+ "bake": [{"id": "sequence", "out": "Zones"}, {"id": "buildings"}],
+ "expect": {"sequence.Zones": 5},
+ "views": ["Perspective", "Top"]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "nubian-vaults-and-frieze",
+  "index": 11,
+  "name": "Barrel vaults and a pierced parapet frieze",
+  "name_zh": "努比亚筒拱和镂空花边",
+  "what": "Each room roofed by a low barrel vault showing over the parapet, the parapet topped by a band of small triangular openings, a pergola over the porch.",
+  "what_zh": "每间屋顶一道矮筒拱从女儿墙后面露出来，女儿墙顶一圈小三角镂空，门廊上搭木梁遮阳。",
+  "found_by": {
+    "effect": [
+      "每间屋顶一道矮筒拱，从女儿墙后面露出来",
+      "女儿墙顶一圈小三角镂空花边",
+      "low barrel vaults showing over the parapets",
+      "a parapet frieze of small triangular openings"
+    ],
+    "situation": [
+      "沙漠、炎热干燥地区的土坯建筑",
+      "努比亚、北非村落",
+      "earth buildings in a desert or hot dry land",
+      "a Nubian or North African village"
+    ],
+    "problem": [
+      "没有木材做屋顶时用拱",
+      "厚墙隔热，门廊遮阳",
+      "vaults where there is no timber for a roof",
+      "thick walls against the heat, a shaded porch"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "house",
+      "cluster"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "hot-dry"
+    ],
+    "site": [
+      "desert",
+      "village"
+    ]
+  },
+  "steps": [
+    {
+      "op": "deep_openings",
+      "wall": [
+        0.5,
+        0.7
+      ],
+      "shape": "square",
+      "size": [
+        0.8,
+        1.2
+      ],
+      "spacing": [
+        3,
+        4.5
+      ],
+      "reveal": 0.6
+    }
+  ],
+  "fixed": [
+    "厚墙土色抹灰",
+    "thick earth-coloured walls"
+  ],
+  "pairs_with": [
+    "rooms-stepping-down-slope",
+    "thick-walls-deep-windows"
+  ],
+  "conflicts_with": [
+    "umbrella-roof"
+  ],
+  "check": [],
+  "status": "needs_op",
+  "missing": [
+    {
+      "op": "barrel_vault",
+      "what": "a low barrel vault over each room (axis, rise, behind the parapet)",
+      "cases": 1
+    },
+    {
+      "op": "parapet_frieze",
+      "what": "a band of small pierced shapes on the parapet (shape, spacing, band)",
+      "cases": 1
+    },
+    {
+      "op": "pergola",
+      "what": "timber beams over a porch with an infill (spacing, reach, infill)",
+      "cases": 1
+    }
+  ],
+  "workaround": "Only the thick walls run now; a dome is the nearest roof but the wrong shape. Tell the client the vaults cannot be made yet.",
+  "workaround_zh": "现在只能做厚墙深洞；穹顶最接近但形状不对，要如实告诉用户筒拱暂时做不了。",
+  "cases": [
+    {
+      "name": "Ayujidda Nubian Guesthouse",
+      "architects": "Farah Faheem Studio",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1189353/ayujidda-nubian-guesthouse-farah-faheem-studio",
+      "learned": "Vaults about 0.6 m high over each room, a frieze of 0.1-0.15 m triangles on the parapet, palm fronds on a timber pergola."
+    }
+  ]
+}

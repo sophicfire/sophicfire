@@ -1,0 +1,58 @@
+{
+  "_note": "Cards 66S-1 and 66S-2 (docs/commands/batch66_jewelry_language.md, 66S): the scale-free tools. Each takes Scale=Auto|Jewelry|Product|Sculpture|Architecture (data/scales.json gives only the defaults). Batch 18's GemsOnCurve, Pave, Prongs, Bezel and GemCutter stay in the Jewelry menu as they were. Placed by docs/commands/ui_placement.md: one menu item each in Tools > Scale Tools, and a Scale Tools tab of their own after Jewelry (seven commands, rule 2), own 24x24 icons.",
+  "commands": [
+    {"id": "tools.place_along", "name": "PlaceAlong", "status": "done"},
+    {"id": "tools.pack", "name": "Pack", "status": "done"},
+    {"id": "tools.hold", "name": "Hold", "status": "done"},
+    {"id": "tools.cut_for", "name": "CutFor", "status": "done"},
+    {"id": "tools.scale_keep", "name": "ScaleKeep", "status": "done"},
+    {"id": "tools.balance", "name": "Balance", "status": "done"},
+    {"id": "tools.scale_to", "name": "ScaleTo", "status": "done"},
+    {"id": "tools.ornament", "name": "Ornament", "status": "done"},
+    {"id": "tools.relief", "name": "Relief", "status": "done"},
+    {"id": "tools.lattice", "name": "Lattice", "status": "done"},
+    {"id": "tools.text_on", "name": "TextOn", "status": "done"},
+    {"id": "tools.dome", "name": "Dome", "status": "done"},
+    {"id": "tools.hinge", "name": "Hinge", "status": "done"},
+    {"id": "tools.make_ready", "name": "MakeReady", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.tools_scale_tools", "label": "Scale Tools", "parent": "menu.tools", "separator_before": true, "items": [
+      {"name": "PlaceAlong", "label": "Place Along"},
+      {"name": "Pack", "label": "Pack"},
+      {"name": "Hold", "label": "Hold"},
+      {"name": "CutFor", "label": "Cut For"},
+      {"separator": true},
+      {"name": "ScaleKeep", "label": "Scale Keep"},
+      {"name": "ScaleTo", "label": "Scale To"},
+      {"name": "Balance", "label": "Balance"},
+      {"separator": true},
+      {"name": "Ornament", "label": "Ornament"},
+      {"name": "Relief", "label": "Relief"},
+      {"name": "Lattice", "label": "Lattice"},
+      {"name": "TextOn", "label": "Text On"},
+      {"name": "Dome", "label": "Dome"},
+      {"name": "Hinge", "label": "Hinge"},
+      {"separator": true},
+      {"name": "MakeReady", "label": "Make Ready"}
+    ]}
+  ],
+  "toolbar_tabs": [
+    {"id": "tb.scale_tools", "label": "Scale Tools", "after": "tb.jewelry", "buttons": [
+      {"name": "PlaceAlong", "label": "Place along: pieces along curves and curve networks, on crossings, a size gradient, avoiding objects"},
+      {"name": "Pack", "label": "Pack: pieces packed over any surface, several sizes, by a field, mirrored"},
+      {"name": "Hold", "label": "Hold: prongs, a bezel, a basket or a seat for any piece"},
+      {"name": "CutFor", "label": "Cut for: cutters with clearance for any piece"},
+      {"name": "ScaleKeep", "label": "Scale keep: resize while chosen parts keep their size", "separator_before": true},
+      {"name": "ScaleTo", "label": "Scale to: a target weight, volume, area, footprint or length"},
+      {"name": "Balance", "label": "Balance: centre of mass, does it stand, how does it hang"},
+      {"name": "Ornament", "label": "Ornament: a motif repeated along a curve (milgrain, rope, beads, moulding, egg-and-dart, dentils, a band)", "separator_before": true},
+      {"name": "Relief", "label": "Relief: a picture as a relief wrapped over a surface, seamless tiles, or traced to curves"},
+      {"name": "Lattice", "label": "Lattice: honeycomb or Voronoi openings in a shape or over a surface"},
+      {"name": "TextOn", "label": "Text on: letters following a surface, raised from it or engraved into it"},
+      {"name": "Dome", "label": "Dome: a dome raised on a closed curve, solid or a shell"},
+      {"name": "Hinge", "label": "Hinge: knuckles, a pin and clearances between two parts, opened to an angle"},
+      {"name": "MakeReady", "label": "Make ready: walls checked, meshes repaired, print beds with supports, a casting tree, casting parts hollowed and gated, sheets nested for cutting, a report", "separator_before": true}
+    ]}
+  ]
+}

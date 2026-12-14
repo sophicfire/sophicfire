@@ -1,0 +1,40 @@
+{
+ "id": "l62_04_mate",
+ "category": "live62",
+ "source": "card 62F (docs/commands/batch62_live_modeling.md)",
+ "budget": 2,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。物体 2 放在物体 1 的顶面上。让它一直贴在物体 1 的顶面上：以后物体 1 变高、挪动，物体 2 都自动跟着。然后把物体 1 的顶面往上推 1500。",
+ "setup": [
+  "Box 0,0,0 4000,4000,0 3000",
+  "Box 1000,1000,3000 2000,2000,3000 500"
+ ],
+ "reference": [
+  {
+   "tool": "relations",
+   "args": {
+    "op": "keep",
+    "ids": [
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "tool": "push_face",
+   "args": {
+    "id": 1,
+    "faces": [
+     "top"
+    ],
+    "distance": 1500,
+    "boolean": "none"
+   }
+  }
+ ]
+}

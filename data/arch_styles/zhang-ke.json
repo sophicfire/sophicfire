@@ -1,0 +1,309 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "zhang-ke",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Zhang Ke (standardarchitecture)",
+    "name_zh": "张轲（标准营造）",
+    "aliases": [
+      "Zhang Ke",
+      "张轲",
+      "standardarchitecture",
+      "标准营造",
+      "ZAO/standardarchitecture",
+      "ZAO",
+      "Standard Architecture",
+      "Ke Zhang"
+    ],
+    "period": "2001-present",
+    "region": "China (Tibet, Beijing)",
+    "summary": "Low walls and boxes of local stone or grey brick laid by local masons, ramps and terraces stepping into the landscape, few deep openings; in Beijing, small careful insertions into hutong courtyards.",
+    "summary_zh": "当地工匠砌筑的本地石材或灰砖矮墙和体块，坡道和台地一级级伸进地景，开口少而深；在北京则是插进胡同杂院里的小而精的改造。",
+    "principles": [
+      "Grow the building from the land: local stone, local masons, the landscape's slopes and views.",
+      "Ramps, steps and terraces join the building to the ground and make routes through it.",
+      "Micro-intervention: in old courtyards add small new pieces that let life go on, not replace it.",
+      "Restraint: few materials, few openings, each set exactly."
+    ],
+    "architects": [
+      "Zhang Ke"
+    ],
+    "keywords": [
+      "zhang ke",
+      "张轲",
+      "standardarchitecture",
+      "标准营造",
+      "ZAO/standardarchitecture",
+      "micro yuan'er",
+      "微杂院",
+      "Niangou boat terminal",
+      "尼洋河码头",
+      "Yarlung Tsangpo",
+      "雅鲁藏布",
+      "hutong regeneration",
+      "胡同更新"
+    ],
+    "related": [
+      "critical-regionalism",
+      "tibetan",
+      "beijing-siheyuan",
+      "new-vernacular"
+    ],
+    "works": [
+      {
+        "name": "Niangou Boat Terminal",
+        "year": "2008",
+        "place": "Nyingchi, Tibet",
+        "features": [
+          "A stone-walled path of ramps and terraces climbing from the river among trees, the roof a lookout"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": 1,
+                "depth": 3,
+                "sides": "S"
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "terraces",
+                "name": "terraces stepping into the land",
+                "every": 1,
+                "depth": 3.5,
+                "on": "S E"
+              },
+              {
+                "op": "wall_plates",
+                "name": "low stone walls running out",
+                "mode": "freestanding",
+                "count": 3,
+                "height": 0.3,
+                "offset": 3,
+                "thickness": 0.6,
+                "note": "low walls lead the ground into the building"
+              },
+              {
+                "op": "ramp",
+                "name": "a ramp up onto the terraces",
+                "on": "front",
+                "width": 2.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Namchabawa Visitor Center",
+        "year": "2008",
+        "place": "Nyingchi, Tibet",
+        "features": [
+          "Low stone walls and courtyards stepping with the ground below snow mountains, slit windows"
+        ]
+      },
+      {
+        "name": "Micro-Yuan'er",
+        "year": "2016",
+        "place": "Beijing",
+        "features": [
+          "A tiny children's library and art room slipped into a shared hutong courtyard, grey brick and ink-mixed concrete under an old tree"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "grey brick and ink-tinted concrete",
+              "colour": "#6f706d"
+            }
+          },
+          "roof": {
+            "type": "shed",
+            "pitch": 10,
+            "overhang": 0.3
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "few large square openings",
+                "shape": "square",
+                "size": 2.4,
+                "spacing": 6,
+                "wall": 0.6
+              },
+              {
+                "op": "wall_plates",
+                "name": "low stone walls running out",
+                "mode": "freestanding",
+                "count": 2,
+                "height": 0.6,
+                "offset": 3,
+                "thickness": 0.6,
+                "note": "low walls lead the ground into the building"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "Works with the ground, not the skin: the mass steps down in terraces with ramps and low stone walls running out into the land, a few large deep openings, roofs used as terraces; Zhang Lei keeps one compact box and gives it a patterned brick skin, slits and small dense openings, with no steps.",
+    "differs_zh": "做的是地面，不是表皮：体量一级级退成台地，坡道和低矮的石墙伸进场地，几个大而深的方洞，屋顶当平台；张雷是一个紧凑的盒子，不退台，靠砖的花式砌法、光缝和密的小洞。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "wall": 0.6,
+    "window_shape": 2.0
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "depth": 7
+      },
+      {
+        "op": "setback",
+        "from": -1,
+        "depth": 2.5,
+        "sides": "S"
+      }
+    ]
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.14,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0,
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 0,
+    "list": [
+      "roof-terrace"
+    ],
+    "_gaps": [
+      "ramps and terraces stepping into the landscape",
+      "local stone wall texture"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.4
+  },
+  "materials": {
+    "wall": {
+      "name": "rough local rubble stone laid by masons",
+      "colour": "#8b8378"
+    },
+    "base": {
+      "name": "local stone",
+      "colour": "#7d766c"
+    },
+    "plinth": {
+      "name": "local stone",
+      "colour": "#7d766c"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2e2f31"
+    },
+    "roof": {
+      "name": "stone paving",
+      "colour": "#8f887d"
+    },
+    "slab": {
+      "name": "fair-faced concrete",
+      "colour": "#a49f97"
+    },
+    "prompt": "low walls and boxes of rough local stone stepping into a river valley with ramps and terraces, deep slit windows, high-altitude Tibetan light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "terraces",
+        "min": 2,
+        "what": "the mass steps down in terraces with the ground",
+        "what_zh": "体量随地形一级级退成台地"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.2,
+        "what": "mostly solid, a few large deep openings",
+        "what_zh": "以实为主，几个大而深的洞"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 1,
+        "what": "low stone walls run out into the land",
+        "what_zh": "低矮的石墙伸进场地"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 8,
+        "what": "flat roofs used as terraces",
+        "what_zh": "平屋顶当平台用"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.5,
+        "what": "thick stone walls",
+        "what_zh": "厚石墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 4,
+    "size_min": 10,
+    "size_max": 60,
+    "what": "low buildings of one to four storeys stepping with the ground",
+    "what_zh": "一到四层、随地形跌落的低矮房子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "few large square openings",
+        "shape": "square",
+        "size": 2.4,
+        "spacing": 6,
+        "wall": 0.6
+      },
+      {
+        "op": "terraces",
+        "name": "terraces stepping into the land",
+        "every": 1,
+        "depth": 2.8,
+        "on": "S E"
+      },
+      {
+        "op": "wall_plates",
+        "name": "low stone walls running out",
+        "mode": "freestanding",
+        "count": 3,
+        "height": 0.3,
+        "offset": 3,
+        "thickness": 0.6,
+        "note": "low walls lead the ground into the building"
+      },
+      {
+        "op": "ramp",
+        "name": "a ramp up onto the terraces",
+        "on": "front",
+        "width": 2.4
+      }
+    ]
+  }
+}

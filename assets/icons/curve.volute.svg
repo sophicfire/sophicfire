@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Volute (card 58E): a scroll of quarter arcs winding in, each smaller, into a red eye (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <circle cx="12" cy="12" r="10" fill="#EEF0EE" stroke="#D3D6D2" stroke-width="0.8"/><path d="M12 2.6 A9.4 9.4 0 0 1 21.4 12 A8.2 8.2 0 0 1 13.2 20.2 A7 7 0 0 1 6.2 13.2 A5.8 5.8 0 0 1 12 7.4 A4.6 4.6 0 0 1 16.6 12 A3.4 3.4 0 0 1 13.2 15.4 A2.2 2.2 0 0 1 11 13.2" fill="none" stroke="#17191C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.6" cy="12.6" r="1.5" fill="#E8472B" stroke="#17191C" stroke-width="0.6"/>
+</svg>

@@ -1,0 +1,285 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "model.object",
+  "trees.item"
+ ],
+ "case_global": 11076,
+ "seed": 1,
+ "shrink_tries": 16,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 5,
+     "kind": "model.object",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {},
+     "mods": {
+      "in": {
+       "Hidden": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 6,
+     "kind": "trees.item",
+     "x": 1100,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 5,
+     "out": "Colour",
+     "to": 6,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "curve.frames.horizontal",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 2,
+     "kind": "curve.rect.3pt",
+     "x": 220,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 3,
+     "kind": "curve.circle.cnr",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Center": [
+       {
+        "i": -5
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Radius": [
+        "graft"
+       ]
+      }
+     }
+    },
+    {
+     "id": 4,
+     "kind": "mesh.metaball",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         7.0,
+         1000000000.0,
+         0
+        ]
+       }
+      ],
+      "Threshold": [
+       {
+        "n": 0.001
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Accuracy": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 5,
+     "kind": "model.object",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Name": [
+       {
+        "t": "x"
+       }
+      ],
+      "Colour": [
+       {
+        "t": ""
+       }
+      ],
+      "Linetype": [
+       {
+        "t": "{A}"
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Hidden": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 6,
+     "kind": "trees.item",
+     "x": 1100,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 7,
+     "kind": "curve.divide.deviation",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Count": [
+       {
+        "i": 0
+       }
+      ]
+     }
+    },
+    {
+     "id": 8,
+     "kind": "input.gradient",
+     "x": 1540,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Parameter": [
+       {
+        "n": 1000000000.0
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Parameters",
+     "to": 2,
+     "in": "B"
+    },
+    {
+     "from": 2,
+     "out": "Rectangle",
+     "to": 3,
+     "in": "Center"
+    },
+    {
+     "from": 2,
+     "out": "Rectangle",
+     "to": 3,
+     "in": "Normal"
+    },
+    {
+     "from": 1,
+     "out": "Frames",
+     "to": 4,
+     "in": "Points"
+    },
+    {
+     "from": 2,
+     "out": "Length",
+     "to": 4,
+     "in": "Accuracy"
+    },
+    {
+     "from": 2,
+     "out": "Rectangle",
+     "to": 5,
+     "in": "Object"
+    },
+    {
+     "from": 4,
+     "out": "Isocurves",
+     "to": 5,
+     "in": "Colour"
+    },
+    {
+     "from": 5,
+     "out": "Colour",
+     "to": 6,
+     "in": "Path"
+    },
+    {
+     "from": 2,
+     "out": "Rectangle",
+     "to": 7,
+     "in": "Curve"
+    },
+    {
+     "from": 5,
+     "out": "Layer",
+     "to": 7,
+     "in": "Count"
+    },
+    {
+     "from": 1,
+     "out": "Parameters",
+     "to": 8,
+     "in": "Upper"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 2,
+    "input": "A",
+    "v": "inf"
+   },
+   {
+    "node": 2,
+    "input": "C",
+    "v": "nan"
+   },
+   {
+    "node": 3,
+    "input": "Normal",
+    "v": "nan"
+   },
+   {
+    "node": 4,
+    "input": "Plane",
+    "v": "inf"
+   },
+   {
+    "node": 5,
+    "input": "Locked",
+    "v": "empty"
+   }
+  ]
+ }
+}

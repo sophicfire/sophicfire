@@ -1,0 +1,45 @@
+{
+ "id": "n43_05_code_wave",
+ "budget": 3,
+ "time_limit": 600,
+ "prompt": "只用节点（MCP 的 nodes 工具）做。一张 20 × 20、每边 20 格的网格平面（中心在原点，XY 平面上）。用逐元素代码把每个顶点抬起 z = 2·sin(x/3)·cos(y/3)（x、y 是这个点原来的坐标），把抬起的高度写成点属性 h，并把 h > 1 的点放进点组 peak。",
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "plane",
+      "kind": "mesh.plane",
+      "set": {
+       "Width": 20,
+       "Height": 20,
+       "Width Count": 20,
+       "Height Count": 20
+      }
+     },
+     {
+      "name": "wave",
+      "kind": "attr.code",
+      "set": {
+       "Domain": "point",
+       "Code": "@h = 2 * sin(P.x / 3) * cos(P.y / 3)\n@P = P + vec(0, 0, @h)\n@peak:group = @h > 1"
+      }
+     }
+    ],
+    "links": [
+     "plane.Mesh -> wave.Geometry"
+    ]
+   }
+  }
+ ],
+ "category": "nodes43",
+ "source": "card 43D (docs/commands/batch43_plan.md)",
+ "setup": [],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ]
+}

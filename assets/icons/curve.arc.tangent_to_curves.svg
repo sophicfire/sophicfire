@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Arc, Tangent to Curves: two ink lines meeting at a corner, a blue arc from one to the other touching both, through an ink dot -->
+  <path d="M3 21 L3 3 M3 21 L21 21" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M3 9 A12 12 0 0 0 15 21" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="6.5" cy="17.5" r="1.3" fill="#2B2F36"/>
+</svg>

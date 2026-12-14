@@ -1,0 +1,275 @@
+{
+  "_note": "Card 49E architect sub-style (docs/commands/batch49_styles.md): Zaha Hadid's early deconstructivist period. Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "zaha-hadid-early",
+  "parent": "deconstructivism",
+  "about": {
+    "name": "Zaha Hadid, early period (shards)",
+    "name_zh": "扎哈·哈迪德早期（锐利碎片）",
+    "aliases": [
+      "Zaha Hadid early",
+      "early Zaha Hadid",
+      "Zaha Hadid deconstructivist period",
+      "扎哈早期",
+      "扎哈·哈迪德早期",
+      "扎哈解构时期"
+    ],
+    "period": "1977-2000",
+    "region": "United Kingdom, Germany, Europe",
+    "summary": "Sharp concrete and glass planes flying past each other at acute angles, knife-edge canopies, tilted walls, an exploded box frozen in motion.",
+    "summary_zh": "锐利的混凝土和玻璃板以锐角相互飞掠，刀锋般的雨棚，倾斜的墙，一个被炸开又凝固的盒子。",
+    "differs": "Sharp planes flying past each other: tilted concrete shards, a knife-edge canopy pushed out far, long horizontal slots instead of windows. Against her late work nothing is rounded; against Libeskind the cuts are long level slots and the planes fly outward, not slashes in a closed zinc box.",
+    "differs_zh": "锐利的面彼此飞掠：倾斜的混凝土碎片，一条远远推出的刀刃雨棚，用长水平缝代替窗。和后期比，没有一处是圆的；和里伯斯金比，开口是长的水平缝，面向外飞出，而不是封闭锌盒上的斜划口。",
+    "principles": [
+      "Paint the building first: Suprematist-style explosions of planes become the plan.",
+      "Acute angles and long tapering planes; nothing meets at ninety degrees.",
+      "Layers of planes slide past each other so the eye is pulled along a line of speed.",
+      "Smooth bare concrete and glass, no ornament but the edge.",
+      "The building is a frozen moment of motion in the landscape."
+    ],
+    "architects": [
+      "Zaha Hadid"
+    ],
+    "keywords": [
+      "early zaha",
+      "zaha hadid early",
+      "suprematist",
+      "the peak",
+      "vitra fire station",
+      "frozen explosion",
+      "扎哈早期",
+      "维特拉消防站",
+      "至上主义绘画",
+      "香港山顶"
+    ],
+    "related": [
+      "zaha-hadid",
+      "zaha-hadid-late",
+      "deconstructivism",
+      "constructivism"
+    ],
+    "works": [
+      {
+        "name": "Vitra Fire Station",
+        "year": "1993",
+        "place": "Weil am Rhein",
+        "features": [
+          "Sharp concrete planes slicing past one another like a frozen explosion, a knife-thin canopy projecting over the doors"
+        ],
+        "overrides": {
+          "elements": {
+            "canopy": 6.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "a level glass slot",
+                "height": 0.8,
+                "width": 0.85
+              },
+              {
+                "op": "floor_ledges",
+                "name": "a long knife-edge canopy",
+                "depth": 5.0,
+                "thickness": 0.2,
+                "levels": "top"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "The Peak Club (competition)",
+        "year": "1983",
+        "place": "Hong Kong",
+        "features": [
+          "A design of beams and slabs flying out of the hillside like geological strata, shown in paintings"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "slope"
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "stagger",
+                "every": 1,
+                "shift": 8.0
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "beams of floors flying out",
+                "depth": 3.0,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "LFone Landesgartenschau Pavilion",
+        "year": "1999",
+        "place": "Weil am Rhein",
+        "features": [
+          "Long low strands of concrete paths and walls rising out of the garden ground and braiding together"
+        ],
+        "overrides": {
+          "proportion": {
+            "ground_height": 3.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "long_window",
+                "name": "a long slot",
+                "height": 0.6,
+                "width": 0.9
+              },
+              {
+                "op": "floor_ledges",
+                "name": "paths turned into thin roofs",
+                "depth": 2.0,
+                "thickness": 0.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Bergisel Ski Jump",
+        "year": "2002",
+        "place": "Innsbruck",
+        "features": [
+          "A concrete tower carrying a curving green-glass head and a long ramp, a bridge between the shard and the later flow"
+        ]
+      }
+    ],
+    "sources": [
+      "The architect's published paintings, talks and monographs (principles only)",
+      "Histories of deconstructivism"
+    ]
+  },
+  "proportion": {
+    "bay": 4.2,
+    "ground_height": 5.0,
+    "typical_height": 3.6
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "shards",
+      "count": 4,
+      "angle": 12,
+      "overshoot": 0.5,
+      "variation": 0.45,
+      "seed": 3
+    }
+  },
+  "composition": {
+    "window": "S=ribbon N=punched E=curtain W=ribbon",
+    "window_ratio": 0.3,
+    "corners": "window",
+    "vertical_align": false
+  },
+  "elements": {
+    "canopy": 5.0,
+    "list": [
+      "cantilever-slab"
+    ],
+    "_gaps": [
+      "knife-edge tapering canopy"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "smooth grey concrete",
+      "colour": "#bebcb7"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#b7b5b0"
+    },
+    "canopy": {
+      "name": "thin concrete",
+      "colour": "#c1bfba"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3c4a53",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "black steel",
+      "colour": "#202224"
+    },
+    "metal": {
+      "name": "grey steel",
+      "colour": "#7d8186"
+    },
+    "prompt": "sharp smooth grey concrete planes flying past each other at acute angles, a knife-thin canopy, tilted walls, glass slots, raking low sun"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "tilted_share",
+        "min": 0.2,
+        "what": "tilted planes",
+        "what_zh": "倾斜的面"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 3,
+        "what": "planes flying out past the mass",
+        "what_zh": "面飞出体块"
+      },
+      {
+        "measure": "slit_share",
+        "min": 0.4,
+        "what": "long level slots",
+        "what_zh": "长的水平缝"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.4,
+        "what": "mostly solid planes",
+        "what_zh": "以实面为主"
+      },
+      {
+        "measure": "curved_share",
+        "max": 0.1,
+        "what": "no rounded surfaces",
+        "what_zh": "没有圆曲面"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "long_window",
+        "name": "a long level slot in the concrete",
+        "height": 0.7,
+        "width": 0.9
+      },
+      {
+        "op": "floor_ledges",
+        "name": "a knife-edge canopy pushed far out",
+        "depth": 3.5,
+        "thickness": 0.2,
+        "levels": "top"
+      },
+      {
+        "op": "wall_plates",
+        "name": "concrete planes flying out past the mass",
+        "mode": "extend",
+        "beyond": 4,
+        "height": 0.6,
+        "thickness": 0.3,
+        "count": 2
+      }
+    ]
+  }
+}

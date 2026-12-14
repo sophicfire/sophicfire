@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelRectangular: a dashed blue rectangle holding two small ink objects, a blue square handle on the corner it was dragged to -->
+  <rect x="3" y="4" width="16" height="13" fill="#EAF2FF" stroke="#1F6FEB" stroke-width="1.6" stroke-dasharray="2.6 1.6"/>
+  <circle cx="7.5" cy="9" r="1.6" fill="#2B2F36"/>
+  <path d="M10 13.5 L15.5 8" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="17.5" y="15.5" width="3" height="3" fill="#FFFFFF" stroke="#1F6FEB" stroke-width="1.3"/>
+</svg>

@@ -1,0 +1,111 @@
+{
+ "id": "a_sun_05_west_fins",
+ "judgement": true,
+ "prompt": "A west-facing wall (+Y is north, +X east): one closed solid x 0..300, y 0..15000, z 0..4000. Against the low western sun, add vertical fins on its outer (west, -X) face: at least 10 fins, each a closed solid 100 thick (along Y), 4000 high on z 0, projecting 400 to 600 from the wall's face and touching it, evenly spaced 1200 to 1500 apart (centre to centre) along the wall and all within its length.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "each": [
+   {
+    "label": "fins 100 thick, 400-600 deep, 4000 high, on the west face",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       400,
+       600
+      ],
+      [
+       99,
+       101
+      ],
+      [
+       3999,
+       4001
+      ]
+     ]
+    },
+    "must": {
+     "max_range": [
+      [
+       -0.5,
+       0.5
+      ],
+      [
+       null,
+       15000.5
+      ],
+      null
+     ],
+     "min_range": [
+      null,
+      [
+       -0.5,
+       null
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    },
+    "count": [
+     10,
+     null
+    ]
+   }
+  ],
+  "grid": [
+   {
+    "label": "fins evenly 1200-1500 apart",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       400,
+       600
+      ],
+      [
+       99,
+       101
+      ],
+      [
+       3999,
+       4001
+      ]
+     ]
+    },
+    "axis": "y",
+    "lines": [
+     10,
+     null
+    ],
+    "spacing": [
+     1200,
+     1500
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 300,15000,0 4000",
+  "Box -500,450,0 0,550,0 4000",
+  "Box -500,1800,0 0,1900,0 4000",
+  "Box -500,3150,0 0,3250,0 4000",
+  "Box -500,4500,0 0,4600,0 4000",
+  "Box -500,5850,0 0,5950,0 4000",
+  "Box -500,7200,0 0,7300,0 4000",
+  "Box -500,8550,0 0,8650,0 4000",
+  "Box -500,9900,0 0,10000,0 4000",
+  "Box -500,11250,0 0,11350,0 4000",
+  "Box -500,12600,0 0,12700,0 4000",
+  "Box -500,13950,0 0,14050,0 4000"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

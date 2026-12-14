@@ -1,0 +1,184 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "props": {
+    "name": "a"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "X": [
+     {
+      "n": 12
+     }
+    ],
+    "Y": [
+     {
+      "n": 9
+     }
+    ],
+    "Z": [
+     {
+      "n": 0
+     }
+    ]
+   },
+   "props": {
+    "name": "b"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "vec.2pt",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "ab"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "vec.unit",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "unit"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 30
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "distance"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "vec.scale",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "scaled"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "sf.sphere",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Radius": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "ball"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "xf.move",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "move"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Start"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 3,
+   "in": "End"
+  },
+  {
+   "from": 3,
+   "out": "Vector",
+   "to": 4,
+   "in": "Vector"
+  },
+  {
+   "from": 4,
+   "out": "Vector",
+   "to": 6,
+   "in": "Vector"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 6,
+   "in": "Factor"
+  },
+  {
+   "from": 7,
+   "out": "Sphere",
+   "to": 8,
+   "in": "Geometry"
+  },
+  {
+   "from": 6,
+   "out": "Vector",
+   "to": 8,
+   "in": "Motion"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Direction",
+   "members": [1, 2, 3],
+   "note": "From A to B: the vector and its length (15).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Length of our own",
+   "members": [4, 5, 6],
+   "note": "Unit Vector keeps the direction with length 1; Scale makes it distance long.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Use it",
+   "members": [7, 8],
+   "note": "Move takes the sphere along the vector.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

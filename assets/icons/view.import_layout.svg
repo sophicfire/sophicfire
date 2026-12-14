@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ImportLayout: a sheet of paper, a blue arrow coming into it from the upper left -->
+  <rect x="8" y="7" width="14" height="12" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/><rect x="14" y="10" width="6" height="6" fill="#1F6FEB" fill-opacity="0.15" stroke="#1F6FEB" stroke-width="1.1"/><path d="M2.5 3.5 L11 12 M11 7 V12 H6" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

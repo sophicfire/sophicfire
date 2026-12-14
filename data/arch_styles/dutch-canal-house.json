@@ -1,0 +1,141 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "dutch-canal-house",
+  "parent": "neutral",
+  "about": {
+    "name": "Dutch gabled canal houses",
+    "name_zh": "荷兰山墙联排",
+    "period": "17th - 18th century",
+    "region": "Amsterdam, Netherlands, Flanders",
+    "summary": "Tall narrow brick houses side by side along canals, large windows, decorated stepped, neck or bell gables to the street, a hoist beam at the top.",
+    "summary_zh": "沿运河肩并肩的高而窄的砖房，大窗，临街的山墙做成阶梯形、颈形或钟形，顶上一根吊货梁。",
+    "principles": [
+      "Narrow frontage (taxed by width), deep plots, four or five storeys of brick.",
+      "Very large windows (light for deep houses), sash or casement with small panes.",
+      "The gable faces the street and is shaped: stepped, neck, bell or straight with a cornice.",
+      "A hoist beam at the top for goods; houses lean slightly forward so loads clear the front."
+    ],
+    "architects": ["Hendrick de Keyser", "Jacob van Campen", "Philips Vingboons"],
+    "keywords": [
+      "dutch",
+      "canal house",
+      "amsterdam",
+      "stepped gable",
+      "neck gable",
+      "bell gable",
+      "grachtenpand",
+      "荷兰",
+      "运河房",
+      "阶梯山墙",
+      "阿姆斯特丹"
+    ],
+    "related": ["georgian", "victorian"],
+    "works": [
+      {
+        "name": "Herengracht and Keizersgracht houses",
+        "year": "1612 onward",
+        "place": "Amsterdam, Netherlands",
+        "features": ["rows of brick houses with neck and bell gables", "steps up to raised front doors"]
+      },
+      {
+        "name": "Huis Bartolotti",
+        "year": "1617",
+        "place": "Amsterdam, Netherlands",
+        "features": ["a bent facade following the canal", "red brick with white stone bands and a stepped gable"]
+      },
+      {
+        "name": "Graslei guild houses",
+        "year": "12th - 17th century",
+        "place": "Ghent, Belgium",
+        "features": ["stepped gables of stone and brick along the river"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 2.4,
+    "ground_height": 3.4,
+    "typical_height": 3.0,
+    "top_height": 2.8,
+    "wall": 0.35,
+    "window_shape": 1.6,
+    "ratios": ["golden"]
+  },
+  "composition": {
+    "tripartite": false,
+    "string_course": true,
+    "base_storeys": 1,
+    "base_window": "punched",
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.42,
+    "sill": 0.6
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": ["stepped-gable"],
+    "_gaps": [
+      "shaped gables to the street (49C puts the stepped gable on the end gables)",
+      "hoist beam",
+      "narrow plot rhythm along a block"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 50,
+    "overhang": 0.15
+  },
+  "materials": {
+    "wall": {"name": "dark red-brown brick", "colour": "#7b3a2c"},
+    "base": {"name": "sandstone", "colour": "#c9bc9f"},
+    "trim": {"name": "white sandstone bands", "colour": "#e9e2d1"},
+    "frame": {"name": "white painted timber", "colour": "#f2efe8"},
+    "roof": {"name": "black glazed clay tile", "colour": "#2b2d2f"},
+    "prompt": "tall narrow Amsterdam canal houses, brown brick, white-framed windows, shaped gables, reflections in the canal"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 40,
+        "what": "steep roofs behind the gables",
+        "what_zh": "山墙后陡屋顶"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.3,
+        "what": "tall windows",
+        "what_zh": "竖高的窗"
+      },
+      {
+        "measure": "storeys",
+        "min": 3,
+        "max": 5,
+        "what": "three to five storeys",
+        "what_zh": "三到五层"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.25,
+        "what": "large windows",
+        "what_zh": "大窗"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "row",
+    "storeys": 4,
+    "storeys_min": 3,
+    "storeys_max": 5,
+    "ring_depth": 12,
+    "size_min": 5,
+    "size_max": 8,
+    "what": "a row of tall narrow houses of three to five storeys, each its own gable",
+    "what_zh": "一排高而窄的房子，三到五层，每栋自己的山墙"
+  }
+}

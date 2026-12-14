@@ -1,0 +1,202 @@
+{
+ "id": "o_read_07_spread_row",
+ "category": "editing",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "The model has six crates of different sizes in a row along X, each touching the next. Spread them out along X so that there is a gap of exactly 25 between neighbours: the first (leftmost) crate stays where it is, the order stays the same, and nothing moves in Y or Z.",
+ "setup": [
+  "Box 0,0,0 300,400,0 300",
+  "Box 300,0,0 500,300,0 250",
+  "Box 500,0,0 950,400,0 350",
+  "Box 950,0,0 1200,250,0 200",
+  "Box 1200,0,0 1500,350,0 300",
+  "Box 1500,0,0 1850,400,0 280",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 6,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "crate 1",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     300,
+     400,
+     300
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "crate 2",
+    "min": [
+     325,
+     0,
+     0
+    ],
+    "size": [
+     200,
+     300,
+     250
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "crate 3",
+    "min": [
+     550,
+     0,
+     0
+    ],
+    "size": [
+     450,
+     400,
+     350
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "crate 4",
+    "min": [
+     1025,
+     0,
+     0
+    ],
+    "size": [
+     250,
+     250,
+     200
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "crate 5",
+    "min": [
+     1300,
+     0,
+     0
+    ],
+    "size": [
+     300,
+     350,
+     300
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "crate 6",
+    "min": [
+     1625,
+     0,
+     0
+    ],
+    "size": [
+     350,
+     400,
+     280
+    ],
+    "tol": 0.01
+   }
+  ],
+  "gaps": [
+   {
+    "label": "25 between neighbours",
+    "a": {
+     "kind": "Brep"
+    },
+    "b": {
+     "kind": "Brep"
+    },
+    "distance": {
+     "value": 25,
+     "tol": 0.01
+    },
+    "count": 5
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,0 25,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 0,0,0 50,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 0,0,0 75,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Move 0,0,0 100,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "Move 0,0,0 125,0,0"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "Move 0,0,0 25,0,0"
+ ]
+}

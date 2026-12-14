@@ -1,0 +1,215 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "mesh.convex_hull_3d",
+  "trees.item"
+ ],
+ "case_global": 14169,
+ "seed": 1,
+ "shrink_tries": 14,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 2,
+     "kind": "mesh.convex_hull_3d",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    },
+    {
+     "id": 3,
+     "kind": "trees.item",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Indices",
+     "to": 3,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "maths.complex.conjugate",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Real": [
+       {
+        "n": 100.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "mesh.convex_hull_3d",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "t": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "trees.item",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Path": [
+       {
+        "t": "a b"
+       }
+      ],
+      "Index": [
+       {
+        "i": 1000
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "morph.stretch",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Geometry": [
+       {
+        "b": true
+       }
+      ],
+      "Length": [
+       {
+        "n": 10.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 5,
+     "kind": "pop.geo",
+     "x": 880,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 6,
+     "kind": "sf.sweep2",
+     "x": 1100,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 7,
+     "kind": "curve.divide.deviation",
+     "x": 1320,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Indices",
+     "to": 3,
+     "in": "Path"
+    },
+    {
+     "from": 1,
+     "out": "Imaginary",
+     "to": 3,
+     "in": "Index"
+    },
+    {
+     "from": 1,
+     "out": "Imaginary",
+     "to": 4,
+     "in": "Geometry"
+    },
+    {
+     "from": 2,
+     "out": "Hull",
+     "to": 4,
+     "in": "Axis"
+    },
+    {
+     "from": 2,
+     "out": "Indices",
+     "to": 4,
+     "in": "Length"
+    },
+    {
+     "from": 4,
+     "out": "Geometry",
+     "to": 5,
+     "in": "Geometry"
+    },
+    {
+     "from": 2,
+     "out": "Indices",
+     "to": 5,
+     "in": "Seed"
+    },
+    {
+     "from": 2,
+     "out": "Hull",
+     "to": 6,
+     "in": "Rail 1"
+    },
+    {
+     "from": 4,
+     "out": "Geometry",
+     "to": 6,
+     "in": "Rail 2"
+    },
+    {
+     "from": 1,
+     "out": "Real",
+     "to": 6,
+     "in": "Sections"
+    },
+    {
+     "from": 4,
+     "out": "Geometry",
+     "to": 7,
+     "in": "Curve"
+    },
+    {
+     "from": 2,
+     "out": "Indices",
+     "to": 7,
+     "in": "Count"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ }
+}

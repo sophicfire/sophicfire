@@ -1,0 +1,49 @@
+{
+ "id": "n_draw_05_section",
+ "category": "drawings",
+ "source": "new (batch 30)",
+ "prompt": "A box 40 x 20 x 30 from the origin; draw its section curve on the vertical plane x = 20 (across the box).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Brep",
+    "size": [
+     40,
+     20,
+     30
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "curve",
+    "closed": true,
+    "min": [
+     20,
+     0,
+     0
+    ],
+    "size": [
+     0,
+     20,
+     30
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 40,20,0 30",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Section 20,-5,0 20,25,0 Enter"
+ ]
+}

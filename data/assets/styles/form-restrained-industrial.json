@@ -1,0 +1,28 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "style",
+ "id": "form-restrained-industrial",
+ "name": "Restrained industrial",
+ "name_zh": "工业产品的克制派",
+ "category": "Form languages",
+ "category_zh": "造型语言",
+ "tags": [
+  "form",
+  "造型",
+  "工业",
+  "industrial",
+  "hard surface",
+  "硬表面",
+  "克制"
+ ],
+ "description": "Drop it on a solid: FormStyle makes it again in this language (tiered fillets, split lines, a recessed panel).",
+ "description_zh": "拖到一个实体上：FormStyle 按这种语言重做它（分级圆角、分缝、凹进的面板）。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: the form language restrained-industrial (card 61A, data/form_styles)",
+ "payload": {
+  "library": "form",
+  "style": "restrained-industrial"
+ }
+}

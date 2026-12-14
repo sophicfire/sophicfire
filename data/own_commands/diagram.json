@@ -1,0 +1,20 @@
+{
+  "_note": "Card 41B (docs/commands/diagram.md, docs/commands/batch41_plan.md): Diagram draws architectural step diagrams from the model in a diagram style (the first built-in one is the user's own grammar, Lineage): axonometric, plan or section, faces filled by orientation, roles from each object's Diagram.Role user text, tiles with a text band; a preview window exports SVG, PDF and a 2x PNG. On the Drafting tab beside Make2D and at the end of the Drafting menu. Card 41F: Analysis (sun, sun hours or radiation, wind, sight drawn as analysis sheets in the same grammar from a hidden node graph) right after Diagram on the tab and in the menu. Card 51D: DiagramViews (live diagram views and sheets, docs/commands/batch51_light_bim.md) right after Analysis on the tab and in the menu.",
+  "commands": [
+    {"id": "drafting.diagram", "name": "Diagram", "status": "done"},
+    {"id": "drafting.analysis", "name": "Analysis", "status": "done"},
+    {"id": "drafting.diagram_views", "name": "DiagramViews", "status": "done"}
+  ],
+  "buttons": {
+    "tb.drafting": [
+      {"left": "drafting.diagram", "label": "Diagram"},
+      {"left": "drafting.analysis", "label": "Analysis"},
+      {"left": "drafting.diagram_views", "label": "Diagram Views"}
+    ]
+  },
+  "menu_items": [
+    {"menu": "menu.drafting", "name": "Diagram", "label": "Diagram", "separator_before": true},
+    {"menu": "menu.drafting", "name": "Analysis", "label": "Analysis"},
+    {"menu": "menu.drafting", "name": "DiagramViews", "label": "Diagram Views"}
+  ]
+}

@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- IceRay: a framed pane cracked by straight bars meeting in T joints, like ice-ray lattice -->
+  <path d="M4 2.5 H20 V21.5 H4 Z" fill="#FFFFFF" stroke="#5E4A38" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M4 9.2 L20 6.1 M11.3 7.8 L13.6 21.5 M4 15.6 L12.4 14.3 M12.9 17.4 L20 13.2 M16.2 6.9 L17.6 14.6" fill="none" stroke="#5E4A38" stroke-width="1.1" stroke-linecap="square"/>
+</svg>

@@ -1,0 +1,139 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 5
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 5
+     }
+    ]
+   },
+   "props": {
+    "name": "xs"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "pts"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "list.series",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Count": [
+     {
+      "i": 5
+     }
+    ],
+    "Start": [
+     {
+      "n": 1
+     }
+    ],
+    "Step": [
+     {
+      "n": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "numbers"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "annot.dot",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "i": 14
+     }
+    ]
+   },
+   "props": {
+    "name": "dots"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "annot.text",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Height": [
+     {
+      "n": 1.5
+     }
+    ],
+    "Text": [
+     {
+      "t": "Survey points"
+     }
+    ]
+   },
+   "props": {
+    "name": "title"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 2,
+   "in": "X"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 4,
+   "in": "Location"
+  },
+  {
+   "from": 3,
+   "out": "Series",
+   "to": 4,
+   "in": "Text"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Where",
+   "members": [1, 2, 3],
+   "note": "Five points along X.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Labels",
+   "members": [4, 5],
+   "note": "Numbers become text on their own.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

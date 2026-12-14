@@ -1,0 +1,280 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "marcel-breuer",
+  "parent": "brutalism",
+  "about": {
+    "name": "Marcel Breuer",
+    "name_zh": "马塞尔·布劳耶",
+    "aliases": [
+      "Breuer",
+      "Marcel Lajos Breuer",
+      "Lajkó",
+      "布劳耶",
+      "布鲁尔",
+      "马歇·布劳耶"
+    ],
+    "period": "1925-1976",
+    "region": "Germany, United States, France",
+    "summary": "Heavy blocks of granite and precast concrete, deep sculpted precast window frames in a grid, upper storeys stepping out over the street, a few trapezoid windows.",
+    "summary_zh": "花岗岩和预制混凝土的厚重体块，很深的雕塑化预制窗框排成网格，上层逐层向街道挑出，偶尔几个梯形窗。",
+    "differs": "A tight grid of deep precast window frames over a split-granite base, each storey stepping a little further out. Against Kahn the openings are many and small, set in a deep grid, never a few great holes; against Rudolph the texture is a grid of frames, not upright ribs.",
+    "differs_zh": "劈裂花岗岩基座上是一张很密的深预制窗框网格，每层往外再挑一点。和康比，洞口多而小、放在深格子里，不是几个大洞；和鲁道夫比，质感是窗框网格，不是竖向肋。",
+    "principles": [
+      "Make the wall deep: precast window units with sloped sides give a strong shadow grid.",
+      "Mass and lightness against each other: a heavy box held up on few supports or stepping outward.",
+      "Separate parts by use (in houses, a binuclear plan of living and sleeping wings) and join them by a link.",
+      "Rough stone and fine concrete side by side, each finished as what it is."
+    ],
+    "architects": [
+      "Marcel Breuer",
+      "Hamilton Smith"
+    ],
+    "keywords": [
+      "breuer",
+      "marcel breuer",
+      "inverted ziggurat",
+      "binuclear house",
+      "precast window",
+      "whitney museum",
+      "布劳耶",
+      "倒金字塔",
+      "双核住宅",
+      "惠特尼美术馆"
+    ],
+    "related": [
+      "brutalism",
+      "bauhaus",
+      "modernist",
+      "walter-gropius"
+    ],
+    "works": [
+      {
+        "name": "UNESCO Headquarters",
+        "year": "1958",
+        "place": "Paris",
+        "features": [
+          "A Y-shaped office block on sculpted concrete legs, its three wings with differing sun screens, a folded concrete conference hall beside it"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 2.0
+              }
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "on sculpted concrete supports",
+                "storeys": 1,
+                "depth": 2.0
+              },
+              {
+                "op": "louvres",
+                "name": "a grid of sun shades",
+                "orientation": "eggcrate",
+                "depth": 0.6,
+                "thickness": 0.2,
+                "spacing": 1.8
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "St. John's Abbey Church",
+        "year": "1961",
+        "place": "Collegeville, Minnesota",
+        "features": [
+          "A folded concrete church fronted by a huge free-standing concrete banner holding the bells, a wall of hexagonal stained glass"
+        ]
+      },
+      {
+        "name": "IBM Research Center",
+        "year": "1962",
+        "place": "La Gaude",
+        "features": [
+          "Two long double-armed blocks raised on tapering concrete piers above the slope, every window a deep precast frame"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 0.5
+              }
+            ]
+          },
+          "site": {
+            "grounding": "pilotis",
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "louvres",
+                "name": "deep faceted precast frames",
+                "orientation": "eggcrate",
+                "depth": 0.9,
+                "thickness": 0.35,
+                "spacing": 1.8
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Whitney Museum of American Art",
+        "year": "1966",
+        "place": "New York",
+        "features": [
+          "A dark granite block stepping outward storey by storey over a sunken court, with few windows, one a large trapezoid eye"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 1,
+                "depth": 3.0,
+                "sides": "W"
+              }
+            ]
+          },
+          "composition": {
+            "window_ratio": 0.08
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "stacked_cantilevers",
+                "name": "storeys stepping out over the street",
+                "mode": "shift",
+                "every": 1,
+                "shift": 2.0
+              },
+              {
+                "op": "layered_courses",
+                "name": "dark granite",
+                "spacings": [
+                  0.4,
+                  0.6
+                ],
+                "depth": 0.03
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Marcel Breuer's own published writings and interviews (principles only)",
+      "Monographs on Breuer (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "window_shape": 1.3
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "cantilever",
+        "storeys": 1,
+        "depth": 2.0,
+        "sides": "S"
+      }
+    ]
+  },
+  "composition": {
+    "window_ratio": 0.35
+  },
+  "elements": {
+    "column": 0.9,
+    "_gaps": [
+      "trapezoid windows",
+      "faceted precast window units",
+      "inverted stepping (each storey further out)"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "grey precast concrete",
+      "colour": "#9b9890"
+    },
+    "base": {
+      "name": "split-face grey granite",
+      "colour": "#6f6d69"
+    },
+    "plinth": {
+      "name": "grey granite",
+      "colour": "#6f6d69"
+    },
+    "prompt": "a heavy grey granite and precast concrete block, deep faceted window frames in a grid, upper storeys stepping out, raking sunlight"
+  },
+  "site": {
+    "grounding": "flush"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.3,
+        "what": "a deep grid of window frames",
+        "what_zh": "很深的窗框网格"
+      },
+      {
+        "measure": "cantilever",
+        "min": 1,
+        "what": "the storeys step out over the base",
+        "what_zh": "楼层逐层挑出基座"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.4,
+        "what": "more frame than glass",
+        "what_zh": "框多于玻璃"
+      },
+      {
+        "measure": "round_openings",
+        "max": 0.5,
+        "what": "no great round holes",
+        "what_zh": "没有大圆洞"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "stacked_cantilevers",
+        "name": "each storey stepping further out",
+        "mode": "shift",
+        "every": 1,
+        "shift": 1.0
+      },
+      {
+        "op": "louvres",
+        "name": "deep precast window frames in a tight grid",
+        "orientation": "eggcrate",
+        "depth": 0.7,
+        "thickness": 0.3,
+        "spacing": 1.8
+      },
+      {
+        "op": "layered_courses",
+        "name": "split-face granite at the base",
+        "spacings": [
+          0.25,
+          0.5
+        ],
+        "depth": 0.05,
+        "levels": "ground"
+      }
+    ]
+  }
+}

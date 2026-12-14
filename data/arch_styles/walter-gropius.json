@@ -1,0 +1,251 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "walter-gropius",
+  "parent": "bauhaus",
+  "about": {
+    "name": "Walter Gropius",
+    "name_zh": "瓦尔特·格罗皮乌斯",
+    "aliases": [
+      "Gropius",
+      "Walter Adolph Georg Gropius",
+      "格罗皮乌斯",
+      "格罗皮厄斯",
+      "沃尔特·格罗皮乌斯"
+    ],
+    "period": "1911-1969",
+    "region": "Germany, United Kingdom, United States",
+    "summary": "Flat-roofed white blocks set as wings in a pinwheel, glass curtain walls hung in front of the floor slabs and turning the corners with no column.",
+    "summary_zh": "白色平屋顶体块按风车形排成几翼，玻璃幕墙挂在楼板外面，转角处没有柱子直接转过去。",
+    "differs": "Wings of different heights, one of glass hung clear of the frame so the corner is glass, the other a solid band with ribbon windows, joined by a bar crossing over. Against Le Corbusier there are no pilotis and no roof garden; against the International Style the parts are split by use, not one block.",
+    "differs_zh": "高低不同的几翼：一翼是挂在结构外面的玻璃，转角是玻璃；另一翼是实墙加带形窗；中间一条横跨的体块连起来。和柯布西耶比，不架空、没有屋顶花园；和国际式比，体块按用途分开，不是一整块。",
+    "principles": [
+      "Hang the glass in front of the frame so the corner is clear glass, not a pier.",
+      "Break the programme into wings by use, each shaped by its function, joined by a bridge or a lower block.",
+      "Design for standard parts and industry; teamwork over the lone author.",
+      "Asymmetry and balance instead of a facade axis."
+    ],
+    "architects": [
+      "Walter Gropius",
+      "Adolf Meyer",
+      "The Architects Collaborative (TAC)"
+    ],
+    "keywords": [
+      "gropius",
+      "walter gropius",
+      "glass corner",
+      "fagus factory",
+      "the architects collaborative",
+      "格罗皮乌斯",
+      "玻璃转角",
+      "法古斯工厂",
+      "协和建筑师事务所"
+    ],
+    "related": [
+      "bauhaus",
+      "modernist",
+      "international-style",
+      "marcel-breuer"
+    ],
+    "works": [
+      {
+        "name": "Fagus Factory",
+        "year": "1913",
+        "place": "Alfeld",
+        "features": [
+          "Glass panels hung between brick piers that stop short of the corner, so the corners are glass; a dark brick base and a flat roof"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "yellow brick",
+              "colour": "#c7a76c"
+            },
+            "base": {
+              "name": "dark brick",
+              "colour": "#3a3230"
+            }
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.65
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "double_skin",
+                "name": "glass hung past the piers, clear at the corner",
+                "offset": 0.4,
+                "module": 1.0,
+                "walkways": false
+              },
+              {
+                "op": "brick_bond",
+                "name": "yellow brick piers",
+                "bond": "stretcher",
+                "course": 0.3,
+                "levels": "ground"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Bauhaus building",
+        "year": "1926",
+        "place": "Dessau",
+        "features": [
+          "Wings in a pinwheel: a workshop block with a full glass curtain wall turning the corners, a bridge of offices over the road, a studio block with small balconies"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "composition",
+                "name": "workshop wing bridged by a crossing bar",
+                "mode": "interlocking",
+                "share": 0.3,
+                "depth": 5.0
+              },
+              {
+                "op": "double_skin",
+                "name": "a glass curtain round the workshop corner",
+                "offset": 0.5,
+                "module": 1.2,
+                "walkways": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Gropius House",
+        "year": "1938",
+        "place": "Lincoln, Massachusetts",
+        "features": [
+          "A small white house of New England clapboard laid vertically with glass block, a flat roof, a screened porch turned off the main block"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "elements": {
+            "canopy": 1.5,
+            "balconies": "none"
+          },
+          "materials": {
+            "wall": {
+              "name": "white painted vertical boarding",
+              "colour": "#f1f0eb"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a flat canopy on slim posts",
+                "overhang": 1.5,
+                "thickness": 0.2,
+                "spacing": 3.5,
+                "column": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Harvard Graduate Center",
+        "year": "1950",
+        "place": "Cambridge, Massachusetts",
+        "features": [
+          "Low buff-brick and limestone dormitory wings linked by covered walks around grass courts"
+        ]
+      }
+    ],
+    "sources": [
+      "Walter Gropius's own published writings and interviews (principles only)",
+      "General histories of modern architecture (principles only)"
+    ]
+  },
+  "composition": {
+    "window": "S=curtain E=curtain W=curtain N=ribbon",
+    "window_ratio": 0.6,
+    "corners": "window"
+  },
+  "elements": {
+    "_gaps": [
+      "glass hung clear of the slab edge (corner without a pier)",
+      "bridge wing over a road"
+    ]
+  },
+  "materials": {
+    "wall": {"name": "white render", "colour": "#f1f0ec"},
+    "base": {"name": "dark grey render", "colour": "#55575a"},
+    "glass": {"name": "glass", "colour": "#2f3a42", "transparency": 0.35},
+    "frame": {"name": "dark steel", "colour": "#222427"},
+    "prompt": "white rendered wings with a glass curtain wall hung in front of the slabs and turning the corner, black steel glazing bars, dark base, clear sky"
+  },
+  "massing": {"ops": []},
+  "roof": {"type": "flat", "parapet": 0.3},
+  "site": {"grounding": "flush"},
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.5,
+        "what": "large walls of glass",
+        "what_zh": "大面积玻璃墙"
+      },
+      {
+        "measure": "pilotis",
+        "max": 0.2,
+        "what": "standing on the ground, no pilotis",
+        "what_zh": "落地，不架空"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "flat roofs",
+        "what_zh": "平屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.3,
+        "what": "clean roof edges",
+        "what_zh": "干净的屋面边"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.05,
+        "what": "a fine frame of glazing bars in front",
+        "what_zh": "前面一层细密的玻璃框"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "composition",
+        "name": "a wing bridging across the other",
+        "mode": "interlocking",
+        "share": 0.3,
+        "depth": 4.0
+      },
+      {
+        "op": "double_skin",
+        "name": "glass hung clear of the floor slabs",
+        "offset": 0.5,
+        "module": 1.2,
+        "walkways": false,
+        "on": "S"
+      },
+      {
+        "op": "floor_ledges",
+        "name": "thin balcony slabs on the studio side",
+        "depth": 0.8,
+        "thickness": 0.15,
+        "on": "E",
+        "levels": "upper"
+      }
+    ]
+  }
+}

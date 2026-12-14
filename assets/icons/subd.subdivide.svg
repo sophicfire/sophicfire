@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Subdivide (cut group): a grey panel of four faces, the upper right one cut again into four by red edges -->
+  <rect x="3" y="3" width="18" height="18" rx="2" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4"/><path d="M12 3 V21 M3 12 H21" fill="none" stroke="#8A9099" stroke-width="1.1"/><path d="M16.5 3.5 V11.5 M12.5 7.5 H20.5" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round"/>
+</svg>

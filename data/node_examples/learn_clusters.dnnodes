@@ -1,0 +1,125 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "crv.circle",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Radius": [
+     {
+      "n": 20
+     }
+    ]
+   },
+   "props": {
+    "name": "region"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "pop.2d",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 80
+     }
+    ],
+    "Seed": [
+     {
+      "i": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "scatter"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 8
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "groups"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "learn.kmeans",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Iterations": [
+     {
+      "i": 50
+     }
+    ],
+    "Seed": [
+     {
+      "i": 1
+     }
+    ]
+   },
+   "props": {
+    "name": "kmeans"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Circle",
+   "to": 2,
+   "in": "Region"
+  },
+  {
+   "from": 2,
+   "out": "Population",
+   "to": 4,
+   "in": "Data"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Clusters"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Data",
+   "members": [1, 2],
+   "note": "80 random points (Seed makes them the same each time).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Clusters",
+   "members": [3, 4],
+   "note": "Labels: each point's group; Centres: the groups' middles; Coloured: the points in their group's colour.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

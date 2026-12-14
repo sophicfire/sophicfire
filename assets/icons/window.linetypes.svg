@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Linetypes: four lines, each a different dash pattern, inside a list's frame -->
+  <rect x="2" y="2.5" width="20" height="19" rx="1.5" fill="#FFFFFF" stroke="#8A9099" stroke-width="1"/>
+  <path d="M5 6.5 H19" stroke="#2B2F36" stroke-width="1.6"/>
+  <path d="M5 10.5 H19" stroke="#2B2F36" stroke-width="1.6" stroke-dasharray="3.5 1.8"/>
+  <path d="M5 14.5 H19" stroke="#1F6FEB" stroke-width="1.6" stroke-dasharray="5 1.5 1 1.5"/>
+  <path d="M5 18.5 H19" stroke="#2B2F36" stroke-width="1.6" stroke-dasharray="0.01 2.4" stroke-linecap="round"/>
+</svg>

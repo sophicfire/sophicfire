@@ -1,0 +1,319 @@
+{
+  "_note": "Card 52C (docs/commands/batch52_structure.md, 52C): how StructureLayout draws each system of data/struct_systems on a form: where its grid comes from, the members of each role with their section type per material and their size, the supports. Sizes are rule-of-thumb starting values for a concept (concept only, to be confirmed by a structural engineer). A depth names one of the system's sizes in data/struct_systems (the member name of the chosen material's 'sizes'; the first name found is used, the middle of its range), or gives its own rule: {\"of\": \"span\"|\"cantilever\"|\"rise\", \"divisor\": n} or {\"mm\": n}; 'factor' scales the size found. Widths are 'width' times the depth (the section's own when not given).",
+  "_hook_52D": "Card 52D (done): the sizes stay where they were, one source each: the empirical ranges per system and material are in data/struct_systems (its 'materials' sizes; a gridshell member's divisor goes by curvature, 'by': 'curvature'); a depth here names one of them, or gives its own rule for a member the system data has no size for (edge beams, masts, columns). What to leave (the zone) and the checks' common ranges are each system's 'quick' block in data/struct_systems; the defaults, the advice and the panel flatness limits are 'quick' below. Read by core/StructureQuick.cpp.",
+  "sections": {
+    "round_tube": {"shape": "round", "width": 1.0, "label": "round tube", "label_zh": "圆管"},
+    "square_tube": {"shape": "box", "width": 1.0, "label": "square tube", "label_zh": "方管"},
+    "rect_tube": {"shape": "box", "width": 0.6, "label": "rectangular tube", "label_zh": "矩形管"},
+    "i_beam": {"shape": "i", "width": 0.5, "label": "I section", "label_zh": "工字钢"},
+    "timber_rect": {"shape": "box", "width": 0.45, "label": "glulam rectangle", "label_zh": "胶合木矩形"},
+    "timber_lath": {"shape": "box", "width": 1.6, "label": "timber laths (layered)", "label_zh": "木条（多层）"},
+    "concrete_rect": {"shape": "box", "width": 0.6, "label": "concrete rectangle", "label_zh": "混凝土矩形"},
+    "pier": {"shape": "box", "width": 1.0, "label": "pier", "label_zh": "墩"},
+    "cable": {"shape": "round", "width": 1.0, "label": "cable", "label_zh": "索"},
+    "plate": {"shape": "plate", "width": 1.0, "label": "plate", "label_zh": "板"},
+    "line": {"shape": "line", "width": 1.0, "label": "setting-out line", "label_zh": "定位线"}
+  },
+  "systems": {
+    "steel_gridshell": {
+      "grid": "triangles",
+      "spacing": ["Grid size"],
+      "primary": {"section": {"steel": "rect_tube", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": ["Member depth", "Glulam member depth"], "max_of_spacing": 0.12},
+      "edge": {"section": {"steel": "i_beam", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": ["Member depth"], "factor": 1.8, "max_of_spacing": 0.2},
+      "supports": {"kind": "edge_beam", "section": {"steel": "i_beam", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": ["Member depth"], "factor": 2.5, "max_of_spacing": 0.3}
+    },
+    "timber_gridshell_rigid": {
+      "grid": "principal_curvature",
+      "spacing": ["Grid size"],
+      "primary": {"section": {"timber": "timber_rect", "steel": "rect_tube"}, "depth": ["Glulam member depth", "Member depth"], "max_of_spacing": 0.12},
+      "edge": {"section": {"timber": "timber_rect", "steel": "i_beam"}, "depth": ["Glulam member depth", "Member depth"], "factor": 1.5, "max_of_spacing": 0.2},
+      "supports": {"kind": "edge_beam_piers", "section": {"timber": "timber_rect", "steel": "i_beam"}, "depth": ["Glulam member depth", "Member depth"], "factor": 2.0, "max_of_spacing": 0.3}
+    },
+    "timber_gridshell_bent": {
+      "grid": "geodesic",
+      "spacing": ["Grid spacing"],
+      "spacing_min_share": 0.045,
+      "primary": {"section": {"timber": "timber_lath"}, "depth": ["Lath section (two to four layers)"], "factor": 2.0},
+      "edge": {"section": {"timber": "timber_rect"}, "depth": {"of": "span", "divisor": 60}, "max_of_spacing": 0.25},
+      "supports": {"kind": "edge_beam", "section": {"timber": "timber_rect", "concrete": "concrete_rect"}, "depth": {"of": "span", "divisor": 40}}
+    },
+    "cable_net_membrane": {
+      "grid": "principal_curvature",
+      "spacing": {"mm": 1500},
+      "spacing_min_share": 0.04,
+      "primary": {"section": {"*": "cable"}, "depth": {"mm": 30}},
+      "edge": {"section": {"*": "cable"}, "depth": ["Edge cable diameter"]},
+      "supports": {"kind": "masts", "section": {"*": "round_tube"}, "depth": {"of": "span", "divisor": 60}}
+    },
+    "hypar_shell": {
+      "grid": "shell",
+      "lines": "rulings",
+      "spacing": {"mm": 2000},
+      "shell": ["Shell thickness", "Layered board shell"],
+      "edge": {"section": {"concrete": "concrete_rect", "timber": "timber_rect"}, "depth": ["Edge beam depth"]},
+      "supports": {"kind": "edge_beam_piers", "section": {"concrete": "concrete_rect", "timber": "timber_rect"}, "depth": ["Edge beam depth"], "factor": 1.3}
+    },
+    "thin_concrete_shell": {
+      "grid": "shell",
+      "shell": ["Shell thickness (starting value)"],
+      "edge": {"section": {"*": "concrete_rect"}, "depth": ["Edge or ring beam depth"]},
+      "supports": {"kind": "edge_beam_piers", "section": {"*": "concrete_rect"}, "depth": ["Edge or ring beam depth"], "factor": 1.2}
+    },
+    "folded_plate": {
+      "grid": "shell",
+      "lines": "folds",
+      "shell": ["Plate thickness", "CLT plate thickness", "Folded plate thickness"],
+      "edge": {"section": {"concrete": "concrete_rect", "timber": "timber_rect", "steel": "i_beam"}, "depth": {"of": "span", "divisor": 30}},
+      "supports": {"kind": "edge_beam", "section": {"concrete": "concrete_rect", "timber": "timber_rect", "steel": "i_beam"}, "depth": {"of": "span", "divisor": 25}}
+    },
+    "arches_secondary": {
+      "grid": "arches",
+      "spacing": {"mm": 5000},
+      "secondary_spacing": {"mm": 2500},
+      "primary": {"section": {"steel": "i_beam", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": ["Arch depth", "Glulam arch depth"]},
+      "secondary": {"section": {"steel": "i_beam", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": ["Secondary beam depth"]},
+      "supports": {"kind": "piers_at_ends", "section": {"*": "pier"}, "depth": {"mm": 1200}}
+    },
+    "ribs_secondary": {
+      "grid": "ribs",
+      "spacing": {"mm": 4000},
+      "secondary_spacing": {"mm": 8000},
+      "primary": {"section": {"steel": "i_beam", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": ["Rib depth", "Glulam rib depth"], "max_of_spacing": 0.3},
+      "secondary": {"section": {"steel": "i_beam", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": ["Secondary beam depth"], "fallback": {"mm": 250}},
+      "edge": {"section": {"steel": "i_beam", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": ["Rib depth", "Glulam rib depth"]},
+      "supports": {"kind": "edge_beam", "section": {"steel": "i_beam", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": ["Rib depth", "Glulam rib depth"], "factor": 1.2}
+    },
+    "waffle_ribs": {
+      "grid": "slices",
+      "spacing": ["Rib spacing"],
+      "spacing_min_share": 0.03,
+      "primary": {"section": {"*": "plate"}, "depth": ["Rib depth (CLT or LVL)", "Plate rib depth"], "thickness_mm": {"timber": 60, "steel": 20, "concrete": 150}},
+      "supports": {"kind": "edge_beam", "section": {"timber": "timber_rect", "steel": "i_beam", "concrete": "concrete_rect"}, "depth": ["Rib depth (CLT or LVL)", "Plate rib depth"], "factor": 0.6}
+    },
+    "planar_trusses": {
+      "grid": "trusses",
+      "spacing": ["Truss spacing"],
+      "fallback_spacing": {"mm": 4500},
+      "secondary_spacing": {"mm": 3000},
+      "truss": {"depth": ["Truss depth"], "fallback": {"of": "span", "divisor": 12}},
+      "chord": {"section": {"steel": "square_tube", "timber": "timber_rect"}, "depth": ["Truss depth"], "factor": 0.08, "min_mm": 120},
+      "web": {"section": {"steel": "round_tube", "timber": "timber_rect"}, "depth": ["Truss depth"], "factor": 0.05, "min_mm": 80},
+      "secondary": {"section": {"steel": "i_beam", "timber": "timber_rect"}, "depth": {"mm": 250}},
+      "supports": {"kind": "columns", "section": {"steel": "square_tube", "timber": "timber_rect", "concrete": "concrete_rect"}, "depth": {"mm": 400}}
+    },
+    "space_frame": {
+      "grid": "space_frame",
+      "spacing": ["Module"],
+      "primary": {"section": {"*": "round_tube"}, "depth": ["Frame depth"], "factor": 0.06, "min_mm": 90},
+      "secondary": {"section": {"*": "round_tube"}, "depth": ["Frame depth"], "factor": 0.045, "min_mm": 70},
+      "supports": {"kind": "edge_beam", "section": {"*": "i_beam"}, "depth": ["Frame depth"], "factor": 0.5}
+    },
+    "diagrid_exoskeleton": {
+      "grid": "diagrid",
+      "module": ["Module height (two to six storeys)"],
+      "angle_deg": 64,
+      "primary": {"section": {"steel": "square_tube", "concrete": "concrete_rect"}, "depth": ["Diagonal member size"]},
+      "secondary": {"section": {"steel": "i_beam", "concrete": "concrete_rect"}, "depth": ["Diagonal member size"], "factor": 0.6},
+      "supports": {"kind": "edge_beam", "section": {"steel": "i_beam", "concrete": "concrete_rect"}, "depth": ["Diagonal member size"], "factor": 1.6}
+    },
+    "regular_skin": {
+      "grid": "frame",
+      "spacing": ["Column grid"],
+      "secondary_spacing": {"mm": 3000},
+      "primary": {"section": {"steel": "i_beam", "concrete": "concrete_rect", "timber": "timber_rect"}, "depth": ["Primary beam depth", "Glulam beam depth"], "of_grid": true},
+      "secondary": {"section": {"steel": "square_tube", "concrete": "square_tube", "timber": "square_tube"}, "depth": ["Skin bracket (secondary steel)"], "fallback": {"mm": 150}},
+      "supports": {"kind": "columns", "section": {"steel": "square_tube", "concrete": "concrete_rect", "timber": "timber_rect"}, "depth": {"mm": 450}}
+    },
+    "core_megatruss": {
+      "grid": "core_truss",
+      "spacing": {"mm": 8400},
+      "primary": {"section": {"steel": "i_beam", "concrete": "concrete_rect"}, "depth": {"mm": 700}},
+      "truss": {"depth": ["Cantilever truss depth", "Transfer girder depth"], "fallback": {"of": "span", "divisor": 8}},
+      "chord": {"section": {"steel": "square_tube", "concrete": "concrete_rect"}, "depth": ["Cantilever truss depth", "Transfer girder depth"], "factor": 0.08, "min_mm": 300},
+      "web": {"section": {"steel": "square_tube", "concrete": "concrete_rect"}, "depth": ["Cantilever truss depth", "Transfer girder depth"], "factor": 0.06, "min_mm": 200},
+      "core": {"depth": ["Core wall thickness"], "fallback": {"mm": 400}},
+      "supports": {"kind": "columns", "section": {"steel": "square_tube", "concrete": "concrete_rect"}, "depth": {"mm": 600}}
+    },
+    "suspended": {
+      "grid": "suspended",
+      "spacing": {"mm": 7200},
+      "primary": {"section": {"*": "i_beam"}, "depth": {"mm": 600}},
+      "truss": {"depth": ["Top truss depth"], "fallback": {"of": "span", "divisor": 12}},
+      "chord": {"section": {"*": "square_tube"}, "depth": ["Top truss depth"], "factor": 0.08, "min_mm": 300},
+      "web": {"section": {"*": "square_tube"}, "depth": ["Top truss depth"], "factor": 0.06, "min_mm": 200},
+      "hanger": {"section": {"*": "round_tube"}, "depth": ["Hanger diameter"]},
+      "core": {"depth": {"mm": 400}},
+      "supports": {"kind": "columns", "section": {"*": "square_tube"}, "depth": {"mm": 600}}
+    }
+  },
+  "cantilever": {
+    "_note": "Added to any system (but the shells, the cable net and the core systems that draw their own) when the form overhangs: cantilever ratio over 'ratio' and longer than 'min_m'. A truss from the last support out to the tip, or hangers for the suspended system.",
+    "ratio": 0.15,
+    "min_m": 3,
+    "truss": {"depth": {"of": "cantilever", "divisor": 6}, "range": [5, 8]},
+    "chord": {"section": {"steel": "square_tube", "timber": "timber_rect", "concrete": "concrete_rect", "*": "square_tube"}, "depth": {"of": "cantilever", "divisor": 6}, "factor": 0.1, "min_mm": 200},
+    "web": {"section": {"steel": "square_tube", "timber": "timber_rect", "concrete": "concrete_rect", "*": "square_tube"}, "depth": {"of": "cantilever", "divisor": 6}, "factor": 0.07, "min_mm": 150}
+  },
+  "quick": {
+    "_note": "Card 52D: the quick numbers' defaults. Empirical ranges for a concept, not a design (confirm with a structural engineer). A system's own data/struct_systems 'quick.checks' come first; these fill what it does not say. 'member_m': the longest piece between joints an ordinary truck takes (about 12 m; longer needs a long trailer or a splice). 'flat_share': a panel's warp over its diagonal under which it is flat (as StructureLayout counts); 'cold_bent_share' / 'cold_bent_mm': within both, glass can be cold bent on site (a rough range for laminated glass). Card 77K: 'basis' says where each range comes from, in our own words (public rules of thumb and public mechanical relations; no copied tables); a system's own quick.basis comes first. Cold-bent glass is judged panel by panel from thin-plate twisting ('stress_mpa', 'modulus_mpa', 'poisson'; the ply thickness by the panel's diagonal) and 'cold_bent_share' (what the frame and seals follow); 'cold_bent_mm' is only the fallback said when no panel is known. 'diagonal_deg': a diagrid's diagonals from level.",
+    "checks": {
+      "member_m": {
+        "max": 12
+      },
+      "diagonal_deg": {
+        "min": 60,
+        "max": 75
+      }
+    },
+    "flatness": {
+      "flat_share": 0.005,
+      "cold_bent_share": 0.0125,
+      "cold_bent_mm": 50,
+      "stress_mpa": 10,
+      "modulus_mpa": 70000,
+      "poisson": 0.22
+    },
+    "advice": {
+      "cantilever_ratio": {
+        "high": "add a cantilever truss or a back span, or shorten the overhang",
+        "high_zh": "加悬挑桁架或者后跨，或者把悬挑缩短"
+      },
+      "cantilever_m": {
+        "high": "split it: a deeper truss storey or a second support",
+        "high_zh": "拆开：更高的桁架层，或者加第二个支点"
+      },
+      "support_spacing_m": {
+        "high": "add a support between, or a deeper edge beam",
+        "high_zh": "中间加支座，或者加高边梁"
+      },
+      "span_m": {
+        "high": "past the usual range for this system: deepen it or look at the next candidate",
+        "high_zh": "超出这个体系常见的跨度：加大截面，或者看下一个候选"
+      },
+      "rise_span": {
+        "low": "too flat: large thrust at the supports; raise the rise or tie the edges",
+        "low_zh": "太平：支座推力很大；加高矢高，或者用拉杆拉住边缘"
+      },
+      "panel_m": {
+        "low": "grid dense: many nodes and joints; make it larger",
+        "low_zh": "网格太密：节点和接头很多；放大网格",
+        "high": "panels large and heavy: make the grid smaller",
+        "high_zh": "嵌板太大太重：缩小网格"
+      },
+      "member_m": {
+        "high": "splice it or arrange long transport",
+        "high_zh": "分段拼接，或者安排超长运输"
+      },
+      "bracket_m": {
+        "high": "the skin is far from the frame there: a secondary truss or move the frame out",
+        "high_zh": "那里表皮离主结构太远：加次级桁架，或者把框架往外移"
+      },
+      "panel_m_frame": {
+        "low": "column bays tight: many columns in the rooms; widen the bays (deeper beams take it)",
+        "low_zh": "柱跨太小：房间里柱子多；把柱跨放大（梁加高来承担）",
+        "high": "column bays wide: beams get deep; add a column line or use transfer trusses",
+        "high_zh": "柱跨太大：梁会很高；加一排柱，或者用转换桁架"
+      },
+      "panel_m_diagrid": {
+        "low": "module short: diagonals shallow and many nodes; take more storeys a module",
+        "low_zh": "模数太矮：斜杆太平、节点太多；一个模数多跨几层",
+        "high": "module tall: diagonals steep and long between nodes, the floors between them need their own support; take fewer storeys a module",
+        "high_zh": "模数太高：斜杆太陡、节点间太长，中间的楼层要另外支撑；一个模数少跨几层"
+      },
+      "panel_m_trusses": {
+        "low": "trusses close together: more trusses than the roof needs; space them wider (purlins take it)",
+        "low_zh": "桁架太密：比屋面需要的多；拉开间距（檩条来承担）",
+        "high": "trusses far apart: the purlins or deck between them get deep; bring them closer",
+        "high_zh": "桁架太疏：中间的檩条或屋面板会很厚；缩小间距"
+      },
+      "panel_m_arches": {
+        "low": "arches close together: many arches for the roof; space them wider",
+        "low_zh": "拱太密：拱的数量多；拉开间距",
+        "high": "arches far apart: the roof between them spans too far; bring them closer",
+        "high_zh": "拱太疏：拱之间的屋面跨度太大；缩小间距"
+      },
+      "diagonal_deg": {
+        "low": "diagonals shallow: they carry gravity poorly; take more storeys a module (steeper)",
+        "low_zh": "斜杆太平：竖向荷载传得不好；一个模数多跨几层（更陡）",
+        "high": "diagonals steep: they resist sway poorly; take fewer storeys a module (shallower) or widen the module",
+        "high_zh": "斜杆太陡：抗侧移弱；一个模数少跨几层（更平），或者加宽模数"
+      }
+    },
+    "flat_advice": {
+      "flat": {
+        "en": "all panels flat: flat glass or sheet",
+        "zh": "嵌板都是平的：平板玻璃或板材"
+      },
+      "cold_bent": {
+        "en": "the warped panels are within cold bending (each by its own size): accept them, or use a planar-quad grid",
+        "zh": "不平的嵌板在冷弯范围内（每块按自己的尺寸算）：可以接受，或者换平板四边形网格"
+      },
+      "beyond": {
+        "en": "panels warp past cold-bent glass: switch to triangles, or to a planar-quad grid (principal curvature lines)",
+        "zh": "嵌板翘曲超出冷弯玻璃：换三角网格，或者换平板四边形网格（主曲率线）"
+      },
+      "cladding": {
+        "en": "some panels warp: sheet cladding takes a little twist; for glass, triangles or a planar-quad grid (principal curvature lines)",
+        "zh": "有些嵌板不平：金属板之类的覆面能拧一点；要做玻璃，换三角网格或平板四边形网格（主曲率线）"
+      },
+      "membrane": {
+        "en": "a membrane or laths take the warp: flatness does not matter here",
+        "zh": "膜或木条本身能顺着翘：这里不用管平不平"
+      }
+    },
+    "basis": {
+      "cantilever_ratio": {
+        "en": "a cantilever is usually held by a back span about three times as long (beams and trusses: overhang up to about 1/3 of the back span); curved shells and gridshells carry a little more through their curvature. A rule of thumb found in structures books for architects.",
+        "zh": "悬挑通常要靠约三倍长的后跨压住（梁和桁架：悬挑不超过后跨的约 1/3）；曲面壳和网壳靠曲率能多挑一些。建筑师用的结构书里常见的经验规则。"
+      },
+      "cantilever_m": {
+        "en": "storey-deep cantilever trusses on a core commonly reach about 15–30 m; past that a deeper truss storey or a second support. From built core-and-truss towers.",
+        "zh": "核心筒上一层高的悬挑桁架常见能挑约 15～30 米；再远要更高的桁架层或第二个支点。来自已建成的核心筒加桁架塔楼。"
+      },
+      "support_spacing_m": {
+        "en": "how far one support group is from the next: what the edge members carry between them, kept within the span the system is commonly built to.",
+        "zh": "相邻两组支座之间的距离：边缘构件在中间要承担的跨度，按这个体系常见的跨度控制。"
+      },
+      "span_m": {
+        "en": "the span this system is commonly built to (public span charts of structural systems); further is possible but needs a deeper or second structure.",
+        "zh": "这个体系常见能做到的跨度（公开的结构体系跨度图）；更大也能做，但要更高的截面或第二层结构。"
+      },
+      "rise_span": {
+        "en": "an arch or shell pushes outward with a thrust of about load × span² / (8 × rise) (the funicular arch); below about 1/10 rise/span that thrust grows large, so the edges need ties or buttresses.",
+        "zh": "拱或壳往外推的力约为 荷载 × 跨度² /（8 × 矢高）（合理拱轴的关系）；矢跨比低于约 1/10 时推力很大，边缘要拉杆或扶壁。"
+      },
+      "panel_m": {
+        "en": "the grid that keeps nodes, joints and panel weight in balance for this system (panels a person or a small crane can place; not so many nodes the cost runs away).",
+        "zh": "让节点数、接头和嵌板重量平衡的网格（嵌板一个人或小吊车能装；节点不至于多到成本失控）。"
+      },
+      "panel_m_frame": {
+        "en": "office and housing column grids are commonly about 6–12 m (rooms, parking bays, beams about 1/15–1/20 of the bay deep).",
+        "zh": "办公和住宅的柱跨常见约 6～12 米（房间、停车位，梁高约为柱跨的 1/15～1/20）。"
+      },
+      "panel_m_diagrid": {
+        "en": "a diagrid module usually spans several storeys, so its diagonals stand at a useful angle and meet the floors at nodes.",
+        "zh": "斜交网格的一个模数通常跨几层，斜杆才有合适的角度，并在节点处和楼层相交。"
+      },
+      "panel_m_trusses": {
+        "en": "roof trusses are commonly spaced about 3–8 m, what purlins or a profiled deck span between them.",
+        "zh": "屋面桁架常见间距约 3～8 米，是檩条或压型板在中间能跨的距离。"
+      },
+      "member_m": {
+        "en": "about 12 m between joints is what an ordinary truck or a 40-foot container carries; longer needs special transport or a splice.",
+        "zh": "接头之间约 12 米是普通货车或 40 英尺集装箱能运的长度；更长要特殊运输或者拼接。"
+      },
+      "bracket_m": {
+        "en": "brackets from a frame to a skin are commonly kept within about 1–3 m; further out the skin needs a secondary structure of its own.",
+        "zh": "从主框架伸到表皮的托架常见控制在约 1～3 米；再远表皮要有自己的次级结构。"
+      },
+      "diagonal_deg": {
+        "en": "public studies of diagrid towers find diagonals of about 60°–70° from level work best for mid-rise to tall buildings, steeper for the very tall.",
+        "zh": "公开的斜交网格塔楼研究认为，中高层建筑斜杆和水平面约 60°～70° 最合适，超高层更陡一些。"
+      },
+      "cold_bent": {
+        "en": "a panel twisted by lifting one corner w carries a bending stress of about E·t·w / (2(1+ν)·a·b) (thin-plate twisting); kept to about 10 MPa for glass bent its whole life, with a ply of 6–12 mm by size, and to about 1/80 of the diagonal, which frames and seals follow. Check with the glass supplier.",
+        "zh": "板抬起一个角 w 扭曲时，板里的弯曲应力约为 E·t·w /（2(1+ν)·a·b）（薄板扭转）；长期冷弯的玻璃按约 10 MPa 控制，单片厚按尺寸取 6～12 毫米，并且不超过对角线的约 1/80（框和密封能跟上的）。以玻璃供应商为准。"
+      }
+    }
+  }
+}

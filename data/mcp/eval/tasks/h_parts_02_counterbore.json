@@ -1,0 +1,288 @@
+{
+ "id": "h_parts_02_counterbore",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A block 60 x 40 x 20 from the origin with two counterbored holes for M6 socket-head screws, going in from the top, centred at x 15 and x 45 on the line y 20: a through hole of diameter 6.6 and a counterbore of diameter 11, 6.5 deep.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     20
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 45840.8462,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       15,
+       20,
+       6.75
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       13.5
+      ],
+      "label": "d6.6 at x 15, z 0..13.5"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 3.3,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       45,
+       20,
+       6.75
+      ],
+      "min": [
+       null,
+       null,
+       0
+      ],
+      "max": [
+       null,
+       null,
+       13.5
+      ],
+      "label": "d6.6 at x 45, z 0..13.5"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 5.5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       15,
+       20,
+       16.75
+      ],
+      "min": [
+       null,
+       null,
+       13.5
+      ],
+      "max": [
+       null,
+       null,
+       20
+      ],
+      "label": "counterbore d11 at x 15, z 13.5..20"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 5.5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       45,
+       20,
+       16.75
+      ],
+      "min": [
+       null,
+       null,
+       13.5
+      ],
+      "max": [
+       null,
+       null,
+       20
+      ],
+      "label": "counterbore d11 at x 45, z 13.5..20"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       15,
+       20,
+       13.5
+      ],
+      "count": 1,
+      "label": "counterbore floor at z 13.5 (x 15)"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 60,40,0 20",
+  "RoundHole Diameter=11 Depth=6.5 Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     15,
+     20,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     45,
+     20,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=6.6 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     15,
+     20,
+     13.5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     45,
+     20,
+     13.5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 60,40,0 20",
+  "RoundHole Diameter=11 Depth=6.5 Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     15,
+     20,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     45,
+     20,
+     20
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "RoundHole Diameter=6 Depth=Through Direction=Normal",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     15,
+     20,
+     13.5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     45,
+     20,
+     13.5
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

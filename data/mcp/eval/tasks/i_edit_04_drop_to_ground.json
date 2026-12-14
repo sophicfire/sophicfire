@@ -1,0 +1,127 @@
+{
+ "id": "i_edit_04_drop_to_ground",
+ "category": "editing",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "The model has four objects in a row along X at different heights, some partly below the ground: a box, a sphere, a cylinder and a cone. Bring each one straight down (or up) so it rests on the ground (its lowest point at z 0), without moving any sideways or changing them.",
+ "setup": [
+  "Box 0,0,30 40,40,30 25",
+  "Sphere 100,20,80 20",
+  "Cylinder 160,20,-15 15 40",
+  "Cone 220,20,45 15 30",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 4,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "box on z 0",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     25
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "sphere on z 0",
+    "min": [
+     80,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     40
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cylinder on z 0",
+    "min": [
+     145,
+     5,
+     0
+    ],
+    "size": [
+     30,
+     30,
+     40
+    ],
+    "tol": 0.01
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "cone on z 0",
+    "min": [
+     205,
+     5,
+     0
+    ],
+    "size": [
+     30,
+     30,
+     30
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Move 0,0,30 0,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "Move 0,0,60 0,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 0,0,-15 0,0,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 0,0,45 0,0,0"
+ ]
+}

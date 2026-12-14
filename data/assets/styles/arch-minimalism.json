@@ -1,0 +1,26 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "style",
+ "id": "arch-minimalism",
+ "name": "Minimalism",
+ "name_zh": "极简主义",
+ "category": "Architecture styles",
+ "category_zh": "建筑风格",
+ "tags": [
+  "architecture",
+  "建筑",
+  "极简",
+  "minimal",
+  "minimalism"
+ ],
+ "description": "Drop it on a mass: ArchStyle makes it a minimal building.",
+ "description_zh": "拖到一个体块上：ArchStyle 把它做成极简的楼。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: the architecture style minimalism (card 49A, data/arch_styles)",
+ "payload": {
+  "library": "arch",
+  "style": "minimalism"
+ }
+}

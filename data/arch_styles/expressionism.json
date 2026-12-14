@@ -1,0 +1,177 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "expressionism",
+  "parent": "neutral",
+  "about": {
+    "name": "Expressionism (brick and crystal)",
+    "name_zh": "表现主义（砖和水晶）",
+    "period": "1910-1930",
+    "region": "Germany, Netherlands",
+    "summary": "Dark hand-laid brick worked into ribs, stepped tops and sharp vertical lines; tall narrow windows; a mood rather than a system.",
+    "summary_zh": "深色手砌砖做出肋、阶梯形的顶和尖锐的竖线，窄高的窗；要的是情绪，不是体系。",
+    "principles": [
+      "Form follows feeling: the building as a sculpted mass, sometimes crystalline, sometimes flowing.",
+      "Craft materials pushed hard: dark brick and clinker laid in patterns, ribs and saw-tooth piers, glass as crystal.",
+      "Strong verticals and stepped crowns; corners sharpened or rounded into prows.",
+      "Few, narrow, deep windows; the wall dominates."
+    ],
+    "architects": [
+      "Fritz Höger",
+      "Erich Mendelsohn (early)",
+      "Bruno Taut",
+      "Hans Poelzig",
+      "Michel de Klerk",
+      "Hermann Finsterlin (projects)",
+      "Rudolf Steiner"
+    ],
+    "keywords": [
+      "expressionism",
+      "expressionist",
+      "brick expressionism",
+      "amsterdam school",
+      "clinker",
+      "crystal",
+      "表现主义",
+      "砖表现主义",
+      "阿姆斯特丹学派",
+      "水晶"
+    ],
+    "related": [
+      "neutral",
+      "organic",
+      "deconstructivism"
+    ],
+    "works": [
+      {
+        "name": "Chilehaus",
+        "year": "1924",
+        "place": "Hamburg",
+        "features": [
+          "A dark clinker office block ending in a sharp prow like a ship's bow",
+          "Stepped upper storeys and closely set brick piers"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": -3,
+                "depth": 1.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Einstein Tower",
+        "year": "1921",
+        "place": "Potsdam",
+        "features": [
+          "A small observatory moulded as one flowing, rounded mass with deep-set windows"
+        ]
+      },
+      {
+        "name": "Glass Pavilion",
+        "year": "1914",
+        "place": "Cologne (exhibition, gone)",
+        "features": [
+          "A faceted glass dome on a concrete base, coloured glass inside"
+        ]
+      },
+      {
+        "name": "Het Schip",
+        "year": "1919",
+        "place": "Amsterdam",
+        "features": [
+          "Housing in patterned brick and tile, a pointed tower, windows set in waving walls"
+        ]
+      }
+    ],
+    "sources": [
+      "Histories of early twentieth-century German and Dutch architecture (principles only)."
+    ]
+  },
+  "proportion": {
+    "bay": 2.8,
+    "ground_height": 3.8,
+    "typical_height": 3.25,
+    "top_height": 3.0,
+    "slab": 0.25,
+    "wall": 0.45,
+    "window_shape": 2.6,
+    "bay_rule": "equal"
+  },
+  "massing": {
+    "ops": [],
+    "form": {
+      "kind": "blob",
+      "blocks": 3,
+      "softness": 1.0,
+      "variation": 1.0,
+      "seed": 3
+    }
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_projection": 0.1,
+    "string_course": true,
+    "cornice": 0.25,
+    "cornice_height": 0.4,
+    "window": "punched",
+    "window_ratio": 0.28,
+    "vertical_align": true,
+    "ends": "piers",
+    "corners": "solid"
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "list": [
+      "string-course"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.8
+  },
+  "materials": {
+    "wall": {
+      "name": "dark clinker brick",
+      "colour": "#5c3426"
+    },
+    "base": {
+      "name": "glazed clinker",
+      "colour": "#3e2a22"
+    },
+    "trim": {
+      "name": "light stone",
+      "colour": "#c8b89a"
+    },
+    "brick": {
+      "name": "dark clinker brick",
+      "colour": "#5c3426"
+    },
+    "frame": {
+      "name": "dark green timber",
+      "colour": "#2b3a2f"
+    },
+    "glass": {
+      "name": "glass",
+      "colour": "#3a4248",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "copper",
+      "colour": "#5b7f6f"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#9c958b"
+    },
+    "prompt": "dark purple-brown clinker brick, sharp vertical piers, stepped top, narrow deep windows, low evening light"
+  },
+  "site": {
+    "grounding": "flush"
+  }
+}

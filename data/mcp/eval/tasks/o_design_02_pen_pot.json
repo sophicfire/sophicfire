@@ -1,0 +1,132 @@
+{
+ "id": "o_design_02_pen_pot",
+ "category": "product",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "Design a pen pot that holds at least 20 pens of 10 mm diameter standing upright: one closed printable solid standing on z 0, open at the top, walls at least 2 thick, the floor between 2 and 10 thick, the inside floor at least 2500 square millimetres, at least 80 deep inside, and fitting in a 100 x 100 footprint.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "pen pot",
+    "printable": true,
+    "min_wall": [
+     1.9,
+     null
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "size_range": [
+     [
+      null,
+      100
+     ],
+     [
+      null,
+      100
+     ],
+     [
+      90,
+      null
+     ]
+    ],
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "area": [
+       2500,
+       null
+      ],
+      "min_range": [
+       null,
+       null,
+       [
+        1.95,
+        10.05
+       ]
+      ],
+      "label": "inside floor of 2500 or more, 2..10 up"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 32 92",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     20,
+     0,
+     92
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 0,0,0 26 92",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     15,
+     0,
+     92
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

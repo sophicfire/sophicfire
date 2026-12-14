@@ -1,0 +1,15 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data (schema.json).",
+  "id": "regulating-lines",
+  "name": "Regulating lines",
+  "name_zh": "控制线",
+  "aliases": ["traces", "traces-regulateurs", "tracés régulateurs", "diagonals", "控制线法"],
+  "family": "method",
+  "summary": "Diagonals drawn across the whole and its parts: parts whose diagonals run parallel are the same shape; at right angles, the same shape turned; key points on one diagonal tie the parts together.",
+  "summary_zh": "在整体和部分上画对角线：对角线平行的部分形状相同，互相垂直的是同形转了 90°；关键点落在同一条对角线上，把各部分联系起来。",
+  "principle": "The outline's diagonal; the perpendicular to it from the next corner; the lines through its foot. Openings set on these lines repeat the outline's shape.",
+  "ratios": [],
+  "generate": {"kind": "regulating"},
+  "sources": ["a method of the 1920s in architectural writing, described in many public texts"],
+  "notes": ["In a busy facade many points lie near some diagonal by chance: the report counts what random layouts of the same parts find."]
+}

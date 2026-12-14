@@ -1,0 +1,113 @@
+{
+ "id": "a_scale_04_galley_kitchen",
+ "judgement": true,
+ "prompt": "A galley kitchen: two counter runs facing each other, each a closed box 4000 long and 600 deep standing on the floor (z 0) with its worktop 850 to 950 high, parallel, with a clear walkway between them 1000 to 1200 wide (for one cook and a passer-by).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size_sorted_range": [
+     [
+      599,
+      601
+     ],
+     [
+      850,
+      950
+     ],
+     [
+      3999,
+      4001
+     ]
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "label": "two counters",
+    "count": 2
+   }
+  ],
+  "gaps": [
+   {
+    "label": "walkway 1000-1200 between them",
+    "a": {
+     "kind": "Brep",
+     "closed": true,
+     "size_sorted_range": [
+      [
+       599,
+       601
+      ],
+      [
+       850,
+       950
+      ],
+      [
+       3999,
+       4001
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    },
+    "b": {
+     "kind": "Brep",
+     "closed": true,
+     "size_sorted_range": [
+      [
+       599,
+       601
+      ],
+      [
+       850,
+       950
+      ],
+      [
+       3999,
+       4001
+      ]
+     ],
+     "min_range": [
+      null,
+      null,
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    },
+    "distance": [
+     1000,
+     1200
+    ],
+    "state": "clear"
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 4000,600,0 900",
+  "Box 0,1700,0 4000,2300,0 900"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

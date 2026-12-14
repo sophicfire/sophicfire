@@ -1,0 +1,47 @@
+{
+ "id": "c59_02_twisted_tower",
+ "category": "curved59",
+ "source": "card 59E-2 (docs/commands/batch59_curved_architecture.md)",
+ "budget": 5,
+ "time_limit": 1500,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "image": "c59_02.png",
+ "prompt": "模型是毫米。按参考图做一栋住宅塔楼：30 × 30 米的方形平面（角稍圆），90 米高，大约 30 层，楼板从下到上一共转 45 度（墙是真扭的面，不是每层错一下的台阶）。把它做成住宅建筑。参考图在 {IMAGE}（我们自己画的示意图，只看形体和比例）。做完以后自己看一眼（截图）、检查一下，再交。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "mass",
+    "size": [
+     30000,
+     30000
+    ],
+    "height": 90000,
+    "storeys": 30,
+    "ops": "round 3000; twist 45",
+    "building": true,
+    "function": "residential",
+    "floors": false
+   }
+  },
+  {
+   "tool": "check",
+   "args": {
+    "checks": [
+     "curved"
+    ]
+   }
+  },
+  {
+   "tool": "screenshot",
+   "args": {
+    "view": "Perspective"
+   }
+  }
+ ]
+}

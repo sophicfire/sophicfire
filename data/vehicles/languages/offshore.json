@@ -1,0 +1,106 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "offshore",
+ "about": {
+  "name": "Offshore",
+  "name_zh": "远洋竞速",
+  "family": "language",
+  "group": "boat-period",
+  "aliases": [
+   "offshore racer",
+   "深V快艇"
+  ],
+  "period": "1960s-1990s",
+  "region": "Europe and America",
+  "summary": "A deep-V hull to cut through waves, a long raked bow standing high, plain topsides.",
+  "summary_zh": "深 V 船体劈开浪，长而前倾的船首高高立起，侧舷平实。",
+  "principles": [
+   "the bottom must cut the sea at speed: a deep V all the way aft",
+   "a high bow keeps the water off",
+   "nothing on the hull that the sea can catch"
+  ],
+  "principles_zh": [
+   "高速时船底要劈开海：一路到船尾都是深 V",
+   "高船首挡住海水",
+   "船体上没有让海抓住的东西"
+  ],
+  "features": [
+   "a deadrise of 20 degrees or more",
+   "a raked stem",
+   "the sheer rising to a high bow",
+   "no plank lines"
+  ],
+  "features_zh": [
+   "船底斜升角 20 度以上",
+   "船首前倾",
+   "舷线升到高船首",
+   "没有船板线"
+  ],
+  "differs_from": [
+   "against classic-runabout: deep V and a high bow, no planks",
+   "against contemporary-boat: raked and springing, where contemporary hulls are plumb and flat"
+  ],
+  "differs_from_zh": [
+   "对经典木质快艇：深 V、高船首，没有船板",
+   "对当代船：前倾、上翘；当代船是直首、平舷"
+  ],
+  "keywords": [
+   "offshore",
+   "deep v",
+   "powerboat",
+   "racing",
+   "远洋",
+   "深 V"
+  ],
+  "references": [
+   "Renato Levi: the deep-V planing hull for rough water (published designs) (reference only; no vehicle reproduced)"
+  ],
+  "test": "speedboat",
+  "test_zh": "speedboat"
+ },
+ "language": {
+  "applies": [
+   "speedboat",
+   "yacht",
+   "sailboat"
+  ],
+  "test": [
+   "speedboat"
+  ],
+  "signature": "deep_v",
+  "moves": [
+   {
+    "move": "deep_v"
+   },
+   {
+    "move": "raked_stem"
+   },
+   {
+    "move": "sheer_spring",
+    "amount": 0.6
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "deadrise",
+    "min": 20,
+    "what": "a deep V",
+    "what_zh": "深 V"
+   },
+   {
+    "measure": "stem_rake",
+    "min": 0.03,
+    "what": "a raked stem",
+    "what_zh": "船首前倾"
+   },
+   {
+    "measure": "strakes",
+    "max": 0,
+    "what": "no plank lines",
+    "what_zh": "没有船板线"
+   }
+  ]
+ }
+}

@@ -1,0 +1,213 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "regular_skin",
+  "name": "Regular primary structure + freeform skin (secondary steel)",
+  "name_zh": "规则主结构 + 异形表皮二次钢构",
+  "family": "frame",
+  "always": true,
+  "summary": "An ordinary grid of columns and beams inside, the free form hung on it with secondary steel brackets.",
+  "summary_zh": "里面是常规的柱网和梁，自由形态靠二次钢构托架挂在上面。",
+  "why": "when the form does not follow the forces, the honest way is a plain frame inside and the form as a skin.",
+  "why_zh": "形态不顺着受力走时，最诚实的做法是里面一套常规框架，形态只当表皮。",
+  "fit": {
+    "curvature": {
+      "positive": 0.2,
+      "negative": 0.2,
+      "single": 0.2,
+      "flat": 0.2
+    },
+    "span_m": {
+      "min": 3,
+      "best": [
+        6,
+        60
+      ],
+      "max": 200
+    },
+    "support": {
+      "edge": 0.5,
+      "points": 0.5,
+      "little": 0.6,
+      "none": -0.5
+    },
+    "cantilever_ratio": {
+      "max": 3.0
+    },
+    "floors": 0.8,
+    "central_opening": 0.3,
+    "deviation": 1.0,
+    "mixed": 0.8,
+    "fragmented": 0.8
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "span_m",
+        "op": ">",
+        "value": 30
+      },
+      "text": "Spans of {span} need long-span beams or trusses in the frame.",
+      "text_zh": "跨度 {span} 时框架里要大跨梁或桁架。"
+    },
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 6
+      },
+      "text": "The skin overhangs {cantilever}: the secondary steel there becomes a cantilever truss.",
+      "text_zh": "表皮悬出 {cantilever}：那里的二次钢构会变成悬挑桁架。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Forms where the structure is meant to be the architecture (a shell, a grid shell): the skin hides it and uses more material.",
+      "text_zh": "结构本身就是建筑的形态（壳、网壳）：表皮把它藏起来，也更费材料。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "steel",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Primary beam depth",
+          "member_zh": "主梁高",
+          "of": "span",
+          "divisor": [
+            18,
+            22
+          ],
+          "min_mm": 300
+        },
+        {
+          "member": "Column grid",
+          "member_zh": "柱网",
+          "of": "fixed",
+          "mm": [
+            7200,
+            12000
+          ]
+        },
+        {
+          "member": "Skin bracket (secondary steel)",
+          "member_zh": "表皮托架（二次钢构）",
+          "of": "fixed",
+          "mm": [
+            100,
+            250
+          ]
+        }
+      ]
+    },
+    {
+      "material": "concrete",
+      "sizes": [
+        {
+          "member": "Primary beam depth",
+          "member_zh": "主梁高",
+          "of": "span",
+          "divisor": [
+            12,
+            15
+          ],
+          "min_mm": 400
+        },
+        {
+          "member": "Column grid",
+          "member_zh": "柱网",
+          "of": "fixed",
+          "mm": [
+            7200,
+            9000
+          ]
+        }
+      ]
+    },
+    {
+      "material": "timber",
+      "sizes": [
+        {
+          "member": "Glulam beam depth",
+          "member_zh": "胶合木梁高",
+          "of": "span",
+          "divisor": [
+            15,
+            18
+          ],
+          "min_mm": 300
+        },
+        {
+          "member": "Column grid",
+          "member_zh": "柱网",
+          "of": "fixed",
+          "mm": [
+            4800,
+            7200
+          ]
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Primary beam depth",
+          "Glulam beam depth"
+        ],
+        "what": "beam depth under each floor and the roof (from the bay)",
+        "what_zh": "每层楼板和屋面下梁的高（按柱距）",
+        "of": "grid"
+      }
+    ],
+    "checks": {
+      "panel_m": {
+        "min": 6,
+        "max": 12
+      },
+      "bracket_m": {
+        "max": 3
+      }
+    },
+    "continuous": [
+      "beam",
+      "column"
+    ]
+  },
+  "draw": {
+    "grid": "a regular column grid inside the form, at the floor levels",
+    "members": "columns, beams, brackets from the frame to the skin",
+    "supports": "columns on the ground",
+    "note": "mark where the skin is farthest from the frame"
+  },
+  "references": [
+    {
+      "name": "Guggenheim Museum Bilbao",
+      "author": "Frank Gehry, SOM",
+      "year": 1997,
+      "note": "A steel frame behind the titanium skin.",
+      "note_zh": "钛板表皮后面是钢框架。",
+      "why": "The free curves are a skin; behind it stands a frame of straight steel members set out by computer.",
+      "why_zh": "自由曲线是表皮，后面是一套用计算机排出来的直杆钢框架。"
+    },
+    {
+      "name": "Heydar Aliyev Center, Baku",
+      "author": "Zaha Hadid Architects",
+      "year": 2012,
+      "note": "A space frame and secondary steel carrying the flowing skin.",
+      "note_zh": "空间网架加二次钢构托起流动的表皮。",
+      "why": "Flowing surfaces carried by a space frame and secondary steel, the structure hidden behind the skin.",
+      "why_zh": "流动的曲面由空间网架和二次钢构托着，结构藏在表皮后面。"
+    },
+    {
+      "name": "Walt Disney Concert Hall, Los Angeles",
+      "author": "Frank Gehry",
+      "year": 2003,
+      "note": "Curved stainless steel panels on secondary steel off a frame.",
+      "note_zh": "弯曲的不锈钢板挂在二次钢构上，钢构连到主框架。",
+      "why": "Skin and structure kept apart: the curves are panels, the structure a regular frame behind.",
+      "why_zh": "表皮和结构分开：曲面是板，结构是后面的规则框架。"
+    }
+  ]
+}

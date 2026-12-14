@@ -1,0 +1,88 @@
+{
+  "id": "cloister-court",
+  "name": "A cloister court",
+  "name_zh": "回廊",
+  "what": "Opens a court ringed by a covered gallery on columns.",
+  "what_zh": "打开一个院子，四周一圈柱子撑起的廊子。",
+  "found_by": {
+    "effect": [
+      "院子四周一圈柱廊",
+      "在廊下绕着院子走",
+      "a court ringed by a covered colonnade",
+      "walking round the court under the gallery"
+    ],
+    "situation": [
+      "修道院、学校、住宅院落",
+      "炎热或多雨地区",
+      "a monastery, a school or a courtyard house",
+      "a hot or rainy place"
+    ],
+    "problem": [
+      "院子要能在雨天和烈日下使用",
+      "房间之间要有遮蔽的连接",
+      "a court usable in rain and sun",
+      "sheltered links between rooms"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "courtyard",
+      "point"
+    ],
+    "storeys": [
+      1,
+      4
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "cloister",
+      "size": [
+        0.45,
+        0.6
+      ],
+      "gallery": [
+        2,
+        3
+      ],
+      "spacing": [
+        3,
+        4
+      ]
+    }
+  ],
+  "fixed": [
+    "柱距相等",
+    "columns evenly spaced"
+  ],
+  "pairs_with": [
+    "raised-gable-walls",
+    "deep-floating-eaves"
+  ],
+  "conflicts_with": [
+    "glass-roofed-atrium"
+  ],
+  "check": [
+    {
+      "measure": "columns",
+      "min": 4,
+      "what": "a ring of columns round the court",
+      "what_zh": "院子四周一圈柱子"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Prince Gong Mansion",
+      "architects": "traditional Beijing builders",
+      "year": "1777 onward",
+      "learned": "Covered walks round each court tie the rooms together in any weather."
+    }
+  ]
+}

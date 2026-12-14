@@ -1,0 +1,21 @@
+{
+  "_note": "Knife card (docs/commands/knife.md): Knife cuts a SubD's control net or a mesh along points clicked or typed across its faces (K in the SubD part modes; Through=Yes cuts the far side too); KnifeProject cuts along curves projected onto it. A button on the SubD Tools and Mesh Tools tabs (left Knife, right KnifeProject), items in the SubD and Mesh menus (docs/commands/ui_placement.md).",
+  "commands": [
+    {"id": "subd.knife", "name": "Knife", "status": "done"},
+    {"id": "subd.knife_project", "name": "KnifeProject", "status": "done"}
+  ],
+  "buttons": {
+    "tb.sub_d_tools": [
+      {"left": "subd.knife", "right": "subd.knife_project", "label": "Knife: cut along points clicked across faces (K)", "right_label": "Knife Project: cut along curves projected onto it"}
+    ],
+    "tb.mesh_tools": [
+      {"left": "subd.knife", "right": "subd.knife_project", "label": "Knife: cut along points clicked across faces (K)", "right_label": "Knife Project: cut along curves projected onto it"}
+    ]
+  },
+  "menu_items": [
+    {"menu": "menu.sub_d", "name": "Knife", "label": "Knife", "after": "subd.insert_point"},
+    {"menu": "menu.sub_d", "name": "KnifeProject", "label": "Knife Project", "after": "subd.knife"},
+    {"menu": "menu.mesh", "name": "Knife", "label": "Knife", "after": "subd.bevel"},
+    {"menu": "menu.mesh", "name": "KnifeProject", "label": "Knife Project", "after": "subd.knife"}
+  ]
+}

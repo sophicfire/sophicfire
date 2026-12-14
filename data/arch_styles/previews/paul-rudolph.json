@@ -1,0 +1,13 @@
+{
+ "id": "paul-rudolph",
+ "hash": "63d432a7c245ee37",
+ "name": "Paul Rudolph",
+ "name_zh": "保罗·鲁道夫",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit paul-rudolph: 4 of 4 pass\n  pass lattice_share 0.781 (at least 0.3) - close upright ribs\n  pass cantilever 6.94 (at least 1.5) - trays cantilevering out\n  pass window_ratio 0.0698 (at most 0.35) - mostly solid\n  pass skew_share 0 (at most 0.05) - orthogonal blocks\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,49 @@
+{
+ "id": "mid-century",
+ "hash": "f7d8342306650e55",
+ "name": "Mid-century modern",
+ "name_zh": "中世纪现代",
+ "kind": "style",
+ "metal": "Gold 18K yellow",
+ "passed": 12,
+ "total": 12,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 3.6499999999999999,
+   "carats": 0.069000000000000006,
+   "stones": 12
+  },
+  {
+   "piece": "pendant",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 1.1499999999999999,
+   "carats": 0.088999999999999996,
+   "stones": 12
+  },
+  {
+   "piece": "earrings",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 1.6399999999999999,
+   "carats": 0.14199999999999999,
+   "stones": 24
+  },
+  {
+   "piece": "bangle",
+   "passed": 3,
+   "total": 3,
+   "misses": [],
+   "grams": 35.229999999999997,
+   "carats": 0.088999999999999996,
+   "stones": 12
+  }
+ ],
+ "seconds": 0.70999999999999996
+}

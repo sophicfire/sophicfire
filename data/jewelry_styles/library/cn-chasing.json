@@ -1,0 +1,122 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "cn-chasing",
+ "parent": "repousse",
+ "about": {
+  "name": "Chinese chasing (zanke)",
+  "name_zh": "錾刻",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "china",
+  "period": "Tang to today",
+  "region": "China",
+  "aliases": [
+   "zanke",
+   "chinese chasing",
+   "錾刻",
+   "錾花",
+   "鱼子地"
+  ],
+  "summary": "Low relief chased into sheet from the front: flower and cloud motifs raised a little and outlined by a chased line, on a ground of tiny punched rings (fish-roe ground).",
+  "summary_zh": "从正面錾进片里的浅浮雕：花和云纹微微鼓起，用錾线勾边，底是一粒粒錾出的小圈（鱼子地）。",
+  "features": [
+   "a ground of tiny punched rings everywhere between the motifs (fish-roe ground)",
+   "motifs in low relief, outlined by a chased line",
+   "the relief low: under 0.6 mm",
+   "flowers, clouds and scrolls, symmetric"
+  ],
+  "features_zh": [
+   "纹样之间到处是錾出的小圈（鱼子地）",
+   "纹样是浅浮雕，錾线勾边",
+   "浮雕低：不到 0.6 毫米",
+   "花、云、卷草，对称"
+  ],
+  "principles": [
+   "The chaser works from the front with punches: outline, raise, then texture the ground so the motif stands clear.",
+   "Contrast of textures, not height, makes the picture."
+  ],
+  "principles_zh": [
+   "錾工从正面用錾子做：先勾线，再起花，最后打底，让纹样跳出来。",
+   "靠质感的对比成画，不靠高度。"
+  ],
+  "references": [
+   "Chinese zanke (chasing) on gold and silver from the Tang dynasty on (tradition reference)"
+  ],
+  "keywords": [
+   "zanke",
+   "chasing",
+   "fish-roe ground",
+   "low relief",
+   "錾刻",
+   "錾花",
+   "鱼子地"
+  ],
+  "related": [
+   "repousse",
+   "cn-gold-silver-inlay"
+  ],
+  "differs_from": [
+   "against repousse: low relief on a punched ring ground, outlined; not high smooth domes on a plain ground",
+   "against cn-gold-silver-inlay: the motif raised and the ground textured in one metal; not flat inlay of another metal"
+  ],
+  "differs_from_zh": [
+   "对锤揲：鱼子地上的浅浮雕，有勾线；不是光底上高而光的鼓包",
+   "对金银错：同一种金属里起花、打底；不是平嵌另一种金属"
+  ],
+  "typical": [
+   "bangles, plaques, hair ornaments, lockets 20-60 mm; sheet 0.6-1 mm, rings 0.4-0.6 mm"
+  ],
+  "typical_zh": [
+   "手镯、牌、发饰、20–60 毫米的长命锁；片厚 0.6–1 毫米，小圈 0.4–0.6 毫米"
+  ],
+  "materials": [
+   "silver and gold sheet, often gilt; chased and punched"
+  ],
+  "materials_zh": [
+   "银片、金片，常鎏金；錾刻打底"
+  ]
+ },
+ "piece": {
+  "metal": "Ag925"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 0.8,
+    "size": 0.95
+   },
+   {
+    "move": "chased",
+    "count": 8,
+    "height": 0.4,
+    "pitch": 0.62
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "relief_share",
+    "min": 0.18,
+    "max": 0.29,
+    "what": "raised relief covers 0.18 to 0.29 of the front",
+    "what_zh": "浮雕占正面 0.18–0.29"
+   },
+   {
+    "measure": "straight_share",
+    "min": 0.44,
+    "max": 0.61,
+    "what": "mostly flat faces (0.44 to 0.61)",
+    "what_zh": "多为平面（0.44–0.61）"
+   },
+   {
+    "measure": "wire_share",
+    "max": 0,
+    "what": "little wire (at most 0 of the front)",
+    "what_zh": "丝少（≤ 0）"
+   }
+  ]
+ }
+}

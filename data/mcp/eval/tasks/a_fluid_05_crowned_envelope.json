@@ -1,0 +1,262 @@
+{
+ "id": "a_fluid_05_crowned_envelope",
+ "judgement": true,
+ "prompt": "A free-form tower in the fluid parametric manner, as a real project would need it: (1) the envelope, one closed solid from z 0 to 40000 whose sides are one continuous smooth lofted surface through at least five plan sections that grow, shrink and turn as they rise, rounding over near the top into a small flat roof; sizes: the bottom section about 22000 x 14000, every section up to z 32000 between 15000 and 26000 long, the top flat face at most 11000 long and wide; only the top and bottom are flat, no sharp edges anywhere on the sides; (2) a round core, a closed cylinder of radius 2500 standing on the origin, 40000 high; (3) floor slabs 300 thick with their tops at z 4000, 8000 ... 32000 (8 slabs), each exactly the envelope's outline at its height (a slice of it, a separate closed solid).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "label": "smooth crowned envelope",
+    "kind": "Brep",
+    "closed": true,
+    "kinks": [
+     0,
+     0
+    ],
+    "naked_edges": [
+     0,
+     0
+    ],
+    "curvature_jumps": [
+     0,
+     0
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "size_range": [
+     [
+      18000,
+      null
+     ],
+     null,
+     [
+      39999,
+      40001
+     ]
+    ],
+    "has_faces": [
+     {
+      "label": "only top and bottom flat",
+      "type": "plane",
+      "count": [
+       2,
+       2
+      ]
+     },
+     {
+      "label": "small flat roof at 40000",
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "center_range": [
+       null,
+       null,
+       [
+        39999.5,
+        40000.5
+       ]
+      ],
+      "size_range": [
+       [
+        null,
+        11000
+       ],
+       [
+        null,
+        11000
+       ],
+       null
+      ]
+     }
+    ]
+   },
+   {
+    "label": "core r 2500, 40000 high",
+    "kind": "Brep",
+    "closed": true,
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2500,
+       "tol": 1
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ]
+     }
+    ],
+    "size_range": [
+     [
+      4999,
+      5001
+     ],
+     [
+      4999,
+      5001
+     ],
+     [
+      39999,
+      40001
+     ]
+    ]
+   }
+  ],
+  "storeys": [
+   {
+    "label": "8 slabs 4000 apart, tops 4000 .. 32000",
+    "of": {
+     "kind": "Brep",
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "at": "max",
+    "count": 8,
+    "height": [
+     3999,
+     4001
+    ]
+   }
+  ],
+  "each": [
+   {
+    "label": "slabs are slices of the envelope (curved, 15000 to 26000 long)",
+    "of": {
+     "kind": "Brep",
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "must": {
+     "plan_fill": [
+      0.6,
+      0.9
+     ],
+     "plan_long": [
+      15000,
+      26000
+     ]
+    },
+    "count": 8
+   }
+  ],
+  "spread": [
+   {
+    "label": "slab areas vary with the envelope (largest at least 1.1 x smallest)",
+    "of": {
+     "kind": "Brep",
+     "closed": true,
+     "size_range": [
+      null,
+      null,
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "value": "plan_area",
+    "ratio": [
+     1.1,
+     null
+    ],
+    "count": 8
+   }
+  ]
+ },
+ "reference": [
+  "Ellipse Deformable=Yes 0,0,0 11000,0,0 -0,7000,0",
+  "Ellipse Deformable=Yes 0,0,16000 11276.3114,4104.2417,16000 -2736.1611,7517.541,16000",
+  "Ellipse Deformable=Yes 0,0,30000 7660.4444,6427.8761,30000 -5463.6947,6511.3778,30000",
+  "Ellipse Deformable=Yes 0,0,36000 5785.0885,6894.4,36000 -5745.3333,4820.9071,36000",
+  "Ellipse Deformable=Yes 0,0,39000 4015.0351,5734.0643,39000 -4505.3362,3154.6704,39000",
+  "Ellipse Deformable=Yes 0,0,40000 2384.6367,3816.2164,40000 -2968.1683,1854.7174,40000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "Loft",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "Cap",
+  "Cylinder 0,0,0 2500 40000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     7
+    ]
+   }
+  },
+  "Contour 0,0,4000 0,0,4001 4000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 0,0,-1 300"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

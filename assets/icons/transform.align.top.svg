@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Align, Top: three green blocks of different heights hanging from an ink line -->
+  <path d="M2 4 H22" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/>
+  <rect x="3.5" y="4" width="4" height="12" fill="#BFE6CF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <rect x="10" y="4" width="4" height="7" fill="#BFE6CF" stroke="#1E9E5A" stroke-width="1.5"/>
+  <rect x="16.5" y="4" width="4" height="16" fill="#BFE6CF" stroke="#1E9E5A" stroke-width="1.5"/>
+</svg>

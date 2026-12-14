@@ -1,0 +1,16 @@
+{
+ "id": "laurie-baker",
+ "hash": "b94efbe7dedbfd73",
+ "name": "Laurie Baker",
+ "name_zh": "劳里·贝克",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "curved_share: 0, needs at least 0.05 (0.05 short)",
+  "storeys: 4, allows at most 3 (1 over)"
+ ],
+ "fit": "style_fit laurie-baker: 2 of 4 pass\n  pass roof_pitch 26.7 (at least 20, at most 40) - pitched tiled roofs\n  pass eave_overhang 0.625 (at least 0.6) - eaves of clay tile\n  FAIL curved_share 0 (at least 0.05) - brick walls that curve; 0, needs at least 0.05 (0.05 short)\n  FAIL storeys 4 (at most 3) - small: one to three storeys; 4, allows at most 3 (1 over)\n",
+ "seconds": 0.080000000000000002
+}

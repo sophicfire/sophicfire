@@ -1,0 +1,146 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "aiwang",
+  "parent": "neutral",
+  "about": {
+    "name": "Uyghur aiwang houses",
+    "name_zh": "新疆阿以旺",
+    "period": "traditional, still built",
+    "region": "Southern Xinjiang (Kashgar, Hotan, Turpan)",
+    "summary": "Flat-roofed earth houses round a central hall lit from a raised clerestory (aiwang), carved and painted wooden columns on verandas, blank walls to the street.",
+    "summary_zh": "平屋顶的土房子围着中央大厅，厅顶升高一圈高侧窗采光（阿以旺），外廊有雕花彩绘的木柱，对街是实墙。",
+    "principles": [
+      "Against heat, sand and cold: thick earth or brick walls, few street windows, life turned inward.",
+      "The aiwang: a central hall whose roof is raised on columns so light and air come in from high side windows.",
+      "Verandas of slender carved wooden columns with painted brackets face the court or hall; raised platforms to sit on.",
+      "Flat roofs used for drying and sleeping; carved plaster niches and painted ceilings inside."
+    ],
+    "architects": [],
+    "keywords": [
+      "aiwang",
+      "uyghur",
+      "xinjiang",
+      "kashgar",
+      "hotan",
+      "clerestory",
+      "earth house",
+      "阿以旺",
+      "维吾尔",
+      "新疆",
+      "喀什",
+      "和田",
+      "高侧窗"
+    ],
+    "related": ["persian", "tibetan", "maghreb-courtyard"],
+    "works": [
+      {
+        "name": "Kashgar old city houses",
+        "year": "traditional",
+        "place": "Kashgar, Xinjiang",
+        "features": ["houses stacked over lanes", "carved wooden balconies and painted columns inside the courts"]
+      },
+      {
+        "name": "Hotan aiwang houses",
+        "year": "traditional",
+        "place": "Hotan, Xinjiang",
+        "features": ["a central hall with a raised clerestory roof", "earth walls closed to the street"]
+      }
+    ],
+    "sources": [
+      "General surveys of Chinese architectural history and vernacular dwellings (principles only, in our own words)."
+    ]
+  },
+  "proportion": {
+    "bay": 3.4,
+    "ground_height": 3.6,
+    "typical_height": 3.2,
+    "top_height": 3.2,
+    "wall": 0.7,
+    "window_shape": 1.3
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 7
+  },
+  "composition": {
+    "window_arch": "pointed",
+    "tripartite": false,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "solid",
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.08,
+    "sill": 1.5,
+    "cornice": 0.2,
+    "cornice_height": 0.35
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "front",
+    "colonnade_depth": 2.2,
+    "colonnade_storeys": 1,
+    "column": 0.22,
+    "list": ["skylight"],
+    "_gaps": [
+      "raised clerestory hall (aiwang) over the middle of the roof",
+      "carved and painted wooden columns and brackets",
+      "plaster niches"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.5
+  },
+  "materials": {
+    "wall": {"name": "adobe with earth plaster", "colour": "#c6a47c"},
+    "base": {"name": "fired brick", "colour": "#a7805c"},
+    "trim": {"name": "carved poplar", "colour": "#7b5a3c"},
+    "column": {"name": "painted poplar posts", "colour": "#3f6d78"},
+    "frame": {"name": "painted timber", "colour": "#2f5f6b"},
+    "roof": {"name": "earth roof", "colour": "#bc9b72"},
+    "prompt": "Uyghur earth house with a raised clerestory hall, carved blue-painted wooden columns on the veranda, dusty golden light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "storeys",
+        "max": 1,
+        "what": "a single storey",
+        "what_zh": "一层"
+      },
+      {
+        "measure": "court_gallery",
+        "min": 4,
+        "what": "a veranda of columns round the court",
+        "what_zh": "院边一圈柱廊"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat earth roofs",
+        "what_zh": "平的土屋顶"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.12,
+        "what": "blank walls to the street",
+        "what_zh": "沿街是实墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "gallery",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "court_share": 0.25,
+    "ring_depth": 5,
+    "gallery": 2.2,
+    "size_min": 14,
+    "size_max": 30,
+    "what": "one storey of earth rooms round a court with a carved veranda",
+    "what_zh": "一层的土房围着院子，院边一圈雕花的廊"
+  }
+}

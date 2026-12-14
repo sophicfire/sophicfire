@@ -1,0 +1,250 @@
+{
+ "id": "o_parts_03_vent_lid",
+ "category": "parts",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "A lid 120 x 80 x 3 from the origin with a row of at least six ventilation slots right through it: each slot 4 wide and 50 long end to end with round ends, running along Y, at least 4 of solid lid between neighbouring slots and at least 10 from the lid's edges.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "notes": "Its reference build uses the Slot command (batch 32D); the task can also be done without it.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "vented lid",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     120,
+     80,
+     3
+    ],
+    "tol": 0.01,
+    "volume": [
+     null,
+     25262.305328941533
+    ],
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 2,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "count": [
+       12,
+       null
+      ],
+      "center_range": [
+       [
+        12,
+        108
+       ],
+       [
+        12,
+        68
+       ],
+       null
+      ],
+      "label": "slot ends r 2, 10 or more from the edges"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "size_range": [
+       [
+        -0.01,
+        0.01
+       ],
+       [
+        45.99,
+        46.01
+       ],
+       [
+        2.99,
+        3.01
+       ]
+      ],
+      "count": [
+       12,
+       null
+      ],
+      "label": "slot sides 46 long"
+     }
+    ]
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "printable": true
+    },
+    "count": 1,
+    "label": "printable"
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 120,80,0 3",
+  "Slot Length=50 Width=4 Depth=Through Angle=90",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     42,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     54,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     66,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     78,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     90,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 120,80,0 3",
+  "Slot Length=50 Width=4 Depth=Through Angle=90",
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     42,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     54,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     66,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     78,
+     40,
+     3
+    ],
+    "view": "Top"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

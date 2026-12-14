@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Tutorials: an open book with lines on both pages -->
+  <path d="M12 6.5 C9.5 5 6 4.5 2.5 5.5 V19 C6 18 9.5 18.5 12 20 C14.5 18.5 18 18 21.5 19 V5.5 C18 4.5 14.5 5 12 6.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M12 6.5 V20" fill="none" stroke="#2B2F36" stroke-width="1.25"/>
+  <path d="M5 9 C6.5 8.6 8 8.7 9.5 9.3 M5 12 C6.5 11.6 8 11.7 9.5 12.3 M14.5 9.3 C16 8.7 17.5 8.6 19 9 M14.5 12.3 C16 11.7 17.5 11.6 19 12" fill="none" stroke="#1F6FEB" stroke-width="1.25" stroke-linecap="round"/>
+</svg>

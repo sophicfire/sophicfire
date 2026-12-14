@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelectionFilterEdges: an ink funnel filled pale blue, beside it a short thick blue edge between two small ink points -->
+  <path d="M2 6 H16 L10.5 12.5 V18 L7.5 19.6 V12.5 Z" fill="#BBD3FB" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/><path d="M16.5 20 L21.5 9" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="20" r="1.1" fill="#2B2F36"/><circle cx="21.5" cy="9" r="1.1" fill="#2B2F36"/>
+</svg>

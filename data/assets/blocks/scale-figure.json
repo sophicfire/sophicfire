@@ -1,0 +1,51 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "block",
+ "id": "scale-figure",
+ "name": "Scale figure",
+ "name_zh": "比例人",
+ "category": "Scale",
+ "category_zh": "比例参照",
+ "tags": [
+  "person",
+  "figure",
+  "people",
+  "人",
+  "比例人",
+  "尺度",
+  "scale"
+ ],
+ "description": "A standing figure, 1.75 m tall, to show the scale. Placed as a block.",
+ "description_zh": "一个站着的人，高 1.75 米，用来看尺度。作为图块放。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own simple design (card 71E), made from boxes, cylinders, spheres and cones",
+ "payload": {
+  "units": "mm",
+  "block": "Scale figure",
+  "recipe": [
+   {
+    "cylinder": [
+     0,
+     0,
+     0,
+     170,
+     1480
+    ],
+    "colour": "#6b7280",
+    "name": "body"
+   },
+   {
+    "sphere": [
+     0,
+     0,
+     1620,
+     125
+    ],
+    "colour": "#6b7280",
+    "name": "head"
+   }
+  ]
+ }
+}

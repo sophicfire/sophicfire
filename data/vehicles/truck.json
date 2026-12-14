@@ -1,0 +1,136 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "truck",
+ "about": {
+  "name": "Truck",
+  "name_zh": "卡车",
+  "family": "heavy",
+  "group": "heavy",
+  "aliases": [
+   "lorry",
+   "box truck",
+   "货车",
+   "厢式货车"
+  ],
+  "summary": "A flat-fronted cab over the engine and a long, tall cargo box behind, on big wheels with twin tyres at the rear.",
+  "summary_zh": "平头驾驶室坐在发动机上，后面一个又长又高的货箱，大轮子，后轴双胎。",
+  "features": [
+   "a cab over the engine, flat front",
+   "a tall cargo box over half the length",
+   "big wheels, twin rear tyres",
+   "tall: 3.5 m or more"
+  ],
+  "features_zh": [
+   "平头驾驶室在发动机上",
+   "高货箱占车长一半以上",
+   "大轮子，后面双胎",
+   "高：≥ 3.5 米"
+  ],
+  "differs_from": [
+   "against bus: a short cab and a windowless box",
+   "against pickup: much bigger, no hood"
+  ],
+  "keywords": [
+   "truck",
+   "lorry",
+   "卡车",
+   "货车"
+  ],
+  "references": [],
+  "test": "wheelbase 5.20 m, length 9.40 m",
+  "test_zh": "轴距 5.20 米，车长 9.40 米"
+ },
+ "package": {
+  "form": "truck",
+  "length": 9.4,
+  "width": 2.5,
+  "height": 3.6,
+  "wheelbase": 5.2,
+  "track": 2.0,
+  "wheel_d": 1.04,
+  "wheel_w": 0.3,
+  "front_overhang": 1.45,
+  "rear_overhang": 2.75,
+  "ground_clearance": 0.28,
+  "front_lip": 0.45,
+  "rear_lip": 1.0,
+  "axles": 2,
+  "max_steer": 45,
+  "arch_gap": 0.08,
+  "arch_width": 0.34,
+  "rows": 1,
+  "seats": [
+   2
+  ],
+  "posture": "upright",
+  "h_point": 1.75,
+  "h30": 0.42,
+  "back_angle": 15,
+  "first_row": 0.1,
+  "row_pitch": 0.8,
+  "cowl": -1.4,
+  "roof_front": -1.1,
+  "roof_rear": 0.55,
+  "rear_glass_base": 0.55,
+  "belt": 1.95,
+  "roof": 3.0,
+  "nose": 1.4,
+  "deck": 1.25,
+  "tumblehome": 0.02,
+  "cab": 2.0,
+  "power_place": "under",
+  "power": [
+   1.1,
+   0.9,
+   0.9
+  ],
+  "luggage_place": "box",
+  "luggage": [
+   7.0,
+   2.48,
+   2.4
+  ]
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.0,
+  "rear_follows": 0.5,
+  "glass_follows": 0.0,
+  "min_front": 1.2,
+  "min_rear": 0.8
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "cab_share",
+    "max": 0.3,
+    "what": "a short cab",
+    "what_zh": "驾驶室短"
+   },
+   {
+    "measure": "cargo_share",
+    "min": 0.55,
+    "what": "the cargo box over half the length",
+    "what_zh": "货箱 > 车长的一半"
+   },
+   {
+    "measure": "hood_share",
+    "max": 0.05,
+    "what": "a flat front, no hood",
+    "what_zh": "平头，没有引擎盖"
+   },
+   {
+    "measure": "axles",
+    "min": 2,
+    "what": "two axles or more",
+    "what_zh": "≥ 2 轴"
+   },
+   {
+    "measure": "wheel_share",
+    "max": 0.35,
+    "what": "the wheels small against its height",
+    "what_zh": "轮子相对车高小"
+   }
+  ]
+ }
+}

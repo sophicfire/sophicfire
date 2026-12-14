@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExplodedAssembly (Sophicfire's own): three parts of a small product pulled apart up the page, a white base, an ink-outlined middle ring and a red lid, joined by thin grey alignment dashes -->
+  <path d="M4 18 L12 14.5 L20 18 L12 21.5 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M4 18 V19.4 L12 22.9 V21.5 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12 21.5 V22.9 L20 19.4 V18 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M6 11.6 L12 9 L18 11.6 L12 14.2 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M9.4 11.6 L12 10.5 L14.6 11.6 L12 12.7 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M7.5 5 L12 3 L16.5 5 L12 7 Z" fill="#E8472B" fill-opacity="0.25" stroke="#E8472B" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M6 11.6 V16.6 M18 11.6 V16.6 M7.5 5 V10.4 M16.5 5 V10.4" stroke="#8A8F94" stroke-width="0.8" stroke-dasharray="1.2 1"/>
+</svg>

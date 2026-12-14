@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Circle, Tangent to Curves: two ink curves bending away from each other, a blue circle between touching both -->
+  <path d="M2 4 Q8 12 2 20" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22 3 Q14 12 22 21" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="11" cy="12" r="5.6" fill="none" stroke="#1F6FEB" stroke-width="2"/>
+</svg>

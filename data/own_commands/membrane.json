@@ -1,0 +1,27 @@
+{
+  "_note": "docs/commands/membrane.md: Membrane (an elastic cloth held at anchors, from a coarse mesh, SubD or surface: holes, cuts, bridges, smooth joints), on the Generative tab and menu.",
+  "commands": [
+    {
+      "id": "surface.membrane",
+      "name": "Membrane",
+      "status": "done"
+    }
+  ],
+  "menu_items": [
+    {
+      "menu": "menu.curve_generative",
+      "name": "Membrane",
+      "label": "Membrane"
+    }
+  ],
+  "buttons": {
+    "tb.generative": [
+      {
+        "left": "surface.membrane",
+        "right": null,
+        "label": "Membrane: a stretched cloth between anchors from a coarse mesh or SubD, with holes, cuts and bridges (double-click the result to edit it again)",
+        "right_label": null
+      }
+    ]
+  }
+}

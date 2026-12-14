@@ -1,0 +1,19 @@
+{
+  "_note": "Card 48B (docs/commands/proportions.md): a proportion system as data (schema.json). Our own numbers from the public principle (a standing figure and the golden section), not anyone's published table.",
+  "id": "figure-series",
+  "name": "Figure series (Modulor-like)",
+  "name_zh": "人体级数（模度式）",
+  "aliases": ["modulor", "body-series", "人体模数", "模度"],
+  "family": "series",
+  "summary": "Two golden-section series from a standing figure: the red one from its height (1.80 m here), the blue one from twice its navel height (2 x 1.80 / phi = 2.225 m); every term is the sum of the two below it.",
+  "summary_zh": "从一个站立的人得出两组黄金分割级数：红组从身高（这里取 1.80 米）出发，蓝组从脐高的两倍（2 × 1.80 / φ = 2.225 米）出发；每一项等于下面两项之和。",
+  "principle": "Terms red(k) = 1.80 phi^k and blue(k) = 2.225 phi^k, in metres; dimensions picked from the two series fit together in many ways.",
+  "ratios": [
+    {"name": "φ", "value": 1.6180339887, "what": "one term to the next in a series"},
+    {"name": "2:φ", "value": 1.2360679775, "what": "a blue term over the red term of the same rank"}
+  ],
+  "series": {"red": 1.8, "blue": 2.2249223595, "factor": 1.6180339887, "from": -6, "to": 4, "unit": "m"},
+  "generate": {"kind": "series"},
+  "sources": ["the principle of a measure from the human figure with the golden section, published in the 1940s-50s and widely described"],
+  "notes": ["Neighbouring terms of the two series are about 24% apart: by chance a dimension is within 2% of some term about one time in five."]
+}

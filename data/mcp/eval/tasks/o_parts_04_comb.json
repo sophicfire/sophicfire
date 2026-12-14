@@ -1,0 +1,508 @@
+{
+ "id": "o_parts_04_comb",
+ "category": "parts",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "Cut a comb from a plate 100 x 30 x 5 from the origin: 8 notches right through it, each 3 wide and 20 deep from the long side at y 30, spaced so that the 9 teeth (between and beside the notches) are all the same width. One closed solid.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "notes": "Its reference build uses send_input objects= (all eight cutters in one call) (batch 32D); the task can also be done without it.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "comb",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     100,
+     30,
+     5
+    ],
+    "tol": 0.01,
+    "volume": {
+     "value": 12600,
+     "rel": 0.001
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        8.424444444444445,
+        8.464444444444444
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 8.444"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        11.424444444444445,
+        11.464444444444444
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 11.444"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        19.86888888888889,
+        19.90888888888889
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 19.889"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        22.86888888888889,
+        22.90888888888889
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 22.889"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        31.313333333333336,
+        31.353333333333335
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 31.333"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        34.31333333333333,
+        34.35333333333334
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 34.333"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        42.757777777777775,
+        42.79777777777778
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 42.778"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        45.757777777777775,
+        45.79777777777778
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 45.778"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        54.20222222222222,
+        54.242222222222225
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 54.222"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        57.20222222222222,
+        57.242222222222225
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 57.222"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        65.64666666666668,
+        65.68666666666667
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 65.667"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        68.64666666666668,
+        68.68666666666667
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 68.667"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        77.09111111111112,
+        77.13111111111111
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 77.111"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        80.09111111111112,
+        80.13111111111111
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 80.111"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        88.53555555555556,
+        88.57555555555555
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 88.556"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min_range": [
+       [
+        91.53555555555556,
+        91.57555555555555
+       ],
+       [
+        9.99,
+        10.01
+       ],
+       [
+        -0.01,
+        0.01
+       ]
+      ],
+      "count": 1,
+      "label": "notch side at x 91.556"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 100,30,0 5",
+  "Box 8.444444,10,-1 11.444444,31,-1 7",
+  "Box 19.888889,10,-1 22.888889,31,-1 7",
+  "Box 31.333333,10,-1 34.333333,31,-1 7",
+  "Box 42.777778,10,-1 45.777778,31,-1 7",
+  "Box 54.222222,10,-1 57.222222,31,-1 7",
+  "Box 65.666667,10,-1 68.666667,31,-1 7",
+  "Box 77.111111,10,-1 80.111111,31,-1 7",
+  "Box 88.555556,10,-1 91.555556,31,-1 7",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "objects": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Box 0,0,0 100,30,0 5",
+  "Box 9,10,-1 12,31,-1 7",
+  "Box 20,10,-1 23,31,-1 7",
+  "Box 31,10,-1 34,31,-1 7",
+  "Box 42,10,-1 45,31,-1 7",
+  "Box 53,10,-1 56,31,-1 7",
+  "Box 64,10,-1 67,31,-1 7",
+  "Box 75,10,-1 78,31,-1 7",
+  "Box 86,10,-1 89,31,-1 7",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "send_input",
+   "args": {
+    "objects": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

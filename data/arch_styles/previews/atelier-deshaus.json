@@ -1,0 +1,15 @@
+{
+ "id": "atelier-deshaus",
+ "hash": "3fe3a02369dd7ecd",
+ "name": "Atelier Deshaus",
+ "name_zh": "大舍建筑设计事务所",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "court_share: 0.0355, needs at least 0.05 (0.0145 short)"
+ ],
+ "fit": "style_fit atelier-deshaus: 4 of 5 pass\n  FAIL court_share 0.0355 (at least 0.05) - small courts between the volumes; 0.0355, needs at least 0.05 (0.0145 short)\n  pass slit_share 1 (at least 0.2) - light from tall slots\n  pass window_ratio 0.0996 (at most 0.3) - white walls, few openings\n  pass roof_pitch 0 (at most 3) - flat roofs on top\n  pass eave_overhang 0.02 (at most 0.2) - no eaves at the roof edge\n",
+ "seconds": 0.01
+}

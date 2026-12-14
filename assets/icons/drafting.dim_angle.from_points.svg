@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- DimAngle from points: the same, with the three points picked (corner and one on each side) -->
+  <path d="M22 20 L3 20 L15.86 4.68" stroke="#2B2F36" stroke-width="1.25" fill="none" stroke-linejoin="round"/><path d="M16.00 20.00 A13 13 0 0 0 11.36 10.04" stroke="#1F6FEB" stroke-width="1.4" fill="none"/><path d="M16.00 20.00 L15.10 17.60 L16.90 17.60 Z" fill="#1F6FEB"/><path d="M11.36 10.04 L13.77 10.89 L12.62 12.27 Z" fill="#1F6FEB"/><rect x="1.70" y="18.70" width="2.6" height="2.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.9"/><rect x="16.70" y="18.70" width="2.6" height="2.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.9"/><rect x="11.34" y="7.21" width="2.6" height="2.6" fill="#FFFFFF" stroke="#2B2F36" stroke-width="0.9"/>
+</svg>

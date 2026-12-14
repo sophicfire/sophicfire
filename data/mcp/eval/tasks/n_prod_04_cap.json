@@ -1,0 +1,66 @@
+{
+ "id": "n_prod_04_cap",
+ "category": "product",
+ "source": "new (batch 30)",
+ "prompt": "A bottle cap: a cylinder of radius 15 and height 12 standing on the XY plane at the origin, hollowed with a 1.5 mm wall and open at the bottom.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -15,
+     -15,
+     0
+    ],
+    "size": [
+     30,
+     30,
+     12
+    ],
+    "tol": 0.02,
+    "volume": {
+     "value": 2470.469922966675,
+     "rel": 0.003
+    }
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 15 12",
+  {
+   "tool": "list_faces",
+   "args": {
+    "id": 1
+   }
+  },
+  "Shell Thickness=1.5",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "part": {
+     "id": 1,
+     "face": 0
+    }
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- drawcut.grid (card DCUT-3): Grid: the face grid and its snap points (a red snap point on a grid) (Sophicfire's own, docs/commands/draw_cut.md) -->
+  <rect x="3.5" y="3.5" width="17" height="17" rx="1" fill="#FFFFFF" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M9.17 3.5 V20.5 M14.83 3.5 V20.5 M3.5 9.17 H20.5 M3.5 14.83 H20.5" fill="none" stroke="#8A8F94" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.6 1.4"/><circle cx="14.83" cy="9.17" r="2" fill="#E8472B"/>
+</svg>

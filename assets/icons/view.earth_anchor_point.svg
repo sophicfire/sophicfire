@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- EarthAnchorPoint: a globe with a map pin on it -->
+  <circle cx="11" cy="13" r="8" fill="#EAF6F7" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M3 13 H19 M11 5 C7.5 9 7.5 17 11 21 M11 5 C14.5 9 14.5 17 11 21" fill="none" stroke="#2B2F36" stroke-width="1"/>
+  <path d="M17.5 2.5 C15.3 2.5 14 4 14 5.8 C14 8.3 17.5 11.5 17.5 11.5 C17.5 11.5 21 8.3 21 5.8 C21 4 19.7 2.5 17.5 2.5 Z" fill="#D64545" stroke="#2B2F36" stroke-width="1"/>
+  <circle cx="17.5" cy="5.8" r="1.2" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,65 @@
+{
+  "_note": "Card 48D (docs/commands/proportions.md section 10, docs/commands/batch48_rule_geometry.md): dynamic symmetry as data, the root rectangles and the armatures of the user's own tool (Dong_Symmetry), re-written in our own code (core/DynamicSymmetry.cpp) and our own words. The format is schema.json (the dynamic key).",
+  "id": "dynamic",
+  "name": "Dynamic symmetry",
+  "name_zh": "动态对称",
+  "aliases": ["dynamic-symmetry", "armature", "armatures", "root-rectangles", "动态对称", "构图骨架", "根矩形"],
+  "family": "dynamic",
+  "summary": "A root rectangle and an armature of lines on it: diagonals, reciprocals (lines from a corner square to a diagonal), fans from the corners to the divisions of the far sides, squares rebated from the ends, whirling squares round an eye. Every line, crossing and sub-rectangle is named, to be picked as reference lines and points; used one-sided as freely as whole.",
+  "summary_zh": "一个根矩形和上面的一套骨架线：对角线、互反线（从一角垂直于对角线）、从角到对边等分点的扇形线、两端回扣的正方形、绕着“眼”旋转的正方形。每条线、每个交点、每个分出的矩形都有名字，挑来当参考线和参考点；可以只用一侧，不必对称。",
+  "principle": "Draw the root rectangle on its short side (phi, root phi, root 2 to root 9, 3:2, 5:4, 4:3, 1:1 or any ratio); draw its two diagonals; from each corner the perpendicular to the diagonal it does not lie on (the reciprocal: it cuts off a rectangle of the same shape, turned, and meets the diagonal at an eye, the pole the reciprocals whirl round). The armature adds lines from the corners to the divisions of the far sides, the squares on the short side from either end, or the squares cut off in turn round the eye.",
+  "ratios": [
+    {"name": "φ", "value": 1.6180339887, "what": "golden rectangle"},
+    {"name": "√φ", "value": 1.2720196495, "what": "root-phi rectangle"},
+    {"name": "√5", "value": 2.2360679775, "what": "root-5 rectangle: a square and two golden reciprocals"}
+  ],
+  "dynamic": {
+    "roots": [
+      {"id": "phi", "name": "φ", "value": 1.6180339887, "aliases": ["golden", "Φ", "φ"], "what": "golden rectangle: less its square, a golden rectangle again"},
+      {"id": "rootphi", "name": "√φ", "value": 1.2720196495, "aliases": ["root-phi", "√Φ", "√φ"], "what": "root-phi rectangle"},
+      {"id": "root2", "name": "√2", "value": 1.4142135624, "aliases": ["√2", "sqrt2"], "what": "root-2: halved across its long side, two root-2 rectangles"},
+      {"id": "root3", "name": "√3", "value": 1.7320508076, "aliases": ["√3", "sqrt3"], "what": "root-3: three reciprocals"},
+      {"id": "root4", "name": "√4 (2:1)", "value": 2.0, "aliases": ["√4", "2:1", "double-square"], "what": "two squares"},
+      {"id": "root5", "name": "√5", "value": 2.2360679775, "aliases": ["√5", "sqrt5"], "what": "root-5: a square between two golden reciprocals"},
+      {"id": "root6", "name": "√6", "value": 2.4494897428, "aliases": ["√6"], "what": "root-6"},
+      {"id": "root7", "name": "√7", "value": 2.6457513111, "aliases": ["√7"], "what": "root-7"},
+      {"id": "root8", "name": "√8", "value": 2.8284271247, "aliases": ["√8"], "what": "root-8: two root-2 rectangles end to end"},
+      {"id": "root9", "name": "√9 (3:1)", "value": 3.0, "aliases": ["√9", "3:1"], "what": "three squares"},
+      {"id": "3:2", "name": "3:2", "value": 1.5, "aliases": ["1.5"], "what": "three to two"},
+      {"id": "5:4", "name": "5:4", "value": 1.25, "aliases": ["1.25"], "what": "five to four"},
+      {"id": "4:3", "name": "4:3", "value": 1.3333333333, "aliases": ["1.333"], "what": "four to three"},
+      {"id": "square", "name": "1:1", "value": 1.0, "aliases": ["1:1", "1"], "what": "the square"}
+    ],
+    "armatures": [
+      {"id": "basic", "name": "Basic diagonals", "name_zh": "基本对角线", "params": [],
+       "what": "The two diagonals and the four reciprocals (from each corner, perpendicular to the other diagonal), on a 4 x 4 grid."},
+      {"id": "mad", "name": "MAD", "name_zh": "等分对角线", "params": ["mad"],
+       "what": "An N x N grid; from every corner a line to each division of the two far sides, with the diagonals."},
+      {"id": "stacked", "name": "Stacked (mirrored halves)", "name_zh": "上下镜像", "params": [],
+       "what": "Halved across: each half with its diagonals and the squares at its ends, one half the other's mirror."},
+      {"id": "rebated", "name": "Rebated squares", "name_zh": "回扣正方形", "params": [],
+       "what": "The square on the short side rebated from each end, with its diagonals; where the two squares overlap, the overlap's diagonals; lines from the corners to the middles of the far sides."},
+      {"id": "overlapping", "name": "Overlapping", "name_zh": "重叠", "params": ["increment"],
+       "what": "From every corner, lines to the far sides cut into increment + 1 parts (both ways), on a 4 x 4 grid."},
+      {"id": "overlapping_mad", "name": "Overlapping + MAD", "name_zh": "重叠 + MAD", "params": ["increment", "mad"],
+       "what": "Overlapping and MAD together, on the MAD grid."},
+      {"id": "theme", "name": "Theme of N", "name_zh": "N 主题", "params": ["n"],
+       "what": "Each side cut into N; from every division a line to both corners of the opposite side; an N x N grid."},
+      {"id": "reciprocals", "name": "Reciprocals", "name_zh": "互反对角线", "params": ["n"],
+       "what": "The diagonals and, from every corner, lines to the far sides cut into N + 1 parts, on an N x N grid."},
+      {"id": "whirling", "name": "Whirling squares", "name_zh": "旋转正方形", "params": ["n", "eye"],
+       "what": "N squares cut off in turn, each from the end farther from the eye, with quarter arcs; for phi they whirl exactly round the eye and the arcs make one spiral."},
+      {"id": "side_by_side", "name": "Side by side", "name_zh": "左右并置", "params": [],
+       "what": "Halved along: each half with its diagonals and the squares at its ends."}
+    ],
+    "params": {
+      "increment": {"default": 1, "min": 1, "max": 8, "what": "overlapping: how many steps of 1 / (increment + 1)"},
+      "mad": {"default": 4, "min": 2, "max": 20, "what": "MAD: the grid and the divisions of the far sides"},
+      "n": {"default": 4, "min": 2, "max": 20, "what": "theme / reciprocals: the divisions; whirling: how many squares (up to 12)"},
+      "eye": {"default": "UR", "values": ["UR", "UL", "LR", "LL"], "what": "whirling: the corner whose eye the squares whirl round"}
+    }
+  },
+  "generate": {"kind": "dynamic"},
+  "sources": ["the user's own tool, Dong_Symmetry (dong_symmetry.html), for the roots, the armatures and their parameters", "dynamic symmetry as publicly described in the 1920s (whirling squares, reciprocals), as an idea only"],
+  "notes": ["In the user's tool MAD N, Overlapping k (N = k + 1), Theme of N and Reciprocals (N + 1) draw the same family of lines, corners to the N-divisions of the far sides; they differ in the grid. Here a line is one element whichever armature drew it (LL_top_1_4 is one line).", "Whirling squares: for phi the squares whirl round the eye exactly and their arcs join into one spiral; for other roots the squares spiral to a point near the eye and the arcs do not all join (said in the report)."]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "raphael-soriano",
+ "hash": "59b5d1f68848463c",
+ "name": "Raphael Soriano",
+ "name_zh": "拉斐尔·索里亚诺",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit raphael-soriano: 4 of 4 pass\n  pass eave_overhang 2.4 (at least 1.2) - a deep flat roof\n  pass window_ratio 0.64 (at least 0.45) - glass walls between panels\n  pass lattice_share 0.312 (at least 0.05) - a sunshade blade\n  pass plinth_height 0 (at most 0.3) - on the ground\n",
+ "seconds": 0.01
+}

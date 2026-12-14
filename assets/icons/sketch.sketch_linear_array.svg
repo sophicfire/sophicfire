@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- sketch.sketch_linear_array (DNURBS's own, sketch_1001 cards): three light squares in a row along a blue line -->
+  <path d="M2 17 L22 7" fill="none" stroke="#1E78D2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2.5 13.5 h4.5 v4.5 h-4.5 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M9.8 9.8 h4.5 v4.5 h-4.5 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M17 6 h4.5 v4.5 h-4.5 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

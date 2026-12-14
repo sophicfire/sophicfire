@@ -1,0 +1,15 @@
+{
+ "id": "daniel-libeskind",
+ "hash": "9fba596976fab283",
+ "name": "Daniel Libeskind",
+ "name_zh": "丹尼尔·里伯斯金",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 3,
+ "misses": [
+  "window_ratio: 0.348, allows at most 0.2 (0.148 over)"
+ ],
+ "fit": "style_fit daniel-libeskind: 2 of 3 pass\n  pass skew_share 0.929 (at least 0.15) - parts at odd angles\n  pass slit_share 0.64 (at least 0.3) - light through narrow slashed windows\n  FAIL window_ratio 0.348 (at most 0.2) - a closed metal skin; 0.348, allows at most 0.2 (0.148 over)\n",
+ "seconds": 1.6000000000000001
+}

@@ -1,0 +1,131 @@
+{
+ "id": "h_edit_10_round_outer_edges",
+ "category": "editing",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "The model has a block 60 x 40 x 15 (from the origin) with a vertical through hole of diameter 10 at its centre. Round the block's four outer vertical edges with radius 6; the hole's edges and all the other edges stay sharp.",
+ "setup": [
+  "Box 0,0,0 60,40,0 15",
+  "Cylinder 30,20,-1 5 17",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     15
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 34358.3628,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 6,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "count": 4,
+      "label": "four R6 rounds, vertical"
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 5,
+       "tol": 0.01
+      },
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "center": [
+       30,
+       20,
+       7.5
+      ],
+      "label": "hole d10 kept"
+     },
+     {
+      "type": "cylinder",
+      "count": 5,
+      "label": "nothing else round"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "list_edges",
+   "args": {
+    "id": 3
+   }
+  },
+  {
+   "tool": "select_parts",
+   "args": {
+    "id": 3,
+    "edges": [
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "FilletEdge Radius=6",
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

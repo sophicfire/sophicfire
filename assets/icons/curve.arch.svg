@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Arch (card 58E): a white pointed arch on two grey jambs, its two arcs meeting in a point at the top, their centres red dots on the dashed springing line (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <path d="M4 21.4 V12 A9.76 9.76 0 0 1 12 2.4 A9.76 9.76 0 0 1 20 12 V21.4 H16 V12 A5.92 5.92 0 0 0 12 6.4 A5.92 5.92 0 0 0 8 12 V21.4 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2" stroke-linejoin="round"/><path d="M4 12 L8 12 L8 21.4 L4 21.4 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M16 12 L20 12 L20 21.4 L16 21.4 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1.1" stroke-linejoin="round"/><path d="M1.6 12 H22.4" fill="none" stroke="#8A8F94" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.2 1"/><circle cx="10.24" cy="12" r="1.1" fill="#E8472B"/><circle cx="13.76" cy="12" r="1.1" fill="#E8472B"/>
+</svg>

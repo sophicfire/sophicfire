@@ -1,0 +1,96 @@
+{
+  "id": "carved-corner",
+  "name": "A corner carved out of the mass",
+  "name_zh": "切角",
+  "what": "Cuts one or more corners out of the mass over some storeys, leaving a sharp void at the edge.",
+  "what_zh": "在体块的一个或几个角上切掉一块，留下锐利的缺口。",
+  "found_by": {
+    "effect": [
+      "方盒子缺了一个角，露出入口或露台",
+      "一刀切下去的转角",
+      "a box with one corner cut away",
+      "a sharp carved corner over the entrance"
+    ],
+    "situation": [
+      "街角的楼",
+      "入口要在转角",
+      "a building on a street corner",
+      "an entrance on the corner"
+    ],
+    "problem": [
+      "方盒子太死板",
+      "转角要留出空间或视线",
+      "a plain box is too stiff",
+      "room or sight lines at the corner"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "tower",
+      "house"
+    ],
+    "storeys": [
+      1,
+      40
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "cut_corner",
+      "corner": {
+        "one_of": [
+          "SE",
+          "SW"
+        ]
+      },
+      "size": [
+        0.2,
+        0.35
+      ],
+      "levels": "upper"
+    }
+  ],
+  "fixed": [
+    "只切一两个角，其余保持方正",
+    "one or two corners only, the rest square"
+  ],
+  "pairs_with": [
+    "thick-walls-deep-windows",
+    "single-long-window"
+  ],
+  "conflicts_with": [
+    "fan-plan"
+  ],
+  "check": [
+    {
+      "measure": "floor_spread",
+      "min": 0.02,
+      "max": 0.6,
+      "what": "some floors are smaller where the corner is cut",
+      "what_zh": "切角处楼层面积变小"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "National Gallery of Art, East Building",
+      "architects": "I. M. Pei",
+      "year": 1978,
+      "learned": "A plain mass cut at its corner gives one knife-sharp edge that holds the whole."
+    },
+    {
+      "name": "Leça Swimming Pools",
+      "architects": "Álvaro Siza",
+      "year": 1966,
+      "learned": "A carved-out corner opens the way in without breaking the long wall."
+    }
+  ]
+}

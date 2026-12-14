@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ChamferEdge: an ink-outlined box whose top front-right edge is cut off by a slanted orange flat face -->
+  <path d="M3 7 L12 3.5 L17.85 5.78 L21 10.5 V18 L12 21.5 L3 18 Z" fill="#FFFFFF" fill-opacity="0.6" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M3 7 L8.85 9.28 M12 14 V21.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M8.85 9.28 L17.85 5.78 L21 10.5 L12 14 Z" fill="#E8762B" fill-opacity="0.85" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+</svg>

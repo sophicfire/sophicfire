@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Polygroups: a cube seen from above, its three faces in three colours, each a grid of faces -->
+  <path d="M12 2.5 L21 7 L12 11.5 L3 7 Z" fill="#F4C26B" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M3 7 L12 11.5 V21.5 L3 17 Z" fill="#9ED3A2" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M21 7 L12 11.5 V21.5 L21 17 Z" fill="#BBD3FB" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M7.5 4.75 L16.5 9.25 M16.5 4.75 L7.5 9.25 M7.5 9.25 V19.25 M3 12 L12 16.5 M16.5 9.25 V19.25 M21 12 L12 16.5" fill="none" stroke="#2B2F36" stroke-width="0.6" stroke-opacity="0.55"/>
+</svg>

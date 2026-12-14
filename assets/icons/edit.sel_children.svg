@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelChildren: an ink curve (the parent) on the left, an arrow from it to a surface on the right drawn selected (yellow) -->
+  <path d="M2.5 18 Q4.5 8 7.5 12 T9 6" fill="none" stroke="#2B2F36" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M14 7.5 L21.5 7.5 L21.5 16.5 L14 16.5 Z" fill="#F2C200" fill-opacity="0.35" stroke="#F2C200" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M8.5 12.5 L12.5 12.5 M10.8 10.6 L12.7 12.5 L10.8 14.4" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

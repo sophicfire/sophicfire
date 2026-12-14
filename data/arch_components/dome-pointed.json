@@ -1,0 +1,53 @@
+{
+  "id": "dome-pointed",
+  "kind": "dome",
+  "family": "islamic",
+  "name": "Pointed dome",
+  "name_zh": "尖形穹顶",
+  "describe": "A pointed dome on a drum: a section of two arcs meeting at the top.",
+  "describe_zh": "鼓座上的尖形穹顶：截面是两道相交的圆弧。",
+  "aliases": [
+    "pointed-dome",
+    "尖穹顶"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "radius": {
+      "type": "number",
+      "default": 15,
+      "what": "its radius"
+    },
+    "drum": {
+      "type": "number",
+      "default": 8,
+      "what": "the drum's height"
+    },
+    "profile": {
+      "type": "choice",
+      "choices": [
+        "onion",
+        "pointed",
+        "hemisphere"
+      ],
+      "default": "pointed",
+      "what": "its profile"
+    }
+  },
+  "instance": [
+    "radius"
+  ],
+  "recipe": {
+    "builder": "style.dome",
+    "args": {
+      "radius": "$radius",
+      "drum": "$drum",
+      "profile": "$profile"
+    }
+  }
+}

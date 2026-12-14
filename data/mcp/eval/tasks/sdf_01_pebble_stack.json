@@ -1,0 +1,49 @@
+{
+ "id": "sdf_01_pebble_stack",
+ "category": "sdf",
+ "source": "card 37C (docs/commands/batch37_plan.md): SDF tasks for the scoring round",
+ "prompt": "Model a stack of three pebbles as one SDF object: SDF spheres of radius 30 at 0,0,0, radius 22 at 0,0,45 and radius 15 at 0,0,78, each melted into the one below with a smooth blend of radius 8. Then make a NURBS polysurface copy of it (keep the SDF object) that stays within 1 of the SDF's surface.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "the SDF stack",
+    "kind": "SDF",
+    "count": 1,
+    "sdf_parts": [3, 3],
+    "size_range": [[59, 62], [59, 62], [121, 125]]
+   },
+   {
+    "label": "its NURBS copy",
+    "kind": "Brep",
+    "count": 1,
+    "closed": true,
+    "genus": [0, 0],
+    "sdf_deviation": [null, 1.0],
+    "size_range": [[59, 62], [59, 62], [121, 125]],
+    "volume": [164000, 180000]
+   }
+  ],
+  "count": [2, 2]
+ },
+ "reference": [
+  "SDFNew Shape=Sphere Op=Union Blend=0 0,0,0 30",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Sphere Op=Union Blend=8 0,0,45 22",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Sphere Op=Union Blend=8 0,0,78 15",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToNURBS Quads=600 Enter"
+ ],
+ "wrong": [
+  "SDFNew Shape=Sphere Op=Union Blend=0 0,0,0 30",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Sphere Op=Union Blend=8 0,0,45 22",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Sphere Op=Union Blend=8 0,0,78 15",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToMesh Output=SubD Quads=300 Enter"
+ ]
+}

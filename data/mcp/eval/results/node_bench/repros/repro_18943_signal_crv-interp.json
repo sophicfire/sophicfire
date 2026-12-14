@@ -1,0 +1,145 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "crv.interp"
+ ],
+ "case_global": 18943,
+ "seed": 1,
+ "shrink_tries": 8,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 2,
+     "kind": "crv.interp",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 2,
+    "input": "Points",
+    "v": "emptyitem"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "sdf.sphere",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Radius": [
+       {
+        "n": 2.5
+       },
+       {
+        "n": 0.0
+       },
+       {
+        "n": 100.0
+       },
+       {
+        "n": 1000000000.0
+       },
+       {
+        "n": 1000000000.0
+       },
+       {
+        "n": 3.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "crv.interp",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Degree": [
+       {
+        "i": 0
+       }
+      ],
+      "Closed": [
+       {
+        "b": false
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "shape.dini",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Rise": [
+       {
+        "n": 0.001
+       }
+      ],
+      "Mesh": [
+       {
+        "b": false
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Plane": [
+        "reverse"
+       ],
+       "V Count": [
+        "flatten"
+       ]
+      }
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 2,
+     "out": "Curve",
+     "to": 3,
+     "in": "U Count"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 2,
+    "input": "Points",
+    "v": "emptyitem"
+   },
+   {
+    "node": 3,
+    "input": "Plane",
+    "v": "inf"
+   },
+   {
+    "node": 3,
+    "input": "Turns",
+    "v": "emptyitem"
+   }
+  ]
+ }
+}

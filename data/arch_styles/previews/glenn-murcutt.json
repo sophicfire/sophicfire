@@ -1,0 +1,15 @@
+{
+ "id": "glenn-murcutt",
+ "hash": "551c7fe196f464ae",
+ "name": "Glenn Murcutt",
+ "name_zh": "格伦·马库特",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "storeys: 4, allows at most 2 (2 over)"
+ ],
+ "fit": "style_fit glenn-murcutt: 3 of 4 pass\n  FAIL storeys 4 (at most 2) - one room high; 4, allows at most 2 (2 over)\n  pass eave_overhang 1.2 (at least 0.8) - a thin metal eave\n  pass lattice_share 0.583 (at least 0.2) - louvres along the long side\n  pass roof_pitch 9.6 (at least 3, at most 20) - a single-pitch roof\n",
+ "seconds": 0.029999999999999999
+}

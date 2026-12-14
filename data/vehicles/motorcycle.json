@@ -1,0 +1,115 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "motorcycle",
+ "about": {
+  "name": "Motorcycle",
+  "name_zh": "摩托车",
+  "family": "two-wheeler",
+  "group": "two-wheel",
+  "aliases": [
+   "motorbike",
+   "摩托",
+   "机车"
+  ],
+  "summary": "Two wheels in line with an engine slung low between them, a tank before the rider's seat.",
+  "summary_zh": "两轮一线，两轮之间低处挂着发动机，座前一个油箱。",
+  "features": [
+   "two wheels in line",
+   "an engine between the wheels",
+   "fat tyres",
+   "a seat over the rear wheel's front"
+  ],
+  "features_zh": [
+   "两轮一线",
+   "两轮之间有发动机",
+   "轮胎宽",
+   "座椅在后轮前上方"
+  ],
+  "differs_from": [
+   "against bicycle: an engine, wider tyres, a longer wheelbase, smaller wheels against the whole"
+  ],
+  "keywords": [
+   "motorcycle",
+   "motorbike",
+   "摩托车"
+  ],
+  "references": [],
+  "test": "wheelbase 1.45 m, wheels 0.62 m",
+  "test_zh": "轴距 1.45 米，轮径 0.62 米"
+ },
+ "package": {
+  "form": "motorcycle",
+  "length": 2.15,
+  "width": 0.8,
+  "height": 1.15,
+  "wheelbase": 1.45,
+  "track": 0.0,
+  "wheel_d": 0.62,
+  "wheel_w": 0.16,
+  "front_overhang": 0.38,
+  "rear_overhang": 0.32,
+  "ground_clearance": 0.14,
+  "front_lip": 0.3,
+  "rear_lip": 0.4,
+  "axles": 2,
+  "max_steer": 35,
+  "arch_gap": 0.04,
+  "arch_width": 0.05,
+  "rows": 1,
+  "seats": [
+   1
+  ],
+  "posture": "rider",
+  "h_point": 0.82,
+  "h30": 0.48,
+  "back_angle": 15,
+  "first_row": 0.85,
+  "row_pitch": 0.6,
+  "belt": 0.0,
+  "roof": 0.0,
+  "power_place": "frame",
+  "power": [
+   0.45,
+   0.4,
+   0.42
+  ],
+  "luggage_place": "none"
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.3,
+  "rear_follows": 0.3,
+  "glass_follows": 0.5,
+  "min_front": 0.2,
+  "min_rear": 0.2
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "wheels",
+    "min": 2,
+    "max": 2,
+    "what": "two wheels",
+    "what_zh": "两个轮子"
+   },
+   {
+    "measure": "has_power",
+    "min": 1,
+    "what": "an engine",
+    "what_zh": "有发动机"
+   },
+   {
+    "measure": "wheel_share",
+    "max": 0.58,
+    "what": "the wheels under 0.58 of the height",
+    "what_zh": "轮径 < 总高的 0.58"
+   },
+   {
+    "measure": "track_width",
+    "max": 0.05,
+    "what": "the wheels in line",
+    "what_zh": "两轮一线"
+   }
+  ]
+ }
+}

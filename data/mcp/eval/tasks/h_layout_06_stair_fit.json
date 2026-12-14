@@ -1,0 +1,72 @@
+{
+ "id": "h_layout_06_stair_fit",
+ "category": "architecture",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "A straight stair as one closed solid from the ground floor (z 0) up to an upper floor at z 2880, 1000 wide, starting at the origin and going up along +X: all risers equal, no riser higher than 180, and as few risers as possible; treads 280 deep.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min_range": [
+     [
+      -0.5,
+      0.5
+     ],
+     null,
+     [
+      -0.5,
+      0.5
+     ]
+    ],
+    "size_range": [
+     [
+      4199,
+      4481
+     ],
+     [
+      999.5,
+      1000.5
+     ],
+     [
+      2879.9,
+      2880.1
+     ]
+    ],
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "count": 16,
+      "size": [
+       280,
+       1000,
+       0
+      ],
+      "tol": 0.5,
+      "label": "16 treads 280 deep (16 risers of 180)"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "2880 / 180 = 16 risers of exactly 180 (15 would be 192, too high).",
+ "reference": [
+  "SketchStair Style=Solid Width=1000 Riser=180 Tread=280 Risers=16 Rails=No 0,0,0 1000,0,0 Enter"
+ ],
+ "wrong": [
+  "SketchStair Style=Solid Width=1000 Riser=192 Tread=280 Risers=15 Rails=No 0,0,0 1000,0,0 Enter"
+ ]
+}

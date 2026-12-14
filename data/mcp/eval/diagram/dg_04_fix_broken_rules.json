@@ -1,0 +1,219 @@
+{
+ "id": "dg_04_fix_broken_rules",
+ "category": "diagram",
+ "source": "card 42C (docs/commands/batch42_plan.md)",
+ "prompt": "这组三步图解出图时铁律检查没过。找出哪里不合铁律并改好（人和树要留着，放到对的位置），重新出图，检查全过后导出 {OUT}/fixed.svg。",
+ "setup": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "sequence",
+    "show": false,
+    "steps": [
+     {
+      "title": "SITE  场地",
+      "caption": "地块和周边"
+     },
+     {
+      "title": "MASS  体量",
+      "caption": "一个 12 m 高的板楼"
+     },
+     {
+      "title": "TOWER  塔楼",
+      "caption": "板楼东端加一座 36 m 的塔"
+     }
+    ]
+   }
+  },
+  "Rectangle 0,0,0 50000,24000,0",
+  "Box -20000,30000,0 70000,44000,0 15000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     1
+    ],
+    "role": "lot"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     2
+    ],
+    "role": "context"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 0
+   }
+  },
+  "Box 5000,6000,0 45000,18000,0 12000",
+  "Point 25000,2000,8000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     4
+    ],
+    "role": "person"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 1
+   }
+  },
+  "Box 33000,6000,12000 45000,18000,12000 24000",
+  "Point 10000,3000,-3000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "roles",
+    "ids": [
+     6
+    ],
+    "role": "tree"
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 2
+   }
+  }
+ ],
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "time_limit": 900,
+ "budget": 15,
+ "expect": {
+  "draw": {
+   "args": {
+    "source": "storyboard"
+   },
+   "tiles": [
+    3,
+    3
+   ],
+   "checks_pass": true
+  },
+  "roles": [
+   {
+    "role": "person",
+    "count": [
+     1,
+     null
+    ]
+   },
+   {
+    "role": "tree",
+    "count": [
+     1,
+     null
+    ]
+   }
+  ],
+  "files": [
+   {
+    "path": "{OUT}/fixed.svg",
+    "kind": "svg"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "edit_step",
+    "frame": 1
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,-8000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 1
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,3000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 2
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "source": "storyboard",
+    "export": "{OUT}/fixed.svg"
+   }
+  }
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,-8000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "Move 0,0,0 0,0,3000",
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "step_done",
+    "frame": 2
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "source": "storyboard",
+    "export": "{OUT}/fixed.svg"
+   }
+  }
+ ],
+ "reference_note": "Card 42D: the earlier frame changed with diagram op=edit_step (the model back to frame 1, the person put down, step_done; frame 2 is played again on top), then the tree raised in frame 2. Before 42D (42C) the tower and tree were hidden for step_done frame 1."
+}

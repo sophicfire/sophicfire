@@ -1,0 +1,289 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "hua-li",
+  "parent": "new-vernacular",
+  "about": {
+    "name": "Hua Li (Trace Architecture Office)",
+    "name_zh": "华黎（迹·建筑事务所）",
+    "aliases": [
+      "Hua Li",
+      "华黎",
+      "Trace Architecture Office",
+      "TAO Trace Architecture Office",
+      "迹·建筑事务所",
+      "迹建筑事务所",
+      "迹建筑"
+    ],
+    "period": "2009-present",
+    "region": "China (Beijing, Yunnan, Fujian)",
+    "summary": "Small clusters built by local hands: timber-clad blocks joined by glass links, or plain concrete workshops with north-light roofs; the building as a trace of place and making.",
+    "summary_zh": "由当地工匠建起的小聚落：木板包着的小体块用玻璃廊连起来，或是朴素的混凝土工坊加北向天窗屋顶；建筑是地方和建造留下的痕迹。",
+    "principles": [
+      "Architecture as a trace of the place: its climate, its material and its builders.",
+      "Break the programme into small houses, a micro-village rather than one big object.",
+      "Local material and craft first (timber, bamboo, rammed earth, stone), modern only where needed.",
+      "Plain construction shown honestly; the light, the joint and the material carry the feeling."
+    ],
+    "architects": [
+      "Hua Li"
+    ],
+    "keywords": [
+      "hua li",
+      "华黎",
+      "trace architecture office",
+      "迹·建筑事务所",
+      "micro-village",
+      "微村落",
+      "Museum of Handcraft Paper",
+      "高黎贡手工造纸博物馆",
+      "Wuyishan Bamboo Raft Factory",
+      "武夷山竹筏育制场"
+    ],
+    "related": [
+      "new-vernacular",
+      "critical-regionalism",
+      "li-xiaodong"
+    ],
+    "works": [
+      {
+        "name": "Gaoligong Museum of Handcraft Paper",
+        "year": "2010",
+        "place": "Tengchong, Yunnan",
+        "features": [
+          "A cluster of small timber-clad houses joined by glass corridors, built with local timber and local carpenters, a village of rooms"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 5
+              }
+            ]
+          },
+          "plan": {
+            "type": "courtyard",
+            "courtyard_depth": 5
+          },
+          "materials": {
+            "wall": {
+              "name": "local timber boards",
+              "colour": "#8e6b48"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "composition",
+                "name": "small houses side by side",
+                "mode": "juxtaposed",
+                "shift": 4,
+                "storeys": 1
+              },
+              {
+                "op": "stick_lattice",
+                "name": "local timber boards and battens",
+                "orientation": "vertical",
+                "spacing": 0.3,
+                "size": 0.05,
+                "offset": 0.05
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a modest timber eave",
+                "depth": 0.7,
+                "thickness": 0.15
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Wuyishan Bamboo Raft Factory",
+        "year": "2013",
+        "place": "Xingcun, Wuyishan, Fujian",
+        "features": [
+          "Three plain concrete buildings round a central court, walls of hollow concrete block, slanted north-facing roof lights over the workshops"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "shed",
+            "pitch": 25,
+            "overhang": 0.3
+          },
+          "materials": {
+            "wall": {
+              "name": "hollow concrete block",
+              "colour": "#9c9891"
+            },
+            "roof": {
+              "name": "cement tile",
+              "colour": "#8d8a85"
+            }
+          },
+          "elements": {
+            "list": [
+              "skylight-ridge"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "composition",
+                "name": "small houses side by side",
+                "mode": "juxtaposed",
+                "shift": 4,
+                "storeys": 1
+              },
+              {
+                "op": "deep_eaves",
+                "name": "a modest timber eave",
+                "depth": 0.7,
+                "thickness": 0.15
+              },
+              {
+                "op": "sawtooth_roof",
+                "name": "north-light roofs over the workshops",
+                "toward": "N",
+                "teeth": 4,
+                "rise": 2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Hua Li's own published statements on architecture as trace (principles only)",
+      "Articles and award reviews of TAO's works",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "Breaks the programme into small timber-clad pitched houses with modest eaves, a village of rooms; Li Xiaodong veils one glass box in sticks, Kengo Kuma layers slats under deep eaves at every floor, Feng Jizhong floats one roof over open platforms and brick walls.",
+    "differs_zh": "把功能拆成几栋木板包的坡顶小房子，出檐不大，像一个小村子；李晓东是一层细杆罩一个玻璃盒子，隈研吾是每层出深檐、叠木条，冯纪忠是一片屋顶浮在开敞的平台和砖墙上。"
+  },
+  "proportion": {
+    "bay": 3.6,
+    "wall": 0.3,
+    "window_shape": 1.6
+  },
+  "massing": {
+    "ops": []
+  },
+  "plan": {
+    "type": "auto"
+  },
+  "composition": {
+    "window": "S=lattice E=punched W=punched N=punched",
+    "window_ratio": 0.3,
+    "corners": "solid",
+    "base_storeys": 0,
+    "base_projection": 0
+  },
+  "elements": {
+    "canopy": 0.6,
+    "list": [
+      "timber-battens"
+    ],
+    "_gaps": [
+      "a cluster of small houses joined by glass links",
+      "north-light sawtooth roofs"
+    ]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 26,
+    "overhang": 0.6,
+    "fascia": 0.15
+  },
+  "materials": {
+    "wall": {
+      "name": "local timber boards",
+      "colour": "#8e6b48"
+    },
+    "timber": {
+      "name": "local timber",
+      "colour": "#8e6b48"
+    },
+    "base": {
+      "name": "local stone",
+      "colour": "#7a746b"
+    },
+    "plinth": {
+      "name": "local stone",
+      "colour": "#7a746b"
+    },
+    "roof": {
+      "name": "grey clay tile",
+      "colour": "#5f6163"
+    },
+    "frame": {
+      "name": "local timber",
+      "colour": "#6b5038"
+    },
+    "prompt": "a cluster of small timber-clad houses with grey tile roofs joined by glass corridors in a green mountain village, rice fields, misty Yunnan light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 15,
+        "max": 35,
+        "what": "pitched roofs on small houses",
+        "what_zh": "小房子上的坡顶"
+      },
+      {
+        "measure": "lattice_share",
+        "min": 0.3,
+        "what": "faces clad in timber boards and battens",
+        "what_zh": "立面包木板和木条"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 0.4,
+        "what": "modest timber eaves",
+        "what_zh": "不大的木檐"
+      },
+      {
+        "measure": "storeys",
+        "max": 3,
+        "what": "one to three storeys",
+        "what_zh": "一到三层"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "size_min": 6,
+    "size_max": 14,
+    "what": "a cluster of small houses of one to three storeys",
+    "what_zh": "一到三层的小房子一簇"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "composition",
+        "name": "small houses side by side",
+        "mode": "juxtaposed",
+        "shift": 4,
+        "storeys": 1
+      },
+      {
+        "op": "stick_lattice",
+        "name": "local timber boards and battens",
+        "orientation": "vertical",
+        "spacing": 0.3,
+        "size": 0.05,
+        "offset": 0.05
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a modest timber eave",
+        "depth": 0.7,
+        "thickness": 0.15
+      }
+    ]
+  }
+}

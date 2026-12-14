@@ -1,0 +1,44 @@
+{
+ "id": "n_edit_01_scale",
+ "category": "editing",
+ "source": "new (batch 30)",
+ "prompt": "The model has a box 10 x 10 x 10 from the origin. Scale it to twice its size about the origin (the same object).",
+ "setup": [
+  "Box 0,0,0 10,10,0 10",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     20,
+     20,
+     20
+    ],
+    "tol": 0.01
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Scale 0,0,0 2"
+ ]
+}

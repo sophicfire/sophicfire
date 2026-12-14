@@ -1,0 +1,292 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "alvar-aalto",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Alvar Aalto",
+    "name_zh": "阿尔瓦·阿尔托",
+    "aliases": [
+      "Aalto",
+      "Hugo Alvar Henrik Aalto",
+      "阿尔托",
+      "阿尔瓦·阿尔托"
+    ],
+    "period": "1923-1976",
+    "region": "Finland, Northern Europe, United States",
+    "summary": "Dark red brick and white render masses with monopitch roofs, timber poles and battens, rooflights and clerestories, wings fanning or curving around a raised court.",
+    "summary_zh": "暗红砖和白色抹灰的体块，单坡屋顶，木杆和木条，天窗和高侧窗，几翼呈扇形或曲线围着一个抬高的院子。",
+    "differs": "Fans and waves against a rational frame, in hand-made red brick with white render, and light pulled in from above. Against Asplund (one elementary figure on a calm block) his plans splay and his walls undulate; against critical regionalism in general the sawtooth rooflights and the fan are his own.",
+    "differs_zh": "在理性骨架上做扇形和波浪，用手工红砖和白粉墙，光从上面引进来。和阿斯普伦德（平静体块上一个基本形）比，他的平面张开、墙在起伏；和一般批判地域主义比，锯齿天窗和扇形是他自己的。",
+    "principles": [
+      "Human scale and natural light first: rooflights, clerestories, light bounced off white curved ceilings.",
+      "Free, fanning and undulating forms against a rational frame, like a forest edge against a clearing.",
+      "Brick, copper and timber, worked by hand, so the building ages with the landscape.",
+      "A raised courtyard or a terraced landing gathers the building like a small hill town."
+    ],
+    "architects": [
+      "Alvar Aalto",
+      "Aino Aalto",
+      "Elissa Aalto"
+    ],
+    "keywords": [
+      "aalto",
+      "alvar aalto",
+      "fan plan",
+      "undulating wall",
+      "paimio",
+      "saynatsalo",
+      "阿尔托",
+      "扇形平面",
+      "波浪墙",
+      "帕伊米奥疗养院",
+      "珊纳特赛罗市政厅"
+    ],
+    "related": [
+      "critical-regionalism",
+      "scandinavian",
+      "organic",
+      "modernist"
+    ],
+    "works": [
+      {
+        "name": "Paimio Sanatorium",
+        "year": "1933",
+        "place": "Paimio",
+        "features": [
+          "White functionalist wings set at angles in the pine forest, a long patient wing with open sun balconies on every floor, ribbon windows"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "plan": {
+            "type": "single-corridor"
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.3
+          },
+          "materials": {
+            "wall": {
+              "name": "white render",
+              "colour": "#f1f0eb"
+            }
+          },
+          "composition": {
+            "window": "ribbon",
+            "window_ratio": 0.4
+          },
+          "elements": {
+            "balconies": "all",
+            "balcony_depth": 1.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "long white balcony slabs",
+                "depth": 1.5,
+                "thickness": 0.2,
+                "on": "S"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Villa Mairea",
+        "year": "1939",
+        "place": "Noormarkku",
+        "features": [
+          "An L of white render, timber poles and boarding around a garden with a curved pool, a sod-roofed sauna, a free-form canopy at the door"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.2
+          },
+          "materials": {
+            "wall": {
+              "name": "white render",
+              "colour": "#f1efe8"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "undulating_wall",
+                "name": "a free curving wall",
+                "on": "S",
+                "amplitude": 1.0,
+                "waves": 1.5,
+                "levels": "top"
+              },
+              {
+                "op": "stick_lattice",
+                "name": "timber poles round the entrance",
+                "orientation": "vertical",
+                "spacing": 0.25,
+                "size": 0.08,
+                "offset": 0.4,
+                "levels": "ground"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Baker House",
+        "year": "1948",
+        "place": "Cambridge, Massachusetts",
+        "features": [
+          "A dormitory of rough dark brick whose river front waves in a long serpentine so every room looks along the water, stairs climbing the back in a pair of diagonals"
+        ]
+      },
+      {
+        "name": "Säynätsalo Town Hall",
+        "year": "1952",
+        "place": "Säynätsalo",
+        "features": [
+          "Red brick wings around a courtyard raised a storey on a grassy terrace, monopitch roofs rising to the council chamber, grass steps"
+        ],
+        "overrides": {
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 1.5,
+            "plinth_margin": 3.0,
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "name": "a raised court ringed by the building",
+                "size": 0.4
+              },
+              {
+                "op": "brick_bond",
+                "name": "red brick",
+                "bond": "stretcher",
+                "course": 0.45
+              },
+              {
+                "op": "sawtooth_roof",
+                "name": "monopitch rooflights",
+                "teeth": 2,
+                "rise": 2.0,
+                "toward": "N",
+                "optional": true
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Alvar Aalto's own published writings and interviews (principles only)",
+      "Monographs on Aalto and Nordic modernism (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "window_shape": 1.0
+  },
+  "massing": {"section": "split"},
+  "composition": {
+    "window": "S=ribbon E=punched W=punched N=punched",
+    "window_ratio": 0.28
+  },
+  "elements": {
+    "list": [
+      "skylight"
+    ],
+    "_gaps": [
+      "undulating wall",
+      "fan-shaped plan",
+      "clerestory roof lights",
+      "free-form canopy",
+      "a single-pitch roof over a ring with a courtyard reads as a tilted ring: flat here, the monopitch only in the works that need it"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.4
+  },
+  "materials": {
+    "wall": {
+      "name": "dark red hand-made brick",
+      "colour": "#8c4130"
+    },
+    "trim": {
+      "name": "white render",
+      "colour": "#efeee9"
+    },
+    "timber": {
+      "name": "dark stained pine poles",
+      "colour": "#6e4f33"
+    },
+    "roof": {
+      "name": "copper sheet",
+      "colour": "#58786b"
+    },
+    "prompt": "dark red brick and white render wings with monopitch copper roofs, timber poles, a grassy raised courtyard, birch and pine, low Finnish light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "skew_share",
+        "min": 0.2,
+        "what": "wings splayed off the axes",
+        "what_zh": "两翼偏离轴线张开"
+      },
+      {
+        "measure": "roof_pitch",
+        "min": 5,
+        "max": 45,
+        "what": "monopitch roofs and rooflights",
+        "what_zh": "单坡屋面和天窗"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.1,
+        "max": 0.45,
+        "what": "brick walls with measured glass",
+        "what_zh": "砖墙配适量的玻璃"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "fan_plan",
+        "name": "wings fanning out",
+        "angle": 70,
+        "inner": 0.4
+      },
+      {
+        "op": "undulating_wall",
+        "name": "a waving wall on the north",
+        "on": "N",
+        "amplitude": 1.2,
+        "waves": 2
+      },
+      {
+        "op": "brick_bond",
+        "name": "hand-made red brick in stretcher courses",
+        "bond": "stretcher",
+        "course": 0.45
+      },
+      {
+        "op": "sawtooth_roof",
+        "name": "rooflights turned to the sky",
+        "teeth": 3,
+        "rise": 1.6,
+        "toward": "N",
+        "optional": true
+      }
+    ]
+  }
+}

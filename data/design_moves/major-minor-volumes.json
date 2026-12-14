@@ -1,0 +1,93 @@
+{
+  "id": "major-minor-volumes",
+  "name": "A major and a minor volume",
+  "name_zh": "体块组合",
+  "what": "Makes the mass two volumes: a large and a small one, two slid side by side, one bar over another, or a tall centre over two wings.",
+  "what_zh": "把体块分成两部分：一大一小、两块错开、一条压在另一条上，或中间高两翼低。",
+  "found_by": {
+    "effect": [
+      "一高一低两个体块咬在一起",
+      "主楼加一个矮的副楼",
+      "a tall block and a low one locked together",
+      "a main volume with a lower wing"
+    ],
+    "situation": [
+      "功能分成两类的公共建筑",
+      "要有主次的组合",
+      "a public building with two kinds of rooms",
+      "a composition with a clear main part"
+    ],
+    "problem": [
+      "一个大盒子没有主次",
+      "想用体量说清楚功能",
+      "one big box with no hierarchy",
+      "the mass should say what is inside"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "public"
+    ],
+    "storeys": [
+      2,
+      30
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "composition",
+      "mode": {
+        "one_of": [
+          "major_minor",
+          "centre_wings"
+        ]
+      },
+      "share": [
+        0.3,
+        0.45
+      ]
+    }
+  ],
+  "fixed": [
+    "两部分同一种材料",
+    "both parts in one material"
+  ],
+  "pairs_with": [
+    "single-long-window",
+    "thick-walls-deep-windows"
+  ],
+  "conflicts_with": [
+    "twisting-tower"
+  ],
+  "check": [
+    {
+      "measure": "floor_spread",
+      "min": 0.1,
+      "what": "the upper floors are smaller than the base",
+      "what_zh": "上部楼层比下部小"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Villa Almerico Capra (La Rotonda)",
+      "architects": "Andrea Palladio",
+      "year": 1570,
+      "learned": "A clear centre with lower parts round it gives a calm order."
+    },
+    {
+      "name": "Aarhus City Hall",
+      "architects": "Arne Jacobsen, Erik Møller",
+      "year": 1941,
+      "learned": "A long office bar and a taller tower: each part says what it is."
+    }
+  ]
+}

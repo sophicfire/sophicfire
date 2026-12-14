@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchLine (DNURBS's own): a light face lying flat, three of its sides drawn in ink, the fourth being drawn in blue from a corner to the pencil -->
+  <path d="M3 15 L11 19 L21 14 L13 10 Z" fill="#FAF8F2"/>
+  <path d="M13 10 L3 15 L11 19 L21 14" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M21 14 L13 10" fill="none" stroke="#1E78D2" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="13" cy="10" r="1.4" fill="#1E78D2"/>
+  <path d="M13 10 L17 3 L19.5 4.4 L15.5 11.4 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M13 10 L13.6 8.2 L15 9 Z" fill="#2B2F36"/>
+</svg>

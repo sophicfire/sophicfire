@@ -1,0 +1,409 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "charles-correa",
+  "parent": "critical-regionalism",
+  "about": {
+    "name": "Charles Correa",
+    "name_zh": "查尔斯·柯里亚",
+    "aliases": [
+      "Correa",
+      "Charles Mark Correa",
+      "柯里亚",
+      "柯雷亚",
+      "查尔斯·科里亚"
+    ],
+    "period": "1958-2015",
+    "region": "India, Portugal",
+    "summary": "Open-to-sky courts and terraces, whitewashed or red sandstone walls in strong planes, tiled pyramid roofs over square pavilions, towers with double-height garden terraces cut into the corners.",
+    "summary_zh": "向天空敞开的院子和平台，白灰或红砂岩墙面形成大块平面，方亭上是瓦的金字塔顶，塔楼转角挖出两层高的花园平台。",
+    "principles": [
+      "Open-to-sky space: in a hot climate the best room has no roof.",
+      "Form follows climate: deep shade, cross ventilation, the section shaped like a tube to pull air through.",
+      "Mandala and nine squares as an ordering idea, read in a modern way.",
+      "Housing in low-rise, high-density clusters that families can extend."
+    ],
+    "architects": [
+      "Charles Correa"
+    ],
+    "keywords": [
+      "correa",
+      "charles correa",
+      "open-to-sky",
+      "tube house",
+      "kanchanjunga",
+      "jawahar kala kendra",
+      "柯里亚",
+      "向天空开敞",
+      "管式住宅",
+      "干城章嘉公寓",
+      "斋浦尔艺术中心"
+    ],
+    "related": [
+      "critical-regionalism",
+      "tropical-modernism",
+      "balkrishna-doshi",
+      "le-corbusier-late"
+    ],
+    "works": [
+      {
+        "name": "Gandhi Smarak Sangrahalaya",
+        "year": "1963",
+        "place": "Ahmedabad",
+        "features": [
+          "Square pavilions of brick under tiled pyramid roofs on a grid, linked by open walks around a water court"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "plan": {
+            "type": "free"
+          },
+          "roof": {
+            "type": "hip",
+            "pitch": 28,
+            "overhang": 0.8
+          },
+          "materials": {
+            "wall": {
+              "name": "brick",
+              "colour": "#9b5639"
+            },
+            "roof": {
+              "name": "clay tile",
+              "colour": "#a65d3c"
+            }
+          },
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 0.5,
+            "plinth_margin": 2.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "large square cut-outs",
+                "shape": "square",
+                "size": 5,
+                "offset": 2,
+                "thickness": 0.4
+              },
+              {
+                "op": "courtyard",
+                "name": "an open-to-sky court",
+                "size": 0.35
+              },
+              {
+                "op": "tall_parapet",
+                "name": "walls of rooms open to the sky",
+                "height": 2.4,
+                "openings": 2,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kanchanjunga Apartments",
+        "year": "1983",
+        "place": "Mumbai",
+        "features": [
+          "A slender white tower with double-height garden terraces cut out of its corners, the flats interlocking around them"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "carve",
+                "corner": "SW",
+                "width": 6,
+                "depth": 5,
+                "from": 2,
+                "to": 3
+              },
+              {
+                "op": "carve",
+                "corner": "NE",
+                "width": 6,
+                "depth": 5,
+                "from": 5,
+                "to": 6
+              }
+            ]
+          },
+          "plan": {
+            "type": "point"
+          },
+          "materials": {
+            "wall": {
+              "name": "white render",
+              "colour": "#f2f0ea"
+            }
+          },
+          "roof": {
+            "type": "flat",
+            "parapet": 0.6
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "large square cut-outs",
+                "shape": "square",
+                "size": 5,
+                "offset": 2,
+                "thickness": 0.4
+              },
+              {
+                "op": "courtyard",
+                "name": "an open-to-sky court",
+                "size": 0.35
+              },
+              {
+                "op": "tall_parapet",
+                "name": "walls of rooms open to the sky",
+                "height": 2.4,
+                "openings": 2,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Belapur Housing",
+        "year": "1986",
+        "place": "Navi Mumbai",
+        "features": [
+          "Small tiled-roof houses grouped around shared courts in a hierarchy of open spaces, each house able to grow"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "courtyard",
+                "depth": 6
+              }
+            ]
+          },
+          "roof": {
+            "type": "gable",
+            "pitch": 25,
+            "overhang": 0.6
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "large square cut-outs",
+                "shape": "square",
+                "size": 5,
+                "offset": 2,
+                "thickness": 0.4
+              },
+              {
+                "op": "courtyard",
+                "name": "an open-to-sky court",
+                "size": 0.35
+              },
+              {
+                "op": "tall_parapet",
+                "name": "walls of rooms open to the sky",
+                "height": 2.4,
+                "openings": 2,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Jawahar Kala Kendra",
+        "year": "1992",
+        "place": "Jaipur",
+        "features": [
+          "Nine squares of red sandstone with beige bands, one square turned out of the grid, a central open court with steps like a step-well"
+        ],
+        "overrides": {
+          "plan": {
+            "type": "nine-square"
+          },
+          "materials": {
+            "wall": {
+              "name": "red sandstone",
+              "colour": "#a4523b"
+            }
+          },
+          "composition": {
+            "window_ratio": 0.08
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "large square cut-outs",
+                "shape": "square",
+                "size": 5,
+                "offset": 2,
+                "thickness": 0.4
+              },
+              {
+                "op": "courtyard",
+                "name": "an open-to-sky court",
+                "size": 0.35
+              },
+              {
+                "op": "tall_parapet",
+                "name": "walls of rooms open to the sky",
+                "height": 2.4,
+                "openings": 2,
+                "thickness": 0.4
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Charles Correa's own published writings and interviews (principles only)",
+      "Monographs on Correa and Indian modern architecture (principles only)"
+    ],
+    "differs": "Open-to-sky rooms: a court in the middle, tall walls round roof terraces without a roof, large square cut-outs in strong whitewashed or sandstone planes; Doshi shades with sawtooth roofs and overhangs, Laurie Baker pierces brick.",
+    "differs_zh": "向天空开敞的房间：中间一个院子，屋顶平台四周高墙、上面不盖，白墙或砂岩的大面上开大方洞；多西是锯齿屋顶和出挑来遮阳，劳里·贝克是镂空的砖。"
+  },
+  "proportion": {
+    "bay": 4.0,
+    "window_shape": 1.2
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "courtyard",
+        "depth": 8
+      },
+      {
+        "op": "carve",
+        "corner": "SW",
+        "width": 6,
+        "depth": 4,
+        "from": 1,
+        "to": 2
+      }
+    ]
+  },
+  "plan": {
+    "type": "nine-square"
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.18,
+    "base_storeys": 0
+  },
+  "elements": {
+    "canopy": 1.5,
+    "list": [
+      "roof-terrace"
+    ],
+    "_gaps": [
+      "pyramid tiled roofs over square pavilions",
+      "pergolas over open-to-sky terraces",
+      "painted murals on plain walls"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.9
+  },
+  "materials": {
+    "wall": {
+      "name": "whitewashed lime render",
+      "colour": "#efe9dc"
+    },
+    "base": {
+      "name": "red sandstone",
+      "colour": "#a4523b"
+    },
+    "trim": {
+      "name": "beige sandstone band",
+      "colour": "#d8c3a0"
+    },
+    "plinth": {
+      "name": "red sandstone",
+      "colour": "#a4523b"
+    },
+    "roof": {
+      "name": "roof terrace paving",
+      "colour": "#c8b9a0"
+    },
+    "prompt": "whitewashed and red sandstone walls in strong planes around an open-to-sky court, a double-height garden terrace cut into the corner, hard Indian sun and deep shade"
+  },
+  "site": {
+    "grounding": "flush",
+    "terrain": "any"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_share",
+        "min": 0.1,
+        "what": "an open-to-sky court",
+        "what_zh": "向天开敞的院子"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "strong plain planes",
+        "what_zh": "强的素墙面"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat terraces",
+        "what_zh": "平台"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.3,
+        "what": "thick walls",
+        "what_zh": "厚墙"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "courtyard",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 4,
+    "court_share": 0.25,
+    "size_min": 15,
+    "size_max": 90,
+    "what": "low buildings of one to four storeys round an open court",
+    "what_zh": "一到四层、围着开敞院子"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "big_holes",
+        "name": "large square cut-outs",
+        "shape": "square",
+        "size": 5,
+        "offset": 2,
+        "thickness": 0.4
+      },
+      {
+        "op": "courtyard",
+        "name": "an open-to-sky court",
+        "size": 0.35
+      },
+      {
+        "op": "tall_parapet",
+        "name": "walls of rooms open to the sky",
+        "height": 2.4,
+        "openings": 2,
+        "thickness": 0.4
+      }
+    ]
+  }
+}

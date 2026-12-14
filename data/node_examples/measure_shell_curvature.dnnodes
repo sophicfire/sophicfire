@@ -1,0 +1,231 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.plane",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Height": [
+     {
+      "n": 30
+     }
+    ],
+    "Height Count": [
+     {
+      "i": 40
+     }
+    ],
+    "Width": [
+     {
+      "n": 30
+     }
+    ],
+    "Width Count": [
+     {
+      "i": 40
+     }
+    ]
+   },
+   "props": {
+    "name": "base"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "attr.code",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Code": [
+     {
+      "t": "# a dome with ripples\n@P = P + vec(0, 0, 8 * exp(-(x * x + y * y) / 60) + 1.2 * sin(x * 0.5) * cos(y * 0.4))\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "point"
+     }
+    ]
+   },
+   "props": {
+    "name": "shape"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "measure.curvature",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "curv"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 1
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.01
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.25
+     }
+    ]
+   },
+   "props": {
+    "name": "full"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "attr.code",
+   "x": 780,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Code": [
+     {
+      "t": "# thicker where the shell bends more\n@thickness = fit(clamp(abs(@mean_curvature), 0, A), 0, A, 0.15, 0.9)\n@inward = -@thickness\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "point"
+     }
+    ]
+   },
+   "props": {
+    "name": "thick"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "attr.get",
+   "x": 1040,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Name": [
+     {
+      "t": "inward"
+     }
+    ]
+   },
+   "props": {
+    "name": "inward"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "mesh.offset",
+   "x": 1300,
+   "y": 0,
+   "props": {
+    "name": "inner"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "attr.colour",
+   "x": 1040,
+   "y": 150,
+   "values": {
+    "Name": [
+     {
+      "t": "thickness"
+     }
+    ]
+   },
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 2,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Geometry",
+   "to": 3,
+   "in": "Geometry"
+  },
+  {
+   "from": 3,
+   "out": "Geometry",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 7,
+   "in": "Mesh"
+  },
+  {
+   "from": 6,
+   "out": "Values",
+   "to": 7,
+   "in": "Distances"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 8,
+   "in": "Geometry"
+  }
+ ],
+ "groups": [
+  {
+   "name": "The shell",
+   "members": [1, 2],
+   "note": "A 40 x 40 mesh moved into a dome with ripples.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Curvature",
+   "members": [3],
+   "note": "Curvature Field: @mean_curvature, @gaussian_curvature, @max_curvature, @min_curvature on the points (1/m).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Thickness",
+   "members": [4, 5, 6, 7, 8],
+   "note": "Element Code: 0.15 m flat, up to 0.9 m where |mean curvature| reaches the slider; Offset Mesh puts the inner face in.",
+   "colour": "#9db6d8"
+  }
+ ]
+}

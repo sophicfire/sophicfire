@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- MeshSphere: the Sphere shape in light grey, an ink net of latitudes and meridians -->
+  <circle cx="12" cy="12" r="9" fill="#E6E8EB" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M7.5 19.79 A4.5 1.35 0 0 0 16.5 19.79 M4.21 16.5 A7.79 2.34 0 0 0 19.79 16.5 M3 12 A9 2.7 0 0 0 21 12 M4.21 7.5 A7.79 2.34 0 0 0 19.79 7.5 M7.5 4.21 A4.5 1.35 0 0 0 16.5 4.21 M12 3 A4.5 9 0 0 0 12 21 A4.5 9 0 0 0 12 3 M12 3 A7.79 9 0 0 0 12 21 A7.79 9 0 0 0 12 3 M12 3 V21" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.85"/>
+</svg>

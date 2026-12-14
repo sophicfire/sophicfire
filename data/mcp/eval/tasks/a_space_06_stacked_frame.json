@@ -1,0 +1,192 @@
+{
+ "id": "a_space_06_stacked_frame",
+ "judgement": true,
+ "prompt": "A four-storey concrete frame: floor slabs 300 thick spanning from -500,-500 to 18500,12500 with their tops at z 3600, 7200, 10800 and 14400 (the ground is z 0); and square columns 500 x 500 centred on a grid of lines x = 0, 6000, 12000, 18000 and y = 0, 6000, 12000, standing under every slab on every storey, from the floor (z 0 or the slab below's top) up to the slab's underside, each storey's columns directly over the ones below. Every column and slab a separate closed solid.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "storeys": [
+   {
+    "label": "four slabs 3600 apart",
+    "of": {
+     "size_range": [
+      [
+       18999,
+       19001
+      ],
+      [
+       12999,
+       13001
+      ],
+      [
+       299,
+       301
+      ]
+     ]
+    },
+    "at": "max",
+    "count": 4,
+    "height": [
+     3599,
+     3601
+    ]
+   },
+   {
+    "label": "columns on four storeys",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       499,
+       501
+      ],
+      [
+       499,
+       501
+      ],
+      [
+       null,
+       null
+      ]
+     ]
+    },
+    "count": 4,
+    "height": [
+     3599,
+     3601
+    ]
+   }
+  ],
+  "stacked": [
+   {
+    "label": "48 columns, each over the one below",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       499,
+       501
+      ],
+      [
+       499,
+       501
+      ],
+      [
+       null,
+       null
+      ]
+     ]
+    },
+    "count": 48
+   }
+  ],
+  "grid": [
+   {
+    "label": "column lines x 0..18000 every 6000",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       499,
+       501
+      ],
+      [
+       499,
+       501
+      ],
+      [
+       null,
+       null
+      ]
+     ]
+    },
+    "axis": "x",
+    "lines": 4,
+    "spacing": [
+     5999,
+     6001
+    ]
+   },
+   {
+    "label": "column lines y 0..12000 every 6000",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       499,
+       501
+      ],
+      [
+       499,
+       501
+      ],
+      [
+       null,
+       null
+      ]
+     ]
+    },
+    "axis": "y",
+    "lines": 3,
+    "spacing": [
+     5999,
+     6001
+    ]
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box -250,-250,0 250,250,0 3300",
+  "Box -250,5750,0 250,6250,0 3300",
+  "Box -250,11750,0 250,12250,0 3300",
+  "Box 5750,-250,0 6250,250,0 3300",
+  "Box 5750,5750,0 6250,6250,0 3300",
+  "Box 5750,11750,0 6250,12250,0 3300",
+  "Box 11750,-250,0 12250,250,0 3300",
+  "Box 11750,5750,0 12250,6250,0 3300",
+  "Box 11750,11750,0 12250,12250,0 3300",
+  "Box 17750,-250,0 18250,250,0 3300",
+  "Box 17750,5750,0 18250,6250,0 3300",
+  "Box 17750,11750,0 18250,12250,0 3300",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "Copy 0,0,0 0,0,3600 0,0,7200 0,0,10800 Enter",
+  "Box -500,-500,3300 18500,12500,3300 300",
+  "Box -500,-500,6900 18500,12500,6900 300",
+  "Box -500,-500,10500 18500,12500,10500 300",
+  "Box -500,-500,14100 18500,12500,14100 300"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "reference_code": [
+  {
+   "tool": "run_code",
+   "args": {
+    "code": "const storey = 3600, slab = 300, half = 250;\nfor (let s = 0; s < 4; s++) {\n  const z0 = s * storey, top = (s + 1) * storey;\n  for (const x of [0, 6000, 12000, 18000]) for (const y of [0, 6000, 12000])\n    dn.box([x - half, y - half, z0], [x + half, y + half, top - slab]);\n  dn.box([-500, -500, top - slab], [18500, 12500, top]);\n}"
+   }
+  }
+ ]
+}

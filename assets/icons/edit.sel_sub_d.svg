@@ -1,0 +1,7 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelSubD: a rounded ink-outlined SubD filled in the selection yellow, a small ink arrow cursor at its lower right -->
+  <rect x="3" y="3" width="14" height="14" rx="5.5" fill="#F2C200" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M14 13 L14 22 L16.4 19.6 L18.4 23 L19.8 22.2 L17.8 18.8 L21 18.6 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

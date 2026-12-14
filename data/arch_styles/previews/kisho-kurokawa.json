@@ -1,0 +1,13 @@
+{
+ "id": "kisho-kurokawa",
+ "hash": "5c773d92be7d5a8d",
+ "name": "Kisho Kurokawa",
+ "name_zh": "黑川纪章",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit kisho-kurokawa: 4 of 4 pass\n  pass round_openings 112 (at least 4) - one round window to each capsule\n  pass window_ratio 0.0796 (at most 0.25) - closed capsules\n  pass roof_pitch 0 (at most 3) - flat roofs on top\n  pass cantilever 0.5 (at least 0.5) - capsules plugged on at shifts\n",
+ "seconds": 0.059999999999999998
+}

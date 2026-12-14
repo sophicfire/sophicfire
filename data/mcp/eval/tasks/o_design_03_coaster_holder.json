@@ -1,0 +1,150 @@
+{
+ "id": "o_design_03_coaster_holder",
+ "category": "product",
+ "source": "new (batch 32D: open tasks judged by conditions, docs/commands/ai_native_features.md)",
+ "prompt": "Design a holder for a stack of six round coasters (each 100 across and 5 thick): one closed printable solid standing on z 0, open at the top, with a round inside 1 to 3 larger in radius than the coasters, a floor and walls at least 2 thick, and inside deep enough for all six but no deeper than 40.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "judgement": true,
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "coaster holder",
+    "printable": true,
+    "min_wall": [
+     1.9,
+     null
+    ],
+    "min_range": [
+     null,
+     null,
+     [
+      -0.01,
+      0.01
+     ]
+    ],
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": [
+       51,
+       53
+      ],
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "label": "inside radius 51..53"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "area": [
+       8089.569667067181,
+       null
+      ],
+      "min_range": [
+       null,
+       null,
+       [
+        1.95,
+        null
+       ]
+      ],
+      "label": "inside floor 2 or more up"
+     }
+    ]
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "size_range": [
+      null,
+      null,
+      [
+       32,
+       50
+      ]
+     ]
+    },
+    "count": 1,
+    "label": "height leaves 30..40 inside over a 2..10 floor"
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 54 37",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     0,
+     37
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "wrong": [
+  "Cylinder 0,0,0 52 37",
+  "Shell Thickness=2",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "click": [
+     30,
+     0,
+     37
+    ],
+    "view": "Perspective"
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

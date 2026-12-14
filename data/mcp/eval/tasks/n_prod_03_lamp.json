@@ -1,0 +1,64 @@
+{
+ "id": "n_prod_03_lamp",
+ "category": "product",
+ "source": "new (batch 30)",
+ "prompt": "A table lamp of three separate solids on the Z axis: a base disc radius 80, 20 thick (z 0..20); a stem cylinder radius 8 from z 20 to 400; a closed cone-shaped shade: a truncated cone from radius 150 at z 300 to radius 60 at z 480.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 3,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -80,
+     -80,
+     0
+    ],
+    "size": [
+     160,
+     160,
+     20
+    ],
+    "tol": 0.1
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -8,
+     -8,
+     20
+    ],
+    "size": [
+     16,
+     16,
+     380
+    ],
+    "tol": 0.1
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     -150,
+     -150,
+     300
+    ],
+    "size": [
+     300,
+     300,
+     180
+    ],
+    "tol": 0.1
+   }
+  ]
+ },
+ "reference": [
+  "Cylinder 0,0,0 80 20",
+  "Cylinder 0,0,20 8 380",
+  "TruncatedCone 0,0,300 150 180 60"
+ ]
+}

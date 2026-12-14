@@ -1,0 +1,377 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "sets.longest",
+  "trees.item"
+ ],
+ "case_global": 18769,
+ "seed": 1,
+ "shrink_tries": 18,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 5,
+     "kind": "sets.longest",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    },
+    {
+     "id": 8,
+     "kind": "trees.item",
+     "x": 1540,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 5,
+     "out": "A",
+     "to": 8,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "shape.catenoid",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Plane": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0
+        ]
+       }
+      ],
+      "Size": [
+       {
+        "n": 0.001
+       }
+      ],
+      "Width": [
+       {
+        "n": 1.0
+       }
+      ],
+      "Height": [
+       {
+        "t": ""
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "U Count": [
+        "graft"
+       ]
+      }
+     }
+    },
+    {
+     "id": 2,
+     "kind": "mesh.convex_hull_2d",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         2.5,
+         -1e-09,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "xform.orient.dir",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Geometry": [
+       {
+        "n": 100.0
+       }
+      ],
+      "Point A": [
+       {
+        "p": [
+         10.0,
+         1.0,
+         0
+        ]
+       }
+      ],
+      "Direction A": [
+       {
+        "n": -1e+300
+       }
+      ],
+      "Point B": [
+       {
+        "p": [
+         1000000000.0,
+         1e+300,
+         0
+        ]
+       }
+      ],
+      "Direction B": [
+       {
+        "t": "abc"
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "sf.ruled",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 5,
+     "kind": "sets.longest",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "B": [
+       {
+        "n": 10.0
+       }
+      ],
+      "Mode": [
+       {
+        "n": -1e-09
+       },
+       {
+        "n": 0.001
+       },
+       {
+        "n": 7.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "phys.angle",
+     "x": 1100,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Angle": [
+       {
+        "n": 3.0
+       },
+       {
+        "n": 1.0
+       },
+       {
+        "n": -1e-09
+       },
+       {
+        "n": 0.0
+       }
+      ],
+      "Strength": [
+       {
+        "n": 2.5
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "kind": "maths.intdiv",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "A": [
+       {
+        "i": -100000
+       }
+      ],
+      "B": [
+       {
+        "p": [
+         1,
+         2,
+         3
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 8,
+     "kind": "trees.item",
+     "x": 1540,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Index": [
+       {
+        "i": 100000
+       }
+      ]
+     }
+    },
+    {
+     "id": 9,
+     "kind": "xform.orient.dir",
+     "x": 1760,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Point A": [
+       {
+        "p": [
+         10.0,
+         1e+300,
+         0
+        ]
+       }
+      ],
+      "Point B": [
+       {
+        "p": [
+         100.0,
+         -1.0,
+         0
+        ]
+       }
+      ],
+      "Direction B": [
+       {
+        "v": [
+         0,
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Shape",
+     "to": 2,
+     "in": "Plane"
+    },
+    {
+     "from": 2,
+     "out": "Hull Through Points",
+     "to": 3,
+     "in": "Point A"
+    },
+    {
+     "from": 2,
+     "out": "Hull",
+     "to": 4,
+     "in": "A"
+    },
+    {
+     "from": 2,
+     "out": "Hull Through Points",
+     "to": 4,
+     "in": "B"
+    },
+    {
+     "from": 5,
+     "out": "B",
+     "to": 6,
+     "in": "Line A"
+    },
+    {
+     "from": 1,
+     "out": "Shape",
+     "to": 6,
+     "in": "Line B"
+    },
+    {
+     "from": 5,
+     "out": "A",
+     "to": 6,
+     "in": "Strength"
+    },
+    {
+     "from": 3,
+     "out": "Transform",
+     "to": 6,
+     "in": "Radians"
+    },
+    {
+     "from": 4,
+     "out": "Surface",
+     "to": 7,
+     "in": "A"
+    },
+    {
+     "from": 5,
+     "out": "A",
+     "to": 7,
+     "in": "B"
+    },
+    {
+     "from": 5,
+     "out": "A",
+     "to": 8,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 6,
+    "input": "Radians",
+    "v": "nans"
+   },
+   {
+    "node": 8,
+    "input": "Tree",
+    "v": "-inf"
+   },
+   {
+    "node": 8,
+    "input": "Wrap",
+    "v": "inf"
+   }
+  ]
+ }
+}

@@ -1,0 +1,300 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "ma-qingyun",
+  "parent": "neo-modern",
+  "about": {
+    "name": "Ma Qingyun (MADA s.p.a.m.)",
+    "name_zh": "马清运（马达思班）",
+    "aliases": [
+      "Ma Qingyun",
+      "马清运",
+      "Qingyun Ma",
+      "MADA s.p.a.m.",
+      "MADA spam",
+      "马达思班"
+    ],
+    "period": "1999-present",
+    "region": "China (Shanghai, Xi'an)",
+    "summary": "Pragmatic, fast-built urban frames with a gridded facade and a strong single material; at home a concrete frame filled with river stones from the site.",
+    "summary_zh": "务实、建得快的城市框架，立面是规整的网格，用一种强烈的材料；在家乡是混凝土框架里填上就地的河卵石。",
+    "principles": [
+      "Architecture as production: work with the speed, budget and builders of Chinese cities rather than against them.",
+      "A simple repeated frame and grid that many hands can build, made particular by one material.",
+      "Local material taken literally: the stones of the river, the bricks of the town, put into the frame.",
+      "Mix uses and public ground: squares, streets and buildings planned together."
+    ],
+    "architects": [
+      "Ma Qingyun"
+    ],
+    "keywords": [
+      "ma qingyun",
+      "马清运",
+      "mada s.p.a.m.",
+      "马达思班",
+      "Father's House",
+      "父亲的宅",
+      "玉山石柴",
+      "river stones",
+      "河卵石",
+      "Tianyi Square",
+      "天一广场",
+      "Jiading Library",
+      "嘉定图书馆"
+    ],
+    "related": [
+      "neo-modern",
+      "critical-regionalism",
+      "urbanus"
+    ],
+    "works": [
+      {
+        "name": "Father's House (Well Hall)",
+        "year": "2003",
+        "place": "Lantian, Shaanxi",
+        "features": [
+          "A concrete frame house whose walls are infilled with river stones from the nearby stream, inside bamboo and timber screens"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.2
+          },
+          "materials": {
+            "wall": {
+              "name": "river stones in a concrete frame",
+              "colour": "#8c857a"
+            },
+            "frame": {
+              "name": "concrete frame",
+              "colour": "#a7a39b"
+            }
+          },
+          "elements": {
+            "list": [
+              "timber-battens"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_openings",
+                "name": "deep openings in the stone infill",
+                "shape": "square",
+                "size": 1.4,
+                "spacing": 4.2,
+                "wall": 0.45
+              },
+              {
+                "op": "floor_ledges",
+                "name": "the concrete grid's floor bands",
+                "depth": 0.3,
+                "thickness": 0.35
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "the concrete grid's piers",
+                "mode": "fins",
+                "spacing": 4.2,
+                "depth": 0.3,
+                "width": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Tianyi Square",
+        "year": "2002",
+        "place": "Ningbo, Zhejiang",
+        "features": [
+          "A city centre of low commercial blocks around a large public square, shopfronts all round at street level"
+        ],
+        "overrides": {
+          "composition": {
+            "base_storeys": 1,
+            "base_window": "shopfront"
+          },
+          "elements": {
+            "canopy": 2.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "the concrete grid's floor bands",
+                "depth": 0.3,
+                "thickness": 0.35
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "the concrete grid's piers",
+                "mode": "fins",
+                "spacing": 4.2,
+                "depth": 0.3,
+                "width": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Jiading Library and Cultural Centre",
+        "year": "2013",
+        "place": "Jiading, Shanghai",
+        "features": [
+          "Long low volumes by water with deep reading rooms, a strong frame of vertical fins over glass"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "elements": {
+            "list": [
+              "brise-soleil"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "the concrete grid's floor bands",
+                "depth": 0.3,
+                "thickness": 0.35
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "the concrete grid's piers",
+                "mode": "fins",
+                "spacing": 1.5,
+                "depth": 0.6,
+                "width": 0.15
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Ma Qingyun's own talks and writings on practice and production in China (principles only)",
+      "Monographs and articles on MADA s.p.a.m.",
+      "General histories of contemporary Chinese architecture (principles only)"
+    ],
+    "differs": "A fast, plain concrete grid of floor bands and piers filled with one local material (river stone), a shop base at the street; Yung Ho Chang splits his box and shows a timber or earth tectonic, URBANUS cuts the mass open for public ground and veils it in perforated metal.",
+    "differs_zh": "快、素的混凝土格子（楼板带加墩柱），格子里填一种本地材料（河卵石），沿街一层是铺面；张永和劈开盒子、露木或土的建构，都市实践把体量切开让出公共地面，外面罩穿孔金属。"
+  },
+  "proportion": {
+    "bay": 4.2,
+    "window_shape": 1.4
+  },
+  "massing": {
+    "ops": []
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.45,
+    "base_storeys": 1,
+    "base_window": "shopfront",
+    "corners": "solid",
+    "vertical_align": true
+  },
+  "elements": {
+    "canopy": 1.2,
+    "list": [],
+    "_gaps": [
+      "stone infill texture inside the frame"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.4
+  },
+  "materials": {
+    "wall": {
+      "name": "river stone infill in a concrete grid",
+      "colour": "#8a8072"
+    },
+    "frame": {
+      "name": "light concrete frame",
+      "colour": "#bdb9b1"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#a9a59e"
+    },
+    "glass": {
+      "name": "clear glass",
+      "colour": "#3c4b53",
+      "transparency": 0.3
+    },
+    "roof": {
+      "name": "concrete roof slab",
+      "colour": "#97948e"
+    },
+    "prompt": "a crisp concrete grid building infilled with grey river stones, deep square windows, a busy Chinese city street, hazy daylight"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "wall_thickness",
+        "min": 0.35,
+        "what": "stone infill as deep as the frame",
+        "what_zh": "填石和框架一样厚"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.12,
+        "max": 0.45,
+        "what": "openings set in a regular grid",
+        "what_zh": "洞口排在规整的格子里"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof slab on top",
+        "what_zh": "平顶"
+      },
+      {
+        "measure": "opening_variety",
+        "max": 0.5,
+        "what": "every bay alike",
+        "what_zh": "每一格都一样"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 4,
+    "storeys_min": 2,
+    "storeys_max": 12,
+    "size_min": 12,
+    "size_max": 80,
+    "what": "urban blocks of two to twelve storeys over a shop base",
+    "what_zh": "底层铺面、两到十二层的城市楼"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "deep_openings",
+        "name": "deep openings in the stone infill",
+        "shape": "square",
+        "size": 2.0,
+        "spacing": 4.2,
+        "wall": 0.45
+      },
+      {
+        "op": "floor_ledges",
+        "name": "the concrete grid's floor bands",
+        "depth": 0.3,
+        "thickness": 0.35
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "the concrete grid's piers",
+        "mode": "fins",
+        "spacing": 4.2,
+        "depth": 0.3,
+        "width": 0.35
+      }
+    ]
+  }
+}

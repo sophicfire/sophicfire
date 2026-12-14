@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ToNURBS (display and convert group): a rounded teal SubD on the left, an ink arrow, on the right the same shape as blue NURBS patches -->
+  <rect x="1.5" y="6.5" width="7.5" height="9" rx="3.5" fill="#CDEFF1" stroke="#0E9AA7" stroke-width="1.75"/><path d="M10 11 H12.5 M11.5 9.8 L13 11 L11.5 12.2" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><rect x="14.5" y="6.5" width="8" height="9" rx="3.5" fill="#BBD3FB" stroke="#1F6FEB" stroke-width="1.6"/><path d="M18.5 6.5 V15.5 M14.5 11 H22.5" fill="none" stroke="#1F6FEB" stroke-width="1"/>
+</svg>

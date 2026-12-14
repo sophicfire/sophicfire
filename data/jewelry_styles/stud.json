@@ -1,0 +1,86 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "stud",
+ "about": {
+  "name": "Stud earrings",
+  "name_zh": "耳钉",
+  "kind": "type",
+  "group": "other-types",
+  "aliases": [
+   "stud",
+   "studs",
+   "ear studs",
+   "耳钉"
+  ],
+  "summary": "A pair of single round stones on claws, sitting on the lobe on a post.",
+  "summary_zh": "一对单颗圆钻，用爪镶，靠耳针贴在耳垂上。",
+  "features": [
+   "a pair",
+   "one round stone each on claws",
+   "compact: as wide as long"
+  ],
+  "features_zh": [
+   "成对",
+   "每只一颗圆钻，爪镶",
+   "紧凑：长宽差不多"
+  ],
+  "keywords": [
+   "stud",
+   "solitaire earrings",
+   "耳钉"
+  ],
+  "related": [
+   "drop",
+   "hoop"
+  ],
+  "differs_from": [
+   "against drop: nothing hangs below",
+   "against hoop: a stone, not a ring of metal"
+  ]
+ },
+ "piece": {
+  "on": "earrings",
+  "metal": "Pt950"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "centre",
+    "size": 5.0,
+    "setting": "prongs",
+    "prongs": 4,
+    "rise": 0.3,
+    "head": "basket"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "units",
+    "min": 2,
+    "what": "a pair",
+    "what_zh": "一对"
+   },
+   {
+    "measure": "stone_count",
+    "min": 1,
+    "max": 1,
+    "what": "one stone each",
+    "what_zh": "每只一颗"
+   },
+   {
+    "measure": "prongs",
+    "min": 3,
+    "what": "held on claws",
+    "what_zh": "爪镶"
+   },
+   {
+    "measure": "front_ratio",
+    "max": 1.4,
+    "what": "as wide as long",
+    "what_zh": "长宽差不多"
+   }
+  ]
+ }
+}

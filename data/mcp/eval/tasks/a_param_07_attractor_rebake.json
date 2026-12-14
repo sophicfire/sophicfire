@@ -1,0 +1,103 @@
+{
+ "id": "a_param_07_attractor_rebake",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a parametric facade screen of 12 x 8 square panels 100 thick standing in the XZ plane, whose sizes follow their distance from an attractor line (largest near it), baked into the model. Then the client wants smaller panels: set the largest panel size to 900 (keep it on a slider named max_size), recompute and bake again so that only the new panels are in the model (the first bake replaced, not left behind). Leave the graph in its final state.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 96,
+  "each": [
+   {
+    "label": "96 square panels 100 thick, none larger than 900",
+    "of": {
+     "kind": "Brep"
+    },
+    "must": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       null,
+       905
+      ],
+      [
+       99,
+       101
+      ],
+      [
+       null,
+       905
+      ]
+     ]
+    },
+    "count": 96
+   }
+  ],
+  "spread": [
+   {
+    "label": "panel sizes vary (largest at least 2 x smallest)",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      null,
+      [
+       99,
+       101
+      ],
+      null
+     ]
+    },
+    "value": "size_x",
+    "ratio": [
+     2,
+     null
+    ],
+    "count": 96
+   }
+  ],
+  "graph": [
+   {
+    "label": "the max_size slider at 900",
+    "node": "max_size",
+    "value": [
+     899.5,
+     900.5
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "template",
+    "name": "attractor_facade",
+    "params": {
+     "columns": 12,
+     "rows": 8
+    },
+    "bake": true
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "params",
+    "values": {
+     "max_size": 900
+    },
+    "bake": true,
+    "replace": true
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

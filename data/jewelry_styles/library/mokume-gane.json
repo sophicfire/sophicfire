@@ -1,0 +1,120 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "mokume-gane",
+ "about": {
+  "name": "Mokume-gane",
+  "name_zh": "木目金",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "world",
+  "period": "17th century to today",
+  "region": "Japan",
+  "aliases": [
+   "mokume gane",
+   "mokume",
+   "wood-grain metal",
+   "木目金"
+  ],
+  "summary": "Several metals fused in layers, carved and forged so the layers come up as a wood grain over the whole surface: wavy bands and eyes of silver, red gold and dark alloy, all level.",
+  "summary_zh": "几种金属一层层熔合，再雕再锻，层就像木纹一样浮到整个表面：银、红金和深色合金的波状纹和眼，全部齐平。",
+  "features": [
+   "the whole face banded in wavy contour lines, like wood grain",
+   "eyes: closed rings of bands round a point here and there",
+   "three metals or more in alternation",
+   "level: the pattern is in the colours, not in relief"
+  ],
+  "features_zh": [
+   "整个面都是波状的等高线纹，像木纹",
+   "眼：这里那里几圈闭合的纹围着一点",
+   "三种以上的金属交替",
+   "齐平：图案在颜色里，不在起伏里"
+  ],
+  "principles": [
+   "Fuse the layers, cut into them, forge flat: the grain is found, not drawn.",
+   "Contrast of metal colours, patinated to deepen it."
+  ],
+  "principles_zh": [
+   "熔合各层，往里雕，锻平：纹是找出来的，不是画出来的。",
+   "金属颜色的对比，做旧让它更深。"
+  ],
+  "references": [
+   "Japanese mokume-gane, from Edo-period sword fittings to contemporary rings (tradition reference)"
+  ],
+  "keywords": [
+   "mokume",
+   "mokume-gane",
+   "wood grain",
+   "laminate",
+   "shakudo",
+   "木目金",
+   "木纹"
+  ],
+  "related": [
+   "cn-gold-silver-inlay",
+   "inlay"
+  ],
+  "differs_from": [
+   "against inlay: the whole surface banded and eyed, not lines drawn into a plain ground",
+   "against cn-gold-silver-inlay: grain bands of even width over everything; not broad scrolls ending in hooks"
+  ],
+  "differs_from_zh": [
+   "对金银错：整个面都是纹和眼，不是在光底上画线",
+   "对中国金银错：均匀宽度的木纹铺满；不是收在钩上的宽卷云"
+  ],
+  "typical": [
+   "wedding bands 4-8 mm wide, pendants and cufflinks 15-30 mm; bands 0.3-0.8 mm"
+  ],
+  "typical_zh": [
+   "4–8 毫米宽的婚戒、15–30 毫米的吊坠和袖扣；纹宽 0.3–0.8 毫米"
+  ],
+  "materials": [
+   "silver, copper or red gold, shakudo or shibuichi (dark alloys), palladium; patinated"
+  ],
+  "materials_zh": [
+   "银、紫铜或红金、赤铜或四分一（深色合金）、钯；做旧"
+  ]
+ },
+ "piece": {
+  "metal": "Ag925"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "oval",
+    "thickness": 1.0,
+    "size": 0.95
+   },
+   {
+    "move": "grain",
+    "pitch": 0.42,
+    "width": 0.4,
+    "metal": "18KR",
+    "metal2": "Ag925",
+    "finish2": "oxidised"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "inlay_share",
+    "min": 0.4,
+    "what": "lines set level in the face cover at least 0.4 of it",
+    "what_zh": "齐平的嵌线占 ≥ 0.4"
+   },
+   {
+    "measure": "straight_share",
+    "max": 0.5,
+    "what": "rounded: flat faces at most 0.5",
+    "what_zh": "圆润：平面 ≤ 0.5"
+   },
+   {
+    "measure": "tiers",
+    "max": 1,
+    "what": "at most 1 flat levels",
+    "what_zh": "平台最多 1 层"
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "zaha-hadid",
+ "hash": "d173d8f1ca60cc60",
+ "name": "Zaha Hadid",
+ "name_zh": "扎哈·哈迪德",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit zaha-hadid: 4 of 4 pass\n  pass curved_share 0.992 (at least 0.5) - long curved sweeping surfaces\n  pass tilted_share 0.612 (at least 0.15) - walls leaning in the flow\n  pass cantilever 0.65 (at least 0.6) - bands and canopies cantilevering\n  pass window_ratio 0.132 (at least 0.1) - glass in the bands\n",
+ "seconds": 0.16
+}

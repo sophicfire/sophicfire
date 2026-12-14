@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ExtrudeSrf: an ink-outlined flat face below, pulled up into an orange box; a small ink arrow beside it -->
+  <path d="M2 17 L10.5 13.5 L19 17 L10.5 20.5 Z" fill="#FFFFFF" fill-opacity="0.6" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M2 17 V9 L10.5 5.5 L19 9 V17 L10.5 20.5 Z" fill="#E8762B" fill-opacity="0.35" stroke="#E8762B" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M2 9 L10.5 12.5 L19 9 L10.5 5.5 Z" fill="#E8762B" fill-opacity="0.85" stroke="#E8762B" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M10.5 12.5 V20.5" fill="none" stroke="#E8762B" stroke-width="1.25"/>
+  <path d="M2 17 L10.5 20.5 L19 17" fill="none" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M22 16 V6.5 M20.4 8.1 L22 6.5 L23.6 8.1" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

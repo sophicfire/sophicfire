@@ -1,0 +1,88 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): a jewelry type, seeded for the blind baseline. In our own words; never a copy of a real piece, no brand names or signature models. 66B/66D make it fuller.",
+ "id": "signet",
+ "about": {
+  "name": "Signet ring",
+  "name_zh": "印章戒",
+  "kind": "type",
+  "group": "ring-types",
+  "aliases": [
+   "signet",
+   "seal ring",
+   "印章戒",
+   "图章戒"
+  ],
+  "summary": "A heavy band swelling to a broad flat table on top, no stone.",
+  "summary_zh": "粗的戒臂往上变宽变厚，顶上一块宽的平台面，没有石头。",
+  "features": [
+   "a broad flat table on top",
+   "shoulders swell into it: wide and thick at the top",
+   "no stone"
+  ],
+  "features_zh": [
+   "顶上一块宽的平台面",
+   "肩部鼓起接到台面：顶部又宽又厚",
+   "没有石头"
+  ],
+  "keywords": [
+   "signet",
+   "seal",
+   "印章",
+   "家徽"
+  ],
+  "related": [
+   "solitaire"
+  ],
+  "differs_from": [
+   "against the stone-set rings: no stone; the flat table is the point"
+  ]
+ },
+ "piece": {
+  "on": "ring",
+  "profile": "D",
+  "width": 3.0,
+  "thickness": 1.8,
+  "top_width": 9.0,
+  "top_thickness": 2.6,
+  "metal": "18KY"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "table",
+    "outline": "cushion",
+    "length": 6.2,
+    "width": 5.2,
+    "note": "a cushion table flat on top"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "no stone",
+    "what_zh": "没有石头"
+   },
+   {
+    "measure": "straight_share",
+    "min": 0.3,
+    "what": "the top is mostly one flat table",
+    "what_zh": "顶上大半是一块平面"
+   },
+   {
+    "measure": "depth",
+    "min": 1.6,
+    "what": "a heavy head: thick metal under the table",
+    "what_zh": "戒头厚重"
+   },
+   {
+    "measure": "gem_share",
+    "max": 0,
+    "what": "nothing sparkles on the front",
+    "what_zh": "正面没有宝石"
+   }
+  ]
+ }
+}

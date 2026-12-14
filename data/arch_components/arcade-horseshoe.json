@@ -1,0 +1,107 @@
+{
+  "id": "arcade-horseshoe",
+  "kind": "arcade",
+  "family": "islamic",
+  "name": "Horseshoe arcade",
+  "name_zh": "马蹄拱券廊",
+  "describe": "A horseshoe arcade: arcs running on below their widest point back to the springings, on columns.",
+  "describe_zh": "马蹄拱券廊：圆弧越过最宽处再收回拱脚，立在柱上。",
+  "aliases": [
+    "horseshoe-arcade",
+    "马蹄拱",
+    "马蹄拱券廊"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 300,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "arch": {
+      "type": "choice",
+      "choices": [
+        "semicircular",
+        "equilateral",
+        "lancet",
+        "drop",
+        "segmental",
+        "three-centred",
+        "five-centred",
+        "ogee",
+        "tudor",
+        "horseshoe"
+      ],
+      "default": "horseshoe",
+      "what": "the arch"
+    },
+    "bays": {
+      "type": "integer",
+      "default": 5,
+      "what": "arches"
+    },
+    "span": {
+      "type": "number",
+      "default": 7,
+      "what": "each arch's span"
+    },
+    "pier": {
+      "type": "number",
+      "default": 1.4,
+      "what": "a pier's (or column's) width"
+    },
+    "spring": {
+      "type": "number",
+      "default": 8,
+      "what": "the springing's height"
+    },
+    "rise": {
+      "type": "number",
+      "default": 0,
+      "what": "the arch's rise (0: the type's)"
+    },
+    "depth": {
+      "type": "number",
+      "default": 2,
+      "what": "its thickness"
+    },
+    "support": {
+      "type": "choice",
+      "choices": [
+        "pier",
+        "column"
+      ],
+      "default": "column",
+      "what": "on piers or columns"
+    },
+    "archivolt": {
+      "type": "number",
+      "default": 0.4,
+      "what": "the band round each arch"
+    },
+    "blind": {
+      "type": "boolean",
+      "default": false,
+      "what": "a blind arcade"
+    }
+  },
+  "instance": [
+    "bays"
+  ],
+  "recipe": {
+    "builder": "style.arcade",
+    "args": {
+      "arch": "$arch",
+      "bays": "$bays",
+      "span": "$span",
+      "pier": "$pier",
+      "spring": "$spring",
+      "rise": "$rise",
+      "depth": "$depth",
+      "support": "$support",
+      "archivolt": "$archivolt",
+      "blind": "$blind"
+    }
+  }
+}

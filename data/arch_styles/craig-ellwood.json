@@ -1,0 +1,254 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "craig-ellwood",
+  "parent": "case-study-house",
+  "about": {
+    "name": "Craig Ellwood",
+    "name_zh": "克雷格·埃尔伍德",
+    "aliases": [
+      "Craig Ellwood",
+      "Ellwood",
+      "克雷格·埃尔伍德",
+      "埃尔伍德"
+    ],
+    "period": "1948-1977",
+    "region": "USA (Los Angeles)",
+    "summary": "Precise symmetric steel frames in the manner of Mies, white panels and glass between the bays, a raised floor and a crisp thin roof; at the end a steel bridge building across a ravine.",
+    "summary_zh": "密斯式的精确对称钢框架，开间里是白色板和玻璃，抬起的地面和利落的薄屋顶；最后是一座横跨山谷的钢桥式建筑。",
+    "differs": "A precise symmetric steel frame exposed on every bay, white panels and glass between, the floor raised on a low plinth. Against Koenig the bays are narrow and solid panels alternate with glass; against Mies it is a light house frame, not a tower or a roof plate on clear columns.",
+    "differs_zh": "精确对称的钢框架每一开间都露出来，中间是白板和玻璃，地面架在矮台基上。和柯尼希比，开间窄，实板和玻璃交替；和密斯比，它是轻的住宅框架，不是塔楼，也不是独立柱上的屋面板。",
+    "principles": [
+      "Order first: a regular steel grid, symmetry and the frame drawn clearly on the facade.",
+      "Infill panels and glass set inside the frame, never over it.",
+      "Few, industrial materials, detailed thin and sharp.",
+      "The building as a clear object on its ground: raised, bridged or on a podium."
+    ],
+    "architects": [
+      "Craig Ellwood"
+    ],
+    "keywords": [
+      "craig ellwood",
+      "埃尔伍德",
+      "Case Study House No. 16",
+      "Case Study House No. 17",
+      "Case Study House No. 18",
+      "Art Center College of Design",
+      "艺术中心设计学院"
+    ],
+    "related": [
+      "case-study-house",
+      "mies-van-der-rohe-american",
+      "pierre-koenig"
+    ],
+    "works": [
+      {
+        "name": "Case Study House No. 16",
+        "year": "1953",
+        "place": "Bel Air, Los Angeles",
+        "features": [
+          "A flat steel-framed house with glass and white panels between the bays, a screen wall reaching into the garden"
+        ],
+        "overrides": {
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a steel frame with panels",
+                "mode": "fins",
+                "spacing": 3.0,
+                "depth": 0.25,
+                "width": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Case Study House No. 18",
+        "year": "1958",
+        "place": "Beverly Hills, Los Angeles",
+        "features": [
+          "A steel frame of standard bays and prefabricated panels, white infill and glass alternating in a strict rhythm"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "S=curtain N=punched E=punched W=punched",
+            "window_ratio": 0.5
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a steel frame",
+                "mode": "fins",
+                "spacing": 3.6,
+                "depth": 0.25,
+                "width": 0.12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Art Center College of Design",
+        "year": "1976",
+        "place": "Pasadena, California",
+        "features": [
+          "A long black steel truss building spanning a ravine like a bridge, glass behind the frame"
+        ],
+        "overrides": {
+          "site": {
+            "grounding": "pilotis",
+            "terrain": "slope"
+          },
+          "massing": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "storeys": 1,
+                "depth": 0
+              }
+            ]
+          },
+          "materials": {
+            "frame": {
+              "name": "black steel",
+              "colour": "#1f2022"
+            }
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.75
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pilotis",
+                "name": "a bridge over the ravine on a truss",
+                "storeys": 1,
+                "depth": 0.5
+              },
+              {
+                "op": "vertical_ribs",
+                "name": "a black steel frame",
+                "mode": "fins",
+                "spacing": 6.0,
+                "depth": 0.4,
+                "width": 0.2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs on Craig Ellwood (principles only)",
+      "Histories of the Case Study House programme and of Arts & Architecture magazine, 1945-1966 (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "bay_rule": "equal"
+  },
+  "composition": {
+    "window": "S=curtain N=punched E=curtain W=punched",
+    "window_ratio": 0.6,
+    "symmetry": true,
+    "vertical_align": true,
+    "corners": "solid"
+  },
+  "elements": {
+    "canopy": 1.8,
+    "_gaps": [
+      "a steel truss spanning as a bridge"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0,
+    "overhang": 0.6,
+    "fascia": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "white panels",
+      "colour": "#f1f0ec"
+    },
+    "frame": {
+      "name": "black steel",
+      "colour": "#1f2022"
+    },
+    "metal": {
+      "name": "black steel",
+      "colour": "#1f2022"
+    },
+    "roof": {
+      "name": "roof",
+      "colour": "#d8d5cd"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#cbc6bc"
+    },
+    "prompt": "a crisp symmetric black steel frame house with white panels and glass, a flat thin roof, a lawn and a reflecting pool, clear California light"
+  },
+  "site": {"grounding": "plinth", "plinth_height": 0.6, "plinth_margin": 1.2},
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "lattice_share",
+        "min": 0.05,
+        "what": "the steel frame shown on every bay",
+        "what_zh": "每开间露出钢框"
+      },
+      {
+        "measure": "plinth_height",
+        "min": 0.4,
+        "what": "a raised floor",
+        "what_zh": "架高的地面"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.35,
+        "max": 0.7,
+        "what": "glass and white panels alternating",
+        "what_zh": "玻璃和白板交替"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.05,
+        "what": "symmetric and orthogonal",
+        "what_zh": "对称、正交"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "vertical_ribs",
+        "name": "an exposed steel frame on every bay",
+        "mode": "fins",
+        "spacing": 3.6,
+        "depth": 0.25,
+        "width": 0.12
+      },
+      {
+        "op": "floor_ledges",
+        "name": "a crisp thin roof edge",
+        "depth": 0.6,
+        "thickness": 0.2,
+        "levels": "top"
+      },
+      {
+        "op": "formwork_grid",
+        "name": "white panel joints between the steel",
+        "panel_size": [
+          1.2,
+          2.4
+        ],
+        "joints": true,
+        "ties": false
+      }
+    ]
+  }
+}

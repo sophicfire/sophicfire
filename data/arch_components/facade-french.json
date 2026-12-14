@@ -1,0 +1,57 @@
+{
+  "id": "facade-french",
+  "kind": "window",
+  "name": "French window (facade)",
+  "name_zh": "落地窗（立面）",
+  "describe": "Building Rules' French windows: floor-to-lintel glazed doors, on balcony bays too.",
+  "describe_zh": "规则建筑的落地窗：从地到过梁的玻璃门窗，阳台开间也用。",
+  "params": {
+    "reveal": {
+      "type": "length",
+      "default": 120,
+      "what": "the frame set back from the wall's face",
+      "what_zh": "框退进墙面的深度",
+      "min": 0
+    },
+    "frame_depth": {
+      "type": "length",
+      "default": 80,
+      "what": "frame depth",
+      "what_zh": "框深",
+      "min": 1
+    },
+    "frame_width": {
+      "type": "length",
+      "default": 70,
+      "what": "frame width",
+      "what_zh": "框宽",
+      "min": 1
+    },
+    "mullion": {
+      "type": "length",
+      "default": 60,
+      "what": "mullions and transoms",
+      "what_zh": "竖梃和横档宽",
+      "min": 1
+    },
+    "pane_width": {
+      "type": "length",
+      "default": 800,
+      "what": "panes about this wide",
+      "what_zh": "玻璃大约这么宽",
+      "min": 100
+    }
+  },
+  "instance": [],
+  "recipe": {
+    "builder": "facade.opening",
+    "args": {
+      "layout": "french",
+      "reveal": "$reveal",
+      "frame_depth": "$frame_depth",
+      "frame_width": "$frame_width",
+      "mullion": "$mullion",
+      "pane_width": "$pane_width"
+    }
+  }
+}

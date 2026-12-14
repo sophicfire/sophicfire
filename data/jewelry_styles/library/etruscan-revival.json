@@ -1,0 +1,162 @@
+{
+ "_note": "Card 66D (docs/commands/batch66_jewelry_language.md): a jewelry style of the style library (periods, regions, designers). In our own words; designers, makers and traditions are references only (the principles and methods they spoke or wrote about publicly), never a copy of a piece; no brand or house names, no signature designs.",
+ "id": "etruscan-revival",
+ "parent": "granulation",
+ "about": {
+  "name": "Etruscan revival",
+  "name_zh": "伊特鲁里亚复兴",
+  "kind": "style",
+  "fabrication": "hand",
+  "group": "periods",
+  "period": "1840-1890",
+  "region": "Italy, Britain, France",
+  "aliases": [
+   "etruscan revival",
+   "archaeological revival",
+   "archaeological style",
+   "伊特鲁里亚复兴",
+   "考古复兴"
+  ],
+  "summary": "Victorian archaeology in gold: lines of tiny granules along every edge, rope-twisted wire borders, a few round bosses and little amphora drops hanging below; matt rich yellow, almost no stones.",
+  "summary_zh": "维多利亚时期对古代金工的模仿：每道边上一排细金珠，绳纹绞丝边，几个圆鼓包，下面挂小的双耳瓶坠；浓黄哑光，几乎没有石头。",
+  "features": [
+   "granules in single lines tracing the edges and the motifs, not filling fields",
+   "rope-twisted wire borders, often two side by side",
+   "little amphora drops on loops hanging along the bottom",
+   "round bosses or a rosette at the middle, no faceted stone"
+  ],
+  "features_zh": [
+   "细金珠排成单行沿着边和纹样走，不铺满",
+   "绳纹绞丝边，常常两道并排",
+   "底边挂一排小的双耳瓶坠",
+   "中间是圆鼓包或一朵小花，没有刻面石"
+  ],
+  "principles": [
+   "Copy the ancients' method, not their pieces: granules fused in lines, twisted wire, hollow sheet forms.",
+   "Rich high-carat gold with a soft matt bloom; ornament is in the gold, not in stones."
+  ],
+  "principles_zh": [
+   "学古人的做法，不抄古人的件：成行熔接的金珠、绞丝、空心的片形。",
+   "高成色的金，柔和的哑光；装饰在金上，不在石头上。"
+  ],
+  "references": [
+   "Mid-nineteenth-century archaeological revival goldwork in Rome, London and Paris (period reference)"
+  ],
+  "keywords": [
+   "etruscan",
+   "archaeological",
+   "granulation",
+   "rope",
+   "amphora",
+   "revival",
+   "伊特鲁里亚",
+   "考古",
+   "炸珠"
+  ],
+  "related": [
+   "granulation",
+   "victorian",
+   "georgian"
+  ],
+  "differs_from": [
+   "against granulation: granules in single lines along edges with rope borders and hanging amphorae, not dense triangles and fields",
+   "against victorian: no stone cluster, the ornament is wire and grain",
+   "against cn-fine-filigree: a solid sheet ground under the wire and grain, not an open lattice of coils"
+  ],
+  "differs_from_zh": [
+   "对炸珠：金珠单行沿边、配绳纹边和挂坠的双耳瓶，不是成片的三角和满铺",
+   "对维多利亚：没有群镶石，装饰是丝和珠",
+   "对累丝：丝和珠下面有实心底片，不是通透的卷丝网格"
+  ],
+  "typical": [
+   "round or shield-shaped pendants 20-35 mm with a fringe of drops, bead-and-rope bracelets, disc earrings; granules 0.3-0.6 mm, rope 0.8-1.2 mm"
+  ],
+  "typical_zh": [
+   "20–35 毫米的圆形或盾形吊坠带一排坠、珠和绳纹的手镯、圆片耳饰；金珠 0.3–0.6 毫米，绳纹 0.8–1.2 毫米"
+  ],
+  "materials": [
+   "22K yellow gold, matt (bloomed) finish; occasionally a cabochon garnet or a carved stone"
+  ],
+  "materials_zh": [
+   "22K 黄金，哑光（喷砂般的柔光）；偶尔一颗石榴石蛋面或雕石"
+  ]
+ },
+ "piece": {
+  "metal": "22K"
+ },
+ "build": {
+  "moves": [
+   {
+    "move": "plate",
+    "outline": "round",
+    "thickness": 0.8,
+    "size": 0.95
+   },
+   {
+    "move": "centre",
+    "cut": "Oval",
+    "share": 0.26,
+    "setting": "bezel",
+    "rise": 0.08,
+    "stone": "Garnet"
+   },
+   {
+    "move": "grain_lines",
+    "pattern": "rope",
+    "wire": 0.5,
+    "note": "a rope border of twisted wire"
+   },
+   {
+    "move": "grain_lines",
+    "pattern": "rings",
+    "bead": 0.42,
+    "note": "granules in single lines, not fields"
+   },
+   {
+    "move": "grain_lines",
+    "pattern": "edge",
+    "bead": 0.38
+   },
+   {
+    "move": "fringe",
+    "hang": "amphora",
+    "count": 7,
+    "size": 2.2,
+    "across": 0.75,
+    "on": [
+     "pendant",
+     "earrings",
+     "bangle"
+    ]
+   },
+   {
+    "move": "finish",
+    "finish": "matte",
+    "parts": "plate",
+    "note": "the bloomed matt gold of the revival"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "max": 1,
+    "what": "at most 1 stones",
+    "what_zh": "最多 1 颗石头"
+   },
+   {
+    "measure": "bezels",
+    "min": 1,
+    "what": "at least 1 rims of metal round stones (cups, collars)",
+    "what_zh": "至少 1 个围住石头的金属边（杯、领）"
+   },
+   {
+    "measure": "gem_share",
+    "max": 0.07,
+    "what": "stones cover at most 0.07 of the front",
+    "what_zh": "石头占正面 ≤ 0.07"
+   }
+  ]
+ }
+}

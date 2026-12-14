@@ -1,0 +1,74 @@
+{
+ "id": "a_param_09_flat_panel_roof",
+ "judgement": true,
+ "required_tools": [
+  "nodes"
+ ],
+ "prompt": "With nodes: a saddle roof surface 30000 x 18000 in plan whose one corner rises 4000, divided into 20 x 12 flat (planar) four-sided panels with a 20 joint between them; bake the panels only (each a separate flat panel). Keep the panel counts on sliders named u_count and v_count.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": [
+   240,
+   240
+  ],
+  "panels": [
+   {
+    "label": "240 flat quad panels",
+    "of": {
+     "kind": "Brep"
+    },
+    "count": 240,
+    "corners": 4,
+    "warp": [
+     0,
+     1
+    ],
+    "side": [
+     1300,
+     1800
+    ]
+   }
+  ],
+  "graph": [
+   {
+    "label": "u_count 20",
+    "node": "u_count",
+    "value": [
+     19.5,
+     20.5
+    ]
+   },
+   {
+    "label": "v_count 12",
+    "node": "v_count",
+    "value": [
+     11.5,
+     12.5
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "template",
+    "name": "surface_panels",
+    "params": {
+     "u_count": 20,
+     "v_count": 12,
+     "mode": 1
+    },
+    "bake": true
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder parametric tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

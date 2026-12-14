@@ -1,0 +1,15 @@
+{
+ "id": "charles-and-ray-eames",
+ "hash": "bbe0714b9354fcec",
+ "name": "Charles and Ray Eames",
+ "name_zh": "查尔斯和蕾·伊姆斯",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "eave_overhang: 1.2, allows at most 0.3 (0.9 over)"
+ ],
+ "fit": "style_fit charles-and-ray-eames: 3 of 4 pass\n  pass lattice_share 0.625 (at least 0.3) - a dense grid of sash bars\n  pass window_ratio 0.468 (at least 0.35, at most 0.7) - glass and panels in the grid\n  FAIL eave_overhang 1.2 (at most 0.3) - no overhang; 1.2, allows at most 0.3 (0.9 over)\n  pass roof_pitch 0 (at most 2) - a flat roof\n",
+ "seconds": 0.01
+}

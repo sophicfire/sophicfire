@@ -1,0 +1,15 @@
+{
+ "id": "herzog-de-meuron",
+ "hash": "dc28d675c77c659e",
+ "name": "Herzog & de Meuron",
+ "name_zh": "赫尔佐格和德梅隆",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "lattice_share: 0.296, needs at least 0.4 (0.104 short)"
+ ],
+ "fit": "style_fit herzog-de-meuron: 3 of 4 pass\n  FAIL lattice_share 0.296 (at least 0.4) - a patterned skin wraps the whole; 0.296, needs at least 0.4 (0.104 short)\n  pass eave_overhang 0 (at most 0.15) - no eaves: roof and wall one material\n  pass opening_density 4.43 (at least 2) - the openings repeat as a pattern\n  pass window_ratio 0.424 (at least 0.1, at most 0.5) - openings neither scarce nor all glass\n",
+ "seconds": 0.01
+}

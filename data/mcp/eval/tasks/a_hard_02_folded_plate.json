@@ -1,0 +1,101 @@
+{
+ "id": "a_hard_02_folded_plate",
+ "judgement": true,
+ "prompt": "A folded-plate roof: one closed solid of constant thickness about 200, spanning 18000 along X (x 0..18000) and folded across Y into at least 6 flat plates (ridges and valleys running along X, a zigzag in section), covering y 0..18000, the plates sloping 25 to 35 degrees, alternately up and down, all between z 4000 and 7000.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "folded plate roof",
+    "kind": "Brep",
+    "closed": true,
+    "size_range": [
+     [
+      17999,
+      18001
+     ],
+     [
+      17999,
+      18001
+     ],
+     [
+      null,
+      null
+     ]
+    ],
+    "tol": 1,
+    "min_range": [
+     [
+      -0.5,
+      0.5
+     ],
+     [
+      -0.5,
+      0.5
+     ],
+     [
+      4000,
+      null
+     ]
+    ],
+    "max_range": [
+     null,
+     null,
+     [
+      null,
+      7000
+     ]
+    ],
+    "has_faces": [
+     {
+      "label": "upper faces looking south at 25-35 degrees",
+      "type": "plane",
+      "pitch": [
+       25,
+       35
+      ],
+      "facing": "S",
+      "count": [
+       3,
+       null
+      ]
+     },
+     {
+      "label": "upper faces looking north at 25-35 degrees",
+      "type": "plane",
+      "pitch": [
+       25,
+       35
+      ],
+      "facing": "N",
+      "count": [
+       3,
+       null
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 0,0,4200 0,3000,5932.0508 0,6000,4200 0,9000,5932.0508 0,12000,4200 0,15000,5932.0508 0,18000,4200 0,18000,4000 0,15000,5732.0508 0,12000,4000 0,9000,5732.0508 0,6000,4000 0,3000,5732.0508 0,0,4000 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 18000"
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

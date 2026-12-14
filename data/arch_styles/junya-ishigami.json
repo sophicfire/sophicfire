@@ -1,0 +1,268 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "junya-ishigami",
+  "parent": "minimalism",
+  "about": {
+    "name": "Junya Ishigami",
+    "name_zh": "石上纯也",
+    "aliases": [
+      "Ishigami",
+      "Ishigami Junya",
+      "junya.ishigami+associates",
+      "石上"
+    ],
+    "period": "2004-present",
+    "region": "Japan, Europe",
+    "summary": "Extremely thin roofs and slabs carried by a forest of very slender white columns, glass all round; or the reverse, a heavy landscape roof; architecture as weather and landscape.",
+    "summary_zh": "极薄的屋顶和楼板，由一片极细的白色柱林撑起，四周全是玻璃；或者反过来，一片沉重的地景屋顶；建筑像天气和风景。",
+    "principles": [
+      "Make architecture as thin and light as possible until it approaches air and weather.",
+      "Many slender columns placed irregularly make a space like a forest, with varied densities.",
+      "Think at the scale of clouds, landscapes and plants rather than rooms.",
+      "Free architecture from its conventions: every project begins its rules anew."
+    ],
+    "architects": [
+      "Junya Ishigami"
+    ],
+    "keywords": [
+      "junya ishigami",
+      "石上纯也",
+      "freeing architecture",
+      "自由的建筑",
+      "KAIT Workshop",
+      "神奈川工科大学工房",
+      "forest of columns",
+      "细柱森林"
+    ],
+    "related": [
+      "minimalism",
+      "sou-fujimoto"
+    ],
+    "works": [
+      {
+        "name": "KAIT Workshop",
+        "year": "2008",
+        "place": "Atsugi",
+        "features": [
+          "A single-storey glass box with hundreds of thin white columns of different shapes placed like trees"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "all",
+            "colonnade_depth": 0.5,
+            "column": 0.2
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a very thin roof on a forest of columns",
+                "overhang": 0.3,
+                "thickness": 0.1,
+                "column": 0.12,
+                "spacing": 1.5
+              },
+              {
+                "op": "atrium",
+                "name": "an open hall to the sky",
+                "size": 0.25,
+                "optional": true
+              },
+              {
+                "op": "floor_ledges",
+                "name": "paper-thin floor plates",
+                "depth": 0.4,
+                "thickness": 0.08
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "KAIT Plaza",
+        "year": "2020",
+        "place": "Atsugi",
+        "features": [
+          "One very thin steel plate roof sagging over a large sunk hall, pierced by many rectangular openings to the sky"
+        ]
+      },
+      {
+        "name": "Serpentine Pavilion 2019",
+        "year": "2019",
+        "place": "London",
+        "features": [
+          "A low canopy of slate pieces on thin columns, rising like a hill from the lawn"
+        ],
+        "overrides": {
+          "roof": {
+            "type": "gable",
+            "pitch": 15,
+            "overhang": 3.0
+          },
+          "materials": {
+            "roof": {
+              "name": "slate",
+              "colour": "#3b3d40"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "thin_roof_slab",
+                "name": "a very thin roof on a forest of columns",
+                "overhang": 0.3,
+                "thickness": 0.1,
+                "column": 0.12,
+                "spacing": 1.5
+              },
+              {
+                "op": "atrium",
+                "name": "an open hall to the sky",
+                "size": 0.25,
+                "optional": true
+              },
+              {
+                "op": "floor_ledges",
+                "name": "paper-thin floor plates",
+                "depth": 0.4,
+                "thickness": 0.08
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "House and Restaurant",
+        "year": "2022",
+        "place": "Ube",
+        "features": [
+          "Concrete poured into holes dug in the ground and then excavated, leaving cave-like rooms with earth marks"
+        ]
+      }
+    ],
+    "sources": [
+      "Monographs, interviews and the architect's own published statements on the work (principles only)",
+      "General histories of contemporary architecture"
+    ],
+    "differs": "A square glass box with a forest of very thin columns set close and a paper-thin roof; SANAA rounds the plan and uses only a few columns, Sou Fujimoto stacks and steps open frames.",
+    "differs_zh": "方的玻璃盒子，里面密密的一片极细的柱子，屋顶薄得像纸；SANAA 是圆角平面、只有很少的柱子，藤本壮介是叠起来、退台的开敞框架。"
+  },
+  "proportion": {
+    "bay": 4.0,
+    "ground_height": 5.0,
+    "typical_height": 4.0,
+    "top_height": 4.0,
+    "slab": 0.08
+  },
+  "composition": {
+    "window": "curtain",
+    "window_ratio": 0.92,
+    "corners": "window",
+    "ends": "none"
+  },
+  "elements": {
+    "column": 0.2,
+    "list": [
+      "skylight"
+    ],
+    "_gaps": [
+      "forest of very thin irregularly placed columns",
+      "sagging thin steel plate roof",
+      "landscape roofs and cave rooms"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0
+  },
+  "materials": {
+    "wall": {
+      "name": "white steel and glass",
+      "colour": "#f4f4f2"
+    },
+    "column": {
+      "name": "thin white steel",
+      "colour": "#f6f6f4"
+    },
+    "slab": {
+      "name": "thin white steel plate",
+      "colour": "#f2f2ef"
+    },
+    "frame": {
+      "name": "white steel",
+      "colour": "#eeeeec"
+    },
+    "glass": {
+      "name": "very clear glass",
+      "colour": "#4d5d64",
+      "transparency": 0.15
+    },
+    "roof": {
+      "name": "thin white steel plate roof",
+      "colour": "#e3e3df"
+    },
+    "prompt": "an almost invisible glass pavilion with a paper-thin white roof on a forest of hair-thin columns, trees and lawn seen through, soft white light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "columns",
+        "min": 20,
+        "what": "a forest of thin columns",
+        "what_zh": "一片细柱的树林"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.75,
+        "what": "glass all round",
+        "what_zh": "四面玻璃"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "a paper-thin flat roof",
+        "what_zh": "薄如纸的平屋顶"
+      },
+      {
+        "measure": "storeys",
+        "max": 2,
+        "what": "one or two storeys",
+        "what_zh": "一两层"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 1,
+    "storeys_min": 1,
+    "storeys_max": 2,
+    "size_min": 10,
+    "size_max": 60,
+    "what": "a low glass hall of one or two storeys",
+    "what_zh": "一两层的低矮玻璃大厅"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "thin_roof_slab",
+        "name": "a very thin roof on a forest of columns",
+        "overhang": 0.3,
+        "thickness": 0.1,
+        "column": 0.12,
+        "spacing": 1.5
+      },
+      {
+        "op": "atrium",
+        "name": "an open hall to the sky",
+        "size": 0.25,
+        "optional": true
+      },
+      {
+        "op": "floor_ledges",
+        "name": "paper-thin floor plates",
+        "depth": 0.4,
+        "thickness": 0.08
+      }
+    ]
+  }
+}

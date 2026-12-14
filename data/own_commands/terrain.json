@@ -1,0 +1,39 @@
+{
+  "_note": "docs/commands/terrain.md (batch 15): DNURBS's own terrain commands. A Terrain tab after Mesh Tools, and Mesh > Terrain (tools/registry/build_registry.py: toolbar_tabs, menus with \"parent\").",
+  "commands": [
+    {"id": "terrain.terrain", "name": "Terrain", "status": "done"},
+    {"id": "terrain.from_heightmap", "name": "TerrainFromHeightmap", "status": "done"},
+    {"id": "terrain.from_contours", "name": "TerrainFromContours", "status": "done"},
+    {"id": "terrain.from_points", "name": "TerrainFromPoints", "status": "done"},
+    {"id": "terrain.sculpt", "name": "TerrainSculpt", "status": "done"},
+    {"id": "terrain.flatten_to_curve", "name": "TerrainFlatten", "status": "done"},
+    {"id": "terrain.paint", "name": "TerrainPaint", "status": "done"},
+    {"id": "terrain.to_mesh", "name": "TerrainToMesh", "status": "done"}
+  ],
+  "menus": [
+    {"id": "menu.terrain", "label": "Terrain", "parent": "menu.mesh", "separator_before": true, "items": [
+      {"name": "Terrain", "label": "Terrain"},
+      {"name": "TerrainFromHeightmap", "label": "From Heightmap..."},
+      {"name": "TerrainFromContours", "label": "From Contours"},
+      {"name": "TerrainFromPoints", "label": "From Points"},
+      {"separator": true},
+      {"name": "TerrainSculpt", "label": "Sculpt"},
+      {"name": "TerrainFlatten", "label": "Flatten to Curve"},
+      {"name": "TerrainPaint", "label": "Paint"},
+      {"separator": true},
+      {"name": "TerrainToMesh", "label": "To Mesh"}
+    ]}
+  ],
+  "toolbar_tabs": [
+    {"id": "tb.terrain", "label": "Terrain", "after": "tb.mesh_tools", "buttons": [
+      {"name": "Terrain", "label": "Terrain: a flat piece of ground"},
+      {"name": "TerrainFromHeightmap", "label": "Terrain from a heightmap picture"},
+      {"name": "TerrainFromContours", "label": "Terrain from contour curves"},
+      {"name": "TerrainFromPoints", "label": "Terrain from survey points"},
+      {"name": "TerrainSculpt", "label": "Sculpt the terrain (Raise, Lower, Smooth, Flatten, Level, Noise; Shift reverses, [ ] size)"},
+      {"name": "TerrainFlatten", "label": "Flatten the terrain to a curve (a pad or a road)"},
+      {"name": "TerrainPaint", "label": "Paint the terrain (grass, soil, road, water; display colours only)"},
+      {"name": "TerrainToMesh", "label": "Terrain to a plain mesh"}
+    ]}
+  ]
+}

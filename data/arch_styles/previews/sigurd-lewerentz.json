@@ -1,0 +1,17 @@
+{
+ "id": "sigurd-lewerentz",
+ "hash": "1e2e30a77a5b15c6",
+ "name": "Sigurd Lewerentz",
+ "name_zh": "西格德·莱韦伦茨",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 5,
+ "misses": [
+  "window_ratio: 0.102, allows at most 0.08 (0.0225 over)",
+  "opening_density: 5.73, allows at most 1 (4.73 over)",
+  "reveal_depth: 0.12, allows at most 0.1 (0.02 over)"
+ ],
+ "fit": "style_fit sigurd-lewerentz: 2 of 5 pass\n  FAIL window_ratio 0.102 (at most 0.08) - almost no openings; 0.102, allows at most 0.08 (0.0225 over)\n  FAIL opening_density 5.73 (at most 1) - very few small windows; 5.73, allows at most 1 (4.73 over)\n  FAIL reveal_depth 0.12 (at most 0.1) - the glass set on the outer face; 0.12, allows at most 0.1 (0.02 over)\n  pass wall_thickness 0.6 (at least 0.5) - heavy brick walls\n  pass roof_pitch 0 (at most 3) - a low flat top\n",
+ "seconds": 0.02
+}

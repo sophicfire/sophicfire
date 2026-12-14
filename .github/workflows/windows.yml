@@ -1,0 +1,174 @@
+# Copyright (c) 2026 Wendong Wang
+# SPDX-License-Identifier: MPL-2.0
+# The Windows build (docs/commands/release.md, "Windows"): started by hand, or by a push to a trial/ branch. With the
+# repository variable REUSE_RUN set to a run's number, that run's programs are taken instead of building them again: for
+# work on the packaging and the checks alone.
+name: windows
+on:
+  workflow_dispatch:
+  push:
+    branches: ['trial/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  QT_VERSION: 6.8.3
+  OCCT_VERSION: 7.9.3
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with: {submodules: recursive, fetch-depth: 1}
+      - id: deps
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            C:/deps/qt
+            C:/deps/occt
+          key: deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-1
+      - if: steps.deps.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          python -m pip install -q aqtinstall
+          python -m aqt install-qt windows desktop $QT_VERSION win64_msvc2022_64 -O C:/deps/qt
+          curl -sSfL -o occt.zip https://github.com/Open-Cascade-SAS/OCCT/releases/download/V7_9_3/opencascade-7.9.3-vc14-64-combined.zip
+          mkdir -p C:/deps/occt && 7z x -y -oC:/deps/occt occt.zip > /dev/null
+          rm -rf C:/deps/occt/3rdparty-vc14-64/{ffmpeg,vtk,qt,doxygen,draco,freeimage,angle,gl2ps,tcltk,openvr}*
+          ls C:/deps/occt C:/deps/occt/3rdparty-vc14-64
+          find C:/deps/occt -iname 'OpenCASCADEConfig.cmake' -o -iname 'tbb12.dll' -o -iname 'jemalloc.dll' -o -iname 'LICENSE_LGPL*'
+      - if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            C:/deps/qt
+            C:/deps/occt
+          key: deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-1
+      - if: vars.REUSE_RUN == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: C:/sccache
+          key: sccache-${{ github.run_id }}
+          restore-keys: sccache-
+      - name: Configure and build
+        if: vars.REUSE_RUN == ''
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          choco install sccache -y --no-progress > nul
+          mkdir C:\sccache 2> nul
+          set PATH=%PATH%;C:\ProgramData\chocolatey\bin
+          set SCCACHE_DIR=C:/sccache
+          set SCCACHE_CACHE_SIZE=3G
+          set SCCACHE_IDLE_TIMEOUT=0
+          clang-cl --version
+          for /f "delims=" %%i in ('dir /s /b C:\deps\occt\OpenCASCADEConfig.cmake') do set OCCT_CFG=%%~dpi
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER_LAUNCHER=sccache -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON -DCMAKE_AUTOGEN_ORIGIN_DEPENDS=OFF -DCMAKE_PREFIX_PATH=C:/deps/qt/%QT_VERSION%/msvc2022_64 -DOpenCASCADE_DIR="%OCCT_CFG:\=/%" || exit /b 1
+          for /f "delims=" %%i in ('dir /s /b C:\deps\occt\TKernel.dll C:\deps\occt\tbb12.dll C:\deps\occt\jemalloc.dll') do call set "PATH=%%PATH%%;%%~dpi"
+          set PATH=%PATH%;C:\deps\qt\%QT_VERSION%\msvc2022_64\bin
+          cmake --build build --target dnurbs dnurbs_tests dnurbs_occt_tests dnurbs_code_tests -- -k 0 > build.log 2>&1
+          set RC=%ERRORLEVEL%
+          sccache --show-stats
+          sccache --stop-server
+          exit /b %RC%
+      - if: always()
+        shell: bash
+        run: |
+          [ -f build.log ] || exit 0
+          grep -E "error:|error LNK|undefined symbol|lld-link: error|fatal error|FAILED:" build.log | sort | uniq -c | sort -rn | head -150 || true
+          tail -5 build.log || true
+      - if: always() && vars.REUSE_RUN == ''
+        uses: actions/cache/save@v4
+        with:
+          path: C:/sccache
+          key: sccache-${{ github.run_id }}
+      - if: vars.REUSE_RUN == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: built
+          path: |
+            build/*.exe
+            build/*_tests.map
+            build/nodepacks/**/*.dll
+            build/nodepacks/**/*.json
+            build/test_nodepacks/**/*.dll
+          retention-days: 10
+      - if: vars.REUSE_RUN != ''
+        uses: actions/download-artifact@v4
+        with: {name: built, path: build, run-id: "${{ vars.REUSE_RUN }}", github-token: "${{ github.token }}"}
+      - name: Package
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          curl -sSfL -o jemalloc-COPYING.txt https://raw.githubusercontent.com/jemalloc/jemalloc/5.3.0/COPYING || exit /b 1
+          python tools/release/package_windows.py --build build --qt C:/deps/qt/%QT_VERSION%/msvc2022_64 --occt C:/deps/occt --jemalloc-licence jemalloc-COPYING.txt --out dist || exit /b 1
+      - uses: actions/upload-artifact@v4
+        with: {name: package, path: "dist/Sophicfire-*windows-x64.*", retention-days: 10, compression-level: 0}
+      - name: Mesa, to draw without a graphics card (for the checks only)
+        shell: bash
+        run: |
+          curl -sSfL -o mesa.7z https://github.com/pal1000/mesa-dist-win/releases/download/24.3.4/mesa3d-24.3.4-release-msvc.7z
+          7z x -y -omesa mesa.7z > /dev/null
+          mkdir -p C:/mesa && cp mesa/x64/*.dll C:/mesa/ && mv C:/mesa/opengl32.dll C:/mesa/opengl32sw.dll  # the name Qt looks for, and all it needs
+          ls -l C:/mesa
+          for f in opengl32sw libgallium_wgl; do echo "$f needs:"; objdump -p C:/mesa/$f.dll | grep "DLL Name" || true; done
+      - name: Try the package
+        shell: cmd
+        run: |
+          powershell -Command "Set-DisplayResolution -Width 1920 -Height 1080 -Force"
+          python -X utf8 tools/release/smoke_test_windows.py dist/Sophicfire-0.1.0-windows-x64.zip --shots shots --gl C:/mesa
+      - name: Try the installer
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem dist/Sophicfire-*-windows-x64.exe).FullName; $to = "C:/sf-installed"
+          $p = Start-Process $exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$to","/LOG=C:/sf-install.log" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content C:/sf-install.log -Tail 30; throw "the installer ended with $($p.ExitCode)" }
+          Expand-Archive (Get-ChildItem dist/Sophicfire-*-windows-x64.zip).FullName C:/sf-zip
+          $root = (Resolve-Path C:/sf-zip/Sophicfire).Path; $n = 0
+          foreach ($f in Get-ChildItem $root -Recurse -File) {
+            $there = Join-Path $to $f.FullName.Substring($root.Length)
+            if (-not (Test-Path -LiteralPath $there) -or (Get-FileHash -LiteralPath $there).Hash -ne (Get-FileHash -LiteralPath $f.FullName).Hash) { throw "not installed as in the zip: $there" }
+            $n++
+          }
+          "installed: $n files, all as in the zip"
+          $link = Get-ChildItem ([Environment]::GetFolderPath('Programs')), ([Environment]::GetFolderPath('CommonPrograms')) -Recurse -Filter Sophicfire.lnk
+          if (-not $link) { throw "no entry in the Start menu" }
+          Start-Process "$to/unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path "$to/Sophicfire.exe"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$to/Sophicfire.exe") { throw "still there after uninstalling" }
+          "in the Start menu; uninstalls"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: shots, path: shots, retention-days: 5, if-no-files-found: ignore}
+      - name: Cut timings (beside the Mac's)
+        if: "!cancelled()"
+        shell: bash
+        run: |
+          export PATH="/c/deps/qt/$QT_VERSION/msvc2022_64/bin:$PATH"
+          for d in $(find C:/deps/occt -iname 'TKernel.dll' -o -iname 'tbb12.dll' -o -iname 'jemalloc.dll'); do export PATH="$(cygpath -u "$(dirname "$d")"):$PATH"; done
+          for t in dcut3_coarse_preview_speed dcut4_speed dcut_13_speed_twenty_cuts dcut4_loop; do timeout 600 build/dnurbs_tests.exe $t 2>&1 | grep -aE "ms|FAIL" || true; done
+          DNURBS_CUT_TIMING=1 timeout 900 build/dnurbs_occt_tests.exe occt_dcut_copies_timing 2>&1 | grep -aE "ms|FAIL|memo" || true
+      - name: Core tests
+        if: "!cancelled() && vars.REUSE_RUN == ''"
+        shell: bash
+        run: |
+          mkdir -p C:/tmp D:/tmp
+          export PATH="/c/deps/qt/$QT_VERSION/msvc2022_64/bin:$PATH"
+          for d in $(find C:/deps/occt -iname 'TKernel.dll' -o -iname 'tbb12.dll' -o -iname 'jemalloc.dll'); do export PATH="$(cygpath -u "$(dirname "$d")"):$PATH"; done
+          rc=0
+          python -X utf8 tests/windows/run_tests.py build/dnurbs_tests.exe --skip tests/windows/skip.txt --limit 2700 || rc=1
+          python -X utf8 tests/windows/run_tests.py build/dnurbs_occt_tests.exe --skip tests/windows/skip.txt --limit 900 || rc=1
+          timeout 900 build/dnurbs_code_tests.exe > dnurbs_code_tests.log 2>&1 || rc=1
+          grep -a "FAIL" dnurbs_code_tests.log | head -60 || true; tail -n 4 dnurbs_code_tests.log
+          exit $rc
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: test-logs, path: "*_tests.log", retention-days: 5, if-no-files-found: ignore}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: build-log, path: build.log, retention-days: 5, if-no-files-found: ignore}

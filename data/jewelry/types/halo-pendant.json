@@ -1,0 +1,99 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "halo-pendant",
+ "family": "pendant",
+ "group": "close-relatives",
+ "about": {
+  "name": "Halo pendant",
+  "name_zh": "光环吊坠",
+  "summary": "A centre stone ringed by a halo of small stones, hanging from a bail.",
+  "summary_zh": "一颗主石周围一圈小石，挂在扣上。",
+  "features": [
+   "a ring of small stones round the centre",
+   "one centre stone",
+   "a bail above"
+  ],
+  "features_zh": [
+   "主石周围一圈小石",
+   "一颗主石",
+   "上面一个扣"
+  ],
+  "aliases": [
+   "光环吊坠"
+  ],
+  "differs_from": [
+   "against a solitaire pendant: the ring of small stones",
+   "against a cluster: the ring stones are small"
+  ]
+ },
+ "params": {
+  "metal": "18KW",
+  "chain": 1.6,
+  "centre": 6.0,
+  "cut": "Round",
+  "halo_ratio": 0.22
+ },
+ "parts": [
+  {
+   "part": "centre",
+   "kind": "move",
+   "made_by": "Gem, Prongs",
+   "move": {
+    "move": "centre",
+    "size": "$centre",
+    "cut": "$cut",
+    "setting": "prongs",
+    "prongs": 4,
+    "rise": 0.3,
+    "head": "basket"
+   },
+   "relation": "the centre on claws"
+  },
+  {
+   "part": "halo",
+   "kind": "move",
+   "made_by": "GemsOnCurve, Prongs (shared beads)",
+   "move": {
+    "move": "halo",
+    "ratio": "$halo_ratio",
+    "gap": 0.12
+   },
+   "relation": "small stones a fifth of the centre round it"
+  },
+  {
+   "part": "bail",
+   "kind": "bail",
+   "made_by": "(torus) + jump ring",
+   "relation": "a bail above the halo"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "halo_stones",
+    "min": 10,
+    "what": "a ring of ten or more small stones",
+    "what_zh": "一圈十颗以上的小石"
+   },
+   {
+    "measure": "halo_ratio",
+    "max": 0.3,
+    "what": "the ring stones small",
+    "what_zh": "外圈的石头小"
+   },
+   {
+    "measure": "has_bail",
+    "min": 1,
+    "what": "a bail",
+    "what_zh": "有扣"
+   },
+   {
+    "measure": "units",
+    "min": 1,
+    "max": 1,
+    "what": "one piece",
+    "what_zh": "一件"
+   }
+  ]
+ }
+}

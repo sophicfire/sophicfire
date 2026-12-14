@@ -1,0 +1,27 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "node_group",
+ "id": "hex-cells",
+ "name": "Hex cells",
+ "name_zh": "六边形网格",
+ "category": "Grids",
+ "category_zh": "网格",
+ "tags": [
+  "grid",
+  "hex",
+  "hexagon",
+  "六边形",
+  "网格",
+  "蜂窝",
+  "cells"
+ ],
+ "description": "A subnet node giving a field of hexagonal cells and their count. Drag it into the node editor; Unlock to change it.",
+ "description_zh": "一个子网节点，给出一片六边形格子和格子数。拖进节点编辑器；解锁就能改里面。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own node group (card 71E)",
+ "payload": {
+  "file": "hex-cells.dnnode"
+ }
+}

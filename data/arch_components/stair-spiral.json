@@ -1,0 +1,101 @@
+{
+  "id": "stair-spiral",
+  "kind": "stair",
+  "name": "Spiral stair",
+  "name_zh": "螺旋楼梯",
+  "describe": "Steps turning round a pole, placed by its centre and the first step's direction; SketchSpiralStair makes it.",
+  "describe_zh": "绕中柱转的踏步，按中心和第一级方向放；SketchSpiralStair 用它。",
+  "params": {
+    "width": {
+      "type": "length",
+      "default": 900,
+      "what": "step length out from the pole",
+      "what_zh": "踏步长（从中柱量）",
+      "min": 1
+    },
+    "riser": {
+      "type": "length",
+      "default": 180,
+      "what": "riser height",
+      "what_zh": "踏步高",
+      "min": 1
+    },
+    "angle": {
+      "type": "angle",
+      "default": 30,
+      "what": "each step turns by",
+      "what_zh": "每级转角"
+    },
+    "risers": {
+      "type": "integer",
+      "default": 12,
+      "what": "number of risers",
+      "what_zh": "踏步数",
+      "min": 1,
+      "max": 200
+    },
+    "thickness": {
+      "type": "length",
+      "default": 50,
+      "what": "step thickness",
+      "what_zh": "踏板厚",
+      "min": 1
+    },
+    "pole": {
+      "type": "length",
+      "default": 150,
+      "what": "pole diameter",
+      "what_zh": "中柱直径",
+      "min": 1
+    },
+    "rail_offset": {
+      "type": "length",
+      "default": 50,
+      "what": "rails in from the sides",
+      "what_zh": "扶手离边",
+      "min": 0
+    },
+    "rail_height": {
+      "type": "length",
+      "default": 900,
+      "what": "rail height over the nosings",
+      "what_zh": "扶手高（踏步前缘以上）",
+      "min": 0
+    },
+    "rails": {
+      "type": "boolean",
+      "default": true,
+      "what": "with rails",
+      "what_zh": "带扶手"
+    },
+    "turn": {
+      "type": "choice",
+      "choices": [
+        "Right",
+        "Left"
+      ],
+      "default": "Right",
+      "what": "turning right (clockwise going up) or left",
+      "what_zh": "向右（上行顺时针）或向左转"
+    }
+  },
+  "instance": [
+    "risers",
+    "turn"
+  ],
+  "recipe": {
+    "builder": "sketch.spiral",
+    "args": {
+      "width": "$width",
+      "riser": "$riser",
+      "angle": "$angle",
+      "risers": "$risers",
+      "thickness": "$thickness",
+      "pole": "$pole",
+      "rail_offset": "$rail_offset",
+      "rail_height": "$rail_height",
+      "rails": "$rails",
+      "turn": "$turn"
+    }
+  }
+}

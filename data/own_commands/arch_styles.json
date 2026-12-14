@@ -1,0 +1,7 @@
+{
+ "_note": "Card 49A (docs/commands/arch_styles.md): ArchStyle makes selected masses into buildings in an architectural style (data/arch_styles), as Building Rules does with that style on its Style input; List and Describe= tell the styles. Typed or through MCP run_command; no menu item yet (49F adds a card to the Architecture window). Card 49F: ArchStyleSheet draws the selected masses in several styles side by side (a diagram tile a style, the Architecture window's Style card); ArchStyle gained Work= and Save=.",
+ "commands": [
+  {"id": "tools.arch_style", "name": "ArchStyle", "status": "done"},
+  {"id": "tools.arch_style_sheet", "name": "ArchStyleSheet", "status": "done"}
+ ]
+}

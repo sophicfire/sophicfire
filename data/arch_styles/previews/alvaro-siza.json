@@ -1,0 +1,15 @@
+{
+ "id": "alvaro-siza",
+ "hash": "be7dc7ad62632cfc",
+ "name": "Álvaro Siza",
+ "name_zh": "阿尔瓦罗·西扎",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "skew_share: 0, needs at least 0.1 (0.1 short)"
+ ],
+ "fit": "style_fit alvaro-siza: 4 of 5 pass\n  pass window_ratio 0.0315 (at most 0.3) - white walls more than glass\n  FAIL skew_share 0 (at least 0.1) - planes turned on the slant; 0, needs at least 0.1 (0.1 short)\n  pass wall_beyond_mass 8 (at least 2) - a low white wall reaching out\n  pass roof_pitch 0 (at most 3) - a flat roof slab on top\n  pass eave_overhang 0 (at most 0.3) - no eaves at the roof edge\n",
+ "seconds": 0.01
+}

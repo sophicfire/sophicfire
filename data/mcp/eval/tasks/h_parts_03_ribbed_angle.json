@@ -1,0 +1,209 @@
+{
+ "id": "h_parts_03_ribbed_angle",
+ "category": "parts",
+ "source": "new (batch 31D: harder tasks, docs/commands/ai_native_plan_check.md)",
+ "prompt": "An angle bracket as one closed solid, 80 long along X (x 0..80): a base leg lying flat, 50 deep (y 0..50) and 6 thick (z 0..6); an upright leg along its back edge, 6 thick (y 0..6) and 60 high (z 0..60); and two triangular stiffening ribs, each 6 thick along X, at x 10..16 and x 64..70, filling the inside corner with legs of 34 along the base (to y 40) and 44 up the upright (to z 50).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     80,
+     50,
+     60
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 58896.0,
+     "rel": 0.002
+    },
+    "has_faces": [
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       10,
+       6,
+       6
+      ],
+      "max": [
+       10,
+       40,
+       50
+      ],
+      "count": 1,
+      "tol": 0.05,
+      "label": "rib side face at x 10"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       16,
+       6,
+       6
+      ],
+      "max": [
+       16,
+       40,
+       50
+      ],
+      "count": 1,
+      "tol": 0.05,
+      "label": "rib side face at x 16"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       64,
+       6,
+       6
+      ],
+      "max": [
+       64,
+       40,
+       50
+      ],
+      "count": 1,
+      "tol": 0.05,
+      "label": "rib side face at x 64"
+     },
+     {
+      "type": "plane",
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "min": [
+       70,
+       6,
+       6
+      ],
+      "max": [
+       70,
+       40,
+       50
+      ],
+      "count": 1,
+      "tol": 0.05,
+      "label": "rib side face at x 70"
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Polyline 0,0,0 0,50,0 0,50,6 0,6,6 0,6,60 0,0,60 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 80",
+  "Polyline 10,6,6 10,40,6 10,6,50 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 6",
+  "Polyline 64,6,6 64,40,6 64,6,50 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 6",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     4,
+     6
+    ]
+   }
+  },
+  "BooleanUnion"
+ ],
+ "wrong": [
+  "Polyline 0,0,0 0,50,0 0,50,6 0,6,6 0,6,60 0,0,60 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 80",
+  "Polyline 10,6,6 10,40,6 10,6,50 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 6",
+  "Polyline 70,6,6 70,40,6 70,6,50 Close",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes Direction 0,0,0 1,0,0 6",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     4,
+     6
+    ]
+   }
+  },
+  "BooleanUnion"
+ ]
+}

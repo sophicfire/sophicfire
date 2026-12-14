@@ -1,0 +1,108 @@
+{
+ "id": "a_hard_06_parting_line_pod",
+ "judgement": true,
+ "setup": [
+  "Rectangle 0,0,0 4000,2400,0",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "FilletCorners Continuity=Arc 400",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "ExtrudeCrv Solid=Yes DeleteInput=Yes 1200",
+  "Rectangle 0,0,600 4000,2400,600",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "FilletCorners Continuity=Arc 400"
+ ],
+ "prompt": "The model holds a kiosk pod (a block 4000 x 2400 x 1200 with rounded upright corners) and a closed curve running round it at mid-height (z 600). Cut a parting-line groove along that curve all round the pod: 30 wide and 15 deep, its two lips rounded with a radius of 5. The pod stays one closed solid.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "label": "the pod with a rounded-lip groove",
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     4000,
+     2400,
+     1200
+    ],
+    "tol": 1,
+    "has_faces": [
+     {
+      "label": "lip rounds of radius 5",
+      "radius": {
+       "value": 5,
+       "tol": 0.05
+      },
+      "count": [
+       8,
+       null
+      ]
+     }
+    ]
+   }
+  ],
+  "groove": [
+   {
+    "label": "groove 30 wide, 15 deep at z 600",
+    "of": {
+     "kind": "Brep"
+    },
+    "axis": "z",
+    "width": [
+     29,
+     31
+    ],
+    "depth": [
+     14,
+     16
+    ],
+    "at": [
+     590,
+     610
+    ],
+    "count": 1
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3
+    ]
+   }
+  },
+  "Groove Width=30 Depth=15 Edge=Fillet EdgeSize=5 FloorRadius=0"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder hard-surface tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

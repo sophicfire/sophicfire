@@ -1,0 +1,230 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "otto-wagner",
+  "parent": "vienna-secession",
+  "about": {
+    "name": "Otto Wagner",
+    "name_zh": "奥托·瓦格纳",
+    "aliases": [
+      "Wagner",
+      "Otto Koloman Wagner",
+      "瓦格纳",
+      "奥托·瓦格纳"
+    ],
+    "period": "1894-1918",
+    "region": "Vienna, Austria",
+    "summary": "A modern city block: thin stone or tile plates fixed with visible bolts, aluminium details, a deep projecting cornice, glass-roofed halls.",
+    "summary_zh": "现代城市街区建筑：薄石板或瓷砖用外露的螺栓固定，铝制细部，深远挑出的檐口，玻璃顶大厅。",
+    "differs": "A modern city block faced with thin plates fixed by visible bolts, a deep projecting cornice over the top. Against Hoffmann the face is a grid of fixed plates and the cornice projects far; against Sullivan the wall is flat with punched windows, not upright piers.",
+    "differs_zh": "现代的城市街区建筑，表面是用外露螺栓固定的薄板，顶上一道深深挑出的檐口。和霍夫曼比，立面是固定板的网格，檐口挑得远；和沙利文比，墙是平的、开普通的窗，不是竖向墩柱。",
+    "principles": [
+      "Only what is useful can be beautiful; new needs and new materials make new forms.",
+      "Cladding plates are fixed visibly: the bolt heads become the ornament.",
+      "The city block as a calm repeating facade with a strong ground storey and a deep crown.",
+      "Use modern materials openly: glass, iron, aluminium, glazed tile."
+    ],
+    "architects": [
+      "Otto Wagner"
+    ],
+    "keywords": [
+      "otto wagner",
+      "postal savings bank",
+      "majolikahaus",
+      "stadtbahn",
+      "bolted plates",
+      "瓦格纳",
+      "邮政储蓄银行",
+      "马约利卡住宅",
+      "维也纳城铁站"
+    ],
+    "related": [
+      "vienna-secession",
+      "josef-hoffmann",
+      "adolf-loos",
+      "art-nouveau"
+    ],
+    "works": [
+      {
+        "name": "Austrian Postal Savings Bank",
+        "year": "1906",
+        "place": "Vienna",
+        "features": [
+          "A city block faced in thin white marble plates held by aluminium-capped bolts, aluminium figures on the attic, a glass-vaulted banking hall inside"
+        ],
+        "overrides": {
+          "materials": {
+            "trim": {
+              "name": "aluminium",
+              "colour": "#b4b8ba"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "atrium",
+                "name": "a glass-roofed banking hall",
+                "size": 0.4
+              },
+              {
+                "op": "formwork_grid",
+                "name": "marble plates with aluminium bolt heads",
+                "panel_size": [
+                  1.0,
+                  0.8
+                ],
+                "joints": true,
+                "ties": true,
+                "count": 4
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Majolikahaus",
+        "year": "1899",
+        "place": "Vienna",
+        "features": [
+          "An apartment block whose flat front is covered in glazed tiles painted with spreading red flowers, a deep overhanging cornice"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "majolica tile with floral pattern",
+              "colour": "#e6d6c6"
+            }
+          },
+          "composition": {
+            "cornice": 1.4
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "deep_eaves",
+                "name": "a deep cornice over a tiled face",
+                "depth": 1.6,
+                "thickness": 0.35
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Karlsplatz Stadtbahn Pavilions",
+        "year": "1899",
+        "place": "Vienna",
+        "features": [
+          "Two small station pavilions of green iron framing and white marble plates, gilded sunflower patterns, a curved roof"
+        ]
+      },
+      {
+        "name": "Kirche am Steinhof",
+        "year": "1907",
+        "place": "Vienna",
+        "features": [
+          "A white marble-clad church on a hill with a gilded copper dome and angel figures on the front"
+        ]
+      }
+    ],
+    "sources": [
+      "Wagner's own book on modern architecture (principles only)",
+      "Histories of Viennese architecture around 1900"
+    ]
+  },
+  "proportion": {
+    "bay": 3.4,
+    "typical_height": 3.4
+  },
+  "composition": {
+    "entry": "canopy",
+    "entry_reach": 2.0,
+    "base_storeys": 2,
+    "base_projection": 0.05,
+    "cornice": 1.2,
+    "cornice_height": 0.6,
+    "window_ratio": 0.35
+  },
+  "elements": {
+    "list": [
+      "secession-grid",
+      "cornice"
+    ],
+    "_gaps": [
+      "visible bolt heads on cladding plates",
+      "glass-vaulted banking hall",
+      "majolica floral tile facade",
+      "aluminium attic figures"
+    ]
+  },
+  "roof": {"edge": "coping"},
+  "materials": {
+    "wall": {
+      "name": "white marble plates",
+      "colour": "#e9e7e1"
+    },
+    "base": {
+      "name": "granite plates",
+      "colour": "#8d9093"
+    },
+    "metal": {
+      "name": "aluminium",
+      "colour": "#b4b8ba"
+    },
+    "prompt": "Otto Wagner city block, thin white marble plates fixed with aluminium bolt heads, deep cornice, glass canopy, Vienna street"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "eave_overhang",
+        "min": 0.8,
+        "what": "a deep cornice",
+        "what_zh": "深檐口"
+      },
+      {
+        "measure": "window_ratio",
+        "min": 0.2,
+        "max": 0.45,
+        "what": "punched windows in a flat wall",
+        "what_zh": "平墙上开窗"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      },
+      {
+        "measure": "curved_share",
+        "max": 0.05,
+        "what": "a flat face",
+        "what_zh": "平的立面"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "atrium",
+        "name": "a glass-roofed hall",
+        "size": 0.35
+      },
+      {
+        "op": "formwork_grid",
+        "name": "thin plates fixed by visible bolts",
+        "panel_size": [
+          1.2,
+          0.8
+        ],
+        "joints": true,
+        "ties": true,
+        "count": 4
+      },
+      {
+        "op": "deep_eaves",
+        "name": "a deep projecting cornice",
+        "depth": 1.4,
+        "thickness": 0.35
+      }
+    ]
+  }
+}

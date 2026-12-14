@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Circle, Fit Points: a blue circle passing among six ink points, some just inside, some just outside -->
+  <circle cx="12" cy="12" r="8" fill="none" stroke="#1F6FEB" stroke-width="2"/>
+  <circle cx="12" cy="3.2" r="1.4" fill="#2B2F36"/>
+  <circle cx="19.6" cy="8" r="1.4" fill="#2B2F36"/>
+  <circle cx="19" cy="16.8" r="1.4" fill="#2B2F36"/>
+  <circle cx="11" cy="20.9" r="1.4" fill="#2B2F36"/>
+  <circle cx="5" cy="16" r="1.4" fill="#2B2F36"/>
+  <circle cx="4.6" cy="7.4" r="1.4" fill="#2B2F36"/>
+</svg>

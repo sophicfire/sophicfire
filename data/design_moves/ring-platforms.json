@@ -1,0 +1,88 @@
+{
+  "id": "ring-platforms",
+  "index": 52,
+  "name": "A chain of ring platforms",
+  "name_zh": "一串相连的圆环平台",
+  "what": "A chain of tangent ring platforms across a river: people walk round the rings, trees grow inside them; a bridge to stay on.",
+  "what_zh": "河上一串相切的圆环平台，人在环上走，环里种树；比一座桥多了停留。",
+  "found_by": {
+    "effect": [
+      "河上一串白色圆环",
+      "像荷叶浮在水上",
+      "环里是草地和树",
+      "a chain of ring decks across a river",
+      "planted islands inside rings"
+    ],
+    "situation": [
+      "城市新区河上的步行桥兼公园",
+      "a river park bridge"
+    ],
+    "problem": [
+      "桥不只是过河，还要停留、看景、办活动",
+      "a bridge to stay on, not only to cross"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "bridge"
+    ],
+    "storeys": [
+      1,
+      1
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "riverside",
+      "urban"
+    ]
+  },
+  "steps": [
+    {
+      "op": "bridge",
+      "shape": "ring_chain",
+      "support": "raked_piers",
+      "material": "white",
+      "parapet": [
+        1.2,
+        1.5
+      ]
+    }
+  ],
+  "fixed": [
+    "圆环相切",
+    "环里种植",
+    "the rings touch",
+    "planted inside"
+  ],
+  "pairs_with": [
+    "raked-piers"
+  ],
+  "conflicts_with": [],
+  "check": [
+    {
+      "measure": "span",
+      "min": 40,
+      "what": "several rings across",
+      "what_zh": "几个环连过去"
+    },
+    {
+      "measure": "support_count",
+      "min": 2,
+      "what": "one support a ring",
+      "what_zh": "一个环一个墩"
+    }
+  ],
+  "status": "ready",
+  "missing": [],
+  "cases": [
+    {
+      "name": "Chengdu Jiaozi Pedestrian Bridge",
+      "architects": "China Southwest Architectural Design and Research Institute",
+      "year": 2024,
+      "url": "https://www.archdaily.com/1025638/chengdu-jiaozi-pedestrian-bridge-china-southwest-architectural-design-and-research-institute-corp-ltd",
+      "learned": "A chain of tangent ring decks across the river, trees in their middles."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Extend, Arc, Keep radius: an ink arc, carried on in blue round the same circle; dashed radii of equal length -->
+  <path d="M3 18 A9 9 0 0 1 12 9" fill="none" stroke="#2B2F36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 9 A9 9 0 0 1 21 18" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 18 L12 9 M12 18 L21 18" stroke="#2B2F36" stroke-width="0.9" stroke-dasharray="1.4 1.2"/>
+  <circle cx="12" cy="18" r="1" fill="#2B2F36"/>
+</svg>

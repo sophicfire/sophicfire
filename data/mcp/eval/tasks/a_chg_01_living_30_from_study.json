@@ -1,0 +1,253 @@
+{
+ "id": "a_chg_01_living_30_from_study",
+ "category": "architecture",
+ "aspect": "space",
+ "source": "new (card 35D: build, then change by one sentence; docs/commands/arch_objects_semantics.md)",
+ "prompt": "This one-storey house (14000 x 6000, +Y is north) is modelled with DNURBS's architecture objects: walls, rooms, doors and windows. Its three rooms lie in a row from west to east: Living, Study, Bedroom. Make the living room 30 m2 by taking the space from the study; keep the bedroom exactly as it is.",
+ "setup": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "levels",
+    "count": 1,
+    "storey_height": 3000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "corners": [
+     [
+      0,
+      0
+     ],
+     [
+      14000,
+      6000
+     ]
+    ],
+    "thickness": 200,
+    "location": "inside"
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      5000,
+      200
+     ],
+     [
+      5000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "walls",
+    "points": [
+     [
+      10000,
+      200
+     ],
+     [
+      10000,
+      5800
+     ]
+    ],
+    "thickness": 100
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Living",
+    "use": "living",
+    "at": [
+     2500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Study",
+    "use": "study",
+    "at": [
+     7500,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "room",
+    "name": "Bedroom",
+    "use": "bedroom",
+    "at": [
+     12000,
+     3000
+    ]
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "room": "Living",
+    "side": "S",
+    "width": 1000
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Living",
+     "Study"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "door",
+    "between": [
+     "Study",
+     "Bedroom"
+    ],
+    "width": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "S",
+    "wwr": 0.3,
+    "height": 1500,
+    "sill": 900
+   }
+  },
+  {
+   "tool": "intent",
+   "args": {
+    "op": "windows",
+    "side": "N",
+    "wwr": 0.4,
+    "height": 1500,
+    "sill": 900
+   }
+  }
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "semantics": [
+   {
+    "path": "rooms[Living].area_m2",
+    "range": [
+     29.7,
+     30.3
+    ],
+    "label": "Living 30 m2"
+   },
+   {
+    "path": "summary.unreached",
+    "range": [
+     0,
+     0
+    ],
+    "label": "every room still reached"
+   }
+  ],
+  "changed": [
+   {
+    "path": "rooms[Study].area_m2",
+    "by": [
+     -3.7,
+     -3.1
+    ],
+    "label": "the study gave up the space (about 3.4 m2)"
+   }
+  ],
+  "unchanged": [
+   {
+    "path": "rooms[*].area_m2",
+    "except": [
+     "Living",
+     "Study"
+    ],
+    "tol": 0.05,
+    "label": "the other rooms' areas as after the setup (all but Living, Study)"
+   },
+   {
+    "path": "rooms#",
+    "label": "three rooms"
+   },
+   {
+    "path": "summary.walls_box.size",
+    "label": "the outside size of the building as after the setup"
+   },
+   {
+    "path": "summary.doors"
+   },
+   {
+    "path": "summary.windows"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     6
+    ]
+   }
+  },
+  "Move 0,0,0 607.14,0,0"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Move 0,0,0 -607.14,0,0"
+ ],
+ "reference_intent": [
+  {
+   "tool": "intent",
+   "args": {
+    "op": "move",
+    "between": [
+     "Living",
+     "Study"
+    ],
+    "target": {
+     "room": "Living",
+     "area": 30
+    }
+   }
+  }
+ ],
+ "notes": "No intent moves a wall (set has no position): the reference moves the partition object with Move; the rooms, the door in it and the joined walls follow. Wrong: the west outer wall moved out instead (the study keeps its area, the house grows). Card 36A: reference_intent makes the change with the new intents (1 call)."
+}

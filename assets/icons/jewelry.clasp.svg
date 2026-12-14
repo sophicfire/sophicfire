@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Clasp: a lobster clasp, its claw a white teardrop open on one side, the gate across the opening red, a small ring at its foot (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <circle cx="5.2" cy="19.2" r="2.2" fill="none" stroke="#17191C" stroke-width="1.2"/><path d="M8.4 16.2 C3.6 11.8 6.4 2.8 13.6 2.6 C20.6 2.6 22.4 10.4 18.2 13.2" fill="none" stroke="#17191C" stroke-width="2.6" stroke-linecap="round"/><path d="M8.4 16.2 C3.6 11.8 6.4 2.8 13.6 2.6 C20.6 2.6 22.4 10.4 18.2 13.2" fill="none" stroke="#FFFFFF" stroke-width="1"/><path d="M8.4 16.2 Q13.6 15.4 17.6 13.6" fill="none" stroke="#E8472B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.2" cy="16.6" r="1.1" fill="#E8472B"/>
+</svg>

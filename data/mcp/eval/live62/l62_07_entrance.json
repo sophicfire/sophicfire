@@ -1,0 +1,72 @@
+{
+ "id": "l62_07_entrance",
+ "category": "live62",
+ "source": "card 62F (docs/commands/batch62_live_modeling.md)",
+ "budget": 2,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。物体 3 是立面上 8 列 4 行窗的克隆器；它有两个型号：第 1 个是关着的窗（物体 1），第 2 个是开着的窗（物体 2，更厚）。入口在 (10500, 0, 0)。让离入口 5 米以内的窗换成开着的，其余的仍然关着。以后入口挪了，开着的窗要能跟着挪。",
+ "setup": [
+  "Box -600,-100,-800 600,100,-800 1600",
+  "Box -600,-400,-800 600,400,-800 1600",
+  {
+   "tool": "cloners",
+   "args": {
+    "op": "add",
+    "sources": [
+     1,
+     2
+    ],
+    "mode": "Grid",
+    "params": {
+     "CountX": 8,
+     "CountY": 1,
+     "CountZ": 4,
+     "SpacingX": 3000,
+     "SpacingZ": 4000,
+     "Origin": [
+      1500,
+      0,
+      2000
+     ],
+     "Variants": "First"
+    }
+   }
+  },
+  "SelNone"
+ ],
+ "reference": [
+  {
+   "tool": "fields",
+   "args": {
+    "op": "add",
+    "kind": "Sphere",
+    "params": {
+     "Center": [
+      10500,
+      0,
+      0
+     ],
+     "Radius": 5000,
+     "Falloff": 500
+    }
+   }
+  },
+  {
+   "tool": "modifiers",
+   "args": {
+    "op": "add",
+    "id": 3,
+    "type": "Field",
+    "params": {
+     "Field": "#4",
+     "Variant": 2
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "greek-revival",
+  "parent": "neoclassical",
+  "about": {
+    "name": "Greek Revival",
+    "name_zh": "希腊复兴",
+    "period": "c. 1800 - 1860",
+    "region": "Britain, Germany, United States",
+    "summary": "Buildings dressed as Greek temples: a full-width Doric or Ionic portico, a low-pitched pediment gable to the front, plain white walls.",
+    "summary_zh": "打扮成希腊神庙的房子：通宽的多立克或爱奥尼门廊，正面一个低坡山花，平整的白墙。",
+    "principles": [
+      "The temple front is the image: a gable end facing the street with a pediment and columns across the whole width.",
+      "Greek orders, heavier and plainer than Roman: Doric without bases, simple Ionic.",
+      "In houses and courthouses alike, wide plain trim boards stand in for the entablature."
+    ],
+    "architects": [
+      "William Wilkins",
+      "Robert Smirke",
+      "Benjamin Latrobe",
+      "William Strickland",
+      "Alexander Thomson",
+      "Leo von Klenze"
+    ],
+    "keywords": ["greek revival", "temple front", "doric", "courthouse", "plantation", "希腊复兴", "神庙式", "多立克"],
+    "related": ["ancient-greek", "neoclassical"],
+    "works": [
+      {
+        "name": "Second Bank of the United States",
+        "year": "1818-1824",
+        "place": "Philadelphia, USA",
+        "features": ["a Doric portico of eight columns on a marble block", "a temple front for a bank"]
+      },
+      {
+        "name": "British Museum, south front",
+        "year": "1823-1852",
+        "place": "London, England",
+        "features": ["a long Ionic colonnade wrapping a forecourt", "a central pedimented portico"]
+      },
+      {
+        "name": "Glyptothek",
+        "year": "1816-1830",
+        "place": "Munich, Germany",
+        "features": ["an Ionic portico on a windowless block with niches"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "composition": {
+    "base_storeys": 0,
+    "string_course": false,
+    "base_projection": 0,
+    "window_ratio": 0.18
+  },
+  "elements": {
+    "colonnade": "front",
+    "colonnade_storeys": 2,
+    "list": ["doric", "entablature", "pediment", "cornice"]
+  },
+  "roof": {
+    "type": "gable",
+    "pitch": 16,
+    "overhang": 0.5,
+    "fascia": 0.35
+  },
+  "materials": {
+    "wall": {"name": "white painted render", "colour": "#f2efe6"},
+    "trim": {"name": "white", "colour": "#fbfaf5"},
+    "column": {"name": "white painted", "colour": "#f7f5ef"},
+    "roof": {"name": "standing seam tin", "colour": "#7c8285"},
+    "prompt": "white Greek Revival temple front, heavy Doric columns, low pediment, green lawn, bright sky"
+  }
+}

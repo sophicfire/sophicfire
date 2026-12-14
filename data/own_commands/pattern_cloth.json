@@ -1,0 +1,176 @@
+{
+ "_note": "Card 63A (docs/commands/batch63_pattern_cloth.md): pattern pieces and seams. Pattern marks closed planar curves as pieces on the 版片 layer (each placed in 3D on 版片摆放); Seam sews a segment to one or more segments, aligned by arc length; PatternSegment splits a piece at a clicked point or names a segment; ArrangePieces places pieces front, back, left and right of an object; PatternView shows the pattern view beside the 3D view. Typed or through MCP (run_command, the cloth tool). Tools > Pattern & Cloth and a Cloth tab after Balloon (docs/commands/ui_placement.md); card 63B's ClothSim joins both at its merge. Card 63C: ClothBake (the shape set as one SubD, seams creased, or NURBS, thickened), ClothStretchMap (the cloth coloured by stretch) and PatternsOut (flattened patterns with seam allowance, notches, names and seam numbers; DXF) after ClothSim, in the tab and the menu. Card 68A (docs/commands/batch68_garments.md): Mannequin (a parametric body from the size tables, with its measuring lines) and Fabric (a fabric preset on the selected pieces) after PatternsOut, in the menu and the Cloth tab.",
+ "commands": [
+  {
+   "id": "tools.pattern",
+   "name": "Pattern",
+   "status": "done"
+  },
+  {
+   "id": "tools.seam",
+   "name": "Seam",
+   "status": "done"
+  },
+  {
+   "id": "tools.pattern_segment",
+   "name": "PatternSegment",
+   "status": "done"
+  },
+  {
+   "id": "tools.arrange_pieces",
+   "name": "ArrangePieces",
+   "status": "done"
+  },
+  {
+   "id": "view.pattern_view",
+   "name": "PatternView",
+   "status": "done"
+  },
+  {
+   "id": "tools.cloth_sim",
+   "name": "ClothSim",
+   "status": "done"
+  },
+  {
+   "id": "tools.cloth_bake",
+   "name": "ClothBake",
+   "status": "done"
+  },
+  {
+   "id": "tools.cloth_stretch_map",
+   "name": "ClothStretchMap",
+   "status": "done"
+  },
+  {
+   "id": "tools.patterns_out",
+   "name": "PatternsOut",
+   "status": "done"
+  },
+  {
+   "id": "tools.mannequin",
+   "name": "Mannequin",
+   "status": "done"
+  },
+  {
+   "id": "tools.fabric",
+   "name": "Fabric",
+   "status": "done"
+  }
+ ],
+ "menus": [
+  {
+   "id": "menu.tools_pattern_cloth",
+   "label": "Pattern & Cloth",
+   "parent": "menu.tools",
+   "items": [
+    {
+     "name": "Pattern",
+     "label": "Pattern Pieces"
+    },
+    {
+     "name": "Seam",
+     "label": "Seam"
+    },
+    {
+     "name": "PatternSegment",
+     "label": "Pattern Segment"
+    },
+    {
+     "name": "ArrangePieces",
+     "label": "Arrange Pieces"
+    },
+    {
+     "name": "ClothSim",
+     "label": "Cloth Simulation"
+    },
+    {
+     "name": "ClothBake",
+     "label": "Set Cloth Shape"
+    },
+    {
+     "name": "ClothStretchMap",
+     "label": "Cloth Stretch Map"
+    },
+    {
+     "name": "PatternsOut",
+     "label": "Patterns Out"
+    },
+    {
+     "separator": true
+    },
+    {
+     "name": "Mannequin",
+     "label": "Mannequin..."
+    },
+    {
+     "name": "Fabric",
+     "label": "Fabric Preset"
+    },
+    {
+     "separator": true
+    },
+    {
+     "name": "PatternView",
+     "label": "Pattern View"
+    }
+   ]
+  }
+ ],
+ "toolbar_tabs": [
+  {
+   "id": "tb.cloth",
+   "label": "Cloth",
+   "after": "tb.balloon",
+   "buttons": [
+    {
+     "name": "Pattern",
+     "label": "Pattern pieces: closed flat curves become pieces, each placed in 3D"
+    },
+    {
+     "name": "Seam",
+     "label": "Seam: sew a piece's edge to one or more edges"
+    },
+    {
+     "name": "PatternSegment",
+     "label": "Split a piece's edge at a clicked point, or name an edge"
+    },
+    {
+     "name": "ArrangePieces",
+     "label": "Arrange pieces in front of, behind and beside a body"
+    },
+    {
+     "name": "ClothSim",
+     "label": "Cloth simulation: sew and drape the pieces (play, pause, reset, drag, pin)",
+     "separator_before": true
+    },
+    {
+     "name": "ClothBake",
+     "label": "Set the cloth's shape: one SubD with the seams creased (or NURBS, thickened)"
+    },
+    {
+     "name": "ClothStretchMap",
+     "label": "Stretch map: the cloth coloured by how much it is stretched"
+    },
+    {
+     "name": "PatternsOut",
+     "label": "Patterns out: each piece flattened with seam allowance, notches and seam numbers"
+    },
+    {
+     "name": "Mannequin",
+     "label": "Mannequin: a body from a size table (woman, man, child; stand, walk, sit, arms up) with its measuring lines",
+     "separator_before": true
+    },
+    {
+     "name": "Fabric",
+     "label": "Fabric preset for the selected pieces: denim, silk, knit ... (warp, weft and bias, bending, weight)"
+    },
+    {
+     "name": "PatternView",
+     "label": "Pattern view: the flat pieces beside the 3D view",
+     "separator_before": true
+    }
+   ],
+   "hidden": true
+  }
+ ]
+}

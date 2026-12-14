@@ -1,0 +1,84 @@
+{
+  "_note": "Card 49A seed style. Principles in our own words from how traditional Chinese halls are commonly described; read freely, no building copied. The cai-fen system and the bracket sets are 49B and 49C.",
+  "id": "chinese-courtyard",
+  "parent": "neutral",
+  "about": {
+    "name": "Chinese courtyard (hip-and-gable roof)",
+    "name_zh": "中式合院（歇山顶）",
+    "period": "Ming and Qing traditions, read freely",
+    "region": "North and East China",
+    "summary": "Halls on a stone platform, red columns under deep eaves, lattice doors between them, a big grey hip-and-gable roof, round a courtyard.",
+    "summary_zh": "台基上的厅堂，深檐下一圈红柱，柱间是格扇门窗，灰瓦歇山大屋顶，围着院子。",
+    "principles": [
+      "The building stands on a raised stone platform; the platform is part of the building.",
+      "A timber frame of columns in an odd number of bays; the middle bay holds the door, the corners are solid wall.",
+      "A big roof with deep eaves carried out over a veranda of columns; walls are only infill between columns.",
+      "Halls face inward round a courtyard: the outside quiet, the court side open with lattice doors and windows."
+    ],
+    "architects": [],
+    "keywords": ["chinese", "china", "traditional", "courtyard", "siheyuan", "hall", "pavilion", "中式", "中国", "传统", "合院", "四合院", "坡顶", "歇山", "大屋顶", "庭院"],
+    "related": [],
+    "sources": ["Common descriptions of traditional Chinese timber halls and courtyard houses (principles only)."]
+  },
+  "proportion": {
+    "module": 0.3,
+    "bay": 3.6,
+    "ground_height": 4.2,
+    "typical_height": 3.4,
+    "top_height": 3.4,
+    "wall": 0.35,
+    "window_shape": 0.9,
+    "ratios": ["cai-fen"],
+    "bay_rule": "odd"
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 9
+  },
+  "composition": {
+    "symmetry": true,
+    "entrance": "middle",
+    "window": "lattice",
+    "window_ratio": 0.6,
+    "ends": "none",
+    "vertical_align": true,
+    "corners": "solid"
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "all",
+    "colonnade_depth": 1.5,
+    "colonnade_storeys": 1,
+    "column": 0.4,
+    "list": ["platform", "eave-columns", "e-fang", "que-ti", "dougong-simplified", "tile-rolls", "flying-corners", "lattice-doors"]
+  },
+  "roof": {
+    "curve": 0.6,
+    "type": "hip-and-gable",
+    "pitch": 33,
+    "overhang": 2.4,
+    "fascia": 0.25
+  },
+  "materials": {
+    "wall": {"name": "grey brick", "colour": "#a5a39c"},
+    "base": {"name": "grey brick", "colour": "#9a988f"},
+    "trim": {"name": "red lacquer beam", "colour": "#8e2f22"},
+    "frame": {"name": "lacquered timber lattice", "colour": "#5a2a20"},
+    "glass": {"name": "paper and glass", "colour": "#e6dcc2", "transparency": 0.15},
+    "canopy": {"name": "grey clay tile", "colour": "#4b4f53"},
+    "roof": {"name": "grey clay tile", "colour": "#4b4f53"},
+    "column": {"name": "red lacquered timber", "colour": "#9c2e20"},
+    "bracket": {"name": "bracket sets painted blue-green", "colour": "#3e6a66"},
+    "stone": {"name": "dressed stone", "colour": "#c2bbad"},
+    "slab": {"name": "stone", "colour": "#bdb6a8"},
+    "plinth": {"name": "dressed stone", "colour": "#b3ab9c"},
+    "core": {"name": "brick", "colour": "#9d9a92"},
+    "prompt": "grey clay tile roof with deep eaves, red lacquered columns, timber lattice doors, stone platform, quiet courtyard light"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.75,
+    "plinth_margin": 1.0
+  }
+}

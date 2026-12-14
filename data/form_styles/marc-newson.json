@@ -1,0 +1,73 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): Marc Newson as a reference only. His publicly stated principles and the method of a few well-known works, in our own words; never a product's shape, dimensions, brand or logo.",
+  "id": "marc-newson",
+  "parent": "shell-carapace",
+  "about": {
+    "name": "Marc Newson",
+    "name_zh": "马克·纽森",
+    "aliases": ["Newson", "biomorphism", "纽森", "生物形态"],
+    "family": "organic-hard-surface",
+    "period": "1980s-",
+    "summary": "A fluid body with a waist, narrowed in the middle like an hourglass, its skin of thin metal panels told by two rows of small rivets running along its back.",
+    "summary_zh": "有腰身的流动体，中段收细像沙漏，薄金属板的皮只靠背上两排沿长向走的小铆钉看出来。",
+    "features": [
+      "a fluid body with a waist, narrowed in the middle like an hourglass",
+      "a skin of thin metal panels, told only by their fixings",
+      "two rows of small rivets running along the back",
+      "no hard edge on the body",
+      "polished metal"
+    ],
+    "features_zh": [
+      "有腰身的流动体，中段收细，像沙漏",
+      "一层薄金属板的皮，只靠固定件看出来",
+      "背上两排小铆钉沿长向走",
+      "身体上没有硬边",
+      "抛光金属"
+    ],
+    "principles": [
+      "Biomorphism: soft, fluid volumes, friendly and a little strange; no hard corner.",
+      "A craft surface over a fluid form: the volume is clad in many thin panels, their joins and fixings left visible as pattern.",
+      "Repetition of a small part (a rivet, a cell) over a large smooth surface.",
+      "Clarity of one material and one colour per object; anodised or polished finishes.",
+      "The same language at every scale, from a watch to an aircraft cabin."
+    ],
+    "references": ["Marc Newson"],
+    "keywords": ["Newson", "biomorphic", "riveted", "panels", "aluminium", "fluid", "纽森", "生物形态", "铆钉", "金属板", "流动"],
+    "related": ["shell-carapace", "luigi-colani", "military-heavy"],
+    "differs_from": [
+      "against shell-carapace: the parent is a short high dome of lapping plates; here a long waisted body whose smooth skin shows its panels only by two rows of rivets.",
+      "against luigi-colani: Colani's body swells and bends with no fixings; here it narrows at the waist, stays straight and is riveted.",
+      "against military-heavy: there bolt heads on a chamfered box of flat plate; here small rivets on a fluid skin with no edge."
+    ],
+    "works": [
+      {"name": "An aluminium-clad lounge chair (1980s)", "by": "Marc Newson", "features": ["a fluid reclining volume clad in small aluminium panels", "the panels joined with rows of rivets left in sight"]},
+      {"name": "A chair of stretched fabric over a soft frame (1980s)", "by": "Marc Newson", "features": ["one swelling volume on thin legs", "a single colour over the whole skin"]},
+      {"name": "A chest of aluminium drawers (1990s)", "by": "Marc Newson", "features": ["a pod-like body pinched at the waist", "the drawers following the curve"]}
+    ],
+    "sources": ["public exhibition catalogues and interviews with Marc Newson"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [2.4, 1.2, 1],
+    "direction": "long",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "fluid body"},
+      {"op": "body", "name": "waisted body", "round": 0.95, "nose": 0.35, "tail": 0.35, "swell": -0.32, "note": "one fluid skin narrowed at the waist"},
+      {"op": "boss", "name": "rivets", "on": "top", "pattern": "pairs", "count": 6, "at": 0.15, "span": 0.7, "margin": 0.3, "size": 0.07, "depth": 0.035, "note": "two rows of small rivets along the skin, as if its metal panels were fixed on"}
+    ]
+  },
+  "surface": {
+    "colour": "#c4c7c9",
+    "prompt": "polished aluminium panels joined by rows of domed rivets over a fluid volume, soft gallery light, one material, one colour"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "bosses", "min": 8, "what": "rows of small rivets", "what_zh": "一排排小铆钉"},
+      {"measure": "symmetry_planes", "min": 1, "what": "symmetric along its length", "what_zh": "沿长向对称"},
+      {"measure": "planar_share", "max": 0.2, "what": "a curved body", "what_zh": "曲面的身体"}
+    ]
+  }
+}

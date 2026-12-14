@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Retopo: a grey rounded form; its left half under a coarse blue quad cage, its right half under the next, finer level; an ink arrow steps from one to the other -->
+  <path d="M2.5 14 C2.5 8 6.5 4.5 12 4.5 C17.5 4.5 21.5 8 21.5 14 C21.5 18.5 17.5 21 12 21 C6.5 21 2.5 18.5 2.5 14 Z" fill="#E6E8EB" stroke="#8A9099" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M3.4 10.2 C5.6 6.8 8.2 5.4 11.4 5.2 L11.4 20.4 C7.6 20.2 3.7 18.4 3.2 14.2 Z" fill="#BBD3FB" fill-opacity="0.6" stroke="#1F6FEB" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M3.3 13.2 L11.4 13.2 M7.2 6.4 L7.2 19.6" fill="none" stroke="#1F6FEB" stroke-width="1.3"/>
+  <path d="M12.6 5.2 C15.8 5.4 18.4 6.8 20.6 10.2 L20.8 14.2 C20.3 18.4 16.4 20.2 12.6 20.4 Z" fill="#BBD3FB" fill-opacity="0.6" stroke="#1F6FEB" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12.6 9.2 L19.6 9.2 M12.6 13.2 L20.8 13.2 M12.6 17 L20.3 17 M14.6 5.4 L14.6 20.2 M16.6 5.8 L16.6 20 M18.6 7 L18.6 19.2" fill="none" stroke="#1F6FEB" stroke-width="0.7"/>
+  <path d="M6 2.4 L17 2.4 M15 0.9 L17.2 2.4 L15 3.9" fill="none" stroke="#2B2F36" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

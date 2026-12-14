@@ -1,0 +1,209 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "point",
+   "x": 0,
+   "y": 0,
+   "props": {
+    "name": "root"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Z": [
+     {
+      "n": 10
+     }
+    ]
+   },
+   "props": {
+    "name": "top"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "crv.line",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "trunk"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 9
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 6
+     }
+    ]
+   },
+   "props": {
+    "name": "generations"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "slider",
+   "x": 0,
+   "y": 450,
+   "values": {
+    "Max": [
+     {
+      "n": 80
+     }
+    ],
+    "Min": [
+     {
+      "n": 5
+     }
+    ],
+    "Value": [
+     {
+      "n": 28
+     }
+    ]
+   },
+   "props": {
+    "name": "angle"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "slider",
+   "x": 0,
+   "y": 600,
+   "values": {
+    "Max": [
+     {
+      "n": 0.94999999999999996
+     }
+    ],
+    "Min": [
+     {
+      "n": 0.29999999999999999
+     }
+    ],
+    "Value": [
+     {
+      "n": 0.71999999999999997
+     }
+    ]
+   },
+   "props": {
+    "name": "shrink"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "loop:3bb9dab9166f0e6e",
+   "x": 520,
+   "y": 0,
+   "props": {
+    "name": "grow",
+    "subnet.graph": "{\"format\":\"dnurbs-nodes\",\"version\":3,\"lengths\":\"model\",\"nodes\":[{\"id\":1,\"kind\":\"subnet.in\",\"x\":0,\"y\":0,\"props\":{\"name\":\"Tips\",\"type\":\"Geometry\"}},{\"id\":2,\"kind\":\"subnet.in\",\"x\":0,\"y\":150,\"props\":{\"name\":\"Angle\",\"type\":\"Number\"}},{\"id\":3,\"kind\":\"subnet.in\",\"x\":0,\"y\":300,\"props\":{\"name\":\"Shrink\",\"type\":\"Number\"}},{\"id\":4,\"kind\":\"crv.ends\",\"x\":260,\"y\":0,\"props\":{\"name\":\"ends\"}},{\"id\":5,\"kind\":\"vec.2pt\",\"x\":520,\"y\":0,\"props\":{\"name\":\"along\"}},{\"id\":6,\"kind\":\"xf.move\",\"x\":780,\"y\":0,\"props\":{\"name\":\"to_end\"}},{\"id\":7,\"kind\":\"xf.scale\",\"x\":1040,\"y\":0,\"props\":{\"name\":\"shorter\"}},{\"id\":8,\"kind\":\"vec.plane.xz\",\"x\":520,\"y\":150,\"props\":{\"name\":\"at_end\"}},{\"id\":9,\"kind\":\"maths.evaluate:a\",\"x\":260,\"y\":150,\"values\":{\"Expression\":[{\"t\":\"-a\"}]},\"props\":{\"name\":\"minus\"}},{\"id\":10,\"kind\":\"xf.rotate\",\"x\":1300,\"y\":0,\"props\":{\"name\":\"left\"}},{\"id\":11,\"kind\":\"xf.rotate\",\"x\":1300,\"y\":150,\"props\":{\"name\":\"right\"}},{\"id\":12,\"kind\":\"subnet.out\",\"x\":1560,\"y\":0,\"props\":{\"name\":\"Tips\",\"type\":\"Geometry\"}},{\"id\":13,\"kind\":\"subnet.out\",\"x\":1560,\"y\":150,\"props\":{\"name\":\"Branches\",\"type\":\"Geometry\"}}],\"links\":[{\"from\":1,\"out\":\"Value\",\"to\":4,\"in\":\"Curve\"},{\"from\":4,\"out\":\"Start\",\"to\":5,\"in\":\"Start\"},{\"from\":4,\"out\":\"End\",\"to\":5,\"in\":\"End\"},{\"from\":1,\"out\":\"Value\",\"to\":6,\"in\":\"Geometry\"},{\"from\":5,\"out\":\"Vector\",\"to\":6,\"in\":\"Motion\"},{\"from\":6,\"out\":\"Geometry\",\"to\":7,\"in\":\"Geometry\"},{\"from\":4,\"out\":\"End\",\"to\":7,\"in\":\"Center\"},{\"from\":3,\"out\":\"Value\",\"to\":7,\"in\":\"Factor\"},{\"from\":4,\"out\":\"End\",\"to\":8,\"in\":\"Origin\"},{\"from\":2,\"out\":\"Value\",\"to\":9,\"in\":\"a\"},{\"from\":7,\"out\":\"Geometry\",\"to\":10,\"in\":\"Geometry\"},{\"from\":2,\"out\":\"Value\",\"to\":10,\"in\":\"Angle\"},{\"from\":8,\"out\":\"Plane\",\"to\":10,\"in\":\"Plane\"},{\"from\":7,\"out\":\"Geometry\",\"to\":11,\"in\":\"Geometry\"},{\"from\":9,\"out\":\"Result\",\"to\":11,\"in\":\"Angle\"},{\"from\":8,\"out\":\"Plane\",\"to\":11,\"in\":\"Plane\"},{\"from\":10,\"out\":\"Geometry\",\"to\":12,\"in\":\"Value\"},{\"from\":11,\"out\":\"Geometry\",\"to\":12,\"in\":\"Value\"},{\"from\":10,\"out\":\"Geometry\",\"to\":13,\"in\":\"Value\"},{\"from\":11,\"out\":\"Geometry\",\"to\":13,\"in\":\"Value\"}],\"groups\":[]}",
+    "subnet.ports": "{\"in\":[{\"name\":\"Tips\",\"type\":\"Geometry\",\"node\":1},{\"name\":\"Angle\",\"type\":\"Number\",\"node\":2},{\"name\":\"Shrink\",\"type\":\"Number\",\"node\":3}],\"out\":[{\"name\":\"Tips\",\"type\":\"Geometry\",\"node\":12},{\"name\":\"Branches\",\"type\":\"Geometry\",\"node\":13}]}"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "geometry",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "tree"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Point",
+   "to": 3,
+   "in": "Start"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 3,
+   "in": "End"
+  },
+  {
+   "from": 3,
+   "out": "Line",
+   "to": 7,
+   "in": "Tips"
+  },
+  {
+   "from": 4,
+   "out": "Value",
+   "to": 7,
+   "in": "Max Iterations"
+  },
+  {
+   "from": 5,
+   "out": "Value",
+   "to": 7,
+   "in": "Angle"
+  },
+  {
+   "from": 6,
+   "out": "Value",
+   "to": 7,
+   "in": "Shrink"
+  },
+  {
+   "from": 3,
+   "out": "Line",
+   "to": 8,
+   "in": "Geometry"
+  },
+  {
+   "from": 7,
+   "out": "Branches",
+   "to": 8,
+   "in": "Geometry"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Seed",
+   "members": [1, 2, 3, 4, 5, 6],
+   "note": "The trunk, a line 10 high, and how the tree grows: generations, the angle each branch turns (degrees) and how much shorter each generation is.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Grow",
+   "members": [7],
+   "note": "A Loop: Tips in and Tips out carry the newest branches to the next generation (each tip moved to its end, scaled about it, turned +angle and -angle in the XZ plane). Branches collects each generation, a branch {i} each.",
+   "colour": "#9db7d8"
+  },
+  {
+   "name": "Tree",
+   "members": [8],
+   "note": "The trunk and every branch (126 lines for 6 generations).",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

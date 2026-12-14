@@ -1,0 +1,123 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "srf.plane",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Height": [
+     {
+      "n": 15
+     }
+    ],
+    "Width": [
+     {
+      "n": 30
+     }
+    ]
+   },
+   "props": {
+    "name": "srf"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 8
+     }
+    ]
+   },
+   "props": {
+    "name": "u"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 20
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 4
+     }
+    ]
+   },
+   "props": {
+    "name": "v"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "panel.diamond",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "panels"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Surface",
+   "to": 4,
+   "in": "Surface"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 4,
+   "in": "U Count"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "V Count"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Surface",
+   "members": [1, 2, 3],
+   "note": "Any surface works; a plane is the simplest.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Panels",
+   "members": [4],
+   "note": "One closed outline per panel, with centres and normals.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

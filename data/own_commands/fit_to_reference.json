@@ -1,0 +1,19 @@
+{
+  "_note": "Card FIT (docs/commands/fit_to_reference.md): tools for fitting a SubD to a 3D reference. ExtractFeatureLines (a reference mesh's sharp edges, ridges and valleys as clean curves, FIT-A), SnapLoopToCurve (a picked SubD loop laid onto a curve and creased, FIT-B) and DeviationMap (the model coloured by its distance to the reference, FIT-C; menu only). In SubD > Retopology after Project to Target, and buttons at the end of SubD Tools with their own icons.",
+  "commands": [
+    {"id": "mesh.extract_feature_lines", "name": "ExtractFeatureLines", "status": "done"},
+    {"id": "subd.snap_loop_to_curve", "name": "SnapLoopToCurve", "status": "done"},
+    {"id": "analyze.deviation_map", "name": "DeviationMap", "status": "done"}
+  ],
+  "menu_items": [
+    {"menu": "menu.subd_retopology", "name": "ExtractFeatureLines", "label": "Extract Feature Lines", "after": "subd.project_to_target"},
+    {"menu": "menu.subd_retopology", "name": "SnapLoopToCurve", "label": "Snap Loop to Curve", "after": "mesh.extract_feature_lines"},
+    {"menu": "menu.subd_retopology", "name": "DeviationMap", "label": "Deviation Map", "after": "subd.snap_loop_to_curve"}
+  ],
+  "buttons": {
+    "tb.sub_d_tools": [
+      {"left": "mesh.extract_feature_lines", "right": null, "label": "Feature lines of a reference mesh: sharp edges, ridges and valleys as clean curves (Symmetry for matching sides)", "right_label": null},
+      {"left": "subd.snap_loop_to_curve", "right": null, "label": "Lay a picked SubD edge loop onto a curve and crease it", "right_label": null}
+    ]
+  }
+}

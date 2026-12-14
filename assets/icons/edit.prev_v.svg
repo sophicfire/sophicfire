@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- PrevV: a column of points, the one before along V blue, a small arrow downwards -->
+  <path d="M15 3.5 V20.5" stroke="#9AA0A8" stroke-width="1"/>
+  <circle cx="15" cy="20.5" r="2.1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <circle cx="15" cy="14.83" r="2.1" fill="#1F6FEB" stroke="#2B2F36" stroke-width="1.1"/>
+  <circle cx="15" cy="9.17" r="2.1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <circle cx="15" cy="3.5" r="2.1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.1"/>
+  <path d="M7 9.17 L7 15.5 M4.8 13.3 L7 15.5 L9.2 13.3" fill="none" stroke="#1F6FEB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

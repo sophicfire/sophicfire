@@ -1,0 +1,231 @@
+{
+  "_note": "Card 49D style (docs/commands/batch49_styles.md). Principles, works and features in our own words from what is commonly written about the movement; references only: no building's plan or dimensions copied.",
+  "id": "international-style",
+  "parent": "modernist",
+  "about": {
+    "name": "International Style (glass box on a plaza)",
+    "name_zh": "国际式（广场上的玻璃盒子）",
+    "period": "1927-1970",
+    "region": "International",
+    "summary": "A regular glass box with a fine grid of mullions, set back from a stone plaza and lifted on a glazed lobby; volume, not mass; regularity, not symmetry.",
+    "summary_zh": "规则的玻璃盒子，细密的竖梃网格，退在石材广场后面，下面是透明的门厅；要体积不要体块，要规律不要对称。",
+    "principles": [
+      "Architecture as volume: thin skins of glass and metal stretched over a frame, not heavy walls.",
+      "Regularity of the structural grid rather than axial symmetry.",
+      "No applied ornament; the quality is in proportion, materials and the precision of details such as mullions.",
+      "The ground floor opened up behind columns; the building set on a plinth or plaza of its own."
+    ],
+    "architects": [
+      "Ludwig Mies van der Rohe (American period)",
+      "Walter Gropius",
+      "Le Corbusier (early)",
+      "Skidmore, Owings & Merrill (Gordon Bunshaft)",
+      "Philip Johnson (early)",
+      "Richard Neutra",
+      "J. J. P. Oud"
+    ],
+    "keywords": [
+      "international style",
+      "glass box",
+      "curtain wall",
+      "plaza",
+      "skyscraper",
+      "mies",
+      "less is more",
+      "国际式",
+      "国际风格",
+      "玻璃盒子",
+      "幕墙",
+      "少就是多"
+    ],
+    "related": [
+      "modernist",
+      "bauhaus",
+      "neo-modern",
+      "minimalism"
+    ],
+    "works": [
+      {
+        "name": "Seagram Building",
+        "year": "1958",
+        "place": "New York",
+        "features": [
+          "A dark bronze-toned tower set back behind a granite plaza with pools",
+          "Applied metal profiles on the mullions express the frame"
+        ],
+        "overrides": {
+          "materials": {
+            "frame": {
+              "name": "bronze",
+              "colour": "#4a3a2a"
+            },
+            "glass": {
+              "name": "bronze glass",
+              "colour": "#3b3025",
+              "transparency": 0.3
+            }
+          }
+        }
+      },
+      {
+        "name": "Lever House",
+        "year": "1952",
+        "place": "New York",
+        "features": [
+          "A thin glass slab standing on a one-storey podium raised on columns, a garden on its roof"
+        ]
+      },
+      {
+        "name": "Villa Savoye",
+        "year": "1931",
+        "place": "Poissy",
+        "features": [
+          "A white box on thin columns with a ramp inside, ribbon windows, a roof garden"
+        ],
+        "overrides": {
+          "composition": {
+            "window": "ribbon"
+          }
+        }
+      },
+      {
+        "name": "Barcelona Pavilion",
+        "year": "1929",
+        "place": "Barcelona (rebuilt 1986)",
+        "features": [
+          "Free-standing planes of stone and glass under a thin flat roof on cross-shaped steel columns"
+        ]
+      },
+      {
+        "name": "Lake Shore Drive Apartments",
+        "year": "1951",
+        "place": "Chicago",
+        "features": [
+          "A pair of steel and glass slabs on a regular grid, set at right angles"
+        ]
+      }
+    ],
+    "sources": [
+      "The commonly cited three principles of the 1932 exhibition catalogue (volume, regularity, no ornament), in our words; histories of modern architecture."
+    ]
+  },
+  "proportion": {
+    "bay": 6.0,
+    "ground_height": 5.5,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "slab": 0.3,
+    "ratios": [
+      "golden",
+      "1:2"
+    ]
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "pilotis",
+        "storeys": 1,
+        "depth": 3.5
+      }
+    ]
+  },
+  "composition": {
+    "entry": "recess",
+    "window": "curtain",
+    "window_ratio": 0.8,
+    "corners": "window",
+    "vertical_align": true
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "column": 0.6,
+    "list": [
+      "pilotis"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.2
+  },
+  "materials": {
+    "wall": {
+      "name": "dark metal spandrel",
+      "colour": "#2f3236"
+    },
+    "glass": {
+      "name": "tinted glass",
+      "colour": "#3b4a52",
+      "transparency": 0.3
+    },
+    "frame": {
+      "name": "dark bronze mullions",
+      "colour": "#3b342c"
+    },
+    "column": {
+      "name": "steel",
+      "colour": "#2f3236"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#c9c6c0"
+    },
+    "plinth": {
+      "name": "granite plaza",
+      "colour": "#a8a39b"
+    },
+    "core": {
+      "name": "travertine",
+      "colour": "#d6cfc0"
+    },
+    "roof": {
+      "name": "roof",
+      "colour": "#7d7c7a"
+    },
+    "prompt": "a dark glass and bronze tower behind a pale granite plaza, fine vertical mullions, blue hour"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.45,
+    "plinth_margin": 6.0,
+    "terrain": "flat"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.7,
+        "what": "a box of glass",
+        "what_zh": "玻璃盒子"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      },
+      {
+        "measure": "eave_overhang",
+        "max": 0.3,
+        "what": "a clean edge, no cornice",
+        "what_zh": "干净的边缘，无檐口"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.05,
+        "what": "a strict rectangular block",
+        "what_zh": "严格的长方体"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "floor_ledges",
+        "name": "white horizontal bands",
+        "depth": 0.5,
+        "thickness": 0.6
+      }
+    ]
+  }
+}

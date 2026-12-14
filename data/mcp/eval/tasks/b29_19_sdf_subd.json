@@ -1,0 +1,76 @@
+{
+ "id": "b29_19_sdf_subd",
+ "category": "sdf",
+ "source": "batch 29 task 19 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "SDF: a box of side 20 centred at the origin, minus a sphere of radius 8 at 0,0,10 with a smooth blend of 2, plus an SDF cylinder of radius 4 centred at 0,0,-15 on the Z axis, sticking out below the box. Turn the result into a SubD.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "SubD",
+    "count": 1,
+    "size_range": [
+     [
+      19,
+      21
+     ],
+     [
+      19,
+      21
+     ],
+     [
+      27,
+      40
+     ]
+    ]
+   }
+  ],
+  "count": [
+   1,
+   2
+  ]
+ },
+ "judgement": true,
+ "notes": "Loose on height: the SDF cylinder's length is the AI's choice (DNURBS makes it twice its radius). Batch 31C: Box and Cylinder parts are centred on the point now (the box was at z 0..20 before); the reference makes the cylinder 20 tall (z -25..-5) so it joins the box.",
+ "reference": [
+  "SDFNew Shape=Box Op=Union Blend=0 0,0,0 20",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "SDFAdd Shape=Sphere Op=Subtract Blend=2 0,0,10 8",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "SDFAdd Shape=Cylinder Op=Union Blend=0 0,0,-15 4",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "SDFEdit Part=2 SizeZ=20 Enter",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "SDFToMesh Output=SubD Resolution=Object Enter"
+ ]
+}

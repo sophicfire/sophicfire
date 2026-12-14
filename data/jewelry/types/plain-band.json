@@ -1,0 +1,76 @@
+{
+ "_note": "Card 66B (docs/commands/batch66_jewelry_language.md \"66B\"): a jewelry piece type's skeleton - its parts, their proportions and relations, and which commands make each. In our own words; generic kinds of piece, never a copy of a real one, no brand names or signature models. Lengths in millimetres. The 66A entry named in \"entry\" (data/jewelry_styles) gives the names, features and criteria; what is written here adds to it.",
+ "id": "plain-band",
+ "family": "ring",
+ "group": "close-relatives",
+ "about": {
+  "name": "Plain band",
+  "name_zh": "素圈",
+  "summary": "A band of metal and nothing else: a court (comfort) section, the same width all round.",
+  "summary_zh": "只有一圈金属：内外都圆（舒适圈），一圈一样宽。",
+  "features": [
+   "no stones",
+   "the same width all round",
+   "a rounded (court) section"
+  ],
+  "features_zh": [
+   "没有石头",
+   "一圈一样宽",
+   "圆润的截面（舒适圈）"
+  ],
+  "aliases": [
+   "wedding band",
+   "court band",
+   "素戒",
+   "婚戒"
+  ],
+  "differs_from": [
+   "against a signet: no flat table on top",
+   "against an eternity: no stones"
+  ]
+ },
+ "params": {
+  "ring_size": "US:7",
+  "metal": "18KY",
+  "profile": "D",
+  "band_width": 4.0,
+  "band_thickness": 1.8
+ },
+ "parts": [
+  {
+   "part": "band",
+   "kind": "shank",
+   "made_by": "RingSize, RingShank",
+   "relation": "4 wide, 1.8 thick, even all round (a court section: D outside, eased inside)"
+  }
+ ],
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "stone_count",
+    "max": 0,
+    "what": "no stones",
+    "what_zh": "没有石头"
+   },
+   {
+    "measure": "band_even",
+    "min": 0.85,
+    "what": "the same width all round",
+    "what_zh": "一圈一样宽"
+   },
+   {
+    "measure": "band_open",
+    "max": 0.02,
+    "what": "closed all round",
+    "what_zh": "一整圈"
+   },
+   {
+    "measure": "inner_diameter",
+    "min": 14,
+    "max": 24,
+    "what": "a finger's size",
+    "what_zh": "手指的大小"
+   }
+  ]
+ }
+}

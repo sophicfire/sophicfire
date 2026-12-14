@@ -1,0 +1,23 @@
+# Card 71G example: a ring of our own design. Millimetre model, made in the Top view (the ring's top is +Y), then
+# turned 90 degrees about X to stand on its side with the stone up (+Z).
+# US 7 inner circle, a D shank 3 x 1.8 mm swelling to 4.5 x 2.4 mm at the top, a 5 mm round stone in a bezel.
+# Run with ReadCommandFile, then select all and export:
+#   SelAll
+#   ExportGltf /a/folder/of/yours/ring.glb
+RingSize Standard=US Size=7 0,0,0
+SelLast
+RingShank Profile=D Width=3 Thickness=1.8 TopWidth=4.5 TopThickness=2.4 Enter
+SetObjectColor #d4af37
+SelNone
+GemOnSurface Cut=Round Size=5 Depth=0 0,11.06,0 Enter
+SelLast
+SetObjectColor #e8f4ff
+SelNone
+SelLast
+Bezel Enter
+SelLast
+SetObjectColor #d4af37
+SelNone
+SelAll
+Rotate3D 0,0,0 1,0,0 90
+SelNone

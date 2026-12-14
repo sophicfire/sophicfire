@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelExtrusion: an ink arrow; a yellow straight prism standing on a yellow profile -->
+  <path d="M12 10 L16 12 L22 9 L18 7 Z" fill="#F2D24D" stroke="#F2C200" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 10 V4 L18 1 L22 3 V9 M12 4 L16 6 L22 3 M16 6 V12" fill="none" stroke="#F2C200" stroke-width="1.3" stroke-linejoin="round"/><path d="M3 12 V22 L5.6 19.6 L7.4 23.2 L9 22.4 L7.2 18.9 L10.6 18.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+ "id": "adolf-loos",
+ "hash": "458f75ac524c29b4",
+ "name": "Adolf Loos",
+ "name_zh": "阿道夫·路斯",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit adolf-loos: 5 of 5 pass\n  pass window_ratio 0.0411 (at most 0.2) - small windows in plain walls\n  pass opening_variety 0.336 (at least 0.3) - windows of different sizes and heights\n  pass terraces 2 (at least 1) - stepped roof terraces\n  pass eave_overhang 0 (at most 0.2) - no cornice\n  pass pilotis 0 (at most 0.2) - on the ground\n",
+ "seconds": 0.01
+}

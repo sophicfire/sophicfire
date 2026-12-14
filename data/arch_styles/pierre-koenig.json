@@ -1,0 +1,223 @@
+{
+  "_note": "Card 49E architect style, added by follow-up card 49G (docs/commands/batch49_styles.md, \"49G 补充\"). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "pierre-koenig",
+  "parent": "case-study-house",
+  "about": {
+    "name": "Pierre Koenig",
+    "name_zh": "皮埃尔·柯尼希",
+    "aliases": [
+      "Pierre Koenig",
+      "Koenig",
+      "皮埃尔·柯尼希",
+      "柯尼希",
+      "皮埃尔·科尼格"
+    ],
+    "period": "1950-2004",
+    "region": "USA (Los Angeles)",
+    "summary": "Exposed steel I-beams and full glass walls, one long flat roof, a house set as a thin steel frame over the city or the water.",
+    "summary_zh": "外露的工字钢梁和整面玻璃墙，一块长长的平屋顶，像一副细钢框架架在城市或水面上的住宅。",
+    "differs": "Everything glass between wide bays of exposed steel I-beams, one long flat roof and floor cantilevered out deep to the view. Against Ellwood the bays are wide and the walls almost all glass, not panels; against the other Case Study houses the cantilever is the image.",
+    "differs_zh": "宽开间的外露工字钢梁之间全是玻璃，一块长长的平屋顶和楼板深深挑向景观。和埃尔伍德比，开间宽、墙几乎全是玻璃，不是板；和其他案例住宅比，悬挑就是形象。",
+    "principles": [
+      "Steel as the house's own material: rolled sections left exposed, long spans, few columns.",
+      "Glass from floor to roof between the frames, so the view is the wall.",
+      "Industrial parts and a dry, fast assembly on site.",
+      "Climate by design: overhangs, cross-ventilation and water to cool the house."
+    ],
+    "architects": [
+      "Pierre Koenig"
+    ],
+    "keywords": [
+      "pierre koenig",
+      "柯尼希",
+      "Stahl House",
+      "斯塔尔住宅",
+      "Case Study House No. 22",
+      "Case Study House No. 21",
+      "exposed steel beams",
+      "外露钢梁"
+    ],
+    "related": [
+      "case-study-house",
+      "craig-ellwood",
+      "raphael-soriano"
+    ],
+    "works": [
+      {
+        "name": "Stahl House",
+        "year": "1960",
+        "place": "Hollywood Hills, Los Angeles",
+        "features": [
+          "Case Study House No. 22: an L of steel and glass on a hillside edge, the living room cantilevered over the drop toward the city, a pool along the glass"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "cantilever",
+                "storeys": 1,
+                "depth": 3,
+                "sides": "S"
+              }
+            ]
+          },
+          "site": {
+            "terrain": "slope"
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.8
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "floor_ledges",
+                "name": "a glass corner cantilevered over the city",
+                "depth": 3.0,
+                "thickness": 0.35,
+                "on": "S"
+              },
+              {
+                "op": "thin_roof_slab",
+                "name": "a long roof over the pool",
+                "overhang": 2.5,
+                "thickness": 0.3,
+                "spacing": 6.0,
+                "column": 0.15
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Case Study House No. 21",
+        "year": "1958",
+        "place": "Hollywood Hills, Los Angeles",
+        "features": [
+          "A single-storey steel box with glass walls and a flat roof, ringed by shallow water channels"
+        ],
+        "overrides": {
+          "site": {
+            "terrain": "waterside"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "vertical_ribs",
+                "name": "a steel frame over reflecting water",
+                "mode": "fins",
+                "spacing": 3.0,
+                "depth": 0.3,
+                "width": 0.15
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Pierre Koenig's own published talks on steel houses (principles only)",
+      "Monographs on Pierre Koenig",
+      "Histories of the Case Study House programme and of Arts & Architecture magazine, 1945-1966 (principles only)"
+    ]
+  },
+  "proportion": {
+    "bay": 6.0
+  },
+  "composition": {
+    "window": "S=curtain N=curtain E=curtain W=punched",
+    "window_ratio": 0.75
+  },
+  "elements": {
+    "list": [
+      "ribbon-window"
+    ],
+    "_gaps": [
+      "exposed I-beam ends and roof deck"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0,
+    "overhang": 1.5,
+    "fascia": 0.25
+  },
+  "materials": {
+    "wall": {
+      "name": "grey steel deck panels",
+      "colour": "#8f9398"
+    },
+    "frame": {
+      "name": "grey painted steel",
+      "colour": "#4a4c4f"
+    },
+    "metal": {
+      "name": "grey painted steel",
+      "colour": "#4a4c4f"
+    },
+    "roof": {
+      "name": "steel deck roof",
+      "colour": "#c9c8c4"
+    },
+    "slab": {
+      "name": "concrete",
+      "colour": "#c6c2ba"
+    },
+    "prompt": "a steel and glass house cantilevered over a hillside at dusk, the city lights below, a pool along the glass, thin flat roof"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "min": 0.65,
+        "what": "walls almost all glass",
+        "what_zh": "墙几乎全是玻璃"
+      },
+      {
+        "measure": "cantilever",
+        "min": 1.5,
+        "what": "roof and floor cantilevered out",
+        "what_zh": "屋顶和楼板悬挑"
+      },
+      {
+        "measure": "eave_overhang",
+        "min": 1.2,
+        "what": "a deep roof overhang",
+        "what_zh": "深的屋面挑出"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 2,
+        "what": "a flat roof",
+        "what_zh": "平屋顶"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "floor_ledges",
+        "name": "roof and floor cantilevered deep to the view",
+        "depth": 2.4,
+        "thickness": 0.35,
+        "on": "S"
+      },
+      {
+        "op": "vertical_ribs",
+        "name": "exposed steel columns on wide bays",
+        "mode": "fins",
+        "spacing": 6.0,
+        "depth": 0.3,
+        "width": 0.15
+      },
+      {
+        "op": "thin_roof_slab",
+        "name": "a long flat steel-deck roof",
+        "overhang": 1.5,
+        "thickness": 0.3,
+        "spacing": 6.0,
+        "column": 0.15
+      }
+    ]
+  }
+}

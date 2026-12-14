@@ -1,0 +1,34 @@
+{
+ "id": "b29_06_dims",
+ "category": "drawings",
+ "source": "batch 29 task 6 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "Draw a box 100 x 60 x 40 from the origin and put three dimensions on it: its length (100), width (60) and height (40).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Brep",
+    "size": [
+     100,
+     60,
+     40
+    ],
+    "tol": 0.05
+   },
+   {
+    "kind": "dimension",
+    "count": 3
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 100,60,0 40",
+  "Dim 0,0,0 100,0,0 50,-15,0",
+  "Dim 100,0,0 100,60,0 115,30,0",
+  "CPlane Vertical 0,0,0 10,0,0",
+  "Dim 0,0,0 0,40,0 -15,20,0",
+  "CPlane World Top"
+ ]
+}

@@ -1,0 +1,2537 @@
+{
+ "actions": [
+  {
+   "id": "view.zoom.zoom_dynamic",
+   "command": "view.zoom",
+   "args": "Zoom Dynamic",
+   "label": "Zoom, Zoom Dynamic",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.zoom_window",
+   "command": "view.zoom",
+   "args": "Zoom Window",
+   "label": "Zoom, Zoom Window",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.zoom_target",
+   "command": "view.zoom",
+   "args": "Zoom Target",
+   "label": "Zoom, Zoom Target",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.zoom_factor",
+   "command": "view.zoom",
+   "args": "Zoom Factor",
+   "label": "Zoom, Zoom Factor",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.zoom_extents",
+   "command": "view.zoom",
+   "args": "Zoom Extents",
+   "label": "Zoom, Zoom Extents",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.zoom_extents_all",
+   "command": "view.zoom",
+   "args": "Zoom Extents All",
+   "label": "Zoom, Zoom Extents All",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.zoom_selected",
+   "command": "view.zoom",
+   "args": "Zoom Selected",
+   "label": "Zoom, Zoom Selected",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.zoom_selected_all",
+   "command": "view.zoom",
+   "args": "Zoom Selected All",
+   "label": "Zoom, Zoom Selected All",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.zoom_one_to_one",
+   "command": "view.zoom",
+   "args": "Zoom One to One",
+   "label": "Zoom, Zoom One to One",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.zoom_one_to_one_calibration",
+   "command": "view.zoom",
+   "args": "Zoom One to One Calibration",
+   "label": "Zoom, Zoom One to One Calibration",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.top",
+   "command": "view.set_view",
+   "args": "Top",
+   "label": "SetView, Top",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.bottom",
+   "command": "view.set_view",
+   "args": "Bottom",
+   "label": "SetView, Bottom",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.left",
+   "command": "view.set_view",
+   "args": "Left",
+   "label": "SetView, Left",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.right",
+   "command": "view.set_view",
+   "args": "Right",
+   "label": "SetView, Right",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.front",
+   "command": "view.set_view",
+   "args": "Front",
+   "label": "SetView, Front",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.back",
+   "command": "view.set_view",
+   "args": "Back",
+   "label": "SetView, Back",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.perspective",
+   "command": "view.set_view",
+   "args": "Perspective",
+   "label": "SetView, Perspective",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.two_point_perspective",
+   "command": "view.set_view",
+   "args": "Two Point Perspective",
+   "label": "SetView, Two Point Perspective",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.origin",
+   "command": "view.cplane",
+   "args": "Origin",
+   "label": "CPlane, Origin",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.elevation",
+   "command": "view.cplane",
+   "args": "Elevation",
+   "label": "CPlane, Elevation",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.rotate",
+   "command": "view.cplane",
+   "args": "Rotate",
+   "label": "CPlane, Rotate",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.3_points",
+   "command": "view.cplane",
+   "args": "3 Points",
+   "label": "CPlane, 3 Points",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.to_object",
+   "command": "view.cplane",
+   "args": "To Object",
+   "label": "CPlane, To Object",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.to_view",
+   "command": "view.cplane",
+   "args": "ToView",
+   "label": "CPlane, ToView",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.vertical",
+   "command": "view.cplane",
+   "args": "Vertical",
+   "label": "CPlane, Vertical",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.perpendicular_to_curve",
+   "command": "view.cplane",
+   "args": "Perpendicular to Curve",
+   "label": "CPlane, Perpendicular to Curve",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.x_axis",
+   "command": "view.cplane",
+   "args": "X Axis",
+   "label": "CPlane, X Axis",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.z_axis",
+   "command": "view.cplane",
+   "args": "Z Axis",
+   "label": "CPlane, Z Axis",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.world_top",
+   "command": "view.cplane",
+   "args": "World Top",
+   "label": "CPlane, World Top",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.world_right",
+   "command": "view.cplane",
+   "args": "World Right",
+   "label": "CPlane, World Right",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.world_front",
+   "command": "view.cplane",
+   "args": "World Front",
+   "label": "CPlane, World Front",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.place",
+   "command": "view.background_bitmap",
+   "args": "Place",
+   "label": "BackgroundBitmap, Place",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.refresh",
+   "command": "view.background_bitmap",
+   "args": "Refresh",
+   "label": "BackgroundBitmap, Refresh",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.remove",
+   "command": "view.background_bitmap",
+   "args": "Remove",
+   "label": "BackgroundBitmap, Remove",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.extract",
+   "command": "view.background_bitmap",
+   "args": "Extract",
+   "label": "BackgroundBitmap, Extract",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.hide",
+   "command": "view.background_bitmap",
+   "args": "Hide",
+   "label": "BackgroundBitmap, Hide",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.show",
+   "command": "view.background_bitmap",
+   "args": "Show",
+   "label": "BackgroundBitmap, Show",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.move",
+   "command": "view.background_bitmap",
+   "args": "Move",
+   "label": "BackgroundBitmap, Move",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.align",
+   "command": "view.background_bitmap",
+   "args": "Align",
+   "label": "BackgroundBitmap, Align",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.scale",
+   "command": "view.background_bitmap",
+   "args": "Scale",
+   "label": "BackgroundBitmap, Scale",
+   "status": "done"
+  },
+  {
+   "id": "view.background_bitmap.grayscale",
+   "command": "view.background_bitmap",
+   "args": "Grayscale",
+   "label": "BackgroundBitmap, Grayscale",
+   "status": "done"
+  },
+  {
+   "id": "curve.point_cloud.create_point_cloud",
+   "command": "curve.point_cloud",
+   "args": "Create Point Cloud",
+   "label": "PointCloud, Create Point Cloud",
+   "status": "done"
+  },
+  {
+   "id": "curve.point_cloud.add_points",
+   "command": "curve.point_cloud",
+   "args": "Add Points",
+   "label": "PointCloud, Add Points",
+   "status": "done"
+  },
+  {
+   "id": "curve.point_cloud.remove_points",
+   "command": "curve.point_cloud",
+   "args": "Remove Points",
+   "label": "PointCloud, Remove Points",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.perpendicular_from_curve",
+   "command": "curve.line",
+   "args": "Perpendicular from Curve",
+   "label": "Line, Perpendicular from Curve",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.perpendicular_to_2_curves",
+   "command": "curve.line",
+   "args": "Perpendicular to 2 Curves",
+   "label": "Line, Perpendicular to 2 Curves",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.tangent_from_curve",
+   "command": "curve.line",
+   "args": "Tangent from Curve",
+   "label": "Line, Tangent from Curve",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.tangent_to_2_curves",
+   "command": "curve.line",
+   "args": "Tangent to 2 Curves",
+   "label": "Line, Tangent to 2 Curves",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.tangent_perpendicular",
+   "command": "curve.line",
+   "args": "Tangent, Perpendicular",
+   "label": "Line, Tangent, Perpendicular",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.angled",
+   "command": "curve.line",
+   "args": "Angled",
+   "label": "Line, Angled",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.bisector",
+   "command": "curve.line",
+   "args": "Bisector",
+   "label": "Line, Bisector",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.from_4_points",
+   "command": "curve.line",
+   "args": "From 4 Points",
+   "label": "Line, From 4 Points",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.normal_to_surface",
+   "command": "curve.line",
+   "args": "Normal to Surface",
+   "label": "Line, Normal to Surface",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.vertical_to_cplane",
+   "command": "curve.line",
+   "args": "Vertical to CPlane",
+   "label": "Line, Vertical to CPlane",
+   "status": "done"
+  },
+  {
+   "id": "curve.rectangle.corner_to_corner",
+   "command": "curve.rectangle",
+   "args": "Corner to Corner",
+   "label": "Rectangle, Corner to Corner",
+   "status": "done"
+  },
+  {
+   "id": "curve.rectangle.center_corner",
+   "command": "curve.rectangle",
+   "args": "Center, Corner",
+   "label": "Rectangle, Center, Corner",
+   "status": "done"
+  },
+  {
+   "id": "curve.rectangle.3_points",
+   "command": "curve.rectangle",
+   "args": "3 Points",
+   "label": "Rectangle, 3 Points",
+   "status": "done"
+  },
+  {
+   "id": "curve.rectangle.vertical",
+   "command": "curve.rectangle",
+   "args": "Vertical",
+   "label": "Rectangle, Vertical",
+   "status": "done"
+  },
+  {
+   "id": "curve.polygon.center_radius",
+   "command": "curve.polygon",
+   "args": "Center, Radius",
+   "label": "Polygon, Center, Radius",
+   "status": "done"
+  },
+  {
+   "id": "curve.polygon.by_edge",
+   "command": "curve.polygon",
+   "args": "By Edge",
+   "label": "Polygon, By Edge",
+   "status": "done"
+  },
+  {
+   "id": "curve.polygon.star",
+   "command": "curve.polygon",
+   "args": "Star",
+   "label": "Polygon, Star",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.center_radius",
+   "command": "curve.circle",
+   "args": "Center, Radius",
+   "label": "Circle, Center, Radius",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.2_points",
+   "command": "curve.circle",
+   "args": "2 Points",
+   "label": "Circle, 2 Points",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.3_points",
+   "command": "curve.circle",
+   "args": "3 Points",
+   "label": "Circle, 3 Points",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.around_curve",
+   "command": "curve.circle",
+   "args": "Around Curve",
+   "label": "Circle, Around Curve",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.tangent_tangent_radius",
+   "command": "curve.circle",
+   "args": "Tangent, Tangent, Radius",
+   "label": "Circle, Tangent, Tangent, Radius",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.tangent_to_curves",
+   "command": "curve.circle",
+   "args": "Tangent to Curves",
+   "label": "Circle, Tangent to Curves",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.fit_points",
+   "command": "curve.circle",
+   "args": "Fit Points",
+   "label": "Circle, Fit Points",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.center_start_angle",
+   "command": "curve.arc",
+   "args": "Center, Start, Angle",
+   "label": "Arc, Center, Start, Angle",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.start_end_direction",
+   "command": "curve.arc",
+   "args": "Start, End, Direction",
+   "label": "Arc, Start, End, Direction",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.start_end_point",
+   "command": "curve.arc",
+   "args": "Start, End, Point",
+   "label": "Arc, Start, End, Point",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.start_end_radius",
+   "command": "curve.arc",
+   "args": "Start, End, Radius",
+   "label": "Arc, Start, End, Radius",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.start_point_end",
+   "command": "curve.arc",
+   "args": "Start, Point, End",
+   "label": "Arc, Start, Point, End",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.tangent_tangent_radius",
+   "command": "curve.arc",
+   "args": "Tangent, Tangent, Radius",
+   "label": "Arc, Tangent, Tangent, Radius",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.tangent_to_curves",
+   "command": "curve.arc",
+   "args": "Tangent to Curves",
+   "label": "Arc, Tangent to Curves",
+   "status": "done"
+  },
+  {
+   "id": "curve.ellipse.from_center",
+   "command": "curve.ellipse",
+   "args": "From Center",
+   "label": "Ellipse, From Center",
+   "status": "done"
+  },
+  {
+   "id": "curve.ellipse.diameter",
+   "command": "curve.ellipse",
+   "args": "Diameter",
+   "label": "Ellipse, Diameter",
+   "status": "done"
+  },
+  {
+   "id": "curve.ellipse.from_foci",
+   "command": "curve.ellipse",
+   "args": "From Foci",
+   "label": "Ellipse, From Foci",
+   "status": "done"
+  },
+  {
+   "id": "curve.parabola.focus_direction",
+   "command": "curve.parabola",
+   "args": "Focus, Direction",
+   "label": "Parabola, Focus, Direction",
+   "status": "done"
+  },
+  {
+   "id": "curve.parabola.vertex_focus",
+   "command": "curve.parabola",
+   "args": "Vertex, Focus",
+   "label": "Parabola, Vertex, Focus",
+   "status": "done"
+  },
+  {
+   "id": "curve.hyperbola.center_focus",
+   "command": "curve.hyperbola",
+   "args": "Center, Focus",
+   "label": "Hyperbola, Center, Focus",
+   "status": "done"
+  },
+  {
+   "id": "curve.hyperbola.center_coefficient",
+   "command": "curve.hyperbola",
+   "args": "Center, Coefficient",
+   "label": "Hyperbola, Center, Coefficient",
+   "status": "done"
+  },
+  {
+   "id": "curve.hyperbola.from_foci",
+   "command": "curve.hyperbola",
+   "args": "From Foci",
+   "label": "Hyperbola, From Foci",
+   "status": "done"
+  },
+  {
+   "id": "curve.hyperbola.vertex_focus",
+   "command": "curve.hyperbola",
+   "args": "Vertex, Focus",
+   "label": "Hyperbola, Vertex, Focus",
+   "status": "done"
+  },
+  {
+   "id": "curve.catenary.through_point",
+   "command": "curve.catenary",
+   "args": "Through Point",
+   "label": "Catenary, Through Point",
+   "status": "done"
+  },
+  {
+   "id": "curve.catenary.from_length",
+   "command": "curve.catenary",
+   "args": "From Length",
+   "label": "Catenary, From Length",
+   "status": "done"
+  },
+  {
+   "id": "curve.catenary.from_parameter",
+   "command": "curve.catenary",
+   "args": "From Parameter",
+   "label": "Catenary, From Parameter",
+   "status": "done"
+  },
+  {
+   "id": "curve.catenary.from_apex",
+   "command": "curve.catenary",
+   "args": "From Apex",
+   "label": "Catenary, From Apex",
+   "status": "done"
+  },
+  {
+   "id": "curve.convert.curve_to_polyline",
+   "command": "curve.convert",
+   "args": "Curve to polyline",
+   "label": "Convert, Curve to polyline",
+   "status": "done"
+  },
+  {
+   "id": "curve.convert.curve_to_arcs",
+   "command": "curve.convert",
+   "args": "Curve to arcs",
+   "label": "Convert, Curve to arcs",
+   "status": "done"
+  },
+  {
+   "id": "surface.untrim.keep_trim_objects",
+   "command": "surface.untrim",
+   "args": "KeepTrimObjects",
+   "label": "Untrim, KeepTrimObjects",
+   "status": "done"
+  },
+  {
+   "id": "surface.untrim_border.keep_trim_objects",
+   "command": "surface.untrim_border",
+   "args": "KeepTrimObjects",
+   "label": "UntrimBorder, KeepTrimObjects",
+   "status": "done"
+  },
+  {
+   "id": "surface.untrim_holes.keep_trim_objects",
+   "command": "surface.untrim_holes",
+   "args": "KeepTrimObjects",
+   "label": "UntrimHoles, KeepTrimObjects",
+   "status": "done"
+  },
+  {
+   "id": "surface.untrim_all.keep_trim_objects",
+   "command": "surface.untrim_all",
+   "args": "KeepTrimObjects",
+   "label": "UntrimAll, KeepTrimObjects",
+   "status": "done"
+  },
+  {
+   "id": "edit.split.isocurve",
+   "command": "edit.split",
+   "args": "Isocurve",
+   "label": "Split, Isocurve",
+   "status": "done"
+  },
+  {
+   "id": "tools.script_editor.run",
+   "command": "tools.script_editor",
+   "args": "Run",
+   "label": "ScriptEditor, Run"
+  },
+  {
+   "id": "tools.hyperlink.attach_hyperlink",
+   "command": "tools.hyperlink",
+   "args": "Attach Hyperlink",
+   "label": "Hyperlink, Attach Hyperlink",
+   "status": "done"
+  },
+  {
+   "id": "tools.hyperlink.detach_hyperlink",
+   "command": "tools.hyperlink",
+   "args": "Detach Hyperlink",
+   "label": "Hyperlink, Detach Hyperlink",
+   "status": "done"
+  },
+  {
+   "id": "tools.hyperlink.open_hyperlink",
+   "command": "tools.hyperlink",
+   "args": "Open Hyperlink",
+   "label": "Hyperlink, Open Hyperlink",
+   "status": "done"
+  },
+  {
+   "id": "tools.hyperlink.view_hyperlinks",
+   "command": "tools.hyperlink",
+   "args": "View Hyperlinks",
+   "label": "Hyperlink, View Hyperlinks",
+   "status": "done"
+  },
+  {
+   "id": "tools.hyperlink.select_objects_by_hyperlink",
+   "command": "tools.hyperlink",
+   "args": "Select Objects by Hyperlink",
+   "label": "Hyperlink, Select Objects by Hyperlink",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.command_history",
+   "command": "window.containers",
+   "args": "Command History",
+   "label": "Containers, Command History",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.curve",
+   "command": "window.containers",
+   "args": "Curve",
+   "label": "Containers, Curve",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.curve_drawing_sidebar",
+   "command": "window.containers",
+   "args": "Curve drawing sidebar",
+   "label": "Containers, Curve drawing sidebar",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.curve_from_object",
+   "command": "window.containers",
+   "args": "Curve From Object",
+   "label": "Containers, Curve From Object",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.curve_tools",
+   "command": "window.containers",
+   "args": "Curve Tools",
+   "label": "Containers, Curve Tools",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.display_rendering",
+   "command": "window.containers",
+   "args": "Display Rendering",
+   "label": "Containers, Display Rendering",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.help",
+   "command": "window.containers",
+   "args": "Help",
+   "label": "Containers, Help",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.hosted_sidebar_view",
+   "command": "window.containers",
+   "args": "Hosted sidebar view",
+   "label": "Containers, Hosted sidebar view",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.main",
+   "command": "window.containers",
+   "args": "Main",
+   "label": "Containers, Main",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.mesh_sidebar",
+   "command": "window.containers",
+   "args": "Mesh Sidebar",
+   "label": "Containers, Mesh Sidebar",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.named_views",
+   "command": "window.containers",
+   "args": "Named Views",
+   "label": "Containers, Named Views",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.osnap",
+   "command": "window.containers",
+   "args": "OSnap",
+   "label": "Containers, OSnap",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.point",
+   "command": "window.containers",
+   "args": "Point",
+   "label": "Containers, Point",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.render_sidebar",
+   "command": "window.containers",
+   "args": "Render Sidebar",
+   "label": "Containers, Render Sidebar",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.right_container",
+   "command": "window.containers",
+   "args": "Right Container",
+   "label": "Containers, Right Container",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.scale",
+   "command": "window.containers",
+   "args": "Scale",
+   "label": "Containers, Scale",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.selection_filters",
+   "command": "window.containers",
+   "args": "Selection Filters",
+   "label": "Containers, Selection Filters",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.solid_tools",
+   "command": "window.containers",
+   "args": "Solid Tools",
+   "label": "Containers, Solid Tools",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.solids_sidebar",
+   "command": "window.containers",
+   "args": "Solids Sidebar",
+   "label": "Containers, Solids Sidebar",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.standard_toolbars",
+   "command": "window.containers",
+   "args": "Standard Toolbars",
+   "label": "Containers, Standard Toolbars",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.sub_d_sidebar",
+   "command": "window.containers",
+   "args": "SubD Sidebar",
+   "label": "Containers, SubD Sidebar",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.surface_creation",
+   "command": "window.containers",
+   "args": "Surface Creation",
+   "label": "Containers, Surface Creation",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.surface_sidebar",
+   "command": "window.containers",
+   "args": "Surface Sidebar",
+   "label": "Containers, Surface Sidebar",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.surface_tools",
+   "command": "window.containers",
+   "args": "Surface Tools",
+   "label": "Containers, Surface Tools",
+   "status": "done"
+  },
+  {
+   "id": "window.containers.transform",
+   "command": "window.containers",
+   "args": "Transform",
+   "label": "Containers, Transform",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.all_extents",
+   "command": "view.zoom",
+   "args": "All Extents",
+   "label": "Zoom, All Extents",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.world_right",
+   "command": "view.set_view",
+   "args": "World Right",
+   "label": "SetView,World Right",
+   "status": "done"
+  },
+  {
+   "id": "drafting.dim.continue",
+   "command": "drafting.dim",
+   "args": "Continue",
+   "label": "Dim, Continue",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.object",
+   "command": "view.cplane",
+   "args": "Object",
+   "label": "CPlane, Object",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.surface",
+   "command": "view.cplane",
+   "args": "Surface",
+   "label": "CPlane, Surface",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.curve",
+   "command": "view.cplane",
+   "args": "Curve",
+   "label": "CPlane, Curve",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.3_point",
+   "command": "view.cplane",
+   "args": "3Point",
+   "label": "CPlane, 3Point",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.xaxis",
+   "command": "view.cplane",
+   "args": "XAxis",
+   "label": "CPlane, XAxis",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.zaxis",
+   "command": "view.cplane",
+   "args": "ZAxis",
+   "label": "CPlane, ZAxis",
+   "status": "done"
+  },
+  {
+   "id": "view.named_cplane.select",
+   "command": "view.named_cplane",
+   "args": "Select",
+   "label": "NamedCPlane, Select",
+   "status": "done"
+  },
+  {
+   "id": "view.named_cplane.save",
+   "command": "view.named_cplane",
+   "args": "Save",
+   "label": "NamedCPlane, Save",
+   "status": "done"
+  },
+  {
+   "id": "view.named_cplane.restore",
+   "command": "view.named_cplane",
+   "args": "Restore",
+   "label": "NamedCPlane, Restore",
+   "status": "done"
+  },
+  {
+   "id": "view.named_cplane.import",
+   "command": "view.named_cplane",
+   "args": "Import",
+   "label": "NamedCPlane, Import",
+   "status": "done"
+  },
+  {
+   "id": "tools.options.modeling_aids_universal_cplanes",
+   "command": "tools.options",
+   "args": "Modeling Aids Universal CPlanes",
+   "label": "Options, Modeling Aids Universal CPlanes",
+   "status": "done"
+  },
+  {
+   "id": "tools.options.modeling_aids_standard_cplanes",
+   "command": "tools.options",
+   "args": "Modeling Aids: Standard CPlanes",
+   "label": "Options, Modeling Aids: Standard CPlanes",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.view",
+   "command": "view.cplane",
+   "args": "View",
+   "label": "CPlane, View",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.world_bottom",
+   "command": "view.cplane",
+   "args": "World Bottom",
+   "label": "CPlane, World Bottom",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.world_back",
+   "command": "view.cplane",
+   "args": "World Back",
+   "label": "CPlane, World Back",
+   "status": "done"
+  },
+  {
+   "id": "view.cplane.world_left",
+   "command": "view.cplane",
+   "args": "World Left",
+   "label": "CPlane, World Left",
+   "status": "done"
+  },
+  {
+   "id": "cplane.auto_align_cplane.enabled",
+   "command": "cplane.auto_align_cplane",
+   "args": "Enabled",
+   "label": "AutoAlignCPlane, Enabled",
+   "status": "done"
+  },
+  {
+   "id": "cplane.auto_align_cplane.sticky",
+   "command": "cplane.auto_align_cplane",
+   "args": "Sticky",
+   "label": "AutoAlignCPlane, Sticky",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.world_top",
+   "command": "view.set_view",
+   "args": "World Top",
+   "label": "SetView,World Top",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.world_bottom",
+   "command": "view.set_view",
+   "args": "World Bottom",
+   "label": "SetView,World Bottom",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.world_front",
+   "command": "view.set_view",
+   "args": "World Front",
+   "label": "SetView,World Front",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.world_left",
+   "command": "view.set_view",
+   "args": "World Left",
+   "label": "SetView,World Left",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.world_back",
+   "command": "view.set_view",
+   "args": "World Back",
+   "label": "SetView,World Back",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.world_perspective",
+   "command": "view.set_view",
+   "args": "World Perspective",
+   "label": "SetView,World Perspective",
+   "status": "done"
+  },
+  {
+   "id": "view.named_viewspanel.toggle",
+   "command": "view.named_viewspanel",
+   "args": "Toggle",
+   "label": "Named Views panel, Toggle",
+   "status": "done"
+  },
+  {
+   "id": "view.named_view.save",
+   "command": "view.named_view",
+   "args": "Save",
+   "label": "NamedView, Save",
+   "status": "done"
+  },
+  {
+   "id": "view.named_view.restore",
+   "command": "view.named_view",
+   "args": "Restore",
+   "label": "NamedView, Restore",
+   "status": "done"
+  },
+  {
+   "id": "view.viewport_properties.target",
+   "command": "view.viewport_properties",
+   "args": "Target",
+   "label": "Viewport properties, Target",
+   "status": "done"
+  },
+  {
+   "id": "view.viewport_properties.camera_and_target",
+   "command": "view.viewport_properties",
+   "args": "Camera and Target",
+   "label": "Viewport properties, Camera and Target",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.cplane_bottom",
+   "command": "view.set_view",
+   "args": "CPlane Bottom",
+   "label": "SetView,CPlane Bottom",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.cplane_top",
+   "command": "view.set_view",
+   "args": "CPlane Top",
+   "label": "SetView,CPlane Top",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.cplane_front",
+   "command": "view.set_view",
+   "args": "CPlane Front",
+   "label": "SetView,CPlane Front",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.cplane_back",
+   "command": "view.set_view",
+   "args": "CPlane Back",
+   "label": "SetView,CPlane Back",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.cplane_right",
+   "command": "view.set_view",
+   "args": "CPlane Right",
+   "label": "SetView,CPlane Right",
+   "status": "done"
+  },
+  {
+   "id": "view.set_view.cplane_left",
+   "command": "view.set_view",
+   "args": "CPlane Left",
+   "label": "SetView,CPlane Left",
+   "status": "done"
+  },
+  {
+   "id": "view.shade.all",
+   "command": "view.shade",
+   "args": "All",
+   "label": "Shade, All",
+   "status": "done"
+  },
+  {
+   "id": "view.4_view_zoom.extents_all",
+   "command": "view.4_view_zoom",
+   "args": "Extents, All",
+   "label": "4View + Zoom, Extents, All",
+   "status": "done"
+  },
+  {
+   "id": "tools.options.toggle_linked_viewports",
+   "command": "tools.options",
+   "args": "Toggle linked viewports",
+   "label": "Options, Toggle linked viewports",
+   "status": "done"
+  },
+  {
+   "id": "view.viewport_properties.toggle_projection",
+   "command": "view.viewport_properties",
+   "args": "Toggle Projection",
+   "label": "Viewport Properties,Toggle Projection",
+   "status": "done"
+  },
+  {
+   "id": "view.grid.on",
+   "command": "view.grid",
+   "args": "On",
+   "label": "Grid, On",
+   "status": "done"
+  },
+  {
+   "id": "view.grid.off",
+   "command": "view.grid",
+   "args": "Off",
+   "label": "Grid, Off",
+   "status": "done"
+  },
+  {
+   "id": "view.new_layout.1_detail",
+   "command": "view.new_layout",
+   "args": "1 Detail",
+   "label": "New Layout, 1 Detail",
+   "status": "done"
+  },
+  {
+   "id": "view.new_layout.4_details",
+   "command": "view.new_layout",
+   "args": "4 details",
+   "label": "New Layout, 4 details",
+   "status": "done"
+  },
+  {
+   "id": "view.new_floating_viewport.perspective",
+   "command": "view.new_floating_viewport",
+   "args": "Perspective",
+   "label": "NewFloatingViewport, Perspective",
+   "status": "done"
+  },
+  {
+   "id": "edit.hide.a",
+   "command": "edit.hide",
+   "args": "A",
+   "label": "Hide, A",
+   "status": "done"
+  },
+  {
+   "id": "edit.show.a",
+   "command": "edit.show",
+   "args": "A",
+   "label": "Show, A",
+   "status": "done"
+  },
+  {
+   "id": "edit.hide.c",
+   "command": "edit.hide",
+   "args": "C",
+   "label": "Hide, C",
+   "status": "done"
+  },
+  {
+   "id": "edit.show.c",
+   "command": "edit.show",
+   "args": "C",
+   "label": "Show, C",
+   "status": "done"
+  },
+  {
+   "id": "transform.move.vertical",
+   "command": "transform.move",
+   "args": "Vertical",
+   "label": "Move, Vertical",
+   "status": "done"
+  },
+  {
+   "id": "transform.move.normal",
+   "command": "transform.move",
+   "args": "Normal",
+   "label": "Move, Normal",
+   "status": "done"
+  },
+  {
+   "id": "transform.copy.in_place",
+   "command": "transform.copy",
+   "args": "InPlace",
+   "label": "Copy, InPlace",
+   "status": "done"
+  },
+  {
+   "id": "transform.mirror.3_point",
+   "command": "transform.mirror",
+   "args": "3Point",
+   "label": "Mirror, 3Point",
+   "status": "done"
+  },
+  {
+   "id": "curve.fillet.repeat",
+   "command": "curve.fillet",
+   "args": "Repeat",
+   "label": "Fillet, Repeat",
+   "status": "done"
+  },
+  {
+   "id": "curve.chamfer.repeat",
+   "command": "curve.chamfer",
+   "args": "Repeat",
+   "label": "Chamfer, Repeat",
+   "status": "done"
+  },
+  {
+   "id": "curve.connect.repeat",
+   "command": "curve.connect",
+   "args": "Repeat",
+   "label": "Connect, Repeat",
+   "status": "done"
+  },
+  {
+   "id": "curve.extend.to_boundary",
+   "command": "curve.extend",
+   "args": "to boundary",
+   "label": "Extend, to boundary",
+   "status": "done"
+  },
+  {
+   "id": "edit.rebuild.select_master_curve",
+   "command": "edit.rebuild",
+   "args": "SelectMasterCurve",
+   "label": "Rebuild, SelectMasterCurve",
+   "status": "done"
+  },
+  {
+   "id": "curve.sub_crv.copy",
+   "command": "curve.sub_crv",
+   "args": "Copy",
+   "label": "SubCrv, Copy",
+   "status": "done"
+  },
+  {
+   "id": "curve.project.loose",
+   "command": "curve.project",
+   "args": "Loose",
+   "label": "Project, Loose",
+   "status": "done"
+  },
+  {
+   "id": "surface.match_srf.multiple_matches",
+   "command": "surface.match_srf",
+   "args": "Multiple Matches",
+   "label": "MatchSrf, Multiple Matches",
+   "status": "done"
+  },
+  {
+   "id": "surface.divide_along_creases.split_at_tangents",
+   "command": "surface.divide_along_creases",
+   "args": "split at tangents",
+   "label": "DivideAlongCreases, split at tangents",
+   "status": "done"
+  },
+  {
+   "id": "solid.fillet_edge.edit",
+   "command": "solid.fillet_edge",
+   "args": "edit",
+   "label": "FilletEdge, edit",
+   "status": "done"
+  },
+  {
+   "id": "solid.move_face.to_boundary",
+   "command": "solid.move_face",
+   "args": "ToBoundary",
+   "label": "MoveFace, ToBoundary",
+   "status": "done"
+  },
+  {
+   "id": "solid.extrude_srf.face",
+   "command": "solid.extrude_srf",
+   "args": "face",
+   "label": "ExtrudeSrf, face",
+   "status": "done"
+  },
+  {
+   "id": "solid.extrude_srf.face_along_curve",
+   "command": "solid.extrude_srf",
+   "args": "face AlongCurve",
+   "label": "ExtrudeSrf, face AlongCurve",
+   "status": "done"
+  },
+  {
+   "id": "solid.extrude_srf.face_to_boundary",
+   "command": "solid.extrude_srf",
+   "args": "face ToBoundary",
+   "label": "ExtrudeSrf, face ToBoundary",
+   "status": "done"
+  },
+  {
+   "id": "render.edit_light_by_highlight.bounce_highlight_line",
+   "command": "render.edit_light_by_highlight",
+   "args": "Bounce highlight line",
+   "label": "EditLightByHighlight, Bounce highlight line",
+   "status": "skip"
+  },
+  {
+   "id": "render.set_spotlight_to_view.new_spotlight",
+   "command": "render.set_spotlight_to_view",
+   "args": "NewSpotlight",
+   "label": "SetSpotlightToView, NewSpotlight",
+   "status": "skip"
+  },
+  {
+   "id": "render.edit_light_by_looking.new_spotlight",
+   "command": "render.edit_light_by_looking",
+   "args": "NewSpotlight",
+   "label": "EditLightByLooking, NewSpotlight",
+   "status": "skip"
+  },
+  {
+   "id": "view.layout.four_details",
+   "command": "view.layout",
+   "args": "four details",
+   "label": "Layout, four details",
+   "status": "done"
+  },
+  {
+   "id": "view.layout.one_detail",
+   "command": "view.layout",
+   "args": "one detail",
+   "label": "Layout, one detail",
+   "status": "done"
+  },
+  {
+   "id": "view.detail.add",
+   "command": "view.detail",
+   "args": "Add",
+   "label": "Detail, Add",
+   "status": "done"
+  },
+  {
+   "id": "drafting.dimension.horizontal",
+   "command": "drafting.dimension",
+   "args": "Horizontal",
+   "label": "Dimension, Horizontal",
+   "status": "done"
+  },
+  {
+   "id": "drafting.dimension.horizontal_continue",
+   "command": "drafting.dimension",
+   "args": "Horizontal, Continue",
+   "label": "Dimension, Horizontal, Continue",
+   "status": "done"
+  },
+  {
+   "id": "drafting.dimension.vertical",
+   "command": "drafting.dimension",
+   "args": "Vertical",
+   "label": "Dimension, Vertical",
+   "status": "done"
+  },
+  {
+   "id": "drafting.dimension.vertical_continue",
+   "command": "drafting.dimension",
+   "args": "Vertical, Continue",
+   "label": "Dimension, Vertical, Continue",
+   "status": "done"
+  },
+  {
+   "id": "drafting.dim_aligned.continue",
+   "command": "drafting.dim_aligned",
+   "args": "Continue",
+   "label": "DimAligned, Continue",
+   "status": "done"
+  },
+  {
+   "id": "drafting.dim_rotated.continue",
+   "command": "drafting.dim_rotated",
+   "args": "Continue",
+   "label": "DimRotated, Continue",
+   "status": "done"
+  },
+  {
+   "id": "drafting.dim_angle.from_points",
+   "command": "drafting.dim_angle",
+   "args": "from points",
+   "label": "DimAngle, from points",
+   "status": "done"
+  },
+  {
+   "id": "drafting.text.single_line",
+   "command": "drafting.text",
+   "args": "Single line",
+   "label": "Text, Single line",
+   "status": "done"
+  },
+  {
+   "id": "curve.cancel.all",
+   "command": "curve.cancel",
+   "args": "All",
+   "label": "Cancel,All",
+   "status": "done"
+  },
+  {
+   "id": "view.turntable.one_cycle",
+   "command": "view.turntable",
+   "args": "One cycle",
+   "label": "Turntable, One cycle",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.target",
+   "command": "view.zoom",
+   "args": "Target",
+   "label": "Zoom, Target",
+   "status": "done"
+  },
+  {
+   "id": "view.zoom.factor",
+   "command": "view.zoom",
+   "args": "Factor",
+   "label": "Zoom, Factor",
+   "status": "done"
+  },
+  {
+   "id": "tools.show_osnap.hide",
+   "command": "tools.show_osnap",
+   "args": "Hide",
+   "label": "ShowOsnap, Hide",
+   "status": "done"
+  },
+  {
+   "id": "view.endobjectsnap.persistent",
+   "command": "view.endobjectsnap",
+   "args": "Persistent",
+   "label": "End object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.nearobjectsnap.persistent",
+   "command": "view.nearobjectsnap",
+   "args": "Persistent",
+   "label": "Near object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.pointobjectsnap.persistent",
+   "command": "view.pointobjectsnap",
+   "args": "Persistent",
+   "label": "Point object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.midpointobjectsnap.persistent",
+   "command": "view.midpointobjectsnap",
+   "args": "Persistent",
+   "label": "Midpoint object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.centerobjectsnap.persistent",
+   "command": "view.centerobjectsnap",
+   "args": "Persistent",
+   "label": "Center object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.intersectionobjectsnap.persistent",
+   "command": "view.intersectionobjectsnap",
+   "args": "Persistent",
+   "label": "Intersection object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.perpendicular_toobjectsnap.persistent",
+   "command": "view.perpendicular_toobjectsnap",
+   "args": "Persistent",
+   "label": "Perpendicular (To) object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.tangent_toobjectsnap.persistent",
+   "command": "view.tangent_toobjectsnap",
+   "args": "Persistent",
+   "label": "Tangent (To) object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.quadrantobjectsnap.persistent",
+   "command": "view.quadrantobjectsnap",
+   "args": "Persistent",
+   "label": "Quadrant object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.knotobjectsnap.persistent",
+   "command": "view.knotobjectsnap",
+   "args": "Persistent",
+   "label": "Knot object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.on_crvobjectsnap.persistent",
+   "command": "view.on_crvobjectsnap",
+   "args": "Persistent",
+   "label": "OnCrv object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.on_surfaceobjectsnap.persistent",
+   "command": "view.on_surfaceobjectsnap",
+   "args": "Persistent",
+   "label": "OnSurface object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.on_polysurfaceobjectsnap.persistent",
+   "command": "view.on_polysurfaceobjectsnap",
+   "args": "Persistent",
+   "label": "OnPolysurface object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.vertexobjectsnap.persistent",
+   "command": "view.vertexobjectsnap",
+   "args": "Persistent",
+   "label": "Vertex object snap, Persistent",
+   "status": "done"
+  },
+  {
+   "id": "view.grid.size",
+   "command": "view.grid",
+   "args": "Size",
+   "label": "Grid, Size",
+   "status": "done"
+  },
+  {
+   "id": "tools.smart_track.off",
+   "command": "tools.smart_track",
+   "args": "Off",
+   "label": "SmartTrack, Off",
+   "status": "done"
+  },
+  {
+   "id": "tools.smart_track.options",
+   "command": "tools.smart_track",
+   "args": "Options",
+   "label": "SmartTrack, Options",
+   "status": "done"
+  },
+  {
+   "id": "edit.layer.current",
+   "command": "edit.layer",
+   "args": "Current",
+   "label": "Layer, Current",
+   "status": "done"
+  },
+  {
+   "id": "edit.layer.on_all",
+   "command": "edit.layer",
+   "args": "On, All",
+   "label": "Layer, On, All",
+   "status": "done"
+  },
+  {
+   "id": "view.properties_page.material",
+   "command": "view.properties_page",
+   "args": "Material",
+   "label": "PropertiesPage, Material",
+   "status": "skip"
+  },
+  {
+   "id": "tools.command_history.save",
+   "command": "tools.command_history",
+   "args": "Save",
+   "label": "CommandHistory, Save",
+   "status": "done"
+  },
+  {
+   "id": "drafting.rev_cloud.curve",
+   "command": "drafting.rev_cloud",
+   "args": "Curve",
+   "label": "RevCloud, Curve",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.walk_forward",
+   "command": "view.walk_about",
+   "args": "Walk forward",
+   "label": "WalkAbout, Walk forward",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.walk_back",
+   "command": "view.walk_about",
+   "args": "Walk back",
+   "label": "WalkAbout, Walk back",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.walk_left",
+   "command": "view.walk_about",
+   "args": "Walk left",
+   "label": "WalkAbout, Walk left",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.walk_right",
+   "command": "view.walk_about",
+   "args": "Walk right",
+   "label": "WalkAbout, Walk right",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.elevator_up",
+   "command": "view.walk_about",
+   "args": "Elevator up",
+   "label": "WalkAbout, Elevator up",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.elevator_down",
+   "command": "view.walk_about",
+   "args": "Elevator down",
+   "label": "WalkAbout, Elevator down",
+   "status": "done"
+  },
+  {
+   "id": "edit.sel_chain.g0",
+   "command": "edit.sel_chain",
+   "args": "G0",
+   "label": "SelChain, G0",
+   "status": "done"
+  },
+  {
+   "id": "edit.sel_chain.g1",
+   "command": "edit.sel_chain",
+   "args": "G1",
+   "label": "SelChain, G1",
+   "status": "done"
+  },
+  {
+   "id": "edit.sel_chain.g2",
+   "command": "edit.sel_chain",
+   "args": "G2",
+   "label": "SelChain, G2",
+   "status": "done"
+  },
+  {
+   "id": "view.viewport_properties.lens_length",
+   "command": "view.viewport_properties",
+   "args": "Lens, Length",
+   "label": "Viewport properties, Lens, Length",
+   "status": "done"
+  },
+  {
+   "id": "transform.align.bottom",
+   "command": "transform.align",
+   "args": "Bottom",
+   "label": "Align, Bottom",
+   "status": "done"
+  },
+  {
+   "id": "transform.align.centers",
+   "command": "transform.align",
+   "args": "Centers",
+   "label": "Align, Centers",
+   "status": "done"
+  },
+  {
+   "id": "transform.align.left",
+   "command": "transform.align",
+   "args": "Left",
+   "label": "Align, Left",
+   "status": "done"
+  },
+  {
+   "id": "transform.align.horizontal_centers",
+   "command": "transform.align",
+   "args": "Horizontal centers",
+   "label": "Align, Horizontal centers",
+   "status": "done"
+  },
+  {
+   "id": "transform.align.right",
+   "command": "transform.align",
+   "args": "Right",
+   "label": "Align, Right",
+   "status": "done"
+  },
+  {
+   "id": "transform.align.top",
+   "command": "transform.align",
+   "args": "Top",
+   "label": "Align, Top",
+   "status": "done"
+  },
+  {
+   "id": "transform.align.vertical_centers",
+   "command": "transform.align",
+   "args": "Vertical centers",
+   "label": "Align, Vertical centers",
+   "status": "done"
+  },
+  {
+   "id": "transform.move_uvn.off",
+   "command": "transform.move_uvn",
+   "args": "Off",
+   "label": "MoveUVN, Off",
+   "status": "done"
+  },
+  {
+   "id": "curve.extend.arc_keep_radius",
+   "command": "curve.extend",
+   "args": "Arc, Keep radius",
+   "label": "Extend, Arc, Keep radius",
+   "status": "done"
+  },
+  {
+   "id": "curve.extend.arc_center",
+   "command": "curve.extend",
+   "args": "Arc, Center",
+   "label": "Extend, Arc, Center",
+   "status": "done"
+  },
+  {
+   "id": "curve.extend.arc_to_point",
+   "command": "curve.extend",
+   "args": "Arc, ToPoint",
+   "label": "Extend, Arc, ToPoint",
+   "status": "done"
+  },
+  {
+   "id": "curve.extend.line",
+   "command": "curve.extend",
+   "args": "Line",
+   "label": "Extend, Line",
+   "status": "done"
+  },
+  {
+   "id": "curve.extend.smooth",
+   "command": "curve.extend",
+   "args": "Smooth",
+   "label": "Extend, Smooth",
+   "status": "done"
+  },
+  {
+   "id": "curve.pull.loose",
+   "command": "curve.pull",
+   "args": "Loose",
+   "label": "Pull, Loose",
+   "status": "done"
+  },
+  {
+   "id": "curve.blend_crv.edges",
+   "command": "curve.blend_crv",
+   "args": "Edges",
+   "label": "BlendCrv, Edges",
+   "status": "done"
+  },
+  {
+   "id": "surface.zoom_naked.mark",
+   "command": "surface.zoom_naked",
+   "args": "Mark",
+   "label": "ZoomNaked, Mark",
+   "status": "done"
+  },
+  {
+   "id": "surface.zoom_naked.previous",
+   "command": "surface.zoom_naked",
+   "args": "Previous",
+   "label": "ZoomNaked, Previous",
+   "status": "done"
+  },
+  {
+   "id": "surface.zoom_naked.all",
+   "command": "surface.zoom_naked",
+   "args": "All",
+   "label": "ZoomNaked, All",
+   "status": "done"
+  },
+  {
+   "id": "surface.zoom_naked.current",
+   "command": "surface.zoom_naked",
+   "args": "Current",
+   "label": "ZoomNaked, Current",
+   "status": "done"
+  },
+  {
+   "id": "surface.zoom_naked.next",
+   "command": "surface.zoom_naked",
+   "args": "Next",
+   "label": "ZoomNaked, Next",
+   "status": "done"
+  },
+  {
+   "id": "curve.closest_pt.object",
+   "command": "curve.closest_pt",
+   "args": "Object",
+   "label": "ClosestPt, Object",
+   "status": "done"
+  },
+  {
+   "id": "curve.divide.segments",
+   "command": "curve.divide",
+   "args": "Segments",
+   "label": "Divide, Segments",
+   "status": "done"
+  },
+  {
+   "id": "curve.point_cloud.add",
+   "command": "curve.point_cloud",
+   "args": "Add",
+   "label": "PointCloud, Add",
+   "status": "done"
+  },
+  {
+   "id": "curve.point_cloud.remove",
+   "command": "curve.point_cloud",
+   "args": "Remove",
+   "label": "PointCloud, Remove",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.angled_both_sides",
+   "command": "curve.line",
+   "args": "Angled, BothSides",
+   "label": "Line, Angled, BothSides",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.bisector_both_sides",
+   "command": "curve.line",
+   "args": "Bisector, BothSides",
+   "label": "Line, Bisector, BothSides",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.both_sides",
+   "command": "curve.line",
+   "args": "BothSides",
+   "label": "Line, BothSides",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.four_point",
+   "command": "curve.line",
+   "args": "FourPoint",
+   "label": "Line, FourPoint",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.four_point_both_sides",
+   "command": "curve.line",
+   "args": "FourPoint, BothSides",
+   "label": "Line, FourPoint, BothSides",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.normal",
+   "command": "curve.line",
+   "args": "Normal",
+   "label": "Line, Normal",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.normal_both_sides",
+   "command": "curve.line",
+   "args": "Normal, BothSides",
+   "label": "Line, Normal, BothSides",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.perpendicular_2_curves",
+   "command": "curve.line",
+   "args": "Perpendicular, 2Curves",
+   "label": "Line, Perpendicular, 2Curves",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.perpendicular_from",
+   "command": "curve.line",
+   "args": "Perpendicular From",
+   "label": "Line, Perpendicular From",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.perpendicular_to",
+   "command": "curve.line",
+   "args": "Perpendicular To",
+   "label": "Line, Perpendicular To",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.tangent_2_curves",
+   "command": "curve.line",
+   "args": "Tangent, 2Curves",
+   "label": "Line, Tangent, 2Curves",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.tangent_from",
+   "command": "curve.line",
+   "args": "Tangent From",
+   "label": "Line, Tangent From",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.vertical",
+   "command": "curve.line",
+   "args": "Vertical",
+   "label": "Line, Vertical",
+   "status": "done"
+  },
+  {
+   "id": "curve.line.vertical_both_sides",
+   "command": "curve.line",
+   "args": "Vertical, BothSides",
+   "label": "Line, Vertical, BothSides",
+   "status": "done"
+  },
+  {
+   "id": "curve.sketch.on_surface",
+   "command": "curve.sketch",
+   "args": "on surface",
+   "label": "Sketch, on surface",
+   "status": "done"
+  },
+  {
+   "id": "curve.sketch.on_mesh",
+   "command": "curve.sketch",
+   "args": "on mesh",
+   "label": "Sketch, on mesh",
+   "status": "done"
+  },
+  {
+   "id": "curve.curve_through_polyline.control_point",
+   "command": "curve.curve_through_polyline",
+   "args": "Control point",
+   "label": "CurveThroughPolyline, Control point",
+   "status": "done"
+  },
+  {
+   "id": "curve.curve_through_polyline.interpolated",
+   "command": "curve.curve_through_polyline",
+   "args": "Interpolated",
+   "label": "CurveThroughPolyline, Interpolated",
+   "status": "done"
+  },
+  {
+   "id": "curve.conic.perpendicular",
+   "command": "curve.conic",
+   "args": "Perpendicular",
+   "label": "Conic, Perpendicular",
+   "status": "done"
+  },
+  {
+   "id": "curve.conic.tangent_at_start",
+   "command": "curve.conic",
+   "args": "Tangent at start",
+   "label": "Conic, Tangent at start",
+   "status": "done"
+  },
+  {
+   "id": "curve.conic.tangent_at_start_and_end",
+   "command": "curve.conic",
+   "args": "Tangent at start and end",
+   "label": "Conic, Tangent at start and end",
+   "status": "done"
+  },
+  {
+   "id": "curve.parabola.focus",
+   "command": "curve.parabola",
+   "args": "Focus",
+   "label": "Parabola, Focus",
+   "status": "done"
+  },
+  {
+   "id": "curve.parabola.vertex",
+   "command": "curve.parabola",
+   "args": "Vertex",
+   "label": "Parabola, Vertex",
+   "status": "done"
+  },
+  {
+   "id": "curve.helix.vertical",
+   "command": "curve.helix",
+   "args": "Vertical",
+   "label": "Helix, Vertical",
+   "status": "done"
+  },
+  {
+   "id": "curve.spiral.flat",
+   "command": "curve.spiral",
+   "args": "Flat",
+   "label": "Spiral, Flat",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.diameter",
+   "command": "curve.circle",
+   "args": "Diameter",
+   "label": "Circle, Diameter",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.3_point",
+   "command": "curve.circle",
+   "args": "3Point",
+   "label": "Circle, 3Point",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.tangent",
+   "command": "curve.circle",
+   "args": "Tangent",
+   "label": "Circle, Tangent",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.vertical_to_cplane_center_radius",
+   "command": "curve.circle",
+   "args": "Vertical to CPlane: center, radius",
+   "label": "Circle, Vertical to CPlane: center, radius",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.vertical_to_cplane_diameter",
+   "command": "curve.circle",
+   "args": "Vertical to CPlane: diameter",
+   "label": "Circle, Vertical to CPlane: diameter",
+   "status": "done"
+  },
+  {
+   "id": "curve.circle.deformable",
+   "command": "curve.circle",
+   "args": "Deformable",
+   "label": "Circle, Deformable",
+   "status": "done"
+  },
+  {
+   "id": "curve.ellipse.around_curve",
+   "command": "curve.ellipse",
+   "args": "AroundCurve",
+   "label": "Ellipse, AroundCurve",
+   "status": "done"
+  },
+  {
+   "id": "curve.ellipse.corner",
+   "command": "curve.ellipse",
+   "args": "Corner",
+   "label": "Ellipse, Corner",
+   "status": "done"
+  },
+  {
+   "id": "curve.ellipse.deformable",
+   "command": "curve.ellipse",
+   "args": "Deformable",
+   "label": "Ellipse, Deformable",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.start_end_point_on_arc",
+   "command": "curve.arc",
+   "args": "Start, End, Point on arc",
+   "label": "Arc, Start, End, Point on arc",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.point_on_arc_end",
+   "command": "curve.arc",
+   "args": "Point on arc, End",
+   "label": "Arc, Point on arc, End",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.start_end_direction_at_start",
+   "command": "curve.arc",
+   "args": "Start, End, Direction at start",
+   "label": "Arc, Start, End, Direction at start",
+   "status": "done"
+  },
+  {
+   "id": "curve.arc.start_direction_at_start_end",
+   "command": "curve.arc",
+   "args": "Start, Direction at start, end",
+   "label": "Arc, Start, Direction at start, end",
+   "status": "done"
+  },
+  {
+   "id": "curve.rectangle.3_point",
+   "command": "curve.rectangle",
+   "args": "3Point",
+   "label": "Rectangle, 3Point",
+   "status": "done"
+  },
+  {
+   "id": "curve.rectangle.center",
+   "command": "curve.rectangle",
+   "args": "Center",
+   "label": "Rectangle, Center",
+   "status": "done"
+  },
+  {
+   "id": "curve.rectangle.rounded",
+   "command": "curve.rectangle",
+   "args": "Rounded",
+   "label": "Rectangle, Rounded",
+   "status": "done"
+  },
+  {
+   "id": "curve.rectangle.rounded_conic_corners",
+   "command": "curve.rectangle",
+   "args": "Rounded, conic corners",
+   "label": "Rectangle, Rounded, conic corners",
+   "status": "done"
+  },
+  {
+   "id": "curve.polygon.circumscribed",
+   "command": "curve.polygon",
+   "args": "Circumscribed",
+   "label": "Polygon, Circumscribed",
+   "status": "done"
+  },
+  {
+   "id": "curve.polygon.edge",
+   "command": "curve.polygon",
+   "args": "Edge",
+   "label": "Polygon, Edge",
+   "status": "done"
+  },
+  {
+   "id": "curve.polygon.square_from_center_and_corner",
+   "command": "curve.polygon",
+   "args": "Square from center and corner",
+   "label": "Polygon, Square from center and corner",
+   "status": "done"
+  },
+  {
+   "id": "curve.polygon.square_from_center_and_edge",
+   "command": "curve.polygon",
+   "args": "Square from center and edge",
+   "label": "Polygon, Square from center and edge",
+   "status": "done"
+  },
+  {
+   "id": "curve.polygon.square_from_edge",
+   "command": "curve.polygon",
+   "args": "Square from edge",
+   "label": "Polygon, Square from edge",
+   "status": "done"
+  },
+  {
+   "id": "surface.plane.3_point",
+   "command": "surface.plane",
+   "args": "3Point",
+   "label": "Plane,3Point",
+   "status": "done"
+  },
+  {
+   "id": "surface.plane.vertical",
+   "command": "surface.plane",
+   "args": "Vertical",
+   "label": "Plane,Vertical",
+   "status": "done"
+  },
+  {
+   "id": "subd.pipe.cap_flat",
+   "command": "subd.pipe",
+   "args": "Cap, Flat",
+   "label": "Pipe, Cap, Flat",
+   "status": "done"
+  },
+  {
+   "id": "subd.pipe.cap_rounded",
+   "command": "subd.pipe",
+   "args": "Cap, Rounded",
+   "label": "Pipe, Cap, Rounded",
+   "status": "done"
+  },
+  {
+   "id": "solid.sphere.diameter",
+   "command": "solid.sphere",
+   "args": "Diameter",
+   "label": "Sphere, Diameter",
+   "status": "done"
+  },
+  {
+   "id": "curve.history.lock_yes",
+   "command": "curve.history",
+   "args": "Lock=Yes",
+   "label": "History, Lock=Yes",
+   "status": "done"
+  },
+  {
+   "id": "curve.history.lock_no",
+   "command": "curve.history",
+   "args": "Lock=No",
+   "label": "History, Lock=No",
+   "status": "done"
+  },
+  {
+   "id": "curve.history.record_yes",
+   "command": "curve.history",
+   "args": "Record Yes",
+   "label": "History, Record Yes",
+   "status": "done"
+  },
+  {
+   "id": "curve.history.record_no",
+   "command": "curve.history",
+   "args": "Record No",
+   "label": "History, Record No",
+   "status": "done"
+  },
+  {
+   "id": "curve.history_update.all",
+   "command": "curve.history_update",
+   "args": "All",
+   "label": "HistoryUpdate, All",
+   "status": "done"
+  },
+  {
+   "id": "tools.options.view",
+   "command": "tools.options",
+   "args": "View",
+   "label": "Options, View",
+   "status": "done"
+  },
+  {
+   "id": "view.rotate_camera.down",
+   "command": "view.rotate_camera",
+   "args": "Down",
+   "label": "RotateCamera, Down",
+   "status": "done"
+  },
+  {
+   "id": "view.rotate_camera.left",
+   "command": "view.rotate_camera",
+   "args": "Left",
+   "label": "RotateCamera, Left",
+   "status": "done"
+  },
+  {
+   "id": "view.rotate_camera.right",
+   "command": "view.rotate_camera",
+   "args": "Right",
+   "label": "RotateCamera, Right",
+   "status": "done"
+  },
+  {
+   "id": "view.rotate_camera.up",
+   "command": "view.rotate_camera",
+   "args": "Up",
+   "label": "RotateCamera, Up",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.step_size_small",
+   "command": "view.walk_about",
+   "args": "step size small",
+   "label": "WalkAbout, step size small",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.step_size_medium_small",
+   "command": "view.walk_about",
+   "args": "step size medium small",
+   "label": "WalkAbout, step size medium small",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.step_size_medium",
+   "command": "view.walk_about",
+   "args": "step size medium",
+   "label": "WalkAbout, step size medium",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.step_size_medium_large",
+   "command": "view.walk_about",
+   "args": "step size medium large",
+   "label": "WalkAbout, step size medium large",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.step_size_large",
+   "command": "view.walk_about",
+   "args": "step size large",
+   "label": "WalkAbout, step size large",
+   "status": "done"
+  },
+  {
+   "id": "view.walk_about.step_size_custom",
+   "command": "view.walk_about",
+   "args": "step size custom",
+   "label": "WalkAbout, step size custom",
+   "status": "done"
+  },
+  {
+   "id": "edit.drag_mode.cplane",
+   "command": "edit.drag_mode",
+   "args": "CPlane",
+   "label": "DragMode, CPlane",
+   "status": "done"
+  },
+  {
+   "id": "edit.drag_mode.world",
+   "command": "edit.drag_mode",
+   "args": "World",
+   "label": "DragMode, World",
+   "status": "done"
+  },
+  {
+   "id": "edit.drag_mode.uvn",
+   "command": "edit.drag_mode",
+   "args": "UVN",
+   "label": "DragMode, UVN",
+   "status": "done"
+  },
+  {
+   "id": "edit.drag_mode.control_polygon",
+   "command": "edit.drag_mode",
+   "args": "ControlPolygon",
+   "label": "DragMode, ControlPolygon",
+   "status": "done"
+  },
+  {
+   "id": "edit.drag_mode.view",
+   "command": "edit.drag_mode",
+   "args": "View",
+   "label": "DragMode, View",
+   "status": "done"
+  },
+  {
+   "id": "drafting.clipping_sections.dir_x",
+   "command": "drafting.clipping_sections",
+   "args": "Dir=X",
+   "label": "ClippingSections, Dir=X",
+   "status": "done"
+  },
+  {
+   "id": "drafting.clipping_sections.dir_y",
+   "command": "drafting.clipping_sections",
+   "args": "Dir=Y",
+   "label": "ClippingSections, Dir=Y",
+   "status": "done"
+  },
+  {
+   "id": "drafting.clipping_sections.dir_custom",
+   "command": "drafting.clipping_sections",
+   "args": "Dir=Custom",
+   "label": "ClippingSections, Dir=Custom",
+   "status": "done"
+  },
+  {
+   "id": "drafting.clipping_sections.dir_cplane",
+   "command": "drafting.clipping_sections",
+   "args": "Dir=CPlane",
+   "label": "ClippingSections, Dir=CPlane",
+   "status": "done"
+  },
+  {
+   "id": "surface.extrude_crv_along_crv.sub_curve",
+   "command": "surface.extrude_crv_along_crv",
+   "args": "SubCurve",
+   "label": "ExtrudeCrvAlongCrv,SubCurve",
+   "status": "done"
+  },
+  {
+   "id": "analyze.bounding_box.cplane_orientation",
+   "command": "analyze.bounding_box",
+   "args": "CPlane orientation",
+   "label": "BoundingBox, CPlane orientation",
+   "status": "done"
+  },
+  {
+   "id": "solid.box.3_points_height",
+   "command": "solid.box",
+   "args": "3 points, height",
+   "label": "Box, 3 points, height",
+   "status": "done"
+  },
+  {
+   "id": "solid.box.center_corner_height",
+   "command": "solid.box",
+   "args": "center, corner, height",
+   "label": "Box, center, corner, height",
+   "status": "done"
+  },
+  {
+   "id": "solid.box.diagonal",
+   "command": "solid.box",
+   "args": "Diagonal",
+   "label": "Box, Diagonal",
+   "status": "done"
+  },
+  {
+   "id": "solid.ellipsoid.around_curve",
+   "command": "solid.ellipsoid",
+   "args": "AroundCurve",
+   "label": "Ellipsoid, AroundCurve",
+   "status": "done"
+  },
+  {
+   "id": "solid.ellipsoid.corner",
+   "command": "solid.ellipsoid",
+   "args": "Corner",
+   "label": "Ellipsoid, Corner",
+   "status": "done"
+  },
+  {
+   "id": "solid.ellipsoid.diameter",
+   "command": "solid.ellipsoid",
+   "args": "Diameter",
+   "label": "Ellipsoid, Diameter",
+   "status": "done"
+  },
+  {
+   "id": "solid.ellipsoid.from_foci",
+   "command": "solid.ellipsoid",
+   "args": "FromFoci",
+   "label": "Ellipsoid, FromFoci",
+   "status": "done"
+  },
+  {
+   "id": "solid.extrude_srf_along_crv.sub_curve",
+   "command": "solid.extrude_srf_along_crv",
+   "args": "SubCurve",
+   "label": "ExtrudeSrfAlongCrv,SubCurve",
+   "status": "done"
+  },
+  {
+   "id": "solid.sphere.3_point",
+   "command": "solid.sphere",
+   "args": "3Point",
+   "label": "Sphere, 3Point",
+   "status": "done"
+  },
+  {
+   "id": "solid.sphere.4_point",
+   "command": "solid.sphere",
+   "args": "4Point",
+   "label": "Sphere, 4Point",
+   "status": "done"
+  },
+  {
+   "id": "solid.sphere.around_curve",
+   "command": "solid.sphere",
+   "args": "AroundCurve",
+   "label": "Sphere, AroundCurve",
+   "status": "done"
+  },
+  {
+   "id": "solid.sphere.fit_points",
+   "command": "solid.sphere",
+   "args": "FitPoints",
+   "label": "Sphere, FitPoints",
+   "status": "done"
+  },
+  {
+   "id": "solid.sphere.tangent",
+   "command": "solid.sphere",
+   "args": "Tangent",
+   "label": "Sphere, Tangent",
+   "status": "done"
+  }
+ ]
+}

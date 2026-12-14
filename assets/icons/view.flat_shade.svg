@@ -1,0 +1,14 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- FlatShade: a ball made of flat facets, each a different grey, so its faces show -->
+  <path d="M12 2.5 L18.5 5.5 L12 9 Z" fill="#E6E8EC"/>
+  <path d="M12 2.5 L5.5 5.5 L12 9 Z" fill="#F3F4F6"/>
+  <path d="M5.5 5.5 L2.5 12 L8 13 L12 9 Z" fill="#DDE0E5"/>
+  <path d="M18.5 5.5 L21.5 12 L16 13 L12 9 Z" fill="#B8BDC5"/>
+  <path d="M12 9 L8 13 L12 16.5 L16 13 Z" fill="#CBCFD5"/>
+  <path d="M2.5 12 L5.5 18.5 L12 16.5 L8 13 Z" fill="#C4C8CF"/>
+  <path d="M21.5 12 L18.5 18.5 L12 16.5 L16 13 Z" fill="#9DA3AD"/>
+  <path d="M5.5 18.5 L12 21.5 L18.5 18.5 L12 16.5 Z" fill="#ABB0B8"/>
+  <path d="M12 2.5 L18.5 5.5 L21.5 12 L18.5 18.5 L12 21.5 L5.5 18.5 L2.5 12 L5.5 5.5 Z M12 2.5 V9 M5.5 5.5 L12 9 L18.5 5.5 M2.5 12 L8 13 L12 9 L16 13 L21.5 12 M8 13 L12 16.5 L16 13 M5.5 18.5 L12 16.5 L18.5 18.5" fill="none" stroke="#2B2F36" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,102 @@
+{
+ "id": "b27_08_nodes_grid",
+ "category": "nodes",
+ "source": "batch 27/28 task 8 (docs/commands/mcp_ai_modeling.md, mcp_ai_followups.md)",
+ "prompt": "With the node editor (the nodes tool), make a rectangular grid of cells 100 x 50 starting at the origin, 6 cells along X and 4 along Y; then change it to 8 cells along X, and bake only the cells into the model (no corner points).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 32,
+  "objects": [
+   {
+    "kind": "curve",
+    "closed": true,
+    "size": [
+     100,
+     50,
+     0
+    ],
+    "tol": 0.01,
+    "count": 32
+   }
+  ],
+  "bbox": {
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    800,
+    200,
+    0
+   ],
+   "tol": 0.5
+  }
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "grid.rect"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size X",
+    "value": "100"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Size Y",
+    "value": "50"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent X",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent Y",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Extent X",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     1
+    ],
+    "out": "Cells"
+   }
+  }
+ ]
+}

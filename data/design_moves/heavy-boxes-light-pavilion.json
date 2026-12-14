@@ -1,0 +1,123 @@
+{
+  "id": "heavy-boxes-light-pavilion",
+  "index": 2,
+  "name": "Heavy boxes and a light pavilion",
+  "name_zh": "重盒子加轻亭子",
+  "what": "Splits the house into thick-walled blank boxes for the private rooms and one light glass pavilion for living, set between them.",
+  "what_zh": "私密房间放进厚墙少窗的实心盒子，起居做成一个轻钢玻璃亭子夹在盒子之间，盒子和围墙同色。",
+  "found_by": {
+    "effect": [
+      "几个实心方盒子散在院子里，中间夹一个通透的玻璃亭子",
+      "盒子和围墙一个颜色，没有分层线",
+      "a cluster of blank boxes with one glass pavilion between them",
+      "boxes and garden wall in one render colour"
+    ],
+    "situation": [
+      "小地块独户住宅，场地里有要保留的树",
+      "炎热气候、被动房或低能耗住宅",
+      "a single house on a small plot with trees to keep",
+      "a hot climate, a low-energy house"
+    ],
+    "problem": [
+      "厚墙小窗才节能，但起居想通透",
+      "不想要一个大盒子，要拆散体量、绕开树",
+      "thick walls save energy but living wants to be open",
+      "not one big box: break the mass up round the trees"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "cluster",
+      "house"
+    ],
+    "storeys": [
+      1,
+      2
+    ],
+    "climate": [
+      "hot",
+      "hot-dry"
+    ],
+    "site": [
+      "plot"
+    ]
+  },
+  "steps": [
+    {
+      "set": {
+        "roles.heavy": {
+          "proportion": {
+            "wall": 0.45
+          },
+          "composition": {
+            "window_ratio": 0.1,
+            "slab_edge": "hidden"
+          },
+          "roof": {
+            "type": "flat",
+            "overhang": 0
+          }
+        },
+        "roles.light": {
+          "composition": {
+            "facade": "curtainwall"
+          },
+          "roof": {
+            "type": "flat"
+          }
+        }
+      }
+    },
+    {
+      "op": "deep_openings",
+      "wall": [
+        0.45,
+        0.6
+      ],
+      "shape": "square",
+      "size": [
+        0.9,
+        1.3
+      ],
+      "spacing": [
+        3.5,
+        5
+      ],
+      "reveal": 0.7,
+      "optional": true
+    }
+  ],
+  "fixed": [
+    "一种土色抹灰贯穿所有重盒子",
+    "屋面齐边收口，没有挑檐",
+    "one earth-coloured render on every heavy box",
+    "roofs cut flush, no eaves"
+  ],
+  "pairs_with": [
+    "street-wall-screen-top",
+    "recess-loggia"
+  ],
+  "conflicts_with": [
+    "umbrella-roof"
+  ],
+  "check": [],
+  "status": "partial",
+  "missing": [
+    {
+      "op": "roles.assign",
+      "what": "giving the masses their heavy / light role from the move itself (now the masses must be tagged, or Regroup does it)",
+      "cases": 1
+    }
+  ],
+  "workaround": "Tag the masses heavy or light (name_object add_tags) before applying the move; ArchStyle then builds each role its own way.",
+  "workaround_zh": "先给体块打上 heavy / light 标签（name_object add_tags），再套这条手法；ArchStyle 会按角色分别建。",
+  "cases": [
+    {
+      "name": "Almajara House",
+      "architects": "Annona",
+      "year": 2026,
+      "url": "https://www.archdaily.com/1189575/almajara-house-annona",
+      "learned": "Private rooms go into thick blank boxes, living into one glass pavilion between them; one render colour ties boxes and wall together."
+    }
+  ]
+}

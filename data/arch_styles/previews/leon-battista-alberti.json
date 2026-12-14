@@ -1,0 +1,13 @@
+{
+ "id": "leon-battista-alberti",
+ "hash": "34ed1daf69ba4334",
+ "name": "Leon Battista Alberti",
+ "name_zh": "莱昂·巴蒂斯塔·阿尔伯蒂",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit leon-battista-alberti: 4 of 4 pass\n  pass round_openings 104 (at least 1) - a great arch\n  pass cantilever 0.15 (at least 0.1) - an entablature at every storey\n  pass eave_overhang 1.06 (at least 0.25) - a classical cornice\n  pass window_ratio 0.342 (at most 0.37) - a flat wall with few openings\n",
+ "seconds": 0.01
+}

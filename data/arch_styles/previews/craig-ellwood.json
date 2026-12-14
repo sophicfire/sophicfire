@@ -1,0 +1,13 @@
+{
+ "id": "craig-ellwood",
+ "hash": "7ec8f72aca44231a",
+ "name": "Craig Ellwood",
+ "name_zh": "克雷格·埃尔伍德",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit craig-ellwood: 4 of 4 pass\n  pass lattice_share 0.249 (at least 0.05) - the steel frame shown on every bay\n  pass plinth_height 0.6 (at least 0.4) - a raised floor\n  pass window_ratio 0.409 (at least 0.35, at most 0.7) - glass and white panels alternating\n  pass skew_share 0 (at most 0.05) - symmetric and orthogonal\n",
+ "seconds": 0.01
+}

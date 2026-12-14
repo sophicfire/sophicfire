@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- InvertandHide: a solid ink square (kept shown) and a dashed one (hidden), a curved blue arrow from one to the other -->
+  <rect x="2.5" y="11" width="8" height="8" fill="#2B2F36"/>
+  <rect x="13.5" y="11" width="8" height="8" fill="none" stroke="#8A9099" stroke-width="1.4" stroke-dasharray="2 1.6"/>
+  <path d="M6.5 8.5 Q12 1.5 17.5 7.5" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M15.2 7.3 L18.6 9.3 L18.7 5.3 Z" fill="#1F6FEB"/>
+</svg>

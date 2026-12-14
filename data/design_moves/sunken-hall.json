@@ -1,0 +1,83 @@
+{
+  "id": "sunken-hall",
+  "index": 47,
+  "name": "A sunken new hall",
+  "name_zh": "下沉的新厅",
+  "what_zh": "新加的大空间地面比周围低，或整个压到广场下面，屋面压低或就是广场。",
+  "found_by": {
+    "effect": [
+      "新厅比周围低半米",
+      "门厅在广场下面",
+      "a new hall set down so it stays low"
+    ],
+    "situation": [
+      "村里、老建筑旁的加建",
+      "纪念馆扩建",
+      "an extension beside old buildings"
+    ],
+    "problem": [
+      "新的大空间不能压过周围",
+      "the new hall must not dwarf its neighbours"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "low",
+      "public",
+      "pavilion"
+    ],
+    "storeys": [
+      1,
+      1
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any",
+      "village"
+    ]
+  },
+  "steps": [
+    {
+      "op": "below_grade",
+      "sink": [
+        0.6,
+        1.5
+      ],
+      "moat": [
+        1.5,
+        3
+      ]
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Qingyi Lodge",
+      "architects": "Hsu & Du Architects",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1037853/qingyi-lodge-hsu-and-du-architects",
+      "learned": "The new hall half a metre below the ground, eaves level with the old gallery."
+    },
+    {
+      "name": "Australian War Memorial Southern Entrance and Parade Ground",
+      "architects": "Studio.SC",
+      "year": 2025,
+      "url": "https://www.archdaily.com/1037810/australian-war-memorial-southern-entrance-and-parade-ground-studic",
+      "learned": "A new entrance hall under the parade ground, the ground its roof."
+    }
+  ],
+  "check": [
+    {
+      "measure": "below_grade_depth",
+      "min": 0.5,
+      "what_zh": "楼沉下去"
+    },
+    {
+      "measure": "ground_open_share",
+      "min": 0.05,
+      "what_zh": "地面上开着口"
+    }
+  ]
+}

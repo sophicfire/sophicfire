@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- EditPythonScript: a page of code with two interlocked rounded squares (a script language, no trademark) -->
+  <rect x="2.5" y="2.5" width="12" height="17" rx="1" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/>
+  <path d="M5.5 6.5 H11.5 M5.5 9.5 H9.5 M5.5 12.5 H10.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <rect x="11.5" y="11.5" width="7" height="7" rx="2" fill="#1F6FEB" stroke="#2B2F36" stroke-width="1.2"/>
+  <rect x="14.5" y="14.5" width="7" height="7" rx="2" fill="#E8A93A" stroke="#2B2F36" stroke-width="1.2"/>
+</svg>

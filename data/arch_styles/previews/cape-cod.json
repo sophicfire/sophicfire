@@ -1,0 +1,15 @@
+{
+ "id": "cape-cod",
+ "hash": "2b92bd4945e911d4",
+ "name": "Cape Cod",
+ "name_zh": "科德角",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "columns: 0, needs at least 4 (4 short)"
+ ],
+ "fit": "style_fit cape-cod: 4 of 5 pass\n  FAIL columns 0 (at least 4) - a colonnade or portico; 0, needs at least 4 (4 short)\n  pass window_tall 1.67 (at least 1.5) - upright windows\n  pass eave_overhang 1.77 (at least 0.3) - a projecting cornice\n  pass plinth_height 0.75 (at least 0.5) - a raised base under the walls\n  pass window_ratio 0.101 (at most 0.35) - more wall than window\n",
+ "seconds": 0.01
+}

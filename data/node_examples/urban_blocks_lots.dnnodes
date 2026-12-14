@@ -1,0 +1,420 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [320, 0, 0]
+     }
+    ],
+    "Start": [
+     {
+      "p": [0, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Start,End",
+    "name": "south"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [320, 220, 0]
+     }
+    ],
+    "Start": [
+     {
+      "p": [320, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Start,End",
+    "name": "east"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "crv.interp",
+   "x": 0,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Points": [
+     {
+      "p": [320, 220, 0]
+     },
+     {
+      "p": [240, 242, 0]
+     },
+     {
+      "p": [160, 250, 0]
+     },
+     {
+      "p": [80, 242, 0]
+     },
+     {
+      "p": [0, 220, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Points",
+    "name": "north"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [0, 0, 0]
+     }
+    ],
+    "Start": [
+     {
+      "p": [0, 220, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Start,End",
+    "name": "west"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 600,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [150, 249, 0]
+     }
+    ],
+    "Start": [
+     {
+      "p": [150, 0, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Start,End",
+    "name": "through"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 750,
+   "preview": false,
+   "values": {
+    "End": [
+     {
+      "p": [320, 110, 0]
+     }
+    ],
+    "Start": [
+     {
+      "p": [150, 110, 0]
+     }
+    ]
+   },
+   "props": {
+    "metres": "Start,End",
+    "name": "tee"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "list",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "props": {
+    "name": "roads"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "urban.blocks",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Widths": [
+     {
+      "n": 24
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 16
+     },
+     {
+      "n": 16
+     }
+    ]
+   },
+   "props": {
+    "metres": "Widths",
+    "name": "blocks"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "urban.roads",
+   "x": 520,
+   "y": 150,
+   "values": {
+    "Kerb Radius": [
+     {
+      "n": 9
+     }
+    ],
+    "Pavement": [
+     {
+      "n": 3.5
+     }
+    ],
+    "Widths": [
+     {
+      "n": 24
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 24
+     },
+     {
+      "n": 16
+     },
+     {
+      "n": 16
+     }
+    ]
+   },
+   "props": {
+    "metres": "Widths,Pavement,Kerb Radius",
+    "name": "streets"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "slider",
+   "x": 0,
+   "y": 900,
+   "values": {
+    "Max": [
+     {
+      "n": 2
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "scheme"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "urban.lots",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "lots"
+   }
+  },
+  {
+   "id": 12,
+   "kind": "urban.footprints",
+   "x": 1040,
+   "y": 0,
+   "props": {
+    "name": "buildings"
+   }
+  },
+  {
+   "id": 13,
+   "kind": "wedge",
+   "x": 1300,
+   "y": 0,
+   "props": {
+    "name": "compare"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Line",
+   "to": 7,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "Line",
+   "to": 7,
+   "in": "B"
+  },
+  {
+   "from": 3,
+   "out": "Curve",
+   "to": 7,
+   "in": "C"
+  },
+  {
+   "from": 4,
+   "out": "Line",
+   "to": 7,
+   "in": "D"
+  },
+  {
+   "from": 5,
+   "out": "Line",
+   "to": 7,
+   "in": "E"
+  },
+  {
+   "from": 6,
+   "out": "Line",
+   "to": 7,
+   "in": "F"
+  },
+  {
+   "from": 7,
+   "out": "List",
+   "to": 8,
+   "in": "Roads"
+  },
+  {
+   "from": 7,
+   "out": "List",
+   "to": 9,
+   "in": "Roads"
+  },
+  {
+   "from": 8,
+   "out": "Blocks",
+   "to": 11,
+   "in": "Blocks"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 11,
+   "in": "Method"
+  },
+  {
+   "from": 11,
+   "out": "Lots",
+   "to": 12,
+   "in": "Lots"
+  },
+  {
+   "from": 10,
+   "out": "Value",
+   "to": 13,
+   "in": "Parameters"
+  },
+  {
+   "from": 11,
+   "out": "Count",
+   "to": 13,
+   "in": "Metrics"
+  },
+  {
+   "from": 11,
+   "out": "Mean Area",
+   "to": 13,
+   "in": "Metrics"
+  },
+  {
+   "from": 11,
+   "out": "Corner Lots",
+   "to": 13,
+   "in": "Metrics"
+  },
+  {
+   "from": 12,
+   "out": "Masses",
+   "to": 13,
+   "in": "Show"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Roads",
+   "members": [1, 2, 3, 4, 5, 6, 7],
+   "note": "Centre lines: four roads round the site (the north one curved), a through street and a T street; 24 m and 16 m reserves (Widths, in the order of the List).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Blocks and streets",
+   "members": [8, 9],
+   "note": "Street Blocks: the land between the reserves (each block with block, area and front). Road Surfaces: carriageway, pavements, kerbs with 9 m corners.",
+   "colour": "#9db6d8"
+  },
+  {
+   "name": "Lots",
+   "members": [10, 11],
+   "note": "scheme 0 split, 1 rows, 2 perimeter. Each lot: lot, block, area, frontage, depth, orientation, corner, interior.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Buildings",
+   "members": [12],
+   "note": "Setbacks 3 front, 0 side, 8 rear; slab, L, point or perimeter by rule; 50% coverage; storeys from FAR 2.5 (masses carry type, storeys, height, gfa).",
+   "colour": "#c9a7d8"
+  },
+  {
+   "name": "Compare the schemes",
+   "members": [13],
+   "note": "Wedge: scheme 0, 1, 2 against the number of lots, their mean area and the corner lots (nodes op=wedge, or Open Wedge... on the node).",
+   "colour": "#e8cf7a"
+  }
+ ]
+}

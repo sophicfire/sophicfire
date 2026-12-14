@@ -1,0 +1,165 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "pickup",
+ "about": {
+  "name": "Pickup truck",
+  "name_zh": "皮卡",
+  "family": "car",
+  "group": "car",
+  "aliases": [
+   "pick-up",
+   "ute",
+   "皮卡车",
+   "小货车"
+  ],
+  "summary": "A cab and an open load bed behind it on a tall frame; big wheels, high off the ground.",
+  "summary_zh": "前面驾驶室，后面一个敞开的货斗，车架高，轮子大。",
+  "features": [
+   "an open bed behind the cab",
+   "a long wheelbase",
+   "high ground clearance",
+   "the cab's roof ends at the bed"
+  ],
+  "features_zh": [
+   "驾驶室后一个敞开货斗",
+   "轴距长",
+   "离地高",
+   "车顶在货斗前结束"
+  ],
+  "differs_from": [
+   "against SUV: an open bed instead of a closed rear",
+   "against truck: a car's size and a hood in front"
+  ],
+  "keywords": [
+   "pickup",
+   "truck bed",
+   "皮卡"
+  ],
+  "references": [],
+  "test": "wheelbase 3.25 m, length 5.35 m",
+  "test_zh": "轴距 3.25 米，车长 5.35 米"
+ },
+ "package": {
+  "form": "pickup",
+  "length": 5.35,
+  "width": 1.92,
+  "height": 1.82,
+  "wheelbase": 3.25,
+  "track": 1.62,
+  "wheel_d": 0.8,
+  "wheel_w": 0.255,
+  "front_overhang": 0.95,
+  "rear_overhang": 1.15,
+  "ground_clearance": 0.23,
+  "front_lip": 0.45,
+  "rear_lip": 0.6,
+  "axles": 2,
+  "max_steer": 36,
+  "arch_gap": 0.07,
+  "arch_width": 0.23,
+  "rows": 2,
+  "seats": [
+   2,
+   3
+  ],
+  "posture": "upright",
+  "h_point": 0.85,
+  "h30": 0.35,
+  "back_angle": 20,
+  "first_row": 1.4,
+  "row_pitch": 0.82,
+  "cowl": 0.4,
+  "roof_front": 1.15,
+  "roof_rear": 2.6,
+  "rear_glass_base": 2.62,
+  "belt": 1.25,
+  "roof": 1.82,
+  "nose": 1.12,
+  "deck": 1.22,
+  "tumblehome": 0.08,
+  "power_place": "front",
+  "power": [
+   0.7,
+   0.75,
+   0.65
+  ],
+  "luggage_place": "bed",
+  "luggage": [
+   1.7,
+   1.5,
+   0.5
+  ],
+  "a_pillar": 0.09,
+  "b_pillar": 0.09,
+  "c_pillar": 0.14,
+  "screen_bow": 0.13,
+  "rail": 0.07
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.1,
+  "rear_follows": 0.6,
+  "glass_follows": 0.1,
+  "min_front": 0.5,
+  "min_rear": 0.4
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "bed_share",
+    "min": 0.28,
+    "what": "an open bed of more than a quarter of the length",
+    "what_zh": "货斗 > 车长的 1/4"
+   },
+   {
+    "measure": "ground_clearance",
+    "min": 0.2,
+    "what": "20 cm or more off the ground",
+    "what_zh": "离地 ≥ 20 厘米"
+   },
+   {
+    "measure": "roof_share",
+    "max": 0.3,
+    "what": "the cab's roof short",
+    "what_zh": "驾驶室顶短"
+   },
+   {
+    "measure": "wheelbase_ratio",
+    "max": 1.75,
+    "what": "a long wheelbase",
+    "what_zh": "轴距长"
+   }
+  ]
+ },
+ "anatomy": {
+  "pillars": "ABC",
+  "screen_rake": [
+   45,
+   62
+  ],
+  "a_pillar": [
+   0.06,
+   0.14
+  ],
+  "b_pillar": [
+   0.06,
+   0.14
+  ],
+  "c_pillar": [
+   0.08,
+   0.3
+  ],
+  "dlo_share": [
+   0.18,
+   0.32
+  ],
+  "cowl_height": [
+   0.65,
+   1.0
+  ],
+  "dash_to_axle": [
+   0.25,
+   0.7
+  ]
+ }
+}

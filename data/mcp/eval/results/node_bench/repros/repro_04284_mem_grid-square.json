@@ -1,0 +1,139 @@
+{
+ "why": "MEM",
+ "kinds": [
+  "grid.square"
+ ],
+ "case_global": 4284,
+ "seed": 1,
+ "shrink_tries": 8,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 2,
+     "kind": "grid.square",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 2,
+    "input": "Extent Y",
+    "v": "inf"
+   }
+  ]
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "struct.quadtruss",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Count": [
+       {
+        "i": 1
+       }
+      ],
+      "Height": [
+       {
+        "n": 0.001
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "grid.square",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Plane": [
+       {
+        "pl": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "kind": "grp.named",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Geometry": [
+       {
+        "n": 0.0
+       }
+      ],
+      "Name": [
+       {
+        "t": "x"
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "sets.combine",
+     "x": 660,
+     "y": 0,
+     "preview": false
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Chords",
+     "to": 3,
+     "in": "Group"
+    },
+    {
+     "from": 1,
+     "out": "Chords",
+     "to": 3,
+     "in": "Geometry"
+    },
+    {
+     "from": 1,
+     "out": "Nodes",
+     "to": 3,
+     "in": "Name"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 2,
+    "input": "Extent Y",
+    "v": "inf"
+   }
+  ]
+ }
+}

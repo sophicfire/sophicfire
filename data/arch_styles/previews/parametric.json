@@ -1,0 +1,15 @@
+{
+ "id": "parametric",
+ "hash": "bc75eae9e196e4ed",
+ "name": "Parametric (rippling floors and gradient skins)",
+ "name_zh": "参数化（起伏的楼板和渐变的表皮）",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "window_wide: 1.28, needs at least 3 (1.72 short)"
+ ],
+ "fit": "style_fit parametric: 3 of 4 pass\n  pass pilotis 0.582 (at least 0.5) - lifted on columns\n  FAIL window_wide 1.28 (at least 3) - ribbon windows; 1.28, needs at least 3 (1.72 short)\n  pass roof_pitch 0 (at most 3) - a flat roof\n  pass eave_overhang 0.000603 (at most 0.3) - no ornament and no cornice\n",
+ "seconds": 0.54000000000000004
+}

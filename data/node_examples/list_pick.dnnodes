@@ -1,0 +1,151 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 10
+     }
+    ],
+    "Start": [
+     {
+      "n": 10
+     }
+    ],
+    "Step": [
+     {
+      "n": 5
+     }
+    ]
+   },
+   "props": {
+    "name": "numbers"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "slider",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Max": [
+     {
+      "n": 9
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "index"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "list.item",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "item"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "list.length",
+   "x": 260,
+   "y": 150,
+   "props": {
+    "name": "length"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "list.reverse",
+   "x": 260,
+   "y": 300,
+   "props": {
+    "name": "reverse"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "list.cull.pattern",
+   "x": 260,
+   "y": 450,
+   "values": {
+    "Pattern": [
+     {
+      "b": true
+     },
+     {
+      "b": false
+     }
+    ]
+   },
+   "props": {
+    "name": "every_other"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 3,
+   "in": "List"
+  },
+  {
+   "from": 2,
+   "out": "Value",
+   "to": 3,
+   "in": "Index"
+  },
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 4,
+   "in": "List"
+  },
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 5,
+   "in": "List"
+  },
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 6,
+   "in": "List"
+  }
+ ],
+ "groups": [
+  {
+   "name": "The list",
+   "members": [1, 2],
+   "note": "Series: 10, 15, 20 ... ten numbers. The slider picks an index (counted from 0).",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "What lists can do",
+   "members": [3, 4, 5, 6],
+   "note": "Each node takes the whole list at once (its input is a list input), so it runs once, not ten times.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

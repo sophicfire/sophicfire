@@ -1,0 +1,87 @@
+{
+ "id": "b29_07_section",
+ "category": "drawings",
+ "source": "batch 29 task 7 (docs/commands/mcp_ai_round3.md)",
+ "prompt": "A box house 8000 x 6000 x 3000 (from the origin) with walls 200 thick (hollow inside), a door 900 x 2100 and a window 1500 x 1200 (sill 900) in the front wall (y = 0). Make a horizontal section through it at height 1000 (closed outline curves of the cut walls at z = 1000).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     8000,
+     6000,
+     3000
+    ],
+    "tol": 1
+   },
+   {
+    "label": "section curves at z 1000",
+    "kind": "curve",
+    "min_range": [
+     null,
+     null,
+     [
+      999,
+      1001
+     ]
+    ],
+    "max_range": [
+     null,
+     null,
+     [
+      999,
+      1001
+     ]
+    ],
+    "count": [
+     1,
+     4
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 8000,6000,0 3000",
+  "Box 200,200,-10 7800,5800,-10 3020",
+  "Box 1000,-10,-10 1900,210,-10 2110",
+  "Box 4000,-10,900 5500,210,900 1200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     5
+    ]
+   }
+  },
+  "Contour 0,0,1000 0,0,2000 5000"
+ ]
+}

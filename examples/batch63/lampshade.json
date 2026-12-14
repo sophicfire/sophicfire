@@ -1,0 +1,564 @@
+{
+ "what": "有褶的灯罩：六片布上边收到小的刚性六边形、下边缝到大的六边形，侧边互相缝；上口收拢出褶；定形后出裁片（DXF）",
+ "calls": [
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "上圈",
+    "points": [
+     [
+      70.0,
+      0.0
+     ],
+     [
+      35.0,
+      60.622
+     ],
+     [
+      -35.0,
+      60.622
+     ],
+     [
+      -70.0,
+      0.0
+     ],
+     [
+      -35.0,
+      -60.622
+     ],
+     [
+      35.0,
+      -60.622
+     ]
+    ],
+    "at": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "下圈",
+    "points": [
+     [
+      160.0,
+      0.0
+     ],
+     [
+      80.0,
+      138.564
+     ],
+     [
+      -80.0,
+      138.564
+     ],
+     [
+      -160.0,
+      0.0
+     ],
+     [
+      -80.0,
+      -138.564
+     ],
+     [
+      80.0,
+      -138.564
+     ]
+    ],
+    "at": [
+     300,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "上圈",
+    "kind": "rigid",
+    "color": "#efe4c8"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "下圈",
+    "kind": "rigid",
+    "color": "#efe4c8"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "上圈",
+    "at": [
+     0,
+     0,
+     520
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "下圈",
+    "at": [
+     0,
+     0,
+     260
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "罩1",
+    "rect": [
+     200,
+     280
+    ],
+    "at": [
+     550,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "罩1",
+    "force": -40,
+    "color": "#efe4c8",
+    "thickness": 1
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "罩1",
+    "at": [
+     108.253,
+     62.5,
+     390
+    ],
+    "normal": [
+     0.866025,
+     0.5,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "罩2",
+    "rect": [
+     200,
+     280
+    ],
+    "at": [
+     780,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "罩2",
+    "force": -40,
+    "color": "#efe4c8",
+    "thickness": 1
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "罩2",
+    "at": [
+     0.0,
+     125.0,
+     390
+    ],
+    "normal": [
+     0.0,
+     1.0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "罩3",
+    "rect": [
+     200,
+     280
+    ],
+    "at": [
+     1010,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "罩3",
+    "force": -40,
+    "color": "#efe4c8",
+    "thickness": 1
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "罩3",
+    "at": [
+     -108.253,
+     62.5,
+     390
+    ],
+    "normal": [
+     -0.866025,
+     0.5,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "罩4",
+    "rect": [
+     200,
+     280
+    ],
+    "at": [
+     1240,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "罩4",
+    "force": -40,
+    "color": "#efe4c8",
+    "thickness": 1
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "罩4",
+    "at": [
+     -108.253,
+     -62.5,
+     390
+    ],
+    "normal": [
+     -0.866025,
+     -0.5,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "罩5",
+    "rect": [
+     200,
+     280
+    ],
+    "at": [
+     1470,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "罩5",
+    "force": -40,
+    "color": "#efe4c8",
+    "thickness": 1
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "罩5",
+    "at": [
+     -0.0,
+     -125.0,
+     390
+    ],
+    "normal": [
+     -0.0,
+     -1.0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "add_panel",
+    "name": "罩6",
+    "rect": [
+     200,
+     280
+    ],
+    "at": [
+     1700,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "piece": "罩6",
+    "force": -40,
+    "color": "#efe4c8",
+    "thickness": 1
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "place",
+    "piece": "罩6",
+    "at": [
+     108.253,
+     -62.5,
+     390
+    ],
+    "normal": [
+     0.866025,
+     -0.5,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩1.seg3",
+    "b": "上圈.seg1",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩1.seg1",
+    "b": "下圈.seg1"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩1.seg2",
+    "b": "罩2.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩2.seg3",
+    "b": "上圈.seg2",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩2.seg1",
+    "b": "下圈.seg2"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩2.seg2",
+    "b": "罩3.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩3.seg3",
+    "b": "上圈.seg3",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩3.seg1",
+    "b": "下圈.seg3"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩3.seg2",
+    "b": "罩4.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩4.seg3",
+    "b": "上圈.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩4.seg1",
+    "b": "下圈.seg4"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩4.seg2",
+    "b": "罩5.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩5.seg3",
+    "b": "上圈.seg5",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩5.seg1",
+    "b": "下圈.seg5"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩5.seg2",
+    "b": "罩6.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩6.seg3",
+    "b": "上圈.seg6",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩6.seg1",
+    "b": "下圈.seg6"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "seam",
+    "a": "罩6.seg2",
+    "b": "罩1.seg4",
+    "reversed": true
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "set",
+    "params": {
+     "meshDensity": 22
+    }
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "sim",
+    "seconds": 75
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "bake"
+   }
+  },
+  {
+   "tool": "cloth",
+   "args": {
+    "op": "patterns_out",
+    "allowance": 10,
+    "path": "{OUT}/lampshade_patterns.dxf"
+   }
+  }
+ ],
+ "expect": {
+  "pieces": 8,
+  "seams": 18,
+  "bake": true
+ }
+}

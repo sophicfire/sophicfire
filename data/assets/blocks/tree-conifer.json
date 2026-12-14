@@ -1,0 +1,54 @@
+{
+ "format": "sophicfire-asset",
+ "version": 1,
+ "kind": "block",
+ "id": "tree-conifer",
+ "name": "Tree (conifer)",
+ "name_zh": "树（针叶）",
+ "category": "Landscape",
+ "category_zh": "景观",
+ "tags": [
+  "tree",
+  "树",
+  "松树",
+  "针叶树",
+  "景观",
+  "conifer",
+  "pine",
+  "plant",
+  "植物"
+ ],
+ "description": "A conifer, 6 m high: a trunk under a cone. Placed as a block.",
+ "description_zh": "一棵针叶树，高 6 米：树干和圆锥。作为图块放。",
+ "thumbnail": "",
+ "author": "Sophicfire",
+ "source": "Built in: Sophicfire's own simple design (card 71E), made from boxes, cylinders, spheres and cones",
+ "payload": {
+  "units": "mm",
+  "block": "Tree conifer",
+  "recipe": [
+   {
+    "cylinder": [
+     0,
+     0,
+     0,
+     120,
+     1200
+    ],
+    "colour": "#7a5a3c",
+    "name": "trunk"
+   },
+   {
+    "cone": [
+     0,
+     0,
+     900,
+     1300,
+     5100
+    ],
+    "colour": "#4c7a3f",
+    "name": "crown"
+   }
+  ]
+ }
+}

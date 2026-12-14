@@ -1,0 +1,124 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "japanese-temple",
+  "parent": "chinese-courtyard",
+  "about": {
+    "name": "Japanese temples and shrines (jisha)",
+    "name_zh": "日本寺社",
+    "period": "Asuka (7th c.) to Edo",
+    "region": "Japan",
+    "summary": "Timber halls on stone bases under huge hip-and-gable roofs with deep eaves, bracket sets, unpainted or vermilion timber, cypress-bark or copper roofs.",
+    "summary_zh": "石基上的木构殿堂，巨大的歇山顶，深檐，斗拱，原木色或朱红的木构，桧皮或铜板屋面。",
+    "principles": [
+      "The roof is the building: deep overhangs, often a hidden second roof structure carrying a steeper visible roof.",
+      "Buddhist temples (from China, via Korea) use bracket sets and vermilion; Shinto shrines keep plain timber, thatch or bark and straight lines.",
+      "Halls are set in nature: approached through gates and along paths rather than strict courts.",
+      "Timber left unpainted to weather silver, or painted vermilion with white walls."
+    ],
+    "architects": ["Kongo Gumi (temple builders)", "Chogen (Daibutsuyo style)"],
+    "keywords": [
+      "japanese temple",
+      "shrine",
+      "jinja",
+      "otera",
+      "pagoda",
+      "torii",
+      "irimoya",
+      "hinoki",
+      "寺社",
+      "日本寺庙",
+      "神社",
+      "五重塔",
+      "入母屋",
+      "桧皮葺"
+    ],
+    "related": ["shoin", "song-official", "hanok"],
+    "works": [
+      {
+        "name": "Horyu-ji",
+        "year": "c. 607, rebuilt c. 700",
+        "place": "Ikaruga, Nara",
+        "features": [
+          "among the oldest timber buildings in the world",
+          "a five-storey pagoda beside a golden hall",
+          "cloud-shaped brackets"
+        ]
+      },
+      {
+        "name": "Todai-ji Daibutsuden",
+        "year": "rebuilt 1709",
+        "place": "Nara",
+        "features": ["an enormous hip-and-gable hall", "a curved gable (karahafu) over the entrance"]
+      },
+      {
+        "name": "Ise Grand Shrine",
+        "year": "rebuilt every 20 years since the 7th century",
+        "place": "Ise, Mie",
+        "features": [
+          "plain cypress on posts set in the ground",
+          "a thatched gable roof with crossed finials (chigi) and logs (katsuogi)"
+        ],
+        "overrides": {
+          "roof": {"type": "gable", "pitch": 40},
+          "materials": {"column": {"name": "plain hinoki", "colour": "#c8a77c"}}
+        }
+      },
+      {
+        "name": "Byodo-in Phoenix Hall",
+        "year": "1053",
+        "place": "Uji, Kyoto",
+        "features": ["a central hall with two winged corridors over a pond", "phoenix ornaments on the ridge"]
+      }
+    ],
+    "sources": ["General surveys of Japanese architectural history (principles only, in our own words)."]
+  },
+  "proportion": {
+    "module": 0.303,
+    "bay": 3.6,
+    "ground_height": 4.6,
+    "typical_height": 3.6,
+    "top_height": 3.6,
+    "wall": 0.25,
+    "ratios": ["tatami", "cai-fen"]
+  },
+  "composition": {
+    "window": "lattice",
+    "window_ratio": 0.45
+  },
+  "elements": {
+    "colonnade": "all",
+    "colonnade_depth": 1.8,
+    "column": 0.45,
+    "list": ["platform", "eave-columns", "e-fang", "dougong", "dougong-corner", "tile-rolls", "lattice-doors", "deep-eave"],
+    "_gaps": [
+      "karahafu curved gable",
+      "chigi and katsuogi ridge pieces for shrines",
+      "pagoda",
+      "cypress bark roofing texture"
+    ]
+  },
+  "roof": {
+    "curve": 0.7,
+    "type": "hip-and-gable",
+    "pitch": 34,
+    "overhang": 2.8,
+    "fascia": 0.25
+  },
+  "materials": {
+    "wall": {"name": "white plaster", "colour": "#ece8de"},
+    "base": {"name": "stone", "colour": "#a19c92"},
+    "trim": {"name": "vermilion timber", "colour": "#b23a24"},
+    "column": {"name": "vermilion lacquer", "colour": "#b33b24"},
+    "bracket": {"name": "vermilion and green", "colour": "#9c3b26"},
+    "roof": {"name": "dark grey tile and copper", "colour": "#3f4446"},
+    "canopy": {"name": "tile", "colour": "#3f4446"},
+    "frame": {"name": "timber lattice", "colour": "#5a3a28"},
+    "plinth": {"name": "granite", "colour": "#a8a399"},
+    "prompt": "Japanese temple hall in a cedar forest, deep tiled eaves, vermilion columns, white plaster, moss and stone lanterns"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.6,
+    "plinth_margin": 1.0
+  }
+}

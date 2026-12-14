@@ -1,0 +1,17 @@
+{
+ "title": "BWV 846 bars 1-16: a facade",
+ "score": "bwv846",
+ "nodes": [
+  {"name": "score", "kind": "music.read", "set": {"Name": "bwv846"}},
+  {"name": "bars", "kind": "music.events", "set": {"Bar From": 1, "Bar To": 16}},
+  {"name": "windows", "kind": "music.map_solid_void",
+   "set": {"Voids": "notes", "Rows": "pitch", "Beat Length": 1000, "Pitch Step": 300, "Opening": 0.9, "Mullion": 40, "Margin": 1000, "Thickness": 300}},
+  {"name": "pilasters", "kind": "music.map_bays",
+   "set": {"Meter": "4/4*16", "Group": "bar", "Beat Length": 1000, "Height": 11600, "Column": 500}}
+ ],
+ "links": ["score.Events -> bars.Events", "bars.Events -> windows.Events"],
+ "bake": [{"id": "windows", "out": "Wall"}, {"id": "pilasters", "out": "Columns"}],
+ "expect": {"windows.Wall": 1, "pilasters.Columns": 17},
+ "extent": {"min": [-1000, -250, 0], "max": [65000, 300, 11600], "tol": 1},
+ "views": ["Front", "Perspective"]
+}

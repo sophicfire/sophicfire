@@ -1,0 +1,922 @@
+{
+ "_note": "Card 66A (docs/commands/batch66_jewelry_language.md): the format of a jewelry type or style. One file per entry in data/jewelry_styles/ (this file is the format, not an entry). A type (solitaire, halo ...) is a kind of piece: its parts and their proportions; a style (Art Deco, filigree ...) is a way of treating any piece: its signature moves. Both are data: a list of moves made with batch 18's jewelry functions (rings, gems, prongs, bezels, rows of stones) and the plain pieces they sit on, never a copy of a real piece. Lengths in millimetres. Each entry carries 3-5 recognition criteria the shared check measures (check style_fit kind=jewelry). Designers and periods are references only, in our own words; no brand names, trademarks or signature models. 66B fills in the types, 66C the moves, 66D the styles.",
+ "version": 1,
+ "top": {
+  "id": {
+   "type": "string",
+   "what": "the entry's key: lower case words with - (\"art-deco\")"
+  },
+  "parent": {
+   "type": "string",
+   "what": "the entry this one inherits; only the differences are written"
+  },
+  "about": {
+   "type": "layer"
+  },
+  "piece": {
+   "type": "layer"
+  },
+  "build": {
+   "type": "layer"
+  },
+  "recognition": {
+   "type": "layer"
+  }
+ },
+ "layers": {
+  "about": {
+   "_zh": "说明",
+   "name": {
+    "type": "string",
+    "what": "English name"
+   },
+   "name_zh": {
+    "type": "string",
+    "what": "Chinese name"
+   },
+   "aliases": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "other names it is known by, both languages"
+   },
+   "kind": {
+    "type": "enum",
+    "values": [
+     "type",
+     "style"
+    ],
+    "what": "a type (a kind of piece) or a style (a way of treating any piece)"
+   },
+   "fabrication": {
+    "type": "enum",
+    "values": [
+     "cast",
+     "hand"
+    ],
+    "what": "card 66G: how the style is made in reality: cast (the default: lost-wax casting, every part at casting's minimums) or hand (fabricated at the bench from sheet and wire: its fine wires and thin sheet made as drawn, check jewelry_ready's hand process)"
+   },
+   "group": {
+    "type": "string",
+    "what": "its close relatives for the blind test (ring-types, other-types, periods, techniques ...)"
+   },
+   "period": {
+    "type": "string",
+    "what": "when: \"1920-1935\", \"contemporary\""
+   },
+   "region": {
+    "type": "string"
+   },
+   "summary": {
+    "type": "string",
+    "what": "one sentence: what it looks like"
+   },
+   "summary_zh": {
+    "type": "string"
+   },
+   "features": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "the 3-5 features without which it is not itself, each its own and not shared with its near relatives"
+   },
+   "features_zh": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "principles": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "a few rules in our own words, for an AI to read"
+   },
+   "references": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "designers, makers and periods whose methods it draws on (references only, never a piece)"
+   },
+   "keywords": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "words find_styles kind=jewelry matches"
+   },
+   "related": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "ids of entries near it"
+   },
+   "differs_from": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "how it differs from its near relatives, one line each (\"against X: ...\")"
+   },
+   "sources": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "public books and texts the principles come from"
+   },
+   "differs_from_zh": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "card 66D: differs_from in Chinese, line for line"
+   },
+   "principles_zh": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "card 66D: principles in Chinese"
+   },
+   "typical": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "card 66D: the pieces it is typically made as and their proportions (mm)"
+   },
+   "typical_zh": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "materials": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "what": "card 66D: its metals, finishes and stones"
+   },
+   "materials_zh": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "piece": {
+   "_zh": "件和骨架",
+   "on": {
+    "type": "enum",
+    "values": [
+     "ring",
+     "pendant",
+     "earrings",
+     "bangle"
+    ],
+    "what": "a type: the test piece it is shown on (a style is shown on all four)"
+   },
+   "profile": {
+    "type": "enum",
+    "values": [
+     "D",
+     "Flat",
+     "Round",
+     "Knife",
+     "Square"
+    ],
+    "what": "the band's section (ring, bangle)"
+   },
+   "width": {
+    "type": "number",
+    "min": 0.8,
+    "max": 20,
+    "what": "the band's width along the finger (mm)"
+   },
+   "thickness": {
+    "type": "number",
+    "min": 0.6,
+    "max": 8,
+    "what": "the band's thickness at the bottom (mm)"
+   },
+   "top_width": {
+    "type": "number",
+    "min": 0,
+    "max": 20,
+    "what": "the band's width at the top (0: the same)"
+   },
+   "top_thickness": {
+    "type": "number",
+    "min": 0,
+    "max": 8,
+    "what": "the band's thickness at the top (0: the same)"
+   },
+   "metal": {
+    "type": "string",
+    "what": "data/jewelry/metals.json id for the weight (18KY, Pt950, Ag925 ...)"
+   }
+  },
+  "build": {
+   "_zh": "做法",
+   "moves": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "fields": {
+      "move": {
+       "type": "enum",
+       "values": [
+        "plate",
+        "steps",
+        "centre",
+        "halo",
+        "side_stones",
+        "band_stones",
+        "calibre",
+        "milgrain",
+        "granules",
+        "wire_scrolls",
+        "tendrils",
+        "ribbons",
+        "domes",
+        "inlay_lines",
+        "cluster",
+        "table",
+        "hoop",
+        "drop",
+        "cathedral",
+        "split",
+        "twisted",
+        "knife_edge",
+        "tapered",
+        "basket",
+        "pierced_gallery",
+        "hidden_gallery",
+        "granulation",
+        "filigree",
+        "repousse",
+        "engraving",
+        "finish",
+        "hammered",
+        "brushed",
+        "sandblast",
+        "oxidised",
+        "two_tone",
+        "organic_cast",
+        "geometric_stepped",
+        "overlapping",
+        "woven",
+        "twisted_wire",
+        "collets",
+        "foil_set",
+        "star_set",
+        "festoon",
+        "enamel",
+        "planes",
+        "mass",
+        "starburst",
+        "cutouts",
+        "sweep",
+        "spirals",
+        "shards",
+        "crystal",
+        "chased",
+        "cloud_inlay",
+        "grain",
+        "dots",
+        "threads",
+        "grain_lines",
+        "fringe"
+       ],
+       "what": "what is done (describe_style kind=jewelry name=moves lists each)"
+      },
+      "on": {
+       "type": "array",
+       "items": {
+        "type": "enum",
+        "values": [
+         "ring",
+         "pendant",
+         "earrings",
+         "bangle"
+        ]
+       },
+       "what": "only on these test pieces (empty: all)"
+      },
+      "note": {
+       "type": "string",
+       "what": "why, in our words"
+      },
+      "outline": {
+       "type": "enum",
+       "values": [
+        "round",
+        "oval",
+        "cushion",
+        "octagon",
+        "square",
+        "stepped",
+        "scalloped",
+        "bow",
+        "whiplash"
+       ],
+       "what": "plate, table: the outline"
+      },
+      "size": {
+       "type": "number",
+       "min": 0,
+       "max": 40,
+       "what": "a stone's width (mm), a plate's size (share of the panel), beads ..."
+      },
+      "share": {
+       "type": "number",
+       "min": 0,
+       "max": 1,
+       "what": "centre: the stone's width as a share of the panel's short side (when size is not given)"
+      },
+      "length": {
+       "type": "number",
+       "min": 0,
+       "max": 40,
+       "what": "a stone's length (mm; 0: the cut's usual), a table's half length"
+      },
+      "thickness": {
+       "type": "number",
+       "min": 0,
+       "max": 8,
+       "what": "mm"
+      },
+      "holes": {
+       "type": "enum",
+       "values": [
+        "none",
+        "garland",
+        "lace",
+        "fret",
+        "open"
+       ],
+       "what": "plate: pierced openings (open: only a rim)"
+      },
+      "keep": {
+       "type": "number",
+       "min": 0,
+       "max": 1,
+       "what": "plate, granules: the middle kept whole, a share of the panel"
+      },
+      "count": {
+       "type": "number",
+       "min": 0,
+       "max": 200,
+       "what": "how many"
+      },
+      "inset": {
+       "type": "number",
+       "min": 0,
+       "max": 5,
+       "what": "steps: each tier's inset (mm)"
+      },
+      "start": {
+       "type": "number",
+       "min": 0,
+       "max": 10,
+       "what": "steps: the first tier's inset (mm; 0: the same as the others)"
+      },
+      "height": {
+       "type": "number",
+       "min": 0,
+       "max": 6,
+       "what": "steps, domes: height (mm)"
+      },
+      "cut": {
+       "type": "enum",
+       "values": [
+        "Round",
+        "Princess",
+        "Oval",
+        "Pear",
+        "Marquise",
+        "Emerald",
+        "Cushion",
+        "Heart",
+        "Baguette",
+        "Trillion",
+        "Asscher",
+        "Radiant",
+        "rose"
+       ],
+       "what": "a stone's cut (collets also: rose, a rose cut)"
+      },
+      "stone": {
+       "type": "string",
+       "what": "data/jewelry/gem_materials.json id (Diamond ...)"
+      },
+      "rise": {
+       "type": "number",
+       "min": -1,
+       "max": 2,
+       "what": "centre: the girdle's height over the support, a share of the stone's width"
+      },
+      "setting": {
+       "type": "enum",
+       "values": [
+        "prongs",
+        "bezel",
+        "collet",
+        "flush",
+        "shared",
+        "channel",
+        "none"
+       ],
+       "what": "how the stones are held"
+      },
+      "prongs": {
+       "type": "integer",
+       "min": 0,
+       "max": 12,
+       "what": "claws a stone"
+      },
+      "prong_shape": {
+       "type": "enum",
+       "values": [
+        "Round",
+        "Claw",
+        "V"
+       ]
+      },
+      "head": {
+       "type": "enum",
+       "values": [
+        "basket",
+        "none"
+       ],
+       "what": "centre: a collar under a raised stone"
+      },
+      "ratio": {
+       "type": "number",
+       "min": 0,
+       "max": 1.5,
+       "what": "a share of the centre stone's width"
+      },
+      "gap": {
+       "type": "number",
+       "min": 0,
+       "max": 5,
+       "what": "mm between stones; split: between the arms at the top"
+      },
+      "cover": {
+       "type": "enum",
+       "values": [
+        "full",
+        "half",
+        "top"
+       ],
+       "what": "band_stones: how far round the band"
+      },
+      "where": {
+       "type": "enum",
+       "values": [
+        "edge",
+        "centre",
+        "both",
+        "sides",
+        "frame",
+        "cross",
+        "ring",
+        "row",
+        "scatter"
+       ],
+       "what": "milgrain, calibre: where"
+      },
+      "bead": {
+       "type": "number",
+       "min": 0.1,
+       "max": 3,
+       "what": "a bead's diameter (mm)"
+      },
+      "rows": {
+       "type": "integer",
+       "min": 1,
+       "max": 4
+      },
+      "pattern": {
+       "type": "enum",
+       "values": [
+        "triangles",
+        "rows",
+        "field",
+        "rosette",
+        "bow",
+        "fan",
+        "both",
+        "scroll",
+        "flower",
+        "single",
+        "meander",
+        "cloud",
+        "lines",
+        "border",
+        "cluster",
+        "spray",
+        "row",
+        "lotus",
+        "grid",
+        "slices",
+        "petals",
+        "lobes",
+        "bars",
+        "panel",
+        "edge",
+        "rings",
+        "zigzag",
+        "rope"
+       ],
+       "what": "the pattern (engraving: scroll, lines, border)"
+      },
+      "wire": {
+       "type": "number",
+       "min": 0.1,
+       "max": 2,
+       "what": "a wire's diameter (mm)"
+      },
+      "frame": {
+       "type": "enum",
+       "values": [
+        "double",
+        "none"
+       ],
+       "what": "wire_scrolls: the outline in wire"
+      },
+      "radius": {
+       "type": "number",
+       "min": 0.1,
+       "max": 4,
+       "what": "a tube's radius (mm)"
+      },
+      "width": {
+       "type": "number",
+       "min": 0,
+       "max": 20,
+       "what": "mm"
+      },
+      "diameter": {
+       "type": "number",
+       "min": 0,
+       "max": 80,
+       "what": "mm"
+      },
+      "profile": {
+       "type": "enum",
+       "values": [
+        "D",
+        "Flat",
+        "Round",
+        "Knife",
+        "Square"
+       ]
+      },
+      "top": {
+       "type": "number",
+       "min": 0,
+       "max": 20,
+       "what": "drop: the top stone's width (mm)"
+      },
+      "angle": {
+       "type": "number",
+       "min": 0,
+       "max": 90,
+       "what": "cathedral: where the shoulders leave the band (deg from the top); engraving lines, woven: their angle (deg)"
+      },
+      "pairs": {
+       "type": "number",
+       "min": 1,
+       "max": 2,
+       "what": "cathedral: arches a side"
+      },
+      "to": {
+       "type": "number",
+       "min": 0.3,
+       "max": 2,
+       "what": "tapered: the width at the top as a share of the bottom's"
+      },
+      "thicken": {
+       "type": "number",
+       "min": 0.7,
+       "max": 1.8,
+       "what": "tapered: the thickness at the top as a share"
+      },
+      "wires": {
+       "type": "number",
+       "min": 2,
+       "max": 3,
+       "what": "twisted: how many wires"
+      },
+      "pitch": {
+       "type": "number",
+       "min": 0.1,
+       "max": 12,
+       "what": "mm a turn (twisted, twisted_wire), between lines (engraving), between wires (woven)"
+      },
+      "span": {
+       "type": "number",
+       "min": 30,
+       "max": 85,
+       "what": "split: how far the arms reach from the top (deg)"
+      },
+      "rails": {
+       "type": "number",
+       "min": 1,
+       "max": 3,
+       "what": "basket: rails round the prongs"
+      },
+      "low": {
+       "type": "number",
+       "min": 0,
+       "max": 1,
+       "what": "basket: the lowest rail, share of the way from the support to the girdle"
+      },
+      "high": {
+       "type": "number",
+       "min": 0,
+       "max": 1,
+       "what": "basket: the highest rail"
+      },
+      "foils": {
+       "type": "number",
+       "min": 3,
+       "max": 4,
+       "what": "pierced_gallery: foils in each opening"
+      },
+      "cells": {
+       "type": "number",
+       "min": 0,
+       "max": 40,
+       "what": "pierced_gallery: openings round (0: as many as fit)"
+      },
+      "drop": {
+       "type": "number",
+       "min": 0,
+       "max": 1,
+       "what": "hidden_gallery: how far below the girdle, share of the stone's width"
+      },
+      "tilt": {
+       "type": "number",
+       "min": 0,
+       "max": 90,
+       "what": "hidden_gallery: how far the small stones face up from straight out (deg)"
+      },
+      "depth": {
+       "type": "number",
+       "min": 0,
+       "max": 1,
+       "what": "engraving: how deep the grooves are cut (mm)"
+      },
+      "finish": {
+       "type": "enum",
+       "values": [
+        "polished",
+        "matte",
+        "hammered",
+        "brushed",
+        "sandblast",
+        "oxidised"
+       ],
+       "what": "finish: the surface finish"
+      },
+      "parts": {
+       "type": "string",
+       "what": "finish, two_tone: which parts (all, body, settings, decor, shank, or role names)"
+      },
+      "metal": {
+       "type": "string",
+       "what": "two_tone: the second metal (data/jewelry/metals.json id)"
+      },
+      "seed": {
+       "type": "number",
+       "min": 0,
+       "max": 100000,
+       "what": "organic_cast: its random seed"
+      },
+      "sides": {
+       "type": "number",
+       "min": 3,
+       "max": 12,
+       "what": "geometric_stepped: the polygon's sides"
+      },
+      "turn": {
+       "type": "number",
+       "min": 0,
+       "max": 90,
+       "what": "geometric_stepped: each tier turned against the one below (deg)"
+      },
+      "shape": {
+       "type": "enum",
+       "values": [
+        "disc",
+        "leaf",
+        "square",
+        "pebble",
+        "twin",
+        "loop"
+       ],
+       "what": "overlapping: each element's shape"
+      },
+      "rim": {
+       "type": "number",
+       "min": 0.1,
+       "max": 2,
+       "what": "collets, foil_set: the metal round each stone (mm)"
+      },
+      "crimp": {
+       "type": "number",
+       "min": 0,
+       "max": 1,
+       "what": "collets: 1 crimps the cups' rims into small teeth"
+      },
+      "raised": {
+       "type": "number",
+       "min": 0,
+       "max": 1,
+       "what": "foil_set: how far the rim stands over the stone (mm)"
+      },
+      "stone2": {
+       "type": "string",
+       "what": "foil_set: the second ring's stone (gem_materials.json id)"
+      },
+      "stone3": {
+       "type": "string",
+       "what": "foil_set: the third ring's stone"
+      },
+      "hub_stone": {
+       "type": "string",
+       "what": "starburst: the hub's stones"
+      },
+      "rays": {
+       "type": "integer",
+       "min": 0,
+       "max": 12,
+       "what": "star_set: rays in each star (0: a plain flush stone)"
+      },
+      "sag": {
+       "type": "number",
+       "min": 0,
+       "max": 1,
+       "what": "festoon: how far each swag hangs, a share of the panel"
+      },
+      "mode": {
+       "type": "enum",
+       "values": [
+        "cloisonne",
+        "plique",
+        "champleve",
+        "tint"
+       ],
+       "what": "enamel: how it is held"
+      },
+      "colour": {
+       "type": "colour",
+       "what": "enamel, planes: the colour (#rrggbb)"
+      },
+      "colour2": {
+       "type": "colour",
+       "what": "enamel: the second colour"
+      },
+      "black": {
+       "type": "integer",
+       "min": 0,
+       "max": 3,
+       "what": "planes: how many planes are black"
+      },
+      "stones": {
+       "type": "integer",
+       "min": 0,
+       "max": 40,
+       "what": "mass: stones sunk flush in it"
+      },
+      "stone_size": {
+       "type": "number",
+       "min": 0.5,
+       "max": 8,
+       "what": "mass: their width (mm)"
+      },
+      "tip": {
+       "type": "number",
+       "min": 0,
+       "max": 3,
+       "what": "starburst: the tip stones' width (mm; 0: beads)"
+      },
+      "spread": {
+       "type": "number",
+       "min": 90,
+       "max": 360,
+       "what": "starburst: the rays' spread (deg)"
+      },
+      "dark": {
+       "type": "string",
+       "what": "cutouts: the lower layers' finish (oxidised, none)"
+      },
+      "reach": {
+       "type": "number",
+       "min": 1,
+       "max": 2,
+       "what": "sweep: how far the strips reach past the base, a share of the panel"
+      },
+      "twigs": {
+       "type": "integer",
+       "min": 4,
+       "max": 60,
+       "what": "crystal: twigs in the nest"
+      },
+      "metal2": {
+       "type": "string",
+       "what": "cloud_inlay, grain: the second metal (metals.json id)"
+      },
+      "finish2": {
+       "type": "string",
+       "what": "grain: the second metal's finish (oxidised: a dark alloy)"
+      },
+      "hang": {
+       "type": "enum",
+       "values": [
+        "pearl",
+        "disc",
+        "amphora"
+       ],
+       "what": "fringe: what hangs"
+      },
+      "across": {
+       "type": "number",
+       "min": 0.1,
+       "max": 1,
+       "what": "fringe: the share of the lower edge it runs along"
+      }
+     }
+    },
+    "what": "the moves, in order"
+   }
+  },
+  "recognition": {
+   "_zh": "判据",
+   "criteria": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "fields": {
+      "measure": {
+       "type": "enum",
+       "values": [
+        "stone_count",
+        "centre_rise",
+        "halo_stones",
+        "halo_ratio",
+        "side_stones",
+        "stone_spread",
+        "band_cover",
+        "prongs",
+        "bezels",
+        "straight_share",
+        "tiers",
+        "bead_share",
+        "wire_share",
+        "relief_share",
+        "scroll_share",
+        "inlay_share",
+        "gem_share",
+        "open_share",
+        "mirror",
+        "fancy_share",
+        "depth",
+        "units",
+        "inner_diameter",
+        "front_ratio"
+       ],
+       "what": "what is measured on the piece (describe_style kind=jewelry name=criteria lists each)"
+      },
+      "min": {
+       "type": "number",
+       "what": "at least"
+      },
+      "max": {
+       "type": "number",
+       "what": "at most"
+      },
+      "what": {
+       "type": "string",
+       "what": "the trait in our words (\"the centre stone stands high over the band\")"
+      },
+      "what_zh": {
+       "type": "string"
+      }
+     }
+    },
+    "what": "3-5 traits one sees at a glance, each checkable on the piece"
+   }
+  }
+ }
+}

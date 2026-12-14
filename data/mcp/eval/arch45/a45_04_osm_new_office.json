@@ -1,0 +1,127 @@
+{
+ "id": "a45_04_osm_new_office",
+ "category": "arch45",
+ "source": "card 45G (docs/commands/batch45_plan.md)",
+ "budget": 4,
+ "time_limit": 1200,
+ "permission": "Full",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。把用户下载的地图 {REPO}/tests/data/osm_45e_site.osm 导入当场地周边（以地图中心为原点，半径 250 米以内）。在原点西南的空地上放一栋新的办公楼：30 米（东西向）× 20 米（南北向），中心在 x = -40 米、y = -90 米，8 层，要有楼板、幕墙这些（不是光一个体块）。然后对这栋新楼出日照（某一天的阴影就行）和风（西北风 5 m/s）的分析图，周边用导入的建筑，导出到 {OUT}/analysis.png。",
+ "setup": [],
+ "reference": [
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ImportOSM Clip=Radius Radius=250 {REPO}/tests/data/osm_45e_site.osm"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "build",
+    "nodes": [
+     {
+      "name": "plan",
+      "kind": "curve.rect",
+      "set": {
+       "Plane": "-40000,-90000,0",
+       "X Size": 30000,
+       "Y Size": 20000
+      }
+     },
+     {
+      "name": "mass",
+      "kind": "sf.box_rect",
+      "set": {
+       "Height": 32000
+      }
+     },
+     {
+      "name": "b",
+      "kind": "arch.building",
+      "set": {
+       "Function": "office",
+       "Storeys": 8
+      }
+     }
+    ],
+    "links": [
+     "plan.Rectangle -> mass.Rectangle",
+     "mass.Box -> b.Masses"
+    ]
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     "b"
+    ]
+   }
+  },
+  {
+   "tool": "diagram",
+   "args": {
+    "op": "analysis",
+    "ids": [
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63
+    ],
+    "analyses": [
+     "sun",
+     "wind"
+    ],
+    "context_layer": "Buildings",
+    "wind_direction": 315,
+    "wind_speed": 5,
+    "export": "{OUT}/analysis.png"
+   }
+  }
+ ]
+}

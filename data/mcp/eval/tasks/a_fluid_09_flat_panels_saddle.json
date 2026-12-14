@@ -1,0 +1,94 @@
+{
+ "id": "a_fluid_09_flat_panels_saddle",
+ "judgement": true,
+ "setup": [
+  "SrfPt 0,0,3000 24000,0,9000 24000,24000,3000 0,24000,9000"
+ ],
+ "prompt": "The model holds a saddle roof surface 24000 x 24000 in plan. Clad it in flat (planar) four-sided glass panels following the surface, each panel side between 1500 and 2500 long, with a joint of about 20 between neighbouring panels. Each panel is its own flat object; keep the roof surface.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "objects": [
+   {
+    "label": "the roof surface kept",
+    "kind": "Brep",
+    "faces": 1,
+    "size_range": [
+     [
+      23990,
+      24010
+     ],
+     [
+      23990,
+      24010
+     ],
+     [
+      5990,
+      6010
+     ]
+    ]
+   }
+  ],
+  "panels": [
+   {
+    "label": "flat quad panels, sides 1500..2500",
+    "of": {
+     "kind": "Brep",
+     "size_range": [
+      [
+       null,
+       3000
+      ],
+      [
+       null,
+       3000
+      ],
+      null
+     ]
+    },
+    "count": [
+     90,
+     260
+    ],
+    "corners": 4,
+    "side": [
+     1450,
+     2550
+    ],
+    "warp": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Panelize Mode=PlanarQuad MinSize=1500 MaxSize=2500 Gap=20"
+ ],
+ "wrong": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Panelize Mode=Quad MinSize=1500 MaxSize=2500 Gap=20"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder curved-architecture tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

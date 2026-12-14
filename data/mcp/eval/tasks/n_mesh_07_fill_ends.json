@@ -1,0 +1,43 @@
+{
+ "id": "n_mesh_07_fill_ends",
+ "category": "mesh",
+ "source": "new (batch 30)",
+ "prompt": "The model has an open mesh tube (a cylinder of radius 5, height 10, no ends). Close both ends so it is one closed mesh.",
+ "setup": [
+  "MeshCylinder VerticalFaces=4 AroundFaces=16 CapStyle=None 0,0,0 5 10",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "count": 1,
+  "objects": [
+   {
+    "kind": "Mesh",
+    "closed": true,
+    "size": [
+     10,
+     10,
+     10
+    ],
+    "tol": 0.05,
+    "volume": [
+     746.1282552275759,
+     793.2521450314229
+    ]
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "FillMeshHoles FillOuter=Yes"
+ ]
+}

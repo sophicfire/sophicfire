@@ -1,0 +1,13 @@
+{
+ "id": "yung-ho-chang",
+ "hash": "3fecc87379a9b426",
+ "name": "Yung Ho Chang (Atelier FCJZ)",
+ "name_zh": "张永和（非常建筑）",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit yung-ho-chang: 5 of 5 pass\n  pass window_ratio 0.126 (at least 0.1, at most 0.35) - sharp openings in a plain wall\n  pass wall_thickness 0.4 (at least 0.35) - thick earth or concrete walls\n  pass roof_pitch 0 (at most 3) - a flat plain top\n  pass skew_share 0 (at most 0.05) - strictly orthogonal, on a module\n  pass opening_variety 0 (at most 0.5) - openings all of one size\n",
+ "seconds": 0.01
+}

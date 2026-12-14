@@ -1,0 +1,83 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "mesh.bevel_edges",
+  "trees.item"
+ ],
+ "case_global": 860,
+ "seed": 1,
+ "shrink_tries": 8,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.bevel_edges",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 2,
+     "kind": "trees.item",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Parents",
+     "to": 2,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.bevel_edges",
+     "x": 0,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 2,
+     "kind": "trees.item",
+     "x": 220,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Path": [
+       {
+        "t": "999999"
+       }
+      ],
+      "Wrap": []
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Parents",
+     "to": 2,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ }
+}

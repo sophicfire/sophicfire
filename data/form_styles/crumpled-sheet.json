@@ -1,0 +1,72 @@
+{
+  "_note": "Card 61C (docs/commands/batch61_form_styles.md): a contemporary abstract sculpture language. Methods only, in our own words, from public statements, books and articles (the kind of source is named in about.sources); never a work's outline, proportions or dimensions. Applied to any shape; the comparison pictures use only card 61A's generic test shapes. Card 59D2's leftover (Gehry's mass read like cut stones, not crumpled metal): this language crumples the sheet itself. Its crumple move runs on any rough mass, so batch 59's curved buildings can use it for a crumpled metal skin.",
+  "id": "crumpled-sheet",
+  "parent": "steel-band",
+  "about": {
+    "name": "Crumpled metal sheet",
+    "name_zh": "揉皱的金属板",
+    "aliases": ["crumpled metal", "folded sheet", "crushed metal", "皱金属板", "揉皱", "折板", "Chamberlain", "John Chamberlain", "张伯伦"],
+    "family": "sculpture",
+    "period": "1960s- (contemporary)",
+    "summary": "A rough mass skinned with thin metal plates, each folded once along a diagonal, the whole sheet billowing and creased as if crushed by hand but still taut.",
+    "summary_zh": "一块粗形体蒙上薄金属板，每块板沿对角线折一下，整张皮又鼓又皱，像用手揉过，但还绷着。",
+    "features": [
+      "the form skinned in metal sheets, each folded along a diagonal",
+      "long creases and billows",
+      "thin edges, no thickness",
+      "irregular, crushed",
+      "bare metal"
+    ],
+    "features_zh": [
+      "形体蒙上金属板，每块沿对角线折",
+      "长折痕和鼓包",
+      "薄边，没有厚度",
+      "不规整、揉过的",
+      "金属本色"
+    ],
+    "principles": [
+      "A skin, not a mass: thin plates with thin edges; the volume is only what the sheet encloses.",
+      "Diagonal folds per plate: each plate folds once along a diagonal, so the light breaks on every panel.",
+      "Sheet tension: between the folds the sheet stays taut; it billows but never sags.",
+      "Long creases run across the whole form in one general direction, folds of the whole sheet over the small ones.",
+      "Metal: zinc, titanium or steel, bright where a fold faces the light."
+    ],
+    "references": ["Frank Gehry (the crumpled-metal language of his buildings)", "John Chamberlain"],
+    "keywords": ["sculpture", "contemporary", "crumpled", "metal", "sheet", "folds", "panels", "titanium", "雕塑", "当代", "揉皱", "金属", "板", "折", "钛"],
+    "related": ["steel-band", "steel-rock", "welded-plates"],
+    "differs_from": [
+      "against steel-band: many small panels folded on diagonals, creased all over; the bands are a few large smooth sheets.",
+      "against steel-rock: a skin of folded panels with thin edges, not a solid rock with holes.",
+      "against welded-plates: one skin over a mass, not separate plates composed in space."
+    ],
+    "works": [
+      {"name": "Crumpled metal skins of buildings (1990s-)", "by": "Frank Gehry", "features": ["a rough mass clad in metal panels, folded and billowing", "panels kept developable or folded so they can be made"]},
+      {"name": "Crushed car-metal sculptures (1960s-)", "by": "John Chamberlain", "features": ["sheet metal crushed into folds, painted surfaces breaking the light"]}
+    ],
+    "sources": ["the architect's published interviews and engineering articles on panelised metal skins (public texts)", "museum texts on crushed-metal sculpture"]
+  },
+  "sequence": {
+    "ops": [
+      {"op": "crumple", "name": "sheet", "size": 0.35, "amount": 0.7, "fold": 0.5, "swell": 0.4, "angle": 45, "bend": 0.004, "seed": 2, "note": "plates a third of the smallest side across, most folded once on a diagonal, long creases and billows over the whole"}
+    ]
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "satin",
+    "texture": "brushed",
+    "colour": "#a8adb1",
+    "prompt": "folded titanium or zinc panels catching sun on every diagonal fold, billowing metal skin, blue sky, three-quarter view"
+  },
+  "grounding": {
+    "ground": "standing",
+    "scale": "walk-in"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "creases", "min": 8, "what": "folded on diagonals", "what_zh": "沿对角线折"},
+      {"measure": "pieces", "min": 8, "what": "many plates", "what_zh": "很多块板"},
+      {"measure": "developable_share", "min": 0.9, "what": "every plate makeable from flat sheet", "what_zh": "每块板都能用平板做"},
+      {"measure": "thickness_share", "max": 0.001, "what": "thin edges: sheet, not mass", "what_zh": "薄边：是板，不是体块"}
+    ]
+  }
+}

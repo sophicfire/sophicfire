@@ -1,0 +1,121 @@
+{
+ "id": "i_edit_09_split_keep_both",
+ "category": "editing",
+ "source": "new (batch 33D: tasks phrased as intents, docs/commands/ai_native_intents.md)",
+ "prompt": "Split the block in the model (100 x 40 x 20 from the origin) with a cut across it at x 40 into two separate closed solids, and keep both pieces where they are.",
+ "setup": [
+  "Box 0,0,0 100,40,0 20",
+  "SelNone"
+ ],
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "piece x 0..40",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     40,
+     40,
+     20
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 32000,
+     "rel": 0.002
+    }
+   },
+   {
+    "kind": "Brep",
+    "closed": true,
+    "label": "piece x 40..100",
+    "min": [
+     40,
+     0,
+     0
+    ],
+    "size": [
+     60,
+     40,
+     20
+    ],
+    "tol": 0.05,
+    "volume": {
+     "value": 48000,
+     "rel": 0.002
+    }
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Copy InPlace=Yes",
+  "Box 40,-10,-10 200,50,-10 40",
+  "Box -100,-10,-10 40,50,-10 40",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     4
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ]
+}

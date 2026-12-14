@@ -1,0 +1,16 @@
+{
+ "id": "gothic-flamboyant",
+ "hash": "665ec4cd137a9976",
+ "name": "Flamboyant Gothic",
+ "name_zh": "火焰式哥特",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "window_tall: 1.45, needs at least 3 (1.55 short)",
+  "roof_pitch: 38.3, needs at least 45 (6.75 short)"
+ ],
+ "fit": "style_fit gothic-flamboyant: 3 of 5 pass\n  pass arched_openings 1 (at least 0.5) - arched (pointed) window heads, not flat lintels\n  FAIL window_tall 1.45 (at least 3) - tall, narrow pointed windows; 1.45, needs at least 3 (1.55 short)\n  FAIL roof_pitch 38.3 (at least 45) - steep roofs; 38.3, needs at least 45 (6.75 short)\n  pass window_ratio 0.236 (at least 0.2) - walls opened up between the piers\n  pass columns 38 (at least 4) - buttresses and piers\n",
+ "seconds": 0.01
+}

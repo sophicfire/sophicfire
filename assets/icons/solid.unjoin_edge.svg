@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- UnjoinEdge: an ink cube's two front faces pulled apart, a gap along the front edge (both sides of it blue) -->
+  <path d="M1.9 8 L10.9 12.5 L10.9 20.5 L1.9 16 Z" fill="#F1F3F6" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M13.1 12.5 L22.1 8 L22.1 16 L13.1 20.5 Z" fill="#E1E5EB" stroke="#2B2F36" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M1.9 8 L12 3.5 L22.1 8" stroke="#2B2F36" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+  <path d="M10.9 12.5 L10.9 20.5" stroke="#1F6FEB" stroke-width="1.6"/>
+  <path d="M13.1 12.5 L13.1 20.5" stroke="#1F6FEB" stroke-width="1.6"/>
+</svg>

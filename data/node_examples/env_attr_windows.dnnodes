@@ -1,0 +1,322 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "A": [
+     {
+      "p": [-20, -6, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [20, 6, 24]
+     }
+    ]
+   },
+   "props": {
+    "metres": "A,B",
+    "name": "south"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "A": [
+     {
+      "p": [-20, 22, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [20, 34, 45]
+     }
+    ]
+   },
+   "props": {
+    "metres": "A,B",
+    "name": "north"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 3
+     }
+    ],
+    "Min": [
+     {
+      "n": 1
+     }
+    ],
+    "Value": [
+     {
+      "n": 2
+     }
+    ]
+   },
+   "props": {
+    "name": "need"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "env.sunlight_code",
+   "x": 260,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Day": [
+     {
+      "t": "dahan"
+     }
+    ]
+   },
+   "props": {
+    "name": "sun"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "attr.code",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Code": [
+     {
+      "t": "# once for every window point: its type from the sun\n@w = 1.5\n@h = 1.6\nif @sun_hours < A {\n    @w = 2.4\n    @h = 2.0\n}\n@c:vector = P + vec(0, 0, @h / 2) + @facing * 0.05\n@x:vector = normalize(cross(vec(0, 0, 1), @facing))\n"
+     }
+    ],
+    "Domain": [
+     {
+      "t": "point"
+     }
+    ]
+   },
+   "props": {
+    "name": "type"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "attr.get",
+   "x": 780,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Name": [
+     {
+      "t": "c"
+     }
+    ]
+   },
+   "props": {
+    "name": "centres"
+   }
+  },
+  {
+   "id": 7,
+   "kind": "attr.get",
+   "x": 780,
+   "y": 150,
+   "preview": false,
+   "values": {
+    "Name": [
+     {
+      "t": "x"
+     }
+    ]
+   },
+   "props": {
+    "name": "across"
+   }
+  },
+  {
+   "id": 8,
+   "kind": "attr.get",
+   "x": 780,
+   "y": 300,
+   "preview": false,
+   "values": {
+    "Name": [
+     {
+      "t": "w"
+     }
+    ]
+   },
+   "props": {
+    "name": "widths"
+   }
+  },
+  {
+   "id": 9,
+   "kind": "attr.get",
+   "x": 780,
+   "y": 450,
+   "preview": false,
+   "values": {
+    "Name": [
+     {
+      "t": "h"
+     }
+    ]
+   },
+   "props": {
+    "name": "heights"
+   }
+  },
+  {
+   "id": 10,
+   "kind": "plane",
+   "x": 1040,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Y Axis": [
+     {
+      "v": [0, 0, 1]
+     }
+    ]
+   },
+   "props": {
+    "name": "on_wall"
+   }
+  },
+  {
+   "id": 11,
+   "kind": "curve.rect",
+   "x": 1300,
+   "y": 0,
+   "props": {
+    "name": "window"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Box",
+   "to": 4,
+   "in": "Buildings"
+  },
+  {
+   "from": 2,
+   "out": "Box",
+   "to": 4,
+   "in": "Buildings"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Hours"
+  },
+  {
+   "from": 4,
+   "out": "Windows",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 5,
+   "in": "A"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 6,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 7,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 8,
+   "in": "Geometry"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 9,
+   "in": "Geometry"
+  },
+  {
+   "from": 6,
+   "out": "Values",
+   "to": 10,
+   "in": "Origin"
+  },
+  {
+   "from": 7,
+   "out": "Values",
+   "to": 10,
+   "in": "X Axis"
+  },
+  {
+   "from": 10,
+   "out": "Plane",
+   "to": 11,
+   "in": "Plane"
+  },
+  {
+   "from": 8,
+   "out": "Values",
+   "to": 11,
+   "in": "X Size"
+  },
+  {
+   "from": 9,
+   "out": "Values",
+   "to": 11,
+   "in": "Y Size"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Buildings",
+   "members": [1, 2],
+   "note": "Two slabs, the north one taller; metres.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Sunlight to the code",
+   "members": [3, 4],
+   "note": "Window points on every floor with sun_hours, floor, facing and the groups pass / fail. need: the hours a window must get.",
+   "colour": "#e0a060"
+  },
+  {
+   "name": "Window type from the attribute",
+   "members": [5],
+   "note": "One Element Code: a wider, taller window where @sun_hours < A; the centre and the direction across the facade for the plane.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Windows",
+   "members": [6, 7, 8, 9, 10, 11],
+   "note": "The attributes as lists, a plane on the facade at each point, a rectangle of each window's size.",
+   "colour": "#9db6d8"
+  }
+ ]
+}

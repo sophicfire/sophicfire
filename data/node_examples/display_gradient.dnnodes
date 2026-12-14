@@ -1,0 +1,134 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "list.series",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 10
+     }
+    ],
+    "Start": [
+     {
+      "n": 0
+     }
+    ],
+    "Step": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "xs"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "point",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "pts"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "crv.circle",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Radius": [
+     {
+      "n": 1.2
+     }
+    ]
+   },
+   "props": {
+    "name": "circles"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "colour.gradient",
+   "x": 260,
+   "y": 150,
+   "values": {
+    "Lower Limit": [
+     {
+      "n": 0
+     }
+    ],
+    "Upper Limit": [
+     {
+      "n": 27
+     }
+    ]
+   },
+   "props": {
+    "name": "colour"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "disp.custom_preview",
+   "x": 780,
+   "y": 0,
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 2,
+   "in": "X"
+  },
+  {
+   "from": 2,
+   "out": "Point",
+   "to": 3,
+   "in": "Plane"
+  },
+  {
+   "from": 1,
+   "out": "Series",
+   "to": 4,
+   "in": "Parameter"
+  },
+  {
+   "from": 3,
+   "out": "Circle",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 4,
+   "out": "Colour",
+   "to": 5,
+   "in": "Colour"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Values",
+   "members": [1, 2, 3],
+   "note": "0 to 27 along X.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Colour",
+   "members": [4, 5],
+   "note": "Gradient maps the range Lower to Upper Limit onto its colours.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

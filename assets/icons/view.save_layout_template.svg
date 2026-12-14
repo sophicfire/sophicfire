@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SaveLayoutTemplate: a sheet sideways with a frame and a title block, a blue arrow down into a tray (saved) -->
+  <rect x="2.5" y="3" width="16" height="12" rx="0.5" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5"/><rect x="4.5" y="5" width="12" height="8" fill="none" stroke="#8A9099" stroke-width="1"/><path d="M11 13 V10.5 H16.5 M13.5 10.5 V13" fill="none" stroke="#2B2F36" stroke-width="1"/><path d="M18.5 12 V19 M15.8 16.4 L18.5 19.2 L21.2 16.4" fill="none" stroke="#1F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 18 V21 H23 V18" fill="none" stroke="#1F6FEB" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

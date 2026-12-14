@@ -1,0 +1,153 @@
+{
+  "_note": "Card 52A (docs/commands/structure.md): one candidate structural system, rule data checked against schema.json. Sizes are public textbook rules of thumb (span/depth ratios), editable; concept only, to be confirmed by a structural engineer. References are named only, for orientation.",
+  "id": "suspended",
+  "name": "Suspended structure",
+  "name_zh": "吊挂结构",
+  "family": "frame",
+  "always": false,
+  "summary": "Floors or roofs hung by hangers from trusses or a frame above, so the ground stays free.",
+  "summary_zh": "楼层或屋面用吊杆挂在上方的桁架或框架上，让地面空出来。",
+  "why": "a volume floating over the ground can hang from a frame above instead of standing on columns.",
+  "why_zh": "悬浮在地面上的体量可以挂在上方框架上，不用立柱。",
+  "fit": {
+    "curvature": {
+      "positive": 0.2,
+      "negative": 0.2,
+      "single": 0.3,
+      "flat": 0.5
+    },
+    "span_m": {
+      "min": 5,
+      "best": [
+        10,
+        60
+      ],
+      "max": 100
+    },
+    "support": {
+      "edge": -0.2,
+      "points": 0.6,
+      "little": 0.8,
+      "none": -1.0
+    },
+    "cantilever_ratio": {
+      "min": 0.3
+    },
+    "floors": 0.6,
+    "central_opening": 0.0,
+    "deviation": 0.2,
+    "mixed": 0.0,
+    "fragmented": 0.0
+  },
+  "risks": [
+    {
+      "if": {
+        "feature": "cantilever_m",
+        "op": ">",
+        "value": 20
+      },
+      "text": "Hanging {cantilever} out needs a deep truss on top and a stiff core to take it down.",
+      "text_zh": "悬出 {cantilever}：顶部要很深的桁架和刚性的核心筒把力传下去。"
+    },
+    {
+      "if": {
+        "feature": "floors",
+        "op": "==",
+        "value": 0
+      },
+      "text": "With a roof only, a hung structure has little to hang: a cantilever or a frame is simpler.",
+      "text_zh": "只有屋顶时没什么可挂的：悬挑或框架更简单。"
+    }
+  ],
+  "unsuited": [
+    {
+      "text": "Forms on the ground all round; shells.",
+      "text_zh": "四周落地的形态；壳。"
+    }
+  ],
+  "materials": [
+    {
+      "material": "steel",
+      "default": true,
+      "sizes": [
+        {
+          "member": "Top truss depth",
+          "member_zh": "顶部桁架高",
+          "of": "cantilever",
+          "divisor": [
+            5,
+            8
+          ],
+          "min_mm": 2500
+        },
+        {
+          "member": "Hanger diameter",
+          "member_zh": "吊杆直径",
+          "of": "fixed",
+          "mm": [
+            50,
+            150
+          ]
+        }
+      ]
+    }
+  ],
+  "quick": {
+    "zone": [
+      {
+        "sizes": [
+          "Top truss depth"
+        ],
+        "what": "the top trusses' depth (a plant storey)",
+        "what_zh": "顶部桁架高（一层设备层）"
+      }
+    ],
+    "checks": {
+      "span_m": {
+        "max": 60
+      },
+      "member_m": {
+        "max": 12
+      }
+    },
+    "continuous": [
+      "chord",
+      "hanger",
+      "beam"
+    ]
+  },
+  "draw": {
+    "grid": "hangers from trusses above, one per bay",
+    "members": "top trusses, hangers, floor beams",
+    "supports": "the cores or masts the trusses sit on"
+  },
+  "references": [
+    {
+      "name": "HSBC Main Building, Hong Kong",
+      "author": "Foster Associates, Arup",
+      "year": 1985,
+      "note": "Floors hung from suspension trusses on masts.",
+      "note_zh": "楼层挂在桅杆上的吊挂桁架上。",
+      "why": "Floors hang from trusses on paired masts, leaving open floors and a ground level open to the public.",
+      "why_zh": "楼层挂在成对桅杆上的桁架下，楼层开敞，首层向公众开放。"
+    },
+    {
+      "name": "BMW Headquarters (Four Cylinder), Munich",
+      "author": "Karl Schwanzer",
+      "year": 1973,
+      "note": "Floors hung from the top of a central core.",
+      "note_zh": "楼层从中央核心筒顶部吊下。",
+      "why": "Floors hang from a cross on top of the central core: the core carries everything down.",
+      "why_zh": "楼层挂在中央核心筒顶上的十字架下：全部荷载由核心筒传下去。"
+    },
+    {
+      "name": "Westcoast Transmission Building, Vancouver",
+      "author": "Rhone & Iredale",
+      "year": 1969,
+      "note": "Floors hung on cables from the top of a concrete core.",
+      "note_zh": "楼层用钢索挂在混凝土核心筒顶上。",
+      "why": "Hung floors leave the ground level open under the building.",
+      "why_zh": "吊挂的楼层让楼下的地面层空出来。"
+    }
+  ]
+}

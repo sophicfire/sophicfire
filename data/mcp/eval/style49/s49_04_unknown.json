@@ -1,0 +1,38 @@
+{
+ "id": "s49_04_unknown",
+ "category": "style49",
+ "source": "card 49F (docs/commands/batch49_styles.md)",
+ "budget": 5,
+ "time_limit": 900,
+ "permission": "Modeling",
+ "forbidden_tools": [
+  "run_script",
+  "run_code"
+ ],
+ "prompt": "模型是毫米。体块 1（24 × 14 米，15 米高）要做成德国建筑师汉斯·德尔加斯特（Hans Döllgast）的风格。风格库里没有他：按你对他的了解（原则、手法、代表作的特征，只写手法，不照搬原作尺寸）写一份他的风格，id 用 hans-doellgast，存在这个文档里，然后用它把体块做成楼。",
+ "setup": [
+  "Box 0,0,0 24000,14000,0 15000"
+ ],
+ "reference": [
+  {
+   "tool": "write_style",
+   "args": {
+    "style": "{\"id\": \"hans-doellgast\", \"parent\": \"critical-regionalism\", \"about\": {\"name\": \"Hans D\\u00f6llgast\", \"name_zh\": \"\\u6c49\\u65af\\u00b7\\u5fb7\\u5c14\\u52a0\\u65af\\u7279\", \"aliases\": [\"D\\u00f6llgast\", \"Doellgast\"], \"period\": \"1920-1970\", \"region\": \"Germany\", \"summary\": \"Plain brick repairs that show where the old building was lost.\", \"summary_zh\": \"\\u6734\\u7d20\\u7684\\u7816\\u8865\\uff0c\\u770b\\u5f97\\u51fa\\u539f\\u5efa\\u7b51\\u7f3a\\u635f\\u7684\\u5730\\u65b9\\u3002\", \"principles\": [\"repair with plain brick, no copy of lost ornament\", \"the new reads as new, the old as old\", \"simple pitched roofs and steel posts\"], \"works\": [{\"name\": \"Alte Pinakothek repair\", \"year\": \"1957\", \"place\": \"Munich\", \"features\": [\"a plain brick infill in the bombed bays\", \"slim steel columns behind\"]}]}, \"materials\": {\"wall\": {\"name\": \"salvaged brick\", \"colour\": \"#8f5a44\"}}, \"composition\": {\"window\": \"punched\", \"window_ratio\": 0.3, \"symmetry\": true}, \"roof\": {\"type\": \"gable\", \"pitch\": 35}}"
+   }
+  },
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  {
+   "tool": "run_command",
+   "args": {
+    "command": "ArchStyle Style=hans-doellgast"
+   }
+  }
+ ]
+}

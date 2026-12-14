@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SketchRotate (DNURBS's own, decision 4): a light half-round protractor with ink ticks and a blue arm turned on it -->
+  <path d="M2 18 A10 10 0 0 1 22 18 Z" fill="#FAF8F2" stroke="#2B2F36" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M12 8 V10 M4.9 10.9 L6.3 12.3 M19.1 10.9 L17.7 12.3 M8.2 8.8 L8.9 10.5 M15.8 8.8 L15.1 10.5" stroke="#2B2F36" stroke-width="1"/>
+  <path d="M12 18 L19.5 12.5" stroke="#1E78D2" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M7 18 A5 5 0 0 1 15.8 14.9" fill="none" stroke="#1E78D2" stroke-width="1.2" stroke-dasharray="1.4 1"/>
+  <circle cx="12" cy="18" r="1.6" fill="#1E78D2"/>
+</svg>

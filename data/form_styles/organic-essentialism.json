@@ -1,0 +1,95 @@
+{
+  "_note": "Card 61B (docs/commands/batch61_form_styles.md): organic essentialism. Methods only, in our own words; no product's shape or dimensions.",
+  "id": "organic-essentialism",
+  "parent": "neutral",
+  "about": {
+    "name": "Organic essentialism",
+    "name_zh": "有机本质主义",
+    "aliases": ["organic essential", "one continuous surface", "grown form", "有机本质", "连续的面", "长出来的开口"],
+    "family": "organic-hard-surface",
+    "period": "1990s-",
+    "summary": "One continuous smooth skin: a low symmetric pebble opened right through in one place and dished into a shallow bowl beside it, both rims flowing into the outside.",
+    "summary_zh": "一整张连续光顺的皮：低而对称的卵石，一处贯通，旁边一个浅碗，两个口沿都流进外面。",
+    "features": [
+      "one continuous smooth skin: a lofted pebble, no seam, no edge",
+      "a flat symmetric lozenge, low and wide",
+      "one opening right through and one shallow bowl beside it, both grown out of the skin",
+      "the openings' rims flowing into the outside",
+      "pale and quiet"
+    ],
+    "features_zh": [
+      "一整张连续光顺的皮：放样出来的卵石，没有缝、没有边",
+      "扁而宽的对称梭形",
+      "一个贯通的开口，旁边一个浅碗，都像从皮里长出来",
+      "开口的口沿流进外面",
+      "浅色、安静"
+    ],
+    "principles": [
+      "Use only the material the form needs, as a bone or a seed pod does: where it is not needed, it opens.",
+      "One continuous surface: no seams, no joints, no applied parts.",
+      "Openings are not cut holes but grown: their rims melt into the outside with the same radius as everything else.",
+      "The form is long and soft, as if grown; where it thins and thickens under load is left to the soft skin (the soften step, after batch 54).",
+      "Natural, translucent or pearly finishes; the light passes through the openings."
+    ],
+    "references": ["Ross Lovegrove", "natural structures (bone, seed pods, shells)"],
+    "keywords": ["organic", "essentialism", "continuous surface", "grown", "opening", "pierced", "bone", "seed", "有机", "本质", "连续", "开口", "长出", "骨"],
+    "related": ["pierced-mass", "mirror-void", "ross-lovegrove", "karim-rashid"],
+    "differs_from": [
+      "against pierced-mass: there a compact, squarish mass pierced once from the side into a thick ring; here a low flat pebble opened from above, a bowl beside the opening.",
+      "against mirror-void: there one deep blind hollow in the face of a tall pebble; here a low pebble opened right through, with a shallow bowl.",
+      "against ross-lovegrove: there a wedge thinning to one end, opened by a run of holes from large to small; here an even symmetric pebble with one opening and one bowl.",
+      "against karim-rashid: Rashid's blob stays closed, twisted and brightly coloured; here the form is open and pale."
+    ],
+    "works": [
+      {"name": "Furniture and objects grown from structural studies (1990s-2000s)", "by": "Ross Lovegrove", "features": ["material only where loads run; the rest opens", "one surface flowing from outside to inside through the openings"]}
+    ],
+    "sources": ["Ross Lovegrove's public talks and texts on organic essentialism"]
+  },
+  "massing": {
+    "base": "any",
+    "proportion": [2.2, 1.35, 0.85],
+    "direction": "long",
+    "symmetry": "mirror"
+  },
+  "sequence": {
+    "ops": [
+      {"op": "proportion", "name": "pebble"},
+      {"op": "body", "name": "one skin", "round": 0.9, "nose": 0.42, "tail": 0.42, "flat": 0.35, "note": "one lofted skin, a low pebble, no seam and no edge"},
+      {"op": "hole", "name": "opening", "axis": "short", "at": 0.34, "size": 0.5, "note": "one opening right through"},
+      {"op": "carve", "name": "bowl", "on": "top", "at": 0.7, "size": 0.5, "depth": 0.45, "note": "a shallow bowl beside it, grown out of the skin"},
+      {"op": "fillet", "name": "grown rims", "on": "rim", "size": 0.18, "optional": true, "note": "the opening's rim flowing into the outside"}
+    ]
+  },
+  "edges": {
+    "hard_share": 0,
+    "kind": "fillet",
+    "tiers": 1,
+    "first": 0.48,
+    "ratio": 1,
+    "min_radius": 0.2,
+    "continuity": "G2"
+  },
+  "seams": {
+    "density": "none",
+    "zone": "none"
+  },
+  "surface": {
+    "tension": "taut",
+    "finish": "satin",
+    "texture": "smooth",
+    "colour": "#e8e4da",
+    "prompt": "pearly white composite or translucent polymer, light passing through the openings, soft daylight, organic and calm"
+  },
+  "grounding": {
+    "ground": "point",
+    "scale": "furniture"
+  },
+  "recognition": {
+    "criteria": [
+      {"measure": "through_holes", "min": 1, "max": 1, "what": "one opening right through", "what_zh": "一个贯通的开口"},
+      {"measure": "concave_share", "min": 0.03, "what": "a bowl grown out of the skin", "what_zh": "皮里长出一个碗"},
+      {"measure": "hard_edge_share", "max": 0.2, "what": "nearly no hard edges", "what_zh": "几乎没有硬边"},
+      {"measure": "planar_share", "max": 0.2, "what": "one curved skin", "what_zh": "一整张曲面皮"}
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "speedboat",
+ "about": {
+  "name": "Speedboat",
+  "name_zh": "快艇",
+  "family": "boat",
+  "group": "boats",
+  "aliases": [
+   "motorboat",
+   "runabout",
+   "powerboat",
+   "快艇",
+   "摩托艇"
+  ],
+  "summary": "A short, wide planing hull with a deep V bottom, a low windscreen, seats in the open and an engine at the stern.",
+  "summary_zh": "短而宽的滑行船体，深 V 船底，矮风挡，人坐在露天，发动机在船尾。",
+  "features": [
+   "a deep V bottom",
+   "no mast",
+   "low freeboard against its length",
+   "an engine at the stern",
+   "a windscreen"
+  ],
+  "features_zh": [
+   "深 V 船底",
+   "没有桅杆",
+   "干舷低",
+   "发动机在船尾",
+   "有风挡"
+  ],
+  "differs_from": [
+   "against sailboat: no mast or keel, a deep V, wider and shorter"
+  ],
+  "keywords": [
+   "speedboat",
+   "motorboat",
+   "快艇"
+  ],
+  "references": [],
+  "test": "length 7 m, beam 2.5 m",
+  "test_zh": "船长 7 米，船宽 2.5 米"
+ },
+ "package": {
+  "form": "speed",
+  "length": 7.0,
+  "width": 2.5,
+  "height": 0.95,
+  "freeboard": 0.95,
+  "draft": 0.45,
+  "deadrise": 21,
+  "bow_share": 0.38,
+  "keel": 0.0,
+  "mast": 0.0,
+  "decks": 0,
+  "screen": 0.42,
+  "rows": 2,
+  "seats": [
+   2,
+   3
+  ],
+  "posture": "seated",
+  "first_row": 2.6,
+  "row_pitch": 1.1,
+  "h30": 0.4,
+  "back_angle": 12,
+  "h_point": 0.55,
+  "power_place": "stern",
+  "power": [
+   0.7,
+   0.75,
+   0.85
+  ],
+  "luggage_place": "none"
+ },
+ "rules": {
+  "main": "length",
+  "beam_follows": 0.7
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "deadrise",
+    "min": 18,
+    "what": "a deep V bottom",
+    "what_zh": "深 V 船底"
+   },
+   {
+    "measure": "mast_length",
+    "max": 0,
+    "what": "no mast",
+    "what_zh": "没有桅杆"
+   },
+   {
+    "measure": "length",
+    "max": 10,
+    "what": "under 10 m",
+    "what_zh": "< 10 米"
+   },
+   {
+    "measure": "freeboard_ratio",
+    "max": 0.16,
+    "what": "low sides",
+    "what_zh": "船舷低"
+   }
+  ]
+ }
+}

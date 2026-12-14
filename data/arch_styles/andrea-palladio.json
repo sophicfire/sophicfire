@@ -1,0 +1,256 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "andrea-palladio",
+  "parent": "palladian",
+  "about": {
+    "name": "Andrea Palladio",
+    "name_zh": "安德烈亚·帕拉第奥",
+    "aliases": [
+      "Palladio",
+      "Andrea di Pietro della Gondola",
+      "帕拉迪奥",
+      "帕拉第奥"
+    ],
+    "period": "1540-1580",
+    "region": "Veneto, Italy",
+    "summary": "A symmetrical stuccoed brick villa with a temple portico, rooms in harmonic ratios along one axis, low farm wings reaching out.",
+    "summary_zh": "对称的抹灰砖砌别墅，正面一座神庙式门廊，房间沿中轴按和谐比例排列，两侧伸出低矮的农舍翼。",
+    "differs": "The villa: a central block on a raised main floor with a temple portico and pediment, a low dome, under a hipped roof, and long low farm wings either side. Against classicism in general (temple fronts at both ends) the parts are ranked: one portico, one dome, wings low; against neoclassicism there are no giant pilasters, and the dome is small.",
+    "differs_zh": "别墅：中央主体坐在抬高的主层上，前面是带山花的神庙门廊，上面一个低圆顶和四坡顶，两侧伸出低矮的农舍翼。和一般古典（两端各一个神庙立面）比，部件有主次：一个门廊、一个圆顶、两翼低；和新古典比，没有巨柱式壁柱，圆顶小。",
+    "principles": [
+      "Strict symmetry about the central axis: the main hall in the middle, rooms mirrored on both sides.",
+      "Room proportions in harmonic ratios (1:1, 2:3, 3:4, 3:5 and their means), heights derived from length and width.",
+      "Give a house the temple front: a pedimented portico on the main floor, raised over a service base.",
+      "Cheap means, noble effect: brick finished with stucco to look like stone."
+    ],
+    "architects": [
+      "Andrea Palladio",
+      "Vincenzo Scamozzi"
+    ],
+    "keywords": [
+      "palladio",
+      "villa rotonda",
+      "serliana",
+      "four books",
+      "basilica palladiana",
+      "帕拉第奥",
+      "圆厅别墅",
+      "帕拉第奥母题",
+      "建筑四书"
+    ],
+    "related": [
+      "palladian",
+      "renaissance",
+      "georgian",
+      "neoclassical"
+    ],
+    "works": [
+      {
+        "name": "Villa Almerico Capra (La Rotonda)",
+        "year": "1570s",
+        "place": "Vicenza",
+        "features": [
+          "A square villa on a hill with an identical Ionic temple portico on each of its four sides, a domed hall at the centre"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "all",
+            "colonnade_storeys": 2
+          },
+          "composition": {
+            "symmetry": true
+          },
+          "roof": {
+            "type": "hip",
+            "pitch": 22
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "pediment",
+                "name": "a temple portico on every side",
+                "on": "all",
+                "width": 0.5,
+                "pitch": 22,
+                "depth": 1.5
+              },
+              {
+                "op": "dome",
+                "name": "a low dome over the round hall",
+                "size": 0.4,
+                "drum": 1.0,
+                "lantern": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Basilica Palladiana",
+        "year": "1549-1614",
+        "place": "Vicenza",
+        "features": [
+          "An old hall wrapped in two storeys of open arcades whose bays combine an arch with two flat-topped openings"
+        ],
+        "overrides": {
+          "elements": {
+            "colonnade": "all",
+            "colonnade_storeys": 2,
+            "list": [
+              "arcade",
+              "ionic",
+              "balustrade",
+              "entablature"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "arcade",
+                "name": "a two-storey loggia of arches between columns",
+                "on": "all",
+                "depth": 3.5,
+                "spacing": 4.0,
+                "arch": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Villa Emo",
+        "year": "1559",
+        "place": "Fanzolo",
+        "features": [
+          "A plain stucco block with a recessed portico at the top of a long ramp, low arcaded farm wings stretching to both sides"
+        ]
+      },
+      {
+        "name": "San Giorgio Maggiore",
+        "year": "1566-1610",
+        "place": "Venice",
+        "features": [
+          "A white church front of two interlocked temple fronts, a tall one for the nave over a wide low one for the aisles"
+        ]
+      }
+    ],
+    "sources": [
+      "Palladio's own four books on architecture (principles only)",
+      "General histories of Renaissance architecture"
+    ]
+  },
+  "proportion": {
+    "ratios": [
+      "1:1",
+      "2:3",
+      "3:4",
+      "3:5",
+      "root2"
+    ],
+    "bay": 3.6,
+    "ground_height": 3.2,
+    "typical_height": 5.2,
+    "top_height": 3.0,
+    "window_shape": 1.8
+  },
+  "elements": {
+    "_gaps": [
+      "serliana (arched opening between two flat-topped ones)",
+      "portico raised on the main floor with a wide stair",
+      "low arcaded farm wings (barchesse)",
+      "domed central hall"
+    ],
+    "colonnade": "entrance",
+    "colonnade_storeys": 1,
+    "colonnade_depth": 3.0,
+    "column": 0.7,
+    "list": [
+      "ionic",
+      "entablature",
+      "pediment",
+      "cornice",
+      "window-surround"
+    ]
+  },
+  "materials": {
+    "wall": {"name": "white stucco on brick", "colour": "#efe8da"},
+    "column": {"name": "stuccoed brick", "colour": "#ebe3d2"},
+    "roof": {"name": "terracotta roof tile", "colour": "#a9553b"},
+    "plinth": {"name": "stone", "colour": "#cfc6b4"},
+    "prompt": "white stucco Palladian villa with an Ionic temple portico, low terracotta hip roof, farm wings, poplars, soft Veneto light"
+  },
+  "composition": {"tripartite": true, "base_storeys": 1, "base_projection": 0.1, "cornice": 0.6, "symmetry": true, "entrance": "middle", "window_ratio": 0.16},
+  "roof": {"type": "hip", "pitch": 22, "overhang": 0.6, "fascia": 0.3},
+  "site": {"grounding": "plinth", "plinth_height": 1.6, "plinth_margin": 3.0},
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "roof_pitch",
+        "min": 15,
+        "max": 30,
+        "what": "a low hipped roof",
+        "what_zh": "低坡四坡顶"
+      },
+      {
+        "measure": "terraces",
+        "min": 1,
+        "what": "a central block over lower wings",
+        "what_zh": "中央主体高、两翼低"
+      },
+      {
+        "measure": "wall_beyond_mass",
+        "min": 2,
+        "what": "a portico and stair standing out",
+        "what_zh": "门廊和台阶伸出"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.27,
+        "what": "few windows in plain walls",
+        "what_zh": "平墙少窗"
+      },
+      {
+        "measure": "window_tall",
+        "min": 1.2,
+        "what": "upright windows",
+        "what_zh": "竖窗"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "single",
+    "storeys": 2,
+    "storeys_min": 1,
+    "storeys_max": 3,
+    "size_min": 15,
+    "size_max": 60,
+    "what": "a villa of two main storeys with low wings",
+    "what_zh": "两层主体加低矮两翼的别墅"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "composition",
+        "name": "a central block over low farm wings",
+        "mode": "centre_wings",
+        "share": 0.45,
+        "storeys": 1
+      },
+      {
+        "op": "pediment",
+        "name": "a temple portico's pediment",
+        "on": "front",
+        "width": 0.45,
+        "pitch": 22,
+        "depth": 1.0
+      },
+      {
+        "op": "dome",
+        "name": "a low dome over the central hall",
+        "size": 0.3,
+        "drum": 1.0,
+        "lantern": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "cantilever-slab",
+  "kind": "slab",
+  "family": "modern",
+  "name": "Cantilevered slab",
+  "name_zh": "悬挑楼板",
+  "describe": "A cantilevered slab thinning towards its edge, with a glass balustrade.",
+  "describe_zh": "向外变薄的悬挑楼板，玻璃栏板。",
+  "aliases": [
+    "cantilever",
+    "cantilevered-slab",
+    "悬挑",
+    "悬挑楼板"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 36,
+      "what": "its width"
+    },
+    "depth": {
+      "type": "number",
+      "default": 24,
+      "what": "how far it reaches"
+    },
+    "root": {
+      "type": "number",
+      "default": 3,
+      "what": "its thickness at the wall"
+    },
+    "edge": {
+      "type": "number",
+      "default": 1.5,
+      "what": "at its edge"
+    },
+    "rail": {
+      "type": "boolean",
+      "default": true,
+      "what": "a glass balustrade"
+    }
+  },
+  "instance": [
+    "depth"
+  ],
+  "recipe": {
+    "builder": "style.cantilever",
+    "args": {
+      "width": "$width",
+      "depth": "$depth",
+      "root": "$root",
+      "edge": "$edge",
+      "rail": "$rail"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "timber-battens",
+  "kind": "screen",
+  "family": "modern",
+  "name": "Timber battens",
+  "name_zh": "木格栅",
+  "describe": "Timber battens over a wall on two rails, upright or level.",
+  "describe_zh": "墙外两道龙骨上的木格栅，竖向或横向。",
+  "aliases": [
+    "timber-battens",
+    "battens",
+    "木格栅",
+    "木条"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 24,
+      "what": "its width"
+    },
+    "height": {
+      "type": "number",
+      "default": 30,
+      "what": "its height"
+    },
+    "batten": {
+      "type": "number",
+      "default": 0.5,
+      "what": "a batten's width"
+    },
+    "depth": {
+      "type": "number",
+      "default": 0.8,
+      "what": "its depth"
+    },
+    "gap": {
+      "type": "number",
+      "default": 0.5,
+      "what": "between battens"
+    },
+    "direction": {
+      "type": "choice",
+      "choices": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "what": "which way they run"
+    }
+  },
+  "instance": [
+    "direction",
+    "gap"
+  ],
+  "recipe": {
+    "builder": "style.battens",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "batten": "$batten",
+      "depth": "$depth",
+      "gap": "$gap",
+      "direction": "$direction"
+    }
+  }
+}

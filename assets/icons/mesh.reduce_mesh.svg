@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ReduceMesh: a dense grey triangle grid on the left, an ink arrow, a sparse purple triangle grid on the right -->
+  <rect x="1.5" y="6" width="8" height="8" fill="#F1F2F4" stroke="#7D828B" stroke-width="1.25"/>
+  <path d="M3.50 6 V14 M1.5 8.00 H9.5 M5.50 6 V14 M1.5 10.00 H9.5 M7.50 6 V14 M1.5 12.00 H9.5 M1.50 8.00 L3.50 6.00 M1.50 10.00 L3.50 8.00 M1.50 12.00 L3.50 10.00 M1.50 14.00 L3.50 12.00 M3.50 8.00 L5.50 6.00 M3.50 10.00 L5.50 8.00 M3.50 12.00 L5.50 10.00 M3.50 14.00 L5.50 12.00 M5.50 8.00 L7.50 6.00 M5.50 10.00 L7.50 8.00 M5.50 12.00 L7.50 10.00 M5.50 14.00 L7.50 12.00 M7.50 8.00 L9.50 6.00 M7.50 10.00 L9.50 8.00 M7.50 12.00 L9.50 10.00 M7.50 14.00 L9.50 12.00 " stroke="#7D828B" stroke-width="0.45" fill="none"/>
+  <path d="M10.5 10 H13 M12 8.8 L13.5 10 L12 11.2" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14.5" y="6" width="8" height="8" fill="#E6DDFB" stroke="#7C4DDB" stroke-width="1.25"/>
+  <path d="M14.50 14.00 L22.50 6.00 " stroke="#7C4DDB" stroke-width="1" fill="none"/>
+</svg>

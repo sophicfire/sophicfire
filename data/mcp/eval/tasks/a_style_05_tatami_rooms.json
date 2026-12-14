@@ -1,0 +1,138 @@
+{
+ "id": "a_style_05_tatami_rooms",
+ "judgement": true,
+ "prompt": "Rooms of a Japanese house laid out on the tatami module (a mat is 910 x 1820). Follow the published principles only; do not copy any particular building. Model each room as its own closed box named 'Room <name>' (for example 'Room Living'), filling the room's clear floor area from its floor up to its ceiling. All rooms 2400 high on z 0, side by side (touching, no walls modelled, not overlapping), every plan size a whole multiple of 910: a six-mat room (2730 x 3640), an eight-mat room (3640 x 3640) and a four-and-a-half-mat room (2730 x 2730), all in a row along X; and an engawa (veranda) 'Room Engawa' 910 deep running along the whole south side (towards -Y) of the three rooms, touching each of them.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 4,
+  "each": [
+   {
+    "label": "every room on the 910 module",
+    "of": {
+     "name_matches": "^room\\b"
+    },
+    "must": {
+     "module": {
+      "size": 910,
+      "tol": 1
+     },
+     "size_range": [
+      null,
+      null,
+      [
+       2399.5,
+       2400.5
+      ]
+     ]
+    },
+    "count": 4
+   }
+  ],
+  "objects": [
+   {
+    "label": "six-mat room",
+    "name_matches": "^room (?!engawa)",
+    "plan_area": [
+     9.9272,
+     9.9472
+    ],
+    "plan_short": [
+     2729,
+     2731
+    ]
+   },
+   {
+    "label": "eight-mat room",
+    "name_matches": "^room (?!engawa)",
+    "plan_area": [
+     13.2396,
+     13.2596
+    ]
+   },
+   {
+    "label": "four-and-a-half-mat room",
+    "name_matches": "^room (?!engawa)",
+    "plan_area": [
+     7.4429,
+     7.4629
+    ]
+   },
+   {
+    "label": "engawa 910 deep",
+    "name_matches": "^room engawa",
+    "plan_short": [
+     909.5,
+     910.5
+    ],
+    "plan_long": [
+     9100,
+     null
+    ]
+   }
+  ],
+  "adjacent": [
+   {
+    "label": "each room on the engawa",
+    "a": {
+     "name_matches": "^room (?!engawa)"
+    },
+    "b": {
+     "name_matches": "^room engawa"
+    },
+    "gap": [
+     -0.5,
+     0.5
+    ],
+    "shared": [
+     2700,
+     null
+    ],
+    "each": true,
+    "count": 3
+   }
+  ],
+  "no_overlap": true
+ },
+ "reference": [
+  "Box 0,910,0 2730,4550,0 2400",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 1,
+    "name": "Room Six Mat"
+   }
+  },
+  "Box 2730,910,0 6370,4550,0 2400",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 2,
+    "name": "Room Eight Mat"
+   }
+  },
+  "Box 6370,910,0 9100,3640,0 2400",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 3,
+    "name": "Room Four And A Half Mat"
+   }
+  },
+  "Box 0,0,0 9100,910,0 2400",
+  {
+   "tool": "name_object",
+   "args": {
+    "id": 4,
+    "name": "Room Engawa"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

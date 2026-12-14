@@ -1,0 +1,18 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- BricksParts (DNURBS's own): a white list sheet, three rows each with a small coloured brick and a count line -->
+  <path d="M4.5 2.5 L16.5 2.5 L19.5 5.5 L19.5 21.5 L4.5 21.5 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M16.5 2.5 L16.5 5.5 L19.5 5.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <rect x="6.5" y="7" width="5" height="2.6" fill="#D64535" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="7.3" y="6" width="1.4" height="1" fill="#D64535" stroke="#2B2F36" stroke-width="0.8"/>
+  <rect x="9.3" y="6" width="1.4" height="1" fill="#D64535" stroke="#2B2F36" stroke-width="0.8"/>
+  <path d="M13.5 8.5 L17 8.5" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <rect x="6.5" y="12" width="3" height="2.6" fill="#F2C200" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="7.3" y="11" width="1.4" height="1" fill="#F2C200" stroke="#2B2F36" stroke-width="0.8"/>
+  <path d="M13.5 13.5 L17 13.5" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+  <rect x="6.5" y="17" width="5" height="2.6" fill="#1F6FEB" stroke="#2B2F36" stroke-width="1"/>
+  <rect x="7.3" y="16" width="1.4" height="1" fill="#1F6FEB" stroke="#2B2F36" stroke-width="0.8"/>
+  <rect x="9.3" y="16" width="1.4" height="1" fill="#1F6FEB" stroke="#2B2F36" stroke-width="0.8"/>
+  <path d="M13.5 18.5 L17 18.5" stroke="#2B2F36" stroke-width="1.25" stroke-linecap="round"/>
+</svg>

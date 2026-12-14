@@ -1,0 +1,13 @@
+{
+ "id": "neri-hu",
+ "hash": "5e983af4831cb126",
+ "name": "Neri&Hu Design and Research Office",
+ "name_zh": "如恩设计研究室",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit neri-hu: 5 of 5 pass\n  pass roof_pitch 40 (at least 30) - a steep house-shaped gable\n  pass eave_overhang 0.05 (at most 0.15) - no eaves: a sharp outline\n  pass window_tall 2.22 (at least 1.5) - tall framed openings\n  pass window_ratio 0.157 (at most 0.25) - brick more than glass\n  pass court_share 0.0833 (at least 0.04) - a court cut into the block\n",
+ "seconds": 0.02
+}

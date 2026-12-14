@@ -1,0 +1,16 @@
+{
+ "id": "shoin",
+ "hash": "c1c4d8ca847e9773",
+ "name": "Shoin-zukuri",
+ "name_zh": "书院造",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 5,
+ "misses": [
+  "storeys: 4, allows at most 1 (3 over)",
+  "columns: 0, needs at least 8 (8 short)"
+ ],
+ "fit": "style_fit shoin: 3 of 5 pass\n  FAIL storeys 4 (at most 1) - one storey only; 4, allows at most 1 (3 over)\n  FAIL columns 0 (at least 8) - slender posts carrying a veranda round the rooms; 0, needs at least 8 (8 short)\n  pass eave_overhang 1.8 (at least 1) - deep eaves\n  pass roof_pitch 28.9 (at least 20, at most 40) - hip-and-gable roofs\n  pass window_ratio 0.482 (at least 0.3) - walls mostly sliding screens\n",
+ "seconds": 0.01
+}

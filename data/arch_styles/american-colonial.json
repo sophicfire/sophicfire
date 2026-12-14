@@ -1,0 +1,87 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "american-colonial",
+  "parent": "georgian",
+  "about": {
+    "name": "American Colonial",
+    "name_zh": "美式殖民",
+    "period": "c. 1600 - 1780 (Colonial Revival 1880 - 1950)",
+    "region": "Eastern United States (New England, Virginia)",
+    "summary": "Symmetrical two-storey houses of clapboard or brick, a central door with a simple pediment, evenly spaced multi-pane sash windows with shutters, a side-gabled roof and a central or end chimney.",
+    "summary_zh": "对称的两层房子，护墙板或砖墙，正中的门上有简单的山花，等距的多格推拉窗带百叶，侧向山墙的坡顶，中间或两端有烟囱。",
+    "principles": [
+      "The Georgian box adapted to timber and climate: clapboard walls, a steeper side-gabled roof.",
+      "Five bays, the door in the middle; windows with shutters, six-over-six or nine-over-nine panes.",
+      "A massive central chimney in New England; end chimneys in the South.",
+      "Plain, practical, white or muted colours; a small portico or pediment over the door."
+    ],
+    "architects": ["Peter Harrison", "Thomas Jefferson", "McKim, Mead and White (Colonial Revival)"],
+    "keywords": [
+      "american colonial",
+      "colonial",
+      "new england",
+      "clapboard",
+      "saltbox",
+      "federal",
+      "colonial revival",
+      "美式殖民",
+      "殖民地式",
+      "新英格兰",
+      "护墙板"
+    ],
+    "related": ["georgian", "cape-cod", "farmhouse"],
+    "works": [
+      {
+        "name": "Colonial Williamsburg (Governor's Palace and houses)",
+        "year": "1706-1722 (reconstructed)",
+        "place": "Virginia, USA",
+        "features": ["brick and clapboard houses with symmetrical fronts", "end chimneys and dormers"]
+      },
+      {
+        "name": "Paul Revere House",
+        "year": "c. 1680",
+        "place": "Boston, USA",
+        "features": ["an early timber house with a jettied upper floor and leaded casements"]
+      },
+      {
+        "name": "Mount Vernon",
+        "year": "1758-1778",
+        "place": "Virginia, USA",
+        "features": ["timber cut to look like stone", "a two-storey piazza along the river front", "a cupola on the roof"]
+      }
+    ],
+    "sources": ["General surveys of vernacular and regional architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 2.6,
+    "ground_height": 3.0,
+    "typical_height": 2.8,
+    "top_height": 2.6,
+    "wall": 0.25
+  },
+  "composition": {
+    "cornice": 0.25,
+    "cornice_height": 0.3,
+    "window_ratio": 0.22
+  },
+  "elements": {
+    "canopy": 0,
+    "list": ["cornice", "window-surround"],
+    "_gaps": ["shutters", "clapboard texture", "central or end chimneys", "dormers"]
+  },
+  "roof": {
+    "edge": "gutter",
+    "type": "gable",
+    "pitch": 40,
+    "overhang": 0.3
+  },
+  "materials": {
+    "wall": {"name": "white painted clapboard", "colour": "#f1efe8"},
+    "base": {"name": "fieldstone", "colour": "#8b8379"},
+    "trim": {"name": "white timber", "colour": "#fbfaf6"},
+    "frame": {"name": "dark green shutters", "colour": "#2f4434"},
+    "roof": {"name": "cedar shingle", "colour": "#5f554c"},
+    "plinth": {"name": "fieldstone", "colour": "#8b8379"},
+    "prompt": "white clapboard colonial house, black shutters, cedar shingle roof, central chimney, New England autumn maples"
+  }
+}

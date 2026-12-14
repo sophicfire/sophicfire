@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Crease (sharpness group: grey body, orange sharp edge): a grey shape coming to a sharp ridge, the ridge edge bold orange -->
+  <path d="M2.5 20 L7 6 L12 3 L17 6 L21.5 20 Z" fill="#E6E8EB" stroke="#8A9099" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 3 V20" fill="none" stroke="#F08C00" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

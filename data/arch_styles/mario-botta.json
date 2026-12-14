@@ -1,0 +1,304 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "mario-botta",
+  "parent": "neo-rationalism",
+  "about": {
+    "name": "Mario Botta",
+    "name_zh": "马里奥·博塔",
+    "aliases": [
+      "Botta",
+      "博塔",
+      "马里奥·博塔"
+    ],
+    "period": "1965-present",
+    "region": "Switzerland (Ticino), Europe",
+    "summary": "Heavy symmetrical brick or stone solids, often a cylinder or cube, striped in two colours, cut open by a deep central slot or a split.",
+    "summary_zh": "厚重对称的砖石实体，常是圆柱或立方体，两色条纹，被中央一道深缝或裂口切开。",
+    "differs": "A heavy symmetrical solid in striped brick, cut down the middle by one deep slot of light, almost no other windows. Against Rossi the wall is banded and massive and the one slot replaces the window grid; against Pei the solid is brick and split, not a smooth pale stone prism.",
+    "differs_zh": "厚重对称的实体，条纹砖墙，中间被一道深深的光缝劈开，几乎没有别的窗。和罗西比，墙带横纹、厚重，一道缝代替了窗格；和贝聿铭比，实体是砖的、劈开的，不是光滑的浅色石材棱柱。",
+    "principles": [
+      "Build the territory: a strong closed solid that marks its place in the landscape.",
+      "Pure geometry (cylinder, cube, truncated cone) cut by one deep central incision of light.",
+      "Brick and stone in horizontal stripes or chequers; the wall is thick and the openings few.",
+      "Strict symmetry and a centre: the entrance lies in the cut.",
+      "Light enters from above or from the slot, never from wide glass walls."
+    ],
+    "architects": [
+      "Mario Botta"
+    ],
+    "keywords": [
+      "mario botta",
+      "botta",
+      "ticino",
+      "striped brick",
+      "central slot",
+      "博塔",
+      "马里奥·博塔",
+      "提契诺",
+      "条纹砖",
+      "旧金山现代艺术博物馆"
+    ],
+    "related": [
+      "neo-rationalism",
+      "aldo-rossi",
+      "critical-regionalism",
+      "postmodern"
+    ],
+    "works": [
+      {
+        "name": "San Francisco Museum of Modern Art",
+        "year": "1995",
+        "place": "San Francisco",
+        "features": [
+          "A stepped brick block with a striped black and white stone cylinder cut on a slant rising through the middle"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": [
+              {
+                "op": "setback",
+                "from": -2,
+                "depth": 4.0,
+                "sides": "all"
+              }
+            ]
+          },
+          "materials": {
+            "wall": {
+              "name": "red-brown brick",
+              "colour": "#8e4a35"
+            }
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "a striped cylinder cut on the slant",
+                "mode": "slash",
+                "width": 0.6,
+                "count": 1,
+                "angle": 40,
+                "on": "front"
+              },
+              {
+                "op": "layered_courses",
+                "name": "brick bands",
+                "spacings": [
+                  0.45,
+                  0.45
+                ],
+                "depth": 0.04
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Casa Rotonda",
+        "year": "1982",
+        "place": "Stabio",
+        "features": [
+          "A house as a brick cylinder split down the middle by a deep slot with a skylight"
+        ],
+        "overrides": {
+          "composition": {
+            "window_ratio": 0.1
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "light_slits",
+                "name": "a cylinder split by a slot",
+                "mode": "vertical",
+                "width": 0.8,
+                "count": 1,
+                "wall": 0.5,
+                "on": "front"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cathedral of the Resurrection",
+        "year": "1995",
+        "place": "Évry",
+        "features": [
+          "A truncated brick cylinder with a ring of trees on its slanted top"
+        ]
+      },
+      {
+        "name": "Church of San Giovanni Battista",
+        "year": "1996",
+        "place": "Mogno",
+        "features": [
+          "A small elliptical chapel of striped grey and white stone, its roof cut on a slant to a glass lid"
+        ],
+        "overrides": {
+          "materials": {
+            "wall": {
+              "name": "striped grey and white stone",
+              "colour": "#9c9a96"
+            }
+          },
+          "site": {
+            "terrain": "slope"
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "layered_courses",
+                "name": "striped grey and white stone",
+                "spacings": [
+                  0.4,
+                  0.4
+                ],
+                "depth": 0.05
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Monographs on Ticino architecture and the architect's own statements on territory (principles only)",
+      "Histories of late twentieth-century architecture"
+    ]
+  },
+  "proportion": {
+    "bay": 3.6,
+    "window_shape": 1.2,
+    "wall": 0.6
+  },
+  "massing": {
+    "ops": [
+      {
+        "op": "carve",
+        "corner": "SE",
+        "width": 3.0,
+        "depth": 3.0,
+        "from": 0,
+        "to": -1
+      }
+    ]
+  },
+  "composition": {
+    "window_ratio": 0.12,
+    "symmetry": true,
+    "entrance": "middle",
+    "cornice": 0,
+    "corners": "solid",
+    "ends": "solid"
+  },
+  "elements": {
+    "colonnade": "none",
+    "list": [
+      "brick-and-stone",
+      "skylight"
+    ],
+    "_gaps": [
+      "central vertical slot splitting the facade",
+      "striped horizontal bands of two colours",
+      "cylinder and truncated-cone volumes",
+      "chequer brick patterns"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.8
+  },
+  "materials": {
+    "wall": {
+      "name": "red-brown brick",
+      "colour": "#94503a"
+    },
+    "brick": {
+      "name": "red brick in bands",
+      "colour": "#9a5440"
+    },
+    "stone": {
+      "name": "grey granite bands",
+      "colour": "#8c8a86"
+    },
+    "trim": {
+      "name": "grey granite",
+      "colour": "#8c8a86"
+    },
+    "base": {
+      "name": "grey granite",
+      "colour": "#8c8a86"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#2c2c2c"
+    },
+    "roof": {
+      "name": "concrete",
+      "colour": "#a9a49c"
+    },
+    "prompt": "a heavy symmetrical brick solid in red and grey stripes, cut by a deep central slot of light, few openings, alpine hillside, crisp shadow"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.5,
+    "plinth_margin": 1.5
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "window_ratio",
+        "max": 0.15,
+        "what": "a nearly blind solid",
+        "what_zh": "几乎不开窗的实体"
+      },
+      {
+        "measure": "wall_thickness",
+        "min": 0.5,
+        "what": "massive walls",
+        "what_zh": "厚重的墙"
+      },
+      {
+        "measure": "slit_share",
+        "min": 0.3,
+        "what": "light through one slot",
+        "what_zh": "光从一道缝进来"
+      },
+      {
+        "measure": "skew_share",
+        "max": 0.1,
+        "what": "a symmetrical solid",
+        "what_zh": "对称的实体"
+      }
+    ]
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "light_slits",
+        "name": "one deep slot down the middle",
+        "mode": "vertical",
+        "width": 0.6,
+        "count": 1,
+        "wall": 0.6,
+        "on": "front"
+      },
+      {
+        "op": "layered_courses",
+        "name": "brick and stone in two-colour bands",
+        "spacings": [
+          0.45,
+          0.45
+        ],
+        "depth": 0.04
+      },
+      {
+        "op": "brick_bond",
+        "name": "chequered brick at the top",
+        "bond": "decorative",
+        "cell": 0.4,
+        "levels": "top",
+        "on": "front"
+      }
+    ]
+  }
+}

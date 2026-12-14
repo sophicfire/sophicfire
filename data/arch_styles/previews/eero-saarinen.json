@@ -1,0 +1,15 @@
+{
+ "id": "eero-saarinen",
+ "hash": "58b74c83f8dea1f5",
+ "name": "Eero Saarinen",
+ "name_zh": "埃罗·沙里宁",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 5,
+ "misses": [
+  "window_ratio: 0.446, needs at least 0.6 (0.154 short)"
+ ],
+ "fit": "style_fit eero-saarinen: 4 of 5 pass\n  FAIL window_ratio 0.446 (at least 0.6) - a smooth glass skin; 0.446, needs at least 0.6 (0.154 short)\n  pass roof_folds 3 (at least 2) - a sculpted shell roof\n  pass eave_overhang 2.5 (at least 1) - the shell overhangs\n  pass pilotis 0.0816 (at most 0.2) - on the ground\n  pass cantilever 0 (at most 0.5) - a flush skin, no ledges\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,60 @@
+{
+  "id": "double-skin",
+  "kind": "skin",
+  "family": "modern",
+  "name": "Double skin",
+  "name_zh": "双层表皮",
+  "describe": "A double skin: a second glass skin out from the wall, mullions, walkways at the floors, brackets.",
+  "describe_zh": "双层表皮：外面再一层玻璃，竖梃，每层一道格栅走道和托架。",
+  "aliases": [
+    "double-skin",
+    "双层表皮"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 48,
+      "what": "its width"
+    },
+    "height": {
+      "type": "number",
+      "default": 36,
+      "what": "its height"
+    },
+    "gap": {
+      "type": "number",
+      "default": 8,
+      "what": "between the skins"
+    },
+    "storey": {
+      "type": "number",
+      "default": 36,
+      "what": "a storey's height (times three)"
+    },
+    "pane": {
+      "type": "number",
+      "default": 15,
+      "what": "a pane's width"
+    }
+  },
+  "instance": [
+    "gap"
+  ],
+  "recipe": {
+    "builder": "style.double_skin",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "gap": "$gap",
+      "storey": "$storey",
+      "pane": "$pane"
+    }
+  }
+}

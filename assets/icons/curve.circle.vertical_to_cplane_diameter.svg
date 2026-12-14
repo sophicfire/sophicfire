@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Upright circle by diameter: an ink ground plane; a blue circle standing across it, its diameter
+       lying on the ground between two control points -->
+  <path d="M1.5 15.5 L5.5 9.5 H22.5 L18.5 15.5 Z" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <circle cx="12" cy="12.5" r="7.5" fill="none" stroke="#1F6FEB" stroke-width="2"/>
+  <path d="M4.5 12.5 H19.5" fill="none" stroke="#2B2F36" stroke-width="1.25" stroke-dasharray="1.6 1.6"/>
+  <rect x="2.5" y="10.5" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+  <rect x="17.5" y="10.5" width="4" height="4" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.25"/>
+</svg>

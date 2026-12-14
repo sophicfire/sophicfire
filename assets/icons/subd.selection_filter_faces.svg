@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SelectionFilterFaces: an ink funnel filled pale blue, beside it one pale blue face with a blue outline -->
+  <path d="M2 6 H16 L10.5 12.5 V18 L7.5 19.6 V12.5 Z" fill="#BBD3FB" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/><rect x="15.5" y="12" width="7" height="7" rx="1.5" fill="#BBD3FB" stroke="#1F6FEB" stroke-width="1.4"/>
+</svg>

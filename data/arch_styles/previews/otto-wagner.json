@@ -1,0 +1,15 @@
+{
+ "id": "otto-wagner",
+ "hash": "4af85c4d083ed67a",
+ "name": "Otto Wagner",
+ "name_zh": "奥托·瓦格纳",
+ "mass": "slab",
+ "made": true,
+ "passed": 3,
+ "total": 4,
+ "misses": [
+  "window_ratio: 0.453, allows at most 0.45 (0.0033 over)"
+ ],
+ "fit": "style_fit otto-wagner: 3 of 4 pass\n  pass eave_overhang 1.35 (at least 0.8) - a deep cornice\n  FAIL window_ratio 0.453 (at least 0.2, at most 0.45) - punched windows in a flat wall; 0.453, allows at most 0.45 (0.0033 over)\n  pass roof_pitch 0.143 (at most 3) - a flat roof\n  pass curved_share 0 (at most 0.05) - a flat face\n",
+ "seconds": 0.050000000000000003
+}

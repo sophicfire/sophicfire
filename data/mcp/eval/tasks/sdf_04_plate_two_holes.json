@@ -1,0 +1,59 @@
+{
+ "id": "sdf_04_plate_two_holes",
+ "category": "sdf",
+ "source": "card 37C (docs/commands/batch37_plan.md): SDF tasks for the scoring round",
+ "prompt": "With SDF: a plate 80 by 40, 10 thick, lying on the XY plane (z 0 to 10) centred on the Z axis, with two round holes of diameter 12 straight through it at x = -25 and x = 25 on the X axis, each hole's rim softened with a blend of 1. Then make a NURBS polysurface copy of it (keep the SDF object) within 0.6 of the SDF's surface.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "label": "the SDF plate",
+    "kind": "SDF",
+    "count": 1,
+    "sdf_parts": [3, 3],
+    "size_range": [[79, 81], [39, 41], [9.5, 10.5]]
+   },
+   {
+    "label": "its NURBS copy with the two holes",
+    "kind": "Brep",
+    "count": 1,
+    "closed": true,
+    "genus": [2, 2],
+    "sdf_deviation": [null, 0.6],
+    "size_range": [[79, 81], [39, 41], [9.5, 10.5]],
+    "min_range": [[-40.5, -39.5], [-20.5, -19.5], [-0.5, 0.5]],
+    "volume": [29000, 30300]
+   }
+  ],
+  "count": [2, 2]
+ },
+ "notes": "Plate 32000 less two holes of 1131 each = 29738 (the blends take a little more).",
+ "reference": [
+  "SDFNew Shape=Box Op=Union Blend=0 0,0,5 80",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=0 SizeY=40 SizeZ=10 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Cylinder Op=Subtract Blend=1 -25,0,5 6",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Cylinder Op=Subtract Blend=1 25,0,5 6",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=1 SizeZ=30 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=2 SizeZ=30 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToNURBS Quads=2000 Enter"
+ ],
+ "wrong": [
+  "SDFNew Shape=Box Op=Union Blend=0 0,0,5 80",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=0 SizeY=40 SizeZ=10 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFAdd Shape=Cylinder Op=Subtract Blend=1 -25,0,5 6",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFEdit Part=1 SizeZ=30 Enter",
+  {"tool": "select", "args": {"ids": [1]}},
+  "SDFToNURBS Quads=2000 Enter"
+ ]
+}

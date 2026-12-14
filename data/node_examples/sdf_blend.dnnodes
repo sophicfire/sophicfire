@@ -1,0 +1,145 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "sdf.sphere",
+   "x": 0,
+   "y": 0,
+   "values": {
+    "Radius": [
+     {
+      "n": 5
+     }
+    ]
+   },
+   "props": {
+    "name": "ball"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "sdf.box",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "Rounding": [
+     {
+      "n": 0
+     }
+    ],
+    "X": [
+     {
+      "n": 6
+     }
+    ],
+    "Y": [
+     {
+      "n": 3
+     }
+    ],
+    "Z": [
+     {
+      "n": 3
+     }
+    ]
+   },
+   "props": {
+    "name": "block"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "slider",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "Max": [
+     {
+      "n": 4
+     }
+    ],
+    "Min": [
+     {
+      "n": 0
+     }
+    ],
+    "Value": [
+     {
+      "n": 1.5
+     }
+    ]
+   },
+   "props": {
+    "name": "blend"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sdf.union",
+   "x": 260,
+   "y": 0,
+   "props": {
+    "name": "joined"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sdf.mesh",
+   "x": 520,
+   "y": 0,
+   "values": {
+    "Resolution": [
+     {
+      "i": 48
+     }
+    ]
+   },
+   "props": {
+    "name": "mesh"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "SDF",
+   "to": 4,
+   "in": "A"
+  },
+  {
+   "from": 2,
+   "out": "SDF",
+   "to": 4,
+   "in": "B"
+  },
+  {
+   "from": 3,
+   "out": "Value",
+   "to": 4,
+   "in": "Blend"
+  },
+  {
+   "from": 4,
+   "out": "SDF",
+   "to": 5,
+   "in": "SDF"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Fields",
+   "members": [1, 2],
+   "note": "Signed distance fields: a value at every point of space, not a surface yet.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Blend and mesh",
+   "members": [3, 4, 5],
+   "note": "Union with a blend rounds where they meet; SDF to Mesh finds the surface.",
+   "colour": "#8cc5a0"
+  }
+ ]
+}

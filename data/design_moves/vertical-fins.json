@@ -1,0 +1,93 @@
+{
+  "id": "vertical-fins",
+  "name": "Upright fins or buttresses",
+  "name_zh": "竖向肋",
+  "what": "Stands upright ribs on the facades at a rhythm: slim fins or deep stepped buttresses.",
+  "what_zh": "在立面上按节奏立竖向的肋：细的鳍板或深的扶壁。",
+  "found_by": {
+    "effect": [
+      "立面上一根根竖向的线条",
+      "挺拔的竖向肋",
+      "tall upright fins marching along the facade",
+      "a vertical rhythm of ribs"
+    ],
+    "situation": [
+      "办公楼、市政楼、塔楼",
+      "要显得挺拔",
+      "an office, a civic building or a tower",
+      "a building that should look tall"
+    ],
+    "problem": [
+      "横向的楼太矮胖",
+      "要侧面遮阳",
+      "a squat-looking block",
+      "side shade for the windows"
+    ]
+  },
+  "applies": {
+    "typology": [
+      "slab",
+      "point",
+      "tower",
+      "public"
+    ],
+    "storeys": [
+      2,
+      60
+    ],
+    "climate": [
+      "any"
+    ],
+    "site": [
+      "any"
+    ]
+  },
+  "steps": [
+    {
+      "op": "vertical_ribs",
+      "mode": "fins",
+      "spacing": [
+        1,
+        2
+      ],
+      "depth": [
+        0.25,
+        0.5
+      ],
+      "width": [
+        0.08,
+        0.15
+      ]
+    }
+  ],
+  "fixed": [
+    "肋的间距和深度一致",
+    "one spacing, one depth"
+  ],
+  "pairs_with": [
+    "glass-roofed-atrium",
+    "served-and-servant-towers"
+  ],
+  "conflicts_with": [
+    "undulating-facade",
+    "continuous-balcony-bands"
+  ],
+  "check": [
+    {
+      "measure": "kind_count",
+      "kind": "rib",
+      "min": 1,
+      "what": "fins stand on the facade",
+      "what_zh": "立面上立着竖向肋"
+    }
+  ],
+  "status": "ready",
+  "cases": [
+    {
+      "name": "Seagram Building",
+      "architects": "Ludwig Mies van der Rohe",
+      "year": 1958,
+      "learned": "Bronze mullions run the whole height: the tower is drawn in upright lines."
+    }
+  ]
+}

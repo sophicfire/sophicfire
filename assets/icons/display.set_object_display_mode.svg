@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SetObjectDisplayMode: a shaded grey box at the back left, and one selected (yellow) box at the front right drawn in wireframe alone -->
+  <path d="M2 8 L5.5 4.5 H13 L9.5 8 Z" fill="#EEF0F3"/>
+  <path d="M2 8 H9.5 V15.5 H2 Z" fill="#C9CDD3"/>
+  <path d="M9.5 8 L13 4.5 V12 L9.5 15.5 Z" fill="#8E949D"/>
+  <path d="M2 8 H9.5 V15.5 H2 Z M2 8 L5.5 4.5 H13 L9.5 8 M13 4.5 V12 L9.5 15.5" fill="none" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M10 13 H18.5 V21.5 H10 Z M10 13 L13.5 9.5 H22 L18.5 13 M22 9.5 V18 L18.5 21.5 M13.5 9.5 V18 H22 M13.5 18 L10 21.5" fill="none" stroke="#E0A800" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

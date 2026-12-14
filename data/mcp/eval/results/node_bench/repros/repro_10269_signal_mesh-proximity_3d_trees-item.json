@@ -1,0 +1,229 @@
+{
+ "why": "SIGNAL 11",
+ "kinds": [
+  "mesh.proximity_3d",
+  "trees.item"
+ ],
+ "case_global": 10269,
+ "seed": 1,
+ "shrink_tries": 18,
+ "spec": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.proximity_3d",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    },
+    {
+     "id": 7,
+     "kind": "trees.item",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {}
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Topology",
+     "to": 7,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": []
+ },
+ "original": {
+  "graph": {
+   "format": "dnurbs-nodes",
+   "version": 3,
+   "nodes": [
+    {
+     "id": 1,
+     "kind": "mesh.proximity_3d",
+     "x": 0,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Points": [
+       {
+        "p": [
+         -1.0,
+         0.0,
+         0
+        ]
+       }
+      ],
+      "Group": [
+       {
+        "i": -5
+       }
+      ],
+      "Min Radius": [
+       {
+        "b": true
+       }
+      ],
+      "Max Radius": [
+       {
+        "t": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "kind": "field.break",
+     "x": 220,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 3,
+     "kind": "srf.plane",
+     "x": 440,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Plane": [
+       {
+        "pl": [
+         1,
+         2,
+         3,
+         1,
+         1,
+         0,
+         0,
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 4,
+     "kind": "number",
+     "x": 660,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Value": [
+       {
+        "n": 1.0
+       }
+      ]
+     },
+     "mods": {
+      "in": {
+       "Value": [
+        "flatten"
+       ]
+      }
+     }
+    },
+    {
+     "id": 5,
+     "kind": "phys.rod",
+     "x": 880,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Strength": [
+       {
+        "n": 0.0
+       }
+      ]
+     }
+    },
+    {
+     "id": 6,
+     "kind": "maths.complex.sec",
+     "x": 1100,
+     "y": 0,
+     "preview": false
+    },
+    {
+     "id": 7,
+     "kind": "trees.item",
+     "x": 1320,
+     "y": 0,
+     "preview": false,
+     "values": {
+      "Path": [
+       {
+        "n": 7.0
+       },
+       {
+        "n": 2.5
+       },
+       {
+        "n": 3.0
+       }
+      ],
+      "Wrap": [
+       {
+        "b": true
+       }
+      ]
+     }
+    }
+   ],
+   "links": [
+    {
+     "from": 1,
+     "out": "Links",
+     "to": 2,
+     "in": "Field"
+    },
+    {
+     "from": 1,
+     "out": "Links",
+     "to": 3,
+     "in": "Plane"
+    },
+    {
+     "from": 2,
+     "out": "Fields",
+     "to": 3,
+     "in": "Height"
+    },
+    {
+     "from": 3,
+     "out": "Surface",
+     "to": 5,
+     "in": "Polyline"
+    },
+    {
+     "from": 4,
+     "out": "Value",
+     "to": 6,
+     "in": "Real"
+    },
+    {
+     "from": 1,
+     "out": "Topology",
+     "to": 7,
+     "in": "Path"
+    }
+   ],
+   "groups": []
+  },
+  "special": [
+   {
+    "node": 7,
+    "input": "Tree",
+    "v": "inf"
+   }
+  ]
+ }
+}

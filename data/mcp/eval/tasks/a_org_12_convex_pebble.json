@@ -1,0 +1,55 @@
+{
+ "id": "a_org_12_convex_pebble",
+ "judgement": true,
+ "prompt": "A pebble pavilion: one closed smooth SubD about 12000 x 8000 in plan and 5000 high, convex everywhere (no saddle or hollow anywhere: positive Gaussian curvature or flat) and never tighter than a radius of 800 (measure it).",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 1,
+  "objects": [
+   {
+    "kind": "SubD",
+    "closed": true,
+    "label": "convex pebble, radius at least 800",
+    "size_range": [
+     [
+      11000,
+      13000
+     ],
+     [
+      7000,
+      9000
+     ],
+     [
+      4500,
+      5500
+     ]
+    ],
+    "curvature": {
+     "radius_min": [
+      800,
+      null
+     ],
+     "saddle": [
+      0,
+      0.001
+     ],
+     "concave": [
+      0,
+      0.001
+     ]
+    }
+   }
+  ]
+ },
+ "reference": [
+  "SubDBox XFaces=3 YFaces=2 ZFaces=2 0,0,0 12000,8000,0 5000"
+ ],
+ "category": "architecture",
+ "source": "new (batch 34F: harder organic tasks judged with batch 34A's surface numbers, docs/commands/ai_freeform.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

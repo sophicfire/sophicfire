@@ -1,0 +1,192 @@
+{
+ "format": "dnurbs-nodes",
+ "version": 3,
+ "lengths": "model",
+ "nodes": [
+  {
+   "id": 1,
+   "kind": "mesh.box",
+   "x": 0,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "X": [
+     {
+      "n": 24
+     }
+    ],
+    "X Count": [
+     {
+      "i": 8
+     }
+    ],
+    "Y": [
+     {
+      "n": 15
+     }
+    ],
+    "Y Count": [
+     {
+      "i": 5
+     }
+    ],
+    "Z": [
+     {
+      "n": 45
+     }
+    ],
+    "Z Count": [
+     {
+      "i": 15
+     }
+    ]
+   },
+   "props": {
+    "name": "tower"
+   }
+  },
+  {
+   "id": 2,
+   "kind": "sf.box_2pt",
+   "x": 0,
+   "y": 150,
+   "values": {
+    "A": [
+     {
+      "p": [2, -20, 0]
+     }
+    ],
+    "B": [
+     {
+      "p": [14, -10, 12]
+     }
+    ]
+   },
+   "props": {
+    "name": "front"
+   }
+  },
+  {
+   "id": 3,
+   "kind": "crv.line",
+   "x": 0,
+   "y": 300,
+   "values": {
+    "End": [
+     {
+      "p": [64, -35, 1.6000000000000001]
+     }
+    ],
+    "Start": [
+     {
+      "p": [-40, -35, 1.6000000000000001]
+     }
+    ]
+   },
+   "props": {
+    "name": "street"
+   }
+  },
+  {
+   "id": 4,
+   "kind": "crv.divide",
+   "x": 260,
+   "y": 0,
+   "values": {
+    "Count": [
+     {
+      "i": 19
+     }
+    ]
+   },
+   "props": {
+    "name": "eyes"
+   }
+  },
+  {
+   "id": 5,
+   "kind": "measure.visibility",
+   "x": 520,
+   "y": 0,
+   "preview": false,
+   "values": {
+    "Domain": [
+     {
+      "t": "face"
+     }
+    ]
+   },
+   "props": {
+    "name": "vis"
+   }
+  },
+  {
+   "id": 6,
+   "kind": "attr.colour",
+   "x": 780,
+   "y": 0,
+   "values": {
+    "Name": [
+     {
+      "t": "visibility"
+     }
+    ]
+   },
+   "props": {
+    "name": "show"
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": 1,
+   "out": "Mesh",
+   "to": 5,
+   "in": "Geometry"
+  },
+  {
+   "from": 2,
+   "out": "Box",
+   "to": 5,
+   "in": "Obstacles"
+  },
+  {
+   "from": 3,
+   "out": "Line",
+   "to": 4,
+   "in": "Curve"
+  },
+  {
+   "from": 4,
+   "out": "Points",
+   "to": 5,
+   "in": "Viewpoints"
+  },
+  {
+   "from": 5,
+   "out": "Geometry",
+   "to": 6,
+   "in": "Geometry"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Tower, low building, street",
+   "members": [1, 2, 3, 4],
+   "note": "The street's 20 eye points, 1.6 m up.",
+   "colour": "#8cc5a0"
+  },
+  {
+   "name": "Who sees each panel",
+   "members": [5],
+   "note": "Visibility Field on the faces: a panel sees an eye when the line between them meets nothing and the panel faces it.",
+   "colour": "#d8c27a"
+  },
+  {
+   "name": "Coloured",
+   "members": [6],
+   "note": "Colour by Attribute on @visibility (0 to 1).",
+   "colour": "#9db6d8"
+  }
+ ]
+}

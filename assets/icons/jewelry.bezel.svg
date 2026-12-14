@@ -1,0 +1,8 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Bezel (DNURBS's own, batch 18): a gem from the side sitting in a gold cup-shaped wall whose top rim leans in over the stone's edge -->
+  <path d="M7.5 7 H16.5 L19 10 L12 19 L5 10 Z" fill="#D8ECFF" stroke="#2B2F36" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M5 10 H19" fill="none" stroke="#2B2F36" stroke-width="0.7"/>
+  <path d="M2.5 8 L5.8 8.6 L5.4 10.4 L5.4 16 H18.6 V10.4 L18.2 8.6 L21.5 8 V18.5 H2.5 Z" fill="#E7C95A" stroke="#2B2F36" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

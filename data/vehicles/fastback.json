@@ -1,0 +1,163 @@
+{
+ "_note": "Card 67A (docs/commands/batch67_vehicles.md): a vehicle category, its package at one fixed test size. In our own words; the numbers are typical values from general engineering knowledge, never one named model; no brands, badges, grilles or signature models. Lengths in metres, angles in degrees.",
+ "id": "fastback",
+ "about": {
+  "name": "Fastback",
+  "name_zh": "溜背车",
+  "family": "car",
+  "group": "car-rear",
+  "aliases": [
+   "sportback",
+   "liftback",
+   "溜背",
+   "快背"
+  ],
+  "summary": "A car whose roof falls in one long, shallow slope from the cabin to a short tail.",
+  "summary_zh": "车顶从座舱一路缓缓滑到很短的车尾，一个长斜面。",
+  "features": [
+   "one long shallow slope from roof to tail",
+   "the slope reaches the tail with only a lip",
+   "a short roof"
+  ],
+  "features_zh": [
+   "从车顶到车尾一个长而缓的斜面",
+   "斜面直到车尾，只留一个小唇",
+   "车顶短"
+  ],
+  "differs_from": [
+   "against sedan: no flat deck, the slope runs on to the tail",
+   "against hatchback: the rear glass lies shallow and long"
+  ],
+  "keywords": [
+   "fastback",
+   "sloping roof",
+   "溜背"
+  ],
+  "references": [],
+  "test": "wheelbase 2.84 m, length 4.80 m",
+  "test_zh": "轴距 2.84 米，车长 4.80 米"
+ },
+ "package": {
+  "form": "fastback",
+  "length": 4.8,
+  "width": 1.86,
+  "height": 1.4,
+  "wheelbase": 2.84,
+  "track": 1.6,
+  "wheel_d": 0.67,
+  "wheel_w": 0.235,
+  "front_overhang": 0.92,
+  "rear_overhang": 1.04,
+  "ground_clearance": 0.13,
+  "front_lip": 0.26,
+  "rear_lip": 0.36,
+  "axles": 2,
+  "max_steer": 36,
+  "arch_gap": 0.05,
+  "arch_width": 0.19,
+  "rows": 2,
+  "seats": [
+   2,
+   3
+  ],
+  "posture": "seated",
+  "h_point": 0.5,
+  "h30": 0.25,
+  "back_angle": 26,
+  "first_row": 1.45,
+  "row_pitch": 0.84,
+  "cowl": 0.45,
+  "roof_front": 1.45,
+  "roof_rear": 2.4,
+  "rear_glass_base": 3.7,
+  "belt": 0.92,
+  "roof": 1.4,
+  "nose": 0.68,
+  "deck": 0.98,
+  "tumblehome": 0.12,
+  "power_place": "front",
+  "power": [
+   0.6,
+   0.7,
+   0.55
+  ],
+  "luggage_place": "rear",
+  "luggage": [
+   0.85,
+   1.1,
+   0.4
+  ],
+  "a_pillar": 0.085,
+  "b_pillar": 0.09,
+  "c_pillar": 0.34,
+  "screen_bow": 0.13,
+  "rail": 0.07
+ },
+ "rules": {
+  "main": "wheelbase",
+  "front_follows": 0.1,
+  "rear_follows": 0.2,
+  "glass_follows": 0.7,
+  "min_front": 0.5,
+  "min_rear": 0.4
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "rear_glass_slope",
+    "max": 22,
+    "what": "the rear glass lies at 22 degrees or flatter",
+    "what_zh": "后窗很缓，≤ 22°"
+   },
+   {
+    "measure": "rear_deck_share",
+    "max": 0.06,
+    "what": "the slope runs on to the tail",
+    "what_zh": "斜面一直到车尾"
+   },
+   {
+    "measure": "roof_share",
+    "max": 0.2,
+    "what": "a short roof",
+    "what_zh": "车顶短"
+   },
+   {
+    "measure": "height_width",
+    "max": 0.8,
+    "what": "low",
+    "what_zh": "低"
+   }
+  ]
+ },
+ "anatomy": {
+  "pillars": "ABC",
+  "screen_rake": [
+   56,
+   70
+  ],
+  "a_pillar": [
+   0.06,
+   0.13
+  ],
+  "b_pillar": [
+   0.06,
+   0.14
+  ],
+  "c_pillar": [
+   0.2,
+   0.9
+  ],
+  "dlo_share": [
+   0.18,
+   0.32
+  ],
+  "cowl_height": [
+   0.45,
+   0.75
+  ],
+  "dash_to_axle": [
+   0.3,
+   0.8
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "n_draw_04_contours",
+ "category": "drawings",
+ "source": "new (batch 30)",
+ "prompt": "A cone of base radius 50 and height 100 standing on the XY plane at the origin; draw its horizontal contour lines every 10 in height (the curves where planes z = 0, 10, 20 ... cut it).",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "expect": {
+  "objects": [
+   {
+    "kind": "Brep",
+    "closed": true,
+    "size": [
+     100,
+     100,
+     100
+    ],
+    "tol": 0.05
+   },
+   {
+    "label": "contours",
+    "kind": "curve",
+    "count": [
+     9,
+     11
+    ],
+    "count_all": true
+   }
+  ]
+ },
+ "reference": [
+  "Cone 0,0,0 50 100",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     1
+    ]
+   }
+  },
+  "Contour 0,0,0 0,0,1 10"
+ ]
+}

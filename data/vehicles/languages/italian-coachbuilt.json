@@ -1,0 +1,135 @@
+{
+ "_note": "Card 67D (docs/commands/batch67_vehicles.md): a vehicle form language, kind=vehicle like the categories. In our own words; designers are references only (their publicly stated principles), no vehicle is reproduced; no brands, badges, grilles or model names.",
+ "id": "italian-coachbuilt",
+ "about": {
+  "name": "Italian coachbuilding",
+  "name_zh": "意大利车身工坊",
+  "family": "language",
+  "group": "car-regions",
+  "aliases": [
+   "carrozzeria",
+   "意大利风格"
+  ],
+  "period": "1950s-1970s",
+  "region": "Italy",
+  "summary": "Proportion first: a long bonnet, the cabin set far back, a small glasshouse tapering to the rear, a waist between taut wings.",
+  "summary_zh": "比例第一：长引擎盖，座舱远远靠后，小的玻璃房向后收窄，紧绷的翼子板之间收腰。",
+  "principles": [
+   "the proportion makes the car before any detail",
+   "few lines, each placed with care; no ornament",
+   "the body pulled tight over the mechanism like a tailored cloth"
+  ],
+  "principles_zh": [
+   "先有比例，再有细节",
+   "线条少、每条都讲究；不加装饰",
+   "车身像剪裁合身的衣服紧裹机械"
+  ],
+  "features": [
+   "a long bonnet: the windscreen's foot far back",
+   "a glasshouse narrowing to the rear",
+   "a waist between front and rear wings",
+   "low",
+   "strong tumblehome"
+  ],
+  "features_zh": [
+   "长引擎盖：风挡底点远靠后",
+   "玻璃房向后收窄",
+   "前后翼子板之间收腰",
+   "低矮",
+   "车窗内倾明显"
+  ],
+  "differs_from": [
+   "against american-muscle: tailored and tapering, no bulge or haunches",
+   "against german-functional: a small, tapering glasshouse far back, not a tall upright one"
+  ],
+  "differs_from_zh": [
+   "对美式肌肉车：合身而收窄，没有鼓包和后轮拱",
+   "对德国功能主义：小而收窄、远靠后的玻璃房，不是高而直的"
+  ],
+  "keywords": [
+   "italian",
+   "coachbuilt",
+   "coachbuilding",
+   "carrozzeria",
+   "gran turismo",
+   "意大利",
+   "车身工坊"
+  ],
+  "references": [
+   "Franco Scaglione: bodies shaped by the air and by proportion, few lines (reference only; no vehicle reproduced)"
+  ],
+  "test": "sports-car, fastback",
+  "test_zh": "sports-car、fastback"
+ },
+ "language": {
+  "applies": [
+   "sedan",
+   "hatchback",
+   "fastback",
+   "suv",
+   "sports-car",
+   "convertible",
+   "pickup",
+   "van"
+  ],
+  "test": [
+   "sports-car",
+   "fastback"
+  ],
+  "signature": "long_hood",
+  "moves": [
+   {
+    "move": "long_hood"
+   },
+   {
+    "move": "tapered_glasshouse"
+   },
+   {
+    "move": "tumblehome"
+   },
+   {
+    "move": "coke_bottle",
+    "amount": 0.7
+   },
+   {
+    "move": "low_roof",
+    "amount": 0.5
+   },
+   {
+    "move": "fender_line",
+    "amount": 1.6
+   },
+   {
+    "move": "wire_wheels"
+   }
+  ]
+ },
+ "recognition": {
+  "criteria": [
+   {
+    "measure": "hood_share",
+    "min": 0.33,
+    "what": "a long bonnet, the cabin set back",
+    "what_zh": "长引擎盖、座舱靠后"
+   },
+   {
+    "measure": "glass_taper",
+    "max": 0.985,
+    "what": "the glasshouse narrows to the rear",
+    "what_zh": "玻璃房向后收窄"
+   },
+   {
+    "measure": "waist_pinch",
+    "min": 0.02,
+    "what": "a waist between the wings",
+    "what_zh": "翼子板之间收腰"
+   },
+   {
+    "measure": "hood_crown",
+    "max": 0.04,
+    "what": "no bulge on the bonnet",
+    "what_zh": "引擎盖上没有鼓包"
+   }
+  ]
+ }
+}

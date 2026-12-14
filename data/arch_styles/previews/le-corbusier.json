@@ -1,0 +1,13 @@
+{
+ "id": "le-corbusier",
+ "hash": "e555607b2500b000",
+ "name": "Le Corbusier",
+ "name_zh": "勒·柯布西耶",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit le-corbusier: 4 of 4 pass\n  pass pilotis 1 (at least 0.6) - the ground storey stands open on columns\n  pass window_wide 15 (at least 3) - long horizontal windows\n  pass columns 41 (at least 6) - a free grid of slender columns\n  pass roof_pitch 0 (at most 3) - a flat roof used as a garden\n",
+ "seconds": 0
+}

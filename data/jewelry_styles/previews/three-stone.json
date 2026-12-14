@@ -1,0 +1,22 @@
+{
+ "id": "three-stone",
+ "hash": "06ed5923f4161581",
+ "name": "Three-stone ring",
+ "name_zh": "三石戒",
+ "kind": "type",
+ "metal": "Gold 18K yellow",
+ "passed": 4,
+ "total": 4,
+ "pieces": [
+  {
+   "piece": "ring",
+   "passed": 4,
+   "total": 4,
+   "misses": [],
+   "grams": 3.7000000000000002,
+   "carats": 1.7829999999999999,
+   "stones": 3
+  }
+ ],
+ "seconds": 0.85999999999999999
+}

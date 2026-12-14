@@ -1,0 +1,125 @@
+{
+ "id": "a_roof_04_barrel_vault",
+ "judgement": true,
+ "prompt": "A hall 30000 long (X) and 12000 wide (Y): a closed solid block 30000 x 12000 x 4000 from the origin, roofed by a barrel vault: one closed solid, a half-cylinder shell 200 thick with inner radius 6000, its axis along X at z 4000 over the hall's centre line (y 6000), as long as the hall, standing on the block.",
+ "expect": {
+  "ignore_kinds": [
+   "curve",
+   "Point"
+  ],
+  "count": 2,
+  "objects": [
+   {
+    "label": "hall block",
+    "kind": "Brep",
+    "size": [
+     30000,
+     12000,
+     4000
+    ],
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "tol": 1
+   },
+   {
+    "label": "vault shell r 6000 / 6200 along X",
+    "kind": "Brep",
+    "closed": true,
+    "min": [
+     0,
+     -200,
+     4000
+    ],
+    "size": [
+     30000,
+     12400,
+     6200
+    ],
+    "tol": 1,
+    "has_faces": [
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 6000,
+       "tol": 0.5
+      },
+      "axis": [
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "type": "cylinder",
+      "radius": {
+       "value": 6200,
+       "tol": 0.5
+      },
+      "axis": [
+       1,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reference": [
+  "Box 0,0,0 30000,12000,0 4000",
+  "Cylinder 0,6000,4000 6200 30000",
+  "Cylinder 0,6000,4000 6000 30200",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2,
+     3
+    ]
+   }
+  },
+  "Rotate3D 0,6000,4000 0,7000,4000 90",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3
+    ]
+   }
+  },
+  "Move 0,0,0 -100,0,0",
+  "Box -500,-1000,-3000 30500,13000,-3000 7000",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     2
+    ]
+   }
+  },
+  "BooleanDifference",
+  {
+   "tool": "select",
+   "args": {
+    "ids": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "tool": "send_input",
+   "args": {
+    "key": "Enter"
+   }
+  }
+ ],
+ "category": "architecture",
+ "source": "new (batch 33E: architecture design, docs/commands/ai_native_intents.md)",
+ "forbidden_tools": [
+  "run_script"
+ ]
+}

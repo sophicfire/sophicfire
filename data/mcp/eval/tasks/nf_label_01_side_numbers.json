@@ -1,0 +1,159 @@
+{
+ "id": "nf_label_01_side_numbers",
+ "category": "nodes",
+ "source": "new (card N-F: node tasks that needed card N-C's nodes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: a closed regular hexagon of radius 30 (centre to corner) on the XY plane at the origin. Its corners go anticlockwise from (30,0,0). Number its six sides 1 to 6 along the polyline, side 1 from (30,0,0) to the next corner, each number a text dot on the inside of its side, 3 in from the side's middle (text 4 high). Bake the six numbers only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 6,
+  "kinds": {
+   "TextDot": 6
+  },
+  "objects": [
+   {
+    "label": "number 1 inside side 1",
+    "kind": "TextDot",
+    "text": "1",
+    "min": [
+     19.902,
+     11.49,
+     0
+    ],
+    "tol": 0.3
+   },
+   {
+    "label": "number 2 inside side 2",
+    "kind": "TextDot",
+    "text": "2",
+    "min": [
+     0,
+     22.981,
+     0
+    ],
+    "tol": 0.3
+   },
+   {
+    "label": "number 3 inside side 3",
+    "kind": "TextDot",
+    "text": "3",
+    "min": [
+     -19.902,
+     11.49,
+     0
+    ],
+    "tol": 0.3
+   },
+   {
+    "label": "number 4 inside side 4",
+    "kind": "TextDot",
+    "text": "4",
+    "min": [
+     -19.902,
+     -11.49,
+     0
+    ],
+    "tol": 0.3
+   },
+   {
+    "label": "number 5 inside side 5",
+    "kind": "TextDot",
+    "text": "5",
+    "min": [
+     0,
+     -22.981,
+     0
+    ],
+    "tol": 0.3
+   },
+   {
+    "label": "number 6 inside side 6",
+    "kind": "TextDot",
+    "text": "6",
+    "min": [
+     19.902,
+     -11.49,
+     0
+    ],
+    "tol": 0.3
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "curve.polygon"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Radius",
+    "value": "30"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Segments",
+    "value": "6"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "label.segments"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Height",
+    "value": "4"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Offset",
+    "value": "3"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Polygon",
+    "to": 2,
+    "in": "Curve"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     2
+    ],
+    "out": "Dots"
+   }
+  }
+ ]
+}

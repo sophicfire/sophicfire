@@ -1,0 +1,132 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "ancient-egyptian",
+  "parent": "neutral",
+  "about": {
+    "name": "Ancient Egyptian",
+    "name_zh": "古埃及",
+    "period": "c. 2700 BC - 30 BC",
+    "region": "Egypt, Nile valley",
+    "summary": "Massive sloping stone walls with few openings, a deep hollow cornice, rows of thick columns with plant capitals, a flat roof.",
+    "summary_zh": "厚重的斜面石墙，很少开口，顶上一道深的凹弧檐口，成排的粗柱带植物形柱头，平屋顶。",
+    "principles": [
+      "Mass and permanence: walls are thick and lean inwards, the building reads as cut from one block.",
+      "Openings are few and small; light comes through the entrance and high slits.",
+      "A flat roof on closely spaced heavy columns; a deep hollow (cavetto) cornice over a round moulding crowns every wall.",
+      "One long axis through a sequence of gates, courts and halls, each darker and lower than the last.",
+      "Surfaces carry carved and painted bands of figures and script rather than projecting ornament."
+    ],
+    "architects": ["Imhotep", "Senenmut", "Ineni"],
+    "keywords": [
+      "egyptian",
+      "ancient egypt",
+      "pharaonic",
+      "pylon",
+      "hypostyle",
+      "temple",
+      "obelisk",
+      "cavetto",
+      "古埃及",
+      "埃及",
+      "神庙",
+      "塔门",
+      "多柱厅"
+    ],
+    "related": ["ancient-greek", "african-earth"],
+    "works": [
+      {
+        "name": "Step Pyramid of Djoser",
+        "year": "c. 2650 BC",
+        "place": "Saqqara, Egypt",
+        "features": [
+          "stacked receding stone platforms",
+          "an enclosure wall of recessed panels",
+          "engaged columns carved in stone imitating bundled reeds"
+        ],
+        "overrides": {"massing": {"ops": [{"op": "setback", "from": 1, "depth": 3}]}}
+      },
+      {
+        "name": "Mortuary temple of Hatshepsut",
+        "year": "c. 1470 BC",
+        "place": "Deir el-Bahari, Egypt",
+        "features": ["broad terraces stepping up to a cliff", "long colonnades of square piers", "ramps on the central axis"],
+        "overrides": {"elements": {"colonnade": "front"}}
+      },
+      {
+        "name": "Temple of Karnak, hypostyle hall",
+        "year": "c. 1290 BC",
+        "place": "Luxor, Egypt",
+        "features": [
+          "a forest of very thick columns with open papyrus capitals",
+          "a raised central nave lit by stone grilles",
+          "walls covered in incised relief"
+        ]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 4.0,
+    "ground_height": 6.0,
+    "typical_height": 5.0,
+    "top_height": 5.0,
+    "wall": 1.2,
+    "window_shape": 1.0,
+    "ratios": ["golden", "1:2"],
+    "bay_rule": "odd"
+  },
+  "composition": {
+    "tripartite": true,
+    "base_storeys": 1,
+    "base_window": "none",
+    "cornice": 1.0,
+    "cornice_height": 1.6,
+    "symmetry": true,
+    "entrance": "middle",
+    "ends": "solid",
+    "vertical_align": true,
+    "corners": "solid",
+    "window": "punched",
+    "window_ratio": 0.06,
+    "sill": 2.2
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 0,
+    "colonnade": "front",
+    "colonnade_depth": 4.0,
+    "colonnade_storeys": 1,
+    "column": 1.6,
+    "list": [],
+    "_gaps": [
+      "battered (inward-leaning) walls",
+      "cavetto gorge cornice with torus moulding",
+      "papyrus and lotus capitals",
+      "pylon gateway",
+      "obelisk"
+    ]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 0.0
+  },
+  "materials": {
+    "wall": {"name": "sandstone", "colour": "#d8c29a"},
+    "base": {"name": "sandstone", "colour": "#c9b089"},
+    "trim": {"name": "painted sandstone", "colour": "#c7a46a"},
+    "glass": {"name": "dark opening", "colour": "#2b2620", "transparency": 0.2},
+    "frame": {"name": "cedar", "colour": "#5a4630"},
+    "roof": {"name": "stone slabs", "colour": "#cdb894"},
+    "column": {"name": "sandstone", "colour": "#dbc7a0"},
+    "slab": {"name": "stone", "colour": "#cbb690"},
+    "plinth": {"name": "limestone", "colour": "#e2d5b6"},
+    "core": {"name": "stone", "colour": "#c4ad86"},
+    "prompt": "massive sandstone walls in hard desert sun, deep cornice shadow, thick columns, painted relief bands, dust"
+  },
+  "site": {
+    "grounding": "plinth",
+    "plinth_height": 0.8,
+    "plinth_margin": 3.0,
+    "terrain": "flat"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "ironwork-art-nouveau",
+  "kind": "ironwork",
+  "family": "decorative",
+  "name": "Art Nouveau ironwork",
+  "name_zh": "新艺术铁艺",
+  "describe": "An Art Nouveau railing: rails, posts and in each bay a pair of whiplash curves ending in spirals.",
+  "describe_zh": "新艺术铁艺栏杆：扶手、立柱，每格一对收成涡卷的“鞭绳”曲线。",
+  "aliases": [
+    "art-nouveau-ironwork",
+    "ironwork",
+    "whiplash",
+    "新艺术铁艺"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "length": {
+      "type": "number",
+      "default": 30,
+      "what": "its length"
+    },
+    "height": {
+      "type": "number",
+      "default": 10,
+      "what": "its height"
+    },
+    "bar": {
+      "type": "number",
+      "default": 0.18,
+      "what": "the bar"
+    },
+    "bays": {
+      "type": "integer",
+      "default": 3,
+      "what": "bays"
+    }
+  },
+  "instance": [
+    "length",
+    "bays"
+  ],
+  "recipe": {
+    "builder": "style.ironwork",
+    "args": {
+      "length": "$length",
+      "height": "$height",
+      "bar": "$bar",
+      "bays": "$bays"
+    }
+  }
+}

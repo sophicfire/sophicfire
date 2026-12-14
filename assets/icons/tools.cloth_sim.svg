@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ClothSim (card 63B): a white cloth draped over a pale ball, hanging in soft folds, held by a red pin at its top (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <circle cx="12" cy="11.6" r="5.6" fill="#D3D6D2" stroke="#17191C" stroke-width="0.9"/><path d="M12 4.2 C7.6 4.4 5.2 8 5 12 C4.6 15.4 3.4 18.2 2.4 20.6 L5.8 19.4 L7.4 21.4 L9.6 19.6 L12 21.6 L14.4 19.6 L16.6 21.4 L18.2 19.4 L21.6 20.6 C20.6 18.2 19.4 15.4 19 12 C18.8 8 16.4 4.4 12 4.2 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.6 12.6 L9.6 19.6 M14.4 12.6 L14.4 19.6 M12 14 V21.6" fill="none" stroke="#8A8F94" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="4.4" r="1.6" fill="#E8472B" stroke="#17191C" stroke-width="0.8"/><path d="M12 6 V8.2" fill="none" stroke="#E8472B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

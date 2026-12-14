@@ -1,0 +1,16 @@
+{
+ "id": "hanok",
+ "hash": "581b68b116386f0e",
+ "name": "Hanok",
+ "name_zh": "韩屋",
+ "mass": "slab",
+ "made": true,
+ "passed": 2,
+ "total": 4,
+ "misses": [
+  "storeys: 4, allows at most 1 (3 over)",
+  "court_share: 0, needs at least 0.15 (0.15 short)"
+ ],
+ "fit": "style_fit hanok: 2 of 4 pass\n  FAIL storeys 4 (at most 1) - a single storey; 4, allows at most 1 (3 over)\n  FAIL court_share 0 (at least 0.15) - halls round a yard; 0, needs at least 0.15 (0.15 short)\n  pass roof_pitch 26.8 (at least 20, at most 40) - curved tile roofs\n  pass eave_overhang 1.61 (at least 1) - deep overhanging eaves\n",
+ "seconds": 0.01
+}

@@ -1,0 +1,13 @@
+{
+ "id": "frank-gehry",
+ "hash": "f3f73e26bba10d83",
+ "name": "Frank Gehry",
+ "name_zh": "弗兰克·盖里",
+ "mass": "slab",
+ "made": true,
+ "passed": 4,
+ "total": 4,
+ "misses": [],
+ "fit": "style_fit frank-gehry: 4 of 4 pass\n  pass skew_share 0.137 (at least 0.12) - volumes turned against each other\n  pass wall_beyond_mass 2.19 (at least 0.7) - pieces slid out of the block\n  pass opening_variety 0.509 (at least 0.3) - openings of many kinds\n  pass window_ratio 0.349 (at most 0.5) - metal and stone more than glass\n",
+ "seconds": 0.70999999999999996
+}

@@ -1,0 +1,67 @@
+{
+  "id": "deco-fins",
+  "kind": "ornament",
+  "family": "decorative",
+  "name": "Art Deco vertical lines",
+  "name_zh": "装饰艺术竖线条",
+  "describe": "Art Deco piers: upright fins up the whole facade, their tops stepping down from the middle.",
+  "describe_zh": "装饰艺术的竖向线条：贯通立面的竖肋，顶端从中间向两边跌落。",
+  "aliases": [
+    "art-deco-lines",
+    "deco-fins",
+    "装饰艺术竖线条"
+  ],
+  "params": {
+    "module": {
+      "type": "length",
+      "default": 100,
+      "min": 1,
+      "what": "the module (sizes below are in modules)",
+      "what_zh": "模数（下面的尺寸都以它为单位）"
+    },
+    "width": {
+      "type": "number",
+      "default": 120,
+      "what": "the facade's width"
+    },
+    "height": {
+      "type": "number",
+      "default": 300,
+      "what": "its height"
+    },
+    "depth": {
+      "type": "number",
+      "default": 4,
+      "what": "how far the fins stand out"
+    },
+    "fin": {
+      "type": "number",
+      "default": 3,
+      "what": "a fin's width"
+    },
+    "fins": {
+      "type": "integer",
+      "default": 9,
+      "what": "fins"
+    },
+    "steps": {
+      "type": "integer",
+      "default": 3,
+      "what": "steps in their tops"
+    }
+  },
+  "instance": [
+    "fins"
+  ],
+  "recipe": {
+    "builder": "style.deco_fins",
+    "args": {
+      "width": "$width",
+      "height": "$height",
+      "depth": "$depth",
+      "fin": "$fin",
+      "fins": "$fins",
+      "steps": "$steps"
+    }
+  }
+}

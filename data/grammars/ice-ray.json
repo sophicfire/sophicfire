@@ -1,0 +1,33 @@
+{
+  "id": "ice-ray",
+  "name": "Ice-ray lattice",
+  "name_zh": "冰裂纹",
+  "summary": "A pane cut in two again and again by straight cracks, like the ice-ray lattice of Chinese windows: the largest piece cracks first, each cut chosen by angle and area rules (no slivers, no sharp or square corners, not parallel to the sides near it, its ends away from other joints, the two pieces within a balance), until every piece is about the size asked for.",
+  "summary_zh": "把一块窗格反复用直线裂成两块，像中国窗格的冰裂纹：先裂最大的一块，每一刀按角度和面积规则选（不出碎片，不出尖角也不出直角，不和附近的边平行，端点离开别的接点，两块面积在一个范围里），直到每块都约为给定大小。",
+  "params": [
+    {"name": "W", "value": 600, "what": "the pane's width"},
+    {"name": "H", "value": 900, "what": "the pane's height"},
+    {"name": "size", "value": 120, "what": "about how big a piece ends (the side of a square of its area)"},
+    {"name": "angle", "value": 36, "what": "the sharpest corner a crack may make where it lands (degrees)"},
+    {"name": "aspect", "value": 2.4, "what": "no piece longer than this many times its width"},
+    {"name": "parallel", "value": 14, "what": "a crack keeps at least this many degrees off the piece's other sides and the cracks near it"},
+    {"name": "square", "value": 10, "what": "and at least this many degrees off square where it lands"},
+    {"name": "bar", "value": 8, "what": "the bar's width"},
+    {"name": "frame", "value": 22, "what": "the frame's width"}
+  ],
+  "axiom": [
+    {"kind": "rectangle", "label": "ice", "x0": 0, "y0": 0, "x1": "W", "y1": "H"}
+  ],
+  "order": "largest",
+  "rules": [
+    {"name": "crack", "label": "ice", "kind": "polygon",
+     "when": ["area >= size^2*(1.2 + 0.8*u)"],
+     "op": "crack",
+     "params": {"min_area": "0.36*size^2", "min_width": "0.42*size", "min_angle": "angle", "parallel": "parallel", "square": "square",
+                "gap": "0.2*size", "balance": [0.3, 0.5], "tries": 1000, "reach": "0.9*size", "aspect": "aspect", "relax": 2},
+     "out": ["ice", "ice"],
+     "note": "the largest piece first; a piece stops between 1.2 and 2 size^2 (its own seeded number u), so the sizes are even but not the same"}
+  ],
+  "output": {"bars": "bar", "frame": "frame"},
+  "notes": ["Rules our own, after looking at how ice-ray windows read: straight bars, T joints only, pieces of three to six sides, none tiny, no long thin ones, no runs of parallel bars."]
+}

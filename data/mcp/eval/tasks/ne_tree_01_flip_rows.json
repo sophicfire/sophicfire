@@ -1,0 +1,190 @@
+{
+ "id": "ne_tree_01_flip_rows",
+ "category": "nodes",
+ "source": "new (card N-E: node tasks after the Grasshopper tutorial themes, docs/commands/node_editor_gh.md)",
+ "prompt": "With nodes: five lines along X from x 0 to x 80, at y = 0, 10, 20, 30, 40 (z 0). Divide each line into 8 equal parts, then join the division points that line up across the five lines into polylines: 9 polylines running along Y, one at each x = 0, 10 ... 80. Bake the 9 polylines only.",
+ "forbidden_tools": [
+  "run_script"
+ ],
+ "required_tools": [
+  "nodes"
+ ],
+ "judgement": true,
+ "expect": {
+  "count": 9,
+  "objects": [
+   {
+    "label": "polyline at x 0",
+    "kind": "curve",
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     0,
+     40,
+     0
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "polyline at x 40",
+    "kind": "curve",
+    "min": [
+     40,
+     0,
+     0
+    ],
+    "size": [
+     0,
+     40,
+     0
+    ],
+    "tol": 0.01
+   },
+   {
+    "label": "polyline at x 80",
+    "kind": "curve",
+    "min": [
+     80,
+     0,
+     0
+    ],
+    "size": [
+     0,
+     40,
+     0
+    ],
+    "tol": 0.01
+   }
+  ],
+  "each": [
+   {
+    "of": {
+     "kind": "curve"
+    },
+    "must": {
+     "size": [
+      0,
+      40,
+      0
+     ],
+     "min_range": [
+      [
+       -0.01,
+       80.01
+      ],
+      [
+       -0.01,
+       0.01
+      ],
+      [
+       -0.01,
+       0.01
+      ]
+     ],
+     "tol": 0.01
+    },
+    "count": 9,
+    "label": "polylines across, 40 long"
+   }
+  ]
+ },
+ "reference": [
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.line"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "Start",
+    "value": "0,0,0;0,10,0;0,20,0;0,30,0;0,40,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 1,
+    "port": "End",
+    "value": "80,0,0;80,10,0;80,20,0;80,30,0;80,40,0"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.divide"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "set",
+    "id": 2,
+    "port": "Count",
+    "value": "8"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "tree.flip"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "add",
+    "kind": "crv.polyline"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 1,
+    "out": "Line",
+    "to": 2,
+    "in": "Curve"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 2,
+    "out": "Points",
+    "to": 3,
+    "in": "Tree"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "connect",
+    "from": 3,
+    "out": "Tree",
+    "to": 4,
+    "in": "Points"
+   }
+  },
+  {
+   "tool": "nodes",
+   "args": {
+    "op": "bake",
+    "ids": [
+     4
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+  "_note": "Card 49E architect style (docs/commands/batch49_styles.md). Principles and the works' manner in our own words from public books, articles and the architect's own stated principles; references only: no building's plan, dimensions, text or images copied.",
+  "id": "kisho-kurokawa",
+  "parent": "metabolism",
+  "about": {
+    "name": "Kisho Kurokawa",
+    "name_zh": "黑川纪章",
+    "aliases": [
+      "Kurokawa",
+      "Kurokawa Kishō",
+      "Kishō Kurokawa",
+      "黑川",
+      "黒川紀章",
+      "黑川紀章"
+    ],
+    "period": "1960-2007",
+    "region": "Japan, Malaysia, Europe",
+    "summary": "Prefabricated steel capsules with round windows bolted to concrete cores; later 'symbiosis': abstract geometry mixed with Japanese motifs, stone bases and light metal roofs.",
+    "summary_zh": "预制钢舱体带圆窗，用螺栓挂在混凝土核心筒上；后期讲“共生”：抽象几何混合日本母题，石材基座和轻金属屋顶。",
+    "principles": [
+      "The capsule: a factory-made room, plugged into a permanent core and replaced when it wears out.",
+      "Symbiosis: nature and technology, history and the present, East and West held together without merging.",
+      "Grey and in-between spaces (engawa-like) between inside and outside.",
+      "Abstract geometric pieces (cone, cylinder, triangle) set against a calm base."
+    ],
+    "architects": [
+      "Kisho Kurokawa"
+    ],
+    "keywords": [
+      "kurokawa",
+      "kisho kurokawa",
+      "symbiosis",
+      "philosophy of symbiosis",
+      "sony tower osaka",
+      "黑川纪章",
+      "共生哲学",
+      "共生思想",
+      "中银舱体楼"
+    ],
+    "related": [
+      "metabolism",
+      "kiyonori-kikutake",
+      "postmodern",
+      "brutalism"
+    ],
+    "works": [
+      {
+        "name": "Nakagin Capsule Tower",
+        "year": "1972",
+        "place": "Tokyo",
+        "features": [
+          "Two concrete cores with prefabricated steel capsules bolted on at many angles, each capsule with one round window"
+        ]
+      },
+      {
+        "name": "Sony Tower",
+        "year": "1976",
+        "place": "Osaka",
+        "features": [
+          "A tower of stacked stainless steel capsules and exposed lifts and pipes on the street front"
+        ]
+      },
+      {
+        "name": "Hiroshima City Museum of Contemporary Art",
+        "year": "1988",
+        "place": "Hiroshima",
+        "features": [
+          "Low galleries on a park hill under a row of light metal gabled roofs, a stone base rising to aluminium above, a round court in the middle"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "roof": {
+            "type": "gable",
+            "pitch": 30,
+            "overhang": 0.6
+          },
+          "materials": {
+            "base": {
+              "name": "rough stone",
+              "colour": "#8a8178"
+            },
+            "wall": {
+              "name": "aluminium panels",
+              "colour": "#b8bcbe"
+            }
+          },
+          "composition": {
+            "window": "punched",
+            "window_ratio": 0.2
+          },
+          "site": {
+            "grounding": "plinth",
+            "plinth_height": 1.0
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "one round window to each capsule",
+                "shape": "round",
+                "size": 1.3,
+                "offset": 1.5,
+                "thickness": 0.3
+              },
+              {
+                "op": "service_towers",
+                "name": "concrete cores",
+                "placement": "ends",
+                "count": 2,
+                "size": 6,
+                "rise": 4
+              },
+              {
+                "op": "stacked_cantilevers",
+                "name": "capsules plugged on at shifts",
+                "mode": "shift",
+                "every": 1,
+                "shift": 1.2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Kuala Lumpur International Airport",
+        "year": "1998",
+        "place": "Sepang",
+        "features": [
+          "A forest of tapering columns holding square hyperbolic-paraboloid roof shells, glass between, a rainforest court inside"
+        ],
+        "overrides": {
+          "massing": {
+            "ops": []
+          },
+          "roof": {
+            "type": "flat",
+            "overhang": 3.0,
+            "parapet": 0
+          },
+          "composition": {
+            "window": "curtain",
+            "window_ratio": 0.8
+          },
+          "elements": {
+            "list": [
+              "skylight"
+            ]
+          },
+          "moves": {
+            "ops": [
+              {
+                "op": "big_holes",
+                "name": "one round window to each capsule",
+                "shape": "round",
+                "size": 1.3,
+                "offset": 1.5,
+                "thickness": 0.3
+              },
+              {
+                "op": "service_towers",
+                "name": "concrete cores",
+                "placement": "ends",
+                "count": 2,
+                "size": 6,
+                "rise": 4
+              },
+              {
+                "op": "stacked_cantilevers",
+                "name": "capsules plugged on at shifts",
+                "mode": "shift",
+                "every": 1,
+                "shift": 1.2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "sources": [
+      "Kisho Kurokawa's own published writings and interviews (principles only)",
+      "Histories of the Metabolist movement (principles only)"
+    ],
+    "differs": "Many small factory-made capsules, each with one round window, plugged onto standing cores; Kikutake lifts one big mass on giant legs, Tange runs continuous beam bands, Isozaki sets pure solids on a square grid.",
+    "differs_zh": "许多工厂做的小胶囊，每个一扇圆窗，插在立着的核心筒上；菊竹清训是巨腿抬一个大体量，丹下健三是连续的梁带，矶崎新是方格上的纯几何体。"
+  },
+  "proportion": {
+    "window_shape": 1.0,
+    "bay": 2.5,
+    "typical_height": 2.6,
+    "top_height": 2.6
+  },
+  "composition": {
+    "window_ratio": 0.15,
+    "window": "punched",
+    "vertical_align": false,
+    "corners": "solid"
+  },
+  "elements": {
+    "_gaps": [
+      "exposed lift shafts and pipes"
+    ]
+  },
+  "materials": {
+    "wall": {
+      "name": "pale grey steel capsules",
+      "colour": "#d4d6d5"
+    },
+    "prompt": "pale steel capsules with one round window each bolted to raw concrete cores, Tokyo street light",
+    "core": {
+      "name": "raw concrete",
+      "colour": "#9a968f"
+    },
+    "frame": {
+      "name": "dark steel",
+      "colour": "#5e6062"
+    }
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "round_openings",
+        "min": 4,
+        "what": "one round window to each capsule",
+        "what_zh": "每个胶囊一扇圆窗"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.25,
+        "what": "closed capsules",
+        "what_zh": "封闭的胶囊"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "flat roofs on top",
+        "what_zh": "平顶"
+      },
+      {
+        "measure": "cantilever",
+        "min": 0.5,
+        "what": "capsules plugged on at shifts",
+        "what_zh": "胶囊错开插上"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "point",
+    "storeys": 10,
+    "storeys_min": 3,
+    "storeys_max": 20,
+    "size_min": 10,
+    "size_max": 30,
+    "what": "a tower of capsules round cores, three to twenty storeys",
+    "what_zh": "三到二十层、围着核心筒的胶囊塔"
+  },
+  "moves": {
+    "ops": [
+      {
+        "op": "big_holes",
+        "name": "one round window to each capsule",
+        "shape": "round",
+        "size": 1.3,
+        "offset": 1.5,
+        "thickness": 0.3
+      },
+      {
+        "op": "service_towers",
+        "name": "concrete cores",
+        "placement": "ends",
+        "count": 2,
+        "size": 6,
+        "rise": 4
+      },
+      {
+        "op": "stacked_cantilevers",
+        "name": "capsules plugged on at shifts",
+        "mode": "shift",
+        "every": 1,
+        "shift": 1.2
+      }
+    ]
+  }
+}

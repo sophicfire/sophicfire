@@ -1,0 +1,105 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "victorian",
+  "parent": "neutral",
+  "about": {
+    "name": "Victorian",
+    "name_zh": "维多利亚",
+    "period": "1837 - 1901",
+    "region": "Britain, British Empire, North America",
+    "summary": "Eclectic and busy: bay windows, steep gables with decorated bargeboards, polychrome brick, porches and towers, many materials on one house.",
+    "summary_zh": "折衷和热闹：凸窗、带装饰封檐板的陡山墙、彩色砖、门廊和角塔，一栋房子上很多种材料。",
+    "principles": [
+      "Industry makes ornament cheap: mass-produced brick, iron, cast and turned timber decoration everywhere.",
+      "Picturesque asymmetry: projecting bays, gables of different sizes, towers on corners.",
+      "Rich colour: red and yellow brick in bands, painted timber, coloured tiles.",
+      "Revivals mixed freely: Gothic, Italianate, Tudor details on the same street."
+    ],
+    "architects": ["Alfred Waterhouse", "William Burges", "Richard Norman Shaw", "Frank Furness"],
+    "keywords": [
+      "victorian",
+      "bay window",
+      "polychrome brick",
+      "gingerbread",
+      "bargeboard",
+      "terrace house",
+      "painted lady",
+      "维多利亚",
+      "凸窗",
+      "彩色砖",
+      "联排"
+    ],
+    "related": ["gothic-revival", "queen-anne", "second-empire"],
+    "works": [
+      {
+        "name": "Natural History Museum",
+        "year": "1873-1881",
+        "place": "London, England",
+        "features": ["Romanesque-inspired front faced in coloured terracotta", "twin towers on the axis"]
+      },
+      {
+        "name": "Painted Ladies (Alamo Square)",
+        "year": "1892-1896",
+        "place": "San Francisco, USA",
+        "features": ["a row of timber houses with gables and bay windows", "bright multi-colour paint"],
+        "overrides": {"materials": {"wall": {"name": "painted timber", "colour": "#7fa0b4"}}}
+      },
+      {
+        "name": "Cardiff Castle (Burges's interiors and towers)",
+        "year": "1868-1881",
+        "place": "Cardiff, Wales",
+        "features": ["a medieval fantasy of towers and rich colour"]
+      }
+    ],
+    "sources": ["General architectural history surveys and encyclopaedias (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.0,
+    "ground_height": 3.6,
+    "typical_height": 3.3,
+    "top_height": 3.0,
+    "wall": 0.35,
+    "window_shape": 2.0,
+    "ratios": ["2:3", "1:2"]
+  },
+  "composition": {
+    "window_arch": "segmental",
+    "base_storeys": 0,
+    "string_course": true,
+    "cornice": 0.3,
+    "cornice_height": 0.35,
+    "symmetry": false,
+    "vertical_align": true,
+    "window": "punched",
+    "window_ratio": 0.3,
+    "sill": 0.6
+  },
+  "elements": {
+    "balconies": "none",
+    "canopy": 1.5,
+    "list": ["window-surround"],
+    "_gaps": [
+      "bay windows",
+      "decorated bargeboards",
+      "corner turret",
+      "polychrome brick bands",
+      "front porch with turned posts"
+    ]
+  },
+  "roof": {
+    "edge": "gutter",
+    "type": "gable",
+    "pitch": 45,
+    "overhang": 0.5,
+    "fascia": 0.3
+  },
+  "materials": {
+    "wall": {"name": "red brick", "colour": "#9a4632"},
+    "base": {"name": "blue engineering brick", "colour": "#3f4550"},
+    "trim": {"name": "yellow brick and stone", "colour": "#d9c38f"},
+    "frame": {"name": "painted timber", "colour": "#e9e5da"},
+    "roof": {"name": "slate with crested ridge", "colour": "#454b50"},
+    "canopy": {"name": "iron and glass", "colour": "#3d4a4c"},
+    "prompt": "Victorian red brick house with bands of yellow brick, steep slate gables, bay windows, gaslight evening"
+  }
+}

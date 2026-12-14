@@ -1,0 +1,137 @@
+{
+  "_note": "Card 49C (docs/commands/batch49_styles.md): a historical or regional style. Principles, architects and works are references only, in our own words; no building's plan or dimensions copied.",
+  "id": "maghreb-courtyard",
+  "parent": "moorish",
+  "about": {
+    "name": "Maghreb courtyard house (riad, dar)",
+    "name_zh": "马格里布庭院",
+    "period": "traditional, medieval to today",
+    "region": "Morocco, Algeria, Tunisia",
+    "summary": "Blank-walled houses on narrow lanes opening onto an inner courtyard garden with a fountain, arcaded galleries, zellige tile and carved cedar inside, a roof terrace above.",
+    "summary_zh": "对窄巷是实墙的房子，里面是带喷泉的内院花园，一圈券廊，马赛克瓷砖和雕花雪松木，上面是屋顶平台。",
+    "principles": [
+      "Privacy and coolness: almost no windows to the street, one bent entrance.",
+      "The courtyard (riad: with garden) is the centre; every room opens onto it through tall doors.",
+      "Arcades on slender columns round the court; zellige dadoes, carved plaster, painted cedar.",
+      "Flat roofs used as terraces; walls in ochre, pink or white lime (tadelakt inside)."
+    ],
+    "architects": [],
+    "keywords": [
+      "maghreb",
+      "riad",
+      "dar",
+      "morocco",
+      "marrakech",
+      "fez",
+      "medina",
+      "zellige",
+      "tadelakt",
+      "马格里布",
+      "摩洛哥",
+      "里亚德",
+      "马拉喀什",
+      "非斯"
+    ],
+    "related": ["moorish", "mediterranean", "african-earth", "aiwang"],
+    "works": [
+      {
+        "name": "Ben Youssef Madrasa",
+        "year": "1564-1565",
+        "place": "Marrakech, Morocco",
+        "features": ["a courtyard with a long pool", "zellige, carved stucco and cedar on every wall"]
+      },
+      {
+        "name": "Dar Batha",
+        "year": "late 19th century",
+        "place": "Fez, Morocco",
+        "features": ["a palace round an Andalusian garden court"]
+      },
+      {
+        "name": "Ksar of Ait Benhaddou",
+        "year": "17th century onward",
+        "place": "Ouarzazate, Morocco",
+        "features": ["earth houses and towers climbing a hill", "decorated tops of the corner towers"]
+      }
+    ],
+    "sources": ["General surveys of Islamic and North African architecture (principles only, in our own words)."]
+  },
+  "proportion": {
+    "bay": 3.2,
+    "ground_height": 3.8,
+    "typical_height": 3.4,
+    "top_height": 3.4,
+    "wall": 0.6
+  },
+  "plan": {
+    "type": "courtyard",
+    "courtyard_depth": 7
+  },
+  "composition": {
+    "window": "punched",
+    "window_ratio": 0.05,
+    "sill": 1.8
+  },
+  "elements": {
+    "list": ["horseshoe-arcade", "mashrabiya"],
+    "_gaps": ["arcades round the courtyard side only", "bent entrance", "zellige and carved cedar"]
+  },
+  "roof": {
+    "type": "flat",
+    "parapet": 1.0
+  },
+  "materials": {
+    "wall": {"name": "pink-ochre lime plaster", "colour": "#d39a77"},
+    "base": {"name": "plaster", "colour": "#c98f6d"},
+    "trim": {"name": "green glazed tile", "colour": "#2f6b52"},
+    "roof": {"name": "roof terrace paving", "colour": "#cf9a78"},
+    "frame": {"name": "carved cedar", "colour": "#6a4630"},
+    "prompt": "Marrakech riad, pink-ochre walls, courtyard with orange trees and a fountain, zellige tiles, carved cedar, filtered light"
+  },
+  "recognition": {
+    "criteria": [
+      {
+        "measure": "court_gallery",
+        "min": 4,
+        "what": "an arcade round the court",
+        "what_zh": "院子四周一圈廊"
+      },
+      {
+        "measure": "storeys",
+        "min": 2,
+        "what": "two or three storeys",
+        "what_zh": "两三层"
+      },
+      {
+        "measure": "window_ratio",
+        "max": 0.1,
+        "what": "blank walls outside",
+        "what_zh": "外墙是实的"
+      },
+      {
+        "measure": "roof_pitch",
+        "max": 3,
+        "what": "a roof terrace",
+        "what_zh": "屋顶平台"
+      },
+      {
+        "measure": "court_depth",
+        "min": 0.4,
+        "what": "a court deeper than it is wide",
+        "what_zh": "院子高过宽"
+      }
+    ]
+  },
+  "typology": {
+    "plan": "gallery",
+    "storeys": 2,
+    "storeys_min": 2,
+    "storeys_max": 3,
+    "court_share": 0.2,
+    "ring_depth": 5,
+    "gallery": 2.0,
+    "size_min": 12,
+    "size_max": 25,
+    "what": "two or three storeys of blank walls round an arcaded court",
+    "what_zh": "两三层的实墙围着带拱廊的院子"
+  }
+}

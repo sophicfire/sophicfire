@@ -1,0 +1,13 @@
+{
+ "id": "tadao-ando",
+ "hash": "1508f008d7e054de",
+ "name": "Tadao Ando",
+ "name_zh": "安藤忠雄",
+ "mass": "slab",
+ "made": true,
+ "passed": 5,
+ "total": 5,
+ "misses": [],
+ "fit": "style_fit tadao-ando: 5 of 5 pass\n  pass wall_beyond_mass 5 (at least 1) - bare concrete wall plates run on past the box\n  pass window_ratio 0.0661 (at most 0.2) - closed to the street: little glass\n  pass slit_share 1 (at least 0.3) - light comes in through long slits\n  pass roof_pitch 0 (at most 3) - a flat concrete top\n  pass court_share 0.112 (at least 0.08) - an open court held inside the walls\n",
+ "seconds": 0.01
+}
