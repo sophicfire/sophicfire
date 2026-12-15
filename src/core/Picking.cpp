@@ -1230,7 +1230,32 @@ std::vector<ON_3dPoint> textBoxOf(const Document& doc, const ON_Geometry& g)
     return {c - px - py, c + px - py, c + px + py, c - px + py, c - px - py};
 }
 
+namespace {
+thread_local std::map<const ON_Geometry*, std::vector<std::vector<ON_3dPoint>>>* wireMemo = nullptr;
+thread_local int wireMemoHolds = 0;
+std::vector<std::vector<ON_3dPoint>> wireframeWorkedOut(const ON_Geometry& g);
+}  // namespace
+
+WireframeMemo::WireframeMemo()
+{
+    if (wireMemoHolds++ == 0) wireMemo = new std::map<const ON_Geometry*, std::vector<std::vector<ON_3dPoint>>>();
+}
+
+WireframeMemo::~WireframeMemo()
+{
+    if (--wireMemoHolds == 0) delete wireMemo, wireMemo = nullptr;
+}
+
 std::vector<std::vector<ON_3dPoint>> wireframe(const ON_Geometry& g)
+{
+    if (!wireMemo) return wireframeWorkedOut(g);
+    auto it = wireMemo->find(&g);
+    if (it == wireMemo->end()) it = wireMemo->emplace(&g, wireframeWorkedOut(g)).first;
+    return it->second;
+}
+
+namespace {
+std::vector<std::vector<ON_3dPoint>> wireframeWorkedOut(const ON_Geometry& g)
 {
     if (const auto* pt = ON_Point::Cast(&g)) return {{pt->point}};
     if (const auto* dot = ON_TextDot::Cast(&g)) return {{dot->CenterPoint()}};
@@ -1253,6 +1278,7 @@ std::vector<std::vector<ON_3dPoint>> wireframe(const ON_Geometry& g)
     }
     return out;
 }
+}  // namespace
 
 PointRef pickControlPoint(const Document& doc, const Projector& project, const ON_2dPoint& cursor, double tolerance)
 {
@@ -1361,7 +1387,11 @@ std::vector<ObjectId> pickAll(const Document& doc, const Projector& project, con
         // drawing's thousands of instances were each taken apart and projected at every click and hover).
         if (const auto* ref = ON_InstanceRef::Cast(o.geometry.get())) {
             if (boxMissesCursor(project, ref->m_bbox, cursor, tolerance + 2)) continue;
-        } else if (ON_Curve::Cast(o.geometry.get()) || ON_Hatch::Cast(o.geometry.get())) {
+        } else if (!ON_Text::Cast(o.geometry.get()) && !ON_Leader::Cast(o.geometry.get()) &&
+                   !ON_Annotation::Cast(o.geometry.get())) {
+            // 2026-12-15: every other kind too (solids, surfaces, meshes, SubDs): its wireframe lies in its box. A bridge
+            // of 7770 solids had each one's edges evaluated and projected at every pick (Markup's save took 34 s). Words
+            // are drawn beyond their geometry's box, so they are always looked at.
             if (boxMissesCursor(project, o.geometry->BoundingBox(), cursor, tolerance + 2)) continue;
         }
         double d = ON_DBL_MAX;
@@ -1554,6 +1584,11 @@ ObjectId pickFace(const Document& doc, const Projector& project, const std::func
             blockParts = blockPieces(doc, o);
             for (const BlockPiece& bp : blockParts) parts.emplace_back(bp.geometry, &bp.xf);
         } else {
+            // 2026-12-15: an object whose box, seen from here, misses the cursor has no face under it (each one's display
+            // mesh was projected whole at every pick: a million points for a 7770-solid bridge).
+            if (!ON_Text::Cast(o.geometry.get()) && !ON_Annotation::Cast(o.geometry.get()) &&
+                boxMissesCursor(project, o.geometry->BoundingBox(), cursor, 2))
+                continue;
             parts.emplace_back(o.geometry, nullptr);
         }
         for (const auto& [geometry, xf] : parts) {

@@ -1,6 +1,6 @@
 {
  "id": "qilou",
- "hash": "884f40c55685cf0d",
+ "hash": "3e67dc056697f42b",
  "name": "Qilou (arcaded shophouses)",
  "name_zh": "骑楼",
  "mass": "slab",
@@ -8,8 +8,8 @@
  "passed": 3,
  "total": 4,
  "misses": [
-  "window_tall: 1.28, needs at least 1.5 (0.217 short)"
+  "window_tall: 1.25, needs at least 1.5 (0.254 short)"
  ],
- "fit": "style_fit qilou: 3 of 4 pass\n  pass columns 24 (at least 4) - arcade columns along the street\n  pass storeys 3 (at least 2, at most 4) - two to four storeys\n  FAIL window_tall 1.28 (at least 1.5) - tall upper windows; 1.28, needs at least 1.5 (0.217 short)\n  pass roof_pitch 0 (at most 3) - flat roofs behind parapets\n",
- "seconds": 0
+ "fit": "style_fit qilou: 3 of 4 pass\n  pass columns 24 (at least 4) - arcade columns along the street\n  pass storeys 3 (at least 2, at most 4) - two to four storeys\n  FAIL window_tall 1.25 (at least 1.5) - tall upper windows; 1.25, needs at least 1.5 (0.254 short)\n  pass roof_pitch 0 (at most 3) - flat roofs behind parapets\n",
+ "seconds": 0.01
 }

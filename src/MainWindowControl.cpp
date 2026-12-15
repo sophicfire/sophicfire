@@ -38,6 +38,7 @@
 #include <QSlider>
 #include <QSpinBox>
 
+#include "core/File3dm.h"
 #include "McpLikeness.h"  // card LIKE
 #include "McpStructure.h"  // card 39L
 #include "CommandButton.h"
@@ -600,6 +601,11 @@ QJsonObject MainWindow::handleControl(const QJsonObject& req)
 QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
 {
     const QString cmd = req.value(QStringLiteral("cmd")).toString();
+    struct Lap {  // DNURBS_IO_TIMING: a run request's start and end among the file stages
+        bool on;
+        explicit Lap(bool o) : on(o) { if (on) dn::ioLap("control: run asked"); }
+        ~Lap() { if (on) dn::ioLap("control: run answered"); }
+    } lap(cmd == u"run");
     // Acting while the user runs a command of their own would get in their way: not done.
     static const QStringList acting = {QStringLiteral("click"), QStringLiteral("tab"), QStringLiteral("menu"), QStringLiteral("type"),
                                        QStringLiteral("key"), QStringLiteral("view"), QStringLiteral("press"), QStringLiteral("set"),

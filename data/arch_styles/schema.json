@@ -193,6 +193,7 @@
       "colonnade": {"type": "enum", "values": ["none", "entrance", "front", "all", "court"], "what": "columns standing out of the wall: a portico, the entrance front, round the ground storey, or a gallery round each court (card 65C)"},
       "colonnade_depth": {"type": "number", "min": 0.5, "max": 8},
       "colonnade_storeys": {"type": "integer", "min": 1, "max": 4},
+      "colonnade_under": {"type": "boolean", "what": "front colonnade only: the storeys above run out over it to the columns, the ground storey set back behind them (an arcade, 骑楼); false: the columns stand out in front"},
       "balcony_rail": {"type": "enum", "values": ["solid", "bars", "lattice"], "what": "card 73C: the balconies' and decks' rails: a solid balustrade, posts and a handrail, or diagonal slats"},
       "balcony_rail_cell": {"type": "number", "min": 0.08, "max": 0.6, "what": "card 73C: a lattice rail's cells (metres; 0.18)"},
       "column": {"type": "number", "min": 0.2, "max": 2, "what": "column diameter (colonnades and pilotis)"},

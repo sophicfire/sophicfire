@@ -388,6 +388,7 @@ struct Resolved {
     double hg = 0, ht = 0, htop = 0, slab = 0, wall = 0, sill = 0, bay = 0, wwr = 0;
     double coreShare = 0, coreSpacing = 0, balconyDepth = 0, canopyDepth = 0, setbackDepth = 0, parapet = 0;
     int setbackFrom = -1;  // first storey stepped back (-1: none)
+    double arcadeSetback = 0;  // a front colonnade under storeys (骑楼): the ground storeys set back this far behind it
     bool detailed = true;
     // Card 49A: the style's facade composition (all off without one).
     bool symmetry = false, align = false;
@@ -2115,10 +2116,13 @@ void styleExtras(Building& B, const Rules& rules, const Resolved& r, const Store
             const double l = len(d);
             if (!(l > eps) || bays < 1) return;
             const ON_2dVector u = d / l, out(u.y, -u.x);
-            const Pt a0 = p + u * from + out * depth, a1 = p + u * to + out * depth;
+            // Under storeys (r.arcadeSetback): the columns on the building line, their faces flush with the walls above.
+            const bool under = r.arcadeSetback > 0 && col == "front";
+            const double off = under ? -cs * 0.5 : depth;
+            const Pt a0 = p + u * from + out * off, a1 = p + u * to + out * off;
             // Card 49B: a portico of the style's order (its entablature round three sides, a pediment over a portico or a
             // short front); the 49A columns and beam otherwise.
-            const bool styledPortico = r.sty && r.sty->order &&
+            const bool styledPortico = !under && r.sty && r.sty->order &&
                                        styled::portico(K, *r.sty, p, q, from, to, depth, zb, h - r.slab, col == "entrance" || to - from < 20 * m);
             if (!styledPortico && !arcade(a0, a1, bays, zb, zb + colH + 0.55 * m, cs * 1.1)) {
                 for (int j = 0; j <= bays; ++j) addColumn(cols, a0 + (a1 - a0) * (double(j) / bays), zb, colH, cs, FaceInfo{});
@@ -2127,7 +2131,8 @@ void styleExtras(Building& B, const Rules& rules, const Resolved& r, const Store
             // The floor under it (from the wall line out past the columns) and a roof slab over a portico.
             ON_Plane pl(P3(p + u * from, s.z), ON_3dVector(u.x, u.y, 0), ON_3dVector(out.x, out.y, 0));
             const double ext = cs * 0.6, w = to - from;
-            floor.addPrism(pl, {Pt(-ext, 0), Pt(w + ext, 0), Pt(w + ext, depth + ext), Pt(-ext, depth + ext)}, {}, ON_3dVector(0, 0, r.slab), FaceInfo{});
+            if (under) floor.addPrism(pl, {Pt(0, -depth), Pt(w, -depth), Pt(w, 0), Pt(0, 0)}, {}, ON_3dVector(0, 0, r.slab), FaceInfo{});
+            else floor.addPrism(pl, {Pt(-ext, 0), Pt(w + ext, 0), Pt(w + ext, depth + ext), Pt(-ext, depth + ext)}, {}, ON_3dVector(0, 0, r.slab), FaceInfo{});
             if (col == "entrance" && !styledPortico) {
                 ON_Plane top(P3(p + u * from, zb + colH + 0.55 * m), ON_3dVector(u.x, u.y, 0), ON_3dVector(out.x, out.y, 0));
                 beams.addPrism(top, {Pt(-ext, 0), Pt(w + ext, 0), Pt(w + ext, depth + ext), Pt(-ext, depth + ext)}, {}, ON_3dVector(0, 0, 0.3 * m), FaceInfo{});
@@ -2239,6 +2244,7 @@ void styleExtras(Building& B, const Rules& rules, const Resolved& r, const Store
                     rp.wallTop = zb + colH + 0.25 * m;
                     // Card 49B: on the bracket sets: the roof passes over the eave purlin just above it.
                     if (gal.ok) rp.fascia = std::max(0.15 * m, 12 * gal.fen), rp.wallTop = gal.top + rp.fascia - eaveOut * std::tan(rp.pitch * ON_PI / 180);
+                    if (gal.ok) styled::cornerLift(*r.sty, rp, gal.fen);
                     for (size_t e = 0; e < hole.size(); ++e) rp.gableEdges.push_back(int(skirt.outer.size() + e));
                     roof::Result rr = roof::build({skirt.outer, hole}, rp, std::max(1e-6 * m, eps));
                     if (gal.ok && rr.ok) styled::roofDress(K, *r.sty, rr, gal.fen, rp.pitch, rp.fascia, true);
@@ -3364,6 +3370,32 @@ Building buildRules(const Input& in, const Rules& rules, double tol)
         }
     }
     if (sp.entrance >= 0) entranceEdge = sp.entrance;  // card 65F: the recessed entrance's back wall
+    // A front colonnade with storeys over it (an arcade, 骑楼): the floors above run out to the columns, so the walk is
+    // under the building. The colonnade's storeys are set back on the entrance side by its depth, the columns stand on
+    // the building line (the user saw qilou columns 3 m out in front of the shops with nothing over them). Only when the
+    // style says so (elements.colonnade_under): a portico or a porch still stands out in front.
+    if (rules.colonnadeUnder && lower(rules.colonnade) == "front" && entranceEdge >= 0 && size_t(entranceEdge) < B.storeys[0].plan.outer.size()) {
+        const int k = std::clamp(rules.colonnadeStoreys, 1, std::max(1, n));
+        const double depth = std::clamp(rules.colonnadeDepth, 0.5, 8.0) * m;
+        if (n > k) {
+            const Region g0 = B.storeys[0].plan;
+            size_t nd = g0.outer.size();
+            for (const Ring& h : g0.holes) nd += h.size();
+            std::vector<double> dist(nd, 0.0);
+            dist[size_t(entranceEdge)] = depth;
+            const Region in0 = shrunkBySides(g0, dist, eps);
+            // Only when the plan keeps its edges (the columns' line is the entrance edge) and enough is left.
+            if (in0.outer.size() == g0.outer.size() && in0.area() > 0.4 * g0.area() && in0.area() < g0.area() - 1e-6 * m * m) {
+                for (int i = 0; i < k && i < n; ++i) {
+                    Storey& s = B.storeys[size_t(i)];
+                    if (i > 0 && !samePlan(s.plan, g0)) continue;
+                    s.plan = in0;
+                    s.area = s.plan.area();
+                }
+                r.arcadeSetback = depth;
+            }
+        }
+    }
     // Card 59C: on a mass, the entrance's facade (counted round storey 0's band): the longest wall-like outer one facing
     // the street (or most south).
     int entranceFacade = -1;
@@ -4421,6 +4453,7 @@ Building buildRules(const Input& in, const Rules& rules, double tol)
             if (r.sty && r.sty->chinese()) {
                 fen = parts::fenMetres(parts::gradeForColumn(std::clamp(rules.columnSize, 0.2, 2.0))) * m;
                 if (r.sty->bracket) p.wallTop += styled::bracketRing(K, *r.sty, roofPlan, ztop, r.bay, fen, r.wall);
+                styled::cornerLift(*r.sty, p, fen);  // the eaves' corners turned up in the roof itself
             }
             std::vector<std::vector<ON_2dPoint>> loops{roofPlan.outer};
             for (const Ring& h : roofPlan.holes) loops.push_back(h);

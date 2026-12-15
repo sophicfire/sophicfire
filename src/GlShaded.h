@@ -153,6 +153,7 @@ public:
     // draw() did: draw calls made, instanced batches among them, and the items those batches drew.
     struct DrawStats {
         int calls = 0, batches = 0, instanced = 0;
+        int merged = 0, mergedItems = 0;  // 2026-12-15: merged buffers drawn, and the items in them
     };
     const DrawStats& lastStats() const { return m_stats; }
     // Off: every item on its own (DNURBS_NO_INSTANCING=1 too), to compare.
@@ -182,6 +183,14 @@ private:
         int count = 0;
     };
     std::vector<EdgeCache> m_edgeCache;  // frame edges of the last few sets of faces, the most recent first
+    // 2026-12-15: plain items (not moved, opaque, no frame, a mesh of no more than some thousands of points) merged into
+    // a few buffers on the card, each holding a few hundred items' faces with their colours, so a model of thousands of
+    // separate solids draws in tens of calls, not thousands (a bridge of 7770 solids: 7770 calls, 16 ms a frame). A
+    // merged buffer is found again by what it holds; one whose items changed (a colour on selecting, an object edited)
+    // is made again, and one not drawn for a while let go.
+    struct Merged;
+    std::map<std::uint64_t, std::unique_ptr<Merged>> m_merged;
+    std::uint64_t m_drawNumber = 0;
     QOpenGLBuffer m_instances{QOpenGLBuffer::VertexBuffer};  // card 77K: each instance's matrix and colour, rewritten per batch
     DrawStats m_stats;
 };

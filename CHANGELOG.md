@@ -7,6 +7,30 @@ Each stable release of Sophicfire has a section here, in Chinese and English; th
 `tools/release/notes.py` (`docs/commands/release.md`). Semantic versioning: fixes raise the third number, new features
 the second, changes that break files or plug-ins the first.
 
+## 0.1.1 - 2026-12-16
+
+### 中文
+
+大模型下快了很多，修了影子和两种建筑风格。
+
+- **大模型更快：** 拿一个约 7800 个实体的模型测：隐藏 24 秒 → 0.04 秒，取消隐藏 69 秒 → 0.15 秒；旋转视图时画面的绘制时间从每帧 16 毫秒降到 1.3 毫秒；打开 13 秒 → 5 秒，保存 5 秒 → 0.6 秒。大场景里点选和鼠标悬停也更快。
+- **Markup 更快：** 保存标注从约 40 秒降到不到 2 秒，模型在后台一起存下。
+- **影子：** 太阳低时，地面上的影子不再被一条直线切掉。
+- **中式屋檐：** 翼角由屋面本身起翘，不再是转角处一块平板；瓦垄在各段之间对齐。
+- **骑楼：** 上层楼压在柱廊上，廊下是有顶的走道。
+
+### English
+
+Much faster with large models; shadows and two architectural styles fixed.
+
+- **Large models:** measured on a model of about 7,800 solids: Hide 24 s → 0.04 s, Show 69 s → 0.15 s; drawing a frame while
+  orbiting 16 ms → 1.3 ms; opening 13 s → 5 s, saving 5 s → 0.6 s. Picking and hovering in large scenes are quicker too.
+- **Markup:** saving a markup takes under 2 s instead of about 40 s; the model is saved with it in the background.
+- **Shadows:** with a low sun, the shadows on the ground are no longer cut off by a straight line.
+- **Chinese eaves:** the corners turn up in the roof itself, not as a flat plate at the corner; tile rows line up across
+  the roof's parts.
+- **Qilou (arcade shophouse):** the upper floors run out over the arcade on its columns, with a covered walkway beneath.
+
 ## 0.1.0 - 2026-12-14
 
 ### 中文

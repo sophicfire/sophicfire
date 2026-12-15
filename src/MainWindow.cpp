@@ -48,6 +48,8 @@
 #include "core/DwgConvert.h"  // card DWG-A
 #include "core/FileOps.h"
 #include "DwgConverter.h"
+#include <QPointer>
+#include <thread>
 #include <QDesktopServices>
 #include <QPushButton>
 #include <QScreen>
@@ -2976,6 +2978,7 @@ bool MainWindow::openFile(const QString& path)
     const bool ok = dn::read3dm(m_doc, path.toStdString(), &error, &skipped, &invalid);
     m_loading = false;
     flushLoadRefresh();
+    dn::ioLap("open: window told");
     if (!ok) {
         alert(QStringLiteral("openFailed"), qtr("Could not open %1: %2").arg(path, QString::fromStdString(error)));
         return false;
@@ -2987,6 +2990,14 @@ bool MainWindow::openFile(const QString& path)
         recent::add(path);
     }
     dn::setDisplayPrecision(m_doc.docExtras().mesh);  // card document_settings: the file's display mesh
+    {
+        // 2026-12-16: the shown solids' display meshes made now on every core (the first picture made them one by one).
+        std::vector<std::shared_ptr<const ON_Geometry>> shown;
+        for (const dn::Object& o : m_doc.objects())
+            if (!o.meshPrecision && m_doc.isVisible(o)) shown.push_back(o.geometry);
+        dn::prepareDisplayMeshes(shown);
+        dn::ioLap("open: display meshes made");
+    }
     locationToShadows();
     setCurrentFile(path);
     restoreViewportCameras();  // docs/commands/camera_views.md
@@ -2998,6 +3009,7 @@ bool MainWindow::openFile(const QString& path)
     if (const std::string kept = dn::notShownSummary(m_doc); !kept.empty()) say(QString::fromStdString(kept));
     namedPanelsFileOpened(path);  // its notes, the file watched (docs/commands/panels_named.md)
     nodesFileOpened();  // its node graph (docs/commands/nodes.md)
+    dn::ioLap("open: the rest");
     return true;
 }
 
@@ -3182,6 +3194,7 @@ bool MainWindow::runOpenTyped(const QString& name, const QString& rest)
             say(qtr("Open: %1 is open already, in its own window.").arg(path));
             return true;
         }
+    dn::ioLap("open: typed");
     if (isBlank()) {
         if (m_runner.active()) m_runner.input(dn::Input::escape());
         openFile(path);
@@ -4600,7 +4613,7 @@ QString MainWindow::benchOrbitText(int frames, bool turnBack)
                                  frames, total / frames, vp->m_frames, t[0] / frames, t[1] / frames, t[2] / frames, t[3] / frames, t[4] / frames, t[5] / frames);
         // Card 77K: how the shaded faces were drawn (instanced batches: a cloner's clones in one draw).
         const auto& st = vp->m_shadedStats;
-        out += QString::asprintf("; shaded draw calls %d (%d instanced in %d batches)", st.calls, st.instanced, st.batches);
+        out += QString::asprintf("; shaded draw calls %d (%d instanced in %d batches, %d merged in %d)", st.calls, st.instanced, st.batches, st.mergedItems, st.merged);
         if (turnBack) {  // the view as it was (the control channel's "bench" leaves the user's view alone)
             vp->orbit(-3.0 * frames, 0);
             vp->update();
@@ -4892,21 +4905,43 @@ void MainWindow::saveMarkup(const QString& dirIn)
         for (const QPointF& q : pts) s.points.push_back(ON_2dPoint(q.x() - origin.x(), q.y() - origin.y()));
         r.strokes.push_back(std::move(s));
     }
-    const std::string problem = dn::writeMarkup(m_doc, r, dir.toStdString());
+    // 2026-12-15 (the user: Markup still slow): the notes and pictures first, then the model written off the main thread
+    // from a copy of the document (its geometry shared, never changed once added), so the window is free at once; a
+    // large model took seconds. Written to a temporary name and renamed when whole.
+    const std::string problem = dn::writeMarkup(m_doc, r, dir.toStdString(), false);
     if (!problem.empty()) {
         say(qtr("Markup: not saved: %1", QString::fromStdString(problem)));
         return;
     }
     m_markup->picture().save(QDir(dir).filePath(QStringLiteral("原图.png")));  // i18n: not shown
     m_markup->annotated().save(QDir(dir).filePath(QStringLiteral("标注.png")));  // i18n: not shown
-    // A very large model: kept only if wanted.
     const QString model = QDir(dir).filePath(QStringLiteral("模型.3dm"));  // i18n: not shown
-    const qint64 mb = QFileInfo(model).size() / (1024 * 1024);
-    if (mb > 200 && dirIn.isEmpty() &&
-        QMessageBox::question(this, QStringLiteral("Markup"), qtr("The model file is %1 MB; keep it with the markup?", mb)) != QMessageBox::Yes) {
-        QFile::remove(model);
-        say(qtr("Markup: the model file was not kept (%1 MB).", mb));
-    }
+    const bool ask = dirIn.isEmpty();
+    auto copy = std::make_shared<const dn::Document>(m_doc);
+    QPointer<MainWindow> self(this);
+    std::thread([copy, model, ask, self] {
+        const QString part = model + QStringLiteral(".part");
+        std::string error;
+        bool ok = dn::write3dm(*copy, part.toStdString(), &error);
+        ok = ok && (QFile::remove(model), QFile::rename(part, model));
+        if (!ok) QFile::remove(part);
+        QMetaObject::invokeMethod(qApp, [self, model, ok, ask, error] {
+            if (!self) return;
+            if (!ok) {
+                self->say(qtr("Markup: the model could not be saved with it: %1", QString::fromStdString(error)));
+                return;
+            }
+            // A very large model: kept only if wanted.
+            const qint64 mb = QFileInfo(model).size() / (1024 * 1024);
+            if (mb > 200 && ask &&
+                QMessageBox::question(self, QStringLiteral("Markup"), qtr("The model file is %1 MB; keep it with the markup?", mb)) != QMessageBox::Yes) {
+                QFile::remove(model);
+                self->say(qtr("Markup: the model file was not kept (%1 MB).", mb));
+                return;
+            }
+            self->say(qtr("Markup: the model saved with it (%1 MB).", mb));
+        });
+    }).detach();
     say(qtr("Markup: saved to %1", QDir::toNativeSeparators(dir)));
     closeMarkup();
 }

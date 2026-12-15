@@ -12438,6 +12438,14 @@ Right click: Boolean=Auto or None, what happens when a solid&apos;s face is push
         <translation>Markup：已保存到 %1</translation>
     </message>
     <message>
+        <source>Markup: the model could not be saved with it: %1</source>
+        <translation>Markup：模型没能一起存下：%1</translation>
+    </message>
+    <message>
+        <source>Markup: the model saved with it (%1 MB).</source>
+        <translation>Markup：模型已一起存下（%1 MB）。</translation>
+    </message>
+    <message>
         <source>Markup: the model file was not kept (%1 MB).</source>
         <translation>Markup：模型文件没有留（%1 MB）。</translation>
     </message>

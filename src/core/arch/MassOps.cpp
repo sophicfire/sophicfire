@@ -204,6 +204,8 @@ MassPlan massPlan(const Rules& rules, const Region& base, double m, double eps, 
     return mp;
 }
 
+Region shrunkBySides(const Region& g, const std::vector<double>& dist, double eps) { return shrunk(g, dist, eps); }
+
 void MassPlan::storeyPlan(int i, int n, Region& plan) const
 {
     if (i < open && n > open) {

@@ -97,6 +97,11 @@ MeshSettings displaySettings(const ON_Geometry& g, const DisplayPrecision& p);
 // once in a document). Null for geometry that has no faces.
 // The display mesh of a surface, polysurface or mesh object, made once per geometry (null for others).
 std::shared_ptr<const DisplayMesh> cachedMesh(const std::shared_ptr<const ON_Geometry>& g);
+// 2026-12-16: the display meshes of these surfaces and polysurfaces made now, on every core at once, and kept as
+// cachedMesh keeps them (those kept already are passed over). A model just opened: its first picture meshed thousands of
+// solids one after the other (a 7770-solid bridge: 11 s). Each geometry is meshed by one thread only; call it while
+// nothing else reads them.
+void prepareDisplayMeshes(const std::vector<std::shared_ptr<const ON_Geometry>>& geometry);
 // Batch 20, render_leftovers card (RenderMeshProperties): a surface or polysurface at its object's own precision (null
 // `own`: the file's, as above); made once per geometry and precision. Meshes and SubDs: as above.
 std::shared_ptr<const DisplayMesh> cachedMesh(const std::shared_ptr<const ON_Geometry>& g, const DisplayPrecision* own);

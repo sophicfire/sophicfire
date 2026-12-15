@@ -328,6 +328,7 @@ void toRules(const Json& style, building::Rules& r, const std::function<bool(con
     setNum(nullptr, "elements", "colonnade_depth", r.colonnadeDepth);
     setNum(nullptr, "elements", "column", r.columnSize);
     setInt(nullptr, "elements", "colonnade_storeys", r.colonnadeStoreys);
+    setFlag("elements", "colonnade_under", r.colonnadeUnder);
     // Card 49B: the component names (StylePlace resolves them).
     if (const Json* l = field("elements", "list"); l && l->isArray()) {
         r.elements.clear();

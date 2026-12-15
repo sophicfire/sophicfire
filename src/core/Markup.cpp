@@ -466,8 +466,22 @@ MarkupResolved resolveMarkup(const Document& doc, const MarkupView& view, const 
         // What it goes round: the share of each object's drawn points inside it, and what lies under its middle.
         std::vector<MarkupTarget> found;
         const MarkupPoint centre = markupPointAt(doc, view, middle);
+        double px0 = ON_DBL_MAX, py0 = ON_DBL_MAX, px1 = -ON_DBL_MAX, py1 = -ON_DBL_MAX;
+        for (const auto& p : pts) px0 = std::min(px0, p.x), py0 = std::min(py0, p.y), px1 = std::max(px1, p.x), py1 = std::max(py1, p.y);
         for (const Object& o : doc.objects()) {
             if (!shown(doc, o)) continue;
+            if (o.id != centre.object) {
+                // 2026-12-15: an object whose box, seen from here, lies wholly off the mark's has no point inside it.
+                const ON_BoundingBox bb = o.geometry->BoundingBox();
+                double x0 = ON_DBL_MAX, y0 = ON_DBL_MAX, x1 = -ON_DBL_MAX, y1 = -ON_DBL_MAX;
+                bool known = bb.IsValid();
+                for (int i = 0; i < 8 && known; ++i) {
+                    const ON_2dPoint q = view.project(bb.Corner(i & 1, (i >> 1) & 1, (i >> 2) & 1));
+                    known = std::isfinite(q.x) && std::isfinite(q.y);
+                    x0 = std::min(x0, q.x), y0 = std::min(y0, q.y), x1 = std::max(x1, q.x), y1 = std::max(y1, q.y);
+                }
+                if (known && (x1 < px0 || x0 > px1 || y1 < py0 || y0 > py1)) continue;
+            }
             int in = 0, all = 0;
             for (const ON_3dPoint& p : drawnPoints(*o.geometry)) {
                 const ON_2dPoint s = view.project(p);
@@ -516,6 +530,7 @@ MarkupResolved resolveMarkup(const Document& doc, const MarkupView& view, const 
 
 std::vector<MarkupMark> resolveMarks(const Document& doc, const MarkupRecord& r)
 {
+    const WireframeMemo memo;  // each object's wireframe worked out once for all the picks below
     // Strokes that share a number are one mark; a stroke without one is a mark of its own.
     std::vector<MarkupMark> marks;
     int next = 1;
@@ -666,7 +681,7 @@ std::vector<MarkupMark> resolveMarks(const Document& doc, const MarkupRecord& r)
     return marks;
 }
 
-std::string markupJson(const Document& doc, const MarkupRecord& r)
+std::string markupJson(const Document& doc, const MarkupRecord& r, const std::vector<MarkupMark>* resolved)
 {
     std::string s = "{\n";
     s += "  \"note\": " + quoted(r.note) + ",\n";
@@ -700,7 +715,7 @@ std::string markupJson(const Document& doc, const MarkupRecord& r)
         first = false;
     }
     s += "},\n  \"marks\": [\n";
-    const auto marks = resolveMarks(doc, r);
+    const std::vector<MarkupMark> marks = resolved ? *resolved : resolveMarks(doc, r);
     auto targetsJson = [](const std::vector<MarkupTarget>& ts) {
         std::string out = "[";
         for (size_t k = 0; k < ts.size(); ++k) {
@@ -742,7 +757,7 @@ std::string markupJson(const Document& doc, const MarkupRecord& r)
     return s;
 }
 
-std::string markupText(const Document& doc, const MarkupRecord& r)
+std::string markupText(const Document& doc, const MarkupRecord& r, const std::vector<MarkupMark>* resolved)
 {
     std::string s = "# 问题标注 " + r.created + "\n\n";
     s += "**说明：** " + (r.note.empty() ? std::string("（没写）") : r.note) + "\n\n";
@@ -751,7 +766,7 @@ std::string markupText(const Document& doc, const MarkupRecord& r)
     if (!r.running.empty()) s += "- 正在运行：" + r.running + "\n";
     s += "- 物体 " + std::to_string(doc.objects().size()) + " 个，选中 " + std::to_string(doc.selected().size()) + " 个\n\n";
     s += "## 标注\n\n";
-    const auto marks = resolveMarks(doc, r);
+    const std::vector<MarkupMark> marks = resolved ? *resolved : resolveMarks(doc, r);
     if (marks.empty()) s += "（没有画）\n";
     auto targetText = [](const MarkupTarget& t) {
         std::string out = "#" + std::to_string(t.id) + " " + t.type;
@@ -819,7 +834,7 @@ std::string markupText(const Document& doc, const MarkupRecord& r)
     return s;
 }
 
-std::string writeMarkup(const Document& doc, const MarkupRecord& r, const std::string& dirUtf8)
+std::string writeMarkup(const Document& doc, const MarkupRecord& r, const std::string& dirUtf8, bool withModel)
 {
     namespace fs = std::filesystem;
     const auto u8 = [](const std::string& t) { return fs::path(std::u8string(t.begin(), t.end())); };
@@ -829,8 +844,10 @@ std::string writeMarkup(const Document& doc, const MarkupRecord& r, const std::s
     if (ec) return "Cannot make the folder " + dirUtf8 + ": " + ec.message();
     std::string error;
     const std::u8string model = (dir / u8("模型.3dm")).u8string();
-    if (!write3dm(doc, std::string(model.begin(), model.end()), &error)) return "The model could not be saved: " + error;
-    for (const auto& [name, text] : {std::pair{"说明.json", markupJson(doc, r)}, std::pair{"说明.md", markupText(doc, r)}}) {
+    if (withModel && !write3dm(doc, std::string(model.begin(), model.end()), &error)) return "The model could not be saved: " + error;
+    // Worked out once for both (each took half of a large model's half-minute save).
+    const std::vector<MarkupMark> marks = resolveMarks(doc, r);
+    for (const auto& [name, text] : {std::pair{"说明.json", markupJson(doc, r, &marks)}, std::pair{"说明.md", markupText(doc, r, &marks)}}) {
         std::ofstream f(dir / u8(name), std::ios::binary);
         f << text;
         if (!f) return std::string("Could not write ") + name;

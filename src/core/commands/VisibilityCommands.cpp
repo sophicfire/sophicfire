@@ -10,6 +10,13 @@ namespace dn {
 namespace {
 std::string objects(size_t n) { return std::to_string(n) + (n == 1 ? " object" : " objects"); }
 Step done(std::string msg) { return {Step::State::Done, {}, std::move(msg)}; }
+// The window told once when the command has changed every object, not once per object: each telling refreshed the
+// gumball and the panels over the whole selection, so hiding 7000 objects took 24 s and showing them 69 s.
+struct Held {
+    Document& d;
+    explicit Held(Document& doc) : d(doc) { d.holdNotify(true); }
+    ~Held() { d.holdNotify(false); }
+};
 }  // namespace
 
 VisibilityCommand::~VisibilityCommand()
@@ -55,6 +62,7 @@ Prompt VisibilityCommand::prompt() const
 Step VisibilityCommand::start(CommandContext& ctx, const std::string& args)
 {
     Document& d = ctx.doc;
+    const Held held(d);
     // Card B-A (docs/commands/buttons_finish.md): "Hide A" hides the objects into set A, "Show A" shows only that set's
     // (the Visibility toolbar's A and C buttons). A set is a letter.
     {
@@ -158,6 +166,7 @@ Step VisibilityCommand::input(CommandContext& ctx, const Input& in)
 Step VisibilityCommand::apply(CommandContext& ctx)
 {
     Document& d = ctx.doc;
+    const Held held(d);
     const std::vector<ObjectId> picked = d.selected();
     switch (m_kind) {
     case Kind::Hide:

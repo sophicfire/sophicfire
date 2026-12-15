@@ -180,7 +180,8 @@ Made bracketSet(Kit& k, double F, int J, const std::string& kind, bool full)
     return m;
 }
 
-int tileRolls(Kit& k, const std::vector<ON_3dPoint>& face, const ON_3dVector& normal0, const ON_3dVector& downhill, double pitch, double r)
+int tileRolls(Kit& k, const std::vector<ON_3dPoint>& face, const ON_3dVector& normal0, const ON_3dVector& downhill, double pitch, double r,
+              bool joined)
 {
     if (face.size() < 3 || !(pitch > 2 * r) || !(r > 0)) return 0;
     ON_3dVector nn = normal0;
@@ -199,7 +200,22 @@ int tileRolls(Kit& k, const std::vector<ON_3dPoint>& face, const ON_3dVector& no
     const Ring2 sec = {{-r, 0}, {r, 0}, {0.75 * r, 0.6 * r}, {0.3 * r, 0.95 * r}, {-0.3 * r, 0.95 * r}, {-0.75 * r, 0.6 * r}};
     int made = 0;
     const size_t n = poly.size();
-    for (double s = s0 + pitch / 2; s < s1 - r; s += pitch) {
+    double first = s0 + pitch / 2;
+    if (joined) {
+        // On the model's grid: a roll where the level position along the eave is a whole number of pitches.
+        ON_3dVector lev(across.x, across.y, 0);
+        const double ll = lev.Length();
+        const double c = ll > 0 ? (across * lev) / ll : 0;
+        if (ll > 0 && c > 0.5) {
+            lev = lev / ll;
+            const double h0 = (o - ON_3dPoint::Origin) * lev;  // the level position of s = 0
+            // s such that h0 + s c = (j + 0.5) pitch, the first at or past s0
+            const double j = std::ceil(((h0 + s0 * c) / pitch) - 0.5);
+            first = ((j + 0.5) * pitch - h0) / c;
+            pitch = pitch / c;
+        }
+    }
+    for (double s = first; s < s1 - (joined ? 0 : r); s += pitch) {
         // Where the line across = s runs inside the face: its crossings with the outline, paired.
         std::vector<double> ts;
         for (size_t i = 0; i < n; ++i) {
@@ -209,8 +225,8 @@ int tileRolls(Kit& k, const std::vector<ON_3dPoint>& face, const ON_3dVector& no
         }
         std::sort(ts.begin(), ts.end());
         for (size_t i = 0; i + 1 < ts.size(); i += 2) {
-            const double t0 = ts[i] + r, t1 = ts[i + 1] - 0.2 * r;
-            if (t1 - t0 < 3 * r) continue;
+            const double t0 = ts[i] + (joined ? 0 : r), t1 = ts[i + 1] - (joined ? 0 : 0.2 * r);
+            if (t1 - t0 < (joined ? 0.3 : 3) * r) continue;
             k.extrude(o + across * s + d * t0, across, nn, sec, {}, d * (t1 - t0));
             ++made;
         }
@@ -247,7 +263,7 @@ void ridge(Kit& k, const ON_3dPoint& a, const ON_3dPoint& b, double w, double h,
 }
 
 void flyingCorner(Kit& k, const ON_3dPoint& c, const ON_3dVector& d1, const ON_3dVector& d2, double reach, double lift, double push, double t,
-                  double pitchDeg, bool full)
+                  double pitchDeg, bool full, bool band)
 {
     // d1, d2: the two eaves' directions arriving at the corner (level). The outward bisector is their sum.
     ON_3dVector a = d1, b = d2;
@@ -291,15 +307,17 @@ void flyingCorner(Kit& k, const ON_3dPoint& c, const ON_3dVector& d1, const ON_3
     }
     const std::string keep = k.group;
     k.group = "tile";
-    loft(k, secs);
-    // The corner beam's end (仔角梁) rising out past the corner, tapering.
+    if (band) loft(k, secs);
+    // The corner beam's end (仔角梁) rising out past the corner, tapering. On a roof turned up by itself: from under the
+    // hip a little way in, out past the lifted corner, its tip curling up.
     k.group = "bracket";
     std::vector<std::vector<ON_3dPoint>> horn;
     const int hn = full ? 6 : 3;
+    const double back = band ? 0.6 * reach : 0.25 * reach, ahead = band ? push * 1.35 : std::max(push, 2.5 * t);
     for (int i = 0; i <= hn; ++i) {
         const double s = double(i) / hn;
-        const double along = -0.6 * reach + (0.6 * reach + push * 1.35) * s;
-        const double z = (along < 0 ? -along * tp * 0.72 : 0) + lift * 1.25 * s * s * s - 0.6 * t;
+        const double along = -back + (back + ahead) * s;
+        const double z = (along < 0 ? -along * tp * (band ? 0.72 : 0.3) : 0) + lift * 1.25 * s * s * s - (band ? 0.6 : 0.9) * t;
         const ON_3dPoint p = c + bis * along + ON_3dVector(0, 0, z);
         const double hw = t * (0.9 - 0.45 * s), hh = t * (1.3 - 0.6 * s);
         const ON_3dVector sd = ON_CrossProduct(ON_3dVector(0, 0, 1), bis);

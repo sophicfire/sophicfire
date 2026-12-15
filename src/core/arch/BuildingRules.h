@@ -195,6 +195,8 @@ struct Rules {
     double colonnadeDepth = 2.0;      // how far out the columns stand
     double columnSize = 0.5;          // their diameter
     int colonnadeStoreys = 1;         // how many storeys high
+    bool colonnadeUnder = false;      // front: the storeys above run out over it to the columns (an arcade, 骑楼), the
+                                      // colonnade's storeys set back by its depth; else the columns stand out in front
     double overhang = -1, fascia = -1;  // pitched roofs (-1: 0.5 and 0.2)
     // Card 49B (docs/commands/style_components.md): the style's components, as its elements.list names them (component
     // type ids or aliases: "ionic", "dougong", "quoins" ...). Building Rules puts the ones it knows into the portico,

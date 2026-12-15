@@ -113,14 +113,19 @@ double bracketReachFen(int jumps);
 
 // Tile rolls on a sloped planar roof face (its outline, counterclockwise seen from above; downhill unit vector): a roll
 // every `pitch` (model units) running down the slope, `r` round. Faces of the rolls made.
-int tileRolls(Kit& k, const std::vector<ON_3dPoint>& face, const ON_3dVector& normal, const ON_3dVector& downhill, double pitch, double r);
+// joined: the face is one strip of a slope cut in pieces (a roof turned up at its corners): the rolls on a grid fixed in
+// the model (level, along the slope's eave) so the pieces' rolls line up, running to the piece's edges without gaps.
+int tileRolls(Kit& k, const std::vector<ON_3dPoint>& face, const ON_3dVector& normal, const ON_3dVector& downhill, double pitch, double r,
+              bool joined = false);
 // A ridge piece along a line (a to b) `w` wide and `h` high above it, with raised ends (kind "main": the end ornaments
 // turned up; "hip": plain).
 void ridge(Kit& k, const ON_3dPoint& a, const ON_3dPoint& b, double w, double h, const std::string& kind, bool full);
 // An upturned eave corner (flying corner) at a convex eave corner `c` between the eave lines coming in along `in` and
 // going out along `out` (level units), at the eave's height; `reach` how far along each eave it lifts, `lift` how high
 // the tip rises, `push` how far it reaches out past the corner, `t` the eave's thickness.
+// band false: only the corner beam's end (仔角梁), for a roof that turns up at its corners itself (roof::Params::cornerLift):
+// `c` is then the lifted corner, `lift` the beam end's own upturn past it.
 void flyingCorner(Kit& k, const ON_3dPoint& c, const ON_3dVector& in, const ON_3dVector& out, double reach, double lift, double push, double t,
-                  double pitchDeg, bool full);
+                  double pitchDeg, bool full, bool band = true);
 
 }  // namespace dn::arch::parts

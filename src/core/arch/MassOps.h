@@ -34,6 +34,10 @@ MassPlan massPlan(const Rules& rules, const Region& base, double m, double eps, 
 // The region grown (d > 0) or shrunk (d < 0) with mitred corners; false when nothing is left.
 bool offsetRegion(const Region& g, double d, Region& out);
 
+// The region with each edge moved in by its distance (outer ring's edges, then the holes'), the largest part left; the
+// region itself when nothing is left.
+Region shrunkBySides(const Region& g, const std::vector<double>& dist, double eps);
+
 // Does a plan edge whose outward normal looks to `bearing` belong to `sides` ("all", "S", "N E", "front" never here)?
 bool onSides(const std::string& sides, double bearing);
 

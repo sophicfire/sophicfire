@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
 #include <atomic>
+#include <thread>
 #include "Meshing.h"
 #include "core/Interrupt.h"
 #include "core/FlatMeshRefine.h"  // card NPICK-2
@@ -2510,6 +2511,38 @@ std::shared_ptr<const DisplayMesh> cachedMesh(const std::shared_ptr<const ON_Geo
     auto mesh = std::make_shared<const DisplayMesh>(me ? displayOfMeshObject(*me) : withFacetsSmooth(withPoleFlats(displayOf(closedMesh(*b, displaySettings(*b))), *b), *b));
     cache[g.get()] = {g, mesh};
     return mesh;
+}
+
+void prepareDisplayMeshes(const std::vector<std::shared_ptr<const ON_Geometry>>& geometry)
+{
+    std::vector<std::shared_ptr<const ON_Geometry>> todo;
+    {
+        auto& [m, cache] = displayCache();
+        std::lock_guard<std::mutex> lock(m);
+        for (const auto& g : geometry) {
+            if (!g || !ON_Brep::Cast(g.get())) continue;
+            auto it = cache.find(g.get());
+            if (it == cache.end() || it->second.first.lock() != g) todo.push_back(g);
+        }
+    }
+    if (todo.size() < 16) return;  // a few: made when first drawn, as before
+    std::vector<std::shared_ptr<const DisplayMesh>> made(todo.size());
+    std::atomic<size_t> next{0};
+    auto work = [&] {
+        for (size_t i; (i = next++) < todo.size();) {
+            const ON_Brep& b = *ON_Brep::Cast(todo[i].get());
+            made[i] = std::make_shared<const DisplayMesh>(withFacetsSmooth(withPoleFlats(displayOf(closedMesh(b, displaySettings(b))), b), b));
+        }
+    };
+    const unsigned n = std::clamp(std::thread::hardware_concurrency(), 1u, 16u);
+    std::vector<std::thread> threads;
+    for (unsigned t = 1; t < n; ++t) threads.emplace_back(work);
+    work();
+    for (auto& t : threads) t.join();
+    auto& [m, cache] = displayCache();
+    std::lock_guard<std::mutex> lock(m);
+    for (size_t i = 0; i < todo.size(); ++i)
+        if (auto it = cache.find(todo[i].get()); it == cache.end() || it->second.first.lock() != todo[i]) cache[todo[i].get()] = {todo[i], made[i]};
 }
 
 // ---- batch 20, render_leftovers card (docs/commands/render_leftovers.md): a surface or polysurface object's own display

@@ -12,5 +12,5 @@
   "storeys: 3, allows at most 1 (2 over)"
  ],
  "fit": "style_fit lingnan: 3 of 5 pass\n  pass wall_over_roof 1.95 (at least 0.3) - gable walls rising over the roof\n  pass roof_pitch 25.4 (at least 15, at most 35) - pitched tile roofs\n  FAIL court_share 0.0171 (at least 0.03) - small sky-wells inside; 0.0171, needs at least 0.03 (0.0129 short)\n  FAIL storeys 3 (at most 1) - one tall storey; 3, allows at most 1 (2 over)\n  pass window_ratio 0.109 (at most 0.25) - walls more solid than open\n",
- "seconds": 0.01
+ "seconds": 0
 }

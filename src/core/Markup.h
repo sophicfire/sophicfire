@@ -110,9 +110,11 @@ struct MarkupRecord {
 
 // 说明.json and 说明.md for a record (each mark worked out against `doc`).
 std::vector<MarkupMark> resolveMarks(const Document& doc, const MarkupRecord& r);
-std::string markupJson(const Document& doc, const MarkupRecord& r);
-std::string markupText(const Document& doc, const MarkupRecord& r);
+// `resolved`: the marks already worked out (writeMarkup works them out once for both files); null: worked out here.
+std::string markupJson(const Document& doc, const MarkupRecord& r, const std::vector<MarkupMark>* resolved = nullptr);
+std::string markupText(const Document& doc, const MarkupRecord& r, const std::vector<MarkupMark>* resolved = nullptr);
 // Writes 模型.3dm, 说明.json and 说明.md into `dir` (made if needed); "" when all went well, otherwise why not.
-std::string writeMarkup(const Document& doc, const MarkupRecord& r, const std::string& dirUtf8);
+// `withModel` false: 说明.json and 说明.md only (the window writes 模型.3dm itself, off the main thread).
+std::string writeMarkup(const Document& doc, const MarkupRecord& r, const std::string& dirUtf8, bool withModel = true);
 
 }  // namespace dn

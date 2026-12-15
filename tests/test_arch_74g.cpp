@@ -49,8 +49,16 @@ std::pair<double, double> roofPitchRange(const bld::Building& b)
     double lo = 90, hi = 0;
     for (const auto& p : b.pieces) {
         if (p.part != bld::Part::Roof || p.kind != "roof" || !p.brep) continue;
+        // Not near the roof's corners: a Chinese eave turns up there (roof::Params::cornerLift, up to 4.2 m along the
+        // eaves), its strips pitched otherwise whether the slopes sag or not.
+        const ON_BoundingBox box = p.brep->BoundingBox();
         for (int fi = 0; fi < p.brep->m_F.Count(); ++fi) {
             const ON_BrepFace& f = p.brep->m_F[fi];
+            const ON_3dPoint c = f.BoundingBox().Center();
+            bool nearCorner = false;
+            for (double x : {box.m_min.x, box.m_max.x})
+                for (double y : {box.m_min.y, box.m_max.y}) nearCorner = nearCorner || std::hypot(c.x - x, c.y - y) < 4.5;
+            if (nearCorner) continue;
             ON_3dVector n = f.NormalAt(f.Domain(0).Mid(), f.Domain(1).Mid());
             if (f.m_bRev) n = -n;
             if (!n.Unitize() || n.z < 0.2 || n.z > 0.9995) continue;  // sloped and facing up

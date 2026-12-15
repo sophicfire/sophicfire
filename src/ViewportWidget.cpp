@@ -427,6 +427,19 @@ void ViewportWidget::updateDepthRange()
         for (const ON_3dPoint& d : m.dots) box.Set(d, box.IsValid());
     }
     if (!box.IsValid()) box.Set(m_target, false);
+    // 2026-12-15 (the user: the shadows on the ground cut off by a straight line): with shadows on the ground, where they
+    // fall too (as the ground's shadow is laid, drawGroundShadow): a low sun throws them well beyond the objects, past
+    // the far plane.
+    if (const dn::ShadowSettings& sun = dn::shadowSettings(); sun.on && sun.ground && m_depth && m_mode != DisplayMode::Ghosted &&
+                                                              m_mode != DisplayMode::XRay && box.IsValid())
+        if (const std::optional<ON_3dVector> toSun = dn::sunDirection(sun); toSun && toSun->z > 1e-3) {
+            ON_3dPoint corner[8];
+            box.GetCorners(corner);
+            for (const ON_3dPoint& q : corner) {
+                box.Set(ON_3dPoint(q.x, q.y, 0), true);
+                if (q.z > 0) box.Set(q - (q.z / toSun->z) * *toSun, true);
+            }
+        }
     const Camera c = camera();
     const ON_3dVector fwd = perspective() ? c.forward : -m_viewPlane.zaxis;
     double lo = ON_DBL_MAX, hi = -ON_DBL_MAX;

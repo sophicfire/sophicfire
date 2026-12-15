@@ -91,6 +91,7 @@
     "colonnade": "front",
     "colonnade_depth": 3.0,
     "colonnade_storeys": 1,
+    "colonnade_under": true,
     "column": 0.5,
     "list": ["pilaster", "window-surround", "balustrade"],
     "_gaps": [

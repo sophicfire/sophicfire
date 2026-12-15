@@ -66,6 +66,9 @@ double bracketRing(kit::Kit& k, const Set& s, const Region& plan, double z, doub
 // A pitched roof dressed: tile rolls on its slopes, ridges on its ridges and hips (end ornaments on the main ridge),
 // its corners turned up.
 void roofDress(kit::Kit& k, const Set& s, const roof::Result& rr, double fen, double pitch, double fascia, bool corners);
+// The roof's own turned-up corners for a style with tiles or flying corners (roof::Params::cornerLift, cornerPush,
+// cornerReach); nothing for others. Before roof::build; roofDress then adds only the corner beams' ends.
+void cornerLift(const Set& s, roof::Params& p, double fen);
 
 // A surround round an opening u0..u1 x v0..v1 of a facade (its wall face at A, along U, out N); head: none, cornice,
 // triangular, segmental.

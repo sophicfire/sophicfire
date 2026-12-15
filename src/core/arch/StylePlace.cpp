@@ -538,7 +538,7 @@ void roofDress(kit::Kit& k, const Set& s, const roof::Result& rr, double F, doub
     if (s.tiles && s.full) {
         const double pr = std::max(0.24 * s.m, 20 * F) * (s.light ? 1.6 : 1.0), r = 0.28 * pr / (s.light ? 1.6 : 1.0);
         for (const roof::Face& f : rr.faces)
-            if (f.kind == roof::FaceKind::Slope && f.holes.empty()) parts::tileRolls(k, f.outer, f.normal, f.downhill, pr, r);
+            if (f.kind == roof::FaceKind::Slope && f.holes.empty()) parts::tileRolls(k, f.outer, f.normal, f.downhill, pr, r, rr.liftedCorners > 0);
     }
     if (s.tiles) {
         const double w = std::max(0.32 * s.m, 24 * F);
@@ -574,10 +574,23 @@ void roofDress(kit::Kit& k, const Set& s, const roof::Result& rr, double F, doub
             if (!(l1 > 0) || !(l2 > 0)) continue;
             const double reach = std::min({0.3 * std::min(l1, l2), 3.2 * s.m, std::max(1.2 * s.m, 260 * F)});
             const double lift = 0.17 * reach, push = 0.12 * reach;
-            parts::flyingCorner(k, P, d1, d2, reach, lift, push, std::max(fascia, 0.12 * s.m), pitch, s.full);
+            // The roof turned up by itself (cornerLift): only the corner beam's end, a small upturn past the corner.
+            if (rr.liftedCorners > 0) parts::flyingCorner(k, P, d1, d2, reach, 0.25 * lift, push, std::max(fascia, 0.12 * s.m), pitch, s.full, false);
+            else parts::flyingCorner(k, P, d1, d2, reach, lift, push, std::max(fascia, 0.12 * s.m), pitch, s.full);
         }
     }
     k.group = keep;
+}
+
+void cornerLift(const Set& s, roof::Params& p, double F)
+{
+    if (!(s.corner || s.tiles)) return;
+    if (!(F > 0)) F = 0.012 * s.m;
+    // Along each eave from the corner (the type's eaves lift over about the last bay), up about a sixth of that and out
+    // a tenth (the user saw the corner as a flat plate laid over a straight roof corner, 2026-12-16).
+    p.cornerReach = std::min(4.2 * s.m, std::max(2.0 * s.m, 320 * F));
+    p.cornerLift = 0.16 * p.cornerReach;
+    p.cornerPush = 0.1 * p.cornerReach;
 }
 
 // ---------------------------------------------------------------- card 49C: extras

@@ -14,6 +14,8 @@ void initOpenNurbs();
 
 // Writes the document. On failure returns false and fills error (UTF-8).
 bool write3dm(const Document& doc, const std::string& pathUtf8, std::string* error = nullptr);
+// DNURBS_IO_TIMING=1: prints how long since the last stage (opening, saving a large model).
+void ioLap(const char* what);
 
 // Replaces the document's content with the file's layers and geometry objects.
 // Objects of types DNURBS cannot hold yet are skipped and counted in *skipped; objects openNURBS finds not valid are

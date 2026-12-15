@@ -740,6 +740,177 @@ Result build(const std::vector<std::vector<ON_2dPoint>>& loopsIn, const Params& 
         }
     }
 
+    // The eave corners turned up (Params::cornerLift): a map of the points near each convex eave corner that is a hip's
+    // foot, piecewise linear in u (the distance in from the corner along its bisector) between K cut lines, so every
+    // strip of a face between two cuts moves by one affine map and stays planar.
+    if ((p.cornerLift > tol || p.cornerPush > tol) && p.cornerReach > tol && !R.hips.empty()) {
+        struct Corner {
+            ON_3dPoint c;
+            ON_3dVector bis;  // level, outward
+            double U = 0;     // how far in along the bisector the map reaches
+        };
+        std::vector<Corner> corners;
+        const double near = std::max(10 * tol, 1e-6);
+        for (size_t i = 0; i < R.eaves.size(); ++i)
+            for (int e = 0; e < 2; ++e) {
+                const ON_3dPoint P = e ? R.eaves[i].to : R.eaves[i].from, o1 = e ? R.eaves[i].from : R.eaves[i].to;
+                // the other eave at P (one, after this one in the list: each corner once)
+                int other = -1;
+                ON_3dPoint o2;
+                for (size_t j = 0; j < R.eaves.size(); ++j) {
+                    if (j == i) continue;
+                    if (R.eaves[j].from.DistanceTo(P) < near) other = int(j), o2 = R.eaves[j].to;
+                    else if (R.eaves[j].to.DistanceTo(P) < near) other = int(j), o2 = R.eaves[j].from;
+                    if (other >= 0) break;
+                }
+                if (other < int(i)) continue;
+                bool hipFoot = false;
+                for (const ON_Line& h : R.hips) hipFoot = hipFoot || h.from.DistanceTo(P) < near || h.to.DistanceTo(P) < near;
+                if (!hipFoot) continue;
+                ON_3dVector d1 = P - o1, d2 = P - o2;
+                d1.z = d2.z = 0;
+                const double l1 = d1.Length(), l2 = d2.Length();
+                if (!(l1 > 10 * tol) || !(l2 > 10 * tol)) continue;
+                d1 = d1 / l1, d2 = d2 / l2;
+                ON_3dVector bis = d1 + d2;
+                if (!bis.Unitize()) continue;
+                const double cosHalf = d1 * bis;  // the eave's way in along the bisector per unit along it
+                if (!(cosHalf > 0.2)) continue;
+                const double reach = std::min({p.cornerReach, 0.4 * l1, 0.4 * l2});
+                if (!(reach > 10 * tol)) continue;
+                corners.push_back({P, bis, reach * cosHalf});
+            }
+        const int K = 6;
+        auto fallOff = [&](double u, double U) {  // (1 - t)^2 at the cuts, linear between them
+            const double t = std::clamp(u / U, 0.0, 1.0) * K;
+            const int k = std::min(K - 1, int(t));
+            auto f = [&](int j) { const double s = 1.0 - double(j) / K; return s * s; };
+            return f(k) + (f(k + 1) - f(k)) * (t - k);
+        };
+        for (const Corner& C : corners) {
+            const ON_3dVector g = -C.bis;  // u grows inwards
+            auto uOf = [&](const ON_3dPoint& q) { return (q - C.c) * g; };
+            // Cut every face that reaches inside U along the lines u = U k / K, in the face's own plane.
+            std::vector<Face> cut;
+            for (Face& F : R.faces) {
+                double umin = 1e300;
+                for (const auto& v : F.outer) umin = std::min(umin, uOf(v));
+                if (!(umin < C.U - tol)) {
+                    cut.push_back(F);
+                    continue;
+                }
+                ON_3dVector nn = newell(F.outer);
+                if (!nn.Unitize()) {
+                    cut.push_back(F);
+                    continue;
+                }
+                ON_3dVector e1 = std::fabs(nn.z) < 0.9 ? ON_CrossProduct(ON_3dVector::ZAxis, nn) : ON_CrossProduct(nn, ON_3dVector::XAxis);
+                e1.Unitize();
+                const ON_3dVector e2 = ON_CrossProduct(nn, e1);
+                const ON_3dPoint O = F.outer.front();
+                auto to2 = [&](const ON_3dPoint& q) { return ON_2dPoint((q - O) * e1, (q - O) * e2); };
+                auto to3 = [&](const ON_2dPoint& a) { return O + e1 * a.x + e2 * a.y; };
+                const ON_2dVector gr(e1 * g, e2 * g);  // u's gradient in the face
+                const double gl = std::hypot(gr.x, gr.y);
+                if (!(gl > 1e-6)) {
+                    cut.push_back(F);
+                    continue;
+                }
+                dn::urban::Region reg;
+                for (const auto& v : F.outer) reg.outer.push_back(to2(v));
+                for (const auto& h : F.holes) {
+                    dn::urban::Ring hr;
+                    for (const auto& v : h) hr.push_back(to2(v));
+                    reg.holes.push_back(hr);
+                }
+                if (dn::urban::signedArea(reg.outer) < 0) {
+                    std::reverse(reg.outer.begin(), reg.outer.end());
+                    for (auto& h : reg.holes) std::reverse(h.begin(), h.end());
+                }
+                double umax = -1e300, x0 = 1e300, y0 = 1e300, x1 = -1e300, y1 = -1e300;
+                for (const auto& v : F.outer) umax = std::max(umax, uOf(v));
+                for (const auto& v : reg.outer) x0 = std::min(x0, v.x), x1 = std::max(x1, v.x), y0 = std::min(y0, v.y), y1 = std::max(y1, v.y);
+                const double diag = std::hypot(x1 - x0, y1 - y0) + 1;
+                const double u0 = uOf(O);
+                const ON_2dVector gn(gr.x / gl, gr.y / gl), dl(-gn.y, gn.x);
+                std::vector<dn::urban::Seg> segs;
+                dn::urban::addSegments(reg, segs);
+                int lines = 0;
+                for (int k = 1; k <= K; ++k) {
+                    const double uk = C.U * k / K;
+                    if (!(uk > umin + tol && uk < umax - tol)) continue;
+                    const ON_2dPoint at(gn.x * (uk - u0) / gl, gn.y * (uk - u0) / gl);
+                    const ON_2dVector toMid(0.5 * (x0 + x1) - at.x, 0.5 * (y0 + y1) - at.y);
+                    const ON_2dPoint mid = at + dl * (toMid.x * dl.x + toMid.y * dl.y);
+                    segs.push_back({mid - dl * diag, mid + dl * diag});
+                    ++lines;
+                }
+                if (!lines) {
+                    cut.push_back(F);
+                    continue;
+                }
+                dn::urban::Arrangement arr(segs, tol);
+                std::vector<int> label(size_t(arr.faceCount()), -1);
+                int nl = 0;
+                for (int f = 0; f < arr.faceCount(); ++f)
+                    if (reg.contains(arr.faceInside(f))) label[size_t(f)] = nl++;
+                const auto parts = arr.dissolve(label, nl);
+                bool any = false;
+                for (const auto& v : parts)
+                    for (const dn::urban::Region& piece : v) {
+                        if (!(piece.area() > 100 * tol * tol)) continue;
+                        Face S = F;
+                        S.outer.clear(), S.holes.clear();
+                        // the region's outline turns counterclockwise about +n's e1 x e2 = n: as the face's
+                        for (const auto& a : piece.outer) S.outer.push_back(to3(a));
+                        for (const auto& h : piece.holes) {
+                            std::vector<ON_3dPoint> hl;
+                            for (const auto& a : h) hl.push_back(to3(a));
+                            S.holes.push_back(hl);
+                        }
+                        cut.push_back(S);
+                        any = true;
+                    }
+                if (!any) cut.push_back(F);
+            }
+            auto mapP = [&](ON_3dPoint& q) {
+                const double u = uOf(q);
+                if (u >= C.U || u < -C.U) return;
+                const double f = fallOff(std::max(0.0, u), C.U);
+                q = q + C.bis * (p.cornerPush * f) + ON_3dVector(0, 0, p.cornerLift * f);
+            };
+            for (Face& F : cut) {
+                for (auto& v : F.outer) mapP(v);
+                for (auto& h : F.holes)
+                    for (auto& v : h) mapP(v);
+                if (F.kind == FaceKind::Slope) {
+                    ON_3dVector nn = newell(F.outer);
+                    if (nn.Unitize()) F.pitch = std::acos(std::clamp(std::fabs(nn.z), 0.0, 1.0)) / kDeg;
+                }
+            }
+            R.faces = cut;
+            // The hips broken at the cuts and mapped; the eaves' ends mapped (their corners found by the dressing).
+            std::vector<ON_Line> hips;
+            for (const ON_Line& l : R.hips) {
+                std::vector<double> ts{0.0, 1.0};
+                const double ua = uOf(l.from), ub = uOf(l.to);
+                for (int k = 1; k <= K; ++k) {
+                    const double uk = C.U * k / K;
+                    if ((ua - uk) * (ub - uk) < 0) ts.push_back((uk - ua) / (ub - ua));
+                }
+                std::sort(ts.begin(), ts.end());
+                for (size_t i = 0; i + 1 < ts.size(); ++i) {
+                    ON_3dPoint a = l.PointAt(ts[i]), b = l.PointAt(ts[i + 1]);
+                    mapP(a), mapP(b);
+                    hips.push_back(ON_Line(a, b));
+                }
+            }
+            R.hips = hips;
+            for (ON_Line& l : R.eaves) mapP(l.from), mapP(l.to);
+            ++R.liftedCorners;
+        }
+    }
+
     // Tidy every face: repeated points out, no slivers of no area, points other faces have on an edge put in (so
     // neighbouring faces share their edges exactly), normals out of the solid.
     std::vector<ON_3dPoint> allPts;

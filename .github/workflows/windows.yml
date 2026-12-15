@@ -121,7 +121,7 @@ jobs:
         shell: cmd
         run: |
           powershell -Command "Set-DisplayResolution -Width 1920 -Height 1080 -Force"
-          python -X utf8 tools/release/smoke_test_windows.py dist/Sophicfire-0.1.0-windows-x64.zip --shots shots --gl C:/mesa
+          for %%z in (dist\Sophicfire-*-windows-x64.zip) do python -X utf8 tools/release/smoke_test_windows.py %%z --shots shots --gl C:/mesa || exit /b 1
       - name: Try the installer
         shell: pwsh
         run: |

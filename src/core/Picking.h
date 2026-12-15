@@ -26,6 +26,15 @@ std::vector<ON_3dPoint> displayPoints(const ON_Geometry& g);
 std::vector<std::unique_ptr<ON_Curve>> wireCurves(const ON_Geometry& g);
 // The same as model-space polylines (displayPoints of each wire curve).
 std::vector<std::vector<ON_3dPoint>> wireframe(const ON_Geometry& g);
+// 2026-12-15: while one is held (on this thread), wireframe() keeps what it works out for each geometry and gives it
+// again: for a run of picks over a document that does not change meanwhile (Markup's save picks once per object it
+// found, each pick working out the wireframes of everything near: a 7770-solid bridge, the same ones dozens of times).
+struct WireframeMemo {
+    WireframeMemo();
+    ~WireframeMemo();
+    WireframeMemo(const WireframeMemo&) = delete;
+    WireframeMemo& operator=(const WireframeMemo&) = delete;
+};
 // The box round a text's, leader's or dimension's words (closed: five points), at the size the document draws them;
 // empty for anything else. Clicking anywhere in it picks the object.
 std::vector<ON_3dPoint> textBoxOf(const Document& doc, const ON_Geometry& g);

@@ -25,6 +25,9 @@
 #include "core/Provenance.h"  // card PROV: the writer stamp
 
 #include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
 #include <cmath>
 #include <filesystem>
 #include "core/ObjectDisplayMode.h"
@@ -68,8 +71,23 @@ void initOpenNurbs()
 // A named view's picture: a document user string under this followed by the view's id.
 const ON_wString kThumbnailKey = L"DNURBS.NamedViewThumbnail.";
 
+// 2026-12-16: DNURBS_IO_TIMING=1 prints how long each stage of reading and writing a file took (a large model's): the
+// time since the last stage and since the first.
+void ioLap(const char* what)
+{
+    static const bool on = std::getenv("DNURBS_IO_TIMING") != nullptr;
+    if (!on) return;
+    static const auto first = std::chrono::steady_clock::now();
+    static auto last = first;
+    const auto now = std::chrono::steady_clock::now();
+    std::fprintf(stderr, "  io %-28s %8.1f ms  (at %9.1f)\n", what, std::chrono::duration<double, std::milli>(now - last).count(),
+                 std::chrono::duration<double, std::milli>(now - first).count());
+    last = now;
+}
+
 bool write3dm(const Document& doc, const std::string& pathUtf8, std::string* error)
 {
+    ioLap("write: start");
     initOpenNurbs();
     ONX_Model model;
     // The writer stamp (card PROV, docs/legal/provenance.md): the name, as before, and in the details the version, build id,
@@ -404,10 +422,29 @@ bool write3dm(const Document& doc, const std::string& pathUtf8, std::string* err
 
     ON_wString logBuffer;
     ON_TextLog log(logBuffer);
-    if (!model.Write(pathUtf8.c_str(), 0, &log)) {
+    ioLap("write: model filled");
+    // 2026-12-16: written into memory first, then to the file in one go. openNURBS goes back to put each chunk's length
+    // in front of it once the chunk is written; on a file each step back sent the buffered bytes to the disk first, so a
+    // 190 MB model took 5 s.
+    ON_Write3dmBufferArchive archive(0, 0, 0, ON::Version());
+    if (!model.Write(archive, 0, &log)) {
         if (error) *error = logText(logBuffer);
         return false;
     }
+    ioLap("write: in memory");
+    FILE* fp = ON::OpenFile(pathUtf8.c_str(), "wb");
+    if (!fp) {
+        if (error) *error = "Cannot write to " + pathUtf8;
+        return false;
+    }
+    const size_t size = archive.SizeOfArchive();
+    const bool whole = std::fwrite(archive.Buffer(), 1, size, fp) == size;
+    const bool closed = ON::CloseFile(fp) == 0;
+    if (!whole || !closed) {
+        if (error) *error = "Could not write all of " + pathUtf8 + " (the disk full?)";
+        return false;
+    }
+    ioLap("write: written");
     return true;
 }
 
@@ -418,6 +455,7 @@ bool loadModel(Document& doc, ONX_Model& model, const std::string& pathUtf8, int
 
 bool read3dm(Document& doc, const std::string& pathUtf8, std::string* error, int* skipped, int* invalid)
 {
+    ioLap("read: start");
     initOpenNurbs();
     ONX_Model model;
     ON_wString logBuffer;
@@ -426,7 +464,10 @@ bool read3dm(Document& doc, const std::string& pathUtf8, std::string* error, int
         if (error) *error = logText(logBuffer);
         return false;
     }
-    return loadModel(doc, model, pathUtf8, skipped, invalid);
+    ioLap("read: openNURBS read");
+    const bool ok = loadModel(doc, model, pathUtf8, skipped, invalid);
+    ioLap("read: document filled");
+    return ok;
 }
 
 // Rescue3dmFile (docs/commands/tools_files.md): what openNURBS could read before the file stopped making sense is kept.

@@ -44,6 +44,12 @@ struct Params {
     // the ridge and flatter toward the eaves, as purlins set lower and lower down a Chinese roof. The slopes stay planar
     // strips (six a slope, cut along level lines), so the roof is still a closed solid of planar faces.
     double curve = 0;
+    // A Chinese eave's corners (起翘, 出翘): at each hip's foot that is a convex eave corner the roof itself (slopes,
+    // eave, fascia, soffit and hip) rises up to `cornerLift` and reaches out up to `cornerPush` along the corner's
+    // bisector, both fading as the square of the way in, to nothing `cornerReach` along the eaves from the corner (at
+    // most 0.4 of either eave). Model units; 0: straight corners. The faces near the corners are cut into strips across
+    // the bisector so the roof stays a closed solid of planar faces.
+    double cornerLift = 0, cornerPush = 0, cornerReach = 0;
 };
 
 enum class FaceKind { Slope, Gable, Flat, Fascia, Soffit };
@@ -72,6 +78,7 @@ struct Result {
     double eaveZ = 0, topZ = 0;
     double volume = 0;            // from the faces (divergence theorem)
     bool closed = false;          // the brep is a closed solid
+    int liftedCorners = 0;        // eave corners turned up (Params::cornerLift)
 };
 
 Result build(const std::vector<std::vector<ON_2dPoint>>& loops, const Params& p, double tol);

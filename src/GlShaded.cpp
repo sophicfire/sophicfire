@@ -46,6 +46,16 @@ struct GlShadedRenderer::Cached {
     size_t bytes = 0;  // card MEM1: vertices and indices on the card
 };
 
+struct GlShadedRenderer::Merged {
+    std::vector<std::weak_ptr<const dn::DisplayMesh>> meshes;  // what it was made from, to tell a reused address
+    ON_3dPoint origin;  // its points are relative to this
+    QOpenGLBuffer vertices{QOpenGLBuffer::VertexBuffer};  // x, y, z, normal, r, g, b, a a point
+    QOpenGLBuffer indices{QOpenGLBuffer::IndexBuffer};
+    int indexCount = 0;
+    size_t bytes = 0;
+    std::uint64_t used = 0;  // the draw it was last used in
+};
+
 namespace GlClip {
 namespace {
 std::vector<ON_PlaneEquation>& state()
@@ -802,6 +812,7 @@ size_t GlShadedRenderer::cachedBytes() const
 {
     size_t b = 0;
     for (const auto& [k, c] : m_cache) b += c ? c->bytes + size_t(std::max(c->edgeCount, 0)) * sizeof(GLuint) : 0;
+    for (const auto& [k, m] : m_merged) b += m->bytes;
     return b;
 }
 
@@ -811,6 +822,11 @@ size_t GlShadedRenderer::dropGone()
     for (auto it = m_cache.begin(); it != m_cache.end();)
         if (it->second->mesh.expired()) b += it->second->bytes, it = m_cache.erase(it);
         else ++it;
+    for (auto it = m_merged.begin(); it != m_merged.end();) {
+        const auto& ms = it->second->meshes;
+        if (std::any_of(ms.begin(), ms.end(), [](const auto& w) { return w.expired(); })) b += it->second->bytes, it = m_merged.erase(it);
+        else ++it;
+    }
     return b;
 }
 
@@ -888,9 +904,124 @@ void GlShadedRenderer::draw(const std::vector<Item>& items, const ON_Xform& clip
             for (size_t j = 1; j < list.size(); ++j) batchOf[list[j]] = 0;
         }
     QOpenGLExtraFunctions* xf = QOpenGLContext::currentContext()->extraFunctions();
+    // 2026-12-15: the plain items left (see m_merged) gathered into chunks of one look (pattern, variant, metre), each
+    // drawn in one call where its first item comes (the depth test sorts them out: none is see-through).
+    ++m_drawNumber;
+    struct Chunk {
+        std::vector<size_t> list;
+        size_t points = 0;
+    };
+    std::vector<Chunk> chunks;
+    std::vector<int> chunkOf(order.size(), -1);
+    if (instancingOn() && !style.backToFront) {
+        std::map<std::tuple<int, int, float>, size_t> open;
+        for (size_t k = 0; k < order.size(); ++k) {
+            const Item& item = *order[k].first;
+            const size_t n = item.mesh->vertices.size();
+            if (batchOf[k] != -1 || item.frame || (item.sdf && dn::sdfGpuDisplay() && dn::sdfGpuWorks()) || style.alpha * item.alpha < 1 ||
+                !item.move.IsIdentity() || n > 20000 || item.mesh->normals.size() != n)
+                continue;
+            const auto look = std::make_tuple(item.pattern, item.variant, item.metre);
+            auto it = open.find(look);
+            if (it == open.end() || chunks[it->second].list.size() >= 400 || chunks[it->second].points + n > 150000) {
+                chunks.push_back({});
+                it = open.insert_or_assign(look, chunks.size() - 1).first;
+            }
+            chunks[it->second].list.push_back(k);
+            chunks[it->second].points += n;
+            chunkOf[k] = int(it->second);
+        }
+        for (const Chunk& c : chunks)
+            if (c.list.size() < 2)
+                for (size_t k : c.list) chunkOf[k] = -1;
+    }
+    auto drawChunk = [&](const Chunk& c) {
+        std::uint64_t key = 1469598103934665603ull;
+        auto mix = [&](const void* data, size_t size) {
+            const auto* b = static_cast<const unsigned char*>(data);
+            for (size_t i = 0; i < size; ++i) key = (key ^ b[i]) * 1099511628211ull;
+        };
+        for (size_t k : c.list) {
+            const Item& it = *order[k].first;
+            const void* mesh = it.mesh.get();
+            mix(&mesh, sizeof mesh);
+            mix(it.colour, sizeof it.colour);
+            mix(&it.alpha, sizeof it.alpha);
+        }
+        const Item& first = *order[c.list.front()].first;
+        mix(&first.pattern, sizeof first.pattern), mix(&first.variant, sizeof first.variant), mix(&first.metre, sizeof first.metre);
+        mix(&style.alpha, sizeof style.alpha);
+        auto& m = m_merged[key];
+        bool same = m && m->meshes.size() == c.list.size();
+        for (size_t j = 0; same && j < c.list.size(); ++j) same = m->meshes[j].lock() == order[c.list[j]].first->mesh;
+        if (!same) {
+            m = std::make_unique<Merged>();
+            m->origin = order[c.list.front()].second->centre;
+            std::vector<float> data;
+            std::vector<GLuint> tri;
+            data.reserve(c.points * 10);
+            for (size_t k : c.list) {
+                const Item& it = *order[k].first;
+                const dn::DisplayMesh& mesh = *it.mesh;
+                m->meshes.push_back(it.mesh);
+                const GLuint base = GLuint(data.size() / 10);
+                for (size_t i = 0; i < mesh.vertices.size(); ++i) {
+                    const ON_3dVector p = mesh.vertices[i] - m->origin;
+                    const ON_3dVector& nn = mesh.normals[i];
+                    data.insert(data.end(), {float(p.x), float(p.y), float(p.z), float(nn.x), float(nn.y), float(nn.z), it.colour[0],
+                                             it.colour[1], it.colour[2], style.alpha * it.alpha});
+                }
+                for (const auto& fc : mesh.faces) {
+                    tri.insert(tri.end(), {base + GLuint(fc[0]), base + GLuint(fc[1]), base + GLuint(fc[2])});
+                    if (fc[2] != fc[3]) tri.insert(tri.end(), {base + GLuint(fc[0]), base + GLuint(fc[2]), base + GLuint(fc[3])});
+                }
+            }
+            m->indexCount = int(tri.size());
+            m->vertices.create();
+            m->vertices.setUsagePattern(QOpenGLBuffer::StaticDraw);
+            m->vertices.bind();
+            m->vertices.allocate(data.data(), int(data.size() * sizeof(float)));
+            m->indices.create();
+            m->indices.setUsagePattern(QOpenGLBuffer::StaticDraw);
+            m->indices.bind();
+            m->indices.allocate(tri.data(), int(tri.size() * sizeof(GLuint)));
+            m->bytes = data.size() * sizeof(float) + tri.size() * sizeof(GLuint);
+        }
+        m->used = m_drawNumber;
+        const ON_Xform fromOrigin = ON_Xform::TranslationTransformation(ON_3dVector(m->origin));
+        GlClip::apply(*m_program, fromOrigin);
+        m_program->setUniformValue("instanced", 1);  // its colour from each point (location 6), its frame the plain one
+        m_program->setUniformValue("clip", toQt(clip * fromOrigin));
+        m_program->setUniformValue("sunClip", toQt(m_sunClip * fromOrigin));
+        m_program->setUniformValue("turn", QMatrix3x3());
+        m_program->setUniformValue("toWorld", toQt(fromOrigin));
+        m_program->setUniformValue("pattern", first.pattern);
+        m_program->setUniformValue("variant", first.variant);
+        m_program->setUniformValue("metre", first.metre);
+        for (int a = 0; a < 4; ++a) {
+            f->glDisableVertexAttribArray(GLuint(2 + a));
+            f->glVertexAttrib4f(GLuint(2 + a), a == 0, a == 1, a == 2, a == 3);  // the identity, column by column
+        }
+        m->vertices.bind();
+        m->indices.bind();
+        f->glEnableVertexAttribArray(0);
+        f->glEnableVertexAttribArray(1);
+        f->glEnableVertexAttribArray(6);
+        f->glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 10 * int(sizeof(float)), nullptr);
+        f->glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 10 * int(sizeof(float)), reinterpret_cast<void*>(3 * sizeof(float)));
+        f->glVertexAttribPointer(6, 4, GL_FLOAT, GL_FALSE, 10 * int(sizeof(float)), reinterpret_cast<void*>(6 * sizeof(float)));
+        f->glDrawElements(GL_TRIANGLES, m->indexCount, GL_UNSIGNED_INT, nullptr);
+        f->glDisableVertexAttribArray(6);
+        m_program->setUniformValue("instanced", 0);
+        ++m_stats.calls, ++m_stats.merged, m_stats.mergedItems += int(c.list.size());
+    };
     std::vector<float> inst;
     for (size_t k = 0; k < order.size(); ++k) {
         const auto& [item, slot] = order[k];
+        if (chunkOf[k] >= 0) {
+            if (chunks[size_t(chunkOf[k])].list.front() == k) drawChunk(chunks[size_t(chunkOf[k])]);
+            continue;
+        }
         if (batchOf[k] == 0) continue;  // drawn with the first of its batch
         if (batchOf[k] == 1) {
             const std::vector<size_t>& list = batches[{slot, item->pattern, item->variant, item->metre}];
@@ -998,6 +1129,8 @@ void GlShadedRenderer::draw(const std::vector<Item>& items, const ON_Xform& clip
     enableClipDistances(false);
     m_vao->release();
     m_program->release();
+    // Merged buffers not drawn for a while (their items changed, or went out of every view) let go.
+    for (auto it = m_merged.begin(); it != m_merged.end();) it = it->second->used + 120 < m_drawNumber ? m_merged.erase(it) : std::next(it);
 }
 
 bool& GlShadedRenderer::instancingOn()
