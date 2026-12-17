@@ -17,6 +17,7 @@ concurrency:
 env:
   QT_VERSION: 6.8.3
   OCCT_VERSION: 7.9.3
+  WEBVIEW2_VERSION: 1.0.2903.40
 jobs:
   build:
     runs-on: windows-2022
@@ -55,6 +56,13 @@ jobs:
           path: C:/sccache
           key: sccache-${{ github.run_id }}
           restore-keys: sccache-
+      - name: WebView2 SDK (the render window)
+        shell: bash
+        run: |
+          curl -sSfL -o webview2.zip "https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/$WEBVIEW2_VERSION"
+          echo "ef128016dd1e51c59178c827ed5b8aa3322c57afa8675d930f8109505542ad74 *webview2.zip" | sha256sum -c
+          mkdir -p C:/deps/webview2 && 7z x -y -oC:/deps/webview2 webview2.zip > /dev/null
+          ls C:/deps/webview2 C:/deps/webview2/build/native/include C:/deps/webview2/build/native/x64
       - name: Configure and build
         if: vars.REUSE_RUN == ''
         shell: cmd
@@ -68,7 +76,7 @@ jobs:
           set SCCACHE_IDLE_TIMEOUT=0
           clang-cl --version
           for /f "delims=" %%i in ('dir /s /b C:\deps\occt\OpenCASCADEConfig.cmake') do set OCCT_CFG=%%~dpi
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER_LAUNCHER=sccache -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON -DCMAKE_AUTOGEN_ORIGIN_DEPENDS=OFF -DCMAKE_PREFIX_PATH=C:/deps/qt/%QT_VERSION%/msvc2022_64 -DOpenCASCADE_DIR="%OCCT_CFG:\=/%" || exit /b 1
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER_LAUNCHER=sccache -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON -DCMAKE_AUTOGEN_ORIGIN_DEPENDS=OFF -DCMAKE_PREFIX_PATH=C:/deps/qt/%QT_VERSION%/msvc2022_64 -DOpenCASCADE_DIR="%OCCT_CFG:\=/%" -DDNURBS_WEBVIEW2_DIR=C:/deps/webview2 || exit /b 1
           for /f "delims=" %%i in ('dir /s /b C:\deps\occt\TKernel.dll C:\deps\occt\tbb12.dll C:\deps\occt\jemalloc.dll') do call set "PATH=%%PATH%%;%%~dpi"
           set PATH=%PATH%;C:\deps\qt\%QT_VERSION%\msvc2022_64\bin
           cmake --build build --target dnurbs dnurbs_tests dnurbs_occt_tests dnurbs_code_tests -- -k 0 > build.log 2>&1
@@ -94,6 +102,7 @@ jobs:
           path: |
             build/*.exe
             build/*_tests.map
+            build/render/**
             build/nodepacks/**/*.dll
             build/nodepacks/**/*.json
             build/test_nodepacks/**/*.dll
@@ -106,7 +115,7 @@ jobs:
         run: |
           for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
           curl -sSfL -o jemalloc-COPYING.txt https://raw.githubusercontent.com/jemalloc/jemalloc/5.3.0/COPYING || exit /b 1
-          python tools/release/package_windows.py --build build --qt C:/deps/qt/%QT_VERSION%/msvc2022_64 --occt C:/deps/occt --jemalloc-licence jemalloc-COPYING.txt --out dist || exit /b 1
+          python tools/release/package_windows.py --build build --qt C:/deps/qt/%QT_VERSION%/msvc2022_64 --occt C:/deps/occt --jemalloc-licence jemalloc-COPYING.txt --webview2 C:/deps/webview2 --out dist || exit /b 1
       - uses: actions/upload-artifact@v4
         with: {name: package, path: "dist/Sophicfire-*windows-x64.*", retention-days: 10, compression-level: 0}
       - name: Mesa, to draw without a graphics card (for the checks only)
@@ -163,8 +172,8 @@ jobs:
           rc=0
           python -X utf8 tests/windows/run_tests.py build/dnurbs_tests.exe --skip tests/windows/skip.txt --limit 2700 || rc=1
           python -X utf8 tests/windows/run_tests.py build/dnurbs_occt_tests.exe --skip tests/windows/skip.txt --limit 900 || rc=1
-          timeout 900 build/dnurbs_code_tests.exe > dnurbs_code_tests.log 2>&1 || rc=1
-          grep -a "FAIL" dnurbs_code_tests.log | head -60 || true; tail -n 4 dnurbs_code_tests.log
+          DNURBS_CODE_TRACE=1 timeout 900 build/dnurbs_code_tests.exe > dnurbs_code_tests.log 2>&1 || rc=1
+          grep -a "FAIL" dnurbs_code_tests.log | head -60 || true; tail -n 8 dnurbs_code_tests.log
           exit $rc
       - if: always()
         uses: actions/upload-artifact@v4

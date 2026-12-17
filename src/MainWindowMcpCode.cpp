@@ -236,6 +236,13 @@ QJsonObject MainWindow::mcpCodeRequest(const QJsonObject& req)
         values = given;
     }
     opt.params = values;
+    // Card THREE-JS2: dn.readText / dn.readBytes read files at Full permission only (the control socket's own clients too).
+    opt.readFiles = !m_controlViaMcp || mcpTier() >= 2;
+    if (!opt.readFiles)
+        opt.readFilesWhy = QStringLiteral("reading files needs Full permission; Sophicfire gives this MCP client %1 (the user can change it in "
+                                          "Sophicfire: Tools > MCP Permissions). Give the file's text in the script instead (a string), or ask the user. "
+                                          "Nothing was read.")
+                               .arg(mcpTier() == 1 ? QStringLiteral("Modeling") : QStringLiteral("Read Only"));
     QString summary = saveAs.isEmpty() ? opt.code.simplified().left(60) : QStringLiteral("%1 %2").arg(saveAs, compactJson(values));
     opt.summary = summary.left(120);
 

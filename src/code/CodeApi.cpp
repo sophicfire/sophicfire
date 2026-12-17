@@ -629,6 +629,156 @@ dn.style = function (name, o) {
   try { return JSON.parse(t); } catch (e) { throw new Error('dn.style: ' + t); }
 };
 dn.styles = function (query, o) { var a = Object.assign({}, opts(o)); a.query = String(query || ''); var r = dn.tool('find_styles', a); return typeof r === 'string' ? r : (r && r.text) || ''; };
+
+// Card THREE-JS (docs/commands/three_js_scripts.md): three.js r187's core as the global THREE, loaded the first time a
+// script reads it (H.three: the ES2016 module, once per engine), then a plain value; a script that sets THREE itself
+// keeps its own. dn.addThree turns its meshes into mesh objects (code/CodeThree.h).
+// Card THREE-JS2 (docs/commands/three_js_scripts_2.md): a geometry's own moves and turns after it was made
+// (translate, rotateX, scale, center, applyMatrix4 ...) are kept beside it, so as: 'nurbs' can follow them.
+function threeTrack(m) {
+  var B = m.BufferGeometry && m.BufferGeometry.prototype;
+  if (!B || B.__dnTracked) return;
+  var apply = B.applyMatrix4, copy = B.copy;
+  Object.defineProperty(B, '__dnTracked', { value: true });
+  B.applyMatrix4 = function (matrix) {
+    var r = apply.call(this, matrix), prev = this.__dnApplied;
+    var acc = prev ? new m.Matrix4().multiplyMatrices(matrix, prev) : matrix.clone();
+    Object.defineProperty(this, '__dnApplied', { value: acc, writable: true, configurable: true });
+    var pos = this.getAttribute('position');
+    Object.defineProperty(this, '__dnVersion', { value: pos ? pos.version : 0, writable: true, configurable: true });
+    return r;
+  };
+  B.copy = function (source) {
+    var r = copy.call(this, source);
+    if (source.__dnApplied) Object.defineProperty(this, '__dnApplied', { value: source.__dnApplied.clone(), writable: true, configurable: true });
+    var pos = this.getAttribute('position'), sp = source.getAttribute('position');
+    Object.defineProperty(this, '__dnVersion', { value: pos && sp && sp.version === (source.__dnVersion || 0) ? pos.version : -1, writable: true, configurable: true });
+    return r;
+  };
+}
+(function () {
+  var plainValue = function (v) { Object.defineProperty(global, 'THREE', { value: v, writable: true, configurable: true, enumerable: false }); };
+  Object.defineProperty(global, 'THREE', {
+    configurable: true, enumerable: false,
+    get: function () { var m = H.three(); threeTrack(m); plainValue(m); return m; },
+    set: plainValue
+  });
+})();
+function threeColour(c, what) {
+  if (c === undefined || c === null) return null;
+  if (typeof c === 'number' && isFinite(c)) return [(c >> 16) & 255, (c >> 8) & 255, c & 255];
+  if (typeof c === 'string') {
+    var m = /^\s*#?([0-9a-f]{6})\s*$/i.exec(c);
+    if (m) return threeColour(parseInt(m[1], 16));
+    return threeColour(new (H.three().Color)(c).getHex());
+  }
+  if (typeof c === 'object' && c.isColor) return threeColour(c.getHex());
+  if (listLike(c)) c = plain(c);
+  if (Array.isArray(c) && c.length >= 3 && c.every(function (n) { return typeof n === 'number' && isFinite(n); }))
+    return [Math.max(0, Math.min(255, Math.round(c[0]))), Math.max(0, Math.min(255, Math.round(c[1]))), Math.max(0, Math.min(255, Math.round(c[2])))];
+  throw new Error(what + ': [r, g, b] (0-255), 0xrrggbb, "#rrggbb" or a THREE.Color; got ' + JSON.stringify(c));
+}
+function threeMaterialColour(colour, material) {
+  if (colour || !material) return colour;
+  var m0 = Array.isArray(material) ? material[0] : material;
+  return m0 && m0.color && m0.color.isColor && m0.color.getHex() !== 0xffffff ? threeColour(m0.color.getHex()) : null;
+}
+function threeCopy3(a) {
+  var n = a.count, out = new Float32Array(n * 3);
+  for (var i = 0; i < n; i++) { out[3 * i] = a.getX(i); out[3 * i + 1] = a.getY(i); out[3 * i + 2] = a.getZ(i); }
+  return out;
+}
+// One mesh as dn.addThree hands it to the host (world matrix applied), or why it is left out (a string).
+function threePayload(geom, matrix, name, material, what, colour) {
+  var T = H.three();
+  if (!geom || !geom.isBufferGeometry) return what + ' (no BufferGeometry)';
+  var pos = geom.getAttribute('position');
+  if (!pos || pos.count < 3) return what + ' (no triangles)';
+  var g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(threeCopy3(pos), 3));
+  var nor = geom.getAttribute('normal');
+  if (nor && nor.count === pos.count) g.setAttribute('normal', new T.BufferAttribute(threeCopy3(nor), 3));
+  if (geom.index) {
+    var ix = geom.index, a = new Uint32Array(ix.count);
+    for (var i = 0; i < ix.count; i++) a[i] = ix.getX(i);
+    g.setIndex(new T.BufferAttribute(a, 1));
+  }
+  if (!g.getAttribute('normal')) g.computeVertexNormals();
+  if (matrix) g.applyMatrix4(matrix);
+  return { p: g.getAttribute('position').array.buffer, n: g.getAttribute('normal').array.buffer, i: g.index ? g.index.array.buffer : null,
+           flip: !!matrix && matrix.determinant() < 0, name: name || '', color: threeMaterialColour(colour, material) };
+}
+// Every visible mesh below obj (or obj itself, a BufferGeometry), as payloads; `pick` (card THREE-JS2) takes the ones
+// made as NURBS instead (returns true).
+function threeCollect(obj, o, colour, pick) {
+  var T = H.three(), items = [], skipped = [];
+  function add(geom, matrix, name, material, what) {
+    if (pick && geom && geom.isBufferGeometry && pick(geom, matrix, name, material, what, threeMaterialColour(colour, material))) return;
+    var p = threePayload(geom, matrix, name, material, what, colour);
+    if (typeof p === 'string') skipped.push(p); else items.push(p);
+  }
+  if (obj.isBufferGeometry) {
+    add(obj, null, o.name, null, 'the geometry');
+  } else {
+    obj.updateWorldMatrix(true, true);
+    (function walk(x) {
+      var label = x.name || x.type;
+      if (x.visible === false) { skipped.push(label + ' (hidden)'); return; }
+      var name = x.name || o.name;
+      if (x.isInstancedMesh) {
+        var im = new T.Matrix4();
+        for (var k = 0; k < x.count; k++) { x.getMatrixAt(k, im); add(x.geometry, new T.Matrix4().multiplyMatrices(x.matrixWorld, im), name, x.material, label + ' ' + k); }
+      } else if (x.isMesh) {
+        add(x.geometry, x.matrixWorld, name, x.material, label);
+      } else if (x.isLine || x.isPoints || x.isSprite) {
+        skipped.push(label + ' (not a mesh)');
+      }
+      for (var j = 0; j < x.children.length; j++) walk(x.children[j]);
+    })(obj);
+  }
+  return { items: items, skipped: skipped };
+}
+// Card THREE-JS2: the NURBS side, add-ons and fonts (code/CodeThreeLib.cpp), evaluated the first time one is asked for.
+var threeLibrary = null;
+function threeLib() {
+  if (!threeLibrary) threeTrack(H.three()), threeLibrary = H.threeLib()(global, H, { plain: plain, R: R, note: function (t) { H.note(String(t)); } });
+  return threeLibrary;
+}
+dn.addThree = function (obj, o) {
+  o = opts(o);
+  var as = o.as === undefined || o.as === null ? 'auto' : o.as;  // the user, 2026-12-16: NURBS by default where exact
+  if (as !== 'mesh' && as !== 'nurbs' && as !== 'auto') throw new Error("dn.addThree: as is 'auto' (the default), 'nurbs' or 'mesh'; got " + JSON.stringify(o.as));
+  if (!obj || typeof obj !== 'object')
+    throw new Error('dn.addThree: give a three.js Mesh, Group, Scene or other Object3D, a BufferGeometry, or a curve; got ' + (obj === null ? 'null' : typeof obj));
+  var loose = !(obj.isObject3D || obj.isBufferGeometry);
+  var yUp = o.yUp === undefined ? true : !!o.yUp;
+  var scale = o.scale === undefined ? 1 : num(o.scale, 'dn.addThree: scale');
+  if (!(scale > 0)) throw new Error('dn.addThree: scale is a number above 0');
+  var colour = threeColour(o.color, 'dn.addThree: color');
+  var layer = o.layer === undefined || o.layer === null ? '' : String(o.layer);
+  if (as === 'mesh' && !loose) {
+    var c = threeCollect(obj, o, colour, null);
+    if (!c.items.length) throw new Error('dn.addThree: no mesh to add' + (c.skipped.length ? ' (left out: ' + c.skipped.slice(0, 5).join(', ') + ')' : ''));
+    var r = H.threeMeshes(c.items, { yUp: yUp, scale: scale, layer: layer, group: !o.group ? '' : o.group === true ? '' : String(o.group), grouped: !!o.group });
+    r = R(r);
+    r.skipped = c.skipped;
+    // Card THREE-JS2: the same parts as with as 'auto' / 'nurbs' (one mesh each).
+    r.parts = r.made.map(function (id, i) { return { name: c.items.length === r.made.length ? c.items[i].name : '', as: 'mesh', kind: 'mesh', ids: [id], exact: true }; });
+    r.meshed = [];
+    return r;
+  }
+  return threeLib().addThree(obj, o, as, { collect: threeCollect, payload: threePayload, colour: colour, yUp: yUp, scale: scale, layer: layer });
+};
+// Card THREE-JS2: three.js's add-ons (examples/jsm) and fonts made from the system's.
+dn.three = Object.freeze({
+  addon: function (name) { return threeLib().addon(name); },
+  addons: function () { return threeLib().addons(); },
+  font: function (family, o) { return threeLib().font(family, o); }
+});
+dn.threeFont = dn.three.font;
+// Card THREE-JS2: a file read as text or bytes (Full permission only: the host says when it is not allowed).
+dn.readText = function (path) { return H.readFile(String(path), false); };
+dn.readBytes = function (path) { return H.readFile(String(path), true); };
 global.dn = Object.freeze(dn);
 })(this);
 )DNJS";
@@ -832,6 +982,53 @@ const std::vector<ApiFunction>& apiFunctions()
         {"tool", "calls", "dn.tool(name, args)", "Another Sophicfire tool that works on the model: find_objects, relations, list_features, read_building, name_object, set_history_value, describe_command ...",
          "dn.box([0, 0, 0], [10, 10, 10]);\nreturn dn.tool('describe_command', {name: 'Box'}).text.length > 0;", true},
         {"print", "calls", "print(...), console.log(...)", "Text for the answer (values as JSON).", "print('hello', {a: 1}, [1, 2]);", false},
+        // Card THREE-JS (docs/commands/three_js_scripts.md)
+        {"addThree", "three.js", "dn.addThree(object, {yUp, scale, name, layer, color, group})",
+         "JavaScript only. three.js meshes into the model as mesh objects (not NURBS): a Mesh, a Group / Scene / Object3D (every visible Mesh "
+         "below it, world matrix applied) or a BufferGeometry; one mesh object per Mesh, with three.js's normals. The global THREE "
+         "(three.js r187's geometry, maths, curves and shapes; no renderer, textures or DOM) loads when a script first reads it. "
+         "yUp (default true) turns three.js's Y-up into the model's Z-up ((x, y, z) -> (x, -z, y)); one three.js unit is one model "
+         "unit times scale (default 1). color [r, g, b], 0xrrggbb, '#rrggbb' or a THREE.Color (else the material's). Returns "
+         "{id, ids, made, triangles, dropped (triangles with no area), skipped (lines, points, hidden)}. describe_script_api "
+         "name=three: what THREE has, the syntax the engine takes, examples.",
+         "const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(40, 12, 120, 16), new THREE.MeshStandardMaterial({ color: 0x2f7fd0 }));\n"
+         "knot.position.y = 60;  // three.js's up is the model's Z\n"
+         "const r = dn.addThree(knot, { name: 'Knot' });\nreturn [r.id, r.triangles];", false},
+        // Card THREE-JS2 (docs/commands/three_js_scripts_2.md).
+        {"three.nurbs", "three.js", "dn.addThree(object or curve, {as: 'auto' | 'nurbs' | 'mesh', ...})",
+         "JavaScript only. The default as: 'auto' makes three.js's geometries from their parameters as NURBS: Box, RoundedBox (add-on, edges "
+         "filleted), Sphere, Cylinder, Cone, Torus (revolved, partial ones too), Circle, Ring, Plane, Shape (planar, holes kept), "
+         "Lathe (revolved; userData.profile = curve for a smooth one), Extrude / Text (caps and sides, holes, bevel as chamfer or "
+         "fillet, extrudePath as a sweep), Tube (a pipe); the matrix (also non-uniform scale) followed exactly; others stay meshes "
+         "(said in meshed). 'auto' (the default): NURBS only where exact; 'nurbs' also the approximated ones; 'mesh': meshes. A curve (Line, Bezier, Ellipse / Arc, CatmullRomCurve3, SplineCurve, "
+         "Path, Shape, ShapePath, NURBSCurve) gives curve objects, exactly; a NURBSSurface a surface. Returns also parts [{name, "
+         "geometry, as, kind, ids, exact, note}] and meshed. describe_script_api name=three: the whole list.",
+         "const s = new THREE.Shape();\ns.moveTo(0, 0); s.lineTo(60, 0); s.lineTo(60, 40); s.lineTo(0, 40); s.closePath();\n"
+         "const h = new THREE.Path(); h.absarc(30, 20, 10, 0, Math.PI * 2, true); s.holes.push(h);\n"
+         "const g = new THREE.ExtrudeGeometry(s, { depth: 10, bevelEnabled: false });\n"
+         "const r = dn.addThree(g, { as: 'nurbs', yUp: false, name: 'Plate' });\n"
+         "return [r.parts[0].kind, r.parts[0].exact, dn.volume(r.id)];", false},
+        {"three.addon", "three.js", "dn.three.addon(name), dn.three.addons()",
+         "JavaScript only. One of three.js's add-ons (examples/jsm) loaded and its exports returned (once per run): loaders "
+         "(SVGLoader, OBJLoader, STLLoader, PLYLoader, PCDLoader, XYZLoader, VOXLoader, GCodeLoader, FontLoader ...), geometries "
+         "(RoundedBoxGeometry, TextGeometry, ParametricGeometry, ConvexGeometry, TeapotGeometry ...), curves (NURBSCurve, "
+         "NURBSSurface, CurveExtras), maths (ConvexHull, SimplexNoise, ImprovedNoise ...), modifiers and utils. The folder may "
+         "be left out. dn.three.addons(): the list, each with what it does. Add-ons needing WebGL, a page, workers, WebAssembly "
+         "or the network are not offered.",
+         "const { RoundedBoxGeometry } = dn.three.addon('geometries/RoundedBoxGeometry');\n"
+         "const r = dn.addThree(new THREE.Mesh(new RoundedBoxGeometry(40, 20, 30, 4, 5)), { as: 'nurbs', name: 'Soap' });\n"
+         "return [dn.three.addons().length, r.parts[0].kind];", false},
+        {"three.font", "three.js", "dn.three.font(family, {weight, italic}) (also dn.threeFont)",
+         "JavaScript only. A three.js Font made from a font installed on this computer (Helvetica when family is ''), for "
+         "TextGeometry (add-on) or font.generateShapes(text, size); glyphs with their holes, read as a text uses them.",
+         "const { TextGeometry } = dn.three.addon('TextGeometry');\n"
+         "const g = new TextGeometry('AB', { font: dn.three.font('Helvetica'), size: 20, depth: 4 });\n"
+         "return dn.addThree(new THREE.Mesh(g), { as: 'nurbs', yUp: false }).made.length;", false},
+        {"readText", "three.js", "dn.readText(path), dn.readBytes(path)",
+         "JavaScript only. One file read, its whole path (/... or ~/...), at most 50 MB: as text, or as an ArrayBuffer (for "
+         "three.js's loaders). Only with Full permission (Tools > MCP Permissions) or in the user's own Script Editor; refused "
+         "at Modeling permission, in script nodes and in code generators (nothing is read).",
+         "// Refused unless the run may read files:\nlet said = '';\ntry { dn.readText('~/logo.svg'); } catch (e) { said = e.message; }\nreturn said;", false},
     };
     return list;
 }

@@ -1483,6 +1483,140 @@
       ]
     },
     {
+      "name": "threejs",
+      "title": "three.js in scripts: THREE geometry into exact NURBS or meshes",
+      "summary": "When the user asks for three.js, or a form three.js builds well (a lathe profile, a torus knot, an extruded shape with holes and bevels, a tube along a curve): write it with the global THREE in run_code and land it with dn.addThree, which by default makes exact NURBS solids, surfaces and curves where the geometry has an exact form and meshes elsewhere (card THREE-JS2; {as: 'mesh'} for meshes). Add-ons (SVGLoader, TextGeometry, RoundedBoxGeometry, NURBSSurface, OBJ / STL loaders) load with dn.three.addon.",
+      "steps": [
+        "Every JavaScript script (run_code, the script.js node, generator scripts, Script Editor > JavaScript) has the global THREE: three.js r187's core, loaded the first time the script reads THREE (about 40 ms). It is a library beside dn and the p5-style one, not another language.",
+        "What it has: BufferGeometry and the built-in geometries (Box, Sphere, Cylinder, Cone, Torus, TorusKnot, Lathe, Extrude with holes and bevels, Shape, Tube, Polyhedron, Capsule ...), Shape / Path and the curves (CatmullRomCurve3, CubicBezierCurve3, EllipseCurve ...), the maths (Vector3, Matrix4, Quaternion, Euler, Box3 ...), Object3D / Mesh / InstancedMesh / Group / Scene with position, rotation, scale. Not there: the WebGL renderer, textures, controls, the DOM. Add-ons (examples/jsm): dn.three.addon('loaders/SVGLoader') returns the module's exports (dn.three.addons() lists the 38 offered: loaders SVG, OBJ, STL, PLY, PCD, XYZ, VOX, GCode, Font; geometries RoundedBox, Text, Parametric, Convex, Teapot, Loft; curves NURBSCurve, NURBSSurface, CurveExtras; maths, modifiers, utils); import itself is not available. Fonts: dn.three.font('Helvetica', {weight: 700}) is a three.js Font from the system's fonts. Files: dn.readText(path) / dn.readBytes(path) only at Full permission (refused at Modeling: put the text in the script).",
+        "As NURBS (the default, as: 'auto'): dn.addThree(object) makes Box, RoundedBox (edges filleted), Sphere, Cylinder, Cone, Torus (also partial), Circle, Ring, Plane, Shape, Lathe (revolved; userData.profile = curve for a smooth one), Extrude / Text (holes; bevelSegments 1 a chamfer, more a smooth round: a quarter ellipse, bevelSize across and bevelThickness along the depth, the default bevel too; extrudePath a sweep, approximated), Tube (a pipe) from their parameters, the matrix followed exactly (non-uniform scale too). Others (TorusKnot, polyhedra, Parametric, edited vertices) stay meshes, said in meshed; as: 'auto' (the default) makes NURBS only where exact, as: 'nurbs' also the approximated ones, as: 'mesh' meshes. ExtrudeGeometry's bevel, its default too (bevelSize 0.1 across, bevelThickness 0.2 along the depth, 3 segments), lands as the exact smooth round three.js samples: a quarter ellipse (a circle when size = thickness), corners mitred like three.js (an outline with a corner sharper than 90 degrees, a star, is the exception: three.js shortens its bevel there, so 'auto' keeps three.js's mesh); bevelSegments 1 is a chamfer; bevelEnabled: false keeps the edges sharp. extrudePath is still approximated (a sweep), so 'auto' lands it as a mesh. dn.addThree(curve) makes Line, Bezier, Ellipse / Arc, CatmullRomCurve3, SplineCurve, Path, Shape, SVG ShapePath and NURBSCurve as exact curve objects; dn.addThree(nurbsSurface) a surface. The answer's parts say per geometry as, kind, exact and note.",
+        "Land it with dn.addThree(object, {yUp, scale, name, layer, color, group}): a Mesh, a Group or Scene (every visible Mesh below it, world matrix applied) or a BufferGeometry; each geometry with an exact NURBS form becomes NURBS, any other Mesh one mesh object with three.js's normals ({as: 'mesh'}: all meshes). It returns {id, ids, made, parts, meshed}; dn functions take the ids (dn.move, dn.get, dn.toSubD ...).",
+        "Units and axes: one three.js unit is one model unit (scale multiplies). yUp true (the default) turns three.js's Y-up into the model's Z-up, (x, y, z) -> (x, -z, y): three.js's up is +Z and its front (+Z) is the model's -Y. yUp false copies coordinates as they are (geometry built Z-up, like an ExtrudeGeometry meant to lie flat).",
+        "Colour: color [r, g, b], 0xrrggbb, '#rrggbb' or a THREE.Color; otherwise the material's color (three.js's default white is left unset).",
+        "Syntax: the engine takes ES2016 (let / const, arrows, classes with methods, destructuring, spread in calls and arrays, for-of, template strings) plus ?. and ??; not async / await, object spread {...a}, class fields, static blocks, ??=, BigInt, Array.flat / at, Object.fromEntries, globalThis. Errors inside three.js are reported at the script's own line.",
+        "Re-running the script (a saved script, a code generator, the script node) makes the same objects again; the whole run is one undo step. describe_script_api name=three gives the reference and these examples."
+      ],
+      "examples": [
+        {
+          "what": "A vase turned on a lathe (LatheGeometry), Y-up turned to Z-up, as a mesh",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "// A profile (radius, height) turned round three.js's up axis: Y there, Z in the model.\nconst pts = [new THREE.Vector2(0, 0)];\nfor (let i = 0; i <= 20; i++) {\n  const t = i / 20;\n  pts.push(new THREE.Vector2(30 + 18 * Math.sin(t * Math.PI * 1.6) - 10 * t, t * 120));\n}\nconst vase = new THREE.Mesh(new THREE.LatheGeometry(pts, 48));\n// as: 'mesh': three.js's triangles (the default 'auto' revolves the profile as a NURBS solid).\nreturn dn.addThree(vase, { as: 'mesh', name: 'Vase', color: [196, 120, 80] });"
+              }
+            }
+          ],
+          "makes": "1 mesh"
+        },
+        {
+          "what": "A torus knot with the material's colour",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "const knot = new THREE.Mesh(\n  new THREE.TorusKnotGeometry(40, 12, 160, 20, 2, 3),\n  new THREE.MeshStandardMaterial({ color: 0x2f7fd0 }));\nknot.position.set(0, 60, 0);  // 60 up: three.js's Y is the model's Z\nreturn dn.addThree(knot, { name: 'Knot' });"
+              }
+            }
+          ],
+          "makes": "1 mesh"
+        },
+        {
+          "what": "A rounded plate with four holes and a bevel (ExtrudeGeometry, yUp false), as a mesh",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "const w = 120, d = 80, r = 8;\nconst s = new THREE.Shape();\ns.moveTo(-w / 2 + r, -d / 2);\ns.lineTo(w / 2 - r, -d / 2); s.absarc(w / 2 - r, -d / 2 + r, r, -Math.PI / 2, 0, false);\ns.lineTo(w / 2, d / 2 - r); s.absarc(w / 2 - r, d / 2 - r, r, 0, Math.PI / 2, false);\ns.lineTo(-w / 2 + r, d / 2); s.absarc(-w / 2 + r, d / 2 - r, r, Math.PI / 2, Math.PI, false);\ns.lineTo(-w / 2, -d / 2 + r); s.absarc(-w / 2 + r, -d / 2 + r, r, Math.PI, 1.5 * Math.PI, false);\nfor (const [x, y] of [[-35, -20], [35, -20], [-35, 20], [35, 20]]) {\n  const h = new THREE.Path();\n  h.absarc(x, y, 7, 0, Math.PI * 2, true);\n  s.holes.push(h);\n}\nconst g = new THREE.ExtrudeGeometry(s, { depth: 10, bevelEnabled: true, bevelThickness: 2, bevelSize: 2, bevelSegments: 3, curveSegments: 16 });\n// three.js extrudes along its Z; yUp: false keeps its axes as the model's, so the plate lies on XY, 10 thick up Z.\n// as: 'mesh' keeps three.js's triangles; leave it out (the default 'auto') for a NURBS solid with the bevel rounded.\nreturn dn.addThree(g, { as: 'mesh', name: 'Plate', yUp: false });"
+              }
+            }
+          ],
+          "makes": "1 mesh"
+        },
+        {
+          "what": "A tube along a Catmull-Rom curve (TubeGeometry), as a mesh",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "const c = new THREE.CatmullRomCurve3([\n  new THREE.Vector3(0, 0, 0), new THREE.Vector3(60, 40, 20),\n  new THREE.Vector3(120, 10, -30), new THREE.Vector3(180, 60, 0)]);\nconst tube = new THREE.Mesh(new THREE.TubeGeometry(c, 80, 6, 16, false),\n  new THREE.MeshStandardMaterial({ color: '#c8a040' }));\nreturn dn.addThree(tube, { as: 'mesh', name: 'Rail' });  // the default 'auto': a NURBS pipe"
+              }
+            }
+          ],
+          "makes": "1 mesh"
+        },
+        {
+          "what": "An SVG logo as exact curves, extruded as NURBS solids (SVGLoader, as: 'nurbs')",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "const { SVGLoader } = dn.three.addon('loaders/SVGLoader');\n// The SVG's text (from a file: dn.readText('/path/logo.svg'), Full permission only).\nconst svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\">\n  <path fill=\"#d03a2a\" d=\"M10 90 L50 10 L90 90 Z M50 40 L35 75 L65 75 Z\"/>\n  <circle cx=\"145\" cy=\"50\" r=\"40\" fill=\"#2a62c8\"/>\n</svg>`;\nconst data = new SVGLoader().parse(svg);\nconst logo = new THREE.Group();\nfor (const p of data.paths)\n  for (const shape of p.toShapes())\n    logo.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 8, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: p.color })));\nlogo.scale.y = -1;  // SVG's y runs down the page\n// yUp false: flat on XY, 8 up Z. The triangle's hole stays a hole; lines and arcs are exact.\nconst r = dn.addThree(logo, { as: 'nurbs', yUp: false, name: 'Logo' });\nreturn r.parts.map(p => [p.kind, p.exact]);"
+              }
+            }
+          ],
+          "makes": "2 closed polysurfaces"
+        },
+        {
+          "what": "A rounded box, a smooth lathe vase and a plate with a hole and chamfered edges, as NURBS solids",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "const { RoundedBoxGeometry } = dn.three.addon('geometries/RoundedBoxGeometry');\nconst box = new THREE.Mesh(new RoundedBoxGeometry(60, 40, 60, 4, 8));  // its 12 edges filleted, radius 8\nbox.position.set(-90, 20, 0);\n// A lathe revolves its points as a polyline; userData.profile = the curve revolves the smooth curve.\nconst profile = new THREE.SplineCurve([[0, 0], [28, 0], [34, 30], [18, 70], [24, 100], [0, 100]].map(p => new THREE.Vector2(...p)));\nconst lathe = new THREE.LatheGeometry(profile.getPoints(60), 48);\nlathe.userData.profile = profile;\nconst plate = new THREE.Shape();\nplate.moveTo(0, 0); plate.lineTo(80, 0); plate.lineTo(80, 50); plate.lineTo(0, 50); plate.closePath();\nconst hole = new THREE.Path(); hole.absarc(40, 25, 14, 0, Math.PI * 2, true); plate.holes.push(hole);\n// bevelSegments 1: a chamfer; more segments: a smooth round (a quarter ellipse when bevelSize differs from bevelThickness).\nconst slab = new THREE.Mesh(new THREE.ExtrudeGeometry(plate, { depth: 12, bevelThickness: 3, bevelSize: 3, bevelSegments: 1 }));\nslab.rotation.x = -Math.PI / 2;\nslab.position.set(60, 0, 25);\nconst scene = new THREE.Group(); scene.add(box, new THREE.Mesh(lathe), slab);\nconst r = dn.addThree(scene, { as: 'nurbs' });\nreturn r.parts.map(p => p.geometry + ': ' + p.kind + (p.note ? ' (' + p.note + ')' : ''));"
+              }
+            }
+          ],
+          "makes": "3 closed polysurfaces"
+        },
+        {
+          "what": "A NURBSSurface (add-on) as a NURBS surface, its knots and weights as they are",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "const { NURBSSurface } = dn.three.addon('curves/NURBSSurface');\nconst pts = [];\nfor (let i = 0; i < 5; i++) {\n  const row = [];\n  for (let j = 0; j < 4; j++) row.push(new THREE.Vector4(i * 30, 20 * Math.sin(i + j), j * 30, 1));\n  pts.push(row);\n}\nconst s = new NURBSSurface(3, 3, [0, 0, 0, 0, 0.5, 1, 1, 1, 1], [0, 0, 0, 0, 1, 1, 1, 1], pts);\nreturn dn.addThree(s, { name: 'Canopy' }).parts[0].kind;"
+              }
+            }
+          ],
+          "makes": "1 surface"
+        },
+        {
+          "what": "3D text in a system font (TextGeometry, dn.three.font) as exact NURBS letters",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "const { TextGeometry } = dn.three.addon('geometries/TextGeometry');\nconst font = dn.three.font('Helvetica', { weight: 700 });\nconst g = new TextGeometry('OPEN', { font, size: 30, depth: 8, bevelEnabled: false });\ng.center();\n// yUp true: the letters stand up, facing the Front view.\nreturn dn.addThree(new THREE.Mesh(g), { as: 'nurbs', name: 'Sign', group: 'Sign' }).made.length;"
+              }
+            }
+          ],
+          "makes": "4 closed polysurfaces"
+        },
+        {
+          "what": "ParametricGeometry stays a mesh (as: 'auto' says why); a curve class of its own is fitted",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "const { ParametricGeometry } = dn.three.addon('geometries/ParametricGeometry');\nconst { mobius3d } = dn.three.addon('geometries/ParametricFunctions');\nconst g = new ParametricGeometry(mobius3d, 80, 20);\ng.scale(30, 30, 30);\nconst r = dn.addThree(new THREE.Mesh(g), { as: 'auto', name: 'Mobius' });\nreturn [r.parts[0].as, r.meshed];"
+              }
+            }
+          ],
+          "makes": "1 mesh"
+        }
+      ]
+    },
+    {
       "name": "errors",
       "title": "Common errors and how to check",
       "summary": "Reading failures, checking that solids are closed and valid, and what to do when a command misbehaves.",
@@ -3452,6 +3586,38 @@
         "LiveExport",
         "ExportUsd",
         "ExportGltf"
+      ]
+    },
+    {
+      "name": "render_window",
+      "title": "渲染窗口 (render and animate with three.js)",
+      "summary": "The render window draws the model with three.js in the system web view, in real time, in a scene you write as JavaScript: environment, lights, materials, animation. The model and the camera come from Sophicfire (the model is kept in step within a second of each change); the scene is kept in the document, one undo step per change. For photo-like stills there is also AI Render; this is for scenes you can turn, light and animate, pictures at any size and videos rendered frame by frame. Mac only for now.",
+      "steps": [
+        "Open it: render_window op=open scene=Studio (or Daylight, Waterfront, Night). The answer says the scene's errors (none: 'no errors'), the frame rate, objects and triangles. Then render_window op=screenshot to look. The window's camera follows the active viewport, so set_camera or a named view frames it; render_window op=camera follow=false keeps its own camera, view=\"Name\" shows a named view.",
+        "Start from a built-in scene: render_window op=get_scene gives the scene's code (with scene=Studio set first, Studio's) and what sf offers. The three built-in scenes are written as examples: Studio (white seamless background, RoomEnvironment light, one key light with a soft shadow caught by a ShadowMaterial floor), Daylight (three.js's Sky with sf.sun, a DirectionalLight with sf.fitShadow, a wide ground, fog) and Waterfront (Sky and a moving, reflecting Water with a normal map made in code, a quay)), and Night (card THREE-MAT3: a deep blue night sky with stars and a moon, faint moonlight, glass lit warm from inside window by window, objects named or layered lamp, light, LED, Luce, 灯 glowing and the biggest few real point lights, bloom through sf.onRender with three/addons/postprocessing; constants at its top: LIT_WINDOWS, GLOW, LAMPS, BLOOM, WET).",
+        "A scene is an ES module: import * as THREE from 'three'; addons from 'three/addons/<folder>/<File>.js' (any file of three.js 0.187's examples/jsm: objects/Sky.js, objects/Water.js, objects/Reflector.js, environments/RoomEnvironment.js, geometries/..., math/...); export default function setup(sf) { ... } (it may be async). No other imports: there is no network and no npm; picture files are not there, so make textures in code (DataTexture, CanvasTexture).",
+        "Units and axes: metres, Y up (the model's Z becomes Y, its Y becomes -Z), as the glTF files the model arrives in. sf.bounds is the model's Box3, sf.center its middle, sf.radius the radius of the sphere round it: size and place things from these, not from fixed numbers, so the same scene suits a chair and a bridge.",
+        "What sf gives: sf.scene, sf.camera, sf.renderer (ACES tone mapping, sRGB output, shadows on; set renderer.toneMappingExposure for a sky's brightness); sf.model, a Group of the model's meshes merged by material (MeshStandardMaterial; change color, roughness, metalness, envMapIntensity freely: every scene load starts from fresh materials); sf.sun, a unit Vector3 toward the document's sun (the same as the viewport's Shadows; Tools > Shadow Settings sets date, time and place); sf.views, the document's named views as {name, eye, target, up, fov}; sf.onFrame((t, dt) => ...) called before each frame, t from 0 to sf.duration seconds and round again; sf.duration (default 10); sf.fitShadow(light, {direction, radius, mapSize, bias, normalBias}) puts a DirectionalLight round the model from that direction (default the sun) and fits its shadow camera (again when the model changes); sf.spin(angle) turns the model about its vertical middle line (a turntable); sf.onModel(fn) runs fn again whenever the model changes (re-place a ground or water to the new bounds there); sf.far, the camera's far plane; sf.log(...) writes to the window's messages.",
+        "Set it: render_window op=set_scene code=\"<the module>\". It is kept in the document (saved in the 3dm; undo takes it back) and loaded at once; the answer gives its error and line number if it fails (line numbers are the scene's own lines) and the frame rate. A scene that fails leaves the model shown with plain lights; fix and set it again. render_window op=status gives the frame rate, objects, triangles, the last error and the page's messages (console.error and console.warn too).",
+        "Materials are automatic; override by saying which objects. With no scene code about materials every object already gets a three.js material chosen from what is known: Sophicfire's building pieces by kind (a window's or curtain wall's thin panes become clear physical glass, their frames dark metal; slabs, columns, beams, stairs concrete; walls plaster; railings steel; doors wood; roofs roof grey), then words in the object's name or layer path, Chinese or English (玻璃 glass glazing, 混凝土 concrete, 钢 不锈钢 steel metal, 铝 aluminium, 铜 copper, 黄铜 brass, 木 wood timber, 石 stone marble granite, 砖 brick, 水 water, 灯 light emissive), then its own values (opacity below 1: tinted glass; metallic 0.5 or more: metal in its colour), else its colour. render_window op=materials shows every group: which rule chose it and why, how many objects and triangles, example names and layers, the material's type and values; and the layers. Look at it before changing anything.",
+        "The user's selection is the most direct override: render_window op=material selection=selected material=copper gives the objects selected in Sophicfire's viewport that material (or ids=[12, 15]); material is a ready material's name (glass, clear glass, tinted glass, frosted glass, steel, brushed steel, polished metal, stainless steel, aluminium, dark metal, copper, brass, gold, concrete, plaster, stone, marble, brick, wood, roof, water, light, plastic, rubber) or a three.js expression. A ready material's name is written on the objects themselves (user text material.Name with its colour and material.Metallic, .Roughness, .Opacity; one undo step), the same as the user's Materials panel in the right sidebar: saved in the file, exported to glTF / USD, and the panel shows it; material=automatic takes it away. A three.js expression instead writes sf.material({ ids: [...] }, ...) into the document's scene code (in an export function materials(sf) block the page runs after setup; one undo step). Which wins: the scene's sf.material, then the object's own material.Name, then the automatic choice; op=materials says for each group which (from the scene, the panel, the automatic choice or its colour).",
+        "In scene code: sf.material(match, material), later calls winning over earlier ones and over the automatic choice; objects no call matches keep theirs. match: a string (a layer name at any depth, with its sublayers: 'Glass'; a full path: 'Facade::Glass'; an object name; a building kind: 'window', 'curtain_wall', 'railing'), {layer: 'Glass'}, {name: /^Fin/}, {kind: 'column'}, {color: '#c0c0c0', tolerance: 12} (the object's display colour), {ids: [3, 4]}, {userText: {finish: 'oak'}}, or a function (info) => bool, info = {id, name, layer, userText, archKind, hex, rgb255, opacity, metallic, roughness, pane}. sf.preset(name) gives a ready material; sf.autoMaterials = false turns the automatic choice off; sf.layers lists the layers ({path, objects, triangles, color}); sf.objectsOn(match) gives the matching objects with their boxes (to place lights or props by them). A layer is only one clue: match by whatever says it best.",
+        "Glass shadows: glass casts no dark shadow; the main sun's light through it is tinted: clear glass a faint shadow (about 12 % less light), tinted glass a coloured patch (sunlight times its tint), frosted glass a lighter one; opaque objects keep their shadows and glass behind them stays in their shadow. Only the scene's main sun (the first directional light that casts shadows) does it; sf.glassShadows = false turns it off (a little faster on very big models).",
+        "The user's own images (textures and environment light; no downloads, only files the user has): render_window op=material selection=selected texture=/Users/me/Textures/bricks.jpg tile=[0.24, 0.12] puts the image on the objects at its real size: one image covers tile = [width, height] metres on walls, floors and curved surfaces alike (the page gives every textured surface coordinates in metres: floors in plan, walls and curved walls unrolled along the surface, so a curved wall is not stretched; no UVs needed). normal_map=, roughness_map=, ao_map= add the other images, tile_rotation= turns them (degrees), texture=none takes one away; with material=brick the ready material is under the image, alone plaster. Written as user text (material.Map, material.MapRelative when the image is inside the 3dm's folder, material.TileSize \"0.24,0.12\", material.TileRotation), as the Materials panel's Texture... does. A file that is not there is listed in op=status and op=materials (images not found) and the material keeps its colour. In scene code: sf.material(match, {preset: 'brick', map: '/path/bricks.jpg', normalMap, roughnessMap, tile: [0.24, 0.12], rotation: 0}) or sf.texture(path, {tile: [w, h]}) as any material's map. Light from an image: render_window op=environment path=/Users/me/HDRI/sky.hdr intensity=1 rotation=0 background=false (or in scene code sf.environment(path, {intensity, rotation, background, blur}); .hdr, .exr or a .jpg / .png panorama; path=none takes it away). Relative paths are from the 3dm's folder.",
+        "Material snippets (three.js's own materials; textures drawn in a canvas, or the user's images as above). Clear glass: sf.material('Glass', new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1, ior: 1.5, thickness: 0.012 })). Tinted glass: add attenuationColor: new THREE.Color(0x4d8a8f), attenuationDistance: 0.05. Brushed steel: new THREE.MeshPhysicalMaterial({ color: 0xc9ccd0, metalness: 1, roughness: 0.38, anisotropy: 0.8 }) (or sf.preset('brushed steel'), which adds a brushed roughness map). Polished metal: { color: 0xe3e4e6, metalness: 1, roughness: 0.06 }. Copper: { color: 0xd48a62, metalness: 1, roughness: 0.25 }. Water: { color: 0x3f8a94, transmission: 0.7, ior: 1.33, thickness: 0.8, roughness: 0.04 } (or Waterfront's Water). Light strips: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff1d6, emissiveIntensity: 3 }). Clear coat paint: { color: 0x9c1c1c, roughness: 0.4, clearcoat: 1, clearcoatRoughness: 0.05 }.",
+        "A texture drawn in code, for concrete, wood, stone or brick: const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); for (let i = 0; i < 40000; ++i) { const v = 170 + Math.random() * 60; g.fillStyle = `rgb(${v},${v},${v - 6})`; g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.5, 0.5); t.colorSpace = THREE.SRGBColorSpace; sf.material('Concrete', new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 })). UVs are box-projected in metres (repeat 0.5 = one picture every 2 m); wood grain: draw sine rings of varying brown along one direction the same way. The ready 'concrete', 'stone', 'wood', 'brick' presets do this already.",
+        "Animation is t, not the clock: everything that moves is computed from t in onFrame (a camera path along sf.views, the sun's angle, sf.spin(2 * Math.PI * t / sf.duration), a Sky's or Water's time uniform). A video renders t exactly, frame by frame, however slow a frame is: render_window op=record path=/Users/me/renders/turn.mp4 seconds=5 fps=30 width=1920 height=1080 (seconds sets sf.duration for the recording). render_window op=save_image path=/Users/me/renders/view.png width=3840 height=2160 renders one still. Both write files: Full permission, the user is asked.",
+        "Interactive mode (card THREE-PLAY): render_window op=play starts a first-person walk through the model, with collisions against every shown object (eyes 1.6 m up, steps up to 0.25 m and ramps walked, a wall stops it): at=[x, y, z] in the model's units is where the eyes start (dropped onto the floor below), heading= degrees from +x (90: +y), or view=\"Name\"; default where the window's camera is. The user then walks with W A S D or the arrows, the mouse to look (a click captures it), Space to jump, Shift to run; Esc leaves. To walk for the user or to check a route: render_window op=play seconds=4 keys=[\"forward\"] (turn=90 first turns left) answers where the walker got to and how far it moved (fixed steps, the same every time); then op=screenshot shows the view from there. op=play on=false ends it. Inside the BuildingFromMass building start at a point on a floor slab (at=[x, y, z] a little above it) and walk.",
+        "Small games and interactive scenes: the scene code takes the keyboard and the mouse while the interactive mode is on (render_window op=play mode=scene, or sf.play('scene') in its code: no walker, the scene moves the camera itself; in the walk, op=play or the window's Walk button, the scene's handlers get the keys and the mouse too). sf.onKey((event, down) => ...) gets every key (event.code: 'KeyW', 'Space', 'ArrowUp' ...), sf.keys is the Set of codes held, sf.onPointer((event) => ...) gets pointerdown / pointermove / pointerup / wheel (event.locked and event.movementX when the pointer is captured), sf.onPlay((on, mode) => ...) says when it starts and ends. Time runs on while playing: onFrame's t counts seconds from the start (not round sf.duration) and dt is the frame's length: move things by speed * dt. Keep the game's state in the module's own variables (let score = 0) and put what it shows in sf.scene; a walk and a game together: sf.play('walk') then sf.walker.eye() is where the player is. No network, no physics engine download, no sound. Example: points to collect round the building (below).",
+        "Collect-the-points example (render_window op=set_scene code=..., then op=play: it walks and the scene scores): import * as THREE from 'three';\n// Collect the glowing points round the building: walk to them (W A S D, mouse); each one taken scores.\nexport default function setup(sf) {\n    sf.scene.background = new THREE.Color(0xbcd3e8);\n    sf.scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.2));\n    const ground = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x9aa39a }));\n    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; sf.scene.add(ground);\n    const sun = new THREE.DirectionalLight(0xffffff, 2); sf.scene.add(sun); sf.fitShadow(sun);\n    let score = 0, items = [];\n    const place = () => {\n        ground.position.set(sf.center.x, sf.bounds.min.y - 0.01, sf.center.z); ground.scale.setScalar(sf.radius * 20);\n        for (const m of items) sf.scene.remove(m);\n        items = [];\n        for (let i = 0; i < 12; ++i) {\n            const a = (i / 12) * Math.PI * 2, r = sf.radius * 1.1;\n            const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.35), new THREE.MeshStandardMaterial({ color: 0xffcc33, emissive: 0xff9900, emissiveIntensity: 2 }));\n            m.position.set(sf.center.x + Math.cos(a) * r, sf.bounds.min.y + 1.2, sf.center.z + Math.sin(a) * r);\n            sf.scene.add(m); items.push(m);\n        }\n    };\n    place(); sf.onModel(place);\n    sf.onKey((e, down) => { if (down && e.code === 'KeyR') { score = 0; place(); } });\n    sf.onFrame((t, dt) => {\n        for (const m of items) m.rotation.y += dt * 2;\n        const w = sf.walker;\n        if (!w) return;\n        const eye = w.eye();\n        for (const m of items) if (m.visible && m.position.distanceTo(eye) < 1.2) { m.visible = false; score += 1; sf.log('score', score); }\n    });\n    sf.onPlay((on) => sf.log(on ? 'collect the 12 points' : `score ${score} of 12`));\n}",
+        "Presentations (render_window op=show): a show is a list of stops kept in the document, each one of the named views (make them first: set the viewport and NamedView Save, or op=show action=add view=current name=\"Street\" keeps the render window's camera as one) with what the window shows there. Build it with op=show action=add view=\"Aerial\" title=\"The block\" caption=\"From the south west\" hold=4 transition=glide|cut|fade glide=2.5, and per stop scene=Night (a built-in scene just for that stop), sun=9.5 (the sun's hour; animate=sun sun_to=18 sweeps it while the stop stays), layer_state=\"Massing\" (the layers that saved layer state turns off are hidden in the render window only), materials={\"glass\": \"frosted glass\"}, animate=spin (a slow 20-degree turn) or dolly (a slow walk in), walk=true (walk here: the user walks from the view, Enter goes on). action=update index=2 changes fields, remove / move index= to=, settings autoplay= loop=; each is one undo step. action=play [from=] plays full screen (the user: → Space or a click next, ← back, Esc end); action=goto index=3 seconds=4 shows a stop in the window and waits, then op=screenshot looks at it; action=export folder= writes a PNG of each stop with its caption and path=.mp4 the whole show as a video (Full permission). A good show: 4 to 8 stops from far to near (aerial, street, entrance, inside), a fade where the scene or the time of day changes, short captions that say what to look at.",
+        "Scene code or the model (card SCENE-GEOM): scene code is for the look — lights, materials, the camera, animation and staging (a ground, a backdrop, water: wrap them sf.stage(obj) so they are not counted). Forms the user asked for (a tree, a car, a kiosk, a pavilion) belong in the model: build them with run_code (the same THREE code, then dn.addThree lands it, exact NURBS where possible), not in the scene. Put extra context geometry in the scene only when the user wants a scene-only prop, and say so. Other meshes the scene adds are counted: open / set_scene / status answer \"The scene code adds 12 objects that are not in the model (Tree ×10, Car, Kiosk)\" and the user sees a bar [Add to Model] [Keep in Scene]; ask the user, then render_window op=scene_geometry action=add (meshes on layer Render Scene, one undo step; the scene stops showing its own copies) or action=keep; action=list gives names and sizes.",
+        "Physics (render_window op=physics): the model as rigid bodies under gravity, for breaking, loading and collapse (rough, for pictures and play, not engineering). action=start paused=true makes each shown solid a body (a convex hull, or several for a concave one; mass from its volume and a density by the words in its layer and name: steel, concrete, brick, glass, wood ...); what touches is glued (glue=1 the material's strength, 0.1 weak, 0 a dry stack) and the glue breaks when strained; the ground and layers named like it (terrain, site, road) stay fixed, fixed=[\"layer or name\", ...] or the selection (keep the objects selected) adds more, ignore= leaves layers out. A model of more than 800 objects is cut into about 200 chunks by place, each moving as one, and what stands on its lowest level is fixed (bodies= sets the chunks; fast=false gives one body each, slow on a big model). Then action=run seconds=2 (fixed steps: the same every time) and action=state for the numbers (bodies, joints holding and broken, moved more than 25 cm, still moving). Tools: action=tool tool=remove objects=[id] (a column taken away), tool=ball at=[x,y,z] direction=[0,1,0] ball_radius= ball_speed= (a wrecking ball from 8 m away), tool=push / blast at=; action=quake amplitude=0.15 seconds=8; action=wind speed=30 direction=. Look with op=screenshot between runs. action=bake keeps the result: a copy of each object that moved, where it is now, on a layer \"Physics result\" (the originals hidden; one undo step). action=reset puts everything back, action=stop ends it. Rigid bodies do not bend: a slab falls only when what holds it goes, so model slabs bay by bay for a collapse; a brick wall wants glue=0.1 or so to break into bricks.",
+        "The page keeps a Sky (three/addons/objects/Sky.js) round the camera and scales it inside the far plane; a big ground or water plane should be about sf.radius * 50 across. Shadows: one DirectionalLight with castShadow and sf.fitShadow is enough for most models; meshes cast and receive shadows already. Transparent glass: MeshPhysicalMaterial with transmission on a copy of a material is fine, but the model's merged materials are by colour, so to change one part, pick it by its colour (sf.model.traverse, mesh.material.color).",
+        "Common errors: 'Importing binding name ... is not found' (an addon's export spelled wrong: open the file's name in three/addons and use its export); 'THREE is not defined' (import * as THREE from 'three' is missing); a black picture (no light: add a HemisphereLight or an environment); everything white (exposure too high under a Sky: renderer.toneMappingExposure = 0.5); nothing seen (the camera is the viewport's: render_window op=screenshot after set_camera or zoom)."
+      ],
+      "commands": [
+        "RenderWindow"
       ]
     },
     {

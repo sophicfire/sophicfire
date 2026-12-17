@@ -31067,6 +31067,10 @@ SHA-256：%2
         <translation>拉索</translation>
     </message>
     <message>
+        <source>Stays on screen</source>
+        <translation>停留</translation>
+    </message>
+    <message>
         <source>Lobes</source>
         <translation>花瓣数</translation>
     </message>
@@ -47350,6 +47354,1316 @@ One undo step takes it back.</source>
     <message>
         <source>Check for Updates Automatically</source>
         <translation>自动检查更新</translation>
+    </message>
+    <message>
+        <source>Render Window</source>
+        <translation>渲染窗口</translation>
+    </message>
+    <message>
+        <source>Scene</source>
+        <translation>场景</translation>
+    </message>
+    <message>
+        <source>The scene the model is shown in: a built-in one, or the document&apos;s own (written by AI). Kept in the document.</source>
+        <translation>模型所在的场景：内置的，或文档自己的（AI 写的）。存在文档里。</translation>
+    </message>
+    <message>
+        <source>Follow viewport</source>
+        <translation>跟随视口</translation>
+    </message>
+    <message>
+        <source>The window&apos;s camera follows the active viewport. A drag in the window turns it off.</source>
+        <translation>窗口的相机跟着当前视口走。在窗口里拖动就不再跟随。</translation>
+    </message>
+    <message>
+        <source>Load the page, the model and the scene again</source>
+        <translation>重新载入页面、模型和场景</translation>
+    </message>
+    <message>
+        <source>Save Image...</source>
+        <translation>存图...</translation>
+    </message>
+    <message>
+        <source>Render one picture at a size you choose and save it as PNG</source>
+        <translation>按你定的大小渲一张图，存成 PNG</translation>
+    </message>
+    <message>
+        <source>Record Video...</source>
+        <translation>录视频...</translation>
+    </message>
+    <message>
+        <source>Render the scene&apos;s animation frame by frame into an H.264 video (.mp4)</source>
+        <translation>把场景的动画一帧一帧渲成 H.264 视频（.mp4）</translation>
+    </message>
+    <message>
+        <source>Stop recording; the video is not kept</source>
+        <translation>停止录制；视频不保留</translation>
+    </message>
+    <message>
+        <source>Frames per second, triangles, objects and the page&apos;s last error; click for all of the page&apos;s messages</source>
+        <translation>帧率、三角面数、物件数和页面的最后一条报错；点开看页面的全部消息</translation>
+    </message>
+    <message>
+        <source>Starting...</source>
+        <translation>正在启动...</translation>
+    </message>
+    <message>
+        <source>Document scene</source>
+        <translation>文档里的场景</translation>
+    </message>
+    <message>
+        <source>No temporary folder for the model.</source>
+        <translation>没法给模型建临时文件夹。</translation>
+    </message>
+    <message>
+        <source>Writing the model for the page...</source>
+        <translation>正在给页面写出模型...</translation>
+    </message>
+    <message>
+        <source>The model could not be written: %1</source>
+        <translation>模型没能写出：%1</translation>
+    </message>
+    <message>
+        <source>loading %1 of %2 objects</source>
+        <translation>正在载入 %1 / %2 个物件</translation>
+    </message>
+    <message>
+        <source>paused off screen</source>
+        <translation>窗口不在屏幕上，已暂停</translation>
+    </message>
+    <message>
+        <source>%1 fps</source>
+        <translation>%1 帧每秒</translation>
+    </message>
+    <message>
+        <source>%1 triangles</source>
+        <translation>%1 个三角面</translation>
+    </message>
+    <message>
+        <source>scene error, line %1: %2</source>
+        <translation>场景出错，第 %1 行：%2</translation>
+    </message>
+    <message>
+        <source>scene error: %1</source>
+        <translation>场景出错：%1</translation>
+    </message>
+    <message>
+        <source>last error: %1</source>
+        <translation>最后一条报错：%1</translation>
+    </message>
+    <message>
+        <source>Render Window: the page&apos;s messages</source>
+        <translation>渲染窗口：页面的消息</translation>
+    </message>
+    <message>
+        <source>No messages.</source>
+        <translation>没有消息。</translation>
+    </message>
+    <message>
+        <source>The render window&apos;s page did not answer within %1 s.</source>
+        <translation>渲染窗口的页面 %1 秒内没有回应。</translation>
+    </message>
+    <message>
+        <source>The page is not up.</source>
+        <translation>页面还没起来。</translation>
+    </message>
+    <message>
+        <source>There is no named view %1.</source>
+        <translation>没有叫 %1 的命名视图。</translation>
+    </message>
+    <message>
+        <source>The render window&apos;s page is not up.</source>
+        <translation>渲染窗口的页面还没起来。</translation>
+    </message>
+    <message>
+        <source>A picture is 16 to 8192 pixels each way, not %1 x %2.</source>
+        <translation>图片每边 16 到 8192 像素，不能是 %1 × %2。</translation>
+    </message>
+    <message>
+        <source>No picture came back from the page.</source>
+        <translation>页面没有送回图片。</translation>
+    </message>
+    <message>
+        <source>A video is being recorded already.</source>
+        <translation>已经在录视频了。</translation>
+    </message>
+    <message>
+        <source>A video is 16 x 16 to 7680 x 4320 pixels, not %1 x %2.</source>
+        <translation>视频是 16 × 16 到 7680 × 4320 像素，不能是 %1 × %2。</translation>
+    </message>
+    <message>
+        <source>Recording was cancelled.</source>
+        <translation>录制取消了。</translation>
+    </message>
+    <message>
+        <source>Frame %1 did not come back from the page.</source>
+        <translation>第 %1 帧页面没有送回来。</translation>
+    </message>
+    <message>
+        <source>Save Image</source>
+        <translation>存图</translation>
+    </message>
+    <message>
+        <source>PNG image (*.png)</source>
+        <translation>PNG 图片 (*.png)</translation>
+    </message>
+    <message>
+        <source>The picture could not be saved.</source>
+        <translation>图片没能存下。</translation>
+    </message>
+    <message>
+        <source>Render Window: saved %1 x %2 to %3</source>
+        <translation>渲染窗口：%1 × %2 的图存到了 %3</translation>
+    </message>
+    <message>
+        <source>Record Video</source>
+        <translation>录视频</translation>
+    </message>
+    <message>
+        <source>Frames per second</source>
+        <translation>帧率</translation>
+    </message>
+    <message>
+        <source>MPEG-4 video (*.mp4)</source>
+        <translation>MPEG-4 视频 (*.mp4)</translation>
+    </message>
+    <message>
+        <source>Render Window: recorded %1 frames (%2 s at %3 fps) to %4</source>
+        <translation>渲染窗口：录了 %1 帧（%2 秒，每秒 %3 帧），存到 %4</translation>
+    </message>
+    <message>
+        <source>RenderWindow: the render window is not opened in a program run without windows.</source>
+        <translation>RenderWindow：没有窗口运行的程序里不打开渲染窗口。</translation>
+    </message>
+    <message>
+        <source>RenderWindow: scene %1. Scenes, Follow viewport, Save Image and Record Video are in its toolbar.</source>
+        <translation>RenderWindow：场景 %1。场景、跟随视口、存图和录视频在它的工具栏里。</translation>
+    </message>
+    <message>
+        <source>AI wants to record a video</source>
+        <translation>AI 想录一段视频</translation>
+    </message>
+    <message>
+        <source>AI wants to save a picture</source>
+        <translation>AI 想存一张图</translation>
+    </message>
+    <message>
+        <source>An AI client connected through MCP wants to record the render window&apos;s animation into this file. Allow it?</source>
+        <translation>一个通过 MCP 连接的 AI 客户端想把渲染窗口的动画录进这个文件。允许吗？</translation>
+    </message>
+    <message>
+        <source>An AI client connected through MCP wants to save a picture of the render window to this file. Allow it?</source>
+        <translation>一个通过 MCP 连接的 AI 客户端想把渲染窗口的图存到这个文件。允许吗？</translation>
+    </message>
+    <message>
+        <source>The render window needs the system web view: on Mac now, on Windows later.</source>
+        <translation>渲染窗口要用系统的网页视图：现在 Mac 上可以用，Windows 以后再做。</translation>
+    </message>
+    <message>
+        <source>The render window needs Microsoft Edge WebView2 Runtime, which this copy of Windows does not have: install it from Microsoft&apos;s website, then start Sophicfire again.</source>
+        <translation>渲染窗口需要 Microsoft Edge WebView2 Runtime，这台 Windows 上没有：请从微软网站安装，然后重新打开 Sophicfire。</translation>
+    </message>
+    <message>
+        <source>The render window could not start Microsoft Edge WebView2 (error %1).</source>
+        <translation>渲染窗口没能启动 Microsoft Edge WebView2（错误 %1）。</translation>
+    </message>
+    <message>
+        <source>This copy of Windows cannot write videos: it has no Media Foundation.</source>
+        <translation>这台 Windows 不能写视频：缺少 Media Foundation。</translation>
+    </message>
+    <message>
+        <source>Render Window: the model in a three.js scene for real-time rendering and animation, the scene written by AI (RenderWindow)</source>
+        <translation>渲染窗口：把模型放进 three.js 场景，实时渲染、做动画，场景由 AI 写（RenderWindow）</translation>
+    </message>
+    <message>
+        <source>Studio</source>
+        <translation>摄影棚</translation>
+    </message>
+    <message>
+        <source>Daylight</source>
+        <translation>日光</translation>
+    </message>
+    <message>
+        <source>Waterfront</source>
+        <translation>水岸</translation>
+    </message>
+    <message>
+        <source>%1 object(s) back to the automatic material.</source>
+        <translation>%1 个对象回到自动材质。</translation>
+    </message>
+    <message>
+        <source>%1 object(s) get %2.</source>
+        <translation>%1 个对象换成%2。</translation>
+    </message>
+    <message>
+        <source>%1 object(s) on layer %2 get %3.</source>
+        <translation>图层 %2 上的 %1 个对象换成%3。</translation>
+    </message>
+    <message>
+        <source>Aluminium</source>
+        <translation>铝</translation>
+    </message>
+    <message>
+        <source>Brass</source>
+        <translation>黄铜</translation>
+    </message>
+    <message>
+        <source>Bronze</source>
+        <translation>青铜</translation>
+    </message>
+    <message>
+        <source>Brushed steel</source>
+        <translation>拉丝钢</translation>
+    </message>
+    <message>
+        <source>Clear glass</source>
+        <translation>透明玻璃</translation>
+    </message>
+    <message>
+        <source>Apply to Layer</source>
+        <translation>赋给图层</translation>
+    </message>
+    <message>
+        <source>Click a material first, then Apply to Layer.</source>
+        <translation>先点一个材质，再点“赋给图层”。</translation>
+    </message>
+    <message>
+        <source>Concrete</source>
+        <translation>混凝土</translation>
+    </message>
+    <message>
+        <source>Copper</source>
+        <translation>铜</translation>
+    </message>
+    <message>
+        <source>Dark metal</source>
+        <translation>深色金属</translation>
+    </message>
+    <message>
+        <source>Frosted glass</source>
+        <translation>磨砂玻璃</translation>
+    </message>
+    <message>
+        <source>Gives the material last clicked to every object on this layer</source>
+        <translation>把最后点的材质赋给这个图层上的所有对象</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>金</translation>
+    </message>
+    <message>
+        <source>Layer %1 has no objects.</source>
+        <translation>图层 %1 上没有对象。</translation>
+    </message>
+    <message>
+        <source>Marble</source>
+        <translation>大理石</translation>
+    </message>
+    <message>
+        <source>Material %1</source>
+        <translation>材质 %1</translation>
+    </message>
+    <message>
+        <source>Material Colour</source>
+        <translation>材质颜色</translation>
+    </message>
+    <message>
+        <source>Material colour</source>
+        <translation>材质颜色</translation>
+    </message>
+    <message>
+        <source>Materials: give the selected objects a material for the render window and export</source>
+        <translation>材质：给选中的对象一个材质，用于渲染窗口和导出</translation>
+    </message>
+    <message>
+        <source>Metallic</source>
+        <translation>金属度</translation>
+    </message>
+    <message>
+        <source>No objects selected: Apply to Layer gives %1 to a layer.</source>
+        <translation>没有选中对象：用“赋给图层”把%1赋给一个图层。</translation>
+    </message>
+    <message>
+        <source>Plaster</source>
+        <translation>抹灰</translation>
+    </message>
+    <message>
+        <source>Plaster &amp; paint</source>
+        <translation>抹灰和涂料</translation>
+    </message>
+    <message>
+        <source>Plastic</source>
+        <translation>塑料</translation>
+    </message>
+    <message>
+        <source>Plastic &amp; rubber</source>
+        <translation>塑料和橡胶</translation>
+    </message>
+    <message>
+        <source>Polished metal</source>
+        <translation>抛光金属</translation>
+    </message>
+    <message>
+        <source>Masonry &amp; tile</source>
+        <translation>砖和瓷砖</translation>
+    </message>
+    <message>
+        <source>Roofing</source>
+        <translation>屋面</translation>
+    </message>
+    <message>
+        <source>Ground &amp; landscape</source>
+        <translation>地面和景观</translation>
+    </message>
+    <message>
+        <source>Plastics &amp; membranes</source>
+        <translation>塑料和膜材</translation>
+    </message>
+    <message>
+        <source>Low-iron glass</source>
+        <translation>超白玻璃</translation>
+    </message>
+    <message>
+        <source>Low-E green glass</source>
+        <translation>Low-E 绿玻璃</translation>
+    </message>
+    <message>
+        <source>Grey glass</source>
+        <translation>灰玻璃</translation>
+    </message>
+    <message>
+        <source>Bronze glass</source>
+        <translation>茶色玻璃</translation>
+    </message>
+    <message>
+        <source>Reflective glass</source>
+        <translation>镀膜反射玻璃</translation>
+    </message>
+    <message>
+        <source>Fritted glass</source>
+        <translation>印点玻璃</translation>
+    </message>
+    <message>
+        <source>U-profile channel glass</source>
+        <translation>U 型玻璃</translation>
+    </message>
+    <message>
+        <source>Glass block</source>
+        <translation>玻璃砖</translation>
+    </message>
+    <message>
+        <source>Brushed stainless steel</source>
+        <translation>拉丝不锈钢</translation>
+    </message>
+    <message>
+        <source>Mirror stainless steel</source>
+        <translation>镜面不锈钢</translation>
+    </message>
+    <message>
+        <source>Anodised aluminium</source>
+        <translation>阳极氧化铝</translation>
+    </message>
+    <message>
+        <source>Black anodised aluminium</source>
+        <translation>黑色阳极氧化铝</translation>
+    </message>
+    <message>
+        <source>Champagne anodised aluminium</source>
+        <translation>香槟色阳极氧化铝</translation>
+    </message>
+    <message>
+        <source>White powder coat</source>
+        <translation>白色粉末喷涂</translation>
+    </message>
+    <message>
+        <source>Grey powder coat</source>
+        <translation>灰色粉末喷涂</translation>
+    </message>
+    <message>
+        <source>Black powder coat</source>
+        <translation>黑色粉末喷涂</translation>
+    </message>
+    <message>
+        <source>Corten (weathering steel)</source>
+        <translation>耐候钢</translation>
+    </message>
+    <message>
+        <source>Zinc</source>
+        <translation>锌板</translation>
+    </message>
+    <message>
+        <source>Copper patina</source>
+        <translation>铜绿</translation>
+    </message>
+    <message>
+        <source>Titanium</source>
+        <translation>钛板</translation>
+    </message>
+    <message>
+        <source>Galvanised steel</source>
+        <translation>镀锌钢</translation>
+    </message>
+    <message>
+        <source>Perforated metal</source>
+        <translation>冲孔金属板</translation>
+    </message>
+    <message>
+        <source>Expanded metal mesh</source>
+        <translation>钢板网</translation>
+    </message>
+    <message>
+        <source>Corrugated metal</source>
+        <translation>波纹金属板</translation>
+    </message>
+    <message>
+        <source>Smooth concrete</source>
+        <translation>清水混凝土</translation>
+    </message>
+    <message>
+        <source>Board-formed concrete</source>
+        <translation>木纹清水混凝土</translation>
+    </message>
+    <message>
+        <source>Polished concrete floor</source>
+        <translation>抛光混凝土地面</translation>
+    </message>
+    <message>
+        <source>Precast concrete</source>
+        <translation>预制混凝土</translation>
+    </message>
+    <message>
+        <source>Exposed aggregate concrete</source>
+        <translation>露骨料混凝土</translation>
+    </message>
+    <message>
+        <source>GRC (glass-fibre concrete)</source>
+        <translation>GRC 玻璃纤维混凝土</translation>
+    </message>
+    <message>
+        <source>Veined white marble</source>
+        <translation>白色纹理大理石</translation>
+    </message>
+    <message>
+        <source>Travertine</source>
+        <translation>洞石</translation>
+    </message>
+    <message>
+        <source>Limestone</source>
+        <translation>石灰石</translation>
+    </message>
+    <message>
+        <source>Light granite</source>
+        <translation>浅色花岗岩</translation>
+    </message>
+    <message>
+        <source>Dark granite</source>
+        <translation>深色花岗岩</translation>
+    </message>
+    <message>
+        <source>Slate</source>
+        <translation>板岩</translation>
+    </message>
+    <message>
+        <source>Terrazzo</source>
+        <translation>水磨石</translation>
+    </message>
+    <message>
+        <source>Basalt</source>
+        <translation>玄武岩</translation>
+    </message>
+    <message>
+        <source>Oak</source>
+        <translation>橡木</translation>
+    </message>
+    <message>
+        <source>Walnut</source>
+        <translation>胡桃木</translation>
+    </message>
+    <message>
+        <source>Larch</source>
+        <translation>落叶松</translation>
+    </message>
+    <message>
+        <source>Cedar</source>
+        <translation>雪松</translation>
+    </message>
+    <message>
+        <source>Charred timber</source>
+        <translation>碳化木</translation>
+    </message>
+    <message>
+        <source>Bamboo</source>
+        <translation>竹</translation>
+    </message>
+    <message>
+        <source>Plywood</source>
+        <translation>胶合板</translation>
+    </message>
+    <message>
+        <source>CLT (cross-laminated timber)</source>
+        <translation>CLT 正交胶合木</translation>
+    </message>
+    <message>
+        <source>Teak decking</source>
+        <translation>柚木甲板</translation>
+    </message>
+    <message>
+        <source>Red brick</source>
+        <translation>红砖</translation>
+    </message>
+    <message>
+        <source>White brick</source>
+        <translation>白砖</translation>
+    </message>
+    <message>
+        <source>Grey brick</source>
+        <translation>灰砖</translation>
+    </message>
+    <message>
+        <source>Dark brick</source>
+        <translation>深色砖</translation>
+    </message>
+    <message>
+        <source>Terracotta floor tile</source>
+        <translation>陶土地砖</translation>
+    </message>
+    <message>
+        <source>Ceramic tile</source>
+        <translation>瓷砖</translation>
+    </message>
+    <message>
+        <source>Glazed tile</source>
+        <translation>釉面砖</translation>
+    </message>
+    <message>
+        <source>Lime plaster</source>
+        <translation>石灰抹灰</translation>
+    </message>
+    <message>
+        <source>Stucco</source>
+        <translation>拉毛粉刷</translation>
+    </message>
+    <message>
+        <source>Microcement</source>
+        <translation>微水泥</translation>
+    </message>
+    <message>
+        <source>Matte paint</source>
+        <translation>哑光涂料</translation>
+    </message>
+    <message>
+        <source>Gloss paint</source>
+        <translation>亮光漆</translation>
+    </message>
+    <message>
+        <source>Clay roof tile</source>
+        <translation>陶瓦</translation>
+    </message>
+    <message>
+        <source>Standing seam metal</source>
+        <translation>直立锁边金属屋面</translation>
+    </message>
+    <message>
+        <source>Green roof</source>
+        <translation>种植屋面</translation>
+    </message>
+    <message>
+        <source>Gravel roof</source>
+        <translation>砾石屋面</translation>
+    </message>
+    <message>
+        <source>Slate roof</source>
+        <translation>石板瓦</translation>
+    </message>
+    <message>
+        <source>Asphalt</source>
+        <translation>沥青</translation>
+    </message>
+    <message>
+        <source>Concrete pavers</source>
+        <translation>混凝土铺地砖</translation>
+    </message>
+    <message>
+        <source>Granite setts</source>
+        <translation>花岗岩小方石</translation>
+    </message>
+    <message>
+        <source>Grass</source>
+        <translation>草地</translation>
+    </message>
+    <message>
+        <source>Gravel</source>
+        <translation>砾石</translation>
+    </message>
+    <message>
+        <source>Sand</source>
+        <translation>沙</translation>
+    </message>
+    <message>
+        <source>Soil</source>
+        <translation>泥土</translation>
+    </message>
+    <message>
+        <source>Snow</source>
+        <translation>雪</translation>
+    </message>
+    <message>
+        <source>Pool water</source>
+        <translation>泳池水</translation>
+    </message>
+    <message>
+        <source>Sea water</source>
+        <translation>海水</translation>
+    </message>
+    <message>
+        <source>Acrylic</source>
+        <translation>亚克力</translation>
+    </message>
+    <message>
+        <source>Twin-wall polycarbonate</source>
+        <translation>中空阳光板</translation>
+    </message>
+    <message>
+        <source>ETFE cushion</source>
+        <translation>ETFE 气枕</translation>
+    </message>
+    <message>
+        <source>PTFE membrane</source>
+        <translation>PTFE 膜</translation>
+    </message>
+    <message>
+        <source>EPDM membrane</source>
+        <translation>EPDM 防水卷材</translation>
+    </message>
+    <message>
+        <source>Warm light</source>
+        <translation>暖光</translation>
+    </message>
+    <message>
+        <source>Cool light</source>
+        <translation>冷光</translation>
+    </message>
+    <message>
+        <source>LED strip</source>
+        <translation>LED 灯带</translation>
+    </message>
+    <message>
+        <source>Neon</source>
+        <translation>霓虹</translation>
+    </message>
+    <message>
+        <source>Search materials</source>
+        <translation>搜索材质</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>夜景</translation>
+    </message>
+    <message>
+        <source>Interactive: the scene has the keyboard and the mouse. Esc leaves.</source>
+        <translation>互动模式：键盘和鼠标交给场景。按 Esc 退出。</translation>
+    </message>
+    <message>
+        <source>The render window&apos;s page is not up yet.</source>
+        <translation>渲染窗口的页面还没准备好。</translation>
+    </message>
+    <message>
+        <source>Walk</source>
+        <translation>漫游</translation>
+    </message>
+    <message>
+        <source>Walk through the model in the first person: W A S D or the arrows, the mouse to look, Space to jump, Shift to run; Esc leaves. A scene&apos;s own keys and mouse (sf.onKey, a small game) work too.</source>
+        <translation>以第一人称在模型里漫游：W A S D 或方向键移动，鼠标看四周，空格跳，Shift 跑；Esc 退出。场景自己的按键和鼠标（sf.onKey、小游戏）也照样能用。</translation>
+    </message>
+    <message>
+        <source>Walk: W A S D or the arrows to move, drag the mouse (or click, then move it) to look, Space to jump, Shift to run. Esc leaves.</source>
+        <translation>漫游：W A S D 或方向键移动，拖动鼠标（或点一下再移动）看四周，空格跳，Shift 跑。按 Esc 退出。</translation>
+    </message>
+    <message>
+        <source> (full screen: → Space or a click: next, ←: back, Esc: end)</source>
+        <translation>（全屏：→、空格或点一下到下一个，← 回上一个，Esc 结束）</translation>
+    </message>
+    <message>
+        <source> (missing)</source>
+        <translation>（不存在）</translation>
+    </message>
+    <message>
+        <source> (no such view)</source>
+        <translation>（没有这个视图）</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>A caption under the title</source>
+        <translation>标题下的一段说明</translation>
+    </message>
+    <message>
+        <source>A frame did not come back from the page.</source>
+        <translation>页面没有送回这一帧。</translation>
+    </message>
+    <message>
+        <source>A saved layer state: the layers it turns off are hidden in the render window at this stop</source>
+        <translation>一个保存的图层状态：它关掉的图层在这一站的渲染窗口里隐藏</translation>
+    </message>
+    <message>
+        <source>A slow turn</source>
+        <translation>慢慢转一点</translation>
+    </message>
+    <message>
+        <source>A slow walk in</source>
+        <translation>慢慢走近</translation>
+    </message>
+    <message>
+        <source>A stop at the render window&apos;s camera now (kept as a named view)</source>
+        <translation>用渲染窗口现在的相机加一站（存成一个命名视图）</translation>
+    </message>
+    <message>
+        <source>A title shown at the stop</source>
+        <translation>这一站显示的标题</translation>
+    </message>
+    <message>
+        <source>AI wants to export the presentation</source>
+        <translation>AI 想导出演示</translation>
+    </message>
+    <message>
+        <source>Add View</source>
+        <translation>加入视图</translation>
+    </message>
+    <message>
+        <source>After each stop&apos;s time the next one comes; keys and clicks go on sooner</source>
+        <translation>每一站到时间就自动到下一站；按键或点击可以提前</translation>
+    </message>
+    <message>
+        <source>An AI client connected through MCP wants to write the render window&apos;s presentation (pictures of its stops and/or a video) here. Allow it?</source>
+        <translation>一个通过 MCP 连接的 AI 想把渲染窗口的演示（每一站的图片和/或视频）写到这里。允许吗？</translation>
+    </message>
+    <message>
+        <source>As they are</source>
+        <translation>保持现状</translation>
+    </message>
+    <message>
+        <source>Cannot make the folder %1.</source>
+        <translation>无法创建文件夹 %1。</translation>
+    </message>
+    <message>
+        <source>From %1 to this hour while the stop stays</source>
+        <translation>这一站停留时从 %1 到这个时刻</translation>
+    </message>
+    <message>
+        <source>From Here</source>
+        <translation>从这里播放</translation>
+    </message>
+    <message>
+        <source>Full screen from the chosen stop</source>
+        <translation>从选中的一站开始全屏播放</translation>
+    </message>
+    <message>
+        <source>Full screen from the first stop: → Space or a click: next, ←: back, Esc: end</source>
+        <translation>从第一站开始全屏播放：→、空格或点一下到下一个，← 回上一个，Esc 结束</translation>
+    </message>
+    <message>
+        <source>Gets there by</source>
+        <translation>过渡方式</translation>
+    </message>
+    <message>
+        <source>Glide</source>
+        <translation>滑行</translation>
+    </message>
+    <message>
+        <source>Go on by itself</source>
+        <translation>自动播放</translation>
+    </message>
+    <message>
+        <source>Layer state</source>
+        <translation>图层状态</translation>
+    </message>
+    <message>
+        <source>Named view %1 saved from the render window&apos;s camera.</source>
+        <translation>已用渲染窗口的相机保存命名视图 %1。</translation>
+    </message>
+    <message>
+        <source>Once there, you walk from the view (W A S D, the mouse); Enter or PageDown goes on</source>
+        <translation>到了以后从这个视图开始漫游（W A S D、鼠标）；Enter 或 PageDown 继续</translation>
+    </message>
+    <message>
+        <source>Presentation</source>
+        <translation>演示</translation>
+    </message>
+    <message>
+        <source>Presentation ended.</source>
+        <translation>演示结束。</translation>
+    </message>
+    <message>
+        <source>Presentation: add a stop</source>
+        <translation>演示：加一站</translation>
+    </message>
+    <message>
+        <source>Presentation: edit a stop</source>
+        <translation>演示：编辑一站</translation>
+    </message>
+    <message>
+        <source>Presentation: go on by itself</source>
+        <translation>演示：自动播放</translation>
+    </message>
+    <message>
+        <source>Presentation: loop</source>
+        <translation>演示：循环</translation>
+    </message>
+    <message>
+        <source>Presentation: remove a stop</source>
+        <translation>演示：删除一站</translation>
+    </message>
+    <message>
+        <source>Presentation: reorder</source>
+        <translation>演示：调整顺序</translation>
+    </message>
+    <message>
+        <source>Presentation: stop %1 of %2%3.</source>
+        <translation>演示：第 %1 站，共 %2 站%3。</translation>
+    </message>
+    <message>
+        <source>Remove the chosen stop (its named view stays)</source>
+        <translation>删除选中的一站（它的命名视图保留）</translation>
+    </message>
+    <message>
+        <source>Stops (named views with a scene, the sun, a caption, a time) played full screen like slides that move</source>
+        <translation>一站站的视图（命名视图加场景、太阳、说明和时间），全屏播放，像会动的幻灯片</translation>
+    </message>
+    <message>
+        <source>Sun at</source>
+        <translation>太阳时刻</translation>
+    </message>
+    <message>
+        <source>Sun goes to</source>
+        <translation>太阳走到</translation>
+    </message>
+    <message>
+        <source>The document&apos;s</source>
+        <translation>文档自己的</translation>
+    </message>
+    <message>
+        <source>The presentation has no stop %1 (it has %2).</source>
+        <translation>演示没有第 %1 站（共 %2 站）。</translation>
+    </message>
+    <message>
+        <source>The presentation has no stops yet (Add View in the Presentation list, or render_window op=show action=add).</source>
+        <translation>演示还没有任何一站（在演示列表里点“加入视图”，或用 render_window op=show action=add）。</translation>
+    </message>
+    <message>
+        <source>The presentation has no stops yet.</source>
+        <translation>演示还没有任何一站。</translation>
+    </message>
+    <message>
+        <source>The stops in order: drag to reorder, double-click to look at one in the window</source>
+        <translation>按顺序的各站：拖动调整顺序，双击在窗口里看这一站</translation>
+    </message>
+    <message>
+        <source>The sun going round</source>
+        <translation>太阳转动</translation>
+    </message>
+    <message>
+        <source>The sun&apos;s hour (14.5 is 14:30), on the Sun settings&apos; day and place</source>
+        <translation>太阳的时刻（14.5 是 14:30），用太阳设置里的日期和地点</translation>
+    </message>
+    <message>
+        <source>Walk here</source>
+        <translation>在这里漫游</translation>
+    </message>
+    <message>
+        <source>While it stays</source>
+        <translation>停留时</translation>
+    </message>
+    <message>
+        <source>Remove Material</source>
+        <translation>去掉材质</translation>
+    </message>
+    <message>
+        <source>%1 (missing)</source>
+        <translation>%1（找不到）</translation>
+    </message>
+    <message>
+        <source>%1 object(s) get the image %2 (not found: the material keeps its colour).</source>
+        <translation>%1 个物件用图片 %2（找不到文件：材质保持原来的颜色）。</translation>
+    </message>
+    <message>
+        <source>%1 object(s) get the image %2.</source>
+        <translation>%1 个物件用图片 %2。</translation>
+    </message>
+    <message>
+        <source>, also the background</source>
+        <translation>，也作背景</translation>
+    </message>
+    <message>
+        <source>A normal map and a roughness map of your own</source>
+        <translation>你自己的法线贴图和粗糙度贴图</translation>
+    </message>
+    <message>
+        <source>A normal map image of your own (bumps that catch the light)</source>
+        <translation>你自己的法线贴图（受光的凹凸）</translation>
+    </message>
+    <message>
+        <source>A roughness map image of your own (white rough, black shiny)</source>
+        <translation>你自己的粗糙度贴图（白色粗糙，黑色光亮）</translation>
+    </message>
+    <message>
+        <source>Clear Images</source>
+        <translation>清除贴图</translation>
+    </message>
+    <message>
+        <source>Environment Image</source>
+        <translation>环境贴图</translation>
+    </message>
+    <message>
+        <source>Environment images (*.hdr *.exr *.jpg *.jpeg *.png *.webp)</source>
+        <translation>环境贴图 (*.hdr *.exr *.jpg *.jpeg *.png *.webp)</translation>
+    </message>
+    <message>
+        <source>Environment...</source>
+        <translation>环境...</translation>
+    </message>
+    <message>
+        <source>How tall one image is on the surface, in metres</source>
+        <translation>一张图片在表面上的高度（米）</translation>
+    </message>
+    <message>
+        <source>How wide one image is on the surface, in metres</source>
+        <translation>一张图片在表面上的宽度（米）</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.webp)</source>
+        <translation>图片 (*.png *.jpg *.jpeg *.webp)</translation>
+    </message>
+    <message>
+        <source>Light the scene with one of your own environment images (.hdr, .exr, or a .jpg / .png panorama)</source>
+        <translation>用你自己的环境贴图照亮场景（.hdr、.exr，或 .jpg / .png 全景图）</translation>
+    </message>
+    <message>
+        <source>Material Texture</source>
+        <translation>材质贴图</translation>
+    </message>
+    <message>
+        <source>Material Tile Rotation</source>
+        <translation>贴图旋转</translation>
+    </message>
+    <message>
+        <source>Material Tile Size</source>
+        <translation>贴图尺寸</translation>
+    </message>
+    <message>
+        <source>More Maps</source>
+        <translation>更多贴图</translation>
+    </message>
+    <message>
+        <source>No Environment Image</source>
+        <translation>不用环境贴图</translation>
+    </message>
+    <message>
+        <source>Normal map</source>
+        <translation>法线贴图</translation>
+    </message>
+    <message>
+        <source>Puts one of your own images (.png, .jpg, .webp) on the selected objects, at the tile size in metres</source>
+        <translation>把你自己的图片（.png、.jpg、.webp）按以米计的贴图尺寸贴到所选物件上</translation>
+    </message>
+    <message>
+        <source>Render Window: environment image %1 (intensity %2, turned %3 degrees%4).</source>
+        <translation>渲染窗口：环境贴图 %1（强度 %2，旋转 %3 度%4）。</translation>
+    </message>
+    <message>
+        <source>Render Window: no environment image (the scene&apos;s own light).</source>
+        <translation>渲染窗口：不用环境贴图（用场景自己的光）。</translation>
+    </message>
+    <message>
+        <source>Roughness map</source>
+        <translation>粗糙度贴图</translation>
+    </message>
+    <message>
+        <source>Show it as the background</source>
+        <translation>同时作为背景显示</translation>
+    </message>
+    <message>
+        <source>Takes the images away from the selected objects&apos; material</source>
+        <translation>去掉所选物件材质上的贴图</translation>
+    </message>
+    <message>
+        <source>Texture...</source>
+        <translation>贴图...</translation>
+    </message>
+    <message>
+        <source>The image turned on the surface, degrees</source>
+        <translation>图片在表面上的旋转角度（度）</translation>
+    </message>
+    <message>
+        <source>Tile size</source>
+        <translation>贴图尺寸</translation>
+    </message>
+    <message>
+        <source>Intensity</source>
+        <translation>强度</translation>
+    </message>
+    <message>
+        <source>Roughness</source>
+        <translation>粗糙度</translation>
+    </message>
+    <message>
+        <source>Rubber</source>
+        <translation>橡胶</translation>
+    </message>
+    <message>
+        <source>Save Material</source>
+        <translation>保存材质</translation>
+    </message>
+    <message>
+        <source>Saves the selected object's material in the Asset Library (under Saved Materials here)</source>
+        <translation>把选中对象的材质存进资源库（显示在这里的“已保存的材质”下面）</translation>
+    </message>
+    <message>
+        <source>Select an object that has a material first.</source>
+        <translation>先选一个有材质的对象。</translation>
+    </message>
+    <message>
+        <source>Select objects, then click a material.</source>
+        <translation>选中对象，再点一个材质。</translation>
+    </message>
+    <message>
+        <source>Selection: %1</source>
+        <translation>选中：%1</translation>
+    </message>
+    <message>
+        <source>Selection: %1 objects, mixed materials</source>
+        <translation>选中：%1 个对象，材质不同</translation>
+    </message>
+    <message>
+        <source>Selection: Automatic</source>
+        <translation>选中：自动</translation>
+    </message>
+    <message>
+        <source>Selection: Automatic: %1</source>
+        <translation>选中：自动：%1</translation>
+    </message>
+    <message>
+        <source>Selection: nothing selected</source>
+        <translation>选中：没有选中对象</translation>
+    </message>
+    <message>
+        <source>Stainless steel</source>
+        <translation>不锈钢</translation>
+    </message>
+    <message>
+        <source>Steel</source>
+        <translation>钢</translation>
+    </message>
+    <message>
+        <source>Stone &amp; concrete</source>
+        <translation>石材和混凝土</translation>
+    </message>
+    <message>
+        <source>Takes the material away from the selected objects: the render window chooses again</source>
+        <translation>去掉选中对象的材质：渲染窗口重新自动选</translation>
+    </message>
+    <message>
+        <source>The layer Apply to Layer gives the material to (the selection's layer when objects are selected)</source>
+        <translation>“赋给图层”用的图层（选了对象时是它们所在的图层）</translation>
+    </message>
+    <message>
+        <source>There is no saved material %1.</source>
+        <translation>没有保存的材质 %1。</translation>
+    </message>
+    <message>
+        <source>Tinted glass</source>
+        <translation>着色玻璃</translation>
+    </message>
+    <message>
+        <source>Wood</source>
+        <translation>木材</translation>
+    </message>
+    <message>
+        <source>its colour</source>
+        <translation>它的颜色</translation>
+    </message>
+    <message>
+        <source>metal</source>
+        <translation>金属</translation>
+    </message>
+    <message>
+        <source>mixed</source>
+        <translation>不同</translation>
+    </message>
+    <message>
+        <source>Saved Materials</source>
+        <translation>已保存的材质</translation>
+    </message>
+    <message>
+        <source>Materials</source>
+        <comment>render materials</comment>
+        <translation>材质</translation>
+    </message>
+    <message>
+        <source>Opacity</source>
+        <comment>material</comment>
+        <translation>不透明度</translation>
+    </message>
+    <message>
+        <source>, the originals hidden</source>
+        <translation>，原物体已隐藏</translation>
+    </message>
+    <message>
+        <source>A copy of each object that moved, where it is now, on a new layer (the originals hidden); one undo step</source>
+        <translation>把动过的每个物体按当前位置复制到新图层（原物体隐藏）；一步可撤销</translation>
+    </message>
+    <message>
+        <source>A storm (30 m/s) from the camera's left</source>
+        <translation>从相机左侧吹来的大风（30 m/s）</translation>
+    </message>
+    <message>
+        <source>Click Pushes</source>
+        <translation>点击推一下</translation>
+    </message>
+    <message>
+        <source>Click Sets Off a Blast</source>
+        <translation>点击引爆</translation>
+    </message>
+    <message>
+        <source>Click Swings a Wrecking Ball</source>
+        <translation>点击甩出拆楼铁球</translation>
+    </message>
+    <message>
+        <source>Click Takes an Object Away</source>
+        <translation>点击拿走物体</translation>
+    </message>
+    <message>
+        <source>Click Turns the View</source>
+        <translation>点击旋转视图</translation>
+    </message>
+    <message>
+        <source>Earthquake</source>
+        <translation>地震</translation>
+    </message>
+    <message>
+        <source>Everything back where it was, the bodies made again</source>
+        <translation>一切回到原位，重新生成刚体</translation>
+    </message>
+    <message>
+        <source>Keep the Result</source>
+        <translation>保留结果</translation>
+    </message>
+    <message>
+        <source>No physics action %1: start, pause, resume, run, reset, tool, quake, wind, state, bake or stop.</source>
+        <translation>没有物理动作 %1：可用 start、pause、resume、run、reset、tool、quake、wind、state、bake 或 stop。</translation>
+    </message>
+    <message>
+        <source>Nothing has moved yet.</source>
+        <translation>还没有东西动过。</translation>
+    </message>
+    <message>
+        <source>Physics is not on in the render window (action=start first).</source>
+        <translation>渲染窗口里物理没有开（先 action=start）。</translation>
+    </message>
+    <message>
+        <source>Physics result kept: %1 objects where they are now, on layer %2%3 (undo takes it back).</source>
+        <translation>已保留物理结果：%1 个物体按当前位置放在图层 %2 上%3（撤销可退回）。</translation>
+    </message>
+    <message>
+        <source>Physics: %1</source>
+        <translation>物理：%1</translation>
+    </message>
+    <message>
+        <source>Say which tool: remove, push, ball or blast.</source>
+        <translation>请说明工具：remove、push、ball 或 blast。</translation>
+    </message>
+    <message>
+        <source>Selected Objects Stay Fixed</source>
+        <translation>选中的物体固定不动</translation>
+    </message>
+    <message>
+        <source>Start Again</source>
+        <translation>重新开始</translation>
+    </message>
+    <message>
+        <source>The ground shakes for eight seconds</source>
+        <translation>地面晃动八秒</translation>
+    </message>
+    <message>
+        <source>The model as solid bodies under gravity: take a column away, swing a wrecking ball, shake the ground. Objects that touch are glued and come apart when strained; the ground and what is named like it stay fixed. The arrow gives the tools.</source>
+        <translation>把模型变成受重力的刚体：拿走一根柱子、甩铁球、晃动地面。相接触的物体粘在一起，受力过大就分开；地面和名字像地面的物体固定不动。箭头里有各种工具。</translation>
+    </message>
+    <message>
+        <source>The result cannot be kept here.</source>
+        <translation>这里无法保留结果。</translation>
+    </message>
+    <message>
+        <source>Time stops; the tools still work once it goes on</source>
+        <translation>时间停止；继续后工具照常可用</translation>
+    </message>
+    <message>
+        <source>When physics starts, the objects selected in the model stay where they are (with the ground)</source>
+        <translation>物理开始时，模型里选中的物体（连同地面）保持不动</translation>
+    </message>
+    <message>
+        <source>Wind Stops</source>
+        <translation>风停</translation>
+    </message>
+    <message>
+        <source>at= is a point x, y, z in the model's units.</source>
+        <translation>at= 是模型单位下的点 x, y, z。</translation>
+    </message>
+    <message>
+        <source>Physics on: %1 objects, %2 glued joins.</source>
+        <translation>物理已开：%1 个物体，%2 处粘接。</translation>
+    </message>
+    <message>
+        <source>Physics on: %1 objects in %2 chunks, the lowest fixed, %3 glued joins.</source>
+        <translation>物理已开：%1 个物体分成 %2 块，最底层固定，%3 处粘接。</translation>
+    </message>
+    <message>
+        <source>Physics: a big model, so %1 objects move as %2 chunks; what stands on the lowest level is fixed.</source>
+        <translation>物理：模型较大，%1 个物体分成 %2 块一起动；落在最底层上的部分固定不动。</translation>
+    </message>
+    <message>
+        <source>preparing physics: %1 of %2 objects</source>
+        <translation>正在准备物理：%1 / %2 个物件</translation>
+    </message>
+    <message>
+        <source>Physics off.</source>
+        <translation>物理已关。</translation>
+    </message>
+    <message>
+        <source>Add to Model</source>
+        <translation>加到模型里</translation>
+    </message>
+    <message>
+        <source>Add these objects to the model as meshes on layer Render Scene (one undo step); the scene stops showing its own copies</source>
+        <translation>把这些物体作为网格加到模型的 Render Scene 图层上（一步可撤销）；场景不再显示它自己的那份</translation>
+    </message>
+    <message>
+        <source>Keep in Scene</source>
+        <translation>留在场景里</translation>
+    </message>
+    <message>
+        <source>They stay in the render window only; not asked again until the scene changes</source>
+        <translation>只留在渲染窗口里；场景改动之前不再询问</translation>
+    </message>
+    <message>
+        <source>Scene adds %1 objects not in the model (%2)</source>
+        <translation>场景加了 %1 个模型里没有的物体（%2）</translation>
+    </message>
+    <message>
+        <source>The scene adds nothing the model does not have.</source>
+        <translation>场景没有加模型里没有的东西。</translation>
+    </message>
+    <message>
+        <source>The objects cannot be added here.</source>
+        <translation>这里无法添加这些物体。</translation>
+    </message>
+    <message>
+        <source>Render window: the scene's %1 objects stay in the scene only.</source>
+        <translation>渲染窗口：场景的 %1 个物体只留在场景里。</translation>
+    </message>
+    <message>
+        <source>Render window: %1 objects from the scene added to the model on layer Render Scene (undo takes them back).</source>
+        <translation>渲染窗口：场景里的 %1 个物体已加到模型的 Render Scene 图层（撤销可退回）。</translation>
     </message>
 </context>
 </TS>

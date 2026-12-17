@@ -41,6 +41,10 @@ struct RunOptions {
     QString tag;               // card 37F parametric scripts: the tag put on every object the run leaves ("code:NAME")
     std::vector<std::uint64_t> replace;  // objects taken away first (a saved script's last run), part of the undo step
     bool fullReturn = false;   // card 38A: what the script returns kept whole (a script node's outputs), not cut at 20000 characters
+    // Card THREE-JS2: dn.readText / dn.readBytes allowed (Full permission over MCP, the user's own Script Editor); off by
+    // default (script nodes, code generators, Modeling permission). readFilesWhy: what a refused read says.
+    bool readFiles = false;
+    QString readFilesWhy;
 };
 
 struct RunResult {

@@ -690,6 +690,7 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
     if (cmd == u"fields") return mcpFieldsRequest(req);          // card 62D (MainWindowFields.cpp)
     if (cmd == u"cloners") return mcpClonersRequest(req);        // card 62E (MainWindowCloners.cpp)
     if (cmd == u"export") return mcpExportRequest(req);          // card 71A (MainWindowExport.cpp)
+    if (cmd == u"render_window") return mcpRenderWindowRequest(req);  // card THREE-RENDER (MainWindowRenderWindow.cpp)
     if (cmd == u"adjust_last") return mcpAdjustLastRequest(req);  // card 71C (MainWindowAdjustLast.cpp)
     if (cmd == u"drawcut_ui") {  // card DCUT-3: tests and pictures only (not offered through MCP)
         // Not while the user runs a command; a DrawCut its Apply starts is the channel's, as one run by "run" is.

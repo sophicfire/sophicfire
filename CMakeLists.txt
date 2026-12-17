@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Wendong Wang
 # SPDX-License-Identifier: MPL-2.0
 cmake_minimum_required(VERSION 3.24)
-project(DNURBS VERSION 0.1.1 LANGUAGES CXX)
+project(DNURBS VERSION 0.2.0 LANGUAGES CXX)
 if(WIN32)
   enable_language(RC)
 endif()
@@ -636,6 +636,9 @@ qt_add_executable(dnurbs MACOSX_BUNDLE
     src/VehicleWindow.h src/VehicleWindow.cpp src/MainWindowVehicle.cpp  # card 67E: the Vehicle window, reference_image op=vehicle
     src/FormStyleWindow.h src/FormStyleWindow.cpp src/MainWindowFormStyles.cpp  # card 61D: the Form language window
     src/ImageTo3DDialog.h src/ImageTo3DDialog.cpp src/MainWindowImageTo3D.cpp  # card I3D: the Image to 3D window
+    src/RenderWindow.h src/RenderWindow.cpp src/RenderWebView.h src/MainWindowRenderWindow.cpp  # card THREE-RENDER: the render window
+    src/McpRenderWindow.h src/McpRenderWindow.cpp  # card THREE-RENDER: MCP's render_window tool
+    src/RenderShowPanel.h src/RenderShowPanel.cpp  # card THREE-SHOW: the render window's Presentation list
     src/MainWindowStyles.cpp  # card 49F: own styles, write_style, reference_image op=style, compare_styles, ArchStyleSheet
     src/McpComponents.h src/McpComponents.cpp  # card 50A: describe_component
     src/SchedulePanel.h src/SchedulePanel.cpp src/MainWindowSchedule.cpp src/McpSchedule.h src/McpSchedule.cpp  # card 51B: the live schedule
@@ -643,6 +646,7 @@ qt_add_executable(dnurbs MACOSX_BUNDLE
     src/CommandOptionsPanel.h src/CommandOptionsPanel.cpp src/MainWindowDrawCutPanel.cpp  # card DCUT-3: a command's own panel (DrawCut)
     src/CutterList.h src/CutterList.cpp  # card DCUT-LIST: the DrawCut panel's Cutters list
     src/DesignOptionsPanel.h src/DesignOptionsPanel.cpp src/MainWindowDesignOptions.cpp src/McpDesignOptions.h src/McpDesignOptions.cpp  # card 51C: design options
+    src/MaterialsPanel.h src/MaterialsPanel.cpp src/MainWindowMaterials.cpp  # card THREE-MAT2: the Materials panel
     src/McpStructSystem.h src/McpStructSystem.cpp  # card 52E: the structure tool
     src/McpModifiers.h src/McpModifiers.cpp src/MainWindowModifiers.cpp  # card 62A: modifier stacks
     src/McpParams.h src/McpParams.cpp src/MainWindowParams.cpp  # card 62C: live parameters, kept relations
@@ -710,7 +714,9 @@ target_compile_definitions(dnurbs PRIVATE $<$<NOT:$<CONFIG:Release>>:DNURBS_SOUR
 # Card PROV (docs/legal/provenance.md): Help > About Sophicfire, and the texts it shows built in under :/legal/.
 target_sources(dnurbs PRIVATE src/AboutDialog.h src/AboutDialog.cpp)
 set(DNURBS_LEGAL_FILES NOTICE LICENSE third_party/opennurbs/LICENSE assets/fonts/OFL-NotoSansSC.txt
-    assets/fonts/OFL-IBMPlexMono.txt assets/app/DNURBS.svg)
+    assets/fonts/OFL-IBMPlexMono.txt assets/app/DNURBS.svg third_party/three/LICENSE third_party/rapier/LICENSE)
+set_source_files_properties(third_party/three/LICENSE PROPERTIES QT_RESOURCE_ALIAS three-LICENSE.txt)  # card THREE-RENDER
+set_source_files_properties(third_party/rapier/LICENSE PROPERTIES QT_RESOURCE_ALIAS rapier-LICENSE.txt)  # card THREE-PHYS
 set_source_files_properties(third_party/opennurbs/LICENSE PROPERTIES QT_RESOURCE_ALIAS opennurbs-LICENSE.txt)
 set_source_files_properties(assets/fonts/OFL-NotoSansSC.txt PROPERTIES QT_RESOURCE_ALIAS OFL-NotoSansSC.txt)
 set_source_files_properties(assets/fonts/OFL-IBMPlexMono.txt PROPERTIES QT_RESOURCE_ALIAS OFL-IBMPlexMono.txt)
@@ -878,6 +884,39 @@ if(DNURBS_USE_SPARKLE AND APPLE)
     COMMAND ditto "${DNURBS_SPARKLE_FRAMEWORK}" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Frameworks/Sparkle.framework"
     COMMENT "Copying Sparkle.framework into Sophicfire.app" VERBATIM)
 endif()
+# Card THREE-RENDER (docs/commands/render_window.md): the render window's web view. On the Mac WebKit's WKWebView and,
+# for its videos, AVFoundation (Objective-C++ with ARC, as UpdateCheckSparkle.mm); elsewhere one line says it is not
+# there yet. three.js (third_party/three, MIT) and the page (data/render_window) go in Contents/Resources/render; a build
+# run from its sources reads them from the source folders (RenderWindow::threeRoot, pageRoot).
+if(APPLE)
+  target_sources(dnurbs PRIVATE src/RenderWebViewMac.mm)
+  set_source_files_properties(src/RenderWebViewMac.mm PROPERTIES LANGUAGE CXX COMPILE_OPTIONS "-xobjective-c++;-fobjc-arc")
+  target_link_libraries(dnurbs PRIVATE "-framework WebKit" "-framework AVFoundation" "-framework CoreMedia" "-framework CoreVideo" "-framework Cocoa")
+  add_custom_command(TARGET dnurbs POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/three" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render/three"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/rapier" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render/rapier"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/data/render_window" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render/render_window"
+    COMMENT "Copying three.js, Rapier and the render window's page into Sophicfire.app"
+    VERBATIM)
+elseif(WIN32 AND DNURBS_WEBVIEW2_DIR AND EXISTS "${DNURBS_WEBVIEW2_DIR}/build/native/include/WebView2.h")
+  # Windows: Microsoft's WebView2 (Edge's engine, in Windows 10 and 11), its loader linked in statically from the SDK
+  # (the NuGet package Microsoft.Web.WebView2, unpacked; .github/workflows/windows.yml), and Media Foundation for videos.
+  # three.js, Rapier and the page go in render/ beside the program, where RenderWindow::threeRoot looks.
+  target_sources(dnurbs PRIVATE src/RenderWebViewWin.cpp)
+  target_include_directories(dnurbs PRIVATE "${DNURBS_WEBVIEW2_DIR}/build/native/include")
+  target_link_libraries(dnurbs PRIVATE "${DNURBS_WEBVIEW2_DIR}/build/native/x64/WebView2LoaderStatic.lib"
+    mfplat mfreadwrite mfuuid shlwapi version advapi32 ole32 oleaut32 shell32 user32)
+  add_custom_command(TARGET dnurbs POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:dnurbs>/render"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/three" "$<TARGET_FILE_DIR:dnurbs>/render/three"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/rapier" "$<TARGET_FILE_DIR:dnurbs>/render/rapier"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/data/render_window" "$<TARGET_FILE_DIR:dnurbs>/render/render_window"
+    COMMENT "Copying three.js, Rapier and the render window's page beside Sophicfire.exe"
+    VERBATIM)
+else()
+  target_sources(dnurbs PRIVATE src/RenderWebViewOther.cpp)
+endif()
 # Card 40D: the built-in node packs go inside the app (Contents/PlugIns/nodepacks).
 add_dependencies(dnurbs sf_environment)
 if(APPLE)  # elsewhere the build tree's nodepacks folder is beside the program already
@@ -926,6 +965,10 @@ qt_add_resources(dnurbs_panel_tests command_panels_panel PREFIX / BASE data FILE
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_history_actions_71d.cpp)
 # Batch 18, differential_growth card: the DiffGrowth panel (tests/panel/test_growth_panel.cpp).
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_growth_panel.cpp src/GrowthPanel.h src/GrowthPanel.cpp)
+# Card THREE-MAT2: the Materials panel (tests/panel/test_materials_panel.cpp).
+target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_materials_panel.cpp src/MaterialsPanel.h src/MaterialsPanel.cpp)
+# Card THREE-SHOW: the render window's Presentation list (tests/panel/test_render_show_panel.cpp).
+target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_render_show_panel.cpp src/RenderShowPanel.h src/RenderShowPanel.cpp)
 # Card SDFR-2: SDFRegion's options panel with a real SDFRegion behind it (tests/panel/test_sdf_region_panel_sdfr2.cpp).
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_sdf_region_panel_sdfr2.cpp src/SdfRegionOptionsPanel.h src/SdfRegionOptionsPanel.cpp)
 # Batch 18, folded_shell card: FoldedShell's panel (tests/panel/test_folded_shell_panel.cpp).
@@ -1054,8 +1097,8 @@ target_link_libraries(dnurbs PRIVATE Qt6::GuiPrivate)
 file(GLOB DNURBS_CODE_SOURCES CONFIGURE_DEPENDS src/code/*.cpp src/code/*.h)
 target_sources(dnurbs PRIVATE ${DNURBS_CODE_SOURCES} src/MainWindowMcpCode.cpp src/McpCode.h src/McpCode.cpp src/MainWindowCreative.cpp src/CodeEditorApi.cpp)  # 39E: Script Editor JavaScript; 40A: the dn. list
 target_link_libraries(dnurbs PRIVATE Qt6::Qml)
-add_executable(dnurbs_code_tests tests/code/test_code.cpp tests/code/test_creative.cpp tests/code/test_script_nodes_40a.cpp tests/code/test_script_bench_40a.cpp tests/code/test_node_bench_40b.cpp tests/code/test_node_examples_40e.cpp tests/code/test_js_kind_41a.cpp tests/code/test_generators.cpp tests/code/test_genslider.cpp ${DNURBS_CODE_SOURCES})  # CODEGEN: code generators; GENSLIDER: their sliders; 41A: JavaScript kinds; 39E: test_creative; 40A: script nodes; 40B: node benchmark driver; 40E: node examples
-target_link_libraries(dnurbs_code_tests PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,dnurbs_core>" Qt6::Core Qt6::Qml)
+add_executable(dnurbs_code_tests tests/code/test_code.cpp tests/code/test_creative.cpp tests/code/test_script_nodes_40a.cpp tests/code/test_script_bench_40a.cpp tests/code/test_node_bench_40b.cpp tests/code/test_node_examples_40e.cpp tests/code/test_js_kind_41a.cpp tests/code/test_generators.cpp tests/code/test_genslider.cpp tests/code/test_three.cpp tests/code/test_three2.cpp tests/code/test_walk.cpp tests/code/test_show.cpp ${DNURBS_CODE_SOURCES})  # THREE-SHOW: a stop's timing; THREE-PLAY: the walker; THREE-JS2: NURBS, add-ons, fonts, files; THREE-JS: three.js in scripts; CODEGEN: code generators; GENSLIDER: their sliders; 41A: JavaScript kinds; 39E: test_creative; 40A: script nodes; 40B: node benchmark driver; 40E: node examples
+target_link_libraries(dnurbs_code_tests PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,dnurbs_core>" Qt6::Core Qt6::Gui Qt6::Qml)  # THREE-JS2: Gui for dn.three.font
 target_compile_definitions(dnurbs_code_tests PRIVATE DNURBS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}" DNURBS_BINARY_DIR="${CMAKE_CURRENT_BINARY_DIR}")
 add_dependencies(dnurbs_code_tests sf_environment)  # card 40E: the Environment example
 add_test(NAME code COMMAND dnurbs_code_tests)

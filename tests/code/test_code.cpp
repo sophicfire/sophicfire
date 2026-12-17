@@ -6,6 +6,7 @@
 // tag a saved script's run puts on what it made, and every example of describe_script_api that does not need DNURBS's
 // window (those are run live: tests/mcp/test_code_live.py).
 #include <QCoreApplication>
+#include <QGuiApplication>
 #include <QElapsedTimer>
 #include <QFile>
 #include <QJsonArray>
@@ -235,6 +236,10 @@ TEST(code_every_example_runs)
     int ran = 0, failedExamples = 0;
     for (const auto& f : dn::code::apiFunctions()) {
         if (f.window) continue;
+        if (qEnvironmentVariableIsSet("DNURBS_CODE_TRACE")) {  // which one, before it runs (a crash says nothing else)
+            std::printf("  example dn.%s ...\n", f.name);
+            std::fflush(stdout);
+        }
         Session s;
         auto r = s.code(QString::fromUtf8(f.example));
         ++ran;
@@ -700,7 +705,14 @@ TEST(code_python_dn_brick_wall)
 
 int main(int argc, char** argv)
 {
-    QCoreApplication app(argc, argv);
+    // Card THREE-JS2: a window system for dn.three.font (Qt reads the system's fonts through it); none is shown.
+#ifdef Q_OS_WIN
+    // Windows' own platform (no window is shown): Qt's offscreen one cannot read Windows' fonts.
+    if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) qputenv("QT_QPA_PLATFORM", "windows");
+#else
+    if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) qputenv("QT_QPA_PLATFORM", "offscreen");
+#endif
+    QGuiApplication app(argc, argv);
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     int n = 0;
     for (auto& [name, fn] : testing::tests()) {

@@ -1,6 +1,6 @@
 {
  "about": "Batch 30A (docs/commands/ai_native_schema.md): each command's structure, exported by walking the command when Sophicfire was built (tools/command_schema). Generated: do not edit.",
- "count": 1296,
+ "count": 1297,
  "commands": [
   {
    "name": "Angle",
@@ -1785,7 +1785,7 @@
    "walked_to_end": true,
    "makes": "7 meshes, 2 closed curves and 3 dots (the deviation bands on Structure funicular::Deviation, the found form on ::Funicular, the zone outlines (the 5% line round the roof, and its foot) on ::Zones, the largest deviations on ::Marks; the report on the command line)",
    "made_in_walk": "2 closed curve, 3 dot, 7 mesh",
-   "last_said": "StructureFunicular: hanging net turned upside down (compression only, own weight by area), 722 nodes, 4 load rounds (335 solver steps), 45 ms.\nCompared with the hanging net turned upside down (compression only).\nRise 6.0 m, 128 nodes held on the supports.\nDeviation (along the normal, of the rise): largest 99% at 40000,40000,6000 (the form above the compression form); 90% of the area within 83%, mean 46%.\n  Zone 1: up to 99% at 40000,40000,6000, about 2364 m², the form above the compression form.\nReading: large - the form works mostly in bending; a shell does not suit it. Regular structure + skin and trusses move up the ranking.\nCandidates ranked with this deviation (StructureSuggest Deviation=Yes): 1. Regular primary structure + freeform skin (secondary steel) 98, 2. Planar trusses 96, 3. Space frame 95.\nDrawn on the layers Structure funicular::Deviation (bands), Zones (outlines), Marks (the largest); the found form on ::Funicular (off at first: turn it on to see it).\nConcept only, to be confirmed by a structural engineer. 概念方案，需结构工程师确认。\n"
+   "last_said": "StructureFunicular: hanging net turned upside down (compression only, own weight by area), 722 nodes, 4 load rounds (335 solver steps), 58 ms.\nCompared with the hanging net turned upside down (compression only).\nRise 6.0 m, 128 nodes held on the supports.\nDeviation (along the normal, of the rise): largest 99% at 40000,40000,6000 (the form above the compression form); 90% of the area within 83%, mean 46%.\n  Zone 1: up to 99% at 40000,40000,6000, about 2364 m², the form above the compression form.\nReading: large - the form works mostly in bending; a shell does not suit it. Regular structure + skin and trusses move up the ranking.\nCandidates ranked with this deviation (StructureSuggest Deviation=Yes): 1. Regular primary structure + freeform skin (secondary steel) 98, 2. Planar trusses 96, 3. Space frame 95.\nDrawn on the layers Structure funicular::Deviation (bands), Zones (outlines), Marks (the largest); the found form on ::Funicular (off at first: turn it on to see it).\nConcept only, to be confirmed by a structural engineer. 概念方案，需结构工程师确认。\n"
   },
   {
    "name": "StructureLayout",
@@ -1940,7 +1940,7 @@
    "walked_to_end": true,
    "makes": "296 curves and 1 dot (the trusses' chords, posts and diagonals, the purlins and the columns on Structure layout::Planar trusses::Primary, ::Secondary and ::Supports; the summary dot with the run's numbers on ::Marks; the report on the command line)",
    "made_in_walk": "296 curve, 1 dot",
-   "last_said": "Structure layout: Planar trusses (planar_trusses), steel\nGrid: planar trusses with purlins, spacing 4.5 m\n  Truss depth: , about 1990 mm\n  Chords: square tube, about 159 mm\n  Web: round tube, about 100 mm\nTotal member length 1,527 m: primary 1,113 m, secondary 414 m, supports 0 m\n280 nodes, 48 panels, 0 not flat\nTook 3 ms.\nQuick numbers (empirical ranges for a concept, not a design):\n  Leave about:\n    2.0 m  the trusses' depth (ceiling to roof) (1/10–1/15 of the span (23.9 m); 1.6 m–2.4 m)\n  Checks:\n    ok    Span 24 m (common up to 60 m)\n          basis: the span this system is commonly built to (public span charts of structural systems); further is possible but needs a deeper or second structure.\n    ok    Truss spacing 4.5 m (common 3.0 m–8.0 m)\n          basis: roof trusses are commonly spaced about 3–8 m, what purlins or a profiled deck span between them.\n  Panels: 48, 48 flat, 0 within cold-bent glass, 0 beyond; largest warp 0 mm (0.0% of the diagonal): all panels flat: flat glass or sheet\n  leave about 2.0 m; every check within the common range\nDrawn on Structure layout::Planar trusses::Primary, Secondary and Supports, the numbers on the dot on ::Marks; when the form changes the structure is drawn again after a second.\nConcept only, to be confirmed by a structural engineer. 概念方案，需结构工程师确认。"
+   "last_said": "Structure layout: Planar trusses (planar_trusses), steel\nGrid: planar trusses with purlins, spacing 4.5 m\n  Truss depth: , about 1990 mm\n  Chords: square tube, about 159 mm\n  Web: round tube, about 100 mm\nTotal member length 1,527 m: primary 1,113 m, secondary 414 m, supports 0 m\n280 nodes, 48 panels, 0 not flat\nTook 6 ms.\nQuick numbers (empirical ranges for a concept, not a design):\n  Leave about:\n    2.0 m  the trusses' depth (ceiling to roof) (1/10–1/15 of the span (23.9 m); 1.6 m–2.4 m)\n  Checks:\n    ok    Span 24 m (common up to 60 m)\n          basis: the span this system is commonly built to (public span charts of structural systems); further is possible but needs a deeper or second structure.\n    ok    Truss spacing 4.5 m (common 3.0 m–8.0 m)\n          basis: roof trusses are commonly spaced about 3–8 m, what purlins or a profiled deck span between them.\n  Panels: 48, 48 flat, 0 within cold-bent glass, 0 beyond; largest warp 0 mm (0.0% of the diagonal): all panels flat: flat glass or sheet\n  leave about 2.0 m; every check within the common range\nDrawn on Structure layout::Planar trusses::Primary, Secondary and Supports, the numbers on the dot on ::Marks; when the form changes the structure is drawn again after a second.\nConcept only, to be confirmed by a structural engineer. 概念方案，需结构工程师确认。"
   },
   {
    "name": "StructureSuggest",
@@ -2213,7 +2213,7 @@
    "walked_to_end": true,
    "makes": "nothing; reports a description of each object",
    "made_in_walk": "nothing",
-   "last_said": "1 object described.\nPolysurface (closed solid), layer \"Default\"\n  ID b67c8281-70e9-4570-810b-7a58dfa21f3c\n  Valid.\n  6 faces, 12 edges, 8 vertices\n  Face 1: plane, 10 × 10, untrimmed\n  Face 2: plane, 10 × 10, untrimmed\n  Face 3: extrusion (like a plane), 10 × 5, untrimmed\n  Face 4: extrusion (like a plane), 10 × 5, untrimmed\n  Face 5: extrusion (like a plane), 10 × 5, untrimmed\n  Face 6: extrusion (like a plane), 10 × 5, untrimmed\n  Bounding box: (0, 0, 0) to (10, 10, 5)\n"
+   "last_said": "1 object described.\nPolysurface (closed solid), layer \"Default\"\n  ID 82436f58-925d-4d69-a362-8408f71d08e6\n  Valid.\n  6 faces, 12 edges, 8 vertices\n  Face 1: plane, 10 × 10, untrimmed\n  Face 2: plane, 10 × 10, untrimmed\n  Face 3: extrusion (like a plane), 10 × 5, untrimmed\n  Face 4: extrusion (like a plane), 10 × 5, untrimmed\n  Face 5: extrusion (like a plane), 10 × 5, untrimmed\n  Face 6: extrusion (like a plane), 10 × 5, untrimmed\n  Bounding box: (0, 0, 0) to (10, 10, 5)\n"
   },
   {
    "name": "Zebra",
@@ -2849,7 +2849,7 @@
    "walked_to_end": true,
    "makes": "290 closed polysurfaces and 39 closed curves, replacing 25 slab, stair, wall, glass and frame pieces (the roof slab, 4 U stairs, 50 columns and 65 beams, 20 walls, 149 windows and a door; the roof level and 38 rooms, Unit 201 to Unit 506, the corridors, lobby and cores; the five levels and mass floors FloorsFromMass made are kept and the mass floors shown)",
    "made_in_walk": "39 closed curve, 290 closed polysurface, removed 25, changed 5",
-   "last_said": "The building made into objects in 5.15 s: 6 levels (5 kept), 6 slabs (5 kept), 38 rooms, 4 stairs, 50 columns, 65 beams, 0 curtain walls, 20 walls, 149 windows, 1 doors; 25 pieces taken out. It no longer follows its mass: to build on a changed mass, run BuildingFromMass again. Balconies, partitions, trims and the roof stay pieces."
+   "last_said": "The building made into objects in 8.13 s: 6 levels (5 kept), 6 slabs (5 kept), 38 rooms, 4 stairs, 50 columns, 65 beams, 0 curtain walls, 20 walls, 149 windows, 1 doors; 25 pieces taken out. It no longer follows its mass: to build on a changed mass, run BuildingFromMass again. Balconies, partitions, trims and the roof stay pieces."
   },
   {
    "name": "ArchGrid",
@@ -11306,7 +11306,7 @@
    "walked_to_end": true,
    "makes": "1 closed polysurface (three stepped rings of the panel's bars, the core tallest, one closed solid on the layer Tracery::Solid)",
    "made_in_walk": "1 closed polysurface",
-   "last_said": "Solid1 from Tracery1: steps: 3 rings of 4 rising, set in 0.8333 each; closed, 1 piece, volume 3.404e+04 (0.26 s). Check it with TraceryCheck (Target=Solid1)."
+   "last_said": "Solid1 from Tracery1: steps: 3 rings of 4 rising, set in 0.8333 each; closed, 1 piece, volume 3.404e+04 (0.96 s). Check it with TraceryCheck (Target=Solid1)."
   },
   {
    "name": "TweenCurves",
@@ -23979,7 +23979,7 @@
    "walked_to_end": true,
    "makes": "1 closed mesh - wrapping the box, the box kept",
    "made_in_walk": "1 closed mesh",
-   "last_said": "Wrapped in a closed mesh of 7172 faces (from 12 faces, 0.55 s)."
+   "last_said": "Wrapped in a closed mesh of 7172 faces (from 12 faces, 1.26 s)."
   },
   {
    "name": "SplitDisjointMesh",
@@ -24290,7 +24290,7 @@
    "walked_to_end": true,
    "makes": "1 closed mesh, replacing the 2 inputs - the two boxes merged",
    "made_in_walk": "1 closed mesh, removed 2",
-   "last_said": "VoxelRemesh: 10040 triangles (voxel 0.46875, 0.96 s)."
+   "last_said": "VoxelRemesh: 10040 triangles (voxel 0.46875, 1.86 s)."
   },
   {
    "name": "Weld",
@@ -24372,6 +24372,19 @@
    "makes": "changes the mesh in place: the vertices welded (same id)",
    "made_in_walk": "changed 1",
    "last_said": "1 group of vertices welded. Vertices 26 -> 25, faces 24 -> 24."
+  },
+  {
+   "name": "RenderWindow",
+   "id": "render.render_window",
+   "runs": "window",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [],
+   "options": [],
+   "walked_from": "not walked",
+   "walked_to_end": false,
+   "stopped": "carried out by the window itself (a view, a panel, a dialog or a setting), not a command with prompts; run_command runs it",
+   "makes": "unverified"
   },
   {
    "name": "ShowSafeFrame",
@@ -25168,7 +25181,7 @@
    "walked_to_end": true,
    "makes": "changes the selected objects: the box in place (a bump where the ball is), with an SdfRegion layer",
    "made_in_walk": "changed 1",
-   "last_said": "SdfRegion layer put on 1 object(s).\n#1: Displace (one root along every normal within MaxDepth; the object was meshed first): 7686 of 7686 point(s) moved, deviation 2.81e-13, outside unchanged (24 checked), 0.05 s"
+   "last_said": "SdfRegion layer put on 1 object(s).\n#1: Displace (one root along every normal within MaxDepth; the object was meshed first): 7686 of 7686 point(s) moved, deviation 2.81e-13, outside unchanged (24 checked), 0.18 s"
   },
   {
    "name": "SDFToMesh",
@@ -25241,7 +25254,7 @@
    "walked_to_end": true,
    "makes": "1 closed mesh (a plain mesh; the SDF object stays)",
    "made_in_walk": "1 closed mesh",
-   "last_said": "Made 1 mesh(es) (16128 faces). Object 1: 1 exact piece(s) (Sphere 1: Sphere), 0 patch(es) (0.0 % of the area), naked edges 0, seam gap 0, patch deviation 0, 0.13 s."
+   "last_said": "Made 1 mesh(es) (16128 faces). Object 1: 1 exact piece(s) (Sphere 1: Sphere), 0 patch(es) (0.0 % of the area), naked edges 0, seam gap 0, patch deviation 0, 0.30 s."
   },
   {
    "name": "SDFToNURBS",
@@ -36748,7 +36761,7 @@
    "walked_to_end": true,
    "makes": "1 closed mesh (the original is kept)",
    "made_in_walk": "1 closed mesh",
-   "last_said": "Remeshed 1 object: 194 quads (from 16128 faces, 0.54 s)."
+   "last_said": "Remeshed 1 object: 194 quads (from 16128 faces, 1.04 s)."
   },
   {
    "name": "Radiate",
@@ -46023,7 +46036,7 @@
    "walked_to_end": true,
    "makes": "1 closed polysurface",
    "made_in_walk": "1 closed polysurface, changed 1",
-   "last_said": "FormStyle Restrained industrial: 6 of 6 steps done, 7 undo steps (each operation its own); the result is object 2, the shape is hidden.\n1. proportion (golden block): done - proportion toward 2.618 : 1.618 : 1 (scaled x1 y1.85409 z1.90985)\n2. fillet (plan corners): done - fillet R22.9182 (tier 1) on 4 vertical edges (8, 9, 10, 11)\n3. fillet (top rim): done - fillet R6.87546 (tier 2) on 8 top edges (10, 12, 14, 16, 18, 20, 22, 23)\n4. fillet (foot): done - fillet R2.06264 (tier 3) on 8 bottom edges (2, 6, 10, 11, 12, 13, 14, 15)\n5. groove (split line): done - 1 split line 1.60427 wide, 2.06264 deep, across z\n6. recess (panel): done - 1 recessed panel 4.58364 deep on the top (cut as a layer: the floor follows the surface)\nstyle_fit restrained-industrial: 5 of 5 pass\n  pass fillet_tiers 3 (at least 2) - radii in visible tiers, the corners the biggest\n  pass flatness 1.62 (at most 1.9) - a thick block, not a slab\n  pass seam_lines 1 (at least 1, at most 2) - one (at most two) clear split lines\n  pass recesses 1 (at least 1) - one recessed panel\n  pass pits 0 (at most 0) - no holes or small parts\n"
+   "last_said": "FormStyle Restrained industrial: 6 of 6 steps done, 7 undo steps (each operation its own); the result is object 2, the shape is hidden.\n1. proportion (golden block): done - proportion toward 2.618 : 1.618 : 1 (scaled x1 y1.85409 z1.90985)\n2. fillet (plan corners): done - fillet R22.9182 (tier 1) on 4 vertical edges (8, 9, 10, 11)\n3. fillet (top rim): done - fillet R6.87546 (tier 2) on 8 top edges (10, 12, 14, 16, 18, 20, 22, 23)\n4. fillet (foot): done - fillet R2.06264 (tier 3) on 8 bottom edges (2, 6, 10, 11, 12, 13, 14, 15)\n5. groove (split line): done - 1 split line 1.60427 wide, 2.06264 deep, across z\n   time: 3 s\n6. recess (panel): done - 1 recessed panel 4.58364 deep on the top (cut as a layer: the floor follows the surface)\n   time: 2.5 s\nstyle_fit restrained-industrial: 5 of 5 pass\n  pass fillet_tiers 3 (at least 2) - radii in visible tiers, the corners the biggest\n  pass flatness 1.62 (at most 1.9) - a thick block, not a slab\n  pass seam_lines 1 (at least 1, at most 2) - one (at most two) clear split lines\n  pass recesses 1 (at least 1) - one recessed panel\n  pass pits 0 (at most 0) - no holes or small parts\n"
   },
   {
    "name": "GeneratorSliders",
@@ -48840,78 +48853,9 @@
    "runs": "command",
    "selection": "none",
    "permission": "modeling",
-   "steps": [
-    {
-     "prompt": "Choose the form language (Language=wedge ...; Language=List names them)",
-     "wants": [
-      "Enter"
-     ],
-     "options": [
-      "Type",
-      "Person",
-      "Parts",
-      "Edit",
-      "Check",
-      "List",
-      "Describe",
-      "Part",
-      "Language"
-     ],
-     "given": "Enter"
-    }
-   ],
-   "options": [
-    {
-     "name": "Type",
-     "kind": "value",
-     "default": "sedan",
-     "step": 0
-    },
-    {
-     "name": "Person",
-     "kind": "value",
-     "default": "1.75 m",
-     "step": 0
-    },
-    {
-     "name": "Parts",
-     "kind": "value",
-     "default": "full",
-     "step": 0
-    },
-    {
-     "name": "Edit",
-     "kind": "action",
-     "step": 0
-    },
-    {
-     "name": "Check",
-     "kind": "action",
-     "step": 0
-    },
-    {
-     "name": "List",
-     "kind": "action",
-     "step": 0
-    },
-    {
-     "name": "Describe",
-     "kind": "action",
-     "step": 0
-    },
-    {
-     "name": "Part",
-     "kind": "action",
-     "step": 0
-    },
-    {
-     "name": "Language",
-     "kind": "value",
-     "default": "none",
-     "step": 0
-    }
-   ],
-   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "steps": [],
+   "options": [],
+   "walked_from": "guide example",
    "walked_to_end": true,
    "makes": "21 closed polysurfaces, 1 closed subd, 3 closed surfaces, 25 curves and 13 surfaces (card 67F: the greenhouse, the glass panes between the pillars and the fittings by the hard points; ground, the body's glass and the two character-line strips; the cage and the envelopes hidden)",
    "made_in_walk": "21 closed polysurface, 1 closed subd, 3 closed surface, 25 curve, 13 surface",

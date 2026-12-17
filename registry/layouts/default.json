@@ -4712,6 +4712,13 @@
    "label": "Render",
    "items": [
     {
+     "action": "render.render_window",
+     "label": "Render Window..."
+    },
+    {
+     "separator": true
+    },
+    {
      "action": "render.render",
      "label": "Render"
     },

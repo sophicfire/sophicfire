@@ -7,6 +7,53 @@ Each stable release of Sophicfire has a section here, in Chinese and English; th
 `tools/release/notes.py` (`docs/commands/release.md`). Semantic versioning: fixes raise the third number, new features
 the second, changes that break files or plug-ins the first.
 
+## 0.2.0 - 2026-12-17
+
+### 中文
+
+新增渲染窗口：模型直接出效果图、做动画、漫游、演示，还能做倒塌和破坏的物理模拟。Mac 和 Windows 都有（Windows 上用系统自带的 Microsoft Edge WebView2）。
+
+- **渲染窗口：** 渲染 > Render Window...，模型实时出图，浮在主窗口上方，跟着视口转。内置影棚、日光、夜景等场景；可以存图、录视频。AI 也可以给它写场景代码。
+- **材质：** 按图层和物体的名字自动配材质（玻璃、金属、混凝土、木、石……）。右侧栏新增材质库，108 种现成材质分 12 组，点一下就给选中的物体或图层换上；支持自己的贴图（颜色、法线、粗糙度、AO）。阳光能透过有色玻璃，在地上投下彩色的光。
+- **夜景：** 玻璃按楼层和开间亮灯，有辉光。
+- **漫游：** 第一人称走进模型（WASD 走、鼠标看、空格跳、Shift 跑），会撞墙、能上台阶。
+- **演示：** 把命名视图排成一页页，镜头在页与页之间平滑飞过，可全屏放映，也能导出每页的图片和整段视频。
+- **物理：** 模型变成受重力的刚体，相接的物体粘在一起、受力过大就断开：抽掉一排柱子，楼板会塌下来。可以抽掉柱子、甩破拆球、爆破、地震、刮风，结果可以存回模型（一步撤销）。大模型（800 个物体以上）自动分块计算，桥一类的模型也能实时跑。只用于出图和演示，不是结构计算。
+- **场景里多出来的形体：** 场景代码加了模型里没有的东西（树、车……）时，渲染窗口会提示，可一键加进模型。
+- **脚本：** JavaScript 脚本里可以直接用 three.js 的几何，`dn.addThree` 把它加进模型，能精确转成 NURBS 的就转成 NURBS（例如挤出的椭圆倒角），其余的成为网格；也能用它的附加库和系统字体。
+- **四视图更流畅：** 转动透视视图时，其他三个视图不再跟着重画；大模型下拖动视角从每次约 160 毫秒降到约 25 毫秒。
+- **教程：** 新增“渲染窗口”一章，脚本一章补了 three.js。
+
+### English
+
+A render window: pictures, animation, walks and presentations straight from the model, and physics for collapse and
+destruction, on the Mac and on Windows (where it runs in Microsoft Edge WebView2, part of Windows 10 and 11).
+
+- **Render window:** Render > Render Window... shows the model rendered live, floating above the main window and
+  following the viewport. Built-in Studio, Daylight, Night and other scenes; save images and record videos. An AI can
+  write scene code for it too.
+- **Materials:** materials chosen from layer and object names (glass, metals, concrete, wood, stone ...). A Materials
+  panel in the right sidebar: 108 ready materials in 12 groups, applied to the selection or a layer with a click; your
+  own textures (colour, normal, roughness, AO). Sunlight passes through tinted glass and throws coloured light.
+- **Night:** glass lit storey by storey and bay by bay, with a glow.
+- **Walk:** walk through the model in first person (WASD, mouse to look, Space to jump, Shift to run); walls stop you,
+  stairs take you up.
+- **Presentation:** named views as stops, the camera gliding from one to the next; play it full screen, or export each
+  stop as a picture and the whole as a video.
+- **Physics:** the model as rigid bodies under gravity; touching objects are glued and break apart when strained,
+  so slabs come down when a row of columns is taken away. Take a
+  column away, swing a wrecking ball, set off a blast, shake the ground or let the wind blow, and keep the result in the
+  model (one undo step). Large models (over 800 objects) run in chunks, so a whole bridge runs in real time. For pictures
+  and presentations, not structural engineering.
+- **Forms the scene adds:** when scene code adds things the model lacks (trees, cars ...), the render window says so and
+  adds them to the model with one click.
+- **Scripts:** JavaScript scripts can use three.js geometry; `dn.addThree` puts it in the model as exact NURBS where it
+  has an exact form (an extrusion's elliptical bevel, for one) and as meshes elsewhere; its add-ons and the system's
+  fonts work too.
+- **Smoother four views:** turning the Perspective view no longer repaints the other three; on a large model a drag step
+  went from about 160 ms to about 25 ms.
+- **Tutorials:** a new chapter on the render window; the scripting chapter covers three.js.
+
 ## 0.1.1 - 2026-12-16
 
 ### 中文

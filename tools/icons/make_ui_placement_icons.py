@@ -604,6 +604,18 @@ ICONS['curve.moulding'] = (
     line('M3 22 L22 12.4', G4, 0.8, ' stroke-dasharray="1.2 1"'))
 
 
+# ---------------------------------------------------------------- card THREE-RENDER: the render window
+ICONS['render.render_window'] = (
+    'Render Window (card THREE-RENDER): a window (a frame with a dark title bar) holding a white solid block standing on a '
+    'grey ground, a red sun at the top right shining on it: the model in a lit scene',
+    '<rect x="1.6" y="2.6" width="20.8" height="18.8" rx="1.6" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2"/>' +
+    '<path d="M1.6 4.2 A1.6 1.6 0 0 1 3.2 2.6 L20.8 2.6 A1.6 1.6 0 0 1 22.4 4.2 L22.4 5.8 L1.6 5.8 Z" fill="#17191C"/>' +
+    poly([(3.2, 17.6), (11.2, 14.2), (20.8, 17.6), (11.2, 20.4)], G3, INK, 0.8) +
+    box(10.2, 11.2, 4.4, 5.2, sw=1.1) +
+    f'<circle cx="18.2" cy="9.6" r="1.9" fill="{RED}"/>' +
+    line('M18.2 6.7 L18.2 7.1 M21.1 9.6 L20.7 9.6 M15.3 9.6 L15.7 9.6 M20.25 7.55 L20 7.8 M16.15 7.55 L16.4 7.8', RED, 0.9))
+
+
 def main():
     for cid, (desc, body) in ICONS.items():
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">\n'

@@ -7,7 +7,11 @@
 // and their faces and edges, DNURBS's MCP tools (in the window). Each one says what it made, changed and removed.
 #include "code/CodeEngine.h"
 
+#include <QDir>
 #include <QElapsedTimer>
+#include <QFile>
+#include <QFileInfo>
+#include <QHash>
 #include <QJSEngine>
 #include <QJSValue>
 #include <QJSValueIterator>
@@ -39,6 +43,8 @@
 #include "code/CodeApi.h"
 #include "code/CodeCreative.h"  // card 39E: p5-style creative coding
 #include "code/CodeHost.h"
+#include "code/CodeThree.h"  // card THREE-JS: three.js in scripts
+#include "code/CodeThreeNurbs.h"  // card THREE-JS2: three.js as NURBS
 #include "core/BrepWhere.h"
 #include "core/ClippingSection.h"  // card CODEGEN2: dn.section
 #include "core/CommandRunner.h"
@@ -733,6 +739,230 @@ public:
         if (r.isObject()) r.setProperty(QStringLiteral("out"), js(out.toArray().toVariantList()));
         return r;
     }
+
+    // Card THREE-JS (code/CodeThree.h): three.js's module, the first time the script reads THREE (the prelude's getter;
+    // the engine keeps the module, so a second read in the same engine costs nothing).
+    Q_INVOKABLE QJSValue three()
+    {
+        if (stopped) return fail(stopWhy.isEmpty() ? QStringLiteral("the script was stopped") : stopWhy);
+        if (!m_three.isUndefined()) return m_three;
+        const QString path = threeModulePath();
+        if (path.isEmpty())
+            return fail(QStringLiteral("THREE: three.js is not installed with this Sophicfire (third_party/three/build-es2016/three.core.es2016.mjs, "
+                                       "in the app's Resources/render/three)"));
+        quietThreeWarnings();
+        QElapsedTimer t;
+        t.start();
+        QJSValue m = m_engine.importModule(path);
+        if (m.isError()) return fail(QStringLiteral("THREE: three.js did not load: %1").arg(m.toString()));
+        m_three = m;
+        threeLoadMs = double(t.nsecsElapsed()) / 1e6;
+        m_engine.registerModule(QStringLiteral("three"), m);  // card THREE-JS2: the add-ons' import ... from 'three'
+        return m;
+    }
+
+    // Card THREE-JS2 (code/CodeThreeLib.cpp): the NURBS side, add-ons and fonts, evaluated once per engine.
+    Q_INVOKABLE QJSValue threeLib()
+    {
+        if (!m_threeLib.isUndefined()) return m_threeLib;
+        QJSValue f = m_engine.evaluate(QString::fromUtf8(threeLibJs()), QStringLiteral("dnurbs-three"), 1);
+        if (f.isError()) return fail(QStringLiteral("the three.js NURBS library did not load: %1").arg(f.toString()));
+        m_threeLib = f;
+        return f;
+    }
+
+    // Card THREE-JS2: an add-on of three.js (examples/jsm), one of those offered (code/CodeThree.h), once per engine.
+    Q_INVOKABLE QJSValue threeAddon(const QString& name)
+    {
+        if (stopped) return fail(stopWhy.isEmpty() ? QStringLiteral("the script was stopped") : stopWhy);
+        QString why;
+        const QString path = threeAddonPath(name, why);
+        if (path.isEmpty()) return fail(why);
+        if (m_addons.contains(path)) return m_addons.value(path);
+        if (three().isUndefined() && m_three.isUndefined()) return {};
+        QElapsedTimer t;
+        t.start();
+        QJSValue m = m_engine.importModule(path);
+        if (m.isError() || m_engine.hasError()) {
+            const QJSValue e = m_engine.hasError() ? m_engine.catchError() : m;
+            return fail(QStringLiteral("dn.three.addon: %1 did not load: %2").arg(name, e.toString()));
+        }
+        m_addons.insert(path, m);
+        notes << QStringLiteral("three.js add-on %1 loaded in %2 ms").arg(QFileInfo(path).completeBaseName()).arg(double(t.nsecsElapsed()) / 1e6, 0, 'f', 0);
+        return m;
+    }
+    Q_INVOKABLE QJSValue threeAddons() { return js(threeAddonList().toVariantList()); }
+
+    // Card THREE-JS2: a three.js Font's data from a system font, and its glyphs one by one (code/CodeThreeFont.cpp).
+    Q_INVOKABLE QJSValue threeFont(const QString& family, int weight, bool italic)
+    {
+        QString why;
+        const QJsonObject d = threeFontData(family, weight, italic, why);
+        if (d.isEmpty()) return fail(QStringLiteral("dn.three.font: ") + why);
+        return js(d.toVariantMap());
+    }
+    Q_INVOKABLE QJSValue threeGlyph(const QString& family, int weight, bool italic, const QString& ch)
+    {
+        const QJsonObject g = dn::code::threeGlyph(family, weight, italic, ch);
+        if (g.isEmpty()) return QJSValue(QJSValue::NullValue);
+        return js(g.toVariantMap());
+    }
+    Q_INVOKABLE void note(const QString& text) { notes << text; }
+
+    // Card THREE-JS2: dn.addThree's NURBS items (code/CodeThreeNurbs.h), one undo step: each made, or why not (the
+    // script then makes it a mesh). With auto, what is not exact is not made either.
+    Q_INVOKABLE QJSValue threeNurbs(const QJSValue& items, const QJSValue& o)
+    {
+        if (!enter()) return {};
+        const bool yUp = o.property(QStringLiteral("yUp")).toBool(), autoMode = o.property(QStringLiteral("auto")).toBool();
+        const double scale = o.property(QStringLiteral("scale")).toNumber();
+        if (!(scale > 0) || !std::isfinite(scale)) return fail(QStringLiteral("dn.addThree: scale is a number above 0"));
+        const QJsonArray list = jsonOfJs(items).toArray();
+        Document& doc = m_host.doc();
+        const double tol = doc.absoluteTolerance();
+        const Snapshot before = snapshotOf(doc);
+        doc.beginUndo("code: three.js NURBS");
+        int layer = -1;
+        const QString layerName = o.property(QStringLiteral("layer")).toString();
+        if (!layerName.trimmed().isEmpty()) layer = layerIndex(layerName, true);
+        QJsonArray answers;
+        for (const auto& v : list) {
+            const QJsonObject it = v.toObject();
+            const ON_Xform xf = threeModelXform(it.value(QStringLiteral("m")).toArray(), yUp, scale);
+            ThreeNurbsMade m = dn::code::threeNurbs(it.value(QStringLiteral("spec")).toObject(), xf, tol);
+            if (!it.value(QStringLiteral("exact")).toBool(true)) m.exact = false;
+            const QString given = it.value(QStringLiteral("note")).toString();
+            if (!given.isEmpty()) m.notes.prepend(given);
+            QJsonObject a;
+            if (m.geometry.empty()) {
+                a = {{"ok", false}, {"why", m.why}};
+            } else if (autoMode && !m.exact) {
+                a = {{"ok", false}, {"why", QStringLiteral("not exact as NURBS (as: 'auto' makes it a mesh): ") + m.notes.join(QStringLiteral("; "))}};
+            } else {
+                QJsonArray ids;
+                const std::string name = it.value(QStringLiteral("name")).toString().toStdString();
+                const QJsonArray c = it.value(QStringLiteral("color")).toArray();
+                for (auto& g : m.geometry) {
+                    const ObjectId id = doc.add(*g, layer);
+                    if (!id) continue;
+                    if (!name.empty()) doc.setObjectName(id, name);
+                    if (c.size() >= 3) doc.setObjectColor(id, ON_Color(c[0].toInt(), c[1].toInt(), c[2].toInt()));
+                    ids.append(qint64(id));
+                }
+                a = {{"ok", true}, {"ids", ids}, {"kind", m.kind}, {"exact", m.exact}, {"notes", QJsonArray::fromStringList(m.notes)}};
+            }
+            answers.append(a);
+        }
+        doc.endUndo();
+        QJSValue r = result(before);
+        if (r.isObject()) r.setProperty(QStringLiteral("items"), js(answers.toVariantList()));
+        return r;
+    }
+
+    // Card THREE-JS2: dn.readText / dn.readBytes. Only where the run allows reading files (Full permission, or the user's
+    // own Script Editor); read only, at most kThreeReadLimit bytes, a file (not a folder).
+    Q_INVOKABLE QJSValue readFile(const QString& pathIn, bool binary)
+    {
+        if (!enter()) return {};
+        const char* what = binary ? "dn.readBytes" : "dn.readText";
+        if (!m_opt.readFiles)
+            return fail(QStringLiteral("%1: %2").arg(QLatin1String(what), m_opt.readFilesWhy.isEmpty()
+                                                                             ? QStringLiteral("this script may not read files (it needs Full permission; a script node or a "
+                                                                                              "code generator never reads files)")
+                                                                             : m_opt.readFilesWhy));
+        QString path = pathIn.trimmed();
+        if (path.startsWith(QStringLiteral("~/"))) path = QDir::homePath() + path.mid(1);
+        const QFileInfo fi(path);
+        if (path.isEmpty() || !fi.isAbsolute()) return fail(QStringLiteral("%1: give the file's whole path (/Users/... or ~/...); got %2").arg(QLatin1String(what), pathIn));
+        if (!fi.exists()) return fail(QStringLiteral("%1: no file %2").arg(QLatin1String(what), path));
+        if (!fi.isFile()) return fail(QStringLiteral("%1: %2 is not a file").arg(QLatin1String(what), path));
+        if (fi.size() > kThreeReadLimit)
+            return fail(QStringLiteral("%1: %2 is %3 MB; at most %4 MB are read").arg(QLatin1String(what), path).arg(double(fi.size()) / 1048576.0, 0, 'f', 1).arg(kThreeReadLimit / 1048576));
+        QFile f(path);
+        if (!f.open(QIODevice::ReadOnly)) return fail(QStringLiteral("%1: %2 could not be opened: %3").arg(QLatin1String(what), path, f.errorString()));
+        const QByteArray bytes = f.read(kThreeReadLimit + 1);
+        notes << QStringLiteral("%1 read %2 (%3 bytes)").arg(QLatin1String(what), path).arg(bytes.size());
+        if (binary) return m_engine.toScriptValue(bytes);
+        return QJSValue(QString::fromUtf8(bytes));
+    }
+
+    // Card THREE-JS: dn.addThree's meshes (positions, normals, indices as ArrayBuffers) made into mesh objects, one undo
+    // step, on a layer and in a group when asked; {made ..., triangles, dropped}.
+    Q_INVOKABLE QJSValue threeMeshes(const QJSValue& items, const QJSValue& o)
+    {
+        if (!enter()) return {};
+        const bool yUp = o.property(QStringLiteral("yUp")).toBool();
+        const double scale = o.property(QStringLiteral("scale")).toNumber();
+        if (!(scale > 0) || !std::isfinite(scale)) return fail(QStringLiteral("dn.addThree: scale is a number above 0"));
+        struct One {
+            std::unique_ptr<ON_Mesh> mesh;
+            std::string name;
+            ON_Color colour = ON_Color::UnsetColor;
+        };
+        std::vector<One> made;
+        const int n = items.property(QStringLiteral("length")).toInt();
+        long long triangles = 0;
+        int dropped = 0, empty = 0;
+        QString emptyWhy;
+        for (int i = 0; i < n; ++i) {
+            const QJSValue it = items.property(quint32(i));
+            ThreeMeshData d;
+            d.positions = it.property(QStringLiteral("p")).toVariant().toByteArray();
+            d.normals = it.property(QStringLiteral("n")).toVariant().toByteArray();
+            const QJSValue index = it.property(QStringLiteral("i"));
+            if (!index.isNull() && !index.isUndefined()) {
+                d.index = index.toVariant().toByteArray();
+                if (d.index.isEmpty()) d.index = QByteArray(4, '\xff');  // an index with no corners: nothing, not every vertex
+            }
+            d.flip = it.property(QStringLiteral("flip")).toBool();
+            ThreeMeshMade m = meshFromThree(d, yUp, scale);
+            dropped += m.dropped;
+            if (!m.mesh) {
+                if (!empty++) emptyWhy = m.why;
+                continue;
+            }
+            triangles += m.triangles;
+            One one{std::move(m.mesh), it.property(QStringLiteral("name")).toString().toStdString(), ON_Color::UnsetColor};
+            const QJSValue c = it.property(QStringLiteral("color"));
+            if (c.isArray()) one.colour = ON_Color(c.property(0).toInt(), c.property(1).toInt(), c.property(2).toInt());
+            made.push_back(std::move(one));
+        }
+        if (made.empty()) return fail(QStringLiteral("dn.addThree: no mesh with a triangle that has an area (%1)").arg(emptyWhy));
+        Document& doc = m_host.doc();
+        const Snapshot before = snapshotOf(doc);
+        doc.beginUndo("code: three.js");
+        int layer = -1;
+        const QString layerName = o.property(QStringLiteral("layer")).toString();
+        if (!layerName.trimmed().isEmpty()) layer = layerIndex(layerName, true);
+        std::vector<ObjectId> ids;
+        for (One& m : made) {
+            const ObjectId id = doc.add(*m.mesh, layer);
+            if (!id) continue;
+            if (!m.name.empty()) doc.setObjectName(id, m.name);
+            if (m.colour != ON_Color::UnsetColor) doc.setObjectColor(id, m.colour);
+            ids.push_back(id);
+        }
+        if (o.property(QStringLiteral("grouped")).toBool() && ids.size() >= 2) {
+            const QString g = o.property(QStringLiteral("group")).toString();
+            const int gid = doc.newGroupId();
+            const std::string gname = g.trimmed().isEmpty() ? doc.newGroupName() : g.toStdString();
+            for (ObjectId id : ids) {
+                std::vector<GroupRef> groups = doc.find(id)->groups;
+                groups.push_back(GroupRef{gid, gname});
+                doc.setGroups(id, groups);
+            }
+        }
+        doc.endUndo();
+        if (dropped) notes << QStringLiteral("dn.addThree: %1 triangle%2 with no area (or a corner twice) dropped").arg(dropped).arg(dropped == 1 ? "" : "s");
+        if (empty) notes << QStringLiteral("dn.addThree: %1 mesh%2 had nothing left (%3)").arg(empty).arg(empty == 1 ? "" : "es", emptyWhy);
+        QJSValue r = result(before);
+        if (r.isObject()) {
+            r.setProperty(QStringLiteral("triangles"), double(triangles));
+            r.setProperty(QStringLiteral("dropped"), dropped);
+        }
+        return r;
+    }
+    double threeLoadMs = 0;  // card THREE-JS: how long three.js took to load in this engine (0: not loaded)
 
     // Card 48B (core/Proportion.h, docs/commands/proportions.md): proportion systems, analysis and control lines.
     // "systems", "system", "analyze" (writes only with draw: true), "generate", "example"; JSON in, JSON out.
@@ -1491,6 +1721,9 @@ private:
     }
 
     QJSEngine& m_engine;
+    QJSValue m_three;  // card THREE-JS: the module, once loaded
+    QJSValue m_threeLib;  // card THREE-JS2: code/CodeThreeLib.cpp's function, once evaluated
+    QHash<QString, QJSValue> m_addons;  // card THREE-JS2: add-ons loaded, by file
     const RunOptions& m_opt;
     const Snapshot& m_start;
     QElapsedTimer m_clock;
@@ -1673,7 +1906,8 @@ int scriptLineOf(const QJSValue& error)
 QString forbiddenWords(const QString& code)
 {
     static const QRegularExpression importCall(QStringLiteral("(^|[^.\\w$])import\\s*[(\\s{*\"']"));
-    if (importCall.match(code).hasMatch()) return QStringLiteral("import is not available in run_code (a script reads no files; everything is in dn)");
+    if (importCall.match(code).hasMatch()) return QStringLiteral("import is not available in run_code (a script reads no files; everything is in dn; three.js's add-ons: "
+                              "dn.three.addon('loaders/SVGLoader'))");
     return {};
 }
 
@@ -1784,6 +2018,7 @@ RunResult runCode(Host& host, const RunOptions& in)
 
     res.printed = api.printed;
     res.calls = api.calls;
+    if (api.threeLoadMs > 0) api.notes << QStringLiteral("three.js loaded in %1 ms").arg(api.threeLoadMs, 0, 'f', 0);  // card THREE-JS
     res.notes = api.notes;
     if (fault.isEmpty() && !value.isUndefined()) {
         res.returned = jsonOfJs(value);
@@ -2034,9 +2269,12 @@ bool CodeSession::prepareItems(const QString& body, QString& error)
     d->reset = d->engine.evaluate(QStringLiteral(
         "(function () {\n"
         "  var G = (function () { return this; })(), names = Object.getOwnPropertyNames(G), keep = {};\n"
+        "  var kept = ['THREE', 'DOMParser', 'TextDecoder', 'TextEncoder'];\n"  // card THREE-JS2: the add-ons' polyfills stay too
+        "  names = names.filter(function (n) { return kept.indexOf(n) < 0; });\n"  // card THREE-JS: not read (that loads three.js); kept once loaded
         "  names.forEach(function (n) { keep[n] = G[n]; });\n"
         "  return function () {\n"
         "    Object.getOwnPropertyNames(G).forEach(function (n) {\n"
+        "      if (kept.indexOf(n) >= 0) return;\n"
         "      if (!Object.prototype.hasOwnProperty.call(keep, n)) { try { delete G[n]; } catch (e) {} }\n"
         "      else if (G[n] !== keep[n]) { try { G[n] = keep[n]; } catch (e) {} }\n"
         "    });\n"

@@ -386,6 +386,7 @@ std::optional<QJsonObject> MainWindow::mcpGate(const QJsonObject& req, const QSt
     // Batch 31A (docs/commands/ai_native_plan_check.md): while a plan previews, a step that needs the user is not run.
     if (auto needs = mcpPlanNeedsUser(req, cmd)) return needs;
     if (cmd == u"export") return mcpExportGate(req, tier);  // card 71A: writes a file (Full, asked once; MainWindowExport.cpp)
+    if (cmd == u"render_window") return mcpRenderWindowGate(req, tier);  // card THREE-RENDER: looks (Read), set_scene (Modeling), files (Full)
     if (cmd == u"assets") {  // card 71E: list / find read; place / save change the model or the user's library (Modeling)
         const QString op = req.value(QStringLiteral("op")).toString(QStringLiteral("list"));
         if (op == u"list" || op == u"find" || (tier >= 1 && op != u"remove") || tier >= 2) return std::nullopt;

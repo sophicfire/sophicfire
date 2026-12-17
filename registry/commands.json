@@ -3984,6 +3984,12 @@
    "provisional": true
   },
   {
+   "id": "render.render_window",
+   "name": "RenderWindow",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
    "id": "render.rendering",
    "name": "Rendering",
    "status": "skip",

@@ -47,6 +47,8 @@ const QStringList kIcons = {
     QStringLiteral("subd.knife"), QStringLiteral("subd.knife_project"),  // Knife card (docs/commands/knife.md)
     QStringLiteral("tools.arch_move"),  // card 65B
     QStringLiteral("tools.image_to_3d"),  // card I3D
+    QStringLiteral("render.render_window"),  // card THREE-RENDER
+    QStringLiteral("panel.materials"),  // card THREE-MAT2
     // Card 58E: the Tracery tab
     QStringLiteral("curve.tracery"), QStringLiteral("curve.tracery_drawing"), QStringLiteral("curve.tracery_field"),
     QStringLiteral("curve.tracery_map"), QStringLiteral("curve.tracery_solid"), QStringLiteral("curve.arch"), QStringLiteral("curve.volute"),
@@ -167,6 +169,10 @@ void uiPlacementChecks(int& checks, int& failed)
                                                          QStringLiteral("file.live_export")}));
     // Card 64B: File > Read Music... right after Import....
     CHECK(file.indexOf(QStringLiteral("file.read_music")) == file.indexOf(QStringLiteral("file.import")) + 1 && file.indexOf(QStringLiteral("file.import")) >= 0);
+    // Card THREE-RENDER: Render > Render Window... first, a separator after it, shown.
+    const QStringList renderMenu = itemsOf(reg, QStringLiteral("menu.render"));
+    CHECK(renderMenu.size() >= 2 && renderMenu.mid(0, 2) == (QStringList{QStringLiteral("render.render_window"), QStringLiteral("-")}));
+    CHECK(!reg.isHiddenInUi(QStringLiteral("render.render_window")));
     const QStringList edit = itemsOf(reg, QStringLiteral("menu.edit"));
     CHECK(edit.indexOf(QStringLiteral("edit.save_as_asset")) == edit.indexOf(QStringLiteral("edit.properties")) + 1);
     const QStringList tools = itemsOf(reg, QStringLiteral("menu.tools"));
@@ -211,6 +217,7 @@ void uiPlacementChecks(int& checks, int& failed)
         {QStringLiteral("tools.cloth_stretch_map"), QStringLiteral("ClothStretchMap")},
         {QStringLiteral("tools.patterns_out"), QStringLiteral("PatternsOut")},
         {QStringLiteral("tools.image_to_3d"), QStringLiteral("ImageTo3D")},  // card I3D
+        {QStringLiteral("render.render_window"), QStringLiteral("RenderWindow")},  // card THREE-RENDER
     };
     for (const auto& [action, name] : runs) {
         const Command* c = reg.commandForAction(action);

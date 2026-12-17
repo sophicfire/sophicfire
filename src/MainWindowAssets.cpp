@@ -31,6 +31,7 @@
 #include <QVBoxLayout>
 
 #include "AssetLibraryPanel.h"
+#include "MaterialsPanel.h"
 #include "ControlServer.h"
 #include "Language.h"
 #include "MainWindow.h"
@@ -222,6 +223,7 @@ void MainWindow::saveSelectionAsAsset(const QString& typed)
         }
         say(qtr("Saved as the asset %1 (%2).", q(saved->shownName(false)), q(saved->key())));
         if (m_assetPanel) m_assetPanel->refresh();
+        if (m_materialsPanel) m_materialsPanel->reloadSaved();  // card THREE-MAT2: its Saved Materials
     };
     if (!typed.isEmpty()) {
         as::SaveRequest r;
@@ -521,6 +523,7 @@ QJsonObject MainWindow::mcpAssetsRequest(const QJsonObject& req)
         if (!saved) return fail(q(why) + QStringLiteral("."));
         say(qtr("[AI] saved the asset %1 (%2).", q(saved->shownName(false)), q(saved->key())));
         if (m_assetPanel) m_assetPanel->refresh();
+        if (m_materialsPanel) m_materialsPanel->reloadSaved();  // card THREE-MAT2: its Saved Materials
         QJsonObject out{{"ok", true}, {"asset", assetJson(*saved, true)}};
         out["said"] = QStringLiteral("Saved as %1; op=find or op=list finds it, op=place asset=%1 places it.").arg(q(saved->key()));
         return out;
@@ -537,6 +540,7 @@ QJsonObject MainWindow::mcpAssetsRequest(const QJsonObject& req)
                                         : as::removeUserAsset(userFolder().toStdString(), key.toStdString(), &why);
         if (!ok) return fail(QStringLiteral("%1: %2.").arg(op, q(why)));
         if (m_assetPanel) m_assetPanel->refresh();
+        if (m_materialsPanel) m_materialsPanel->reloadSaved();  // card THREE-MAT2: its Saved Materials
         const QString said = op == u"rename" ? QStringLiteral("Renamed user:%1.").arg(key)
                                              : QStringLiteral("Took user:%1 out of the library (its files are in the assets folder's \"removed\" subfolder; "
                                                               "moving them back restores it).").arg(key);

@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
 #include "MainWindow.h"
+
+#include "core/MaterialLibrary.h"
 #include "StartupTrace.h"  // card 56D
 #include "AboutDialog.h"  // card PROV
 #ifdef DNURBS_HAS_SPARKLE
@@ -497,6 +499,7 @@ MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(
         scheduleDocChanged();  // card 51B: the Schedule panel worked out again
         drawCutPanelDocChanged();  // card DCUT-3: the selected cutter's values
         designOptionsDocChanged();  // card 51C: the Design Options panel and the comparison window
+        materialsDocChanged();  // card THREE-MAT2: the Materials panel follows the selection
         diagramViewsDocChanged();  // card 51D: live diagram views, drawn again a second after the last change
         structureDocChanged();  // card 52C: structure layouts follow their form (after a second)
         storyboardDocChanged();  // card 39X2: the storyboard window follows the file
@@ -640,6 +643,7 @@ void MainWindow::buildMenus()
         fillMenu(appRoleHost, *app, appRoleHost);
     addScheduleMenu();  // card 51B: Window > Panels > Schedule
     addDesignOptionsMenu();  // card 51C: Window > Panels > Design Options
+    addMaterialsMenu();  // card THREE-MAT2: Window > Panels > Materials
 }
 
 
@@ -1383,6 +1387,13 @@ QWidget* MainWindow::buildViewports()
             &QToolButton::clicked, this, [this] { runAction(QStringLiteral("view.view_capture_to_clipboard")); });
     connect(tool(QStringLiteral("view.ai_render"), qtr("AI Render: a clean picture of this view and a prompt from a template, sent to an AI, copied or saved (AIRender)")),
             &QToolButton::clicked, this, [this] { startAiRender(); });
+    // Card THREE-RENDER (docs/commands/render_window.md): the model in a three.js scene, after AI Render.
+    {
+        QToolButton* b = tool(QStringLiteral("render.render_window"),
+                              qtr("Render Window: the model in a three.js scene for real-time rendering and animation, the scene written by AI (RenderWindow)"));
+        b->setObjectName(QStringLiteral("toolRowRenderWindow"));
+        connect(b, &QToolButton::clicked, this, [this] { runAction(QStringLiteral("render.render_window")); });
+    }
     // The other way of sending the model out (docs/commands/ui_placement.md): a folder kept in step for Blender or Unreal.
     {
         QToolButton* b = tool(QStringLiteral("file.live_export"),
@@ -1819,6 +1830,7 @@ QWidget* MainWindow::buildLayersPanel()
     addDesignOptionsPanel(m_panels, strip, group);  // the Design Options panel (card 51C)
     addDrawCutPanel(m_panels, strip, group);  // card DCUT-3: the DrawCut panel (a command's own panel)
     addGeneratorSlidersPanel(m_panels, strip, group);  // card GENSLIDER: a code generator's parameters as sliders
+    addMaterialsPanel(m_panels, strip, group);  // card THREE-MAT2: the Materials panel (render_window.md)
     m_panelActions = group;
     outer->addWidget(strip);
     return panel;
@@ -2564,6 +2576,7 @@ bool MainWindow::runPanelCommand(const QString& name)
     if (runRecipeCommand(name)) return true;    // card 45F: ExplodedAssembly
     if (runArchitectureToolsCommand(name)) return true;  // card 45H: the Architecture window
     if (runImageTo3DCommand(name)) return true;  // card I3D: the Image to 3D window
+    if (runRenderWindowCommand(name)) return true;  // card THREE-RENDER: the render window
     if (runStyleSheetCommand(name)) return true;  // card 49F: ArchStyleSheet
     if (runFormStyleCommand(name)) return true;  // card 61D: FormStyle alone opens the Form language window
     if (runJewelryStyleCommand(name)) return true;  // card 66A: JewelryStyle alone opens the Jewelry window
@@ -3076,6 +3089,8 @@ bool MainWindow::saveTo(const QString& path)
         for (auto* v : m_viewports) views.push_back(v->namedView(v->title()));
         m_doc.setViewportViews(std::move(views));
     }
+    // Card THREE-TEX: the images' paths from the file's folder, so a project moved with its images still finds them.
+    dn::matlib::updateRelativePaths(m_doc, QFileInfo(path).absolutePath().toStdString());
     if (!dn::write3dm(m_doc, path.toStdString(), &error)) {
         alert(QStringLiteral("saveFailed"), qtr("Could not save %1: %2").arg(path, QString::fromStdString(error)));
         return false;
@@ -4590,6 +4605,35 @@ void MainWindow::benchOrbit(int frames)
 QString MainWindow::benchOrbitText(int frames, bool turnBack)
 {
     QString out;
+    if (qEnvironmentVariableIsSet("DNURBS_BENCH_MOUSE")) {
+        // A right-button drag in the Perspective view as a hand makes it: mouse events, the event loop between them, and
+        // every viewport's paints counted (what turning the view costs in a four-view layout, not only the one view).
+        for (auto* vp : m_viewports) {
+            if (vp->view() != ViewportWidget::View::Perspective) continue;
+            for (auto* v : m_viewports) v->grabFramebuffer();  // warm up
+            QCoreApplication::processEvents();
+            std::vector<int> before;
+            for (auto* v : m_viewports) before.push_back(v->m_frames);
+            const QPointF c(vp->width() * 0.5, vp->height() * 0.5);
+            auto send = [&](QEvent::Type type, const QPointF& at, Qt::MouseButton b, Qt::MouseButtons bs) {
+                QMouseEvent ev(type, at, vp->mapToGlobal(at), b, bs, Qt::NoModifier);
+                QApplication::sendEvent(vp, &ev);
+            };
+            QElapsedTimer clock;
+            clock.start();
+            send(QEvent::MouseButtonPress, c, Qt::RightButton, Qt::RightButton);
+            for (int i = 1; i <= frames; ++i) {
+                send(QEvent::MouseMove, c + QPointF(4.0 * i, 0), Qt::NoButton, Qt::RightButton);
+                QCoreApplication::processEvents();  // the paints the move asked for
+            }
+            send(QEvent::MouseButtonRelease, c + QPointF(4.0 * frames, 0), Qt::RightButton, Qt::NoButton);
+            const double total = clock.nsecsElapsed() * 1e-6;
+            out += QString::asprintf("mouse drag: %d moves, %.1f ms a move; paints:", frames, total / frames);
+            for (size_t k = 0; k < m_viewports.size(); ++k)
+                out += QString::asprintf(" %s %d", qPrintable(m_viewports[k]->title()), m_viewports[k]->m_frames - before[k]);
+            out += QStringLiteral("\n");
+        }
+    }
     for (auto* vp : m_viewports) {
         if (vp->view() != ViewportWidget::View::Perspective) continue;
         vp->grabFramebuffer();  // warm up (meshes and wireframes are made on the first paint); paints now

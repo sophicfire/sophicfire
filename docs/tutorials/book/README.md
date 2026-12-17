@@ -82,7 +82,9 @@ Two books, each in English and Chinese, to read as PDF: [Sophicfire Guide (en)](
 - 33. [MCP and modelling with AI](en/sophicfire-ai.md)
   <br><sub>What an AI can make · The AI row · Connecting an AI client · Three permission tiers · The tools an AI uses · The method: from an image to commands · Compute with code, land with commands · Talking with the AI: Callout, Markup, Modeling Strategy</sub>
 - 34. [Scripting and macros](en/sophicfire-scripting.md)
-  <br><sub>From one command line to a program · Macros · Command files · JavaScript scripts · Python scripts · Plugins · Examples: a few classic algorithms · Which one to use</sub>
+  <br><sub>From one command line to a program · Macros · Command files · JavaScript scripts · three.js in scripts · Python scripts · Plugins · Examples: a few classic algorithms · Which one to use</sub>
+- 35. [The render window: materials, scenes, walks, presentations and physics](en/sophicfire-render.md)
+  <br><sub>Opening the render window · Scenes · Materials · Walk · Presentation · Physics</sub>
 
 ## Sophicfire Nodes
 
@@ -214,7 +216,9 @@ Two books, each in English and Chinese, to read as PDF: [Sophicfire Guide (en)](
 - 33. [MCP 和 AI 建模](zh/sophicfire-ai.md)
   <br><sub>AI 能做到什么程度 · AI 行 · 连接 AI 客户端 · 三级权限 · AI 用的工具 · 方法：从图片到命令 · 用代码算，用命令落地 · 和 AI 说话：批注、问题标注、建模思路</sub>
 - 34. [脚本与宏](zh/sophicfire-scripting.md)
-  <br><sub>从一行命令到一段程序 · 宏 · 命令文件 · JavaScript 脚本 · Python 脚本 · 插件 · 例子：几道经典算法 · 该用哪一种</sub>
+  <br><sub>从一行命令到一段程序 · 宏 · 命令文件 · JavaScript 脚本 · 在脚本里用 three.js · Python 脚本 · 插件 · 例子：几道经典算法 · 该用哪一种</sub>
+- 35. [渲染窗口：材质、场景、漫游、演示和物理](zh/sophicfire-render.md)
+  <br><sub>打开渲染窗口 · 场景 · 材质 · 漫游 · 演示 · 物理</sub>
 
 ## Sophicfire 节点教程
 

@@ -1912,8 +1912,13 @@ void ViewportWidget::setNodeOverlay(dn::nodes::display::DisplayOverlay overlay)
 void ViewportWidget::setPreview(dn::Preview preview)
 {
     if (m_layoutRole && !layoutWorkedIn()) preview = {};  // docs/commands/layouts_details.md: only where worked in
+    // Nothing drawn before and nothing now (the cursor moving with no command): no paint. Every mouse move sets every
+    // view's preview, and a paint each made a four-view layout of a big model crawl (the hummingbirds, 950,000 faces:
+    // 158 ms a move turning the Perspective view, all four views painted each time).
+    auto drawsNothing = [](const dn::Preview& p) { return p.empty() && p.labels.empty() && p.quiet.empty() && p.frame.empty() && !p.highlight; };
+    const bool same = drawsNothing(m_preview) && drawsNothing(preview);
     m_preview = std::move(preview);
-    update();
+    if (!same) update();
 }
 
 QPointF ViewportWidget::axisVector(int axis) const
@@ -5166,6 +5171,9 @@ void ViewportWidget::mouseMoveEvent(QMouseEvent* e)
         }
     }
     if (m_gumballPart != dn::GumballPart::None) return;  // a gumball drag: no snapping cursor of its own
+    // Turning or panning the view with the mouse: no snapping cursor (nothing to snap to while the view moves; the snap
+    // search and the previews it sets in every view cost a big model each move).
+    if ((m_rightDown && m_rightDragged) || m_middleDown) return;
     const ON_3dPoint pt = screenToCPlane(e->position());
     if (pt.IsValid()) emit cursorMoved(this, e->position(), pt);
 }

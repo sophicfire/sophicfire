@@ -701,6 +701,8 @@ TEST(modeling_guide_1_well_formed)
     // Card 71G: export and live sync, the asset library, node graphs saved as tools.
     for (const auto& [topic, words] : std::vector<std::pair<const char*, std::vector<const char*>>>{
              {"render_elsewhere", {"export op=live path=", "op=live_status", "USD Stage", "objects: N, triangles: N", "Read back with", "--files"}},
+             // Card THREE-RENDER: the render window's scenes.
+             {"render_window", {"render_window op=set_scene code=", "sf.fitShadow", "three/addons/", "metres, Y up", "op=record path=/Users/me/", "sf.onFrame", "sf.material(match, material)", "op=material selection=selected", "op=materials", "transmission: 1", "anisotropy", "CanvasTexture", "sf.glassShadows = false", "user text material.Name", "Materials panel", "material=automatic", "texture=/Users/me/", "tile=[0.24, 0.12]", "op=environment path=", "sf.texture(path", "images not found", "Waterfront, Night", "sf.onRender", "op=play seconds=4", "sf.onKey((event, down)", "op=show action=add", "view=current", "render_window op=physics", "action=bake", "op=scene_geometry action=add", "sf.stage(obj)"}},
              {"assets", {"assets op=find query=", "assets op=place asset=builtin:tree-round", "lands on the slab's top", "on=<id>", "assets op=save", "one plan call"}},
              {"node_tools", {"nodes op=save_tool command=", "Pick from Model", "key=name value=Height", "run_command \"LiftBox Height=8 Size=Large\"",
                              "adjust_last options=", "describe_command LiftBox", "kind=actions"}},

@@ -43,6 +43,7 @@ def main():
     for name in ('build', 'qt', 'occt', 'out'):
         ap.add_argument('--' + name, required=True)
     ap.add_argument('--jemalloc-licence', help='COPYING from jemalloc\'s source')
+    ap.add_argument('--webview2', help="the WebView2 SDK, unpacked (its loader is linked in; its licence goes with the package)")
     a = ap.parse_args()
     version = re.search(r'project\(DNURBS VERSION ([0-9.]+)', open(os.path.join(ROOT, 'CMakeLists.txt'), encoding='utf-8').read()).group(1)
     app = os.path.join(a.out, 'Sophicfire')
@@ -53,6 +54,11 @@ def main():
     shutil.copytree(os.path.join(a.build, 'nodepacks'), os.path.join(app, 'nodepacks'),
                     ignore=lambda d, names: [n for n in names if os.path.isfile(os.path.join(d, n)) and not n.lower().endswith('.dll')])
     shutil.copytree(os.path.join(ROOT, 'assets', 'fonts'), os.path.join(app, 'fonts'))
+    # The render window (card THREE-RENDER): three.js, Rapier and the page, beside the program (RenderWindow::threeRoot).
+    render = os.path.join(app, 'render')
+    for name, src in (('three', os.path.join(ROOT, 'third_party', 'three')), ('rapier', os.path.join(ROOT, 'third_party', 'rapier')),
+                      ('render_window', os.path.join(ROOT, 'data', 'render_window'))):
+        shutil.copytree(src, os.path.join(render, name))
 
     # Qt: its own tool; then out with the plug-ins Sophicfire does not use.
     subprocess.run([os.path.join(a.qt, 'bin', 'windeployqt.exe'), '--release', '--no-compiler-runtime', '--no-system-d3d-compiler',
@@ -116,6 +122,14 @@ def main():
             sys.exit("package_windows.py: jemalloc.dll is used and OCCT's package holds no licence of it: give --jemalloc-licence")
         os.makedirs(os.path.join(third, 'jemalloc'))
         shutil.copy2(a.jemalloc_licence, os.path.join(third, 'jemalloc', 'COPYING.txt'))
+    if a.webview2:
+        lic = os.path.join(a.webview2, 'LICENSE.txt')
+        if not os.path.isfile(lic):
+            sys.exit('package_windows.py: no LICENSE.txt in the WebView2 SDK')
+        os.makedirs(os.path.join(third, 'WebView2'))
+        shutil.copy2(lic, os.path.join(third, 'WebView2', 'LICENSE.txt'))
+        if os.path.isfile(os.path.join(a.webview2, 'NOTICE.txt')):
+            shutil.copy2(os.path.join(a.webview2, 'NOTICE.txt'), os.path.join(third, 'WebView2', 'NOTICE.txt'))
     lines, unknown = ['Libraries in this folder besides Sophicfire itself, all unmodified and loaded when it starts.', ''], []
     for p in sorted(glob.glob(os.path.join(app, '**', '*.dll'), recursive=True)):
         rel = os.path.relpath(p, app).replace('\\', '/')

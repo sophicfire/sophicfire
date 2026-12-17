@@ -66,6 +66,8 @@ QString AboutDialog::thirdPartyText()
         {"openNURBS (with zlib)", ":/legal/opennurbs-LICENSE.txt"},
         {"Noto Sans SC", ":/legal/OFL-NotoSansSC.txt"},
         {"IBM Plex Mono", ":/legal/OFL-IBMPlexMono.txt"},
+        {"three.js (MIT)", ":/legal/three-LICENSE.txt"},  // card THREE-RENDER: the render window
+        {"Rapier (Apache-2.0)", ":/legal/rapier-LICENSE.txt"},  // card THREE-PHYS: the render window's physics
     };
     for (const auto& l : licences) {
         const QString body = resourceText(QString::fromLatin1(l.file));

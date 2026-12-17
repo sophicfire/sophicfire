@@ -1,0 +1,9 @@
+{
+ "_note": "Card THREE-RENDER (docs/commands/render_window.md): RenderWindow opens the render window: the model (sent by the window's own LiveExport, glTF) drawn by three.js in the system web view, in a scene that is an ES module kept in the document (built in: Studio, Daylight, Waterfront; or written by AI through MCP's render_window tool), the camera following the viewport, pictures and frame-by-frame videos. Render > Render Window... at the top of the Render menu, and an icon in the AI row under the viewports after AI Render (docs/commands/ui_placement.md).",
+ "commands": [
+  {"id": "render.render_window", "name": "RenderWindow", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.render", "name": "RenderWindow", "label": "Render Window...", "first": true, "separator_after": true}
+ ]
+}

@@ -5,6 +5,7 @@
 // the data matching is the longest list; a points grid cut into a tree gives diagonal lines through Relative Item.
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <set>
 
 #include "core/Document.h"
@@ -808,6 +809,9 @@ TEST(maths_sets_z_coverage)
         CHECK(std::find(basicCategories().begin(), basicCategories().end(), k.category) != basicCategories().end());
         if (kindDescription(k.key).empty()) std::printf("  no description for %s\n", k.key.c_str());
         CHECK(!kindDescription(k.key).empty());
+        // Run in slices (tests/windows/run_tests.py sets DNURBS_TEST_SLICE), the tests above may be in another process:
+        // whether each kind was run is only known when the whole file runs here.
+        if (std::getenv("DNURBS_TEST_SLICE")) continue;
         if (!ran().count(k.key)) std::printf("  not tested: %s\n", k.key.c_str());
         CHECK(ran().count(k.key));
     }

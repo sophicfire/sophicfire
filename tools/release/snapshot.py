@@ -55,6 +55,12 @@ FORBIDDEN = [
 ]
 # Files that name a forbidden thing for a reason (this list itself).
 ALLOW = {'tools/release/snapshot.py', 'tools/release/help_cards.py'}
+# Third-party code kept as published: its authors' own copyright lines may give their e-mail addresses (three.js's
+# meshopt libraries); only that check is skipped there, the others still run.
+AUTHOR_EMAILS_OK = ('third_party/three/',)
+# Rapier's module (card THREE-PHYS) carries its WebAssembly inline as base64: by chance a stretch of it looks like a
+# cloud key ("AKIA..."); only that check is skipped for it, the others still run.
+INLINED_BINARY_OK = ('third_party/rapier/dist/',)
 NAME, EMAIL = 'Wendong Wang', 'sophicfire@users.noreply.github.com'
 
 
@@ -146,6 +152,10 @@ def main():
             continue
         text = data.decode('utf-8', 'replace')
         for pat, what in FORBIDDEN:
+            if what == 'an e-mail address' and p.startswith(AUTHOR_EMAILS_OK):
+                continue
+            if what == 'a key' and p.startswith(INLINED_BINARY_OK):
+                continue
             for m in re.finditer(pat, text, re.I if 'ghidra' in pat else 0):
                 bad.append('%s:%d: %s: %s' % (p, text.count('\n', 0, m.start()) + 1, what, m.group(0)[:60]))
     if bad:

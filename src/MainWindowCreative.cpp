@@ -50,6 +50,8 @@ QString MainWindow::runEditorJavaScript(const QString& text, bool& failed, int& 
     QString first = text.trimmed().section(QLatin1Char('\n'), 0, 0).simplified();
     if (first.startsWith(QStringLiteral("//"))) first = first.mid(2).trimmed();
     opt.summary = first.left(60);
+    // Card THREE-JS2: the user's own script reads files (dn.readText); one an MCP client runs here goes by its permission.
+    opt.readFiles = !m_controlViaMcp || mcpTier() >= 2;
     m_codeRunning = true;
     QGuiApplication::setOverrideCursor(Qt::WaitCursor);
     const dn::code::RunResult res = dn::code::runCode(host, opt);

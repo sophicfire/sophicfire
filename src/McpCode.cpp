@@ -7,6 +7,7 @@
 
 #include "code/CodeApi.h"
 #include "code/CodeCreative.h"  // card 39E
+#include "code/CodeThree.h"     // card THREE-JS
 
 namespace dnmcp::code {
 
@@ -35,7 +36,17 @@ const char* const kInstructions =
     "script in a command line (SectionCage Table=...). get_guide topic=code. For generative art or when the user says p5 style, flow field, "
     "circle packing, noise (card 39E): write the sketch as for p5 (noise, random, createVector, circle, beginShape / "
     "vertex / endShape, push / translate / rotate / pop, stroke, fill, then extrude / pipe / lift / heightField); it "
-    "makes real curves, surfaces and solids. describe_script_api name=creative, get_guide topic=creative.";
+    "makes real curves, surfaces and solids. describe_script_api name=creative, get_guide topic=creative. three.js (card "
+    "THREE-JS): every script has the global THREE (three.js r187's geometry, maths, curves and shapes: TorusKnotGeometry, "
+    "LatheGeometry, ExtrudeGeometry with holes and bevels, TubeGeometry along a CatmullRomCurve3, Mesh / Group transforms; "
+    "no renderer, textures or DOM); dn.addThree(meshOrGroupOrGeometry, {yUp, scale, name, layer, color}) lands it in the "
+    "model, three.js's Y-up turned to Z-up by default, one three.js unit one model unit: by default (as: 'auto', card "
+    "THREE-JS2) Box, RoundedBox, Sphere, Cylinder, Cone, Torus, Lathe, Extrude / Text (holes, bevels), Shape, Tube become "
+    "exact NURBS solids and surfaces, other geometry (TorusKnot, polyhedra, Parametric) meshes; as: 'mesh' makes "
+    "every Mesh a mesh, and dn.addThree(curve) makes curves (CatmullRomCurve3, Bezier, Path, Shape, "
+    "NURBSCurve) exactly. Add-ons: dn.three.addon('loaders/SVGLoader'), TextGeometry with dn.three.font('Helvetica'), "
+    "NURBSSurface, OBJ / STL / PLY loaders; dn.readText(path) only at Full permission. The engine takes "
+    "ES2016 syntax (no async, object spread, class fields). describe_script_api name=three, get_guide topic=threejs.";
 
 QJsonArray tools()
 {
@@ -50,9 +61,11 @@ QJsonArray tools()
              "dn.fillet(solid, edges, r), dn.move / rotate / array, dn.delete(ids), dn.get(id), dn.faces(id, {where}), dn.command(line, "
              "...inputs) any command, dn.intent({...}), dn.nodes({...}), dn.check({...}). Each returns {id, ids, made, changed, "
              "removed}. p5-style sketches work too (noise, random, circle, beginShape ... extrude, pipe: describe_script_api name=creative). "
+             "three.js geometry too: THREE.TorusKnotGeometry, LatheGeometry, ExtrudeGeometry, TubeGeometry ..., then dn.addThree(mesh) "
+             "makes exact NURBS where the geometry has an exact form, meshes elsewhere ({as: 'mesh'} for meshes) (Y-up turned to Z-up; add-ons with dn.three.addon; describe_script_api name=three). "
              "The answer lists the objects made, changed and removed (kind, size, closed), what the script returned "
-             "and printed, or the error with its line (then everything is taken back). Sandboxed (no files, network or "
-             "programs), a time limit (seconds, default 30, at most 120). Modeling permission, no confirmation (generator=NAME keeps it as a re-runnable code generator: Full). Example: "
+             "and printed, or the error with its line (then everything is taken back). Sandboxed (no network or programs; files "
+             "only read, with dn.readText / readBytes at Full permission), a time limit (seconds, default 30, at most 120). Modeling permission, no confirmation (generator=NAME keeps it as a re-runnable code generator: Full). Example: "
              "{\"code\": \"for (let i = 0; i < 5; i++) dn.box([i*30, 0, 0], [i*30+20, 20, 10 + i*5]);\"}")},
         {"inputSchema",
          QJsonObject{{"type", "object"},
@@ -76,7 +89,8 @@ QJsonArray tools()
         {"description",
          QStringLiteral("run_code's library dn: name=box gives that function with an example that runs; query=words finds functions "
                         "('round edges', 'array', 'subd'); with neither, every function by group; name=creative the p5-style "
-                        "drawing library (noise, circle, beginShape, extrude ...). Read Only.")},
+                        "drawing library (noise, circle, beginShape, extrude ...); name=three three.js in scripts (THREE, dn.addThree, "
+                        "as NURBS, the add-ons, fonts, files, the syntax the engine takes, examples). Read Only.")},
         {"inputSchema",
          QJsonObject{{"type", "object"},
                      {"properties", QJsonObject{{"name", prop("string", QStringLiteral("A function's name: box, dn.loft, arch ..."))},
@@ -94,6 +108,9 @@ std::optional<QJsonObject> call(const QString& name, const QJsonObject& a, const
         bool creative = n == u"creative" || n == u"p5";
         for (const QString& w : words) creative = creative || (n.isEmpty() && q.contains(w));
         if (creative) return text(dn::code::creativeReference());
+        // Card THREE-JS: three.js in scripts, by its name or by words about it.
+        if (n == u"three" || n == u"threejs" || n == u"three.js" || (n.isEmpty() && (q.contains(QStringLiteral("three.js")) || q.contains(QStringLiteral("threejs")) || q.contains(QStringLiteral("three js")))))
+            return text(dn::code::threeReference());
         return text(dn::code::describeScriptApi(a.value(QStringLiteral("name")).toString(), a.value(QStringLiteral("query")).toString()));
     }
     if (name != u"run_code") return std::nullopt;

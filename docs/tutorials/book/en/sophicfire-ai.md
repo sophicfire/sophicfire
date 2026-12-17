@@ -72,8 +72,8 @@ Left to right:
 - ((16)) Save a named view; ((17)) Where Is: type a command's name and it is marked in the menus and toolbars
 ::
 
-::tip No renderer
-Sophicfire has no renderer of its own. For a rendering, fix a camera with a named view, and AI Render hands a clean picture of that view and a prompt to an AI image tool.
+::tip The render window and AI Render
+The button after AI Render in the AI row opens the render window: the model in a live three.js scene with materials, daylight and night, a walk, presentations and physics (chapter 35). For a photo-like rendering, still fix a camera with a named view, and AI Render hands a clean picture of that view and a prompt to an AI image tool.
 ::
 
 ## Connecting an AI client

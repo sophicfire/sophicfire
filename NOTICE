@@ -50,6 +50,24 @@ Sparkle 2.11 (the Sparkle Project) - checking for updates, in packaged copies
   Licence: MIT, with its external components' own permissive licences. Linked dynamically, unmodified; bundled in
   Sophicfire.app/Contents/Frameworks, its licence in Contents/Resources/ThirdParty/Sparkle.
 
+three.js 0.187.0 (the three.js authors) - the render window
+  Real-time rendering and animation in the render window (Render > Render Window...), run in the system web view.
+  Licence: MIT, third_party/three/LICENSE. Unmodified copies of build/three.module.js, build/three.core.js and
+  examples/jsm (without its draco and basis decoders), in Sophicfire.app/Contents/Resources/render/three. The small
+  libraries in examples/jsm/libs keep their own permissive licences (fflate, lil-gui, tween, stats, meshopt, utif,
+  zstddec: MIT; potpack: ISC; chevrotain: Apache-2.0; mikktspace: see its README).
+
+Rapier 0.21.0 (@dimforge/rapier3d-compat; Sebastien Crozet and the Dimforge contributors) - physics in the render window
+  Rigid bodies, joints and collisions for the render window's physics (falling, breaking, collapsing), run as
+  WebAssembly in the system web view. Licence: Apache-2.0, third_party/rapier/LICENSE. An unmodified copy of
+  dist/rapier.mjs (its WebAssembly inlined), with its LICENSE, README.md and package.json, in
+  Sophicfire.app/Contents/Resources/render/rapier; versions and hashes in third_party/rapier/VENDORED.md.
+
+Microsoft WebView2 SDK 1.0.2903.40 (Microsoft Corporation) - the render window on Windows
+  WebView2LoaderStatic.lib, linked into Sophicfire.exe on Windows only, finds and starts Microsoft Edge WebView2 Runtime
+  (part of Windows, not bundled), in which the render window runs. Licence: BSD 3-Clause; the SDK's LICENSE.txt and
+  NOTICE.txt go with the Windows package in ThirdParty/WebView2.
+
 THIRD_PARTY_NOTICES.md gives the same list in Chinese, with how each component is used.
 
 Rhinoceros is a registered trademark of Robert McNeel & Associates. Sophicfire is not affiliated with McNeel.

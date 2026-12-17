@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Card THREE-RENDER (docs/commands/render_window.md): the render window's page, loaded from sophicfire-render://sf/app/render_window/page.html.
+     The import map lets scene code write import * as THREE from 'three', import ... from 'three/addons/...' and
+     import RAPIER from 'rapier' (card THREE-PHYS). -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sophicfire render window</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe2e5; }
+  canvas { display: block; width: 100%; height: 100%; outline: none; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/app/three/build/three.module.js",
+    "three/addons/": "/app/three/examples/jsm/",
+    "rapier": "/app/rapier/dist/rapier.mjs"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module" src="/app/render_window/runtime.js"></script>
+</body>
+</html>

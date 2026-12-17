@@ -196,6 +196,45 @@ Once a script has run, it is done: to change the posts' spacing you edit the cod
 Save and Save As... keep the script as a file; `ScriptEditor` followed by a file name opens a script file. Closing the editor only hides it: the script is still there when you open it again.
 ::
 
+## three.js in scripts
+
+::fig scripting/three_tower.png
+24 floor plates and a core written with three.js geometry and landed in the model by `dn.addThree`: 25 solids, all exact NURBS. The same tower stands in chapter 35's four scene pictures.
+::
+
+::step
+A JavaScript script also has a global `THREE`: three.js (r187), the most common 3D library on the web and the one AI writes best. Build forms with its geometries, groups and transforms, then hand them to `dn.addThree` to add them to the model:
+
+```
+// a twisted tower: 24 floor plates, each turned 4 degrees more than the one below
+const tower = new THREE.Group();
+for (let i = 0; i < 24; i++) {
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(30, 0.5, 18));
+  plate.position.y = i * 3.6 + 0.25;
+  plate.rotation.y = THREE.MathUtils.degToRad(4 * i);
+  tower.add(plate);
+}
+const core = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 24 * 3.6, 48));
+core.position.y = 12 * 3.6;
+tower.add(core);
+const r = dn.addThree(tower, { layer: "Tower", scale: 1000 });
+print(r.ids.length + " objects: " + r.parts.map(p => p.kind).join(", "));
+```
+
+`dn.addThree(object, options)` takes a mesh, a group or a geometry:
+
+- `as: 'auto'` (the default): exact NURBS where it can be exact (boxes, cylinders, spheres, cones, tori, extrusions, lathes …), a mesh elsewhere; `'nurbs'` insists on NURBS, `'mesh'` makes everything a mesh;
+- `layer`, `name`, `color`: which layer, what name, what colour; `group: true` (or a group name) groups what lands;
+- `scale`: how many model units one three.js unit is (1 by default; the tower is written in metres and the model is in millimetres, hence 1000);
+- `yUp`: three.js has Y up, turned into the model's Z up by default; give `false` when the code is already Z up.
+
+The answer's `ids` are the new objects, and `parts` says what each piece became (`kind`: solid, surface, mesh) and whether it is exact. The whole script is still one undo step.
+::
+
+::step
+three.js add-ons come from `dn.three.addon(name)`, for instance rounded boxes from `dn.three.addon('RoundedBoxGeometry')` and text from `dn.three.addon('TextGeometry')`; the font text needs is made from one on your computer by `dn.three.font('Helvetica', {weight: 700})`. three.js loads only the first time a script uses it. The render window's scene code (chapter 35) is three.js too, so to bring something from a scene into the model, run the same code here.
+::
+
 ## Python scripts
 
 ::hero scripting/spiral.png

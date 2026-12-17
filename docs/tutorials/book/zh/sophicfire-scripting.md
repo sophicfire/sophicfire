@@ -196,6 +196,45 @@ JavaScript 在 Sophicfire 里面跑，**整段脚本是一步撤销**；脚本�
 “保存”和“另存为...”把脚本存成文件；`ScriptEditor 文件名` 直接打开一个脚本文件。关掉编辑器只是把它藏起来，再打开时内容还在。
 ::
 
+## 在脚本里用 three.js
+
+::fig scripting/three_tower.png
+24 块楼板和一个核心筒，用 three.js 的几何体写成，`dn.addThree` 落进模型：25 个实体，全是精确的 NURBS。第 35 章的四张场景图里就是这座塔。
+::
+
+::step
+JavaScript 脚本里还有一个全局的 `THREE`：three.js（r187），网页三维最常用的库，AI 也写得最熟。用它的几何体、组和变换搭好形体，最后交给 `dn.addThree` 加进模型：
+
+```
+// 一座扭转的塔：24 块楼板，每块比下面一块多转 4 度
+const tower = new THREE.Group();
+for (let i = 0; i < 24; i++) {
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(30, 0.5, 18));
+  plate.position.y = i * 3.6 + 0.25;
+  plate.rotation.y = THREE.MathUtils.degToRad(4 * i);
+  tower.add(plate);
+}
+const core = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 24 * 3.6, 48));
+core.position.y = 12 * 3.6;
+tower.add(core);
+const r = dn.addThree(tower, { layer: "Tower", scale: 1000 });
+print(r.ids.length + " objects: " + r.parts.map(p => p.kind).join(", "));
+```
+
+`dn.addThree(物体, 选项)` 接收一个网格、一个组或一个几何体：
+
+- `as: 'auto'`（默认）：能精确的就落成精确的 NURBS（盒子、圆柱、球、圆锥、圆环、拉伸、车削……），别的落成网格；`'nurbs'` 一定要 NURBS，`'mesh'` 一律网格；
+- `layer`、`name`、`color`：落到哪个图层、叫什么、什么颜色；`group: true`（或给一个组名）把落下来的东西编成一组；
+- `scale`：一个 three.js 单位等于几个模型单位（默认 1；上面的塔按米写，模型是毫米，所以给 1000）；
+- `yUp`：three.js 的 Y 朝上，默认转成模型的 Z 朝上；写的就是 Z 朝上时给 `false`。
+
+回话里 `ids` 是新物体的编号，`parts` 列出每一件落成了什么（`kind`：solid、surface、mesh）、是否精确。整段脚本仍然是一步撤销。
+::
+
+::step
+three.js 的扩展用 `dn.three.addon(名字)` 取，例如圆角盒子 `dn.three.addon('RoundedBoxGeometry')`、文字 `dn.three.addon('TextGeometry')`；文字要的字体用 `dn.three.font('Helvetica', {weight: 700})` 从电脑上的字体做出来。three.js 只在脚本第一次用到时才载入。渲染窗口的场景代码（第 35 章）也是 three.js，所以场景里的东西想加进模型，同一段代码在这里跑一遍就行。
+::
+
 ## Python 脚本
 
 ::hero scripting/spiral.png

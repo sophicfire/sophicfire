@@ -121,7 +121,13 @@ def main():
         one.stop()
 
     # The same program as a user starts it: its window on the screen, in English and in Chinese. What Qt says of OpenGL goes to window-<name>.txt beside the pictures.
-    ways = [('en', 'en', {}), ('zh_CN', 'zh_CN', {})]
+    def screen(name):
+        p = os.path.join(shots, name).replace('\\', '/')
+        ps = ("Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; "
+              "$i=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('%s')" % p)
+        subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, text=True)
+
+    ways = [('en', 'en', {'DNURBS_RENDER_SOFTWARE': '1'}), ('zh_CN', 'zh_CN', {})]  # the cloud's machines have no graphics card for WebGL
     for name, lang, env in ways:
         one = evallib.Instance(exe, 'sf-smoke-%s-%d' % (name, os.getpid()), os.path.join(scratch, name), tier='Full', headless=False)
         one.extra_args = ['--language', lang]
@@ -139,8 +145,47 @@ def main():
                 answering.join()
                 check('圆42 0' in text, 'a Python script runs and reaches Sophicfire' + ('' if '圆42 0' in text else ': %s %s' % (said, text[:300])))
                 mcp.close()
+                js = json.dumps(ask({'cmd': 'code', 'action': 'run', 'seconds': 60, 'code':
+                    "const { TextGeometry } = dn.three.addon('geometries/TextGeometry');\n"
+                    "const g = new TextGeometry('Sf', { font: dn.three.font('Arial', { weight: 700 }), size: 30, depth: 6 });\n"
+                    "const r = dn.addThree(new THREE.Mesh(g), { as: 'nurbs', yUp: false });\n"
+                    "print('letters ' + r.made.length); dn.delete(r.made);"}, 120))
+                made = re.search(r'letters ([1-9])', js)
+                check(bool(made), '3D text from a Windows font' + ('' if made else ': ' + js[:300]))
             run('Sphere 0,0,0 20', 'Zoom All Extents')
             time.sleep(3)
+            if name == 'en':  # the render window (WebView2): its page, a picture of it, a short video
+                r = ask({'cmd': 'render_window', 'op': 'open', 'scene': 'Studio'}, 240)
+                check(not r.get('error'), 'the render window opens' + ('' if not r.get('error') else ': ' + json.dumps(r)[:400]))
+                time.sleep(5)
+                screen('render-screen.png')  # what is on the screen, beside what the page gives back
+                diag = ("import * as THREE from 'three';\nexport default function setup(sf) {\n"
+                        "  const gl = sf.renderer.getContext(); const x = gl.getExtension('WEBGL_debug_renderer_info');\n"
+                        "  console.log('webgl: ' + gl.getParameter(gl.VERSION) + ' / ' + (x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)));\n"
+                        "  sf.scene.background = new THREE.Color(1, 0, 0);\n}\n")
+                ask({'cmd': 'render_window', 'op': 'set_scene', 'code': diag}, 120)
+                time.sleep(3)
+                r = ask({'cmd': 'render_window', 'op': 'screenshot', 'width': 400, 'height': 250}, 240)
+                if r.get('png'):
+                    open(os.path.join(shots, 'render-red.png'), 'wb').write(base64.b64decode(r['png']))
+                screen('render-red-screen.png')
+                open(os.path.join(shots, 'render-diag.json'), 'w', encoding='utf-8').write(json.dumps(ask({'cmd': 'render_window', 'op': 'status'}, 60), indent=1))
+                ask({'cmd': 'render_window', 'op': 'set_scene', 'code': 'Studio'}, 120)
+                time.sleep(3)
+                r = ask({'cmd': 'render_window', 'op': 'screenshot', 'width': 800, 'height': 500}, 240)
+                png = base64.b64decode(r.get('png', '')) if r.get('png') else b''
+                if png:
+                    open(os.path.join(shots, 'render-window.png'), 'wb').write(png)
+                check(len(png) > 20000, 'a picture of the render window (%d bytes)' % len(png) + ('' if png else ': ' + json.dumps(r)[:400]))
+                st = ask({'cmd': 'render_window', 'op': 'status'}, 60)
+                open(os.path.join(shots, 'render-status.json'), 'w', encoding='utf-8').write(json.dumps(st, indent=1, ensure_ascii=False))
+                video = os.path.join(scratch, 'render.mp4')
+                r = ask({'cmd': 'render_window', 'op': 'record', 'path': video, 'seconds': 1, 'fps': 10, 'width': 640, 'height': 360}, 300)
+                size = os.path.getsize(video) if os.path.isfile(video) else 0
+                if size:
+                    shutil.copy2(video, os.path.join(shots, 'render.mp4'))
+                check(size > 2000, 'the render window records a video (%d bytes)' % size + ('' if size else ': ' + json.dumps(r)[:400]))
+                ask({'cmd': 'render_window', 'op': 'close'}, 60)
             p = os.path.join(shots, 'screen-%s.png' % name).replace('\\', '/')
             ps = ("Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; "
                   "$i=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); "

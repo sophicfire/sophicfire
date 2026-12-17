@@ -109,6 +109,8 @@ void cutterListChecks(int& checks, int& failed);  // card DCUT-LIST
 void tilePickerChecks(int& checks, int& failed);  // card TILE-LIB
 void historyActionsChecks(int& checks, int& failed);  // card 71D
 void growthPanelChecks(int& checks, int& failed);  // batch 18, differential_growth card
+void materialsPanelChecks(int& checks, int& failed);  // card THREE-MAT2
+void renderShowPanelChecks(int& checks, int& failed);  // card THREE-SHOW
 void sdfRegionPanelChecks(int& checks, int& failed);  // card SDFR-2
 void foldedShellPanelChecks(int& checks, int& failed);  // batch 18, folded_shell card
 void generativePanelChecks(int& checks, int& failed);  // docs/commands/equal_distance.md (tests/panel/test_generative_panel.cpp)
@@ -1212,6 +1214,8 @@ int main(int argc, char** argv)
     tilePickerChecks(checks, failed);  // card TILE-LIB (tests/panel/test_tile_picker.cpp)
     historyActionsChecks(checks, failed);  // card 71D (tests/panel/test_history_actions_71d.cpp)
     growthPanelChecks(checks, failed);  // batch 18, differential_growth card (tests/panel/test_growth_panel.cpp)
+    materialsPanelChecks(checks, failed);  // card THREE-MAT2 (tests/panel/test_materials_panel.cpp)
+    renderShowPanelChecks(checks, failed);  // card THREE-SHOW (tests/panel/test_render_show_panel.cpp)
     sdfRegionPanelChecks(checks, failed);  // card SDFR-2 (tests/panel/test_sdf_region_panel_sdfr2.cpp)
     foldedShellPanelChecks(checks, failed);  // batch 18, folded_shell card (tests/panel/test_folded_shell_panel.cpp)
     generativePanelChecks(checks, failed);  // docs/commands/equal_distance.md (tests/panel/test_generative_panel.cpp)

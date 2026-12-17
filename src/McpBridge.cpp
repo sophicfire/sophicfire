@@ -71,6 +71,7 @@
 #include "McpFields.h"  // card 62D: fields
 #include "McpCloners.h"  // card 62E: cloners
 #include "McpExport.h"  // card 71A: export
+#include "McpRenderWindow.h"  // card THREE-RENDER: render_window
 #include "McpAssets.h"  // card 71E: assets
 #include "McpExplore.h"  // card 72C: explore
 #include "McpCloth.h"  // card 63A: cloth
@@ -1659,6 +1660,7 @@ QJsonArray allTools()
     list.append(dnmcp::fields::tool());  // card 62D: field objects
     list.append(dnmcp::cloners::tool());  // card 62E: cloners and effectors
     list.append(dnmcp::exporting::tool());  // card 71A: glTF and USD export
+    list.append(dnmcp::renderwindow::tool());  // card THREE-RENDER: the render window
     list.append(dnmcp::adjust::tool());   // card 71C: adjust the last step
     list.append(dnmcp::assets::tool());  // card 71E: the asset library
     list.append(dnmcp::explore::tool());  // card 72C: exploring a design space
@@ -1795,6 +1797,7 @@ const std::vector<ToolExample>& toolExamples()
         {"fields", dnmcp::fields::kExampleArguments, dnmcp::fields::kExampleNote},  // card 62D
         {"cloners", dnmcp::cloners::kExampleArguments, dnmcp::cloners::kExampleNote},  // card 62E
         {"export", dnmcp::exporting::kExampleArguments, dnmcp::exporting::kExampleNote},  // card 71A
+        {"render_window", dnmcp::renderwindow::kExampleArguments, dnmcp::renderwindow::kExampleNote},  // card THREE-RENDER
         {"adjust_last", dnmcp::adjust::kExampleArguments, dnmcp::adjust::kExampleNote},  // card 71C
         {"assets", dnmcp::assets::kExampleArguments, dnmcp::assets::kExampleNote},  // card 71E
         {"explore", dnmcp::explore::kExampleArguments, dnmcp::explore::kExampleNote},  // card 72C
@@ -2240,6 +2243,7 @@ public:
                         + QString::fromLatin1(dnmcp::fields::kInstructions)  // card 62D
                         + QString::fromLatin1(dnmcp::cloners::kInstructions)  // card 62E
                         + QString::fromLatin1(dnmcp::exporting::kInstructions)  // card 71A
+                        + QString::fromLatin1(dnmcp::renderwindow::kInstructions)  // card THREE-RENDER
                         + QString::fromUtf8(dnmcp::assets::kInstructions)  // card 71E
                         + QString::fromUtf8(dnmcp::explore::kInstructions)  // card 72C
                         + (dn::paused::toolDomain("cloth") ? QString() : QString::fromUtf8(dnmcp::cloth::kInstructions))  // card 63A; PAUSEAI
@@ -3544,6 +3548,7 @@ private:
         if (auto r = dnmcp::fields::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;  // card 62D
         if (auto r = dnmcp::cloners::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;  // card 62E
         if (auto r = dnmcp::exporting::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;  // card 71A
+        if (auto r = dnmcp::renderwindow::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;  // card THREE-RENDER
         if (auto r = dnmcp::adjust::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;  // card 71C
         if (auto r = dnmcp::assets::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;  // card 71E
         if (auto r = dnmcp::explore::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;  // card 72C

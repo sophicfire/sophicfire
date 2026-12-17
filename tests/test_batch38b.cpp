@@ -150,8 +150,11 @@ TEST(batch38b_arc_length_same_and_linear)
     std::vector<double> want;
     for (int i = 0; i <= 300; ++i) want.push_back(total * i / 300.0);
     std::vector<double> now, before;
-    const double tNew = msOf([&] { now = dn::parametersAtLengths(c, want); });
-    const double tOld = msOf([&] { before = oldParametersAtLengths(c, want); });
+    double tNew = 1e300, tOld = 1e300;  // the best of three each: a shared machine's moments of other work left out
+    for (int k = 0; k < 3; ++k) {
+        tNew = std::min(tNew, msOf([&] { now = dn::parametersAtLengths(c, want); }));
+        tOld = std::min(tOld, msOf([&] { before = oldParametersAtLengths(c, want); }));
+    }
     CHECK(now.size() == before.size());
     bool same = now.size() == before.size();
     for (size_t i = 0; same && i < now.size(); ++i) same = now[i] == before[i];

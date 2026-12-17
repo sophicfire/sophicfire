@@ -1258,6 +1258,33 @@ private:
     void showImageTo3D();
     QString importImageTo3D(const QString& path, double height);  // the window's one line
     QPointer<class ImageTo3DDialog> m_imageTo3D;
+    // Card THREE-RENDER (MainWindowRenderWindow.cpp): the RenderWindow command, its window (three.js in the system web
+    // view, the model by its own LiveExport) and MCP's render_window tool.
+    bool runRenderWindowCommand(const QString& text);  // false: not RenderWindow
+    class RenderWindow* showRenderWindow();
+    void setRenderScene(const QString& scene);  // the document's scene (a built-in name or code), one undo step
+    // Card THREE-SHOW: a named view made from the render window's camera (page metres, Y up), one undo step; its name
+    // (`name`, or the next free "View NN"), or empty.
+    QString addNamedViewFromPage(const QJsonObject& camera, const QString& name = {});
+    QString bakeRenderPhysics(const QJsonArray& moved, const QString& layer, bool hideOriginals, QString* why);  // card THREE-PHYS
+    QString addRenderSceneForms(const QJsonArray& forms, const QString& tag, QString* why);  // card SCENE-GEOM
+    // Card THREE-TEX: the environment image line in the document's scene code (empty path: taken out), one undo step;
+    // the 3dm's folder (empty when not saved), where relative image paths are found.
+    QString setRenderEnvironment(const QString& path, double intensity, double rotation, bool background);
+    QString documentFolder() const;
+    QJsonObject mcpRenderWindowRequest(const QJsonObject& req);
+    std::optional<QJsonObject> mcpRenderWindowGate(const QJsonObject& req, int tier);
+    QPointer<class RenderWindow> m_renderWindow;
+    // Card THREE-MAT2 (MainWindowMaterials.cpp): the Materials panel (a page of the right-hand panels).
+    void addMaterialsPanel(class QStackedWidget* stack, class QToolBar* strip, class QActionGroup* group);
+    void addMaterialsMenu();
+    void showMaterialsPanel();
+    void materialsDocChanged();
+    void materialsEdit(const QString& step, const std::function<void(dn::Document&)>& f);
+    class MaterialsPanel* m_materialsPanel = nullptr;
+    class QAction* m_materialsPanelAction = nullptr;
+    std::vector<dn::ObjectId> m_materialsChosenIds;  // the selection the render window was last asked about
+    QString m_materialsChosen;                      // and its answer ("Glass, Dark metal")
     QStringList* m_sayCapture = nullptr;  // while set, what say() writes is kept there too
     // Card 49F (MainWindowStyles.cpp): the user's and the document's own architectural styles, the styles requests
     // (styles, style_write, style_image, style_sheet) and the ArchStyleSheet command.

@@ -2163,5 +2163,7 @@
  "SDF Region on Objects": "物件上的 SDF 区域",
  "Sections at Planes": "按平面取截面",
  "Sophicfire": "Sophicfire",
- "Work an SDF shape into surfaces, solids, SubD or meshes only where a field says (the rest stays exactly)": "只在场指定的地方把 SDF 形状融进曲面、实体、SubD 或网格（其余部分原样不动）"
+ "Work an SDF shape into surfaces, solids, SubD or meshes only where a field says (the rest stays exactly)": "只在场指定的地方把 SDF 形状融进曲面、实体、SubD 或网格（其余部分原样不动）",
+ "Render Window...": "渲染窗口...",
+ "RenderWindow": "渲染窗口"
 }

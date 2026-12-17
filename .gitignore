@@ -19,6 +19,7 @@ tools/toolbar_docs/html/
 
 # Build output and compiled helper tools
 build/
+!third_party/three/build/
 out/
 *.o
 tools/**/bin/
