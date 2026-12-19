@@ -47564,6 +47564,10 @@ One undo step takes it back.</source>
         <translation>渲染窗口需要 Microsoft Edge WebView2 Runtime，这台 Windows 上没有：请从微软网站安装，然后重新打开 Sophicfire。</translation>
     </message>
     <message>
+        <source>The page did not come up again for the scene&apos;s renderer.</source>
+        <translation>页面没能为这个场景的渲染器重新打开。</translation>
+    </message>
+    <message>
         <source>The render window could not start Microsoft Edge WebView2 (error %1).</source>
         <translation>渲染窗口没能启动 Microsoft Edge WebView2（错误 %1）。</translation>
     </message>
@@ -47586,6 +47590,18 @@ One undo step takes it back.</source>
     <message>
         <source>Waterfront</source>
         <translation>水岸</translation>
+    </message>
+    <message>
+        <source>Coast</source>
+        <translation>海岸</translation>
+    </message>
+    <message>
+        <source>Island</source>
+        <translation>海岛</translation>
+    </message>
+    <message>
+        <source>Inland</source>
+        <translation>内陆</translation>
     </message>
     <message>
         <source>%1 object(s) back to the automatic material.</source>
@@ -48560,6 +48576,26 @@ One undo step takes it back.</source>
     <message>
         <source>Physics is not on in the render window (action=start first).</source>
         <translation>渲染窗口里物理没有开（先 action=start）。</translation>
+    </message>
+    <message>
+        <source>Finish the command running in Sophicfire first, then move the building.</source>
+        <translation>请先结束 Sophicfire 里正在运行的命令，再移动建筑。</translation>
+    </message>
+    <message>
+        <source>Nothing moved: the objects are locked or hidden.</source>
+        <translation>没有移动：这些物体已锁定或隐藏。</translation>
+    </message>
+    <message>
+        <source>%1 objects are locked and stayed where they are.</source>
+        <translation>%1 个物体已锁定，留在原处。</translation>
+    </message>
+    <message>
+        <source>Render window: %1 moved, %2 objects (undo takes it back).</source>
+        <translation>渲染窗口：已移动 %1，共 %2 个物体（撤销可退回）。</translation>
+    </message>
+    <message>
+        <source>the group</source>
+        <translation>该编组</translation>
     </message>
     <message>
         <source>Physics result kept: %1 objects where they are now, on layer %2%3 (undo takes it back).</source>

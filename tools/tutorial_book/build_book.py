@@ -60,6 +60,14 @@ def picture_size(path):
         head = f.read(4096)
     if head[:8] == b"\x89PNG\r\n\x1a\n":
         return struct.unpack(">II", head[16:24])
+    if head[:3] == b"\xff\xd8\xff":  # a JPEG (photo-like pictures): the size is in its frame header
+        with open(path, "rb") as f:
+            data = f.read()
+        at = 2
+        while at + 9 < len(data) and data[at] == 0xFF:
+            if data[at + 1] in (0xC0, 0xC1, 0xC2):
+                return struct.unpack(">HH", data[at + 5:at + 9])[::-1]
+            at += 2 + struct.unpack(">H", data[at + 2:at + 4])[0]
     m = re.search(rb'viewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)', head)
     if m:
         return float(m.group(1)), float(m.group(2))

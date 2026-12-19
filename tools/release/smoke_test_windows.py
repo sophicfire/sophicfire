@@ -185,6 +185,24 @@ def main():
                 if size:
                     shutil.copy2(video, os.path.join(shots, 'render.mp4'))
                 check(size > 2000, 'the render window records a video (%d bytes)' % size + ('' if size else ': ' + json.dumps(r)[:400]))
+                # Card WEBGPU: a WebGPU scene (Wind): the page comes up again for it, on WebGPU or through WebGL 2.
+                # (a machine without a graphics card is slow to bring it up: looked at again for a while)
+                wind = open(os.path.join(os.path.dirname(exe), 'render', 'render_window', 'examples', 'webgpu_wind.js'), encoding='utf-8').read()  # as packaged
+                r = ask({'cmd': 'render_window', 'op': 'set_scene', 'code': wind}, 240)
+                st = r.get('status') or {}
+                scene_ok = bool((r.get('scene') or {}).get('ok')) and st.get('renderer') == 'webgpu' and st.get('backend') in ('webgpu', 'webgl2')
+                end = time.time() + 90
+                while not scene_ok and time.time() < end:
+                    time.sleep(5)
+                    st = ask({'cmd': 'render_window', 'op': 'status'}, 120).get('status') or {}
+                    scene_ok = st.get('renderer') == 'webgpu' and st.get('backend') in ('webgpu', 'webgl2') and not st.get('sceneError')
+                time.sleep(3)
+                r2 = ask({'cmd': 'render_window', 'op': 'screenshot', 'width': 800, 'height': 500}, 240)
+                png2 = base64.b64decode(r2['png']) if r2.get('png') else b''
+                if png2:
+                    open(os.path.join(shots, 'render-webgpu.png'), 'wb').write(png2)
+                check(scene_ok and len(png2) > 20000, 'a WebGPU scene in the render window (backend %s, %d bytes)' % (st.get('backend'), len(png2))
+                      + ('' if scene_ok else ': ' + json.dumps(r)[:600]))
                 ask({'cmd': 'render_window', 'op': 'close'}, 60)
             p = os.path.join(shots, 'screen-%s.png' % name).replace('\\', '/')
             ps = ("Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; "
@@ -197,6 +215,61 @@ def main():
             one.stop()
             for k in env:
                 os.environ.pop(k, None)
+    # Card ENV: an environment scene (Coast), in a program of its own whose WebGPU is Chromium's software one: that the page
+    # and its engine are in the package, every shader is taken by Chromium and Windows, and nothing fails while it is
+    # built. Not how fast it is or how it looks on a graphics card.
+    # Windows's own software Direct3D 12 (WARP): an up-to-date WebView2 uses it as it does a graphics card, with the same
+    # limits. Then without it: the window must say why there is no environment.
+    tries = ['webgpu', '1']
+    said, built = False, False
+    for k, flags in enumerate(tries):
+        env = {'DNURBS_RENDER_SOFTWARE': flags}
+        one = evallib.Instance(exe, 'sf-smoke-env%d-%d' % (k, os.getpid()), os.path.join(scratch, 'env%d' % k), tier='Full', headless=False)
+        one.extra_args = ['--language', 'en']
+        one.stderr_path = os.path.join(shots, 'window-env.txt')
+        os.environ.update(env)
+        try:
+            one.start(timeout=180)
+            run('Box 0,0,0 12000,9000,0 6000')
+            r = ask({'cmd': 'render_window', 'op': 'open', 'scene': 'Coast'}, 300)
+            st, began, error = {}, time.time(), ''
+            while time.time() - began < 900 and not built and not error:
+                time.sleep(5)
+                r = ask({'cmd': 'render_window', 'op': 'status'}, 300)
+                st = r.get('status') or st
+                built = bool((st.get('environment') or {}).get('built'))
+                error = (st.get('sceneError') or {}).get('text', '') or ('the program ended' if one.proc.poll() is not None else '')
+            open(os.path.join(shots, 'environment-status-%d.json' % k), 'w', encoding='utf-8').write(json.dumps(r, indent=1, ensure_ascii=False))
+            screen('environment-screen-%d.png' % k)
+            if 'needs WebGPU' in error:
+                said = True
+                why = [x['text'].split('\n')[0] for x in st.get('log', []) if x.get('level') == 'error'][:1]
+                print('[smoke] no software WebGPU with "%s": %s' % (flags, why), flush=True)
+                continue
+            print('[smoke] ' + ' '.join(x['text'] for x in st.get('log', []) if x['text'].startswith('WebGPU (')), flush=True)
+            errors = [x['text'][:400] for x in st.get('log', []) if x.get('level') == 'error']
+            check(built and not errors, 'an environment scene is built (%.0f s, software WebGPU, "%s")' % (time.time() - began, flags)
+                  + ('' if built and not errors else ': %s %s %s' % (error, errors, json.dumps(r)[:1500])))
+            if built:
+                for name, eye, target in (('environment', [-18000, -32000, 5000], [6000, 4000, 2500]), ('environment-sea', [30000, 30000, 14000], [0, -60000, 0])):
+                    ask({'cmd': 'view', 'action': 'camera', 'eye': eye, 'target': target, 'lens': 28})
+                    time.sleep(25)
+                    screen(name + '.png')  # the window itself: a picture of its own takes minutes here
+                wind = open(os.path.join(folder, 'render', 'render_window', 'examples', 'webgpu_wind.js'), encoding='utf-8').read()
+                ask({'cmd': 'render_window', 'op': 'set_scene', 'code': wind}, 240)
+                time.sleep(40)
+                st = ask({'cmd': 'render_window', 'op': 'status'}, 300).get('status') or {}
+                errors = [x['text'][:400] for x in st.get('log', []) if x.get('level') == 'error']
+                check(st.get('backend') == 'webgpu' and not errors and not st.get('sceneError'),
+                      'the Wind scene on software WebGPU' + ('' if not errors else ': %s' % errors[:4]))
+            break
+        finally:
+            one.stop()
+            for name in env:
+                os.environ.pop(name, None)
+    else:
+        check(said, 'without WebGPU the window says what an environment scene needs')
+        print('[smoke] NOT CHECKED: an environment scene on Windows (no software WebGPU on this machine)', flush=True)
     shutil.rmtree(scratch, ignore_errors=True)
     print('[smoke] %s (%d checks)' % ('all passed' if all(results) else 'FAILED', len(results)))
     return 0 if all(results) else 1

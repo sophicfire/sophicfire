@@ -10,7 +10,7 @@ on:
     branches: ['trial/**']
 permissions:
   contents: read
-  actions: read
+  actions: write  # the compiler's old caches cleared
 concurrency:
   group: windows-${{ github.ref }}
   cancel-in-progress: true
@@ -95,6 +95,14 @@ jobs:
         with:
           path: C:/sccache
           key: sccache-${{ github.run_id }}
+      # The compiler's older caches go: only the newest is ever read, and each takes a share of the repository's space.
+      - if: always() && vars.REUSE_RUN == ''
+        continue-on-error: true
+        shell: bash
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh cache list -R "$GITHUB_REPOSITORY" --key sccache- --sort created_at --order desc --limit 100 --json id --jq '.[1:][].id' |
+            while read -r id; do gh cache delete "$id" -R "$GITHUB_REPOSITORY"; done
       - if: vars.REUSE_RUN == ''
         uses: actions/upload-artifact@v4
         with:
@@ -106,7 +114,7 @@ jobs:
             build/nodepacks/**/*.dll
             build/nodepacks/**/*.json
             build/test_nodepacks/**/*.dll
-          retention-days: 10
+          retention-days: 2
       - if: vars.REUSE_RUN != ''
         uses: actions/download-artifact@v4
         with: {name: built, path: build, run-id: "${{ vars.REUSE_RUN }}", github-token: "${{ github.token }}"}
@@ -117,7 +125,7 @@ jobs:
           curl -sSfL -o jemalloc-COPYING.txt https://raw.githubusercontent.com/jemalloc/jemalloc/5.3.0/COPYING || exit /b 1
           python tools/release/package_windows.py --build build --qt C:/deps/qt/%QT_VERSION%/msvc2022_64 --occt C:/deps/occt --jemalloc-licence jemalloc-COPYING.txt --webview2 C:/deps/webview2 --out dist || exit /b 1
       - uses: actions/upload-artifact@v4
-        with: {name: package, path: "dist/Sophicfire-*windows-x64.*", retention-days: 10, compression-level: 0}
+        with: {name: package, path: "dist/Sophicfire-*windows-x64.*", retention-days: 2, compression-level: 0}
       - name: Mesa, to draw without a graphics card (for the checks only)
         shell: bash
         run: |
@@ -126,6 +134,21 @@ jobs:
           mkdir -p C:/mesa && cp mesa/x64/*.dll C:/mesa/ && mv C:/mesa/opengl32.dll C:/mesa/opengl32sw.dll  # the name Qt looks for, and all it needs
           ls -l C:/mesa
           for f in opengl32sw libgallium_wgl; do echo "$f needs:"; objdump -p C:/mesa/$f.dll | grep "DLL Name" || true; done
+      - name: The WebView2 Runtime brought up to date (as Windows Update does; the machine's own is old)
+        shell: pwsh
+        run: |
+          $key = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $was = (Get-ItemProperty $key).pv; $edge = (Get-ItemProperty 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe').VersionInfo.ProductVersion
+          Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile wv2.exe
+          if ((Get-AuthenticodeSignature wv2.exe).Status -ne 'Valid') { throw 'the WebView2 installer is not signed' }
+          Start-Process ./wv2.exe -ArgumentList '/silent','/install' -Wait
+          if ((Get-ItemProperty $key).pv -eq $was) {
+            # already installed: the updater does nothing at once, so Edge's own copy of the same engine is used
+            Copy-Item "C:/Program Files (x86)/Microsoft/Edge/Application/$edge" C:/webview2-runtime -Recurse
+            if (-not (Test-Path C:/webview2-runtime/msedgewebview2.exe)) { throw 'no newer WebView2 engine on this machine' }
+            'WEBVIEW2_BROWSER_EXECUTABLE_FOLDER=C:\webview2-runtime' >> $env:GITHUB_ENV
+          }
+          "WebView2 was $was, now $((Get-ItemProperty $key).pv), Edge $edge"
       - name: Try the package
         shell: cmd
         run: |
@@ -153,7 +176,7 @@ jobs:
           "in the Start menu; uninstalls"
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: shots, path: shots, retention-days: 5, if-no-files-found: ignore}
+        with: {name: shots, path: shots, retention-days: 2, if-no-files-found: ignore}
       - name: Cut timings (beside the Mac's)
         if: "!cancelled()"
         shell: bash
@@ -177,7 +200,7 @@ jobs:
           exit $rc
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: test-logs, path: "*_tests.log", retention-days: 5, if-no-files-found: ignore}
+        with: {name: test-logs, path: "*_tests.log", retention-days: 2, if-no-files-found: ignore}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: build-log, path: build.log, retention-days: 5, if-no-files-found: ignore}
+        with: {name: build-log, path: build.log, retention-days: 2, if-no-files-found: ignore}

@@ -230,6 +230,7 @@ bool LiveExport::start(const Document& doc, const LiveExportSettings& s, std::st
     m_staleFiles.clear();
     m_rounds = m_filesWritten = 0;
     m_last = {};
+    m_latest = {};
     // The files an earlier sync into this folder listed: removed after the first round unless written again.
     std::string text;
     if (readText(folder / kManifest, text))
@@ -375,6 +376,7 @@ LiveSyncRound LiveExport::sync(const Document& doc)
         m_last = r;
         m_lastWrite = std::chrono::system_clock::now();
     }
+    m_latest = r;
     return r;
 }
 

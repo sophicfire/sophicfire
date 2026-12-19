@@ -18,6 +18,11 @@ namespace dn::render {
 // the model: M = A^-1 D A, A the model-to-page map (x, y, z) -> (x s, z s, -y s), s metres per model unit.
 ON_Xform pageMatrixToModel(const std::array<double, 16>& m, double metersPerUnit);
 
+// The objects that can be selected among `ids`, moved or turned in place by `xf` (the render window's Building tool, one
+// group dragged): the ones that did. The caller opens the undo step. A locked or hidden object stays where it is, and a
+// cage's captives are left to their cage, as with Move.
+std::vector<ObjectId> moveObjects(Document& doc, const std::vector<ObjectId>& ids, const ON_Xform& xf);
+
 struct PhysicsBake {
     std::vector<ObjectId> made;   // the copies, in the order given
     std::vector<ObjectId> hidden; // originals hidden

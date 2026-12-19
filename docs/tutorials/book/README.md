@@ -85,6 +85,8 @@ Two books, each in English and Chinese, to read as PDF: [Sophicfire Guide (en)](
   <br><sub>From one command line to a program · Macros · Command files · JavaScript scripts · three.js in scripts · Python scripts · Plugins · Examples: a few classic algorithms · Which one to use</sub>
 - 35. [The render window: materials, scenes, walks, presentations and physics](en/sophicfire-render.md)
   <br><sub>Opening the render window · Scenes · Materials · Walk · Presentation · Physics</sub>
+- 36. [Environment scenes: coast, weather and site](en/sophicfire-environment.md)
+  <br><sub>Opening an environment scene · Time and weather · Moving the buildings · The waterline · Ground and plants</sub>
 
 ## Sophicfire Nodes
 
@@ -219,6 +221,8 @@ Two books, each in English and Chinese, to read as PDF: [Sophicfire Guide (en)](
   <br><sub>从一行命令到一段程序 · 宏 · 命令文件 · JavaScript 脚本 · 在脚本里用 three.js · Python 脚本 · 插件 · 例子：几道经典算法 · 该用哪一种</sub>
 - 35. [渲染窗口：材质、场景、漫游、演示和物理](zh/sophicfire-render.md)
   <br><sub>打开渲染窗口 · 场景 · 材质 · 漫游 · 演示 · 物理</sub>
+- 36. [环境场景：海岸、天气和场地](zh/sophicfire-environment.md)
+  <br><sub>打开环境场景 · 时间和天气 · 移动建筑 · 水岸线 · 地形和种植</sub>
 
 ## Sophicfire 节点教程
 

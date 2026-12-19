@@ -6,6 +6,7 @@
 
 #include "FloatAboveMain.h"
 
+#include <QAction>
 #include <QCheckBox>
 #include <QCloseEvent>
 #include <QComboBox>
@@ -80,9 +81,10 @@ QString inside(const QString& root, const QString& rest)
 QString resourceRoot(const QString& sub)
 {
 #ifdef DNURBS_SOURCE_DIR
-    const QString src = sub == u"three"    ? QStringLiteral(DNURBS_SOURCE_DIR "/third_party/three")
-                        : sub == u"rapier" ? QStringLiteral(DNURBS_SOURCE_DIR "/third_party/rapier")
-                                           : QStringLiteral(DNURBS_SOURCE_DIR "/data/render_window");
+    const QString src = sub == u"three"       ? QStringLiteral(DNURBS_SOURCE_DIR "/third_party/three")
+                        : sub == u"rapier"    ? QStringLiteral(DNURBS_SOURCE_DIR "/third_party/rapier")
+                        : sub == u"tidewater" ? QStringLiteral(DNURBS_SOURCE_DIR "/third_party/tidewater")
+                                              : QStringLiteral(DNURBS_SOURCE_DIR "/data/render_window");
     if (QFileInfo(src).isDir()) return src;
 #endif
     const QString bundled = QDir::cleanPath(QCoreApplication::applicationDirPath() + QStringLiteral("/../Resources/render/") + sub);
@@ -96,6 +98,7 @@ QString js(const QString& s) { return QString::fromUtf8(QJsonDocument(QJsonArray
 
 QString RenderWindow::threeRoot() { return resourceRoot(QStringLiteral("three")); }
 QString RenderWindow::rapierRoot() { return resourceRoot(QStringLiteral("rapier")); }
+QString RenderWindow::tidewaterRoot() { return resourceRoot(QStringLiteral("tidewater")); }
 QString RenderWindow::pageRoot() { return resourceRoot(QStringLiteral("render_window")); }
 
 QString RenderWindow::builtinSceneCode(const QString& name)
@@ -126,6 +129,7 @@ RenderWindow::RenderWindow(dn::Document& doc, Hooks hooks, QWidget* parent)
         };
         if (path.startsWith(QStringLiteral("/app/three/"))) file(inside(threeRoot(), path.mid(11)));
         else if (path.startsWith(QStringLiteral("/app/rapier/"))) file(inside(rapierRoot(), path.mid(12)));  // card THREE-PHYS
+        else if (path.startsWith(QStringLiteral("/app/tidewater/"))) file(inside(tidewaterRoot(), path.mid(15)));  // card ENV
         else if (path.startsWith(QStringLiteral("/app/render_window/"))) file(inside(pageRoot(), path.mid(19)));
         else if (path == u"/live/state.json") {
             r.found = true;
@@ -148,6 +152,17 @@ RenderWindow::RenderWindow(dn::Document& doc, Hooks hooks, QWidget* parent)
         return r;
     }, this);
     connect(m_view, &RenderWebView::message, this, &RenderWindow::onMessage);
+    // Undo, Redo and Save pressed in the page (Windows): the main window's own commands.
+    connect(m_view, &RenderWebView::shortcut, this, [this](const QKeySequence& keys) {
+        if (!parentWidget()) return;
+        const auto all = parentWidget()->window()->findChildren<QAction*>();
+        for (QAction* a : all) {
+            const bool ctrlShiftZ = keys == QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Z) && a->shortcuts().contains(QKeySequence(Qt::CTRL | Qt::Key_Y));
+            if (!a->shortcuts().contains(keys) && !ctrlShiftZ) continue;
+            if (a->isEnabled()) a->trigger();
+            return;
+        }
+    });
 
     auto* v = new QVBoxLayout(this);
     v->setContentsMargins(0, 0, 0, 0);
@@ -328,7 +343,7 @@ RenderWindow::RenderWindow(dn::Document& doc, Hooks hooks, QWidget* parent)
     // The model's files are written after the window shows (a big model takes a while), then the page loads.
     QTimer::singleShot(0, this, [this] {
         startLive();
-        m_view->load(QStringLiteral("/app/render_window/page.html"));
+        m_view->load(pagePath());
         m_timer->start();
     });
 }
@@ -398,13 +413,35 @@ void RenderWindow::reloadPage()
     m_lastCamera.clear();
     m_lastState.clear();
     m_sceneText.clear();
-    m_view->load(QStringLiteral("/app/render_window/page.html"));
+    m_sceneResult = {};
+    m_view->load(pagePath());
+}
+
+QString RenderWindow::pagePath() const
+{
+    if (m_pageRenderer == u"environment") return QStringLiteral("/app/render_window/env/env.html");  // card ENV
+    if (m_pageRenderer != u"webgpu") return QStringLiteral("/app/render_window/page.html");
+    // DNURBS_RENDER_WEBGL2=1 (tests): a WebGPU scene drawn as on a system without WebGPU.
+    return qEnvironmentVariableIsSet("DNURBS_RENDER_WEBGL2") ? QStringLiteral("/app/render_window/page.html?renderer=webgpu&webgl2")
+                                                             : QStringLiteral("/app/render_window/page.html?renderer=webgpu");
+}
+
+void RenderWindow::setPageRenderer(const QString& want)
+{
+    const QString w = want == u"webgpu" || want == u"environment" ? want : QStringLiteral("webgl");
+    if (w == m_pageRenderer) return;
+    m_pageRenderer = w;
+    m_log << (w == u"webgpu"        ? QStringLiteral("the scene draws with WebGPU: the page is loaded again for it")
+              : w == u"environment" ? QStringLiteral("the scene is an environment: its page is loaded for it")
+                                    : QStringLiteral("the scene draws with WebGL: the page is loaded again for it"));
+    reloadPage();
 }
 
 void RenderWindow::tick()
 {
     if (m_live && m_live->on() && !m_recording && m_live->tick(m_doc)) {
-        m_versions.noteWritten(m_live->lastRound().files);
+        // only the files this round wrote: the page loads again just those objects
+        m_versions.noteWritten(m_live->latestRound().files);
         m_lastWrite.start();
         pushLive();
     }
@@ -431,8 +468,8 @@ void RenderWindow::slowTick()
     if (!m_statusCall && !m_recording) {
         m_statusCall = true;
         QPointer<RenderWindow> self(this);
-        m_view->call(QStringLiteral("return sfHost.status();"), [self](const QString& json, const QString&) {
-            if (!self) return;
+        m_view->call(QStringLiteral("return sfHost.status();"), [self, round = m_pageRound](const QString& json, const QString&) {
+            if (!self || round != self->m_pageRound) return;
             self->m_statusCall = false;
             const QJsonObject s = QJsonDocument::fromJson(json.toUtf8()).object();
             if (!s.isEmpty()) self->updateStatus(s);
@@ -482,6 +519,27 @@ void RenderWindow::onMessage(const QString& json)
                              .arg(qint64(m.value(QStringLiteral("triangles")).toDouble()))
                              .arg(QDateTime::currentMSecsSinceEpoch() - m_openedMs);
         m_log << m_firstPicture;
+    } else if (type == u"environment_edit") {
+        // Card ENV: the environment panel's choices, written into the scene's code by the page (one undo step); the
+        // scene is loaded again (time and weather change in place, the site and the plants are built again).
+        const QString code = m.value(QStringLiteral("code")).toString();
+        if (code.contains(QStringLiteral("'environment'")) && code.size() < 400000 && m_hooks.setScene) {
+            m_hooks.setScene(code);
+            slowTick();
+        }
+    } else if (type == u"move_objects") {
+        // Card ENV: one group dragged with the Building tool; the page is told which objects moved, so it shows the
+        // others where they are.
+        QString why;
+        QJsonArray moved;
+        if (m_hooks.moveObjects)
+            moved = m_hooks.moveObjects(m.value(QStringLiteral("ids")).toArray(), m.value(QStringLiteral("matrix")).toArray(),
+                                        m.value(QStringLiteral("name")).toString(), &why);
+        const QJsonObject answer{{"moved", moved}, {"why", why}};
+        m_view->call(QStringLiteral("return sfHost.movedObjects(%1);").arg(QString::fromUtf8(QJsonDocument(answer).toJson(QJsonDocument::Compact))),
+                     [](const QString&, const QString&) {});
+    } else if (type == u"renderer") {
+        setPageRenderer(m.value(QStringLiteral("want")).toString());
     } else if (type == u"scene") {
         m_sceneResult = m;
         if (!m.value(QStringLiteral("ok")).toBool()) updateGeomBar(0, {});
@@ -578,6 +636,10 @@ QJsonObject RenderWindow::walkFor(double seconds, const QStringList& keys, doubl
 void RenderWindow::pageUp()
 {
     m_ready = true;
+    // what the page going away was asked may never be answered: the new page is asked afresh (a model change made
+    // after it would otherwise wait for that answer for good)
+    ++m_pageRound;
+    m_liveCall = m_liveAgain = m_statusCall = false;
     m_lastCamera.clear();
     m_lastState.clear();
     if (!m_follow->isChecked()) m_view->call(QStringLiteral("return sfHost.follow(false);"), [](const QString&, const QString&) {});
@@ -639,8 +701,8 @@ void RenderWindow::pushLive()
     }
     m_liveCall = true;
     QPointer<RenderWindow> self(this);
-    m_view->call(QStringLiteral("return await sfHost.live();"), [self](const QString&, const QString&) {
-        if (!self) return;
+    m_view->call(QStringLiteral("return await sfHost.live();"), [self, round = m_pageRound](const QString&, const QString&) {
+        if (!self || round != self->m_pageRound) return;
         self->m_liveCall = false;
         if (self->m_liveAgain) {
             self->m_liveAgain = false;
@@ -793,7 +855,17 @@ QJsonObject RenderWindow::reloadScene(int waitMs)
     QString json, why;
     if (!callSync(QStringLiteral("return await sfHost.scene(%1);").arg(version), &json, &why, waitMs))
         return {{"ok", false}, {"error", QJsonObject{{"text", why}}}};
-    return QJsonDocument::fromJson(json.toUtf8()).object();
+    const QJsonObject r = QJsonDocument::fromJson(json.toUtf8()).object();
+    if (!r.contains(QStringLiteral("reloading"))) return r;
+    // Card WEBGPU: the scene needs the other renderer: the page comes up again for it and runs the scene; its outcome.
+    setPageRenderer(r.value(QStringLiteral("reloading")).toString());
+    QElapsedTimer t;
+    t.start();
+    while (!(m_ready && !m_sceneResult.isEmpty()) && t.elapsed() < waitMs && available())
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 30);
+    if (m_sceneResult.isEmpty())
+        return {{"ok", false}, {"error", QJsonObject{{"text", qtr("The page did not come up again for the scene's renderer.")}}}};
+    return m_sceneResult;
 }
 
 bool RenderWindow::showView(const QString& name, QString* why)

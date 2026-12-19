@@ -225,7 +225,7 @@ want = ["get_state", "get_scene", "get_object", "list_faces", "list_edges",
         "modifiers",  # card 62A
         "params", "fields",  # cards 62C, 62D
         "cloners",  # card 62E
-        "export", "adjust_last", "assets",  # cards 71A, 71C, 71E
+        "export", "render_window", "adjust_last", "assets",  # cards 71A, THREE-RENDER, 71C, 71E
         "explore",  # card 72C
         # "cloth": card 63A, paused for AI clients (card PAUSEAI, data/mcp/paused_domains.json): not listed
         "read_music",  # card 64A

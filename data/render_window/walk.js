@@ -20,7 +20,9 @@ export function createWalker(THREE, Octree, Capsule, options) {
     const JUMP = o.jump || 4.2;         // m/s up: about 0.9 m high
     const GRAVITY = o.gravity || 9.81;
     const SUB = 1 / 120;
-    const ground = typeof o.ground === 'number' ? o.ground : null;   // a ground plane under everything (none: null)                // one physics step (s)
+    const ground = typeof o.ground === 'number' ? o.ground : null;
+    // or a ground that rises and falls (an environment's terrain): its height at (x, z); a floor above it wins
+    const groundAt = typeof o.groundAt === 'function' ? o.groundAt : null;   // a ground plane under everything (none: null)                // one physics step (s)
 
     let ready = false, triangles = 0;    // ready: the grid below begun
     // The body: a capsule from a step above the feet to the top of the head, so a step or a kerb lower than STEP is not
@@ -141,7 +143,7 @@ export function createWalker(THREE, Octree, Capsule, options) {
     // sides of a triangle count: a floor drawn facing down, the inside of a closed solid; only floors one can stand on,
     // not steeper than 60 degrees), looked for down to `depth` metres (default 200).
     function floorUnder(x, z, top, depth) {
-        if (!ready || !triangles) return null;
+        if (!groundAt && (!ready || !triangles)) return null;
         let best = null;
         const d = R * 0.6, bottom = top - (depth || 200);
         // cell by cell down the column: the first cell with a floor gives it
@@ -160,6 +162,10 @@ export function createWalker(THREE, Octree, Capsule, options) {
         }
         // the ground everywhere (options.ground: the height of the scene's ground plane), when nothing is above it
         if (best === null && ground !== null && ground <= top + 1e-6 && ground >= bottom) best = ground;
+        if (groundAt) {
+            const g = groundAt(x, z);
+            if (g <= top + 1e-6 && g >= bottom && (best === null || g > best)) best = g;
+        }
         return best;
     }
     const SPOTS = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];

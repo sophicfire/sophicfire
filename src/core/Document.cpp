@@ -19,6 +19,7 @@
 #include "core/Conform.h"  // card BASE-A: conformAfterReplace
 #include "core/SdfRegion.h"  // card 54B: sdfRegionAfterReplace
 #include "core/Hatch.h"
+#include "core/SubD.h"
 #include "core/SubDPicking.h"
 #include "core/Linetypes.h"
 
@@ -378,6 +379,7 @@ bool Document::replace(ObjectId id, const ON_Geometry& geometry, const ON_Xform*
     // Recorded as "removed the old object, added the new one with the same id", so undo and redo
     // need no special case.
     cageBeforeStore(*this, it->geometry.get(), *geo);  // docs/commands/cage_edit.md
+    const std::shared_ptr<const ON_Geometry> before = it->geometry;
     if (!xf && it->geometry) genRecordAfterEdit(*it->geometry, *geo);  // docs/commands/membrane.md
     record(Change::Kind::Removed, *it);
     if (auto* ref = ON_InstanceRef::Cast(geo)) ref->m_bbox = blockBox(*this, ref->m_instance_definition_uuid, ref->m_xform);
@@ -392,6 +394,7 @@ bool Document::replace(ObjectId id, const ON_Geometry& geometry, const ON_Xform*
         else if (xf && !it->modifiers->editingBase && stackFollowsGuide(*it->modifiers))
             if (StackResult r = evaluateStack(*it->modifiers, m_absTol, true); r.geometry) it->geometry = r.geometry;
     }
+    if (xf) carrySubDShown(before, it->geometry, *xf);  // moved or turned: what shows it moves along
     record(Change::Kind::Added, *it);
     forgetStaleHiddenPoints(id);
     notify();

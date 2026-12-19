@@ -3,7 +3,11 @@
 // Card THREE-PHYS (docs/commands/render_window.md): see RenderPhysics.h.
 #include "core/RenderPhysics.h"
 
+#include <algorithm>
+#include <memory>
 #include <set>
+
+#include "core/Cage.h"
 
 namespace dn::render {
 
@@ -22,6 +26,25 @@ ON_Xform pageMatrixToModel(const std::array<double, 16>& m, double s)
     x.m_xform[3][0] = x.m_xform[3][1] = x.m_xform[3][2] = 0;
     x.m_xform[3][3] = 1;
     return x;
+}
+
+std::vector<ObjectId> moveObjects(Document& doc, const std::vector<ObjectId>& ids, const ON_Xform& xf)
+{
+    std::vector<ObjectId> can, done;
+    for (ObjectId id : ids)
+        if (const Object* o = doc.find(id); o && o->geometry && doc.isSelectable(*o)) can.push_back(id);
+    const std::vector<ObjectId> own = withoutCaptivesOfMoved(doc, can);
+    for (ObjectId id : own) {
+        const Object* o = doc.find(id);
+        if (!o) continue;
+        std::unique_ptr<ON_Geometry> g(o->geometry->Duplicate());
+        if (!g || !g->Transform(xf)) continue;
+        if (doc.replace(id, *g, &xf)) done.push_back(id);
+    }
+    // the captives went with their cage
+    for (ObjectId id : can)
+        if (std::find(own.begin(), own.end(), id) == own.end()) done.push_back(id);
+    return done;
 }
 
 PhysicsBake bakePhysics(Document& doc, const std::vector<std::pair<ObjectId, ON_Xform>>& moved, const std::string& wanted,

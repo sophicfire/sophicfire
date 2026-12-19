@@ -197,6 +197,21 @@ TEST(live_71b_1_usd_one_of_50)
     std::printf("    50 objects: one edited, written %.0f ms after the change (the round itself %.2f ms)\n", latency * 1000, live.lastRound().seconds * 1000);
     CHECK(latency < 1.0);
     CHECK(live.lastRound().written == 1 && live.lastRound().unchanged == 49 && !live.lastRound().rootWritten);
+    CHECK(live.latestRound().files.size() == live.lastRound().files.size());
+    // A change that writes no file (only the revision up): the round names no file (the render window used to take
+    // the last written round's files then, and loaded every object again at each change)
+    {
+        const size_t lastFiles = live.lastRound().files.size();
+        s.doc.bumpRevision("nothing written");
+        bool ticked = false;
+        for (int tries = 0; tries < 300 && !ticked; ++tries) {
+            ticked = live.tick(s.doc);
+            if (!ticked) std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        }
+        CHECK(ticked);
+        CHECK(live.latestRound().files.empty() && live.latestRound().written == 0);
+        CHECK(live.lastRound().files.size() == lastFiles);
+    }
     const auto changed = changedFiles(before, snapshot(dir));
     for (const auto& c : changed) std::printf("    changed: %s\n", c.c_str());
     CHECK(changed.size() == 2);  // the object's file and the manifest

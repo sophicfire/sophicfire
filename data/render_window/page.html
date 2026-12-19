@@ -3,7 +3,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <!-- Card THREE-RENDER (docs/commands/render_window.md): the render window's page, loaded from sophicfire-render://sf/app/render_window/page.html.
      The import map lets scene code write import * as THREE from 'three', import ... from 'three/addons/...' and
-     import RAPIER from 'rapier' (card THREE-PHYS). -->
+     import RAPIER from 'rapier' (card THREE-PHYS); a WebGPU scene imports 'three/webgpu' and 'three/tsl' (card WEBGPU). -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -16,6 +16,8 @@
 {
   "imports": {
     "three": "/app/three/build/three.module.js",
+    "three/webgpu": "/app/three/build/three.webgpu.js",
+    "three/tsl": "/app/three/build/three.tsl.js",
     "three/addons/": "/app/three/examples/jsm/",
     "rapier": "/app/rapier/dist/rapier.mjs"
   }

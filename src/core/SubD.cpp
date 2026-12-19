@@ -179,7 +179,9 @@ SubDDisplay flatDisplay(const ON_SubD& s)
     return out;
 }
 
-std::shared_ptr<const SubDDisplay> cachedDisplay(const std::shared_ptr<const ON_Geometry>& g)
+// `seed`: what shows `g`, when it is known without making it. `look`: only what is there already.
+std::shared_ptr<const SubDDisplay> cachedDisplay(const std::shared_ptr<const ON_Geometry>& g, std::shared_ptr<const SubDDisplay> seed = nullptr,
+                                                 bool look = false)
 {
     const auto* s = g ? ON_SubD::Cast(g.get()) : nullptr;
     if (!s) return nullptr;
@@ -195,8 +197,9 @@ std::shared_ptr<const SubDDisplay> cachedDisplay(const std::shared_ptr<const ON_
     if (madeAt != subdViewGeneration()) cache.clear(), madeAt = subdViewGeneration();
     auto it = cache.find(g.get());
     if (it != cache.end() && !it->second.first.expired() && it->second.first.lock() == g) return it->second.second;
+    if (look) return nullptr;
     for (auto e = cache.begin(); e != cache.end();) e = e->second.first.expired() ? cache.erase(e) : std::next(e);
-    auto d = std::make_shared<const SubDDisplay>(subdDrawnSmooth(*s) ? smoothDisplay(*s, subdDisplayLevels(*s), true) : flatDisplay(*s));
+    auto d = seed ? seed : std::make_shared<const SubDDisplay>(subdDrawnSmooth(*s) ? smoothDisplay(*s, subdDisplayLevels(*s), true) : flatDisplay(*s));
     cache[g.get()] = {g, d};
     return d;
 }
@@ -436,6 +439,34 @@ std::vector<std::vector<ON_3dPoint>> subdWire(const ON_SubD& s)
 }
 
 std::shared_ptr<const SubDShown> cachedSubDShown(const std::shared_ptr<const ON_Geometry>& g) { return cachedDisplay(g); }
+
+void carrySubDShown(const std::shared_ptr<const ON_Geometry>& from, const std::shared_ptr<const ON_Geometry>& to, const ON_Xform& xf)
+{
+    const auto* a = from ? ON_SubD::Cast(from.get()) : nullptr;
+    const auto* b = to ? ON_SubD::Cast(to.get()) : nullptr;
+    if (!a || !b || from == to || xf.IsRigid() != 1 || subdDrawnSmooth(*a) != subdDrawnSmooth(*b)) return;
+    const auto had = cachedDisplay(from, nullptr, true);
+    if (!had) return;
+    // the same net, each vertex where the move puts it, with the same tags and sharpness
+    ON_BoundingBox box;
+    const double tol = a->GetBoundingBox(box) ? 1e-9 * (1 + box.Diagonal().Length() + (xf * box.Center()).MaximumCoordinate()) : 1e-9;
+    ON_SubDVertexIterator va(*a), vb(*b);
+    const ON_SubDVertex *p = va.FirstVertex(), *q = vb.FirstVertex();
+    for (; p && q; p = va.NextVertex(), q = vb.NextVertex())
+        if (p->m_id != q->m_id || p->m_vertex_tag != q->m_vertex_tag || (xf * p->ControlNetPoint()).DistanceTo(q->ControlNetPoint()) > tol) return;
+    if (p || q) return;
+    ON_SubDEdgeIterator ea(*a), eb(*b);
+    const ON_SubDEdge *e = ea.FirstEdge(), *f = eb.FirstEdge();
+    for (; e && f; e = ea.NextEdge(), f = eb.NextEdge())
+        if (e->m_id != f->m_id || e->m_edge_tag != f->m_edge_tag || !(e->Sharpness(false) == f->Sharpness(false))) return;
+    if (e || f || a->FaceCount() != b->FaceCount()) return;
+    auto d = std::make_shared<SubDDisplay>(*had);
+    if (!d->mesh.Transform(xf)) return;
+    for (auto& run : d->wire)
+        for (ON_3dPoint& pt : run) pt = xf * pt;
+    for (auto& v : d->vertices) v.second = xf * v.second;
+    cachedDisplay(to, d);
+}
 
 SubDShown subdSmoothShown(const ON_SubD& s, int levels) { return smoothDisplay(s, std::max(0, levels), true); }
 

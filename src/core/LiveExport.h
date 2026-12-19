@@ -81,7 +81,10 @@ public:
     int objects() const { return int(m_order.size()); }
     long long rounds() const { return m_rounds; }
     long long filesWritten() const { return m_filesWritten; }
-    const LiveSyncRound& lastRound() const { return m_last; }
+    const LiveSyncRound& lastRound() const { return m_last; }  // the last round that wrote or removed something
+    // The round tick() or sync() did last, whatever it wrote: its files are the ones changed now (lastRound() keeps an
+    // older round's after a round that wrote nothing: taking those marked every file changed at each document change)
+    const LiveSyncRound& latestRound() const { return m_latest; }
     bool waiting() const { return m_dirty; }  // a change is waiting to settle
     std::string rootFile() const;      // sophicfire.usda (USD) or the manifest (glTF), whole path
     std::string manifestFile() const;  // whole path
@@ -122,6 +125,7 @@ private:
     std::chrono::steady_clock::time_point m_firstChange, m_lastChange, m_lastLook;
     long long m_rounds = 0, m_filesWritten = 0, m_sequence = 0;
     LiveSyncRound m_last;
+    LiveSyncRound m_latest;
     std::chrono::system_clock::time_point m_lastWrite;
 };
 

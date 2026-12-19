@@ -98,7 +98,7 @@ Sophicfire 从一开始就按这个要求设计。衡量每一项工作只问一
 - 指南已经写全：对 AI 开放的命令和节点都有指南，例子除个别几条外，在毫米和米两种模型里都跑过。43 个读写文件或打印的命令（打开、保存、导出这一类）也逐个真跑过，其中三个只试了一部分：打印只试了输出 PDF，导入 OSM 只读了本地文件，导出链接图块的写文件部分只有单元测试。
 - 有些复杂操作（弯曲实体上布尔后的圆角、光滑 SubD 上的切割）还不稳，在修。
 - 一张参考图本身就信息不全，AI 照一张图做不可能完全准。方向是像素描一样“先像、再准”，以后加多视角、多轮修改。
-- 支持 macOS 26 或更新（Apple 芯片），以及 64 位 Windows 10、11（显卡要支持 OpenGL 4.1）。Windows 版刚做出来：还没有签名，也不会自己检查更新。
+- 支持 macOS 26 或更新（Apple 芯片），以及 64 位 Windows 10、11（显卡要支持 OpenGL 4.1；环境场景要支持 Direct3D 12 的显卡）。Windows 版刚做出来：还没有签名，也不会自己检查更新。
 
 ## 为什么说它是“基础设施”
 
@@ -113,7 +113,7 @@ AI 怎么理解用户、怎么读参考图、怎么找资料，主要是 AI 自�
 | 给 AI 用 | `Sophicfire --mcp`：70 多个 MCP 工具，看模型（物体、面、边、顶点，按编号和名字）、打命令、一串操作预演和撤销、用数字检查、意图、节点、脚本；1281 份命令指南、1246 份节点指南、44 个建模话题，例子都真跑过；三级权限（只读、建模、完全）。见 [mcp.md](docs/mcp.md) |
 | 建模 | 1296 个命令（NURBS 曲线、曲面、实体，SubD，网格，SDF，直接建模，雕刻、体素，首饰，草图和建筑工具），用法见 [docs/commands](docs/commands)，程序里用 `CommandHelp` 看 |
 | 节点 | 节点编辑器和播放器，1900 多种节点 |
-| 教程 | 《Sophicfire 教程》34 章（PDF：[中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-zh.pdf)、[English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-en.pdf)）、《节点教程》23 章（PDF：[中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-zh.pdf)、[English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-en.pdf)）；目录和源文件在 [docs/tutorials/book](docs/tutorials/book) |
+| 教程 | 《Sophicfire 教程》36 章（PDF：[中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-zh.pdf)、[English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-en.pdf)）、《节点教程》23 章（PDF：[中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-zh.pdf)、[English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-en.pdf)）；目录和源文件在 [docs/tutorials/book](docs/tutorials/book) |
 | 文件 | 读写 `.3dm`；导入 DXF、STL、OBJ、glTF；导出 STL、OBJ、glTF、USD |
 
 ## 下载

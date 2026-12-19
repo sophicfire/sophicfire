@@ -54,9 +54,10 @@ def main():
     shutil.copytree(os.path.join(a.build, 'nodepacks'), os.path.join(app, 'nodepacks'),
                     ignore=lambda d, names: [n for n in names if os.path.isfile(os.path.join(d, n)) and not n.lower().endswith('.dll')])
     shutil.copytree(os.path.join(ROOT, 'assets', 'fonts'), os.path.join(app, 'fonts'))
-    # The render window (card THREE-RENDER): three.js, Rapier and the page, beside the program (RenderWindow::threeRoot).
+    # The render window (card THREE-RENDER): three.js, Rapier, Tidewater (card ENV) and the page, beside the program (RenderWindow::threeRoot).
     render = os.path.join(app, 'render')
     for name, src in (('three', os.path.join(ROOT, 'third_party', 'three')), ('rapier', os.path.join(ROOT, 'third_party', 'rapier')),
+                      ('tidewater', os.path.join(ROOT, 'third_party', 'tidewater')),
                       ('render_window', os.path.join(ROOT, 'data', 'render_window'))):
         shutil.copytree(src, os.path.join(render, name))
 

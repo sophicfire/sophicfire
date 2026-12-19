@@ -12,6 +12,7 @@
 // Also the video writer (AVFoundation's AVAssetWriter on the Mac, Media Foundation on Windows; H.264 in .mp4) for the window's frame-by-frame recording.
 
 #include <QImage>
+#include <QKeySequence>
 #include <QObject>
 #include <QString>
 
@@ -50,6 +51,9 @@ public:
 
 signals:
     void message(const QString& json);  // window.webkit.messageHandlers.sf.postMessage(text)
+    // Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y or Ctrl+S pressed in the page, on Windows: WebView2 keeps the keys it has the focus for
+    // (on the Mac they reach the menu bar by themselves).
+    void shortcut(const QKeySequence& keys);
 
 private:
     struct Impl;

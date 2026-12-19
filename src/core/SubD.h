@@ -53,6 +53,10 @@ std::shared_ptr<const SubDShown> cachedSubDShown(const std::shared_ptr<const ON_
 // shown (for measuring, not drawing).
 SubDShown subdSmoothShown(const ON_SubD& s, int levels);
 
+// `to` is `from` moved or turned by `xf` (a rigid one): what was made to show `from` is moved along instead of made again
+// (a large SubD took about a second). Nothing happens when nothing was made yet, or the two do not match.
+void carrySubDShown(const std::shared_ptr<const ON_Geometry>& from, const std::shared_ptr<const ON_Geometry>& to, const ON_Xform& xf);
+
 // A SubD's display mesh, made once per geometry (null for other geometry).
 std::shared_ptr<const ON_Mesh> cachedSubDMesh(const std::shared_ptr<const ON_Geometry>& g);
 // The mesh a command that works on meshes takes from an object: a mesh object itself, a SubD's display mesh; null for

@@ -84,7 +84,18 @@ for (const level of ['error', 'warn']) {
 }
 
 // ---------------------------------------------------------------- renderer, scene, cameras
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+// Card WEBGPU: a scene that says export const renderer = 'webgpu' is drawn by three.js's WebGPURenderer; the host then
+// loads this page as page.html?renderer=webgpu. Without WebGPU on the system it draws through WebGL 2 instead.
+const PAGE_RENDERER = new URLSearchParams(location.search).get('renderer') === 'webgpu' ? 'webgpu' : 'webgl';
+const renderer = PAGE_RENDERER === 'webgpu'
+    ? new (await import('three/webgpu')).WebGPURenderer({ antialias: true, powerPreference: 'high-performance',
+                                                          forceWebGL: new URLSearchParams(location.search).has('webgl2') })  // tests: as without WebGPU
+    : new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+if (PAGE_RENDERER === 'webgpu') await renderer.init();
+// Draw calls in the last frame (WebGPURenderer's render.calls counts from the start; its drawCalls is the frame's).
+const drawCallsNow = () => (PAGE_RENDERER === 'webgpu' ? renderer.info.render.drawCalls : renderer.info.render.calls);
+// What draws: 'webgl', 'webgpu', or 'webgl2' (a WebGPU scene where the system has no WebGPU).
+const BACKEND = PAGE_RENDERER === 'webgl' ? 'webgl' : renderer.backend && renderer.backend.isWebGPUBackend ? 'webgpu' : 'webgl2';
 renderer.setPixelRatio(window.devicePixelRatio);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -733,6 +744,8 @@ let environmentInfo = null;
 
 const sf = {
     THREE,
+    // Card WEBGPU: 'webgl', 'webgpu' or 'webgl2' (a WebGPU scene drawn through WebGL 2 where the system has no WebGPU).
+    backend: BACKEND,
     scene, renderer, model, bounds, sun, views,
     get camera() { return camera; },
     get duration() { return duration; },
@@ -955,9 +968,10 @@ async function loadScene(version) {
             const el = document.createElement('script');
             el.type = 'module';
             el.textContent = `import * as m from '/scene/current.js?v=${version}'; window['${key}'](m);`;
-            const timer = setTimeout(() => reject(new Error('the scene did not load (a syntax error, or an import that was not found)')), 8000);
+            const gone = () => reject(new Error('the scene did not load (a syntax error, or an import that was not found)'));
+            const timer = setTimeout(gone, 30000);   // a slow machine took more than 8 s
             const once = (ev) => {
-                if (!String(ev.filename || '').includes('/scene/')) return;
+                if (!String(ev.filename || '').includes('/scene/') && !/module (specifier|name)/i.test(ev.message || '')) return;   // (a library's name not known is told of the page)
                 clearTimeout(timer); window.removeEventListener('error', once);
                 reject(Object.assign(new Error(ev.message), { line: ev.lineno, column: ev.colno, sourceURL: ev.filename, reported: true }));
             };
@@ -967,6 +981,14 @@ async function loadScene(version) {
             document.head.appendChild(el);
             setTimeout(() => el.remove(), 0);
         });
+        // Card WEBGPU: the scene wants the other renderer: the host loads the page again for it, and the scene with it.
+        // Card ENV: 'environment' is the environment page (env/env.html).
+        const asked = String(mod.renderer || 'webgl').toLowerCase();
+        const wants = asked === 'webgpu' || asked === 'environment' ? asked : 'webgl';
+        if (wants !== PAGE_RENDERER) {
+            post({ type: 'renderer', want: wants, version });
+            return { ok: true, reloading: wants };
+        }
         setup = mod.default || mod.setup;
         if (typeof setup !== 'function') throw new Error('the scene has no "export default function setup(sf)"');
         sceneName = mod.name || '';
@@ -1099,7 +1121,7 @@ vSfWorld = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;
 #endif
 `;
 function patchForGlass(m) {
-    if (!m || m.userData.sfGlass || !litChunk) return;
+    if (!m || m.userData.sfGlass || !litChunk || PAGE_RENDERER === 'webgpu') return;  // GLSL patches: WebGL only
     const lit = m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial || m.isMeshToonMaterial;
     if (!lit && !m.isShadowMaterial) return;
     m.userData.sfGlass = true;
@@ -1154,7 +1176,7 @@ function mainSun() {
 function glassPass(cam) {
     glassUniforms.sfGlassOn.value = 0;
     scene.traverse((o) => { if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) patchForGlass(m); });
-    if (!glassShadows) return;
+    if (!glassShadows || PAGE_RENDERER === 'webgpu') return;  // not yet with WebGPU (card WEBGPU)
     const sun = mainSun();
     if (!sun) return;
     const glass = chunks.filter((c) => c.mesh && c.mesh.visible && isGlassy(c.mesh.material));
@@ -1242,7 +1264,7 @@ function startPlay(o) {
         camera.up.set(0, 1, 0);
         // A walker sees wider than a viewport's lens (about a 24 mm lens); the lens comes back when the walk ends.
         play.fov = camera.fov;
-        camera.fov = 62;
+        camera.fov = 45;   // about a 29 mm lens (62 looked down at one's feet in a wide window)
         camera.updateProjectionMatrix();
     }
     showHelp(o.help || (mode === 'walk'
@@ -1994,7 +2016,8 @@ window.sfHost = {
     sceneAdded(keys) { sceneAdded = new Set(keys || []); geomSignature = ''; checkSceneGeometry(true); return sceneGeometry(); },
     status() {
         return {
-            fps: Math.round(fps * 10) / 10, objects: objects.size, triangles: totalTriangles, drawCalls: renderer.info.render.calls,
+            fps: Math.round(fps * 10) / 10, objects: objects.size, triangles: totalTriangles, drawCalls: drawCallsNow(),
+            renderer: PAGE_RENDERER, backend: BACKEND,
             loading: loading.done < loading.total ? loading : null, physicsBuilding: physBuilding, scene: sceneName, sceneError, duration,
             lastError, log: log.slice(-30), firstFrameMs: firstModelDrawn ? Math.round(firstModelDrawn - startedAt) : null,
             memory: performance.memory ? performance.memory.usedJSHeapSize : null, follow, parallel,
@@ -2062,7 +2085,7 @@ window.sfHost = {
         }
         out.sort((a, b) => b.triangles - a.triangles);
         return { auto: autoMaterials, overrides: overrides.map((o, i) => `#${i + 1} ${o.match}: ${o.material.type}${o.material.name ? ' "' + o.material.name + '"' : ''}`),
-                 groups: out, layers: sf.layers, presets: Object.keys(presets), drawCalls: renderer.info.render.calls,
+                 groups: out, layers: sf.layers, presets: Object.keys(presets), drawCalls: drawCallsNow(),
                  images: [...imageCache.entries()].map(([path, e]) => ({ path, state: e.state })), missingImages: [...missingImages],
                  environment: environmentInfo };
     },

@@ -4,7 +4,10 @@
 // (a built-in name or code, one undo step each change, Studio when none), model points to the page's metres with Y up,
 // the viewport's camera for the page (lens to view angle, parallel height), and the objects' versions so the page
 // loads only what changed.
+#include <cctype>
 #include <cmath>
+#include <fstream>
+#include <sstream>
 #include <string>
 
 #include "core/Document.h"
@@ -19,7 +22,8 @@ TEST(render_scene_document_text_and_undo)
 {
     dn::Document doc;
     CHECK(dn::render::documentScene(doc) == "Studio");
-    CHECK(dn::render::builtinScenes().size() == 4);  // card THREE-MAT3: Night
+    CHECK(dn::render::builtinScenes().size() == 7);  // card THREE-MAT3: Night; card ENV: Coast, Island, Inland
+    CHECK(dn::render::builtinScene("island") == "Island");
     CHECK(dn::render::builtinScene("night") == "Night");
     CHECK(dn::render::builtinScene("daylight") == "Daylight");
     CHECK(dn::render::builtinScene("export default function (sf) {}").empty());
@@ -105,4 +109,35 @@ TEST(render_scene_environment_line)
     const std::string none = dn::render::setEnvironmentLine(twice, "");
     CHECK(none.find("sf.environment(") == std::string::npos && none.find(mat) != std::string::npos);
     CHECK(dn::render::setEnvironmentLine(scene, other).find(other) != std::string::npos);  // no block yet: one is made
+}
+
+// Card ENV: the three environment scenes are files the page loads, each an environment scene with a block the
+// Environment panel writes back; the environment page, its site, weather and the panel are there.
+namespace {
+std::string readSource(const std::string& rel)
+{
+    std::ifstream f(std::string(DNURBS_SOURCE_DIR) + "/" + rel, std::ios::binary);
+    std::stringstream ss;
+    ss << f.rdbuf();
+    return ss.str();
+}
+}  // namespace
+
+TEST(render_scene_environment_builtins)
+{
+    for (const std::string n : {"Coast", "Island", "Inland"}) {
+        const std::string code = readSource("data/render_window/scenes/" + n + ".js");
+        CHECK(code.find("export const renderer = 'environment';") != std::string::npos);
+        CHECK(code.find("export const environment = {") != std::string::npos);
+        std::string low = n;
+        for (char& c : low) c = char(std::tolower(static_cast<unsigned char>(c)));
+        CHECK(code.find("type: '" + low + "'") != std::string::npos);
+    }
+    const std::string env = readSource("data/render_window/env/env.js");
+    for (const char* w : {"function withEnvironment(code, env)", "type: 'environment_edit'", "applyLive(", "showGo(s)", "walkFor(seconds, keys, turn)",
+                          "from '../materials.js'", "createWalker(THREE, Octree, Capsule, { groundAt })", "const SITE_TOOLS", "terrain.shoreline", "vegetation.plants"})
+        CHECK(env.find(w) != std::string::npos);
+    CHECK(readSource("data/render_window/env/SiteTerrain.js").find("paintAt( x, z )") != std::string::npos);
+    for (const char* file : {"SiteTerrain.js", "Weather.js", "EnvApp.js", "env.html"})
+        CHECK(!readSource(std::string("data/render_window/env/") + file).empty());
 }

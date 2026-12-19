@@ -1267,6 +1267,7 @@ private:
     // (`name`, or the next free "View NN"), or empty.
     QString addNamedViewFromPage(const QJsonObject& camera, const QString& name = {});
     QString bakeRenderPhysics(const QJsonArray& moved, const QString& layer, bool hideOriginals, QString* why);  // card THREE-PHYS
+    QJsonArray moveRenderObjects(const QJsonArray& ids, const QJsonArray& matrix, const QString& name, QString* why);  // card ENV
     QString addRenderSceneForms(const QJsonArray& forms, const QString& tag, QString* why);  // card SCENE-GEOM
     // Card THREE-TEX: the environment image line in the document's scene code (empty path: taken out), one undo step;
     // the 3dm's folder (empty when not saved), where relative image paths are found.

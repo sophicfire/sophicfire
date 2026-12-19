@@ -11,7 +11,7 @@ The render window shows the model in a live scene: a sky, a sun and shadows, gla
 
 ::learn In this chapter you learn
 - Opening the render window and its toolbar
-- The four built-in scenes, Studio, Daylight, Waterfront and Night, and scenes written by AI
+- The ordinary scenes, Studio, Daylight, Waterfront and Night, and scenes written by AI
 - Materials: automatic ones, the Materials panel in the right sidebar, your own images
 - Walk: into the model in the first person
 - Presentation: named views strung into moving slides
@@ -43,7 +43,7 @@ Three ways to open it: Render > Render Window..., the button after AI Render in 
 
 The toolbar, left to right:
 
-- ((1)) Scene: the four built-in scenes, plus Document scene (when AI has written one);
+- ((1)) Scene: Studio, Daylight, Waterfront and Night, the three environment scenes (Coast, Island and Inland, chapter 36), plus Document scene (when AI has written one);
 - ((2)) Follow viewport: while ticked, the window's camera follows the active viewport; a drag in the window unticks it;
 - ((3)) Reload: the page, the model and the scene loaded again;
 - ((4)) Save Image...: one PNG at the width and height you give (twice the window by default);
@@ -71,7 +71,7 @@ render/scene_night.png | Night: a night sky with stars and a moon, glass lit war
 ::
 
 ::step
-The four pictures above are one twisted tower (made by a JavaScript script, see chapter 34) in the four built-in scenes. To switch, choose another one under ((1)) Scene.
+The four pictures above are one twisted tower (made by a JavaScript script, see chapter 34) in the four ordinary scenes. To switch, choose another one under ((1)) Scene. The list also has three environment scenes, Coast, Island and Inland, with waves, weather, terrain and woods: chapter 36 is about them.
 
 In **Night**, a building's glass lights up storey by storey and bay by bay: each glass object is split into storeys of about 3.4 m by its own height and bays of about 4.5 m along its surface; some are lit, some dark, each a little different, but the same every time you open it. Objects named or layered lamp, light, LED and the like glow, and the biggest few become real point lights. Bright things have a soft halo, in pictures and videos too.
 ::
@@ -227,7 +227,7 @@ An AI client does everything in this chapter through MCP's `render_window` tool:
 
 ::recap Recap
 - The render window: Render > Render Window..., the AI row's button, or `RenderWindow`; it follows the model and the viewport.
-- Scenes: Studio, Daylight, Waterfront, Night, or code written by AI; kept in the document, one undo step. When a scene adds forms the model lacks, they can be added to the model.
+- Scenes: Studio, Daylight, Waterfront, Night, three environment scenes (chapter 36), or code written by AI; kept in the document, one undo step. When a scene adds forms the model lacks, they can be added to the model.
 - Materials are automatic first; change them in the Materials panel: 108 ready materials, Apply to Layer, your own images.
 - Walk: WASD, the mouse, Space, Shift; Esc leaves. Presentation: named views as moving slides, played full screen.
 - Physics: rigid bodies, glue, take away, wrecking ball, earthquake, wind; Keep the Result puts it on a new layer.

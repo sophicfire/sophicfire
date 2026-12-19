@@ -18,7 +18,8 @@ namespace dn::render {
 
 const std::vector<std::string>& builtinScenes()
 {
-    static const std::vector<std::string> names{"Studio", "Daylight", "Waterfront", "Night"};
+    // Card ENV: Coast, Island and Inland are environment scenes (Tidewater's WebGPU engine: env/env.html).
+    static const std::vector<std::string> names{"Studio", "Daylight", "Waterfront", "Night", "Coast", "Island", "Inland"};
     return names;
 }
 
@@ -147,6 +148,11 @@ std::string LiveVersions::stateJson(const Document& doc, const LiveExport& live)
         e.set("file", json::Value::string(rel));
         e.set("version", json::Value::number(version(rel)));
         e.set("name", json::Value::string(o.name));
+        // its outermost group (the one a click picks): the environment's Building tool moves that group by itself
+        if (!o.groups.empty()) {
+            e.set("group", json::Value::number(double(o.groups.back().id)));
+            e.set("groupName", json::Value::string(o.groups.back().name));
+        }
         list.push(std::move(e));
     }
     json::Value root = json::Value::object();

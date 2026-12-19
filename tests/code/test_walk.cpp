@@ -144,3 +144,45 @@ TEST(walk_page_api)
     const QString guide = QString::fromUtf8(g.readAll());
     CHECK(guide.contains(QStringLiteral("op=play")) && guide.contains(QStringLiteral("sf.onKey")));
 }
+
+// Card ENV: on an environment's terrain the walker's ground rises and falls (options.groundAt); a floor of the
+// building above it wins, and it walks up a gentle hill and stands on it.
+TEST(walk_on_terrain)
+{
+    const QString src = walkerSource();
+    CHECK(!src.isEmpty());
+    WalkSession s;
+    const auto r = s.code(src + QStringLiteral(R"JS(
+const { Octree } = dn.three.addon('math/Octree');
+const { Capsule } = dn.three.addon('math/Capsule');
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const hill = (x, z) => 0.1 * Math.max(0, -z);          // rising 1 in 10 northwards (-z)
+const w = createWalker(THREE, Octree, Capsule, { groundAt: hill });
+const g = new THREE.BoxGeometry(4, 0.2, 4); g.translate(10, 3.0, 0);     // a deck 3 m up, east
+w.addMesh(g.attributes.position.array, g.index.array);
+w.build();
+const r = {};
+w.placeAt(V(0, 5, 0), 0, false);
+r.start = [w.onFloor, w.feet().y];
+for (let i = 0; i < 10 * 60; ++i) w.step(1 / 60, { forward: true });
+r.up = w.feet().toArray();
+w.placeAt(V(10, 6, 0), 0, false);
+r.deck = w.feet().y;
+const bare = createWalker(THREE, Octree, Capsule, { groundAt: () => 2 });   // no triangles at all
+bare.placeAt(V(0, 9, 0), 0, false);
+r.bare = [bare.onFloor, bare.feet().y];
+return r;
+)JS"));
+    if (!r.ok) std::printf("    -> %s\n", dn::code::runResultText(r).toUtf8().constData());
+    CHECK(r.ok);
+    const QJsonObject o = r.returned.toObject();
+    CHECK(o.value("start").toArray().at(0).toBool());
+    CHECK(std::abs(o.value("start").toArray().at(1).toDouble()) < 0.01);
+    const QJsonArray up = o.value("up").toArray();
+    std::printf("    after 10 s up the hill: z %.2f, y %.2f\n", up.at(2).toDouble(), up.at(1).toDouble());
+    CHECK(up.at(2).toDouble() < -10);                                           // walked north
+    CHECK(std::abs(up.at(1).toDouble() - 0.1 * -up.at(2).toDouble()) < 0.05);   // on the hill's surface
+    CHECK(std::abs(o.value("deck").toDouble() - 3.1) < 0.01);                    // on the deck, not the ground under it
+    CHECK(o.value("bare").toArray().at(0).toBool());
+    CHECK(std::abs(o.value("bare").toArray().at(1).toDouble() - 2) < 0.01);
+}

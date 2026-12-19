@@ -414,3 +414,35 @@ TEST(subd_sketch_to_subd)
     CHECK(sd && sd->FaceCount() == 8);
     std::printf("    Sketch prism to SubD: %u faces\n", sd ? sd->FaceCount() : 0);
 }
+
+// Moved or turned, a SubD is shown by what was made for it before, moved along: the same as made again.
+TEST(subd_moved_shown_without_making_again)
+{
+    Session s;
+    s.type({"SubDBox", "0,0,0", "10,20", "30"});
+    CHECK(s.subd() != nullptr);
+    if (!s.subd()) return;
+    const dn::ObjectId id = s.last()->id;
+    dn::cachedSubDShown(s.last()->geometry);
+    ON_Xform turn(1.0), shrink(1.0);
+    turn.Rotation(0.7, ON_3dVector(0, 0, 1), P(3, 4));
+    const ON_Xform xf = ON_Xform::TranslationTransformation(100, -50, 7) * turn;
+    for (const ON_Xform& x : {xf, ON_Xform::DiagonalTransformation(2.0)}) {  // the second is no rigid move: made again
+        ON_SubD moved(*s.subd());
+        CHECK(moved.Transform(x));
+        CHECK(s.doc.replace(id, moved, &x));
+        const auto shown = dn::cachedSubDShown(s.last()->geometry);
+        const dn::SubDShown fresh = dn::subdSmoothShown(*s.subd(), dn::subdDisplayLevels(*s.subd()));
+        CHECK(shown->mesh.VertexCount() == fresh.mesh.VertexCount() && shown->wire.size() == fresh.wire.size());
+        CHECK(shown->faceOwner == fresh.faceOwner && shown->wireOwner == fresh.wireOwner);
+        double far = 0, turned = 0;
+        for (int i = 0; i < fresh.mesh.VertexCount(); ++i) {
+            far = std::max(far, shown->mesh.Vertex(i).DistanceTo(fresh.mesh.Vertex(i)));
+            turned = std::max(turned, (ON_3dVector(shown->mesh.m_N[i]) - ON_3dVector(fresh.mesh.m_N[i])).Length());
+        }
+        for (size_t i = 0; i < fresh.wire.size(); ++i)
+            for (size_t k = 0; k < fresh.wire[i].size(); ++k) far = std::max(far, shown->wire[i][k].DistanceTo(fresh.wire[i][k]));
+        CHECK(far < 1e-4);
+        CHECK(turned < 1e-3);
+    }
+}

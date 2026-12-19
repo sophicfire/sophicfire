@@ -18,8 +18,10 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QRegularExpression>
+#include <QScreen>
 #include <QTimer>
 
+#include <algorithm>
 #include <cmath>
 
 #include "Language.h"
@@ -128,11 +130,24 @@ RenderWindow* MainWindow::showRenderWindow()
         // Card THREE-PHYS: what stays fixed (the selection), and the result kept.
         h.selected = [this] { return m_doc.selected(); };
         h.bakePhysics = [this](const QJsonArray& moved, const QString& layer, bool hide, QString* why) { return bakeRenderPhysics(moved, layer, hide, why); };
+        h.moveObjects = [this](const QJsonArray& ids, const QJsonArray& matrix, const QString& name, QString* why) { return moveRenderObjects(ids, matrix, name, why); };
         // Card SCENE-GEOM: the scene's forms added to the model.
         h.addSceneForms = [this](const QJsonArray& forms, const QString& tag, QString* why) { return addRenderSceneForms(forms, tag, why); };
         m_renderWindow = new RenderWindow(m_doc, h, this);
     }
+    const bool opening = !m_renderWindow->isVisible();
     m_renderWindow->show();
+    if (opening && !m_renderWindow->isMaximized() && !m_renderWindow->isFullScreen()) {
+        // All of it on the screen: where the system first puts it, Windows leaves part of it outside.
+        const QRect free = m_renderWindow->screen()->availableGeometry();
+        const QRect f = m_renderWindow->frameGeometry();
+        const QSize edge = f.size() - m_renderWindow->size();
+        if (f.width() > free.width() || f.height() > free.height())
+            m_renderWindow->resize(QSize(std::min(f.width(), free.width()), std::min(f.height(), free.height())) - edge);
+        const QSize s = m_renderWindow->size() + edge;
+        m_renderWindow->move(std::clamp(f.x(), free.x(), std::max(free.x(), free.x() + free.width() - s.width())),
+                             std::clamp(f.y(), free.y(), std::max(free.y(), free.y() + free.height() - s.height())));
+    }
     m_renderWindow->raise();
     m_renderWindow->activateWindow();
     return m_renderWindow;
@@ -959,6 +974,42 @@ QString MainWindow::bakeRenderPhysics(const QJsonArray& moved, const QString& la
         .arg(b.made.size())
         .arg(QString::fromStdString(b.layerName))
         .arg(b.hidden.empty() ? QString() : qtr(", the originals hidden"));
+}
+
+// Card ENV: one group moved or turned with the render window's Building tool: the model's own objects, one undo step.
+QJsonArray MainWindow::moveRenderObjects(const QJsonArray& ids, const QJsonArray& matrix, const QString& name, QString* why)
+{
+    if (m_runner.active()) {
+        *why = qtr("Finish the command running in Sophicfire first, then move the building.");
+        return {};
+    }
+    std::array<double, 16> a{};
+    bool good = matrix.size() == 16;
+    for (int i = 0; good && i < 16; ++i) {
+        a[size_t(i)] = matrix[i].toDouble(std::nan(""));
+        good = std::isfinite(a[size_t(i)]);
+    }
+    if (!good) {
+        *why = QStringLiteral("not a move");
+        return {};
+    }
+    std::vector<dn::ObjectId> list;
+    for (const QJsonValue& v : ids) list.push_back(dn::ObjectId(v.toDouble()));
+    const ON_Xform xf = dn::render::pageMatrixToModel(a, ON::UnitScale(m_doc.units(), ON::LengthUnitSystem::Meters));
+    const bool own = !m_doc.recording();
+    if (own) m_doc.beginUndo("Move Building");
+    const std::vector<dn::ObjectId> moved = dn::render::moveObjects(m_doc, list, xf);
+    if (own) m_doc.endUndo();
+    QJsonArray out;
+    for (dn::ObjectId id : moved) out.append(qint64(id));
+    if (moved.empty()) {
+        *why = qtr("Nothing moved: the objects are locked or hidden.");
+        return out;
+    }
+    if (moved.size() < list.size()) *why = qtr("%1 objects are locked and stayed where they are.").arg(list.size() - moved.size());
+    setWindowModified(true);
+    say(qtr("Render window: %1 moved, %2 objects (undo takes it back).").arg(name.isEmpty() ? qtr("the group") : name).arg(moved.size()));
+    return out;
 }
 
 // Card SCENE-GEOM: the scene's forms (page meshes, metres, Y up) added to the model as mesh objects on layer Render

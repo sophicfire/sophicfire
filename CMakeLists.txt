@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Wendong Wang
 # SPDX-License-Identifier: MPL-2.0
 cmake_minimum_required(VERSION 3.24)
-project(DNURBS VERSION 0.2.0 LANGUAGES CXX)
+project(DNURBS VERSION 0.3.0 LANGUAGES CXX)
 if(WIN32)
   enable_language(RC)
 endif()
@@ -896,6 +896,7 @@ if(APPLE)
     COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render"
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/three" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render/three"
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/rapier" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render/rapier"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/tidewater" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render/tidewater"  # card ENV
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/data/render_window" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render/render_window"
     COMMENT "Copying three.js, Rapier and the render window's page into Sophicfire.app"
     VERBATIM)
@@ -911,6 +912,7 @@ elseif(WIN32 AND DNURBS_WEBVIEW2_DIR AND EXISTS "${DNURBS_WEBVIEW2_DIR}/build/na
     COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:dnurbs>/render"
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/three" "$<TARGET_FILE_DIR:dnurbs>/render/three"
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/rapier" "$<TARGET_FILE_DIR:dnurbs>/render/rapier"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/third_party/tidewater" "$<TARGET_FILE_DIR:dnurbs>/render/tidewater"  # card ENV
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/data/render_window" "$<TARGET_FILE_DIR:dnurbs>/render/render_window"
     COMMENT "Copying three.js, Rapier and the render window's page beside Sophicfire.exe"
     VERBATIM)

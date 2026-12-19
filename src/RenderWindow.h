@@ -65,6 +65,9 @@ public:
         // answer is a line for the user, `why` when nothing was kept.
         std::function<std::vector<std::uint64_t>()> selected;
         std::function<QString(const QJsonArray& moved, const QString& layer, bool hideOriginals, QString* why)> bakePhysics;
+        // Card ENV: one group dragged with the Site tools' Building tool: these objects moved by the page matrix (one undo
+        // step). The answer is the ids that moved; `why` says what did not.
+        std::function<QJsonArray(const QJsonArray& ids, const QJsonArray& matrix, const QString& name, QString* why)> moveObjects;
         // Card SCENE-GEOM: the scene's forms the model lacks ({key, name, colour, material, p (metres, Y up), i}) added
         // to the model with the scene's tag (one undo step); the answer is a line for the user, `why` when none was.
         std::function<QString(const QJsonArray& forms, const QString& tag, QString* why)> addSceneForms;
@@ -76,6 +79,7 @@ public:
     // Sophicfire.app/Contents/Resources/render/{three,render_window}.
     static QString threeRoot();
     static QString rapierRoot();  // card THREE-PHYS: third_party/rapier
+    static QString tidewaterRoot();  // card ENV: third_party/tidewater (the environment's engine)
     static QString pageRoot();
     // A built-in scene's code (data/render_window/scenes/<name>.js); empty when there is none.
     static QString builtinSceneCode(const QString& name);
@@ -166,6 +170,9 @@ private:
     void recordDialog();
     void showLog();
     void reloadPage();
+    // Card WEBGPU: the page drawing with WebGPU (page.html?renderer=webgpu) or WebGL; a scene asks for the one it needs.
+    void setPageRenderer(const QString& want);
+    QString pagePath() const;
     // Runs `body` (an async JavaScript function's body) and waits up to `ms` for its JSON answer.
     bool callSync(const QString& body, QString* json, QString* why, int ms);
     QString docScene() const;
@@ -219,6 +226,7 @@ private:
 
     bool m_ready = false;         // the page said ready
     bool m_loadedOnce = false;    // the model loaded once
+    int m_pageRound = 0;          // counts the pages: an answer from an earlier one is not this one's
     bool m_liveCall = false, m_liveAgain = false, m_statusCall = false;
     bool m_cancelRecord = false, m_recording = false;
     int m_slow = 0;
@@ -228,6 +236,7 @@ private:
     int m_sceneVersion = 0;
     QJsonObject m_lastStatus;
     QJsonObject m_sceneResult;
+    QString m_pageRenderer = QStringLiteral("webgl");  // card WEBGPU: webgl or webgpu
     QStringList m_log;            // the page's errors and warnings, as lines
     qint64 m_openedMs = 0;
     QString m_firstPicture;       // "first picture after N ms" once known

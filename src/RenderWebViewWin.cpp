@@ -168,7 +168,14 @@ struct RenderWebView::Impl {
         auto options = Microsoft::WRL::Make<CoreWebView2EnvironmentOptions>();
         // Without a graphics card (the cloud's test machines) WebGL needs Chromium's software renderer, which it no
         // longer starts by itself.
-        if (!qEnvironmentVariableIsEmpty("DNURBS_RENDER_SOFTWARE")) options->put_AdditionalBrowserArguments(L"--enable-unsafe-swiftshader");
+        // DNURBS_RENDER_SOFTWARE=webgpu: WebGPU too (an environment scene, slowly), on
+        // Windows's own software Direct3D 12 (WARP), which Chromium otherwise passes over.
+        // With a graphics card: the fast one of a machine that has two (Chromium does not read WebGPU's powerPreference on
+        // Windows and would take the one that saves power).
+        const QByteArray software = qgetenv("DNURBS_RENDER_SOFTWARE");
+        options->put_AdditionalBrowserArguments(software.isEmpty()     ? L"--force_high_performance_gpu"
+                                                : software == "webgpu" ? L"--enable-unsafe-swiftshader --enable-unsafe-webgpu --ignore-gpu-blocklist"
+                                                                       : L"--enable-unsafe-swiftshader");
         QString data = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
         if (data.isEmpty()) data = QDir::tempPath() + QStringLiteral("/Sophicfire");
         data += QStringLiteral("/WebView2");
@@ -257,6 +264,23 @@ struct RenderWebView::Impl {
         view->add_NewWindowRequested(
             Callback<ICoreWebView2NewWindowRequestedEventHandler>([](ICoreWebView2*, ICoreWebView2NewWindowRequestedEventArgs* args) -> HRESULT {
                 args->put_Handled(TRUE);  // no pop-up windows
+                return S_OK;
+            }).Get(),
+            &token);
+        controller->add_AcceleratorKeyPressed(
+            Callback<ICoreWebView2AcceleratorKeyPressedEventHandler>([this, alive](ICoreWebView2Controller*, ICoreWebView2AcceleratorKeyPressedEventArgs* args) -> HRESULT {
+                if (alive.expired()) return S_OK;
+                COREWEBVIEW2_KEY_EVENT_KIND kind{};
+                UINT key = 0;
+                args->get_KeyEventKind(&kind);
+                args->get_VirtualKey(&key);
+                const bool ctrl = GetKeyState(VK_CONTROL) < 0, shift = GetKeyState(VK_SHIFT) < 0, alt = GetKeyState(VK_MENU) < 0;
+                if (kind != COREWEBVIEW2_KEY_EVENT_KIND_KEY_DOWN || !ctrl || alt) return S_OK;
+                if (key != 'Z' && (shift || (key != 'Y' && key != 'S'))) return S_OK;
+                args->put_Handled(TRUE);
+                const QKeySequence keys(int(Qt::CTRL) | (shift ? int(Qt::SHIFT) : 0) | int(key));
+                // after this handler: what the keys do may ask something of the page, which waits for it
+                QMetaObject::invokeMethod(self, [this, alive, keys] { if (!alive.expired()) emit self->shortcut(keys); }, Qt::QueuedConnection);
                 return S_OK;
             }).Get(),
             &token);

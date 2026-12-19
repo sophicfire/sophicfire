@@ -189,9 +189,10 @@ int main(int argc, char** argv)
     for (const ToolButtonDef& b : standard ? standard->buttons : QVector<ToolButtonDef>{})
         CHECK(!kSkipBars.contains(b.flyout));
 
-    // 4: the Render menu keeps Show Safe Frame only (its panels and renderer submenus gone); View has no Raytraced.
+    // 4: the Render menu keeps Render Window (our own, card THREE-RENDER), a separator and Show Safe Frame only (its panels and renderer submenus gone); View has no Raytraced.
     const Menu* render = reg.menu(QStringLiteral("menu.render"));
-    CHECK(render && render->items.size() == 1 && render->items[0].target == u"render.show_safe_frame");
+    CHECK(render && render->items.size() == 3 && render->items[0].target == u"render.render_window" &&
+          render->items[1].kind == MenuItem::Separator && render->items[2].target == u"render.show_safe_frame");
     CHECK(reg.menu(QStringLiteral("menu.render_panels")) == nullptr);
     CHECK(reg.menu(QStringLiteral("menu.render_current_renderer")) == nullptr);
     CHECK(reg.layout().menubar.contains(QStringLiteral("menu.render")));
@@ -234,7 +235,7 @@ int main(int argc, char** argv)
         if (at > 0) CHECK(std2->buttons[at].flyout == u"tb.render_tools");
         CHECK(back.layout().toolbarTabs.contains(QStringLiteral("tb.render_tools")));
         const Menu* r = back.menu(QStringLiteral("menu.render"));
-        CHECK(r && !r->items.isEmpty() && r->items[0].target == u"render.render");
+        CHECK(r && r->items.size() > 2 && r->items[0].target == u"render.render_window" && r->items[2].target == u"render.render");
         CHECK(!wherePlaces(back, QStringLiteral("render.render")).isEmpty());
     }
 

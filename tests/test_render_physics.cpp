@@ -51,6 +51,29 @@ TEST(render_physics_page_matrix_to_model)
     CHECK(p.DistanceTo(ON_3dPoint(0, -3, 0)) < 1e-9);
 }
 
+TEST(render_move_objects_in_place)
+{
+    dn::Document doc;
+    const dn::ObjectId a = doc.add(*physBox(0, 0, 0, 400, 400, 3200), 0);
+    const dn::ObjectId b = doc.add(*physBox(2000, 0, 0, 2400, 400, 3200), 0);
+    const dn::ObjectId c = doc.add(*physBox(4000, 0, 0, 4400, 400, 3200), 0);
+    doc.setGroups(a, {{1, "House"}});
+    doc.setGroups(b, {{1, "House"}});
+    doc.setState(b, false, true);
+    const ON_Xform xf = dn::render::pageMatrixToModel(pageTurnY(0, 1, 0, 2), 0.001);
+    doc.beginUndo("Move Building");
+    const auto moved = dn::render::moveObjects(doc, {a, b, 9999}, xf);
+    doc.endUndo();
+    CHECK(moved.size() == 1 && moved[0] == a);  // the locked one and the one that is gone stay out
+    CHECK(doc.find(a)->geometry->BoundingBox().m_min.DistanceTo(ON_3dPoint(1000, -2000, 0)) < 1e-6);
+    CHECK(doc.find(a)->groups.size() == 1);
+    CHECK(doc.find(b)->geometry->BoundingBox().m_min.DistanceTo(ON_3dPoint(2000, 0, 0)) < 1e-6);
+    CHECK(doc.find(c)->geometry->BoundingBox().m_min.DistanceTo(ON_3dPoint(4000, 0, 0)) < 1e-6);
+    CHECK(doc.objects().size() == 3);
+    doc.undo();
+    CHECK(doc.find(a)->geometry->BoundingBox().m_min.DistanceTo(ON_3dPoint(0, 0, 0)) < 1e-6);
+}
+
 TEST(render_physics_bake_one_undo)
 {
     dn::Document doc;

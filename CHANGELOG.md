@@ -7,6 +7,47 @@ Each stable release of Sophicfire has a section here, in Chinese and English; th
 `tools/release/notes.py` (`docs/commands/release.md`). Semantic versioning: fixes raise the third number, new features
 the second, changes that break files or plug-ins the first.
 
+## 0.3.0 - 2026-12-19
+
+### 中文
+
+渲染窗口新增环境场景：把建筑放到海边、海岛或林间，有海浪、云、风雨雪、地形和植物，还能直接在画面里改场地。Mac 和 Windows 都有。
+
+- **环境场景：** 渲染窗口的“场景”里多了海岸、海岛、内陆。2 公里见方的场地，有海浪、沙滩、树林和草地。漫游、演示、存图、录视频和材质面板都照常用。
+- **时间和天气：** Environment 面板调一天里的时间（有夜景）、云、雾、雨、雪和风，拖动时马上看到。改动随文件保存，可以撤销。
+- **Site tools（场地工具）：** 在画面里移动、转动、升降建筑；拖水岸线；堆高、挖低、压平地面；画沙地、泥土、岩石；种草、花、树和棕榈，也都能擦掉。
+- **单独移动一栋房子：** 在 Sophicfire 里把一栋房子编成一组，就能在环境场景里只拖动这一栋，模型里的物体跟着移动，一步撤销。
+- **WebGPU 场景：** AI 写的场景代码可以用 WebGPU，适合大量粒子一类的效果；电脑不支持时自动改用 WebGL。
+- **Windows：** 渲染窗口里按 Ctrl+Z、Ctrl+Y、Ctrl+S 也有效；窗口打开时不再有一部分在屏幕外。
+- **移动和旋转细分物体更快：** 一栋曲面别墅移动后的停顿从约 2.4 秒降到约 0.3 秒。
+- **教程：** 新增第 36 章“环境场景”。
+
+环境场景很吃显卡。Mac 需要 macOS 26；Windows 需要支持 Direct3D 12 的显卡，显卡驱动和 Microsoft Edge WebView2 保持最新。实测 RTX 2080 Ti 约 60 帧每秒，Quadro M2200 约 12 帧每秒。其他场景的要求低得多。
+
+### English
+
+Environment scenes in the render window: the building by the sea, on an island or among trees, with waves, clouds, wind,
+rain, snow, terrain and plants, and a site you change right in the picture. On the Mac and on Windows.
+
+- **Environment scenes:** Coast, Island and Inland under Scene in the render window: a site 2 km square with waves, a
+  beach, woods and grass. Walk, Presentation, pictures, videos and the Materials panel work there as usual.
+- **Time and weather:** the Environment panel sets the time of day (night too), clouds, fog, rain, snow and wind, shown
+  as you drag. Changes are saved with the file and can be undone.
+- **Site tools:** move, turn and lift the building in the picture; drag the waterline; raise, lower and flatten the
+  ground; paint sand, earth and rock; plant grass, flowers, trees and palms, and erase any of them.
+- **One house by itself:** group a house in Sophicfire and only that one moves when you drag it in an environment
+  scene; its objects move in the model too, one undo step.
+- **WebGPU scenes:** scene code written by AI may draw with WebGPU, for things like very many particles; a computer
+  without it falls back to WebGL.
+- **Windows:** Ctrl+Z, Ctrl+Y and Ctrl+S work from inside the render window; the window no longer opens partly off the
+  screen.
+- **SubD objects move and rotate faster:** the pause after moving a curved house went from about 2.4 s to about 0.3 s.
+- **Tutorials:** a new chapter 36 on environment scenes.
+
+Environment scenes ask a lot of the graphics card. The Mac needs macOS 26; Windows needs a graphics card with Direct3D 12,
+its driver and Microsoft Edge WebView2 up to date. Tried: an RTX 2080 Ti at about 60 frames per second, a Quadro M2200 at
+about 12. The other scenes ask for much less.
+
 ## 0.2.0 - 2026-12-17
 
 ### 中文

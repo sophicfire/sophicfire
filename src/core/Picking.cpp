@@ -410,7 +410,14 @@ std::shared_ptr<const std::vector<WireSamples>> cachedWire(const std::shared_ptr
     auto ws = std::make_shared<std::vector<WireSamples>>();
     ON_BoundingBox gb;
     const double scale = g->GetBoundingBox(gb) && gb.IsValid() ? gb.Diagonal().Length() : 0;
-    for (auto& c : wireCurves(*g)) addSamples(*ws, std::shared_ptr<const ON_Curve>(c.release()), scale);
+    if (const auto shown = cachedSubDShown(g)) {  // made once for its mesh and its lines
+        for (const auto& run : shown->wire) {
+            ON_Polyline pl;
+            for (const auto& p : run) pl.Append(p);
+            addSamples(*ws, std::make_shared<const ON_PolylineCurve>(pl), scale);
+        }
+    } else
+        for (auto& c : wireCurves(*g)) addSamples(*ws, std::shared_ptr<const ON_Curve>(c.release()), scale);
     cache[g.get()] = {g, ws};
     return ws;
 }
