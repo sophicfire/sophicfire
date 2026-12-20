@@ -24,6 +24,18 @@ AI 已经能读懂需求、看懂参考图、写出代码，但要把这些变�
 
 Sophicfire 从一开始就按这个要求设计。衡量每一项工作只问一件事：**做完以后，AI 是不是更少猜、更懂、做得更对。**
 
+![AI 通过 MCP 在 Sophicfire 里建的一辆中置引擎跑车](docs/tutorials/book/img/ai/gt_model.jpg)
+
+*AI 通过 MCP 在 Sophicfire 里建的一辆中置引擎跑车，建模窗口里带线框显示。所有零件全是 NURBS，没有一块网格。*
+
+![同一辆车在 Sophicfire 的渲染窗口里](docs/tutorials/book/img/ai/gt_render_window.jpg)
+
+*同一个文档在渲染窗口里：它跟着建模视图，实时显示。*
+
+![同一辆车的 AI 效果图：停在海边公路上](docs/tutorials/book/img/ai/gt_render.jpg)
+
+*同一个视角的 AI 效果图：车的形状和角度来自模型，环境和光影由 AI 生成。*
+
 ![AI 通过 MCP 建的一辆跑车：左边是成品，右边是同一个模型的曲面](docs/tutorials/book/img/ai/car_mcp.png)
 
 *AI 看着参考照片，通过 MCP 在 Sophicfire 里建的一辆 1960 年代末的美式跑车。左边是成品，右边是同一个模型的曲面：九百多个零件全是 NURBS，没有一块网格，每个都能单独选中接着改。（图里隐藏了车标和字样。）*

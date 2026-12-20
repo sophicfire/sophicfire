@@ -24,6 +24,18 @@ The trouble is not that AI isn't clever enough. These programs were **built for 
 
 Sophicfire has been designed to that requirement from the start. All work is judged by one question: **afterwards, does the AI guess less, understand more and get it right more often?**
 
+![A mid-engine sports car built in Sophicfire by AIs through MCP](docs/tutorials/book/img/ai/gt_model.jpg)
+
+*A mid-engine sports car built in Sophicfire by AIs through MCP, shown in the modelling window with its wires on. Every part is NURBS, with no mesh among them.*
+
+![The same car in Sophicfire's Render Window](docs/tutorials/book/img/ai/gt_render_window.jpg)
+
+*The same document in the Render Window, which follows the modelling view and draws it live.*
+
+![An AI rendering of the same car on a coast road](docs/tutorials/book/img/ai/gt_render.jpg)
+
+*An AI rendering from the same view: the car's shape and angle come from the model; the AI made the setting and the light.*
+
 ![A car modelled by an AI through MCP: the finished model on the left, its surfaces on the right](docs/tutorials/book/img/ai/car_mcp.png)
 
 *A late-1960s American sports car, modelled in Sophicfire by an AI through MCP from reference photos. On the left the finished model, on the right the same model's surfaces: its nine hundred or so parts are all NURBS, with no mesh among them, and each can be picked and changed on its own. (The badges and lettering are hidden in the picture.)*
