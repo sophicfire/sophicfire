@@ -3,7 +3,7 @@
 #pragma once
 // Card 39N (docs/commands/batch39_plan.md): reading glTF 2.0 (.glb and .gltf), the format image-to-3D services and many
 // tools export meshes in. DNURBS's own small reader (no third-party code): the meshes the scene's nodes place, with the
-// nodes' transforms; positions, triangles and vertex colours only (no materials or textures: DNURBS has no renderer).
+// nodes' transforms; positions, triangles and vertex colours only (no materials or textures).
 
 #include <string>
 #include <vector>

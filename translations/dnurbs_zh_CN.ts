@@ -18,8 +18,8 @@ Linked to %1</source>
         <translation>（我的）</translation>
     </message>
     <message>
-        <source> (no renderer: renderings come from AI, from a view set up here; see item 3 of the roadmap)</source>
-        <translation>（渲染器不做：效果图改为定好视角后由 AI 出，见路线图第 3 项）</translation>
+        <source> (not made: use the Render Window, or set up a view here and make the picture with AI)</source>
+        <translation>（不做：用渲染窗口，或在这里定好视角后由 AI 出图）</translation>
     </message>
     <message>
         <source>Sophicfire draws with OpenGL 3.3 or later, and this computer offers %1.%2. Install the graphics card's driver from its maker (NVIDIA, AMD or Intel), then start Sophicfire again. Through a remote desktop or in a virtual machine, start it on the computer itself.</source>
@@ -17100,8 +17100,8 @@ Right click: Boolean=Auto or None, what happens when a solid&apos;s face is push
         <translation>光线追踪</translation>
     </message>
     <message>
-        <source>Raytraced: Sophicfire has no renderer; use the Rendered display mode, or set up a view and make the picture with AI (roadmap item 3)</source>
-        <translation>Raytraced：Sophicfire 不做渲染器，用 Rendered 显示模式，或定好视角后用 AI 出图（见路线图第 3 项）</translation>
+        <source>Raytraced: Sophicfire has no ray-traced display mode; use the Rendered display mode, the Render Window, or set up a view and make the picture with AI</source>
+        <translation>Raytraced：Sophicfire 没有光线追踪显示模式，用 Rendered 显示模式、渲染窗口，或定好视角后用 AI 出图</translation>
     </message>
     <message>
         <source>Read</source>
@@ -19930,8 +19930,8 @@ Faces shown %5</source>
         <translation>Sophicfire 没有可以不开窗口运行的命令 %1。</translation>
     </message>
     <message>
-        <source>Sophicfire has no renderer: use the Rendered display mode, or set up a view and make the picture with AI</source>
-        <translation>Sophicfire 不做渲染器：用 Rendered 显示模式，或定好视角后用 AI 出图</translation>
+        <source>Sophicfire has no ray-traced display mode: use the Rendered display mode, the Render Window, or set up a view and make the picture with AI</source>
+        <translation>Sophicfire 没有光线追踪显示模式：用 Rendered 显示模式、渲染窗口，或定好视角后用 AI 出图</translation>
     </message>
     <message>
         <source>Sophicfire is one program: these parts are built into it and always loaded. Plugins you install (Python commands and node kinds) are in Tools &gt; Plugin Manager; macros and Python scripts are in Tools &gt; Script Editor.</source>

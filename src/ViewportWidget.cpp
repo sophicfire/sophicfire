@@ -5040,11 +5040,11 @@ void ViewportWidget::showTitleMenu()
         modes->addAction(a);
     };
     for (DisplayMode m : displayModes()) add(displayModeName(m), m);
-    // Raytraced is not made (DNURBS has no renderer, docs/commands/display_modes_more.md): shown, grey.
+    // Raytraced is not made (no ray-traced display mode, docs/commands/display_modes_more.md): shown, grey.
     menu.addSeparator();
     QAction* ray = menu.addAction(qtr("Raytraced"));
     ray->setEnabled(false);
-    ray->setToolTip(qtr("Sophicfire has no renderer: use the Rendered display mode, or set up a view and make the picture with AI"));
+    ray->setToolTip(qtr("Sophicfire has no ray-traced display mode: use the Rendered display mode, the Render Window, or set up a view and make the picture with AI"));
     // LockViewport (docs/commands/camera_views.md): locked or not, from here too.
     menu.addSeparator();
     QAction* lock = menu.addAction(m_locked ? qtr("Unlock Viewport") : qtr("Lock Viewport"), this, [this] {

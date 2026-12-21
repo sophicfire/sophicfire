@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sophicfire — AI 的三维建模基础设施</title>
+<meta name="description" content="Sophicfire 是一个先给 AI 用、再给人用的 NURBS / SubD / 网格建模软件。AI 通过 MCP 直接调用它的命令、读它的模型、检查自己的结果。">
+<link rel="icon" type="image/svg+xml" href="img/sophicfire.svg">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/sophicfire.svg" alt="" width="34" height="34">Sophicfire</a>
+    <nav class="nav" aria-label="章节">
+      <a href="#why">为什么</a>
+      <a href="#differences">不同之处</a>
+      <a href="#now">现在有什么</a>
+      <a href="#download">下载</a>
+    </nav>
+    <div class="top-actions">
+      <a class="lang" href="index.html" lang="en">English</a>
+      <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire">GitHub
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12 L12 6 M7 6 H12 V11"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">NURBS · SubD · 网格 · MCP · 开源</p>
+    <h1>AI 的三维建模基础设施。</h1>
+    <p class="lead">Sophicfire 是一个先给 AI 用、再给人用的 NURBS / SubD / 网格建模软件。AI 通过 MCP 直接调用它的命令、读它的模型、检查自己的结果；人在同一个窗口里看到 AI 的每一步，随时接手或撤销。</p>
+    <div class="cta">
+      <a class="btn" href="#download">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
+        下载
+      </a>
+      <a class="btn ghost" href="https://github.com/sophicfire/sophicfire">在 GitHub 上查看
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12 L12 6 M7 6 H12 V11"/></svg>
+      </a>
+    </div>
+    <p class="sys">macOS 26 或更新（Apple 芯片） · 64 位 Windows 10、11 · MPL-2.0</p>
+  </div>
+</div>
+
+<div class="shots">
+  <div class="wrap">
+    <figure>
+      <img src="img/gt_model.jpg" width="2000" height="1486" alt="AI 通过 MCP 在 Sophicfire 里建的一辆中置引擎跑车">
+      <figcaption>AI 通过 MCP 在 Sophicfire 里建的一辆中置引擎跑车，建模窗口里带线框显示。所有零件全是 NURBS，没有一块网格。</figcaption>
+    </figure>
+    <div class="two">
+      <figure>
+        <img src="img/gt_render_window.jpg" width="2000" height="1288" loading="lazy" alt="同一辆车在 Sophicfire 的渲染窗口里">
+        <figcaption>同一个文档在渲染窗口里：它跟着建模视图，实时显示。</figcaption>
+      </figure>
+      <figure>
+        <img src="img/gt_render.jpg" width="1536" height="1024" loading="lazy" alt="同一辆车的 AI 效果图：停在海边公路上">
+        <figcaption>同一个视角的 AI 效果图：车的形状和角度来自模型，环境和光影由 AI 生成。</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <img src="img/car_mcp.png" width="2016" height="500" loading="lazy" alt="AI 通过 MCP 建的一辆跑车：左边是成品，右边是同一个模型的曲面">
+      <figcaption>AI 看着参考照片，通过 MCP 在 Sophicfire 里建的一辆 1960 年代末的美式跑车。左边是成品，右边是同一个模型的曲面：九百多个零件全是 NURBS，没有一块网格，每个都能单独选中接着改。（图里隐藏了车标和字样。）</figcaption>
+    </figure>
+    <figure>
+      <img src="img/car_render.jpg" width="1536" height="768" loading="lazy" alt="同一辆车的 AI 效果图：停在混凝土房子前">
+      <figcaption>同一个模型的 AI 效果图：“AI 出图”把当前视图的干净图片和一段提示词交给 AI 图像工具，车的形状和角度来自模型，环境和光影由 AI 生成。（图里去掉了车标和字样。）</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section class="soft" id="why">
+  <div class="wrap">
+    <h2>为什么需要一个“给 AI 用”的建模软件</h2>
+    <div class="prose">
+      <p>AI 已经能读懂需求、看懂参考图、写出代码，但要把这些变成一个能用的三维模型，还缺一层：<strong>一个让 AI 可靠地动手的地方</strong>。</p>
+      <p>今天 AI 做三维，大致有三条路，各有一道过不去的坎：</p>
+    </div>
+    <div class="table-wrap">
+      <table class="wide">
+        <thead><tr><th>路子</th><th>做出来的东西</th><th>卡在哪里</th></tr></thead>
+        <tbody>
+          <tr><td>生成式“文字 / 图片转 3D”</td><td>一团网格</td><td>尺寸不准、拓扑乱、不能按尺寸改；做不了要加工、要出图、要复改的设计</td></tr>
+          <tr><td>让 AI 写脚本驱动现有建模软件</td><td>真实的几何</td><td>AI 只能盲写代码，再靠截图猜结果；软件是给人点鼠标设计的，很多操作要“看着点”才做得了</td></tr>
+          <tr><td>给现有建模软件接 MCP</td><td>真实的几何</td><td>接口只是把软件的一小部分暴露出来；命令要什么、模型里有什么、做得对不对，AI 大多还得猜</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>问题不在 AI 不够聪明，而在这些软件<strong>原生是给人用的</strong>：人靠眼睛看、靠鼠标点、靠经验知道下一步，软件不必把这些说清楚。AI 没有这些，它需要软件把一切说出来。</p>
+      <p>Sophicfire 从一开始就按这个要求设计。衡量每一项工作只问一件事：<strong>做完以后，AI 是不是更少猜、更懂、做得更对。</strong></p>
+    </div>
+  </div>
+</section>
+
+<section id="differences">
+  <div class="wrap">
+    <h2>它跟市面上建模软件的不同</h2>
+    <div class="cards">
+      <div class="card">
+        <h3><span class="num">1</span>每个命令都能被 AI 读懂</h3>
+        <ul>
+          <li>1296 个命令，每一个的结构都从命令本身自动导出：要哪些输入、什么顺序、每一步要点、数、曲线、面还是边，每个选项的类型、取值、默认值、会不会被记住。命令改了，说明自动跟着变，永远对得上。</li>
+          <li>其上再有手写的指南：对 AI 开放的 1281 个命令、1246 种节点每一个都有一份，另有 44 个建模话题，例子都真跑过。</li>
+          <li>AI 用 <code>describe_command</code>、<code>find_commands</code>（按白话找命令）、<code>get_guide</code> 查，而不是去读给人看的帮助网页。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">2</span>模型是读得懂的设计，不只是一堆几何</h3>
+        <ul>
+          <li><code>get_scene</code>、<code>get_object</code> 直接给出每个物体的大小、是否封闭、体积。</li>
+          <li><code>list_faces</code>、<code>list_edges</code> 把实体的每个面、每条边编号列出：类型、位置、邻居、相切、圆角。每个面和边还有<strong>名字</strong>（<code>top</code>、<code>hole1.wall</code>、<code>side.north|top</code>），改模型以后名字还在，编号会变名字不变。</li>
+          <li>AI 说“给 top 面和 side.north 之间的边倒 R2”，不用算坐标、不用点屏幕。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">3</span>先计划、再做、再核对</h3>
+        <ul>
+          <li><code>batch</code> 一次交一串操作，算一步撤销，中间失败整串退回；加 <code>dry_run=true</code> 先在副本上预演，报告每一步会做出什么，模型不变。</li>
+          <li><code>check</code> 用数字回答：实体有效吗、封闭吗、最薄壁厚多少在哪里、零件之间干涉还是留了间隙、能不能 3D 打印、对不对称、曲面接缝是 G0 / G1 / G2、尺寸是不是要求的值。AI 交结果前自己核对，不靠截图。</li>
+          <li><code>run_command</code> 的回答直接告诉 AI 新做了什么、改了什么、出了什么错。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">4</span>用意图说话，坐标由软件算</h3>
+        <ul>
+          <li><code>intent</code>、<code>push_face</code>、<code>select_parts</code> 这类工具让 AI 按意图下命令：“在这个面中心打一个通孔”“这座楼做成扭转的体量”，具体坐标和步骤由 Sophicfire 算。</li>
+          <li>意图展开成哪些普通命令，AI 看得到，学得会，也能自己改。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">5</span>代码算，命令落地</h3>
+        <ul>
+          <li>AI 可以用 JavaScript 或 Python 算几何（<code>run_code</code>），但结果落到模型里时，变成<strong>可重放的命令</strong>：一步撤销、有记录、可以改参数重算、可以存成带滑条的生成器。</li>
+          <li>节点编辑器和代码用同一套命令，AI 和人都能接着改。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">6</span>领域知识也是数据，不是只给人看的教程</h3>
+        <ul>
+          <li>建筑：体量到楼层、立面、结构，各种建筑风格和设计手法整理成可调用的库（79 个设计手法文件）。</li>
+          <li>曲面、硬表面、有机硬表面、雕刻、SDF、体素、首饰、地形、装饰纹样：每个领域都有 AI 能查的方法和能跑的例子。</li>
+          <li>建模方法本身也写给 AI：先看参考图里的比例和关系，再做大形，再加细节；先做干净的基础曲面，再把细节投到它上面。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">7</span>人始终在场</h3>
+        <ul>
+          <li>AI 的每一步都在 Sophicfire 里显示，标着 [AI]，人可以撤销。</li>
+          <li>权限分三级：只读、建模、完全（含代码生成器），由人在软件里设定。</li>
+          <li>AI 不在后台偷偷改文件；模型就是人眼前的这个模型。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">8</span>能力用分数量，而不是靠感觉</h3>
+        <ul>
+          <li>用<strong>没见过答案的新 AI 会话</strong>做固定的任务库，打分、找卡点。</li>
+          <li>上一次完整评分给全部命令、节点、话题逐项打分（3242 项）：命令平均 4.31 / 5，节点 4.50，话题 4.13。找到的卡点直接变成接下来要做的事。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="glance">
+  <div class="wrap">
+    <h2>一张表看区别</h2>
+    <div class="table-wrap">
+      <table class="wide">
+        <thead><tr><th></th><th>给人用的建模软件 + MCP</th><th>生成式三维模型</th><th>Sophicfire</th></tr></thead>
+        <tbody>
+          <tr><th>几何</th><td>精确 NURBS / 实体</td><td>网格，尺寸不准</td><td class="us">精确 NURBS / SubD / 实体 / 网格</td></tr>
+          <tr><th>AI 怎么知道命令要什么</th><td>读人看的帮助，或试错</td><td>不适用</td><td class="us">每个命令自动导出的结构 + 指南</td></tr>
+          <tr><th>AI 怎么知道模型里有什么</th><td>截图、少量查询</td><td>不适用</td><td class="us">物体、面、边全部可查，面边有稳定的名字</td></tr>
+          <tr><th>AI 怎么知道做对没有</th><td>看截图</td><td>看图</td><td class="us"><code>check</code> 用数字回答</td></tr>
+          <tr><th>改设计</th><td>常常删了重画</td><td>重新生成</td><td class="us">改参数重算、按名字改面和边</td></tr>
+          <tr><th>人能不能接手</th><td>能</td><td>很难</td><td class="us">每一步可见、可撤销、可接着改</td></tr>
+          <tr><th>AI 能力怎么量</th><td>没有</td><td>看图主观评</td><td class="us">固定任务库，新会话打分</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>现在还不够的地方</h2>
+    <div class="prose">
+      <p>说清楚这些，比只说优点更重要：</p>
+      <ul>
+        <li>指南已经写全：对 AI 开放的命令和节点都有指南，例子除个别几条外，在毫米和米两种模型里都跑过。43 个读写文件或打印的命令（打开、保存、导出这一类）也逐个真跑过，其中三个只试了一部分：打印只试了输出 PDF，导入 OSM 只读了本地文件，导出链接图块的写文件部分只有单元测试。</li>
+        <li>有些复杂操作（弯曲实体上布尔后的圆角、光滑 SubD 上的切割）还不稳，在修。</li>
+        <li>一张参考图本身就信息不全，AI 照一张图做不可能完全准。方向是像素描一样“先像、再准”，以后加多视角、多轮修改。</li>
+        <li>支持 macOS 26 或更新（Apple 芯片），以及 64 位 Windows 10、11（显卡要支持 OpenGL 4.1；环境场景要支持 Direct3D 12 的显卡）。Windows 版刚做出来：还没有签名，也不会自己检查更新。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="infrastructure">
+  <div class="wrap">
+    <h2>为什么说它是“基础设施”</h2>
+    <div class="prose">
+      <p>建模软件过去是人的工具；AI 来了以后，它应该同时是 AI 的工具，而且是 AI 能真正掌握的工具。Sophicfire 要做的是这一层：AI 用它把想法变成准确、可改、可加工的三维模型，人用它看着、指导、接手。上面可以接任何 AI 客户端、任何领域的应用；下面是开放的源码（MPL-2.0）和开放的数据格式。</p>
+      <p>AI 怎么理解用户、怎么读参考图、怎么找资料，主要是 AI 自己的事；Sophicfire 负责的是让 AI 一旦知道要做什么，就能<strong>准确、可靠、可检查地</strong>把它做出来。</p>
+    </div>
+  </div>
+</section>
+
+<section id="now">
+  <div class="wrap">
+    <h2>现在有什么</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>给 AI 用</th><td><code>Sophicfire --mcp</code>：70 多个 MCP 工具，看模型（物体、面、边、顶点，按编号和名字）、打命令、一串操作预演和撤销、用数字检查、意图、节点、脚本；1281 份命令指南、1246 份节点指南、44 个建模话题，例子都真跑过；三级权限（只读、建模、完全）。见 <a href="https://github.com/sophicfire/sophicfire/blob/main/docs/mcp.md">mcp.md</a></td></tr>
+          <tr><th>建模</th><td>1296 个命令（NURBS 曲线、曲面、实体，SubD，网格，SDF，直接建模，雕刻、体素，首饰，草图和建筑工具），用法见 <a href="https://github.com/sophicfire/sophicfire/tree/main/docs/commands">docs/commands</a>，程序里用 <code>CommandHelp</code> 看</td></tr>
+          <tr><th>节点</th><td>节点编辑器和播放器，1900 多种节点</td></tr>
+          <tr><th>教程</th><td>《Sophicfire 教程》36 章、《节点教程》23 章，PDF 有中文和英文，见<a href="#download">下载</a>；目录和源文件在 <a href="https://github.com/sophicfire/sophicfire/tree/main/docs/tutorials/book">docs/tutorials/book</a></td></tr>
+          <tr><th>文件</th><td>读写 <code>.3dm</code>；导入 DXF、STL、OBJ、glTF；导出 STL、OBJ、glTF、USD</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="download">
+  <div class="wrap">
+    <h2>下载</h2>
+    <p class="prose">安装包在 GitHub 的 <a href="https://github.com/sophicfire/sophicfire/releases">Releases</a> 页面。</p>
+    <div class="dl">
+      <div class="card">
+        <h3>Mac</h3>
+        <p>macOS 26 或更新、Apple 芯片。打开 <code>.dmg</code>，把 Sophicfire 拖进“应用程序”。</p>
+        <a class="btn" href="https://github.com/sophicfire/sophicfire/releases/latest">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
+          最新版本（.dmg）
+        </a>
+      </div>
+      <div class="card">
+        <h3>Windows</h3>
+        <p>64 位 Windows 10 或 11，显卡要支持 OpenGL 4.1；环境场景要支持 Direct3D 12 的显卡。运行 <code>.exe</code> 安装，或者解开 <code>.zip</code> 直接打开 <code>Sophicfire.exe</code>。Windows 版还没有签名，第一次打开会弹出提示，点“更多信息”，再点“仍要运行”。</p>
+        <a class="btn" href="https://github.com/sophicfire/sophicfire/releases/latest">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
+          最新版本（.exe / .zip）
+        </a>
+      </div>
+    </div>
+    <div class="pdfs">
+      <div class="card">
+        <h3>《Sophicfire 教程》</h3>
+        <p>36 章，PDF。</p>
+        <div class="links">
+          <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-zh.pdf">中文</a>
+          <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-en.pdf" lang="en">English</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>《节点教程》</h3>
+        <p>23 章，PDF。</p>
+        <div class="links">
+          <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-zh.pdf">中文</a>
+          <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-en.pdf" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+    <p class="note">接上 AI 客户端的方法见 <a href="https://github.com/sophicfire/sophicfire/blob/main/docs/mcp.md">mcp.md</a>。源码、从源码构建和贡献方式：<a href="https://github.com/sophicfire/sophicfire">github.com/sophicfire/sophicfire</a>。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/sophicfire/sophicfire">GitHub</a>
+      <a href="https://github.com/sophicfire/sophicfire/releases">Releases</a>
+      <a href="https://github.com/sophicfire/sophicfire/blob/main/docs/Sophicfire%E5%AE%9A%E4%BD%8D%E8%AF%B4%E6%98%8E.md">定位说明</a>
+      <a href="https://github.com/sophicfire/sophicfire/blob/main/LICENSE">许可证</a>
+      <a href="index.html" lang="en">English</a>
+    </div>
+    <p>Copyright (c) 2026 Wendong Wang。Sophicfire 按 <a href="https://github.com/sophicfire/sophicfire/blob/main/LICENSE">Mozilla Public License 2.0</a>（MPL-2.0）开源。</p>
+    <p>「Sophicfire」这个名字和它的标志是 Wendong Wang 的商标。Rhino 是 Robert McNeel &amp; Associates 的商标。Sophicfire 和 McNeel 没有关系；读写 <code>.3dm</code> 用的是 McNeel 公开的 openNURBS。</p>
+  </div>
+</footer>
+
+</body>
+</html>

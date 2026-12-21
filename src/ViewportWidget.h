@@ -50,7 +50,7 @@ public:
     // docs/commands/display_modes_more.md: Technical, white faces with black outlines, edges and intersections on white;
     // Artistic, the same lines in pencil on paper; Rendered, faces in the objects' colours over a sky, no edges.
     // Balloon (batch 18, docs/commands/balloon.md): the objects' colours under a glossy clear coat reflecting a studio
-    // (display only: DNURBS has no renderer).
+    // (a display mode only).
     enum class DisplayMode { Wireframe, Shaded, Ghosted, XRay, Arctic, Monochrome, Pen, Sketch, Technical, Artistic, Rendered, Balloon };
     DisplayMode displayMode() const { return m_mode; }
     void setDisplayMode(DisplayMode m);

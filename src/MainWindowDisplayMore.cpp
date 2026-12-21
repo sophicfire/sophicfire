@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
 // More display modes and the shading commands in the window (docs/commands/display_modes_more.md): Technical, Artistic
-// and Rendered for the active viewport or all of them; Raytraced answered (no renderer); Shade, Shadeallviewports,
+// and Rendered for the active viewport or all of them; Raytraced answered (not made); Shade, Shadeallviewports,
 // ShadeSelected, FlatShade, RefreshShade; and the Display panel (Toggledisplaypanel, DisplayOptions, DisplayProperties).
 // Display modes belong to the viewports, not the document: none of these is an undo step.
 #include "MainWindow.h"
@@ -44,8 +44,8 @@ bool MainWindow::runDisplayMoreCommand(const QString& id)
         return true;
     }
     if (id == u"view.raytraced" || id.startsWith(u"display.raytraced") || id == u"display.setallviewportsto_raytraceddisplaymode") {
-        // Not made: DNURBS builds no renderer (images come from AI tools, from a view set up here). The view stays as it is.
-        say(qtr("Raytraced: Sophicfire has no renderer; use the Rendered display mode, or set up a view and make the picture with AI (roadmap item 3)"));
+        // Not made: there is no ray-traced display mode (the Render Window and AI Render make pictures). The view stays as it is.
+        say(qtr("Raytraced: Sophicfire has no ray-traced display mode; use the Rendered display mode, the Render Window, or set up a view and make the picture with AI"));
         return true;
     }
     if (id == u"view.shade") {

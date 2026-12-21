@@ -2747,10 +2747,10 @@ void MainWindow::runAction(const QString& actionId)
         say(qtr("%1%2: not yet connected to the command system").arg(c->name, opts));
         break;
     default: {
-        // Renderer commands are not made: images come from AI, from a view set up here (docs/路线图.md, item 3).
+        // These renderer commands are not made: pictures come from the Render Window, or from AI from a view set up here.
         const QString why = c->status == CommandStatus::Skip &&
                                     (c->id.startsWith(QStringLiteral("render.")) || c->id == QStringLiteral("view.render_settings"))
-                                ? qtr(" (no renderer: renderings come from AI, from a view set up here; see item 3 of the roadmap)")
+                                ? qtr(" (not made: use the Render Window, or set up a view here and make the picture with AI)")
                                 : QString();
         say(qtr("%1%2: %3%4").arg(c->name, opts, Registry::statusText(c->status), why));
         break;

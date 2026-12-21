@@ -9,7 +9,7 @@
 Technical          轮廓线（剪影）、折边、交线、边界线，白色面（不着色），隐藏线不画
 Artistic           同 Technical 的线，画成铅笔笔触（略抖、浓淡），纸张底色
 Rendered           物体颜色（或材料颜色）着色、阴影（Shadows 打开时）、平滑；不是渲染器，就是一种显示模式
-Raytraced          不做：命令给提示“Sophicfire 不做渲染器，用 Rendered 显示模式或 AI 出图”
+Raytraced          不做：命令给提示“没有光线追踪显示模式，用 Rendered 显示模式、渲染窗口或 AI 出图”
 SetAllViewportsTo… 四个视图一起切到这种模式
 SetObjectDisplayMode  选物体 → Mode=（各显示模式之一 | UseViewport）：只这些物体用这种模式画（在所有视图里）
 Shade              按住时当前视图着色，松开回原模式（命令行：切换一次）

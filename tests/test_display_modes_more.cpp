@@ -44,7 +44,7 @@ TEST(object_display_mode_names)
     CHECK(dn::objectDisplayModeNamed("xray") == "X-Ray");
     CHECK(dn::objectDisplayModeNamed("x_ray") == "X-Ray");
     CHECK(dn::objectDisplayModeNamed("WIREFRAME") == "Wireframe");
-    CHECK(dn::objectDisplayModeNamed("Raytraced").empty());  // not made: DNURBS has no renderer
+    CHECK(dn::objectDisplayModeNamed("Raytraced").empty());  // not made: no ray-traced display mode
     CHECK(dn::objectDisplayModeNamed("UseViewport").empty());
     // The file ids are the standard ones Rhino uses, and come back as the same names.
     CHECK(dn::displayModeFileId("Wireframe") == ON_StandardDisplayModeId::Wireframe);

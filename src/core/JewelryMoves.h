@@ -16,7 +16,7 @@
 //   - Materials: metal colours from data/jewelry/metals.json, stone colours from data/jewelry/gem_materials.json, and the
 //     finishes (polished, matte, hammered, brushed, sandblast, oxidised) with their sizes. A part's finish shows as a
 //     procedural texture in the viewport's Rendered mode (GlShaded, pattern "jewelry_finish") and as a light texture in
-//     line drawings (core/DiagramMaterials.cpp, draw "finish"). No renderer: pictures are fixed views plus AI.
+//     line drawings (core/DiagramMaterials.cpp, draw "finish"). Pictures: the Render Window, or a fixed view plus AI.
 // Plain C++ and openNURBS, no Qt.
 
 #include <string>

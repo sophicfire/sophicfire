@@ -26,7 +26,7 @@ struct Entry {
 
 using K = ContainerTarget::Kind;
 // The menu's order. Closest: a sidebar DNURBS does not have is its toolbar's flyout (the sidebar's tools), the
-// rendering ones the toolbar tabs that are there (no renderer: docs/路线图.md, item 3), the right-hand containers the
+// rendering ones the toolbar tabs that are there (those renderer panels are not made), the right-hand containers the
 // panel stack on the right.
 const Entry kEntries[] = {
     {"Command History", K::Panel, "commandhistory", false},

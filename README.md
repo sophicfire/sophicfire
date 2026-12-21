@@ -42,7 +42,7 @@ Sophicfire has been designed to that requirement from the start. All work is jud
 
 ![An AI rendering of the same car, parked in front of a concrete house](docs/tutorials/book/img/ai/car_render.jpg)
 
-*A rendering of the same model. Sophicfire has no renderer of its own: AI Render hands a clean picture of the view and a prompt to an AI image tool. The car's shape and angle come from the model; the AI made the setting and the light. (The badges and lettering are removed from the picture.)*
+*An AI rendering of the same model: AI Render hands a clean picture of the view and a prompt to an AI image tool. The car's shape and angle come from the model; the AI made the setting and the light. (The badges and lettering are removed from the picture.)*
 
 ## How it differs from the modellers on the market
 

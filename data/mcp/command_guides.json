@@ -28007,7 +28007,7 @@
     },
     {
       "name": "Rendered",
-      "what": "Sets the active viewport to the Rendered display mode: object colours lit by the scene's lights with shadows on a ground plane (no renderer: it is a viewport look).",
+      "what": "Sets the active viewport to the Rendered display mode: object colours lit by the scene's lights with shadows on a ground plane (a viewport look, not the render window).",
       "select_first": false,
       "inputs": [],
       "options": [],
@@ -29663,7 +29663,7 @@
     },
     {
       "name": "Renderedviewportdisplaymode",
-      "what": "Sets the active viewport to the Rendered display mode: object colours lit by the scene's lights with shadows on a ground plane (no renderer: it is a viewport look).",
+      "what": "Sets the active viewport to the Rendered display mode: object colours lit by the scene's lights with shadows on a ground plane (a viewport look, not the render window).",
       "select_first": false,
       "inputs": [],
       "options": [],
@@ -29789,7 +29789,7 @@
     },
     {
       "name": "SetallviewportstoRendereddisplaymode",
-      "what": "Sets every viewport to the Rendered display mode: object colours lit by the scene's lights with shadows on a ground plane (no renderer: it is a viewport look).",
+      "what": "Sets every viewport to the Rendered display mode: object colours lit by the scene's lights with shadows on a ground plane (a viewport look, not the render window).",
       "select_first": false,
       "inputs": [],
       "options": [],

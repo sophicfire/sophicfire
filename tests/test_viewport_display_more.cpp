@@ -268,7 +268,7 @@ void displayModesMoreChecks(const std::function<void(bool, const char*)>& check)
         vp.setDocument(nullptr);
     }
     {
-        // Names: the three new modes in the title menu and by name; Raytraced is not one (no renderer).
+        // Names: the three new modes in the title menu and by name; Raytraced is not one (not made).
         check(ViewportWidget::displayModes().size() == 12 && ViewportWidget::displayModes()[10] == ViewportWidget::DisplayMode::Rendered, "twelve display modes (Technical, Artistic, Rendered; Balloon last, batch 18)");
         check(ViewportWidget::displayModeNamed(QStringLiteral("technical")) == M::Technical &&
                   ViewportWidget::displayModeNamed(QStringLiteral("Artistic")) == M::Artistic &&

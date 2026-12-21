@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sophicfire — 3D modelling infrastructure for AI</title>
+<meta name="description" content="Sophicfire is a NURBS, SubD and mesh modeller built for AI first and for people second. AI calls its commands, reads its models and checks its own results over MCP.">
+<link rel="icon" type="image/svg+xml" href="img/sophicfire.svg">
+<link rel="alternate" hreflang="zh-CN" href="zh.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/sophicfire.svg" alt="" width="34" height="34">Sophicfire</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#differences">Differences</a>
+      <a href="#now">What's there</a>
+      <a href="#download">Download</a>
+    </nav>
+    <div class="top-actions">
+      <a class="lang" href="zh.html" lang="zh-CN">中文</a>
+      <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire">GitHub
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12 L12 6 M7 6 H12 V11"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">NURBS · SubD · mesh · MCP · open source</p>
+    <h1>3D modelling infrastructure for AI.</h1>
+    <p class="lead">Sophicfire is a NURBS, SubD and mesh modeller built for AI first and for people second. AI calls its commands, reads its models and checks its own results over MCP; people watch every step in the same window and can take over or undo at any time.</p>
+    <div class="cta">
+      <a class="btn" href="#download">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
+        Download
+      </a>
+      <a class="btn ghost" href="https://github.com/sophicfire/sophicfire">View on GitHub
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12 L12 6 M7 6 H12 V11"/></svg>
+      </a>
+    </div>
+    <p class="sys">macOS 26 or later (Apple silicon) · Windows 10 or 11 (64-bit) · MPL-2.0</p>
+  </div>
+</div>
+
+<div class="shots">
+  <div class="wrap">
+    <figure>
+      <img src="img/gt_model.jpg" width="2000" height="1486" alt="A mid-engine sports car built in Sophicfire by AIs through MCP">
+      <figcaption>A mid-engine sports car built in Sophicfire by AIs through MCP, shown in the modelling window with its wires on. Every part is NURBS, with no mesh among them.</figcaption>
+    </figure>
+    <div class="two">
+      <figure>
+        <img src="img/gt_render_window.jpg" width="2000" height="1288" loading="lazy" alt="The same car in Sophicfire's Render Window">
+        <figcaption>The same document in the Render Window, which follows the modelling view and draws it live.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/gt_render.jpg" width="1536" height="1024" loading="lazy" alt="An AI rendering of the same car on a coast road">
+        <figcaption>An AI rendering from the same view: the car's shape and angle come from the model; the AI made the setting and the light.</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <img src="img/car_mcp.png" width="2016" height="500" loading="lazy" alt="A car modelled by an AI through MCP: the finished model on the left, its surfaces on the right">
+      <figcaption>A late-1960s American sports car, modelled in Sophicfire by an AI through MCP from reference photos. On the left the finished model, on the right the same model's surfaces: its nine hundred or so parts are all NURBS, with no mesh among them, and each can be picked and changed on its own. (The badges and lettering are hidden in the picture.)</figcaption>
+    </figure>
+    <figure>
+      <img src="img/car_render.jpg" width="1536" height="768" loading="lazy" alt="An AI rendering of the same car, parked in front of a concrete house">
+      <figcaption>An AI rendering of the same model: AI Render hands a clean picture of the view and a prompt to an AI image tool. The car's shape and angle come from the model; the AI made the setting and the light. (The badges and lettering are removed from the picture.)</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section class="soft" id="why">
+  <div class="wrap">
+    <h2>Why a modeller built for AI</h2>
+    <div class="prose">
+      <p>AI can already understand a brief, read a reference image and write code. What it still lacks is <strong>a place where it can reliably build</strong> — where those ideas turn into a usable 3D model.</p>
+      <p>Today AI reaches 3D in roughly three ways, and each hits a wall:</p>
+    </div>
+    <div class="table-wrap">
+      <table class="wide">
+        <thead><tr><th>Route</th><th>What it makes</th><th>Where it gets stuck</th></tr></thead>
+        <tbody>
+          <tr><td>Generative text- or image-to-3D</td><td>A lump of mesh</td><td>Sizes are off and topology is messy; it can't be edited to dimension, so it can't serve designs that must be made, drawn or revised</td></tr>
+          <tr><td>AI writing scripts for an existing modeller</td><td>Real geometry</td><td>The AI codes blind and guesses the result from screenshots; the software was designed for a person with a mouse, and many operations only work by looking and clicking</td></tr>
+          <tr><td>An MCP bridge on an existing modeller</td><td>Real geometry</td><td>The bridge exposes a small part of the software; what a command needs, what is in the model and whether the result is right are still mostly guesswork</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>The trouble is not that AI isn't clever enough. These programs were <strong>built for people</strong>: people see with their eyes, point with a mouse and know the next step from experience, so the software never had to spell any of it out. AI has none of that; it needs the software to say everything.</p>
+      <p>Sophicfire has been designed to that requirement from the start. All work is judged by one question: <strong>afterwards, does the AI guess less, understand more and get it right more often?</strong></p>
+    </div>
+  </div>
+</section>
+
+<section id="differences">
+  <div class="wrap">
+    <h2>How it differs from the modellers on the market</h2>
+    <div class="cards">
+      <div class="card">
+        <h3><span class="num">1</span>Every command is readable by AI</h3>
+        <ul>
+          <li>Each of the 1296 commands has its structure exported from the command itself: which inputs, in what order, whether each step wants a point, a number, a curve, a face or an edge, and every option's kind, values, default and whether it is remembered. When a command changes, its description follows; they never disagree.</li>
+          <li>On top sit hand-written guides: one for each of the 1281 commands and 1246 node kinds open to AI, plus 44 modelling topics, all with examples that have really been run.</li>
+          <li>AI looks things up with <code>describe_command</code>, <code>find_commands</code> (find a command by plain words) and <code>get_guide</code>, not by reading help pages written for people.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">2</span>A model is a design you can read, not just geometry</h3>
+        <ul>
+          <li><code>get_scene</code> and <code>get_object</code> give every object's size, whether it is closed and its volume.</li>
+          <li><code>list_faces</code> and <code>list_edges</code> list each face and edge of a solid: type, position, neighbours, tangency, fillets. Each also has a <strong>name</strong> (<code>top</code>, <code>hole1.wall</code>, <code>side.north|top</code>) that survives edits — indices change, names don't.</li>
+          <li>AI can say "fillet the edge between top and side.north at R2" without computing coordinates or clicking the screen.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">3</span>Plan, then build, then check</h3>
+        <ul>
+          <li><code>batch</code> sends a series of operations as one undo step; if one fails, the whole series is taken back. With <code>dry_run=true</code> it rehearses on a copy and reports what each step would make, leaving the model unchanged.</li>
+          <li><code>check</code> answers in numbers: is the solid valid and closed, where is the thinnest wall, do parts collide or keep their clearance, is it printable, is it symmetric, are surface seams G0 / G1 / G2, are the dimensions what was asked for. AI checks its own work before handing it over — no screenshots needed.</li>
+          <li><code>run_command</code> replies with what was made, what was changed and what went wrong.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">4</span>Speak in intent; the software works out coordinates</h3>
+        <ul>
+          <li>Tools such as <code>intent</code>, <code>push_face</code> and <code>select_parts</code> let AI act by intent — "a through hole in the centre of this face", "make this tower a twisting mass" — while Sophicfire works out the coordinates and steps.</li>
+          <li>The plain commands an intent expands into are visible, so the AI can learn them and change them.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">5</span>Compute with code, land as commands</h3>
+        <ul>
+          <li>AI can compute geometry in JavaScript or Python (<code>run_code</code>), but the result lands in the model as <strong>replayable commands</strong>: one undo step, recorded, re-run with new parameters, savable as a generator with sliders.</li>
+          <li>The node editor and code use the same commands, so both AI and people can carry on from each other.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">6</span>Domain knowledge is data, not just tutorials for people</h3>
+        <ul>
+          <li>Architecture: from mass to floors, façades and structure, with styles and design moves organised into callable libraries (79 design-move files).</li>
+          <li>Surfaces, hard surface, organic hard surface, sculpting, SDF, voxels, jewellery, terrain, ornament: each has methods AI can look up and examples that run.</li>
+          <li>The method of modelling is written for AI too: first read proportions and relations from the reference, then the big forms, then details; build a clean base surface first and project details onto it.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">7</span>A person is always there</h3>
+        <ul>
+          <li>Every AI step shows in Sophicfire, marked [AI], and can be undone.</li>
+          <li>Three permission tiers — read, modelling, full (including code generators) — set by the person in the app.</li>
+          <li>AI never edits files behind your back; the model is the one in front of you.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="num">8</span>Ability is measured with scores, not impressions</h3>
+        <ul>
+          <li><strong>Fresh AI sessions that have never seen the answers</strong> work through a fixed task set; they are scored and their sticking points recorded.</li>
+          <li>The last full scoring went through every command, node and topic one by one (3242 items): commands average 4.31 / 5, nodes 4.50, topics 4.13. The sticking points become the next work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="glance">
+  <div class="wrap">
+    <h2>The difference at a glance</h2>
+    <div class="table-wrap">
+      <table class="wide">
+        <thead><tr><th></th><th>Modeller built for people + MCP</th><th>Generative 3D</th><th>Sophicfire</th></tr></thead>
+        <tbody>
+          <tr><th>Geometry</th><td>Exact NURBS / solids</td><td>Mesh, sizes inexact</td><td class="us">Exact NURBS / SubD / solids / mesh</td></tr>
+          <tr><th>How AI knows what a command needs</th><td>Reads human help, or trial and error</td><td>n/a</td><td class="us">Structure exported from every command + guides</td></tr>
+          <tr><th>How AI knows what's in the model</th><td>Screenshots, a few queries</td><td>n/a</td><td class="us">Every object, face and edge queryable; faces and edges have stable names</td></tr>
+          <tr><th>How AI knows it got it right</th><td>Looks at screenshots</td><td>Looks at pictures</td><td class="us"><code>check</code> answers in numbers</td></tr>
+          <tr><th>Changing the design</th><td>Often delete and redraw</td><td>Generate again</td><td class="us">Change parameters and re-run; edit faces and edges by name</td></tr>
+          <tr><th>Can a person take over</th><td>Yes</td><td>Hardly</td><td class="us">Every step visible, undoable, editable</td></tr>
+          <tr><th>How AI ability is measured</th><td>Not at all</td><td>Subjective look</td><td class="us">Fixed task set, scored by fresh sessions</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>What isn't good enough yet</h2>
+    <div class="prose">
+      <p>Saying this matters more than listing strengths:</p>
+      <ul>
+        <li>The guides are now complete: every command and node kind open to AI has one, with examples run in both millimetre and metre models, all but a few. The 43 commands that read or write files or print (Open, Save, Export and so on) have each been run for real too, three of them only in part: Print was tried to PDF only, ImportOSM read a local file only, and the writing in ExportLinkedBlocks is covered by a unit test only.</li>
+        <li>Some complex operations (fillets after booleans on curved bodies, cutting smooth SubD) are not yet reliable and are being fixed.</li>
+        <li>A single reference image lacks information, so modelling from one image can't be exact. The direction is "likeness first, then accuracy", as in sketching, with multiple views and multiple rounds later.</li>
+        <li>macOS 26 or later (Apple silicon), and Windows 10 or 11 (64-bit, graphics with OpenGL 4.1; the environment scenes need a Direct3D 12 graphics card). The Windows version is new: it is not signed yet and does not look for updates itself.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="infrastructure">
+  <div class="wrap">
+    <h2>Why "infrastructure"</h2>
+    <div class="prose">
+      <p>Modelling software used to be a tool for people. With AI here, it should also be a tool for AI — one AI can truly master. Sophicfire is that layer: AI uses it to turn ideas into accurate, editable, manufacturable 3D models, and people use it to watch, guide and take over. Above it, any AI client and any domain application can connect; below it are open source code (MPL-2.0) and open file formats.</p>
+      <p>How AI understands people, reads references and finds material is mainly the AI's own job. Sophicfire's job is that once the AI knows what to make, it can make it <strong>accurately, reliably and verifiably</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="now">
+  <div class="wrap">
+    <h2>What's there now</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>For AI</th><td><code>Sophicfire --mcp</code>: 70+ MCP tools — read the model (objects, faces, edges, vertices, by index and by name), run commands, rehearse and undo a series of operations, check in numbers, intents, nodes, scripts; 1281 command guides, 1246 node guides and 44 modelling topics whose examples have really been run; three permission tiers (read, modelling, full). See <a href="https://github.com/sophicfire/sophicfire/blob/main/docs/mcp.md">mcp.md</a></td></tr>
+          <tr><th>Modelling</th><td>1296 commands (NURBS curves, surfaces and solids, SubD, mesh, SDF, direct modelling, sculpting, voxels, jewellery, sketch and architecture tools); how each is used: <a href="https://github.com/sophicfire/sophicfire/tree/main/docs/commands">docs/commands</a>, or <code>CommandHelp</code> in the app</td></tr>
+          <tr><th>Nodes</th><td>Node editor and player, over 1,900 node kinds</td></tr>
+          <tr><th>Tutorials</th><td><em>Sophicfire Guide</em> (36 chapters) and <em>Sophicfire Nodes</em> (23 chapters), as PDF in English and Chinese: see <a href="#download">Download</a>; contents and sources in <a href="https://github.com/sophicfire/sophicfire/tree/main/docs/tutorials/book">docs/tutorials/book</a></td></tr>
+          <tr><th>Files</th><td>Reads and writes <code>.3dm</code>; imports DXF, STL, OBJ and glTF; exports STL, OBJ, glTF and USD</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="prose">Installers are on the <a href="https://github.com/sophicfire/sophicfire/releases">Releases</a> page on GitHub.</p>
+    <div class="dl">
+      <div class="card">
+        <h3>macOS</h3>
+        <p>macOS 26 or later, Apple silicon. Open the <code>.dmg</code> and drag Sophicfire into Applications.</p>
+        <a class="btn" href="https://github.com/sophicfire/sophicfire/releases/latest">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
+          Latest release (.dmg)
+        </a>
+      </div>
+      <div class="card">
+        <h3>Windows</h3>
+        <p>Windows 10 or 11, 64-bit, graphics with OpenGL 4.1; the environment scenes need a Direct3D 12 graphics card. Run the <code>.exe</code>, or unpack the <code>.zip</code> and start <code>Sophicfire.exe</code>. The Windows version is not signed yet, so Windows warns the first time: choose "More info", then "Run anyway".</p>
+        <a class="btn" href="https://github.com/sophicfire/sophicfire/releases/latest">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
+          Latest release (.exe / .zip)
+        </a>
+      </div>
+    </div>
+    <div class="pdfs">
+      <div class="card">
+        <h3>Sophicfire Guide</h3>
+        <p>36 chapters, PDF.</p>
+        <div class="links">
+          <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-en.pdf">English</a>
+          <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-zh.pdf" lang="zh-CN">中文</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Sophicfire Nodes</h3>
+        <p>23 chapters, PDF.</p>
+        <div class="links">
+          <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-en.pdf">English</a>
+          <a class="btn ghost small" href="https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-zh.pdf" lang="zh-CN">中文</a>
+        </div>
+      </div>
+    </div>
+    <p class="note">To connect an AI client, see <a href="https://github.com/sophicfire/sophicfire/blob/main/docs/mcp.md">mcp.md</a>. Source code, building from source and how to contribute: <a href="https://github.com/sophicfire/sophicfire">github.com/sophicfire/sophicfire</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/sophicfire/sophicfire">GitHub</a>
+      <a href="https://github.com/sophicfire/sophicfire/releases">Releases</a>
+      <a href="https://github.com/sophicfire/sophicfire/blob/main/docs/Sophicfire-positioning.md">Positioning</a>
+      <a href="https://github.com/sophicfire/sophicfire/blob/main/LICENSE">Licence</a>
+      <a href="zh.html" lang="zh-CN">中文</a>
+    </div>
+    <p>Copyright (c) 2026 Wendong Wang. Sophicfire is open source under the <a href="https://github.com/sophicfire/sophicfire/blob/main/LICENSE">Mozilla Public License 2.0</a> (MPL-2.0).</p>
+    <p>The name "Sophicfire" and its logo are trademarks of Wendong Wang. Rhino is a trademark of Robert McNeel &amp; Associates. Sophicfire is not affiliated with McNeel; it reads and writes <code>.3dm</code> with McNeel's public openNURBS.</p>
+  </div>
+</footer>
+
+</body>
+</html>

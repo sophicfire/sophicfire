@@ -1156,7 +1156,7 @@
         "Section and Contour cut curves through solids at a plane or at even steps.",
         "A horizontal section at one height (a floor plan cut at 1 m): select the objects and run Contour with the base point at that height, the second point straight above it, and a spacing larger than the model ('Contour 0,0,1000 0,0,1001 100000'): contours are spaced from the base point both ways, so only the one at that height falls on the model. Section cuts upright to the view (vertical in Top), so it is not the one for a plan cut.",
         "Dimensions annotate drawings: Dim for a linear one (two points, then where its line goes; get_scene calls it DimLinear), DimAligned along a slanted line, DimRadius and DimDiameter on circles and arcs; Text adds words; ClippingPlane cuts a view open.",
-        "DNURBS has no renderer of its own. To make a picture: frame the view with set_camera (or a named view), and ask the user to open View > AI Render and press send to AI; get_render_request then gives you the clean picture of their view, a line drawing, a depth picture and the prompt, for your picture tool. Keep the shapes and the camera.",
+        "Pictures are made in two ways. The render window (topic render_window) draws the model live in a scene you write: environment, lights, materials, animation. For a photo-like still, AI Render: frame the view with set_camera (or a named view), and ask the user to open View > AI Render and press send to AI; get_render_request then gives you the clean picture of their view, a line drawing, a depth picture and the prompt, for your picture tool. Keep the shapes and the camera.",
         "screenshot shows any viewport as it is now."
       ],
       "examples": [
@@ -3554,7 +3554,7 @@
     {
       "name": "render_elsewhere",
       "title": "在别处出图 (render in Blender, look in Unreal)",
-      "summary": "Sophicfire has no renderer: model here, turn live sync on, and let Blender render it or Unreal show it. While sync is on, every change is in the folder within a second, and only the objects that changed are written again, so the other side can reload often. Change the model in Sophicfire, never in Blender or Unreal: the next sync writes over it.",
+      "summary": "Model here, turn live sync on, and let Blender render it or Unreal show it (inside Sophicfire there are the render window, topic render_window, and AI Render). While sync is on, every change is in the folder within a second, and only the objects that changed are written again, so the other side can reload often. Change the model in Sophicfire, never in Blender or Unreal: the next sync writes over it.",
       "steps": [
         "Model in Sophicfire as usual. Name the objects and put them on layers: names, layers, user text and architecture parameters arrive as userProperties (USD) or extras (glTF), colours as basic PBR materials (Metallic, Roughness, Opacity in user text too). Units become metres.",
         "Turn sync on: export op=live path=/whole/folder format=usd selection=\"all\" (every shown object, new ones too; a list of ids or \"selected\" follows those only; layer=\"Mass\" follows a layer and its sublayers). It needs the Full permission and the user is asked once. Typed: run_command \"LiveExport Folder=/whole/folder Format=Usd Scope=All\". format=usd writes sophicfire.usda (Z up, metersPerUnit 1) referencing objects/obj_<id>.usda; format=gltf writes one .glb per object (glTF cannot reference another file), for a side that only takes glTF.",
