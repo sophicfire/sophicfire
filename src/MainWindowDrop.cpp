@@ -64,10 +64,10 @@ void MainWindow::dropEvent(QDropEvent* event)
     }
     if (models.isEmpty()) return;
 
-    // What to do with the models: a .3dm, .dxf or .dwg asks (card DWG-A: a drawing opens or imports); other formats import.
+    // What to do with the models: a .3dm, .dxf, .dwg or .skp asks (card DWG-A: a drawing opens or imports); other formats import.
     enum class Do { Open, Insert, Import, Cancel } what = Do::Import;
     const bool any3dm = std::any_of(models.begin(), models.end(), [](const QString& f) { return isSuffix(f, {"3dm"}); });
-    const bool anyDrawing = std::any_of(models.begin(), models.end(), [](const QString& f) { return isSuffix(f, {"dxf", "dwg"}); });
+    const bool anyDrawing = std::any_of(models.begin(), models.end(), [](const QString& f) { return isSuffix(f, {"dxf", "dwg", "skp"}); });
     if (any3dm || anyDrawing) {
         QMenu menu(this);
         QAction* open = models.size() == 1 ? menu.addAction(qtr("Open")) : nullptr;

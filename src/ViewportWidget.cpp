@@ -3094,8 +3094,9 @@ void ViewportWidget::drawMeshes(MeshBatch& meshes, bool analysedOnly, std::vecto
         const auto* subd = ON_SubD::Cast(o.geometry.get());
         // The SubD panel (docs/commands/subd_panel_display.md): the smooth surface off, or see-through.
         if (subd && dn::subdDrawnSmooth(*subd) && !dn::subdView().showSmooth) continue;
-        if (shaded && !analysed && !drafted && !thick && mode == DisplayMode::Sketch) {
+        if (shaded && !analysed && !drafted && !thick && (mode == DisplayMode::Sketch || (mode == DisplayMode::Rendered && !m_whiteModel))) {
             // Sketch objects' painted faces in their own colours (docs/commands/sketch_groups_paint.md): one item a colour.
+            // Rendered too (docs/commands/skp.md: a SketchUp model's painted faces).
             const auto pieces = dn::sketchColourPieces(o.geometry);
             for (const auto& [colour, geometry] : pieces) {
                 GlShadedRenderer::Item item;

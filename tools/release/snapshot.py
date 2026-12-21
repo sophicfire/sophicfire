@@ -56,8 +56,8 @@ FORBIDDEN = [
 # Files that name a forbidden thing for a reason (this list itself).
 ALLOW = {'tools/release/snapshot.py', 'tools/release/help_cards.py'}
 # Third-party code kept as published: its authors' own copyright lines may give their e-mail addresses (three.js's
-# meshopt libraries); only that check is skipped there, the others still run.
-AUTHOR_EMAILS_OK = ('third_party/three/',)
+# meshopt libraries, miniz); only that check is skipped there, the others still run.
+AUTHOR_EMAILS_OK = ('third_party/three/', 'third_party/miniz/', 'third_party/openskp/')
 # Rapier's module (card THREE-PHYS) carries its WebAssembly inline as base64: by chance a stretch of it looks like a
 # cloud key ("AKIA..."); only that check is skipped for it, the others still run.
 INLINED_BINARY_OK = ('third_party/rapier/dist/',)

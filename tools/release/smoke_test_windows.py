@@ -7,7 +7,8 @@
 
 Unpacks the zip into a folder with Chinese letters and spaces in its name, starts that Sophicfire with settings of its own
 and a control channel of its own, and checks: the version, a solid with a filleted edge (OCCT, in its own process),
-JavaScript, a Python script if Python is there, a model saved to and read from a path with Chinese letters, a node pack,
+JavaScript, a Python script if Python is there, a model saved to a path with Chinese letters, a SketchUp file
+written to and read from one, a node pack,
 MCP, and pictures of the window and of a view. --gl: a folder with Mesa's opengl32sw.dll, for a machine without a graphics
 card; it is put beside the unpacked copy only. Standard library only."""
 import argparse
@@ -108,6 +109,16 @@ def main():
         model = os.path.join(scratch, '模型 一.3dm')
         text, bad = mcp.call('save_as', {'path': model})
         check(os.path.isfile(model) and os.path.getsize(model) > 1000, 'saves to a path with Chinese letters' + ('' if not bad else ': ' + text[:200]))
+        # A SketchUp file there and back, each way in a process of its own (docs/commands/skp.md).
+        skp = os.path.join(scratch, '草图 一.skp').replace('\\', '/')
+        run('SelNone', 'SelAll', 'Delete', 'Box 0,0,0 60,40,0 20', 'Export "%s"' % skp)
+        size = os.path.getsize(skp) if os.path.isfile(skp) else 0
+        run('SelAll', 'Delete')
+        none = ask({'cmd': 'scene'}).get('objects', [])
+        run('Import "%s"' % skp)
+        back = ask({'cmd': 'scene'}).get('objects', [])
+        check(size > 1000 and not none and len(back) == 1 and [round(x, 3) for x in back[0]['size']] == [60, 40, 20],
+              'a SketchUp file is written and read back (%d bytes)' % size + ('' if back else ': ' + json.dumps(ask({'cmd': 'state'}), ensure_ascii=False)[:600]))
         kinds, bad = mcp.call('nodes_kinds', {'query': 'wind'})
         check(not bad and 'wind.field' in kinds, 'the Environment node pack is there' + ('' if 'wind.field' in kinds else ': ' + kinds[:300]))
         r = mcp.rpc('tools/call', {'name': 'screenshot', 'arguments': {'from': 'SW'}})

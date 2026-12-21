@@ -63,6 +63,12 @@ Rapier 0.21.0 (@dimforge/rapier3d-compat; Sebastien Crozet and the Dimforge cont
   dist/rapier.mjs (its WebAssembly inlined), with its LICENSE, README.md and package.json, in
   Sophicfire.app/Contents/Resources/render/rapier; versions and hashes in third_party/rapier/VENDORED.md.
 
+OpenSKP 1.11.0 (Ahsan Mehmood) - SketchUp files
+  Reads and writes .skp files (Open, Import, Export). Licence: MIT, third_party/openskp/LICENSE. Linked statically, with
+  small changes listed in third_party/openskp/VENDORED.md. It includes stb_image and stb_image_write (Sean Barrett; MIT
+  or public domain) and uses miniz 3.1.2 (RAD Game Tools, Valve Software, Rich Geldreich, Tenacious Software; MIT,
+  third_party/miniz/LICENSE). Nothing of SketchUp's own is included.
+
 Microsoft WebView2 SDK 1.0.2903.40 (Microsoft Corporation) - the render window on Windows
   WebView2LoaderStatic.lib, linked into Sophicfire.exe on Windows only, finds and starts Microsoft Edge WebView2 Runtime
   (part of Windows, not bundled), in which the render window runs. Licence: BSD 3-Clause; the SDK's LICENSE.txt and
@@ -71,3 +77,4 @@ Microsoft WebView2 SDK 1.0.2903.40 (Microsoft Corporation) - the render window o
 THIRD_PARTY_NOTICES.md gives the same list in Chinese, with how each component is used.
 
 Rhinoceros is a registered trademark of Robert McNeel & Associates. Sophicfire is not affiliated with McNeel.
+SketchUp is a trademark of Trimble Inc. Sophicfire is not affiliated with Trimble.

@@ -19198,7 +19198,7 @@
    "permission": "full",
    "steps": [
     {
-     "prompt": "File name to export everything shown to (.stl, .obj, .glb, .gltf, .usda or .usdz)",
+     "prompt": "File name to export everything shown to (.stl, .obj, .skp, .glb, .gltf, .usda or .usdz)",
      "wants": [],
      "given": "/tmp/dnurbs_guide_export.stl"
     }
@@ -19335,7 +19335,7 @@
    "permission": "full",
    "steps": [
     {
-     "prompt": "File to import (.3dm, .stl, .obj, .glb / .gltf or a DONG BALLOON LAB .json)",
+     "prompt": "File to import (.3dm, .skp, .dxf, .dwg, .stl, .obj, .glb / .gltf or a DONG BALLOON LAB .json)",
      "wants": [],
      "options": [
       "AsReference",

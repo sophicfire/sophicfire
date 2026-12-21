@@ -126,7 +126,7 @@ How AI understands people, reads references and finds material is mainly the AI'
 | Modelling | 1296 commands (NURBS curves, surfaces and solids, SubD, mesh, SDF, direct modelling, sculpting, voxels, jewellery, sketch and architecture tools); how each is used: [docs/commands](docs/commands), or `CommandHelp` in the app |
 | Nodes | Node editor and player, over 1,900 node kinds |
 | Tutorials | *Sophicfire Guide* (36 chapters; PDF: [English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-en.pdf), [中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-zh.pdf)) and *Sophicfire Nodes* (23 chapters; PDF: [English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-en.pdf), [中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-zh.pdf)); contents and sources in [docs/tutorials/book](docs/tutorials/book) |
-| Files | Reads and writes `.3dm`; imports DXF, STL, OBJ and glTF; exports STL, OBJ, glTF and USD |
+| Files | Reads and writes `.3dm` and SketchUp's `.skp`; imports DXF, STL, OBJ and glTF; exports STL, OBJ, glTF and USD |
 
 ## Download
 
@@ -176,6 +176,7 @@ open build/Sophicfire.app
 - Every icon is drawn by this project; none is taken or traced from Rhino, McNeel or a third-party icon set.
 - Command names and the menu order follow the habits of people who use NURBS modellers; the interface text, descriptions, icons and code are written and drawn by this project and contain no text, icons or program resources of McNeel's.
 - Rhino is a trademark of Robert McNeel & Associates. Sophicfire is not affiliated with McNeel; it reads and writes `.3dm` with McNeel's public openNURBS.
+- SketchUp is a trademark of Trimble Inc. Sophicfire is not affiliated with Trimble; it reads and writes `.skp` with the open-source OpenSKP.
 
 ## Licence and trademark
 

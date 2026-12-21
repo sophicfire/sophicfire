@@ -209,7 +209,7 @@ Step ExportCommand::start(CommandContext& ctx, const std::string&)
         if (!m_typed) return {Step::State::Done, {}, {}};  // the window asks for the file
         m_askName = true;
         Prompt p;
-        p.text = "File name to export (.stl, .obj, .glb, .gltf, .usda or .usdz)";
+        p.text = "File name to export (.stl, .obj, .skp, .glb, .gltf, .usda or .usdz)";
         return cont(p);
     }
     Prompt p;
@@ -224,8 +224,8 @@ Step ExportCommand::input(CommandContext& ctx, const Input& in)
     if (m_askName) {
         if (in.kind != Input::Kind::Text || in.text.empty()) {
             Prompt p;
-            p.text = "File name to export (.stl, .obj, .glb, .gltf, .usda or .usdz)";
-            return cont(p, "Type a file name ending in .stl, .obj, .glb, .gltf, .usda or .usdz.");
+            p.text = "File name to export (.stl, .obj, .skp, .glb, .gltf, .usda or .usdz)";
+            return cont(p, "Type a file name ending in .stl, .obj, .skp, .glb, .gltf, .usda or .usdz.");
         }
         std::string path = in.text;
         if (path.size() > 1 && path.front() == '"' && path.back() == '"') path = path.substr(1, path.size() - 2);
@@ -243,7 +243,7 @@ Step ExportCommand::input(CommandContext& ctx, const Input& in)
     if (!m_typed) return {Step::State::Done, {}, {}};
     m_askName = true;
     Prompt p;
-    p.text = "File name to export (.stl, .obj, .glb, .gltf, .usda or .usdz)";
+    p.text = "File name to export (.stl, .obj, .skp, .glb, .gltf, .usda or .usdz)";
     return cont(p);
 }
 

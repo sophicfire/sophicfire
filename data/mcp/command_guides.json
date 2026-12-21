@@ -13491,7 +13491,7 @@
     },
     {
       "name": "Import",
-      "what": "Reads a .3dm, .stl, .obj (or DONG BALLOON LAB .json) file's objects into the model.",
+      "what": "Reads a .3dm, .skp (SketchUp), .dxf, .stl, .obj, .glb (or DONG BALLOON LAB .json) file's objects into the model.",
       "select_first": false,
       "inputs": [
         "file path (text)"
@@ -13505,11 +13505,11 @@
       ],
       "example": "Import /tmp/dnurbs_guide_import.obj",
       "makes": "1 closed mesh",
-      "notes": "Use an absolute path; quote it if it has spaces. Typed alone, Import opens a file window in the app; with the path after the name it reads that file. The objects come in where they were and are left selected. Through MCP it is a file command that only reads a file: it needs the Full permission and then runs without asking the user. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
+      "notes": "Use an absolute path; quote it if it has spaces. Typed alone, Import opens a file window in the app; with the path after the name it reads that file. The objects come in where they were and are left selected. A SketchUp .skp comes in with its components as blocks, tags as layers and scenes as named views; its faces are Sketch objects (PushPull works on them), parts with many faces meshes; the answer says what was left out. Through MCP it is a file command that only reads a file: it needs the Full permission and then runs without asking the user. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
     },
     {
       "name": "Export",
-      "what": "Writes the selected objects to a file (.stl, .obj, .glb, .gltf, .usda, .usdz): its path typed after the name, or picked in a file window.",
+      "what": "Writes the selected objects to a file (.stl, .obj, .skp, .glb, .gltf, .usda, .usdz): its path typed after the name, or picked in a file window.",
       "select_first": true,
       "inputs": [
         "objects (selected), then Enter",
@@ -13522,14 +13522,14 @@
       "select": "all",
       "example": "Export /tmp/dnurbs_guide_selected.obj",
       "makes": "nothing; writes /tmp/dnurbs_guide_selected.obj",
-      "notes": "With the file's whole path after the name (Export /tmp/part.obj; also .stl, .glb, .gltf, .usda, .usdz) it writes the selected objects there with no window; Export alone asks for the file in a window. ExportAll /tmp/name.stl writes everything shown; a .3dm: SaveACopy, or ExportWithOrigin for the selected objects. Surfaces and solids are meshed. Through MCP it is a file command: it needs the Full permission and the user is asked to allow each one. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
+      "notes": "With the file's whole path after the name (Export /tmp/part.obj; also .stl, .skp, .glb, .gltf, .usda, .usdz) it writes the selected objects there with no window; Export alone asks for the file in a window. ExportAll /tmp/name.stl writes everything shown; a .3dm: SaveACopy, or ExportWithOrigin for the selected objects. Surfaces and solids are meshed. For SketchUp (.skp): flat faces are whole faces, curved surfaces small flat faces with softened edges, blocks components, layers tags, named views scenes; the file is read back and checked. Through MCP it is a file command: it needs the Full permission and the user is asked to allow each one. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
     },
     {
       "name": "ExportAll",
-      "what": "Writes every shown object to a .stl or .obj file.",
+      "what": "Writes every shown object to a file (.stl, .obj, .skp, .glb, .gltf, .usda, .usdz).",
       "select_first": false,
       "inputs": [
-        "file path ending in .stl, .obj, .glb, .gltf, .usda or .usdz (text)"
+        "file path ending in .stl, .obj, .skp, .glb, .gltf, .usda or .usdz (text)"
       ],
       "options": [],
       "setup": [
@@ -32148,13 +32148,13 @@
     },
     {
       "name": "Open",
-      "what": "Opens a model (.3dm) or drawing (.dxf, .dwg) in this window when it is empty, else in a new window.",
+      "what": "Opens a model (.3dm, .skp) or drawing (.dxf, .dwg) in this window when it is empty, else in a new window.",
       "select_first": false,
       "inputs": [],
       "options": [],
       "example": "Open",
       "makes": "nothing; opens the file dialog",
-      "notes": "A file command run by the window: over MCP it needs the Full permission (at Modeling the answer says so and nothing happens), and the user is asked to allow each one. Typed alone it opens a system file dialog, which waits for a person: an AI should not start it that way. An AI brings another model's objects in with Import /full/path.3dm (or .obj, .stl, .dxf): typed with a path there is no dialog. A file already open is only brought to the front.",
+      "notes": "A file command run by the window: over MCP it needs the Full permission (at Modeling the answer says so and nothing happens), and the user is asked to allow each one. Typed alone it opens a system file dialog, which waits for a person: an AI should not start it that way. An AI brings another model's objects in with Import /full/path.3dm (or .skp, .obj, .stl, .dxf): typed with a path there is no dialog. A file already open is only brought to the front.",
       "needs": "app"
     },
     {

@@ -143,6 +143,9 @@ public:
     void transform(const ON_Xform& xf);
     // Adds every face and edge of another model (no faces are looked for).
     void append(const SketchModel& other);
+    // Replaces the model by these points, edges and faces as they are: nothing is joined, split or closed (a file reader's
+    // way in, core/Skp.cpp). Edges and loops name points by index; every side of a face must be among the edges.
+    void setRaw(const std::vector<ON_3dPoint>& points, std::vector<Edge> edges, std::vector<Face> faces);
 
     // ---- conversion
     // Whether geometry is marked as a Sketch object.

@@ -126,7 +126,7 @@ AI 怎么理解用户、怎么读参考图、怎么找资料，主要是 AI 自�
 | 建模 | 1296 个命令（NURBS 曲线、曲面、实体，SubD，网格，SDF，直接建模，雕刻、体素，首饰，草图和建筑工具），用法见 [docs/commands](docs/commands)，程序里用 `CommandHelp` 看 |
 | 节点 | 节点编辑器和播放器，1900 多种节点 |
 | 教程 | 《Sophicfire 教程》36 章（PDF：[中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-zh.pdf)、[English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-en.pdf)）、《节点教程》23 章（PDF：[中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-zh.pdf)、[English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-en.pdf)）；目录和源文件在 [docs/tutorials/book](docs/tutorials/book) |
-| 文件 | 读写 `.3dm`；导入 DXF、STL、OBJ、glTF；导出 STL、OBJ、glTF、USD |
+| 文件 | 读写 `.3dm` 和 SketchUp 的 `.skp`；导入 DXF、STL、OBJ、glTF；导出 STL、OBJ、glTF、USD |
 
 ## 下载
 
@@ -178,6 +178,7 @@ open build/Sophicfire.app
 - 图标全部由本项目绘制，不使用也不描摹 Rhino、McNeel 或第三方图标包的图标。
 - 命令名和菜单安排按使用 NURBS 建模软件的人的习惯来；界面文字、说明、图标和代码都是自己写、自己画的，不包含 McNeel 的文字、图标或程序资源。
 - Rhino 是 Robert McNeel & Associates 的商标。Sophicfire 和 McNeel 没有关系；读写 `.3dm` 用的是 McNeel 公开的 openNURBS。
+- SketchUp 是 Trimble Inc. 的商标。Sophicfire 和 Trimble 没有关系；读写 `.skp` 用的是开源的 OpenSKP。
 
 ## 许可证和商标（License and trademark）
 

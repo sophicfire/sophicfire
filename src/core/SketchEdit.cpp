@@ -204,6 +204,17 @@ bool SketchModel::offsetFace(int f, double d)
 
 // ---------------------------------------------------------------- raw faces, extract, merge
 
+void SketchModel::setRaw(const std::vector<ON_3dPoint>& points, std::vector<Edge> edges, std::vector<Face> faces)
+{
+    clear();
+    m_v.reserve(points.size());
+    for (const ON_3dPoint& p : points) m_v.push_back({p, true});
+    m_e = std::move(edges);
+    for (const Edge& e : m_e) m_nextCurve = std::max(m_nextCurve, e.curve + 1);
+    m_f = std::move(faces);
+    for (Face& f : m_f) orientFace(f);
+}
+
 int SketchModel::addFaceRaw(const std::vector<ON_3dPoint>& outer, const std::vector<std::vector<ON_3dPoint>>& holes,
                             const ON_3dVector& normal, const ON_Color& color)
 {

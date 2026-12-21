@@ -3,6 +3,7 @@
 #include "Export.h"
 
 #include "core/SceneExport.h"
+#include "core/Skp.h"
 #include "core/SubD.h"
 #include <cstdint>
 #include <cstdio>
@@ -68,8 +69,9 @@ bool exportFile(const Document& doc, const std::vector<ObjectId>& ids, const std
             report = r.report;
             return r.ok;
         }
+    if (endsWith(path, ".skp")) return saveSkp(doc, ids, path, quality, report);  // docs/commands/skp.md
     if (!stl && !obj) {
-        report = "Export writes .stl, .obj, .glb, .gltf, .usda and .usdz files; give the file one of those endings (a .3dm: SaveACopy "
+        report = "Export writes .stl, .obj, .skp, .glb, .gltf, .usda and .usdz files; give the file one of those endings (a .3dm: SaveACopy "
                  "for the whole model, ExportWithOrigin for the selected objects).";
         return false;
     }

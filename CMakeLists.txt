@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Wendong Wang
 # SPDX-License-Identifier: MPL-2.0
 cmake_minimum_required(VERSION 3.24)
-project(DNURBS VERSION 0.3.0 LANGUAGES CXX)
+project(DNURBS VERSION 0.4.0 LANGUAGES C CXX)
 if(WIN32)
   enable_language(RC)
 endif()
@@ -67,7 +67,19 @@ endif()
 file(GLOB DNURBS_CORE_SOURCES CONFIGURE_DEPENDS src/core/*.cpp src/core/commands/*.cpp src/core/nodes/*.cpp)  # nodes: batch 21, docs/commands/nodes.md
 file(GLOB DNURBS_CORE_ARCH_SOURCES CONFIGURE_DEPENDS src/core/arch/*.cpp)  # batch 35: docs/commands/arch_objects_semantics.md
 list(APPEND DNURBS_CORE_SOURCES ${DNURBS_CORE_ARCH_SOURCES})
+# SketchUp files (docs/commands/skp.md): OpenSKP (third_party/openskp, MIT) and the miniz it uses (third_party/miniz, MIT).
+file(GLOB DNURBS_OPENSKP_SOURCES CONFIGURE_DEPENDS third_party/openskp/src/*.cpp)
+add_library(dnurbs_openskp STATIC ${DNURBS_OPENSKP_SOURCES} third_party/miniz/miniz.c third_party/miniz/miniz_tdef.c
+    third_party/miniz/miniz_tinfl.c third_party/miniz/miniz_zip.c)
+target_compile_features(dnurbs_openskp PUBLIC cxx_std_20)
+target_compile_definitions(dnurbs_openskp PUBLIC OPENSKP_ENABLE_GLTF=0 OPENSKP_ENABLE_FRAGMENTS=0)
+target_include_directories(dnurbs_openskp SYSTEM PUBLIC third_party/openskp/include)
+target_include_directories(dnurbs_openskp SYSTEM PRIVATE third_party/openskp/src third_party/openskp/third_party/stb third_party/miniz)
+if(NOT MSVC)
+  target_compile_options(dnurbs_openskp PRIVATE -w)  # not our code
+endif()
 add_library(dnurbs_core STATIC ${DNURBS_CORE_SOURCES})
+target_link_libraries(dnurbs_core PRIVATE dnurbs_openskp)
 target_include_directories(dnurbs_core PUBLIC src)
 target_link_libraries(dnurbs_core PUBLIC opennurbsStatic)
 target_compile_options(dnurbs_core PRIVATE ${DNURBS_WARNINGS})
@@ -490,7 +502,7 @@ enable_testing()
 file(GLOB DNURBS_CORE_TESTS CONFIGURE_DEPENDS tests/test_*.cpp)
 list(FILTER DNURBS_CORE_TESTS EXCLUDE REGEX "test_(viewport|viewport_display_more|viewport_print|viewport_perf_dwg|text_outlines|layers_panel|where_is|shown_layout|dxf_converter)\\.cpp$")
 add_executable(dnurbs_tests ${DNURBS_CORE_TESTS})
-target_link_libraries(dnurbs_tests PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,dnurbs_core>")
+target_link_libraries(dnurbs_tests PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,dnurbs_core>" dnurbs_openskp)
 target_compile_definitions(dnurbs_tests PRIVATE DNURBS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
 add_test(NAME core COMMAND dnurbs_tests)
 
@@ -533,6 +545,7 @@ qt_add_executable(dnurbs MACOSX_BUNDLE
     src/SettingsDialog.h src/SettingsDialog.cpp
     src/ProgramOptions.h src/ProgramOptions.cpp src/DocumentPropertiesDialog.h src/DocumentPropertiesDialog.cpp src/MainWindowSettings.cpp
     src/DwgConverter.h src/DwgConverter.cpp  # card DWG-A: the user's DWG converter (docs/commands/dwg_import.md)
+    src/SkpWorker.h src/SkpWorker.cpp  # SketchUp files in a process of their own (docs/commands/skp.md)
     src/Registry.h src/Registry.cpp
     src/WhereIs.h src/WhereIs.cpp
     src/PlaceholderIcon.h src/PlaceholderIcon.cpp
@@ -714,9 +727,12 @@ target_compile_definitions(dnurbs PRIVATE $<$<NOT:$<CONFIG:Release>>:DNURBS_SOUR
 # Card PROV (docs/legal/provenance.md): Help > About Sophicfire, and the texts it shows built in under :/legal/.
 target_sources(dnurbs PRIVATE src/AboutDialog.h src/AboutDialog.cpp)
 set(DNURBS_LEGAL_FILES NOTICE LICENSE third_party/opennurbs/LICENSE assets/fonts/OFL-NotoSansSC.txt
-    assets/fonts/OFL-IBMPlexMono.txt assets/app/DNURBS.svg third_party/three/LICENSE third_party/rapier/LICENSE)
+    assets/fonts/OFL-IBMPlexMono.txt assets/app/DNURBS.svg third_party/three/LICENSE third_party/rapier/LICENSE
+    third_party/openskp/LICENSE third_party/miniz/LICENSE)
 set_source_files_properties(third_party/three/LICENSE PROPERTIES QT_RESOURCE_ALIAS three-LICENSE.txt)  # card THREE-RENDER
 set_source_files_properties(third_party/rapier/LICENSE PROPERTIES QT_RESOURCE_ALIAS rapier-LICENSE.txt)  # card THREE-PHYS
+set_source_files_properties(third_party/openskp/LICENSE PROPERTIES QT_RESOURCE_ALIAS openskp-LICENSE.txt)  # docs/commands/skp.md
+set_source_files_properties(third_party/miniz/LICENSE PROPERTIES QT_RESOURCE_ALIAS miniz-LICENSE.txt)
 set_source_files_properties(third_party/opennurbs/LICENSE PROPERTIES QT_RESOURCE_ALIAS opennurbs-LICENSE.txt)
 set_source_files_properties(assets/fonts/OFL-NotoSansSC.txt PROPERTIES QT_RESOURCE_ALIAS OFL-NotoSansSC.txt)
 set_source_files_properties(assets/fonts/OFL-IBMPlexMono.txt PROPERTIES QT_RESOURCE_ALIAS OFL-IBMPlexMono.txt)

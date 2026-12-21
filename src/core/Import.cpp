@@ -18,6 +18,9 @@
 #include "core/Balloon.h"
 #include "core/DwgConvert.h"  // card DWG-A
 #include "core/File3dm.h"
+#include "core/Blocks.h"
+#include "core/Skp.h"
+#include "core/NamedViews.h"
 #include "core/Gltf.h"  // card 39N
 #include "core/Voxel.h"  // batch 18, voxel card: DONG VOXEL projects
 
@@ -397,6 +400,29 @@ double unitScale(ON::LengthUnitSystem from, ON::LengthUnitSystem to)
 void addDocumentObjects(Document& doc, const Document& src, const ON_Xform& xf, std::vector<ObjectId>& ids)
 {
     std::map<int, int> layers;
+    // The blocks its instances show come along under their ids (one already here is used as it is), renamed when a name is
+    // taken; the table is set once (修正 2026-12-21: they were left behind, so imported instances showed nothing).
+    if (!src.blocks().empty()) {
+        std::set<std::string> names;
+        auto same = [](std::string s) {
+            for (char& c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
+            return s;
+        };
+        for (const BlockDefinition& b : doc.blocks()) names.insert(same(b.name));
+        std::vector<BlockDefinition> table = doc.blocks();
+        const size_t before = table.size();
+        for (const BlockDefinition& b : src.blocks()) {
+            if (doc.block(b.id)) continue;
+            BlockDefinition copy = b;
+            for (int k = 2; !names.insert(same(copy.name)).second; ++k) copy.name = b.name + (k < 10 ? " 0" : " ") + std::to_string(k);
+            for (BlockMember& m : copy.members) {
+                m.object.layer = mergedLayer(doc, src, m.object.layer, layers);
+                m.object.linetype = -1;  // the file's linetype table is not brought along
+            }
+            table.push_back(std::move(copy));
+        }
+        if (table.size() > before) doc.setBlocks(std::move(table));
+    }
     // Groups read together become new groups of this model.
     std::map<int, GroupRef> groups;
     for (const Object& o : src.objects()) {
@@ -478,13 +504,32 @@ bool importFile(Document& doc, const std::string& path, const ON_Xform& place, s
     const bool isJson = endsWith(path, ".json");
     const bool isGltf = endsWith(path, ".glb") || endsWith(path, ".gltf");  // card 39N
     const bool isDrawing = endsWith(path, ".dxf") || endsWith(path, ".dwg");  // card DWG-A (docs/commands/dwg_import.md)
-    if (only3dm ? !is3dm : !(is3dm || isStl || isObj || isJson || isGltf || isDrawing)) {
+    const bool isSkp = endsWith(path, ".skp");  // docs/commands/skp.md
+    if (only3dm ? !is3dm : !(is3dm || isStl || isObj || isJson || isGltf || isDrawing || isSkp)) {
         report = only3dm ? "Insert reads .3dm files."
-                         : "Import reads .3dm, .dxf, .dwg (through a converter you install), .stl, .obj, .glb / .gltf, and DONG "
+                         : "Import reads .3dm, .skp (SketchUp), .dxf, .dwg (through a converter you install), .stl, .obj, .glb / .gltf, and DONG "
                            "VOXEL, DONG BALLOON LAB or DONG WEINKLE .json files.";
         return false;
     }
     if (isGltf) return importGltf(doc, path, place, ids, report);
+    if (isSkp) {
+        Document src;
+        if (!loadSkp(src, path, doc.units(), report)) return false;
+        addDocumentObjects(doc, src, place, ids);
+        // Its scenes as named views, beside the model's own (a name taken gets a number).
+        if (!src.namedViews().empty()) {
+            auto views = doc.namedViews();
+            for (NamedView v : src.namedViews()) {
+                const std::string name = v.name;
+                for (int k = 2; namedViewIndex(views, v.name) >= 0; ++k) v.name = name + " " + std::to_string(k);
+                v.view.m_name = ON_wString(v.name.c_str());
+                views.push_back(std::move(v));
+            }
+            doc.setNamedViews(std::move(views));
+        }
+        report = "Imported " + report;
+        return !ids.empty();
+    }
     if (isDrawing) {
         DxfOptions o;
         o.place = place;

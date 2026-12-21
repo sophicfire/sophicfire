@@ -50,6 +50,7 @@
 #include "core/DwgConvert.h"  // card DWG-A
 #include "core/FileOps.h"
 #include "DwgConverter.h"
+#include "core/Skp.h"
 #include <QPointer>
 #include <thread>
 #include <QDesktopServices>
@@ -2318,7 +2319,7 @@ void MainWindow::exportObjects(const std::vector<dn::ObjectId>& ids, const QStri
     }
     QString filter;
     const QString path = QFileDialog::getSaveFileName(this, qtr(title), QString(),
-                                                      QStringLiteral("STL (*.stl);;OBJ (*.obj);;glTF binary (*.glb);;glTF (*.gltf);;USD (*.usda);;USDZ (*.usdz)"),
+                                                      QStringLiteral("STL (*.stl);;OBJ (*.obj);;SketchUp (*.skp);;glTF binary (*.glb);;glTF (*.gltf);;USD (*.usda);;USDZ (*.usdz)"),
                                                       &filter);  // i18n: not shown
     if (path.isEmpty()) return;
     QString file = path;
@@ -2330,6 +2331,16 @@ void MainWindow::exportObjects(const std::vector<dn::ObjectId>& ids, const QStri
             say(QString::fromStdString(dn::exportScene(m_doc, ids, file.toStdString()).report));
             return;
         }
+    // docs/commands/skp.md: SketchUp, written in a process of its own (a big model takes a while).
+    if (file.endsWith(u".skp", Qt::CaseInsensitive) || (!file.contains(u'.') && filter.contains(u".skp"))) {
+        if (!file.endsWith(u".skp", Qt::CaseInsensitive)) file += QStringLiteral(".skp");
+        std::string answer;
+        QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+        dn::exportFile(m_doc, ids, file.toStdString(), 1, answer);
+        QGuiApplication::restoreOverrideCursor();
+        say(QString::fromStdString(answer));
+        return;
+    }
     if (!file.endsWith(u".stl", Qt::CaseInsensitive) && !file.endsWith(u".obj", Qt::CaseInsensitive))
         file += filter.startsWith(u"OBJ") ? QStringLiteral(".obj") : QStringLiteral(".stl");
     std::string report;
@@ -2983,7 +2994,7 @@ bool MainWindow::openFile(const QString& path)
 {
     {
         const QString suffix = QFileInfo(path).suffix().toLower();
-        if (suffix == u"dxf" || suffix == u"dwg") return openDrawing(path);  // card DWG-A
+        if (suffix == u"dxf" || suffix == u"dwg" || suffix == u"skp") return openDrawing(path);  // card DWG-A
     }
     std::string error;
     int skipped = 0, invalid = 0;
@@ -3051,7 +3062,11 @@ bool MainWindow::openDrawing(const QString& path)
     bool noConverter = false;
     dn::DxfOptions o;
     o.open = true;
-    const bool ok = dn::importDrawing(drawing, path.toStdString(), o, ids, report, &noConverter);
+    const bool sketchup = path.endsWith(u".skp", Qt::CaseInsensitive);  // docs/commands/skp.md
+    if (sketchup) QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+    const bool ok = sketchup ? dn::loadSkp(drawing, path.toStdString(), ON::LengthUnitSystem::None, report)
+                             : dn::importDrawing(drawing, path.toStdString(), o, ids, report, &noConverter);
+    if (sketchup) QGuiApplication::restoreOverrideCursor();
     if (!ok) {
         if (noConverter && !headless()) showNoDwgConverter();
         if (noConverter) say(QString::fromStdString(report));
@@ -3076,7 +3091,8 @@ bool MainWindow::openDrawing(const QString& path)
     restoreViewportCameras();
     runZoom(QStringLiteral("view.zoom.zoom_extents_all"));
     say(QString::fromStdString(report));
-    say(qtr("Opened %1 as a new model: Save keeps it as a .3dm (the drawing itself is not changed).").arg(QFileInfo(path).fileName()));
+    say((sketchup ? qtr("Opened %1 as a new model: Save keeps it as a .3dm; Export writes a .skp (the SketchUp file itself is not changed).")
+                  : qtr("Opened %1 as a new model: Save keeps it as a .3dm (the drawing itself is not changed).")).arg(QFileInfo(path).fileName()));
     return true;
 }
 
@@ -3242,7 +3258,7 @@ bool MainWindow::runFileCommand(const QString& name)
     } else if (n == u"open") {
         const QString path = QFileDialog::getOpenFileName(  // card document_settings: Settings > Files > Open from
             this, qtr("Open"), m_path.isEmpty() && !dn::options::openFolder().isEmpty() ? dn::options::openFolder() : QFileInfo(m_path).path(),
-            qtr("Models and drawings (*.3dm *.dxf *.dwg);;3DM Models (*.3dm);;DXF and DWG drawings (*.dxf *.dwg)"));  // card DWG-A
+            qtr("Models and drawings (*.3dm *.skp *.dxf *.dwg);;3DM Models (*.3dm);;SketchUp (*.skp);;DXF and DWG drawings (*.dxf *.dwg)"));  // card DWG-A
         if (path.isEmpty()) return true;
         if (path.endsWith(QStringLiteral(".dwg"), Qt::CaseInsensitive) && !dn::dwg::available()) {  // card DWG-A
             showNoDwgConverter();
@@ -3287,7 +3303,7 @@ bool MainWindow::runMoreFileCommands(const QString& n)
         const QString path = QFileDialog::getOpenFileName(
             this, insert ? qtr("Insert") : qtr("Import"), QFileInfo(m_path).path(),
             insert ? qtr("3DM Models (*.3dm)")
-                   : qtr("Models, drawings and meshes (*.3dm *.dxf *.dwg *.stl *.obj *.json);;3DM Models (*.3dm);;DXF and DWG drawings (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;DONG VOXEL and DONG BALLOON LAB (*.json)"));  // batch 18: .json (voxel.md, balloon.md); card DWG-A: .dxf, .dwg
+                   : qtr("Models, drawings and meshes (*.3dm *.skp *.dxf *.dwg *.stl *.obj *.json);;3DM Models (*.3dm);;SketchUp (*.skp);;DXF and DWG drawings (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;DONG VOXEL and DONG BALLOON LAB (*.json)"));  // batch 18: .json (voxel.md, balloon.md); card DWG-A: .dxf, .dwg
         if (path.isEmpty()) return true;
         if (!insert && path.endsWith(QStringLiteral(".dwg"), Qt::CaseInsensitive) && !dn::dwg::available()) {  // card DWG-A
             showNoDwgConverter();

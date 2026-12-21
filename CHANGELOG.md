@@ -7,6 +7,42 @@ Each stable release of Sophicfire has a section here, in Chinese and English; th
 `tools/release/notes.py` (`docs/commands/release.md`). Semantic versioning: fixes raise the third number, new features
 the second, changes that break files or plug-ins the first.
 
+## 0.4.0 - 2026-12-22
+
+### 中文
+
+现在可以直接打开、导入和导出 SketchUp 的 `.skp` 文件。Mac 和 Windows 都有，电脑上不需要装 SketchUp。
+
+- **打开和导入 `.skp`：** 用 Open、Import，或者把文件拖进窗口。组件变成图块，群组还是群组，标签变成图层，场景变成命名视图，隐藏的物体仍是隐藏的。面数不多的部分可以直接用 PushPull 推拉，面很多的部分变成网格。Save 存成 `.3dm`，不会改动原来的 `.skp`。
+- **导出 `.skp`：** Export 和 ExportAll 可以选 `.skp`，SketchUp 2017 和以后的版本都能打开。曲面变成柔化过的小平面。写完会自动读回来核对。
+- **大文件：** 在单独的进程里读写，文件损坏或内存不够时，不影响正在做的模型。实测 1200 万个面的文件约 1 分钟读完。
+- **导入带图块的 `.3dm`：** 图块现在会一起进来，以前是空的。
+- **Rendered 显示模式：** Sketch 物体现在按每个面自己的颜色显示。
+- **教程：** 第 13 章“文件”加了 SketchUp 文件的说明。
+
+目前的限制：贴图只取平均颜色；尺寸、文字和剖切面不读，读完会说明漏了几个；很老的文件（SketchUp 8 一类）可能要先在 SketchUp 里另存一次；很小的模型（比如首饰）导出前先放大，小于 0.025 毫米的细节会丢。
+
+### English
+
+SketchUp's `.skp` files can now be opened, imported and exported directly, on the Mac and on Windows, without SketchUp
+on the computer.
+
+- **Open and import `.skp`:** with Open, Import, or by dragging the file into the window. Components become blocks,
+  groups stay groups, tags become layers, scenes become named views, and what is hidden stays hidden. Parts with few
+  faces can be pushed and pulled at once with PushPull; parts with very many become meshes. Save makes a `.3dm`; the
+  original `.skp` is not changed.
+- **Export `.skp`:** Export and ExportAll offer `.skp`, for SketchUp 2017 and later. Curved surfaces become small flat
+  faces with softened edges. Each file is read back and checked after it is written.
+- **Large files:** read and written in a process of their own, so a damaged file or too little memory does not touch the
+  model you are working on. Tried: a file of 12 million faces in about a minute.
+- **Importing a `.3dm` with blocks:** the blocks now come in with it; they were empty before.
+- **Rendered display mode:** Sketch objects now show each face in its own colour.
+- **Tutorials:** chapter 13 on files covers SketchUp files.
+
+Limits for now: a texture comes in as its average colour; dimensions, texts and section planes are left out, and the
+report says how many; very old files (SketchUp 8 and the like) may have to be saved again in SketchUp first; enlarge very
+small models (jewelry, for example) before exporting, as detail under 0.025 mm is lost.
+
 ## 0.3.0 - 2026-12-19
 
 ### 中文

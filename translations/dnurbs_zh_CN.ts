@@ -39560,12 +39560,16 @@ One undo step takes it back.</source>
         <translation>已把 %1 打开为新模型：保存时存成 .3dm（原图纸不变）。</translation>
     </message>
     <message>
-        <source>Models and drawings (*.3dm *.dxf *.dwg);;3DM Models (*.3dm);;DXF and DWG drawings (*.dxf *.dwg)</source>
-        <translation>模型和图纸 (*.3dm *.dxf *.dwg);;3DM 模型 (*.3dm);;DXF 和 DWG 图纸 (*.dxf *.dwg)</translation>
+        <source>Opened %1 as a new model: Save keeps it as a .3dm; Export writes a .skp (the SketchUp file itself is not changed).</source>
+        <translation>已把 %1 打开为新模型：保存时存成 .3dm，要 .skp 就用导出（原来的 SketchUp 文件不变）。</translation>
     </message>
     <message>
-        <source>Models, drawings and meshes (*.3dm *.dxf *.dwg *.stl *.obj *.json);;3DM Models (*.3dm);;DXF and DWG drawings (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;DONG VOXEL and DONG BALLOON LAB (*.json)</source>
-        <translation>模型、图纸和网格 (*.3dm *.dxf *.dwg *.stl *.obj *.json);;3DM 模型 (*.3dm);;DXF 和 DWG 图纸 (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;DONG VOXEL 和 DONG BALLOON LAB (*.json)</translation>
+        <source>Models and drawings (*.3dm *.skp *.dxf *.dwg);;3DM Models (*.3dm);;SketchUp (*.skp);;DXF and DWG drawings (*.dxf *.dwg)</source>
+        <translation>模型和图纸 (*.3dm *.skp *.dxf *.dwg);;3DM 模型 (*.3dm);;SketchUp (*.skp);;DXF 和 DWG 图纸 (*.dxf *.dwg)</translation>
+    </message>
+    <message>
+        <source>Models, drawings and meshes (*.3dm *.skp *.dxf *.dwg *.stl *.obj *.json);;3DM Models (*.3dm);;SketchUp (*.skp);;DXF and DWG drawings (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;DONG VOXEL and DONG BALLOON LAB (*.json)</source>
+        <translation>模型、图纸和网格 (*.3dm *.skp *.dxf *.dwg *.stl *.obj *.json);;3DM 模型 (*.3dm);;SketchUp (*.skp);;DXF 和 DWG 图纸 (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;DONG VOXEL 和 DONG BALLOON LAB (*.json)</translation>
     </message>
     <message>
         <source>Looked for in /Applications</source>

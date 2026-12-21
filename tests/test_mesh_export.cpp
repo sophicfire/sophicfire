@@ -262,6 +262,6 @@ TEST(meshexport_7_8_9_export_stl_obj)
     std::filesystem::remove(obj);
     // A name with another ending is refused, and the endings there are said (card 77N: glTF and USD too).
     s.type({"-Export", "/tmp/whatever.txt"});
-    CHECK(s.said.find("Export writes .stl, .obj, .glb") != std::string::npos);
+    CHECK(s.said.find("Export writes .stl, .obj, .skp") != std::string::npos);
 }
 

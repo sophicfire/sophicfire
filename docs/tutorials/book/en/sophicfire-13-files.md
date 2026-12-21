@@ -31,7 +31,7 @@ Three kinds of file. A 3dm keeps everything; a mesh file keeps only the shape, a
 The File menu: new and open at the top; then saving (Save, Save As, Save Small â€¦); then bringing other files in (Insert, Import) and sending them out (Export, Export Selected, Export glTF, Export USD); then Print.
 ::
 
-- `New` starts an empty model; `Open` opens a `.3dm` file, or a `.dxf` or `.dwg` drawing, in place of the current model.
+- `New` starts an empty model; `Open` opens a `.3dm` file, a SketchUp `.skp` file, or a `.dxf` or `.dwg` drawing, in place of the current model.
 - `Save` writes the model to its file; the first time it asks where. `SaveAs` writes it under a new name and goes on with that one. (`SaveSmall` is there for those used to it: Sophicfire's files never hold display meshes, so they are already small and it saves like `Save`.)
 - Open Recent lists the last files; Revert to Saved throws away changes since the last save.
 
@@ -39,7 +39,7 @@ The File menu: new and open at the top; then saving (Save, Save As, Save Small â
 
 ## Bringing files in
 
-`Import` reads another file's objects into the current model: `.3dm`, `.dxf`, `.dwg`, `.stl`, `.obj`. They arrive where they were and are left selected, so you can move them at once. `Insert` brings a `.3dm` in as one block, or places a block of this model:
+`Import` reads another file's objects into the current model: `.3dm`, `.skp`, `.dxf`, `.dwg`, `.stl`, `.obj`. They arrive where they were and are left selected, so you can move them at once. `Insert` brings a `.3dm` in as one block, or places a block of this model:
 
 ```
 Import /tmp/part.stl
@@ -72,7 +72,10 @@ Which format for what:
 - **OBJ**: other modelling programs. A mesh, with groups by object.
 - **glTF** (`.glb`): renderers, web pages, AR. Meshes with colours and materials, in one file.
 - **USD** (`.usda`, `.usdz`): film and animation pipelines, Apple's AR.
+- **SketchUp** (`.skp`): SketchUp 2017 and later. Flat faces stay whole, curved surfaces become small flat faces with softened edges; blocks become components, layers tags, named views scenes.
 - **3dm**: anything that reads Rhino files. Everything is kept, NURBS exact.
+
+When a `.skp` is opened or imported, its components become blocks, its tags layers and its scenes named views. Its faces are Sketch objects, so you can go on pushing and pulling them; parts with very many faces become meshes. Textured materials keep only their average colour, and dimensions, texts and section planes are left out: the command line says how many. The `.skp` itself is never changed: `Save` writes a `.3dm`, `Export` a new `.skp`.
 
 ## Printing
 
@@ -97,8 +100,8 @@ An AI client saves and exports with `save_as` and `export` (glTF or USD for whol
 
 ::recap Recap
 - `.3dm` is Sophicfire's own format: `Save`, `SaveAs`, `Open`.
-- `Import` brings in 3dm, DXF, DWG, STL and OBJ; `Insert` brings in a 3dm as a block.
-- `Export` sends out STL, OBJ, glTF and USD; `-Export` with a path skips the file window.
+- `Import` brings in 3dm, SketchUp, DXF, DWG, STL and OBJ; `Insert` brings in a 3dm as a block.
+- `Export` sends out STL, OBJ, SketchUp, glTF and USD; `-Export` with a path skips the file window.
 - `Print` prints a view or a layout, or saves it as a PDF.
 ::
 

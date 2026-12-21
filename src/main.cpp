@@ -26,6 +26,8 @@
 #include "OldName.h"
 #include "ProgramOptions.h"  // card document_settings
 #include "DwgConverter.h"
+#include "SkpWorker.h"
+#include "core/Skp.h"
 #include "MainWindow.h"
 #include "PlaceholderIcon.h"
 #include "Registry.h"
@@ -58,6 +60,19 @@ int main(int argc, char** argv)
                 if (!std::strcmp(argv[j], "--control-socket")) socket = argv[j + 1];
             return runMcpBridge(argc, argv, socket);
         }
+    // `Sophicfire --skp-worker ...` (docs/commands/skp.md): a SketchUp file read or written in a process of its own.
+    if (argc > 1 && !std::strcmp(argv[1], "--skp-worker")) {
+#ifdef Q_OS_WIN  // the words as UTF-8 (argv is in the system's code page)
+        QCoreApplication words(argc, argv);
+        std::vector<std::string> args;
+        for (const QString& a : QCoreApplication::arguments().mid(2)) args.push_back(a.toStdString());
+#else
+        const std::vector<std::string> args(argv + 2, argv + argc);
+#endif
+        std::setlocale(LC_CTYPE, "C");
+        dn::initOpenNurbs();
+        return dn::skpWorkerMain(args);
+    }
     // Viewports draw with OpenGL 4.1 core, multisampled for smooth lines, with a depth buffer.
     QSurfaceFormat format;
     format.setVersion(4, 1);
@@ -253,6 +268,7 @@ int main(int argc, char** argv)
     // the last one).
     dn::startupMark("registry and its names");
     dn::dwg::install();  // card DWG-A: a .dwg is opened through the converter the user installed (docs/commands/dwg_import.md)
+    dn::skp::install();  // SketchUp files (docs/commands/skp.md)
     MainWindow& window = *new MainWindow(registry);
     dn::startupMark("main window built");
     if (quiet) window.setAttribute(Qt::WA_DontShowOnScreen);  // rendered and grabbed, never on screen
