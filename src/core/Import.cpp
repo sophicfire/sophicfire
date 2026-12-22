@@ -22,6 +22,7 @@
 #include "core/Skp.h"
 #include "core/NamedViews.h"
 #include "core/Gltf.h"  // card 39N
+#include "core/IfcImport.h"
 #include "core/Voxel.h"  // batch 18, voxel card: DONG VOXEL projects
 
 namespace dn {
@@ -505,13 +506,15 @@ bool importFile(Document& doc, const std::string& path, const ON_Xform& place, s
     const bool isGltf = endsWith(path, ".glb") || endsWith(path, ".gltf");  // card 39N
     const bool isDrawing = endsWith(path, ".dxf") || endsWith(path, ".dwg");  // card DWG-A (docs/commands/dwg_import.md)
     const bool isSkp = endsWith(path, ".skp");  // docs/commands/skp.md
-    if (only3dm ? !is3dm : !(is3dm || isStl || isObj || isJson || isGltf || isDrawing || isSkp)) {
+    const bool isIfc = endsWith(path, ".ifc");
+    if (only3dm ? !is3dm : !(is3dm || isStl || isObj || isJson || isGltf || isDrawing || isSkp || isIfc)) {
         report = only3dm ? "Insert reads .3dm files."
-                         : "Import reads .3dm, .skp (SketchUp), .dxf, .dwg (through a converter you install), .stl, .obj, .glb / .gltf, and DONG "
+                         : "Import reads .3dm, .skp (SketchUp), .dxf, .dwg (through a converter you install), .stl, .obj, .glb / .gltf, .ifc, and DONG "
                            "VOXEL, DONG BALLOON LAB or DONG WEINKLE .json files.";
         return false;
     }
     if (isGltf) return importGltf(doc, path, place, ids, report);
+    if (isIfc) return importIfc(doc, path, place, ids, report);
     if (isSkp) {
         Document src;
         if (!loadSkp(src, path, doc.units(), report)) return false;

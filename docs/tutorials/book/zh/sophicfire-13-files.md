@@ -28,7 +28,7 @@ Sophicfire 把模型存成 `.3dm` 文件，Rhino 和许多别的程序都读这�
 ## 文件菜单
 
 ::step {lang}/sf13/file_menu.png frame natural=0.3
-文件菜单：最上面是新建和打开；然后是保存（保存、另存为、精简保存……）；再往下是把别的文件带进来（插入、导入）和送出去（导出、导出选中物件、导出 glTF、导出 USD、导出 IFC）；然后是打印。
+文件菜单：最上面是新建和打开；然后是保存（保存、另存为、精简保存……）；再往下是把别的文件带进来（插入、导入、导入 IFC）和送出去（导出、导出选中物件、导出 glTF、导出 USD、导出 IFC）；然后是打印。
 ::
 
 - `New` 新建一个空模型；`Open` 打开一个 `.3dm` 文件、一个 SketchUp 的 `.skp` 文件，或者一张 `.dxf`、`.dwg` 图纸，替换当前模型。
@@ -72,7 +72,7 @@ Import /tmp/part.stl
 - **OBJ**：其他建模软件。网格，按物体分组。
 - **glTF**（`.glb`）：渲染器、网页、AR。带颜色和材质的网格，一个文件。
 - **USD**（`.usda`、`.usdz`）：影视动画流程、苹果的 AR。
-- **IFC**（`.ifc`）：BIM。IFC4，单位跟文档走，带 Project / Site / Building / Storey，一个图块写成一个装配。
+- **IFC**（`.ifc`）：BIM。IFC4，单位跟文档走，带 Project / Site / Building / Storey，一个图块写成一个装配。`ImportIfc` 把这些构件读回成网格。
 - **SketchUp**（`.skp`）：SketchUp 2017 和以后的版本。平的面是整块的面，曲面变成边已柔化的小平面；图块成为组件，图层成为标签，命名视图成为场景。
 - **3dm**：凡是读 Rhino 文件的程序。什么都留着，NURBS 是精确的。
 
@@ -101,7 +101,7 @@ AI 客户端用 `save_as` 和 `export` 保存和导出（整个场景用 glTF �
 
 ::recap 小结
 - `.3dm` 是 Sophicfire 自己的格式：`Save`、`SaveAs`、`Open`。
-- `Import` 带进 3dm、SketchUp、DXF、DWG、STL、OBJ；`Insert` 把 3dm 当作图块带进来。
+- `Import` 带进 3dm、SketchUp、DXF、DWG、STL、OBJ、IFC；`ImportIfc` 读 IFC；`Insert` 把 3dm 当作图块带进来。
 - `Export` 送出 STL、OBJ、SketchUp、glTF、USD、IFC；`-Export` 带路径就不开文件窗口。
 - `Print` 打印一个视图或一张布局，或者存成 PDF。
 ::

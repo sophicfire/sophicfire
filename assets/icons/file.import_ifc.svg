@@ -1,0 +1,14 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- ImportIfc: a page holding a white box, a red arrow coming in from the right, and a red IFC tag -->
+  <path d="M3.5 1.8 L12.9 1.8 L16.5 5.4 L16.5 19.3 L3.5 19.3 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M12.9 1.8 V5.4 H16.5" fill="none" stroke="#17191C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.2 7.8 L10 9.7 L10 13.9 L6.2 12 Z" fill="#EEF0EE" stroke="#17191C" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M10 9.7 L13.8 7.8 L13.8 12 L10 13.9 Z" fill="#D3D6D2" stroke="#17191C" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M6.2 7.8 L10 5.9 L13.8 7.8 L10 9.7 Z" fill="#FFFFFF" stroke="#17191C" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M22.6 11.6 H19.6" fill="none" stroke="#E8472B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.2 11.6 L19.67 9.7 L19.67 13.5 Z" fill="#E8472B"/>
+  <rect x="2.6" y="15.6" width="12" height="6.4" rx="1.2" fill="#E8472B"/>
+  <text x="8.6" y="20.7" font-family="Helvetica, Arial, sans-serif" font-size="5.2" font-weight="bold" text-anchor="middle" fill="#FFFFFF">IFC</text>
+</svg>

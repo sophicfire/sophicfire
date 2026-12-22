@@ -8,4 +8,4 @@ Writes the selected objects as IFC4 (`.ifc`).
 - User text `IfcName`, `IfcType` and `IfcDescription` become the product name, type and description. `IfcType` also chooses the IFC class when it names Wall, Column, Beam, Slab, Door, Window and the other building classes.
 - Surfaces and polysurfaces are meshed at Quality (Coarse, Medium, Fine). Meshes go as they are.
 
-File > Export IFC..., or type `ExportIfc` and the file's whole path. Export and ExportAll also accept a `.ifc` ending.
+File > Export IFC..., or type `ExportIfc` and the file's whole path. Export and ExportAll also accept a `.ifc` ending. ImportIfc reads such a file back as meshes.

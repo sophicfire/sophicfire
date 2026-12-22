@@ -8,7 +8,7 @@ when one call takes more than 90 s.
 - the AI row under the viewports: Form Language and Asset Library right after Architecture, Live Sync right after AI
   Render, each drawn from its own icon;
 - the new menu items exist and run their commands (Tools > Live Modeling, Tools > Pattern & Cloth, Tools > Form
-  Language..., File > Export glTF... / Export USD... / Export IFC... / Live Sync..., Edit > Save as Asset...);
+  Language..., File > Export glTF... / Export USD... / Export IFC... / Import IFC... / Live Sync..., Edit > Save as Asset...);
 - the AI row's Form Language, Asset Library and Live Sync buttons open their windows or start their command;
 - WhereIs AddModifier names the menu and the tab;
 - pictures: the Live tab, the Tools menu open on Live Modeling, the AI row.
@@ -176,8 +176,9 @@ try:
     check(any("Form Language" in (t or "") or "造型语言" in (t or "") for t in tools), "Tools > Form Language...", tools)
     filem = menu_items(menus, ["File"]) or menu_items(menus, ["文件"]) or []
     check(any("glTF" in (t or "") for t in filem) and any("USD" in (t or "") for t in filem) and
-          any("IFC" in (t or "") for t in filem) and
-          any("Live Sync" in (t or "") or "实时同步" in (t or "") for t in filem), "File > Export glTF..., Export USD..., Export IFC..., Live Sync...", filem)
+          any("Export IFC" in (t or "") or "导出 IFC" in (t or "") for t in filem) and
+          any("Import IFC" in (t or "") or "导入 IFC" in (t or "") for t in filem) and
+          any("Live Sync" in (t or "") or "实时同步" in (t or "") for t in filem), "File > Export glTF..., Export USD..., Export IFC..., Import IFC..., Live Sync...", filem)
     for path, cmd in [(["Tools", "Live Modeling", "Add Modifier"], "AddModifier"),
                       (["Tools", "Live Modeling", "Edit Cloner..."], "EditCloner"),
                       (["Tools", "Pattern & Cloth", "Seam"], "Seam"),
@@ -185,6 +186,7 @@ try:
                       (["File", "Export glTF..."], "ExportGltf"),
                       (["File", "Export USD..."], "ExportUsd"),
                       (["File", "Export IFC..."], "ExportIfc"),
+                      (["File", "Import IFC..."], "ImportIfc"),
                       (["File", "Live Sync..."], "LiveExport")]:
         r = ctl({"cmd": "menu", "path": path})
         time.sleep(0.4)

@@ -126,7 +126,7 @@ AI 怎么理解用户、怎么读参考图、怎么找资料，主要是 AI 自�
 | 建模 | 1296 个命令（NURBS 曲线、曲面、实体，SubD，网格，SDF，直接建模，雕刻、体素，首饰，草图和建筑工具），用法见 [docs/commands](docs/commands)，程序里用 `CommandHelp` 看 |
 | 节点 | 节点编辑器和播放器，1900 多种节点 |
 | 教程 | 《Sophicfire 教程》36 章（PDF：[中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-zh.pdf)、[English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-en.pdf)）、《节点教程》23 章（PDF：[中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-zh.pdf)、[English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-en.pdf)）；目录和源文件在 [docs/tutorials/book](docs/tutorials/book) |
-| 文件 | 读写 `.3dm` 和 SketchUp 的 `.skp`；导入 DXF、STL、OBJ、glTF；导出 STL、OBJ、glTF、USD、IFC |
+| 文件 | 读写 `.3dm` 和 SketchUp 的 `.skp`；导入 DXF、STL、OBJ、glTF、IFC；导出 STL、OBJ、glTF、USD、IFC |
 
 ## 下载
 

@@ -2,15 +2,18 @@
 // SPDX-License-Identifier: MPL-2.0
 // ExportIfc: IFC4 with the document's units, a full Project/Site/Building/Storey tree, a block instance as one
 // IfcElementAssembly, and IfcName / IfcType / IfcDescription user text.
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <vector>
 
 #include "core/Blocks.h"
 #include "core/Command.h"
 #include "core/Document.h"
 #include "core/IfcExport.h"
+#include "core/IfcImport.h"
 #include "testing.h"
 
 namespace {
@@ -110,4 +113,53 @@ TEST(ifc_export_units_tree_and_block)
 TEST(ifc_export_command_registered)
 {
     CHECK(dn::createCommand("ExportIfc") != nullptr);
+    CHECK(dn::createCommand("ImportIfc") != nullptr);
+}
+
+TEST(ifc_import_round_trip)
+{
+    dn::Document doc;
+    const dn::ObjectId wallId = doc.add(boxMesh(P(0, 0, 0), P(1000, 200, 3000)));
+    doc.setObjectName(wallId, "Wall A");
+    doc.setObjectUserStrings(wallId, {{"IfcName", "Wall A"}, {"IfcType", "Wall"}, {"IfcDescription", "north wall"}});
+    const std::string path = tmp("round.ifc");
+    std::string report;
+    CHECK(dn::exportIfc(doc, {wallId}, path, 1, report));
+
+    dn::Document back;
+    std::vector<dn::ObjectId> ids;
+    CHECK(dn::importIfc(back, path, ON_Xform::IdentityTransformation, ids, report));
+    CHECK(ids.size() == 1);
+    const dn::Object* o = ids.empty() ? nullptr : back.find(ids[0]);
+    CHECK(o && o->name == "Wall A");
+    bool type = false, desc = false;
+    if (o)
+        for (const auto& [k, v] : o->userStrings) {
+            if (k == "IfcType" && v == "Wall") type = true;
+            if (k == "IfcDescription" && v == "north wall") desc = true;
+        }
+    CHECK(type && desc);
+    const ON_Mesh* mesh = o ? ON_Mesh::Cast(o->geometry.get()) : nullptr;
+    CHECK(mesh && mesh->FaceCount() > 0);
+    if (mesh) {
+        const ON_BoundingBox box = mesh->BoundingBox();
+        CHECK(std::abs(box.m_max.x - 1000) < 1e-3 && std::abs(box.m_max.y - 200) < 1e-3 && std::abs(box.m_max.z - 3000) < 1e-3);
+    }
+    CHECK(report.find("MILLI.METRE") != std::string::npos);
+
+    doc.setUnits(ON::LengthUnitSystem::Meters);
+    const std::string metres = tmp("round_m.ifc");
+    CHECK(dn::exportIfc(doc, {wallId}, metres, 1, report));
+    dn::Document mm;
+    ids.clear();
+    CHECK(dn::importIfc(mm, metres, ON_Xform::IdentityTransformation, ids, report));
+    const dn::Object* scaled = ids.empty() ? nullptr : mm.find(ids[0]);
+    const ON_Mesh* sm = scaled ? ON_Mesh::Cast(scaled->geometry.get()) : nullptr;
+    CHECK(sm != nullptr);
+    // The metre file still holds the same numbers, now labelled metres, so a millimetre model scales them by 1000.
+    if (sm) CHECK(std::abs(sm->BoundingBox().m_max.z - 3000000) < 1.0);
+    CHECK(report.find("Scaled by 1000") != std::string::npos);
+
+    std::filesystem::remove(path);
+    std::filesystem::remove(metres);
 }

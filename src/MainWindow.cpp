@@ -3305,7 +3305,7 @@ bool MainWindow::runMoreFileCommands(const QString& n)
         const QString path = QFileDialog::getOpenFileName(
             this, insert ? qtr("Insert") : qtr("Import"), QFileInfo(m_path).path(),
             insert ? qtr("3DM Models (*.3dm)")
-                   : qtr("Models, drawings and meshes (*.3dm *.skp *.dxf *.dwg *.stl *.obj *.json);;3DM Models (*.3dm);;SketchUp (*.skp);;DXF and DWG drawings (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;DONG VOXEL and DONG BALLOON LAB (*.json)"));  // batch 18: .json (voxel.md, balloon.md); card DWG-A: .dxf, .dwg
+                   : qtr("Models, drawings and meshes (*.3dm *.skp *.dxf *.dwg *.stl *.obj *.ifc *.json);;3DM Models (*.3dm);;SketchUp (*.skp);;DXF and DWG drawings (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;IFC (*.ifc);;DONG VOXEL and DONG BALLOON LAB (*.json)"));  // batch 18: .json (voxel.md, balloon.md); card DWG-A: .dxf, .dwg
         if (path.isEmpty()) return true;
         if (!insert && path.endsWith(QStringLiteral(".dwg"), Qt::CaseInsensitive) && !dn::dwg::available()) {  // card DWG-A
             showNoDwgConverter();

@@ -122,7 +122,7 @@ private:
     Prompt prompt() const
     {
         Prompt p;
-        p.text = "File to import (.3dm, .skp, .dxf, .dwg, .stl, .obj, .glb / .gltf or a DONG BALLOON LAB .json)";
+        p.text = "File to import (.3dm, .skp, .dxf, .dwg, .stl, .obj, .glb / .gltf, .ifc or a DONG BALLOON LAB .json)";
         p.options.push_back({"AsReference", m_asReference ? "Yes" : "No"});
         const auto o = m_orient.find("orient");
         p.options.push_back({"Orient", o != m_orient.end() ? o->second : "No"});

@@ -13491,7 +13491,7 @@
     },
     {
       "name": "Import",
-      "what": "Reads a .3dm, .skp (SketchUp), .dxf, .stl, .obj, .glb (or DONG BALLOON LAB .json) file's objects into the model.",
+      "what": "Reads a .3dm, .skp (SketchUp), .dxf, .stl, .obj, .glb, .ifc (or DONG BALLOON LAB .json) file's objects into the model.",
       "select_first": false,
       "inputs": [
         "file path (text)"
@@ -13506,6 +13506,25 @@
       "example": "Import /tmp/dnurbs_guide_import.obj",
       "makes": "1 closed mesh",
       "notes": "Use an absolute path; quote it if it has spaces. Typed alone, Import opens a file window in the app; with the path after the name it reads that file. The objects come in where they were and are left selected. A SketchUp .skp comes in with its components as blocks, tags as layers and scenes as named views; its faces are Sketch objects (PushPull works on them), parts with many faces meshes; the answer says what was left out. Through MCP it is a file command that only reads a file: it needs the Full permission and then runs without asking the user. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
+    },
+    {
+      "name": "ImportIfc",
+      "what": "Reads an IFC (.ifc) file's building elements into the model as meshes. Units follow the file and are scaled to the model. The product name becomes the object's name, and IfcType and IfcDescription are kept as user text.",
+      "select_first": false,
+      "inputs": [
+        "the file's whole path ending .ifc (text; typed after the name it imports at once)"
+      ],
+      "options": [],
+      "setup": [
+        "Box 0,0,0 10,10,0 5",
+        "SelAll",
+        "ExportIfc /tmp/dnurbs_guide_import.ifc",
+        "SelAll",
+        "Delete"
+      ],
+      "example": "ImportIfc /tmp/dnurbs_guide_import.ifc",
+      "makes": "1 closed mesh",
+      "notes": "Use an absolute path; quote it if it has spaces. Typed alone, ImportIfc asks for the path. Tessellation, faceted breps, extruded profiles and mapped items are read. A boolean result comes in as its first solid, and the command line says the shape was only partly read. Project, Site, Building and Storey are not added as geometry. Through MCP it is a file command that only reads a file: it needs the Full permission. The example's file is in /tmp only so that it runs on its own: write where the user asks, never /tmp for the user's work."
     },
     {
       "name": "Export",

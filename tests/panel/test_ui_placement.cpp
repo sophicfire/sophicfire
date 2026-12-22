@@ -40,6 +40,7 @@ const QStringList kIcons = {
     QStringLiteral("tools.bake_cloner"),    QStringLiteral("tools.pattern"),        QStringLiteral("tools.seam"),
     QStringLiteral("tools.pattern_segment"), QStringLiteral("tools.arrange_pieces"), QStringLiteral("view.pattern_view"),
     QStringLiteral("file.export_gltf"),     QStringLiteral("file.export_usd"),      QStringLiteral("file.export_ifc"),
+    QStringLiteral("file.import_ifc"),
     QStringLiteral("file.live_export"),
     QStringLiteral("edit.save_as_asset"),   QStringLiteral("window.asset_library"), QStringLiteral("tools.form_style"),
     QStringLiteral("file.read_music"),  // card 64B
@@ -166,8 +167,9 @@ void uiPlacementChecks(int& checks, int& failed)
     // 2: the menus, in their places, each item running its command.
     const QStringList file = itemsOf(reg, QStringLiteral("menu.file"));
     const int ex = file.indexOf(QStringLiteral("file.export_with_origin"));
-    CHECK(ex >= 0 && file.mid(ex + 1, 4) == (QStringList{QStringLiteral("file.export_gltf"), QStringLiteral("file.export_usd"),
-                                                         QStringLiteral("file.export_ifc"), QStringLiteral("file.live_export")}));
+    CHECK(ex >= 0 && file.mid(ex + 1, 5) == (QStringList{QStringLiteral("file.export_gltf"), QStringLiteral("file.export_usd"),
+                                                         QStringLiteral("file.export_ifc"), QStringLiteral("file.import_ifc"),
+                                                         QStringLiteral("file.live_export")}));
     // Card 64B: File > Read Music... right after Import....
     CHECK(file.indexOf(QStringLiteral("file.read_music")) == file.indexOf(QStringLiteral("file.import")) + 1 && file.indexOf(QStringLiteral("file.import")) >= 0);
     // Card THREE-RENDER: Render > Render Window... first, a separator after it, shown.
@@ -209,6 +211,7 @@ void uiPlacementChecks(int& checks, int& failed)
     const QList<QPair<QString, QString>> runs = {
         {QStringLiteral("file.export_gltf"), QStringLiteral("ExportGltf")},   {QStringLiteral("file.export_usd"), QStringLiteral("ExportUsd")},
         {QStringLiteral("file.export_ifc"), QStringLiteral("ExportIfc")},
+        {QStringLiteral("file.import_ifc"), QStringLiteral("ImportIfc")},
         {QStringLiteral("file.live_export"), QStringLiteral("LiveExport")},   {QStringLiteral("edit.save_as_asset"), QStringLiteral("SaveAsAsset")},
         {QStringLiteral("tools.form_style"), QStringLiteral("FormStyle")},    {QStringLiteral("tools.add_modifier"), QStringLiteral("AddModifier")},
         {QStringLiteral("tools.bake_cloner"), QStringLiteral("BakeCloner")},  {QStringLiteral("tools.pattern"), QStringLiteral("Pattern")},

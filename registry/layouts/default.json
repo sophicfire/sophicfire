@@ -201,6 +201,10 @@
      "label": "Export IFC..."
     },
     {
+     "action": "file.import_ifc",
+     "label": "Import IFC..."
+    },
+    {
      "action": "file.live_export",
      "label": "Live Sync..."
     },

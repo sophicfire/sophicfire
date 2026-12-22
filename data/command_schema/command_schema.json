@@ -1,6 +1,6 @@
 {
  "about": "Batch 30A (docs/commands/ai_native_schema.md): each command's structure, exported by walking the command when Sophicfire was built (tools/command_schema). Generated: do not edit.",
- "count": 1298,
+ "count": 1299,
  "commands": [
   {
    "name": "Angle",
@@ -19371,7 +19371,7 @@
    "permission": "full",
    "steps": [
     {
-     "prompt": "File to import (.3dm, .skp, .dxf, .dwg, .stl, .obj, .glb / .gltf or a DONG BALLOON LAB .json)",
+     "prompt": "File to import (.3dm, .skp, .dxf, .dwg, .stl, .obj, .glb / .gltf, .ifc or a DONG BALLOON LAB .json)",
      "wants": [],
      "options": [
       "AsReference",
@@ -19409,6 +19409,26 @@
    "makes": "1 closed mesh",
    "made_in_walk": "1 closed mesh",
    "last_said": "Imported 1 mesh (24 vertices) from dnurbs_guide_import.obj."
+  },
+  {
+   "name": "ImportIfc",
+   "id": "file.import_ifc",
+   "runs": "command",
+   "selection": "none",
+   "permission": "full",
+   "steps": [
+    {
+     "prompt": "IFC file to import (its whole path, ending .ifc)",
+     "wants": [],
+     "given": "/tmp/dnurbs_guide_import.ifc"
+    }
+   ],
+   "options": [],
+   "walked_from": "guide example",
+   "walked_to_end": true,
+   "makes": "1 closed mesh",
+   "made_in_walk": "1 closed mesh",
+   "last_said": "Imported 1 object from dnurbs_guide_import.ifc (IFC, MILLI.METRE)."
   },
   {
    "name": "ImportOSM",

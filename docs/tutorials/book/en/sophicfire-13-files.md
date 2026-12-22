@@ -28,7 +28,7 @@ Three kinds of file. A 3dm keeps everything; a mesh file keeps only the shape, a
 ## The File menu
 
 ::step {lang}/sf13/file_menu.png frame natural=0.3
-The File menu: new and open at the top; then saving (Save, Save As, Save Small …); then bringing other files in (Insert, Import) and sending them out (Export, Export Selected, Export glTF, Export USD, Export IFC); then Print.
+The File menu: new and open at the top; then saving (Save, Save As, Save Small …); then bringing other files in (Insert, Import, Import IFC) and sending them out (Export, Export Selected, Export glTF, Export USD, Export IFC); then Print.
 ::
 
 - `New` starts an empty model; `Open` opens a `.3dm` file, a SketchUp `.skp` file, or a `.dxf` or `.dwg` drawing, in place of the current model.
@@ -72,7 +72,7 @@ Which format for what:
 - **OBJ**: other modelling programs. A mesh, with groups by object.
 - **glTF** (`.glb`): renderers, web pages, AR. Meshes with colours and materials, in one file.
 - **USD** (`.usda`, `.usdz`): film and animation pipelines, Apple's AR.
-- **IFC** (`.ifc`): BIM. IFC4, with the document's units, Project / Site / Building / Storey, and a block as one assembly.
+- **IFC** (`.ifc`): BIM. IFC4, with the document's units, Project / Site / Building / Storey, and a block as one assembly. `ImportIfc` reads those elements back as meshes.
 - **SketchUp** (`.skp`): SketchUp 2017 and later. Flat faces stay whole, curved surfaces become small flat faces with softened edges; blocks become components, layers tags, named views scenes.
 - **3dm**: anything that reads Rhino files. Everything is kept, NURBS exact.
 
@@ -101,7 +101,7 @@ An AI client saves and exports with `save_as` and `export` (glTF or USD for whol
 
 ::recap Recap
 - `.3dm` is Sophicfire's own format: `Save`, `SaveAs`, `Open`.
-- `Import` brings in 3dm, SketchUp, DXF, DWG, STL and OBJ; `Insert` brings in a 3dm as a block.
+- `Import` brings in 3dm, SketchUp, DXF, DWG, STL, OBJ and IFC; `ImportIfc` reads an IFC file; `Insert` brings in a 3dm as a block.
 - `Export` sends out STL, OBJ, SketchUp, glTF, USD and IFC; `-Export` with a path skips the file window.
 - `Print` prints a view or a layout, or saves it as a PDF.
 ::

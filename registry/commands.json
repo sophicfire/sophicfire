@@ -2997,6 +2997,12 @@
    "source": "menu"
   },
   {
+   "id": "file.import_ifc",
+   "name": "ImportIfc",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
    "id": "file.import_osm",
    "name": "ImportOSM",
    "status": "done",

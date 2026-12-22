@@ -1,0 +1,9 @@
+{
+ "_note": "IFC import. ImportIfc reads building elements with a readable shape as meshes, scales the file's units to the model, and keeps IfcName / IfcType / IfcDescription. File > Import IFC..., after Export IFC...",
+ "commands": [
+  {"id": "file.import_ifc", "name": "ImportIfc", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.file", "name": "ImportIfc", "label": "Import IFC...", "after": "file.export_ifc"}
+ ]
+}
