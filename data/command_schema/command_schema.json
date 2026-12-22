@@ -1,6 +1,6 @@
 {
  "about": "Batch 30A (docs/commands/ai_native_schema.md): each command's structure, exported by walking the command when Sophicfire was built (tools/command_schema). Generated: do not edit.",
- "count": 1297,
+ "count": 1298,
  "commands": [
   {
    "name": "Angle",
@@ -19305,6 +19305,42 @@
    "makes": "nothing; writes /tmp/dnurbs_guide_export.usda",
    "made_in_walk": "nothing",
    "last_said": "Exported 1 object to /tmp/dnurbs_guide_export.usda (USD text, metres, Z up): 1 mesh placed, 12 triangles, 2.7 KB, 0.00 s. SubD as control cages (catmullClark). Read back with Sophicfire's minimal .usda reader (71A): objects, boxes, triangles and names match."
+  },
+  {
+   "name": "ExportIfc",
+   "id": "file.export_ifc",
+   "runs": "command",
+   "selection": "selection or asks",
+   "permission": "full",
+   "steps": [
+    {
+     "prompt": "File to export to (its whole path, ending .ifc)",
+     "wants": [],
+     "options": [
+      "Quality"
+     ],
+     "given": "/tmp/dnurbs_guide_export.ifc"
+    }
+   ],
+   "options": [
+    {
+     "name": "Quality",
+     "kind": "choice",
+     "values": [
+      "Medium",
+      "Fine",
+      "Coarse"
+     ],
+     "default": "Medium",
+     "remembered": "this run",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example",
+   "walked_to_end": true,
+   "makes": "nothing; writes /tmp/dnurbs_guide_export.ifc",
+   "made_in_walk": "nothing",
+   "last_said": "Exported 1 object to /tmp/dnurbs_guide_export.ifc (IFC4, MILLI.METRE, 0 block assemblies, 1 types)."
   },
   {
    "name": "ExportWithOrigin",

@@ -1,0 +1,9 @@
+{
+ "_note": "IFC4 export for coordination with BIM tools. ExportIfc writes the selected objects as IFC4: document units, Project/Site/Building/Storey, a block instance as one IfcElementAssembly, IfcName / IfcType / IfcDescription user text. File > Export IFC..., after Export USD...",
+ "commands": [
+  {"id": "file.export_ifc", "name": "ExportIfc", "status": "done"}
+ ],
+ "menu_items": [
+  {"menu": "menu.file", "name": "ExportIfc", "label": "Export IFC...", "after": "file.export_usd"}
+ ]
+}

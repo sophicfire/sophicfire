@@ -197,6 +197,10 @@
      "label": "Export USD..."
     },
     {
+     "action": "file.export_ifc",
+     "label": "Export IFC..."
+    },
+    {
      "action": "file.live_export",
      "label": "Live Sync..."
     },

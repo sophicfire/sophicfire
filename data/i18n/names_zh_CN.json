@@ -1988,6 +1988,7 @@
  "Stretch map: the cloth coloured by how much it is stretched": "拉伸图：按布料拉伸了多少上色",
  "Patterns out: each piece flattened with seam allowance, notches and seam numbers": "出裁片：每片摊平，带缝份、对位记号和缝线号",
  "Export glTF...": "导出 glTF...",
+ "Export IFC...": "导出 IFC...",
  "Export USD...": "导出 USD...",
  "Live Sync...": "实时同步...",
  "Save as Asset...": "存为资产...",

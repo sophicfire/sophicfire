@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "Export.h"
 
+#include "core/IfcExport.h"
 #include "core/SceneExport.h"
 #include "core/Skp.h"
 #include "core/SubD.h"
@@ -69,9 +70,10 @@ bool exportFile(const Document& doc, const std::vector<ObjectId>& ids, const std
             report = r.report;
             return r.ok;
         }
+    if (endsWith(path, ".ifc")) return exportIfc(doc, ids, path, quality, report);
     if (endsWith(path, ".skp")) return saveSkp(doc, ids, path, quality, report);  // docs/commands/skp.md
     if (!stl && !obj) {
-        report = "Export writes .stl, .obj, .skp, .glb, .gltf, .usda and .usdz files; give the file one of those endings (a .3dm: SaveACopy "
+        report = "Export writes .stl, .obj, .skp, .ifc, .glb, .gltf, .usda and .usdz files; give the file one of those endings (a .3dm: SaveACopy "
                  "for the whole model, ExportWithOrigin for the selected objects).";
         return false;
     }

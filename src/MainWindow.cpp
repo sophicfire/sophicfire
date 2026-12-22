@@ -2319,7 +2319,7 @@ void MainWindow::exportObjects(const std::vector<dn::ObjectId>& ids, const QStri
     }
     QString filter;
     const QString path = QFileDialog::getSaveFileName(this, qtr(title), QString(),
-                                                      QStringLiteral("STL (*.stl);;OBJ (*.obj);;SketchUp (*.skp);;glTF binary (*.glb);;glTF (*.gltf);;USD (*.usda);;USDZ (*.usdz)"),
+                                                      QStringLiteral("STL (*.stl);;OBJ (*.obj);;SketchUp (*.skp);;IFC (*.ifc);;glTF binary (*.glb);;glTF (*.gltf);;USD (*.usda);;USDZ (*.usdz)"),
                                                       &filter);  // i18n: not shown
     if (path.isEmpty()) return;
     QString file = path;
@@ -2332,8 +2332,10 @@ void MainWindow::exportObjects(const std::vector<dn::ObjectId>& ids, const QStri
             return;
         }
     // docs/commands/skp.md: SketchUp, written in a process of its own (a big model takes a while).
-    if (file.endsWith(u".skp", Qt::CaseInsensitive) || (!file.contains(u'.') && filter.contains(u".skp"))) {
-        if (!file.endsWith(u".skp", Qt::CaseInsensitive)) file += QStringLiteral(".skp");
+    // IFC4 (ExportIfc): units, the spatial tree and block assemblies, through exportFile.
+    if (file.endsWith(u".skp", Qt::CaseInsensitive) || file.endsWith(u".ifc", Qt::CaseInsensitive) ||
+        (!file.contains(u'.') && (filter.contains(u".skp") || filter.contains(u".ifc")))) {
+        if (!file.contains(u'.')) file += filter.contains(u".ifc") ? QStringLiteral(".ifc") : QStringLiteral(".skp");
         std::string answer;
         QGuiApplication::setOverrideCursor(Qt::WaitCursor);
         dn::exportFile(m_doc, ids, file.toStdString(), 1, answer);

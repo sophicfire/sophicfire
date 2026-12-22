@@ -387,7 +387,7 @@ private:
     static Prompt prompt()
     {
         Prompt p;
-        p.text = "File name to export everything shown to (.stl, .obj, .skp, .glb, .gltf, .usda or .usdz)";
+        p.text = "File name to export everything shown to (.stl, .obj, .skp, .ifc, .glb, .gltf, .usda or .usdz)";
         return p;
     }
     static Step run(CommandContext& ctx, const std::string& path)

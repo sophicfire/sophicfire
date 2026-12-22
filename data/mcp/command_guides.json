@@ -13610,6 +13610,33 @@
       "notes": "Options go before the path on one line (ExportUsd SubD=Mesh Curves=Yes /folder/a.usda). Unreal opens the .usda with its USD Stage; Blender with File > Import > Universal Scene Description. Not an undo step. Through MCP use the export tool (op=usd): it needs the Full permission and the user is asked once. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
     },
     {
+      "name": "ExportIfc",
+      "what": "Writes the selected objects as IFC4 (.ifc). Units follow the document. The spatial tree is Project, Site, Building, Storey. A block instance is one IfcElementAssembly. User text IfcName, IfcType and IfcDescription become the product name, type and description.",
+      "select_first": true,
+      "inputs": [
+        "objects (selected, or select then Enter)",
+        "the file's whole path ending .ifc (text; typed after the name it exports at once)"
+      ],
+      "options": [
+        {
+          "name": "Quality",
+          "values": [
+            "Coarse",
+            "Medium",
+            "Fine"
+          ],
+          "default": "Medium (remembered)"
+        }
+      ],
+      "setup": [
+        "Box 0,0,0 10,10,0 5"
+      ],
+      "select": "all",
+      "example": "ExportIfc /tmp/dnurbs_guide_export.ifc",
+      "makes": "nothing; writes /tmp/dnurbs_guide_export.ifc",
+      "notes": "Surfaces and polysurfaces are meshed at Quality; meshes go as they are. Hidden objects and objects on layers that are off are left out. Not an undo step. Through MCP it is a file command: it needs the Full permission. The example file is in /tmp only so that it runs on its own: write where the user asks, never /tmp for the user's work."
+    },
+    {
       "name": "ExportWithOrigin",
       "what": "Exports the selected objects moved so that a base point is at the file's origin; the model stays where it is.",
       "select_first": true,
