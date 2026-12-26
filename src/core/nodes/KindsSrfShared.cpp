@@ -389,7 +389,7 @@ std::vector<std::unique_ptr<ON_Brep>> splitWithCurves(const ON_Brep& b, const st
     }
     std::vector<std::unique_ptr<ON_Brep>> out;
     if (dn::interrupted()) return out;
-    BrepPieces pieces = splitAlong(b, cuts, tol);
+    BrepPieces pieces = splitAlong(b, cuts, tol, true);  // curves a user gives: broken where they touch the border too
     if (dn::interrupted()) return out;
     warning = pieces.warning;
     if (!pieces.whole || pieces.regions <= 1) {

@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <cstdio>
 #include <limits>
 #include <mutex>
 #include <queue>
@@ -724,6 +725,7 @@ const std::vector<std::string>& checkNames()
     static const std::vector<std::string> n = {"valid", "closed", "volume", "area", "box", "clearance", "wall", "expect", "printable", "symmetry", "capacity", "openings",
                                                   // batch 34A: surface quality
                                                   "continuity", "curvature", "fairness", "reflection", "draft", "deviation",
+                                                  "volume_diff",  // card SCULPT-AI-D
                                                   "building",  // card 35C
                                                   "curved",    // card 59E-2
                                                   "style_fit",  // card 61A
@@ -1362,7 +1364,16 @@ Info runChecks(const Document& doc, const CheckRequest& req)
             out.add(std::move(r), pass, "deviation from the points: max " + fmt(worst));
         }
     }
-    if (want.count("deviation") && req.referencePoints.empty() && (!req.fitWay.empty() || req.halfAxis >= 0 || !req.regions.empty())) {
+    // Card SCULPT-AI-D: ids given with nothing to compare them with (no against, not a pair of ids), in a model that has
+    // references: measured against the references, as way="both" does.
+    bool againstReferences = false;
+    if (want.count("deviation") && req.referencePoints.empty() && others.empty() && !req.together && !req.ids.empty() && objs.size() != 2) {
+        bool allOurs = true;
+        for (const Object* a : objs) allOurs = allOurs && !a->reference;
+        if (allOurs)
+            for (const Object& o : doc.objects()) againstReferences = againstReferences || (o.reference && o.geometry);
+    }
+    if (want.count("deviation") && req.referencePoints.empty() && (!req.fitWay.empty() || req.halfAxis >= 0 || !req.regions.empty() || againstReferences)) {
         // Card FIT-C (core/FitDeviation.h): deviation for fitting: one way or both, mean / p95 / max, per region, a half.
         FitDeviationRequest fr;
         for (const Object* a : objs)
@@ -1403,10 +1414,36 @@ Info runChecks(const Document& doc, const CheckRequest& req)
             m.set("max_at", Info::of(s.maxAt));
             m.set("nearest_there", Info::of(s.nearest));
             m.set("samples", Info::of(s.n));
+            // Card SCULPT-AI-D: the sides: where the ids have too much (they lie outside the reference) and too little.
+            if (s.sided) {
+                m.set("signed_mean", Info::of(s.signedMean));
+                auto side = [&](double share, double mean, double max, const ON_3dPoint& at, const ON_3dPoint& there) {
+                    Info x = Info::mapOf();
+                    x.set("share", Info::of(share));
+                    if (share > 0) {
+                        x.set("mean", Info::of(mean));
+                        x.set("max", Info::of(max));
+                        x.set("max_at", Info::of(at));
+                        x.set("nearest_there", Info::of(there));
+                    }
+                    return x;
+                };
+                m.set("too_much", side(s.moreShare, s.moreMean, s.moreMax, s.moreMaxAt, s.moreNearest));
+                m.set("too_little", side(s.lessShare, s.lessMean, s.lessMax, s.lessMaxAt, s.lessNearest));
+            }
             return m;
         };
+        auto percent = [](double share) { return std::to_string(int(std::lround(100 * share))) + "%"; };
         auto line = [&](const FitStats& s) {
-            return s.done ? "mean " + fmt(s.mean) + ", p95 " + fmt(s.p95) + ", max " + fmt(s.max) + " at " + fmt(s.maxAt) : std::string("nothing there");
+            if (!s.done) return std::string("nothing there");
+            std::string t = "mean " + fmt(s.mean) + ", p95 " + fmt(s.p95) + ", max " + fmt(s.max) + " at " + fmt(s.maxAt);
+            if (s.sided) {
+                t += "; too much (the ids outside the reference) over " + percent(s.moreShare);
+                if (s.moreShare > 0) t += ": mean " + fmt(s.moreMean) + ", max " + fmt(s.moreMax) + " at " + fmt(s.moreMaxAt);
+                t += "; too little (inside it) over " + percent(s.lessShare);
+                if (s.lessShare > 0) t += ": mean " + fmt(s.lessMean) + ", max " + fmt(s.lessMax) + " at " + fmt(s.lessMaxAt);
+            }
+            return t;
         };
         std::string summary;
         double worst = 0;
@@ -1429,6 +1466,12 @@ Info runChecks(const Document& doc, const CheckRequest& req)
                 }
                 m.set("regions", Info::listOf(regs));
             }
+            if (!fw.sidesBy.empty())
+                m.set("sides_by", Info::of(fw.sidesBy == "winding"
+                                               ? std::string(w) == "to" ? "each point of the ids is outside the reference or inside it (a closed surface: its winding number)"
+                                                                        : "each point of the reference is inside the ids or outside them (a closed surface: its winding number)"
+                                               : std::string(w) == "to" ? "the reference is an open surface: the side its normals point to counts as outside"
+                                                                        : "the ids are an open surface: the side their normals point to counts as outside"));
             r.set(std::string(w) == "to" ? "ids_to_against" : "against_to_ids", std::move(m));
         }
         std::sort(ranked.begin(), ranked.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
@@ -1467,7 +1510,8 @@ Info runChecks(const Document& doc, const CheckRequest& req)
         } else if (objs.size() == 2) {
             pairs.push_back({objs[0], objs[1]});
         } else {
-            return error("deviation: give against (the object to compare with), or exactly two ids.");
+            return error("deviation: give against (the object to compare with), or exactly two ids; ids alone are measured against the model's references "
+                         "(SetReference marks one), and this model has none.");
         }
         struct Way {
             double max = 0, sum = 0;
@@ -1620,7 +1664,8 @@ Info runChecks(const Document& doc, const CheckRequest& req)
             r.set("accuracy", Info::of("points spread over each (about 4000) measured to the other's mesh, the farthest 24 made exact on a "
                                        "curve or surface; within about " + fmt(std::max(ab.accuracy, ba.accuracy)) +
                                        std::string(cloudA || cloudB ? "; a point cloud is measured from its points to the other object"
-                                                                    : "; both ways (max is the larger)")));
+                                                                    : "; both ways (max is the larger); way=\"both\" gives each way apart and the sides "
+                                                                      "(where the ids have too much, outside the reference, and too little)")));
             std::string summary = "max deviation " + fmt(worst.max) + " at " + fmt(worst.at) + " (nearest there " + fmt(worst.there) + "), mean " + fmt(mean);
             bool pass = true;
             if (req.maxDeviation) {
@@ -1630,6 +1675,83 @@ Info runChecks(const Document& doc, const CheckRequest& req)
             }
             r.set("summary", Info::of(summary));
             out.add(std::move(r), pass, "deviation, " + std::to_string(a->id) + " to " + std::to_string(b->id) + ": " + summary);
+        }
+    }
+
+    // Card SCULPT-AI-D (core/FitDeviation.h): the ids against the reference by volume, on a grid of cells.
+    if (want.count("volume_diff")) {
+        VolumeDiffRequest vr;
+        for (const Object* a : objs)
+            if (std::find(others.begin(), others.end(), a) == others.end()) vr.ours.push_back(a->id);
+        for (const Object* b : others) vr.reference.push_back(b->id);
+        std::string refSaid;
+        if (vr.reference.empty()) {  // none given: the model's references
+            for (const Object& o : doc.objects())
+                if (o.reference && o.geometry && std::find(vr.ours.begin(), vr.ours.end(), o.id) == vr.ours.end()) vr.reference.push_back(o.id);
+            refSaid = " (against: the model's references)";
+        }
+        if (vr.reference.empty()) return error("volume_diff: give against (the reference), or mark it with SetReference.");
+        if (vr.ours.empty()) return error("volume_diff: the ids are all in against.");
+        if (req.cell) {
+            if (!(*req.cell > 0)) return error("volume_diff: cell is the cells' size, more than 0.");
+            vr.cell = *req.cell;
+        }
+        const VolumeDiffResult vd = measureVolumeDiff(doc, vr);
+        if (!vd.why.empty() && vd.cell <= 0) return error("volume_diff: " + vd.why + ".");
+        Info r = Info::mapOf();
+        r.set("check", Info::of("volume_diff"));
+        std::vector<Info> la, lb;
+        for (ObjectId id : vr.ours) la.push_back(Info::of(double(id)));
+        for (ObjectId id : vr.reference) lb.push_back(Info::of(double(id)));
+        r.set("ids", Info::listOf(la));
+        r.set("against", Info::listOf(lb));
+        r.set("cell", Info::of(vd.cell));
+        r.set("ids_volume", Info::of(vd.ours));
+        r.set("against_volume", Info::of(vd.reference));
+        if (!vd.why.empty()) {
+            r.set("summary", Info::of("not measured: " + vd.why + refSaid));
+            out.add(std::move(r), false, "volume_diff: " + vd.why);
+        } else {
+            auto share = [&](double v) { return vd.reference > 0 ? v / vd.reference : 0.0; };
+            auto percent = [&](double v) {
+                char b[32];
+                std::snprintf(b, sizeof b, "%.1f%%", 100 * share(v));
+                return std::string(b);
+            };
+            r.set("common", Info::of(vd.common));
+            Info more = Info::mapOf(), less = Info::mapOf();
+            more.set("volume", Info::of(vd.more)), more.set("share_of_against", Info::of(share(vd.more))), more.set("places", Info::of(vd.moreRegions));
+            less.set("volume", Info::of(vd.less)), less.set("share_of_against", Info::of(share(vd.less))), less.set("places", Info::of(vd.lessRegions));
+            r.set("too_much", std::move(more));
+            r.set("too_little", std::move(less));
+            std::vector<Info> places;
+            std::string largest;
+            for (const VolumeDiffRegion& g : vd.regions) {
+                Info x = Info::mapOf();
+                x.set("kind", Info::of(g.more ? "too_much" : "too_little"));
+                x.set("volume", Info::of(g.volume));
+                x.set("centre", Info::of(g.centre));
+                x.set("size", Info::of(ON_3dPoint(g.size)));
+                x.set("thick", Info::of(g.thick));
+                x.set("deepest_at", Info::of(g.deepestAt));
+                places.push_back(std::move(x));
+                if (places.size() <= 3)
+                    largest += std::string(largest.empty() ? "" : "; ") + (g.more ? "too much " : "too little ") + fmt(g.volume) + " round " + fmt(g.centre) + " (size " +
+                               fmt(ON_3dPoint(g.size)) + ", up to " + fmt(g.thick) + " thick at " + fmt(g.deepestAt) + ")";
+            }
+            r.set("places", Info::listOf(places));
+            std::vector<Info> notes;
+            for (const auto& n : vd.notes) notes.push_back(Info::of(n));
+            if (!notes.empty()) r.set("notes", Info::listOf(notes));
+            r.set("accuracy", Info::of("cells of " + fmt(vd.cell) + " (" + std::to_string(vd.cellsInGrid) + " in the grid), a cell counted by its middle: volumes within about a cell's "
+                                       "thickness over the surface; a layer thinner than a cell shows as scattered cells (cell= makes them smaller). The places are cells of "
+                                       "one kind that touch, the largest 8 listed; thick: how far the deepest cell lies from the other shape's surface, plus half a cell"));
+            const std::string summary = "the ids " + fmt(vd.ours) + ", the reference " + fmt(vd.reference) + ", in common " + fmt(vd.common) + "; too much (the ids fill, the reference "
+                                        "does not) " + fmt(vd.more) + " (" + percent(vd.more) + " of the reference) in " + std::to_string(vd.moreRegions) +
+                                        (vd.moreRegions == 1 ? " place" : " places") + "; too little " + fmt(vd.less) + " (" + percent(vd.less) + ") in " +
+                                        std::to_string(vd.lessRegions) + (vd.lessRegions == 1 ? " place" : " places") + (largest.empty() ? "" : "; largest: " + largest);
+            r.set("summary", Info::of(summary + refSaid));
+            out.add(std::move(r), true, "volume_diff: " + summary);
         }
     }
 

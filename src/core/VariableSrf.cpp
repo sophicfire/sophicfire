@@ -1050,10 +1050,10 @@ std::unique_ptr<ON_Brep> variableOffset(const ON_Brep& b, const std::vector<Offs
         tol, why);
 }
 
-ConnectResult connectSurfaces(const ON_Brep& a, const ON_3dPoint& pickA, const ON_Brep& b, const ON_3dPoint& pickB, double radius,
+ConnectSurfacesResult connectSurfaces(const ON_Brep& a, const ON_3dPoint& pickA, const ON_Brep& b, const ON_3dPoint& pickB, double radius,
                               double tol)
 {
-    ConnectResult out;
+    ConnectSurfacesResult out;
     if (a.m_F.Count() != 1 || b.m_F.Count() != 1) {
         out.why = "Pick single surfaces.";
         return out;

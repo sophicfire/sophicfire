@@ -89,6 +89,15 @@ TweenSurfacesResult tweenSurfaces(const ON_Surface& a, const ON_Surface& b, int 
 // A surface from a grid of points (grid[row][column]; u along a row): through them (`through`, degree up to `degree`
 // each way), or with them as its control points. Null when the grid is too small or two points coincide.
 std::unique_ptr<ON_NurbsSurface> surfaceFromGrid(const std::vector<std::vector<ON_3dPoint>>& grid, bool through, int degree);
+// A surface through a grid of points (degree 3, as surfaceFromGrid) that closes on itself: along u when `closedU` (each
+// row's first and last point the same), along v when `closedV`. The grid is carried on round the seam before the
+// surface is found, and the surface then cut back to the grid: so it leaves and meets its seam as it runs everywhere
+// else (a surface through the grid alone ends each way as if nothing followed, a slight kink at the seam). Roadmap
+// item 10: a three.js ParametricGeometry rebuilt from its function's points. Null when it cannot be made.
+// us, vs (when given): the surface's parameter at each column and each row of the grid (grid[r][c] is the surface's
+// point at (us[c], vs[r])).
+std::unique_ptr<ON_NurbsSurface> surfaceThroughGrid(const std::vector<std::vector<ON_3dPoint>>& grid, bool closedU, bool closedV,
+                                                    std::vector<double>* us = nullptr, std::vector<double>* vs = nullptr);
 
 // --- DevLoft -------------------------------------------------------------------------------------------------------
 struct DevLoftResult {

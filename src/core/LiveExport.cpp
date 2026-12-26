@@ -319,6 +319,21 @@ LiveSyncRound LiveExport::sync(const Document& doc)
             m_tracked[id] = std::move(t);
             continue;
         }
+        // Card UVMAT: the images this object's materials name, into textures/ beside objects/ (written when it is not
+        // there, or is not the size of the file it comes from).
+        for (const auto& [imageName, from] : f.images) {
+            std::error_code iec;
+            const fs::path to = folder / "textures" / fs::u8path(imageName);
+            const auto size = fs::file_size(fs::u8path(from), iec);
+            if (iec) continue;
+            const auto have = fs::file_size(to, iec);
+            if (!iec && have == size) continue;
+            std::ifstream in(fs::u8path(from), std::ios::binary);
+            const std::string bytes((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+            fs::create_directories(to.parent_path(), iec);
+            std::string why;
+            if (!bytes.empty() && !writeFileAtomically(to.string(), bytes, why) && r.problem.empty()) r.problem = why;
+        }
         t.file = std::string(kObjects) + "/obj_" + std::to_string(id) + (m_settings.usd ? ".usda" : ".glb");
         t.name = f.name;
         t.triangles = f.triangles;

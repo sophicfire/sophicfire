@@ -261,19 +261,40 @@ MoveExpansion studs(const MoveContext& c, bool cut)
     // grille on the vessel's small top: 26 holes 19 wide 8 apart, each cutter overlapping its neighbours; the Boolean of
     // them grew past 8 GB and the run was killed).
     std::vector<Hit> hits;
-    for (const auto& [x, y] : at) {
-        ON_3dPoint p = s.box.Center();
-        p[a] = s.box.m_min[a] + x * s.side[a];
-        p[b] = s.box.m_min[b] + y * s.side[b];
-        ON_3dPoint from = p, to = p;
-        from.z = up > 0 ? s.box.m_max.z + s.maxDim() : s.box.m_min.z - s.maxDim();
-        to.z = up > 0 ? s.box.m_min.z - s.maxDim() : s.box.m_max.z + s.maxDim();
-        const auto hit = mesh.first(from, to);
-        if (!hit) {
-            ++missed;
-            continue;
+    // Where the places land: across the box's width, or (own) across the body's own width at each station.
+    auto land = [&](const std::vector<std::pair<double, double>>* own, std::vector<Hit>& out) {
+        int off = 0;
+        for (size_t i = 0; i < at.size(); ++i) {
+            const auto& [x, y] = at[i];
+            ON_3dPoint p = s.box.Center();
+            p[a] = s.box.m_min[a] + x * s.side[a];
+            p[b] = s.box.m_min[b] + y * s.side[b];
+            if (own && (*own)[i].second > (*own)[i].first) p[b] = (*own)[i].first + y * ((*own)[i].second - (*own)[i].first);
+            ON_3dPoint from = p, to = p;
+            from.z = up > 0 ? s.box.m_max.z + s.maxDim() : s.box.m_min.z - s.maxDim();
+            to.z = up > 0 ? s.box.m_min.z - s.maxDim() : s.box.m_max.z + s.maxDim();
+            const auto hit = mesh.first(from, to);
+            if (!hit) {
+                ++off;
+                continue;
+            }
+            out.push_back(*hit);
         }
-        hits.push_back(*hit);
+        return off;
+    };
+    missed = land(nullptr, hits);
+    if (missed) {
+        // Some places are off the body: the box's width is not the body's (a bent bar runs beside the box's middle line,
+        // a blob is narrow at its ends: 15 of a grille's 26 holes missed the bar). All of them are laid across the body's
+        // own width at their station instead, so the rows follow the body. With every place on the body nothing changes.
+        std::vector<double> stations;
+        for (const auto& [x, y] : at) stations.push_back(s.box.m_min[a] + x * s.side[a]);
+        const auto own = stretchesAcross(*s.brep, a, stations, b);
+        std::vector<Hit> onBody;
+        if (const int off = land(&own, onBody); off < missed) {
+            e.notes.push_back(std::to_string(missed) + " place(s) were off the body by the box's width: all laid across the body's own width at each station");
+            hits = onBody, missed = off;
+        }
     }
     if (!slot && hits.size() > 1) {
         double apart = 1e300;

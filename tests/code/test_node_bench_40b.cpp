@@ -11,6 +11,10 @@
 //            open, first compute, one value changed and computed again, save, undo one step: time and memory of each
 //   DNURBS_NODE_BENCH=long    DNB_IN=.. DNB_SLIDER=<id>:<input>:<value> DNB_N=1000
 //            the same value changed and the graph computed again N times; memory every 25 runs
+//   DNURBS_NODE_BENCH=pieces  DNB_IN=.. DNB_SLIDER=<id>:<input>:<value> DNB_N=50
+//            card NODEOPT (2026-12-23): what a pass in the editor is made of, each the mean of N: the value changed and
+//            the graph computed in place; the same on a copy of the graph with each result copied back (as the editor's
+//            computing thread does); the copy alone; the order; the fingerprints an MCP edit takes; the graph's text
 //   DNURBS_NODE_BENCH=digest  DNB_IN=<file.dnnodes> DNB_OUT=<file.txt> [DNB_MODEL=..] [DNB_SLIDER=..] [DNB_ASSETS=..]
 //            card 40F: every node's error, warnings and output trees (paths, numbers and points in full precision,
 //            geometry by its bounding box) after the first compute and again after the slider change, as text to compare
@@ -41,6 +45,7 @@
 #include "core/nodes/Json.h"
 #include "core/nodes/Lengths.h"
 #include "core/nodes/Limits.h"
+#include "core/nodes/NodeAi.h"
 #include "core/nodes/NodeFile.h"
 #include "core/nodes/NodeKinds.h"
 #include "core/nodes/ScriptNode.h"
@@ -340,6 +345,32 @@ void modeBench()
         out.set("slider", phase(double(t.nsecsElapsed()) / 1e6, &c));
         sayPhase("slider", *out.get("slider"));
         out.set("downstream", num(double(g.downstream(sl.id).size())));
+        // 2026-12-25: where the changed value's time went, and what the nodes then warned of (a graph quick the first
+        // time and slow after a change says so here).
+        std::vector<std::pair<double, NodeId>> ms;
+        for (const Node& n : g.nodes())
+            if (const NodeState* s = g.state(n.id)) ms.push_back({s->ms, n.id});
+        std::sort(ms.rbegin(), ms.rend());
+        js::Value top = js::Value::array();
+        for (size_t i = 0; i < ms.size() && i < 5; ++i) {
+            js::Value o = js::Value::object();
+            o.set("id", num(double(ms[i].second)));
+            o.set("kind", js::Value::string(g.node(ms[i].second)->kind));
+            o.set("ms", num(ms[i].first));
+            top.push(o);
+        }
+        out.set("slider_slowest", top);
+        js::Value said = js::Value::array();
+        for (const Node& n : g.nodes())
+            if (const NodeState* s = g.state(n.id); s && said.items.size() < 5) {
+                if (!s->error.empty()) said.push(js::Value::string(n.kind + ": " + s->error.substr(0, 200)));
+                for (const std::string& w : s->warnings)
+                    if (said.items.size() < 5) said.push(js::Value::string(n.kind + " (warning): " + w.substr(0, 200)));
+            }
+        out.set("slider_said", said);
+        std::printf("NODEPHASE slider_slowest %s\n", js::write(*out.get("slider_slowest")).c_str());
+        std::printf("NODEPHASE slider_said %s\n", js::write(*out.get("slider_said")).c_str());
+        std::fflush(stdout);
     }
 
     // Save.
@@ -431,6 +462,72 @@ void modeLong()
     out.set("runs", num(n));
     out.set("mean_ms", num(total / std::max(1, n)));
     out.set("series", series);
+    out.set("peak_mb", num(peakMb()));
+    Counts c = counts(g);
+    out.set("errors", num(c.errors));
+    say(out);
+}
+
+// Card NODEOPT (docs/commands/node_benchmark.md, 2026-12-23): where a pass's time goes in the editor.
+void modePieces()
+{
+    ensureCommands();
+    loadAssets();
+    setLimitsFromEnv();
+    dn::Document model;
+    std::string why;
+    if (const std::string m = env("DNB_MODEL"); !m.empty()) CHECK(dn::read3dm(model, m, &why));
+    EvalContext ctx;
+    ctx.model = &model;
+    Graph g;
+    CHECK(readGraph(readFile(env("DNB_IN")), g, &why));
+    prepareInnerKinds(g);
+    const SliderSpec sl = sliderSpec();
+    const int n = std::max(1, std::stoi(env("DNB_N", "50")));
+    {
+        Evaluator ev(g);
+        ev.runAll(ctx);
+    }
+    QElapsedTimer t;
+    auto mean = [&](auto&& work) {
+        t.restart();
+        for (int i = 0; i < n; ++i) work(i);
+        return double(t.nsecsElapsed()) / 1e6 / n;
+    };
+    js::Value out = js::Value::object();
+    out.set("nodes", num(double(g.nodes().size())));
+    out.set("links", num(double(g.links().size())));
+    out.set("runs", num(n));
+    // The value changed and what is after it computed, in the graph itself.
+    out.set("pass_ms", num(mean([&](int i) {
+        g.setValue(sl.id, sl.input, {Value::number(sl.value + (i % 7) * 0.5)});
+        Evaluator ev(g);
+        ev.runAll(ctx);
+    })));
+    // As the editor does it: a copy of the graph computed, each node's result copied back as it is done.
+    out.set("pass_on_copy_ms", num(mean([&](int i) {
+        g.setValue(sl.id, sl.input, {Value::number(sl.value + 3.5 + (i % 7) * 0.5)});
+        auto work = std::make_shared<Graph>(g);
+        Evaluator ev(*work);
+        ev.finished = [&](NodeId id, const NodeState& s) {
+            if (NodeState* mine = g.state(id)) *mine = s;
+        };
+        ev.runAll(ctx);
+    })));
+    // The copy alone (made and dropped).
+    out.set("copy_ms", num(mean([&](int) {
+        auto work = std::make_shared<Graph>(g);
+        CHECK(work->nodes().size() == g.nodes().size());
+    })));
+    out.set("order_ms", num(mean([&](int) { CHECK(g.order().size() == g.nodes().size()); })));
+    out.set("text_ms", num(mean([&](int) { CHECK(!writeGraph(g).empty()); })));
+    out.set("fingerprints_ms", num(mean([&](int) { CHECK(graphFingerprints(g).size() == g.nodes().size()); })));
+    // Changing the value alone (no compute): marking what is after it.
+    out.set("set_value_ms", num(mean([&](int i) { g.setValue(sl.id, sl.input, {Value::number(sl.value + 9 + (i % 7) * 0.5)}); })));
+    {
+        Evaluator ev(g);
+        ev.runAll(ctx);
+    }
     out.set("peak_mb", num(peakMb()));
     Counts c = counts(g);
     out.set("errors", num(c.errors));
@@ -594,6 +691,7 @@ TEST(node_bench_40b)
     else if (mode == "prepare") modePrepare();
     else if (mode == "bench") modeBench();
     else if (mode == "long") modeLong();
+    else if (mode == "pieces") modePieces();  // card NODEOPT
     else if (mode == "fuzz") modeFuzz();
     else if (mode == "digest") modeDigest();  // card 40F
     else std::printf("    unknown DNURBS_NODE_BENCH=%s\n", mode.c_str());

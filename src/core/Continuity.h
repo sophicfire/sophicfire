@@ -22,7 +22,7 @@ int continuityLevel(double distance, double angle, double curvature, const Conti
 
 // ---------------------------------------------------------------- GCon
 
-struct CurveEnd {
+struct ContinuityEnd {
     ON_3dPoint point;
     ON_3dVector out;        // unit direction leaving the meeting point along the curve
     ON_3dVector curvature;  // curvature vector (towards the centre, length 1 / radius); zero when straight there
@@ -30,7 +30,7 @@ struct CurveEnd {
 };
 
 struct CurveEndComparison {
-    CurveEnd a, b;
+    ContinuityEnd a, b;
     double distance = 0;
     double angle = 0;       // between a's direction into the meeting point and b's direction out of it (radians)
     double curvature = 0;   // |ka - kb| / max(|ka|, |kb|); 0 when both are straight

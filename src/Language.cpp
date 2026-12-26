@@ -126,8 +126,14 @@ QString platformKeys(QString s)
         {QStringLiteral("⌘"), QStringLiteral("Ctrl+")}, {QStringLiteral("⌥"), QStringLiteral("Alt+")},
         {QStringLiteral("⇧"), QStringLiteral("Shift+")}, {QStringLiteral("Cmd+"), QStringLiteral("Ctrl+")},
         {QStringLiteral("+-"), QStringLiteral("+")},
+        // Option as a key, only in the phrases that name it ("Option" is also a design option and a command's).
+        {QStringLiteral("Option-click"), QStringLiteral("Alt-click")}, {QStringLiteral("Option inverts"), QStringLiteral("Alt inverts")},
+        {QStringLiteral("(Option for"), QStringLiteral("(Alt for")}, {QStringLiteral("按住 Option"), QStringLiteral("按住 Alt")},  // i18n: as is
+        {QStringLiteral("Option 反向"), QStringLiteral("Alt 反向")},  // i18n: as is
+        {QStringLiteral("Shift or Cmd"), QStringLiteral("Shift or Ctrl")}, {QStringLiteral("Shift 或 Cmd"), QStringLiteral("Shift 或 Ctrl")},  // i18n: as is
+        {QStringLiteral("Ctrl (Cmd)"), QStringLiteral("Ctrl")}, {QStringLiteral("Ctrl（Cmd）"), QStringLiteral("Ctrl")},  // i18n: as is
     };
-    if (!s.contains(u'⌘') && !s.contains(u'⌥') && !s.contains(u'⇧') && !s.contains(u"Cmd+")) return s;
+    if (!s.contains(u'⌘') && !s.contains(u'⌥') && !s.contains(u'⇧') && !s.contains(u"Cmd") && !s.contains(u"Option")) return s;
     for (const auto& [mac, here] : names) s.replace(mac, here);
 #endif
     return s;

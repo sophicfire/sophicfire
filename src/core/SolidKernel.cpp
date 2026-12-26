@@ -6,6 +6,10 @@
 #include <atomic>
 #include <cctype>
 #include <mutex>
+#include <set>
+
+#include "core/CurveMath.h"
+#include "core/DivideCreases.h"
 
 namespace dn {
 
@@ -264,6 +268,92 @@ EdgeRoundResult roundByChains(const ON_Brep& b, const std::vector<int>& edges, d
     });
 }
 
+namespace {
+
+// 2026-12-26 (card HARD, 11_free_loft_rim). A face that folds along lines (creases: a loft through a section with a
+// corner is one face with the fold in it) cannot be moved a distance as one surface: across a fold the moved surface
+// would have to tear or cross itself. A fillet beside such a face was refused with "The radius is too large for the
+// faces' curvature here", whatever the radius (r 0.1 on a face whose tightest bend is 1.8). Divided along its folds
+// (as DivideAlongCreases does: more than a degree), every piece is smooth, and the edges are rounded across the folds'
+// ends like any chain of edges; the result keeps the faces divided, which is said.
+constexpr double kFold = ON_PI / 180.0;
+
+// How many lines the faces beside `edges` fold along.
+int foldsBeside(const ON_Brep& b, const std::vector<int>& edges)
+{
+    std::set<int> faces;
+    for (int ei : edges) {
+        if (ei < 0 || ei >= b.m_E.Count()) continue;
+        const ON_BrepEdge& e = b.m_E[ei];
+        for (int k = 0; k < e.m_ti.Count(); ++k) faces.insert(b.m_T[e.m_ti[k]].FaceIndexOf());
+    }
+    int folds = 0;
+    for (int f : faces)
+        if (f >= 0) folds += int(creasesOf(b.m_F[f], false, kFold).size());
+    return folds;
+}
+
+// The edges of `divided` that lie on one of `edges` of `b` (an edge crossed by a fold's end is in pieces now).
+std::vector<int> sameEdges(const ON_Brep& b, const std::vector<int>& edges, const ON_Brep& divided, double tol)
+{
+    std::vector<int> out;
+    for (int i = 0; i < divided.m_E.Count(); ++i) {
+        const ON_BrepEdge& e = divided.m_E[i];
+        const ON_Interval d = e.Domain();
+        for (int ei : edges) {
+            if (ei < 0 || ei >= b.m_E.Count()) continue;
+            const ON_BrepEdge& o = b.m_E[ei];
+            bool on = true;
+            for (double f : {0.0, 0.25, 0.5, 0.75, 1.0}) {
+                const ON_3dPoint p = e.PointAt(d.ParameterAt(f));
+                on = on && p.DistanceTo(o.PointAt(closestParameter(o, p))) <= 2 * tol;
+            }
+            if (on) {
+                out.push_back(i);
+                break;
+            }
+        }
+    }
+    return out;
+}
+
+thread_local bool t_dividing = false;
+
+// The edges rounded on the brep divided along its faces' folds; nothing (no brep, no failed edges) when the faces beside
+// the edges have none. `folds`: how many lines.
+EdgeRoundResult roundAcrossFolds(const ON_Brep& b, const std::vector<int>& edges, double size, bool chamfer, double tol, int& folds)
+{
+    EdgeRoundResult r;
+    folds = t_dividing ? 0 : foldsBeside(b, edges);
+    if (!folds) return r;
+    CreaseResult d = divideAlongCreases(b, false, kFold, tol);
+    if (!d.brep) {
+        r.failed = edges;
+        r.why.assign(edges.size(), d.why.empty() ? "the face could not be divided along its folds" : d.why);
+        return r;
+    }
+    const std::vector<int> now = sameEdges(b, edges, *d.brep, tol);
+    if (now.empty()) {
+        r.failed = edges;
+        r.why.assign(edges.size(), "the edges were not found again on the divided faces");
+        return r;
+    }
+    t_dividing = true;
+    EdgeRoundResult made = roundEdges(*d.brep, now, size, chamfer, tol, SolidKernel::Auto);
+    t_dividing = false;
+    if (made.brep && made.failed.empty()) {
+        made.notes.push_back("A face beside the edge" + std::string(edges.size() == 1 ? "" : "s") + " folds along " + std::to_string(folds) +
+                             (folds == 1 ? " line (a crease)" : " lines (creases)") +
+                             ": it was divided along them first, as DivideAlongCreases does, and stays divided.");
+        return made;
+    }
+    r.failed = edges;
+    r.why.assign(edges.size(), made.why.empty() ? "it could not be done on the divided faces either" : made.why[0]);
+    return r;
+}
+
+}  // namespace
+
 EdgeRoundResult roundEdges(const ON_Brep& b, const std::vector<int>& edges, double size, bool chamfer, double tol,
                            SolidKernel kernel)
 {
@@ -303,6 +393,19 @@ EdgeRoundResult roundEdges(const ON_Brep& b, const std::vector<int>& edges, doub
     EdgeRoundResult r = current(b, edges, size, chamfer, tol);
     r.fallback = fallback;
     if (kernel == SolidKernel::Auto && (!r.brep || !r.failed.empty())) {
+        // A face that folds along lines: divided along them, then again (see roundAcrossFolds).
+        int folds = 0;
+        EdgeRoundResult across = roundAcrossFolds(b, edges, size, chamfer, tol, folds);
+        if (across.brep && across.failed.empty()) return across;
+        if (folds) {
+            // Not made either way: the reason is the folds, not the radius the first try named.
+            const std::string lines = std::to_string(folds) + (folds == 1 ? " line (a crease)" : " lines (creases)");
+            r.failed = r.failed.empty() ? edges : r.failed;
+            r.why.assign(r.failed.size(), "A face beside the edge folds along " + lines + ", and the " + (chamfer ? "chamfer" : "fillet") +
+                                              " across them could not be made" + (across.why.empty() ? std::string() : " (on the faces divided along them: " + across.why[0] + ")") +
+                                              ". Make the face without the fold (a loft through smooth sections, or Rebuild), or round the edge's smooth stretches only.");
+            return r;
+        }
         // 2026-11-21: several separate chains (three collar seams on one body) that neither kernel did together, while
         // each chain alone worked, some with OCCT and one only with ours. Round them one chain at a time, each with
         // whichever kernel does it, on the result of the one before.

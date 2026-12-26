@@ -21,7 +21,7 @@ env:
 jobs:
   build:
     runs-on: windows-2022
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
@@ -32,7 +32,7 @@ jobs:
           path: |
             C:/deps/qt
             C:/deps/occt
-          key: deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-1
+          key: deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-src1
       - if: steps.deps.outputs.cache-hit != 'true'
         shell: bash
         run: |
@@ -41,15 +41,32 @@ jobs:
           curl -sSfL -o occt.zip https://github.com/Open-Cascade-SAS/OCCT/releases/download/V7_9_3/opencascade-7.9.3-vc14-64-combined.zip
           mkdir -p C:/deps/occt && 7z x -y -oC:/deps/occt occt.zip > /dev/null
           rm -rf C:/deps/occt/3rdparty-vc14-64/{ffmpeg,vtk,qt,doxygen,draco,freeimage,angle,gl2ps,tcltk,openvr}*
+          # Of that package only oneTBB and jemalloc are used; OCCT itself is compiled below.
+          find C:/deps/occt -mindepth 1 -maxdepth 1 ! -name '3rdparty*' -exec rm -rf {} +
           ls C:/deps/occt C:/deps/occt/3rdparty-vc14-64
-          find C:/deps/occt -iname 'OpenCASCADEConfig.cmake' -o -iname 'tbb12.dll' -o -iname 'jemalloc.dll' -o -iname 'LICENSE_LGPL*'
+          curl -sSfL -o occt-src.tar.gz https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V7_9_3.tar.gz
+          mkdir -p C:/occt-src && tar -xzf occt-src.tar.gz -C C:/occt-src --strip-components=1
+      # OCCT from its own unchanged source, without FreeImage, FFmpeg, OpenVR, FreeType, Tcl/Tk: its STEP and IGES readers
+      # load its display libraries (TKV3d, TKService), and those of the ready-made package cannot start without them.
+      - name: OCCT compiled (once; kept in the cache)
+        if: steps.deps.outputs.cache-hit != 'true'
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          cmake -S C:/occt-src -B C:/occt-build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=cl -DCMAKE_C_COMPILER=cl -DINSTALL_DIR=C:/deps/occt/opencascade-7.9.3 -DINSTALL_DIR_LAYOUT=Windows -D3RDPARTY_DIR=C:/deps/occt/3rdparty-vc14-64 -DBUILD_LIBRARY_TYPE=Shared -DBUILD_MODULE_FoundationClasses=OFF -DBUILD_MODULE_ModelingData=OFF -DBUILD_MODULE_ModelingAlgorithms=OFF -DBUILD_MODULE_Visualization=OFF -DBUILD_MODULE_ApplicationFramework=OFF -DBUILD_MODULE_DataExchange=OFF -DBUILD_MODULE_DETools=OFF -DBUILD_MODULE_Draw=OFF -DBUILD_DOC_Overview=OFF "-DBUILD_ADDITIONAL_TOOLKITS=TKFillet TKOffset TKBool TKPrim TKDE TKXSBase TKDESTEP TKDEIGES TKXCAF TKLCAF TKCDF" -DUSE_TBB=ON -DUSE_MMGR_TYPE=JEMALLOC -DUSE_FREETYPE=OFF -DUSE_FREEIMAGE=OFF -DUSE_FFMPEG=OFF -DUSE_OPENVR=OFF -DUSE_TK=OFF -DUSE_OPENGL=OFF -DUSE_D3D=OFF -DUSE_RAPIDJSON=OFF -DUSE_DRACO=OFF -DUSE_VTK=OFF || exit /b 1
+          cmake --build C:/occt-build > occt-build.log 2>&1 || (powershell -Command "Select-String -Path occt-build.log -Pattern 'error|FAILED' | Select-Object -First 40 | Out-String -Width 300; Get-Content occt-build.log -Tail 5" & exit /b 1)
+          cmake --install C:/occt-build > nul || exit /b 1
+          copy C:\occt-src\LICENSE_LGPL_21.txt C:\deps\occt\opencascade-7.9.3\ > nul
+          copy C:\occt-src\OCCT_LGPL_EXCEPTION.txt C:\deps\occt\opencascade-7.9.3\ > nul
+          dir /s /b C:\deps\occt\OpenCASCADEConfig.cmake C:\deps\occt\TK*.dll C:\deps\occt\tbb12.dll C:\deps\occt\jemalloc.dll || exit /b 1
+          for /f "delims=" %%i in ('dir /s /b C:\deps\occt\TKService.dll') do dumpbin /nologo /dependents "%%i"
       - if: steps.deps.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
             C:/deps/qt
             C:/deps/occt
-          key: deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-1
+          key: deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-src1
       - if: vars.REUSE_RUN == ''
         uses: actions/cache/restore@v4
         with:
@@ -185,6 +202,7 @@ jobs:
           for d in $(find C:/deps/occt -iname 'TKernel.dll' -o -iname 'tbb12.dll' -o -iname 'jemalloc.dll'); do export PATH="$(cygpath -u "$(dirname "$d")"):$PATH"; done
           for t in dcut3_coarse_preview_speed dcut4_speed dcut_13_speed_twenty_cuts dcut4_loop; do timeout 600 build/dnurbs_tests.exe $t 2>&1 | grep -aE "ms|FAIL" || true; done
           DNURBS_CUT_TIMING=1 timeout 900 build/dnurbs_occt_tests.exe occt_dcut_copies_timing 2>&1 | grep -aE "ms|FAIL|memo" || true
+          timeout 900 build/dnurbs_occt_tests.exe exchange_speed 2>&1 | grep -aE " s,|FAIL|PASS" || true  # STEP and IGES, 100 and 600 plates
       - name: Core tests
         if: "!cancelled() && vars.REUSE_RUN == ''"
         shell: bash

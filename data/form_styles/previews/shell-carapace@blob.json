@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit shell-carapace: 4 of 4 pass\n  pass pieces 4 (at least 3) - a few plates\n  pass elongation 2.02 (at most 2.2) - short and wide\n  pass upright 0.495 (at most 0.9) - low\n  pass symmetry_planes 1 (at least 1) - symmetric left and right\n",
- "seconds": 2,
+ "seconds": 1,
  "measures": {
   "elongation": 2.022,
   "flatness": 1.68,
@@ -38,7 +38,7 @@
   "pieces": 4,
   "repeat": 1,
   "slab_levels": 8,
-  "twist": 1.227,
+  "twist": 0.9532,
   "developable_share": 0.612,
   "concave_share": 0,
   "axis_aligned_share": 0.4396,

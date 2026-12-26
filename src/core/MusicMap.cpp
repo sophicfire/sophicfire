@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <map>
 #include <sstream>
@@ -599,29 +600,152 @@ bool parseSections(const std::string& text, std::vector<Section>& out, std::stri
     return true;
 }
 
-void assignRoles(std::vector<Section>& s)
+namespace {
+
+std::string two(double v)
+{
+    char buf[32];
+    std::snprintf(buf, sizeof buf, "%.2f", v);
+    return buf;
+}
+
+}  // namespace
+
+void assignRoles(std::vector<Section>& s, std::string* why)
 {
     const size_t n = s.size();
+    if (why) why->clear();
     if (n == 0) return;
-    bool hasClimax = false;
-    for (const Section& x : s) hasClimax = hasClimax || x.role == "climax";
+    bool hasClimax = false, known = true;
+    for (const Section& x : s) hasClimax = hasClimax || x.role == "climax", known = known && x.intensity >= 0;
     if (s[0].role.empty()) s[0].role = "entrance";
-    if (n == 1) return;
-    if (s[n - 1].role.empty()) s[n - 1].role = "return";
-    if (!hasClimax && n >= 3) {
-        bool known = false;
-        for (size_t i = 1; i + 1 < n; ++i) known = known || s[i].intensity >= 0;
+    if (n == 1) {
+        if (why) *why = "one section: no climax to place";
+        return;
+    }
+    if (hasClimax) {
+        if (why) *why = "the climax as given";
+    } else if (known) {
+        // The most intense section after the first (of the middle ones the later on a tie; the last only when it is
+        // above them all, so a piece that ends as intense as its middle keeps its return), when it stands a tenth above
+        // the first.
+        size_t best = 0;
+        double bestV = -1e300;
+        for (size_t i = 1; i < n; ++i) {
+            if (!s[i].role.empty()) continue;
+            if (i + 1 < n ? s[i].intensity >= bestV - 1e-12 : s[i].intensity > bestV + 1e-9) bestV = s[i].intensity, best = i;
+        }
+        const std::string first = s[0].label.empty() ? std::string("the first section") : s[0].label;
+        if (best && bestV >= 1.1 * s[0].intensity - 1e-12 && bestV > 1e-12) {
+            s[best].role = "climax";
+            if (why)
+                *why = "the climax is " + (s[best].label.empty() ? "section " + std::to_string(best + 1) : s[best].label) + ", the most intense section (" + two(bestV) +
+                       "; " + first + " opens at " + two(s[0].intensity) + ")";
+        } else if (why) {
+            double top = s[0].intensity;
+            for (const Section& x : s) top = std::max(top, x.intensity);
+            double low = top;
+            for (const Section& x : s) low = std::min(low, x.intensity);
+            if (top - low < 0.1 * std::max(top, 1e-12)) *why = "no climax: the sections are evenly intense (" + two(low) + " to " + two(top) + ")";
+            else
+                *why = "no climax: the opening " + first + " (" + two(s[0].intensity) + ") is as intense as anything after it (" + two(std::max(bestV, 0.0)) +
+                       " at most): the piece peaks where it starts";
+        }
+    } else if (n >= 3) {
         size_t best = 0;
         double bestV = -1e300;
         for (size_t i = 1; i + 1 < n; ++i) {
             if (!s[i].role.empty()) continue;
-            const double v = known ? s[i].intensity : s[i].length;
-            if (v >= bestV - 1e-12) bestV = v, best = i;
+            if (s[i].length >= bestV - 1e-12) bestV = s[i].length, best = i;
         }
         if (best) s[best].role = "climax";
+        if (why) *why = "intensities not known: the longest middle section taken as the climax";
     }
+    if (s[n - 1].role.empty()) s[n - 1].role = "return";
     for (Section& x : s)
         if (x.role.empty()) x.role = "development";
+}
+
+std::vector<SectionMeasure> measureSections(const std::vector<Ev>& ev, const std::vector<Section>& s, std::vector<std::string>* used)
+{
+    std::vector<SectionMeasure> m(s.size());
+    if (used) used->clear();
+    int lo = 128, hi = -1;
+    for (size_t i = 0; i < s.size(); ++i) {
+        const double a = s[i].start, b = s[i].start + s[i].length;
+        std::vector<int> pitches;
+        double sounding = 0, loud = 0;
+        for (const Ev& e : ev) {
+            if (e.rest()) continue;
+            const double over = std::min(e.start + e.duration, b) - std::max(e.start, a);
+            if (over > 1e-7) sounding += over, loud += over * e.velocity;
+            if (e.start >= a - 1e-7 && e.start < b - 1e-7) pitches.push_back(e.pitch);
+        }
+        m[i].notes = int(pitches.size());
+        if (s[i].length > kEps) m[i].density = double(pitches.size()) / s[i].length, m[i].texture = sounding / s[i].length;
+        m[i].loudness = sounding > kEps ? loud / sounding : 0;
+        if (!pitches.empty()) {
+            std::sort(pitches.begin(), pitches.end());
+            lo = std::min(lo, pitches.front()), hi = std::max(hi, pitches.back());
+            m[i].high = pitches[size_t(std::max(0.0, std::ceil(0.9 * double(pitches.size())) - 1))];
+        }
+    }
+    double maxDensity = 0, maxTexture = 0;
+    for (const SectionMeasure& x : m) maxDensity = std::max(maxDensity, x.density), maxTexture = std::max(maxTexture, x.texture);
+    // Each measure on 0..1; those that differ between the sections holding notes by a tenth or more count.
+    std::vector<std::vector<double>> v(4, std::vector<double>(s.size(), 0));
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (!m[i].notes) continue;
+        v[0][i] = maxDensity > kEps ? m[i].density / maxDensity : 0;
+        v[1][i] = m[i].loudness / 127.0;
+        v[2][i] = 0.5 + (double(m[i].high) - 0.5 * double(lo + hi)) / double(std::max(hi - lo, 24));
+        v[3][i] = maxTexture > kEps ? m[i].texture / maxTexture : 0;
+    }
+    static const char* const names[4] = {"density", "loudness", "register", "texture"};
+    std::vector<int> differ;
+    for (int k = 0; k < 4; ++k) {
+        double a = 1e300, b = -1e300;
+        for (size_t i = 0; i < s.size(); ++i)
+            if (m[i].notes) a = std::min(a, v[size_t(k)][i]), b = std::max(b, v[size_t(k)][i]);
+        if (b - a >= 0.1 - 1e-12) differ.push_back(k);
+    }
+    if (used)
+        for (int k : differ) used->push_back(names[k]);
+    if (differ.empty()) differ = {0, 1, 2, 3};
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (!m[i].notes) continue;
+        double sum = 0;
+        for (int k : differ) sum += v[size_t(k)][i];
+        m[i].intensity = sum / double(differ.size());
+    }
+    return m;
+}
+
+void fillIntensities(const std::vector<Ev>& ev, std::vector<Section>& s)
+{
+    bool missing = false;
+    for (const Section& x : s) missing = missing || x.intensity < 0;
+    if (!missing) return;
+    const std::vector<SectionMeasure> m = measureSections(ev, s);
+    for (size_t i = 0; i < s.size(); ++i)
+        if (s[i].intensity < 0) s[i].intensity = m[i].intensity;
+}
+
+std::vector<double> intensityScale(const std::vector<Section>& s)
+{
+    double top = 0;
+    for (const Section& x : s) {
+        if (x.intensity < 0) return {};
+        top = std::max(top, x.intensity);
+    }
+    // On 0..1 (intensities given in another unit: as shares of the largest), then by their differences: half the scale
+    // apart or more fills the range, less stays round the middle.
+    const double unit = std::max(1.0, top);
+    double lo = 1e300, hi = -1e300;
+    for (const Section& x : s) lo = std::min(lo, x.intensity / unit), hi = std::max(hi, x.intensity / unit);
+    std::vector<double> t(s.size(), 0.5);
+    for (size_t i = 0; i < s.size(); ++i) t[i] = std::clamp(0.5 + (s[i].intensity / unit - 0.5 * (lo + hi)) / std::max(hi - lo, 0.5), 0.0, 1.0);
+    return t;
 }
 
 // ---- intervals -----------------------------------------------------------------------------------------------------------

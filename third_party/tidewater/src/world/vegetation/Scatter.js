@@ -765,6 +765,33 @@ export function scatterVegetation( site, seed = 99, { region = null, keep = null
 
 	}
 
+	// (Sophicfire) a temperate site (terrain.vegClimate): no palms, bananas or large tropical leaves. Where a palm
+	// stood, one in three is a tree instead (smaller, clear of the other crowns) and where bananas stood a shrub, so
+	// the back of the beach and the valley are not left bare; the rest go.
+	if ( T.vegClimate === 'temperate' ) {
+
+		// (each from its own place, not from a running number: a box scattered again gives what the whole would)
+		const at = ( q, k ) => { const v = Math.sin( q.x * 12.9898 + q.z * 78.233 + k * 37.719 ) * 43758.5453; return v - Math.floor( v ); };
+		for ( const q of out.palms ) {
+
+			if ( at( q, 1 ) > 0.34 ) continue;
+			const s = 0.55 + at( q, 2 ) * 0.35, sy = 0.8 + at( q, 3 ) * 0.3;
+			if ( ! occT.free( q.x, q.z, 2.5 * s, 1 ) ) continue;
+			occT.add( q.x, q.z, 2.5 * s, KIND.TREE );
+			const yaw = at( q, 4 ) * TAU;
+			out.trees.push( { x: q.x, y: site.groundY( q.x, q.z, 0.6 ) - 0.15, z: q.z, s, sy, yaw, la: yaw, l: sy, H: 12.5 * s * sy, seed: at( q, 5 ) } );
+
+		}
+		for ( const q of out.bananas ) {
+
+			const s = 0.9 + at( q, 6 ) * 0.7, sy = 0.7 + at( q, 7 ) * 0.5, yaw = at( q, 8 ) * TAU;
+			out.shrubs.push( { x: q.x, y: site.groundY( q.x, q.z, 0.3 ) - 0.08 * s, z: q.z, s, sy, yaw, la: yaw, l: - sy, H: 1.6 * s * sy, seed: at( q, 9 ) } );
+
+		}
+		for ( const k of [ 'palms', 'youngPalms', 'bananas', 'monsteras', 'elephantEars', 'heliconias', 'strelitzias' ] ) out[ k ] = [];
+
+	}
+
 	if ( R ) for ( const k of Object.keys( kept ) ) out[ k ] = kept[ k ].concat( out[ k ].filter( inR ) );
 	_scatterRegion = null;
 	return out;

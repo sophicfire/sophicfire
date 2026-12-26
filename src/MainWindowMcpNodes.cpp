@@ -21,6 +21,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QRegularExpression>
@@ -108,6 +109,7 @@ const QStringList& modelingOps()
                                     QStringLiteral("asset"), QStringLiteral("assetupdate"),  // card 44F: a My Node with parameters, a newer version
                                     QStringLiteral("reroute"), QStringLiteral("dissolve"),  // card 44F: wire dots
                                     QStringLiteral("save_tool"),  // card 71F: the graph saved as a tool (a command)
+                                    QStringLiteral("tool_inputs"),  // card TOOL-IF: what a tool of this graph can take and report
                                     QStringLiteral("loop_storyboard"),  // card 72B: a loop's kept rounds as storyboard frames
                                     QStringLiteral("loop_round"),  // card 77J: which round a loop's inside shows
                                     QStringLiteral("ui"),  // card 72A: the graph's own window
@@ -341,12 +343,22 @@ bool MainWindow::mcpAsk(const QString& title, const QString& question, const QSt
         m_mcpAskTimedOut = 0;
         return headlessAllows(said, detail);
     }
+    if (mcpAskBox(title, question, detail, said, QString()) != 1) return false;
+    say(qtr("[AI] allowed by the user: %1").arg(said));
+    return true;
+}
+
+int MainWindow::mcpAskBox(const QString& title, const QString& question, const QString& detail, const QString& said, const QString& thirdButton)
+{
     // The client waits while the user decides (as for file commands).
     m_mcpAsking = true;
     QMessageBox box(QMessageBox::Question, title, question, QMessageBox::Yes | QMessageBox::No, this);
     box.setDefaultButton(QMessageBox::No);
     box.setInformativeText(detail);  // the code or the file, in plain type under the question
     box.setObjectName(QStringLiteral("mcpAsk"));
+    // 2026-12-24: a third answer (mcpAskWrite: "Yes, and new files in this folder").
+    QAbstractButton* third = thirdButton.isEmpty() ? nullptr : box.addButton(thirdButton, QMessageBox::YesRole);
+    if (third) third->setObjectName(QStringLiteral("mcpAskFolder"));
     // A DNURBS window, not the system's alert: the same for the user, and its buttons can be pressed through the control
     // channel in tests (a native alert's are not the widgets the channel sees).
     box.setOption(QMessageBox::Option::DontUseNativeDialog);
@@ -371,10 +383,84 @@ bool MainWindow::mcpAsk(const QString& title, const QString& question, const QSt
             break;
         }
     }
-    const bool yes = box.clickedButton() && box.standardButton(box.clickedButton()) == QMessageBox::Yes;
     m_mcpAsking = false;
-    if (!yes) return false;
-    say(qtr("[AI] allowed by the user: %1").arg(said));
+    if (!box.clickedButton()) return 0;
+    if (third && box.clickedButton() == third) return 2;
+    return box.standardButton(box.clickedButton()) == QMessageBox::Yes ? 1 : 0;
+}
+
+bool MainWindow::mcpWriteFree(const QStringList& paths) const
+{
+    if (headless() || paths.isEmpty() || m_mcpWriteFolders.isEmpty()) return false;
+    for (const QString& p : paths) {
+        const QString c = canonicalFile(p);
+        if (QFileInfo(c).isDir()) return false;
+        bool in = false;
+        for (const QString& f : m_mcpWriteFolders) in = in || c.startsWith(f.endsWith(QLatin1Char('/')) ? f : f + QLatin1Char('/'));
+        if (!in || (QFileInfo::exists(c) && !m_mcpWrittenFiles.contains(c))) return false;
+    }
+    return true;
+}
+
+bool MainWindow::mcpAskWrite(const QString& title, const QString& question, const QString& detail, const QString& said, QStringList paths)
+{
+    m_mcpWriteNote.clear();
+    if (headless()) return mcpAsk(title, question, detail, said);  // card 60D: the folders it was started with decide
+    if (paths.isEmpty()) paths = askedPaths(said, detail);
+    QStringList files, folders;
+    for (const QString& p : paths) {
+        const QString c = canonicalFile(p);
+        if (QFileInfo(c).isDir()) {  // a folder written into (many files): asked about each time
+            files.clear();
+            break;
+        }
+        files << c;
+        const QString dir = QFileInfo(c).absolutePath();
+        if (!folders.contains(dir)) folders << dir;
+    }
+    if (files.isEmpty()) return mcpAsk(title, question, detail, said);  // no whole path to go by
+    auto inAllowed = [&](const QString& c) {
+        for (const QString& f : m_mcpWriteFolders)
+            if (c.startsWith(f.endsWith(QLatin1Char('/')) ? f : f + QLatin1Char('/'))) return true;
+        return false;
+    };
+    // Not asked: every file is in a folder the user allowed for this session, and is new or the AI's own from this session.
+    if (mcpWriteFree(files)) {
+        for (const QString& c : files) m_mcpWrittenFiles.insert(c);
+        m_mcpAskTimedOut = 0;
+        m_mcpWriteNote = QStringLiteral("Not asked: the user allowed this folder for this session.");
+        say(qtr("[AI] not asked (the folder is allowed for this session): %1").arg(said));
+        return true;
+    }
+    // A file that was there before this session is asked about by itself, even in an allowed folder: no third answer then.
+    bool theirs = false;
+    for (const QString& c : files) theirs = theirs || (QFileInfo::exists(c) && !m_mcpWrittenFiles.contains(c));
+    bool allIn = true;
+    for (const QString& c : files) allIn = allIn && inAllowed(c);
+    const bool offer = !allIn;
+    QString more = detail;
+    if (offer)
+        more += (more.isEmpty() ? QString() : QStringLiteral("\n\n")) +
+                qtr("\"Yes, and new files in this folder\": until Sophicfire quits or the MCP permission is changed, an AI client may also write "
+                    "new files in %1 (and its subfolders) without this question. A file that is already there is still asked about, unless "
+                    "an AI client wrote it in this session.")
+                    .arg(folders.join(QStringLiteral(", ")));
+    else if (theirs)
+        more += (more.isEmpty() ? QString() : QStringLiteral("\n\n")) +
+                qtr("Asked although this folder is allowed for this session: the file is already there and was not written by an AI client in this session.");
+    const int answer = mcpAskBox(title, question, more, said, offer ? qtr("Yes, and new files in this folder") : QString());
+    if (answer == 0) return false;
+    for (const QString& c : files) m_mcpWrittenFiles.insert(c);
+    if (answer == 2) {
+        for (const QString& f : folders)
+            if (!m_mcpWriteFolders.contains(f)) m_mcpWriteFolders << f;
+        m_mcpWriteNote = QStringLiteral("The user allowed %1 for this session: new files there (and files you wrote in this session) are now saved and "
+                                        "exported without asking; a file that was there before is still asked about.")
+                             .arg(folders.join(QStringLiteral(", ")));
+        say(qtr("[AI] allowed by the user, and new files in %1 for this session: %2").arg(folders.join(QStringLiteral(", ")), said));
+    } else {
+        say(qtr("[AI] allowed by the user: %1").arg(said));
+    }
     return true;
 }
 
@@ -421,14 +507,14 @@ std::optional<QJsonObject> MainWindow::mcpNodesGate(const QJsonObject& req, cons
             return fail(QStringLiteral("The user is running %1: not saved (ask them, or wait).").arg(QString::fromStdString(m_runner.runningName())));
         const bool replaces = QFileInfo::exists(path);
         m_mcpFileAsk = QStringLiteral("waiting for the user to allow in Sophicfire: save_as %1").arg(path);
-        const bool allowed = mcpAsk(qtr("AI wants to save a file"),
+        const bool allowed = mcpAskWrite(qtr("AI wants to save a file"),
                                     (replaces ? qtr("An AI client connected through MCP wants to save this model (%1 objects) as this file, replacing "
                                                     "the file there. This window then works on that file. Allow it?")
                                               : qtr("An AI client connected through MCP wants to save this model (%1 objects) as this file. This "
                                                     "window then works on that file. Allow it?"))
                                         .arg(m_doc.objects().size()),
                                     path, QStringLiteral("SaveAs ") + path);
-        if (allowed) m_mcpFileAsk = QStringLiteral("the user allowed: SaveAs %1").arg(path);
+        if (allowed) m_mcpFileAsk = (m_mcpWriteNote.startsWith(QStringLiteral("Not asked")) ? QStringLiteral("not asked (the folder is allowed for this session): SaveAs %1") : QStringLiteral("the user allowed: SaveAs %1")).arg(path);
         else if (m_mcpAskTimedOut)
             m_mcpFileAsk = QStringLiteral("nobody answered within %1 s, not allowed (the user must confirm it in Sophicfire): SaveAs %2").arg(m_mcpAskTimedOut).arg(path);
         else m_mcpFileAsk = QStringLiteral("the user did not allow: SaveAs %1").arg(path);
@@ -462,7 +548,7 @@ std::optional<QJsonObject> MainWindow::mcpNodesGate(const QJsonObject& req, cons
         if (!QFileInfo(path).isAbsolute()) return fail(QStringLiteral("nodes image takes path, the picture's full path (not \"%1\"), or no path for a temporary file.").arg(path));
         if (!QFileInfo(QFileInfo(path).absolutePath()).isDir()) return fail(QStringLiteral("nodes image: there is no folder %1.").arg(QFileInfo(path).absolutePath()));
         m_mcpFileAsk = QStringLiteral("waiting for the user to allow in Sophicfire: nodes image %1").arg(path);
-        const bool allowed = mcpAsk(qtr("AI wants to save a file"),
+        const bool allowed = mcpAskWrite(qtr("AI wants to save a file"),
                                     (QFileInfo::exists(path) ? qtr("An AI client connected through MCP wants to save a picture of the node graph to this file, "
                                                                    "replacing the file there. Allow it?")
                                                              : qtr("An AI client connected through MCP wants to save a picture of the node graph to this file. Allow it?")),
@@ -533,7 +619,7 @@ std::optional<QJsonObject> MainWindow::mcpNodesGate(const QJsonObject& req, cons
             const bool replaces = QFileInfo::exists(path);
             const int count = nodeEditor(false) ? int(nodeEditor(false)->graph().nodes().size()) : 0;
             m_mcpFileAsk = QStringLiteral("waiting for the user to allow in Sophicfire: nodes save %1").arg(path);
-            const bool allowed = mcpAsk(qtr("AI wants to save a file"),
+            const bool allowed = mcpAskWrite(qtr("AI wants to save a file"),
                                         (replaces ? qtr("An AI client connected through MCP wants to save the node graph (%1 nodes) to this file, "
                                                         "replacing the file there. Allow it?")
                                                   : qtr("An AI client connected through MCP wants to save the node graph (%1 nodes) to this file. Allow it?"))
@@ -848,6 +934,7 @@ QJsonObject MainWindow::mcpNodesRequest(const QJsonObject& reqIn, const QString&
         r.remove(QStringLiteral("graph"));  // always the node editor's graph
         return saveNodeTool(r, true);
     }
+    if (reqIn.value(QStringLiteral("op")).toString() == u"tool_inputs") return nodeToolInputsRequest(reqIn);  // card TOOL-IF
     if (reqIn.value(QStringLiteral("op")).toString() == u"loop_storyboard") return loopStoryboardRequest(reqIn);  // card 72B
     if (reqIn.value(QStringLiteral("op")).toString() == u"loop_round") return loopRoundRequest(reqIn);  // card 77J
     if (reqIn.value(QStringLiteral("op")).toString() == u"ui") return nodeUiRequest(reqIn, true);  // card 72A (MainWindowNodeUi.cpp)
@@ -923,7 +1010,16 @@ QJsonObject MainWindow::mcpNodesRequest(const QJsonObject& reqIn, const QString&
             printsBefore = dn::nodes::graphFingerprints(e->graph());
             levelBefore = e->subnetPath();
         }
-    const QJsonObject r = nodesControl(req);
+    // Card NODEOPT: the answer below is written from the graph (the touched nodes' rows), so the editor's own answer
+    // need not list every node, value and link first (it did on every call, to be thrown away): answer=brief. The ops
+    // whose answer is passed on as it is keep it whole.
+    static const QStringList passedOn = {QStringLiteral("close"),      QStringLiteral("physics"),  QStringLiteral("image"),       QStringLiteral("progress"),
+                                         QStringLiteral("limits"),     QStringLiteral("profile"),  QStringLiteral("problems"),    QStringLiteral("data"),
+                                         QStringLiteral("watch"),      QStringLiteral("tip"),      QStringLiteral("handles"),     QStringLiteral("handledrag"),
+                                         QStringLiteral("pickpoints"), QStringLiteral("pickmode"), QStringLiteral("assetparams"), QStringLiteral("find")};
+    QJsonObject call = req;
+    if (!passedOn.contains(op)) call["answer"] = QStringLiteral("brief");
+    const QJsonObject r = nodesControl(call);
     if (!r.value(QStringLiteral("ok")).toBool()) return r;
     if (op == u"close" || op == u"physics") return r;  // card 72D: physics answers the solver's state (residuals, grabs)
     NodeEditorWindow* ed = nodeEditor(false);
@@ -1005,23 +1101,39 @@ QJsonObject MainWindow::mcpNodesRequest(const QJsonObject& reqIn, const QString&
     const bool sameLevel = onlyTouched && ed->subnetPath() == levelBefore;
     if (sameLevel) {
         const dn::nodes::GraphChanges c = dn::nodes::graphChanges(printsBefore, g);
-        std::set<NodeId> shown(c.changed.begin(), c.changed.end());
+        std::vector<NodeId> named;
         for (const char* k : {"id", "from", "to"})
             if (r.contains(QLatin1String(k)) || req.contains(QLatin1String(k))) {
                 // nodesControl resolved names to ids; read them again the same way.
                 const QJsonValue v = req.value(QLatin1String(k));
                 const NodeId x = v.isString() ? resolveNodeRef(g, v.toString().toStdString(), nullptr) : NodeId(v.toVariant().toULongLong());
-                if (g.node(x)) shown.insert(x);
+                if (g.node(x)) named.push_back(x);
             }
         for (const auto& v : req.value(QStringLiteral("ids")).toArray()) {
             const NodeId x = v.isString() ? resolveNodeRef(g, v.toString().toStdString(), nullptr) : NodeId(v.toVariant().toULongLong());
-            if (g.node(x)) shown.insert(x);
+            if (g.node(x)) named.push_back(x);
         }
+        // Card NODEOPT: more than 40 touched nodes (a value changed at the head of a chain of 200): the ones the call
+        // names, the ones whose own settings changed, the first with an error or warnings and the ends are listed; the
+        // rest are said as a count and their ids (they were one row each: 200 rows for one changed value).
+        const dn::nodes::TouchedRows touched = dn::nodes::touchedRows(printsBefore, g, c.changed, named);
+        const std::set<NodeId> shown(touched.listed.begin(), touched.listed.end());
         size_t unchanged = 0;
         for (const Node& n : g.nodes()) {
             if (shown.count(n.id)) rows.append(nodeRow(g, n, &m_doc));
             else ++unchanged;
         }
+        unchanged -= std::min(unchanged, touched.quiet.size() + touched.troubled.size());
+        if (!touched.quiet.empty())
+            o["computed_again"] = QStringLiteral("%1 other nodes computed again without errors or warnings, not listed: ids %2 (full=true lists "
+                                                 "every node, op=state ids=[...] the ones you name; op=data id= port= reads one result)")
+                                      .arg(qulonglong(touched.quiet.size()))
+                                      .arg(QString::fromStdString(dn::nodes::idRanges(touched.quiet)));
+        if (!touched.troubled.empty())
+            o["more_trouble"] = QStringLiteral("%1 more nodes with an error or warnings, or still waiting to be computed, not listed: ids %2 "
+                                               "(op=problems lists errors and warnings; op=progress says what is computing)")
+                                    .arg(qulonglong(touched.troubled.size()))
+                                    .arg(QString::fromStdString(dn::nodes::idRanges(touched.troubled)));
         if (!c.removed.empty()) {
             QJsonArray gone;
             for (NodeId x : c.removed) gone.append(qint64(x));
@@ -1029,7 +1141,40 @@ QJsonObject MainWindow::mcpNodesRequest(const QJsonObject& reqIn, const QString&
         }
         o["nodes_in_graph"] = int(g.nodes().size());
         if (unchanged)
-            o["unchanged"] = QStringLiteral("%1 other nodes did not change (full=true or op=state lists every node)").arg(qulonglong(unchanged));
+            o["unchanged"] = QStringLiteral("%1 other nodes did not change (full=true lists every node, op=state ids=[...] the ones you name)").arg(qulonglong(unchanged));
+    } else if ((op == u"state" || op == u"open") && req.value(QStringLiteral("ids")).isArray()) {
+        // 2026-12-25 (roadmap 16, item 5): op=state ids=[...]: only these nodes (names or ids).
+        std::set<NodeId> wanted;
+        QStringList unknown;
+        for (const auto& v : req.value(QStringLiteral("ids")).toArray()) {
+            const NodeId x = v.isString() ? resolveNodeRef(g, v.toString().toStdString(), nullptr) : NodeId(v.toVariant().toULongLong());
+            if (g.node(x)) wanted.insert(x);
+            else unknown << (v.isString() ? v.toString() : QString::number(v.toVariant().toULongLong()));
+        }
+        for (const Node& n : g.nodes())
+            if (wanted.count(n.id)) rows.append(nodeRow(g, n, &m_doc));
+        o["nodes_in_graph"] = int(g.nodes().size());
+        if (!unknown.isEmpty()) o["no_such_node"] = QStringLiteral("no node here is called or numbered: %1 (op=find query= finds nodes by name or kind)").arg(unknown.join(QStringLiteral(", ")));
+    } else if ((op == u"state" || op == u"open") && !req.value(QStringLiteral("full")).toBool()) {
+        // 2026-12-25: a large graph's state is its troubled nodes, its starts and its ends; the others a count, their
+        // ids and their kinds (200 nodes were 57 KB, one row each, on every look at the graph).
+        const dn::nodes::StateRows st = dn::nodes::stateRows(g);
+        const std::set<NodeId> shown(st.listed.begin(), st.listed.end());
+        for (const Node& n : g.nodes())
+            if (shown.count(n.id)) rows.append(nodeRow(g, n, &m_doc));
+        if (!st.rest.empty()) {
+            QStringList kinds;
+            for (size_t i = 0; i < st.kinds.size() && i < 12; ++i) kinds << QStringLiteral("%1 x %2").arg(qulonglong(st.kinds[i].second)).arg(QString::fromStdString(st.kinds[i].first));
+            if (st.kinds.size() > 12) kinds << QStringLiteral("%1 more kinds").arg(qulonglong(st.kinds.size() - 12));
+            o["nodes_in_graph"] = int(g.nodes().size());
+            o["listed"] = QStringLiteral("%1 of %2 nodes are listed: those with an error, warnings or still to compute (%3 in the graph; op=problems lists all), the "
+                                         "starts (no link into them: %4) and the ends (nothing takes their output: %5), at most %6 of each")
+                              .arg(rows.size()).arg(qulonglong(g.nodes().size())).arg(qulonglong(st.troubled)).arg(qulonglong(st.starts)).arg(qulonglong(st.ends))
+                              .arg(qulonglong(dn::nodes::kStateMost));
+            o["not_listed"] = QStringLiteral("%1 other nodes: ids %2; kinds: %3 (op=state ids=[...] lists the ones you name, full=true every node; op=find query= "
+                                             "finds nodes by name, kind or value; op=data id= port= reads one result)")
+                                  .arg(qulonglong(st.rest.size())).arg(QString::fromStdString(dn::nodes::idRanges(st.rest)), kinds.join(QStringLiteral(", ")));
+        }
     } else {
         for (const Node& n : g.nodes()) rows.append(nodeRow(g, n, &m_doc));
     }
@@ -1274,7 +1419,7 @@ QJsonObject MainWindow::mcpNodesBuild(const QJsonObject& req, const QString& op)
     // Card 58F: with frames, what was made is tidied with its frames apart (they lay over each other), in the build's step.
     if (done.ok && !madeFrames.empty() && !done.added.empty() && ed->canvas())
         ed->canvas()->arrange(NodeCanvas::Arrange::Tidy, std::vector<NodeId>(done.added.begin(), done.added.end()), false);
-    QJsonObject stateReq{{"op", "state"}};
+    QJsonObject stateReq{{"op", "state"}, {"answer", "brief"}};  // card NODEOPT: only whether it still computes is read
     if (req.contains(QStringLiteral("wait_s"))) stateReq["wait_s"] = req.value(QStringLiteral("wait_s"));
     const QJsonObject st = nodesControl(stateReq);  // waits for the compute
     const Graph& now = ed->graph();
@@ -1305,15 +1450,33 @@ QJsonObject MainWindow::mcpNodesBuild(const QJsonObject& req, const QString& op)
     } else {
         o["changes"] = textArray(changeLines(measuredBefore, measureWatched(now), &now));  // card 44F: &now
     }
-    // The nodes this request made or changed, and any node with an error or a warning (op=state lists every node).
+    // The nodes this request made or changed, and any node with an error or a warning (op=state full=true lists every node).
     std::set<NodeId> shown(done.added.begin(), done.added.end());
     if (op != u"template") shown.insert(done.edited.begin(), done.edited.end());
-    QJsonArray rows;
+    std::vector<NodeId> toList;
     for (const Node& n : now.nodes()) {
         const NodeState* s = now.state(n.id);
         const bool trouble = s && (!s->error.empty() || !s->warnings.empty());
-        if (trouble || (op != u"template" && shown.count(n.id))) rows.append(nodeRow(now, n, &m_doc));
+        if (trouble || (op != u"template" && shown.count(n.id))) toList.push_back(n.id);
     }
+    // Card NODEOPT: a request that made more than 40 nodes (a chain of 200): the first with an error or warnings and the
+    // ends are listed; the rest are in `names` and said as a count and their ids (they were one row each).
+    const dn::nodes::TouchedRows listed =
+        dn::nodes::touchedRows(toList.size() > dn::nodes::kTouchedAllUpTo ? dn::nodes::graphFingerprints(now) : std::map<NodeId, std::string>{}, now,
+                               toList, {});
+    QJsonArray rows;
+    for (NodeId id : listed.listed)
+        if (const Node* n = now.node(id)) rows.append(nodeRow(now, *n, &m_doc));
+    if (!listed.quiet.empty())
+        o["not_listed"] = QStringLiteral("%1 other nodes made or changed without errors or warnings, not listed: ids %2 (names has their "
+                                         "names; op=state ids=[...] lists the ones you name)")
+                              .arg(qulonglong(listed.quiet.size()))
+                              .arg(QString::fromStdString(dn::nodes::idRanges(listed.quiet)));
+    if (!listed.troubled.empty())
+        o["more_trouble"] = QStringLiteral("%1 more nodes with an error or warnings, or still waiting to be computed, not listed: ids %2 "
+                                           "(op=problems lists errors and warnings; op=progress says what is computing)")
+                                .arg(qulonglong(listed.troubled.size()))
+                                .arg(QString::fromStdString(dn::nodes::idRanges(listed.troubled)));
     if (op == u"template") {
         o["template"] = QString::fromStdString(tpl->name);
         QStringList ps;

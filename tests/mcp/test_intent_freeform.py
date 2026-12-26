@@ -141,7 +141,7 @@ def edge_at_x(i, x):
 
 try:
     # ---- the tool lists the ops, with words and instructions
-    t, err = call("describe_tool", name="intent")
+    t, err = call("describe_tool", name="intent", full=True)
     d = json.loads(t) if not err else {}
     ops = {o["op"]: o for o in d.get("ops", [])}
     mine = {"envelope", "floors", "panelize", "unroll", "blend", "match", "rebuild", "fair"}

@@ -1040,7 +1040,34 @@ std::vector<double> along(const SubDNet& net, const std::vector<int>& p)
 
 }  // namespace
 
-std::vector<int> bridgeChains(SubDNet& net, const EdgeChain& A, const EdgeChain& B, int segments, std::string* why)
+std::vector<int> bridgeOrder(const std::vector<ON_3dPoint>& pts, const EdgeChain& A, const EdgeChain& B, bool otherWay)
+{
+    const std::vector<int>& P = A.pts;
+    auto cost = [&](const std::vector<int>& q) {
+        double c = 0;
+        const size_t n = std::min(P.size(), q.size());
+        for (size_t i = 0; i < n; ++i) c += pts[size_t(P[i * P.size() / n])].DistanceTo(pts[size_t(q[i * q.size() / n])]);
+        return c;
+    };
+    // Each way round, and (for loops) from where on b the points across meet best.
+    std::vector<int> way[2];
+    double wayCost[2] = {1e300, 1e300};
+    for (int flip = 0; flip < 2; ++flip) {
+        std::vector<int> q = B.pts;
+        if (flip) std::reverse(q.begin(), q.end());
+        const size_t starts = B.closed ? q.size() : 1;
+        for (size_t s = 0; s < starts; ++s) {
+            std::vector<int> r(q.begin() + long(s), q.end());
+            r.insert(r.end(), q.begin(), q.begin() + long(s));
+            const double c = cost(r);
+            if (c < wayCost[flip]) wayCost[flip] = c, way[flip] = r;
+        }
+    }
+    const int best = wayCost[1] < wayCost[0] ? 1 : 0;
+    return way[otherWay ? 1 - best : best];
+}
+
+std::vector<int> bridgeChains(SubDNet& net, const EdgeChain& A, const EdgeChain& B, int segments, std::string* why, bool otherWay)
 {
     if (A.closed != B.closed) {
         fail(why, "Bridge both open edge chains or both closed loops.");
@@ -1050,29 +1077,8 @@ std::vector<int> bridgeChains(SubDNet& net, const EdgeChain& A, const EdgeChain&
         fail(why, "Each side needs at least one edge.");
         return {};
     }
-    std::vector<int> P = A.pts, Q = B.pts;
-    auto cost = [&](const std::vector<int>& q) {
-        double c = 0;
-        const size_t n = std::min(P.size(), q.size());
-        for (size_t i = 0; i < n; ++i)
-            c += net.pts[size_t(P[i * P.size() / n])].DistanceTo(net.pts[size_t(q[i * q.size() / n])]);
-        return c;
-    };
     // Which way round and (for loops) where to start B so the points across meet best.
-    std::vector<int> best = Q;
-    double bestCost = 1e300;
-    for (int flip = 0; flip < 2; ++flip) {
-        std::vector<int> q = Q;
-        if (flip) std::reverse(q.begin(), q.end());
-        const size_t starts = B.closed ? q.size() : 1;
-        for (size_t s = 0; s < starts; ++s) {
-            std::vector<int> r(q.begin() + long(s), q.end());
-            r.insert(r.end(), q.begin(), q.begin() + long(s));
-            const double c = cost(r);
-            if (c < bestCost) bestCost = c, best = r;
-        }
-    }
-    Q = best;
+    std::vector<int> P = A.pts, Q = bridgeOrder(net.pts, A, B, otherWay);
     if (A.closed) {
         P.push_back(P.front());
         Q.push_back(Q.front());

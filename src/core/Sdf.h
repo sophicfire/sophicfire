@@ -137,6 +137,10 @@ SdfNode sdfDefaultPart(SdfShape s, double scale, const SdfTree* t = nullptr);
 
 // The signed distance at `p` (the tree's space): negative inside. Hidden parts are left out.
 double sdfDistance(const SdfTree& t, const ON_3dPoint& p);
+// The distances of many points at once: the same numbers as sdfDistance point by point, worked out in each small
+// block of the points' box from the parts that reach it only (roadmap 15, item 2). `partsPerBlock`: how many parts a
+// block worked out on average (the number of parts when the tree is one every part is worked out for everywhere).
+std::vector<double> sdfDistances(const SdfTree& t, const std::vector<ON_3dPoint>& points, double* partsPerBlock = nullptr);
 double sdfDistance(const SdfNode& n, const ON_3dPoint& p);  // p in the node's parent's space
 // The 2D signed distance to closed outlines (even-odd), negative inside.
 double sdfLoops2D(const std::vector<std::vector<ON_2dPoint>>& loops, const ON_2dPoint& p);
@@ -167,6 +171,10 @@ struct SdfMeshSettings {
 };
 // The closed mesh of the surface (the tree's space), with normals. Empty when there is nothing.
 ON_Mesh sdfMesh(const SdfTree& t, const SdfMeshSettings& s = {}, const std::function<bool(double)>& progress = {});
+// Roadmap 15, item 2: meshing works out, in each small block of space, only the parts that can change the value there
+// (the same values and the same mesh as with every part everywhere; on by default, DNURBS_SDF_NEARPARTS=0 starts with
+// it off). For measuring and for the tests that compare the two.
+void sdfSetNearParts(bool on);
 
 // ---- the object
 

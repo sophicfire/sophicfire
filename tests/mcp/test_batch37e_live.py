@@ -260,7 +260,7 @@ try:
 
     # ---- views and docs ------------------------------------------------------------------------------------------
     t, err = call("describe_tool", name="intent", op="window")
-    full, _ = call("describe_tool", name="intent")
+    full, _ = call("describe_tool", name="intent", full=True)
     check(not err and '"op": "window"' in t and '"arguments_described"' in t and len(t) * 5 < len(full),
           "describe_tool intent op=window: that op only (%d characters, %d for all)" % (len(t), len(full)), t[:300])
     t, err = call("describe_tool", name="intent", op="nope")

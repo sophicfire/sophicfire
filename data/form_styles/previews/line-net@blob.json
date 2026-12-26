@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit line-net: 3 of 3 pass\n  pass thickness_share 0.00705 (at most 0.03) - line, not mass\n  pass pieces 19 (at least 6) - many rings and loops\n  pass upright 1.43 (at least 1) - hangs tall\n",
- "seconds": 4,
+ "seconds": 2,
  "measures": {
   "elongation": 1.663,
   "flatness": 1.16,
@@ -40,7 +40,7 @@
   "slab_levels": 0,
   "twist": 16.82,
   "developable_share": 0.05667,
-  "concave_share": 0.0003275,
+  "concave_share": 0.0003292,
   "axis_aligned_share": 0,
   "thickness_share": 0.007049,
   "upright": 1.433,

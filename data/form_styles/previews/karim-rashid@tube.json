@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit karim-rashid: 4 of 4 pass\n  pass elongation 1.92 (at most 2.2) - squat\n  pass through_holes 0 (at most 0) - closed\n  pass hard_edge_share 0.243 (at most 0.35) - soft all round (only the fused seam)\n  pass planar_share 0.000467 (at most 0.15) - no flat faces\n",
- "seconds": 2,
+ "seconds": 1,
  "measures": {
   "elongation": 1.92,
   "flatness": 1.062,

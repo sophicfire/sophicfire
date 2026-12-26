@@ -14,7 +14,7 @@
   "hard_edge_share: 0.227, needs at least 0.6 (0.373 short)"
  ],
  "fit": "style_fit military-heavy: 3 of 5 pass\n  FAIL chamfers 0 (at least 2) - big flat chamfers on the corners; 0, needs at least 2 (2 short)\n  FAIL hard_edge_share 0.227 (at least 0.6) - hard edges everywhere, nothing rounded; 0.227, needs at least 0.6 (0.373 short)\n  pass fillet_share 0 (at most 0.05) - no fillets\n  pass bosses 8 (at least 4) - bolt heads at the corners\n  pass bands 4 (at least 1) - straps of plate across the body\n",
- "seconds": 10,
+ "seconds": 7,
  "measures": {
   "elongation": 1.656,
   "flatness": 1.259,
@@ -41,7 +41,7 @@
   "pieces": 1,
   "repeat": 1,
   "slab_levels": 4,
-  "twist": 0.4998,
+  "twist": 0.6648,
   "developable_share": 0.1973,
   "concave_share": 0,
   "axis_aligned_share": 0.1531,

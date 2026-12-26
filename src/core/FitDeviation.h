@@ -9,6 +9,7 @@
 // Points are spread over each side by area (a SubD on its smooth surface, a level or more subdivided, each point knowing
 // its control face) and measured to the other side's triangles; the mean and p95 are weighted by area.
 
+#include <functional>
 #include <optional>
 #include <string>
 #include <vector>
@@ -39,11 +40,24 @@ struct FitStats {
     int n = 0;
     double mean = 0, p95 = 0, max = 0;
     ON_3dPoint maxAt = ON_3dPoint::UnsetPoint, nearest = ON_3dPoint::UnsetPoint;
+    // Card SCULPT-AI-D (docs/commands/sculpt_ai.md): the sides. Where ours lies outside the reference there is too much
+    // of it, where it lies inside too little; told both ways (measured from ours: is this point of ours outside the
+    // reference; measured from the reference: is this point of the reference inside ours). Distances without sign;
+    // shares of the area measured (what is left lies on the other within the tolerance).
+    bool sided = false;
+    double signedMean = 0;  // too much counted positive, too little negative, over all the area measured
+    double moreShare = 0, moreMean = 0, moreMax = 0;
+    double lessShare = 0, lessMean = 0, lessMax = 0;
+    ON_3dPoint moreMaxAt = ON_3dPoint::UnsetPoint, moreNearest = ON_3dPoint::UnsetPoint;
+    ON_3dPoint lessMaxAt = ON_3dPoint::UnsetPoint, lessNearest = ON_3dPoint::UnsetPoint;
 };
 
 struct FitWay {
     FitStats all;
     std::vector<FitStats> regions;      // as the request's regions
+    // How the sides were told: "winding" (the other side is a closed surface: inside it or not), "normals" (it is open:
+    // the side its normals point to counts as outside), "" not told.
+    std::string sidesBy;
 };
 
 struct FitDeviationResult {
@@ -54,6 +68,35 @@ struct FitDeviationResult {
 };
 
 FitDeviationResult measureFitDeviation(const Document& doc, const FitDeviationRequest& req);
+
+// Card SCULPT-AI-D: ours against the reference by volume, on a grid of cells (a cell is in a shape when its middle is
+// inside it: winding number above one half, so small holes do not leak). Too much: cells ours fills and the reference
+// does not; too little: cells the reference fills and ours does not. The places are cells of one kind that touch
+// (faces, edges or corners), the largest by volume first. It measures; it changes nothing.
+struct VolumeDiffRequest {
+    std::vector<ObjectId> ours, reference;
+    double cell = 0;   // the cells' size in model units (0: the two shapes' box's longest side / `cells`)
+    int cells = 96;
+};
+struct VolumeDiffRegion {
+    bool more = true;                       // too much (else too little)
+    double volume = 0;
+    int cells = 0;
+    ON_3dPoint centre = ON_3dPoint::Origin; // of its cells
+    ON_3dVector size = ON_3dVector::ZeroVector;
+    double thick = 0;                       // how far its deepest cell lies from the other shape's surface, plus half a cell
+    ON_3dPoint deepestAt = ON_3dPoint::Origin;
+};
+struct VolumeDiffResult {
+    std::string why;                        // set: not measured
+    double cell = 0;
+    size_t cellsInGrid = 0;
+    double ours = 0, reference = 0, common = 0, more = 0, less = 0;  // volumes, by cells
+    std::vector<VolumeDiffRegion> regions;  // the largest first, at most 8
+    int moreRegions = 0, lessRegions = 0;   // all of them
+    std::vector<std::string> notes;
+};
+VolumeDiffResult measureVolumeDiff(const Document& doc, const VolumeDiffRequest& req, const std::function<bool(double)>& progress = {});
 
 // The colour map: our surface in `bands` bands of distance to the reference (0 to `top`; 0: the p95 of ours to it),
 // each a mesh object coloured green (near) through yellow to red (far), named "deviation <lo>-<hi>", in a group. Gives

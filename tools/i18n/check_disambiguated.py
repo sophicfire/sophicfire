@@ -28,6 +28,10 @@ def main():
         for msg in ET.parse(os.path.join(ts_dir, fn)).getroot().iter('message'):
             tr = msg.find('translation')
             if tr is not None and tr.get('type') in ('vanished', 'obsolete'):
+                if msg.findtext('comment') and tr.text:
+                    # 2026-12-26: update_ts.py does not see these (qtrTab, qtrMenu ... look them up by a variable) and
+                    # marked them: the Cut tab read 剪切 again. Take the mark off, or the entry out if it is unused.
+                    bad.append(f'{fn}: "{msg.findtext("source")}" ({msg.findtext("comment")}) is marked {tr.get("type")}: it is not shown')
                 continue  # not compiled
             src = msg.findtext('source') or ''
             (commented if msg.findtext('comment') else plain).add(src)
@@ -37,7 +41,7 @@ def main():
                            f'add it to kPlainToo in src/Language.cpp and translate it')
     for b in bad:
         print(b)
-    print(f'{len(bad)} missing plain entries')
+    print(f'{len(bad)} problems')
     return 1 if bad else 0
 
 

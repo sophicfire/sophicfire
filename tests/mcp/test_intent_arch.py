@@ -106,7 +106,7 @@ class Session:
 # ---------------------------------------------------------------------------------------------- part 1: the ops
 s = Session("ops")
 try:
-    t, err = s.call("describe_tool", name="intent")
+    t, err = s.call("describe_tool", name="intent", full=True)
     ops = {o["op"]: o for o in json.loads(t[t.index("{"):]).get("ops", [])} if not err else {}
     names = ["levels", "walls", "room", "door", "window", "windows", "slab", "stair", "roof", "set", "name_many", "layout"]
     check(all(n in ops for n in names), "describe_tool intent lists the architecture ops", sorted(ops))

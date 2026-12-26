@@ -172,6 +172,11 @@ struct Section {
     double start = 0, end = 0;
     int returnOf = -1;            // the earlier section it brings back, -1 new material
     double similarity = 0;        // to that section
+    bool melodyOnly = false;      // 2026-12-23: it brings that section's melody back over a changed accompaniment
+    // 2026-12-23: how intense it is (map::measureSections): 0..1, and the measures behind it.
+    double intensity = 0, density = 0, loudness = 0, texture = 0;
+    int high = -1;                // the pitch nine tenths of its notes stay at or under; -1 no notes
+    std::string role;             // entrance, development, climax, return (map::assignRoles)
 };
 struct FugueEntry {
     int part = 1, voice = 1;
@@ -187,11 +192,25 @@ struct Form {
     std::string kind;             // "ternary (ABA)", "rondo (ABACA)", "binary (AB)", "strophic", "through-composed", "one section", "fugue"
     std::vector<FugueEntry> entries;
     std::vector<std::string> notes;  // "bar 4 brings back bar 1" ...
+    // 2026-12-23
+    int returnBars = 2;           // the shortest stretch of bars counted as a return (Min Bars, or more: see below)
+    double alike = 0;             // the share of pairs of bars alike by themselves (their neighbours are not): chance
+    std::vector<std::string> intensityBy;  // the measures the sections' intensity comes from ("density", "register" ...)
+    std::string climax;           // how the climax was decided, a sentence
 };
 // Two bars hold the same material when their notes (place in the bar, length, pitch; as written or moved so their lowest
-// or highest notes meet) match at least `similar` (2 x matches / all notes). Reading from the start, at each bar the
-// longest stretch of at least `minRun` bars that repeats earlier bars is a return; returns and what they bring back bound
-// the sections (with no returns, the phrases do). A section inside a return takes its source's letter (with ' when changed).
+// or highest notes meet) match at least `similar` (2 x matches / all notes), or (2026-12-23) when the melody's line alone
+// does, as written or moved by octaves: a return over a changed accompaniment. Reading from the start, at each bar the
+// longest stretch of bars that repeats earlier bars is a return, when it is long enough: `minRun` bars at least, and
+// (2026-12-23) long enough that chance does not explain it. In a piece whose bars are often alike (one rhythm
+// throughout) two alike bars in a row turn up by chance: with p the share of pairs of bars that are alike by themselves
+// (the pairs before and after them are not: those inside a longer repeat are that repeat) and N the pairs, a return
+// needs the fewest bars L with N x p^L under 1. Returns and what they bring back bound the sections (with no returns,
+// the phrases do); a return that repeats inside itself is cut at its own period (four statements of a phrase are four
+// sections), and a bound inside a stretch is carried to the same place in its return, so a repeat reads like the first
+// time through. No section is shorter than `minRun` bars (the weaker of two bounds too close goes: a bound weighs the
+// bars of the returns that end on it). A section takes the letter of the earliest section it brings back, bar by bar
+// from their starts (the shorter at least half the longer), with ' when changed, moved or of another length.
 // Fugue: the first line's opening notes until the second line enters (4 to 12 notes) are the subject; an entry is the
 // subject's rhythm and intervals in any line at any pitch, one interval changed by up to 2 semitones allowed.
 Form formOf(const Score& s, const std::vector<Phrase>& phrases, double similar = 0.75, int minRun = 2);
@@ -220,8 +239,9 @@ std::string structureText(const Score& s, const Structure& st);
 std::string structureJson(const Score& s, const Structure& st, const std::string& what);
 
 // Card 64D: each form section's role in a spatial sequence (entrance, development, climax, return) as Form to Sequence
-// (music.map_form) works it out when given the events: the first the entrance, the last the return, the middle section
-// with the most notes a beat the climax, the rest development. And the sections as map_form's text ("A 0 16; B 16 16").
+// (music.map_form) works it out when given the events (map::assignRoles on the sections' intensities: 2026-12-23, the
+// climax is the most intense section after the first when it stands a tenth above it, else there is none). And the
+// sections as map_form's text ("A 0 16; B 16 16").
 std::vector<std::string> sectionRoles(const Score& s, const Form& f);
 std::string sectionsText(const Form& f);
 

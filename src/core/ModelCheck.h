@@ -97,6 +97,9 @@ struct CheckRequest {
         std::vector<ObjectId> ids;
     };
     std::vector<Region> regions;
+    // Card SCULPT-AI-D (docs/commands/sculpt_ai.md): checks=["volume_diff"]: the ids against `against` (or the model's
+    // references) by volume on a grid of cells; the cells' size (left out: the shapes' longest side / 96).
+    std::optional<double> cell;
     // Card 35C (docs/commands/arch_objects_semantics.md): the building's requirements (checks=["building"]).
     std::optional<arch::BuildingRequirements> building;
     // Card 59E-2: checks=["curved"]'s limits.

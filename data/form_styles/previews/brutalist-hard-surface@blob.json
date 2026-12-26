@@ -1,6 +1,6 @@
 {
  "id": "brutalist-hard-surface",
- "hash": "64f840012310ece8",
+ "hash": "d781e303ae5b39ca",
  "name": "Brutalist hard surface",
  "name_zh": "建筑化的硬表面（粗野主义）",
  "made": true,
@@ -9,7 +9,7 @@
  "done": 3,
  "steps": 4,
  "gaps": [
-  "step 3 groove: failed: gave up: out of time (75 s a step, 210 s a run; the kernel was too slow on this shape)"
+  "step 3 groove: failed: gave up: out of time (50 s a step, 140 s a run; the kernel was too slow on this shape)"
  ],
  "misses": [
   "hard_edge_share: 0, needs at least 0.9 (0.9 short)",
@@ -17,7 +17,7 @@
   "fill: 0.417, needs at least 0.75 (0.333 short)"
  ],
  "fit": "style_fit brutalist-hard-surface: 2 of 5 pass\n  FAIL hard_edge_share 0 (at least 0.9) - every edge sharp; 0, needs at least 0.9 (0.9 short)\n  pass fillet_tiers 0 (at most 0) - nothing rounded\n  pass seam_lines 5 (at least 1) - deep seams right round\n  FAIL planar_share 0.155 (at least 0.9) - flat faces only, as cast; 0.155, needs at least 0.9 (0.745 short)\n  FAIL fill 0.417 (at least 0.75) - a heavy block; 0.417, needs at least 0.75 (0.333 short)\n",
- "seconds": 83,
+ "seconds": 57,
  "measures": {
   "elongation": 2.137,
   "flatness": 1.337,

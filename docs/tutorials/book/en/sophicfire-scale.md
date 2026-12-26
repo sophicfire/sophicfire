@@ -162,7 +162,7 @@ scale/keep_after.png | `ScaleKeep Factor=2`: the cube twice the size, the small 
 ::
 
 ::step scale/keep_after.png
-Select both, run `ScaleKeep`, pick the part that keeps its size, press Return:
+Select both, run `ScaleKeep`, pick the part that keeps its size, press Enter:
 
 ```
 ScaleKeep Scale=Product Factor=2

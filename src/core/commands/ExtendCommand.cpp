@@ -119,7 +119,7 @@ Step ExtendCommand::extend(CommandContext& ctx, ObjectId id, const ON_3dPoint& a
     // The end nearer the click.
     const bool atEnd = at.DistanceTo(c->PointAtEnd()) < at.DistanceTo(c->PointAtStart());
     std::string why;
-    auto longer = m_type >= 2 ? extendCurveTo(*c, atEnd, boundaries, tol, why, m_type == 2 ? ExtendKind::Arc : ExtendKind::Smooth)
+    auto longer = m_type >= 2 ? extendCurveTo(*c, atEnd, boundaries, tol, why, m_type == 2 ? ExtendToKind::Arc : ExtendToKind::Smooth)
                               : extendCurve(*c, atEnd, boundaries, tol, why, m_type == 1);
     if (!longer && m_type == 0 && why.find("of the arc") != std::string::npos) why += " Type=Line extends it along its tangent.";
     if (!longer && m_type == 0 && why.find("free-form") != std::string::npos)

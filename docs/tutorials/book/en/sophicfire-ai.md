@@ -126,7 +126,7 @@ The MCP tools fall into a few groups (`describe_tool` gives each one's arguments
 ::
 
 ::tip Every step in view
-Every call an AI makes is marked [AI] in the command history, and every change to the model is one undo step. You can orbit the view and read the history while it works, and [[Cmd+Z]] anything you do not like.
+Every call an AI makes is marked [AI] in the command history, and every change to the model is one undo step. You can orbit the view and read the history while it works, and [[Cmd]]+[[Z]] anything you do not like.
 ::
 
 ## The method: from an image to commands

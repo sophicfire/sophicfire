@@ -4,14 +4,18 @@
 #include "core/Sdf.h"
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <chrono>
+#include <cstdio>
+#include <cstdlib>
 #include <functional>
 #include <cctype>
 #include <cmath>
 #include <cstring>
 #include <limits>
 #include <map>
+#include <memory>
 #include <thread>
 
 #include "core/MeshReduce.h"
@@ -656,6 +660,297 @@ ON_3dVector gradientAt(const Compiled& c, const ON_3dPoint& p, double e)
     return ON_3dVector(dx, dy, dz) / (2 * e);
 }
 
+// ---------------------------------------------------------------- only the parts near a point (roadmap 15, item 2)
+//
+// An object of many parts was worked out part by part at every point: a hundred parts, a hundred distances a point,
+// and more than a second for each part added. Here the box is cut into blocks and each block keeps the parts that can
+// change the value somewhere inside it; the others are left out there. The value is the very same number, not a near
+// one. A part is left out only where its seam gives back exactly what came before: a round seam (or none) leaves
+// min / max untouched where the two values differ by the blend or more. That holds through a whole block when it holds
+// at the block's middle with room for how far both values can change on the way to a corner, and the shapes and seams
+// taken here change no faster than the distance moved (true distances, min / max and the round seam of such).
+
+bool uniformScale(const ON_Xform& x);  // below
+
+// A seam that is min / max, sharp or round.
+bool plainSeam(const SdfNode& n)
+{
+    if (n.op != SdfOp::Union && n.op != SdfOp::Subtract && n.op != SdfOp::Intersect) return false;
+    return !(n.blend > 0) || n.blendStyle == SdfBlendStyle::Round;
+}
+
+// Whether a node's value changes no faster than the distance moved. Not taken: a sampled part (its values are what a
+// grid holds), an uneven scale, twist / bend / taper / repeat (the folded space jumps or stretches), noise, and the
+// seams that are not min / max (chamfer, stairs, push, emboss, deboss).
+bool slowAsDistance(const Compiled& c)
+{
+    const SdfNode& n = *c.n;
+    if (!uniformScale(n.xform)) return false;
+    for (const SdfModifier* m : c.domain)
+        if (m->kind != SdfModKind::Mirror) return false;
+    for (const SdfModifier* m : c.distance)
+        if (m->kind != SdfModKind::Round && m->kind != SdfModKind::Shell) return false;
+    if (!n.isGroup()) return n.shape != SdfShape::Field;
+    bool first = true;
+    for (const Compiled& k : c.kids) {
+        if (!slowAsDistance(k)) return false;
+        if (!first && !plainSeam(*k.n)) return false;
+        first = false;
+    }
+    return true;
+}
+
+struct NearParts {
+    // A block and, where the surface may pass, its 4 x 4 x 4 cells, each with the root's kids worked out there in the
+    // tree's order. The first of a list stands for everything before it: either the tree's first kid, or a kid whose
+    // seam gives back its own value through the whole block (all before it are further by the blend or more). The
+    // smaller the piece of space, the fewer parts it needs: a seam of blend k ties a part to those before it wherever
+    // they come within k plus the piece's size of each other.
+    struct Cells {
+        std::array<uint16_t, 65> start{};  // cell x + 4 (y + 4 z): items[start[c]] .. items[start[c + 1]]
+        std::vector<uint32_t> items;
+        // A cell the surface passes that still needs many parts (a coarse grid over parts that lie close together):
+        // its own 4 x 4 x 4 pieces.
+        std::unique_ptr<std::array<std::unique_ptr<Cells>, 64>> finer;
+    };
+    struct Block {
+        std::vector<uint32_t> kids;
+        std::unique_ptr<Cells> cells;
+        float middle = 0;  // the tree's value at the block's middle
+        bool far = false;  // no surface within `reach` of the block: every point in it has the middle's sign
+    };
+    const Compiled* c = nullptr;
+    ON_3dPoint origin = ON_3dPoint::Origin;
+    double size = 0;  // a block's edge
+    size_t bx = 0, by = 0, bz = 0;
+    std::vector<Block> blocks;
+    size_t kept = 0, lists = 0;  // all the lists' lengths together, and how many lists (the halves where there are)
+    bool on() const { return c && !blocks.empty(); }
+    double partsPerList() const { return on() && lists ? double(kept) / double(lists) : double(c ? c->kids.size() : 0); }
+    const Block* blockAt(const ON_3dPoint& p, double* fx = nullptr, double* fy = nullptr, double* fz = nullptr) const
+    {
+        const double x = (p.x - origin.x) / size, y = (p.y - origin.y) / size, z = (p.z - origin.z) / size;
+        if (!(x >= 0 && y >= 0 && z >= 0 && x < double(bx) && y < double(by) && z < double(bz))) return nullptr;
+        const size_t i = size_t(x), j = size_t(y), k = size_t(z);
+        if (fx) *fx = x - double(i), *fy = y - double(j), *fz = z - double(k);
+        return &blocks[i + bx * (j + by * k)];
+    }
+    // The tree's value at p: evalC(*c, p), the same number.
+    double at(const ON_3dPoint& p) const
+    {
+        if (!on()) return evalC(*c, p);
+        double fx = 0, fy = 0, fz = 0;
+        const Block* b = blockAt(p, &fx, &fy, &fz);
+        if (!b) return evalC(*c, p);
+        const uint32_t* from = b->kids.data();
+        size_t fromCount = b->kids.size();
+        if (b->cells) {
+            const Cells* cells = b->cells.get();
+            const auto pick = [](double& f) {  // which of four along one side, and where in it (0..1)
+                f *= 4;
+                const size_t i = std::min(size_t(f), size_t(3));
+                f -= double(i);
+                return i;
+            };
+            const size_t ix = pick(fx), iy = pick(fy), iz = pick(fz);
+            size_t cell = ix + 4 * (iy + 4 * iz);
+            if (cells->finer && (*cells->finer)[cell]) {
+                cells = (*cells->finer)[cell].get();
+                const size_t jx = pick(fx), jy = pick(fy), jz = pick(fz);
+                cell = jx + 4 * (jy + 4 * jz);
+            }
+            from = cells->items.data() + cells->start[cell];
+            fromCount = size_t(cells->start[cell + 1] - cells->start[cell]);
+        }
+        // As evalC for the root, whose own space is the parent's (nearParts takes no other root).
+        double d = kFar;
+        bool first = true;
+        for (size_t a = 0; a < fromCount; ++a) {
+            const uint32_t i = from[a];
+            const Compiled& k = c->kids[i];
+            const double dk = evalC(k, p);
+            d = first ? dk : combine(d, dk, *k.n);
+            first = false;
+        }
+        if (d >= kFar) return kFar;
+        return distanceMods(*c, d, p) * 1.0 * c->scale;
+    }
+    ON_3dVector gradient(const ON_3dPoint& p, double e) const
+    {
+        const double dx = at(p + ON_3dVector(e, 0, 0)) - at(p - ON_3dVector(e, 0, 0));
+        const double dy = at(p + ON_3dVector(0, e, 0)) - at(p - ON_3dVector(0, e, 0));
+        const double dz = at(p + ON_3dVector(0, 0, e)) - at(p - ON_3dVector(0, 0, e));
+        return ON_3dVector(dx, dy, dz) / (2 * e);
+    }
+};
+
+std::atomic<bool>& nearPartsOn()
+{
+    static std::atomic<bool> on{[] {
+        const char* e = std::getenv("DNURBS_SDF_NEARPARTS");
+        return !(e && e[0] == '0');
+    }()};
+    return on;
+}
+
+// The parts each block of `box` needs (blocks of `size`). `reach`: the points that will be asked lie within this of the
+// surface (the cells the surface crosses and their neighbours: two cells for the meshing); the blocks the surface can
+// come that near are cut into their 4 x 4 x 4 cells, the others are marked far (negative: no cells, none marked: points
+// anywhere). `crowded`: a cell the surface passes that needs more parts than this is cut into pieces of its own (0:
+// never; cutting costs some thirty values a part of the cell's list, so it pays where a cell is asked often and its
+// list is long). Off (every part everywhere, as before) when the tree is not one this can be proved for, or has few
+// parts. DNURBS_SDF_NEARPARTS=0 or sdfSetNearParts(false) switches it off (to compare).
+NearParts nearParts(const Compiled& c, const ON_BoundingBox& box, double size, int threads, double reach = -1, size_t crowded = 0)
+{
+    NearParts np;
+    np.c = &c;
+    const SdfNode& n = *c.n;
+    const size_t count = c.kids.size();
+    if (!nearPartsOn() || !n.isGroup() || count < 6 || !c.domain.empty() || !n.xform.IsIdentity() || !box.IsValid() || !(size > 0)) return np;
+    // can[i]: part i's own value and the value of all before it change no faster than the distance, and its seam is
+    // min / max: it may be left out where it does not reach, and stand for all before it where it alone counts.
+    std::vector<char> can(count, 0);
+    bool before = true;
+    size_t cans = 0;
+    for (size_t i = 0; i < count; ++i) {
+        const bool slow = slowAsDistance(c.kids[i]), seam = i == 0 || plainSeam(*c.kids[i].n);
+        can[i] = i > 0 && before && slow && seam;
+        cans += can[i] ? 1 : 0;
+        before = before && slow && seam;
+    }
+    if (cans < 4) return np;
+    // The whole tree's value changes no faster than the distance: blocks far from the surface can be told.
+    bool wholeSlow = before;
+    for (const SdfModifier* m : c.distance) wholeSlow = wholeSlow && (m->kind == SdfModKind::Round || m->kind == SdfModKind::Shell);
+    const ON_3dVector ext = box.m_max - box.m_min;
+    const auto blocksAlong = [](double length, double s) { return size_t(std::max(1.0, std::ceil(length / s))); };
+    // Large blocks first (4 x 4 x 4 blocks), so each block looks only at its large block's parts.
+    const double large = 4 * size;
+    const size_t lx = blocksAlong(ext.x, large), ly = blocksAlong(ext.y, large), lz = blocksAlong(ext.z, large);
+    np.bx = blocksAlong(ext.x, size), np.by = blocksAlong(ext.y, size), np.bz = blocksAlong(ext.z, size);
+    if (np.bx * np.by * np.bz > 4'000'000) return np;
+    np.origin = box.m_min;
+    np.size = size;
+    // Which of `from` a block with this middle and half diagonal needs; returns the tree's value before the root's own
+    // modifiers at the middle. The value before each part is the whole tree's there: the parts not in `from` change
+    // nothing in the block this one lies in, and its first stands for all before it.
+    const auto needed = [&](const ON_3dPoint& mid, double r, const uint32_t* from, size_t fromCount, std::vector<uint32_t>& list) {
+        double d = kFar;
+        for (size_t a = 0; a < fromCount; ++a) {
+            const uint32_t i = from ? from[a] : uint32_t(a);
+            const Compiled& k = c.kids[i];
+            const double dk = evalC(k, mid);
+            bool keep = true;
+            if (a > 0 && can[i] && dk < kFar && d < kFar) {
+                const double blend = std::max(k.n->blend, 0.0);
+                const double room = 2 * r + blend + 1e-9 * (std::abs(d) + std::abs(dk) + blend + r);
+                switch (k.n->op) {
+                case SdfOp::Union:  // min(acc, d): acc where d is larger by the blend, d where acc is
+                    keep = !(dk - d >= room);
+                    if (d - dk >= room) list.clear();
+                    break;
+                case SdfOp::Subtract:  // max(acc, -d)
+                    keep = !(dk + d >= room);
+                    break;
+                case SdfOp::Intersect:  // max(acc, d)
+                    keep = !(d - dk >= room);
+                    if (dk - d >= room) list.clear();
+                    break;
+                default: break;
+                }
+            }
+            if (keep) list.push_back(i);
+            d = a == 0 ? dk : combine(d, dk, *k.n);
+        }
+        return d;
+    };
+    const double halfDiagonal = 0.5 * std::sqrt(3.0) * (1 + 1e-6);
+    std::vector<std::vector<uint32_t>> coarse(lx * ly * lz);
+    parallelFor(coarse.size(), threads, [&](size_t b0, size_t b1) {
+        for (size_t b = b0; b < b1; ++b) {
+            const size_t i = b % lx, j = (b / lx) % ly, k = b / (lx * ly);
+            needed(np.origin + ON_3dVector((double(i) + 0.5) * large, (double(j) + 0.5) * large, (double(k) + 0.5) * large), halfDiagonal * large, nullptr, count,
+                   coarse[b]);
+        }
+    });
+    np.blocks.resize(np.bx * np.by * np.bz);
+    std::atomic<size_t> kept{0}, lists{0};
+    // A cube (middle, edge, half diagonal) cut into 4 x 4 x 4: the eight halves first, each with what it needs of
+    // `from`, then each half's eight cells. `values`: the tree's value at each cell's middle. Null when the lists
+    // together are longer than the index holds.
+    const auto cut = [&](const ON_3dPoint& mid, double edge, double r, const uint32_t* from, size_t fromCount, std::array<double, 64>& values, std::vector<uint32_t>& half,
+                         std::vector<uint32_t>& cell) -> std::unique_ptr<NearParts::Cells> {
+        std::array<std::vector<uint32_t>, 64> byCell;
+        for (int h = 0; h < 8; ++h) {
+            const int hx = h & 1, hy = (h >> 1) & 1, hz = (h >> 2) & 1;
+            const ON_3dPoint halfMid = mid + ON_3dVector((hx ? 0.25 : -0.25) * edge, (hy ? 0.25 : -0.25) * edge, (hz ? 0.25 : -0.25) * edge);
+            half.clear();
+            needed(halfMid, 0.5 * r, from, fromCount, half);
+            for (int q = 0; q < 8; ++q) {
+                const int qx = q & 1, qy = (q >> 1) & 1, qz = (q >> 2) & 1;
+                const ON_3dPoint cellMid = halfMid + ON_3dVector((qx ? 0.125 : -0.125) * edge, (qy ? 0.125 : -0.125) * edge, (qz ? 0.125 : -0.125) * edge);
+                cell.clear();
+                const double d = needed(cellMid, 0.25 * r, half.data(), half.size(), cell);
+                const size_t at = size_t((2 * hx + qx) + 4 * ((2 * hy + qy) + 4 * (2 * hz + qz)));
+                values[at] = d >= kFar ? kFar : distanceMods(c, d, cellMid) * 1.0 * c.scale;
+                byCell[at] = cell;
+            }
+        }
+        size_t total = 0;
+        for (const auto& l : byCell) total += l.size();
+        if (total > 60000) return nullptr;
+        auto cells = std::make_unique<NearParts::Cells>();
+        cells->items.reserve(total);
+        for (size_t q = 0; q < 64; ++q) {
+            cells->start[q] = uint16_t(cells->items.size());
+            cells->items.insert(cells->items.end(), byCell[q].begin(), byCell[q].end());
+        }
+        cells->start[64] = uint16_t(cells->items.size());
+        return cells;
+    };
+    parallelFor(np.blocks.size(), threads, [&](size_t b0, size_t b1) {
+        size_t mine = 0, mineLists = 0;
+        std::vector<uint32_t> half, cell;
+        std::array<double, 64> values{}, finerValues{};
+        for (size_t b = b0; b < b1; ++b) {
+            const size_t i = b % np.bx, j = (b / np.bx) % np.by, k = b / (np.bx * np.by);
+            const std::vector<uint32_t>& from = coarse[std::min(i / 4, lx - 1) + lx * (std::min(j / 4, ly - 1) + ly * std::min(k / 4, lz - 1))];
+            NearParts::Block& block = np.blocks[b];
+            const ON_3dPoint mid = np.origin + ON_3dVector((double(i) + 0.5) * size, (double(j) + 0.5) * size, (double(k) + 0.5) * size);
+            const double r = halfDiagonal * size;
+            const double d = needed(mid, r, from.data(), from.size(), block.kids);
+            const double value = d >= kFar ? kFar : distanceMods(c, d, mid) * 1.0 * c.scale;
+            block.middle = float(value);
+            block.far = wholeSlow && reach >= 0 && value < kFar && std::abs(value) > r + reach + 1e-6 * (std::abs(value) + r);
+            // The surface may pass: the block's cells.
+            if (reach >= 0 && !block.far && block.kids.size() > 2) block.cells = cut(mid, size, r, block.kids.data(), block.kids.size(), values, half, cell);
+            if (!block.cells) {
+                mine += block.kids.size(), ++mineLists;
+                continue;
+            }
+            NearParts::Cells& cells = *block.cells;
+            for (size_t q = 0; q < 64; ++q) {
+                const size_t length = size_t(cells.start[q + 1] - cells.start[q]);
+                // The surface passes this cell and it still needs many parts: its own pieces.
+                if (wholeSlow && crowded > 0 && length > crowded && std::abs(values[q]) <= 0.25 * r) {
+                    const ON_3dPoint cellMid = mid + ON_3dVector((double(q % 4) - 1.5) * 0.25 * size, (double((q / 4) % 4) - 1.5) * 0.25 * size, (double(q / 16) - 1.5) * 0.25 * size);
+                    auto finer = cut(cellMid, 0.25 * size, 0.25 * r, cells.items.data() + cells.start[q], length, finerValues, half, cell);
+                    if (finer) {
+                        if (!cells.finer) cells.finer = std::make_unique<std::array<std::unique_ptr<NearParts::Cells>, 64>>();
+                        mine += finer->items.size(), mineLists += 64;
+                        (*cells.finer)[q] = std::move(finer);
+                        continue;
+                    }
+                }
+                mine += length, ++mineLists;
+            }
+        }
+        kept += mine, lists += mineLists;
+    });
+    np.kept = kept, np.lists = lists;
+    return np;
+}
+
 // ---------------------------------------------------------------- dual contouring
 
 // The eigenvalues and unit eigenvectors (columns of v) of a symmetric 3x3 matrix, by Jacobi rotations.
@@ -1070,11 +1365,6 @@ ON_Mesh dualContourWith(const ScalarGrid& g, const Eval& evalF, int threads, boo
     mesh.CullUnusedVertices();
     mesh.ComputeVertexNormals();
     return mesh;
-}
-
-ON_Mesh dualContour(const ScalarGrid& g, const Compiled& c, int threads, bool sharpen)
-{
-    return dualContourWith(g, [&c](const ON_3dPoint& p) { return evalC(c, p); }, threads, sharpen);
 }
 
 // ---------------------------------------------------------------- the file
@@ -1542,6 +1832,23 @@ double sdfDistance(const SdfNode& n, const ON_3dPoint& p)
 
 double sdfDistance(const SdfTree& t, const ON_3dPoint& p) { return sdfDistance(t.root, p); }
 
+std::vector<double> sdfDistances(const SdfTree& t, const std::vector<ON_3dPoint>& points, double* partsPerBlock)
+{
+    std::vector<double> out(points.size(), 0.0);
+    if (partsPerBlock) *partsPerBlock = 0;
+    if (points.empty()) return out;
+    const Compiled c = compile(t.root);
+    ON_BoundingBox box;
+    for (const ON_3dPoint& p : points) box.Set(p, true);
+    const ON_3dVector ext = box.m_max - box.m_min;
+    const NearParts np = nearParts(c, box, std::max({ext.x, ext.y, ext.z, 1e-9}) / 32, 0);
+    if (partsPerBlock) *partsPerBlock = np.partsPerList();
+    parallelFor(points.size(), 0, [&](size_t a, size_t b) {
+        for (size_t i = a; i < b; ++i) out[i] = np.at(points[i]);
+    });
+    return out;
+}
+
 ON_BoundingBox sdfBounds(const SdfTree& t)
 {
     const Bounds b = boundsOf(t.root);
@@ -1550,8 +1857,28 @@ ON_BoundingBox sdfBounds(const SdfTree& t)
 
 // ---------------------------------------------------------------- meshing
 
+// Roadmap 15, item 2: DNURBS_SDF_TIMES=1 prints what each stage of the meshing took (stderr), for measuring.
+bool sdfTimes()
+{
+    static const bool on = std::getenv("DNURBS_SDF_TIMES") != nullptr;
+    return on;
+}
+struct StageClock {
+    std::chrono::steady_clock::time_point t0 = std::chrono::steady_clock::now();
+    double lap()
+    {
+        const auto t1 = std::chrono::steady_clock::now();
+        const double s = std::chrono::duration<double>(t1 - t0).count();
+        t0 = t1;
+        return s;
+    }
+};
+
+void sdfSetNearParts(bool on) { nearPartsOn() = on; }
+
 ON_Mesh sdfMesh(const SdfTree& t, const SdfMeshSettings& s, const std::function<bool(double)>& progress)
 {
+    StageClock clock;
     const ON_BoundingBox box = sdfBounds(t);
     if (!box.IsValid() || sdfPartCount(t) == 0) return {};
     const double longest = std::max({box.m_max.x - box.m_min.x, box.m_max.y - box.m_min.y, box.m_max.z - box.m_min.z, 1e-6});
@@ -1559,6 +1886,13 @@ ON_Mesh sdfMesh(const SdfTree& t, const SdfMeshSettings& s, const std::function<
     ScalarGrid g = ScalarGrid::over(box, h, 2 * h);
     if (g.count() == 0 || g.count() > 200'000'000) return {};
     const Compiled c = compile(t.root);
+    // Roadmap 15, item 2: each block of 4 x 4 x 4 cells works out only the parts that reach it (the same values).
+    // A block further from the surface than two cells holds no cell the surface crosses: its nodes take the value at
+    // its middle (the sign is what the meshing reads there). The other blocks are cut down to single cells.
+    // Moving points onto sharp edges asks some hundreds of values in each cell it works in (crowded cells are cut
+    // again), plain meshing some dozens (they are not: cutting would cost more than it saves).
+    const NearParts np = nearParts(c, ON_BoundingBox(g.origin, g.node(g.nx - 1, g.ny - 1, g.nz - 1)), 4 * h, s.threads, 2 * h, s.dual && s.sharpen ? 16 : 0);
+    const double partsS = clock.lap();
     // Inside positive (isoSurface faces from above the level to below: outwards).
     std::atomic<bool> stop{false};
     const size_t slices = g.nz;
@@ -1567,7 +1901,9 @@ ON_Mesh sdfMesh(const SdfTree& t, const SdfMeshSettings& s, const std::function<
         for (size_t k = k0; k < k1 && !stop; ++k) {
             for (size_t j = 0; j < g.ny; ++j)
                 for (size_t i = 0; i < g.nx; ++i) {
-                    float v = -float(evalC(c, g.node(i, j, k)));
+                    const ON_3dPoint p = g.node(i, j, k);
+                    const NearParts::Block* far = np.on() ? np.blockAt(p) : nullptr;
+                    float v = far && far->far ? -far->middle : -float(np.at(p));
                     // The grid's outer layer is always outside, so the surface closes where the grid ends (a plane).
                     if (i == 0 || j == 0 || k == 0 || i + 1 == g.nx || j + 1 == g.ny || k + 1 == g.nz) v = std::min(v, -float(h) * 0.5f);
                     g.v[g.at(i, j, k)] = v;
@@ -1576,8 +1912,12 @@ ON_Mesh sdfMesh(const SdfTree& t, const SdfMeshSettings& s, const std::function<
         }
     });
     if (progress && !progress(0.6)) return {};
+    const double gridS = clock.lap();
     if (s.dual) {
-        ON_Mesh d = dualContour(g, c, s.threads, s.sharpen);
+        ON_Mesh d = dualContourWith(g, [&np](const ON_3dPoint& p) { return np.at(p); }, s.threads, s.sharpen);
+        if (sdfTimes())
+            std::fprintf(stderr, "sdfMesh: %zu x %zu x %zu nodes, %d parts (%.1f a block of %zu): parts %.3f s, grid %.3f s, surface %.3f s (%d faces)\n", g.nx, g.ny, g.nz,
+                         sdfPartCount(t), np.partsPerList(), np.lists, partsS, gridS, clock.lap(), d.FaceCount());
         if (d.FaceCount() > 0 && d.IsValid()) {
             d.BoundingBox();
             if (progress) progress(1.0);
@@ -1661,11 +2001,15 @@ void fieldNormals(ON_Mesh& m, const SdfTree& t)
     const ON_BoundingBox box = m.BoundingBox();
     const double e = std::max(box.Diagonal().Length() * 2e-5, 1e-9);
     const double agree = std::cos(70.0 * ON_PI / 180.0);
+    // Roadmap 15, item 2: only the parts near each point (the same values).
+    const ON_3dVector ext = box.m_max - box.m_min;
+    const double blockSize = std::max({ext.x, ext.y, ext.z, 1e-9}) / 32;
+    const NearParts np = nearParts(c, box, blockSize, 0, blockSize / 4);  // the points are on the surface or close by
     parallelFor(size_t(nv), 0, [&](size_t from, size_t to) {
         for (size_t i = from; i < to; ++i) {
             ON_3dPoint p = m.Vertex(int(i));
             if (faces[i]) p += 0.25 * towards[i] / faces[i];
-            ON_3dVector g = gradientAt(c, p, e);
+            ON_3dVector g = np.gradient(p, e);
             if (!g.Unitize()) continue;
             const ON_3dVector f(m.m_N[int(i)]);
             if (f * g >= agree) m.m_N[int(i)] = ON_3fVector(float(g.x), float(g.y), float(g.z));
@@ -1677,8 +2021,15 @@ ON_Mesh sdfObjectMesh(const SdfTree& t, const ON_Xform& toWorld, bool coarse)
 {
     SdfMeshSettings s;
     s.resolution = coarse ? t.coarse : t.resolution;
+    // 修正 2026-12-22 (user: dragging a part of a 76-part object is very slow): while dragging, points are not moved onto
+    // the sharp edges. That step runs on one thread and took more than half of each frame, on an object with no sharp
+    // edge at all; the finished mesh (once let go) is sharpened as before.
+    s.sharpen = !coarse;
+    StageClock clock;
     ON_Mesh m = sdfMesh(t, s);
     if (m.FaceCount() == 0) return {};
+    const double meshS = clock.lap();
+    double reduceS = 0;
     // 修正 2026-11-19 (user: heavy, then stripes and facets): meshed by dual contouring (sdfMesh) at 128 cells along the
     // longest side the finished (idle) mesh is fine enough for small roundings; it is reduced as far as the shape stays
     // put (the flat parts losing most, sharp edges kept and split so they shade sharp), and its normals come from the field, so the
@@ -1695,10 +2046,14 @@ ON_Mesh sdfObjectMesh(const SdfTree& t, const ON_Xform& toWorld, bool coarse)
         rs.creaseAngle = 40;
         ON_Mesh r = reduceMesh(m, rs);
         if (r.FaceCount() > 0 && r.IsValid()) m = std::move(r);
+        reduceS = clock.lap();
     }
     fieldNormals(m, t);
+    const double normalsS = clock.lap();
     if (!toWorld.IsIdentity()) m.Transform(toWorld);
-    return attachTree(std::move(m), t, toWorld);
+    ON_Mesh out = attachTree(std::move(m), t, toWorld);
+    if (sdfTimes()) std::fprintf(stderr, "sdfObjectMesh: mesh %.3f s, reduce %.3f s, normals %.3f s, attach %.3f s (%d faces)\n", meshS, reduceS, normalsS, clock.lap(), out.FaceCount());
+    return out;
 }
 
 ON_Mesh sdfCarrier(const SdfTree& t, const ON_Xform& toWorld) { return attachTree(ON_Mesh(), t, toWorld); }

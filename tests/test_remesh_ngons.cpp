@@ -259,7 +259,11 @@ TEST(remesh_ngons_commands)
     run.onMessage([&](const std::string& s) { said += s + "\n"; });
     const auto id = doc.add(*dn::meshEllipsoid(ON_xy_plane, 10, 10, 10, 20, 30));
     doc.setSelection({id});
+    // (Output is remembered from one run to the next, by design, and a test before this one in the same process may
+    // have left it at Mesh: run alone this passed, in a group it found Output=Mesh. Set here, then looked at.)
     run.typed("QuadRemesh");
+    CHECK(run.active() && run.promptLine().find("Output=") != std::string::npos);
+    run.typed("Output=SubD");
     CHECK(run.active() && run.promptLine().find("Output=SubD") != std::string::npos);
     run.typed("TargetQuadCount=300");
     run.input(dn::Input::enter());

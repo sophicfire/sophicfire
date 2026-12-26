@@ -53,7 +53,7 @@ private:
     struct Data;
     QOpenGLShaderProgram* program(const std::string& code);
     Data* data(const std::shared_ptr<const dn::SdfGpu>& sdf);
-    std::map<std::string, std::unique_ptr<QOpenGLShaderProgram>> m_programs;
+    std::map<std::string, std::shared_ptr<QOpenGLShaderProgram>> m_programs;
     std::set<std::string> m_failed;
     std::map<const dn::SdfGpu*, std::unique_ptr<Data>> m_data;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;

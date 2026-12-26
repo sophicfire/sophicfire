@@ -131,6 +131,7 @@ def main():
     ap.add_argument('--lang', default='zh_CN')
     ap.add_argument('--list', action='store_true', help='print every text, not only the counts')
     ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--translations', action='store_true', help='exit 1 when a wrapped text has no translation (ctest i18n_translated)')
     a = ap.parse_args()
 
     done_path = os.path.join(os.path.dirname(__file__), 'done_files.txt')
@@ -165,9 +166,9 @@ def main():
     print(f'\n== Wrapped texts without a {a.lang} translation (translations/dnurbs_{a.lang}.ts)')
     ts = read_ts(ts_path(a.lang))
     used = wrapped_texts()
-    untranslated = [s for s in used if not ts.get(s, ('', ''))[0] or ts[s][1] == 'unfinished']
+    untranslated = [s for s in used if not ts.get(s, ('', ''))[0] or ts[s][1] in ('unfinished', 'vanished', 'obsolete')]  # neither is compiled in
     print(f'{len(untranslated):5d}  of {len(used)} wrapped texts (run tools/i18n/update_ts.py after wrapping)')
-    for s in sorted(untranslated) if a.list or a.strict else []:
+    for s in sorted(untranslated) if a.list or a.strict or a.translations else []:
         print(f'         {s!r}  ({used[s][0]})')
     problems += len(untranslated)
 
@@ -193,6 +194,8 @@ def main():
     for s in missing if a.list else []:
         print(f'         {s!r}')
 
+    if a.translations and untranslated:
+        return 1
     if a.strict and problems:
         print(f'\n{problems} problems in converted files or untranslated wrapped texts.')
         return 1

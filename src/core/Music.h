@@ -94,11 +94,17 @@ struct Score {
 // ---- reading
 // From a file's bytes; the format from the bytes themselves (MThd, a zip, XML text), `fileName` only names it. False with
 // `why` (one clear sentence: where and what) for a file that cannot be read; never throws or crashes on broken input.
+// 2026-12-23: MusicXML's repeats (|: :|, numbered endings) are played out by default, so time runs as the piece is heard
+// (a note in Score::notes says so; each bar's label keeps its written number); expandRepeats false keeps the written
+// measures. Dynamic marks (p, mf, ff) and hairpins become velocities.
+struct ReadOptions {
+    bool expandRepeats = true;
+};
 bool readMidi(const std::string& bytes, Score& out, std::string& why);
-bool readMusicXml(const std::string& text, Score& out, std::string& why);
-bool readMxl(const std::string& bytes, Score& out, std::string& why);
-bool readMusic(const std::string& bytes, const std::string& fileName, Score& out, std::string& why);
-bool readMusicFile(const std::string& pathUtf8, Score& out, std::string& why);
+bool readMusicXml(const std::string& text, Score& out, std::string& why, const ReadOptions& options = {});
+bool readMxl(const std::string& bytes, Score& out, std::string& why, const ReadOptions& options = {});
+bool readMusic(const std::string& bytes, const std::string& fileName, Score& out, std::string& why, const ReadOptions& options = {});
+bool readMusicFile(const std::string& pathUtf8, Score& out, std::string& why, const ReadOptions& options = {});
 
 // ---- text
 // "C major", "F# minor", "Bb major" ...

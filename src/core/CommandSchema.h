@@ -43,6 +43,8 @@ struct SchemaOption {
     // time), or "" (not tried: an action, or the trial did not get back to the prompt).
     std::string remembered;
     int step = 0;  // the first step it shows at (0-based)
+    // Card TOOL-IF: a number's range ("0.1 to 10") and a line on what the option does, where known (a node tool's).
+    std::string range, help;
 };
 
 struct SchemaStep {

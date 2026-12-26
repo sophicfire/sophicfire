@@ -1,6 +1,6 @@
 {
  "id": "restrained-industrial",
- "hash": "e1d3f87aa8cffd3b",
+ "hash": "df5d430768a23e7e",
  "name": "Restrained industrial",
  "name_zh": "工业产品的克制派",
  "made": true,
@@ -14,7 +14,7 @@
   "recesses: 0, needs at least 1 (1 short)"
  ],
  "fit": "style_fit restrained-industrial: 3 of 5 pass\n  FAIL fillet_tiers 0 (at least 2) - radii in visible tiers, the corners the biggest; 0, needs at least 2 (2 short)\n  pass flatness 1.8 (at most 1.9) - a thick block, not a slab\n  pass seam_lines 1 (at least 1, at most 2) - one (at most two) clear split lines\n  FAIL recesses 0 (at least 1) - one recessed panel; 0, needs at least 1 (1 short)\n  pass pits 0 (at most 0) - no holes or small parts\n",
- "seconds": 7,
+ "seconds": 4,
  "measures": {
   "elongation": 2.909,
   "flatness": 1.798,
@@ -41,7 +41,7 @@
   "pieces": 1,
   "repeat": 1,
   "slab_levels": 2,
-  "twist": 0.3568,
+  "twist": 0.3559,
   "developable_share": 0.1272,
   "concave_share": 0.007142,
   "axis_aligned_share": 0.07435,

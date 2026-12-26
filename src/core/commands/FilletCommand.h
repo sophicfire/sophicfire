@@ -43,9 +43,9 @@ private:
     Step done(CommandContext& ctx, std::string msg);
 
     // The corner between two segments: filletLines or chamferLines; `firstIsA`: the first pick is `a`.
-    struct FilletResult corner(const ON_Line& a, const ON_3dPoint& keepA, const ON_Line& b, const ON_3dPoint& keepB,
+    struct LineFilletResult corner(const ON_Line& a, const ON_3dPoint& keepA, const ON_Line& b, const ON_3dPoint& keepB,
                                bool firstIsA, double tol) const;
-    std::string tooLarge(const CommandContext& ctx, const struct FilletResult& r, bool firstIsA) const;
+    std::string tooLarge(const CommandContext& ctx, const struct LineFilletResult& r, bool firstIsA) const;
 
     bool m_chamfer = false;
     std::optional<Pick> m_first;

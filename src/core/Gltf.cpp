@@ -281,8 +281,27 @@ struct Reader {
         return true;
     }
 
-    // One glTF mesh's triangle primitives appended to `m`, moved by `xf`. False only on a broken file.
-    bool addMesh(int meshIndex, const ON_Xform& xf, ON_Mesh& m)
+    // The materials a mesh's triangle primitives use, each once, in the order they come (-1: none).
+    std::vector<int> materialsOf(int meshIndex) const
+    {
+        std::vector<int> used;
+        const Json* meshes = root.get("meshes");
+        if (!meshes || meshIndex < 0 || meshIndex >= int(meshes->arr.size())) return used;
+        const Json* prims = meshes->arr[size_t(meshIndex)].get("primitives");
+        if (!prims) return used;
+        for (const Json& p : prims->arr) {
+            const int mode = p.integer("mode", 4);
+            if (mode != 4 && mode != 5 && mode != 6) continue;
+            const int mi = p.integer("material", -1);
+            if (std::find(used.begin(), used.end(), mi) == used.end()) used.push_back(mi);
+        }
+        return used;
+    }
+
+    // One glTF mesh's triangle primitives appended to `m`, moved by `xf`. False only on a broken file. `only`: just the
+    // primitives of this material (kAllMaterials: all of them).
+    static constexpr int kAllMaterials = -1000;
+    bool addMesh(int meshIndex, const ON_Xform& xf, ON_Mesh& m, int only = kAllMaterials)
     {
         const Json* meshes = root.get("meshes");
         if (!meshes || meshIndex < 0 || meshIndex >= int(meshes->arr.size())) return error = "a mesh is missing", false;
@@ -291,6 +310,7 @@ struct Reader {
         for (const Json& p : prims->arr) {
             const int mode = p.integer("mode", 4);
             if (mode != 4 && mode != 5 && mode != 6) continue;  // points and lines
+            if (only != kAllMaterials && p.integer("material", -1) != only) continue;
             const Json* attrs = p.get("attributes");
             const Json* pos = attrs ? attrs->get("POSITION") : nullptr;
             if (!pos) continue;
@@ -302,6 +322,11 @@ struct Reader {
             int ccomps = 0;
             if (const Json* c = attrs->get("COLOR_0"))
                 if (!accessor(int(c->num), col, ccomps) || (ccomps != 3 && ccomps != 4) || col.size() / size_t(ccomps) != nv) col.clear();
+            // Card UVMAT: texture coordinates are kept (glTF's v runs down from the image's top: turned over).
+            std::vector<double> st;
+            int tcomps = 0;
+            if (const Json* c = attrs->get("TEXCOORD_0"))
+                if (!accessor(int(c->num), st, tcomps) || tcomps != 2 || st.size() / 2 != nv) st.clear();
             std::vector<std::uint32_t> idx;
             if (const Json* ii = p.get("indices")) {
                 std::vector<double> raw;
@@ -315,6 +340,7 @@ struct Reader {
             }
             const int base = m.VertexCount();
             const bool colours = !col.empty() && (base == 0 || m.HasVertexColors());
+            const bool coords = !st.empty() && (base == 0 || m.m_T.Count() == base);
             for (size_t i = 0; i < nv; ++i) {
                 ON_3dPoint q(xyz[3 * i], xyz[3 * i + 1], xyz[3 * i + 2]);
                 q.Transform(xf);
@@ -323,8 +349,10 @@ struct Reader {
                     auto ch = [&](int k) { return int(std::lround(std::clamp(col[i * size_t(ccomps) + size_t(k)], 0.0, 1.0) * 255)); };
                     m.m_C.Append(ON_Color(ch(0), ch(1), ch(2)));
                 }
+                if (coords) m.m_T.Append(ON_2fPoint(float(st[2 * i]), float(1 - st[2 * i + 1])));
             }
             if (!colours && m.m_C.Count()) m.m_C.SetCount(0);  // colours only when every part has them
+            if (!coords && m.m_T.Count()) m.m_T.SetCount(0);   // and coordinates
             auto tri = [&](std::uint32_t a, std::uint32_t b, std::uint32_t c) {
                 if (a >= nv || b >= nv || c >= nv || a == b || b == c || a == c) return;
                 m.SetTriangle(m.FaceCount(), base + int(a), base + int(b), base + int(c));
@@ -372,7 +400,103 @@ ON_Xform gltfYUpToZUp()
     return xf;
 }
 
-bool readGltf(const std::string& path, std::vector<GltfMesh>& out, std::string* error)
+namespace {
+bool readGltfInto(const std::string& path, std::vector<GltfMesh>& out, GltfScene* scene, std::string* error);
+}
+
+bool readGltf(const std::string& path, std::vector<GltfMesh>& out, std::string* error) { return readGltfInto(path, out, nullptr, error); }
+
+bool readGltfScene(const std::string& path, GltfScene& out, std::string* error) { return readGltfInto(path, out.meshes, &out, error); }
+
+namespace {
+
+// The buffer view's bytes (an image inside the file).
+bool viewBytes(const Reader& rd, int vi, std::string& out)
+{
+    const Json* views = rd.root.get("bufferViews");
+    if (!views || vi < 0 || vi >= int(views->arr.size())) return false;
+    const Json& v = views->arr[size_t(vi)];
+    const int bi = v.integer("buffer", -1);
+    if (bi < 0 || bi >= int(rd.buffers.size())) return false;
+    const std::string& buf = rd.buffers[size_t(bi)];
+    const size_t start = size_t(std::max(0.0, v.number("byteOffset", 0))), len = size_t(std::max(0.0, v.number("byteLength", 0)));
+    if (start + len > buf.size()) return false;
+    out = buf.substr(start, len);
+    return true;
+}
+
+// The file's images and materials.
+void readMaterials(const Reader& rd, const std::filesystem::path& folder, GltfScene& scene)
+{
+    if (const Json* images = rd.root.get("images")) {
+        for (size_t i = 0; i < images->arr.size(); ++i) {
+            const Json& im = images->arr[i];
+            GltfImage g;
+            g.name = im.text("name");
+            const std::string uri = im.text("uri");
+            if (uri.rfind("data:", 0) == 0) {
+                const size_t comma = uri.find(',');
+                if (comma != std::string::npos && uri.substr(0, comma).find(";base64") != std::string::npos) g.bytes = base64Decode(uri.substr(comma + 1));
+                g.missing = g.bytes.empty();
+            } else if (!uri.empty()) {
+                const std::filesystem::path file = (folder / std::filesystem::u8path(percentDecode(uri))).lexically_normal();
+                g.file = file.string();
+                std::error_code ec;
+                g.missing = !std::filesystem::is_regular_file(file, ec);
+                if (g.name.empty()) g.name = file.stem().string();
+            } else if (const Json* bv = im.get("bufferView"))
+                g.missing = !viewBytes(rd, int(bv->num), g.bytes);
+            else
+                g.missing = true;
+            if (g.name.empty()) g.name = "image" + std::to_string(i);
+            scene.images.push_back(std::move(g));
+        }
+    }
+    const Json* textures = rd.root.get("textures");
+    const Json* mats = rd.root.get("materials");
+    if (!mats) return;
+    for (size_t i = 0; i < mats->arr.size(); ++i) {
+        const Json& mj = mats->arr[i];
+        GltfMaterial m;
+        m.name = mj.text("name");
+        if (m.name.empty()) m.name = "material" + std::to_string(i);
+        // A texture reference's image; what of it is not read is noted.
+        auto image = [&](const Json* ref, const char* what) {
+            if (!ref || !textures) return -1;
+            const int ti = ref->integer("index", -1);
+            if (ti < 0 || ti >= int(textures->arr.size())) return -1;
+            const Json& tx = textures->arr[size_t(ti)];
+            int src = tx.integer("source", -1);
+            if (src < 0)  // an image of a kind only an extension names (KHR_texture_basisu, EXT_texture_webp)
+                if (const Json* ext = tx.get("extensions"))
+                    for (const auto& [k, v] : ext->obj)
+                        if (src < 0) src = v.integer("source", -1);
+            if (src < 0 || src >= int(scene.images.size())) return -1;
+            if (ref->integer("texCoord", 0) != 0) m.notes.push_back(std::string(what) + " uses a second set of texture coordinates (read with the first)");
+            if (const Json* ext = ref->get("extensions"); ext && ext->get("KHR_texture_transform"))
+                m.notes.push_back(std::string(what) + " has a texture transform (not read: the image lies as the coordinates say)");
+            return src;
+        };
+        std::string alphaMode = mj.text("alphaMode");
+        if (const Json* pbr = mj.get("pbrMetallicRoughness")) {
+            if (const Json* f = pbr->get("baseColorFactor"); f && f->arr.size() >= 3) {
+                m.r = f->arr[0].num, m.g = f->arr[1].num, m.b = f->arr[2].num;
+                if (f->arr.size() >= 4 && alphaMode == "BLEND") m.opacity = std::clamp(f->arr[3].num, 0.0, 1.0);
+            }
+            m.metallic = std::clamp(pbr->number("metallicFactor", 1), 0.0, 1.0);
+            m.roughness = std::clamp(pbr->number("roughnessFactor", 1), 0.0, 1.0);
+            m.map = image(pbr->get("baseColorTexture"), "the colour image");
+            m.roughnessMap = image(pbr->get("metallicRoughnessTexture"), "the roughness image");
+        }
+        m.normalMap = image(mj.get("normalTexture"), "the normal image");
+        m.aoMap = image(mj.get("occlusionTexture"), "the occlusion image");
+        m.cutout = alphaMode == "MASK" && m.map >= 0;
+        if (mj.get("emissiveTexture")) m.notes.push_back("its light image (emissive) is not read");
+        scene.materials.push_back(std::move(m));
+    }
+}
+
+bool readGltfInto(const std::string& path, std::vector<GltfMesh>& out, GltfScene* scene, std::string* error)
 {
     auto fail = [&](const std::string& why) {
         if (error) *error = why;
@@ -430,6 +554,7 @@ bool readGltf(const std::string& path, std::vector<GltfMesh>& out, std::string* 
     const Json* nodes = rd.root.get("nodes");
     const Json* meshes = rd.root.get("meshes");
     if (!meshes || meshes->arr.empty()) return fail("it has no meshes");
+    if (scene) readMaterials(rd, p.parent_path(), *scene);
     const ON_Xform up = gltfYUpToZUp();
     std::set<int> visiting;
     bool broken = false;
@@ -439,16 +564,28 @@ bool readGltf(const std::string& path, std::vector<GltfMesh>& out, std::string* 
         const Json& n = nodes->arr[size_t(ni)];
         const ON_Xform world = parent * nodeTransform(n);
         if (const Json* mi = n.get("mesh")) {
-            GltfMesh gm;
-            gm.name = n.text("name");
-            if (gm.name.empty() && int(mi->num) >= 0 && int(mi->num) < int(meshes->arr.size())) gm.name = meshes->arr[size_t(mi->num)].text("name");
-            if (!rd.addMesh(int(mi->num), up * world, gm.mesh)) {
-                broken = true;
-                return;
-            }
-            if (gm.mesh.FaceCount() > 0) {
-                gm.mesh.ComputeVertexNormals();
-                out.push_back(std::move(gm));
+            std::string name = n.text("name");
+            if (name.empty() && int(mi->num) >= 0 && int(mi->num) < int(meshes->arr.size())) name = meshes->arr[size_t(mi->num)].text("name");
+            // With materials: a mesh for each material the node's primitives use; else all of them together.
+            const std::vector<int> used = scene ? rd.materialsOf(int(mi->num)) : std::vector<int>{Reader::kAllMaterials};
+            for (int material : used) {
+                GltfMesh gm;
+                gm.name = name;
+                if (scene) {
+                    gm.material = material >= 0 && material < int(scene->materials.size()) ? material : -1;
+                    if (used.size() > 1) {
+                        const std::string mn = gm.material >= 0 ? scene->materials[size_t(gm.material)].name : std::string("no material");
+                        gm.name = name.empty() ? mn : name + " (" + mn + ")";
+                    }
+                }
+                if (!rd.addMesh(int(mi->num), up * world, gm.mesh, material)) {
+                    broken = true;
+                    return;
+                }
+                if (gm.mesh.FaceCount() > 0) {
+                    gm.mesh.ComputeVertexNormals();
+                    out.push_back(std::move(gm));
+                }
             }
         }
         if (const Json* kids = n.get("children"))
@@ -472,17 +609,23 @@ bool readGltf(const std::string& path, std::vector<GltfMesh>& out, std::string* 
     if (broken) return fail(rd.error);
     if (out.empty() && roots.empty()) {  // meshes with no nodes: each as it is
         for (int i = 0; i < int(meshes->arr.size()); ++i) {
-            GltfMesh gm;
-            gm.name = meshes->arr[size_t(i)].text("name");
-            if (!rd.addMesh(i, up, gm.mesh)) return fail(rd.error);
-            if (gm.mesh.FaceCount() > 0) {
-                gm.mesh.ComputeVertexNormals();
-                out.push_back(std::move(gm));
+            const std::vector<int> used = scene ? rd.materialsOf(i) : std::vector<int>{Reader::kAllMaterials};
+            for (int material : used) {
+                GltfMesh gm;
+                gm.name = meshes->arr[size_t(i)].text("name");
+                if (scene) gm.material = material >= 0 && material < int(scene->materials.size()) ? material : -1;
+                if (!rd.addMesh(i, up, gm.mesh, material)) return fail(rd.error);
+                if (gm.mesh.FaceCount() > 0) {
+                    gm.mesh.ComputeVertexNormals();
+                    out.push_back(std::move(gm));
+                }
             }
         }
     }
     if (out.empty()) return fail(rd.error.empty() ? std::string("it has no triangles") : rd.error);
     return true;
 }
+
+}  // namespace
 
 }  // namespace dn

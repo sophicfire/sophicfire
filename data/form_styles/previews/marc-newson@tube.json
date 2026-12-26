@@ -1,6 +1,6 @@
 {
  "id": "marc-newson",
- "hash": "835e02b996954e40",
+ "hash": "be67c66d1453c08b",
  "name": "Marc Newson",
  "name_zh": "马克·纽森",
  "made": true,
@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit marc-newson: 3 of 3 pass\n  pass bosses 12 (at least 8) - rows of small rivets\n  pass symmetry_planes 2 (at least 1) - symmetric along its length\n  pass planar_share 0.00625 (at most 0.2) - a curved body\n",
- "seconds": 9,
+ "seconds": 4,
  "measures": {
   "elongation": 2.394,
   "flatness": 1.192,
@@ -33,7 +33,7 @@
   "bands": 0,
   "dips": 0,
   "end_taper": 0.9996,
-  "feature_lines": 0.8151,
+  "feature_lines": 0.7245,
   "detail_zone": 0.4615,
   "pieces": 1,
   "repeat": 1,

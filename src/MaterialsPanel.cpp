@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Card THREE-MAT2: see MaterialsPanel.h.
 #include "MaterialsPanel.h"
+#include "PlaceholderIcon.h"
 
 #include <QColorDialog>
 #include <QComboBox>
@@ -196,9 +197,14 @@ void MaterialsPanel::reloadSaved()
 
 void MaterialsPanel::addSwatch(QGridLayout* grid, int index, const QString& id, const QString& name, const QPixmap& pm)
 {
+    addSwatch(grid, index, id, name, QIcon(pm));
+}
+
+void MaterialsPanel::addSwatch(QGridLayout* grid, int index, const QString& id, const QString& name, const QIcon& icon)
+{
     auto* b = new QToolButton(this);
     b->setObjectName(QStringLiteral("swatch:") + id);
-    b->setIcon(QIcon(pm));
+    b->setIcon(icon);
     b->setIconSize(QSize(kBall, kBall));
     b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
     b->setAutoRaise(true);
@@ -266,7 +272,12 @@ void MaterialsPanel::build()
         int i = 0;
         for (const ml::Preset& p : ml::presets())
             if (g == p.group) {
-                addSwatch(grp.grid, i++, QString::fromUtf8(p.id), qtr(p.name), presetBall(p, kBall));
+                // Roadmap 15, item 5: the ball is drawn when its button is first shown (drawing all of them took 25 ms
+                // of every start, for a panel not open then, and most groups are folded).
+                const ml::Preset* preset = &p;
+                addSwatch(grp.grid, i++, QString::fromUtf8(p.id), qtr(p.name), PlaceholderIcon::drawnLater([preset](QPainter& g, int side) {
+                              g.drawPixmap(QRect(0, 0, side, side), presetBall(*preset, kBall, side / double(kBall)));
+                          }));
                 grp.ids << QString::fromUtf8(p.id);
             }
         grp.head->setText(QStringLiteral("%1 (%2)").arg(qtr(g.c_str())).arg(i));

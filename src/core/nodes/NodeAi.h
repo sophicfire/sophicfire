@@ -55,4 +55,36 @@ struct GraphChanges {
 };
 GraphChanges graphChanges(const std::map<NodeId, std::string>& before, const Graph& after);
 
+// Card NODEOPT (docs/commands/node_benchmark.md, 2026-12-23): which of the nodes a change touched an answer lists when
+// there are many. A value changed at the head of a chain of 200 computes every node after it again, and 200 rows say
+// nothing the changed node, the troubled ones and the end of the chain do not. With `allUpTo` touched nodes or fewer,
+// all are listed (as before). With more, listed are: the nodes the call names (`named`), new nodes, nodes whose own
+// settings changed (a value, a link, a modifier, a setting, a flag), the first `most` with an error or warnings (or
+// still waiting to be computed), and the ends (nothing takes their outputs), `most` of them less the changed ones (at
+// least four). The other troubled ones are `troubled`; the rest, computed again with no error or warning, `quiet`:
+// both are said as a count and their ids.
+constexpr size_t kTouchedAllUpTo = 40, kTouchedMost = 12;
+struct TouchedRows {
+    std::vector<NodeId> listed;    // in graph order
+    std::vector<NodeId> troubled;  // an error or warnings, beyond the ones listed; in graph order
+    std::vector<NodeId> quiet;     // computed again, nothing else to say; in graph order
+};
+TouchedRows touchedRows(const std::map<NodeId, std::string>& before, const Graph& after, const std::vector<NodeId>& changed,
+                        const std::vector<NodeId>& named, size_t allUpTo = kTouchedAllUpTo, size_t most = kTouchedMost);
+// 2026-12-25 (roadmap 16, item 5): the rows of a whole graph's state (nodes op=state). A graph of up to `allUpTo`
+// nodes: every node. A larger one: the nodes with an error, warnings or still waiting (at most `most`), the starts
+// (nodes no link feeds: the sliders and other inputs; at most `most`) and the ends (nodes nothing takes an output of:
+// the results; at most `most`); the others are `rest`, said as a count, their ids and how many there are of each kind
+// (`kinds`, most first). (Not the previewed ones: a node's preview is on from the start, so nearly all are.)
+constexpr size_t kStateAllUpTo = 60, kStateMost = 20;
+struct StateRows {
+    std::vector<NodeId> listed;                            // in graph order
+    std::vector<NodeId> rest;                              // not listed; in graph order
+    std::vector<std::pair<std::string, size_t>> kinds;     // the kinds of `rest`, most first
+    size_t troubled = 0, starts = 0, ends = 0;  // how many of each there are in the graph
+};
+StateRows stateRows(const Graph& g, size_t allUpTo = kStateAllUpTo, size_t most = kStateMost);
+// Ids as ranges: "4-190, 193, 200-204" (sorted, each once; at most `most` ranges, then " ...").
+std::string idRanges(std::vector<NodeId> ids, size_t most = 20);
+
 }  // namespace dn::nodes

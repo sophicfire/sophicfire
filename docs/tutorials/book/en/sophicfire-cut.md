@@ -6,7 +6,7 @@ kicker: Draw a shape, then cut, add, slice, inset or score with it, and change i
 ---
 
 ::lead
-In hard-surface modelling one move comes up again and again: draw a shape on a face and cut into the solid with it, or build out from it. The Cut tab turns that move into one command, `DrawCut`: click a face, draw the outline, give a depth, press Return. The cut stays live: the cutter is kept, and when you move it or change its size the cut follows. When you are happy, you fix it.
+In hard-surface modelling one move comes up again and again: draw a shape on a face and cut into the solid with it, or build out from it. The Cut tab turns that move into one command, `DrawCut`: click a face, draw the outline, give a depth, press Enter. The cut stays live: the cutter is kept, and when you move it or change its size the cut follows. When you are happy, you fix it.
 ::
 
 ::learn In this chapter
@@ -68,9 +68,9 @@ mark 80,685,40 3
 ::
 
 ::step cut/pocket.png
-Now the depth: type `12` and press Return. Return alone cuts right through.
+Now the depth: type `12` and press Enter. Enter alone cuts right through.
 
-The cutter waits there with the result showing, the new edges round the cut drawn in red. You can still change the mode or the shape in the panel; press [[Return]] when it is right.
+The cutter waits there with the result showing, the new edges round the cut drawn in red. You can still change the mode or the shape in the panel; press [[Enter]] when it is right.
 ::
 
 ::tip All on one line
@@ -191,7 +191,7 @@ An AI client runs the same command lines with `run_command`. It reads the face n
 
 ::recap Recap
 - Four buttons: `DrawCut` draws, `EditCutters` changes, `ApplyCutters` fixes, `ExtractCutter` takes out.
-- One cut = face → outline → depth (Return cuts through) → Return. Every step is also a `Name=Value` option, so one line will do.
+- One cut = face → outline → depth (Enter cuts through) → Enter. Every step is also a `Name=Value` option, so one line will do.
 - Seven modes: `Cut` `Join` `Intersect` `Slice` `Inset` `Knife` `Make`.
 - Cutters are live: move one or `EditCutters` it and the cut follows, until `ApplyCutters`.
 ::

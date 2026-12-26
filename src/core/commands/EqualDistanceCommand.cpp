@@ -232,6 +232,14 @@ private:
         p->command = kName;
         p->title = QT_TRANSLATE_NOOP("DNURBS", "Equal Distance");
         p->icon = ":/assets/icons/surface.equal_distance.svg";
+        p->about = QT_TRANSLATE_NOOP("DNURBS", "Lines, strips or a relief at equal distances along an object, measured from the start points you click on it.");
+        if (m_stage == Stage::Select) {
+            p->step = QT_TRANSLATE_NOOP("DNURBS", "Step 1 of 2: click a surface, polysurface, SubD or mesh in a view, then press Continue (or Enter).");
+            p->done = QT_TRANSLATE_NOOP("DNURBS", "Continue");
+        } else if (m_stage == Stage::Curves) {
+            p->step = QT_TRANSLATE_NOOP("DNURBS", "Click the curves to start from in a view, then press Continue (or Enter).");
+            p->done = QT_TRANSLATE_NOOP("DNURBS", "Continue");
+        }
         p->rows = {
             {R::Kind::Choice, "Output", QT_TRANSLATE_NOOP("DNURBS", "Output"), QT_TRANSLATE_NOOP("DNURBS", "Lines on the object, separate strips between them, or the whole object with every second band raised or sunk"), 0, 0, 0, 0, 0, {"Lines", "Strips", "Relief"}},
             {R::Kind::Slider, "Spacing", QT_TRANSLATE_NOOP("DNURBS", "Spacing"), QT_TRANSLATE_NOOP("DNURBS", "The distance along the object from one line to the next"), far / 100, far / 2, far / 1000, 1e9, dec},
@@ -248,6 +256,7 @@ private:
             {R::Kind::Button, "ClearStarts", QT_TRANSLATE_NOOP("DNURBS", "Clear Starts"), QT_TRANSLATE_NOOP("DNURBS", "Takes out every start point and curve")},
         };
         p->hint = QT_TRANSLATE_NOOP("DNURBS", "Click on the object to add a start point, click a start again to take it out. Drag the arrow to change the spacing. Enter or Done makes it, Esc cancels.");
+        if (m_stage == Stage::Select || m_stage == Stage::Curves) p->hint = QT_TRANSLATE_NOOP("DNURBS", "Esc cancels.");
         return p;
     }
 
@@ -260,11 +269,13 @@ private:
             p.selectObjects = true;
             p.selectKinds = SelectSurfaces | SelectPolysurfaces | SelectSubD | SelectMeshes;
             p.options = options();
+            p.panel = panel();
             return p;
         case Stage::Curves:
             p.text = tr("Select curves to start from. Press Enter when done");
             p.selectObjects = true;
             p.selectKinds = SelectCurves;
+            p.panel = panel();
             return p;
         case Stage::Value:
             p.text = m_pending;

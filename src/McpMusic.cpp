@@ -18,8 +18,10 @@ const char* const kInstructions =
     "rests=false; offset= and count= page it. The Read Music node (Name=) gives the same table as point attributes. "
     "op=summary name= (card 64B) gives the score's structure in words and JSON: metre and strong beats, chords and harmonic "
     "rhythm, phrases, motifs and their variants (inversion, retrograde, augmentation ...), interval ratios (3:2 ...), where the "
-    "density peaks, and the form (sections A B A' in bars and beats, ternary, rondo, fugue entries), then each section's role in a "
-    "spatial sequence (entrance, development, climax, return) and which music.map_* node takes what (card 64D); op=motifs and "
+    "density peaks, and the form (sections A B A' in bars and beats, ternary, rondo, fugue entries), then each section's intensity "
+    "(0 to 1) and role in a spatial sequence (entrance, development, climax, return; no climax when no section stands above the "
+    "opening), which music.map_* node takes what (card 64D), and \"start\": a nodes call that runs as it is and puts the form in "
+    "space as one mass a section (2026-12-23); op=motifs and "
     "op=form give those in full (op=form's sections JSON goes into music.map_form's Sections as it is). "
     "Use the score's structure, not its notes one by one: relations first, then masses, details, commands.";
 
@@ -55,8 +57,11 @@ QJsonObject tool()
                             "gives the event table: start, duration (beats, a quarter = 1), pitch (MIDI number, -1 a rest), velocity, part, "
                             "voice, bar, beat in the bar, seconds, seconds long. op=summary name= gives the structure (card 64B): metre and "
                             "strong beats, chords and harmonic rhythm, phrases, motifs with their inversions / retrogrades / augmentations, "
-                            "interval ratios, the density peak, the form (A B A', rondo, fugue entries); op=motifs every statement of each "
+                            "interval ratios, the density peak, the form (A B A', rondo, fugue entries), each section's intensity and role "
+                            "(climax only when one stands out), and \"start\", a nodes call to run as it is: the form as one mass a section; "
+                            "op=motifs every statement of each "
                             "motif; op=form the sections, bar labels and phrases. With one score kept, name may be left out. "
+                            "MusicXML repeats are played out (repeats=written keeps the measures); p, mf, ff and hairpins become velocities. "
                             // Card 64E: scoring agents placed fins and boxes one by one, not knowing these nodes were there.
                             "Into space with nodes (nodes op=build; describe_node gives each; get_guide topic=music_space the method), "
                             "all reading the Read Music node (music.read Name=) and nothing counted by hand: music.map_density (note "
@@ -71,6 +76,8 @@ QJsonObject tool()
                           QJsonObject{{"op", QJsonObject{{"type", "string"}, {"enum", QJsonArray{"read", "events", "summary", "motifs", "form"}}, {"description", "What to do (default read)."}}},
                                       {"path", prop("string", QStringLiteral("read: the score file's full path (.mid, .midi, .musicxml, .xml, .mxl)."))},
                                       {"name", prop("string", QStringLiteral("read: the name to keep it under (default the file's name); events, summary, motifs, form / read without path: the kept score."))},
+                                      {"repeats", QJsonObject{{"type", "string"}, {"enum", QJsonArray{"played", "written"}},
+                                                   {"description", "read: MusicXML repeat signs and numbered endings played out, so time runs as the piece is heard (played, the default), or the measures as written."}}},
                                       {"part", QJsonObject{{"anyOf", QJsonArray{QJsonObject{{"type", "integer"}}, QJsonObject{{"type", "string"}}}},
                                                 {"description", "events: one part, by number (1 ...) or name."}}},
                                       {"voice", prop("integer", QStringLiteral("events: one voice (1 ...)."))},

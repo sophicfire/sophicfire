@@ -10,6 +10,7 @@
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <mutex>
 #include <set>
 #include <sstream>
 
@@ -26,6 +27,7 @@
 #include "core/nodes/NodeRefs.h"
 #include "core/nodes/Player.h"
 #include "core/nodes/SpecialInputs.h"
+#include "core/nodes/Subnet.h"
 #include "core/Provenance.h"  // card PROV
 
 namespace fs = std::filesystem;
@@ -115,6 +117,57 @@ double firstNumber(const Data& d)
     if (d.empty()) return 0;
     const auto c = convert(d[0], Type::Number);
     return c && c->asNumber() ? *c->asNumber() : 0;
+}
+
+// Card TOOL-IF: what an output holds, as a tool says it: one value as it is typed, several counted with the first six
+// (numbers with the least, the most and the sum).
+std::string readoutText(const Data& d)
+{
+    if (d.empty()) return "(nothing)";
+    if (d.size() == 1) return toText(d[0]);
+    std::string s = std::to_string(d.size()) + " values: ";
+    for (size_t i = 0; i < d.size() && i < 6; ++i) s += (i ? ", " : "") + toText(d[i]);
+    if (d.size() > 6) s += ", ...";
+    bool numbers = true;
+    double lo = 0, hi = 0, sum = 0;
+    for (size_t i = 0; i < d.size() && numbers; ++i) {
+        double x = 0;
+        if (d[i].asNumber()) x = *d[i].asNumber();
+        else if (d[i].asInteger()) x = double(*d[i].asInteger());
+        else numbers = false;
+        lo = i ? std::min(lo, x) : x;
+        hi = i ? std::max(hi, x) : x;
+        sum += x;
+    }
+    if (numbers) s += " (least " + numberText(lo) + ", most " + numberText(hi) + ", sum " + numberText(sum) + ")";
+    return s;
+}
+
+// How a live result's record keeps an option's value: colours and points as points, the rest as numbers (a toggle 1 or
+// 0, a choice its place in the list).
+ON_3dPoint historyPoint(const ToolInput& o, const std::string& v)
+{
+    if (o.kind == ToolInput::Kind::Colour) {
+        const auto c = model::readColour(v);
+        return c ? ON_3dPoint(c->Red(), c->Green(), c->Blue()) : ON_3dPoint::Origin;
+    }
+    std::vector<double> xyz;
+    std::string part;
+    std::istringstream ss(v);
+    while (std::getline(ss, part, ',')) xyz.push_back(readNumber(trim(part)).value_or(0));
+    xyz.resize(3, 0);
+    return ON_3dPoint(xyz[0], xyz[1], xyz[2]);
+}
+
+double historyNumber(const ToolInput& o, const std::string& v)
+{
+    if (o.kind == ToolInput::Kind::Toggle) return v == "Yes" ? 1 : 0;
+    if (o.kind == ToolInput::Kind::Choice) {
+        for (size_t i = 0; i < o.choices.size(); ++i)
+            if (o.choices[i] == v) return double(i);
+        return 0;
+    }
+    return readNumber(v).value_or(0);
 }
 
 // ---- the tools known now
@@ -255,7 +308,8 @@ private:
         const std::string n = trim(text.substr(0, eq)), v = trim(text.substr(eq + 1));
         if (sameName(n, kLiveOption)) {
             const auto b = yesNo(v);
-            if (!b) return tr("%1 is Yes or No.", std::string(kLiveOption));
+            if (!b) return m_refused[lower(kLiveOption)] = tr("%1 is Yes or No.", std::string(kLiveOption));
+            m_refused.erase(lower(kLiveOption));
             m_live = *b;
             return {};
         }
@@ -263,7 +317,10 @@ private:
         if (!o) return tr("Unknown option \"%1\" (%2's options: %3).", n, m_tool.command, optionList());
         std::string why;
         const auto val = readValue(*o, v, &why);
-        if (!val) return why;
+        // Card TOOL-IF: a value that was refused (outside its range, not one of its words) stops the run until the option
+        // is given a value it takes: the tool never runs with another value than the one asked for without saying so.
+        if (!val) return m_refused[lower(o->name)] = why;
+        m_refused.erase(lower(o->name));
         m_values[o->name] = *val;
         return {};
     }
@@ -340,6 +397,11 @@ private:
                     picks[i].push_back(objectUuidText(*o));
                     parents.push_back(id);
                 }
+        if (!m_refused.empty()) {  // card TOOL-IF
+            std::string all;
+            for (const auto& [name, why] : m_refused) all += (all.empty() ? "" : " ") + why;
+            return cancelled(tr("%1: %2 Nothing was made.", m_tool.command, all));
+        }
         std::string refused;
         if (!allowScripts(m_tool, "run", &refused)) return cancelled(refused);
         const RunResult res = compute(m_tool, ctx.doc, picks, m_values);
@@ -348,6 +410,7 @@ private:
         const std::vector<ObjectId> added = addResults(ctx.doc, res, &defs);
         if (added.empty() && defs == 0) return cancelled(tr("%1: the graph gave nothing to add.", m_tool.command));
         std::string msg = tr("%1: %2 objects added.", m_tool.command, int(added.size()));
+        if (const std::string line = readoutLine(res.readouts); !line.empty()) msg += " " + line;  // card TOOL-IF
         if (m_live && !added.empty()) {
             HistoryRecord h;
             h.command = m_tool.command;
@@ -372,33 +435,9 @@ private:
         return done(msg);
     }
 
-    static ON_3dPoint historyPoint(const ToolInput& o, const std::string& v)
-    {
-        if (o.kind == ToolInput::Kind::Colour) {
-            const auto c = model::readColour(v);
-            return c ? ON_3dPoint(c->Red(), c->Green(), c->Blue()) : ON_3dPoint::Origin;
-        }
-        std::vector<double> xyz;
-        std::string part;
-        std::istringstream ss(v);
-        while (std::getline(ss, part, ',')) xyz.push_back(readNumber(trim(part)).value_or(0));
-        xyz.resize(3, 0);
-        return ON_3dPoint(xyz[0], xyz[1], xyz[2]);
-    }
-
-    static double historyNumber(const ToolInput& o, const std::string& v)
-    {
-        if (o.kind == ToolInput::Kind::Toggle) return v == "Yes" ? 1 : 0;
-        if (o.kind == ToolInput::Kind::Choice) {
-            for (size_t i = 0; i < o.choices.size(); ++i)
-                if (o.choices[i] == v) return double(i);
-            return 0;
-        }
-        return readNumber(v).value_or(0);
-    }
-
     NodeTool m_tool;
     Values m_values;
+    std::map<std::string, std::string> m_refused;  // card TOOL-IF: by option (lower case): why its last value was refused
     bool m_live = false;
     std::vector<const ToolInput*> m_geo;
     std::vector<std::vector<ObjectId>> m_picks;
@@ -429,6 +468,144 @@ std::string uuidText(const ON_UUID& u)
     return b;
 }
 
+// Card TOOL-IF: the option values a live result's record holds, as they are typed ("Large", "Yes", "12").
+Values valuesOfRecord(const NodeTool& t, const HistoryRecord& r)
+{
+    Values values;
+    for (const ToolInput* o : t.options()) {
+        if (o->kind == ToolInput::Kind::Text) {  // card 77J
+            const std::string prefix = "_t:" + o->name + "=";
+            for (const auto& [k, d] : r.values)
+                if (k.rfind(prefix, 0) == 0) values[o->name] = k.substr(prefix.size());
+            continue;
+        }
+        if (o->kind == ToolInput::Kind::Colour || o->kind == ToolInput::Kind::Point) {
+            const auto pt = r.points.find(o->name);
+            if (pt == r.points.end()) continue;
+            const ON_3dPoint p = pt->second;
+            values[o->name] = o->kind == ToolInput::Kind::Colour
+                                  ? model::colourText(ON_Color(int(std::lround(p.x)), int(std::lround(p.y)), int(std::lround(p.z))))
+                                  : numberText(p.x) + "," + numberText(p.y) + "," + numberText(p.z);
+            continue;
+        }
+        const auto it = r.values.find(o->name);
+        if (it == r.values.end()) continue;
+        const double d = it->second;
+        switch (o->kind) {
+        case ToolInput::Kind::Toggle: values[o->name] = d != 0 ? "Yes" : "No"; break;
+        case ToolInput::Kind::Choice:
+            if (!o->choices.empty()) values[o->name] = o->choices[size_t(std::clamp(int(std::lround(d)), 0, int(o->choices.size()) - 1))];
+            break;
+        case ToolInput::Kind::Integer: values[o->name] = numberText(double(std::llround(d))); break;
+        default: values[o->name] = numberText(d); break;
+        }
+    }
+    return values;
+}
+
+// Card TOOL-IF: what a live run reported, kept with what it was computed from (the tool, the record's values, the
+// parents as they were), so asking for it again costs no computing while none of these changed.
+struct LiveKept {
+    std::string signature;
+    std::vector<std::pair<std::string, std::string>> readouts;
+};
+std::mutex& liveMutex()
+{
+    static std::mutex m;
+    return m;
+}
+std::map<std::string, LiveKept>& liveKept()
+{
+    static std::map<std::string, LiveKept> m;
+    return m;
+}
+
+std::string liveSignature(const NodeTool& t, const HistoryRecord& r, const std::vector<const ON_Geometry*>& parents, const Document* model)
+{
+    char buf[96];
+    std::string s = t.command + "#" + std::to_string(std::hash<std::string>()(t.graph)) + "#" + std::to_string(t.outputs.size());
+    for (const auto& [k, v] : r.values) {
+        std::snprintf(buf, sizeof buf, "=%.17g", v);
+        s += "|" + k + buf;
+    }
+    for (const auto& [k, p] : r.points) {
+        std::snprintf(buf, sizeof buf, "=%.17g,%.17g,%.17g", p.x, p.y, p.z);
+        s += "|" + k + buf;
+    }
+    for (double n : r.numbers) s += "|" + numberText(n);
+    bool weak = false;
+    for (const ON_Geometry* g : parents) {
+        if (!g) {
+            s += "|gone";
+            continue;
+        }
+        const ON_BoundingBox b = g->BoundingBox();
+        const unsigned crc = unsigned(g->DataCRC(0));
+        if (crc == 0) weak = true;  // a kind of geometry without a checksum of its own: only its box tells it apart
+        std::snprintf(buf, sizeof buf, "|%u:%u:%.17g,%.17g,%.17g", unsigned(g->ObjectType()), crc, b.m_min.x, b.m_min.y, b.m_min.z);
+        s += buf;
+        std::snprintf(buf, sizeof buf, ":%.17g,%.17g,%.17g", b.m_max.x, b.m_max.y, b.m_max.z);
+        s += buf;
+    }
+    // A graph that reads other objects of the model depends on all of it: any change of the model counts. So it does
+    // when a parent has no checksum (its shape may change inside the same box).
+    if (model && (weak || readsOtherObjects(t))) {
+        std::snprintf(buf, sizeof buf, "|model %p rev %lu", static_cast<const void*>(model), model->revision());
+        s += buf;
+    }
+    return s;
+}
+
+// The tool computed for a live result's record from its parents as given, in a scratch model holding them (with their
+// lasting ids, as Pick from Model finds them). `model`: the model the result is in (its other objects, for a graph that
+// reads them), may be null.
+RunResult computeRecord(const NodeTool& t, const HistoryRecord& r, const std::vector<const ON_Geometry*>& parents, const Document* model)
+{
+    Document scratch;
+    const auto units = ON::LengthUnitSystem(int(r.value("_units", double(int(ON::LengthUnitSystem::Millimeters)))));
+    scratch.setUnits(units);
+    std::vector<std::vector<std::string>> picks;
+    size_t at = 0;
+    for (double count : r.numbers) {
+        picks.emplace_back();
+        for (int k = 0; k < int(count) && at < parents.size() && at < r.parents.size(); ++k, ++at) {
+            if (!parents[at]) continue;
+            const ObjectId id = scratch.add(*parents[at], -1, nullptr, true);
+            if (!id) continue;
+            scratch.setObjectUuid(id, r.parents[at]);
+            char u[48];
+            ON_UuidToString(r.parents[at], u);
+            picks.back().push_back(std::string("{") + u + "}");
+        }
+    }
+    // Card 77J (71F): a graph reading other objects of the model (a Pick from Model by name, layer or type that is not
+    // one of the tool's inputs) finds them: the model's other objects (with their layers, names and lasting ids) are
+    // put in the scratch model too, except the tool's own results of this run.
+    if (model && readsOtherObjects(t)) {
+        std::map<int, int> layers;
+        for (size_t i = 0; i < model->layers().size(); ++i) layers[int(i)] = scratch.addLayer(model->layers()[i]);
+        std::set<std::string> have;
+        for (const ON_UUID& u : r.parents) have.insert(uuidText(u));
+        for (const Object& o : model->objects()) {
+            if (!o.geometry || have.count(uuidText(o.uuid))) continue;
+            if (const HistoryRecord* own = historyOf(o); own && own->run == r.run) continue;
+            const auto l = layers.find(o.layer);
+            const ObjectId id = scratch.add(*o.geometry, l == layers.end() ? -1 : l->second, nullptr, true);
+            if (!id) continue;
+            scratch.setObjectUuid(id, o.uuid);
+            if (!o.name.empty()) scratch.setObjectName(id, o.name);
+        }
+    }
+    RunResult res = compute(t, scratch, picks, valuesOfRecord(t, r));
+    if (!t.outputs.empty()) {
+        const std::lock_guard<std::mutex> lock(liveMutex());
+        auto& kept = liveKept();
+        if (kept.size() > 512) kept.clear();
+        kept[uuidText(r.run)] = {liveSignature(t, r, parents, model), res.readouts};
+    }
+    return res;
+}
+
 HistoryBuild historyBuild(const std::string& command)
 {
     return [command](const HistoryRecord& r, const std::vector<const ON_Geometry*>& parents, double tol,
@@ -438,72 +615,8 @@ HistoryBuild historyBuild(const std::string& command)
             why = "the node tool " + command + " is not loaded";
             return {};
         }
-        Document scratch;
-        const auto units = ON::LengthUnitSystem(int(r.value("_units", double(int(ON::LengthUnitSystem::Millimeters)))));
-        scratch.setUnits(units);
         (void)tol;
-        std::vector<std::vector<std::string>> picks;
-        size_t at = 0;
-        for (double count : r.numbers) {
-            picks.emplace_back();
-            for (int k = 0; k < int(count) && at < parents.size() && at < r.parents.size(); ++k, ++at) {
-                if (!parents[at]) continue;
-                const ObjectId id = scratch.add(*parents[at], -1, nullptr, true);
-                if (!id) continue;
-                scratch.setObjectUuid(id, r.parents[at]);
-                char u[48];
-                ON_UuidToString(r.parents[at], u);
-                picks.back().push_back(std::string("{") + u + "}");
-            }
-        }
-        // Card 77J (71F): a graph reading other objects of the model (a Pick from Model by name, layer or type that is not
-        // one of the tool's inputs) finds them: the model's other objects (with their layers, names and lasting ids) are
-        // put in the scratch model too, except the tool's own results of this run.
-        if (const Document* model = historyModel(); model && readsOtherObjects(*t)) {
-            std::map<int, int> layers;
-            for (size_t i = 0; i < model->layers().size(); ++i) layers[int(i)] = scratch.addLayer(model->layers()[i]);
-            std::set<std::string> have;
-            for (const ON_UUID& u : r.parents) have.insert(uuidText(u));
-            for (const Object& o : model->objects()) {
-                if (!o.geometry || have.count(uuidText(o.uuid))) continue;
-                if (const HistoryRecord* own = historyOf(o); own && own->run == r.run) continue;
-                const auto l = layers.find(o.layer);
-                const ObjectId id = scratch.add(*o.geometry, l == layers.end() ? -1 : l->second, nullptr, true);
-                if (!id) continue;
-                scratch.setObjectUuid(id, o.uuid);
-                if (!o.name.empty()) scratch.setObjectName(id, o.name);
-            }
-        }
-        Values values;
-        for (const ToolInput* o : t->options()) {
-            if (o->kind == ToolInput::Kind::Text) {  // card 77J
-                const std::string prefix = "_t:" + o->name + "=";
-                for (const auto& [k, d] : r.values)
-                    if (k.rfind(prefix, 0) == 0) values[o->name] = k.substr(prefix.size());
-                continue;
-            }
-            if (o->kind == ToolInput::Kind::Colour || o->kind == ToolInput::Kind::Point) {
-                const auto pt = r.points.find(o->name);
-                if (pt == r.points.end()) continue;
-                const ON_3dPoint p = pt->second;
-                values[o->name] = o->kind == ToolInput::Kind::Colour
-                                      ? model::colourText(ON_Color(int(std::lround(p.x)), int(std::lround(p.y)), int(std::lround(p.z))))
-                                      : numberText(p.x) + "," + numberText(p.y) + "," + numberText(p.z);
-                continue;
-            }
-            const auto it = r.values.find(o->name);
-            if (it == r.values.end()) continue;
-            const double d = it->second;
-            switch (o->kind) {
-            case ToolInput::Kind::Toggle: values[o->name] = d != 0 ? "Yes" : "No"; break;
-            case ToolInput::Kind::Choice:
-                if (!o->choices.empty()) values[o->name] = o->choices[size_t(std::clamp(int(std::lround(d)), 0, int(o->choices.size()) - 1))];
-                break;
-            case ToolInput::Kind::Integer: values[o->name] = numberText(double(std::llround(d))); break;
-            default: values[o->name] = numberText(d); break;
-            }
-        }
-        const RunResult res = compute(*t, scratch, picks, values);
+        const RunResult res = computeRecord(*t, r, parents, historyModel());
         if (!res.ok) {
             why = res.why;
             return {};
@@ -580,6 +693,15 @@ const char* kindWord(ToolInput::Kind k)
     case ToolInput::Kind::Point: return "point";
     }
     return "number";
+}
+
+std::string ToolInput::where() const
+{
+    std::string s = "node ";
+    for (NodeId id : inside) s += std::to_string(id) + "/";
+    s += std::to_string(node);
+    if (!port.empty()) s += " " + port;
+    return s;
 }
 
 std::vector<const ToolInput*> NodeTool::geometryInputs() const
@@ -738,6 +860,259 @@ std::vector<ToolInput> candidateInputs(const Graph& g)
     return all;
 }
 
+// ---------------------------------------------------------------- card TOOL-IF: any input as an option, outputs reported
+
+namespace {
+
+// The graph the subnets of `path` lead into, read (a copy handed to `fn`); false and `why` when one is not a subnet.
+bool graphInside(const Graph& g, const std::vector<NodeId>& path, size_t at, const std::function<void(const Graph&)>& fn, std::string* why)
+{
+    if (at == path.size()) {
+        fn(g);
+        return true;
+    }
+    const Node* n = g.node(path[at]);
+    if (!n || !isSubnetNode(*n)) {
+        if (why) *why = "node " + std::to_string(path[at]) + (n ? " is not a subnet (a saved node's parameters are inputs of the node itself)" : " is not there");
+        return false;
+    }
+    Graph inner;
+    if (!innerGraphOf(g, path[at], inner, why)) return false;
+    return graphInside(inner, path, at + 1, fn, why);
+}
+
+// The same, changed: `fn` changes the graph inside and every subnet on the way takes its changed inside.
+bool changeInside(Graph& g, const std::vector<NodeId>& path, size_t at, const std::function<void(Graph&)>& fn)
+{
+    if (at == path.size()) {
+        fn(g);
+        return true;
+    }
+    const Node* n = g.node(path[at]);
+    if (!n || !isSubnetNode(*n)) return false;
+    Graph inner;
+    if (!innerGraphOf(g, path[at], inner)) return false;
+    if (!changeInside(inner, path, at + 1, fn)) return false;
+    return setInnerGraph(g, path[at], inner, true);
+}
+
+bool ownValueKind(const std::string& kind)
+{
+    return kind == "number" || kind == "integer" || kind == "slider" || kind == "boolean" || kind == "text";
+}
+
+// One input of a node as an option: nothing when it is linked, holds nothing, or holds what an option cannot be (a
+// point, a colour, geometry). `why` says which.
+std::optional<ToolInput> portOption(const Graph& g, const Node& n, const Port& p, std::string* why = nullptr)
+{
+    auto no = [&](const char* w) -> std::optional<ToolInput> {
+        if (why) *why = w;
+        return std::nullopt;
+    };
+    if (g.linkInto(n.id, p.name).has_value()) return no("it is linked: only an input that is not linked can be an option");
+    const NodeKind* k = g.kindOf(n.id);
+    ToolInput in;
+    in.node = n.id;
+    in.port = p.name;
+    in.exposed = true;
+    const std::string own = n.prop("name");
+    in.label = (own.empty() ? (k ? k->name : n.kind) : own) + ": " + p.name;
+    const Data d = g.inputData(n.id, p.name);
+    if (p.choices) {
+        in.kind = ToolInput::Kind::Choice;
+        for (const auto& [value, label] : p.choices()) {
+            if (value.empty() || label.rfind("## ", 0) == 0) continue;
+            const std::string tk = token(value);
+            if (std::find(in.choices.begin(), in.choices.end(), tk) != in.choices.end()) continue;
+            in.choices.push_back(tk);
+            in.values.push_back(value);
+        }
+        if (!in.choices.empty()) {
+            const std::string now = firstText(d);
+            const auto it = std::find(in.values.begin(), in.values.end(), now);
+            if (it != in.values.end()) in.def = in.choices[size_t(it - in.values.begin())];
+            else if (!now.empty()) {
+                in.choices.insert(in.choices.begin(), token(now));
+                in.values.insert(in.values.begin(), now);
+                in.def = in.choices.front();
+            } else
+                in.def = in.choices.front();
+            return in;
+        }
+        in.choices.clear();
+        in.values.clear();
+    }
+    if (p.multiline) return no("it is a text of several lines");
+    Type type = p.type;
+    if (type == Type::Any && !d.empty()) type = d[0].type();
+    switch (type) {
+    case Type::Number:
+        if (d.empty()) return no("it holds nothing now");
+        in.kind = ToolInput::Kind::Number;
+        in.def = numberText(firstNumber(d));
+        break;
+    case Type::Integer:
+        if (d.empty()) return no("it holds nothing now");
+        in.kind = ToolInput::Kind::Integer;
+        in.def = numberText(double(std::llround(firstNumber(d))));
+        break;
+    case Type::Boolean: {
+        if (d.empty()) return no("it holds nothing now");
+        const auto c = convert(d[0], Type::Boolean);
+        in.kind = ToolInput::Kind::Toggle;
+        in.def = c && c->asBoolean() && *c->asBoolean() ? "Yes" : "No";
+        break;
+    }
+    case Type::Text:
+        in.kind = ToolInput::Kind::Text;
+        in.def = firstText(d);
+        break;
+    default:
+        return no("it holds no number, whole number, yes / no or text (a point or a colour: put a Point or Colour node there, they are options by themselves)");
+    }
+    // A slider's own range.
+    if (n.kind == "slider" && p.name == "Value" && !g.linkInto(n.id, "Min").has_value() && !g.linkInto(n.id, "Max").has_value()) {
+        in.min = firstNumber(g.inputData(n.id, "Min"));
+        in.max = firstNumber(g.inputData(n.id, "Max"));
+        if (in.min > in.max) std::swap(in.min, in.max);
+    }
+    return in;
+}
+
+void collectExposable(const Graph& g, std::vector<NodeId>& path, std::vector<ToolInput>& out)
+{
+    const bool top = path.empty();
+    for (const Node* n : readingOrder(g)) {
+        if (isSubnetIo(*n) || n->kind == kPickKind) continue;
+        const NodeKind* k = g.kindOf(n->id);
+        if (!k) continue;
+        // In the tool's own graph the value nodes (and inputs with a list of values) are options without being named.
+        const bool automatic = top && (ownValueKind(n->kind) || n->kind == "input.colour" || n->kind == "point" || n->kind == "input.graphmapper" ||
+                                       n->kind == "input.valuelist");
+        if (!automatic)
+            for (const Port& p : k->inputs) {
+                if (top && p.choices) continue;
+                if (ownValueKind(n->kind) && p.name != "Value") continue;
+                if (auto in = portOption(g, *n, p)) {
+                    in->inside = path;
+                    out.push_back(std::move(*in));
+                }
+            }
+        if (isSubnetNode(*n) && path.size() < 8) {
+            Graph inner;
+            if (innerGraphOf(g, n->id, inner)) {
+                path.push_back(n->id);
+                collectExposable(inner, path, out);
+                path.pop_back();
+            }
+        }
+    }
+}
+
+bool applyRange(ToolInput& in, const std::optional<double>& lo, const std::optional<double>& hi, std::string* why)
+{
+    if (!lo && !hi) return true;
+    if (in.kind != ToolInput::Kind::Number && in.kind != ToolInput::Kind::Integer) {
+        if (why) *why = in.name + " is not a number: a range is for numbers";
+        return false;
+    }
+    if (lo) in.min = *lo;
+    if (hi) in.max = *hi;
+    if (!(in.min <= in.max)) {
+        if (why) *why = in.name + ": the range's least (" + numberText(in.min) + ") is above its most (" + numberText(in.max) + ")";
+        return false;
+    }
+    const double now = readNumber(in.def).value_or(0);
+    if (now < in.min - 1e-12 || now > in.max + 1e-12) {
+        if (why) *why = in.name + " is " + in.def + " in the graph now, outside the range " + numberText(in.min) + " to " + numberText(in.max);
+        return false;
+    }
+    return true;
+}
+
+// The nodes whose results a tool adds. As NodePlayer chooses them (the nodes marked for baking, else the previewed ends
+// of the graph), but a node that only feeds what the tool reports is still an end: a result measured by a Volume node
+// is added, although its geometry goes on into that node. The measuring nodes: the reported ones and what feeds them,
+// as far as they give no geometry themselves.
+std::vector<NodeId> toolEnds(const Graph& g, const std::vector<ToolOutput>& reported)
+{
+    if (reported.empty()) return playerOutputs(g);
+    auto givesGeometry = [&](NodeId id) {
+        const NodeKind* k = g.kindOf(id);
+        if (!k) return true;
+        for (const Port& p : k->outputs)
+            if (p.type == Type::Geometry || p.type == Type::Any) return true;
+        return false;
+    };
+    std::set<NodeId> measuring;
+    std::vector<NodeId> todo;
+    for (const ToolOutput& o : reported) todo.push_back(o.node);
+    while (!todo.empty()) {
+        const NodeId id = todo.back();
+        todo.pop_back();
+        if (givesGeometry(id) || !measuring.insert(id).second) continue;
+        for (const Link& l : g.links())
+            if (l.to == id) todo.push_back(l.from);
+    }
+    std::vector<NodeId> chosen, previewed;
+    for (const Node& n : g.nodes()) {
+        if (playerBakes(n)) chosen.push_back(n.id);
+        const bool feeds = std::any_of(g.links().begin(), g.links().end(), [&](const Link& l) { return l.from == n.id && !measuring.count(l.to); });
+        if (n.preview && !feeds && n.kind != kPickKind && !measuring.count(n.id)) previewed.push_back(n.id);
+    }
+    return chosen.empty() ? previewed : chosen;
+}
+
+std::string rangeText(const ToolInput& i)
+{
+    const bool lo = std::isfinite(i.min), hi = std::isfinite(i.max);
+    if (lo && hi) return numberText(i.min) + " to " + numberText(i.max);
+    if (lo) return numberText(i.min) + " or more";
+    if (hi) return numberText(i.max) + " or less";
+    return {};
+}
+
+}  // namespace
+
+std::vector<ToolInput> exposableInputs(const Graph& g)
+{
+    std::vector<ToolInput> out;
+    std::vector<NodeId> path;
+    collectExposable(g, path, out);
+    return out;
+}
+
+std::vector<ToolOutput> reportableOutputs(const Graph& g)
+{
+    std::vector<ToolOutput> out;
+    for (const Node* n : readingOrder(g)) {
+        if (n->kind == kPickKind) continue;
+        const NodeKind* k = g.kindOf(n->id);
+        const NodeState* s = g.state(n->id);
+        if (!k || !s) continue;
+        for (size_t i = 0; i < k->outputs.size() && i < s->outputs.size(); ++i) {
+            const Data& d = s->outputs[i];
+            if (d.empty()) continue;
+            const Type ty = d[0].type();
+            if (ty != Type::Number && ty != Type::Integer && ty != Type::Boolean && ty != Type::Text && ty != Type::Point && ty != Type::Vector) continue;
+            ToolOutput o;
+            o.node = n->id;
+            o.port = k->outputs[i].name;
+            o.name = camel(o.port);
+            o.help = readoutText(d);
+            out.push_back(std::move(o));
+        }
+    }
+    return out;
+}
+
+std::string readoutLine(const std::vector<std::pair<std::string, std::string>>& readouts)
+{
+    std::string s;
+    for (const auto& [name, text] : readouts) s += (s.empty() ? "" : "; ") + name + " = " + text;
+    return s.empty() ? s : s + ".";
+}
+
 std::string checkCommandName(const std::string& name, const std::function<bool(const std::string&)>& taken, const std::string& replacing)
 {
     if (name.empty()) return "give the tool a command name";
@@ -767,8 +1142,6 @@ std::optional<NodeTool> makeTool(const MakeRequest& r, std::string* why, const s
     std::string err;
     if (!readGraph(r.graph, g, &err)) return fail("the node graph cannot be read: " + err);
     if (g.nodes().empty()) return fail("the node graph is empty");
-    if (playerOutputs(g).empty())
-        return fail("the graph has nothing to add: switch on the preview of the nodes whose results the tool gives (or mark them for baking)");
     NodeTool t;
     t.command = r.command;
     t.name = r.name.empty() ? r.command : r.name;
@@ -782,10 +1155,105 @@ std::optional<NodeTool> makeTool(const MakeRequest& r, std::string* why, const s
     t.author = r.author.empty() ? "me" : r.author;
     t.graph = r.graph;
     for (ToolInput& in : candidateInputs(g)) {
-        if (!r.inputs.empty() && std::find(r.inputs.begin(), r.inputs.end(), in.node) == r.inputs.end()) continue;
+        const bool listed = std::find(r.inputs.begin(), r.inputs.end(), in.node) != r.inputs.end();
+        if (r.inputs.empty() ? !r.autoInputs : !listed) continue;
         if (const auto it = r.names.find(in.node); it != r.names.end() && in.port.empty() && !trim(it->second).empty()) in.name = camel(it->second);
         t.inputs.push_back(in);
     }
+    // Card TOOL-IF: inputs made options by naming them (any node's input, also inside a subnet).
+    for (const MakeRequest::Expose& e : r.expose) {
+        ToolInput at;
+        at.inside = e.inside;
+        at.node = e.node;
+        at.port = e.port;
+        std::optional<ToolInput> made;
+        std::string w;
+        const bool found = graphInside(g, e.inside, 0, [&](const Graph& in) {
+            const Node* n = in.node(e.node);
+            if (!n) {
+                w = "there is no such node";
+                return;
+            }
+            const NodeKind* k = in.kindOf(n->id);
+            std::string port = e.port;
+            if (port.empty() && k) port = ownValueKind(n->kind) ? "Value" : k->inputs.size() == 1 ? k->inputs.front().name : std::string();
+            const Port* p = k && !port.empty() ? k->input(port) : nullptr;
+            if (!p) {
+                std::string has;
+                if (k)
+                    for (const Port& q : k->inputs) has += (has.empty() ? "" : ", ") + q.name;
+                w = (port.empty() ? std::string("say which input (port)") : "it has no input \"" + port + "\"") + (has.empty() ? "" : ": it has " + has);
+                return;
+            }
+            made = portOption(in, *n, *p, &w);
+        }, &w);
+        if (!found || !made) return fail("expose " + at.where() + ": " + w);
+        made->inside = e.inside;
+        // An input that is an option already (a value node's own value, an input with a list of values): that one.
+        ToolInput* target = nullptr;
+        if (e.inside.empty())
+            for (ToolInput& have : t.inputs)
+                if (have.isOption() && have.node == e.node && (have.port == made->port || (have.port.empty() && made->port == "Value"))) target = &have;
+        if (!target) {
+            std::string base = camel(trim(e.name).empty() ? made->port : e.name);
+            if (sameName(base, kLiveOption)) base += "Value";
+            std::string name = base;
+            if (trim(e.name).empty())
+                for (int k = 2; std::any_of(t.inputs.begin(), t.inputs.end(), [&](const ToolInput& u) { return sameName(u.name, name); }); ++k)
+                    name = base + std::to_string(k);
+            made->name = name;
+            t.inputs.push_back(std::move(*made));
+            target = &t.inputs.back();
+        } else if (!trim(e.name).empty()) {
+            target->name = camel(e.name);
+            if (sameName(target->name, kLiveOption)) target->name += "Value";
+        }
+        if (!trim(e.help).empty()) target->help = trim(e.help);
+        if (!applyRange(*target, e.min, e.max, &w)) return fail(w);
+    }
+    auto optionNamed = [&](const std::string& n) -> ToolInput* {
+        for (ToolInput& in : t.inputs)
+            if (in.isOption() && sameName(in.name, n)) return &in;
+        return nullptr;
+    };
+    auto optionNames = [&] {
+        std::string s;
+        for (const ToolInput& in : t.inputs)
+            if (in.isOption()) s += (s.empty() ? "" : ", ") + in.name;
+        return s.empty() ? std::string("none") : s;
+    };
+    for (const auto& [n, text] : r.help) {
+        ToolInput* in = optionNamed(n);
+        if (!in) return fail("help: the tool has no option " + n + " (it has: " + optionNames() + ")");
+        in->help = trim(text);
+    }
+    for (const auto& [n, range] : r.ranges) {
+        ToolInput* in = optionNamed(n);
+        if (!in) return fail("ranges: the tool has no option " + n + " (it has: " + optionNames() + ")");
+        std::string w;
+        if (!applyRange(*in, range.first, range.second, &w)) return fail(w);
+    }
+    // Card TOOL-IF: what the tool reports after each run.
+    for (ToolOutput o : r.outputs) {
+        const Node* n = g.node(o.node);
+        if (!n) return fail("outputs: the graph has no node " + std::to_string(o.node) + " (an output inside a subnet: bring it out through a Subnet Output)");
+        const NodeKind* k = g.kindOf(n->id);
+        if (!k || k->outputs.empty()) return fail("outputs: node " + std::to_string(o.node) + " gives nothing");
+        if (o.port.empty()) o.port = k->outputs.front().name;
+        else if (const Port* p = k->output(o.port)) o.port = p->name;
+        else {
+            std::string has;
+            for (const Port& q : k->outputs) has += (has.empty() ? "" : ", ") + q.name;
+            return fail("outputs: node " + std::to_string(o.node) + " (" + k->name + ") has no output \"" + o.port + "\": it has " + has);
+        }
+        o.name = camel(trim(o.name).empty() ? o.port : o.name);
+        o.help = trim(o.help);
+        for (const ToolOutput& have : t.outputs)
+            if (sameName(have.name, o.name)) return fail("two outputs are named " + o.name);
+        t.outputs.push_back(std::move(o));
+    }
+    if (toolEnds(g, t.outputs).empty())
+        return fail("the graph has nothing to add: switch on the preview of the nodes whose results the tool gives (or mark them for baking)");
     // Names unique again after own names.
     for (size_t i = 0; i < t.inputs.size(); ++i)
         for (size_t j = 0; j < i; ++j)
@@ -800,7 +1268,10 @@ json::Value toolJson(const NodeTool& t)
     using json::Value;
     Value o = Value::object();
     o.set("format", Value::string("sophicfire-node-tool"));
-    o.set("version", Value::number(1));
+    // Version 2 (card TOOL-IF) only when the tool has what version 1 does not know: an input of any node as an option,
+    // or outputs it reports.
+    const bool two = !t.outputs.empty() || std::any_of(t.inputs.begin(), t.inputs.end(), [](const ToolInput& i) { return i.exposed; });
+    o.set("version", Value::number(two ? 2 : 1));
     o.set("command", Value::string(t.command));
     o.set("name", Value::string(t.name));
     o.set("name_zh", Value::string(t.nameZh));
@@ -829,9 +1300,28 @@ json::Value toolJson(const NodeTool& t)
         }
         if (std::isfinite(i.min)) x.set("min", Value::number(i.min));
         if (std::isfinite(i.max)) x.set("max", Value::number(i.max));
+        if (i.exposed) x.set("exposed", Value::boolean(true));
+        if (!i.inside.empty()) {
+            Value path = Value::array();
+            for (NodeId id : i.inside) path.push(Value::number(double(id)));
+            x.set("inside", std::move(path));
+        }
+        if (!i.help.empty()) x.set("help", Value::string(i.help));
         ins.push(std::move(x));
     }
     o.set("inputs", std::move(ins));
+    if (!t.outputs.empty()) {
+        Value outs = Value::array();
+        for (const ToolOutput& u : t.outputs) {
+            Value x = Value::object();
+            x.set("node", Value::number(double(u.node)));
+            x.set("port", Value::string(u.port));
+            x.set("name", Value::string(u.name));
+            if (!u.help.empty()) x.set("help", Value::string(u.help));
+            outs.push(std::move(x));
+        }
+        o.set("outputs", std::move(outs));
+    }
     // The graph as JSON (not text in a string), so the record stays readable.
     if (auto g = json::parse(t.graph)) o.set("graph", std::move(*g));
     else o.set("graph", Value::string(t.graph));
@@ -845,7 +1335,7 @@ bool readTool(const json::Value& v, NodeTool& out, std::string* why)
         return false;
     };
     if (!v.isObject() || v.str("format") != "sophicfire-node-tool") return fail("not a node tool (format sophicfire-node-tool)");
-    if (v.num("version", 1) > 1) return fail("a node tool of a later version");
+    if (v.num("version", 1) > 2) return fail("a node tool of a later version");
     NodeTool t;
     t.command = v.str("command");
     t.name = v.str("name");
@@ -887,10 +1377,28 @@ bool readTool(const json::Value& v, NodeTool& out, std::string* why)
                 for (const auto& s : c->items) i.values.push_back(s.s);
             if (x.get("min")) i.min = x.num("min");
             if (x.get("max")) i.max = x.num("max");
-            if (!probe.node(i.node)) return fail("input " + i.name + " names node " + std::to_string(i.node) + ", which the graph does not have");
+            i.exposed = x.flag("exposed", false);
+            i.help = x.str("help");
+            if (const json::Value* path = x.get("inside"); path && path->isArray())
+                for (const auto& id : path->items) i.inside.push_back(NodeId(id.n));
+            bool there = false;
+            std::string lost;
+            if (!graphInside(probe, i.inside, 0, [&](const Graph& in) { there = in.node(i.node) != nullptr; }, &lost) || !there)
+                return fail("input " + i.name + " names " + i.where() + ", which the graph does not have");
             if (i.kind == ToolInput::Kind::Choice && (i.choices.empty() || i.choices.size() != i.values.size()))
                 return fail("choice " + i.name + " has no values");
             t.inputs.push_back(std::move(i));
+        }
+    if (const json::Value* outs = v.get("outputs"); outs && outs->isArray())
+        for (const json::Value& x : outs->items) {
+            ToolOutput u;
+            u.node = NodeId(x.num("node"));
+            u.port = x.str("port");
+            u.name = x.str("name");
+            u.help = x.str("help");
+            if (u.name.empty()) return fail("an output without a name");
+            if (!probe.node(u.node)) return fail("output " + u.name + " names node " + std::to_string(u.node) + ", which the graph does not have");
+            t.outputs.push_back(std::move(u));
         }
     out = std::move(t);
     return true;
@@ -1252,10 +1760,31 @@ RunResult compute(const NodeTool& t, const Document& model, const std::vector<st
         g.setRefs(n->id, i < picks.size() ? picks[i] : std::vector<std::string>{});
     }
     for (const ToolInput* o : t.options()) {
-        const Node* n = g.node(o->node);
-        if (!n) continue;
         const auto it = values.find(o->name);
         const std::string v = it == values.end() ? o->def : it->second;
+        if (o->exposed) {
+            // Card TOOL-IF: an input of any node, set where it is (inside its subnets, which take the changed inside).
+            bool set = false;
+            const bool reached = changeInside(g, o->inside, 0, [&](Graph& at) {
+                if (!at.node(o->node)) return;
+                set = true;
+                switch (o->kind) {
+                case ToolInput::Kind::Number: at.setValue(o->node, o->port, {Value::number(readNumber(v).value_or(0))}); break;
+                case ToolInput::Kind::Integer: at.setValue(o->node, o->port, {Value::integer(std::llround(readNumber(v).value_or(0)))}); break;
+                case ToolInput::Kind::Toggle: at.setValue(o->node, o->port, {Value::boolean(v == "Yes")}); break;
+                case ToolInput::Kind::Text: at.setValue(o->node, o->port, {Value::text(v)}); break;
+                case ToolInput::Kind::Choice:
+                    for (size_t k = 0; k < o->choices.size() && k < o->values.size(); ++k)
+                        if (o->choices[k] == v) at.setValue(o->node, o->port, {Value::text(o->values[k])});
+                    break;
+                default: break;
+                }
+            });
+            if (!reached || !set) r.notes.push_back(o->name + ": " + o->where() + " is not in the graph");
+            continue;
+        }
+        const Node* n = g.node(o->node);
+        if (!n) continue;
         switch (o->kind) {
         case ToolInput::Kind::Number:
             g.setValue(n->id, "Value", {Value::number(readNumber(v).value_or(0))});
@@ -1308,7 +1837,16 @@ RunResult compute(const NodeTool& t, const Document& model, const std::vector<st
         if (n.kind == "ctx.print")
             if (const NodeState* s = g.state(n.id); s && !s->outputs.empty())
                 for (const Value& v : s->outputs[0]) r.notes.push_back(toText(v));
-    r.outputs = playerOutputs(g);
+    // Card TOOL-IF: what the tool reports.
+    for (const ToolOutput& o : t.outputs) {
+        std::string text = "(nothing)";
+        const NodeKind* k = g.kindOf(o.node);
+        const NodeState* s = g.state(o.node);
+        const int idx = !k ? -1 : o.port.empty() ? 0 : k->outputIndex(o.port);
+        if (s && idx >= 0 && size_t(idx) < s->outputs.size()) text = readoutText(s->outputs[size_t(idx)]);
+        r.readouts.emplace_back(o.name, text);
+    }
+    r.outputs = toolEnds(g, t.outputs);
     bool contents = false;
     for (NodeId id : r.outputs) {
         bool gives = false;  // a node giving a definition gives only that
@@ -1349,6 +1887,94 @@ std::vector<ObjectId> addResults(Document& doc, const RunResult& r, int* definit
         if (const ObjectId o = model::addWithAttrs(doc, *g)) added.push_back(o);
     if (definitions) *definitions = defs;
     return added;
+}
+
+// ---------------------------------------------------------------- live results (card TOOL-IF)
+
+namespace {
+const NodeTool* toolOfResult(const Object& o, const HistoryRecord** record = nullptr)
+{
+    const HistoryRecord* r = historyOf(o);
+    if (record) *record = r;
+    return r ? findTool(r->command) : nullptr;
+}
+}  // namespace
+
+bool isLiveResult(const Object& o) { return toolOfResult(o) != nullptr; }
+
+std::map<std::string, std::string> liveOptions(const Object& o)
+{
+    const HistoryRecord* r = nullptr;
+    const NodeTool* t = toolOfResult(o, &r);
+    if (!t) return {};
+    std::map<std::string, std::string> out = valuesOfRecord(*t, *r);
+    for (const ToolInput* in : t->options())
+        if (!out.count(in->name)) out[in->name] = in->def;  // an option the tool got after this result was made
+    return out;
+}
+
+std::vector<std::pair<std::string, std::string>> liveReadouts(const Document& doc, const Object& o)
+{
+    const HistoryRecord* r = nullptr;
+    const NodeTool* t = toolOfResult(o, &r);
+    if (!t || t->outputs.empty()) return {};
+    std::vector<const ON_Geometry*> parents;
+    for (const ON_UUID& u : r->parents) {
+        const Object* p = doc.findUuid(u);
+        parents.push_back(p ? p->geometry.get() : nullptr);
+    }
+    const std::string signature = liveSignature(*t, *r, parents, &doc);
+    {
+        const std::lock_guard<std::mutex> lock(liveMutex());
+        const auto it = liveKept().find(uuidText(r->run));
+        if (it != liveKept().end() && it->second.signature == signature) return it->second.readouts;
+    }
+    return computeRecord(*t, *r, parents, &doc).readouts;
+}
+
+int setLiveOption(Document& doc, ObjectId id, const std::string& key, const std::string& typed, std::string* why)
+{
+    auto fail = [&](std::string w) {
+        while (!w.empty() && w.back() == '.') w.pop_back();
+        if (why) *why = std::move(w);
+        return 0;
+    };
+    const Object* o = doc.find(id);
+    if (!o) return fail("no object with id " + std::to_string(id));
+    const HistoryRecord* r = nullptr;
+    const NodeTool* t = toolOfResult(*o, &r);
+    if (!t) return fail("object " + std::to_string(id) + " is not a live result of a node tool");
+    const ToolInput* opt = t->option(key);
+    if (!opt) {
+        std::string names;
+        for (const ToolInput* in : t->options()) names += (names.empty() ? "" : ", ") + in->name;
+        return fail(t->command + " has no option '" + key + "' (it has: " + (names.empty() ? std::string("none") : names) + ")");
+    }
+    std::string w;
+    auto v = readValue(*opt, typed, &w);
+    // A choice by its place in the list (0, 1 ...), as the record keeps it and set_history_value took it before this card.
+    if (!v && opt->kind == ToolInput::Kind::Choice)
+        if (const auto place = readNumber(trim(typed)); place && *place >= 0 && *place < double(opt->choices.size()) && *place == std::floor(*place))
+            v = opt->choices[size_t(*place)];
+    if (!v) return fail(w);
+    const ToolInput in = *opt;  // the tools' list may change while results are made again
+    const std::string value = *v;
+    std::string reason;
+    const int n = editHistory(doc, id, [&](HistoryRecord& rec, std::string&) {
+        if (in.kind == ToolInput::Kind::Text) {
+            const std::string prefix = "_t:" + in.name + "=";
+            for (auto it = rec.values.begin(); it != rec.values.end();)
+                it = it->first.rfind(prefix, 0) == 0 ? rec.values.erase(it) : std::next(it);
+            rec.values[prefix + value] = 1;
+        } else if (in.kind == ToolInput::Kind::Colour || in.kind == ToolInput::Kind::Point)
+            rec.points[in.name] = historyPoint(in, value);
+        else
+            rec.values[in.name] = historyNumber(in, value);
+        return true;
+    }, &reason);
+    if (n == 0) return fail(reason.empty() ? std::string("nothing could be made with that value") : reason);
+    if (why) *why = reason;  // a result that could not be made, while others were
+    return n;
 }
 
 // ---------------------------------------------------------------- for AI clients and the help
@@ -1401,6 +2027,8 @@ CommandSchema schemaOf(const NodeTool& t)
         else if (o->kind == ToolInput::Kind::Colour) op.kind = "colour", op.values = {"#rrggbb", "r,g,b"};
         else if (o->kind == ToolInput::Kind::Point) op.kind = "point", op.values = {"x,y,z"};
         else op.kind = "number";
+        if (o->kind == ToolInput::Kind::Number || o->kind == ToolInput::Kind::Integer) op.range = rangeText(*o);  // card TOOL-IF
+        op.help = o->help;
         s.options.push_back(op);
     }
     SchemaOption live;
@@ -1413,6 +2041,11 @@ CommandSchema schemaOf(const NodeTool& t)
     s.walkedFrom = "node tool (card 71F): from the tool's inputs";
     s.walkedToEnd = true;
     s.makes = "what the node graph gives (its baked or previewed ends), added to the model as one undo step";
+    if (!t.outputs.empty()) {  // card TOOL-IF
+        std::string names;
+        for (const ToolOutput& u : t.outputs) names += (names.empty() ? "" : ", ") + u.name + (u.help.empty() ? "" : " (" + u.help + ")");
+        s.makes += "; its answer reports " + names;
+    }
     s.note = "A node graph saved as a tool (" + t.name + "). Live=Yes keeps the results live: they are computed again when an input object changes.";
     return s;
 }
@@ -1434,16 +2067,29 @@ CommandGuide guideOf(const NodeTool& t)
         else if (o->kind == ToolInput::Kind::Text) op.values = {"text (in quotes when it has spaces)"};
         else if (o->kind == ToolInput::Kind::Colour) op.values = {"colour #rrggbb or r,g,b"};
         else if (o->kind == ToolInput::Kind::Point) op.values = {"point x,y,z"};
-        else if (std::isfinite(o->min) && std::isfinite(o->max)) op.values = {"number from " + numberText(o->min) + " to " + numberText(o->max)};
+        else if (const std::string range = rangeText(*o); !range.empty())
+            op.values = {std::string(o->kind == ToolInput::Kind::Integer ? "whole number, " : "number, ") + range};
         else op.values = {o->kind == ToolInput::Kind::Integer ? "whole number" : "number"};
         g.options.push_back(op);
     }
+    // Card TOOL-IF: what each option does, and what the tool reports.
+    std::string helps, reports;
+    for (const ToolInput* o : t.options())
+        if (!o->help.empty()) helps += (helps.empty() ? "" : "; ") + o->name + ": " + o->help;
+    for (const ToolOutput& u : t.outputs) reports += (reports.empty() ? "" : ", ") + u.name + (u.help.empty() ? "" : " (" + u.help + ")");
     g.options.push_back({kLiveOption, {"Yes", "No"}, t.live ? "Yes" : "No"});
     g.example = exampleLine(t);
     g.makes = "what its node graph gives, added as one undo step";
     g.notes = "A node tool (card 71F): its options start from the last run's values (this session; the defaults the first time); type them with the name (" + exampleLine(t) +
               "). Live=Yes keeps the results live (construction history): they follow when an input object changes. adjust_last "
               "changes the options of the run just done.";
+    if (!helps.empty()) g.notes += " Options: " + helps + ".";
+    if (!reports.empty()) {
+        g.makes += "; the answer reports " + reports;
+        g.notes += " After each run its answer says " + reports + " (as Name = value). A live result keeps them current: get_object shows them under "
+                   "made_by.history.tool.reports, and set_history_value (key: an option's name, value: as typed, \"Large\", \"Yes\", 12) answers "
+                   "with the new ones.";
+    }
     return g;
 }
 
@@ -1458,9 +2104,13 @@ std::string describe(const NodeTool& t)
             for (size_t k = 0; k < i.choices.size(); ++k) s += (k ? "|" : "") + i.choices[k];
             s += ")";
         }
-        if (std::isfinite(i.min) && std::isfinite(i.max)) s += " [" + numberText(i.min) + ".." + numberText(i.max) + "]";
-        s += "  (node " + std::to_string(i.node) + (i.port.empty() ? "" : " " + i.port) + ", \"" + i.label + "\")\n";
+        if (const std::string range = rangeText(i); !range.empty()) s += " [" + range + "]";
+        s += "  (" + i.where() + ", \"" + i.label + "\")";
+        if (!i.help.empty()) s += "  " + i.help;
+        s += "\n";
     }
+    for (const ToolOutput& u : t.outputs)  // card TOOL-IF
+        s += "  reports " + u.name + "  (node " + std::to_string(u.node) + " " + u.port + ")" + (u.help.empty() ? "" : "  " + u.help) + "\n";
     return s;
 }
 

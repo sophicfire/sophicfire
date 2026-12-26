@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
+#include "GlPrograms.h"
 #include "GlLines.h"
 
 #include <QOpenGLBuffer>
@@ -103,7 +104,9 @@ GlLineRenderer::~GlLineRenderer() = default;
 
 void GlLineRenderer::initialize()
 {
-    m_program = std::make_unique<QOpenGLShaderProgram>();
+    bool fresh1 = false;
+    m_program = sharedGlProgram("lines.1", fresh1);  // one for all the views of the window (GlPrograms.h)
+    if (fresh1) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_program->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
         #version 330 core
         layout(location = 0) in vec3 pos;
@@ -141,6 +144,7 @@ void GlLineRenderer::initialize()
             fragColor = vColor;
         })");
     m_program->link();
+    }
     m_vao = std::make_unique<QOpenGLVertexArrayObject>();
     m_vao->create();
     m_buffer = std::make_unique<QOpenGLBuffer>(QOpenGLBuffer::VertexBuffer);
@@ -181,7 +185,9 @@ GlImageOverlay::~GlImageOverlay() = default;
 
 void GlImageOverlay::initialize()
 {
-    m_program = std::make_unique<QOpenGLShaderProgram>();
+    bool fresh2 = false;
+    m_program = sharedGlProgram("lines.2", fresh2);  // one for all the views of the window (GlPrograms.h)
+    if (fresh2) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_program->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
         #version 330 core
         out vec2 uv;
@@ -199,6 +205,7 @@ void GlImageOverlay::initialize()
         out vec4 fragColor;
         void main() { fragColor = texture(image, uv); })");
     m_program->link();
+    }
     m_vao = std::make_unique<QOpenGLVertexArrayObject>();
     m_vao->create();
 }
@@ -234,7 +241,9 @@ GlZebraRenderer::~GlZebraRenderer() = default;
 
 void GlZebraRenderer::initialize()
 {
-    m_program = std::make_unique<QOpenGLShaderProgram>();
+    bool fresh3 = false;
+    m_program = sharedGlProgram("lines.3", fresh3);  // one for all the views of the window (GlPrograms.h)
+    if (fresh3) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_program->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
         #version 330 core
         layout(location = 0) in vec3 pos;
@@ -301,6 +310,7 @@ void GlZebraRenderer::initialize()
             fragColor = vec4(vec3(0.05 + 0.9 * c), 1.0);
         })");
     if (!m_program->link()) qWarning("zebra shader: %s", qPrintable(m_program->log()));
+    }
     m_vao = std::make_unique<QOpenGLVertexArrayObject>();
     m_vao->create();
     m_buffer = std::make_unique<QOpenGLBuffer>(QOpenGLBuffer::VertexBuffer);
@@ -340,7 +350,9 @@ GlMeshRenderer::~GlMeshRenderer() = default;
 
 void GlMeshRenderer::initialize()
 {
-    m_program = std::make_unique<QOpenGLShaderProgram>();
+    bool fresh4 = false;
+    m_program = sharedGlProgram("lines.4", fresh4);  // one for all the views of the window (GlPrograms.h)
+    if (fresh4) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_program->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
         #version 330 core
         layout(location = 0) in vec3 pos;
@@ -377,6 +389,7 @@ void GlMeshRenderer::initialize()
             fragColor = vec4(min(vColor.rgb * k, vec3(1.0)), vColor.a);
         })");
     if (!m_program->link()) qWarning("mesh shader: %s", qPrintable(m_program->log()));
+    }
     m_vao = std::make_unique<QOpenGLVertexArrayObject>();
     m_vao->create();
     m_buffer = std::make_unique<QOpenGLBuffer>(QOpenGLBuffer::VertexBuffer);

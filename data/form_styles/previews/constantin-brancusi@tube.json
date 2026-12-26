@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit constantin-brancusi: 4 of 4 pass\n  pass through_holes 0 (at most 0) - no hole\n  pass hard_edge_share 0.00577 (at most 0.2) - edges dissolved\n  pass upright 2.25 (at least 1.3) - standing tall\n  pass end_taper 0.396 (at most 0.7) - tapering upward\n",
- "seconds": 2,
+ "seconds": 0,
  "measures": {
   "elongation": 3.554,
   "flatness": 1.578,

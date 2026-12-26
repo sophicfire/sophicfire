@@ -96,7 +96,7 @@ public:
               bool horizontal, float stripes, int emap = 0);
 
 private:
-    std::unique_ptr<QOpenGLShaderProgram> m_program;
+    std::shared_ptr<QOpenGLShaderProgram> m_program;
     std::unique_ptr<QOpenGLBuffer> m_buffer;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;
 };
@@ -109,7 +109,7 @@ public:
     void draw(const MeshBatch& batch, int width, int height);
 
 private:
-    std::unique_ptr<QOpenGLShaderProgram> m_program;
+    std::shared_ptr<QOpenGLShaderProgram> m_program;
     std::unique_ptr<QOpenGLBuffer> m_buffer;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;
 };
@@ -126,7 +126,7 @@ public:
     void draw(const QImage& image);  // premultiplied ARGB, the viewport's size in device pixels
 
 private:
-    std::unique_ptr<QOpenGLShaderProgram> m_program;
+    std::shared_ptr<QOpenGLShaderProgram> m_program;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;
     std::unique_ptr<QOpenGLTexture> m_texture;
 };
@@ -140,7 +140,7 @@ public:
     void draw(const LineBatch& batch, int width, int height);
 
 private:
-    std::unique_ptr<QOpenGLShaderProgram> m_program;
+    std::shared_ptr<QOpenGLShaderProgram> m_program;
     std::unique_ptr<QOpenGLBuffer> m_buffer;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;
 };

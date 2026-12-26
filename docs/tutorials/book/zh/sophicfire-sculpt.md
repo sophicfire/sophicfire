@@ -23,7 +23,7 @@ kicker: 像捏泥一样：堆、刻、鼓、拽、抹，每一笔一步撤销
 ## Sculpt 页和雕刻模式
 
 ::hero {lang}/sculpt_window.png frame
-选中一个网格，运行 `Sculpt`：右边出现笔刷面板，命令行显示当前笔刷和它的选项。
+选中一个网格，运行 `Sculpt`：右边出现 Sculpt 面板，命令行显示当前笔刷和它的选项。面板平时也能点右侧图标列里的雕刻图标打开；选好物体，点一个笔刷就开始，点 Done 结束。
 ::
 
 ::step {lang}/sculpt_tab.png frame
@@ -126,7 +126,7 @@ Sculpt Brush=Move Radius=22 Strength=100 Symmetry=Off
 Sculpt Brush=Smooth Radius=10 Strength=80 Symmetry=Off
 ```
 
-其他笔刷：`Standard` 推、`Flatten` 压平、`Pinch` 往中心收、`SnakeHook` 拉出触角、`Twist` 绕法线转。
+其他笔刷：`Standard` 推、`Flatten` 压平、`Pinch` 往中心收、`SnakeHook` 拉出触角、`Twist` 绕法线转。做硬表面的有四个：`Trim` 把平面以上削掉，`Planar` 压到一个平面，`Polish` 磨出边界清楚的平面，`Line` 划出指定深度和宽度的槽。
 ::
 
 ## 对称和遮罩
@@ -140,12 +140,21 @@ Sculpt Brush=Smooth Radius=10 Strength=80 Symmetry=Off
 
 - `Brush=Mask` 用笔刷涂遮罩，按住 [[Option]] 擦掉；
 - `MaskInvert` 反转遮罩，`MaskClear` 清掉；
-- `MaskByCavity` 按凹凸自动遮：凹进去的地方被遮上，再用鼓刷或抹刷整体处理时，刻好的细节不会被抹平。
+- `MaskByCavity` 按凹凸自动遮：凹进去的地方被遮上，再用鼓刷或抹刷整体处理时，刻好的细节不会被抹平；
+- 按规则遮：`MaskByNormal` 遮朝向某个方向的部分，`MaskByCurvature` 按弯曲程度，`MaskByRange` 按高度或距离；`MaskGrow`、`MaskShrink` 扩大、缩小，`MaskFeather` 柔化边缘；`MaskExtract Thickness=2` 把遮住的部分做成一块有厚度的新物体。
 ::
 
 ::tip 曲面和 SubD 也能雕
 SubD 和 NURBS 曲面上，笔刷动的是控制点：雕完它还是一个光滑的 SubD 或曲面，可以接着用它们自己的命令。控制点太稀时先 `SculptSubdividePatch` 在那一块加密。多重曲面会先问要不要炸开；保持接缝时，接缝两边的控制点一起动，不会裂开。
 ::
+
+## 粗细层级和雕刻图层
+
+- `SculptLevels Add` 在网格上加一层细分。粗的层级改大形，细的层级刻细节，用 `SculptLevels Level=0` 这样的写法来回切换；在粗层级改了大形，细节会跟着走。
+- `SculptLayer New Name=detail` 新建一个雕刻图层，之后的笔触记在它上面；`SculptLayer Strength=0.5` 减到一半，`SculptLayer Off` 暂时关掉。
+- `SculptCut Plane=0,0,0;0,0,1` 用一个平面把网格切开，留下一边并封好切口。
+
+层级和图层只用于网格。用 Remesh 或动态拓扑改了网格的面以后，原来的层级就对不上了，命令会说明。
 
 ## 雕完以后：四边形重拓扑
 
@@ -165,11 +174,11 @@ QuadRemesh TargetQuadCount=600 Output=SubD Enter
 ::
 
 ::tip 多边形组引导拓扑
-`Polygroups By=Angle` 按折角把网格分成几组；`QuadRemesh KeepPolygroups=Yes` 让四边形的边沿着组的边界走；`GroupsToCreases` 把组的边界变成 SubD 的折痕。手画拓扑线用 `RetopoDraw`。
+`Polygroups By=Angle` 按折角把网格分成几组；`QuadRemesh KeepPolygroups=Yes` 让四边形的边沿着组的边界走；`GroupsToCreases` 把组的边界变成 SubD 的折痕。手画拓扑线用 `RetopoDraw`。物体左右对称时，`QuadRemesh` 默认（`Symmetry=Auto`）让四边形也左右对称；有意做得两侧略有不同，就用 `Symmetry=None`。
 ::
 
 ::ai 让 AI 来做
-雕刻是拖动出来的，AI 通过 MCP 没有鼠标，所以雕刻本身更适合人来做。AI 能做的是前后两头：用 `VoxelRemesh` 合并、准备网格，用 `QuadRemesh`、`Polygroups` 整理结果，用 `check mesh_health` 检查网格是否干净。需要程序化的起伏时，AI 更适合用 SDF（第 20 章）或修改器（第 16 章）。
+AI 没有鼠标，但可以用 `SculptStroke` 下笔：给出模型坐标里的点、半径和深度（按模型单位），每一笔都报告实际改了多少。有参考模型时，先用大笔触把大形做近，再用 `ProjectToTarget` 贴到参考上，最后用 `QuadRemesh` 整理、用 `check mesh_health` 检查。自由地捏形、判断好不好看，仍然更适合人来做。需要程序化的起伏时，AI 更适合用 SDF（第 20 章）或修改器（第 16 章）。
 ::
 
 ::recap 小结

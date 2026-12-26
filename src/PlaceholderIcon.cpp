@@ -103,6 +103,29 @@ QIcon make(const QString& commandName, bool muted)
     return icon;
 }
 
+// Roadmap 15, item 5: an icon's text names its font as a list ("Helvetica, Arial"). The SVG drawing takes the whole
+// list for one family's name, finds no such family, and the first such icon drawn had every family's other names read
+// from the system to look for it (51 ms in the window's first picture; Qt says so). The list is cut to its first name.
+static QByteArray oneFamily(const QString& path)
+{
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly)) return {};
+    QByteArray svg = f.readAll();
+    static const QByteArray key = QByteArrayLiteral("font-family=\"");
+    for (qsizetype at = svg.indexOf(key); at >= 0; at = svg.indexOf(key, at + 1)) {
+        const qsizetype from = at + key.size(), to = svg.indexOf('"', from);
+        if (to < 0) break;
+        const qsizetype comma = svg.indexOf(',', from);
+        if (comma > from && comma < to) svg.remove(comma, to - comma);
+    }
+    return svg;
+}
+
+QIcon drawnLater(std::function<void(QPainter&, int)> draw)
+{
+    return QIcon(new DrawnLater(std::move(draw)));
+}
+
 bool hasArtwork(const QString& commandId)
 {
     return QFile::exists(QStringLiteral(":/assets/icons/%1.svg").arg(commandId));
@@ -115,7 +138,7 @@ QIcon forCommand(const QString& commandId, const QString& commandName, bool impl
     if (auto it = cache.constFind(commandId); it != cache.cend()) return *it;
     const QString path = QStringLiteral(":/assets/icons/%1.svg").arg(commandId);
     QIcon icon(new DrawnLater([path](QPainter& p, int size) {  // card 56D: drawn when first shown, at its size
-        QSvgRenderer svg(path);
+        QSvgRenderer svg(oneFamily(path));
         svg.render(&p, QRectF(0, 0, size, size));
     }));
     cache.insert(commandId, icon);

@@ -57,8 +57,12 @@ std::vector<std::pair<ON_Color, std::shared_ptr<const ON_Geometry>>> sculptMaskP
 
 // ---------------------------------------------------------------- brushes and settings
 
-enum class SculptBrush { Clay, Standard, Inflate, Crease, Flatten, Move, Smooth, Pinch, SnakeHook, Twist, Mask };
-constexpr int kSculptBrushCount = 11;
+// The last four are the hard-surface brushes (docs/commands/sculpt_ai.md, card SCULPT-AI-H): Trim cuts what stands above
+// the stroke's plane and leaves what lies below; Polish presses a face onto the plane that fits it and cuts what else
+// stands above that plane, so two polished faces meet in a hard edge; Line cuts a narrow V groove of a given depth and
+// width; Planar presses everything under the brush onto the stroke's plane.
+enum class SculptBrush { Clay, Standard, Inflate, Crease, Flatten, Move, Smooth, Pinch, SnakeHook, Twist, Mask, Trim, Polish, Line, Planar };
+constexpr int kSculptBrushCount = 15;
 const char* sculptBrushName(SculptBrush b);
 std::optional<SculptBrush> sculptBrushNamed(const std::string& name);  // case-insensitive, a prefix of 2+ letters will do
 
@@ -97,6 +101,11 @@ struct SculptSettings {
     // radius).
     bool dynTopo = true;
     double detail = 0;
+    // Card SCULPT-AI-H: dynamic topology for the brushes that build up or cut as well (Clay, Standard, Inflate, Crease,
+    // Trim, Line), not SnakeHook alone; off unless asked (DynamicTopology=All), since it changes a mesh's faces.
+    bool dynTopoAll = false;
+    // Polish: a point belongs to the face being polished when its normal is within this many degrees of the face's.
+    double polishAngle = 35;
 };
 
 // The settings Sculpt and SculptSubdividePatch remember while DNURBS runs (the brush panel shows and sets them through
@@ -136,7 +145,12 @@ struct SculptNet {
 };
 
 // Reads an object's geometry; nothing when it cannot be sculpted (a curve, a face that has no NURBS form ...).
-std::optional<SculptNet> sculptNetOf(const ON_Geometry& g);
+std::optional<SculptNet> sculptNetOf(const ON_Geometry& g, bool withTree = true);
+// Roadmap 15 (entering Sculpt on millions of faces): the net read without the tree its brushes find faces by
+// (withTree = false), and the tree built then. Between the two the net may be read on another thread (its edge runs are
+// worked out there while the tree is built here); nothing may ask the net for a face or a point near a place before the
+// tree is there.
+void sculptBuildTree(SculptNet& net);
 // The geometry made again from the net's points and mask, starting from `g` (the object as it was read, or as it was
 // last made: same kind and points). A mesh keeps its faces and gets new normals where points moved; a SubD its net and
 // creases; a brep its faces' degrees, knots and weights, its trims and its joins. Null when it cannot be made (a trimmed
@@ -151,6 +165,27 @@ void sculptUpdateMesh(ON_Mesh& m, const SculptNet& net, const std::vector<int>& 
 // are the points; a SubD and a brep read them again from the made geometry `made` when given).
 void sculptRefresh(SculptNet& net, const std::vector<int>* moved = nullptr, const ON_Geometry* made = nullptr);
 // The nearest place the ray meets the net's surface (S), with the face; nothing when it misses.
+// Roadmap 15, item 4: the mesh shown while a stroke moves it. Its bounding box is kept by the sculpt: it grows by the
+// points each move changed, instead of being found again from every vertex (a pass over the whole mesh at each move,
+// once for the document and once for the view: at eight million faces most of a move's time). While a stroke runs the
+// box may be larger than the mesh (a point pushed inwards leaves it as it was); exact() at the stroke's end has it found
+// from the vertices again. In every other respect an ON_Mesh; a copy of it is a plain ON_Mesh.
+class SculptLiveMesh : public ON_Mesh {
+public:
+    explicit SculptLiveMesh(const ON_Mesh& m) : ON_Mesh(m), m_liveBox(m.BoundingBox()) {}
+    // The box of the mesh this one was brought up to date from; then the points changed since are added.
+    void startFrom(const ON_BoundingBox& box) { m_liveBox = box; }
+    void grow(const ON_3dPoint& p)
+    {
+        if (m_liveBox.IsNotEmpty()) m_liveBox.Set(p, true);
+    }
+    void exact() const { m_liveBox = ON_BoundingBox::UnsetBoundingBox; }
+    bool GetBBox(double* boxmin, double* boxmax, bool bGrowBox = false) const override;
+
+private:
+    mutable ON_BoundingBox m_liveBox;
+};
+
 struct SculptHit {
     ON_3dPoint point;
     ON_3dVector normal;
@@ -161,6 +196,23 @@ std::optional<SculptHit> sculptRayHit(const SculptNet& net, const ON_Line& ray);
 std::vector<int> sculptPointsNear(const SculptNet& net, const ON_3dPoint& c, double radius);
 // The bounding volumes made again after points moved (all, or those round `moved`).
 void sculptRefit(SculptNet& net, const std::vector<int>* moved = nullptr);
+// The place on the net's surface (its faces over S) nearest `p`: the point, the face's normal there, how far, and the
+// triangle of points it lies in with its weights on them (so the same place can be found again after they moved).
+// Nothing for an empty net. (SculptStroke, docs/commands/sculpt_ai.md: points given in model coordinates.)
+struct SculptNearest {
+    ON_3dPoint point;
+    ON_3dVector normal;
+    double distance = 0;
+    int face = -1;
+    std::array<int, 3> corner{-1, -1, -1};
+    std::array<double, 3> weight{0, 0, 0};
+};
+std::optional<SculptNearest> sculptClosest(const SculptNet& net, const ON_3dPoint& p);
+// A copy with a tree of its own (a plain copy shares the tree, so working on one would spoil the other's).
+SculptNet sculptCopy(const SculptNet& net);
+// A falloff curve's value at t (1 at the brush's middle, 0 at its rim): the curve the settings put on every brush, or
+// with SculptFalloff::Brush the brush's own, t to the `power` (0: the plateau Flatten and Move use).
+double sculptFalloffValue(double t, SculptFalloff f, double power);
 
 // ---------------------------------------------------------------- dabs
 
@@ -172,7 +224,37 @@ struct SculptDab {
     ON_3dPoint centre;
     ON_3dVector drag = ON_3dVector::ZeroVector;
     bool mirrored = false;
+    // Card SCULPT-AI-H, the hard-surface brushes. Trim and Planar: the stroke's plane (a point of it and its unit normal;
+    // without it the plane of the surface under this dab, Trim's a little lower). Polish: the direction its plane must
+    // have (without it the plane that fits the face; with hasPlane: this plane itself, one for the whole stroke). Line: the groove's depth in model units (positive: in; 0: from the
+    // strength) and the surface as it was when the stroke began, per point (without it: as it is now, so a second dab
+    // at the same place cuts again). sculptSymmetric mirrors the plane with the dab.
+    bool hasPlane = false, hasNormal = false;
+    ON_3dPoint planeAt = ON_3dPoint::Origin;
+    ON_3dVector planeNormal = ON_3dVector::ZAxis;
+    double lineDepth = 0;
+    const std::vector<ON_3dPoint>* base = nullptr;
+    const std::vector<ON_3dVector>* baseN = nullptr;
 };
+// Card SCULPT-AI-H: sides of a mesh net cut in two at a place of their own (not the middle, as dynamic topology does):
+// the side a-b gets a new point the part `t` of the way from a to b, and the faces on it are cut to it (a quad first into
+// two triangles). The answer has each cut's new point (-1: a and b are not the two ends of one side, or t is not inside
+// 0..1). The net's lists, normals and tree are made again; a mesh's own vertex lists no longer apply afterwards
+// (sculptMeshFromNet makes the mesh), as after dynamic topology.
+struct SculptEdgeCut {
+    int a = 0, b = 0;
+    double t = 0.5;
+};
+std::vector<int> sculptCutEdges(SculptNet& net, const std::vector<SculptEdgeCut>& cuts);
+// The plane of the surface under a brush at `centre` (the average place and normal of the points within the radius);
+// false when nothing is there.
+bool sculptRegionPlane(const SculptNet& net, const ON_3dPoint& centre, double radius, ON_3dPoint& at, ON_3dVector& normal);
+// Polish's plane for the face under brushes at `centres`: the face's direction is `given` (when not null) or that of the
+// points round the brushes' middles; its points are those within the radius whose normals are within `degrees` of it;
+// the plane is the one that fits the calmest of them (least squares; with `given` only its height is fitted). `spread`:
+// how far the face's points lie from it, at most. False when no point of such a face is there.
+bool sculptPolishPlane(const SculptNet& net, const std::vector<ON_3dPoint>& centres, double radius, double degrees, const ON_3dVector* given,
+                       ON_3dPoint& at, ON_3dVector& normal, double* spread = nullptr);
 struct SculptStep {
     std::vector<int> points;            // touched
     std::vector<ON_3dVector> delta;     // per touched point
@@ -222,12 +304,20 @@ struct SculptTopoResult {
     int splits = 0, collapses = 0, triangulated = 0;
     int relaxed = 0;        // points moved along the surface after (towards the middle of their neighbours)
     int firstNewPoint = 0;  // points from here on are new
+    // Each new point's two ends (the edge it was put on the middle of), in order from firstNewPoint: what a stroke keeps
+    // per point (where the surface was when it began) is carried to the new points by them.
+    std::vector<std::array<int, 2>> parents;
     bool changed() const { return splits || collapses || triangulated; }
 };
 // `moved`: the points this move moved, worked on too wherever they are (a point at the rim can be carried a little out of
 // the radius).
 SculptTopoResult sculptDynamicTopology(SculptNet& net, const std::vector<ON_3dPoint>& centres, double radius, double detail,
-                                       const std::vector<int>* moved = nullptr, int maxSplits = 20000);
+                                       const std::vector<int>* moved = nullptr, int maxSplits = 20000, bool splitOnly = false);
+// (splitOnly, card SCULPT-AI-H: long sides are cut and nothing else: no side is merged and no point is evened out, so
+// the surface stays exactly where it is. For bringing faces down to a size before a brush works on them.)
+// Every quad with a corner among `points` cut into two triangles across its shorter diagonal (a mesh net); how many.
+// The net's lists are made again, as after sculptCutEdges.
+int sculptTriangulateAt(SculptNet& net, const std::vector<int>& points);
 // A mesh net after its faces changed made compact again (at the end of a stroke): points without faces and dead faces
 // left out, the rest renumbered in order; its lists, normals and tree made again, one mesh vertex per point. The new
 // index of each old point (-1: left out).
@@ -247,13 +337,37 @@ double sculptMeanEdgeLength(const SculptNet& net);
 // its faces (triangles and quads), the net's normals and its mask. `doublePrecision`: double vertices as well.
 std::unique_ptr<ON_Mesh> sculptMeshFromNet(const SculptNet& net, bool compact, bool doublePrecision);
 
+// Every edge of a mesh net as lines, in pieces by place, kept up to date while a stroke moves points or changes faces:
+// only the pieces the stroke reaches are made again, the others stay the same lines (still on the graphics card). For
+// meshes too dense to make every line again at each move (2026-12-22).
+struct WireSamples;
+class SculptLiveEdges {
+public:
+    using Lines = std::shared_ptr<const std::vector<WireSamples>>;
+    // Brought up to `net` after `moved` moved (dynamic topology's face changes are found by themselves); all made the
+    // first time. How many pieces were made.
+    int update(const SculptNet& net, const std::vector<int>& moved);
+    const std::vector<Lines>& pieces() const { return m_lines; }
+    void clear() { *this = SculptLiveEdges(); }
+
+private:
+    static constexpr int kSide = 8;  // pieces along each side of the box
+    ON_BoundingBox m_box;
+    std::vector<int> m_pieceOf;              // per point
+    std::vector<std::vector<int>> m_points;  // per piece
+    std::vector<int> m_ringAt;               // per point: where its neighbours' list was (a changed one is put elsewhere)
+    size_t m_ringSize = 0;
+    std::vector<Lines> m_lines;
+};
+
 // ---------------------------------------------------------------- SculptSubdividePatch, MaskByCavity
 
-// More points within `radius` of `centre`: a mesh's edges there longer than `edgeLength` cut in two (the faces beside
+// More points within `radius` of any of `centres` (the brush and its symmetric copies, taken together so a face two of
+// them reach is refined once): a mesh's edges there longer than `edgeLength` cut in two (the faces beside
 // them too, so no cracks: they become triangles); a SubD's faces there subdivided once. The new geometry, and how many
 // points it gained; null (with `why`) when there is nothing to do or it is not a mesh or SubD.
-std::unique_ptr<ON_Geometry> sculptSubdividePatch(const ON_Geometry& g, const ON_3dPoint& centre, double radius, double edgeLength,
-                                                  int& added, std::string& why);
+std::unique_ptr<ON_Geometry> sculptSubdividePatch(const ON_Geometry& g, const std::vector<ON_3dPoint>& centres, double radius,
+                                                  double edgeLength, int& added, std::string& why);
 // The mask by cavity: points lying in hollows (below the average of their neighbours, along the normal) get masked,
 // the deeper the more; `amount` 0..1 scales it. Returns the mask (sculptMask's layout).
 std::vector<float> sculptCavityMask(const ON_Geometry& g, double amount);

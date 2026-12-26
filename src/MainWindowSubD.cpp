@@ -331,7 +331,9 @@ QString MainWindow::subdStats() const
         .arg(points)
         .arg(edges)
         .arg(faces)
-        .arg(smooth);
+        .arg(smooth) +
+           // 2026-12-23: said when the total budget lowered the levels (core/SubDView.h).
+           (dn::subdBudget().limited ? QStringLiteral("\n") + qtr("Levels lowered: all SubDs shown are kept within %1 faces").arg(long(dn::kSubDTotalQuads)) : QString());
 }
 
 void MainWindow::loadSubDView()

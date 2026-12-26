@@ -52,7 +52,7 @@ Two books, each in English and Chinese, to read as PDF: [Sophicfire Guide (en)](
 - 18. [Code generators and the Generator Sliders panel](en/sophicfire-generators.md)
   <br><sub>What a generator looks like · Running and re-running · Generator Sliders · Safety: whose scripts run</sub>
 - 19. [Sculpting](en/sophicfire-sculpt.md)
-  <br><sub>The Sculpt tab and Sculpt mode · A mesh ready to sculpt · The brushes used most · Symmetry and masks · After sculpting: quad remesh</sub>
+  <br><sub>The Sculpt tab and Sculpt mode · A mesh ready to sculpt · The brushes used most · Symmetry and masks · Levels and sculpt layers · After sculpting: quad remesh</sub>
 - 20. [SDF: smooth forms from parts](en/sophicfire-sdf.md)
   <br><sub>The SDF tab · Adding parts: union, blend, subtract · SDF region: in one place only · Into ordinary objects</sub>
 - 21. [Voxels: building block by block](en/sophicfire-voxel.md)
@@ -188,7 +188,7 @@ Two books, each in English and Chinese, to read as PDF: [Sophicfire Guide (en)](
 - 18. [代码生成器和生成器滑杆](zh/sophicfire-generators.md)
   <br><sub>一个生成器长什么样 · 运行和重跑 · 生成器滑杆 · 安全：谁的脚本能跑</sub>
 - 19. [雕刻](zh/sophicfire-sculpt.md)
-  <br><sub>Sculpt 页和雕刻模式 · 先准备一个好雕的网格 · 几种常用笔刷 · 对称和遮罩 · 雕完以后：四边形重拓扑</sub>
+  <br><sub>Sculpt 页和雕刻模式 · 先准备一个好雕的网格 · 几种常用笔刷 · 对称和遮罩 · 粗细层级和雕刻图层 · 雕完以后：四边形重拓扑</sub>
 - 20. [SDF：用部件拼出圆滑的形体](zh/sophicfire-sdf.md)
   <br><sub>SDF 页 · 加部件：并、过渡、减 · SDF 区域：只在一处起作用 · 转成普通物体</sub>
 - 21. [体素：一块一块地搭](zh/sophicfire-voxel.md)

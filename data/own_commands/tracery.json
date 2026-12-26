@@ -8,8 +8,10 @@
   {"id": "curve.tracery_map", "name": "TraceryMap", "status": "done"},
   {"id": "curve.tracery_solid", "name": "TracerySolid", "status": "done"},
   {"id": "curve.tracery_check", "name": "TraceryCheck", "status": "done"},
-  {"id": "curve.tracery_drawing", "name": "TraceryDrawing", "status": "done"}
+  {"id": "curve.tracery_drawing", "name": "TraceryDrawing", "status": "done"},
+  {"id": "curve.tracery_panel", "name": "TraceryPanel", "status": "done"}
  ],
+ "_note_panel": "2026-12-24 (docs/commands/tracery.md section 19; the user: tracery needs a panel, typed lines alone are not enough): TraceryPanel shows the Tracery page of the right-hand panel column (the tracery in the model, its values by sliders, its construction steps with their state, the replay, the making check; batch 2: rows and views linked, steps added, changed and removed with a form). First in the menu and on the tab. 2026-12-25 (section 19.3; the user tried it: n not live, no way to delete, the page confusing, values that change nothing, the two icons' relation unclear): the page is where one starts (an empty model: the examples as pictures, a click makes one), a design is changed with the Tracery command's own pictures and sliders (only those that apply), every slider live (counts too), Delete with what is made from it, the steps folded away for a design, a line at the top while a command runs.",
  "_note_58e": "Card 58E (docs/commands/batch58_plan.md, ui_placement.md): Curve > Tracery and Arches (after Generative): the eight tracery commands, then Arch, Volute and Moulding (card 48A's rule geometry on the same construction graph); a Tracery tab after Scale Tools (11 commands: rule 2), the paired commands on one button's left and right click, each button its own icon.",
  "menus": [
   {
@@ -17,6 +19,8 @@
    "label": "Tracery and Arches",
    "parent": "menu.curve",
    "items": [
+    {"name": "TraceryPanel", "label": "Tracery Panel"},
+    {"separator": true},
     {"name": "Tracery", "label": "Tracery"},
     {"name": "TraceryGraph", "label": "Tracery Graph"},
     {"name": "TraceryDrawing", "label": "Tracery Drawing"},
@@ -40,7 +44,8 @@
    "label": "Tracery",
    "after": "tb.scale_tools",
    "buttons": [
-    {"name": "Tracery", "label": "Tracery: a motif (foils, petals, mouchettes, star) in a circle, pointed arch or rectangle, by compass steps",
+    {"name": "TraceryPanel", "label": "Tracery panel: start here. Click an example's picture and it is made; then change it with pictures and sliders, delete it, go on from it"},
+    {"name": "Tracery", "label": "Tracery: a new one placed with a click (a motif in a circle, pointed arch or rectangle, by compass steps); afterwards it is changed in the Tracery panel",
      "right": "TraceryGraph", "right_label": "Tracery graph: the construction steps, typed one by one"},
     {"name": "TraceryDrawing", "label": "Tracery drawing: the construction drawn beside the tracery, replayed step by step"},
     {"name": "TraceryField", "label": "Tracery field: a cell repeated by a symmetry (rotation, wallpaper groups, log-polar)",

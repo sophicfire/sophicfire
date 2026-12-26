@@ -22,6 +22,8 @@
 #include <string>
 #include <vector>
 
+#include <Geom_BSplineCurve.hxx>
+#include <Geom_Curve.hxx>
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
 #include <TopoDS_Shape.hxx>
@@ -48,5 +50,10 @@ bool shapeClosedSolid(const TopoDS_Shape& s);
 double shapeVolume(const TopoDS_Shape& s);
 int shapeFaceCount(const TopoDS_Shape& s);
 int shapeEdgeCount(const TopoDS_Shape& s);  // degenerated edges not counted (openNURBS has none)
+
+// Card STEP-IGES (docs/commands/step_iges.md): a curve on its own as OCCT's B-spline, and an OCCT curve over
+// [first, last] as NURBS.
+Handle(Geom_BSplineCurve) toBSplineCurve(const ON_NurbsCurve& c);
+ON_NurbsCurve toNurbsCurve(const Handle(Geom_Curve)& c, double first, double last);
 
 }  // namespace dn::occt

@@ -41,7 +41,7 @@ ON_Line trimmed(const ON_Line& l, const Side& s, const ON_3dPoint& p)
 }
 
 // Where the two lines meet, and each one's kept side from there; false with r.error when they cannot.
-bool meet(const FilletEdge& a, const FilletEdge& b, double tol, FilletResult& r, ON_3dPoint& x, Side& sa, Side& sb)
+bool meet(const FilletEdge& a, const FilletEdge& b, double tol, LineFilletResult& r, ON_3dPoint& x, Side& sa, Side& sb)
 {
     ON_3dVector da = a.line.Direction(), db = b.line.Direction();
     if (!da.Unitize() || !db.Unitize()) {
@@ -74,9 +74,9 @@ bool meet(const FilletEdge& a, const FilletEdge& b, double tol, FilletResult& r,
 
 }  // namespace
 
-FilletResult filletLines(const FilletEdge& a, const FilletEdge& b, double radius, double tol)
+LineFilletResult filletLines(const FilletEdge& a, const FilletEdge& b, double radius, double tol)
 {
-    FilletResult r;
+    LineFilletResult r;
     ON_3dPoint x;
     Side sa, sb;
     if (!meet(a, b, tol, r, x, sa, sb)) return r;
@@ -98,9 +98,9 @@ FilletResult filletLines(const FilletEdge& a, const FilletEdge& b, double radius
     return r;
 }
 
-FilletResult chamferLines(const FilletEdge& a, const FilletEdge& b, double da, double db, double tol)
+LineFilletResult chamferLines(const FilletEdge& a, const FilletEdge& b, double da, double db, double tol)
 {
-    FilletResult r;
+    LineFilletResult r;
     ON_3dPoint x;
     Side sa, sb;
     if (!meet(a, b, tol, r, x, sa, sb)) return r;

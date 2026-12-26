@@ -19,6 +19,7 @@ namespace {
 // two runs side by side don't change each other's options (options_5_click_equals_typing).
 int g_quality = 1;
 bool g_subdCage = true, g_curves = false;
+bool g_textures = true;  // card UVMAT
 const char* kQuality[3] = {"Coarse", "Medium", "Fine"};
 
 std::string lower(std::string s)
@@ -108,12 +109,14 @@ private:
     bool m_askFile = false;
     int m_quality = g_quality;
     bool m_subdCage = g_subdCage, m_curves = g_curves;
+    bool m_textures = g_textures;
 
     const char* endings() const { return m_usd ? ".usda or .usdz" : ".glb or .gltf"; }
 
     void addOptions(Prompt& p) const
     {
         p.options.push_back({"Quality", kQuality[m_quality]});
+        p.options.push_back({"Textures", m_textures ? "Yes" : "No"});  // card UVMAT: texture coordinates and the materials' images
         if (m_usd) {
             p.options.push_back({"SubD", m_subdCage ? "Cage" : "Mesh"});
             p.options.push_back({"Curves", m_curves ? "Yes" : "No"});
@@ -144,7 +147,7 @@ private:
     bool isOptionWord(const std::string& t) const
     {
         const std::string l = lower(t);
-        return l == "quality" || (m_usd && (l == "subd" || l == "curves"));
+        return l == "quality" || l == "textures" || (m_usd && (l == "subd" || l == "curves"));
     }
 
     // Name=Value, or a name alone (Quality steps on, SubD and Curves flip).
@@ -159,6 +162,10 @@ private:
                 if (lower(kQuality[q]).rfind(lower(v), 0) == 0 || v == std::to_string(q)) return m_quality = q, true;
             return why = "Quality is Coarse, Medium or Fine.", false;
         }
+        if (n == "textures") {
+            m_textures = v.empty() ? !m_textures : yes(v);
+            return true;
+        }
         if (m_usd && n == "subd") {
             if (v.empty()) return m_subdCage = !m_subdCage, true;
             if (lower(v).rfind("c", 0) == 0) return m_subdCage = true, true;
@@ -169,7 +176,7 @@ private:
             m_curves = v.empty() ? !m_curves : yes(v);
             return true;
         }
-        why = "Unknown option: " + text.substr(0, eq) + (m_usd ? " (Quality, SubD, Curves)." : " (Quality).");
+        why = "Unknown option: " + text.substr(0, eq) + (m_usd ? " (Quality, Textures, SubD, Curves)." : " (Quality, Textures).");
         return false;
     }
 
@@ -182,7 +189,8 @@ private:
         o.quality = m_quality;
         o.subdCage = m_subdCage;
         o.curves = m_curves;
-        g_quality = m_quality, g_subdCage = m_subdCage, g_curves = m_curves;  // remembered for the next run
+        o.textures = m_textures;
+        g_quality = m_quality, g_subdCage = m_subdCage, g_curves = m_curves, g_textures = m_textures;  // remembered for the next run
         const SceneExportResult r = exportScene(ctx.doc, ctx.doc.selected(), path, o);
         return {r.ok ? Step::State::Done : Step::State::Cancelled, {}, r.report};
     }

@@ -15,6 +15,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
+#include "core/NodeTools.h"  // card TOOL-IF
 #include "core/History.h"
 #include "core/ObjectDesign.h"
 #include "core/SpaceGraph.h"  // card 72F: relations kind=spaces
@@ -188,6 +189,47 @@ QJsonObject MainWindow::mcpDesignRequest(const QJsonObject& req, const QString& 
         if (auto r = generatorHistoryValue(req)) return *r;
         const dn::ObjectId id = dn::ObjectId(req.value(QStringLiteral("id")).toDouble());
         const QString key = req.value(QStringLiteral("key")).toString().trimmed();
+        // Card TOOL-IF: a live result of a node tool takes the tool's own words: key an option's name, value as it is
+        // typed ("Large", "Yes", 12, a text, a point [x, y, z]); its range is checked; the answer has what the tool
+        // reports now and what it reported before.
+        if (const dn::Object* obj = m_doc.find(id); obj && dn::nodetools::isLiveResult(*obj) && !key.isEmpty() && !key.startsWith(u'_')) {
+            const QJsonValue val = req.value(QStringLiteral("value"));
+            QString typed;
+            if (val.isString()) typed = val.toString();
+            else if (val.isBool()) typed = val.toBool() ? QStringLiteral("Yes") : QStringLiteral("No");
+            else if (val.isDouble()) typed = QString::number(val.toDouble(), 'g', 15);
+            else if (val.isArray()) {
+                QStringList parts;
+                for (const auto& x : val.toArray()) parts << QString::number(x.toDouble(), 'g', 15);
+                typed = parts.join(u',');
+            } else
+                return designFail(QStringLiteral("set_history_value: give value (as the option is typed: a number, \"Large\", \"Yes\", a text)."));
+            const auto before = dn::nodetools::liveReadouts(m_doc, *obj);
+            m_doc.beginUndo("[AI] set_history_value");
+            std::string why;
+            const int n = dn::nodetools::setLiveOption(m_doc, id, key.toStdString(), typed.toStdString(), &why);
+            if (n == 0) {
+                m_doc.cancelUndo();
+                return designFail(QStringLiteral("set_history_value: %1.").arg(QString::fromStdString(why)));
+            }
+            m_doc.endUndo();
+            say(QStringLiteral("[AI] set_history_value %1 %2 = %3 (%4 made again)").arg(qint64(id)).arg(key, typed).arg(n));  // i18n: as is
+            QJsonObject r{{"ok", true}, {"made_again", n}};
+            if (!why.empty()) r["warning"] = QString::fromStdString(why);
+            if (const dn::Object* now = m_doc.find(id)) {
+                QJsonObject opts, reports, was;
+                for (const auto& [k, v] : dn::nodetools::liveOptions(*now)) opts[QString::fromStdString(k)] = QString::fromStdString(v);
+                const auto after = dn::nodetools::liveReadouts(m_doc, *now);
+                for (size_t i = 0; i < after.size(); ++i) {
+                    reports[QString::fromStdString(after[i].first)] = QString::fromStdString(after[i].second);
+                    if (i < before.size() && before[i].second != after[i].second) was[QString::fromStdString(before[i].first)] = QString::fromStdString(before[i].second);
+                }
+                r["options"] = opts;
+                if (!reports.isEmpty()) r["reports"] = reports;
+                if (!was.isEmpty()) r["reports_before"] = was;
+            }
+            return r;
+        }
         if (!req.value(QStringLiteral("value")).isDouble() || key.isEmpty())
             return designFail(QStringLiteral("set_history_value: give id, key (one of get_object's made_by.history.values) and value (a number)."));
         m_doc.beginUndo("[AI] set_history_value");

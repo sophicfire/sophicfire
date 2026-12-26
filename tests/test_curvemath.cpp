@@ -2,8 +2,11 @@
 // SPDX-License-Identifier: MPL-2.0
 // Closest point, intersections and arc length on free-form curves
 // (docs/commands/freeform_intersect.md, section 6, items 1-5).
+#include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <random>
+#include <vector>
 
 #include "core/CurveMath.h"
 #include "core/CurveTools.h"
@@ -38,6 +41,42 @@ TEST(cmath_1_closest_point_is_perpendicular)
         for (int k = 0; k <= 20000; ++k) dense = std::min(dense, c->PointAt(c->Domain().ParameterAt(k / 20000.0)).DistanceTo(p));
         CHECK(q.DistanceTo(p) <= dense + 1e-12);
     }
+}
+
+// 2026-12-26: a curve of straight pieces (a wall's edge that leans one way and then the other). By a corner the search
+// stayed on the wrong piece or jumped from one to the other: check called good walls not valid.
+TEST(cmath_1b_closest_point_at_kinks)
+{
+    std::mt19937 rng(11);
+    std::uniform_real_distribution<double> x(-1, 1);
+    auto any = [&] { return ON_3dPoint(x(rng), x(rng), x(rng)); };
+    int farther = 0, off = 0;
+    for (int n = 0; n < 60; ++n) {
+        // Four pieces going up, as an edge cut at five heights; degree 3 with full knots every other time.
+        std::vector<ON_3dPoint> corner;
+        for (int i = 0; i < 5; ++i) corner.push_back(ON_3dPoint((n % 3 == 0 && i == 0 ? 20 : 1) * x(rng), x(rng), 0.5 * i));  // a long piece beside short ones
+        ON_NurbsCurve c;
+        CHECK(c.CreateClampedUniformNurbs(3, 2, 5, corner.data()));
+        if (n % 2) c.IncreaseDegree(3);
+        for (int k = 0; k < 40; ++k) {
+            // On the curve: at its corners, just before one, along it; then beside it.
+            const bool on = k < 25;
+            const ON_3dPoint p = k < 5 ? corner[size_t(k)] : k < 10 ? c.PointAt(c.Domain().ParameterAt(0.25 - 0.001 * (k - 4))) : on ? c.PointAt(c.Domain().ParameterAt(k / 25.0)) : any() + ON_3dVector(0, 0, 1);
+            const double d = c.PointAt(dn::closestParameter(c, p)).DistanceTo(p);
+            if (on && d > 1e-9) ++off;
+            double exact = ON_DBL_MAX;
+            for (size_t i = 0; i + 1 < corner.size(); ++i) {
+                const ON_Line l(corner[i], corner[i + 1]);
+                double t = 0;
+                l.ClosestPointTo(p, &t);
+                exact = std::min(exact, l.PointAt(std::clamp(t, 0.0, 1.0)).DistanceTo(p));
+            }
+            if (d > exact + 1e-7) ++farther;
+        }
+    }
+    std::printf("    2400 points: %d on the curve and not found there, %d farther than the nearest\n", off, farther);
+    CHECK(off == 0);
+    CHECK(farther == 0);
 }
 
 TEST(cmath_2_free_form_and_line)

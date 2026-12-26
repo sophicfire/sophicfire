@@ -28,7 +28,7 @@
       "Use only the material the form needs, as a bone or a seed pod does: where it is not needed, it opens.",
       "One continuous surface: no seams, no joints, no applied parts.",
       "Openings are not cut holes but grown: their rims melt into the outside with the same radius as everything else.",
-      "The form is long and soft, as if grown; where it thins and thickens under load is left to the soft skin (the soften step, after batch 54).",
+      "The form is low, wide and soft, as if grown: fuller where it carries load, thinning toward its edge.",
       "Natural, translucent or pearly finishes; the light passes through the openings."
     ],
     "references": ["Ross Lovegrove", "natural structures (bone, seed pods, shells)"],
@@ -36,7 +36,7 @@
     "related": ["pierced-mass", "mirror-void", "ross-lovegrove", "karim-rashid"],
     "differs_from": [
       "against pierced-mass: there a compact, squarish mass pierced once from the side into a thick ring; here a low flat pebble opened from above, a bowl beside the opening.",
-      "against mirror-void: there one deep blind hollow in the face of a tall pebble; here a low pebble opened right through, with a shallow bowl.",
+      "against mirror-void: there one deep blind hollow in the face of a disc standing on its edge; here a low pebble opened right through, with a shallow bowl.",
       "against ross-lovegrove: there a wedge thinning to one end, opened by a run of holes from large to small; here an even symmetric pebble with one opening and one bowl.",
       "against karim-rashid: Rashid's blob stays closed, twisted and brightly coloured; here the form is open and pale."
     ],
@@ -55,8 +55,8 @@
     "ops": [
       {"op": "proportion", "name": "pebble"},
       {"op": "body", "name": "one skin", "round": 0.9, "nose": 0.42, "tail": 0.42, "flat": 0.35, "note": "one lofted skin, a low pebble, no seam and no edge"},
-      {"op": "hole", "name": "opening", "axis": "short", "at": 0.34, "size": 0.5, "note": "one opening right through"},
-      {"op": "carve", "name": "bowl", "on": "top", "at": 0.7, "size": 0.5, "depth": 0.45, "note": "a shallow bowl beside it, grown out of the skin"},
+      {"op": "hole", "name": "opening", "axis": "short", "at": 0.3, "size": 0.42, "note": "one opening right through"},
+      {"op": "carve", "name": "bowl", "on": "top", "at": 0.72, "size": 0.4, "depth": 0.45, "note": "a shallow bowl beside it, grown out of the skin"},
       {"op": "fillet", "name": "grown rims", "on": "rim", "size": 0.18, "optional": true, "note": "the opening's rim flowing into the outside"}
     ]
   },

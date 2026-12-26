@@ -30,7 +30,7 @@ The source format: Markdown-like text with a few blocks of our own.
     ::pair / ::grid4   IMG | caption ...  ::   pictures side by side (two, or four to a row)
     ::tip LABEL / ::ai LABEL / ::recap LABEL   text  ::   boxes
     mark X,Y,R N        (inside hero, fig, step) a red ring at X,Y (picture pixels), radius R, numbered N
-    `code`  **strong**  [[key]]  ((N)) a mark's number in the text;  ``` fenced lines ```;  - list items
+    `code`  **strong**  [[key]] (the Mac's: Cmd and Option get the Windows keys in brackets)  ((N)) a mark's number in the text;  ``` fenced lines ```;  - list items
 
 IMG is a path under docs/tutorials/book/img/; {lang} in it becomes zh or en. "frame" gives a window picture a hairline; "natural" shows a small
 picture (one node) at 0.7 of its pixels, centred, instead of the column's width; "natural=0.4" picks another share (a tall panel).
@@ -106,11 +106,29 @@ def figure(kind, img, flags, caption_html, marks, lang):
 
 
 # ------------------------------------------------------------------------------------------- text
+LANG = "zh"  # the page being read (parse sets it)
+WINDOWS_KEYS = {"Cmd": "Ctrl", "Option": "Alt"}
+
+
+def keys(m):
+    """[[Cmd]]+[[Z]] is written with the Mac's keys; where Windows has others, they follow in brackets: Cmd+Z (Ctrl+Z)."""
+    names = re.findall(r"\[\[([^\]]+)\]\]", m.group(0))
+    show = lambda ks: "+".join("<kbd>%s</kbd>" % k for k in ks)
+    here = [WINDOWS_KEYS.get(k, k) for k in names]
+    if here == names:
+        return show(names)
+    before = m.string[:m.start()]
+    if before.count("（") > before.count("）") or before.count("(") > before.count(")"):  # brackets already open
+        return show(names) + ("，Windows 上是 " if LANG == "zh" else ", on Windows ") + show(here)
+    return show(names) + ("（%s）" if LANG == "zh" else " (%s)") % show(here)
+
+
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"`([^`]+)`", lambda m: "<code>%s</code>" % m.group(1), s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"\[\[([^\]]+)\]\]", r"<kbd>\1</kbd>", s)
+    s = re.sub(r"\[\[[^\]]+\]\](?:\+\[\[[^\]]+\]\])*", keys, s)
+    s = s.replace("</kbd>） ", "</kbd>）")  # a full-width bracket carries its own room
     s = re.sub(r"\(\((\w{1,2})\)\)", r'<span class="mk">\1</span>', s)
     return s
 
@@ -167,6 +185,8 @@ def split_marks(lines):
 
 # ------------------------------------------------------------------------------------------- a chapter
 def parse(path, lang):
+    global LANG
+    LANG = lang
     text = open(path, encoding="utf-8").read()
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
     if not m:

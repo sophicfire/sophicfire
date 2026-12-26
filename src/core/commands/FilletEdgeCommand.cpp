@@ -15,6 +15,7 @@
 #include "core/CurveMath.h"
 #include "core/FilletEdge.h"
 #include "core/Features.h"
+#include "core/Interrupt.h"
 #include "core/RemoveFeature.h"
 #include "core/Picking.h"
 #include "core/PointInput.h"
@@ -749,7 +750,10 @@ std::string FilletEdgeCommand::refresh(CommandContext& ctx, bool say)
         return {};
     }
     Request r = request(ctx);
-    if (live() && s_background) {
+    // In the background for a person dragging the radius; a step run under a time limit (a form language's fillet: 25 s a
+    // step) computes here, on the thread whose limit it is: on the other thread the kernels never saw the limit and one
+    // fillet ran 52 s (OCCT to its own 30 s, then ours), three tries of it 100 s.
+    if (live() && s_background && !interruptScopeOpen()) {
         m_sayWhenDone = say;
         if (m_running) m_pending = std::move(r);
         else m_running = std::async(std::launch::async, &FilletEdgeCommand::compute, std::move(r));

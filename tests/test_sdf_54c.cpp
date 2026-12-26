@@ -107,6 +107,43 @@ TEST(sdf_54c_health_four_bad_meshes)
 }
 
 // SDFFromObjects on an open sheet: sampled as a shell (the suggested Thickness, or the one given); the answer says so.
+// A flat face that lies askew to the axes, meshed in rows: its triangles lie in one plane and none passes through
+// another. (On the wall of a membrane with a thickness they were counted as crossing, 2026-12-26: a segment in a
+// triangle's plane was told from one through it by a number that rounding never brings to nothing; it is told by the
+// angle now. That case is in test_membrane_tip_thickness.cpp; here: the rule loses no crossing at a small angle.)
+TEST(sdf_54c_health_flat_face_askew_in_rows)
+{
+    ON_Mesh wall;
+    const ON_3dPoint a(103.3223, -133.5413, -1);
+    const ON_3dVector along(0.6257, -1.7377, 0), up(0, 0, 0.125);
+    const int nx = 12, ny = 16;
+    // (Its points as a surface's are when worked out: off the plane by rounding, here up to 1e-12.)
+    unsigned seed = 12345;
+    auto rounding = [&] {
+        seed = seed * 1664525u + 1013904223u;
+        return (double(seed >> 8) / double(1u << 24) - 0.5) * 2e-12;
+    };
+    for (int j = 0; j <= ny; ++j)
+        for (int i = 0; i <= nx; ++i) wall.SetVertex(wall.VertexCount(), a + i * along + j * up + ON_3dVector(rounding(), rounding(), 0));
+    for (int j = 0; j < ny; ++j)
+        for (int i = 0; i < nx; ++i) wall.SetQuad(wall.FaceCount(), j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i);
+    const dn::MeshHealth h = dn::meshHealth(wall);
+    std::printf("    a flat wall askew to the axes, %d faces: %d self-intersection(s)\n", wall.FaceCount(), h.selfIntersections);
+    CHECK(h.selfIntersections == 0 && h.shells == 1);
+    // A second wall through it at a slight angle is still found.
+    ON_Mesh two = wall;
+    const int off = two.VertexCount();
+    const ON_3dVector other(0.6657, -1.7177, 0);
+    const ON_3dPoint b = a + 6.37 * along - 6.21 * other + ON_3dVector(0, 0, 0.0313);
+    for (int j = 0; j <= ny; ++j)
+        for (int i = 0; i <= nx; ++i) two.SetVertex(two.VertexCount(), b + i * other + j * up);
+    for (int j = 0; j < ny; ++j)
+        for (int i = 0; i < nx; ++i) two.SetQuad(two.FaceCount(), off + j * (nx + 1) + i, off + j * (nx + 1) + i + 1, off + (j + 1) * (nx + 1) + i + 1, off + (j + 1) * (nx + 1) + i);
+    const dn::MeshHealth x = dn::meshHealth(two);
+    std::printf("    with a second wall through it at 1.3 degrees: %d self-intersection(s)\n", x.selfIntersections);
+    CHECK(x.selfIntersections > 0 && x.shells == 2);
+}
+
 TEST(sdf_54c_sheet_thickness_closes)
 {
     for (const char* opt : {"", "Thickness=1"}) {

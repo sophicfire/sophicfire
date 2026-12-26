@@ -8,6 +8,8 @@
 // measures on hand-built geometry.
 #include <algorithm>
 #include <array>
+#include <chrono>
+#include <functional>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -15,7 +17,13 @@
 #include <string>
 
 #include "core/CommandRunner.h"
+#include "core/BrepWhere.h"
+#include "core/Check.h"
+#include "core/Features.h"
+#include "core/ObjectInfo.h"
+#include "core/PartNames.h"
 #include "core/Document.h"
+#include "core/SolidOrientation.h"
 #include "core/StyleFit.h"
 #include "core/arch/ArchFit.h"
 #include "core/arch/ArchPreviews.h"
@@ -408,4 +416,110 @@ TEST(arch65c_print_measures)
                 if (typeMeasure(n) || n == "columns" || n == "window_ratio") std::printf("   %s=%.3f", n.c_str(), v);
             std::printf("\n");
         }
+}
+
+// 2026-12-23: ArchStyle hides the mass it builds on, and check style_fit with no ids reads only what shows. Without the
+// mass, "walls running past the mass" read the pieces' own box and was 0 for every style (Tadao Ando failed his own
+// criterion right after being built). The hidden solid under the building is taken as its mass.
+TEST(arch_fit_the_hidden_mass_under_a_building_is_its_mass)
+{
+    Session s;
+    const dn::ObjectId m = s.doc.add(*box(0, 0, 0, 30, 18, 12));
+    const dn::ObjectId far = s.doc.add(*box(200, 0, 0, 30, 18, 12));    // hidden too, but somewhere else
+    const dn::ObjectId small = s.doc.add(*box(10, 5, 0, 2, 2, 2));      // hidden, inside, far smaller than the building
+    s.doc.setState(far, true, false);
+    s.doc.setState(small, true, false);
+    s.doc.setSelection({m});
+    s.run.start("ArchStyle", "Style=tadao-ando");
+    CHECK(!s.run.active());
+    CHECK(s.doc.find(m) && s.doc.find(m)->hidden);
+    std::vector<const dn::Object*> shown;  // as check does with no ids
+    for (const auto& x : s.doc.objects())
+        if (x.geometry && !x.hidden) shown.push_back(&x);
+    const auto blds = af::fromDocument(s.doc, shown);
+    CHECK(blds.size() == 1);
+    if (blds.size() == 1) {
+        CHECK(blds[0].second.masses.size() == 1);
+        CHECK(blds[0].second.masses.size() == 1 && blds[0].second.masses[0] == s.doc.find(m)->geometry);
+        const double beyond = measureOf(blds[0].second, "wall_beyond_mass");
+        std::printf("    wall_beyond_mass %.2f\n", beyond);
+        CHECK(beyond >= 1);
+    }
+    // A mass that shows is still the one taken (nothing hidden is added to it).
+    s.doc.setState(m, false, false);
+    shown.clear();
+    for (const auto& x : s.doc.objects())
+        if (x.geometry && !x.hidden) shown.push_back(&x);
+    const auto again = af::fromDocument(s.doc, shown);
+    CHECK(again.size() == 1 && again[0].second.masses.size() == 1);
+}
+
+// 2026-12-23: every one of the 222 styles built on one slab and each piece checked as check valid does. The Gothic
+// styles' gable wall (pointed windows cut through it) was closed but inside out: a negative volume, so Booleans, weight
+// and printing went wrong on it. Every closed piece of a building is now turned outward when the building is made.
+// 2026-12-26: zaha-hadid-early is in the list too. Its wall was good; the check's search for the nearest point of an edge
+// went wrong at the edge's corners (cmath_1b_closest_point_at_kinks). Deconstructivism's failed the same way at some sizes.
+TEST(arch_style_every_piece_is_valid_and_faces_out)
+{
+    for (const char* style : {"gothic", "gothic-high", "gothic-flamboyant", "deconstructivism", "le-corbusier", "zaha-hadid-early"}) {
+        Session s;
+        const dn::ObjectId m = s.doc.add(*box(0, 0, 0, 30, 18, 12));
+        s.doc.setSelection({m});
+        s.run.start("ArchStyle", std::string("Style=") + style);
+        CHECK(!s.run.active());
+        int pieces = 0, invalid = 0, inward = 0;
+        for (const auto& x : s.doc.objects()) {
+            const ON_Brep* b = x.geometry ? ON_Brep::Cast(x.geometry.get()) : nullptr;
+            if (!b || x.id == m) continue;
+            ++pieces;
+            // As check valid judges it: openNURBS's own test, then every edge against the faces it bounds.
+            const dn::CheckResult cr = dn::checkGeometry(*b, s.doc.absoluteTolerance());
+            if (!cr.valid) {
+                ++invalid;
+                std::printf("    %s: %s: %.300s\n", style, x.name.c_str(), cr.summary.c_str());
+            } else if (b->IsSolid() && dn::signedSolidVolume(*b) < 0) {
+                ++inward;
+                std::printf("    %s: %s is inside out\n", style, x.name.c_str());
+            }
+        }
+        std::printf("    %s: %d pieces, %d not valid, %d inside out\n", style, pieces, invalid, inward);
+        CHECK(pieces > 10);
+        CHECK(invalid == 0);
+        CHECK(inward == 0);
+    }
+}
+
+// 2026-12-23: list_faces on a Huizhou roof (one polysurface of 14,232 faces: every tile a face) did not come back in
+// three minutes, at full CPU. The outward normal of each face asked the whole brep whether it is a solid, which walks
+// every edge: 14,232 faces times 32,040 edges (recognizeFeatures alone 196 s). Now the solid's mark is looked at first
+// (markedInward): 196 s to 4.7 s, measured on a machine busy with other builds. The limit here is 30 s, far above
+// the time it takes and far below what it took, so a busy machine does not fail it.
+TEST(arch_style_a_tiled_roof_is_listed_in_time)
+{
+    Session s;
+    const dn::ObjectId m = s.doc.add(*box(0, 0, 0, 30, 18, 12));
+    s.doc.setSelection({m});
+    s.run.start("ArchStyle", "Style=huizhou");
+    const dn::Object* big = nullptr;
+    int most = 0;
+    for (const auto& x : s.doc.objects())
+        if (const ON_Brep* b = x.geometry ? ON_Brep::Cast(x.geometry.get()) : nullptr; b && b->m_F.Count() > most) most = b->m_F.Count(), big = &x;
+    CHECK(big != nullptr);
+    if (!big) return;
+    const ON_Brep& b = *ON_Brep::Cast(big->geometry.get());
+    std::printf("    the largest piece: %s, %d faces, %d edges\n", big->name.c_str(), b.m_F.Count(), b.m_E.Count());
+    auto timed = [](const char* what, const std::function<void()>& f) {
+        const auto t0 = std::chrono::steady_clock::now();
+        f();
+        const double sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+        std::printf("    %-22s %.2f s\n", what, sec);
+        std::fflush(stdout);
+        return sec;
+    };
+    const double tol = s.doc.absoluteTolerance();
+    timed("recognizeFeatures", [&] { dn::recognizeFeatures(b, tol); });
+    timed("brepWhereCache", [&] { dn::brepWhereCache(b, true, tol); });
+    timed("partNamesOf", [&] { dn::partNamesOf(*big, tol); });
+    const double all = timed("listFaces (20 rows)", [&] { dn::listFaces(s.doc, *big, 0, 20); });
+    CHECK(all < 30);
 }

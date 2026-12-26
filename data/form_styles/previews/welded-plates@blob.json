@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit welded-plates: 4 of 4 pass\n  pass planar_share 1 (at least 0.95) - flat plates only\n  pass thickness_share 0.0283 (at most 0.1) - plates, not mass\n  pass axis_aligned_share 0.809 (at most 0.85) - parts at angles, some diagonal\n  pass upright 0.605 (at most 1) - spreads low\n",
- "seconds": 0,
+ "seconds": 1,
  "measures": {
   "elongation": 1.807,
   "flatness": 1.093,

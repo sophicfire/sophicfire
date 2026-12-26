@@ -855,7 +855,7 @@ std::string skeletonText(const MeshSkeletonResult& r, size_t maxBranches)
 
 // ---------------------------------------------------------------- mirror plane, upward level
 
-std::optional<MirrorPlane> findVerticalMirror(const ON_Mesh& mesh)
+std::optional<VerticalMirror> findVerticalMirror(const ON_Mesh& mesh)
 {
     const std::vector<Triangle3> tris = trianglesOfMeshes({&mesh});
     if (tris.empty()) return std::nullopt;
@@ -905,7 +905,7 @@ std::optional<MirrorPlane> findVerticalMirror(const ON_Mesh& mesh)
     const double off = 0.5 * (lo + hi);
     for (double a = bestA - 0.5; a <= bestA + 0.5; a += 0.1)
         if (const double e = err(a, off, nullptr); e < bestE) bestE = e, bestA = a;
-    MirrorPlane m;
+    VerticalMirror m;
     double mx = 0;
     m.meanError = err(bestA, off, &mx);
     m.maxError = mx;

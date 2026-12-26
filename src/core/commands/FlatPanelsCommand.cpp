@@ -213,6 +213,11 @@ private:
         p->command = kName;
         p->title = QT_TRANSLATE_NOOP("DNURBS", "Flat Panels");
         p->icon = ":/assets/icons/surface.flat_panels.svg";
+        p->about = QT_TRANSLATE_NOOP("DNURBS", "Covers an object with flat panels of a few shapes, with gaps between them, coloured by type, and a list of the panels.");
+        if (m_stage == Stage::Select) {
+            p->step = QT_TRANSLATE_NOOP("DNURBS", "Step 1 of 2: click a surface, polysurface or SubD in a view, then press Continue (or Enter).");
+            p->done = QT_TRANSLATE_NOOP("DNURBS", "Continue");
+        }
         p->rows = {
             {R::Kind::Slider, "Size", QT_TRANSLATE_NOOP("DNURBS", "Panel size"), QT_TRANSLATE_NOOP("DNURBS", "About how long a panel's side is"), s / 3, 4 * s, s / 1000, 1e9, dec},
             {R::Kind::Slider, "UCount", QT_TRANSLATE_NOOP("DNURBS", "Panels in U"), QT_TRANSLATE_NOOP("DNURBS", "How many panels one way across the surface"), 1, 80, 1, 2000, 0},
@@ -245,6 +250,7 @@ private:
         if (!plans.empty()) plans = "\n\n" + tr("%1 were tried.", std::to_string(m_tried)) + plans;
         const std::string more = m_result.error.empty() ? frameReport(m_made, m_s.f, m_result.size) : std::string();
         p->hint = (m_result.error.empty() ? report(m_result) : m_result.error) + (more.empty() ? "" : "\n" + more) + plans + "\n\n" + tr("Enter or Done makes the panels, Esc cancels.");
+        if (m_stage == Stage::Select) p->hint = QT_TRANSLATE_NOOP("DNURBS", "Esc cancels.");
         return p;
     }
 
@@ -256,6 +262,7 @@ private:
             p.selectObjects = true;
             p.selectKinds = SelectSurfaces | SelectPolysurfaces | SelectSubD;
             p.options = options();
+            p.panel = panel();
             return p;
         }
         if (m_stage == Stage::Value) {

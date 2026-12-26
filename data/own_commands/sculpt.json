@@ -1,11 +1,28 @@
 {
-  "_note": "docs/commands/sculpt.md (batch 18): Sculpt mode with its brushes and mask. A Sculpt tab after Terrain (its remesh and retopology tools after a gap; the user, 2026-11-17), Mesh > Sculpt and SubD > Sculpt.",
+  "_note": "docs/commands/sculpt.md (batch 18): Sculpt mode with its brushes and mask. A Sculpt tab after Terrain (its remesh and retopology tools after a gap; the user, 2026-11-17), Mesh > Sculpt and SubD > Sculpt. SculptStroke (docs/commands/sculpt_ai.md, card SCULPT-AI-A): a stroke at typed points, for AI clients and scripts; a menu item only. SculptMark / SculptEvaluate (card SCULPT-AI-B): what changed between two moments; menu items only.",
   "commands": [
     {"id": "sculpt.sculpt", "name": "Sculpt", "status": "done"},
     {"id": "sculpt.mask_clear", "name": "MaskClear", "status": "done"},
     {"id": "sculpt.mask_invert", "name": "MaskInvert", "status": "done"},
     {"id": "sculpt.mask_by_cavity", "name": "MaskByCavity", "status": "done"},
-    {"id": "sculpt.subdivide_patch", "name": "SculptSubdividePatch", "status": "done"}
+    {"id": "sculpt.subdivide_patch", "name": "SculptSubdividePatch", "status": "done"},
+    {"id": "sculpt.stroke", "name": "SculptStroke", "status": "done"},
+    {"id": "sculpt.mark", "name": "SculptMark", "status": "done"},
+    {"id": "sculpt.evaluate", "name": "SculptEvaluate", "status": "done"},
+    {"id": "sculpt.levels", "name": "SculptLevels", "status": "done"},
+    {"id": "sculpt.layer", "name": "SculptLayer", "status": "done"},
+    {"id": "sculpt.mask_by_curvature", "name": "MaskByCurvature", "status": "done"},
+    {"id": "sculpt.mask_by_normal", "name": "MaskByNormal", "status": "done"},
+    {"id": "sculpt.mask_by_range", "name": "MaskByRange", "status": "done"},
+    {"id": "sculpt.mask_by_group", "name": "MaskByGroup", "status": "done"},
+    {"id": "sculpt.mask_by_box", "name": "MaskByBox", "status": "done"},
+    {"id": "sculpt.mask_by_sphere", "name": "MaskBySphere", "status": "done"},
+    {"id": "sculpt.mask_grow", "name": "MaskGrow", "status": "done"},
+    {"id": "sculpt.mask_shrink", "name": "MaskShrink", "status": "done"},
+    {"id": "sculpt.mask_feather", "name": "MaskFeather", "status": "done"},
+    {"id": "sculpt.mask_sharpen", "name": "MaskSharpen", "status": "done"},
+    {"id": "sculpt.mask_extract", "name": "MaskExtract", "status": "done"},
+    {"id": "sculpt.cut", "name": "SculptCut", "status": "done"}
   ],
   "menus": [
     {"id": "menu.sculpt", "label": "Sculpt", "parent": "menu.mesh", "separator_before": true, "items": [
@@ -15,7 +32,15 @@
       {"name": "MaskInvert", "label": "Invert Mask"},
       {"name": "MaskByCavity", "label": "Mask by Cavity"},
       {"separator": true},
-      {"name": "SculptSubdividePatch", "label": "Subdivide Patch"}
+      {"name": "SculptSubdividePatch", "label": "Subdivide Patch"},
+      {"name": "SculptStroke", "label": "Stroke at Points"},
+      {"name": "SculptMark", "label": "Mark the Form"},
+      {"name": "SculptEvaluate", "label": "What Changed Since a Mark"},
+      {"separator": true},
+      {"name": "SculptLevels", "label": "Subdivision Levels"},
+      {"name": "SculptLayer", "label": "Sculpt Layers"},
+      {"separator": true},
+      {"name": "SculptCut", "label": "Cut with a Plane or Curve"}
     ]},
     {"id": "menu.sculpt_subd", "label": "Sculpt", "parent": "menu.sub_d", "separator_before": true, "items": [
       {"name": "Sculpt", "label": "Sculpt"},
@@ -24,7 +49,45 @@
       {"name": "MaskInvert", "label": "Invert Mask"},
       {"name": "MaskByCavity", "label": "Mask by Cavity"},
       {"separator": true},
-      {"name": "SculptSubdividePatch", "label": "Subdivide Patch"}
+      {"name": "SculptSubdividePatch", "label": "Subdivide Patch"},
+      {"name": "SculptStroke", "label": "Stroke at Points"},
+      {"name": "SculptMark", "label": "Mark the Form"},
+      {"name": "SculptEvaluate", "label": "What Changed Since a Mark"},
+      {"separator": true},
+      {"name": "SculptLevels", "label": "Subdivision Levels"},
+      {"name": "SculptLayer", "label": "Sculpt Layers"},
+      {"separator": true},
+      {"name": "SculptCut", "label": "Cut with a Plane or Curve"}
+    ]},
+    {"id": "menu.sculpt_mask", "label": "Mask by Rule", "parent": "menu.sculpt", "separator_before": true, "items": [
+      {"name": "MaskByCurvature", "label": "Mask by Curvature"},
+      {"name": "MaskByNormal", "label": "Mask by Facing"},
+      {"name": "MaskByRange", "label": "Mask by Range"},
+      {"name": "MaskByGroup", "label": "Mask by Polygroup"},
+      {"name": "MaskByBox", "label": "Mask in a Box"},
+      {"name": "MaskBySphere", "label": "Mask in a Ball"},
+      {"separator": true},
+      {"name": "MaskGrow", "label": "Grow Mask"},
+      {"name": "MaskShrink", "label": "Shrink Mask"},
+      {"name": "MaskFeather", "label": "Feather Mask"},
+      {"name": "MaskSharpen", "label": "Sharpen Mask"},
+      {"separator": true},
+      {"name": "MaskExtract", "label": "Extract Masked Part"}
+    ]},
+    {"id": "menu.sculpt_subd_mask", "label": "Mask by Rule", "parent": "menu.sculpt_subd", "separator_before": true, "items": [
+      {"name": "MaskByCurvature", "label": "Mask by Curvature"},
+      {"name": "MaskByNormal", "label": "Mask by Facing"},
+      {"name": "MaskByRange", "label": "Mask by Range"},
+      {"name": "MaskByGroup", "label": "Mask by Polygroup"},
+      {"name": "MaskByBox", "label": "Mask in a Box"},
+      {"name": "MaskBySphere", "label": "Mask in a Ball"},
+      {"separator": true},
+      {"name": "MaskGrow", "label": "Grow Mask"},
+      {"name": "MaskShrink", "label": "Shrink Mask"},
+      {"name": "MaskFeather", "label": "Feather Mask"},
+      {"name": "MaskSharpen", "label": "Sharpen Mask"},
+      {"separator": true},
+      {"name": "MaskExtract", "label": "Extract Masked Part"}
     ]}
   ],
   "toolbar_tabs": [

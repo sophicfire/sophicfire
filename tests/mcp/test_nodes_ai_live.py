@@ -249,6 +249,37 @@ try:
         t, e = nodes(op="build", nodes=[{"name": "cnt", "kind": "slider", "set": {"Min": 1, "Max": 40, "Value": 8}}],
                      links=["cnt.Value -> %d.Count" % div])
         check(not e and "cnt" in t, "build with names still works", t)
+
+        # 2026-12-25 (roadmap 16, item 5): op=state of a large graph is its troubled nodes, its starts and its ends, the
+        # others counted by kind with their ids; ids=[...] the nodes named; full=true every node.
+        chain = [{"name": "s", "kind": "slider", "set": {"Value": 2}}] + [
+            {"name": "e%d" % i, "kind": "expression", "set": {"Expression": "x+1"}} for i in range(199)]
+        t, e = nodes(op="build", clear=True, nodes=chain, links=["s.Value -> e0.x"] + ["e%d.Result -> e%d.x" % (i, i + 1) for i in range(198)])
+        check(not e, "a chain of 200 nodes built", t[:400])
+        t, e = nodes(op="state")
+        rows = node_lines(t)
+        numbers["state_200_bytes"] = len(t)
+        check(not e and len(rows) == 2 and len(t) < 2000, "op=state of 200 nodes lists the start and the end (%d rows, %d bytes)" % (len(rows), len(t)), t[:900])
+        check("nodes_in_graph: 200" in t and "198 other nodes" in t and "198 x expression" in t and "ids=[...]" in t and "full=true" in t,
+              "... and says how many there are, the others' kinds and ids, and how to see them", t[:900])
+        full, e = nodes(op="state", full=True)
+        numbers["state_200_full_bytes"] = len(full)
+        check(not e and len(node_lines(full)) == 200 and len(full) > 20 * len(t), "op=state full=true lists all 200 (%d bytes)" % len(full), full[:300])
+        t, e = nodes(op="state", ids=["e50", "e51", "s"])
+        rows = node_lines(t)
+        check(not e and len(rows) == 3 and '"e50"' in t and '"e51"' in t and '"s"' in t and "nodes_in_graph: 200" in t,
+              "op=state ids=[...] lists the nodes named, by name or id", t[:900])
+        t, e = nodes(op="state", ids=["nope"])
+        check(e and "nope" in t, "op=state ids= with a name no node has is refused, naming it", t[:300])
+        t, e = nodes(op="set", id="e100", port="Expression", value="x/0")
+        t, e = nodes(op="state")
+        rows = node_lines(t)
+        check(not e and 20 <= len(rows) <= 24 and "division by zero" in t and "op=problems" in t and len(t) < 12000,
+              "with a node failing, op=state lists the first twenty troubled ones with the start and the end (%d rows, %d bytes)" % (len(rows), len(t)),
+              t[:900])
+        t, e = nodes(op="build", clear=True, nodes=chain[:40], links=["s.Value -> e0.x"] + ["e%d.Result -> e%d.x" % (i, i + 1) for i in range(38)])
+        t, e = nodes(op="state")
+        check(not e and len(node_lines(t)) == 40 and "not_listed" not in t, "a graph of 40 nodes: op=state lists every node, as before", t[:300])
 finally:
     dog.stop_flag = True
     m.close()

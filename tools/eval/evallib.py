@@ -916,6 +916,11 @@ class Instance:
         args = [self.app, "--headless" if self.headless else "--control", "--control-socket", self.sock]
         if self.headless:  # its unsaved changes on quit go to the scratch folder, never the system's temporary one
             args += ["--recovery-dir", os.path.join(self.scratch, "recovery"), "--files", self.scratch]
+            # 2026-12-24: with --files given, reading is kept to it too; the tasks read reference files from all over
+            # this machine (the repository's examples, the reference images), so everything may be read, nothing more written.
+            # (Card USD-IN: read_everywhere = False on the instance leaves reading to the scratch folder alone.)
+            if getattr(self, "read_everywhere", True):
+                args += ["--read-files", "/"]
         args += list(getattr(self, "extra_args", []))  # card 56D: e.g. a model to open at start
         env.update(getattr(self, "extra_env", {}))  # card 56D: e.g. DNURBS_STARTUP_TRACE=1
         # Card 56D: what it writes to stderr kept in a file when stderr_path is set (the start-up trace), else dropped.
@@ -993,7 +998,7 @@ class Instance:
 class Mcp:
     """`DNURBS --mcp` on stdin / stdout, pointed at a test instance's socket."""
 
-    def __init__(self, app, sock, scratch):
+    def __init__(self, app, sock, scratch, client_answers=False):
         # A test's MCP client must reach its own instance, never the user's running Sophicfire: an empty socket would
         # let `--mcp` fall back to the usual control.sock (the user saw "dnurbs-eval-reference" connect, 2026-11-27).
         # (Windows: a pipe's name, no path; the user's own is named after their control.sock.)
@@ -1003,6 +1008,11 @@ class Mcp:
         cfg = os.path.join(scratch, "claude_desktop_config.json")
         env = dict(os.environ, DNURBS_CONTROL_SOCKET=sock, DNURBS_CLAUDE_DESKTOP_CONFIG=cfg,
                    DNURBS_SETTINGS_DIR=os.path.join(scratch, "settings"))
+        # 2026-12-23 (docs/commands/mcp_tool_list.md): an AI client gets long answers made to fit (alike objects as one
+        # row, a whole-model check's passing rows left out, a cut at 90 000 characters). These scripts read every row,
+        # so they ask for the answers in full; client_answers=True gives what a client gets.
+        if not client_answers:
+            env["DNURBS_MCP_FULL_ANSWERS"] = "1"
         self.p = subprocess.Popen([app, "--mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=subprocess.DEVNULL, encoding="utf-8", env=env)
         self.n = 0

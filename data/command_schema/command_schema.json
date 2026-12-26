@@ -1,6 +1,6 @@
 {
  "about": "Batch 30A (docs/commands/ai_native_schema.md): each command's structure, exported by walking the command when Sophicfire was built (tools/command_schema). Generated: do not edit.",
- "count": 1297,
+ "count": 1315,
  "commands": [
   {
    "name": "Angle",
@@ -1785,7 +1785,7 @@
    "walked_to_end": true,
    "makes": "7 meshes, 2 closed curves and 3 dots (the deviation bands on Structure funicular::Deviation, the found form on ::Funicular, the zone outlines (the 5% line round the roof, and its foot) on ::Zones, the largest deviations on ::Marks; the report on the command line)",
    "made_in_walk": "2 closed curve, 3 dot, 7 mesh",
-   "last_said": "StructureFunicular: hanging net turned upside down (compression only, own weight by area), 722 nodes, 4 load rounds (335 solver steps), 58 ms.\nCompared with the hanging net turned upside down (compression only).\nRise 6.0 m, 128 nodes held on the supports.\nDeviation (along the normal, of the rise): largest 99% at 40000,40000,6000 (the form above the compression form); 90% of the area within 83%, mean 46%.\n  Zone 1: up to 99% at 40000,40000,6000, about 2364 m², the form above the compression form.\nReading: large - the form works mostly in bending; a shell does not suit it. Regular structure + skin and trusses move up the ranking.\nCandidates ranked with this deviation (StructureSuggest Deviation=Yes): 1. Regular primary structure + freeform skin (secondary steel) 98, 2. Planar trusses 96, 3. Space frame 95.\nDrawn on the layers Structure funicular::Deviation (bands), Zones (outlines), Marks (the largest); the found form on ::Funicular (off at first: turn it on to see it).\nConcept only, to be confirmed by a structural engineer. 概念方案，需结构工程师确认。\n"
+   "last_said": "StructureFunicular: hanging net turned upside down (compression only, own weight by area), 722 nodes, 4 load rounds (335 solver steps), 39 ms.\nCompared with the hanging net turned upside down (compression only).\nRise 6.0 m, 128 nodes held on the supports.\nDeviation (along the normal, of the rise): largest 99% at 40000,40000,6000 (the form above the compression form); 90% of the area within 83%, mean 46%.\n  Zone 1: up to 99% at 40000,40000,6000, about 2364 m², the form above the compression form.\nReading: large - the form works mostly in bending; a shell does not suit it. Regular structure + skin and trusses move up the ranking.\nCandidates ranked with this deviation (StructureSuggest Deviation=Yes): 1. Regular primary structure + freeform skin (secondary steel) 98, 2. Planar trusses 96, 3. Space frame 95.\nDrawn on the layers Structure funicular::Deviation (bands), Zones (outlines), Marks (the largest); the found form on ::Funicular (off at first: turn it on to see it).\nConcept only, to be confirmed by a structural engineer. 概念方案，需结构工程师确认。\n"
   },
   {
    "name": "StructureLayout",
@@ -1940,7 +1940,7 @@
    "walked_to_end": true,
    "makes": "296 curves and 1 dot (the trusses' chords, posts and diagonals, the purlins and the columns on Structure layout::Planar trusses::Primary, ::Secondary and ::Supports; the summary dot with the run's numbers on ::Marks; the report on the command line)",
    "made_in_walk": "296 curve, 1 dot",
-   "last_said": "Structure layout: Planar trusses (planar_trusses), steel\nGrid: planar trusses with purlins, spacing 4.5 m\n  Truss depth: , about 1990 mm\n  Chords: square tube, about 159 mm\n  Web: round tube, about 100 mm\nTotal member length 1,527 m: primary 1,113 m, secondary 414 m, supports 0 m\n280 nodes, 48 panels, 0 not flat\nTook 6 ms.\nQuick numbers (empirical ranges for a concept, not a design):\n  Leave about:\n    2.0 m  the trusses' depth (ceiling to roof) (1/10–1/15 of the span (23.9 m); 1.6 m–2.4 m)\n  Checks:\n    ok    Span 24 m (common up to 60 m)\n          basis: the span this system is commonly built to (public span charts of structural systems); further is possible but needs a deeper or second structure.\n    ok    Truss spacing 4.5 m (common 3.0 m–8.0 m)\n          basis: roof trusses are commonly spaced about 3–8 m, what purlins or a profiled deck span between them.\n  Panels: 48, 48 flat, 0 within cold-bent glass, 0 beyond; largest warp 0 mm (0.0% of the diagonal): all panels flat: flat glass or sheet\n  leave about 2.0 m; every check within the common range\nDrawn on Structure layout::Planar trusses::Primary, Secondary and Supports, the numbers on the dot on ::Marks; when the form changes the structure is drawn again after a second.\nConcept only, to be confirmed by a structural engineer. 概念方案，需结构工程师确认。"
+   "last_said": "Structure layout: Planar trusses (planar_trusses), steel\nGrid: planar trusses with purlins, spacing 4.5 m\n  Truss depth: , about 1990 mm\n  Chords: square tube, about 159 mm\n  Web: round tube, about 100 mm\nTotal member length 1,527 m: primary 1,113 m, secondary 414 m, supports 0 m\n280 nodes, 48 panels, 0 not flat\nTook 2 ms.\nQuick numbers (empirical ranges for a concept, not a design):\n  Leave about:\n    2.0 m  the trusses' depth (ceiling to roof) (1/10–1/15 of the span (23.9 m); 1.6 m–2.4 m)\n  Checks:\n    ok    Span 24 m (common up to 60 m)\n          basis: the span this system is commonly built to (public span charts of structural systems); further is possible but needs a deeper or second structure.\n    ok    Truss spacing 4.5 m (common 3.0 m–8.0 m)\n          basis: roof trusses are commonly spaced about 3–8 m, what purlins or a profiled deck span between them.\n  Panels: 48, 48 flat, 0 within cold-bent glass, 0 beyond; largest warp 0 mm (0.0% of the diagonal): all panels flat: flat glass or sheet\n  leave about 2.0 m; every check within the common range\nDrawn on Structure layout::Planar trusses::Primary, Secondary and Supports, the numbers on the dot on ::Marks; when the form changes the structure is drawn again after a second.\nConcept only, to be confirmed by a structural engineer. 概念方案，需结构工程师确认。"
   },
   {
    "name": "StructureSuggest",
@@ -2213,7 +2213,7 @@
    "walked_to_end": true,
    "makes": "nothing; reports a description of each object",
    "made_in_walk": "nothing",
-   "last_said": "1 object described.\nPolysurface (closed solid), layer \"Default\"\n  ID 82436f58-925d-4d69-a362-8408f71d08e6\n  Valid.\n  6 faces, 12 edges, 8 vertices\n  Face 1: plane, 10 × 10, untrimmed\n  Face 2: plane, 10 × 10, untrimmed\n  Face 3: extrusion (like a plane), 10 × 5, untrimmed\n  Face 4: extrusion (like a plane), 10 × 5, untrimmed\n  Face 5: extrusion (like a plane), 10 × 5, untrimmed\n  Face 6: extrusion (like a plane), 10 × 5, untrimmed\n  Bounding box: (0, 0, 0) to (10, 10, 5)\n"
+   "last_said": "1 object described.\nPolysurface (closed solid), layer \"Default\"\n  ID 2df46939-6aac-40ba-864d-307bf2324e21\n  Valid.\n  6 faces, 12 edges, 8 vertices\n  Face 1: plane, 10 × 10, untrimmed\n  Face 2: plane, 10 × 10, untrimmed\n  Face 3: extrusion (like a plane), 10 × 5, untrimmed\n  Face 4: extrusion (like a plane), 10 × 5, untrimmed\n  Face 5: extrusion (like a plane), 10 × 5, untrimmed\n  Face 6: extrusion (like a plane), 10 × 5, untrimmed\n  Bounding box: (0, 0, 0) to (10, 10, 5)\n"
   },
   {
    "name": "Zebra",
@@ -2849,7 +2849,7 @@
    "walked_to_end": true,
    "makes": "290 closed polysurfaces and 39 closed curves, replacing 25 slab, stair, wall, glass and frame pieces (the roof slab, 4 U stairs, 50 columns and 65 beams, 20 walls, 149 windows and a door; the roof level and 38 rooms, Unit 201 to Unit 506, the corridors, lobby and cores; the five levels and mass floors FloorsFromMass made are kept and the mass floors shown)",
    "made_in_walk": "39 closed curve, 290 closed polysurface, removed 25, changed 5",
-   "last_said": "The building made into objects in 8.13 s: 6 levels (5 kept), 6 slabs (5 kept), 38 rooms, 4 stairs, 50 columns, 65 beams, 0 curtain walls, 20 walls, 149 windows, 1 doors; 25 pieces taken out. It no longer follows its mass: to build on a changed mass, run BuildingFromMass again. Balconies, partitions, trims and the roof stay pieces."
+   "last_said": "The building made into objects in 6.90 s: 6 levels (5 kept), 6 slabs (5 kept), 38 rooms, 4 stairs, 50 columns, 65 beams, 0 curtain walls, 20 walls, 149 windows, 1 doors; 25 pieces taken out. It no longer follows its mass: to build on a changed mass, run BuildingFromMass again. Balconies, partitions, trims and the roof stay pieces."
   },
   {
    "name": "ArchGrid",
@@ -11212,6 +11212,19 @@
    "last_said": "Field1: p1 wallpaper of Tracery1, 9 copies; rims 5; 1 piece, 80 openings, bars 5, flat; round the surface: 9 copies, seam gap 9.618e-15 (mapped: bent within the tolerance)."
   },
   {
+   "name": "TraceryPanel",
+   "id": "curve.tracery_panel",
+   "runs": "window",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [],
+   "options": [],
+   "walked_from": "not walked",
+   "walked_to_end": false,
+   "stopped": "carried out by the window itself (a view, a panel, a dialog or a setting), not a command with prompts; run_command runs it",
+   "makes": "unverified"
+  },
+  {
    "name": "TracerySolid",
    "id": "curve.tracery_solid",
    "runs": "command",
@@ -11306,7 +11319,7 @@
    "walked_to_end": true,
    "makes": "1 closed polysurface (three stepped rings of the panel's bars, the core tallest, one closed solid on the layer Tracery::Solid)",
    "made_in_walk": "1 closed polysurface",
-   "last_said": "Solid1 from Tracery1: steps: 3 rings of 4 rising, set in 0.8333 each; closed, 1 piece, volume 3.404e+04 (0.96 s). Check it with TraceryCheck (Target=Solid1)."
+   "last_said": "Solid1 from Tracery1: steps: 3 rings of 4 rising, set in 0.8333 each; closed, 1 piece, volume 3.404e+04 (0.42 s). Check it with TraceryCheck (Target=Solid1)."
   },
   {
    "name": "TweenCurves",
@@ -19198,7 +19211,7 @@
    "permission": "full",
    "steps": [
     {
-     "prompt": "File name to export everything shown to (.stl, .obj, .skp, .glb, .gltf, .usda or .usdz)",
+     "prompt": "File name to export everything shown to (.step, .igs, .ifc, .stl, .obj, .skp, .glb, .gltf, .usda or .usdz)",
      "wants": [],
      "given": "/tmp/dnurbs_guide_export.stl"
     }
@@ -19221,7 +19234,8 @@
      "prompt": "File to export to (its whole path, ending .glb or .gltf)",
      "wants": [],
      "options": [
-      "Quality"
+      "Quality",
+      "Textures"
      ],
      "given": "/tmp/dnurbs_guide_export.glb"
     }
@@ -19238,13 +19252,24 @@
      "default": "Medium",
      "remembered": "this run",
      "step": 0
+    },
+    {
+     "name": "Textures",
+     "kind": "toggle",
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "default": "Yes",
+     "remembered": "this run",
+     "step": 0
     }
    ],
    "walked_from": "guide example",
    "walked_to_end": true,
    "makes": "nothing; writes /tmp/dnurbs_guide_export.glb",
    "made_in_walk": "nothing",
-   "last_said": "Exported 1 object to /tmp/dnurbs_guide_export.glb (glTF binary, metres, Y up): 1 mesh placed, 12 triangles, 2.2 KB, 0.00 s. Read back with Sophicfire's glTF reader (39N): objects, boxes, triangles and names match."
+   "last_said": "Exported 1 object to /tmp/dnurbs_guide_export.glb (glTF binary, metres, Y up): 1 mesh placed, 12 triangles, 2.5 KB, 0.00 s. Texture coordinates on 1 mesh. Read back with Sophicfire's glTF reader (39N): objects, boxes, triangles and names match."
   },
   {
    "name": "ExportUsd",
@@ -19258,6 +19283,7 @@
      "wants": [],
      "options": [
       "Quality",
+      "Textures",
       "SubD",
       "Curves"
      ],
@@ -19274,6 +19300,17 @@
       "Coarse"
      ],
      "default": "Medium",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Textures",
+     "kind": "toggle",
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "default": "Yes",
      "remembered": "this run",
      "step": 0
     },
@@ -19304,7 +19341,7 @@
    "walked_to_end": true,
    "makes": "nothing; writes /tmp/dnurbs_guide_export.usda",
    "made_in_walk": "nothing",
-   "last_said": "Exported 1 object to /tmp/dnurbs_guide_export.usda (USD text, metres, Z up): 1 mesh placed, 12 triangles, 2.7 KB, 0.00 s. SubD as control cages (catmullClark). Read back with Sophicfire's minimal .usda reader (71A): objects, boxes, triangles and names match."
+   "last_said": "Exported 1 object to /tmp/dnurbs_guide_export.usda (USD text, metres, Z up): 1 mesh placed, 12 triangles, 3.3 KB, 0.00 s. SubD as control cages (catmullClark). Texture coordinates on 1 mesh. Read back with Sophicfire's minimal .usda reader (71A): objects, boxes, triangles and names match."
   },
   {
    "name": "ExportWithOrigin",
@@ -19335,7 +19372,7 @@
    "permission": "full",
    "steps": [
     {
-     "prompt": "File to import (.3dm, .skp, .dxf, .dwg, .stl, .obj, .glb / .gltf or a DONG BALLOON LAB .json)",
+     "prompt": "File to import (.3dm, .step / .stp, .igs / .iges, .skp, .dxf, .dwg, .stl, .obj, .glb / .gltf or a DONG BALLOON LAB .json)",
      "wants": [],
      "options": [
       "AsReference",
@@ -19372,7 +19409,7 @@
    "walked_to_end": true,
    "makes": "1 closed mesh",
    "made_in_walk": "1 closed mesh",
-   "last_said": "Imported 1 mesh (24 vertices) from dnurbs_guide_import.obj."
+   "last_said": "Imported 1 mesh (24 vertices) from dnurbs_guide_import.obj. 1 material(s): their names in the objects' names, their colours (Kd) as the objects' colours. 1 mesh(es) with texture coordinates (vt)."
   },
   {
    "name": "ImportOSM",
@@ -23979,7 +24016,7 @@
    "walked_to_end": true,
    "makes": "1 closed mesh - wrapping the box, the box kept",
    "made_in_walk": "1 closed mesh",
-   "last_said": "Wrapped in a closed mesh of 7172 faces (from 12 faces, 1.26 s)."
+   "last_said": "Wrapped in a closed mesh of 7172 faces (from 12 faces, 0.81 s)."
   },
   {
    "name": "SplitDisjointMesh",
@@ -24290,7 +24327,7 @@
    "walked_to_end": true,
    "makes": "1 closed mesh, replacing the 2 inputs - the two boxes merged",
    "made_in_walk": "1 closed mesh, removed 2",
-   "last_said": "VoxelRemesh: 10040 triangles (voxel 0.46875, 1.86 s)."
+   "last_said": "VoxelRemesh: 10040 triangles (voxel 0.46875, 0.72 s)."
   },
   {
    "name": "Weld",
@@ -24401,6 +24438,436 @@
    "last_said": "Safe frame on: 1024 x 1024, every view. ViewCaptureToFile takes what is inside it."
   },
   {
+   "name": "SculptCut",
+   "id": "sculpt.cut",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Cut the mesh: Plane=ox,oy,oz;nx,ny,nz or Curve=<id>, then Enter",
+     "wants": [],
+     "options": [
+      "Plane",
+      "Curve",
+      "Direction",
+      "Keep",
+      "Cap",
+      "Tolerance",
+      "Id"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "name": "Plane",
+     "kind": "text",
+     "default": "0,0,6;0,0,1",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Curve",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Direction",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Keep",
+     "kind": "text",
+     "default": "Below",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Cap",
+     "kind": "toggle",
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "default": "Yes",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Tolerance",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example",
+   "walked_to_end": false,
+   "stopped": "the guide's example ended with the command still waiting at 'Cut the mesh: Plane=ox,oy,oz;nx,ny,nz or Curve=<id>, then Enter'",
+   "makes": "changes the selected objects: what is above z = 6 is gone and the cut is closed, one undo step",
+   "made_in_walk": "nothing",
+   "last_said": "SculptCut: cancelled"
+  },
+  {
+   "name": "SculptEvaluate",
+   "id": "sculpt.evaluate",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Type what to compare with, then press Enter (Since=a mark's name, or Against=another object's id; Id=the object)",
+     "wants": [
+      "text",
+      "Enter"
+     ],
+     "options": [
+      "Since",
+      "Against",
+      "Id"
+     ],
+     "given": "text A1; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Since",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Against",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "default inputs",
+   "walked_to_end": false,
+   "stopped": "cancelled at step 1 ('Type what to compare with, then press Enter (Since=a mark's name, or Against=another object's id; Id=the object)'): SculptEvaluate: cancelled",
+   "makes": "unverified",
+   "made_in_walk": "nothing",
+   "last_said": "SculptEvaluate: cancelled"
+  },
+  {
+   "name": "SculptLayer",
+   "id": "sculpt.layer",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Sculpt layers of the selected mesh (Name= first, then the action): New, Strength=x, On, Off, Merge, Delete, Current, or List",
+     "wants": [],
+     "options": [
+      "New",
+      "On",
+      "Off",
+      "Merge",
+      "Delete",
+      "Current",
+      "List",
+      "Name",
+      "Strength",
+      "Id"
+     ],
+     "given": "New"
+    }
+   ],
+   "options": [
+    {
+     "name": "New",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "On",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Off",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Merge",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Delete",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Current",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "List",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Name",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Strength",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: the mesh carries a layer named detail, the current one; its form is the same, one undo step",
+   "made_in_walk": "changed 1",
+   "last_said": "SculptLayer new: object 1: no point moved (86 points); volume 3847.76 -> 3847.76 (+0).\n  layer Layer1 made on level 0: what is sculpted from now on is kept in it.\n  levels (CatmullClark): 0: 86 points, 96 faces (shown)\n  layers: Layer1: level 0, strength 1, on, moves 0 points (most 0 at strength 1), current"
+  },
+  {
+   "name": "SculptLevels",
+   "id": "sculpt.levels",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Subdivision levels of the selected mesh: Add, Level=n, DeleteHigher, DeleteLower, Reset, or List",
+     "wants": [],
+     "options": [
+      "Add",
+      "DeleteHigher",
+      "DeleteLower",
+      "Reset",
+      "List",
+      "Level",
+      "Id"
+     ],
+     "given": "Add"
+    }
+   ],
+   "options": [
+    {
+     "name": "Add",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "DeleteHigher",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "DeleteLower",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Reset",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "List",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Level",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: the mesh becomes level 0 and its subdivision (level 1) is shown, one undo step",
+   "made_in_walk": "changed 1",
+   "last_said": "SculptLevels add: object 1: 362 points, 360 faces (was 86 points, 96 faces); volume 3847.76 -> 3617 (-230.759).\n  levels (CatmullClark): 0: 86 points, 96 faces; 1: 362 points, 360 faces (shown)\n  layers: none"
+  },
+  {
+   "name": "SculptMark",
+   "id": "sculpt.mark",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Type the mark's options, then press Enter (Name=blockin Id=3; List=Yes lists the marks)",
+     "wants": [
+      "text",
+      "Enter"
+     ],
+     "options": [
+      "Name",
+      "Id",
+      "List",
+      "Drop"
+     ],
+     "given": "text A1; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Name",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "List",
+     "kind": "toggle",
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "default": "No",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Drop",
+     "kind": "toggle",
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "default": "No",
+     "remembered": "this run",
+     "step": 0
+    }
+   ],
+   "walked_from": "default inputs",
+   "walked_to_end": false,
+   "stopped": "cancelled at step 1 ('Type the mark's options, then press Enter (Name=blockin Id=3; List=Yes lists the marks)'): SculptMark: cancelled",
+   "makes": "unverified",
+   "made_in_walk": "nothing",
+   "last_said": "SculptMark: cancelled"
+  },
+  {
+   "name": "MaskByBox",
+   "id": "sculpt.mask_by_box",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Mask inside a box: Min=x,y,z Max=x,y,z; Enter runs",
+     "wants": [
+      "one of its options"
+     ],
+     "options": [
+      "Min",
+      "Max",
+      "Mode",
+      "Id"
+     ],
+     "given": "its option Min"
+    },
+    {
+     "prompt": "Min. Type a value",
+     "wants": [
+      "number"
+     ],
+     "given": "5"
+    },
+    {
+     "prompt": "Mask inside a box: Min=x,y,z Max=x,y,z; Enter runs",
+     "wants": [
+      "one of its options"
+     ],
+     "options": [
+      "Min",
+      "Max",
+      "Mode",
+      "Id"
+     ],
+     "given": "its option Max"
+    },
+    {
+     "prompt": "Max. Type a value",
+     "wants": [
+      "number"
+     ],
+     "given": "5"
+    },
+    {
+     "prompt": "Mask inside a box: Min=x,y,z Max=x,y,z; Enter runs",
+     "wants": [
+      "Enter"
+     ],
+     "options": [
+      "Min",
+      "Max",
+      "Mode",
+      "Id"
+     ],
+     "given": "Enter"
+    }
+   ],
+   "options": [
+    {
+     "name": "Min",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Max",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Mode",
+     "kind": "choice",
+     "values": [
+      "Replace",
+      "Add",
+      "Subtract",
+      "Intersect"
+     ],
+     "default": "Replace",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: masked where they lie in the box (here the half with x over 0)",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskByBox Mode=Replace:\n  object 1: 401 of 762 points masked, 50% of the area (625.094 of 1250.19), the masked part 10 x 20 x 20 from -1.83697e-15,-10,-10 to 10,10,10; 40 points partly (the border). 401 points changed (before: 0% of the area)."
+  },
+  {
    "name": "MaskByCavity",
    "id": "sculpt.mask_by_cavity",
    "runs": "command",
@@ -24437,7 +24904,365 @@
    "walked_to_end": true,
    "makes": "changes the selected objects: masked in their hollows",
    "made_in_walk": "changed 1",
-   "last_said": "Mask made by cavity on 1 object."
+   "last_said": "Mask made by cavity on 1 object.\n  object 1: nothing is masked (762 points)."
+  },
+  {
+   "name": "MaskByCurvature",
+   "id": "sculpt.mask_by_curvature",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Mask by curvature: Kind= and Radius= (the radius of curvature, model units); Enter runs",
+     "wants": [
+      "number",
+      "Enter"
+     ],
+     "options": [
+      "Kind",
+      "Radius",
+      "Mode",
+      "Id"
+     ],
+     "given": "5; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Kind",
+     "kind": "choice",
+     "values": [
+      "Convex",
+      "Concave",
+      "Flat"
+     ],
+     "default": "Convex",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Radius",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Mode",
+     "kind": "choice",
+     "values": [
+      "Replace",
+      "Add",
+      "Subtract",
+      "Intersect"
+     ],
+     "default": "Replace",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: masked where they bulge out more tightly than a radius of 12 (a ball of radius 10: all of it)",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskByCurvature Mode=Replace:\n  object 1: 762 of 762 points masked, 100% of the area (1250.19 of 1250.19), the masked part 20 x 20 x 20 from -10,-10,-10 to 10,10,10. 762 points changed (before: 0% of the area)."
+  },
+  {
+   "name": "MaskByGroup",
+   "id": "sculpt.mask_by_group",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Mask the faces of a Polygroups group: Group=; Enter runs",
+     "wants": [
+      "one of its options"
+     ],
+     "options": [
+      "Group",
+      "Mode",
+      "Id"
+     ],
+     "given": "its option Group"
+    },
+    {
+     "prompt": "Group. Type a value",
+     "wants": [
+      "number"
+     ],
+     "given": "5"
+    },
+    {
+     "prompt": "Mask the faces of a Polygroups group: Group=; Enter runs",
+     "wants": [
+      "one of its options"
+     ],
+     "options": [
+      "Group",
+      "Mode",
+      "Id"
+     ],
+     "given": "its option Id"
+    },
+    {
+     "prompt": "Id. Type a value",
+     "wants": [
+      "number"
+     ],
+     "given": "5"
+    },
+    {
+     "prompt": "Mask the faces of a Polygroups group: Group=; Enter runs",
+     "wants": [
+      "Enter"
+     ],
+     "options": [
+      "Group",
+      "Mode",
+      "Id"
+     ],
+     "given": "Enter"
+    }
+   ],
+   "options": [
+    {
+     "name": "Group",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Mode",
+     "kind": "choice",
+     "values": [
+      "Replace",
+      "Add",
+      "Subtract",
+      "Intersect"
+     ],
+     "default": "Replace",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: masked on the faces of group 1 (one side of the box)",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskByGroup Mode=Replace:\n  object 1: 117 of 602 points masked, 16.6667% of the area (100 of 600), the masked part 0 x 10 x 10 from 10,0,0 to 10,10,10; 40 points partly (the border). 121 points changed (before: 0% of the area)."
+  },
+  {
+   "name": "MaskByNormal",
+   "id": "sculpt.mask_by_normal",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Mask where the surface faces Direction= within Angle= degrees; Enter runs",
+     "wants": [
+      "point",
+      "Enter"
+     ],
+     "options": [
+      "Direction",
+      "Angle",
+      "Mode",
+      "Id"
+     ],
+     "given": "point 0,0,0; point 10,0,0; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Direction",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Angle",
+     "kind": "number",
+     "default": "45",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Mode",
+     "kind": "choice",
+     "values": [
+      "Replace",
+      "Add",
+      "Subtract",
+      "Intersect"
+     ],
+     "default": "Replace",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: masked where they face up within 30 degrees (on a ball 6.7% of the area)",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskByNormal Mode=Replace:\n  object 1: 121 of 762 points masked, 6.64344% of the area (83.0555 of 1250.19), the masked part 9.07981 x 9.07981 x 1.08993 from -4.5399,-4.5399,8.91007 to 4.5399,4.5399,10; 40 points partly (the border). 121 points changed (before: 0% of the area)."
+  },
+  {
+   "name": "MaskByRange",
+   "id": "sculpt.mask_by_range",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Mask by a range: Axis=, or the distance from Point= / Curve= / Plane=, with From= and To=; Enter runs",
+     "wants": [
+      "point",
+      "Enter"
+     ],
+     "options": [
+      "Axis",
+      "Point",
+      "Curve",
+      "Plane",
+      "From",
+      "To",
+      "Mode",
+      "Id"
+     ],
+     "given": "point 0,0,0; point 10,0,0; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Axis",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Point",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Curve",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Plane",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "From",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "To",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Mode",
+     "kind": "choice",
+     "values": [
+      "Replace",
+      "Add",
+      "Subtract",
+      "Intersect"
+     ],
+     "default": "Replace",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: masked from the height 5 up (on a ball of radius 10 a quarter of the area)",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskByRange Mode=Replace:\n  object 1: 241 of 762 points masked, 25.2096% of the area (315.168 of 1250.19), the masked part 16.1803 x 16.1803 x 4.12215 from -8.09017,-8.09017,5.87785 to 8.09017,8.09017,10; 40 points partly (the border). 281 points changed (before: 0% of the area)."
+  },
+  {
+   "name": "MaskBySphere",
+   "id": "sculpt.mask_by_sphere",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Mask inside a ball: Centre=x,y,z Radius=; Enter runs",
+     "wants": [
+      "point",
+      "Enter"
+     ],
+     "options": [
+      "Centre",
+      "Radius",
+      "Mode",
+      "Id"
+     ],
+     "given": "point 0,0,0; point 10,0,0; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Centre",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Radius",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Mode",
+     "kind": "choice",
+     "values": [
+      "Replace",
+      "Add",
+      "Subtract",
+      "Intersect"
+     ],
+     "default": "Replace",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: masked within 5 of the point 0,0,10",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskBySphere Mode=Replace:\n  object 1: 121 of 762 points masked, 6.47664% of the area (80.9702 of 1250.19), the masked part 9.07981 x 9.07981 x 1.08993 from -4.5399,-4.5399,8.91007 to 4.5399,4.5399,10; 40 points partly (the border). 121 points changed (before: 0% of the area)."
   },
   {
    "name": "MaskClear",
@@ -24468,6 +25293,123 @@
    "last_said": "No mask to clear."
   },
   {
+   "name": "MaskExtract",
+   "id": "sculpt.mask_extract",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Make the masked part of a mesh a new object: Thickness= (model units, negative: inwards); Enter runs",
+     "wants": [
+      "number",
+      "Enter"
+     ],
+     "options": [
+      "Thickness",
+      "Id"
+     ],
+     "given": "5; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Thickness",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "1 closed mesh",
+   "made_in_walk": "1 closed mesh",
+   "last_said": "MaskExtract:\n  object 2 made from the masked part of object 1: 360 faces, closed, volume 62.4378, thickness 0.5."
+  },
+  {
+   "name": "MaskFeather",
+   "id": "sculpt.mask_feather",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Feather the mask's border over Width= (model units); Enter runs",
+     "wants": [
+      "number",
+      "Enter"
+     ],
+     "options": [
+      "Width",
+      "Id"
+     ],
+     "given": "5; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Width",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: the mask's border a ramp 4 wide (a half at the old border, free 2 beyond it, held 2 inside)",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskFeather:\n  object 1: 401 of 762 points masked, 50.0001% of the area (625.095 of 1250.19), the masked part 20 x 20 x 10 from -10,-10,0 to 10,10,10; 120 points partly (the border). 80 points changed (before: 50% of the area)."
+  },
+  {
+   "name": "MaskGrow",
+   "id": "sculpt.mask_grow",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Grow the mask by Distance= (model units); Enter runs",
+     "wants": [
+      "number",
+      "Enter"
+     ],
+     "options": [
+      "Distance",
+      "Id"
+     ],
+     "given": "5; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Distance",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: the mask's border 2 further out all round",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskGrow:\n  object 1: 161 of 762 points masked, 12.0334% of the area (150.44 of 1250.19), the masked part 11.7557 x 11.7557 x 1.90983 from -5.87785,-5.87785,8.09017 to 5.87785,5.87785,10; 40 points partly (the border). 80 points changed (before: 6.47664% of the area)."
+  },
+  {
    "name": "MaskInvert",
    "id": "sculpt.mask_invert",
    "runs": "command",
@@ -24493,7 +25435,96 @@
    "walked_to_end": true,
    "makes": "changes the selected objects: mask inverted",
    "made_in_walk": "changed 1",
-   "last_said": "Mask inverted on 1 object."
+   "last_said": "Mask inverted on 1 object.\n  object 1: 762 of 762 points masked, 100% of the area (1250.19 of 1250.19), the masked part 20 x 20 x 20 from -10,-10,-10 to 10,10,10."
+  },
+  {
+   "name": "MaskSharpen",
+   "id": "sculpt.mask_sharpen",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Sharpen the mask's border; Enter runs",
+     "wants": [
+      "one of its options"
+     ],
+     "options": [
+      "Id"
+     ],
+     "given": "its option Id"
+    },
+    {
+     "prompt": "Id. Type a value",
+     "wants": [
+      "number"
+     ],
+     "given": "5"
+    },
+    {
+     "prompt": "Sharpen the mask's border; Enter runs",
+     "wants": [
+      "point",
+      "Enter"
+     ],
+     "options": [
+      "Id"
+     ],
+     "given": "point 0,0,0; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: the mask's border sharp again where its half-way line was",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskSharpen:\n  object 1: 401 of 762 points masked, 50% of the area (625.094 of 1250.19), the masked part 20 x 20 x 10 from -10,-10,0 to 10,10,10; 40 points partly (the border). 80 points changed (before: 50.0001% of the area)."
+  },
+  {
+   "name": "MaskShrink",
+   "id": "sculpt.mask_shrink",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Shrink the mask by Distance= (model units); Enter runs",
+     "wants": [
+      "number",
+      "Enter"
+     ],
+     "options": [
+      "Distance",
+      "Id"
+     ],
+     "given": "5; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Distance",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: the mask's border 2 further in all round",
+   "made_in_walk": "changed 1",
+   "last_said": "MaskShrink:\n  object 1: 321 of 762 points masked, 40.0958% of the area (501.273 of 1250.19), the masked part 19.0211 x 19.0211 x 6.90983 from -9.51057,-9.51057,3.09017 to 9.51057,9.51057,10; 40 points partly (the border). 80 points changed (before: 50% of the area)."
   },
   {
    "name": "Sculpt",
@@ -24545,6 +25576,10 @@
       "SnakeHook",
       "Twist",
       "Mask",
+      "Trim",
+      "Polish",
+      "Line",
+      "Planar",
       "Clay",
       "Standard"
      ],
@@ -24702,6 +25737,224 @@
    "last_said": "1 stroke."
   },
   {
+   "name": "SculptStroke",
+   "id": "sculpt.stroke",
+   "runs": "command",
+   "selection": "none",
+   "permission": "modeling",
+   "steps": [
+    {
+     "prompt": "Type the stroke's options, then press Enter (Points=x,y,z;x,y,z in model coordinates; Depth= or By= in model units)",
+     "wants": [
+      "point",
+      "Enter"
+     ],
+     "options": [
+      "Points",
+      "Brush",
+      "Radius",
+      "Depth",
+      "Width",
+      "Plane",
+      "Normal",
+      "Angle",
+      "By",
+      "Strength",
+      "On",
+      "Falloff",
+      "Invert",
+      "Symmetry",
+      "SymmetryFrame",
+      "Spacing",
+      "DynamicTopology",
+      "Detail",
+      "Dry",
+      "Id"
+     ],
+     "given": "point 0,0,0; point 10,0,0; Enter",
+     "repeats": true
+    }
+   ],
+   "options": [
+    {
+     "name": "Points",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Brush",
+     "kind": "choice",
+     "values": [
+      "Clay",
+      "Standard",
+      "Inflate",
+      "Crease",
+      "Flatten",
+      "Move",
+      "Smooth",
+      "Pinch",
+      "SnakeHook",
+      "Twist",
+      "Mask",
+      "Trim",
+      "Polish",
+      "Line",
+      "Planar"
+     ],
+     "default": "Clay",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Radius",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Depth",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Width",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Plane",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Normal",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Angle",
+     "kind": "number",
+     "default": "35",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "By",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Strength",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "On",
+     "kind": "choice",
+     "values": [
+      "Surface",
+      "Space"
+     ],
+     "default": "Surface",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Falloff",
+     "kind": "choice",
+     "values": [
+      "Brush",
+      "Smooth",
+      "Linear",
+      "Sharp",
+      "Flat"
+     ],
+     "default": "Brush",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Invert",
+     "kind": "toggle",
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "default": "No",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Symmetry",
+     "kind": "toggle",
+     "values": [
+      "On",
+      "Off"
+     ],
+     "default": "Off",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "SymmetryFrame",
+     "kind": "choice",
+     "values": [
+      "World",
+      "CPlane",
+      "Object"
+     ],
+     "default": "World",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Spacing",
+     "kind": "number",
+     "default": "0.15",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "DynamicTopology",
+     "kind": "toggle",
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "default": "Yes",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Detail",
+     "kind": "text",
+     "default": "Auto",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Dry",
+     "kind": "toggle",
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "default": "No",
+     "remembered": "this run",
+     "step": 0
+    },
+    {
+     "name": "Id",
+     "kind": "action",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
+   "walked_to_end": true,
+   "makes": "changes the selected objects: raised 0.5 along the stroke, one undo step",
+   "made_in_walk": "changed 1",
+   "last_said": "SculptStroke: Clay, radius 3, strength 52.8 (found), 11 dabs, 70 points moved.\n  along the normal: +0.50 at the stroke's middle (asked +0.50), max +0.54, mean +0.24; nothing went in. Sideways: up to 0.07.\n  volume 4145.91 -> 4155.88 (+9.97039); box grew +0.41 in z.\n  where: centre [2.16, 0.00, 9.25], 7.45 x 5.51 x 2.32."
+  },
+  {
    "name": "SculptSubdividePatch",
    "id": "sculpt.subdivide_patch",
    "runs": "command",
@@ -24716,7 +25969,9 @@
      ],
      "options": [
       "Radius",
-      "EdgeLength"
+      "EdgeLength",
+      "Symmetry",
+      "SymmetryFrame"
      ],
      "given": "click at 0,0,10; Enter",
      "repeats": true
@@ -24734,6 +25989,31 @@
      "name": "EdgeLength",
      "kind": "text",
      "default": "Auto",
+     "step": 0
+    },
+    {
+     "name": "Symmetry",
+     "kind": "choice",
+     "values": [
+      "X",
+      "XY",
+      "XYZ",
+      "Off"
+     ],
+     "default": "X",
+     "remembered": "across runs",
+     "step": 0
+    },
+    {
+     "name": "SymmetryFrame",
+     "kind": "choice",
+     "values": [
+      "World",
+      "CPlane",
+      "Object"
+     ],
+     "default": "World",
+     "remembered": "across runs",
      "step": 0
     }
    ],
@@ -25181,7 +26461,7 @@
    "walked_to_end": true,
    "makes": "changes the selected objects: the box in place (a bump where the ball is), with an SdfRegion layer",
    "made_in_walk": "changed 1",
-   "last_said": "SdfRegion layer put on 1 object(s).\n#1: Displace (one root along every normal within MaxDepth; the object was meshed first): 7686 of 7686 point(s) moved, deviation 2.81e-13, outside unchanged (24 checked), 0.18 s"
+   "last_said": "SdfRegion layer put on 1 object(s).\n#1: Displace (one root along every normal within MaxDepth; the object was meshed first): 7686 of 7686 point(s) moved, deviation 2.81e-13, outside unchanged (24 checked), 0.13 s"
   },
   {
    "name": "SDFToMesh",
@@ -25254,7 +26534,7 @@
    "walked_to_end": true,
    "makes": "1 closed mesh (a plain mesh; the SDF object stays)",
    "made_in_walk": "1 closed mesh",
-   "last_said": "Made 1 mesh(es) (16128 faces). Object 1: 1 exact piece(s) (Sphere 1: Sphere), 0 patch(es) (0.0 % of the area), naked edges 0, seam gap 0, patch deviation 0, 0.30 s."
+   "last_said": "Made 1 mesh(es) (16128 faces). Object 1: 1 exact piece(s) (Sphere 1: Sphere), 0 patch(es) (0.0 % of the area), naked edges 0, seam gap 0, patch deviation 0, 0.23 s."
   },
   {
    "name": "SDFToNURBS",
@@ -25322,7 +26602,7 @@
    "walked_to_end": true,
    "makes": "1 closed polysurface (about 200 faces; the SDF object stays)",
    "made_in_walk": "1 closed polysurface",
-   "last_said": "Made 1 object(s) (200 faces). Object 2: deviation from the SDF max 0.00126, mean 0.000291 (5400 points); volume 523.55 (SDF 523.63, -0.02 %)."
+   "last_said": "Made 1 object(s) (200 faces). Object 2: deviation from the SDF max 0.00125, mean 0.00029 (5400 points); volume 523.55 (SDF 523.63, -0.02 %)."
   },
   {
    "name": "Deselectconnectedpoints",
@@ -36549,6 +37829,7 @@
       "Iterations",
       "Smooth",
       "Direction",
+      "Remesh",
       "Fair",
       "KeepCreases",
       "KeepMirror",
@@ -36582,6 +37863,18 @@
      ],
      "default": "ClosestPoint",
      "remembered": "across runs",
+     "step": 0
+    },
+    {
+     "name": "Remesh",
+     "kind": "choice",
+     "values": [
+      "Auto",
+      "Yes",
+      "No"
+     ],
+     "default": "Auto",
+     "remembered": "this run",
      "step": 0
     },
     {
@@ -36687,12 +37980,13 @@
      "name": "Symmetry",
      "kind": "choice",
      "values": [
+      "Auto",
       "None",
       "X",
       "Y",
       "Z"
      ],
-     "default": "None",
+     "default": "Auto",
      "step": 0
     },
     {
@@ -36761,7 +38055,7 @@
    "walked_to_end": true,
    "makes": "1 closed mesh (the original is kept)",
    "made_in_walk": "1 closed mesh",
-   "last_said": "Remeshed 1 object: 194 quads (from 16128 faces, 1.04 s)."
+   "last_said": "Remeshed 1 object: 184 quads (from 16128 faces, 0.64 s). Even on both sides of X (Symmetry=Auto)."
   },
   {
    "name": "Radiate",
@@ -44844,7 +46138,7 @@
    "walked_to_end": true,
    "makes": "22 closed polysurfaces and 4 polysurfaces - one modernist building: slabs, walls, frames, glass, roof, cores, pilotis columns per storey, the roof terrace's beds and pergola (its style move), an entrance canopy (card 65F)",
    "made_in_walk": "22 closed polysurface, 4 polysurface, changed 1",
-   "last_said": "ArchStyle: 1 building in the style Modernist (pilotis and ribbon windows) (26 objects on the Building layers); the masses are hidden."
+   "last_said": "ArchStyle: 1 building in the style Modernist (pilotis and ribbon windows) (26 objects on the Building layers); the masses are hidden.\n  The style's moves (1 of 1 done):\n    1. roof_garden (the flat roof made a terrace): done - a roof garden: 2 raised beds, a pergola"
   },
   {
    "name": "ArchStyleSheet",
@@ -46036,7 +47330,7 @@
    "walked_to_end": true,
    "makes": "1 closed polysurface",
    "made_in_walk": "1 closed polysurface, changed 1",
-   "last_said": "FormStyle Restrained industrial: 6 of 6 steps done, 7 undo steps (each operation its own); the result is object 2, the shape is hidden.\n1. proportion (golden block): done - proportion toward 2.618 : 1.618 : 1 (scaled x1 y1.85409 z1.90985)\n2. fillet (plan corners): done - fillet R22.9182 (tier 1) on 4 vertical edges (8, 9, 10, 11)\n3. fillet (top rim): done - fillet R6.87546 (tier 2) on 8 top edges (10, 12, 14, 16, 18, 20, 22, 23)\n4. fillet (foot): done - fillet R2.06264 (tier 3) on 8 bottom edges (2, 6, 10, 11, 12, 13, 14, 15)\n5. groove (split line): done - 1 split line 1.60427 wide, 2.06264 deep, across z\n   time: 3 s\n6. recess (panel): done - 1 recessed panel 4.58364 deep on the top (cut as a layer: the floor follows the surface)\n   time: 2.5 s\nstyle_fit restrained-industrial: 5 of 5 pass\n  pass fillet_tiers 3 (at least 2) - radii in visible tiers, the corners the biggest\n  pass flatness 1.62 (at most 1.9) - a thick block, not a slab\n  pass seam_lines 1 (at least 1, at most 2) - one (at most two) clear split lines\n  pass recesses 1 (at least 1) - one recessed panel\n  pass pits 0 (at most 0) - no holes or small parts\n"
+   "last_said": "FormStyle Restrained industrial: 6 of 6 steps done, 7 undo steps (each operation its own); the result is object 2, the shape is hidden.\n1. proportion (golden block): done - proportion toward 2.618 : 1.618 : 1 (scaled x1 y1.85409 z1.90985)\n2. fillet (plan corners): done - fillet R22.9182 (tier 1) on 4 vertical edges (8, 9, 10, 11)\n3. fillet (top rim): done - fillet R6.87546 (tier 2) on 8 top edges (10, 12, 14, 16, 18, 20, 22, 23)\n4. fillet (foot): done - fillet R2.06264 (tier 3) on 8 bottom edges (2, 6, 10, 11, 12, 13, 14, 15)\n5. groove (split line): done - 1 split line 1.60427 wide, 2.06264 deep, across z\n6. recess (panel): done - 1 recessed panel 4.58364 deep on the top (cut as a layer: the floor follows the surface)\nstyle_fit restrained-industrial: 5 of 5 pass\n  pass fillet_tiers 3 (at least 2) - radii in visible tiers, the corners the biggest\n  pass flatness 1.62 (at most 1.9) - a thick block, not a slab\n  pass seam_lines 1 (at least 1, at most 2) - one (at most two) clear split lines\n  pass recesses 1 (at least 1) - one recessed panel\n  pass pits 0 (at most 0) - no holes or small parts\n"
   },
   {
    "name": "GeneratorSliders",
@@ -48853,9 +50147,78 @@
    "runs": "command",
    "selection": "none",
    "permission": "modeling",
-   "steps": [],
-   "options": [],
-   "walked_from": "guide example",
+   "steps": [
+    {
+     "prompt": "Choose the form language (Language=wedge ...; Language=List names them)",
+     "wants": [
+      "Enter"
+     ],
+     "options": [
+      "Type",
+      "Person",
+      "Parts",
+      "Edit",
+      "Check",
+      "List",
+      "Describe",
+      "Part",
+      "Language"
+     ],
+     "given": "Enter"
+    }
+   ],
+   "options": [
+    {
+     "name": "Type",
+     "kind": "value",
+     "default": "sedan",
+     "step": 0
+    },
+    {
+     "name": "Person",
+     "kind": "value",
+     "default": "1.75 m",
+     "step": 0
+    },
+    {
+     "name": "Parts",
+     "kind": "value",
+     "default": "full",
+     "step": 0
+    },
+    {
+     "name": "Edit",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Check",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "List",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Describe",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Part",
+     "kind": "action",
+     "step": 0
+    },
+    {
+     "name": "Language",
+     "kind": "value",
+     "default": "none",
+     "step": 0
+    }
+   ],
+   "walked_from": "guide example (it ran at once on its selection; the steps are from a walk with default inputs and nothing selected)",
    "walked_to_end": true,
    "makes": "21 closed polysurfaces, 1 closed subd, 3 closed surfaces, 25 curves and 13 surfaces (card 67F: the greenhouse, the glass panes between the pillars and the fittings by the hard points; ground, the body's glass and the two character-line strips; the cage and the envelopes hidden)",
    "made_in_walk": "21 closed polysurface, 1 closed subd, 3 closed surface, 25 curve, 13 surface",

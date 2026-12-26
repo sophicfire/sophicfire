@@ -69,10 +69,10 @@ std::unique_ptr<ON_Curve> tidy(std::unique_ptr<ON_Curve> c, double tol)
 
 }  // namespace
 
-ConnectResult connectCurves(const ON_Curve& a, const ON_3dPoint& nearA, const ON_Curve& b, const ON_3dPoint& nearB,
+ConnectCurvesResult connectCurves(const ON_Curve& a, const ON_3dPoint& nearA, const ON_Curve& b, const ON_3dPoint& nearB,
                             ConnectExtension ext, bool join, double tol)
 {
-    ConnectResult r;
+    ConnectCurvesResult r;
     if (a.IsClosed() || b.IsClosed()) {
         r.why = "Closed curves cannot be connected.";
         return r;

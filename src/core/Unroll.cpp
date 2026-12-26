@@ -121,6 +121,26 @@ Grid gridOn(const ON_Surface& s, int nu, int nv)
     return g;
 }
 
+// The layout of s on a grid fine enough to have settled: from 16 x 16, finer until its corners and middle move less
+// than tol between two sizes (256 x 256 at most). `far` is set, and the coarse grid returned, where the surface is far
+// from developable (a sphere: its lengths change by more than a tenth on the coarse grid already).
+Grid settledGrid(const ON_Surface& s, double tol, bool& far)
+{
+    Grid g = gridOn(s, 16, 16);
+    far = g.stretch > 0.1;
+    if (far) return g;
+    for (int n = 32; n <= 256; n *= 2) {
+        Grid h = gridOn(s, n, n);
+        double moved = 0;
+        for (int i = 0; i <= g.nu; i += std::max(1, g.nu / 4))
+            for (int j = 0; j <= g.nv; j += std::max(1, g.nv / 4))
+                moved = std::max(moved, g.q(i, j).DistanceTo(h.q(2 * i, 2 * j)));
+        g = std::move(h);
+        if (moved <= tol) break;
+    }
+    return g;
+}
+
 // The edge over a trim on surface s: points of s along the trim, a curve through them, more points until it lies within
 // tol of s along the trim between them.
 std::unique_ptr<ON_Curve> edgeOver(const ON_Surface& s, const ON_Curve& trim, double tol)
@@ -250,7 +270,37 @@ std::unique_ptr<ON_Brep> flatFaceThrough(const ON_BrepFace& face, const std::vec
     return faceWithLoops(face, std::move(flat), tol);
 }
 
-UnrollResult unrollFace(const ON_Brep& b, int face, double tol)
+namespace {
+// unrollFace, for trying a cut as well (cutIntoStrips), where only "can it be laid out, and with how much stretch" is
+// asked: `areas` false leaves the two areas out (the area of the flat surface through a twisted strip's grid, 130 x 130
+// control points, took 0.2 to 0.4 s: 430 tries on one example's two faces were 75 of the 87 s one changed value
+// cost), and a face whose stretch is `giveUpAt` or more is not laid out at all (no brep; stretch says how much).
+UnrollResult unrollFaceWith(const ON_Brep& b, int face, double tol, bool areas, double giveUpAt);
+}  // namespace
+
+UnrollResult unrollFace(const ON_Brep& b, int face, double tol) { return unrollFaceWith(b, face, tol, true, ON_DBL_MAX); }
+
+namespace {
+// 2026-12-25: the area of a one-face brep lying flat, from its loops' outlines (the area inside the outer one less
+// the holes'): an integral along the edges, where brepAreaProperties goes over every span of the surface. For a flat
+// surface of very many control points (a twisted strip's layout: 130 x 130, 0.4 s the other way). False where an
+// outline is not closed or not flat.
+bool flatFaceArea(const ON_Brep& flat, double tol, double& area)
+{
+    if (flat.m_F.Count() != 1) return false;
+    const ON_BrepFace& f = flat.m_F[0];
+    area = 0;
+    for (int li = 0; li < f.LoopCount(); ++li) {
+        const ON_BrepLoop* loop = f.Loop(li);
+        std::unique_ptr<ON_Curve> c(loop ? flat.Loop3dCurve(*loop, false) : nullptr);
+        MassProperties m;
+        if (!c || !curveAreaProperties(*c, tol, m)) return false;
+        area += loop->m_type == ON_BrepLoop::inner ? -m.size : m.size;
+    }
+    return area > 0;
+}
+
+UnrollResult unrollFaceWith(const ON_Brep& b, int face, double tol, bool areas, double giveUpAt)
 {
     UnrollResult r;
     if (face < 0 || face >= b.m_F.Count()) return r;
@@ -276,7 +326,7 @@ UnrollResult unrollFace(const ON_Brep& b, int face, double tol)
                 auto flat = std::make_unique<ON_Brep>(*one);
                 if (flat->Transform(toXY)) {
                     markSquished(*flat, 0, *s);
-                    r.areaBefore = brepAreaProperties(*one).size;
+                    if (areas) r.areaBefore = brepAreaProperties(*one).size;
                     r.areaAfter = r.areaBefore;
                     r.brep = std::move(flat);
                     return r;
@@ -285,23 +335,19 @@ UnrollResult unrollFace(const ON_Brep& b, int face, double tol)
         }
     }
     // Finer until the layout settles: the corners and middle of the grid move less than tol between two sizes.
-    Grid g = gridOn(*s, 16, 16);
+    bool far = false;
+    Grid g = settledGrid(*s, tol, far);
     // Far from developable (a sphere): no layout keeps its lengths; said rather than laid out torn.
-    if (g.stretch > 0.1) {
+    if (far) {
         r.stretch = g.stretch;
         r.why = "That is not a developable surface: it cannot be unrolled without tearing or stretching. Squish can press it flat (with some stretch).";
         return r;
     }
-    for (int n = 32; n <= 256; n *= 2) {
-        Grid h = gridOn(*s, n, n);
-        double moved = 0;
-        for (int i = 0; i <= g.nu; i += std::max(1, g.nu / 4))
-            for (int j = 0; j <= g.nv; j += std::max(1, g.nv / 4))
-                moved = std::max(moved, g.q(i, j).DistanceTo(h.q(2 * i, 2 * j)));
-        g = std::move(h);
-        if (moved <= tol) break;
-    }
     r.stretch = g.stretch;
+    if (r.stretch >= giveUpAt) {
+        r.why = "Not laid out: the lengths would change too much.";
+        return r;
+    }
     std::vector<std::vector<ON_3dPoint>> Q(size_t(g.nu + 1), std::vector<ON_3dPoint>(size_t(g.nv + 1)));
     for (int i = 0; i <= g.nu; ++i)
         for (int j = 0; j <= g.nv; ++j) Q[size_t(i)][size_t(j)] = ON_3dPoint(g.q(i, j).x, g.q(i, j).y, 0);
@@ -312,10 +358,15 @@ UnrollResult unrollFace(const ON_Brep& b, int face, double tol)
         return r;
     }
     markSquished(*r.brep, 0, *s);  // for SquishBack (docs/commands/squish_back.md)
-    r.areaBefore = brepAreaProperties(*one).size;
-    r.areaAfter = brepAreaProperties(*r.brep).size;
+    if (areas) {
+        r.areaBefore = brepAreaProperties(*one).size;
+        const ON_NurbsSurface* fitted = ON_NurbsSurface::Cast(r.brep->m_F[0].SurfaceOf());
+        const bool large = fitted && fitted->CVCount(0) * fitted->CVCount(1) > 1500;
+        if (!large || !flatFaceArea(*r.brep, tol, r.areaAfter)) r.areaAfter = brepAreaProperties(*r.brep).size;
+    }
     return r;
 }
+}  // namespace
 
 // ---- whole polysurfaces
 
@@ -495,7 +546,8 @@ Cut cutIntoStrips(const ON_Brep& b, const std::vector<int>& refused, double tol)
                     std::vector<std::unique_ptr<ON_Brep>> strips;
                     double worst = 0;
                     const ON_Interval d = s->Domain(dir);
-                    for (int i = 0; i < k && worst < ON_DBL_MAX; ++i) {
+                    // A try that is already no better than the best one so far is given up (it would not be taken).
+                    for (int i = 0; i < k && worst < bestWorst; ++i) {
                         std::unique_ptr<ON_Surface> piece(s->DuplicateSurface());
                         if (!piece || !piece->Trim(dir, ON_Interval(d.ParameterAt(double(i) / k), d.ParameterAt(double(i + 1) / k)))) {
                             worst = ON_DBL_MAX;
@@ -509,7 +561,9 @@ Cut cutIntoStrips(const ON_Brep& b, const std::vector<int>& refused, double tol)
                             break;
                         }
                         if (f.m_bRev) one->FlipFace(one->m_F[0]);
-                        const UnrollResult u = unrollFace(*one, 0, tol);
+                        // No areas, and no flat surface for a strip that already makes this try no better than
+                        // the best one: the same choice as with unrollFace, without what the choice does not use.
+                        const UnrollResult u = unrollFaceWith(*one, 0, tol, false, bestWorst);
                         if (!u.brep) worst = ON_DBL_MAX;
                         else worst = std::max(worst, u.stretch);
                         strips.push_back(std::move(one));
@@ -679,6 +733,13 @@ UnrollAllResult unrollImpl(const ON_Brep& b, const std::vector<const ON_Curve*>&
             if (!used[i]) r.pieces.push_back(std::move(faces[i]));
     }
     // Curves: each point found on a face (inside its trims), taken to that face's place; runs within one piece.
+    // 2026-12-25: a point farther than 10 tol from a face's box cannot lie on that face (its nearest point on the
+    // face's surface would be outside the box, so outside the trims): the search on that face is left out. Before,
+    // every point was searched for on every face (one example: 60 curves x 201 points x 360 faces, 10 s).
+    std::vector<ON_BoundingBox> faceBox(static_cast<size_t>(nf));
+    if (!curves.empty())
+        for (int f = 0; f < nf; ++f)
+            if (laid[size_t(f)].flat) faceBox[size_t(f)] = b.m_F[f].BoundingBox();
     for (const ON_Curve* c : curves) {
         const int n = 200;
         // Every face each point lies on (a point on a shared edge lies on two, often laid apart), as laid.
@@ -691,6 +752,7 @@ UnrollAllResult unrollImpl(const ON_Brep& b, const std::vector<const ON_Curve*>&
             std::vector<std::pair<int, ON_3dPoint>> here;
             for (int f = 0; f < nf; ++f) {
                 if (!laid[size_t(f)].flat) continue;
+                if (faceBox[size_t(f)].IsValid() && faceBox[size_t(f)].MinimumDistanceTo(p) > 10 * tol) continue;
                 const ON_Surface* s = b.m_F[f].SurfaceOf();
                 double u = 0, v = 0;
                 nearestOnSurface(*s, p, u, v);

@@ -124,7 +124,7 @@ To read it: Tools > Commands > Read from File (the `ReadCommandFile` command) an
 ReadCommandFile "/Users/me/Documents/stair.txt"
 ```
 
-In each line, the first word is the command and the words after it are given as its inputs in order; the word `Enter` presses Return, `Esc` cancels, and a path with spaces in quotes counts as one word. If a line's words run out while its command is still waiting (for a point to be clicked, say), reading pauses until you click, then goes on with the next line.
+In each line, the first word is the command and the words after it are given as its inputs in order; the word `Enter` presses Enter, `Esc` cancels, and a path with spaces in quotes counts as one word. If a line's words run out while its command is still waiting (for a point to be clicked, say), reading pauses until you click, then goes on with the next line.
 ::
 
 ::fig {lang}/scripting/cmdfile_error.png frame
@@ -156,7 +156,7 @@ mark 794,31,20 4
 ::
 
 ::step
-Tools > Script > Edit... (the `ScriptEditor` command) opens the Script Editor, a window of its own. ((1)) Choose JavaScript as the language, paste in the code and press ((2)) Run (or [[Cmd]] + [[Return]]). ((3)) The output pane below lists what was made, what the script printed and how long it took.
+Tools > Script > Edit... (the `ScriptEditor` command) opens the Script Editor, a window of its own. ((1)) Choose JavaScript as the language, paste in the code and press ((2)) Run (or [[Cmd]]+[[Enter]]). ((3)) The output pane below lists what was made, what the script printed and how long it took.
 ::
 
 ::step

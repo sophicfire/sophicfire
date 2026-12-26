@@ -89,7 +89,7 @@ Circle 0,0 6
 CPlane World Top
 ```
 
-Then run `Sweep1`, click the rail, click the section, and press [[Return]] twice (once to finish the sections, once to accept the options). `Sweep2` does the same with two rails, for sections whose width changes.
+Then run `Sweep1`, click the rail, click the section, and press [[Enter]] twice (once to finish the sections, once to accept the options). `Sweep2` does the same with two rails, for sections whose width changes.
 
 ## Network and planar surfaces
 

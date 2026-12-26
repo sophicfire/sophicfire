@@ -44,7 +44,7 @@ public:
 
 private:
     QOpenGLTexture* texture(const QString& path);
-    std::unique_ptr<QOpenGLShaderProgram> m_program;
+    std::shared_ptr<QOpenGLShaderProgram> m_program;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;
     std::unique_ptr<QOpenGLBuffer> m_buffer;
     std::map<QString, std::unique_ptr<QOpenGLTexture>> m_textures;

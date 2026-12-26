@@ -34,6 +34,9 @@ struct SeamlessParamInput {
     std::vector<char> gridPoint;          // per point: on a grid crossing (sharp corners); may be empty
     int fieldSweeps = 0;                  // smoothing of the triangles' crosses before (the fixed ones stay)
     std::function<bool()> go;             // false: stop
+    // What the direct solver's factor may take, in bytes (SparseSchur.h); a system that needs more is solved by
+    // iteration as before 2026-12-24, which is several times slower. 0: 512 MB.
+    size_t directBytes = 0;
 };
 
 struct SeamlessParam {

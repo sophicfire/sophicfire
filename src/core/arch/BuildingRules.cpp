@@ -4,10 +4,12 @@
 //
 // Our own rules, written from how buildings are commonly drawn (floor-to-floor heights, structural bays, window-to-wall
 // ratios, sill and parapet heights) and from the public descriptions of rule-based building tools; no code from them.
+#include "core/SolidOrientation.h"
 #include "core/arch/BuildingRules.h"
 
 #include <algorithm>
 #include <cctype>
+#include <chrono>
 #include <cmath>
 #include <array>
 #include <tuple>
@@ -2694,7 +2696,26 @@ Ring archedOpening(const std::string& arch, double u0, double u1, double v0, dou
     return openingRing(o, segs);
 }
 
+namespace {
+Building buildUnchecked(const Input& in, const Rules& rules, double docTol);
+}
+
+// 2026-12-23: every closed piece faces outward. All 222 styles built on one slab and checked: the Gothic styles' gable
+// walls (pointed windows cut through them) came out closed but inside out (a negative volume: Booleans, weight and
+// printing go wrong on such a solid). Whatever made a piece, a style's move included, it is turned here.
 Building build(const Input& in, const Rules& rules, double docTol)
+{
+    Building B = buildUnchecked(in, rules, docTol);
+    // (OpenNURBS on its own cannot tell: its SolidOrientation() answers "unknown" for a solid nobody marked, so a test
+    // for "inward" on it never fires. The signed volume tells.)
+    // Roughly: which way a piece faces is all that is asked (see orientSolidOutward).
+    for (Piece& p : B.pieces)
+        if (ON_Brep* b = p.brep.get()) orientSolidOutward(*b, true);
+    return B;
+}
+
+namespace {
+Building buildUnchecked(const Input& in, const Rules& rules, double docTol)
 {
     // Card 77L: the rules' own tolerance, 1 mm whatever the model's unit and tolerance: a millimetre model's 0.001 mm and
     // a metre model's 0.001 m cut the mass at other heights and kept other points of its sections, so the same sentence
@@ -2725,6 +2746,7 @@ Building build(const Input& in, const Rules& rules, double docTol)
         return buildRules(i, q, tol);
     });
 }
+}  // namespace
 
 int appendPrism(ON_Brep& b, const ON_Plane& pl, std::vector<Pt> outer, std::vector<Ring> holes, const ON_3dVector& dir)
 {

@@ -53,7 +53,7 @@ mark 1128,50,22 6
 - [[E]] eraser, [[B]] paint, [[K]] cut, [[H]] hole
 - [[Space]] ends the tool (back to selecting), [[I]] flips between axonometric and perspective
 
-To type on the command line, press [[Tab]] first; after Return the single keys are back. While the mode is on, the active view shows the Sketch display; turning it off brings back the display it had.
+To type on the command line, press [[Tab]] first; after Enter the single keys are back. While the mode is on, the active view shows the Sketch display; turning it off brings back the display it had.
 ::
 
 ## A first block: a face, pushed
@@ -71,9 +71,9 @@ SketchRectangle Pull=No 0,0,0 8000,6000
 ::
 
 ::step sketch/pull.png
-Run `SketchPushPull`, click the face and type `3000`, Return: the face rises into a block 3 m high. Positive goes out, negative goes in; pushed in as far as the far side, it cuts through.
+Run `SketchPushPull`, click the face and type `3000`, Enter: the face rises into a block 3 m high. Positive goes out, negative goes in; pushed in as far as the far side, it cuts through.
 
-Return alone uses the last distance, so a row of faces can be pushed to the same height one after another.
+Enter alone uses the last distance, so a row of faces can be pushed to the same height one after another.
 ::
 
 ::tip All in one go
@@ -102,7 +102,7 @@ The top is now two faces.
 ::
 
 ::step sketch/ridge.png
-Run `SketchMove`, click the line (where you click is the point moved from: click its middle), then type `4000,3000,4200` and Return.
+Run `SketchMove`, click the line (where you click is the point moved from: click its middle), then type `4000,3000,4200` and Enter.
 
 The line rises 1.2 m and every face joined to it tilts with it: the two halves of the top become the roof, and the end faces become five-sided gables. Moving a point, an edge or a face in Sketch always works like this: the faces joined to it follow.
 ::
@@ -136,7 +136,7 @@ Round a hole the face is still one face; the bottom of the hole is a new face; b
 ::tip Cut, follow, erase
 - `SketchCut` cuts a block in two straight across a face; the other part becomes a Sketch object of its own.
 - `SketchFollowMe` sweeps a face (a profile) along an edge or a loop of edges: eaves, skirting.
-- `SketchEraser` erases an edge and the faces on either side merge; with Shift it hides the edge instead, with Ctrl it softens it.
+- `SketchEraser` erases an edge and the faces on either side merge; with [[Shift]] it hides the edge instead, with [[Ctrl]] it softens it (the same key on the Mac and on Windows).
 ::
 
 ## Paint, and the Sketch display
@@ -181,7 +181,7 @@ SketchWindow Width=1500 Height=1400 Sill=900 Left=1000
 SketchDoor Width=1000 Height=2200 Left=3500
 ```
 
-After each, click on the outside of the south wall and press Return. Windows and doors belong to their wall: push or move the wall and they go with it.
+After each, click on the outside of the south wall and press Enter. Windows and doors belong to their wall: push or move the wall and they go with it.
 ::
 
 ::step sketch/hero.png

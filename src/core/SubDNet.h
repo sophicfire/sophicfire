@@ -112,7 +112,11 @@ struct EdgeChain {
 std::vector<EdgeChain> openEdgeChains(const SubDNet& net, const std::vector<std::pair<int, int>>& edges, std::string* why = nullptr);
 // Bridge: faces from chain a to chain b (`segments` rows). Different numbers of edges are matched by length along
 // each, with three-sided faces where one side has a point more. Gives the new faces.
-std::vector<int> bridgeChains(SubDNet& net, const EdgeChain& a, const EdgeChain& b, int segments, std::string* why = nullptr);
+// Which way round b is joined to a: the way its points meet a's best; `otherWay`: the other of the two (b's first point
+// to a's last), for when the best is not the one meant.
+std::vector<int> bridgeChains(SubDNet& net, const EdgeChain& a, const EdgeChain& b, int segments, std::string* why = nullptr, bool otherWay = false);
+// b's points in the order they are joined to a's (a loop: from the point that meets a's first).
+std::vector<int> bridgeOrder(const std::vector<ON_3dPoint>& pts, const EdgeChain& a, const EdgeChain& b, bool otherWay = false);
 // Fill: a closed chain of open edges closed with faces (one face for 3 or 4 edges, four-sided faces round a middle
 // point otherwise).
 std::vector<int> fillChain(SubDNet& net, const EdgeChain& c, std::string* why = nullptr);

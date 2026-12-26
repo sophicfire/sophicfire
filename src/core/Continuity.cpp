@@ -48,9 +48,9 @@ bool nearerIsEnd(const ON_Curve& c, double t)
     return arcLength(c, t, d[1]) < arcLength(c, d[0], t);
 }
 
-static CurveEnd curveEnd(const ON_Curve& c, bool atEnd)
+static ContinuityEnd curveEnd(const ON_Curve& c, bool atEnd)
 {
-    CurveEnd e;
+    ContinuityEnd e;
     const ON_Interval d = c.Domain();
     const double t = atEnd ? d[1] : d[0];
     ON_3dVector v[3];

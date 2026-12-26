@@ -508,7 +508,7 @@ namespace {
 void finishBox(Drawing& d)
 {
     d.box = ON_BoundingBox();
-    auto grow = [&](const ON_2dPoint& p) { d.box.Set(ON_3dPoint(p.x, p.y, 0), d.box.IsValid() ? TRUE : FALSE); };
+    auto grow = [&](const ON_2dPoint& p) { d.box.Set(ON_3dPoint(p.x, p.y, 0), d.box.IsValid()); };
     for (const auto& l : d.lines)
         for (const auto& p : l.pts) grow(p);
     for (const auto& f : d.fills)

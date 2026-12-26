@@ -115,7 +115,7 @@ def steps(s, lst):
 # ---------------------------------------------------------------------------------------------- part 1: the examples
 s = Session("ops")
 try:
-    t, err = s.call("describe_tool", name="intent")
+    t, err = s.call("describe_tool", name="intent", full=True)
     ops = {o["op"]: o for o in json.loads(t[t.index("{"):]).get("ops", [])} if not err else {}
     check("move" in ops and "delete" in ops, "describe_tool intent lists move and delete", sorted(ops))
     for n in ["levels", "walls", "room", "door", "window", "windows", "slab", "stair", "roof"]:

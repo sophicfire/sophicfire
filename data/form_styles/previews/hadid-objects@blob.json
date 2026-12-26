@@ -1,6 +1,6 @@
 {
  "id": "hadid-objects",
- "hash": "24ce620e2bf9e92b",
+ "hash": "0358635e7c36349d",
  "name": "Zaha Hadid objects",
  "name_zh": "扎哈·哈迪德的产品和家具",
  "made": true,
@@ -13,7 +13,7 @@
   "feature_lines: 0, needs at least 2 (2 short)"
  ],
  "fit": "style_fit hadid-objects: 4 of 5 pass\n  pass end_taper 0.192 (at most 0.35) - a thrust from a thick root to a thin tip\n  pass elongation 3.87 (at least 3) - a long blade\n  pass fillet_share 0 (at most 0.05) - not puffed: no pillow-like rounding\n  FAIL feature_lines 0 (at least 2) - crisp edges running the length; 0, needs at least 2 (2 short)\n  pass planar_share 0 (at most 0.3) - twisted and swept, not flat\n",
- "seconds": 1,
+ "seconds": 0,
  "measures": {
   "elongation": 3.867,
   "flatness": 1.02,

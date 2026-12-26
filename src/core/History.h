@@ -101,6 +101,10 @@ int updateHistory(Document& doc, const std::vector<ObjectId>& ids, std::string* 
 // get_object's made_by.history.values) changed, and the children of that run made again with it. The number made
 // again; 0 with `why` when the object has no history, no such value, or could not be made.
 int setHistoryValue(Document& doc, ObjectId id, const std::string& key, double value, std::string* why = nullptr);
+// Card TOOL-IF (docs/commands/tool_interface.md): the same with the record changed by `change` (several values, a text
+// kept in a key, a point): every child of the object's run is made again from the changed record. `change` may refuse
+// (false and its reason). The number made again; 0 with `why`.
+int editHistory(Document& doc, ObjectId id, const std::function<bool(HistoryRecord&, std::string&)>& change, std::string* why = nullptr);
 
 // Card 47C: the record `from` carries put on `to` (a child made again outside history, by a step end hook, keeps its
 // record), with `values` changed where given. False when `from` carries none.

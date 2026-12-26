@@ -6,7 +6,7 @@ kicker: Give it a start and a few rules, and let the form grow
 ---
 
 ::lead
-Some forms are not drawn but grown: a line that keeps getting longer while pushing itself apart, until it winds like coral or the folds of a brain; a line lifted into a rippling wall; a few centre lines on a plane turned into strips folded back and forth, then pushed up into an arched shell; a surface striped at even distances from a few points; a coarse mesh held at a few anchors and stretched into a membrane; a curved roof covered with a few kinds of flat panel. The commands of the Generative tab all work this way: you give the start and the rules, watch it in the view, and press Return to keep what you see.
+Some forms are not drawn but grown: a line that keeps getting longer while pushing itself apart, until it winds like coral or the folds of a brain; a line lifted into a rippling wall; a few centre lines on a plane turned into strips folded back and forth, then pushed up into an arched shell; a surface striped at even distances from a few points; a coarse mesh held at a few anchors and stretched into a membrane; a curved roof covered with a few kinds of flat panel. The commands of the Generative tab all work this way: you give the start and the rules, watch it in the view, and press Enter to keep what you see.
 ::
 
 ::learn In this chapter
@@ -91,7 +91,7 @@ Circle 0,0,0 70
 GrowthRibbon Height=40 WaveAmplitude=12 Wavelength=70 Wave2Amplitude=4 Wavelength2=22
 ```
 
-After starting it, click the circle (or give it) and press Return. `WaveAmplitude` and `Wavelength` are the large wave's size and length, `Wave2...` the small wave on top of it. Where the line bends tightly the waves shrink by themselves, so the top edge does not cross itself.
+After starting it, click the circle (or give it) and press Enter. `WaveAmplitude` and `Wavelength` are the large wave's size and length, `Wave2...` the small wave on top of it. Where the line bends tightly the waves shrink by themselves, so the top edge does not cross itself.
 ::
 
 ::step generative/hero.png
@@ -120,7 +120,7 @@ Line 0,-90,0 0,90,0
 FoldedShell Width=50 Folds=8 Segments=18 Iterations=300
 ```
 
-Select both lines before running it, and press Return to keep the result.
+Select both lines before running it, and press Enter to keep the result.
 
 - the larger the `Force`, the higher it arches; the lower `RidgeStiffness` and `ValleyStiffness`, the more easily it rises;
 - `Supports=Ends` fixes only the strips' free ends to the ground, `Pick` lets you click the supports;
@@ -163,7 +163,7 @@ With `Strips` each strip is a mesh of its own, to select, delete or recolor by i
 ::
 
 ::tip Double-click to edit again
-Double-click any piece of the result to go back to editing it: the starts, spacing and colors are all there, and Return replaces the old set with the new one. It works after the file is saved and opened again too.
+Double-click any piece of the result to go back to editing it: the starts, spacing and colors are all there, and Enter replaces the old set with the new one. It works after the file is saved and opened again too.
 ::
 
 ## Membranes
@@ -171,7 +171,7 @@ Double-click any piece of the result to go back to editing it: the starts, spaci
 ::grid4
 generative/membrane_base.png | The start: a coarse mesh of 8 × 5 faces
 generative/membrane_anchors.png | Four anchors added, two lifted by their arrows
-generative/membrane_tent.png | After Return: one smooth SubD
+generative/membrane_tent.png | After Enter: one smooth SubD
 generative/membrane_holes.png | Edited again: two holes, straighter edges
 ::
 
@@ -196,7 +196,7 @@ Select it and run `Membrane`. Its four corners are anchors already. (A box is he
 - `HoldEdge`: click sections of an outer edge, or of a line inside, to hold them, and again to let them go;
 - `Hole`: a click on a face opens it, `HoleSize` wide; faces next to each other open as one large hole, and with `Take whole flat areas` ticked one click opens a whole flat part, such as the top of a cylinder;
 - `Cut`: a click on an edge between two faces cuts the membrane open; both sides of the cut are open edges then, and can be bridged;
-- `Bridge`: click the sections to join on one edge, then those on the other, and press [[Enter]]: they become one membrane. Holding and bridging both go section by section; with `Take whole edges` ticked a click takes the whole edge. A hole is always taken whole, and the second one bridges at once. Here two meshes, one above the other, have two holes each; bridged, the holes become tubes.
+- `Bridge`: click the sections to join on one edge, then those on the other, and press [[Enter]]: they become one membrane. Holding and bridging both go section by section; with `Take whole edges` ticked a click takes the whole edge. A hole is always taken whole, and the second one bridges at once. Dashed lines show which end goes to which: `Join the Other Way Round` swaps them, and `Bridge rows` sets the rows of faces across. Here two meshes, one above the other, have two holes each; bridged, the holes become tubes.
 
 For a second piece press `Add Another Piece...` and pick a mesh or surface, or just draw a new one: when it is drawn the membrane comes back with the new piece selected, and [[Enter]] takes it in.
 ::
@@ -206,11 +206,11 @@ For a second piece press `Add Another Piece...` and pick a mesh or surface, or j
 ::
 
 ::tip One step back at a time
-While you edit a membrane, Cmd+Z takes back one step, not all of it. The same goes after [[Enter]]: each anchor added or dragged can still be taken back in turn.
+While you edit a membrane, [[Cmd]]+[[Z]] takes back one step, not all of it. The same goes after [[Enter]]: each anchor added or dragged can still be taken back in turn.
 ::
 
 ::tip The anchors stay
-Double-click a finished membrane and its anchors and settings are all there to go on with, also after the file is saved and opened again. A command that would reshape it directly (showing control points, splitting ...) asks first: `Convert` makes it plain geometry, Return leaves it alone.
+Double-click a finished membrane and its anchors and settings are all there to go on with, also after the file is saved and opened again. A command that would reshape it directly (showing control points, splitting ...) asks first: `Convert` makes it plain geometry, Enter leaves it alone.
 ::
 
 ## Flat panels
@@ -259,12 +259,12 @@ From behind: the frame is dark, the pads and clips brown. They are for studying 
 `Panelize` fits every panel to its own cell, so hundreds of panels have hundreds of shapes. Use `FlatPanels` to keep the number of shapes small.
 ::
 
-::tip Live commands and Return
+::tip Live commands and Enter
 The first three keep working and updating the view while they run, and their options can be changed as you watch. [[Enter]] keeps the current result, [[Esc]] keeps nothing. Once kept, the results are ordinary curves, surfaces or SubD.
 ::
 
 ::ai Letting AI do it
-An AI running these through MCP cannot watch the animation, so it gives them a point to stop: `MaxPoints` for `DiffGrowth`, a number of `Iterations` for `FoldedShell`, and then Return to keep the result. The same `Seed` and `MaxPoints` give the same pattern, so it can be made again later.
+An AI running these through MCP cannot watch the animation, so it gives them a point to stop: `MaxPoints` for `DiffGrowth`, a number of `Iterations` for `FoldedShell`, and then Enter to keep the result. The same `Seed` and `MaxPoints` give the same pattern, so it can be made again later.
 ::
 
 ::recap Recap

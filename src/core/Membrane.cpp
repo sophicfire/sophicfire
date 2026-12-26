@@ -777,6 +777,70 @@ std::vector<ON_3dVector> normalsOf(const std::vector<ON_3dPoint>& x, const std::
     return n;
 }
 
+// How far each point of a sheet goes, for a thickness of two, to either side (the user, 2026-12-26: at a tip the lower
+// side came out through the upper). At most points it is the normal (normalsOf). At a point the sheet turns sharply
+// round (a tip an anchor is drawn up to, a leaning one above all) the average of its faces can face away from one of
+// them: moved along it the point of one side goes out through that face of the other. There the direction is the one
+// that faces all its faces as well as can be (the least of its dots with their normals at the point as large as can
+// be), and it is longer, up to twice, so that the wall is not thinner there than elsewhere. Between the two it goes
+// over gradually (a tip being drawn up does not jump).
+std::vector<ON_3dVector> thicknessNormalsOf(const std::vector<ON_3dPoint>& x, const std::vector<std::array<int, 4>>& faces)
+{
+    std::vector<ON_3dVector> n = normalsOf(x, faces);
+    std::vector<std::vector<ON_3dVector>> at(x.size());  // each point's faces' normals there
+    for (const auto& f : faces) {
+        ON_3dVector whole = ON_CrossProduct(x[size_t(f[2])] - x[size_t(f[0])], x[size_t(f[3])] - x[size_t(f[1])]);
+        if (!whole.Unitize()) continue;
+        for (int k = 0; k < 4; ++k) {
+            const int v = f[size_t(k)];
+            if (v == f[size_t((k + 1) % 4)]) continue;  // (a triangle's last point, once)
+            int next = f[size_t((k + 1) % 4)], prev = f[size_t((k + 3) % 4)];
+            if (prev == v) prev = f[size_t((k + 2) % 4)];
+            ON_3dVector c = ON_CrossProduct(x[size_t(next)] - x[size_t(v)], x[size_t(prev)] - x[size_t(v)]);
+            if (!c.Unitize() || c * whole < 0) c = whole;  // (a corner turned in on itself: the face's)
+            at[size_t(v)].push_back(c);
+        }
+    }
+    const double kFull = 0.4, kNone = 0.7, kLongest = 2;
+    for (size_t v = 0; v < x.size(); ++v) {
+        const auto& c = at[v];
+        if (c.size() < 2 || n[v].IsZero()) continue;
+        auto least = [&](const ON_3dVector& d) {
+            double m = 2;
+            for (const auto& a : c) m = std::min(m, d * a);
+            return m;
+        };
+        const double was = least(n[v]);
+        if (was >= kNone) continue;
+        // The best direction lies as near one, two or three of the normals as the others let it: each of those tried.
+        ON_3dVector best = n[v];
+        double bestLeast = was;
+        auto tryOne = [&](ON_3dVector d) {
+            if (!d.Unitize()) return;
+            if (const double m = least(d); m > bestLeast + 1e-12) best = d, bestLeast = m;
+        };
+        for (size_t i = 0; i < c.size(); ++i) {
+            tryOne(c[i]);
+            for (size_t j = i + 1; j < c.size(); ++j) {
+                tryOne(c[i] + c[j]);
+                for (size_t k = j + 1; k < c.size(); ++k) {
+                    // d with d * c[i] = d * c[j] = d * c[k]: across the plane through the three normals' ends.
+                    const ON_3dVector d = ON_CrossProduct(c[j] - c[i], c[k] - c[i]);
+                    tryOne(d), tryOne(-d);
+                }
+            }
+        }
+        if (bestLeast <= was) continue;
+        const double w = std::clamp((kNone - was) / (kNone - kFull), 0.0, 1.0);
+        ON_3dVector d = (1 - w) * n[v] + w * best;
+        if (!d.Unitize()) continue;
+        const double m = least(d);
+        const double longer = m > 1 / kLongest ? 1 / m : kLongest;
+        n[v] = (1 + w * (longer - 1)) * d;
+    }
+    return n;
+}
+
 // The open chain through the open edge a-b of a net, between corners (points of one face) or once round.
 EdgeChain openChain(const std::vector<std::vector<int>>& net, size_t points, int a, int b)
 {
@@ -842,7 +906,7 @@ int pow2(int d)
 
 // ================================================================ the cage
 
-MembraneModel membraneOf(const ON_Geometry& g, int cellsEach, std::string* why)
+MembraneModel membraneOf(const ON_Geometry& g, int cellsEach, std::string* why, size_t most)
 {
     MembraneModel m;
     SubDNet net;
@@ -903,7 +967,7 @@ MembraneModel membraneOf(const ON_Geometry& g, int cellsEach, std::string* why)
         if (why) *why = tr("The object has no faces.");
         return {};
     }
-    if (net.faces.size() > 4000) {
+    if (net.faces.size() > most) {
         if (why) *why = tr("That has %1 faces: start from a coarse one (QuadRemesh makes it coarser).", std::to_string(net.faces.size()));
         return {};
     }
@@ -930,6 +994,160 @@ MembraneModel membraneOf(const ON_Geometry& g, int cellsEach, std::string* why)
         }
     }
     return m;
+}
+
+// The user, 2026-12-26 (second report): a membrane edited with any SubD command and given to Membrane again kept its
+// faces, but its grid was the net itself: twice as fine as the grid it was made on (SubD faces per grid cell 2 became
+// 1), so in the tool it looked divided once more. Where the net still is the old grid's cells of two by two, the grid
+// is found again.
+//
+// In such a net every point is of one of three kinds: a corner of the coarse cage (kept), the middle of a coarse edge,
+// the middle of a coarse face. A face has one corner, one face middle across from it, and two edge middles. From one
+// face's choice (which of its four points is the corner) the kinds follow over the whole piece, face by face: across a
+// face, a corner faces a face middle and an edge middle an edge middle.
+bool membraneCoarser(MembraneModel& m)
+{
+    enum : char { None = -1, Corner = 0, EdgeMid = 1, FaceMid = 2 };
+    const size_t np = m.points.size(), nf = m.faces.size();
+    if (!nf || !m.anchors.empty() || !m.fixedEdges.empty() || !m.holes.empty() || !m.cuts.empty() || !m.seams.empty()) return false;
+    for (const auto& f : m.faces) {
+        if (f[3] == f[2]) return false;  // a three-sided face
+        for (int v : f)
+            if (v < 0 || size_t(v) >= np) return false;
+    }
+    std::map<Key, std::vector<int>> facesOfEdge;
+    std::vector<std::vector<int>> facesOf(np), next(np);
+    for (size_t f = 0; f < nf; ++f)
+        for (int k = 0; k < 4; ++k) {
+            const int a = m.faces[f][size_t(k)], b = m.faces[f][size_t((k + 1) % 4)];
+            if (a == b) return false;
+            auto& fs = facesOfEdge[MembraneModel::key(a, b)];
+            if (fs.empty()) next[size_t(a)].push_back(b), next[size_t(b)].push_back(a);
+            fs.push_back(int(f));
+            if (fs.size() > 2) return false;
+            facesOf[size_t(a)].push_back(int(f));
+        }
+    auto across = [](char k) { return k == Corner ? char(FaceMid) : k == FaceMid ? char(Corner) : char(EdgeMid); };
+    std::vector<char> kind(np, None), tried(np, None);
+    std::vector<char> seen(nf, 0);
+    for (size_t first = 0; first < nf; ++first) {
+        if (seen[first]) continue;
+        // The piece this face is of.
+        std::vector<int> piece{int(first)};
+        seen[first] = 1;
+        for (size_t i = 0; i < piece.size(); ++i)
+            for (int k = 0; k < 4; ++k) {
+                const auto& F = m.faces[size_t(piece[i])];
+                for (int g : facesOfEdge[MembraneModel::key(F[size_t(k)], F[size_t((k + 1) % 4)])])
+                    if (!seen[size_t(g)]) seen[size_t(g)] = 1, piece.push_back(g);
+            }
+        std::vector<int> points;
+        for (int f : piece)
+            for (int v : m.faces[size_t(f)]) points.push_back(v);
+        std::sort(points.begin(), points.end());
+        points.erase(std::unique(points.begin(), points.end()), points.end());
+        int best = -1, bestScore = -1;
+        for (int start = 0; start < 4; ++start) {
+            for (int v : points) tried[size_t(v)] = None;
+            bool ok = true;
+            auto put = [&](int v, char k) {
+                if (tried[size_t(v)] == None) tried[size_t(v)] = k;
+                else if (tried[size_t(v)] != k) ok = false;
+            };
+            const auto& F0 = m.faces[first];
+            put(F0[size_t(start)], Corner), put(F0[size_t((start + 2) % 4)], FaceMid), put(F0[size_t((start + 1) % 4)], EdgeMid), put(F0[size_t((start + 3) % 4)], EdgeMid);
+            // In the order the piece was gathered every face but the first shares an edge with one before it.
+            std::vector<char> done(piece.size(), 0);
+            done[0] = 1;
+            for (bool more = true; more && ok;) {
+                more = false;
+                for (size_t i = 1; i < piece.size() && ok; ++i) {
+                    if (done[i]) continue;
+                    const auto& F = m.faces[size_t(piece[i])];
+                    for (int k = 0; k < 4 && !done[i]; ++k) {
+                        const int a = F[size_t(k)], b = F[size_t((k + 1) % 4)];
+                        if (tried[size_t(a)] == None || tried[size_t(b)] == None) continue;
+                        if ((tried[size_t(a)] == EdgeMid) == (tried[size_t(b)] == EdgeMid)) {
+                            ok = false;
+                            break;
+                        }
+                        put(F[size_t((k + 2) % 4)], across(tried[size_t(a)])), put(F[size_t((k + 3) % 4)], across(tried[size_t(b)]));
+                        done[i] = 1, more = true;
+                    }
+                }
+            }
+            for (size_t i = 0; i < piece.size() && ok; ++i) ok = done[i] != 0;
+            int score = 0;
+            for (size_t i = 0; i < points.size() && ok; ++i) {
+                const size_t v = size_t(points[i]);
+                const size_t faces = facesOf[v].size(), edges = next[v].size();
+                size_t corners = 0;
+                for (int w : next[v]) corners += tried[size_t(w)] == Corner;
+                if (tried[v] == FaceMid) ok = faces == 4 && edges == 4 && corners == 0;
+                else if (tried[v] == EdgeMid) ok = ((faces == 4 && edges == 4) || (faces == 2 && edges == 3)) && corners == 2;
+                else if (tried[v] == Corner) score += (m.tips.count(int(v)) ? 2 : 0) + (i == 0 ? 1 : 0);
+                else ok = false;
+            }
+            if (ok && score > bestScore) best = start, bestScore = score;
+            if (ok && start == best)
+                for (int v : points) kind[size_t(v)] = tried[size_t(v)];
+        }
+        if (best < 0) return false;
+    }
+    // The coarse cage: the corners, and round each face middle its four faces' corners in turn.
+    std::vector<int> to(np, -1);
+    std::vector<ON_3dPoint> points;
+    for (size_t v = 0; v < np; ++v)
+        if (kind[v] == Corner) to[v] = int(points.size()), points.push_back(m.points[v]);
+    std::vector<std::array<int, 4>> faces;
+    for (size_t v = 0; v < np; ++v) {
+        if (kind[v] != FaceMid) continue;
+        struct Quarter {
+            int corner, before, after;  // the face runs corner, before, v, after
+        };
+        std::vector<Quarter> q;
+        for (int f : facesOf[v]) {
+            const auto& F = m.faces[size_t(f)];
+            const int k = int(std::find(F.begin(), F.end(), int(v)) - F.begin());
+            q.push_back({F[size_t((k + 2) % 4)], F[size_t((k + 3) % 4)], F[size_t((k + 1) % 4)]});
+        }
+        std::array<int, 4> c{};
+        size_t at = 0;
+        for (int i = 0; i < 4; ++i) {
+            c[size_t(i)] = to[size_t(q[at].corner)];
+            const auto it = std::find_if(q.begin(), q.end(), [&](const Quarter& x) { return x.after == q[at].before; });
+            if (it == q.end()) return false;  // the faces round it do not all run the same way
+            at = size_t(it - q.begin());
+        }
+        if (at != 0 || std::set<int>(c.begin(), c.end()).size() != 4) return false;
+        faces.push_back(c);
+    }
+    if (faces.empty()) return false;
+    // Where the net has the points the cage will not have (MembraneModel::shape): each against the middle of the cage's
+    // points round it, which is where the cage's first division puts it.
+    std::vector<std::pair<ON_3dPoint, ON_3dPoint>> shape;
+    for (size_t v = 0; v < np; ++v) {
+        if (kind[v] != EdgeMid && kind[v] != FaceMid) continue;
+        ON_3dPoint s = ON_3dPoint::Origin;
+        int k = 0;
+        if (kind[v] == EdgeMid) {
+            for (int w : next[v])
+                if (kind[size_t(w)] == Corner) s += m.points[size_t(w)], ++k;
+        } else {
+            for (int f : facesOf[v]) {
+                const auto& F = m.faces[size_t(f)];
+                const int at = int(std::find(F.begin(), F.end(), int(v)) - F.begin());
+                s += m.points[size_t(F[size_t((at + 2) % 4)])], ++k;
+            }
+        }
+        if (k == (kind[v] == EdgeMid ? 2 : 4)) shape.push_back({s / k, m.points[v]});
+    }
+    m.shape.insert(m.shape.begin(), std::move(shape));  // (found coarser once more: this one's division comes before)
+    std::set<int> tips;
+    for (int v : m.tips)
+        if (v >= 0 && size_t(v) < np && to[size_t(v)] >= 0) tips.insert(to[size_t(v)]);
+    m.points = std::move(points), m.faces = std::move(faces), m.tips = std::move(tips);
+    return true;
 }
 
 // What holds each part of the cage to begin with. A sheet: its corners. Any other shape by its sharp edges and its rims:
@@ -1243,7 +1461,9 @@ struct Prepared {
     std::vector<std::array<int, 4>> faces;
     std::set<Key> cuts, creases;
     std::map<int, double> holes;
-    bool smooth = false, joinHoles = true;
+    bool smooth = false, joinHoles = true, keepShape = false;
+    std::vector<std::vector<std::pair<ON_3dPoint, ON_3dPoint>>> shape;
+    std::set<int> pin;  // keepShape, smooth: the cage's points an anchor is at (they stay where they are as it is divided)
     int density = 0;
     Opened o;
     std::vector<Grid> grids;
@@ -1284,6 +1504,35 @@ void facesOf(const Opened& o, const Grid& g, const std::vector<std::pair<int, in
     }
 }
 
+// MembraneModel::shape: the points a division added are put where the edited net has them (a point is found by where
+// the division put it, to a millionth of the cage's size).
+void placeAsEdited(Grid& fine, size_t old, const std::vector<std::pair<ON_3dPoint, ON_3dPoint>>& shape)
+{
+    ON_BoundingBox box;
+    for (const auto& p : fine.rest) box.Set(p, true);
+    const double cell = std::max(1e-12, 1e-6 * box.Diagonal().Length());
+    auto key = [&](double x, double y, double z) {
+        return std::array<long long, 3>{std::llround(x / cell), std::llround(y / cell), std::llround(z / cell)};
+    };
+    std::map<std::array<long long, 3>, std::vector<size_t>> at;
+    for (size_t k = 0; k < shape.size(); ++k) at[key(shape[k].first.x, shape[k].first.y, shape[k].first.z)].push_back(k);
+    for (size_t i = old; i < fine.rest.size(); ++i) {
+        const ON_3dPoint p = fine.rest[i];
+        const auto c = key(p.x, p.y, p.z);
+        double best = cell;
+        int found = -1;
+        for (long long dx = -1; dx <= 1; ++dx)
+            for (long long dy = -1; dy <= 1; ++dy)
+                for (long long dz = -1; dz <= 1; ++dz) {
+                    const auto it = at.find({c[0] + dx, c[1] + dy, c[2] + dz});
+                    if (it == at.end()) continue;
+                    for (size_t k : it->second)
+                        if (const double d = shape[k].first.DistanceTo(p); d < best) best = d, found = int(k);
+                }
+        if (found >= 0) fine.rest[i] = fine.x[i] = shape[size_t(found)].second;
+    }
+}
+
 std::shared_ptr<const Prepared> prepared(const MembraneModel& m)
 {
     const int density = pow2(m.s.density);
@@ -1291,15 +1540,39 @@ std::shared_ptr<const Prepared> prepared(const MembraneModel& m)
     std::set<Key> creases;
     if (m.smooth)
         for (const auto& [e, d] : m.fixedEdges) creases.insert(e);
-    if (last && last->density == density && last->smooth == m.smooth && last->points == m.points && last->faces == m.faces && last->cuts == m.cuts && last->creases == creases && last->holes == m.holes && last->joinHoles == m.joinHoles) return last;
+    // An edited membrane's anchors hold the net's own points: where the net is divided on smoothly, those stay (the
+    // cloth comes to a point there, as the SubD it was does at a point held sharp), so that nothing is drawn aside.
+    std::set<int> pin;
+    if (m.keepShape && m.smooth)
+        for (const MembraneAnchor& a : m.anchors) {
+            if (a.face < 0 || a.face >= int(m.faces.size())) continue;
+            const bool u0 = a.u < 1e-6, u1 = a.u > 1 - 1e-6, v0 = a.v < 1e-6, v1 = a.v > 1 - 1e-6;
+            if ((u0 || u1) && (v0 || v1)) pin.insert(m.faces[size_t(a.face)][size_t(v0 ? (u0 ? 0 : 1) : (u0 ? 3 : 2))]);
+        }
+    if (last && last->density == density && last->smooth == m.smooth && last->points == m.points && last->faces == m.faces && last->cuts == m.cuts && last->creases == creases && last->holes == m.holes && last->joinHoles == m.joinHoles && last->keepShape == m.keepShape && last->shape == m.shape && last->pin == pin) return last;
     auto made = std::make_shared<Prepared>();
     Prepared& p0 = *made;
-    p0.points = m.points, p0.faces = m.faces, p0.cuts = m.cuts, p0.creases = creases, p0.holes = m.holes, p0.joinHoles = m.joinHoles, p0.smooth = m.smooth, p0.density = density;
+    p0.points = m.points, p0.faces = m.faces, p0.cuts = m.cuts, p0.creases = creases, p0.holes = m.holes, p0.joinHoles = m.joinHoles, p0.smooth = m.smooth, p0.density = density, p0.keepShape = m.keepShape, p0.shape = m.shape, p0.pin = pin;
     p0.o = open(m);
     const Opened& o = p0.o;
     if (!o.pieces.empty()) {
         p0.grids.push_back(first(o));
-        while (p0.grids.back().n < density) p0.grids.push_back(divided(p0.grids.back(), o, m.smooth));
+        // keepShape: down to the net that was given its points are where that net has them (nothing rounded off as a
+        // SubD's division would); from there on a SubD's is divided as a SubD is, the points of `pin` staying.
+        while (p0.grids.back().n < density) {
+            const size_t old = p0.grids.back().rest.size();
+            const size_t division = p0.grids.size() - 1;
+            const bool asGiven = m.keepShape && division < m.shape.size();
+            p0.grids.push_back(divided(p0.grids.back(), o, m.smooth && !asGiven));
+            Grid& fine = p0.grids.back();
+            if (asGiven) {
+                placeAsEdited(fine, old, m.shape[division]);
+            } else if (m.smooth) {
+                const Grid& coarse = p0.grids[p0.grids.size() - 2];
+                for (int v : pin)
+                    if (v >= 0 && size_t(v) < old) fine.rest[size_t(v)] = coarse.rest[size_t(v)];
+            }
+        }
         for (const Grid& g : p0.grids) p0.cloths.push_back(clothOf(g)), p0.parts.push_back(partsOf(g));
         facesOf(o, p0.grids.back(), p0.cloths.back().rim, p0.out);
     }
@@ -1307,6 +1580,11 @@ std::shared_ptr<const Prepared> prepared(const MembraneModel& m)
 }
 
 }  // namespace
+
+std::vector<ON_3dVector> thicknessNormals(const std::vector<ON_3dPoint>& x, const std::vector<std::array<int, 4>>& faces)
+{
+    return thicknessNormalsOf(x, faces);
+}
 
 MembraneShape relaxMembrane(const MembraneModel& m, const MembraneShape* from, bool quick)
 {
@@ -1326,17 +1604,28 @@ MembraneShape relaxMembrane(const MembraneModel& m, const MembraneShape* from, b
         } else if (level == 0) {
             x = g.rest;
         } else {  // the coarser one's, with the points between
-            for (const auto& f : g.from) {
+            const Grid& coarse = net->grids[level - 1];
+            const size_t old = x.size();
+            for (size_t i = 0; i < g.from.size(); ++i) {
+                const auto& f = g.from[i];
                 ON_3dPoint s = ON_3dPoint::Origin;
+                ON_3dVector own = ON_3dVector::ZeroVector;
                 int k = 0;
-                for (; k < 4 && f[size_t(k)] >= 0; ++k) s += x[size_t(f[size_t(k)])];
-                x.push_back(s / std::max(1, k));
+                for (; k < 4 && f[size_t(k)] >= 0; ++k) s += x[size_t(f[size_t(k)])], own += ON_3dVector(coarse.rest[size_t(f[size_t(k)])]);
+                ON_3dPoint p = s / std::max(1, k);
+                // keepShape: as far from the middle of the points round it as the shape that was given has it.
+                if (m.keepShape && k > 0 && old + i < g.rest.size()) p += ON_3dVector(g.rest[old + i]) - own / k;
+                x.push_back(p);
             }
+            // keepShape: and the points there were go as this division moves them in the shape that was given (a SubD's
+            // division draws its points in), so that, nothing pulling, the cloth is that shape at every fineness.
+            if (m.keepShape)
+                for (size_t v = 0; v < old && v < coarse.rest.size(); ++v) x[v] += g.rest[v] - coarse.rest[v];
         }
         hold(m, net->o, g, x, held, out);
         holdLoose(g, net->parts[level], held, x);
         const Cloth& cloth = net->cloths[level];
-        if (level == 0 && !warm) {  // a first guess: as if it had no size of its own
+        if (level == 0 && !warm && !m.keepShape) {  // a first guess: as if it had no size of its own
             MembraneSettings all = m.s;
             all.elasticity = 100, all.neck = 0;
             balance(cloth, net->grids.data(), level + 1, all, held, x, 1, 0, nullptr);
@@ -1345,6 +1634,13 @@ MembraneShape relaxMembrane(const MembraneModel& m, const MembraneShape* from, b
     }
     bend(m, out, held, x);
     out.rest = net->grids.back().rest, out.x = std::move(x), out.held = std::move(held);
+    if (m.keepShape && m.smooth) {  // (MembraneShape::lift)
+        const Grid& given = net->grids[std::min(m.shape.size(), net->grids.size() - 1)];
+        out.liftCells = given.n;
+        out.lift.assign(out.x.size(), ON_3dVector::ZeroVector);
+        for (size_t v = 0; v < given.rest.size() && v < out.lift.size(); ++v) out.lift[v] = given.rest[v] - out.rest[v];
+        out.given = given.n == net->grids.back().n;
+    }
     return out;
 }
 
@@ -1359,6 +1655,10 @@ MembraneShape membraneResult(const MembraneModel& m, const MembraneShape& s, int
     while (level + 1 < net->grids.size() && (net->grids[level].n < density || net->grids[level].rest.size() < need)) ++level;
     if (level + 1 >= net->grids.size()) return s;
     MembraneShape out;
+    if (!s.lift.empty() && net->grids[level].n == s.liftCells) {  // the net that was given: its points go with the cloth's
+        out.lift.assign(s.lift.begin(), s.lift.begin() + std::ptrdiff_t(std::min(net->grids[level].rest.size(), s.lift.size())));
+        out.given = true;
+    }
     facesOf(net->o, net->grids[level], net->cloths[level].rim, out);
     const size_t n = net->grids[level].rest.size();
     auto head = [&](const auto& v) { return std::decay_t<decltype(v)>(v.begin(), v.begin() + std::ptrdiff_t(std::min(n, v.size()))); };
@@ -1382,6 +1682,9 @@ SubDNet membraneNet(const MembraneShape& s, std::vector<int>* to)
 {
     SubDNet net;
     net.pts = s.x;
+    const bool given = s.given && s.lift.size() == s.x.size();
+    if (given)
+        for (size_t v = 0; v < net.pts.size(); ++v) net.pts[v] += s.lift[v];
     for (const auto& f : s.faces) {
         net.faces.push_back({f[0], f[1], f[2]});
         if (f[3] != f[2]) net.faces.back().push_back(f[3]);
@@ -1426,7 +1729,8 @@ SubDNet membraneNet(const MembraneShape& s, std::vector<int>* to)
         }
     // The smooth surface runs inside its net: held points are moved out until it passes through where they are held.
     // (Not the others, in a coarser net either: that turned faces over under a deep hollow of a rim, and was no closer.)
-    for (int round = 0; round < 12; ++round)
+    // (An edited membrane taken again: its net is the one that was given, the cloth already the surface inside it.)
+    for (int round = 0; round < (given ? 0 : 12); ++round)
         for (size_t v = 0; v < n; ++v) {
             if (!s.held[v] || tip[v]) continue;
             if (rim[v].size() == 2) {
@@ -1448,8 +1752,8 @@ ON_Mesh membraneMesh(const MembraneShape& s, double thickness)
 {
     ON_Mesh m;
     const int n = int(s.x.size());
-    const auto normal = normalsOf(s.x, s.faces);
     const bool solid = thickness > 0;
+    const auto normal = solid ? thicknessNormalsOf(s.x, s.faces) : normalsOf(s.x, s.faces);
     for (int side = 0; side < (solid ? 2 : 1); ++side) {
         const double h = solid ? (side ? -0.5 : 0.5) * thickness : 0;
         for (int i = 0; i < n; ++i) m.SetVertex(side * n + i, s.x[size_t(i)] + h * normal[size_t(i)]);
@@ -1485,9 +1789,25 @@ static bool resultNet(const MembraneShape& s, double thickness, SubDNet& net, st
     if (thickness > 0) {
         std::vector<std::array<int, 4>> f;
         for (const auto& F : net.faces) f.push_back({F[0], F[1], F[2], F.size() > 3 ? F[3] : F[2]});
-        const auto normal = normalsOf(net.pts, f);
+        const auto normal = thicknessNormalsOf(net.pts, f);
         for (size_t i = 0; i < net.pts.size(); ++i) net.pts[i] -= thickness / 2 * normal[i];
+        // The rim of each side stays an edge, as the cloth shown in the tool has it (a wall between two sharp edges):
+        // each side's rim then runs as the rim of the membrane without a thickness does, through the places it is held
+        // at, and a tip stays a tip on both sides. Left smooth, the wall was rounded off and the whole rim drew in:
+        // a corner ended 4 to 6 short of its anchor (a sheet 78 wide, Thickness 2), where the tool showed it reach it.
+        std::vector<std::pair<int, int>> rim;
+        for (const auto& [e, uses] : net.edges())
+            if (uses == 1) rim.push_back(e);
+        const std::set<int> tips = net.corners;
+        const int off = int(net.pts.size());  // (offsetNet: the other side's points come after these, in the same order)
         if (!offsetNet(net, thickness, normal, true, why)) return false;
+        std::set<int> onRim;
+        for (const auto& [a, b] : rim) {
+            net.creases.insert(SubDNet::key(a, b)), net.creases.insert(SubDNet::key(a + off, b + off));
+            onRim.insert(a), onRim.insert(b);
+        }
+        for (int v : tips)
+            if (onRim.count(v)) net.creases.insert(SubDNet::key(v, v + off));  // the wall's edge at a tip
     }
     return true;
 }
@@ -1531,7 +1851,7 @@ void keepMembraneLines(GenRecord& r, const ON_Geometry& g, const MembraneShape& 
                 if (to[i] >= 0 && size_t(to[i]) + off < net.pts.size()) sides.back()[i] = net.pts[size_t(to[i]) + off];
         }
     } else {
-        const auto normal = normalsOf(s.x, s.faces);
+        const auto normal = thickness > 0 ? thicknessNormalsOf(s.x, s.faces) : normalsOf(s.x, s.faces);
         for (double h : thickness > 0 ? std::vector<double>{thickness / 2, -thickness / 2} : std::vector<double>{0}) {
             sides.push_back(s.x);
             for (size_t i = 0; i < n; ++i) sides.back()[i] += h * normal[i];
@@ -1771,6 +2091,8 @@ int appendMembrane(MembraneModel& m, const MembraneModel& o)
         m.faces.push_back(f);
     }
     for (auto a : o.anchors) a.face += df, m.anchors.push_back(a);
+    if (m.shape.size() < o.shape.size()) m.shape.resize(o.shape.size());
+    for (size_t k = 0; k < o.shape.size(); ++k) m.shape[k].insert(m.shape[k].end(), o.shape[k].begin(), o.shape[k].end());  // (found by place, not by number)
     for (const auto& [e, d] : o.fixedEdges) m.fixedEdges[{e.first + dp, e.second + dp}] = d;
     for (const auto& [f, h] : o.holes) m.holes[f + df] = h;
     for (const auto& e : o.cuts) m.cuts.insert({e.first + dp, e.second + dp});
@@ -1782,20 +2104,38 @@ int appendMembrane(MembraneModel& m, const MembraneModel& o)
     return dp;
 }
 
-bool bridgeMembrane(MembraneModel& m, const EdgeChain& a, const EdgeChain& b, int rows, std::string* why)
+static bool bridgeOneWay(MembraneModel& m, const EdgeChain& a, const EdgeChain& b, int rows, std::string* why, bool otherWay, bool* twists);
+
+bool bridgeMembrane(MembraneModel& m, const EdgeChain& a, const EdgeChain& b, int rows, std::string* why, bool otherWay, bool* usedOther)
 {
     const std::set<int> A(a.pts.begin(), a.pts.end());
     if (std::any_of(b.pts.begin(), b.pts.end(), [&](int v) { return A.count(v) > 0; })) {
         if (why) *why = tr("The two edges share a point: pick edges that lie apart.");
         return false;
     }
+    // Two edges of one cloth can be joined one way round only: the other gives a cloth with no two sides. The way the
+    // points meet best may be that one (two edges side by side, each running the same way round the cloth).
+    bool twists = false;
+    if (usedOther) *usedOther = otherWay;
+    if (bridgeOneWay(m, a, b, rows, why, otherWay, &twists)) return true;
+    if (!twists) return false;
+    std::string second;
+    if (!bridgeOneWay(m, a, b, rows, &second, !otherWay, &twists)) return false;  // `why`: the first way's
+    if (usedOther) *usedOther = !otherWay;
+    if (why) why->clear();
+    return true;
+}
+
+static bool bridgeOneWay(MembraneModel& m, const EdgeChain& a, const EdgeChain& b, int rows, std::string* why, bool otherWay, bool* twists)
+{
+    *twists = false;
     SubDNet net;
     net.pts = m.points;
     for (const auto& f : m.faces) {
         net.faces.push_back({f[0], f[1], f[2]});
         if (f[3] != f[2]) net.faces.back().push_back(f[3]);
     }
-    const auto made = bridgeChains(net, a, b, rows, why);
+    const auto made = bridgeChains(net, a, b, rows, why, otherWay);
     if (made.empty()) return false;
     // Which way the new faces face: against the cloth's at side a; and the other side's, when it is a separate cloth and
     // faces the other way, is turned over.
@@ -1825,6 +2165,7 @@ bool bridgeMembrane(MembraneModel& m, const EdgeChain& a, const EdgeChain& b, in
         const int side = rootOf(part, b.pts[0]);
         if (side == rootOf(part, a.pts[0])) {
             if (why) *why = tr("That would twist the membrane so that it has no two sides.");
+            *twists = true;
             return false;
         }
         for (size_t f = 0; f < m.faces.size(); ++f) {
@@ -2194,6 +2535,17 @@ GenRecord membraneRecord(const MembraneModel& m)
         r.points.emplace_back();
         for (const auto& v : s.across) r.points.back().push_back(ON_3dPoint(v));
     }
+    if (m.keepShape) {
+        // A list of numbers after the seams' (and before the lines keepMembraneLines adds last): seven for each point,
+        // which division it is of, where that division puts it and where the edited net has it. The lists of points
+        // stay two for each seam: by their count a reader knows where the seams end (a build from before this stops
+        // there too).
+        r.values["keep_shape"] = 1;
+        std::vector<double> list;
+        for (size_t k = 0; k < m.shape.size(); ++k)
+            for (const auto& [from, to] : m.shape[k]) list.insert(list.end(), {double(k), from.x, from.y, from.z, to.x, to.y, to.z});
+        r.numbers.push_back(std::move(list));
+    }
     return r;
 }
 
@@ -2233,6 +2585,17 @@ MembraneModel membraneOfRecord(const GenRecord& r)
             s.across.push_back(v);
         }
         m.seams.push_back(std::move(s));
+    }
+    if (r.value("keep_shape") > 0) {
+        m.keepShape = true;
+        const size_t at = 5 + (r.points.size() - 2) / 2;  // after the seams' lists
+        if (at < n.size() && n[at].size() % 7 == 0)
+            for (size_t i = 0; i + 6 < n[at].size(); i += 7) {
+                const double k = n[at][i];
+                if (!(k >= 0 && k < 16)) continue;
+                if (m.shape.size() <= size_t(k)) m.shape.resize(size_t(k) + 1);
+                m.shape[size_t(k)].push_back({x * ON_3dPoint(n[at][i + 1], n[at][i + 2], n[at][i + 3]), x * ON_3dPoint(n[at][i + 4], n[at][i + 5], n[at][i + 6])});
+            }
     }
     return m;
 }

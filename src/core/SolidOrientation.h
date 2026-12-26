@@ -22,7 +22,16 @@ struct SolidOrientation {
 // The brep's signed volume measured on its display mesh (positive: normals face out); NaN when it has no mesh.
 double signedSolidVolume(const ON_Brep& b);
 // Turns a closed brep whose normals face inward outward (Flip) and marks it as outward. Not a solid: left as it is.
-SolidOrientation orientSolidOutward(ON_Brep& b);
+// `roughly`: which way it faces is all that is asked, so its volume is taken on a coarse mesh (a five hundredth of its
+// size off the surface, 20 degrees), and the volume given back is that rough one. 2026-12-25: the building generator
+// turned every closed piece this way on the display mesh's own precision (0.01 units): a curved wall of 28 m in a
+// model in millimetres took 15 s a wall, a building of eight such walls minutes.
+SolidOrientation orientSolidOutward(ON_Brep& b, bool roughly = false);
+// Whether the brep is a solid marked as having its faces pointing in (the mark Flip leaves on a marked solid, or a
+// file carries). The same answer as `b.IsSolid() && b.SolidOrientation() == -1`, which walks every edge of the brep each
+// time it is asked: asked once per face, that was 196 s of list_faces on a tiled roof of 14,232 faces. This one looks
+// at the mark first and walks the edges only for a brep that carries it.
+bool markedInward(const ON_Brep& b);
 // A sentence for a command's message about the solids it made: " Volume +240 (normals out)." for one, " 3 solids,
 // volumes positive (normals out)." for more; when any came out inward: " 1 came out inside out (volume -240, normals
 // in): turned outward." Empty when none is a solid.

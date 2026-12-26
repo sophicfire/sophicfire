@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Wendong Wang
 # SPDX-License-Identifier: MPL-2.0
 cmake_minimum_required(VERSION 3.24)
-project(DNURBS VERSION 0.4.0 LANGUAGES C CXX)
+project(DNURBS VERSION 0.5.0 LANGUAGES C CXX)
 if(WIN32)
   enable_language(RC)
 endif()
@@ -551,7 +551,7 @@ qt_add_executable(dnurbs MACOSX_BUNDLE
     src/PlaceholderIcon.h src/PlaceholderIcon.cpp
     src/CommandButton.h src/CommandButton.cpp
     src/ViewportWidget.h src/ViewportWidget.cpp
-    src/GlLines.h src/GlLines.cpp
+    src/GlLines.h src/GlLines.cpp src/GlPrograms.h src/GlPrograms.cpp
     src/GlPoints.h src/GlPoints.cpp
     src/GlShaded.h src/GlShaded.cpp
     src/GlSdf.h src/GlSdf.cpp  # card 37C: SDF objects ray-marched
@@ -626,6 +626,7 @@ qt_add_executable(dnurbs MACOSX_BUNDLE
     src/McpLook.h src/McpLook.cpp src/MainWindowMcpLook.cpp  # card 39M2a: what a call changed on screen
     src/McpStructure.h src/McpStructure.cpp  # card 39L: the part structure
     src/McpMesh.h src/McpMesh.cpp  # card 39N: reference_mesh
+    src/McpSculpt.h src/McpSculpt.cpp  # card SCULPT-AI-A: sculpt (docs/commands/sculpt_ai.md)
     src/McpCameraPairs.h src/McpCameraPairs.cpp  # card 39Z: reference_image op=camera pairs=
     src/McpLikeness.h src/McpLikeness.cpp  # card LIKE: docs/commands/likeness.md (check likeness: options, images, pictures)
     src/McpConfig.h src/McpConfig.cpp
@@ -713,6 +714,7 @@ qt_add_executable(dnurbs MACOSX_BUNDLE
     src/NodeHandlesUi.h src/NodeHandlesUi.cpp src/MainWindowNodeHandles.cpp  # card 44D, node handles in the viewports
     src/NodePointPickUi.h src/NodePointPickUi.cpp src/MainWindowNodePointPick.cpp  # card NPICK, Pick Points in the viewports
     src/TraceryHandlesUi.h src/TraceryHandlesUi.cpp src/MainWindowTraceryHandles.cpp  # card 47B, tracery grips in the viewports
+    src/TraceryPanel.h src/TraceryPanel.cpp src/MainWindowTraceryPanel.cpp  # the Tracery panel (tracery.md section 19)
     src/NodeAttributeTable.h src/NodeAttributeTable.cpp  # card 43A, the attribute table
     src/WrapToolRow.h src/WrapToolRow.cpp  # toolbar tab rows that wrap (2026-12-01)
     src/MainWindowPlugins.cpp src/PluginManager.h src/PluginManager.cpp  # batch 23, plugins card
@@ -728,7 +730,8 @@ target_compile_definitions(dnurbs PRIVATE $<$<NOT:$<CONFIG:Release>>:DNURBS_SOUR
 target_sources(dnurbs PRIVATE src/AboutDialog.h src/AboutDialog.cpp)
 set(DNURBS_LEGAL_FILES NOTICE LICENSE third_party/opennurbs/LICENSE assets/fonts/OFL-NotoSansSC.txt
     assets/fonts/OFL-IBMPlexMono.txt assets/app/DNURBS.svg third_party/three/LICENSE third_party/rapier/LICENSE
-    third_party/openskp/LICENSE third_party/miniz/LICENSE)
+    third_party/openskp/LICENSE third_party/miniz/LICENSE third_party/esbuild/LICENSE)
+set_source_files_properties(third_party/esbuild/LICENSE PROPERTIES QT_RESOURCE_ALIAS esbuild-LICENSE.txt)  # card THREE-JS, item 1
 set_source_files_properties(third_party/three/LICENSE PROPERTIES QT_RESOURCE_ALIAS three-LICENSE.txt)  # card THREE-RENDER
 set_source_files_properties(third_party/rapier/LICENSE PROPERTIES QT_RESOURCE_ALIAS rapier-LICENSE.txt)  # card THREE-PHYS
 set_source_files_properties(third_party/openskp/LICENSE PROPERTIES QT_RESOURCE_ALIAS openskp-LICENSE.txt)  # docs/commands/skp.md
@@ -916,6 +919,20 @@ if(APPLE)
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/data/render_window" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/render/render_window"
     COMMENT "Copying three.js, Rapier and the render window's page into Sophicfire.app"
     VERBATIM)
+  # Card THREE-JS, item 1 (third_party/esbuild/README.md): the esbuild program that rewrites newer JavaScript, for this
+  # Mac's kind of processor when it is in the source tree.
+  if(CMAKE_SYSTEM_PROCESSOR MATCHES "arm64|aarch64")
+    set(DNURBS_ESBUILD "${CMAKE_CURRENT_SOURCE_DIR}/third_party/esbuild/darwin-arm64/esbuild")
+  else()
+    set(DNURBS_ESBUILD "${CMAKE_CURRENT_SOURCE_DIR}/third_party/esbuild/darwin-x64/esbuild")
+  endif()
+  if(EXISTS "${DNURBS_ESBUILD}")
+    add_custom_command(TARGET dnurbs POST_BUILD
+      COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/esbuild"
+      COMMAND ${CMAKE_COMMAND} -E copy_if_different "${DNURBS_ESBUILD}" "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/esbuild/esbuild"
+      COMMAND chmod 755 "$<TARGET_BUNDLE_CONTENT_DIR:dnurbs>/Resources/esbuild/esbuild"  # a checkout may not keep the mode
+      COMMENT "Copying esbuild into Sophicfire.app" VERBATIM)
+  endif()
 elseif(WIN32 AND DNURBS_WEBVIEW2_DIR AND EXISTS "${DNURBS_WEBVIEW2_DIR}/build/native/include/WebView2.h")
   # Windows: Microsoft's WebView2 (Edge's engine, in Windows 10 and 11), its loader linked in statically from the SDK
   # (the NuGet package Microsoft.Web.WebView2, unpacked; .github/workflows/windows.yml), and Media Foundation for videos.
@@ -945,7 +962,7 @@ add_custom_command(TARGET dnurbs POST_BUILD
   VERBATIM)
 endif()
 
-add_executable(dnurbs_viewport_tests tests/test_viewport.cpp tests/test_viewport_display_more.cpp tests/test_viewport_print.cpp tests/test_viewport_perf_dwg.cpp src/Language.h src/Language.cpp src/ViewportWidget.h src/ViewportWidget.cpp src/GlLines.h src/GlLines.cpp src/GlPoints.h src/GlPoints.cpp src/GlShaded.h src/GlShaded.cpp src/GlSdf.h src/GlSdf.cpp src/GlPictures.h src/GlPictures.cpp src/CalloutView.h src/CalloutView.cpp)  # CalloutView: card 39I
+add_executable(dnurbs_viewport_tests tests/test_viewport.cpp tests/test_viewport_display_more.cpp tests/test_viewport_print.cpp tests/test_viewport_perf_dwg.cpp src/Language.h src/Language.cpp src/ViewportWidget.h src/ViewportWidget.cpp src/GlLines.h src/GlLines.cpp src/GlPrograms.h src/GlPrograms.cpp src/GlPoints.h src/GlPoints.cpp src/GlShaded.h src/GlShaded.cpp src/GlSdf.h src/GlSdf.cpp src/GlPictures.h src/GlPictures.cpp src/CalloutView.h src/CalloutView.cpp)  # CalloutView: card 39I
 target_include_directories(dnurbs_viewport_tests PRIVATE src)
 target_link_libraries(dnurbs_viewport_tests PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,dnurbs_core>" Qt6::Widgets Qt6::OpenGL Qt6::OpenGLWidgets)
 add_test(NAME viewport COMMAND dnurbs_viewport_tests)
@@ -983,6 +1000,8 @@ qt_add_resources(dnurbs_panel_tests command_panels_panel PREFIX / BASE data FILE
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_history_actions_71d.cpp)
 # Batch 18, differential_growth card: the DiffGrowth panel (tests/panel/test_growth_panel.cpp).
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_growth_panel.cpp src/GrowthPanel.h src/GrowthPanel.cpp)
+# The Tracery panel (docs/commands/tracery.md section 19; tests/panel/test_tracery_panel.cpp).
+target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_tracery_panel.cpp src/TraceryPanel.h src/TraceryPanel.cpp)
 # Card THREE-MAT2: the Materials panel (tests/panel/test_materials_panel.cpp).
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_materials_panel.cpp src/MaterialsPanel.h src/MaterialsPanel.cpp)
 # Card THREE-SHOW: the render window's Presentation list (tests/panel/test_render_show_panel.cpp).
@@ -1001,6 +1020,7 @@ target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_scripting_panels.cpp 
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_node_canvas_bench_40b.cpp)  # card 40B: the canvas's frame time (DNURBS_CANVAS_BENCH)
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_node_canvas_lod_40h.cpp)  # card 40H: detail by zoom, the kept look
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_node_drag_nodedrag.cpp)  # card NODEDRAG: a value dragged, coalesced passes
+target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_node_preview_nodeopt.cpp)  # card NODEOPT: a previewed node's display meshes asked for on the computing thread
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_node_ai_nodeai.cpp)  # card NODEAI: a node added with a name, one undo step
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_node_timing_40i.cpp)  # card 40I: the timing heat map, the slowest
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_node_find_40j.cpp)  # card 40J: find nodes, the problems list
@@ -1089,8 +1109,18 @@ add_test(NAME spdx COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/license/check_spdx.
 # Card PROV: and the copyright line right above it (tools/license/add_copyright.py adds it), the icons included.
 add_test(NAME copyright COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/license/add_copyright.py --check)
 add_test(NAME i18n_plain COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/i18n/check_disambiguated.py)  # 修正 2026-11-24: the Standard tab showed 推
+# 2026-12-26: every wrapped text has a translation (800 had been marked as gone from the sources, and read English).
+add_test(NAME i18n_translated COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/i18n/check_untranslated.py --translations)
+# 2026-12-24: no type is defined differently under one name in two files (the linker keeps one copy of its
+# destructor and the like and uses it for both; docs/commands/same_named_types.md).
+add_test(NAME same_named_types COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/source_checks/same_named_types.py)
 # docs/commands/mcp.md: DNURBS --mcp speaks MCP (handshake, tools, no window reachable).
 add_test(NAME mcp COMMAND python3 ${CMAKE_SOURCE_DIR}/tests/mcp/test_mcp_handshake.py $<TARGET_FILE:dnurbs>)
+# 2026-12-23: a command longer than the bridge waits does not shift the answers after it.
+add_test(NAME mcp_late_answer COMMAND python3 ${CMAKE_SOURCE_DIR}/tests/mcp/test_mcp_late_answer.py $<TARGET_FILE:dnurbs>)
+add_test(NAME mcp_headless_watch COMMAND python3 ${CMAKE_SOURCE_DIR}/tests/mcp/test_mcp_headless_watch.py $<TARGET_FILE:dnurbs>)
+# 2026-12-23 (docs/commands/mcp_tool_list.md): long answers are made to fit an AI client's context.
+add_test(NAME mcp_answers_fit COMMAND python3 ${CMAKE_SOURCE_DIR}/tests/mcp/test_mcp_answers_fit.py $<TARGET_FILE:dnurbs>)
 # Card 60D (docs/commands/batch60_ai_reliability.md): --headless (src/MainWindowHeadless.cpp); the handshake again through
 # `--mcp --headless`, which starts a Sophicfire with no window of its own and works it.
 target_sources(dnurbs PRIVATE src/MainWindowHeadless.cpp)
@@ -1115,7 +1145,7 @@ target_link_libraries(dnurbs PRIVATE Qt6::GuiPrivate)
 file(GLOB DNURBS_CODE_SOURCES CONFIGURE_DEPENDS src/code/*.cpp src/code/*.h)
 target_sources(dnurbs PRIVATE ${DNURBS_CODE_SOURCES} src/MainWindowMcpCode.cpp src/McpCode.h src/McpCode.cpp src/MainWindowCreative.cpp src/CodeEditorApi.cpp)  # 39E: Script Editor JavaScript; 40A: the dn. list
 target_link_libraries(dnurbs PRIVATE Qt6::Qml)
-add_executable(dnurbs_code_tests tests/code/test_code.cpp tests/code/test_creative.cpp tests/code/test_script_nodes_40a.cpp tests/code/test_script_bench_40a.cpp tests/code/test_node_bench_40b.cpp tests/code/test_node_examples_40e.cpp tests/code/test_js_kind_41a.cpp tests/code/test_generators.cpp tests/code/test_genslider.cpp tests/code/test_three.cpp tests/code/test_three2.cpp tests/code/test_walk.cpp tests/code/test_show.cpp ${DNURBS_CODE_SOURCES})  # THREE-SHOW: a stop's timing; THREE-PLAY: the walker; THREE-JS2: NURBS, add-ons, fonts, files; THREE-JS: three.js in scripts; CODEGEN: code generators; GENSLIDER: their sliders; 41A: JavaScript kinds; 39E: test_creative; 40A: script nodes; 40B: node benchmark driver; 40E: node examples
+add_executable(dnurbs_code_tests tests/code/test_code.cpp tests/code/test_transpile.cpp tests/code/test_three3.cpp tests/code/test_script_render.cpp tests/code/test_creative.cpp tests/code/test_script_nodes_40a.cpp tests/code/test_script_bench_40a.cpp tests/code/test_node_bench_40b.cpp tests/code/test_node_examples_40e.cpp tests/code/test_js_kind_41a.cpp tests/code/test_generators.cpp tests/code/test_genslider.cpp tests/code/test_three.cpp tests/code/test_three2.cpp tests/code/test_walk.cpp tests/code/test_show.cpp ${DNURBS_CODE_SOURCES})  # THREE-SHOW: a stop's timing; THREE-PLAY: the walker; THREE-JS2: NURBS, add-ons, fonts, files; THREE-JS: three.js in scripts; CODEGEN: code generators; GENSLIDER: their sliders; 41A: JavaScript kinds; 39E: test_creative; 40A: script nodes; 40B: node benchmark driver; 40E: node examples
 target_link_libraries(dnurbs_code_tests PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,dnurbs_core>" Qt6::Core Qt6::Gui Qt6::Qml)  # THREE-JS2: Gui for dn.three.font
 target_compile_definitions(dnurbs_code_tests PRIVATE DNURBS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}" DNURBS_BINARY_DIR="${CMAKE_CURRENT_BINARY_DIR}")
 add_dependencies(dnurbs_code_tests sf_environment)  # card 40E: the Environment example
@@ -1137,14 +1167,31 @@ if(DNURBS_WITH_OCCT AND OpenCASCADE_FOUND AND OpenCASCADE_VERSION VERSION_GREATE
   message(STATUS "OCCT ${OpenCASCADE_VERSION} found: building dnurbs_occt, dnurbs_occt_tests, dnurbs_occt_compare")
   set(DNURBS_OCCT_LIBS TKernel TKMath TKG2d TKG3d TKGeomBase TKBRep TKGeomAlgo TKTopAlgo TKPrim TKShHealing TKBO TKBool
       TKFillet TKOffset)
+  # Card STEP-IGES (docs/commands/step_iges.md): OCCT's STEP and IGES readers and writers with names, colours and layers.
+  # These libraries load OCCT's display libraries (TKV3d, TKService), which in OCCT's ready-made Windows package want
+  # FreeImage, FFmpeg, OpenVR ...: the Windows build compiles OCCT without those (.github/workflows/windows.yml). With an
+  # OCCT that lacks these libraries turn it off: Import and Export of .step / .igs then say the build cannot.
+  option(DNURBS_CAD_EXCHANGE "STEP and IGES read and write through OCCT (card STEP-IGES)" ON)
+  set(DNURBS_OCCT_LOADED_LIBS)
+  if(DNURBS_CAD_EXCHANGE)
+    list(APPEND DNURBS_OCCT_LIBS TKDE TKXSBase TKDESTEP TKDEIGES TKXCAF TKLCAF TKCDF)
+    # Libraries of OCCT that the ones above load themselves (TKDESTEP and TKDEIGES are built against OCCT's whole
+    # document framework): not linked by name, but packed into the app with the rest so that one set of OCCT is
+    # loaded, not two.
+    set(DNURBS_OCCT_LOADED_LIBS TKCAF TKVCAF TKV3d TKService TKMesh TKHLR)
+  endif()
   add_library(dnurbs_occt STATIC src/occt/OcctConvert.h src/occt/OcctConvert.cpp src/occt/OcctFillet.h src/occt/OcctFillet.cpp
               src/occt/OcctMoveFace.h src/occt/OcctMoveFace.cpp  # batch 19: MoveFace on curved solids
               src/occt/OcctStretch.h src/occt/OcctStretch.cpp  # batch 25: direct_pick_drag.md
               src/occt/OcctFaceOps.h src/occt/OcctFaceOps.cpp  # batch 25B: DraftFace, Thicken
-              src/occt/OcctRemoveFeature.h src/occt/OcctRemoveFeature.cpp)  # batch 25C: RemoveFeature
+              src/occt/OcctRemoveFeature.h src/occt/OcctRemoveFeature.cpp  # batch 25C: RemoveFeature
+              src/occt/OcctExchange.h src/occt/OcctExchange.cpp)  # card STEP-IGES: STEP and IGES files
   target_include_directories(dnurbs_occt PUBLIC src)
   target_include_directories(dnurbs_occt SYSTEM PUBLIC ${OpenCASCADE_INCLUDE_DIR})
   target_link_libraries(dnurbs_occt PUBLIC opennurbsStatic ${DNURBS_OCCT_LIBS})
+  if(NOT DNURBS_CAD_EXCHANGE)
+    target_compile_definitions(dnurbs_occt PRIVATE DNURBS_NO_CAD_EXCHANGE=1)  # OcctExchange.cpp: installs nothing
+  endif()
   target_compile_options(dnurbs_occt PRIVATE ${DNURBS_WARNINGS})
   add_executable(dnurbs_occt_tests tests/occt/test_occt_convert.cpp tests/occt/test_occt_fillet.cpp tests/occt/test_occt_fillet_variable.cpp tests/occt/test_occt_move_face.cpp
                  tests/occt/test_occt_direct_edit.cpp
@@ -1170,6 +1217,7 @@ if(DNURBS_WITH_OCCT AND OpenCASCADE_FOUND AND OpenCASCADE_VERSION VERSION_GREATE
                  tests/occt/test_occt_leftovers_75f.cpp  # card 75F (F07): the Fillet modifier on a twisted shape
                  tests/occt/test_occt_sdfconv.cpp  # card SDF-CONV: SDFToNURBS with the blends filled
                  tests/occt/test_occt_hs_nodes.cpp  # card HSNODE: the hard-surface node kinds with OCCT
+                 $<$<BOOL:${DNURBS_CAD_EXCHANGE}>:tests/occt/test_occt_exchange.cpp>  # card STEP-IGES: STEP and IGES files there and back
                  tests/test_command_guides.cpp  # batch 26B: the guides' examples with OCCT, as in the app
                  tests/test_cut_wire.cpp  # card CUTWIRE: cut shapes drawn right, with OCCT's Boolean as in the app
                  tests/test_form_fix.cpp  # card FORMFIX: the merged bases and crossing grooves, with OCCT as in the app
@@ -1199,7 +1247,7 @@ if(DNURBS_WITH_OCCT AND OpenCASCADE_FOUND AND OpenCASCADE_VERSION VERSION_GREATE
     HINTS /opt/homebrew/opt/opencascade/share/doc/opencascade /usr/local/opt/opencascade/share/doc/opencascade
           ${OpenCASCADE_INSTALL_PREFIX}/share/doc/opencascade)
   if(DNURBS_TBB_LIB_DIR AND DNURBS_OCCT_DOC_DIR)
-    string(REPLACE ";" "," occt_libs_arg "${DNURBS_OCCT_LIBS}")
+    string(REPLACE ";" "," occt_libs_arg "${DNURBS_OCCT_LIBS};${DNURBS_OCCT_LOADED_LIBS}")
     add_custom_command(TARGET dnurbs POST_BUILD
       COMMAND ${CMAKE_COMMAND} -DAPP=$<TARGET_BUNDLE_DIR:dnurbs> -DOCCT_LIB_DIR=${OpenCASCADE_LIBRARY_DIR}
               -DOCCT_DOC_DIR=${DNURBS_OCCT_DOC_DIR} -DTBB_LIB_DIR=${DNURBS_TBB_LIB_DIR} "-DLIBS=${occt_libs_arg}"

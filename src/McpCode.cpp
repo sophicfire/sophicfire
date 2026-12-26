@@ -39,14 +39,15 @@ const char* const kInstructions =
     "makes real curves, surfaces and solids. describe_script_api name=creative, get_guide topic=creative. three.js (card "
     "THREE-JS): every script has the global THREE (three.js r187's geometry, maths, curves and shapes: TorusKnotGeometry, "
     "LatheGeometry, ExtrudeGeometry with holes and bevels, TubeGeometry along a CatmullRomCurve3, Mesh / Group transforms; "
-    "no renderer, textures or DOM); dn.addThree(meshOrGroupOrGeometry, {yUp, scale, name, layer, color}) lands it in the "
+    "no renderer, textures or DOM: those are the render window's, asked from the script with dn.render.open / .scene / .material "
+    "/ .environment / .camera / .play, done after the script, their answers in this one's); dn.addThree(meshOrGroupOrGeometry, {yUp, scale, name, layer, color}) lands it in the "
     "model, three.js's Y-up turned to Z-up by default, one three.js unit one model unit: by default (as: 'auto', card "
     "THREE-JS2) Box, RoundedBox, Sphere, Cylinder, Cone, Torus, Lathe, Extrude / Text (holes, bevels), Shape, Tube become "
-    "exact NURBS solids and surfaces, other geometry (TorusKnot, polyhedra, Parametric) meshes; as: 'mesh' makes "
+    "exact NURBS solids and surfaces, TorusKnot and ParametricGeometry rebuilt the way they are generated (a circle swept along the knot, a surface through the function's points) with the deviation measured, polyhedra as flat-faced solids, hand-edited geometry meshes (as: 'rebuild' remakes those from their triangles); as: 'mesh' makes "
     "every Mesh a mesh, and dn.addThree(curve) makes curves (CatmullRomCurve3, Bezier, Path, Shape, "
     "NURBSCurve) exactly. Add-ons: dn.three.addon('loaders/SVGLoader'), TextGeometry with dn.three.font('Helvetica'), "
     "NURBSSurface, OBJ / STL / PLY loaders; dn.readText(path) only at Full permission. The engine takes "
-    "ES2016 syntax (no async, object spread, class fields). describe_script_api name=three, get_guide topic=threejs.";
+    "Newer syntax (class fields, object spread, ?., ?\?=, async) is rewritten to ES2016 before it runs; errors keep the script's own lines. describe_script_api name=three, get_guide topic=threejs.";
 
 QJsonArray tools()
 {
@@ -62,7 +63,7 @@ QJsonArray tools()
              "...inputs) any command, dn.intent({...}), dn.nodes({...}), dn.check({...}). Each returns {id, ids, made, changed, "
              "removed}. p5-style sketches work too (noise, random, circle, beginShape ... extrude, pipe: describe_script_api name=creative). "
              "three.js geometry too: THREE.TorusKnotGeometry, LatheGeometry, ExtrudeGeometry, TubeGeometry ..., then dn.addThree(mesh) "
-             "makes exact NURBS where the geometry has an exact form, meshes elsewhere ({as: 'mesh'} for meshes) (Y-up turned to Z-up; add-ons with dn.three.addon; describe_script_api name=three). "
+             "makes exact NURBS where the geometry has an exact form, rebuilds a torus knot or a ParametricGeometry the way it is generated (parts[i].deviation says how near), meshes elsewhere ({as: 'mesh'} for meshes, {as: 'rebuild'} to remake a mesh from its triangles) (Y-up turned to Z-up; add-ons with dn.three.addon; describe_script_api name=three). "
              "The answer lists the objects made, changed and removed (kind, size, closed), what the script returned "
              "and printed, or the error with its line (then everything is taken back). Sandboxed (no network or programs; files "
              "only read, with dn.readText / readBytes at Full permission), a time limit (seconds, default 30, at most 120). Modeling permission, no confirmation (generator=NAME keeps it as a re-runnable code generator: Full). Example: "

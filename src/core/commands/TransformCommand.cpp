@@ -352,7 +352,8 @@ std::string applyTransform(Document& doc, const std::vector<ObjectId>& objects, 
                 made.push_back({id, c});
             }
         } else {
-            doc.replace(id, *g, pointsOnly ? nullptr : &xf);  // the object's frame follows it
+            // The object's frame follows it. Refused (the result is not valid): said, where it was dropped without a word.
+            if (!doc.replace(id, *g, pointsOnly ? nullptr : &xf)) problem = tr("Some objects were left as they are: transformed so, they would not be valid.");
         }
     }
     doc.copyGroups(made);

@@ -1,0 +1,9 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Line brush: a thin sharp groove scored straight across a clay slab seen from above, a stylus at its end -->
+  <path d="M2.5 9 H21.5 V21.5 H2.5 Z" fill="#C77A4E" stroke="#2B2F36" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M4.5 15.2 H17" fill="none" stroke="#2B2F36" stroke-width="2.2" stroke-linecap="butt"/>
+  <path d="M4.5 15.2 H17" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="butt"/>
+  <path d="M17 15.2 L19 9.5 L21.6 3 L19.4 2.2 L17.4 8.9 Z" fill="#FFFFFF" stroke="#2B2F36" stroke-width="1.15" stroke-linejoin="round"/>
+</svg>

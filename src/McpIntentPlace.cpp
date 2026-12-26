@@ -1295,7 +1295,7 @@ QJsonObject intentTool()
     idOne["description"] = QStringLiteral("The object (id or name): the one placed, moved, or the solid whose holes are respaced.");
     QJsonObject props{
         {"op", QJsonObject{{"type", "string"}, {"enum", QJsonArray::fromStringList(opNames())},
-                           {"description", QStringLiteral("Which intent; describe_tool intent lists each with its arguments and an example.")}}},
+                           {"description", QStringLiteral("Which intent; describe_tool intent lists each with its arguments; describe_tool name=intent op=NAME gives one in full with an example.")}}},
         {"dry_run", prop("boolean", QStringLiteral("true: done on a copy and answered; the model stays as it was."))},
         {"id", idOne},
         {"ids", ids},
@@ -1333,7 +1333,7 @@ QJsonObject intentTool()
                             "CopyHole, MoveHole, Boss ...), shown in its history marked [AI], as ONE undo step; a step that fails takes it "
                             "all back. The answer lists the new and changed objects, what was measured after, and the commands it ran (run "
                             "them yourself to do it differently). dry_run=true answers the same on a copy and leaves the model as it was. "
-                            "describe_tool intent lists every op with its arguments and an example. Modeling permission.")},
+                            "describe_tool intent lists every op with its arguments; describe_tool name=intent op=NAME gives one in full with an example. Modeling permission.")},
             {"inputSchema", QJsonObject{{"type", "object"}, {"properties", props}, {"required", QJsonArray{"op"}}}}};
 }
 
@@ -1344,7 +1344,7 @@ const char* const kIntentInstructions =
     "side=left / op=distribute spacing=10; op=pattern (objects, or feature={\"id\": 1, \"feature\": 0} a hole or boss) "
     "linear={count, spacing, direction} or polar={count, centre, axis}; op=respace id=1 feature=4 spacing=25 (a row of "
     "holes); op=mirror plane=\"x\" about=ID. Each is ONE undo step, dry_run=true previews it, and the answer lists the "
-    "commands it ran. describe_tool intent shows every op with an example.";
+    "commands it ran. describe_tool intent lists every op; describe_tool name=intent op=NAME shows one with an example.";
 
 QJsonArray intentOpsDescribed()
 {
@@ -1368,13 +1368,13 @@ QString intentArgumentsError(const QJsonObject& a)
     const QString name = a.value(QStringLiteral("op")).toString();
     const Op* o = opNamed(name);
     if (!o)
-        return QStringLiteral("error: intent needs op=, one of %1 (describe_tool intent shows each with an example). Nothing was done.")
+        return QStringLiteral("error: intent needs op=, one of %1 (describe_tool intent lists them; describe_tool name=intent op=NAME shows one with an example). Nothing was done.")
             .arg(opNames().join(QStringLiteral(", ")));
     QStringList unknown;
     for (auto it = a.begin(); it != a.end(); ++it)
         if (it.key() != u"op" && it.key() != u"dry_run" && !o->args.contains(it.key())) unknown << it.key();
     if (!unknown.isEmpty())
-        return QStringLiteral("error: intent op=%1 does not know %2 %3 (its arguments: %4, dry_run; describe_tool intent shows an example). Nothing was done.")
+        return QStringLiteral("error: intent op=%1 does not know %2 %3 (its arguments: %4, dry_run; describe_tool name=intent op=%1 shows them with an example). Nothing was done.")
             .arg(name, unknown.size() == 1 ? QStringLiteral("the argument") : QStringLiteral("the arguments"), unknown.join(QStringLiteral(", ")),
                  o->args.join(QStringLiteral(", ")));
     return {};

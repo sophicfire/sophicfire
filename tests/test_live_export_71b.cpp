@@ -538,6 +538,39 @@ TEST(live_71b_7_command)
     dn::forgetLiveExport(&s.doc);
 }
 
+// The line as the command line and an AI client give it (every Name=Value held, Folder too): the options after Folder=
+// are used, in any order; a wrong one leaves it off.
+TEST(live_71b_7b_options_after_folder)
+{
+    Scene s(10);
+    std::string said;
+    dn::CommandRunner run{s.doc};
+    run.onMessage([&](const std::string& m) { said += m + "\n"; });
+    const std::string dir = folder("held");
+    dn::LiveExport& live = dn::liveExportOf(s.doc);
+    s.doc.setSelection({s.ids[0]});
+    using Held = std::vector<std::pair<std::string, std::string>>;
+    for (const Held& held : {Held{{"Folder", dir}, {"Format", "Gltf"}, {"Scope", "All"}}, Held{{"Scope", "All"}, {"Folder", dir}, {"Format", "Gltf"}},
+                             Held{{"Format", "Gltf"}, {"Scope", "All"}, {"Folder", dir}}}) {
+        run.start("LiveExport", "Off Format=Usd");
+        run.start("LiveExport", "Folder=" + dir + " Format=Usd Scope=Selected");  // what is remembered: the opposite
+        run.start("LiveExport", "Off");
+        said.clear();
+        run.holdOptions(held);
+        run.start("LiveExport");
+        CHECK(!run.active() && live.on() && !live.settings().usd && live.objects() == 10);
+        CHECK(said.find("not used") == std::string::npos);
+        run.start("LiveExport", "Off");
+    }
+    run.holdOptions({{"Folder", dir}, {"Format", "Obj"}, {"Scope", "All"}});
+    run.start("LiveExport");
+    CHECK(!live.on());
+    run.input(dn::Input::escape());
+    run.start("LiveExport", "Folder=" + dir + " Format=Usd Scope=Selected");
+    run.start("LiveExport", "Off");
+    dn::forgetLiveExport(&s.doc);
+}
+
 // Timings (RelWithDebInfo): turning on, and one edit's round, for 50 and 500 objects.
 TEST(live_71b_8_timings)
 {

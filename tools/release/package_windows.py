@@ -60,6 +60,13 @@ def main():
                       ('tidewater', os.path.join(ROOT, 'third_party', 'tidewater')),
                       ('render_window', os.path.join(ROOT, 'data', 'render_window'))):
         shutil.copytree(src, os.path.join(render, name))
+    # esbuild (card THREE-JS, item 1): rewrites newer JavaScript, beside the program (code/CodeTranspile.cpp, esbuildPath).
+    esbuild = os.path.join(ROOT, 'third_party', 'esbuild', 'win32-x64', 'esbuild.exe')
+    sha = hashlib.sha256(open(esbuild, 'rb').read()).hexdigest()
+    if sha not in open(os.path.join(ROOT, 'third_party', 'esbuild', 'README.md'), encoding='utf-8').read():
+        sys.exit('package_windows.py: esbuild.exe is not the one its README.md records: ' + sha)
+    os.makedirs(os.path.join(app, 'esbuild'))
+    shutil.copy2(esbuild, os.path.join(app, 'esbuild'))
 
     # Qt: its own tool; then out with the plug-ins Sophicfire does not use.
     subprocess.run([os.path.join(a.qt, 'bin', 'windeployqt.exe'), '--release', '--no-compiler-runtime', '--no-system-d3d-compiler',
@@ -118,6 +125,8 @@ def main():
     if not tbb:
         sys.exit("package_windows.py: no licence of oneTBB's")
     shutil.copy2(tbb[0], os.path.join(third, 'oneTBB', 'LICENSE.txt'))
+    os.makedirs(os.path.join(third, 'esbuild'))
+    shutil.copy2(os.path.join(ROOT, 'third_party', 'esbuild', 'LICENSE'), os.path.join(third, 'esbuild', 'LICENSE.txt'))
     if 'jemalloc.dll' in have:
         if not a.jemalloc_licence or 'jemalloc' not in open(a.jemalloc_licence, encoding='utf-8').read():
             sys.exit("package_windows.py: jemalloc.dll is used and OCCT's package holds no licence of it: give --jemalloc-licence")
@@ -142,7 +151,8 @@ def main():
         if not lic:
             unknown.append(rel)
         lines.append('%s: %s' % (rel, lic))
-    lines += ['', 'OCCT 7.9.3 source: https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V7_9_3',
+    lines += ['', 'esbuild/esbuild.exe: esbuild 0.21.5, MIT; unmodified, run as a process of its own (https://github.com/evanw/esbuild)',
+              '', 'OCCT 7.9.3 source: https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V7_9_3',
               'oneTBB source: https://github.com/uxlfoundation/oneTBB/releases', 'jemalloc source: https://github.com/jemalloc/jemalloc/releases']
     open(os.path.join(third, 'BUNDLED.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     if unknown:

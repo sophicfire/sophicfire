@@ -144,7 +144,9 @@ TEST(boolean_not_meeting)
     CHECK(i.error.empty() && i.breps.empty());
     CHECK(solidOf(dn::booleanSolids(*a, *in, dn::BooleanOp::Union, kTol), 1000, "contained union"));
     CHECK(solidOf(dn::booleanSolids(*a, *in, dn::BooleanOp::Intersection, kTol), 8, "contained intersection"));
-    CHECK(!dn::booleanSolids(*a, *in, dn::BooleanOp::Difference, kTol).error.empty());
+    // 2026-12-25 (card HARD, 12_void_inside): the contained box taken out leaves a hollow (it was refused before).
+    CHECK(solidOf(dn::booleanSolids(*a, *in, dn::BooleanOp::Difference, kTol), 992, "contained difference: a hollow"));
+    CHECK(dn::booleanSolids(*a, *in, dn::BooleanOp::Difference, kTol).meet);
 }
 
 TEST(boolean_quick)

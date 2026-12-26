@@ -177,7 +177,8 @@ function shapeSpec(shape) {
 function specOf(g, o) {
   var p = g.parameters || {}, t = g.type;
   var pos = g.getAttribute ? g.getAttribute('position') : null;
-  if (pos && pos.version !== (g.__dnVersion || 0))
+  // (RoundedBoxGeometry moves its own box's vertices after the box set them: only its version says anything.)
+  if (pos && (pos.version !== (g.__dnVersion || 0) || (t !== 'RoundedBoxGeometry' && g.__dnAsMade && !g.__dnAsMade())))
     return { why: 'its vertices were changed after it was made (only its own parameters, moves, turns and scales can be followed)' };
   function deg(x, d) { return x === undefined ? d : x; }
   switch (t) {
@@ -245,10 +246,86 @@ function specOf(g, o) {
     return { spec: { type: 'tube', path: pa.spec, r: deg(p.radius, 1), closedFlag: !!p.closed }, exact: pa.exact, note: pa.note };
   }
   }
-  if (t === 'TorusKnotGeometry') return { why: 'a torus knot has no exact NURBS form' };
-  if (/hedronGeometry$/.test(t || '')) return { why: 'a polyhedron: kept as a mesh (its faces are flat already)' };
-  if (t === 'ParametricGeometry') return { why: 'a ParametricGeometry\'s function cannot be read (give dn.addThree the NURBSSurface itself)' };
+  // Roadmap item 10: forms with no exact NURBS are made again the way they are generated, and measured against
+  // three.js's own points (spec.check): a rebuild within the model's tolerance counts as made.
+  if (t === 'CapsuleGeometry') {
+    // Half a circle, a line, half a circle, turned round the axis: exact.
+    var cr = deg(p.radius, 1), ch = deg(p.height === undefined ? p.length : p.height, 1), prof2 = new T.Path();
+    if (!(cr > 0) || !(ch >= 0)) return { why: 'a capsule with no radius' };
+    prof2.absarc(0, -ch / 2, cr, -Math.PI / 2, 0, false);
+    prof2.absarc(0, ch / 2, cr, 0, Math.PI / 2, false);
+    var cp = curveSpec(prof2, false);
+    if (!cp.spec) return { why: 'profile: ' + cp.why };
+    return { spec: { type: 'lathe', ps: 0, pl: 2 * Math.PI, profile: cp.spec }, exact: cp.exact };
+  }
+  if (t === 'TorusKnotGeometry') {
+    // three.js makes it as rings of radius `tube` round the knot's curve: a circle swept along that curve.
+    var kr = deg(p.radius, 1), kt = deg(p.tube, 0.4), kp = deg(p.p, 2), kq = deg(p.q, 3);
+    var gcd = function (a, b) { return b ? gcd(b, a % b) : a; };
+    if (!(kr > 0) || !(kt > 0)) return { why: 'a torus knot with no radius or no tube' };
+    if (kp !== Math.round(kp) || kq !== Math.round(kq) || kp < 1 || kq < 1 || gcd(kp, kq) !== 1)
+      return { why: 'a torus knot whose p and q are not whole numbers without a common factor (its curve runs over itself): kept as a mesh' };
+    var kn = Math.max(128, Math.min(2048, 64 * (kp + kq))), kpts = [];
+    for (var ki = 0; ki < kn; ki++) {
+      var ku = ki / kn * kp * 2 * Math.PI, kcs = Math.cos(kq / kp * ku);
+      kpts.push(kr * (2 + kcs) * 0.5 * Math.cos(ku), kr * (2 + kcs) * Math.sin(ku) * 0.5, kr * Math.sin(kq / kp * ku) * 0.5);
+    }
+    return { spec: { type: 'tube', path: { k: 'fit', p: kpts, closed: true }, r: kt, check: sampled(pos, 400), checkOf: 'three.js\'s vertices',
+                     rebuilt: 'rebuilt as a circle of radius ' + kt + ' swept along the knot\'s curve (a curve through ' + kn + ' of its points)' },
+             exact: false };
+  }
+  if (/hedronGeometry$/.test(t || '') || t === 'ConvexGeometry') {
+    // Flat faces already: each a plane, joined (exact). A polyhedron made finer (detail) is a ball of many small
+    // faces: as: 'nurbs' makes those too, 'auto' keeps the mesh.
+    var fl = flatSpec(g);
+    if (!fl) return { why: 'a polyhedron with no triangles' };
+    var tris = fl.f.length / 3, detail = deg(p.detail, 0);
+    if (tris > 2000) return { why: 'a polyhedron of ' + tris + ' flat faces: kept as a mesh (for a round ball use SphereGeometry)' };
+    if (detail > 0)
+      return { spec: fl, exact: false, note: 'detail ' + detail + ': ' + tris + ' small flat faces (as: \'auto\' keeps the mesh; for a round ball use SphereGeometry)' };
+    return { spec: fl };
+  }
+  if (t === 'ParametricGeometry') {
+    var fn = p.func, sl = Math.max(1, deg(p.slices, 8) | 0), st = Math.max(1, deg(p.stacks, 8) | 0);
+    if (typeof fn !== 'function') return { why: 'a ParametricGeometry without its function (give dn.addThree the NURBSSurface itself)' };
+    // The function's points, four times as close as three.js's own (32 to 256 spans each way, in eights): the
+    // surface is put through as few of them as keep it within tolerance of the others.
+    var eights = function (n) { return 8 * Math.ceil(Math.max(32, Math.min(256, 4 * n)) / 8); };
+    var gu = eights(sl), gv = eights(st), gp = [], q3 = new T.Vector3(), chk = [];
+    for (var gj = 0; gj <= gv; gj++)
+      for (var gi = 0; gi <= gu; gi++) {
+        fn(gi / gu, gj / gv, q3);
+        if (!isFinite(q3.x) || !isFinite(q3.y) || !isFinite(q3.z)) return { why: 'its function gives a point that is not a number at u ' + gi / gu + ', v ' + gj / gv };
+        gp.push(q3.x, q3.y, q3.z);
+      }
+    // Points between those, to measure against: the middles of the cells, about 6000 of them, some in every row and
+    // every column of cells (a function with a crease along one u or v is off only in the cells beside the crease).
+    var each = Math.max(1, Math.ceil(gu / Math.max(8, Math.floor(6000 / gv)))), chkAt = [];
+    for (var cj = 0; cj < gv; cj++)
+      for (var ci = cj % each; ci < gu; ci += each) {
+        fn((ci + 0.5) / gu, (cj + 0.5) / gv, q3);
+        if (isFinite(q3.x) && isFinite(q3.y) && isFinite(q3.z)) { chk.push(q3.x, q3.y, q3.z); chkAt.push(ci, cj); }
+      }
+    return { spec: { type: 'grid', nu: gu + 1, nv: gv + 1, p: gp, check: chk, checkAt: chkAt, checkOf: 'its function', rebuilt: '' }, exact: false };
+  }
   return { why: (t || 'a BufferGeometry') + ' has no NURBS form here' };
+}
+// At most `most` of a position attribute's points, spread evenly: [x, y, z, ...].
+function sampled(pos, most) {
+  var out = [];
+  if (!pos || !pos.count) return out;
+  var step = Math.max(1, Math.ceil(pos.count / most));
+  for (var i = 0; i < pos.count; i += step) out.push(pos.getX(i), pos.getY(i), pos.getZ(i));
+  return out;
+}
+// A geometry's triangles as they are: { type: 'flat', v: [x, y, z ...], f: [a, b, c ...] }.
+function flatSpec(g) {
+  var pos = g.getAttribute ? g.getAttribute('position') : null, idx = g.index, v = [], f = [];
+  if (!pos || pos.count < 3) return null;
+  for (var i = 0; i < pos.count; i++) v.push(pos.getX(i), pos.getY(i), pos.getZ(i));
+  if (idx) for (var k = 0; k + 2 < idx.count; k += 3) f.push(idx.getX(k), idx.getX(k + 1), idx.getX(k + 2));
+  else for (var n = 0; n + 2 < pos.count; n += 3) f.push(n, n + 1, n + 2);
+  return f.length ? { type: 'flat', v: v, f: f } : null;
 }
 function surfaceSpec(s) {
   var rows = s.controlPoints.map(function (row) { var r = []; row.forEach(function (q) { r.push(q.x, q.y, q.z, q.w === undefined ? 1 : q.w); }); return r; });
@@ -312,7 +389,10 @@ function addThree(obj, o, as, P) {
       var n = nurbsItems[k];
       if (it.ok) {
         made = made.concat(it.ids);
-        parts.push({ name: n.name || n.label, geometry: n.geometry, as: 'nurbs', kind: it.kind, ids: it.ids, exact: it.exact, note: it.notes.join('; ') || undefined });
+        var part = { name: n.name || n.label, geometry: n.geometry, as: 'nurbs', kind: it.kind, ids: it.ids, exact: it.exact, note: it.notes.join('; ') || undefined };
+        if (it.rebuilt) part.rebuilt = true;
+        if (it.deviation !== undefined) part.deviation = it.deviation;
+        parts.push(part);
       } else if (n.fallback) {
         var f = n.fallback, item = P.payload(f[0], f[1], f[2], f[3], f[4], P.colour);
         meshed.push(n.label + ' (' + n.geometry + '): ' + it.why);
@@ -322,11 +402,33 @@ function addThree(obj, o, as, P) {
       }
     });
   }
-  var r = { made: made };
+  var r = { made: made }, fromTriangles = [], failed = [];
   if (meshItems.length) {
     var rm = U.R(H.threeMeshes(meshItems, { yUp: P.yUp, scale: P.scale, layer: P.layer, group: '', grouped: false }));
-    rm.made.forEach(function (id, i) { parts.push({ name: meshItems[i] && meshItems[i].name || '', as: 'mesh', kind: 'mesh', ids: [id] }); });
-    r.made = r.made.concat(rm.made);
+    var kept = [];
+    rm.made.forEach(function (id, i) {
+      var nm = meshItems[i] && meshItems[i].name || '';
+      if (as === 'rebuild') {
+        // No way of generating it is left to follow: its triangles into quads, a SubD, NURBS (dn.rebuildMesh).
+        try {
+          var rb = P.rebuildMesh(id, { quads: o.quads, hardEdges: o.hardEdges });
+          var p0 = rb.parts[0];
+          var part = { name: nm, as: 'nurbs', kind: 'polysurface', ids: rb.made, exact: false, rebuilt: true,
+                       note: 'made from its triangles (not the way it was generated): ' + p0.quads + ' quads asked of QuadRemesh, a SubD of those, its NURBS; ' +
+                             (p0.deviation === undefined ? 'not measured' : p0.checked + ' of its vertices lie within ' + Number(p0.deviation.toPrecision(3)) + ' of it') };
+          if (p0.deviation !== undefined) part.deviation = p0.deviation;
+          parts.push(part);
+          kept = kept.concat(rb.made);
+          fromTriangles.push(nm || ('mesh ' + i));
+          return;
+        } catch (e) {
+          failed.push((nm || ('mesh ' + i)) + ': could not be rebuilt from its triangles (' + (e && e.message || e) + '); it stays a mesh');
+        }
+      }
+      parts.push({ name: nm, as: 'mesh', kind: 'mesh', ids: [id] });
+      kept.push(id);
+    });
+    r.made = r.made.concat(kept);
     r.triangles = rm.triangles;
     r.dropped = rm.dropped;
   }
@@ -334,7 +436,13 @@ function addThree(obj, o, as, P) {
   if (o.group && r.made.length >= 2) H.group(r.made, o.group === true ? '' : String(o.group));
   r = U.R(r);
   r.parts = parts;
-  r.meshed = meshed;
+  if (as === 'rebuild') {
+    // meshed: what stayed a mesh (a rebuild that failed); fromTriangles: what had no way of generating it, and why.
+    r.meshed = failed;
+    r.fromTriangles = meshed;
+  } else {
+    r.meshed = meshed;
+  }
   r.skipped = skipped;
   return r;
 }

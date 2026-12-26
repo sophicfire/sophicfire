@@ -35,8 +35,9 @@ bool unionTidies();
 
 // a op b (for Difference: a minus b).
 // When the boundaries do not meet: Union gives the outer one if one holds the other, else both as
-// they are; Difference gives a as it is, nothing if b holds a, and an error if a holds b (a hollow
-// is not made yet); Intersection gives the inner one, or nothing.
+// they are; Difference gives a as it is, nothing if b holds a, and a with a hollow if a holds b (one
+// brep of two closed parts, b's faces turned; `meet` is then true); Intersection gives the inner one, or
+// nothing. A closed part of any result that faces in is a hollow of the solid it lies in, in one brep with it.
 BooleanResult booleanSolids(const ON_Brep& a, const ON_Brep& b, BooleanOp op, double tol);
 
 // Several solids at once: Union joins them all; Difference takes every one of `second` from every one

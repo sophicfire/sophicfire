@@ -3,6 +3,9 @@
 // Even triangles (docs/commands/remesh_retopo.md). See IsoRemesh.h.
 #include "core/IsoRemesh.h"
 
+#include <cstdlib>
+#include <cstdio>
+#include <chrono>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -219,33 +222,47 @@ void splitLong(Work& W, double hi)
 }
 
 // Edges shorter than `lo` collapsed to their middle where that keeps the mesh sound, shortest first.
-int collapseShort(Work& W, double lo, double hi)
+// `vf`: each point's faces (Work::vertexFaces), or what an earlier pass left of them: a face gone is passed over, and a
+// point's faces need not be in order.
+// 2026-12-24 (the voxel copy QuadRemesh makes of a bust, 400,000 faces: 7.5 s of its 17 were here, 30 passes): a
+// pass made a map of every edge and every point's faces afresh to find the few short edges. Now the short edges are
+// taken from the faces themselves (one met by exactly two faces is an edge with two faces), and the points' faces
+// are kept from pass to pass. The same edges in the same order, so the same mesh.
+int collapseShort(Work& W, double lo, double hi, std::vector<std::vector<int>>& vf)
 {
     int collapsed = 0;
-    auto vf = W.vertexFaces();
-    const auto E = W.edges();
-    std::vector<std::pair<double, std::uint64_t>> shortOnes;
-    for (const auto& [k, fs] : E) {
-        if (fs.size() != 2) continue;
-        const double l = W.V[size_t(k >> 32)].DistanceTo(W.V[size_t(k & 0xffffffffu)]);
-        if (l < lo) shortOnes.push_back({l, k});
+    std::vector<std::pair<double, std::uint64_t>> met;
+    for (size_t f = 0; f < W.F.size(); ++f) {
+        if (!W.alive(f)) continue;
+        for (int i = 0; i < 3; ++i) {
+            const std::uint64_t k = key(W.F[f][size_t(i)], W.F[f][size_t((i + 1) % 3)]);
+            const double l = W.V[size_t(k >> 32)].DistanceTo(W.V[size_t(k & 0xffffffffu)]);
+            if (l < lo) met.push_back({l, k});
+        }
     }
-    std::sort(shortOnes.begin(), shortOnes.end());
+    std::sort(met.begin(), met.end());
+    std::vector<std::pair<double, std::uint64_t>> shortOnes;
+    for (size_t i = 0; i < met.size();) {
+        size_t j = i;
+        while (j < met.size() && met[j].second == met[i].second) ++j;
+        if (j - i == 2) shortOnes.push_back(met[i]);
+        i = j;
+    }
     std::vector<char> dirty(W.V.size(), 0);
-    auto facesOf = [&](int v) {
-        std::vector<int> out;
+    // The lists an edge needs, kept from edge to edge (a new one each time was a large part of a pass).
+    std::vector<int> fa, fb, na, nb, fc, nc, shared, common;
+    auto facesOf = [&](int v, std::vector<int>& out) {
+        out.clear();
         for (int f : vf[size_t(v)])
             if (W.alive(size_t(f))) out.push_back(f);
-        return out;
     };
-    auto ring = [&](const std::vector<int>& fs, int v) {
-        std::vector<int> n;
+    auto ring = [&](const std::vector<int>& fs, int v, std::vector<int>& n) {
+        n.clear();
         for (int f : fs)
             for (int u : W.F[size_t(f)])
                 if (u != v) n.push_back(u);
         std::sort(n.begin(), n.end());
         n.erase(std::unique(n.begin(), n.end()), n.end());
-        return n;
     };
     for (const auto& [l, k] : shortOnes) {
         int a = int(k >> 32), b = int(k & 0xffffffffu);
@@ -257,19 +274,26 @@ int collapseShort(Work& W, double lo, double hi)
             if (W.kind[size_t(b)] > W.kind[size_t(a)]) std::swap(a, b);
             if (W.kind[size_t(b)] == 2 || (W.kind[size_t(b)] > 0 && !featEdge)) continue;
         }
-        const auto fa = facesOf(a), fb = facesOf(b);
-        std::vector<int> shared;
+        facesOf(a, fa);
+        facesOf(b, fb);
+        shared.clear();
         for (int f : fa)
             for (int v : W.F[size_t(f)])
                 if (v == b) shared.push_back(f);
         if (shared.size() != 2) continue;
-        const auto na = ring(fa, a), nb = ring(fb, b);
-        std::vector<int> common;
+        ring(fa, a, na);
+        ring(fb, b, nb);
+        common.clear();
         std::set_intersection(na.begin(), na.end(), nb.begin(), nb.end(), std::back_inserter(common));
         if (common.size() != 2) continue;  // the link condition: only the two opposite points shared
         // The opposite points keep at least three edges.
         bool ok = true;
-        for (int c : common) ok = ok && ring(facesOf(c), c).size() > 3;
+        for (int c : common) {
+            if (!ok) break;
+            facesOf(c, fc);
+            ring(fc, c, nc);
+            ok = nc.size() > 3;
+        }
         if (!ok) continue;
         // No new edge between two feature points that is not a feature edge (it would cut across or short a line).
         if (!W.feat.empty() && W.kind[size_t(a)] > 0)
@@ -537,20 +561,40 @@ ON_Mesh isotropicRemesh(const ON_Mesh& in, const IsoRemeshSettings& s, const std
     if (s.featureAngle > 0) findFeatures(W, s.featureAngle, L);
     const double hi = 4.0 / 3 * L, lo = 4.0 / 5 * L;
     const int rounds = std::max(1, s.rounds);
+    // DNURBS_VOXELREMESH_DEBUG: what each kind of step took over the rounds, to stderr.
+    const bool dbg = std::getenv("DNURBS_VOXELREMESH_DEBUG") != nullptr;
+    double spent[4] = {0, 0, 0, 0};
+    int passes = 0;
+    auto last = std::chrono::steady_clock::now();
+    auto took = [&](int k) {
+        const auto now = std::chrono::steady_clock::now();
+        spent[k] += std::chrono::duration<double>(now - last).count();
+        last = now;
+    };
     for (int r = 0; r < rounds; ++r) {
+        last = std::chrono::steady_clock::now();
         splitLong(W, hi);
+        took(0);
         if (!go((r + 0.25) / rounds)) return ON_Mesh();
         // Again until few more go (each collapse holds its neighbours back till the next pass).
+        auto vf = W.vertexFaces();
         for (int pass = 0, last = -1; pass < 12; ++pass) {
-            const int n = collapseShort(W, lo, hi);
+            const int n = collapseShort(W, lo, hi, vf);
+            ++passes;
             if (n == 0 || (last >= 0 && n < last / 20)) break;
             last = n;
         }
+        took(1);
         if (!go((r + 0.5) / rounds)) return ON_Mesh();
         flipEdges(W);
+        took(2);
         relax(W, s.project);
+        took(3);
         if (!go((r + 1.0) / rounds)) return ON_Mesh();
     }
+    if (dbg)
+        std::fprintf(stderr, "  even triangles, %d rounds: long edges split %.2f s, short ones collapsed %.2f s (%d passes), edges flipped %.2f s, points evened %.2f s\n",
+                     rounds, spent[0], spent[1], passes, spent[2], spent[3]);
     // Points no face uses dropped.
     std::vector<int> map(W.V.size(), -1);
     ON_Mesh out;

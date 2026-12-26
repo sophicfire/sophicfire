@@ -103,13 +103,13 @@ std::vector<SectionLoop> meshSectionsAt(const ON_Mesh& mesh, const ON_Plane& pla
 // A vertical mirror plane (normal across z) of the mesh: through `point` with `normal`; `meanError` and `maxError` how far
 // the mirrored surface lies from the mesh (model units; mean over points spread by area), `relError` the mean over the
 // box's diagonal. Nothing when the mesh has no area.
-struct MirrorPlane {
+struct VerticalMirror {
     ON_3dPoint point;
     ON_3dVector normal;
     double angle = 0;       // degrees from the x axis to the normal, about z (0: the plane x = point.x)
     double meanError = 0, maxError = 0, relError = 0;
 };
-std::optional<MirrorPlane> findVerticalMirror(const ON_Mesh& mesh);
+std::optional<VerticalMirror> findVerticalMirror(const ON_Mesh& mesh);
 
 // The height (z) of the mesh's biggest upward-facing area above its lowest 5% (a seat, a table top, a shelf), and that
 // area; nothing when none faces up.

@@ -172,6 +172,7 @@ sdf_54c_large_model_timings
 sdf_54fix_many_parts_even_flat
 sdf_disp_blend_grows_fields
 sdf_every_shape_makes_a_valid_mesh
+sdf_perf_2_near_parts_same_mesh
 sdfconv_1_subd_clean
 sdfconv_2_outputs
 sdfconv_3_band_table
@@ -234,6 +235,7 @@ wind_41e_passage
 wind_41e_speed
 wind_41e_stability
 # Times measured: too slow a machine
+exchange_speed
 cmdfix2_11_offset_subd_speed
 face_ops_12_preview_time
 fillet_variable_7_frame_time

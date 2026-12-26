@@ -11,6 +11,7 @@
 
 #include <map>
 #include <string>
+#include <vector>
 
 namespace dn {
 
@@ -27,8 +28,30 @@ constexpr int kSubDMaxLevel = 4;
 const SubDView& subdView();
 // Sets it (values kept in range). A new level makes every SubD's drawing be worked out again.
 void setSubDView(const SubDView& v);
-// Changes each time the level changes: caches of SubD drawings keep the number they were made at.
+// Changes each time the level changes (or the cap below): caches of SubD drawings keep the number they were made at.
 unsigned subdViewGeneration();
+
+// The budget for all the SubDs shown together (2026-12-23; before, each SubD had its own 400,000 quads and nothing
+// counted them together: a document of hundreds of SubDs, shown at once, took 22 GB and froze the window).
+// kSubDObjectQuads: the most quads one SubD's smooth surface is drawn with in Auto. kSubDTotalQuads: the most all the
+// SubDs shown draw together; over it every SubD's cap is lowered (by quarters: one level less for the largest first)
+// until they fit, and a level set in the SubD panel is lowered the same way. Never below one level.
+constexpr double kSubDObjectQuads = 400000.0;
+constexpr double kSubDTotalQuads = 4000000.0;
+struct SubDBudget {
+    double objectCap = kSubDObjectQuads;  // the cap each SubD's drawn quads are held to
+    bool limited = false;                 // the total was over: the cap is lowered and holds for a panel level too
+    double total = 0;                     // quads all the SubDs shown draw together, as it is now
+    double wanted = 0;                    // what they would draw without the total budget
+    int objects = 0;
+    bool operator==(const SubDBudget&) const = default;
+};
+const SubDBudget& subdBudget();
+// How many times a net of `controlQuads` quads is subdivided for drawing under the view's level and this budget.
+int subdLevelsFor(double controlQuads);
+// The control quads of every SubD shown smooth, given together: works the budget out. True when the cap changed (the
+// generation is then bumped: every SubD's drawing is made again at its new level). `total` 0 or less: kSubDTotalQuads.
+bool setSubDShownQuads(const std::vector<double>& controlQuads, double total = 0);
 
 // Remembered command options ("SubDApplyLevel" -> {"Level" -> "2"}). Empty when never set.
 std::string rememberedOption(const std::string& command, const std::string& option);

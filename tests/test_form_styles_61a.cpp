@@ -273,11 +273,16 @@ TEST(form61a_gaps_are_reported)
     CHECK(run.gaps.items.size() == 3 && run.gaps.items[0].num("step") == 1 && run.gaps.items[0].str("op") == "soften");
     const std::string rep = run.report(true);
     CHECK(rep.find("_gaps (3):") != std::string::npos && rep.find("step 5 melt") != std::string::npos);
-    // A hole that would cut a thick curve in two fails, said so (no piece kept quietly); an end cap is no panel's face.
+    // A move that cuts a thick curve in two fails, said so (no piece kept quietly); an end cap is no panel's face. (Until
+    // 2026-12-23 the case was a hole 0.42 of the box's width: a hole is now no wider than most of the bar where it goes
+    // through, tests/test_form_styles_opt.cpp; a hollow wider and deeper than the bar still cuts it.)
     {
         Run T;
         const dn::ObjectId tube = makeShape(T, "tube");
-        const fm::MovesRun rt = fm::runMoves(*T.doc.find(tube)->geometry, J(R"([{"op": "hole", "size": 0.42}, {"op": "recess", "optional": true}])"), style, o);
+        const fm::MovesRun rh = fm::runMoves(*T.doc.find(tube)->geometry, J(R"([{"op": "hole", "size": 0.42}])"), style, o);
+        CHECK(rh.steps.size() == 1 && rh.steps[0].status == "done" && rh.result && fm::pieceCount(*rh.result) == 1);
+        const fm::MovesRun rt =
+            fm::runMoves(*T.doc.find(tube)->geometry, J(R"([{"op": "carve", "on": "top", "size": 1.4, "depth": 1.3}, {"op": "recess", "optional": true}])"), style, o);
         CHECK(rt.steps.size() == 2 && rt.steps[0].status == "failed" && rt.steps[0].why.find("into 2 pieces") != std::string::npos);
         CHECK(rt.steps.size() == 2 && rt.steps[1].status == "skipped" && rt.steps[1].why.find("under 15 %") != std::string::npos);
         CHECK(rt.gaps.items.size() == 1 && rt.gaps.items[0].str("missing").find("failed: it cut the shape") == 0);

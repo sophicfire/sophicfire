@@ -98,11 +98,11 @@ std::unique_ptr<ON_Brep> variableOffset(const ON_Brep& b, const std::vector<Offs
 
 // ConnectSrf: both surfaces grown past the edges nearest the picks until they meet, cut where they meet (the picked
 // parts kept) and, with `radius` > 0, filleted there. The pieces to add (the two surfaces and the fillet).
-struct ConnectResult {
+struct ConnectSurfacesResult {
     std::unique_ptr<ON_Brep> first, second, fillet;
     std::string why;
 };
-ConnectResult connectSurfaces(const ON_Brep& a, const ON_3dPoint& pickA, const ON_Brep& b, const ON_3dPoint& pickB, double radius,
+ConnectSurfacesResult connectSurfaces(const ON_Brep& a, const ON_3dPoint& pickA, const ON_Brep& b, const ON_3dPoint& pickB, double radius,
                               double tol);
 
 }  // namespace dn

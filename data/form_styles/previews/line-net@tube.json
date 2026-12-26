@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit line-net: 3 of 3 pass\n  pass thickness_share 0.00334 (at most 0.03) - line, not mass\n  pass pieces 18 (at least 6) - many rings and loops\n  pass upright 2.27 (at least 1) - hangs tall\n",
- "seconds": 9,
+ "seconds": 5,
  "measures": {
   "elongation": 3.515,
   "flatness": 1.55,

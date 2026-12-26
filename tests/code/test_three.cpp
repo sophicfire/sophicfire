@@ -178,21 +178,24 @@ TEST(three_examples_make_what_they_say)
         const dn::Object& o = s.doc.objects().front();
         CHECK(o.name == "Vase" && o.color == ON_Color(196, 120, 80));
     }
-    {  // The knot: 160 x 20 x 2 triangles, lifted 60 along three.js's Y = the model's Z; the material's colour.
+    {  // The knot: a closed solid (roadmap item 10: a circle swept along the knot's curve), lifted 60 along three.js's
+       // Y = the model's Z; the material's colour.
         Session s;
         auto r = s.code(exampleCode("torus_knot"));
-        CHECK(r.ok && s.meshes().size() == 1);
-        const ON_Mesh* m = s.meshes().front();
-        const ON_BoundingBox b = m->BoundingBox();
-        printBox("knot", b);
-        CHECK(m->FaceCount() == 160 * 20 * 2);
-        CHECK(near((b.m_min.z + b.m_max.z) / 2, 60, 0.5));
-        // Its ring lies in three.js's XY plane, which stands up here (XZ); its thin depth (three.js's z) is the model's y.
-        CHECK(b.m_max.y - b.m_min.y < 0.6 * (b.m_max.z - b.m_min.z) && b.m_max.y - b.m_min.y < 0.6 * (b.m_max.x - b.m_min.x));
-        CHECK(near(b.m_min.y, -b.m_max.y, 1e-3));
+        CHECK(r.ok && s.meshes().empty() && s.doc.objects().size() == 1);
         const dn::Object& o = s.doc.objects().front();
+        const ON_Brep* k = ON_Brep::Cast(o.geometry.get());
+        CHECK(k != nullptr);
+        if (k) {
+            const ON_BoundingBox b = k->BoundingBox();
+            printBox("knot", b);
+            CHECK(k->IsValid() && k->IsSolid());
+            CHECK(near((b.m_min.z + b.m_max.z) / 2, 60, 0.5));
+            // Its ring lies in three.js's XY plane, which stands up here (XZ); its thin depth (three.js's z) is the model's y.
+            CHECK(b.m_max.y - b.m_min.y < 0.6 * (b.m_max.z - b.m_min.z) && b.m_max.y - b.m_min.y < 0.6 * (b.m_max.x - b.m_min.x));
+            CHECK(near(b.m_min.y, -b.m_max.y, 1e-2));
+        }
         CHECK(o.name == "Knot" && o.color == ON_Color(0x2f, 0x7f, 0xd0));
-        CHECK(m->IsClosed());
     }
     {  // The plate: 120 x 80 grown by the bevel (2), 10 deep plus the bevel's 2 each side, four holes; welded closed.
         Session s;
@@ -329,7 +332,7 @@ return [r.ids.length, r.skipped];
 // One undo step for the run; the same script again makes the same objects (a second run on another model).
 TEST(three_undo_and_rerun)
 {
-    const QString code = exampleCode("tube_on_curve") .replace(QStringLiteral("return dn.addThree"), QStringLiteral("dn.addThree(new THREE.Mesh(new THREE.TorusKnotGeometry(10, 3, 64, 8)));\nreturn dn.addThree"));
+    const QString code = exampleCode("tube_on_curve") .replace(QStringLiteral("return dn.addThree"), QStringLiteral("dn.addThree(new THREE.Mesh(new THREE.TorusKnotGeometry(10, 3, 64, 8)), { as: 'mesh' });\nreturn dn.addThree"));
     Session a, b;
     auto r = a.code(code);
     if (!r.ok) show(r);
@@ -367,7 +370,7 @@ TEST(three_generator_replays)
         "// @param p integer 2 min=1 max=7\n"
         "// @param q integer 3 min=1 max=9\n"
         "const k = new THREE.Mesh(new THREE.TorusKnotGeometry(30, 8, 96, 12, params.p, params.q));\n"
-        "dn.addThree(k, { name: 'Knot' });\n";
+        "dn.addThree(k, { name: 'Knot', as: 'mesh' });\n";
     gen::Generator g;
     g.name = "Knot";
     g.code = code;

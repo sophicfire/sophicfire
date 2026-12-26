@@ -91,7 +91,7 @@ environment/fog.jpg | Fog
 ::
 
 ::step
-Every change in the panel is written into the scene's code and saved with the 3dm, so it is there the next time you open the file. [[Cmd]]+[[Z]] ([[Ctrl]]+[[Z]] on Windows) takes a change back.
+Every change in the panel is written into the scene's code and saved with the 3dm, so it is there the next time you open the file. [[Cmd]]+[[Z]] takes a change back.
 
 At night the moon lights the ground and the buildings, but the windows do not light up. For lit windows use the Night scene of the last chapter.
 ::
@@ -108,7 +108,7 @@ Click Site tools in the panel: a tool bar appears at the top left, with Building
 
 - Drag: move the building;
 - [[Shift]] and drag left or right: turn it;
-- [[Alt]] ([[Option]] on the Mac) and drag up or down: lift or lower it;
+- [[Option]] and drag up or down: lift or lower it;
 - ((2)) or type the numbers: metres east, metres south, height, turn. They place the whole model;
 - ((3)) Pad: the ground around the building, Grass, Sand, Earth or As the site;
 - ((4)) Undo takes the last change back, Done closes the tool bar.
@@ -134,7 +134,7 @@ mark 686,461,18 1
 Choose Waterline: a blue line shows where the water meets the beach.
 
 - Drag the line anywhere: a ((1)) point appears there, and the line runs smoothly through all the points;
-- drag a point again to move it; [[Alt]] and a click removes it;
+- drag a point again to move it; [[Option]] and a click removes it;
 - on letting go, the beach, the waves and the plants are worked out again, which takes a second or two.
 
 There are two ways to bring a house closer to the sea: drag the waterline towards it, or drag the house towards the beach with Building. The Inland site has no sea, so this tool does nothing there.
@@ -159,7 +159,7 @@ mark 606,422,15 3
 ::
 
 ::step
-**Erasing.** Tick ((2)) Erase, or hold [[Alt]] while painting, to take that one kind away: with Trees chosen only trees go, with Rock only rock (the rock that shows by itself on steep slopes too). Raise, Lower and Flatten have no eraser; use Undo.
+**Erasing.** Tick ((2)) Erase, or hold [[Option]] while painting, to take that one kind away: with Trees chosen only trees go, with Rock only rock (the rock that shows by itself on steep slopes too). Raise, Lower and Flatten have no eraser; use Undo.
 
 When grass hides the front of a house, paint over it with Clear, or set Pad to Sand. The ground does not level itself under a house you have moved; use Flatten where it needs it.
 ::

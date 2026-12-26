@@ -14,6 +14,7 @@
 #include <map>
 #include <memory>
 #include <set>
+#include <sstream>
 #include <tuple>
 
 #include "core/Document.h"
@@ -648,7 +649,101 @@ double toNumber(const std::string& t, bool& ok)
 
 }  // namespace
 
-bool readMusicXml(const std::string& text, Score& out, std::string& why)
+// 2026-12-23: a dynamic mark (<dynamics><p/>) as a MIDI velocity, the usual scale: pp 33, p 49, mp 64, mf 80, f 96,
+// ff 112. 0: not a level (sf, sfz and the like accent one note and leave the level as it was).
+int dynamicVelocity(const std::string& mark)
+{
+    static const std::pair<const char*, int> kMarks[] = {{"pppppp", 4}, {"ppppp", 6}, {"pppp", 10}, {"ppp", 16}, {"pp", 33},  {"p", 49},    {"mp", 64},
+                                                         {"mf", 80},    {"f", 96},    {"ff", 112},  {"fff", 126}, {"ffff", 127}, {"fffff", 127}, {"ffffff", 127},
+                                                         {"fp", 49},    {"sfp", 49},  {"sfpp", 33}};
+    for (const auto& [name, v] : kMarks)
+        if (mark == name) return v;
+    return 0;
+}
+
+// 2026-12-23: what the first part's barlines say about repeats, one per measure.
+struct MeasureMark {
+    bool forward = false, backward = false;
+    int times = 2;            // a backward repeat: how many times its stretch is played
+    std::vector<int> ending;  // the times through it belongs to (a first or second ending); empty: every time
+};
+
+// The measures in the order they are played: repeats (|: :|, a :| alone goes back to the last repeat's end or the
+// start) and their numbered endings. D.C. and D.S. jumps are not followed.
+std::vector<int> playOrder(const std::vector<MeasureMark>& m)
+{
+    std::vector<int> order;
+    const int n = int(m.size());
+    int start = 0, pass = 1;
+    bool endingsDone = false;  // the repeat is over once its endings are behind
+    for (int i = 0; i < n && order.size() <= kMaxBars;) {
+        const MeasureMark& x = m[size_t(i)];
+        if ((x.forward && i != start) || (endingsDone && x.ending.empty())) start = i, pass = 1, endingsDone = false;
+        const bool inEnding = !x.ending.empty();
+        if (inEnding && std::find(x.ending.begin(), x.ending.end(), pass) == x.ending.end()) {
+            if (x.backward && pass >= x.times) endingsDone = true;  // another time's ending, its jump back used up
+            ++i;
+            continue;
+        }
+        order.push_back(i);
+        if (x.backward && pass < x.times) {
+            ++pass;
+            i = start;
+            continue;
+        }
+        if (x.backward && !inEnding) start = i + 1, pass = 1;
+        else if (inEnding && (x.backward || pass > 1)) endingsDone = true;
+        ++i;
+    }
+    return order;
+}
+
+// The score as played: each measure of `order` in turn, with its notes and its tempo, key and time changes.
+void playOut(Raw& raw, const std::vector<int>& order)
+{
+    const size_t n = raw.bars.size();
+    std::vector<Bar> bars;
+    std::vector<double> at(order.size(), 0);
+    double t = 0;
+    for (size_t k = 0; k < order.size(); ++k) {
+        Bar b = raw.bars[size_t(order[k])];
+        at[k] = t;
+        b.start = t;
+        t += b.length;
+        bars.push_back(b);
+    }
+    std::vector<std::vector<size_t>> inMeasure(n);
+    for (size_t i = 0; i < raw.notes.size(); ++i)
+        if (raw.notes[i].measure >= 0 && size_t(raw.notes[i].measure) < n) inMeasure[size_t(raw.notes[i].measure)].push_back(i);
+    std::vector<RawNote> notes;
+    for (size_t k = 0; k < order.size(); ++k) {
+        const size_t m = size_t(order[k]);
+        for (size_t i : inMeasure[m]) {
+            RawNote r = raw.notes[i];
+            r.start += at[k] - raw.bars[m].start;
+            r.measure = int(k);
+            notes.push_back(r);
+        }
+    }
+    auto moved = [&](auto& changes) {
+        auto old = changes;
+        changes.clear();
+        for (size_t k = 0; k < order.size(); ++k) {
+            const size_t m = size_t(order[k]);
+            for (const auto& c : old)
+                if (size_t(barIndexAt(raw.bars, c.start)) == m) {
+                    auto x = c;
+                    x.start += at[k] - raw.bars[m].start;
+                    changes.push_back(x);
+                }
+        }
+    };
+    moved(raw.times), moved(raw.keys), moved(raw.tempos);
+    raw.notes = std::move(notes);
+    raw.bars = std::move(bars);
+}
+
+bool readMusicXml(const std::string& text, Score& out, std::string& why, const ReadOptions& options)
 {
     out = Score{};
     out.format = "musicxml";
@@ -663,6 +758,8 @@ bool readMusicXml(const std::string& text, Score& out, std::string& why)
             if (sp.name == "score-part") partNames[sp.attr("id")] = sp.childText("part-name");
     Raw raw;
     int graces = 0, cues = 0, unmatchedTies = 0;
+    int dynamicMarks = 0, jumps = 0;
+    std::vector<MeasureMark> marks;  // the first part's measures
     bool firstPart = true;
     std::vector<double> firstLengths;
     auto where = [&](const std::string& part, const std::string& label) { return "part " + part + ", measure " + label; };
@@ -676,7 +773,19 @@ bool readMusicXml(const std::string& text, Score& out, std::string& why)
         out.parts.push_back(part);
         double divisions = 0;
         bool assumedDivisions = false;
-        double velocity = 90;  // MusicXML's dynamics 100 (forte) is MIDI velocity 90
+        // 2026-12-23: the part's dynamics by time: levels (a <sound dynamics>, or a mark: p, mf, ff) and hairpins. A
+        // note with no dynamics of its own takes the level in force when it starts (90 before the first: MusicXML's
+        // dynamics 100, forte, is MIDI velocity 90); along a hairpin the level runs to the next mark's.
+        struct Hairpin {
+            double from = 0, to = 0;
+            bool louder = true;
+        };
+        std::vector<std::pair<double, double>> levels;
+        std::vector<Hairpin> hairpins;
+        std::map<std::string, std::pair<double, bool>> openHairpin;  // by its number
+        const size_t firstNote = raw.notes.size();
+        std::vector<char> ownDynamics;  // per raw note of this part
+        std::vector<int> ending;        // the numbered ending open now (the first part's)
         int numerator = 4, denominator = 4;
         double partBeat = 0;
         std::map<int, size_t> openTie;  // pitch -> the raw note a tie runs on from
@@ -712,8 +821,17 @@ bool readMusicXml(const std::string& text, Score& out, std::string& why)
                     raw.tempos.push_back(TempoChange{partBeat + beatsOf(pos), 1, tempo, 0});
                 }
                 const double dyn = toNumber(snd.attr("dynamics"), ok);
-                if (ok && dyn >= 0) velocity = dyn * 0.9;
+                if (ok && dyn >= 0) {
+                    needDivisions();
+                    levels.push_back({partBeat + beatsOf(pos), dyn * 0.9});
+                }
+                if (!snd.attr("dacapo").empty() || !snd.attr("dalsegno").empty() || !snd.attr("tocoda").empty()) ++jumps;
             };
+            if (firstPart) {
+                marks.emplace_back();
+                marks.back().ending = ending;
+            }
+            bool endingCloses = false;
             for (const XNode& c : m.kids) {
                 if (c.name == "attributes") {
                     if (const std::string dv = c.childText("divisions"); !dv.empty()) {
@@ -809,10 +927,10 @@ bool readMusicXml(const std::string& text, Score& out, std::string& why)
                         return why = fmt("The MusicXML %s (line %d): the pitch %s%s comes to MIDI %d, outside 0..127.", where(part.id, label).c_str(),
                                          lineAt(text, c.at), step.c_str(), octave.c_str(), midi), false;
                     rn.pitch = midi;
-                    double vel = velocity;
                     bool ok = false;
-                    if (const double dyn = toNumber(c.attr("dynamics"), ok); ok && dyn >= 0) vel = dyn * 0.9;
-                    rn.vel = std::clamp(int(std::lround(vel)), 1, 127);
+                    const double dyn = toNumber(c.attr("dynamics"), ok);
+                    const bool own = ok && dyn >= 0;
+                    rn.vel = own ? std::clamp(int(std::lround(dyn * 0.9)), 1, 127) : 90;
                     bool tieStart = false, tieStop = false;
                     auto tieKind = [&](const std::string& type) {
                         if (type == "start" || type == "continue") tieStart = true;
@@ -834,6 +952,8 @@ bool readMusicXml(const std::string& text, Score& out, std::string& why)
                         ++unmatchedTies;
                     }
                     raw.notes.push_back(rn);
+                    ownDynamics.resize(raw.notes.size() - firstNote, 1);  // rests and the like before it: nothing to set
+                    ownDynamics.back() = own;
                     if (tieStart) openTie[midi] = raw.notes.size() - 1;
                     else openTie.erase(midi);
                 } else if (c.name == "backup" || c.name == "forward") {
@@ -851,18 +971,66 @@ bool readMusicXml(const std::string& text, Score& out, std::string& why)
                         maxPos = std::max(maxPos, pos);
                     }
                 } else if (c.name == "direction") {
-                    if (const XNode* snd = c.child("sound")) readSound(*snd);
-                    else
-                        for (const XNode& dt : c.kids)
-                            if (dt.name == "direction-type")
-                                if (const XNode* mt = dt.child("metronome"); mt && mt->childText("beat-unit") == "quarter") {
-                                    bool ok = false;
-                                    const double pm = toNumber(mt->childText("per-minute"), ok);
-                                    needDivisions();
-                                    if (ok && pm > 0) raw.tempos.push_back(TempoChange{partBeat + beatsOf(pos), 1, pm, 0});
+                    const XNode* snd = c.child("sound");
+                    if (snd) readSound(*snd);
+                    bool okDyn = false;
+                    const bool soundLevel = snd && toNumber(snd->attr("dynamics"), okDyn) >= 0 && okDyn;
+                    for (const XNode& dt : c.kids) {
+                        if (dt.name != "direction-type") continue;
+                        needDivisions();
+                        const double at = partBeat + beatsOf(pos);
+                        if (const XNode* mt = dt.child("metronome"); !snd && mt && mt->childText("beat-unit") == "quarter") {
+                            bool ok = false;
+                            const double pm = toNumber(mt->childText("per-minute"), ok);
+                            if (ok && pm > 0) raw.tempos.push_back(TempoChange{at, 1, pm, 0});
+                        }
+                        // 2026-12-23: a dynamic mark with no <sound> of its own (p, mf, ff), and hairpins.
+                        if (const XNode* dy = dt.child("dynamics"); dy && !soundLevel)
+                            for (const XNode& mark : dy->kids)
+                                if (const int v = dynamicVelocity(mark.name)) {
+                                    levels.push_back({at, double(v)});
+                                    ++dynamicMarks;
+                                    break;
                                 }
+                        if (const XNode* wedge = dt.child("wedge")) {
+                            const std::string type = wedge->attr("type"), number = wedge->attr("number").empty() ? "1" : wedge->attr("number");
+                            if (type == "crescendo" || type == "diminuendo") openHairpin[number] = {at, type == "crescendo"};
+                            else if (type == "stop") {
+                                if (auto it = openHairpin.find(number); it != openHairpin.end()) {
+                                    if (at > it->second.first + kEps) hairpins.push_back({it->second.first, at, it->second.second});
+                                    openHairpin.erase(it);
+                                }
+                            }
+                        }
+                    }
                 } else if (c.name == "sound") {
                     readSound(c);
+                } else if (c.name == "barline" && firstPart) {
+                    // 2026-12-23: repeats and their numbered endings.
+                    MeasureMark& mark = marks.back();
+                    if (const XNode* rp = c.child("repeat")) {
+                        if (rp->attr("direction") == "forward") mark.forward = true;
+                        else if (rp->attr("direction") == "backward") {
+                            mark.backward = true;
+                            const int times = std::atoi(rp->attr("times").c_str());
+                            mark.times = times >= 2 && times <= 100 ? times : 2;
+                        }
+                    }
+                    if (const XNode* en = c.child("ending")) {
+                        const std::string type = en->attr("type");
+                        if (type == "start") {
+                            ending.clear();
+                            std::string numbers = en->attr("number");
+                            for (char& ch : numbers)
+                                if (ch == ',') ch = ' ';
+                            std::istringstream in(numbers);
+                            for (int k = 0; in >> k;)
+                                if (k >= 1 && k <= 100) ending.push_back(k);
+                            mark.ending = ending;
+                        } else if (type == "stop" || type == "discontinue") {
+                            endingCloses = true;
+                        }
+                    }
                 }
             }
             needDivisions();
@@ -881,7 +1049,50 @@ bool readMusicXml(const std::string& text, Score& out, std::string& why)
             lengths.push_back(length);
             partBeat += length;
             ++measureIndex;
+            if (endingCloses) ending.clear();
             if (raw.notes.size() > kMaxEvents) return why = fmt("more than %zu notes and rests: not read.", kMaxEvents), false;
+        }
+        // 2026-12-23: the levels by time onto the part's notes.
+        if (!levels.empty() || !hairpins.empty()) {
+            std::stable_sort(levels.begin(), levels.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+            std::sort(hairpins.begin(), hairpins.end(), [](const Hairpin& a, const Hairpin& b) { return a.from < b.from; });
+            auto levelAt = [&](double t) {
+                double v = 90;
+                for (const auto& [at, level] : levels) {
+                    if (at > t + 1e-6) break;
+                    v = level;
+                }
+                return v;
+            };
+            // A hairpin runs from the level where it starts to the next mark at or just after its end (within a beat)
+            // when that mark goes its way, else one step (16) louder or softer; that level then holds.
+            struct Slope {
+                double from, to, v0, v1;
+            };
+            std::vector<Slope> slopes;
+            for (const Hairpin& h : hairpins) {
+                const double v0 = levelAt(h.from);
+                double v1 = std::clamp(v0 + (h.louder ? 16.0 : -16.0), 1.0, 127.0);
+                bool marked = false;
+                for (const auto& [at, level] : levels)
+                    if (at >= h.to - 1e-6 && at <= h.to + 1 + 1e-6 && (h.louder ? level > v0 : level < v0)) {
+                        v1 = level, marked = true;
+                        break;
+                    }
+                slopes.push_back({h.from, h.to, v0, v1});
+                if (!marked) {
+                    levels.push_back({h.to, v1});
+                    std::stable_sort(levels.begin(), levels.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+                }
+            }
+            for (size_t i = firstNote; i < raw.notes.size(); ++i) {
+                RawNote& n = raw.notes[i];
+                if (n.rest() || (i - firstNote < ownDynamics.size() && ownDynamics[i - firstNote])) continue;
+                double v = levelAt(n.start);
+                for (const Slope& sl : slopes)
+                    if (n.start >= sl.from - 1e-6 && n.start < sl.to - 1e-6) v = sl.v0 + (sl.v1 - sl.v0) * (n.start - sl.from) / (sl.to - sl.from);
+                n.vel = std::clamp(int(std::lround(v)), 1, 127);
+            }
         }
         if (assumedDivisions) out.notes.push_back("part " + part.id + " gives no <divisions> before its first duration: 1 a quarter note assumed");
         if (firstPart) firstLengths = lengths;
@@ -901,6 +1112,24 @@ bool readMusicXml(const std::string& text, Score& out, std::string& why)
     if (graces) out.notes.push_back(fmt("%d grace notes left out (they take no time)", graces));
     if (cues) out.notes.push_back(fmt("%d cue notes left out", cues));
     if (unmatchedTies) out.notes.push_back(fmt("%d tie ends with no tie start: read as notes of their own", unmatchedTies));
+    if (dynamicMarks) out.notes.push_back(fmt("%d dynamic marks read as velocities (pp 33, p 49, mp 64, mf 80, f 96, ff 112)", dynamicMarks));
+    // 2026-12-23: repeats played out, so time runs as the piece is heard.
+    bool repeats = false;
+    for (const MeasureMark& m : marks) repeats = repeats || m.backward || !m.ending.empty();
+    if (repeats && marks.size() == raw.bars.size()) {
+        if (!options.expandRepeats) {
+            out.notes.push_back("repeats are in the score and were not played out (repeats=written): the bars are the written ones");
+        } else {
+            const std::vector<int> order = playOrder(marks);
+            if (order.size() > kMaxBars) return why = fmt("more than %zu measures with the repeats played out: not read.", kMaxBars), false;
+            if (order.size() != marks.size() || !std::is_sorted(order.begin(), order.end())) {
+                const size_t written = raw.bars.size();
+                playOut(raw, order);
+                out.notes.push_back(fmt("repeats played out: %zu written measures are %zu bars as played (each bar's label is its written number)", written, order.size()));
+            }
+        }
+    }
+    if (jumps) out.notes.push_back("D.C. / D.S. / coda jumps are in the score and are not followed");
     return finish(raw, out, why);
 }
 
@@ -990,7 +1219,7 @@ bool zipRead(const std::string& bytes, const ZipEntry& e, std::string& out, std:
 
 }  // namespace
 
-bool readMxl(const std::string& bytes, Score& out, std::string& why)
+bool readMxl(const std::string& bytes, Score& out, std::string& why, const ReadOptions& options)
 {
     out = Score{};
     std::vector<ZipEntry> entries;
@@ -1026,19 +1255,19 @@ bool readMxl(const std::string& bytes, Score& out, std::string& why)
     if (!e) return why = scoreName.empty() ? "The .mxl holds no MusicXML score." : "The .mxl's container names " + scoreName + ", which it does not hold.", false;
     std::string text;
     if (!zipRead(bytes, *e, text, why)) return false;
-    if (!readMusicXml(text, out, why)) return false;
+    if (!readMusicXml(text, out, why, options)) return false;
     out.notes.push_back("read from " + scoreName + " inside the .mxl");
     return true;
 }
 
-bool readMusic(const std::string& bytes, const std::string& fileName, Score& out, std::string& why)
+bool readMusic(const std::string& bytes, const std::string& fileName, Score& out, std::string& why, const ReadOptions& options)
 {
     bool ok = false;
     if (bytes.size() >= 4 && std::memcmp(bytes.data(), "MThd", 4) == 0) ok = readMidi(bytes, out, why);
-    else if (bytes.size() >= 4 && std::memcmp(bytes.data(), "PK\x03\x04", 4) == 0) ok = readMxl(bytes, out, why);
+    else if (bytes.size() >= 4 && std::memcmp(bytes.data(), "PK\x03\x04", 4) == 0) ok = readMxl(bytes, out, why, options);
     else {
         const size_t lt = bytes.find_first_not_of(" \t\r\n\xEF\xBB\xBF");
-        if (lt != std::string::npos && bytes[lt] == '<') ok = readMusicXml(bytes, out, why);
+        if (lt != std::string::npos && bytes[lt] == '<') ok = readMusicXml(bytes, out, why, options);
         else if (bytes.empty()) why = "The file is empty.";
         else why = "Not a MIDI file, MusicXML or .mxl: its first bytes are none of these (MThd, a zip, XML).";
     }
@@ -1050,7 +1279,7 @@ bool readMusic(const std::string& bytes, const std::string& fileName, Score& out
     return true;
 }
 
-bool readMusicFile(const std::string& pathUtf8, Score& out, std::string& why)
+bool readMusicFile(const std::string& pathUtf8, Score& out, std::string& why, const ReadOptions& options)
 {
     std::error_code ec;
     const std::filesystem::path path(pathUtf8);
@@ -1061,7 +1290,7 @@ bool readMusicFile(const std::string& pathUtf8, Score& out, std::string& why)
     std::ifstream f(path, std::ios::binary);
     if (!f) return why = "Cannot open " + pathUtf8 + ".", false;
     std::string bytes((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
-    if (!readMusic(bytes, name, out, why)) return false;
+    if (!readMusic(bytes, name, out, why, options)) return false;
     if (out.name.empty()) out.name = nameFromFile(pathUtf8);
     return true;
 }

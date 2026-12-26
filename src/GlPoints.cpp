@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
+#include "GlPrograms.h"
 #include "GlPoints.h"
 #include "GlShaded.h"
 
@@ -23,7 +24,9 @@ GlPointCloudRenderer::~GlPointCloudRenderer() = default;
 
 void GlPointCloudRenderer::initialize()
 {
-    m_program = std::make_unique<QOpenGLShaderProgram>();
+    bool fresh1 = false;
+    m_program = sharedGlProgram("points.1", fresh1);  // one for all the views of the window (GlPrograms.h)
+    if (fresh1) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_program->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
         #version 330 core
         layout(location = 0) in vec3 pos;
@@ -48,6 +51,7 @@ void GlPointCloudRenderer::initialize()
         out vec4 fragColor;
         void main() { fragColor = vec4(vColour, 1.0); })");
     if (!m_program->link()) qWarning("point cloud shader: %s", qPrintable(m_program->log()));
+    }
     m_vao = std::make_unique<QOpenGLVertexArrayObject>();
     m_vao->create();
 }

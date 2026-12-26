@@ -15,7 +15,12 @@
 
 #include "core/ControlPoints.h"  // bakeToNurbs: a non-uniform scale
 #include "core/FilletEdge.h"
+#include "core/MergeFaces.h"
+#include "core/MeshReduce.h"  // meshToNurb
 #include "core/Offset.h"
+#include "core/PatchDrape.h"  // surfaceThroughGrid
+#include "core/PointDeviation.h"
+#include "core/SubD.h"
 #include "core/Pipe.h"
 #include "core/SurfaceTools.h"
 #include "core/Sweep.h"
@@ -530,6 +535,70 @@ void makeExtrude(const QJsonObject& spec, double tol, ThreeNurbsMade& out)
     if (out.geometry.empty() && out.why.isEmpty()) out.why = QStringLiteral("no shapes");
 }
 
+// Roadmap item 10: how far points lie from surfaces at most (`counted`: the points measured). Each surface is sampled
+// as close as its spans and cut into 6 x 6 parts; a point starts Newton from the nearest sample of every part that
+// comes about as near as the nearest of all. The general search's 10 x 10 starts lose a long winding surface (a torus
+// knot's tube: 30 units off where the truth was 0.0005), and the nearest sample alone can sit on the wrong sheet where
+// a surface passes through itself (a Klein bottle).
+double farthestOff(const std::vector<const ON_Surface*>& surfaces, const std::vector<ON_3dPoint>& points, int& counted)
+{
+    constexpr int kParts = 6;
+    struct Sample {
+        ON_3dPoint at;
+        double u, v;
+        int part;  // which part of which surface
+    };
+    struct Sampled {
+        const ON_Surface* s;
+        double spacing;  // about how far neighbouring samples lie apart
+    };
+    std::vector<Sample> samples;
+    std::vector<Sampled> sampled;
+    const int budget = std::max(64, 30000 / std::max<int>(1, int(surfaces.size())));
+    for (const ON_Surface* s : surfaces) {
+        if (!s) continue;
+        int nu = std::clamp(2 * s->SpanCount(0), 8, 300), nv = std::clamp(2 * s->SpanCount(1), 8, 300);
+        while (nu * nv > budget && (nu > 8 || nv > 8)) nu > nv ? nu = std::max(8, nu * 3 / 4) : nv = std::max(8, nv * 3 / 4);
+        const ON_Interval du = s->Domain(0), dv = s->Domain(1);
+        const int base = int(sampled.size()) * kParts * kParts;
+        const size_t first = samples.size();
+        for (int i = 0; i < nu; ++i)
+            for (int j = 0; j < nv; ++j) {
+                const double u = du.ParameterAt((i + 0.5) / nu), v = dv.ParameterAt((j + 0.5) / nv);
+                samples.push_back({s->PointAt(u, v), u, v, base + (i * kParts / nu) * kParts + j * kParts / nv});
+            }
+        double along = 0, across = 0;
+        for (int i = 0; i + 1 < nu; ++i) along += samples[first + size_t(i) * nv].at.DistanceTo(samples[first + size_t(i + 1) * nv].at);
+        for (int j = 0; j + 1 < nv; ++j) across += samples[first + size_t(j)].at.DistanceTo(samples[first + size_t(j + 1)].at);
+        sampled.push_back({s, std::max(along / std::max(1, nu - 1), across / std::max(1, nv - 1))});
+    }
+    counted = 0;
+    double worst = 0;
+    if (samples.empty()) return 0;
+    const size_t parts = sampled.size() * kParts * kParts;
+    std::vector<double> nearD(parts);
+    std::vector<size_t> nearAt(parts);
+    for (const ON_3dPoint& p : points) {
+        std::fill(nearD.begin(), nearD.end(), 1e300);
+        double best = 1e300;
+        for (size_t k = 0; k < samples.size(); ++k) {
+            const double d = (samples[k].at - p).LengthSquared();
+            if (d < nearD[size_t(samples[k].part)]) nearD[size_t(samples[k].part)] = d, nearAt[size_t(samples[k].part)] = k;
+            best = std::min(best, d);
+        }
+        double nearest = 1e300;
+        for (size_t part = 0; part < parts; ++part) {
+            if (nearD[part] >= 1e300) continue;
+            const Sampled& of = sampled[part / (kParts * kParts)];
+            if (std::sqrt(nearD[part]) > std::sqrt(best) + 3 * of.spacing) continue;
+            double u = samples[nearAt[part]].u, v = samples[nearAt[part]].v;
+            nearest = std::min(nearest, nearestOnSurfaceNear(*of.s, p, u, v));
+        }
+        if (nearest < 1e300) worst = std::max(worst, nearest), ++counted;
+    }
+    return worst;
+}
+
 void make(const QJsonObject& spec, double tol, ThreeNurbsMade& out)
 {
     const QString type = spec.value(QStringLiteral("type")).toString();
@@ -784,6 +853,186 @@ void make(const QJsonObject& spec, double tol, ThreeNurbsMade& out)
             return;
         }
         out.geometry.push_back(std::move(b));
+    } else if (type == u"grid") {
+        // Roadmap item 10: a ParametricGeometry rebuilt: a surface through its function's points. The points come
+        // dense (nu x nv); the coarsest part of them (every 8th, 4th, 2nd, each) whose surface lies within half the
+        // tolerance of the function's other points (`check`) is taken, so a calm form is not made heavy.
+        const int nu = spec.value(QStringLiteral("nu")).toInt(), nv = spec.value(QStringLiteral("nv")).toInt();
+        const QJsonArray p = spec.value(QStringLiteral("p")).toArray();
+        if (nu < 2 || nv < 2 || p.size() != nu * nv * 3) {
+            out.why = QStringLiteral("a grid of %1 x %2 points with %3 numbers").arg(nu).arg(nv).arg(p.size());
+            return;
+        }
+        std::vector<std::vector<ON_3dPoint>> dense(static_cast<size_t>(nv), std::vector<ON_3dPoint>(static_cast<size_t>(nu)));
+        ON_BoundingBox box;
+        for (int j = 0; j < nv; ++j)
+            for (int i = 0; i < nu; ++i) {
+                const int at = (j * nu + i) * 3;
+                const ON_3dPoint q(p[at].toDouble(), p[at + 1].toDouble(), p[at + 2].toDouble());
+                if (!q.IsValid()) {
+                    out.why = QStringLiteral("the function gives a point that is not a number");
+                    return;
+                }
+                dense[size_t(j)][size_t(i)] = q;
+                box.Set(q, true);
+            }
+        const double same = std::max(box.Diagonal().Length(), 1e-12) * 1e-9;
+        bool closedU = true, closedV = true, poleV0 = true, poleV1 = true, poleU0 = true, poleU1 = true;
+        for (int j = 0; j < nv; ++j) {
+            if (dense[size_t(j)][0].DistanceTo(dense[size_t(j)][size_t(nu - 1)]) > same) closedU = false;
+            if (dense[size_t(j)][0].DistanceTo(dense[0][0]) > same) poleU0 = false;
+            if (dense[size_t(j)][size_t(nu - 1)].DistanceTo(dense[0][size_t(nu - 1)]) > same) poleU1 = false;
+        }
+        for (int i = 0; i < nu; ++i) {
+            if (dense[0][size_t(i)].DistanceTo(dense[size_t(nv - 1)][size_t(i)]) > same) closedV = false;
+            if (dense[0][size_t(i)].DistanceTo(dense[0][0]) > same) poleV0 = false;
+            if (dense[size_t(nv - 1)][size_t(i)].DistanceTo(dense[size_t(nv - 1)][0]) > same) poleV1 = false;
+        }
+        if ((poleU0 && poleU1 && poleV0) || (poleV0 && poleV1 && poleU0)) {
+            out.why = QStringLiteral("the function gives one point everywhere");
+            return;
+        }
+        // A side the function draws together into one point is not a seam.
+        if (poleU0 && poleU1) closedU = false;
+        if (poleV0 && poleV1) closedV = false;
+        // The function's points to measure against, each with the dense cell it lies in the middle of (checkAt).
+        std::vector<ON_3dPoint> check;
+        std::vector<std::pair<int, int>> cell;
+        const QJsonArray c = spec.value(QStringLiteral("check")).toArray(), at = spec.value(QStringLiteral("checkAt")).toArray();
+        for (int i = 0; i + 2 < c.size() && 2 * (i / 3) + 1 < at.size(); i += 3) {
+            check.emplace_back(c[i].toDouble(), c[i + 1].toDouble(), c[i + 2].toDouble());
+            cell.emplace_back(at[2 * (i / 3)].toInt(), at[2 * (i / 3) + 1].toInt());
+        }
+        struct Level {
+            std::unique_ptr<ON_NurbsSurface> s;
+            std::vector<ON_2dPoint> starts;
+            double off = 0;
+            int su = 0, sv = 0;
+        };
+        std::vector<Level> levels;
+        for (const int step : {8, 4, 2, 1}) {
+            if ((nu - 1) % step || (nv - 1) % step) continue;
+            const int su = (nu - 1) / step + 1, sv = (nv - 1) / step + 1;
+            if (step > 1 && (su < 9 || sv < 9)) continue;
+            std::vector<std::vector<ON_3dPoint>> grid(static_cast<size_t>(sv), std::vector<ON_3dPoint>(static_cast<size_t>(su)));
+            for (int j = 0; j < sv; ++j)
+                for (int i = 0; i < su; ++i) grid[size_t(j)][size_t(i)] = dense[size_t(j * step)][size_t(i * step)];
+            std::vector<double> us, vs;
+            Level l;
+            l.s = surfaceThroughGrid(grid, closedU, closedV, &us, &vs);
+            if (!l.s || int(us.size()) != su || int(vs.size()) != sv) continue;
+            // A side drawn together into a point: its control points the same numbers, so the side is a pole.
+            const auto pole = [&](int dir, bool atEnd) {
+                const int n = l.s->CVCount(dir), m = l.s->CVCount(1 - dir), k = atEnd ? m - 1 : 0;
+                ON_3dPoint q;
+                dir == 0 ? l.s->GetCV(0, k, q) : l.s->GetCV(k, 0, q);
+                for (int i = 0; i < n; ++i) dir == 0 ? l.s->SetCV(i, k, q) : l.s->SetCV(k, i, q);
+            };
+            if (poleV0) pole(0, false);
+            if (poleV1) pole(0, true);
+            if (poleU0) pole(1, false);
+            if (poleU1) pole(1, true);
+            // Each check point's place on this surface: between the parameters of the grid points round its cell.
+            const auto between = [&](const std::vector<double>& t, double denseIndex) {
+                const double x = std::clamp(denseIndex / step, 0.0, double(t.size() - 1));
+                const size_t k = std::min(size_t(x), t.size() - 2);
+                return t[k] + (t[k + 1] - t[k]) * (x - double(k));
+            };
+            l.su = su, l.sv = sv;
+            l.starts.reserve(check.size());
+            for (size_t k = 0; k < check.size(); ++k) {
+                double u = between(us, cell[k].first + 0.5), v = between(vs, cell[k].second + 0.5);
+                l.off = std::max(l.off, nearestOnSurfaceNear(*l.s, check[k], u, v));
+                l.starts.emplace_back(between(us, cell[k].first + 0.5), between(vs, cell[k].second + 0.5));
+            }
+            const bool enough = l.off <= tol * 0.5;
+            levels.push_back(std::move(l));
+            if (enough) break;
+        }
+        // The first within half the tolerance (the last made). None (a function with a crease: no smooth surface
+        // follows it, and each finer grid only halves the miss): the coarsest within twice the nearest any got, so
+        // the surface is not made four times as heavy for the last halving.
+        Level* taken = nullptr;
+        if (!levels.empty() && levels.back().off <= tol * 0.5) {
+            taken = &levels.back();
+        } else {
+            double nearestOff = 1e300;
+            for (const Level& l : levels) nearestOff = std::min(nearestOff, l.off);
+            for (Level& l : levels)
+                if (!taken && l.off <= nearestOff * 2) taken = &l;
+        }
+        std::unique_ptr<ON_NurbsSurface> best;
+        int bestU = 0, bestV = 0;
+        if (taken) best = std::move(taken->s), bestU = taken->su, bestV = taken->sv, out.checkStarts = std::move(taken->starts);
+        if (!best) {
+            out.why = QStringLiteral("no surface could be put through the function's points (two of them at the same place along a row?)");
+            return;
+        }
+        std::unique_ptr<ON_Brep> b(ON_Brep::New());
+        ON_Surface* raw = best.release();
+        if (!b->Create(raw)) {
+            delete raw;
+            out.why = QStringLiteral("the surface through the function's points could not be made a face");
+            return;
+        }
+        out.exact = false;
+        out.notes << QStringLiteral("rebuilt as a surface through %1 x %2 points of its function%3").arg(bestU).arg(bestV).arg(
+            closedU && closedV ? QStringLiteral(" (closed both ways)") : closedU ? QStringLiteral(" (closed along u)")
+                                                                     : closedV ? QStringLiteral(" (closed along v)") : QString());
+        out.geometry.push_back(std::move(b));
+    } else if (type == u"flat") {
+        // Roadmap item 10: a polyhedron (flat faces already): each face a plane, faces in one plane made one, joined.
+        const QJsonArray v = spec.value(QStringLiteral("v")).toArray(), f = spec.value(QStringLiteral("f")).toArray();
+        if (v.size() < 9 || f.size() < 3) {
+            out.why = QStringLiteral("no triangles");
+            return;
+        }
+        ON_BoundingBox box;
+        std::vector<ON_3dPoint> pts;
+        for (int i = 0; i + 2 < v.size(); i += 3) {
+            pts.emplace_back(v[i].toDouble(), v[i + 1].toDouble(), v[i + 2].toDouble());
+            box.Set(pts.back(), true);
+        }
+        // Corners at the same place are one vertex (three.js writes a polyhedron's corners once a face).
+        const double weld = std::max(box.Diagonal().Length(), 1e-12) * 1e-9;
+        std::vector<int> index(pts.size(), -1);
+        ON_Mesh mesh;
+        std::vector<ON_3dPoint> kept;
+        for (size_t i = 0; i < pts.size(); ++i) {
+            for (size_t k = 0; k < kept.size(); ++k)
+                if (kept[k].DistanceTo(pts[i]) <= weld) {
+                    index[i] = int(k);
+                    break;
+                }
+            if (index[i] < 0) {
+                index[i] = int(kept.size());
+                kept.push_back(pts[i]);
+                mesh.SetVertex(index[i], pts[i]);
+            }
+        }
+        int faces = 0;
+        for (int i = 0; i + 2 < f.size(); i += 3) {
+            const int a = f[i].toInt(-1), b = f[i + 1].toInt(-1), c = f[i + 2].toInt(-1);
+            if (a < 0 || b < 0 || c < 0 || a >= int(pts.size()) || b >= int(pts.size()) || c >= int(pts.size())) continue;
+            const int ia = index[size_t(a)], ib = index[size_t(b)], ic = index[size_t(c)];
+            if (ia == ib || ib == ic || ia == ic) continue;
+            mesh.SetTriangle(faces++, ia, ib, ic);
+        }
+        if (!faces) {
+            out.why = QStringLiteral("no triangle with an area");
+            return;
+        }
+        mesh.ComputeVertexNormals();
+        auto b = meshToNurb(mesh);
+        if (!b) {
+            out.why = QStringLiteral("the flat faces could not be joined into a polysurface");
+            return;
+        }
+        MergeFacesResult merged = mergeCoplanarFaces(*b, tol);
+        if (merged.brep) b = std::move(merged.brep);
+        if (b->IsSolid()) finishSolid(*b);
+        out.notes << QStringLiteral("%1 flat faces%2").arg(b->m_F.Count()).arg(merged.merged ? QStringLiteral(" (triangles in one plane made one face)") : QString());
+        out.geometry.push_back(std::move(b));
     } else {
         out.why = QStringLiteral("no NURBS form for %1").arg(type);
     }
@@ -856,7 +1105,95 @@ ThreeNurbsMade threeNurbs(const QJsonObject& spec, const ON_Xform& xf, double to
         }
     }
     out.kind = kindOf(*out.geometry.front());
+    // Roadmap item 10: how far the three.js form's own points lie from what was made, in the model's units.
+    const QJsonArray check = spec.value(QStringLiteral("check")).toArray();
+    out.rebuilt = spec.contains(QStringLiteral("rebuilt"));
+    if (out.rebuilt) {
+        const QString how = spec.value(QStringLiteral("rebuilt")).toString();
+        if (!how.isEmpty()) out.notes.prepend(how);
+        out.exact = false;
+    }
+    if (check.size() >= 3) {
+        std::vector<ON_3dPoint> pts;
+        for (int i = 0; i + 2 < check.size(); i += 3)
+            pts.push_back(xf * ON_3dPoint(check[i].toDouble(), check[i + 1].toDouble(), check[i + 2].toDouble()));
+        // Whole surfaces (a pipe, a surface through points): measured against the surfaces. A face cut by trims is
+        // left to the general search, which keeps to what is left of the face.
+        std::vector<const ON_Surface*> whole;
+        bool trimmed = false;
+        for (const auto& g : out.geometry) {
+            const ON_Brep* b = ON_Brep::Cast(g.get());
+            if (!b) {
+                trimmed = true;
+                continue;
+            }
+            for (int f = 0; f < b->m_F.Count(); ++f) {
+                if (!b->FaceIsSurface(f)) trimmed = true;
+                whole.push_back(b->m_F[f].SurfaceOf());
+            }
+        }
+        double worst = 0;
+        if (!trimmed && whole.size() == 1 && whole[0] && out.checkStarts.size() == pts.size()) {
+            // The maker knows where each point belongs on the surface: Newton from there.
+            for (size_t k = 0; k < pts.size(); ++k) {
+                double u = out.checkStarts[k].x, v = out.checkStarts[k].y;
+                worst = std::max(worst, nearestOnSurfaceNear(*whole[0], pts[k], u, v));
+                ++out.checked;
+            }
+        } else if (!trimmed) {
+            worst = farthestOff(whole, pts, out.checked);
+        } else {
+            for (const ON_3dPoint& q : pts) {
+                double nearest = 1e300;
+                for (const auto& g : out.geometry) {
+                    ON_3dPoint on;
+                    if (nearestPointOn(*g, q, on)) nearest = std::min(nearest, q.DistanceTo(on));
+                }
+                if (nearest < 1e300) worst = std::max(worst, nearest), ++out.checked;
+            }
+        }
+        if (out.checked) {
+            out.deviation = worst;
+            out.notes << QStringLiteral("%1 points of %2 lie within %3 of it")
+                             .arg(out.checked)
+                             .arg(spec.value(QStringLiteral("checkOf")).toString(QStringLiteral("the three.js form")))
+                             .arg(worst, 0, 'g', 3);
+        }
+    }
     return out;
+}
+
+double farthestFromMade(const std::vector<const ON_Geometry*>& made, const std::vector<ON_3dPoint>& points, double tol, int& counted)
+{
+    counted = 0;
+    std::vector<std::unique_ptr<ON_Brep>> own;
+    std::vector<const ON_Brep*> breps;
+    for (const ON_Geometry* g : made) {
+        if (const ON_Brep* b = ON_Brep::Cast(g)) {
+            breps.push_back(b);
+        } else if (const ON_SubD* s = ON_SubD::Cast(g)) {
+            if (auto b = subdToBrep(*s, tol)) breps.push_back(b.get()), own.push_back(std::move(b));
+        }
+    }
+    std::vector<const ON_Surface*> whole;
+    bool trimmed = false;
+    for (const ON_Brep* b : breps)
+        for (int f = 0; f < b->m_F.Count(); ++f) {
+            if (!b->FaceIsSurface(f)) trimmed = true;
+            whole.push_back(b->m_F[f].SurfaceOf());
+        }
+    if (breps.empty()) return -1;
+    if (!trimmed) return farthestOff(whole, points, counted);
+    double worst = 0;
+    for (const ON_3dPoint& q : points) {
+        double nearest = 1e300;
+        for (const ON_Brep* b : breps) {
+            ON_3dPoint on;
+            if (nearestPointOn(*b, q, on)) nearest = std::min(nearest, q.DistanceTo(on));
+        }
+        if (nearest < 1e300) worst = std::max(worst, nearest), ++counted;
+    }
+    return worst;
 }
 
 }  // namespace dn::code

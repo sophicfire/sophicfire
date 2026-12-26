@@ -408,6 +408,7 @@ MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(
     installFilesPrintHooks(); // templates' folder (docs/commands/files_print.md)
     installDrawingHooks();    // batch 57: sheets as pictures (ExportSheets .png), pictures on sheets
     dn::startupMark("window: hooks (blocks ... files)");
+    addSculptPanel();  // after every other panel with a button, before the hidden ones are hidden (docs/commands/sculpt.md)
     installViewsWindowsHooks();  // background bitmaps, help, macros, BoxEdit, MeshRepair ... (docs/commands/views_windows.md)
     dn::startupMark("window: views and windows hooks");
     installScriptingHooks();  // Script Editor, Hyperlink's Open ... (docs/commands/scripting_extensions.md)
@@ -434,6 +435,10 @@ MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(
         undoEditCommandEnded(name);   // SetRedrawOff comes back on (docs/commands/undo_edit_more.md)
     });
     m_runner.onPromptChanged([this] {
+        // A Sculpt stroke under way: its prompt stays the same from press to release, and what follows the prompt (its line
+        // laid out, every toolbar button looked at, the panels, the gumball) took most of each mouse move (the user,
+        // 2026-12-22: sculpting stuttered). All of it runs at the release.
+        if (m_sculptDragging && m_runner.active() && m_runner.prompt().sculpt) return;
         oneShotPromptChanged();  // card osnap_oneshot
         calloutCommandPrompt();  // card 39I: Callout's text typed where its bubble goes
         syncCalloutsPanel();     // card 39I2: the Callouts panel follows the command (kind, scope, step)
@@ -442,7 +447,8 @@ MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(
         updateSketchPalette();  // SketchPaint's colours (docs/commands/sketch_groups_paint.md)
         updateRunningButtons();
         updateRepeatBadge();  // Repeat on or off (docs/commands/tools_files.md)
-        updateSculptPanel();  // batch 18, sculpt card: the brush panel while Sculpt runs
+        updateSculptPanel();  // batch 18, sculpt card: the Sculpt panel follows the command
+        updateSculptView();   // card SCULPT-AI-P: one view fills the area while sculpting
         updateVoxelPanel();   // batch 18, voxel card: the Voxel panel while VoxelEdit edits (docs/commands/voxel.md)
         updateBalloonPanel();  // batch 18, balloon card: the Balloon panel while a balloon command runs
         updateDrawCutPanel();  // card DCUT-3: the DrawCut panel while DrawCut runs
@@ -451,7 +457,7 @@ MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(
         updateGenerativePanel();  // Prompt::panel: a Generative command's sliders (EqualDistance ...)
         updateSdfPanel();  // batch 23, sdf card: the SDF panel while SDFEdit (card SDFR-2: any SDF command) runs (docs/commands/sdf.md)
         updateGumball();
-        QTimer::singleShot(0, this, &MainWindow::updateGumball);  // and again once the command has settled
+        updateGumballSoon();  // and again once the command has settled
         if (!m_runner.active()) {
             transformCPlaneDocChanged();  // batch 19: a selection made by a command (AutoAlignCPlane)
             m_readout->setText(QString());
@@ -470,7 +476,12 @@ MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(
     // (an MCP request, a plan or run_script's Python: the AI client; anything else: the user), else the request now.
     m_doc.setChangeByAi([this] { return m_runner.active() ? m_runByAi : aiOrigin(); });
     m_doc.setChangedCallback([this] {
-        for (auto* v : m_viewports) v->update();
+        // Card SCULPT-AI-P: while a Sculpt stroke is dragged only the view it is in follows each move (paintHeld).
+        for (auto* v : m_viewports)
+            if (!paintHeld(v)) v->update();
+        // And nothing else until the button comes up: the panels, the gumball, the layouts and the rest below are brought
+        // up to date by the change the stroke's end makes (they asked every view to paint again at each move).
+        if (m_sculptDragging && m_runner.active() && m_runner.prompt().sculpt) return;
         // While a file is read every object added is a change: the layer and block panels (block thumbnails are
         // drawn for every block) are refreshed once when the reading ends, not per object (a DWG with many blocks
         // hung for minutes).
@@ -486,12 +497,13 @@ MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(
         refreshSoftMarks();  // the soft transform's reach round the picked points (docs/commands/soft_transform.md)
         if (m_stylesPanel && m_panels && m_panels->currentWidget() == m_stylesPanel) m_stylesPanel->refresh();
         if (m_subdPanel && m_panels && m_panels->currentWidget() == m_subdPanel) m_subdPanel->refresh();
+        if (!m_loading) traceryPanelDocChanged();  // the Tracery panel, when it is the page shown (once after a burst of changes)
         if (!m_loading) refreshNamedPanels();  // docs/commands/panels_named.md (card PERF-DWG: once after a file is read)
         updateLayerStatus();
         updateUnitsStatus();
         transformCPlaneDocChanged();  // batch 19: MPlane follows its object, AutoAlignCPlane the selection
         updateGumball();
-        QTimer::singleShot(0, this, &MainWindow::updateGumball);  // and again after any command settles
+        updateGumballSoon();  // and again after any command settles
         syncLayouts();  // page layouts: tabs, the page shown, its details (docs/commands/layouts_details.md)
         documentSettingsChanged();  // card document_settings: display mesh precision, autosave due
         archStylesDocChanged();  // card 49F: the document's own styles (before the nodes compute)
@@ -1011,8 +1023,9 @@ QWidget* MainWindow::buildViewports()
                         else if (m_runner.active() && m_runner.prompt().constrainTo) p = constrained(v, screen, snap);
                         else if (!snap) p = orthoed(v, screen, dragged(v, screen, p));
                         for (auto* other : m_viewports)
-                            other->setSnapMarker(p, other == v && snap ? QString::fromLatin1(dn::snapName(snap.kind))
-                                                                       : QString());
+                            if (!paintHeld(other))
+                                other->setSnapMarker(p, other == v && snap ? QString::fromLatin1(dn::snapName(snap.kind))
+                                                                           : QString());
                         m_coords->setText(coordsText(p, m_coords));
                         // The running command's preview follows the (snapped) cursor in every viewport, worked out
                         // in the plane of the viewport the cursor is in (as a click there would be).
@@ -1042,7 +1055,8 @@ QWidget* MainWindow::buildViewports()
                             dn::addTrackCue(preview, m_tracker.points(),
                                             snap.kind == dn::SnapKind::Track ? trackAt(v, screen) : dn::TrackResult{});
                         m_readout->setText(QString::fromStdString(preview.readout));
-                        for (auto* other : m_viewports) other->setPreview(preview);
+                        for (auto* other : m_viewports)
+                            if (!paintHeld(other)) other->setPreview(preview);
                     });
             // A double click on a text, leader or dot (no command running) changes its words.
             connect(vp, &ViewportWidget::doubleClicked, this, [this](ViewportWidget* v, const QPointF& screen) {
@@ -1629,7 +1643,9 @@ void MainWindow::toggleMaximize(ViewportWidget* vp)
 
 void MainWindow::applyLayout()
 {
-    for (int i = 0; i < m_viewports.size(); ++i) m_viewports[i]->setVisible(m_layout.visible(i));
+    // The four model views only: a page layout's views (past the four) are shown and hidden by their own stack
+    // (2026-12-24: one view maximized made the hidden Page view paint at every change, 20 ms each on a dense mesh).
+    for (int i = 0; i < m_viewports.size() && i < int(m_layout.closed.size()); ++i) m_viewports[i]->setVisible(m_layout.visible(i));
     // Hide an empty row splitter so the others get the whole area.
     for (int i = 0; i < m_rows->count(); ++i) {
         auto* row = qobject_cast<QSplitter*>(m_rows->widget(i));
@@ -1704,6 +1720,7 @@ QWidget* MainWindow::buildLayersPanel()
         QSettings s;
         panel->saveChoices(s);
     });
+    dn::startupMark("panels: layers");
     m_propertiesPanel = new PropertiesPanel(m_doc, [this](const QString& line) { say(line); }, m_panels);
     // Card MOD-EDGES: the panel's Pick... next to a modifier's Edges (or Shell's Open) picks them in the view.
     m_propertiesPanel->setPartsPicker([this](dn::ObjectId id, const QString& layer, const QString& param) {
@@ -1745,6 +1762,7 @@ QWidget* MainWindow::buildLayersPanel()
         m_runner.start("NamedView", "Save");
         m_prompt->setFocus();
     };
+    dn::startupMark("panels: properties");
     m_namedViewsPanel = new NamedViewsPanel(m_doc, NamedViewsPanel::Kind::Views, hooks, m_panels);
     hooks.save = [this] {
         if (m_runner.active()) return say(qtr("Finish the running command first."));
@@ -1776,6 +1794,7 @@ QWidget* MainWindow::buildLayersPanel()
                                          qtr("Delete block \u201C%1\u201D and its %2 instances?", name, instances)) ==
                    QMessageBox::Yes;
         };
+        dn::startupMark("panels: named views and planes");
         m_blocksPanel = new BlocksPanel(m_doc, bh, m_panels);
         m_panels->addWidget(m_blocksPanel);
     }
@@ -1790,6 +1809,7 @@ QWidget* MainWindow::buildLayersPanel()
             m_runner.start(command.toStdString(), args.toStdString());
             m_prompt->setFocus();
         };
+        dn::startupMark("panels: blocks");
         m_stylesPanel = new AnnotationStylesPanel(m_doc, sh, m_panels);
         m_panels->addWidget(m_stylesPanel);
     }
@@ -1799,6 +1819,7 @@ QWidget* MainWindow::buildLayersPanel()
 
     // Panel icon column: Layers, Properties, Named Views, Named CPlanes, and two panels still to be identified from the
     // interface.
+    dn::startupMark("panels: annotation styles");
     auto* strip = new QToolBar(panel);
     strip->setOrientation(Qt::Vertical);
     strip->setIconSize(QSize(20, 20));
@@ -1824,14 +1845,25 @@ QWidget* MainWindow::buildLayersPanel()
         }
         ++index;
     }
+    dn::startupMark("panels: the strip of buttons");
     addSubDPanel(m_panels, strip, group);  // the SubD panel (docs/commands/subd_panel_display.md): stack index 6
+    dn::startupMark("panels: subd");
     addDisplayPanel(m_panels, strip, group);  // the Display panel (docs/commands/display_modes_more.md)
+    dn::startupMark("panels: display");
     addCalloutsPanel(m_panels, strip, group);  // the Callouts panel (card 39I2, docs/commands/callout.md §9)
+    dn::startupMark("panels: callouts");
     addSchedulePanel(m_panels, strip, group);  // the Schedule panel (card 51B, docs/commands/batch51_light_bim.md)
+    dn::startupMark("panels: schedule");
     addDesignOptionsPanel(m_panels, strip, group);  // the Design Options panel (card 51C)
+    dn::startupMark("panels: design options");
     addDrawCutPanel(m_panels, strip, group);  // card DCUT-3: the DrawCut panel (a command's own panel)
+    dn::startupMark("panels: drawcut");
     addGeneratorSlidersPanel(m_panels, strip, group);  // card GENSLIDER: a code generator's parameters as sliders
+    dn::startupMark("panels: generator sliders");
     addMaterialsPanel(m_panels, strip, group);  // card THREE-MAT2: the Materials panel (render_window.md)
+    dn::startupMark("panels: materials");
+    addTraceryPanel(m_panels, strip, group);  // the Tracery panel (docs/commands/tracery.md section 19)
+    dn::startupMark("panels: tracery");
     m_panelActions = group;
     outer->addWidget(strip);
     return panel;
@@ -2077,7 +2109,12 @@ QWidget* MainWindow::buildCommandArea()
     });
     // SketchPushPull (docs/commands/sketch_push_pull.md): the Control key (Qt's Meta on the Mac) or Option keeps the start
     // face.
-    m_runner.setKeepHeld([] { return bool(QGuiApplication::queryKeyboardModifiers() & (Qt::MetaModifier | Qt::AltModifier)); });
+#ifdef Q_OS_MACOS
+    constexpr Qt::KeyboardModifier controlKey = Qt::MetaModifier;
+#else
+    constexpr Qt::KeyboardModifier controlKey = Qt::ControlModifier;  // Meta is the Windows key there
+#endif
+    m_runner.setKeepHeld([controlKey] { return bool(QGuiApplication::queryKeyboardModifiers() & (controlKey | Qt::AltModifier)); });
     // Sketch tools (docs/commands/sketch_edit_tools.md, sketch_groups_paint.md): Shift, Control (Qt's Meta on the Mac),
     // Option and Cmd held.
     // Batch 16 (docs/commands/fillet_drag.md): FilletEdge's preview computed in the background while its arrow is dragged,
@@ -2089,11 +2126,11 @@ QWidget* MainWindow::buildCommandArea()
         connect(poll, &QTimer::timeout, this, [this] { pollCommand(); });
         poll->start();
     }
-    m_runner.setHeldKeys([] {
+    m_runner.setHeldKeys([controlKey] {
         const Qt::KeyboardModifiers k = QGuiApplication::queryKeyboardModifiers();
         unsigned h = 0;
         if (k & Qt::ShiftModifier) h |= dn::CommandContext::HeldShift;
-        if (k & Qt::MetaModifier) h |= dn::CommandContext::HeldControl;
+        if (k & controlKey) h |= dn::CommandContext::HeldControl;
         if (k & Qt::AltModifier) h |= dn::CommandContext::HeldOption;
         if (k & Qt::ControlModifier) h |= dn::CommandContext::HeldCommand;
         return h;
@@ -2319,7 +2356,7 @@ void MainWindow::exportObjects(const std::vector<dn::ObjectId>& ids, const QStri
     }
     QString filter;
     const QString path = QFileDialog::getSaveFileName(this, qtr(title), QString(),
-                                                      QStringLiteral("STL (*.stl);;OBJ (*.obj);;SketchUp (*.skp);;glTF binary (*.glb);;glTF (*.gltf);;USD (*.usda);;USDZ (*.usdz)"),
+                                                      QStringLiteral("STEP (*.step *.stp);;IGES (*.igs *.iges);;IFC (*.ifc);;STL (*.stl);;OBJ (*.obj);;SketchUp (*.skp);;glTF binary (*.glb);;glTF (*.gltf);;USD (*.usda);;USDZ (*.usdz)"),
                                                       &filter);  // i18n: not shown
     if (path.isEmpty()) return;
     QString file = path;
@@ -2328,7 +2365,20 @@ void MainWindow::exportObjects(const std::vector<dn::ObjectId>& ids, const QStri
     for (const char* ext : {".glb", ".gltf", ".usda", ".usdz"})
         if (file.endsWith(QLatin1String(ext), Qt::CaseInsensitive) || (!file.contains(u'.') && filter.contains(QLatin1String(ext)))) {
             if (!file.endsWith(QLatin1String(ext), Qt::CaseInsensitive)) file += QLatin1String(ext);
-            say(QString::fromStdString(dn::exportScene(m_doc, ids, file.toStdString()).report));
+            dn::SceneExportOptions so;
+            so.docFolder = documentFolder().toStdString();  // card UVMAT: to find an image stored by its relative path
+            say(QString::fromStdString(dn::exportScene(m_doc, ids, file.toStdString(), so).report));
+            return;
+        }
+    // Card STEP-IGES (docs/commands/step_iges.md): exact surfaces through OCCT, read back and compared.
+    for (const char* ext : {".step", ".stp", ".igs", ".iges", ".ifc"})  // card IFC: .ifc, its own writer in the core
+        if (file.endsWith(QLatin1String(ext), Qt::CaseInsensitive) || (!QFileInfo(file).fileName().contains(u'.') && filter.contains(QLatin1String(ext)))) {
+            if (!file.endsWith(QLatin1String(ext), Qt::CaseInsensitive)) file += QLatin1String(ext);
+            std::string answer;
+            QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+            dn::exportFile(m_doc, ids, file.toStdString(), 1, answer);
+            QGuiApplication::restoreOverrideCursor();
+            say(QString::fromStdString(answer));
             return;
         }
     // docs/commands/skp.md: SketchUp, written in a process of its own (a big model takes a while).
@@ -2575,6 +2625,7 @@ bool MainWindow::runPanelCommand(const QString& name)
         return true;
     }
     if (runSubDPanelCommand(name)) return true;  // SubDPanel (docs/commands/subd_panel_display.md)
+    if (runTraceryPanelCommand(name)) return true;  // TraceryPanel (docs/commands/tracery.md section 19)
     if (runBalloonPanelCommand(name)) return true;  // BalloonPanel (docs/commands/balloon.md, 修正 2026-11-17)
     if (runLayoutsCommand(name)) return true;    // Layouts (docs/commands/layouts_details.md)
     if (runNamedPanelCommand(name)) return true;  // docs/commands/panels_named.md
@@ -3303,7 +3354,7 @@ bool MainWindow::runMoreFileCommands(const QString& n)
         const QString path = QFileDialog::getOpenFileName(
             this, insert ? qtr("Insert") : qtr("Import"), QFileInfo(m_path).path(),
             insert ? qtr("3DM Models (*.3dm)")
-                   : qtr("Models, drawings and meshes (*.3dm *.skp *.dxf *.dwg *.stl *.obj *.json);;3DM Models (*.3dm);;SketchUp (*.skp);;DXF and DWG drawings (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;DONG VOXEL and DONG BALLOON LAB (*.json)"));  // batch 18: .json (voxel.md, balloon.md); card DWG-A: .dxf, .dwg
+                   : qtr("Models, drawings and meshes (*.3dm *.step *.stp *.igs *.iges *.ifc *.skp *.usd *.usda *.usdc *.usdz *.dxf *.dwg *.stl *.obj *.json);;3DM Models (*.3dm);;STEP and IGES (*.step *.stp *.igs *.iges);;IFC buildings (*.ifc);;SketchUp (*.skp);;USD scenes (*.usd *.usda *.usdc *.usdz);;DXF and DWG drawings (*.dxf *.dwg);;STL (*.stl);;OBJ (*.obj);;DONG VOXEL and DONG BALLOON LAB (*.json)"));  // batch 18: .json (voxel.md, balloon.md); card DWG-A: .dxf, .dwg
         if (path.isEmpty()) return true;
         if (!insert && path.endsWith(QStringLiteral(".dwg"), Qt::CaseInsensitive) && !dn::dwg::available()) {  // card DWG-A
             showNoDwgConverter();
@@ -3461,7 +3512,9 @@ bool MainWindow::eventFilter(QObject* watched, QEvent* event)
     // AI could not press the buttons of DNURBS's own windows).
     // Not the MCP gate's own question (docs/commands/mcp.md): its client waits for the user's answer.
     if (event->type() == QEvent::Show && m_control && m_control->answering() && !m_mcpAsking)
-        if (auto* w = qobject_cast<QWidget*>(watched); w && w->isWindow() && w != this && controlWindowKind(w)) {
+        // Nor the progress window of long work (roadmap 15, item 2): the request is answered when the work is done, and
+        // other requests meanwhile are told what it is at (computingNow).
+        if (auto* w = qobject_cast<QWidget*>(watched); w && w->isWindow() && w != this && !isProgressWindow(w) && controlWindowKind(w)) {
             m_aiOwns = m_runner.active();  // the command that opened it is the AI's: its window may be worked
             m_control->answerNow(QJsonObject{{"ok", true},
                                              {"opened", w->windowTitle().isEmpty() ? w->objectName() : w->windowTitle()},
@@ -4200,6 +4253,18 @@ void MainWindow::applyPointSelection(const std::vector<dn::PointRef>& refs, Qt::
     }
 }
 
+// Card USD-IN: asked for once however many changes came before the event loop runs again (each change asked for its
+// own; a command that made thousands of changes left thousands of these, each going through the whole selection).
+void MainWindow::updateGumballSoon()
+{
+    if (m_gumballSoon) return;
+    m_gumballSoon = true;
+    QTimer::singleShot(0, this, [this] {
+        m_gumballSoon = false;
+        updateGumball();
+    });
+}
+
 void MainWindow::updateGumball()
 {
     if (sdfGumball()) return;  // batch 23: on the part SDFEdit has chosen (docs/commands/sdf.md)
@@ -4782,8 +4847,11 @@ void MainWindow::fitPromptLabel()
 
 void MainWindow::updatePrompt()
 {
+    // The same line again needs no new layout (a rich text of many options takes milliseconds; the width's own changes
+    // come with the row's resize).
+    const QString before = m_promptLabel->text();
     updatePromptText();
-    fitPromptLabel();
+    if (m_promptLabel->text() != before) fitPromptLabel();
 }
 
 void MainWindow::updatePromptText()

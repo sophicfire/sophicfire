@@ -246,9 +246,10 @@ TEST(three2_geometries_exact)
         const ON_BoundingBox bb = b->BoundingBox();
         CHECK(near(bb.m_min.z, -25, 1e-9) && near(bb.m_max.z, 25, 1e-9) && near(bb.m_max.x, 10, 1e-9));
     }
-    // A torus knot stays a mesh, said in meshed.
+    // A torus knot is made again as a circle swept along its curve (roadmap item 10: tests/code/test_three3.cpp).
     const QJsonObject knot = o.value(QStringLiteral("knot")).toObject();
-    CHECK(knot.value(QStringLiteral("meshed")).toArray().size() == 1 && part(knot, 0).value(QStringLiteral("as")).toString() == u"mesh");
+    CHECK(knot.value(QStringLiteral("meshed")).toArray().isEmpty() && part(knot, 0).value(QStringLiteral("as")).toString() == u"nurbs" &&
+          part(knot, 0).value(QStringLiteral("rebuilt")).toBool());
     CHECK(part(o.value(QStringLiteral("sphere")), 0).value(QStringLiteral("as")).toString() == u"nurbs" &&
           part(o.value(QStringLiteral("sphere")), 0).value(QStringLiteral("kind")).toString() == u"solid");
 }

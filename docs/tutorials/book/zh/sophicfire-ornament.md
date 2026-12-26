@@ -29,7 +29,7 @@ ornament/foils.png | `Frame=Circle Motif=Foils Count=4 Cusps=Yes`：圆里一圈
 ::
 
 ::step ornament/rosette.png
-花饰命令都没有菜单和按钮，直接在命令行输入。先看一个现成的例子：
+花格的命令在 Tracery 工具栏页和“曲线 > 花窗格与拱”菜单里，也可以直接在命令行输入。先看一个现成的例子：
 
 ```
 Tracery Example=Rosette 0,0,0
@@ -58,6 +58,10 @@ Tracery Frame=Circle Motif=Foils Count=4 Cusps=Yes Size=100 BarWidth=6 0,0,0
 
 ::step ornament/window.png
 `Tracery Example=Window`：一个等边尖拱，下面两个尖窗，上面圆窗里一个带尖的四叶饰。棂条从中心线修剪得干干净净：开口向里退半个棂条宽，相邻的叶在尖处交在一点。
+::
+
+::tip Tracery 面板
+`TraceryPanel` 在右侧打开一个面板：点一张例图就做出一个设计，再选图案、拖滑块，视图里马上跟着变。模型里已有的花格也列在上面，可以选中接着改或者删掉；还能一步一步回放作图过程，查能不能做出来。
 ::
 
 ::tip 改步骤，不改控制点

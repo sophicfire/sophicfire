@@ -8,6 +8,7 @@
 // Card 71B: export op=live path=<folder> [format=usd|gltf] [selection= | layer=] turns the live sync folder on (Full, the
 // user asked once), op=live_status reports it (any permission), op=live_off stops it (Full); the command area shows it
 // with a Stop button while it is on, and a 100 ms timer writes each round (core/LiveExport.h).
+#include <QGuiApplication>
 #include <QDir>
 #include <QFileInfo>
 #include <QHBoxLayout>
@@ -21,6 +22,8 @@
 
 #include "Language.h"
 #include "MainWindow.h"
+#include "core/CadExchange.h"
+#include "core/IfcExchange.h"  // card IFC
 #include "core/Import.h"
 #include "core/LiveExport.h"  // card 71B
 #include "core/SceneExport.h"
@@ -35,10 +38,16 @@ QString tierWord(int t) { return t <= 0 ? QStringLiteral("Read") : t == 1 ? QStr
 QString exportPath(const QJsonObject& req, QString* why)
 {
     const QString op = req.value(QStringLiteral("op")).toString().toLower();
-    if (op != u"gltf" && op != u"usd") {
-        *why = QStringLiteral("export takes op=gltf (.glb or .gltf) or op=usd (.usda or .usdz).");
+    if (op != u"gltf" && op != u"usd" && op != u"step" && op != u"iges" && op != u"ifc") {
+        *why = QStringLiteral("export takes op=step (.step or .stp), op=iges (.igs or .iges), op=ifc (.ifc), op=gltf (.glb or .gltf) or op=usd (.usda or .usdz).");
         return {};
     }
+    // Card STEP-IGES: the endings each format takes, the first added to a path with none.
+    const QStringList endings = op == u"gltf" ? QStringList{QStringLiteral("glb"), QStringLiteral("gltf")}
+                                : op == u"usd" ? QStringList{QStringLiteral("usda"), QStringLiteral("usdz")}
+                                : op == u"step" ? QStringList{QStringLiteral("step"), QStringLiteral("stp")}
+                                : op == u"ifc"  ? QStringList{QStringLiteral("ifc")}  // card IFC
+                                                : QStringList{QStringLiteral("igs"), QStringLiteral("iges")};
     QString path = req.value(QStringLiteral("path")).toString().trimmed();
     if (path.size() > 1 && path.startsWith(u'"') && path.endsWith(u'"')) path = path.mid(1, path.size() - 2);
     if (path.startsWith(QStringLiteral("~/"))) path = QDir::home().filePath(path.mid(2));
@@ -48,9 +57,10 @@ QString exportPath(const QJsonObject& req, QString* why)
         return {};
     }
     const QString ext = fi.suffix().toLower();
-    if (ext.isEmpty()) path += op == u"gltf" ? QStringLiteral(".glb") : QStringLiteral(".usda");
-    else if (op == u"gltf" ? (ext != u"glb" && ext != u"gltf") : (ext != u"usda" && ext != u"usdz")) {
-        *why = QStringLiteral("op=%1 writes %2, not .%3.").arg(op, op == u"gltf" ? QStringLiteral(".glb or .gltf") : QStringLiteral(".usda or .usdz"), ext);
+    if (ext.isEmpty()) path += QLatin1Char('.') + endings.front();
+    else if (!endings.contains(ext)) {
+        *why = endings.size() > 1 ? QStringLiteral("op=%1 writes .%2 or .%3, not .%4.").arg(op, endings[0], endings[1], ext)
+                                  : QStringLiteral("op=%1 writes .%2, not .%3.").arg(op, endings[0], ext);
         return {};
     }
     fi = QFileInfo(path);
@@ -151,7 +161,7 @@ std::optional<QJsonObject> MainWindow::mcpExportGate(const QJsonObject& req, int
     if (ids.empty()) return failed(why);
     const QString said = QStringLiteral("Export %1").arg(path);
     m_mcpFileAsk = QStringLiteral("waiting for the user to allow in Sophicfire: %1").arg(said);
-    const bool allowed = mcpAsk(qtr("AI wants to export a file"),
+    const bool allowed = mcpAskWrite(qtr("AI wants to export a file"),
                                 (QFileInfo::exists(path) ? qtr("An AI client connected through MCP wants to export %1 objects to this file, replacing the "
                                                                "file there. Allow it?")
                                                          : qtr("An AI client connected through MCP wants to export %1 objects to this file. Allow it?"))
@@ -173,21 +183,92 @@ QJsonObject MainWindow::mcpExportRequest(const QJsonObject& req)
     if (path.isEmpty()) return failed(why);
     const std::vector<dn::ObjectId> ids = mcpExportIds(req, &why);
     if (ids.empty()) return failed(why);
-    dn::SceneExportOptions o;
+    // Card STEP-IGES (docs/commands/step_iges.md): exact surfaces for CAD and manufacturing, read back and compared.
+    if (const QString op = req.value(QStringLiteral("op")).toString().toLower(); op == u"step" || op == u"iges") {
+        if (!dn::cadExchangeAvailable()) return failed(QStringLiteral("export op=%1 needs OCCT's STEP and IGES libraries, which this build of Sophicfire does not have.").arg(op));
+        const QString schema = req.value(QStringLiteral("schema")).toString(QStringLiteral("AP214")).toUpper();
+        if (op == u"step" && schema != u"AP214" && schema != u"AP242" && schema != u"AP203")
+            return failed(QStringLiteral("export op=step takes schema=AP214 (the default), AP242 or AP203, not \"%1\".").arg(schema));
+        QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+        const dn::CadExportResult r = dn::exportCad(m_doc, ids, path.toStdString(), op == u"step" ? schema.toStdString() : std::string("AP214"));
+        QGuiApplication::restoreOverrideCursor();
+        say(QStringLiteral("[AI] ") + QString::fromStdString(r.report));
+        if (!r.ok) return failed(QString::fromStdString(r.report));
+        QJsonArray diffs;
+        for (const auto& d : r.differences) diffs.append(QString::fromStdString(d));
+        return {{"ok", true},
+                {"cad", true},
+                {"path", path},
+                {"objects", r.objects},
+                {"closed", r.closed},
+                {"open", r.open},
+                {"curves", r.curves},
+                {"points", r.points},
+                {"left_out", r.leftOut},
+                {"bytes", qint64(r.bytes)},
+                {"seconds", r.seconds},
+                {"checked", r.checked},
+                {"differences", diffs},
+                {"report", QString::fromStdString(r.report)}};
+    }
     const QString q = req.value(QStringLiteral("quality")).toString(QStringLiteral("medium")).toLower();
+    // Card IFC (docs/commands/ifc.md): a building's elements for BIM programs, read back and compared.
+    if (req.value(QStringLiteral("op")).toString().toLower() == u"ifc") {
+        dn::IfcWriteOptions o;
+        o.schema = req.value(QStringLiteral("schema")).toString(QStringLiteral("IFC4")).toUpper().toStdString();
+        o.quality = q.startsWith(u'c') ? 0 : q.startsWith(u'f') ? 2 : 1;
+        QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+        const dn::IfcExportResult r = dn::exportIfc(m_doc, ids, path.toStdString(), o);
+        QGuiApplication::restoreOverrideCursor();
+        say(QStringLiteral("[AI] ") + QString::fromStdString(r.report));
+        if (!r.ok) return failed(QString::fromStdString(r.report));
+        QJsonArray diffs, storeys;
+        for (const auto& d : r.differences) diffs.append(QString::fromStdString(d));
+        for (const auto& s : r.storeyList) storeys.append(QJsonObject{{"name", QString::fromStdString(s.name)}, {"elevation", s.elevation}});
+        QJsonObject classes;
+        for (const auto& [cls, n] : r.classes) classes[QString::fromStdString(cls)] = n;
+        return {{"ok", true},
+                {"ifc", true},
+                {"path", path},
+                {"schema", QString::fromStdString(r.schema)},
+                {"objects", r.objects},
+                {"elements", r.elements},
+                {"classes", classes},
+                {"storeys", storeys},
+                {"exact", r.exact},
+                {"as_triangles", r.faceted},
+                {"meshes", r.meshes},
+                {"left_out", r.leftOut},
+                {"assemblies", r.assemblies},  // block instances written as IfcElementAssembly, and the parts in them
+                {"parts", r.parts},
+                {"shared_bodies", r.sharedBodies},  // bodies of blocks in the file once, used by several instances
+                {"bytes", qint64(r.bytes)},
+                {"seconds", r.seconds},
+                {"checked", r.checked},
+                {"differences", diffs},
+                {"report", QString::fromStdString(r.report)}};
+    }
+    dn::SceneExportOptions o;
     o.quality = q.startsWith(u'c') ? 0 : q.startsWith(u'f') ? 2 : 1;
     o.subdCage = !req.value(QStringLiteral("subd")).toString(QStringLiteral("cage")).toLower().startsWith(u'm');
     o.curves = req.value(QStringLiteral("curves")).toBool(false);
+    o.textures = req.value(QStringLiteral("textures")).toBool(true);  // card UVMAT
+    o.docFolder = documentFolder().toStdString();
     const dn::SceneExportResult r = dn::exportScene(m_doc, ids, path.toStdString(), o);
     say(QStringLiteral("[AI] ") + QString::fromStdString(r.report));
     if (!r.ok) return failed(QString::fromStdString(r.report));
     QJsonArray diffs;
     for (const auto& d : r.differences) diffs.append(QString::fromStdString(d));
+    QJsonArray notes;  // card UVMAT: images left out and why
+    for (const auto& n : r.notes) notes.append(QString::fromStdString(n));
     return {{"ok", true},
             {"path", path},
             {"objects", r.objects},
             {"skipped", r.skipped},
             {"meshes", r.meshNodes},
+            {"uv_meshes", r.uvMeshes},
+            {"images", r.images},
+            {"notes", notes},
             {"instances", r.instances},
             {"shared", r.sharedMeshes},
             {"triangles", qint64(r.triangles)},
@@ -329,14 +410,19 @@ void MainWindow::installLiveExport()
         le.tick(m_doc);
         if (!le.on()) return;
         const auto& s = le.settings();
-        QString text = qtr("Live sync: %1 to %2, %3 objects")
-                           .arg(s.usd ? QStringLiteral("USD") : QStringLiteral("glTF"), QFileInfo(QString::fromStdString(s.folder)).fileName())
-                           .arg(le.objects());
-        if (le.waiting()) text += QStringLiteral(" …");
+        // A long folder name is shortened (the tooltip has the whole path): this never takes the command line's room.
+        const QFontMetrics fm = label->fontMetrics();
+        const QString folder = fm.elidedText(QFileInfo(QString::fromStdString(s.folder)).fileName(), Qt::ElideMiddle, fm.averageCharWidth() * 24);
+        const QString settled = qtr("Live sync: %1 to %2, %3 objects")
+                                    .arg(s.usd ? QStringLiteral("USD") : QStringLiteral("glTF"), folder)
+                                    .arg(le.objects());
+        const QString working = settled + QStringLiteral(" …");
+        const QString text = le.waiting() ? working : settled;
         if (label->text() != text) {
             label->setText(text);
-            // Kept whole: the status bar is full, the other widgets give way (the last round is in the tooltip).
-            label->setMinimumWidth(label->sizeHint().width() + (le.waiting() ? 0 : label->fontMetrics().horizontalAdvance(QStringLiteral(" …"))));
+            // One width for both texts, measured from the words: the label's sizeHint() already holds its least width, so
+            // adding to that made it wider at every change until it pushed the whole window apart.
+            label->setFixedWidth(fm.horizontalAdvance(working) + 4);
         }
         const QString tip = QString::fromStdString(le.status());
         if (label->toolTip() != tip) label->setToolTip(tip);

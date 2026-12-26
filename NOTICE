@@ -57,6 +57,11 @@ three.js 0.187.0 (the three.js authors) - the render window
   libraries in examples/jsm/libs keep their own permissive licences (fflate, lil-gui, tween, stats, meshopt, utif,
   zstddec: MIT; potpack: ISC; chevrotain: Apache-2.0; mikktspace: see its README).
 
+esbuild 0.21.5 (Evan Wallace) - rewrites scripts in newer JavaScript for the script engine
+  https://github.com/evanw/esbuild
+  Licence: MIT, third_party/esbuild/LICENSE. The unmodified program, in the Mac app at
+  Sophicfire.app/Contents/Resources/esbuild, in the Windows package in esbuild; run as a process of its own.
+
 Rapier 0.21.0 (@dimforge/rapier3d-compat; Sebastien Crozet and the Dimforge contributors) - physics in the render window
   Rigid bodies, joints and collisions for the render window's physics (falling, breaking, collapsing), run as
   WebAssembly in the system web view. Licence: Apache-2.0, third_party/rapier/LICENSE. An unmodified copy of

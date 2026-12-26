@@ -620,7 +620,7 @@
         "Use nodes when a design is driven by numbers that will change (a count, a spacing, a length) or repeats along a curve; use plain commands for one-off shapes.",
         "In one call (card 34E): nodes op=build nodes=[{\"name\": \"cols\", \"kind\": \"slider\", \"set\": {\"Min\": 1, \"Max\": 40, \"Value\": 12}}, ...] links=[\"cols.Value -> sx.Count\", \"sz.Series -> pt.Z [graft]\"] makes the whole graph (the same shape as describe_node's examples; modifiers go on the link), as one undo step; names stay on the nodes, so later calls change a node by name (leave out kind). For a common pattern start from a template: nodes op=templates lists them (attractor_facade with an attractor line or point, twisting_tower, surface_panels, surface_components: modules bent onto a curved surface) with their parameters (get_guide topic=templates; find_commands finds them by words); nodes op=template name=attractor_facade params={\"columns\": 12} loads one. Change it with nodes op=params values={\"max_size\": 900} bake=true replace=true: the answer's changes say what the watched results did (items, largest side, area, extent before -> after) and the new bake takes the place of the last one (no deletes by id).",
         "A node graph is nodes joined by wires: inputs on the left, outputs on the right. Number and point nodes feed geometry nodes (Divide Curve, Circle, Extrude ...); every DNURBS command can also be a node.",
-        "Through MCP: nodes_kinds QUERY finds kinds by words with their inputs and outputs; describe_node KIND shows one in an example. Then nodes op=add kind=KEY, op=set id port value, op=connect from out to in; each edit's answer lists the nodes it touched (computed again, an error come or gone) with their inputs and outputs, so a changed number shows its effect at once, and warns when a set goes to a linked input, a link joins types that do not convert or a connect replaces a link (full=true or op=state lists every node). Nodes are taken by id, by a name (op=add name=, or build's), or by their kind's name when one node has it; ports in any case; a name nearly right is answered with the nearest ones. op=bake ids=[...] makes model objects from those nodes' outputs: every output of a node, or only one with out=NAME (out=Cells bakes a grid's cells without its points); the answer says how many each output had. Change a value and bake again for a variant.",
+        "Through MCP: nodes_kinds QUERY finds kinds by words with their inputs and outputs; describe_node KIND shows one in an example. Then nodes op=add kind=KEY, op=set id port value, op=connect from out to in; each edit's answer lists the nodes it touched (computed again, an error come or gone) with their inputs and outputs, so a changed number shows its effect at once, and warns when a set goes to a linked input, a link joins types that do not convert or a connect replaces a link (full=true or op=state lists the graph (over 60 nodes: those with an error or warnings, the starts and the ends, the others counted by kind with their ids; ids=[...] the nodes you name, full=true every node); when an edit touches more than 40 nodes, the changed ones, the first with an error or warning and the ends are listed and the rest counted with their ids). Nodes are taken by id, by a name (op=add name=, or build's), or by their kind's name when one node has it; ports in any case; a name nearly right is answered with the nearest ones. op=bake ids=[...] makes model objects from those nodes' outputs: every output of a node, or only one with out=NAME (out=Cells bakes a grid's cells without its points); the answer says how many each output had. Change a value and bake again for a variant.",
         "Lists and trees: a node runs once per item of its inputs, and inputs are matched branch by branch first. A grid gives its cells and points as a tree (a branch per column); a list of numbers (one per cell, from Series or Random) is one plain list. Linked together, every branch takes the whole list again: 5 branches against 25 numbers make 5 x 25 = 125 results, and the node warns ('5 branches x 25 items -> 125 runs'). To pair them one to one, flatten the tree's input: nodes op=modifier id side=in port mods=flatten (as in the grid example). Lists of different lengths pair item by item and the shorter one repeats its last item, not the whole list: an alternating pattern (0;8;0;8 ...) must be given in full. Read each answer's warnings and output counts before you bake.",
         "Each run's list gets a branch of its own: a node that gives a list on every run (Divide Curve, Explode, Control Points, Divide Surface's U columns) and runs several times puts each run's list in its own branch, so Divide Curve on 6 curves gives 6 branches {0;0} ... {0;5}; flatten (mods=flatten) for one list. A run that cannot compute leaves an empty item with a warning, so later lists stay in step. Set modifiers before wiring: give them on the connect itself (op=connect from to out in mods=flatten), or op=modifier first and then op=connect; a wire made first computes the unmodified pairing at once, which for a tree against a long list can be very large (the limits then stop it with an error saying how many it would make). Modifiers apply in the order given: mods=flatten,graft gives every item a branch of its own. For each item against all (every point's distance to every other) graft one input and leave the other a plain list. Path Mapper targets may count: {a;b-1}, {a;i/3}, {a}(i+1). Several values go in a JSON list, one per element (value=[\"{0;0;4}\", \"{0;?;4}\"], value=[[0,0,0],[10,0,0]]).",
         "Inputs that are points are points in the world. Box from Two Points (sf.box_2pt) puts its corners at A and B; its Plane only turns the box (the plane's origin does not move it). Center Box (sf.center_box) and Domain Box are the ones placed by a plane. Model objects come in with nodes op=reference object_ids=[...] (or object_name= / layer= / type=): one call makes a Pick from Model node that follows them when they change and says when one is deleted. bake offset=[dx,dy,dz] or at=[x,y,z] places a bake away from the graph's preview.",
@@ -1485,15 +1485,16 @@
     {
       "name": "threejs",
       "title": "three.js in scripts: THREE geometry into exact NURBS or meshes",
-      "summary": "When the user asks for three.js, or a form three.js builds well (a lathe profile, a torus knot, an extruded shape with holes and bevels, a tube along a curve): write it with the global THREE in run_code and land it with dn.addThree, which by default makes exact NURBS solids, surfaces and curves where the geometry has an exact form and meshes elsewhere (card THREE-JS2; {as: 'mesh'} for meshes). Add-ons (SVGLoader, TextGeometry, RoundedBoxGeometry, NURBSSurface, OBJ / STL loaders) load with dn.three.addon.",
+      "summary": "When the user asks for three.js, or a form three.js builds well (a lathe profile, a torus knot, an extruded shape with holes and bevels, a tube along a curve): write it with the global THREE in run_code and land it with dn.addThree, which by default makes exact NURBS solids, surfaces and curves where the geometry has an exact form, rebuilds a torus knot and a ParametricGeometry the way they are generated (measured against three.js's own points), and keeps meshes elsewhere (card THREE-JS2; {as: 'mesh'} for meshes, {as: 'rebuild'} to remake from triangles what would stay a mesh). Add-ons (SVGLoader, TextGeometry, RoundedBoxGeometry, NURBSSurface, OBJ / STL loaders) load with dn.three.addon.",
       "steps": [
         "Every JavaScript script (run_code, the script.js node, generator scripts, Script Editor > JavaScript) has the global THREE: three.js r187's core, loaded the first time the script reads THREE (about 40 ms). It is a library beside dn and the p5-style one, not another language.",
         "What it has: BufferGeometry and the built-in geometries (Box, Sphere, Cylinder, Cone, Torus, TorusKnot, Lathe, Extrude with holes and bevels, Shape, Tube, Polyhedron, Capsule ...), Shape / Path and the curves (CatmullRomCurve3, CubicBezierCurve3, EllipseCurve ...), the maths (Vector3, Matrix4, Quaternion, Euler, Box3 ...), Object3D / Mesh / InstancedMesh / Group / Scene with position, rotation, scale. Not there: the WebGL renderer, textures, controls, the DOM. Add-ons (examples/jsm): dn.three.addon('loaders/SVGLoader') returns the module's exports (dn.three.addons() lists the 38 offered: loaders SVG, OBJ, STL, PLY, PCD, XYZ, VOX, GCode, Font; geometries RoundedBox, Text, Parametric, Convex, Teapot, Loft; curves NURBSCurve, NURBSSurface, CurveExtras; maths, modifiers, utils); import itself is not available. Fonts: dn.three.font('Helvetica', {weight: 700}) is a three.js Font from the system's fonts. Files: dn.readText(path) / dn.readBytes(path) only at Full permission (refused at Modeling: put the text in the script).",
-        "As NURBS (the default, as: 'auto'): dn.addThree(object) makes Box, RoundedBox (edges filleted), Sphere, Cylinder, Cone, Torus (also partial), Circle, Ring, Plane, Shape, Lathe (revolved; userData.profile = curve for a smooth one), Extrude / Text (holes; bevelSegments 1 a chamfer, more a smooth round: a quarter ellipse, bevelSize across and bevelThickness along the depth, the default bevel too; extrudePath a sweep, approximated), Tube (a pipe) from their parameters, the matrix followed exactly (non-uniform scale too). Others (TorusKnot, polyhedra, Parametric, edited vertices) stay meshes, said in meshed; as: 'auto' (the default) makes NURBS only where exact, as: 'nurbs' also the approximated ones, as: 'mesh' meshes. ExtrudeGeometry's bevel, its default too (bevelSize 0.1 across, bevelThickness 0.2 along the depth, 3 segments), lands as the exact smooth round three.js samples: a quarter ellipse (a circle when size = thickness), corners mitred like three.js (an outline with a corner sharper than 90 degrees, a star, is the exception: three.js shortens its bevel there, so 'auto' keeps three.js's mesh); bevelSegments 1 is a chamfer; bevelEnabled: false keeps the edges sharp. extrudePath is still approximated (a sweep), so 'auto' lands it as a mesh. dn.addThree(curve) makes Line, Bezier, Ellipse / Arc, CatmullRomCurve3, SplineCurve, Path, Shape, SVG ShapePath and NURBSCurve as exact curve objects; dn.addThree(nurbsSurface) a surface. The answer's parts say per geometry as, kind, exact and note.",
+        "As NURBS (the default, as: 'auto'): dn.addThree(object) makes Box, RoundedBox (edges filleted), Sphere, Cylinder, Cone, Torus (also partial), Circle, Ring, Plane, Shape, Lathe (revolved; userData.profile = curve for a smooth one), Extrude / Text (holes; bevelSegments 1 a chamfer, more a smooth round: a quarter ellipse, bevelSize across and bevelThickness along the depth, the default bevel too; extrudePath a sweep, approximated), Tube (a pipe) from their parameters, the matrix followed exactly (non-uniform scale too). Capsule: its profile revolved, exact. The polyhedra (Tetrahedron, Octahedron, Dodecahedron, Icosahedron, Polyhedron, Convex): flat faces joined into a solid, exact (detail above 0 is a ball of small flat faces: 'auto' keeps the mesh). Rebuilt, not converted: TorusKnot is a circle swept along the knot's own curve (a closed solid), ParametricGeometry a surface through points of its function; each such part says rebuilt: true and deviation (how far three.js's vertices, or other points of the function, lie from the NURBS); within the model's tolerance it is made under 'auto', farther off (a function with a crease or fine ripples) 'auto' keeps the mesh and says the deviation in meshed, as: 'nurbs' makes it anyway. Vertices changed by hand (with or without needsUpdate) and plain BufferGeometry have no way of generating them left: meshes under 'auto' and 'nurbs'; as: 'rebuild' remakes those from their triangles (QuadRemesh into {quads} quads, a SubD fitted back onto the mesh, its NURBS; deviation says how far the mesh's vertices lie from it; seconds), and dn.rebuildMesh(mesh, {quads, as: 'nurbs' | 'subd', keep}) does the same for a mesh already in the model. as: 'auto' (the default) makes NURBS where exact or rebuilt within tolerance, as: 'nurbs' also the approximated ones, as: 'rebuild' also from triangles, as: 'mesh' meshes. ExtrudeGeometry's bevel, its default too (bevelSize 0.1 across, bevelThickness 0.2 along the depth, 3 segments), lands as the exact smooth round three.js samples: a quarter ellipse (a circle when size = thickness), corners mitred like three.js (an outline with a corner sharper than 90 degrees, a star, is the exception: three.js shortens its bevel there, so 'auto' keeps three.js's mesh); bevelSegments 1 is a chamfer; bevelEnabled: false keeps the edges sharp. extrudePath is still approximated (a sweep), so 'auto' lands it as a mesh. dn.addThree(curve) makes Line, Bezier, Ellipse / Arc, CatmullRomCurve3, SplineCurve, Path, Shape, SVG ShapePath and NURBSCurve as exact curve objects; dn.addThree(nurbsSurface) a surface. The answer's parts say per geometry as, kind, exact, rebuilt, deviation and note.",
         "Land it with dn.addThree(object, {yUp, scale, name, layer, color, group}): a Mesh, a Group or Scene (every visible Mesh below it, world matrix applied) or a BufferGeometry; each geometry with an exact NURBS form becomes NURBS, any other Mesh one mesh object with three.js's normals ({as: 'mesh'}: all meshes). It returns {id, ids, made, parts, meshed}; dn functions take the ids (dn.move, dn.get, dn.toSubD ...).",
         "Units and axes: one three.js unit is one model unit (scale multiplies). yUp true (the default) turns three.js's Y-up into the model's Z-up, (x, y, z) -> (x, -z, y): three.js's up is +Z and its front (+Z) is the model's -Y. yUp false copies coordinates as they are (geometry built Z-up, like an ExtrudeGeometry meant to lie flat).",
         "Colour: color [r, g, b], 0xrrggbb, '#rrggbb' or a THREE.Color; otherwise the material's color (three.js's default white is left unset).",
-        "Syntax: the engine takes ES2016 (let / const, arrows, classes with methods, destructuring, spread in calls and arrays, for-of, template strings) plus ?. and ??; not async / await, object spread {...a}, class fields, static blocks, ??=, BigInt, Array.flat / at, Object.fromEntries, globalThis. Errors inside three.js are reported at the script's own line.",
+        "Syntax: write ordinary modern JavaScript. The engine takes ES2016 plus ?. and ??; a script with newer syntax (object spread {...a}, class fields, static blocks, ??=, async) is rewritten to ES2016 before it runs (a note says so) and errors keep the script's own lines. Array.flat / flatMap / at, Object.fromEntries, String.replaceAll and globalThis are there; BigInt and browser things (document, fetch, timers) are not. Errors inside three.js are reported at the script's own line.",
+        "The look is the render window's: the script engine's THREE has no renderer, lights, textures, controls or post-processing. Ask the render window from the script: dn.render.open('Daylight'), dn.render.scene(code) (an ES module, export default function setup(sf) {...}; topic render_window), dn.render.material(objs, 'copper'), dn.render.environment(path, {intensity}), dn.render.camera({follow: false}), dn.render.play('walk'). They are done in order after the script has ended and its changes are kept, and this run's answer carries what the window said (a scene's error with its line, the frame rate). Then render_window op=screenshot to look.",
         "Re-running the script (a saved script, a code generator, the script node) makes the same objects again; the whole run is one undo step. describe_script_api name=three gives the reference and these examples."
       ],
       "examples": [
@@ -1511,17 +1512,17 @@
           "makes": "1 mesh"
         },
         {
-          "what": "A torus knot with the material's colour",
+          "what": "A torus knot with the material's colour: a NURBS solid, a circle swept along the knot's curve, measured against three.js's vertices",
           "needs": "MCP",
           "calls": [
             {
               "tool": "run_code",
               "arguments": {
-                "code": "const knot = new THREE.Mesh(\n  new THREE.TorusKnotGeometry(40, 12, 160, 20, 2, 3),\n  new THREE.MeshStandardMaterial({ color: 0x2f7fd0 }));\nknot.position.set(0, 60, 0);  // 60 up: three.js's Y is the model's Z\nreturn dn.addThree(knot, { name: 'Knot' });"
+                "code": "const knot = new THREE.Mesh(\n  new THREE.TorusKnotGeometry(40, 12, 160, 20, 2, 3),\n  new THREE.MeshStandardMaterial({ color: 0x2f7fd0 }));\nknot.position.set(0, 60, 0);  // 60 up: three.js's Y is the model's Z\n// Rebuilt the way it is generated; parts[0].deviation: how far three.js's own vertices lie from it. as: 'mesh' gives the triangles.\nconst r = dn.addThree(knot, { name: 'Knot' });\nreturn [r.id, r.parts[0].kind, r.parts[0].deviation];"
               }
             }
           ],
-          "makes": "1 mesh"
+          "makes": "1 closed surface"
         },
         {
           "what": "A rounded plate with four holes and a bevel (ExtrudeGeometry, yUp false), as a mesh",
@@ -1573,7 +1574,7 @@
               }
             }
           ],
-          "makes": "3 closed polysurfaces"
+          "makes": "2 closed polysurfaces and 1 closed surface"
         },
         {
           "what": "A NURBSSurface (add-on) as a NURBS surface, its knots and weights as they are",
@@ -1602,17 +1603,30 @@
           "makes": "4 closed polysurfaces"
         },
         {
-          "what": "ParametricGeometry stays a mesh (as: 'auto' says why); a curve class of its own is fitted",
+          "what": "ParametricGeometry rebuilt as a NURBS surface through its function's points, with how far off it is",
           "needs": "MCP",
           "calls": [
             {
               "tool": "run_code",
               "arguments": {
-                "code": "const { ParametricGeometry } = dn.three.addon('geometries/ParametricGeometry');\nconst { mobius3d } = dn.three.addon('geometries/ParametricFunctions');\nconst g = new ParametricGeometry(mobius3d, 80, 20);\ng.scale(30, 30, 30);\nconst r = dn.addThree(new THREE.Mesh(g), { as: 'auto', name: 'Mobius' });\nreturn [r.parts[0].as, r.meshed];"
+                "code": "const { ParametricGeometry } = dn.three.addon('geometries/ParametricGeometry');\n// A smooth function of u, v (0..1): a surface through its points, checked against other points of the function.\nconst wave = (u, v, target) => target.set(120 * u, 10 * Math.sin(2 * Math.PI * u) * Math.cos(Math.PI * v), 80 * v);\nconst r = dn.addThree(new THREE.Mesh(new ParametricGeometry(wave, 20, 10)), { name: 'Wave' });\n// Within the model's tolerance: made under the default 'auto'. Farther off, 'auto' keeps the mesh (r.meshed says the deviation) and as: 'nurbs' makes it anyway.\nreturn [r.parts[0].as, r.parts[0].deviation, r.meshed];"
               }
             }
           ],
-          "makes": "1 mesh"
+          "makes": "1 surface"
+        },
+        {
+          "what": "A mesh with no way of generating it (vertices moved by hand) remade as NURBS from its triangles (as: 'rebuild')",
+          "needs": "MCP",
+          "calls": [
+            {
+              "tool": "run_code",
+              "arguments": {
+                "code": "const g = new THREE.SphereGeometry(20, 48, 32), p = g.getAttribute('position');\nfor (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (1 + 0.3 * Math.sin(p.getY(i) / 6)));\n// 'auto' and 'nurbs' would keep this a mesh (its vertices were changed). 'rebuild': QuadRemesh -> a SubD fitted back onto the mesh -> NURBS.\n// parts[0].deviation: how far the mesh's vertices lie from the result (more quads: nearer, slower). In the model already: dn.rebuildMesh(mesh, {quads}).\nconst r = dn.addThree(new THREE.Mesh(g), { as: 'rebuild', quads: 300, name: 'Blob' });\nreturn [r.parts[0].kind, r.parts[0].deviation, r.fromTriangles];"
+              }
+            }
+          ],
+          "makes": "1 closed polysurface"
         }
       ]
     },
@@ -3563,7 +3577,10 @@
         "To render: when the user has a Blender MCP connected, ask it (not Sophicfire) to import the folder into a new scene or collection and render from a camera that matches get_camera; leave the user's own scene, viewport and settings as they are unless the user asks. Say which file was imported and its sequence number.",
         "Change things here: push_face, commands, modifiers. Within a second the changed objects' files are rewritten (each through a temporary file and a rename, so the other side never reads half a file), then reload there. Turn it off when done: export op=live_off (the files stay). For a single file instead, export op=gltf|usd path=file.glb|file.usda.",
         "One file (card 71G): export op=usd path=/whole/path/tower.usda selection=\"all\" (or op=gltf path=.../ring.glb). The first line of the answer is the count to report: 'objects: N, triangles: N, file size: N bytes'. Then 'Read back with ...: objects, boxes, triangles and names match.' means the file was read again by Sophicfire's own reader and is right; a difference is listed: tell the user, don't guess. Hidden objects (an ArchStyle mass) are left out of \"all\"; curves only go to USD with curves=true. Headless instances write only inside the folder they were started with (--files).",
-        "What only the user can check: how it looks in Blender or Unreal. Say the file and the steps (Unreal: USD Stage, File > Open the .usda; Blender: File > Import > Universal Scene Description or glTF 2.0) instead of claiming it was looked at there."
+        "Materials' images go along (card UVMAT): the same export writes texture coordinates on every mesh and the images a material names (colour, normal, roughness, occlusion: the object's user text material.Map, material.NormalMap, material.RoughnessMap, material.AoMap, set in the Materials panel or with render_window op=material ids=[...] texture=/whole/path.png normal_map= roughness_map= ao_map=). Nothing to draw or unwrap: a mesh that came in with coordinates keeps them; any other gets them made in metres as the Render Window lays them (floors and roofs in plan, walls unrolled along their length at their real height), then placed by the material's tile size, rotation and offset (material.TileSize \"1,0.5\": one image covers 1 x 0.5 m). The images are inside a .glb and a .usdz, in the .bin of a .gltf, in <name>_textures beside a .usda, and beside an .obj with its .mtl (run_command \"Export /whole/path/a.obj\"). The answer says it: 'texture coordinates: N meshes, images written: N', and 'left out: ...' for each image that could not go (the file is not found; only .png and .jpg are written; glTF takes no roughness image on a metal). textures=false (typed: Textures=No) writes none. A colour image is multiplied by the object's colour, as here: keep the colour white for the image's own colours (the Materials panel does that when an image is set). The built-in materials' own patterns go along too: an object given a ready material (render_window op=material ids=[...] material=\"red brick\"; this one call also works in a program run without windows) and no image of the user's carries the pattern the Render Window draws for it by formula (bricks, tiles, boards, wood grain, stone, concrete, rust, terrazzo, grass, brushed and perforated metal: 65 of the 108 ready materials), drawn as images at its real size (a brick 225 mm long in the other program too). Greys tinted by the object's colour (bricks, tiles, wood) stay tinted; pictures with colours of their own (corten steel, copper patina, terrazzo, green roof, grass) show as they are while the object has the material's own colour; perforated metal and expanded metal mesh are cut out (glTF alphaMode MASK, USD opacityThreshold, map_d in a .mtl); an .obj gets the colour worked into its image, since a .mtl cannot tint. Materials the Render Window chose automatically (no material.Name on the object) go as their plain colour: give the material first. Not written: a SubD sent as a control cage (subd=cage) has no coordinates, use subd=mesh.",
+        "What only the user can check: how it looks in Blender or Unreal. Say the file and the steps (Unreal: USD Stage, File > Open the .usda; Blender: File > Import > Universal Scene Description or glTF 2.0) instead of claiming it was looked at there.",
+        "The other way, a USD file into Sophicfire (card USD-IN): run_command \"Import /whole/path/scene.usdz\" reads .usd, .usda, .usdc and .usdz, as written by Blender, Houdini, Maya, Omniverse or Sophicfire itself. What comes in: a mesh as a mesh (triangles and quads kept, faces of more sides cut in their own plane, normals and UVs kept); a mesh the file marks as a subdivision cage (subdivisionScheme catmullClark, said in the file) as a SubD with its creases; Cube, Sphere, Cylinder, Cone, Capsule and Plane as exact solids and surfaces; BasisCurves and NurbsCurves as curves, a NurbsPatch as a surface (its trim curves are not read, and that is said); Points as a point cloud; instanceable prims and a PointInstancer as one block with its instances. Each object stands where the file puts it (every transform up the hierarchy), in the model's unit: the answer says 'The file is in meters, scaled by 1000 into millimeters' and whether Y up was turned to Z up (a file that says neither is centimetres with Y up, USD's own rule, and the answer says it was assumed). Names are the prims' names (Blender's object name, not its mesh name); a prim that holds several objects becomes a layer; a material's base colour becomes the object's colour, its name user text usd_material, Metallic / Roughness / Opacity user text, its images (colour, normal, roughness, occlusion) user text material.Map and so on, those inside a .usdz kept as files in <name>_textures beside it (card UVMAT: the same for a .glb / .gltf and an .obj with its .mtl; the render window shows them by the file's own coordinates, an export writes them out again); usd_path is the object's place in the file. References, payloads, sublayers, inherits and variant choices are followed (the file's own choice of each variant; a set with no choice gives nothing and is counted).",
+        "Read the answer before going on. It lists what was not brought in by kind (cameras, lights, skeletons, volumes: 'Not brought in: 1 x Camera; 2 x SphereLight'), what could not be made with its reason, prims that are invisible (they come in hidden), guides and proxies left out, values that change over time (the first value is taken: animation is not read), materials' images kept ('3 images of the materials kept on 3 objects', and 'Images not kept:' with the reason for each that was not), referred files that are not there. Binary files (.usdc, most .usd and .usdz) are read directly, on every system; the answer says 'binary'. Only what that cannot read (a very old version of the format, a package inside another file) goes through the computer's USD tool usdcat where there is one (macOS has it at /usr/bin/usdcat; DNURBS_USDCAT names it elsewhere), and the answer then says 'binary, read through ...'; without the tool such a file is refused with the reason: ask the other program for a .usda (text) instead. A file that is missing, empty, cut short or not USD is refused with the reason and the model is left as it was. Then get_scene: check the box and the count against what the file should hold. To rework what came in: a mesh through QuadRemesh or ToSubD, never by assuming it is exact geometry."
       ],
       "examples": [
         {
@@ -3593,11 +3610,12 @@
       "title": "渲染窗口 (render and animate with three.js)",
       "summary": "The render window draws the model with three.js in the system web view, in real time, in a scene you write as JavaScript: environment, lights, materials, animation. The model and the camera come from Sophicfire (the model is kept in step within a second of each change); the scene is kept in the document, one undo step per change. For photo-like stills there is also AI Render; this is for scenes you can turn, light and animate, pictures at any size and videos rendered frame by frame. Mac only for now.",
       "steps": [
-        "Open it: render_window op=open scene=Studio (or Daylight, Waterfront, Night). The answer says the scene's errors (none: 'no errors'), the frame rate, objects and triangles. Then render_window op=screenshot to look. The window's camera follows the active viewport, so set_camera or a named view frames it; render_window op=camera follow=false keeps its own camera, view=\"Name\" shows a named view.",
+        "Open it: render_window op=open scene=Studio (or Daylight, Waterfront, Night: three.js scenes; or Coast, Island, Inland: a site round the building with sea, waves, grass and plants, see 'Environment scenes' below; a building by the sea or in a landscape is shown best in one of these). The answer says the scene's errors (none: 'no errors'), the frame rate, objects and triangles. It also says how many objects got their material by a guess (from what a part is: a floor, a wall, a pool, a lamp; not from a material's name): render_window op=materials lists those under 'Guessed' with their ids; check them before a final picture, and set what is wrong with op=material ids=[...] material=NAME (or put the material's word in the object's or the layer's name: 'oak floor', layer 'Stone'). Then render_window op=screenshot to look. The window's camera follows the active viewport, so set_camera or a named view frames it; render_window op=camera follow=false keeps its own camera, view=\"Name\" shows a named view.",
+        "Look at the picture critically, and when it is not good enough rework the scene in three.js; a ready-made scene is a start, not the result. render_window op=get_scene gives the code now shown; change it and send it whole with op=set_scene code=, then op=screenshot again. One change at a time, so you see what each did; two or three rounds are usually enough. What to change for what: too dark or too bright, sf.renderer.toneMappingExposure and the lights' intensity; flat, no depth, one DirectionalLight as the sun with castShadow and sf.fitShadow(sun), set against a weaker HemisphereLight or an environment (RoomEnvironment, or the user's own .hdr with sf.environment(path)); shadows striped or peeling off the surfaces, sf.fitShadow(sun, {bias, normalBias}), too blurred or blocky, its radius (the blur, 3 as it comes) and mapSize (4096); materials dull or wrong, op=materials to see which rule chose what, then sf.material(match, sf.preset('brushed steel')) or a THREE.MeshPhysicalMaterial of your own, and envMapIntensity for metal and glass that reflect nothing; a bare or wrong background, sf.scene.background, a Sky, a ground or water wrapped in sf.stage(obj); no mood, the sun's direction and colour, fog (sf.scene.fog), bloom through sf.onRender with an EffectComposer as the Night scene does; a poor view, the camera is the viewport's (set_camera, a named view, op=camera view=). Say to the user what you changed and show the picture.",
         "Start from a built-in scene: render_window op=get_scene gives the scene's code (with scene=Studio set first, Studio's) and what sf offers. The three built-in scenes are written as examples: Studio (white seamless background, RoomEnvironment light, one key light with a soft shadow caught by a ShadowMaterial floor), Daylight (three.js's Sky with sf.sun, a DirectionalLight with sf.fitShadow, a wide ground, fog) and Waterfront (Sky and a moving, reflecting Water with a normal map made in code, a quay)), and Night (card THREE-MAT3: a deep blue night sky with stars and a moon, faint moonlight, glass lit warm from inside window by window, objects named or layered lamp, light, LED, Luce, 灯 glowing and the biggest few real point lights, bloom through sf.onRender with three/addons/postprocessing; constants at its top: LIT_WINDOWS, GLOW, LAMPS, BLOOM, WET).",
         "A scene is an ES module: import * as THREE from 'three'; addons from 'three/addons/<folder>/<File>.js' (any file of three.js 0.187's examples/jsm: objects/Sky.js, objects/Water.js, objects/Reflector.js, environments/RoomEnvironment.js, geometries/..., math/...); export default function setup(sf) { ... } (it may be async). No other imports: there is no network and no npm; picture files are not there, so make textures in code (DataTexture, CanvasTexture).",
         "WebGPU scenes (for what WebGL cannot do here: GPU compute, tens of thousands to millions of particles, crowds, cloth, node materials written in JavaScript): add export const renderer = 'webgpu'; and import * as THREE from 'three/webgpu'; import { Fn, instancedArray, instanceIndex, uniform, vec3, hash, ... } from 'three/tsl'; (three.js 0.187's WebGPURenderer and TSL). The window loads its page again for it (about a second) and set_scene answers with the scene's outcome there; status says renderer 'webgpu' and backend 'webgpu', or backend 'webgl2' where the system has no WebGPU (three.js then draws the same scene through WebGL 2; sf.backend says which). Scenes without that line stay on WebGL, the four built-in ones included. Compute: const pos = instancedArray(N, 'vec3'); const step = Fn(() => { const p = pos.element(instanceIndex); p.addAssign(vec3(0, 0, uDt)) })().compute(N); sf.onFrame((t, dt) => { uDt.value = dt; sf.renderer.compute(step); }); draw them with const m = new THREE.SpriteNodeMaterial(); m.positionNode = pos.toAttribute(); const s = new THREE.Sprite(m); s.count = N; s.frustumCulled = false; scene.add(sf.stage(s)). Not yet with WebGPU: glass's coloured shadows, and addons made for WebGLRenderer (EffectComposer and its passes, Sky.js, Water.js: use SkyMesh.js, WaterMesh.js and the node post-processing instead); materials, the model, pictures, videos, walking and physics work as with WebGL. An example to start from: Wind, 120 000 particles blowing past the model, in Sophicfire's data/render_window/examples/webgpu_wind.js.",
-        "Environment scenes (card ENV): a real site round the building, drawn by Tidewater's WebGPU engine: scene=Coast, Island or Inland, or your own code with export const renderer = 'environment'; and export const environment = { terrain: { type: 'coast'|'island'|'inland', seaFacing: 180 (the sea's compass direction from the building, degrees: 90 east), ground: 2.5 (the pad's height above the sea, m) }, ocean: { on: true }, vegetation: { on: true, density: 0.6 }, daylight: { time: 16.5 }, weather: { clouds: 0.49, fog: 0, rain: 0, snow: 0, wind: 7 } } (all optional; no setup function, no three.js: the code is only this block). The model stands on a level pad in the middle, its materials from the same library (Materials panel, automatic rules; textures as their average colour). Pictures, videos, op=play (walking on the terrain) and op=show work; physics does not (use an ordinary scene). The user changes it in the window's Environment panel, which writes the block back into the scene's code; time and weather change at once, the site and the plants' density build it again (a few seconds). Rain and snow fall but the ground stays green.",
+        "Environment scenes (card ENV): a real site round the building, drawn by Tidewater's WebGPU engine: scene=Coast, Island or Inland, or your own code with export const renderer = 'environment'; and export const environment = { terrain: { type: 'coast'|'island'|'inland', seaFacing: 180 (the sea's compass direction from the building, degrees: 90 east), ground: 2.5 (the pad's height above the sea, m) }, ocean: { on: true }, vegetation: { on: true, density: 0.6, climate: 'tropical'|'temperate', season: 'summer'|'autumn'|'spring', light: 1.45 }, daylight: { time: 16.5 }, weather: { clouds: 0.49, fog: 0, rain: 0, snow: 0, wind: 7 } } (all optional; no setup function, no three.js: the code is only this block). The trees: climate 'tropical' is the engine's island (palms, a rainforest canopy, bananas; Coast and Island start so), 'temperate' has no palms and its trees are oak, beech, maple and birch by colour and bark (Inland starts so), with a season (autumn: red, orange and yellow crowns; spring: light young green); light is how light the trees' leaves are drawn (raise it for a wood that comes out too dark beside the building, lower it for a deeper forest). There are no conifers yet. The model stands on a level pad in the middle, its materials from the same library (Materials panel, automatic rules), with the library's drawn textures (wood grain, bricks, tiles, mosaic, the holes of perforated metal) at their real size, so a close view needs no ordinary scene; the user's own images (map=...) and normal maps are not drawn in an environment scene yet. Pictures, videos, op=play (walking on the terrain) and op=show work; physics does not (use an ordinary scene). The user changes it in the window's Environment panel, which writes the block back into the scene's code; time, weather, the season and the trees' light change at once, the site, the plants' density and the climate build it again (a few seconds). Rain and snow fall but the ground stays green.",
         "Environment site edits (the window's Site tools write these; you may write them too, metres in the page's frame: x east, z south, the building's middle at 0,0 before place): terrain.place = { x, z, turn } moves the building (and its pad) on the site, turn in degrees; terrain.shore = metres from the building to the water (given, the pad stops at the beach so the water can come close); terrain.shoreline = [[x, z], ...] points the waterline passes through (coast: by x; island: round it); terrain.shape = [[x, z, r, dh], ...] raises (dh > 0) or lowers the ground in a circle, [[x, z, r, null, h]] flattens it to height h (below 0 it fills with sea); vegetation.plants = [[kind, x, z, r], ...] with kind 'grass', 'flowers', 'trees', 'palms', 'no-grass', 'no-flowers', 'no-trees', 'no-palms' (that kind taken away) or 'clear'; terrain.cover = [[kind, x, z, r], ...] paints the ground 'sand', 'earth' or 'rock' (nothing grows there); terrain.padCover = 'grass' (default), 'sand', 'earth' or 'site' (no ring of lawn round the building); terrain.place.y lifts the building (m); terrain.modelSea = the model's own sea level (m) put on the real sea, for a model with its own beach. Each change is applied in place: the ground in a fraction of a second, the plants about a second later.",
         "Units and axes: metres, Y up (the model's Z becomes Y, its Y becomes -Z), as the glTF files the model arrives in. sf.bounds is the model's Box3, sf.center its middle, sf.radius the radius of the sphere round it: size and place things from these, not from fixed numbers, so the same scene suits a chair and a bridge.",
         "What sf gives: sf.scene, sf.camera, sf.renderer (ACES tone mapping, sRGB output, shadows on; set renderer.toneMappingExposure for a sky's brightness); sf.model, a Group of the model's meshes merged by material (MeshStandardMaterial; change color, roughness, metalness, envMapIntensity freely: every scene load starts from fresh materials); sf.sun, a unit Vector3 toward the document's sun (the same as the viewport's Shadows; Tools > Shadow Settings sets date, time and place); sf.views, the document's named views as {name, eye, target, up, fov}; sf.onFrame((t, dt) => ...) called before each frame, t from 0 to sf.duration seconds and round again; sf.duration (default 10); sf.fitShadow(light, {direction, radius, mapSize, bias, normalBias}) puts a DirectionalLight round the model from that direction (default the sun) and fits its shadow camera (again when the model changes); sf.spin(angle) turns the model about its vertical middle line (a turntable); sf.onModel(fn) runs fn again whenever the model changes (re-place a ground or water to the new bounds there); sf.far, the camera's far plane; sf.log(...) writes to the window's messages.",
@@ -3660,7 +3678,10 @@
       "steps": [
         "Build the graph in the node editor (nodes op=add / connect / set, or op=paste text=<a .dnnodes graph>). One Pick from Model node for each object input; one Number, Integer, Slider, Boolean or Value List node for each value. A value node's name (nodes op=prop id key=name value=Height) is the option's name; an input with fixed values (a Value List, a port with choices) becomes a choice.",
         "Save: nodes op=save_tool command=LiftBox name=\"Lift box\" name_zh=\"抬起的盒子\" [description=] [menu=Tools] [toolbar=true] [live=false] [inputs=[node ids] to keep only some] [names={\"<node id>\": \"Height\"}]. The command name is letters, digits and _, starting with a letter, not an existing command's. The answer gives a line that runs it (LiftBox Height=5 Size=Small). It is kept in the user's asset library (kind node_tool) and is there after a restart; saving the same name again updates it.",
-        "Run: select the objects first (select ids=[3]), then run_command \"LiftBox Height=8 Size=Large\": it computes on them at once and adds the result to the model (as Bake), one undo step. Without a selection it asks for the objects: send_input object={\"id\": 3}, then key=Enter. Options start from their defaults each run, so give every one you need. Run it as many times as needed: each run is its own step.",
+        "Run: select the objects first (select ids=[3]), then run_command \"LiftBox Height=8 Size=Large\": it computes on them at once and adds the result to the model (as Bake), one undo step. Without a selection it asks for the objects: send_input object={\"id\": 3}, then key=Enter. Options start from the last run's values (this session; the defaults the first time), so give every one you need. Run it as many times as needed: each run is its own step.",
+        "Any input as an option (card TOOL-IF), no value node needed: nodes op=tool_inputs lists what the graph offers a tool: automatic (the options it has by itself), can_expose (every other input that is not linked and holds a number, a whole number, yes / no or a text, also inside subnets) and can_report (computed outputs that hold numbers or texts, with what they hold now). save_tool expose=[{\"node\": 7, \"port\": \"Factor\", \"name\": \"Scale\", \"min\": 0.1, \"max\": 10, \"help\": \"how many times larger\"}, {\"node\": \"9/3\", \"port\": \"Z\", \"name\": \"Rise\"}] makes them options (\"9/3\": node 3 inside subnet 9). help={\"Height\": \"how far up\"} and ranges={\"Height\": [0, 50]} give options a line of help and a range by name; auto_inputs=false keeps only what inputs= and expose= name. A value outside its range is refused, never clamped: a run given one makes nothing and says the range (LiftBox: Scale is from 0.1 to 10. Nothing was made.).",
+        "What the tool reports: save_tool outputs=[{\"node\": 12, \"port\": \"Area\", \"name\": \"Area\", \"help\": \"the result's area\"}] names outputs of the graph's own nodes (one inside a subnet: bring it out through a Subnet Output). Each run's answer then reads \"LiftBox: 1 objects added. Area = 5400; Count = 12.\": take the numbers from there instead of measuring the result again. A result that only feeds the reported nodes (a Volume node behind it) is still added. describe_command LiftBox lists each option with its range and help, and what is reported.",
+        "A live result (Live=Yes) is read and changed in the tool's own words: get_object shows made_by.history.tool with its options (Scale: \"2\", Size: \"Large\") and its reports as they are now; set_history_value {\"id\": 9, \"key\": \"Size\", \"value\": \"Large\"} (a number, \"Yes\" / \"No\" or true / false, a text) makes it again and answers options, reports and reports_before, one undo step each. A value outside the range or not one of the choice's words is refused with the reason and nothing changes.",
         "Change the last run: adjust_last options={\"Height\": 12} (or {\"Size\": \"Small\"}: a choice must be one of its values) runs it again on the same objects, still one step. Live=Yes keeps the result live: it follows its input object when that moves (History).",
         "Look and manage: describe_command LiftBox lists its prompts and options (kinds, values, defaults); find_commands and assets op=find query=\"抬起\" find it. run_command NodeTools lists the tools; DeleteNodeTool LiftBox removes one; ExportNodeTool / ImportNodeTool write and read .sftool files (file commands: Full permission).",
         "get_history kind=actions shows each run as one command line (SelID #3, LiftBox Height=8 Size=Large), which runs again as a macro.",
@@ -3694,12 +3715,12 @@
       "title": "Music to space: from a score's structure to a facade, a sequence or a pattern",
       "summary": "A score becomes space through its structure, not its notes: read_music op=summary gives the relations (metre, phrases, motifs and their variants, form sections with roles, density, interval ratios); decide what the piece becomes (a facade, a plan sequence, a pattern), then let one music.map_* node carry each relation, all on one beat length; diagram source=music shows the steps score -> rhythm -> grid -> mass. Methods, not recipes: no piece has a fixed building.",
       "steps": [
-        "Read the structure first: read_music op=summary name= (one score kept: name may be left out). Plan from its lines, not from the notes: Metre (the bay rhythm and which beats are strong), Phrases (where one space ends and the next begins), Motifs with their variants (a repeated element and how it is turned: inversion, retrograde, augmentation), Form with each section in bars and beats, Roles (entrance, development, climax, return; the climax is the densest middle section), Density (\"even\" means the texture gives no climax: take it from the form or the brief), Intervals (the ratios, 3:2 and 4:3, for proportions). The Space line names the node that takes each. op=events only to check a detail.",
+        "Read the structure first: read_music op=summary name= (one score kept: name may be left out). Plan from its lines, not from the notes: Metre (the bay rhythm and which beats are strong), Phrases (where one space ends and the next begins), Motifs with their variants (a repeated element and how it is turned: inversion, retrograde, augmentation), Form with each section in bars and beats (A' is A back changed: moved, or its melody over a new accompaniment; in a piece whose bars are often alike a return is three bars or more, as the Form line says), Intensity (0 to 1 a section, from the measures that differ between the sections: notes a beat, loudness, register, texture), Roles (entrance, development, climax, return; the climax is the most intense section after the first and only when it stands above the opening: the Roles line says how it was decided, and \"no climax\" is an answer to design from), Density (\"even\" means the texture gives no peak), Intervals (the ratios, 3:2 and 4:3, for proportions). The Space line names the node that takes each, and the answer's \"start\" is a nodes call that runs as it is: the form as one mass a section. op=events only to check a detail. read_music op=read plays MusicXML repeats out (repeats=written keeps the measures) and reads p, mf, ff and hairpins as velocities; its answer says so.",
         "Relations before masses (get_guide topic=logic): say what the piece becomes and write the relations as sentences before any node: \"a facade along the street, one bay a beat, the strong beats wider\"; \"a walk: A the entrance court, B the hall and the climax, A' the return garden, shorter\"; \"one figure and its mirror images on a screen\". The music gives order, counts and ratios; the site and the brief give the use and the sizes. Pick one Beat Length (model units a quarter note) for every node so they line up.",
         "Which node for which intent: where time runs (a line, a curve, a spiral, a circle, the rows of a grid): music.map_time; the metre as a column or bay rhythm: music.map_bays (Group=pulse; Downbeat and Secondary widen the strong bays); rests or notes as openings in a wall: music.map_solid_void (Voids=rests, or Voids=notes with Rows=pitch); density as the spacing of fins, mullions or louvres: music.map_density; pitch as height (plan) or depth: music.map_pitch; velocity as thickness and overhang: music.map_velocity; voices as layers front to back or one above another: music.map_voice; motif variants as mirrored, reversed and scaled copies of one base shape: music.map_motif; the form as a spatial sequence: music.map_form; interval ratios as proportions: music.map_ratio (its Systems go to proportion analysis and control lines). describe_node gives each one's ports.",
-        "The analysis feeds the mapping as it is: music.read (Name=) -> music.form, its Sections into music.map_form's Sections (and music.read's Events into its Events, so the densest middle section is the climax); music.motifs' Marks into music.map_motif's Occurrences (Motif=1 keeps the first motif; theme, repeat, transposition +5, inversion, augmentation x2 are read with their factor and transpose). As text, the summary's Space line gives the sections (\"A 0 16; B 16 16; A 32 16\"), and read_music op=form's sections JSON goes in as it is.",
-        "A facade: on the Front plane and one Beat Length, music.map_bays for the column rhythm (Column= for square columns), music.map_solid_void for the wall with its openings (bake Wall), music.map_density for fins or mullions over it. Look at it from the front (screenshot) and ask whether it reads as the rhythm (the bays' widths, the openings' period) before adding detail; change the mapping's parameters, not the baked objects.",
-        "A plan sequence: music.map_form on the XY plane (Path= a curve for a route that bends); its Masses into arch.building (Function, Storeys) give floors and walls, the climax the tallest; Shape= sets how much each role stands out (climax 1.4 2: wider and twice as tall). Order and relative lengths come from the music; the overall size from the site.",
+        "The analysis feeds the mapping as it is: music.read (Name=) -> music.form, its Sections into music.map_form's Sections (they carry each section's intensity: the zones are sized by it, the same music the same size and the most intense the largest; Size By=role sizes each by its role instead); music.motifs' Marks into music.map_motif's Occurrences (Motif=1 keeps the first motif; theme, repeat, transposition +5, inversion, augmentation x2 are read with their factor and transpose). As text, the summary's Space line gives the sections (\"A 0 16; B 16 16; A 32 16\"), and read_music op=form's sections JSON goes in as it is.",
+        "A facade: on the Front plane and one Beat Length, music.map_bays for the column rhythm (Column= for square columns), music.map_solid_void for the wall with its openings (bake Wall; Margin 0 makes it exactly as long as the piece), music.map_density for fins or mullions over it. Look at it from the front (screenshot from=\"Front\" frames it) and ask whether it reads as the rhythm (the bays' widths, the openings' period) before adding detail; change the mapping's parameters, not the baked objects. Openings far smaller than the wall read as perforation (the node warns): take fewer bars (music.events Bar From, Bar To) or a larger Beat Length. A wall that follows a curve: its Wall into morph.flow's Geometry, Base a line along the wall's foot, Target the curve. After hundreds of fins, check ids=[the wall's id], not the whole model: the answer lists every object.",
+        "A plan sequence: music.map_form on the XY plane (Path= a curve for a route that bends); its Masses into arch.building (Function, Storeys) give floors and walls, the most intense section the tallest; Shape= sets the range (its smallest and largest factors are the calmest and the most intense section's; with Size By=role each role takes its own line: climax 1.4 2, wider and twice as tall). Order and relative lengths come from the music; the overall size from the site.",
         "A pattern (a screen, tracery, jewellery): draw one base shape for the motif (a curve), then music.map_motif with music.motifs' Marks; the copies go into tracery.cut (bars inside a frame), tracery.map (ring mode round a band) or tracery.solid. Inversion turns the shape upside down, retrograde back to front, augmentation scales it up, transposition lifts it Pitch Step a semitone.",
         "Show the steps: diagram source=music name= draws the score as four tiles in the diagram grammar, score -> rhythm -> grid -> mass (export= .svg, .pdf or .png); diagram op=sequence source=music name= writes the same four as storyboard frames, each with the nodes that make it, to build one at a time (then op=step_done frame=i, and diagram source=storyboard). Change one mapping at a time and look again: the score is not read again."
       ],
@@ -3932,7 +3953,7 @@
         "Lay each main loop onto its line: select_parts the loop's edges (a run or a closed loop), then run_command \"SnapLoopToCurve Curve=ID\" (ID: the feature curve). The loop's smooth surface lies on the curve and the loop is creased (Crease=No to leave it smooth); Spacing=Even spreads the points evenly; Carry=0.5 carries the next ring of points half as far so the neighbouring faces follow.",
         "Straighten and flatten where the reference is straight or flat: AlignVertices Target=Line or Target=Plane on picked vertices, edges or faces (faces: the region flattened onto its best plane); Target=Circle Center=x,y,z Radius=R Normal=y fixes a wheel arch or a round opening exactly.",
         "Fit the rest: select the SubD, run_command \"ProjectToTarget Iterations=1 Fair=0.3\" (Enter: onto the references; Target=5,6 for several meshes, locked or hidden ones too). Creased edges and their points stay where SnapLoopToCurve put them (KeepCreases=Yes), the half model's mirror-plane points stay on the plane (KeepMirror=Yes), Hold=ID,ID keeps points on curves too, and Fair (0..1) evens neighbouring points each round so panels do not pillow. The answer says the creased edges before and after and how many points were held.",
-        "Measure: check checks=[\"deviation\"] ids=[SubD] way=\"both\" half=\"y\" regions=[{\"name\": \"hood\", \"box\": {\"min\": [...], \"max\": [...]}}, {\"name\": \"door\", \"faces\": [12, 13]}] gives ours-to-reference (how far ours strays) and reference-to-ours (what of the reference we miss), each with mean, p95 and max (and where), per region, and names the worst regions by p95. half=\"y\" is for a half model: only the side where it lies counts, so the missing half does not show as a huge error. colour_map=true (or run_command \"DeviationMap\") colours the model in bands, green near to red far, to see where.",
+        "Measure: check checks=[\"deviation\"] ids=[SubD] way=\"both\" half=\"y\" regions=[{\"name\": \"hood\", \"box\": {\"min\": [...], \"max\": [...]}}, {\"name\": \"door\", \"faces\": [12, 13]}] gives ours-to-reference (how far ours strays) and reference-to-ours (what of the reference we miss), each with mean, p95 and max (and where), per region, and names the worst regions by p95; each also says the sides: too_much (ours lies outside the reference there: share of the area, mean, max and where) and too_little (inside it). half=\"y\" is for a half model: only the side where it lies counts, so the missing half does not show as a huge error. colour_map=true (or run_command \"DeviationMap\") colours the model in bands, green near to red far, to see where.",
         "Fix the worst regions first, one at a time: more loops there (InsertEdge), a snapped loop on the line it misses, or a region flattened; then ProjectToTarget again on that SubD and check again. Stop when p95 is small against the object's size and the feature lines are crisp in a screenshot; a low mean with pillowed panels is not a good fit.",
         "Do not shrink-wrap the whole cage onto the mesh in one go (ShrinkWrap, ProjectToTarget with no creases and many iterations): it reaches a low mean but loses every crisp line and pillows the panels.",
         "This fits a cage to a reference; the cage itself should be a clean base first: one continuous lean skin, feature loops end to end, details later in their own layer (get_guide topic=base_surface: FitBase fits the few cage points as a whole, check base_surface gives the base's quality as numbers, ConformTo puts details on it).",
@@ -3965,6 +3986,274 @@
         "ExtrudeSubD",
         "Reflect"
       ]
+    },
+    {
+     "name": "sculpt",
+     "title": "Sculpting by numbers: masses first, each brush and its unit, measured after every stage",
+     "summary": "Sculpting a mesh, a SubD or a surface with brush strokes given in model coordinates (the sculpt tool), whatever the form. The order is always the masses, then where the form turns, then the smaller forms, then details, each stage with a smaller brush on a mesh fine enough for it. Each brush has one job and one unit. Every stage is measured (what changed since a mark, curvature and sections, distance and volume against a reference with their sides, likeness) and looked at before the next. Methods only: the same for a figure, a product or a building's free form. With a reference mesh to work towards: get_guide topic=sculpt_from_reference.",
+     "steps": [
+      "The clay. A closed mesh of even triangles takes every brush and can be made finer as the work goes on: select the object, run_command \"Sculpt Symmetry=Off DynamicTopology=Off\", send_input text=\"RemeshResolution=48 Remesh\" (triangles about a 48th of its size), send_input key=Enter. Remesh keeps the object what it was: the same id, name, colour, layer and groups (a SubD or a surface becomes a mesh under its own id), so go on with the id you had; marks made with sculpt op=mark still belong to it. A SubD or a surface can also be sculpted as it is (its control points move, it stays smooth) when the form needs few points.",
+      "The order, always: (1) the masses: the big volumes, their proportions, how they lean and where they meet; (2) where the form turns: the planes, the ridges and the hollows between the masses; (3) the smaller forms that sit on those; (4) details and surface. A stage is done when it reads from three sides in rendered screenshots and its measure has stopped improving. A later stage never repairs an earlier one: a wrong mass under good details is still wrong, so go back with the big brush.",
+      "Brush size follows the stage, as a share of the object's size H: masses 0.25 to 0.12, turns 0.12 to 0.06, smaller forms 0.06 to 0.03, details below 0.03. The mesh must have points for the brush: a radius of at least about two of its edges (a stroke's notes say when the mesh is too coarse for the radius, with the SculptSubdividePatch line that adds points at that place). Before going down a size, Remesh the whole at a higher RemeshResolution (edges about H/N: 48 for the masses, 72 to 96 for the turns, 128 and more for the smaller forms), or SculptSubdividePatch for one place only. Remesh also evens the triangles after big moves stretched them; it wipes out anything finer than its voxel, so never Remesh coarser than the finest thing already made.",
+      "Levels and layers, when the form will be gone back to (sculpt op=levels reads them; the commands are run_command lines on the selected mesh). Levels in place of remeshing finer: SculptLevels Add subdivides the mesh and shows the finer level, the coarse one is kept; SculptLevels Level=0 shows the coarse one again, where a big Move corrects a mass with few points, and SculptLevels Level=2 comes back up with the smaller forms still sitting on the corrected mass (each level keeps only what was sculpted on it, measured from the surface below). So: block the masses in on a coarse mesh (a Remesh at a low RemeshResolution; Add smooths as it subdivides, so a very coarse mesh shrinks: read the volume in its answer), Add once per stage, and go down again whenever a measure says a mass is wrong, in place of painting over details. Layers for anything to be judged by its amount: SculptLayer New Name=brow before the strokes, then SculptLayer Strength=0.6 Name=brow (or Off, On) sets how much of them shows, exactly, without sculpting again: try a stage as a layer, read the measure at two strengths, keep the better one, Merge when settled. Strokes are taken up at the next SculptLevels or SculptLayer command, into the level shown or the current layer. Remesh and dynamic topology change the faces and end the levels (SculptLevels Reset starts again): choose one way for a piece of work, levels (the faces stay, nothing is lost going down) or Remesh (free change of form, even triangles).",
+      "Brushes whose amount is a length in model units (sculpt op=stroke; the strength for it is found by trying on a copy, and the answer says how far the stroke really went). Move by=[dx,dy,dz] carries the place under the brush that far: masses, proportions, a lean (faces stretch: Remesh after large moves). SnakeHook by=[dx,dy,dz] pulls a horn or a limb out and, on a mesh, adds faces as it goes. Clay depth=d builds up along the surface's normal and presses a little toward its plane: planes and volumes, the working brush. Standard depth=d raises or lowers with a soft edge: smaller forms. Inflate depth=d swells each point along its own normal: rounding out, thickening a thin part. Crease depth=-d cuts a furrow and draws its sides in: the line where two forms meet (depth=+d: a narrow ridge). depth is where the stroke's middle ends up: + out, - in.",
+      "Brushes whose amount is strength= (1 to 500, default 50; no unit, so try with dry=true and read how far it went). Smooth relaxes toward the neighbours' average: after Clay, between stages; it shrinks small forms, so keep it light. Flatten presses the region toward one plane: a facet, a hard plane. Pinch draws points toward the stroke's middle: sharpens a ridge or a furrow. Twist turns the region about its normal. Mask paints points held: masked points do not move, so mask what is finished before working beside it (run_command MaskByCavity, MaskInvert, MaskClear change the mask as a whole; Remesh carries it over).",
+      "Masks by rule, when a part is to be held or worked alone (sculpt op=mask; a masked point is held, brushes pass over it): rule=normal direction=[0,0,1] angle=30 holds what faces up; rule=curvature kind=Concave radius=R the hollows tighter than a radius R (kind=Convex the ridges and bumps, kind=Flat the calm parts; op=probe what=curvature gives the numbers to choose R by); rule=range axis=Z range=[a,b] a band of heights, with point= / curve= / plane= a range of distances from it (a strip either side of a curve drawn where a seam goes); rule=group, box, sphere likewise. mode=Add, Subtract, Intersect joins a rule's part with the mask there is, so a region is said in two or three rules (the front: normal toward the viewer; Intersect a band of heights: the front of the chest). Then the mask itself: rule=grow / shrink distance= moves its border along the surface, feather width= makes the border a ramp so a stroke fades out across it instead of stopping at a line, sharpen makes it a line again, invert swaps held and free (mask the part by a rule, invert, and only the part moves). Every answer says what is masked: points, percent of the area, the masked part's box: read it before the stroke (op=mask with no rule reads it at any time), because a rule that caught nothing or everything shows there. rule=extract thickness= makes the masked part of a mesh a new object (a plate, a strap, a panel) to sculpt by itself. All in model units; each is the run_command line named after \"ran:\".",
+      "Hard surfaces, once the masses are right (card SCULPT-AI-H): a flat face is said as a plane, not rubbed flat. sculpt op=stroke brush=Trim plane=[ox,oy,oz,nx,ny,nz] cuts away what stands above the plane under the brush and leaves the rest; brush=Planar presses both sides onto it; brush=Polish fits one flat face to what faces one way under the stroke (normal=[nx,ny,nz] gives the direction) and keeps its border, so two faces polished one after the other meet in a sharp edge at the angle between their directions. brush=Line depth=-d width=w cuts a groove that deep and that wide along the points, sharp at the bottom and at both rims (a seam, a panel line; depth=+d a ridge). The whole object cut flat, or a shape cut out of it: run_command SculptCut Id=N Plane=ox,oy,oz;nx,ny,nz, or SculptCut Id=N Curve=<id> Keep=Inside (the cut is closed with faces; Keep=x,y,z names the side by a point). Read each report: plane.highest and plane.lowest say how far the surface under the stroke still lies from the plane, line.depth and line.width the groove as made, sharpest_turn the edge's angle and the largest fillet radius that fits it. An edge that should be hard and reads as a small turn or a large fillet radius needs smaller faces there: the same stroke with dynamic_topology=true detail=<side length>. Smooth rounds edges: keep it away from a finished hard edge, or mask the edge first.",
+      "Strokes: points=[[x,y,z],...] in model coordinates on or near the surface (get_object's box, op=probe and op=evaluate give places), radius in model units, symmetry=\"X\" mirrors across the YZ plane (symmetry_frame=\"Object\": through the object's own centre). Light and repeated: at each size take about half of what is left, measure, repeat; at most three passes a size, and a size ends as soon as a pass no longer improves the measure by much. dry=true gives a stroke's report without making it. Every stroke is one undo step: a stroke or a stage that made the measure worse is undone (undo), not painted over.",
+      "Measure after every stage, before the next. What the stage changed: sculpt op=mark id=N name=<stage> before it, sculpt op=evaluate id=N since=<stage> after it: signed distances along the normals (+ out, - in), volume added and volume taken, the places that changed most, each view's outline before and after, a picture (red out, blue in). It answers whether the stage changed what it was meant to, and only that.",
+      "Measure the form itself: sculpt op=probe id=N what=curvature at=[[x,y,z]] says whether a place is convex or hollow as meant and how tight (1 / radius), with centre= radius= a region's range and its sharpest place; what=section z=[...] how wide and thick each loop is at a height (proportions in numbers); what=depth from=\"Front\" the relief seen from a side as a grid. These read; nothing changes.",
+      "Measure against a reference mesh, when there is one (select it, run_command SetReference): check checks=[\"deviation\"] ids=[N] gives mean, 95% and largest distance and the sides: too_much (the clay lies outside the reference there: share of the area, mean, largest and where) and too_little (inside it); check checks=[\"volume_diff\"] ids=[N] gives the volume in excess and the volume missing, with the largest places (centre, size, how thick). Strokes go where they say, the largest place first: outward where too little, inward where too much. sculpt op=evaluate id=N against=<reference> draws the same as a picture.",
+      "Likeness and looking: check checks=[\"likeness\"] ids=[N] against=[the reference mesh or image] compares the outlines view by view, the proportions and the landmarks (get_guide topic=likeness); the masses are judged by it before any detail is made. After every stage select nothing and screenshot display=\"rendered\" from=\"front\", \"right\" and \"SW\". A number that improved with a picture that got worse is a wrong stroke.",
+      "These are measures, not corrections: nothing here fixes the form for you. Which brush, where and how much is your judgment, checked by the next measure. At the end a SubD or a surface is still what it was; a sculpted mesh is triangles: run_command QuadRemesh makes clean quads of it when it will be worked on further as a SubD or handed on (minutes on a dense mesh; read its first line: \"Poor result\" means undo it, Remesh, and run it again)."
+     ],
+     "examples": [
+      {
+       "what": "A ball taken through two stages and measured: a mark, the mass pulled up with Move, a Clay stroke across the front, what changed since the mark, the widths at two heights, then remeshed finer (the same id) and a smaller stroke",
+       "needs": "MCP",
+       "calls": [
+        {
+         "run_command": "MeshSphere VerticalFaces=40 AroundFaces=80 0,0,0 10"
+        },
+        {
+         "tool": "sculpt",
+         "arguments": {
+          "op": "mark",
+          "id": "#1",
+          "name": "start"
+         }
+        },
+        {
+         "tool": "sculpt",
+         "arguments": {
+          "id": "#1",
+          "brush": "Move",
+          "radius": 8,
+          "by": [
+           0,
+           0,
+           3
+          ],
+          "points": [
+           [
+            0,
+            0,
+            10
+           ]
+          ]
+         }
+        },
+        {
+         "tool": "sculpt",
+         "arguments": {
+          "id": "#1",
+          "brush": "Clay",
+          "radius": 3,
+          "depth": 0.5,
+          "points": [
+           [
+            -3,
+            -9.5,
+            0
+           ],
+           [
+            3,
+            -9.5,
+            0
+           ]
+          ]
+         }
+        },
+        {
+         "tool": "sculpt",
+         "arguments": {
+          "op": "evaluate",
+          "id": "#1",
+          "since": "start"
+         }
+        },
+        {
+         "tool": "sculpt",
+         "arguments": {
+          "op": "probe",
+          "id": "#1",
+          "what": "section",
+          "z": [
+           0,
+           8
+          ]
+         }
+        },
+        {
+         "select": [
+          1
+         ]
+        },
+        {
+         "run_command": "Sculpt Symmetry=Off DynamicTopology=Off"
+        },
+        {
+         "send_input": {
+          "text": "RemeshResolution=64 Remesh"
+         }
+        },
+        {
+         "send_input": {
+          "key": "Enter"
+         }
+        },
+        {
+         "tool": "sculpt",
+         "arguments": {
+          "id": "#1",
+          "brush": "Standard",
+          "radius": 1.5,
+          "depth": 0.3,
+          "points": [
+           [
+            0,
+            -10,
+            3
+           ]
+          ]
+         }
+        }
+       ],
+       "makes": "1 closed mesh"
+      }
+     ],
+     "commands": [
+      "Sculpt",
+      "SculptStroke",
+      "SculptMark",
+      "SculptEvaluate",
+      "SculptLevels",
+      "SculptLayer",
+      "SculptSubdividePatch",
+      "MaskByCavity",
+      "MaskInvert",
+      "MaskClear",
+      "MaskByCurvature",
+      "MaskByNormal",
+      "MaskByRange",
+      "MaskByGroup",
+      "MaskByBox",
+      "MaskBySphere",
+      "MaskGrow",
+      "MaskShrink",
+      "MaskFeather",
+      "MaskSharpen",
+      "MaskExtract",
+      "SculptCut",
+      "SetReference",
+      "QuadRemesh"
+     ]
+    },
+    {
+     "name": "sculpt_from_reference",
+     "title": "Sculpting a head or a figure after a reference mesh",
+     "summary": "Bringing a ball of clay to a reference mesh (a scan, a bust, a figure) with Sculpt, measured at every step. By default the big form first: the masses with the large brushes, light passes repeated a few times, until the clay is near the reference; then ProjectToTarget takes it the rest of the way. Never ProjectToTarget on the ball itself: a mesh that starts far from the reference only takes its form, with faces stretched or folded. QuadRemesh for clean quads at the end. Every stage is looked at (screenshot display=\"rendered\") and measured (mean, 95%, largest distance) before the next.",
+     "steps": [
+      "Read the reference: get_scene gives its box; C is the box's centre and H its height. Select it and run_command \"SetReference\" (locked and drawn faint; ProjectToTarget and check deviation take the references when no target is given; SetReference Visible=No hides it for a screenshot of the clay alone).",
+      "The clay: run_command \"SubDSphere cx,cy,cz r\" with r = H/2. select it, run_command \"Sculpt Symmetry=Off DynamicTopology=Off\", send_input text=\"RemeshResolution=48 Remesh\" (triangles, voxels a 48th of its size), send_input key=Enter. Remesh keeps the object (the same id and name; the SubD becomes a mesh under its own id): go on with the id you had. The brushes and the order of work in general: get_guide topic=sculpt.",
+      "Measure, do not guess: sculpt op=evaluate id=<clay> against=<reference> gives the signed distances between the two (max out and where, max in and where, mean, median, 90%), the places that differ most (out or in, peak, centre, size) and a picture (red: the clay is outside the reference there; blue: inside). check checks=[\"deviation\"] ids=[<clay>] way=\"both\" gives mean, 95% and largest, and the sides: too_much (the clay lies outside the reference there: the share of its area, mean, largest and where) and too_little (inside it), with signed_mean (above 0: too much on the whole). check checks=[\"volume_diff\"] ids=[<clay>] weighs the two by volume on a grid of cells: too_much (what the clay fills and the reference does not) and too_little, each with its share of the reference and the largest places (centre, size, how thick, the deepest point): a mass that is missing or in excess shows here even where the distance is modest (cell= for smaller cells). They measure and correct nothing: the strokes are yours. Nothing outside Sophicfire is needed to measure.",
+      "Strokes by numbers: sculpt op=stroke id=<clay> brush=\"Clay\" radius=R depth=d points=[[x,y,z],...] raises the stroke's middle by d model units (negative: presses in), tried on a draft first so the amount is the one asked; brush=\"Move\" by=[dx,dy,dz] carries the place under the brush that far. Each answer says what the stroke reached (a depth not reached and why; a mesh too coarse for the radius, with the SculptSubdividePatch line that adds points there). dry=true tries a stroke without making it. Strokes typed inside the Sculpt command (Brush= Radius= Strength= StrokeView=dx,dy,dz Stroke=x,y,z;x,y,z) still work, but their Strength is not in model units: prefer op=stroke.",
+      "The default route, first the big form, light and repeated, few rounds: at each brush size take about half of what is left (a little more with Move) and measure again; at most three rounds a size, and a size ends as soon as a round improves the mean distance by less than a twentieth. Sizes from large to small, as shares of H: Move 0.23 and Move 0.12 (the masses: head, neck, shoulders, the lean), Clay 0.13, Remesh at 72, Clay 0.07. A brush no smaller than about twice the mesh's edge there: Remesh (the whole) or SculptSubdividePatch (one place) before going smaller. Each round's strokes go where op=evaluate says the largest places are: outward where the clay is inside the reference, inward where it is outside. The big form is there when the masses and the outline read as the reference's in rendered screenshots from three sides and the mean distance is about H/150 (5 mm on an 800 mm bust).",
+      "The default route, then projected, once the clay is near: Remesh at 150, then select the clay and run_command \"ProjectToTarget Iterations=1 Smooth=0.3 Direction=ClosestPoint Target=<reference>\". One iteration is enough for a mesh (more subdivide a SubD each time). Read the answer: \"it started far from the target\" means the clay was not near yet: undo, go on with the big form, project again.",
+      "By hand to the end, when that is asked for (no projection), or to work one place over after projecting: go on with the smaller sizes by the same rule (half of what is left, at most three rounds a size): Remesh at 128, Standard 0.03, and smaller (0.014, 0.008, 0.005) only where the reference has detail that size.",
+      "Do not project the ball, or any mesh still far from the reference. ProjectToTarget does not refuse it: it lets the mesh down onto the target in steps along its own normals and makes it of even triangles again on the way (Remesh=Auto), and its answer says so (\"it started far from the target ... let down onto it in 64 steps and made of even triangles again on the way ... A mesh is better brought near its target first ...\"). But the mesh then only takes the reference's form: faces come out stretched or folded over one another where the reference turns sharply or has forms the ball has no points for, and QuadRemesh after it may answer \"Poor result\". Remesh=No keeps every face and only moves points (faces stretch where the mesh had too few points; the answer counts them); Remesh=Yes makes even triangles of a mesh that was near too. A run that could not project says why and leaves the objects selected, so the same line can be sent again.",
+      "Quads at the end, only after a rendered screenshot shows the likeness: run_command \"QuadRemesh TargetQuadCount=20000 AdaptiveSize=50 DetectHardEdges=No Symmetry=None Output=Mesh DeleteInput=No Enter\". It takes minutes on a dense mesh (about three for 56,000 to 175,000 triangles made 20,000 quads; the answer's last line says where the time went): wait for the answer and do not send it again; after a client's own timeout or an answer that says it is still working, get_state has 'computing' (what it is at, its percent, the seconds so far) for as long as it works: wait and look again, or stop it with send_input key=Escape (it ends as cancelled, the model as it was); other calls are refused meanwhile and say so.",
+      "Read QuadRemesh's first line. \"Poor result, kept only to be looked at\" means that: far fewer quads than asked, edges folded with a face the wrong way round, or far from the input, and the line says what to do (usually the input lies folded over itself: Remesh it in Sculpt, or VoxelRemesh it, then QuadRemesh again). Do not build on a poor result: undo it.",
+      "After every stage: select nothing, SetReference Visible=No, screenshot display=\"rendered\" from=\"SW\", \"front\" and \"right\", then report mean, 95% and largest distance. A live export started to read the mesh in another program (export op=live) is ended with export op=live_off."
+     ],
+     "examples": [
+      {
+       "what": "The big form first, then projected, on a small model: a ball brought to the reference's proportions (one ScaleNU here; the Move and Clay brushes on a real model), measured, projected, measured again",
+       "needs": "MCP",
+       "calls": [
+        {
+         "run_command": "MeshEllipsoid VerticalFaces=24 AroundFaces=48 0,0,0 10,0,0 0,6,0 4"
+        },
+        {
+         "select": [
+          1
+         ]
+        },
+        {
+         "run_command": "SetReference"
+        },
+        {
+         "run_command": "MeshSphere VerticalFaces=24 AroundFaces=48 0,0,0 5"
+        },
+        {
+         "select": [
+          2
+         ]
+        },
+        {
+         "run_command": "TriangulateMesh"
+        },
+        {
+         "select": [
+          2
+         ]
+        },
+        {
+         "run_command": "ScaleNU 0,0,0 1.9,1.1,0.9"
+        },
+        {
+         "tool": "check",
+         "arguments": {
+          "checks": [
+           "deviation"
+          ],
+          "ids": [
+           "#2"
+          ],
+          "way": "both"
+         }
+        },
+        {
+         "select": [
+          2
+         ]
+        },
+        {
+         "run_command": "ProjectToTarget Iterations=1 Smooth=0.3 Direction=ClosestPoint"
+        },
+        {
+         "send_input": {
+          "key": "Enter"
+         }
+        },
+        {
+         "tool": "check",
+         "arguments": {
+          "checks": [
+           "deviation"
+          ],
+          "ids": [
+           "#2"
+          ],
+          "way": "both"
+         }
+        }
+       ],
+       "makes": "2 closed meshes"
+      }
+     ],
+     "commands": [
+      "SubDSphere",
+      "Sculpt",
+      "SculptStroke",
+      "SculptMark",
+      "SculptEvaluate",
+      "SculptSubdividePatch",
+      "SetReference",
+      "ProjectToTarget",
+      "QuadRemesh",
+      "VoxelRemesh"
+     ]
     },
     {
       "name": "base_surface",
@@ -4155,6 +4444,57 @@
         "InterpCrv",
         "SectionCage",
         "FitBase"
+      ]
+    },
+    {
+      "name": "cad_files",
+      "title": "CAD 文件交换 (STEP and IGES, to and from other CAD programs)",
+      "summary": "STEP and IGES carry exact surfaces between CAD programs and to manufacturing. Sophicfire reads and writes both through OCCT. Write STEP unless the other side asks for IGES. Every export is read back at once and compared, and every import says what came in: report those lines, they are the proof.",
+      "steps": [
+        "Which format. STEP (.step / .stp) keeps solids as solids, any name (Chinese too), layer names and colours: the default. IGES (.igs / .iges) is a file of loose trimmed surfaces: solids come back because the faces are joined along their edges on reading; names are plain ASCII only, layers are numbers (they come back as Level 1, Level 2 ...), points carry no name. glTF, USD, OBJ and STL are meshes (topic render_elsewhere), not for CAD.",
+        "Write: export op=step path=/whole/path/part.step selection=\"all\" (or a list of ids, or \"selected\"); op=iges path=.../part.igs. STEP's schema: AP214 by default (read by nearly everything), schema=AP242 or AP203 when asked for. It writes a file: Full permission, and the user is asked once. As commands: Export /whole/path/part.step on the selection, ExportAll /whole/path/all.step for everything shown.",
+        "What goes into the file: closed and open polysurfaces, surfaces, extrusions, curves and points, in the model's unit (get_state 'units'; a unit these files cannot name is written in millimeters and said). A SubD is written as NURBS patches, a block instance as the objects in it, in place. Meshes, point clouds, annotations and lights are left out, and the answer says how many and why: convert a mesh that should go (ToNURBS on a quad mesh, or rebuild it) before exporting, or send it as .obj beside the STEP.",
+        "Read the answer of an export. It ends with the read-back: 'Read back: 8 closed polysurfaces, volume ..., the same box: it matches.' or 'Read back, it differs: ...' with what (fewer closed, another volume, another box, names lost). 'it differs' is a result to report and look into (check the object named: get_object, check), not to pass over. Before sending a part out, check that what should be solid is closed: get_object 'closed', or check with closed=true.",
+        "Read a file: run_command \"Import /whole/path/part.step\" (the same for .stp, .igs, .iges). The answer gives how many objects of which kind, the units ('The file is in inches, the model in millimeters: every length was converted (1 inch = 25.4 millimeters)'), the box, and what came from the file (names, colours, layers; loose faces joined; faces that could not be read). Then get_scene: the objects are selected and carry the file's names.",
+        "After an import, look before building on it: get_object for 'closed' and the volume of each part that should be solid; an open polysurface from IGES means faces that do not meet within tolerance (list_edges shows the naked edges; Join or FillHole, or ask for STEP). An assembly comes in flat: each part where it stands, one object a part instance, with the part's name; group or layer them yourself if the structure matters (the tree of sub-assemblies is not kept).",
+        "What is refused, and how: a missing file, an empty file, a file cut short or one that is not STEP / IGES at all are refused with the reason, and the model stays as it was; a build without OCCT says so. A face that cannot be turned into a surface is counted ('2 faces could not be brought in'), a solid that cannot be kept whole comes in face by face and is counted too ('came in face by face (Join puts them together)'), and the rest comes in: say those numbers to the user, never hide them.",
+        "Size and time (measured, one core): 41 faces 0.15 s written and checked, 0.06 s read; 4200 faces (600 parts, 37 MB) 13 s written and checked, 3 s read as STEP, 15 s as IGES (joining the loose faces). A file of tens of thousands of faces takes minutes and the app waits meanwhile: say so before starting, and export a large model in parts by layer when it can be.",
+        "Not carried: the assembly tree, colours of single faces (an object has one colour), dimensions and tolerances (PMI), materials, meshes. Files written by other CAD programs were not tried in testing (only files made here and by OCCT itself): when one comes in wrong, report the Import answer whole."
+      ],
+      "examples": [],
+      "commands": [
+        "Import",
+        "Export",
+        "ExportAll"
+      ]
+    },
+    {
+      "name": "ifc_files",
+      "title": "IFC 文件 (a building's elements, to and from BIM programs)",
+      "summary": "IFC (.ifc) carries a building as elements: each a wall, slab, door, window, column, space ... with a class, a storey, a name, properties and a body. Sophicfire reads and writes IFC4 and IFC2X3 with its own code. Use it when the other side is a BIM program (Revit, ArchiCAD, a model checker, a viewer); for exact surfaces between CAD programs use STEP (topic cad_files), for rendering glTF or USD (topic render_elsewhere). Every export is read back at once and compared, every import says what came in: report those lines.",
+      "steps": [
+        "Read a file: run_command \"Import /whole/path/house.ifc\". The answer gives the schema and the program that wrote it, how many elements of which class ('12 IfcWall, 4 IfcSlab, 3 IfcDoor'), the storeys with their elevations, the units ('The file is in meters, the model in millimeters: every length was converted (1 meter = 1000 millimeters)'), the box, how many openings were cut out of their walls, and what was not brought in. It is a file command: Full permission, and the user is asked.",
+        "How it comes in: one layer for each storey with a sublayer for each class without 'Ifc' ('Level 1' > 'Wall', 'Level 1' > 'Slab'); what stands in no storey is under the layer of its site or building, or 'IFC'. Rooms (IfcSpace) come in on 'Space' sublayers that are switched off, so they do not hide the building: switch the layer on to see them. An element of several separate parts is one group. The parts of an assembly (IfcElementAssembly: a truss, a steel assembly, a block instance written by Sophicfire) are one group named after the assembly, and each part says which assembly it is in (user text ifc_assembly, ifc_assembly_guid); the assembly itself has no body and is no object. Door and window openings are already cut out of the walls (the opening elements themselves are not imported).",
+        "What each object carries, as user text (get_object shows it; find_objects can ask by it): ifc_class (IfcWall), ifc_guid (the element's id in the file), ifc_storey and ifc_storey_elevation (in the model's unit), ifc_type (the type's name), ifc_tag, ifc_material, ifc_layer, and every property as 'Set.Name' ('Pset_WallCommon.FireRating' = 'REI 60', 'BaseQuantities.Length' = '4000'). The object's name is the element's name, its colour the file's.",
+        "What kind of geometry: bodies with flat faces (extruded profiles, clipped walls, bodies given as polygons) come in as closed polysurfaces you can measure, cut and Boolean; bodies given as triangles, and bodies of more than 400 polygons, come in as meshes. Exact curved bodies (IfcAdvancedBrep), swept pipes and bars (IfcSweptDiskSolid) and a few other kinds are not read in this version: they are counted by kind in the answer ('Not brought in: 3 x IfcAdvancedBrep'), never dropped silently. Say those numbers to the user.",
+        "These are plain objects, not Sophicfire building objects: an imported wall does not have a thickness to set or a door that follows it. To work parametrically, rebuild what matters with the building commands (topic architecture) using the imported objects as the reference; to coordinate, measure or cut, use them as they are.",
+        "Write a file: export op=ifc path=/whole/path/house.ifc selection=\"all\" (or ids, or \"selected\"); schema=IFC4 by default, schema=IFC2X3 when the other program is old or asks for it; quality=coarse|medium|fine sets how finely curved bodies become triangles. As commands: Export /whole/path/house.ifc on the selection, ExportAll /whole/path/house.ifc for everything shown. It writes a file: Full permission, and the user is asked once.",
+        "Which class an object gets: a Sophicfire building object its own (Wall > IfcWall, Door > IfcDoor, Window > IfcWindow, Slab > IfcSlab, Room > IfcSpace, Stair, Roof, Column, Beam, Railing, CurtainWall); any other object the class in its user text ifc_class; everything else IfcBuildingElementProxy (a BIM program shows it as a generic element; the schema wants a proxy to have a name, so one without a name is written with what it is: Solid, Polysurface, Surface, Extrusion, Mesh, SubD: name your objects before export and the other program shows your names). So before exporting plain geometry, give each object its class: select the objects, then run_command \"SetUserText ifc_class IfcColumn\". A class IFC2X3 does not have is written as its general class and said ('IfcLamp as IfcFlowTerminal').",
+        "Which storey: the model's levels (ArchLevel) become the storeys, by elevation; a building object goes to its own level, any other object to the highest level not above its foot. With no levels in the model, objects that carry ifc_storey (after an import) keep that storey, and the rest go into one storey 'Level 1' at 0. For a building of several floors make the levels first: the storeys are what a BIM program sorts by.",
+        "Names, materials, properties: the object's name is the element's name and its colour the element's colour. User text ifc_material = 'Concrete C30' writes the material, ifc_tag the tag. A user text key with a dot is a property in a set ('Pset_WallCommon.FireRating' = 'REI 60'; 'true' / 'false' and numbers are written as such); keys without a dot go into the set Sophicfire_UserText and come back as the same plain keys. A building object's own parameters (thickness, height, sill ...) are written in the set Sophicfire.",
+        "How bodies are written: a body whose faces are all flat with straight edges is written as those faces, exactly (IfcFacetedBrep); a curved body as triangles within the quality's tolerance (IfcTriangulatedFaceSet in IFC4); a mesh as its triangles; a SubD as its surface, as triangles. A block instance is written as an assembly (IfcElementAssembly, no body of its own) and every object of its block as an element that is a part of it, with that object's own name, class (its user text ifc_class, else IfcBuildingElementProxy), colour, material and properties; a block in the block is an assembly in the assembly; the instance's name (else the block's) is the assembly's name and the block's name its type. So set ifc_class on the objects before making the block (or in BlockEdit), and the other program can open the assembly and pick each part. An instance that is turned and moved only keeps its turn as the assembly's placement, and the bodies of its block are in the file once however many instances use them (300 instances of a 5-object block: 0.7 MB instead of 21.5 MB); a scaled or mirrored instance is written with bodies of its own, and the answer says how many. Without a block: give plain objects the same user text ifc_assembly (run_command \"SetUserText ifc_assembly Rack R1\" on the selection) and they are written as the parts of one assembly of that name; objects imported from a file keep ifc_assembly, ifc_assembly_guid and ifc_assembly_path, so an assembly read from a file is the same assembly, with the same id and nesting, when the model is written again. An instance that itself carries ifc_class other than IfcElementAssembly (a chair marked IfcFurniture) is written as one element of that class with the block's objects as its bodies. The answer counts both ('3 block instances were written as assemblies ...: 15 parts'), and the export tool's result has assemblies and parts. Curves, points, annotations, grids and lights are left out and counted. Bodies are not written as extruded profiles: another program sees the right shape and class but cannot edit the wall's thickness as a parameter.",
+        "Read the answer of an export. It names the classes and storeys, how bodies were written, what was left out and why, and ends with the read-back: 'Read back: 14 elements of the same classes, closed volume ..., the same box: it matches.' or 'Read back, it differs: ...' with what. 'it differs' is a result to report and look into, not to pass over. An object written twice keeps its id (ifc_guid), so the other program sees an update of the same element, not a new one.",
+        "What is refused, and how: a missing file, an empty file, a file cut short, a STEP file of another kind (a CAD part: use Import on it as .step) and a file with no element that has a body are refused with the reason, and the model stays as it was. An export of only curves or points is refused ('Nothing to write'), and so is a schema other than IFC4 or IFC2X3.",
+        "Size and time (measured, one core): 2000 walls with 200 door openings read in 0.7 s; 2000 solids written and checked in 2.4 s (3 MB). An opening that goes straight through its wall costs about a millisecond; a niche or a slanted cut is a Boolean of two solids (tens of milliseconds each). A model of tens of thousands of elements takes a minute or more and the app waits meanwhile: say so before starting.",
+        "Not carried in this version: the wall's layers of material, type objects on writing, classifications, relations between elements beyond storey, opening and assembly (connections, zones, systems), an assembly read back as a block instance (it comes in as a group of its parts), an assembly's own properties, type and tag on reading (only its name and id are kept), grids, 2D annotation, georeference (the site's latitude and longitude), IFC4.3 roads and rails (the file is read; elements of classes it does not know come in under their class name). Files written here were checked with IfcOpenShell (the open-source library Bonsai and FreeCAD read IFC with): they follow the schema's rules, and it builds every body in the same place with the same volume. Files written by other BIM programs were not tried in testing (only files made here and files written by hand from the schema): when one comes in wrong, report the Import answer whole."
+      ],
+      "examples": [],
+      "commands": [
+        "Import",
+        "Export",
+        "ExportAll",
+        "ArchLevel",
+        "SetUserText"
       ]
     }
   ]

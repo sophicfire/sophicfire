@@ -483,7 +483,7 @@ std::unique_ptr<ON_Curve> reversedCopy(const ON_Curve& c)
 }  // namespace
 
 std::unique_ptr<ON_Curve> extendCurveTo(const ON_Curve& c, bool atEnd, const std::vector<const ON_Curve*>& boundaries,
-                                        double tol, std::string& why, ExtendKind kind)
+                                        double tol, std::string& why, ExtendToKind kind)
 {
     if (c.IsClosed()) {
         why = "A closed curve has no end to extend.";
@@ -501,7 +501,7 @@ std::unique_ptr<ON_Curve> extendCurveTo(const ON_Curve& c, bool atEnd, const std
     const ON_Curve& last = *segs.back();
     // Lines and arcs: both types carry them on as they are (Natural).
     if (ON_LineCurve::Cast(&last) || ON_ArcCurve::Cast(&last)) return extendCurve(c, true, boundaries, tol, why, false);
-    if (kind == ExtendKind::Arc) {
+    if (kind == ExtendToKind::Arc) {
         const ON_3dVector K = endCurvature(last);
         if (K.Length() < 1e-12) return extendCurve(c, true, boundaries, tol, why, true);  // straight there: a line
         ON_3dPoint P;

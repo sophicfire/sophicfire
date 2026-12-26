@@ -28,11 +28,11 @@
       "The form follows a flow: blunt and full at one end, tapering away at the other.",
       "No edge survives: one big radius over everything, so the outline is a single curve.",
       "Length rules: the body is several times longer than it is thick.",
-      "Seams cross the flow, evenly spaced, marking the shell's segments; they never run along it.",
-      "Bright smooth finishes; speed lines may be painted on, never cut in."
+      "Lines run with the flow: a few thin parallel speed lines along the body; the shell's own seams are kept few and follow the same way.",
+      "Bright smooth finishes; the speed lines are thin raised or pressed bands or painted stripes, never deep cuts."
     ],
     "references": ["Raymond Loewy", "Norman Bel Geddes", "Luigi Colani"],
-    "keywords": ["streamline", "streamlined", "teardrop", "aerodynamic", "speed", "taper", "soft", "流线", "水滴", "收尖", "横缝", "速度"],
+    "keywords": ["streamline", "streamlined", "teardrop", "aerodynamic", "speed", "taper", "soft", "流线", "水滴", "收尖", "速度线", "速度"],
     "related": ["luigi-colani", "hadid-objects", "syd-mead", "automotive-surface"],
     "differs_from": [
       "against luigi-colani: Colani's body swells in the middle and bends and swings as if running; here a straight orderly teardrop on a flat underside.",
@@ -70,7 +70,7 @@
   },
   "seams": {
     "density": "medium",
-    "direction": "across",
+    "direction": "along",
     "width": 0.02,
     "depth": 0.025,
     "zone": "spread"
@@ -80,7 +80,7 @@
     "finish": "mirror",
     "texture": "smooth",
     "colour": "#d8d2c4",
-    "prompt": "polished cream enamel or chrome, long soft reflections running along the body, a few thin seams across, 1930s exhibition light"
+    "prompt": "polished cream enamel or chrome, long soft reflections running along the body, a few thin parallel speed lines along the body, 1930s exhibition light"
   },
   "grounding": {
     "ground": "point",

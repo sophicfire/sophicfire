@@ -84,10 +84,11 @@ Sophicfire has been designed to that requirement from the start. All work is jud
 
 Saying this matters more than listing strengths:
 
-- The guides are now complete: every command and node kind open to AI has one, with examples run in both millimetre and metre models, all but a few. The 43 commands that read or write files or print (Open, Save, Export and so on) have each been run for real too, three of them only in part: Print was tried to PDF only, ImportOSM read a local file only, and the writing in ExportLinkedBlocks is covered by a unit test only. The first public release is being prepared.
-- Some complex operations (fillets after booleans on curved bodies, cutting smooth SubD) are not yet reliable and are being fixed.
-- A single reference image lacks information, so modelling from one image can't be exact. The direction is "likeness first, then accuracy", as in sketching, with multiple views and multiple rounds later.
-- macOS (Apple silicon) only for now; Windows follows.
+- Booleans, fillets, trims and blends now pass a fixed set of 79 hard cases, but some shapes still fail: a fillet that has to stop in the middle of a smooth surface, shelling a surface that has creases in it, and cutting a smooth SubD with a free shape (a plane works; for anything else, turn it into NURBS first). When Sophicfire can't make something, it is meant to say so and leave the model as it was.
+- Exchange with other programs has gaps: STEP and IGES carry no meshes, and a SubD goes out as NURBS surfaces; a few kinds of IFC shapes can't be read; USD comes in without animation, cameras or lights; FBX is not supported.
+- A single reference image lacks information, so modelling from one image can't be exact. An AI can compare its work with a reference model and correct it over several rounds; from one picture, aim for likeness first, then accuracy.
+- A few commands have been tried only in part: Print to PDF only, ImportOSM from a local file only, and the writing in ExportLinkedBlocks by a unit test only.
+- The Mac version needs macOS 26 or later (Apple silicon), the Windows version Windows 10 or 11 (64-bit). Shortcuts are given for the Mac first, with the Windows keys in brackets.
 
 ## Why "infrastructure"
 

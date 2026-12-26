@@ -128,7 +128,20 @@ std::optional<GenRecord> genRecordOf(const ON_Geometry& g)
     return r;
 }
 
-bool hasGenRecord(const ON_Geometry& g) { return g.GetUserData(GenRecordData::id()) != nullptr; }
+bool hasGenRecord(const ON_Geometry& g)
+{
+    const auto* d = GenRecordData::Cast(g.GetUserData(GenRecordData::id()));
+    return d && !d->m_record.command.empty();
+}
+
+std::optional<MembraneNet> membraneNetOf(const ON_Geometry& g)
+{
+    const auto* d = GenRecordData::Cast(g.GetUserData(GenRecordData::id()));
+    if (!d || !d->m_record.command.empty()) return std::nullopt;
+    const int net = int(d->m_record.value("membrane_net")), cloth = int(d->m_record.value("membrane_cloth"));
+    if (net < 1 || cloth < 1) return std::nullopt;
+    return MembraneNet{net, cloth};
+}
 
 void removeGenRecord(ON_Geometry& g)
 {
@@ -136,6 +149,40 @@ void removeGenRecord(ON_Geometry& g)
         g.DetachUserData(old);
         delete old;
     }
+}
+
+namespace {
+// What is left of a membrane's record (leaveMembraneNet): empty when `r` is not Membrane's.
+// A mesh result is the cloth itself; a SubD's net has result_density faces a side (no more than the cloth's).
+std::optional<GenRecord> netLeftOf(const GenRecord& r)
+{
+    if (r.command != "Membrane") return std::nullopt;
+    const int cloth = std::max(1, int(r.value("density", 1)));
+    const int net = r.value("mesh") > 0 ? cloth : std::clamp(int(r.value("result_density", 2)), 1, cloth);
+    GenRecord left;
+    left.values = {{"membrane_net", double(net)}, {"membrane_cloth", double(cloth)}};
+    return left;
+}
+bool netKind(const ON_Geometry& g) { return ON_SubD::Cast(&g) || ON_Mesh::Cast(&g); }
+}  // namespace
+
+std::optional<MembraneNet> membraneGridOf(const ON_Geometry& g)
+{
+    if (const auto net = membraneNetOf(g)) return net;
+    const auto* d = GenRecordData::Cast(g.GetUserData(GenRecordData::id()));
+    const auto left = d && netKind(g) ? netLeftOf(d->m_record) : std::nullopt;
+    if (!left) return std::nullopt;
+    return MembraneNet{int(left->value("membrane_net")), int(left->value("membrane_cloth"))};
+}
+
+void leaveMembraneNet(ON_Geometry& g)
+{
+    const auto* d = GenRecordData::Cast(g.GetUserData(GenRecordData::id()));
+    if (!d) return;
+    if (d->m_record.command.empty() && netKind(g)) return;  // left already
+    const auto left = netKind(g) ? netLeftOf(d->m_record) : std::nullopt;
+    if (left) setGenRecord(g, *left);
+    else removeGenRecord(g);
 }
 
 namespace {
@@ -156,6 +203,20 @@ std::vector<ON_3dPoint> pointsOf(const ON_Geometry& g)
 
 void genRecordAfterEdit(const ON_Geometry& before, ON_Geometry& after)
 {
+    const auto* was = GenRecordData::Cast(before.GetUserData(GenRecordData::id()));
+    if (!was) return;
+    if (!after.GetUserData(GenRecordData::id())) {
+        // The edit built the object anew (a SubD's faces deleted, two SubDs stitched into one) and nothing came along:
+        // a membrane's net stays known as one (the user, 2026-12-26: Delete in face mode, then Membrane again).
+        if (!netKind(after)) return;
+        if (was->m_record.command.empty()) {
+            setGenRecord(after, was->m_record);
+        } else if (const auto left = netLeftOf(was->m_record)) {
+            setGenRecord(after, *left);
+            ++lost();
+        }
+        return;
+    }
     if (!hasGenRecord(after) || !hasGenRecord(before)) return;
     const auto a = genRecordOf(before), b = genRecordOf(after);
     if (!a || !b || a->command != "Membrane" || a->run != b->run) return;
@@ -163,8 +224,15 @@ void genRecordAfterEdit(const ON_Geometry& before, ON_Geometry& after)
         for (int j = 0; j < 4; ++j)
             if (a->moved[i][j] != b->moved[i][j]) return;  // moved as a whole
     const auto p = pointsOf(before), q = pointsOf(after);
-    if (before.ObjectType() == after.ObjectType() && p.size() == q.size() && (p.empty() || std::equal(p.begin(), p.end(), q.begin()))) return;
-    removeGenRecord(after);
+    // The same points and the same faces: not reshaped. (One face deleted inside a SubD takes no point away: by the
+    // points alone it was still "the membrane", and opened again it had the face back.)
+    auto faces = [](const ON_Geometry& g) {
+        if (const ON_SubD* s = ON_SubD::Cast(&g)) return long(s->FaceCount()) * 1000003 + long(s->EdgeCount());
+        if (const ON_Mesh* m = ON_Mesh::Cast(&g)) return long(m->FaceCount());
+        return 0L;
+    };
+    if (before.ObjectType() == after.ObjectType() && p.size() == q.size() && (p.empty() || std::equal(p.begin(), p.end(), q.begin())) && faces(before) == faces(after)) return;
+    leaveMembraneNet(after);
     ++lost();
 }
 
@@ -205,7 +273,7 @@ public:
             const auto r = o && o->geometry ? genRecordOf(*o->geometry) : std::nullopt;
             if (!r || r->command != "Membrane") continue;
             const std::unique_ptr<ON_Geometry> g(o->geometry->Duplicate());
-            removeGenRecord(*g);
+            leaveMembraneNet(*g);
             ctx.doc.replace(id, *g);
         }
         return {Step::State::Done, {}, tr("The membrane is now plain geometry (Undo brings its anchors back).")};

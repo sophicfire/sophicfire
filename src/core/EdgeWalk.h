@@ -113,11 +113,39 @@ public:
         return (a * a * Suu + 2 * a * b * Suv + b * b * Svv) * n;
     }
     // The frame at fraction f. False where the surface has no usable direction.
+    // 2026-12-25 (card HARD, 14_edge_into_apex): at an end of the edge that lies in a point where the surface is drawn
+    // together (a cone's apex, a ball's pole) the surface has no normal of its own, but along the edge it has one all
+    // the way up to that point: the frame is the one a little before the end (a millionth of the edge, then more),
+    // at the end's own point. The bending across: where it settles towards the point (a ball's pole: the same a ten
+    // thousandth and a thousandth of the edge before it) that value; where it grows without bound (a cone's apex) 0,
+    // it has none there. Before, the blend was refused: "a surface has no direction there".
     bool frame(double f, BlendFrame& out, ON_3dVector* normal = nullptr) const
+    {
+        if (frameAtTrim(trimAt(f), out, normal)) return true;
+        if (f > 1e-9 && f < 1 - 1e-9) return false;  // only an end of the edge
+        ON_3dPoint q;
+        ON_3dVector dq;
+        if (!m_trim.Ev1Der(trimAt(f), q, dq)) return false;
+        const ON_3dPoint p = m_srf.PointAt(q.x, q.y);
+        for (double step : {1e-6, 1e-5, 1e-4, 1e-3}) {
+            if (!frameAtTrim(trimAt(f < 0.5 ? f + step : f - step), out, normal)) continue;
+            out.p = m_edge.PointAt(closestParameter(m_edge, p));
+            out.k = ON_3dVector::ZeroVector;
+            BlendFrame near, far;
+            if (frameAtTrim(trimAt(f < 0.5 ? f + 1e-4 : f - 1e-4), near, nullptr) && frameAtTrim(trimAt(f < 0.5 ? f + 1e-3 : f - 1e-3), far, nullptr) &&
+                (near.k - far.k).Length() <= 0.02 * std::max(near.k.Length(), far.k.Length()) + 1e-12)
+                out.k = near.k;
+            return true;
+        }
+        return false;
+    }
+
+private:
+    bool frameAtTrim(double t, BlendFrame& out, ON_3dVector* normal) const
     {
         ON_3dPoint q, p;
         ON_3dVector dq, Su, Sv, Suu, Suv, Svv;
-        if (!m_trim.Ev1Der(trimAt(f), q, dq)) return false;
+        if (!m_trim.Ev1Der(t, q, dq)) return false;
         if (!m_srf.Ev2Der(q.x, q.y, p, Su, Sv, Suu, Suv, Svv)) return false;
         ON_3dVector along = dq.x * Su + dq.y * Sv;
         // In (u, v) the surface lies left of the trim: its right is outward.
@@ -140,7 +168,6 @@ public:
         return true;
     }
 
-private:
     BlendSrfEdge m_in;
     const ON_BrepEdge& m_edge;
     const ON_BrepTrim& m_trim;

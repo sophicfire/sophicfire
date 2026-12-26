@@ -45,7 +45,7 @@ Drag a box in a view. Its direction decides what it takes: left to right (solid 
 
 Dragging works with [[Shift]] and [[Cmd]] too: [[Shift]]+drag adds what the box takes, [[Cmd]]+drag removes it. When several objects lie under the cursor, click again on the same spot to take the next one; [[Option]]+click lists them all.
 
-When a command asks you to select objects, clicks and boxes add to what it collects, and [[Return]] says you are done.
+When a command asks you to select objects, clicks and boxes add to what it collects, and [[Enter]] says you are done.
 
 ## Selecting by kind and by history
 

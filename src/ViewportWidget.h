@@ -166,6 +166,8 @@ public:
     size_t releaseGone();
     // The same over every view made (all windows, details, floating views).
     static std::pair<size_t, size_t> cardUseAll();
+    // 2026-12-23: the same split, every view: {faces' bytes, wires' bytes}, and how many views hold anything.
+    static std::array<size_t, 3> cardSplitAll();
     static size_t releaseGoneAll();
     const ON_Plane& cplane() const { return m_cplane; }
     // Sets the construction plane (docs/commands/cplane.md); `remember`: the old one goes on this viewport's history.
@@ -507,6 +509,8 @@ private:
     mutable std::optional<std::array<double, 12>> m_cameraKey;  // the view the cached camera is for
     mutable Camera m_cameraCache;
     mutable int m_outlineOnlyMeshes = 0;  // card 39S: meshes drawn as their outline only for being too dense, this frame
+    // Roadmap 15, item 4: the same number counts, in steps of this, the meshes whose edges are drawn in part.
+    static constexpr int kThinnedMesh = 1 << 16;
     // Projects a segment, clipping it at the camera's near plane; false if nothing is visible.
     bool projectSegment(const ON_3dPoint& a, const ON_3dPoint& b, QPointF& sa, QPointF& sb) const;
     // The same, also giving the ends as clipped at the near plane (for their depth).

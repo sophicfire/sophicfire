@@ -17,6 +17,10 @@ namespace {
 
 constexpr double kDeg = ON_PI / 180.0;
 constexpr int kMaxOutlinePoints = 6000;  // read per pixel at each step: more is too slow to draw (the mesh is used)
+// 修正 2026-12-22 (user: an object of 76 parts is very slow, turning the view too): every pixel works out every part at
+// each step of its ray, so the frame time grows with the parts: 16 ms a frame at 16 blended spheres, 52 at 24, 146 at
+// 48, 600 at 76 (a 2x window, measured with the control channel's bench). Past this many the mesh is drawn instead.
+constexpr int kMaxMarchedParts = 16;
 
 // The same as core/Sdf.cpp's: the uniform part of a transform's scale.
 double xformScale(const ON_Xform& x)
@@ -386,6 +390,8 @@ std::optional<SdfGlsl> sdfGlsl(const SdfTree& t, std::string* why)
         return std::nullopt;
     };
     if (t.root.hidden || sdfPartCount(t) == 0) return fail("no visible part");
+    if (const int parts = sdfPartCount(t); parts > kMaxMarchedParts)
+        return fail(std::to_string(parts) + " parts (more than " + std::to_string(kMaxMarchedParts) + ")");
     Gen g;
     const ON_BoundingBox box = sdfBounds(t);
     if (box.IsValid()) g.radius = 0.5 * box.Diagonal().Length();

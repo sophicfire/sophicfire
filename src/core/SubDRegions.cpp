@@ -851,6 +851,37 @@ std::string SubDNurbsContinuity::text() const
     return t;
 }
 
+// 2026-12-23 (roadmap item 15): what was measured is kept for the geometries still alive (a SubD's geometry is replaced
+// when it is edited), up to 256 of them: it was the last one only, so reading two SubDs in turn measured each again.
+namespace {
+struct ContinuityKept {
+    std::weak_ptr<const ON_Geometry> geometry;
+    double tol = 0;
+    SubDNurbsContinuity result;
+};
+std::mutex& continuityLock()
+{
+    static std::mutex m;
+    return m;
+}
+std::vector<ContinuityKept>& continuityKept()
+{
+    static std::vector<ContinuityKept> v;
+    return v;
+}
+}  // namespace
+
+bool subdNurbsContinuityKnown(const std::shared_ptr<const ON_Geometry>& g, double tol, SubDNurbsContinuity* out)
+{
+    std::lock_guard<std::mutex> hold(continuityLock());
+    for (const ContinuityKept& k : continuityKept())
+        if (k.tol == tol && k.geometry.lock() == g) {
+            if (out) *out = k.result;
+            return true;
+        }
+    return false;
+}
+
 SubDNurbsContinuity subdNurbsContinuity(const std::shared_ptr<const ON_Geometry>& g, double tol)
 {
     SubDNurbsContinuity c;
@@ -859,14 +890,8 @@ SubDNurbsContinuity subdNurbsContinuity(const std::shared_ptr<const ON_Geometry>
         c.why = "not a SubD";
         return c;
     }
-    static std::mutex lock;
-    static std::weak_ptr<const ON_Geometry> last;
-    static SubDNurbsContinuity lastResult;
-    static double lastTol = 0;
-    {
-        std::lock_guard<std::mutex> hold(lock);
-        if (last.lock() == g && lastTol == tol) return lastResult;
-    }
+    if (subdNurbsContinuityKnown(g, tol, &c)) return c;
+    const double asked = tol;
     tol = std::max(tol, 1e-9);
     std::string why;
     auto brep = subdToBrep(*sd, tol, nullptr, &why);
@@ -888,8 +913,11 @@ SubDNurbsContinuity subdNurbsContinuity(const std::shared_ptr<const ON_Geometry>
         if (q.angle > c.worstAngle) c.worstAngle = q.angle, c.worstAt = q.angleAt;
     }
     c.measured = true;
-    std::lock_guard<std::mutex> hold(lock);
-    last = g, lastTol = tol, lastResult = c;
+    std::lock_guard<std::mutex> hold(continuityLock());
+    auto& kept = continuityKept();
+    kept.erase(std::remove_if(kept.begin(), kept.end(), [](const ContinuityKept& k) { return k.geometry.expired(); }), kept.end());
+    if (kept.size() >= 256) kept.erase(kept.begin());  // the oldest
+    kept.push_back({g, asked, c});
     return c;
 }
 
@@ -965,13 +993,19 @@ void addSubDQuality(const Object& o, Info& row, double tol)
     }
     // Batch 35: the NURBS form's seams (what check continuity measures on a SubD), up to 1000 faces. Card 39Y: was 3000;
     // a QuadRemesh draft of a generated chair (1903 faces) took get_object from 870 MB to over 3.8 GB making it.
-    if (const auto* big = ON_SubD::Cast(o.geometry.get()); big && big->FaceCount() > 1000) {
+    // 2026-12-23 (roadmap item 15): measured here only up to 150 faces, or when it is already known. Making the NURBS form
+    // and joining it grows faster than the faces: 96 faces 0.15 s, 216 0.55 s, 384 1.2 s, 600 2 s, and get_object is
+    // what an AI client reads before every change. check checks=["continuity"] measures any size.
+    const auto* sdq = ON_SubD::Cast(o.geometry.get());
+    const bool measureHere = sdq && (sdq->FaceCount() <= 150 || subdNurbsContinuityKnown(o.geometry, tol, nullptr));
+    if (sdq && !measureHere) {
         Info n = Info::mapOf();
-        n.set("summary", Info::of("not measured here: " + std::to_string(big->FaceCount()) +
-                                  " faces (over 1000: its NURBS form is heavy); check checks=[\"continuity\"] measures it"));
+        n.set("summary", Info::of("not measured here: " + std::to_string(sdq->FaceCount()) + " faces (over 150: making its NURBS form takes " +
+                                  (sdq->FaceCount() > 1000 ? "long and is heavy" : "a second or more") +
+                                  "); check checks=[\"continuity\"] measures it"));
         row.set("nurbs_continuity", std::move(n));
     }
-    if (const auto* sd = ON_SubD::Cast(o.geometry.get()); sd && sd->FaceCount() <= 1000) {
+    if (const auto* sd = sdq; sd && measureHere) {
         const SubDNurbsContinuity c = subdNurbsContinuity(o.geometry, tol);
         Info n = Info::mapOf();
         if (c.measured) {

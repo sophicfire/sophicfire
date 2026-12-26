@@ -35,7 +35,11 @@ bool segmentHits(const ON_3dPoint& p, const ON_3dPoint& q, const ON_3dPoint& a, 
     const ON_3dVector d = q - p, e1 = b - a, e2 = c - a;
     const ON_3dVector h = ON_CrossProduct(d, e2);
     const double det = ON_DotProduct(e1, h);
-    if (std::abs(det) < 1e-30) return false;  // parallel (coplanar overlaps are not counted)
+    // Parallel (coplanar overlaps are not counted). Told by the angle, not by the bare number: of a segment lying in the
+    // triangle's plane the number is what rounding leaves (1e-17 at a size of 1, never under 1e-30), and what was worked
+    // out from it then was chance: the triangles of a flat wall meshed in rows (a membrane with a thickness) were counted
+    // as passing through each other, 63 times on one wall.
+    if (std::abs(det) <= 1e-9 * d.Length() * e1.Length() * e2.Length()) return false;
     const double f = 1.0 / det;
     const ON_3dVector s = p - a;
     const double u = f * ON_DotProduct(s, h);
@@ -195,8 +199,9 @@ MeshHealth meshHealth(const ON_Mesh& m, int cells, int maxIntersections)
                     const int fi = std::max(ra.lo[0], rb.lo[0]) & 0x1fffff, fj = std::max(ra.lo[1], rb.lo[1]) & 0x1fffff,
                               fk = std::max(ra.lo[2], rb.lo[2]) & 0x1fffff;
                     if (fi != ci0 || fj != cj0 || fk != ck0) continue;  // tested in the first cell both are in
-                    if (trianglesCross({P[size_t(a[0])], P[size_t(a[1])], P[size_t(a[2])]}, {P[size_t(b[0])], P[size_t(b[1])], P[size_t(b[2])]}))
+                    if (trianglesCross({P[size_t(a[0])], P[size_t(a[1])], P[size_t(a[2])]}, {P[size_t(b[0])], P[size_t(b[1])], P[size_t(b[2])]})) {
                         if (found.fetch_add(1) + 1 >= maxIntersections) return;
+                    }
                 }
         }
     };

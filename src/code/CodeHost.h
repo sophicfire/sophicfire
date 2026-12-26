@@ -54,6 +54,10 @@ public:
         (void)req;
         return std::nullopt;
     }
+    // dn.render (docs/commands/three_js_scripts.md, "the render window from a script"): why this host has no render
+    // window to ask; empty when it has one. A script's requests are kept in the run's result (RunResult::render) and
+    // done by the window after the run has ended and been kept, never while the script runs.
+    virtual std::string renderWhy() const { return "the render window is reached from Sophicfire's window only (not in a script node or a code generator)"; }
     // A line for the command history.
     virtual void say(const std::string& line) { (void)line; }
     // Whether a command works with files (refused in a script, whatever the permission).

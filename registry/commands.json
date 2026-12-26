@@ -1334,6 +1334,12 @@
    "source": "dnurbs"
   },
   {
+   "id": "curve.tracery_panel",
+   "name": "TraceryPanel",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
    "id": "curve.tracery_solid",
    "name": "TracerySolid",
    "status": "done",
@@ -4160,8 +4166,74 @@
    "source": "toolbar"
   },
   {
+   "id": "sculpt.cut",
+   "name": "SculptCut",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.evaluate",
+   "name": "SculptEvaluate",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.layer",
+   "name": "SculptLayer",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.levels",
+   "name": "SculptLevels",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mark",
+   "name": "SculptMark",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_by_box",
+   "name": "MaskByBox",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
    "id": "sculpt.mask_by_cavity",
    "name": "MaskByCavity",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_by_curvature",
+   "name": "MaskByCurvature",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_by_group",
+   "name": "MaskByGroup",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_by_normal",
+   "name": "MaskByNormal",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_by_range",
+   "name": "MaskByRange",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_by_sphere",
+   "name": "MaskBySphere",
    "status": "done",
    "source": "dnurbs"
   },
@@ -4172,14 +4244,50 @@
    "source": "dnurbs"
   },
   {
+   "id": "sculpt.mask_extract",
+   "name": "MaskExtract",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_feather",
+   "name": "MaskFeather",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_grow",
+   "name": "MaskGrow",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
    "id": "sculpt.mask_invert",
    "name": "MaskInvert",
    "status": "done",
    "source": "dnurbs"
   },
   {
+   "id": "sculpt.mask_sharpen",
+   "name": "MaskSharpen",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.mask_shrink",
+   "name": "MaskShrink",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
    "id": "sculpt.sculpt",
    "name": "Sculpt",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
+   "id": "sculpt.stroke",
+   "name": "SculptStroke",
    "status": "done",
    "source": "dnurbs"
   },

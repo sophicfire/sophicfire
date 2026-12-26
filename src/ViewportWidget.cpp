@@ -5,6 +5,7 @@
 #include "core/GenRecord.h"
 #include "core/Pattern.h"  // card 63A
 
+#include <unordered_set>
 #include <QImageReader>
 #include "Language.h"
 
@@ -2199,10 +2200,8 @@ void ViewportWidget::drawPolyline(LineBatch& lines, const std::vector<ON_3dPoint
     if (run.size() >= 2) lines.polyline(run, depth);
 }
 
-// A mesh with more faces than this shows only its outline in Shaded (its face edges would turn it black and slow).
-// Card 39S: 20 000 -> 200 000, the edges now fading where they are short on screen (kMeshWireFadeBelow); the view
-// says so when a mesh shows only its outline for this (drawOverlayRest).
-constexpr int kMeshWiresUpTo = 200000;
+// A mesh with more faces than this shows only its outline in Shaded, and the view says so (drawOverlayRest).
+using dn::kMeshWiresUpTo;
 // Card 39S: a mesh's face edges shorter on screen than this (pixels) are drawn fainter, down to kMeshWireFadeFloor.
 constexpr float kMeshWireFadeBelow = 8.0f;
 constexpr float kMeshWireFadeFloor = 0.15f;
@@ -2390,6 +2389,11 @@ void ViewportWidget::drawObject(LineBatch& lines, const dn::Object& o, bool sel,
         const bool tooDense = faces && !edgesOnly && !framed && !generated && mesh && mesh->FaceCount() > kMeshWiresUpTo && !dn::isTerrain(*mesh) &&
                               !dn::isVoxel(*mesh) && !dn::isSdf(*mesh);
         if (tooDense) ++m_outlineOnlyMeshes;
+        // Roadmap 15, item 4: in a view of lines a mesh of over a million faces has its edges kept to a budget
+        // (core/Picking.h: thinDenseRuns): counted in the same number's upper half, so the kept drawings carry it too.
+        if (!faces && !edgesOnly && mesh && mesh->FaceCount() > dn::kDenseMeshFaces && !dn::isTerrain(*mesh) && !dn::isVoxel(*mesh) &&
+            !dn::isSdf(*mesh))
+            m_outlineOnlyMeshes += kThinnedMesh;
         const bool outlineOnly = edgesOnly || framed || generated || (faces && (!mesh || mesh->FaceCount() > kMeshWiresUpTo || dn::isTerrain(*mesh)));
         // Batch 18, voxel card (docs/commands/voxel.md): a voxel object with its faces shown draws no lines (its blocks, in
         // their colours and with their gaps, show its shape; its merged faces' edges would only clutter them).
@@ -2465,6 +2469,17 @@ void ViewportWidget::drawObject(LineBatch& lines, const dn::Object& o, bool sel,
                 joins.width = 1.2f;
                 if (!joins.wire->empty()) m_wireOut->push_back(std::move(joins));
             }
+            // A dense mesh being sculpted: its edges in pieces, only those under the brush new (2026-12-22).
+            if (mesh && !outlineOnly && !sdf)
+                if (const auto pieces = dn::seededMeshWirePieces(o.geometry); !pieces.empty()) {
+                    for (const auto& piece : pieces)
+                        if (piece && !piece->empty()) {
+                            GlWireRenderer::Item part = item;
+                            part.wire = piece;
+                            m_wireOut->push_back(std::move(part));
+                        }
+                    return;
+                }
             m_wireOut->push_back(std::move(item));
             return;
         }
@@ -2644,6 +2659,9 @@ std::uint64_t ViewportWidget::objectKey(const dn::Object& o, bool sel) const
 void ViewportWidget::drawObjects(LineBatch& lines) const
 {
     if (!m_doc) return;
+    // 2026-12-23: all the SubDs shown held to one total (core/SubDView.h) before any of them is made for drawing: a
+    // document of hundreds of SubDs, shown at once, each at its own 400,000 quads, took 22 GB and froze the window.
+    dn::updateSubDBudget(*m_doc);
     m_piecesStamp.reset();  // card PERF-DWG: the layers and blocks looked at again this frame
     // Card PERF-DWG: what each object gave the card is kept with what it depends on. Nothing changed since the last
     // frame (only the camera moved): the kept lines are given again as they were; something changed: only the objects
@@ -3215,6 +3233,18 @@ void ViewportWidget::drawMeshes(MeshBatch& meshes, bool analysedOnly, std::vecto
                         break;
                     }
             }
+            // 2026-12-24 (docs/commands/feedback_0_4_0.md): Rendered shows a material's see-through: glass and water given
+            // by the Materials panel or render_window op=material (user text material.Opacity, core/MaterialLibrary.h)
+            // were drawn as solid colour, so a facade's glazing could only be judged in the render window. Drawn in the
+            // see-through pass (after the solid faces, farthest first), never clearer than 0.2 so the pane still shows.
+            if (mode == DisplayMode::Rendered && item.alpha > 0.999f)
+                for (const auto& [k, v] : o.userStrings)
+                    if (k == "material.Opacity") {
+                        bool ok = false;
+                        const float a = QString::fromStdString(v).toFloat(&ok);
+                        if (ok && a < 0.999f) item.alpha = std::clamp(a, 0.2f, 1.0f);
+                        break;
+                    }
             item.colour[0] = float(sel ? base.redF() * 0.7 + tint.redF() * 0.3 : base.redF());
             item.colour[1] = float(sel ? base.greenF() * 0.7 + tint.greenF() * 0.3 : base.greenF());
             item.colour[2] = float(sel ? base.blueF() * 0.7 + tint.blueF() * 0.3 : base.blueF());
@@ -3470,10 +3500,26 @@ size_t ViewportWidget::releaseGone()
 
 std::pair<size_t, size_t> ViewportWidget::cardUseAll()
 {
+    // Roadmap 15, item 3: the views of one window share what is on the card: each buffer counted once.
     std::pair<size_t, size_t> t{0, 0};
+    std::unordered_set<const void*> seen;
     for (const ViewportWidget* v : peers()) {
-        const auto u = v->cardUse();
-        t.first += u.first, t.second += u.second;
+        if (v->m_shaded) v->m_shaded->cardUse(seen, t.first, t.second);
+        if (v->m_wires) v->m_wires->cardUse(seen, t.first, t.second);
+    }
+    return t;
+}
+
+std::array<size_t, 3> ViewportWidget::cardSplitAll()
+{
+    std::array<size_t, 3> t{0, 0, 0};
+    std::unordered_set<const void*> seen;
+    size_t entries = 0;
+    for (const ViewportWidget* v : peers()) {
+        if (v->m_shaded) v->m_shaded->cardUse(seen, entries, t[0]);
+        if (v->m_wires) v->m_wires->cardUse(seen, entries, t[1]);
+        const size_t f = v->m_shaded ? v->m_shaded->cachedBytes() : 0, w = v->m_wires ? v->m_wires->cachedBytes() : 0;
+        t[2] += f + w > 0 ? 1 : 0;  // views that draw from the card
     }
     return t;
 }
@@ -4842,12 +4888,15 @@ void ViewportWidget::drawOverlayRest(QPainter& p) const
     p.drawText(QRect(tr.right() - 18, tr.top(), 16, tr.height()), Qt::AlignCenter, QStringLiteral("▾"));
     if (m_outlineOnlyMeshes > 0 && !m_capture) {
         // Card 39S: a mesh too dense for its face edges shows only its outline; said under the title.
+        // Roadmap 15, item 4: in a view of lines, one of over a million faces shows a part of its edges; said the same way.
         QFont small = font();
         small.setPointSizeF(std::max(8.0, small.pointSizeF() - 1));
         p.setFont(small);
         p.setPen(QColor(90, 94, 100));
-        p.drawText(QRect(tr.left() + 6, tr.bottom() + 4, 420, 18), Qt::AlignVCenter | Qt::AlignLeft,
-                   qtr("Mesh too dense (over %1 faces): only its outline drawn").arg(QLocale().toString(kMeshWiresUpTo)));
+        p.drawText(QRect(tr.left() + 6, tr.bottom() + 4, 520, 18), Qt::AlignVCenter | Qt::AlignLeft,
+                   m_outlineOnlyMeshes >= kThinnedMesh
+                       ? qtr("Mesh too dense (over %1 faces): only a part of its edges drawn").arg(QLocale().toString(dn::kDenseMeshFaces))
+                       : qtr("Mesh too dense (over %1 faces): only its outline drawn").arg(QLocale().toString(kMeshWiresUpTo)));
     }
     if (m_locked) {
         // A padlock before the drop-down marker (LockViewport).

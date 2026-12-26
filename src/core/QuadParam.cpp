@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: MPL-2.0
 // QuadRemesh's global layout: a seamless grid parametrization of a cross field. See QuadParam.h.
 #include "core/QuadParam.h"
+#include "core/SparseSchur.h"
 
+#include <atomic>
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -205,10 +207,11 @@ struct IncompleteCholesky {
 };
 
 // A x = b for the free unknowns (fixed ones keep their value in x), by conjugate gradients from x as it is, with the
-// preconditioner `pre` (the diagonal when there is none).
+// preconditioner `pre` (the diagonal when there is none). `go` is asked about ten times a second (one solve of 180 000
+// unknowns takes 20 s and more, and the window must answer and Cancel work meanwhile); false ends the solve.
 using Precondition = std::function<void(const std::vector<double>&, std::vector<double>&)>;
 int solve(const Sparse& A, const std::vector<double>& b, const std::vector<char>& fixed, std::vector<double>& x, const Precondition& pre, int maxIt,
-          double tol)
+          double tol, const std::function<bool()>& go = {})
 {
     const size_t n = A.n;
     std::vector<double> r(n), z(n), p(n), q(n), dinv(n);
@@ -238,7 +241,13 @@ int solve(const Sparse& A, const std::vector<double>& b, const std::vector<char>
         rz += r[i] * z[i];
     }
     int it = 0;
+    auto asked = std::chrono::steady_clock::now();
     for (; it < maxIt; ++it) {
+        if (go)
+            if (const auto now = std::chrono::steady_clock::now(); now - asked > std::chrono::milliseconds(100)) {
+                asked = now;
+                if (!go()) break;
+            }
         double rn = 0;
         for (size_t i = 0; i < n; ++i) rn += r[i] * r[i];
         if (std::sqrt(rn) <= tol * bn) break;
@@ -997,7 +1006,6 @@ SeamlessParam layOut(const SeamlessParamInput& in, bool exactLines, int& heldExa
     std::vector<Lin>().swap(softRows);
     // A tiny pull towards zero keeps unknowns no triangle touches defined.
     for (size_t i = 0; i < nr && !legacy; ++i) addAt(int(i), int(i), 1e-9);
-    if (systemHook()) systemHook()();
     if (!go()) return out;
 
     // ---- solve, then round the whole-number unknowns a few at a time (nearest to whole first), solving again. Each
@@ -1019,12 +1027,88 @@ SeamlessParam layOut(const SeamlessParamInput& in, bool exactLines, int& heldExa
                 if (fixed[i]) z[i] = 0;
         })
                                        : Precondition();
-        return solve(A, rhs, fixed, y, pre, maxIt, tol);
+        return solve(A, rhs, fixed, y, pre, maxIt, tol, go);
     };
     std::vector<int> pending;
     for (size_t j = 0; j < nr; ++j)
         if (isInt[size_t(orig[j])] && !fixed[j]) pending.push_back(int(j));
-    int its = solveNow(3000, 1e-7), rounds = 0;
+    if (const char* dump = std::getenv("DNURBS_QUADREMESH_DUMP"); dump && *dump) {
+        // The system written out, to try solvers on it apart: <dump>.<n>.bin (n, nnz, start, col, val, rhs, whole-number flags).
+        static std::atomic<int> dumps{0};
+        const std::string path = std::string(dump) + "." + std::to_string(dumps++) + ".bin";
+        if (FILE* f = std::fopen(path.c_str(), "wb")) {
+            const std::uint64_t n64 = nr, nnz64 = A.col.size();
+            std::fwrite(&n64, 8, 1, f);
+            std::fwrite(&nnz64, 8, 1, f);
+            std::vector<std::uint64_t> st(A.start.begin(), A.start.end());
+            std::fwrite(st.data(), 8, st.size(), f);
+            std::fwrite(A.col.data(), 4, A.col.size(), f);
+            std::fwrite(A.val.data(), 8, A.val.size(), f);
+            std::fwrite(rhs.data(), 8, nr, f);
+            std::vector<char> flag(nr, 0);
+            for (int j : pending) flag[size_t(j)] = 1;
+            std::fwrite(flag.data(), 1, nr, f);
+            std::fclose(f);
+            std::fprintf(stderr, "  system written to %s (%zu unknowns, %zu entries, %zu whole numbers)\n", path.c_str(), nr, A.col.size(), pending.size());
+        }
+    }
+    // 2026-12-24 (the user: 174,574 faces to 20,000 quads within 60 s; this solving was 26 s of a layout's 42): solved
+    // directly. The whole-number unknowns (and those held from the start) are kept out of a sparse Cholesky
+    // factorization made once (SparseSchur.h); each round is then a small dense solve for the whole numbers still
+    // free, and every other unknown follows once at the end. Exact each round, where the iteration stopped a round
+    // at 1e-4. A system whose factor would take more than in.directBytes, or one that is not positive definite to
+    // the factorization, is solved by iteration as before; DNURBS_QUADREMESH_CG asks for that.
+    SparseSchurSolver direct;
+    bool useDirect = false;
+    std::vector<int> lateAt;
+    std::vector<char> lateHeld;
+    std::vector<double> lateValue;
+    // Not when the whole numbers are many beside the unknowns (the voxel copy of a part with hard edges: 3,753 of
+    // 13,360): the small dense solve is then the large part (its work grows with their number cubed, 12 s there where
+    // the iteration took 5 s). Taken when that dense work, about 0.57 k^3 multiplications at 2.5e9 a second, is under
+    // what the iteration takes at the least, about 1.6e-7 n^1.5 seconds (both measured on the bust and that part).
+    // DNURBS_QUADREMESH_CG asks for the iteration, DNURBS_QUADREMESH_DIRECT for the direct way whatever the count.
+    std::vector<char> late(nr, 0);
+    size_t lateCount = 0;
+    for (size_t j = 0; j < nr; ++j) {
+        late[j] = fixed[j] || isInt[size_t(orig[j])];
+        lateCount += late[j] ? 1 : 0;
+    }
+    const double denseSeconds = 0.57 * double(lateCount) * double(lateCount) * double(lateCount) / 2.5e9;
+    const double iterationSeconds = 1.6e-7 * std::pow(double(nr), 1.5);
+    const bool tryDirect = !std::getenv("DNURBS_QUADREMESH_CG") && (denseSeconds < iterationSeconds || std::getenv("DNURBS_QUADREMESH_DIRECT"));
+    if (dbg && !tryDirect)
+        std::fprintf(stderr, "  solved by iteration: %zu whole numbers of %zu unknowns (dense work about %.2g s against %.2g s)\n", lateCount, nr, denseSeconds, iterationSeconds);
+    if (tryDirect) {
+        const auto made = direct.factor(nr, A.start.data(), A.col.data(), A.val.data(), late, in.directBytes ? in.directBytes : size_t(512) << 20, go);
+        if (made == SparseSchurSolver::Result::Stopped) return out;
+        if (made == SparseSchurSolver::Result::Ok) {
+            direct.reduce(rhs);
+            const size_t nl = direct.lateCount();
+            lateAt.assign(nr, -1);
+            lateHeld.assign(nl, 0);
+            lateValue.assign(nl, 0);
+            for (size_t i = 0; i < nl; ++i) {
+                const size_t j = size_t(direct.lateUnknown(i));
+                lateAt[j] = int(i);
+                lateHeld[i] = fixed[j];
+                lateValue[i] = y[j];
+            }
+            useDirect = direct.solveLate(lateHeld, lateValue);
+            if (useDirect)
+                for (int j : pending) y[size_t(j)] = lateValue[size_t(lateAt[size_t(j)])];
+        }
+        if (dbg)
+            std::fprintf(stderr, "  solved directly: %s, %.2fs (%zu unknowns, %zu kept out, factor %zu entries, %zu MB)\n",
+                         useDirect ? "yes" : made == SparseSchurSolver::Result::TooLarge ? "no, the factor too large" : "no, not positive definite",
+                         std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(), nr, direct.lateCount(), direct.factorEntries(),
+                         direct.factorBytes() >> 20);
+        if (!useDirect) direct = SparseSchurSolver();
+    }
+    // Most of the pass's memory is taken now (the factor too).
+    if (systemHook()) systemHook()();
+    if (!go()) return out;
+    int its = useDirect ? 0 : solveNow(3000, 1e-7), rounds = 0;
     if (dbg) std::fprintf(stderr, "  first solve %d its %.2fs (%zu unknowns, %zu free, %d lines held exactly, %zu weighted rows)\n", its,
                           std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(), ndof, nr, heldExactly, rows.size());
     out.integers = int(pending.size());
@@ -1055,15 +1139,34 @@ SeamlessParam layOut(const SeamlessParamInput& in, bool exactLines, int& heldExa
         for (size_t k = 0; k < take; ++k) {
             y[size_t(pending[k])] = whole(pending[k]);
             fixed[size_t(pending[k])] = 1;
+            if (useDirect) {
+                lateHeld[size_t(lateAt[size_t(pending[k])])] = 1;
+                lateValue[size_t(lateAt[size_t(pending[k])])] = y[size_t(pending[k])];
+            }
         }
         pending.erase(pending.begin(), pending.begin() + std::ptrdiff_t(take));
-        const int roundIts = solveNow(1000, pending.empty() ? 1e-7 : 1e-4);
+        int roundIts = 0;
+        if (useDirect) {
+            if (direct.solveLate(lateHeld, lateValue)) {
+                for (int j : pending) y[size_t(j)] = lateValue[size_t(lateAt[size_t(j)])];
+            } else {
+                // The rest by iteration, from every unknown as the last direct solve left it.
+                direct.expand(lateValue, y);
+                useDirect = false;
+                direct = SparseSchurSolver();
+                if (dbg) std::fprintf(stderr, "    a round's direct solve failed: the rest by iteration\n");
+            }
+        }
+        if (!useDirect) roundIts = solveNow(1000, pending.empty() ? 1e-7 : 1e-4);
         its += roundIts;
+        if (!go()) return out;
         ++rounds;
         if (dbg)
             std::fprintf(stderr, "    round %d: %zu fixed, %zu left, %d its, %.2fs\n", rounds, take, pending.size(), roundIts,
                          std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count());
     }
+    if (useDirect) direct.expand(lateValue, y);
+    direct = SparseSchurSolver();
     if (dbg) std::fprintf(stderr, "  all solves %d its, %d rounds, %.2fs\n", its, rounds, std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count());
     if (dbg)
         for (int c = 0; c < chains; ++c) {

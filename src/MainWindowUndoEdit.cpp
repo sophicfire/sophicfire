@@ -248,7 +248,9 @@ QJsonObject MainWindow::memoryReport(bool release)
         caches[name] = e;
     }
     const auto card = ViewportWidget::cardUseAll();
-    caches["views on the card"] = QJsonObject{{"entries", qint64(card.first)}, {"bytes", qint64(card.second)}};
+    const auto split = ViewportWidget::cardSplitAll();  // 2026-12-23: faces and wires apart, and in how many views
+    caches["views on the card"] = QJsonObject{{"entries", qint64(card.first)}, {"bytes", qint64(card.second)}, {"faces_bytes", qint64(split[0])},
+                                              {"wires_bytes", qint64(split[1])}, {"views", qint64(split[2])}};
     out["caches"] = caches;
     out["objects"] = qint64(m_doc.objects().size());
     return out;

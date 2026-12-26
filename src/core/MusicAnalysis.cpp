@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <map>
@@ -23,6 +24,7 @@ namespace {
 constexpr double kEps = 1e-6;
 constexpr size_t kMaxMotifNotes = 40000;  // notes a line set may hold for the motif search (beyond: the first ones)
 constexpr size_t kMaxFormBars = 1000;     // bars the form compares (beyond: the first ones)
+constexpr size_t kSummarySections = 24;  // sections the summary lists (2026-12-23; op=form lists every one)
 
 std::string num(double v)
 {
@@ -1076,47 +1078,90 @@ struct Token {
     bool operator<(const Token& o) const { return std::tie(pos, dur, pitch) < std::tie(o.pos, o.dur, o.pitch); }
 };
 
-struct BarMatcher {
-    std::vector<std::vector<Token>> bars;
-    std::vector<int> low, high;
-    std::map<std::pair<size_t, size_t>, std::pair<double, int>> memo;
+// How alike two bars are: every note, and the melody's line alone.
+struct BarMatch {
+    double v = 0;         // 2 x matching notes / all notes
+    int move = 0;         // semitones the later bar was moved by to match
+    bool melody = false;  // only the melody's line matches (the accompaniment changed)
+};
 
-    explicit BarMatcher(const Score& s, size_t n)
+struct BarMatcher {
+    size_t n = 0;
+    double similar = 0.75;
+    std::vector<std::vector<Token>> bars, mel;
+    std::vector<int> low, high, melLow;
+    std::vector<BarMatch> memo;
+    std::vector<char> done;
+
+    BarMatcher(const Score& s, size_t count, double similarity) : n(count), similar(similarity)
     {
-        bars.resize(n), low.assign(n, 128), high.assign(n, -1);
+        bars.resize(n), mel.resize(n), low.assign(n, 128), high.assign(n, -1), melLow.assign(n, 128);
+        // The melody's line, when the piece has more than one.
+        int mPart = 0, mVoice = 0;
+        {
+            const std::vector<Line> lines = linesOf(s);
+            const int m = lines.size() >= 2 ? melodyIndex(lines, s) : -1;
+            if (m >= 0) mPart = lines[size_t(m)].part, mVoice = lines[size_t(m)].voice;
+        }
         for (const Event& e : s.events) {
             if (e.rest() || e.bar < 1 || size_t(e.bar) > n) continue;
             const size_t b = size_t(e.bar) - 1;
-            bars[b].push_back({std::llround(e.beat * 48), std::llround(e.duration * 48), e.pitch});
+            const Token t{std::llround(e.beat * 48), std::llround(e.duration * 48), e.pitch};
+            bars[b].push_back(t);
             low[b] = std::min(low[b], e.pitch), high[b] = std::max(high[b], e.pitch);
+            if (e.part == mPart && e.voice == mVoice) mel[b].push_back(t), melLow[b] = std::min(melLow[b], e.pitch);
         }
         for (auto& t : bars) std::sort(t.begin(), t.end());
+        for (auto& t : mel) std::sort(t.begin(), t.end());
+        memo.resize(n * n), done.assign(n * n, 0);
     }
 
-    // 2 x matching notes / all notes, as written or moved so the lowest (or highest) notes meet; and that move (j to i).
-    std::pair<double, int> sim(size_t i, size_t j)
+    static double share(const std::vector<Token>& a, const std::vector<Token>& b, int t)
+    {
+        size_t x = 0, y = 0, m = 0;
+        while (x < a.size() && y < b.size()) {
+            const Token tb{b[y].pos, b[y].dur, b[y].pitch + t};
+            if (a[x] < tb) ++x;
+            else if (tb < a[x]) ++y;
+            else ++m, ++x, ++y;
+        }
+        return 2.0 * double(m) / double(a.size() + b.size());
+    }
+
+    // Every note: 2 x matching notes / all notes, as written or moved so the lowest (or highest) notes meet; and that
+    // move (j to i).
+    BarMatch full(size_t i, size_t j) const
     {
         if (i > j) std::swap(i, j);
-        auto it = memo.find({i, j});
-        if (it != memo.end()) return it->second;
-        std::pair<double, int> r{0, 0};
+        BarMatch r;
         const auto &a = bars[i], &b = bars[j];
-        if (a.empty() && b.empty()) r = {1, 0};
+        if (a.empty() && b.empty()) r.v = 1;
         else if (!a.empty() && !b.empty() && 2 * std::min(a.size(), b.size()) >= std::max(a.size(), b.size())) {
             for (int t : {0, low[i] - low[j], high[i] - high[j]}) {
-                size_t x = 0, y = 0, m = 0;
-                while (x < a.size() && y < b.size()) {
-                    const Token tb{b[y].pos, b[y].dur, b[y].pitch + t};
-                    if (a[x] < tb) ++x;
-                    else if (tb < a[x]) ++y;
-                    else ++m, ++x, ++y;
-                }
-                const double v = 2.0 * double(m) / double(a.size() + b.size());
-                if (v > r.first + 1e-9) r = {v, t};
+                const double v = share(a, b, t);
+                if (v > r.v + 1e-9) r.v = v, r.move = t;
             }
         }
-        memo[{i, j}] = r;
         return r;
+    }
+
+    // As full(), or the melody's line alone (as written, or moved by octaves) when every note together is not alike.
+    BarMatch sim(size_t i, size_t j)
+    {
+        if (i > j) std::swap(i, j);
+        const size_t at = i * n + j;
+        if (done[at]) return memo[at];
+        BarMatch r = full(i, j);
+        const auto &a = mel[i], &b = mel[j];
+        if (r.v < similar - 1e-9 && !a.empty() && !b.empty() && 2 * std::min(a.size(), b.size()) >= std::max(a.size(), b.size())) {
+            double v = share(a, b, 0);
+            int move = 0;
+            if (const int t = melLow[i] - melLow[j]; t != 0 && t % 12 == 0)
+                if (const double w = share(a, b, t); w > v + 1e-9) v = w, move = t;
+            if (v >= similar - 1e-9) r.v = v, r.move = move, r.melody = true;
+        }
+        done[at] = 1;
+        return memo[at] = r;
     }
 };
 
@@ -1140,25 +1185,58 @@ Form formOf(const Score& s, const std::vector<Phrase>& phrases, double similar, 
         return f;
     }
     if (s.bars.size() > n) f.notes.push_back("only the first " + std::to_string(n) + " bars compared");
-    BarMatcher bm(s, n);
+    const size_t minBars = size_t(std::max(1, minRun));
+    BarMatcher bm(s, n, similar);
+    auto alike = [&](size_t i, size_t j) { return bm.sim(i, j).v >= similar - 1e-9; };
     // Bar material: the most similar earlier bar's letter when at least `similar` (with ' when changed or moved), else new.
     int letters = 0;
     std::vector<int> barSource(n, -1);
     for (size_t j = 0; j < n; ++j) {
         double best = 0;
-        int bi = -1, bt = 0;
+        int bi = -1;
+        bool changed = false;
         for (size_t i = 0; i < j; ++i) {
-            const auto [v, t] = bm.sim(i, j);
-            if (v > best + 1e-9) best = v, bi = int(i), bt = t;
+            const BarMatch m = bm.sim(i, j);
+            if (m.v > best + 1e-9) best = m.v, bi = int(i), changed = m.move != 0 || m.melody;
         }
         if (bi >= 0 && best >= similar - 1e-9) {
-            f.barLabels.push_back(baseOf(f.barLabels[size_t(bi)]) + (best < 0.95 || bt != 0 ? "'" : ""));
+            f.barLabels.push_back(baseOf(f.barLabels[size_t(bi)]) + (best < 0.95 || changed ? "'" : ""));
             barSource[j] = bi;
         } else {
             f.barLabels.push_back(letter(letters++, false));
         }
     }
-    // Returns: reading from the start, the longest stretch of at least minRun bars repeating earlier bars.
+    // How long a return has to be for chance not to explain it: p the share of pairs of sounding bars that are alike by
+    // themselves (the bars before them and the bars after them are not: a pair inside a longer repeat is that repeat, not
+    // chance), N the pairs; the fewest bars L (Min Bars at least) with N x p^L under 1.
+    {
+        std::vector<size_t> sounding;
+        for (size_t i = 0; i < n; ++i)
+            if (!bm.bars[i].empty()) sounding.push_back(i);
+        const double pairs = double(sounding.size()) * double(sounding.size() - (sounding.empty() ? 0 : 1)) / 2;
+        double same = 0;
+        for (size_t a = 0; a < sounding.size(); ++a)
+            for (size_t b = a + 1; b < sounding.size(); ++b) {
+                const size_t i = sounding[a], j = sounding[b];
+                if (!alike(i, j)) continue;
+                if (i > 0 && alike(i - 1, j - 1)) continue;
+                if (j + 1 < n && alike(i + 1, j + 1)) continue;
+                same += 1;
+            }
+        f.alike = pairs > 0 ? same / pairs : 0;
+        size_t need = minBars;
+        while (need < n && pairs * std::pow(f.alike, double(need)) >= 1.0) ++need;
+        f.returnBars = int(need);
+        if (need > minBars)
+            f.notes.push_back("single bars are often alike here (" + pct(f.alike) + " of the pairs of bars): a return is " + std::to_string(need) +
+                              " bars or more, shorter repeats are the texture");
+    }
+    // run[i * n + j]: how many bars from i and from j on are alike, pair by pair.
+    std::vector<unsigned short> run(n * n, 0);
+    for (size_t i = n; i-- > 0;)
+        for (size_t j = n; j-- > i + 1;)
+            if (alike(i, j)) run[i * n + j] = (unsigned short)(1 + (j + 1 < n ? run[(i + 1) * n + j + 1] : 0));
+    // Returns: reading from the start, the longest stretch of at least that many bars repeating earlier bars.
     struct Return {
         size_t from, to, len;
     };
@@ -1166,66 +1244,121 @@ Form formOf(const Score& s, const std::vector<Phrase>& phrases, double similar, 
     for (size_t j = 1; j < n;) {
         size_t bestL = 0, bestI = 0;
         for (size_t i = 0; i < j; ++i) {
-            size_t L = 0;
-            while (j + L < n && i + L < j && bm.sim(i + L, j + L).first >= similar - 1e-9) ++L;
+            const size_t L = std::min<size_t>(run[i * n + j], j - i);
             if (L > bestL) bestL = L, bestI = i;
         }
-        if (bestL >= size_t(std::max(1, minRun))) {
+        if (bestL >= size_t(f.returnBars)) {
             returns.push_back({bestI, j, bestL});
             j += bestL;
         } else {
             ++j;
         }
     }
-    std::set<size_t> bounds{0, n};
-    for (const Return& r : returns) bounds.insert({r.from, r.from + r.len, r.to, r.to + r.len});
+    // The bounds, each weighing the bars of the returns that end on it (a phrase's start 1); the piece's ends stay.
+    std::map<size_t, double> weight;
+    for (const Return& r : returns)
+        for (size_t b : {r.from, r.from + r.len, r.to, r.to + r.len}) weight[b] += double(r.len);
     if (returns.empty())
         for (const Phrase& p : phrases)
-            if (p.barFrom >= 1 && size_t(p.barFrom) <= n) bounds.insert(size_t(p.barFrom) - 1);
-    std::vector<size_t> b(bounds.begin(), bounds.end());
+            if (p.barFrom >= 1 && size_t(p.barFrom) <= n) weight[size_t(p.barFrom) - 1] += 1;
+    // A return that repeats inside itself (four statements of one phrase would read A A AA): cut at its own period, the
+    // shortest shift, of a return's least length or more, under which both stretches match themselves.
+    for (const Return& r : returns)
+        for (size_t d = size_t(f.returnBars); 2 * d <= r.len; ++d) {
+            if (size_t(run[r.to * n + r.to + d]) + d < r.len || size_t(run[r.from * n + r.from + d]) + d < r.len) continue;
+            for (size_t k = d; k < r.len; k += d) weight[r.to + k] += double(d), weight[r.from + k] += double(d);
+            break;
+        }
+    // A return has the sections of what it brings back: a bound inside one stretch is carried to the same place in the
+    // other (until nothing is added), so a repeat played out reads like the first time through.
+    for (bool added = true; added;) {
+        added = false;
+        for (const Return& r : returns)
+            for (size_t k = 1; k < r.len; ++k) {
+                const bool a = weight.count(r.from + k) > 0, b = weight.count(r.to + k) > 0;
+                if (a == b) continue;
+                if (a) weight[r.to + k] = weight[r.from + k];
+                else weight[r.from + k] = weight[r.to + k];
+                added = true;
+            }
+    }
+    weight[0] = weight[n] = 1e300;
+    // No section shorter than Min Bars: of two bounds too close, the weaker goes (the lightest such pair first).
+    for (;;) {
+        std::vector<size_t> b;
+        for (const auto& [at, w] : weight) b.push_back(at);
+        size_t drop = n + 1;
+        double least = 1e300;
+        for (size_t k = 0; k + 1 < b.size(); ++k) {
+            if (b[k + 1] - b[k] >= minBars) continue;
+            const double w0 = weight[b[k]], w1 = weight[b[k + 1]];
+            if (std::min(w0, w1) >= least) continue;
+            least = std::min(w0, w1);
+            drop = w0 <= w1 ? b[k] : b[k + 1];
+        }
+        if (drop > n) break;
+        weight.erase(drop);
+    }
+    std::vector<size_t> b;
+    for (const auto& [at, w] : weight) b.push_back(at);
     int sectionLetters = 0;
     for (size_t k = 0; k + 1 < b.size(); ++k) {
         Section sec;
         sec.barFrom = int(b[k]) + 1, sec.barTo = int(b[k + 1]);
         sec.start = s.bars[b[k]].start;
         sec.end = s.bars[b[k + 1] - 1].start + s.bars[b[k + 1] - 1].length;
-        // Inside a return: its source's letter.
-        for (const Return& r : returns) {
-            if (b[k] < r.to || b[k + 1] > r.to + r.len) continue;
-            const size_t src = b[k] - (r.to - r.from);
-            for (size_t m = 0; m < f.sections.size(); ++m) {
-                if (size_t(f.sections[m].barFrom) - 1 != src) continue;
-                const std::string base = baseOf(f.sections[m].label);
-                // Compared with the first section of that letter, bar by bar.
-                size_t first = m;
-                for (size_t q = 0; q < f.sections.size(); ++q)
-                    if (baseOf(f.sections[q].label) == base) {
-                        first = q;
-                        break;
-                    }
-                const Section& o = f.sections[first];
-                const size_t len = b[k + 1] - b[k], olen = size_t(o.barTo - o.barFrom + 1);
-                double sum = 0;
-                bool moved = false;
-                for (size_t q = 0; q < std::min(len, olen); ++q) {
-                    const auto [v, t] = bm.sim(size_t(o.barFrom) - 1 + q, b[k] + q);
-                    sum += v;
-                    moved = moved || t != 0;
-                }
-                const double mean = sum / double(std::max(len, olen));
-                sec.label = base + (mean < 0.95 || moved ? "'" : "");
-                sec.returnOf = int(m);
-                sec.similarity = mean;
-                break;
+        // The earliest section it brings back, bar by bar from their starts: that section's letter.
+        const size_t len = b[k + 1] - b[k];
+        for (size_t m = 0; m < f.sections.size(); ++m) {
+            const Section& o = f.sections[m];
+            const size_t olen = size_t(o.barTo - o.barFrom + 1), both = std::min(len, olen);
+            if (2 * both < std::max(len, olen)) continue;
+            double sum = 0, sumFull = 0;
+            bool moved = false, melody = false;
+            for (size_t q = 0; q < both; ++q) {
+                const BarMatch x = bm.sim(size_t(o.barFrom) - 1 + q, b[k] + q);
+                sum += x.v;
+                sumFull += x.melody ? bm.full(size_t(o.barFrom) - 1 + q, b[k] + q).v : x.v;
+                if (x.v >= similar - 1e-9) moved = moved || x.move != 0, melody = melody || x.melody;
             }
+            const double mean = sum / double(both);
+            if (mean < similar - 1e-9) continue;
+            sec.label = baseOf(o.label) + (sumFull / double(both) < 0.95 || moved || len != olen ? "'" : "");
+            sec.returnOf = int(m);
+            sec.similarity = mean;
+            sec.melodyOnly = melody && sumFull / double(both) < similar - 1e-9;
             break;
         }
         if (sec.label.empty()) sec.label = letter(sectionLetters++, true);
-        else {
-            // Keep the new-letter count past letters already used.
-            sectionLetters = std::max(sectionLetters, int(baseOf(sec.label)[0] - 'A') + 1);
-        }
         f.sections.push_back(sec);
+    }
+    for (const Section& sec : f.sections)
+        if (sec.melodyOnly)
+            f.notes.push_back(sec.label + " (bars " + std::to_string(sec.barFrom) + "-" + std::to_string(sec.barTo) + ") brings back " +
+                              f.sections[size_t(sec.returnOf)].label + "'s melody over a changed accompaniment");
+    // How intense each section is, and its role in a sequence.
+    {
+        std::vector<map::Ev> ev;
+        ev.reserve(s.events.size());
+        for (const Event& e : s.events) {
+            map::Ev v;
+            v.start = e.start, v.duration = e.duration, v.pitch = e.pitch, v.velocity = e.velocity, v.part = e.part, v.voice = e.voice, v.bar = e.bar, v.beat = e.beat;
+            ev.push_back(v);
+        }
+        std::vector<map::Section> secs;
+        for (const Section& sec : f.sections) {
+            map::Section m;
+            m.label = sec.label, m.start = sec.start, m.length = sec.end - sec.start;
+            secs.push_back(m);
+        }
+        const std::vector<map::SectionMeasure> ms = map::measureSections(ev, secs, &f.intensityBy);
+        for (size_t i = 0; i < secs.size(); ++i) {
+            Section& sec = f.sections[i];
+            sec.intensity = secs[i].intensity = ms[i].intensity;
+            sec.density = ms[i].density, sec.loudness = ms[i].loudness, sec.texture = ms[i].texture, sec.high = ms[i].high;
+        }
+        map::assignRoles(secs, &f.climax);
+        for (size_t i = 0; i < secs.size(); ++i) f.sections[i].role = secs[i].role;
     }
     std::vector<std::string> S;
     for (const Section& sec : f.sections) {
@@ -1462,9 +1595,16 @@ std::string structureText(const Score& s, const Structure& st)
     if (st.form.barLabels.size() > 64) t += " ...";
     t += "; sections";
     // Card 64D: bars and beats (the mapping nodes work in beats: a quarter note = 1).
-    for (const Section& sec : st.form.sections)
+    // 2026-12-23: a piece with many sections (a long score, repeats played out) lists the first kSummarySections here
+    // and says how many more there are: read_music op=form gives every one.
+    const size_t listed = std::min(st.form.sections.size(), kSummarySections);
+    const std::string moreSections = st.form.sections.size() > listed ? " ... and " + std::to_string(st.form.sections.size() - listed) + " more" : std::string();
+    for (size_t i = 0; i < listed; ++i) {
+        const Section& sec = st.form.sections[i];
         t += " " + sec.label + " (bars " + std::to_string(sec.barFrom) + "-" + std::to_string(sec.barTo) + ", beats " + num(sec.start) + "-" + num(sec.end) + ")";
-    t += "; " + st.form.kind;
+    }
+    if (!moreSections.empty()) t += moreSections + " (" + std::to_string(st.form.sections.size()) + " sections: read_music op=form lists every one)";
+    t += "; " + (st.form.kind.size() > 120 ? st.form.kind.substr(0, 120) + " ..." : st.form.kind);
     for (const std::string& n : st.form.notes) t += "; " + n;
     if (!st.form.entries.empty()) {
         t += "; entries:";
@@ -1474,35 +1614,41 @@ std::string structureText(const Score& s, const Structure& st)
     }
     t += "\n";
     // Card 64D: the relations an AI plans space from (get_guide topic=music_space), and the nodes that take them as they are.
-    const std::vector<std::string> roles = sectionRoles(s, st.form);
+    // 2026-12-23: how intense each section is (what Form to Sequence sizes them by), then the roles and how the climax
+    // was decided.
+    t += "Intensity:";
+    for (size_t i = 0; i < listed; ++i) {
+        const Section& sec = st.form.sections[i];
+        t += std::string(i ? "," : "") + " " + sec.label + " " + num(std::round(sec.intensity * 100) / 100);
+    }
+    t += moreSections + " (0 to 1";
+    if (st.form.intensityBy.empty()) t += "; density, loudness, register and texture are all even";
+    else {
+        t += "; from";
+        for (size_t i = 0; i < st.form.intensityBy.size(); ++i) t += std::string(i ? ", " : " ") + st.form.intensityBy[i];
+        t += ", the measures that differ between the sections";
+    }
+    t += ")\n";
     t += "Roles:";
-    for (size_t i = 0; i < st.form.sections.size() && i < roles.size(); ++i) t += std::string(i ? "," : "") + " " + st.form.sections[i].label + " " + roles[i];
-    t += st.form.sections.size() == 1 ? " (one section: no climax to place)\n" : " (the climax: the densest middle section)\n";
-    t += "Space: sections \"" + sectionsText(st.form) + "\" (label start length, beats) into music.map_form, or music.form's Sections as they are";
+    for (size_t i = 0; i < listed; ++i) t += std::string(i ? "," : "") + " " + st.form.sections[i].label + " " + st.form.sections[i].role;
+    t += moreSections + " (" + st.form.climax + ")\n";
+    if (moreSections.empty()) t += "Space: sections \"" + sectionsText(st.form) + "\" (label start length, beats) into music.map_form, or music.form's Sections as they are";
+    else t += "Space: music.form's Sections as they are into music.map_form (" + std::to_string(st.form.sections.size()) + " sections; as text: read_music op=form's sections_text)";
     if (!st.motifs.empty()) t += "; music.motifs' Marks into music.map_motif (Motif=1 for M1)";
     // Card 64E: the per-bar mappings named too (a scoring agent counted notes by hand for a density facade).
     t += "; bars into music.map_bays; the events into music.map_density (density to spacing), music.map_solid_void (rests or notes to "
          "openings), music.map_pitch (pitch to height); get_guide topic=music_space\n";
+    // 2026-12-23
+    t += "Start: this answer's \"start\" is a nodes call that runs as it is (Read Music -> Form -> Form to Sequence, the masses baked): one mass a "
+         "section, sized by intensity\n";
     return t;
 }
 
 std::vector<std::string> sectionRoles(const Score& s, const Form& f)
 {
-    std::vector<map::Section> secs;
-    for (const Section& sec : f.sections) {
-        map::Section m;
-        m.label = sec.label;
-        m.start = sec.start;
-        m.length = sec.end - sec.start;
-        int notes = 0;
-        for (const Event& e : s.events)
-            if (!e.rest() && e.start >= sec.start - 1e-7 && e.start < sec.end - 1e-7) ++notes;
-        m.intensity = m.length > 0 ? notes / m.length : 0;
-        secs.push_back(m);
-    }
-    map::assignRoles(secs);
+    (void)s;  // the roles are worked out with the form (formOf), from the sections' intensities
     std::vector<std::string> out;
-    for (const auto& m : secs) out.push_back(m.role);
+    for (const Section& sec : f.sections) out.push_back(sec.role);
     return out;
 }
 
@@ -1565,7 +1711,7 @@ Value motifJson(const Score& s, const Motif& m, bool every)
     return v;
 }
 
-Value formJson(const Score& sc, const Form& f, const std::vector<Phrase>& phrases)
+Value formJson(const Score& sc, const Form& f, const std::vector<Phrase>& phrases, bool summary = false)
 {
     Value v = Value::object();
     v.set("kind", Value::string(f.kind));
@@ -1575,7 +1721,9 @@ Value formJson(const Score& sc, const Form& f, const std::vector<Phrase>& phrase
     v.set("bar_labels", labels);
     Value secs = Value::array();
     const std::vector<std::string> roles = sectionRoles(sc, f);  // card 64D
-    for (size_t i = 0; i < f.sections.size(); ++i) {
+    // 2026-12-23: in the summary a piece with many sections gives the first kSummarySections (op=form gives every one).
+    const size_t count = summary ? std::min(f.sections.size(), kSummarySections) : f.sections.size();
+    for (size_t i = 0; i < count; ++i) {
         const Section& s = f.sections[i];
         Value o = Value::object();
         o.set("label", Value::string(s.label));
@@ -1584,14 +1732,35 @@ Value formJson(const Score& sc, const Form& f, const std::vector<Phrase>& phrase
         o.set("end", Value::number(s.end));
         o.set("length", Value::number(s.end - s.start));
         if (i < roles.size()) o.set("role", Value::string(roles[i]));
+        // 2026-12-23: how intense (0..1) and the measures behind it, so nothing is counted by hand.
+        o.set("intensity", Value::number(std::round(s.intensity * 1000) / 1000));
+        o.set("density", Value::number(std::round(s.density * 1000) / 1000));
+        o.set("loudness", Value::number(std::round(s.loudness * 10) / 10));
+        if (s.high >= 0) o.set("high", Value::string(pitchName(s.high)));
+        o.set("texture", Value::number(std::round(s.texture * 100) / 100));
         if (s.returnOf >= 0) {
             o.set("returns", Value::string(f.sections[size_t(s.returnOf)].label));
             o.set("similarity", Value::number(std::round(s.similarity * 1000) / 1000));
+            if (s.melodyOnly) o.set("changed", Value::string("accompaniment"));
         }
         secs.push(o);
     }
     v.set("sections", secs);
-    v.set("sections_text", Value::string(sectionsText(f)));  // card 64D: music.map_form's Sections as text
+    if (count < f.sections.size()) {
+        v.set("sections_count", Value::number(double(f.sections.size())));
+        v.set("sections_note", Value::string("the first " + std::to_string(count) + " of " + std::to_string(f.sections.size()) +
+                                             " sections: read_music op=form gives every one, and the music.form node's Sections carry them all"));
+    } else {
+        v.set("sections_text", Value::string(sectionsText(f)));  // card 64D: music.map_form's Sections as text
+    }
+    {  // 2026-12-23
+        Value by = Value::array();
+        for (const auto& x : f.intensityBy) by.push(Value::string(x));
+        v.set("intensity_from", by);
+        v.set("climax", Value::string(f.climax));
+        v.set("return_bars", Value::number(f.returnBars));
+        v.set("bars_alike", Value::number(std::round(f.alike * 1000) / 1000));
+    }
     Value ph = Value::array();
     for (const Phrase& p : phrases) {
         Value o = Value::object();
@@ -1716,7 +1885,40 @@ std::string structureJson(const Score& s, const Structure& st, const std::string
         d.set("even", Value::boolean(st.density[size_t(peak)].density - lo < 1e-9));  // card 64D: no peak to place a climax on
         o.set("density", d);
     }
-    o.set("form", formJson(s, st.form, st.phrases));
+    o.set("form", formJson(s, st.form, st.phrases, true));
+    {
+        // 2026-12-23: a call that runs as it is (an AI client took 7 calls to its first masses: the summary, a
+        // describe_node, a build, a bake ...): Read Music -> Form -> Form to Sequence, the masses baked. The nodes carry
+        // the score's name (rd_rondo), so a second score's call adds its own three beside the first's.
+        std::string tag;
+        for (const char ch : s.name) tag += std::isalnum(static_cast<unsigned char>(ch)) || ch == '-' ? ch : '_';
+        if (tag.empty()) tag = "score";
+        const std::string rdName = "rd_" + tag, foName = "fo_" + tag, seqName = "seq_" + tag;
+        auto node = [](const std::string& name, const char* kind) {
+            Value n = Value::object();
+            n.set("name", Value::string(name));
+            n.set("kind", Value::string(kind));
+            return n;
+        };
+        Value rd = node(rdName, "music.read");
+        Value name = Value::object();
+        name.set("Name", Value::string(s.name));
+        rd.set("set", name);
+        Value args = Value::object();
+        args.set("op", Value::string("build"));
+        args.set("nodes", Value::array({rd, node(foName, "music.form"), node(seqName, "music.map_form")}));
+        args.set("links", Value::array({Value::string(rdName + ".Events -> " + foName + ".Events"), Value::string(rdName + ".Bars -> " + foName + ".Bars"),
+                                        Value::string(foName + ".Sections -> " + seqName + ".Sections")}));
+        args.set("bake", Value::array({Value::string(seqName)}));
+        args.set("out", Value::string("Masses"));
+        Value call = Value::object();
+        call.set("tool", Value::string("nodes"));
+        call.set("arguments", args);
+        call.set("makes", Value::string("one mass a section in order along x (Beat Length 1000 a beat), sized by its intensity: the same music the same size, the "
+                                        "most intense the largest. To change it: nodes op=set id=" + seqName + " port=\"Beat Length\" value=1500 (or Width, Height, "
+                                        "Gap, Size By), then nodes op=bake ids=[\"" + seqName + "\"] out=Masses replace=true"));
+        o.set("start", call);
+    }
     o.set("text", Value::string(structureText(s, st)));
     return json::write(o);
 }

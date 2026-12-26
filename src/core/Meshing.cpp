@@ -2158,8 +2158,14 @@ MeshSettings displaySettings(const ON_Geometry& g, const DisplayPrecision& p)
 DisplayMesh displayOf(const ON_Mesh& m)
 {
     DisplayMesh d;
-    ON_Mesh copy(m);
-    if (!copy.HasVertexNormals()) copy.ComputeVertexNormals();
+    // Roadmap 15: the mesh is copied only where it has no vertex normals (they are worked out in the copy); it used to
+    // be copied whole every time (104 MB at two million faces), only to be read.
+    std::unique_ptr<ON_Mesh> withNormals;
+    if (!m.HasVertexNormals()) {
+        withNormals = std::make_unique<ON_Mesh>(m);
+        withNormals->ComputeVertexNormals();
+    }
+    const ON_Mesh& copy = withNormals ? *withNormals : m;
     const int nv = copy.VertexCount();
     d.vertices.reserve(size_t(nv));
     d.normals.reserve(size_t(nv));
@@ -2212,9 +2218,31 @@ DisplayMesh displayOfMeshObject(const ON_Mesh& m)
         if (!u.Unitize() || !w.Unitize()) return 0.0;
         return std::acos(std::clamp(u * w, -1.0, 1.0));
     };
-    for (size_t f = 0; f < nf; ++f)
-        for (int k = 0; k < cornerCount(f); ++k) at[key(d.faces[f][size_t(k)])].push_back({f, cornerAngle(f, k)});
     const double cosCrease = std::cos(kCrease);
+    // Roadmap 15: that table only for the places that need it. It was filled for every corner of every face before
+    // anything was known to need it (two million faces: 0.6 s of this function's 0.84 s, on a mesh with no such corner
+    // at all: every display of a dense mesh paid it, and so did leaving Sculpt and each Undo of a stroke). First the
+    // vertices some face's corner does not suit; then the faces at their places, in the order they always were listed.
+    {
+        std::vector<char> here(d.vertices.size(), 0);
+        bool any = false;
+        for (size_t f = 0; f < nf; ++f) {
+            if (fn[f].IsZero()) continue;
+            for (int k = 0; k < cornerCount(f); ++k) {
+                const int v = d.faces[f][size_t(k)];
+                if (d.normals[size_t(v)] * fn[f] >= cosCrease) continue;
+                if (!here[size_t(v)]) here[size_t(v)] = 1, at.try_emplace(key(v)), any = true;
+            }
+        }
+        if (!any) return d;
+        for (size_t v = 0; v < here.size(); ++v)  // the other vertices at those places
+            if (!here[v] && at.count(key(int(v)))) here[v] = 1;
+        for (size_t f = 0; f < nf; ++f)
+            for (int k = 0; k < cornerCount(f); ++k) {
+                const int v = d.faces[f][size_t(k)];
+                if (here[size_t(v)]) at.find(key(v))->second.push_back({f, cornerAngle(f, k)});
+            }
+    }
     std::map<std::pair<int, std::array<long long, 3>>, int> made;  // (vertex, rounded normal) -> its copy
     for (size_t f = 0; f < nf; ++f) {
         if (fn[f].IsZero()) continue;
@@ -2568,11 +2596,18 @@ std::shared_ptr<const DisplayMesh> cachedMesh(const std::shared_ptr<const ON_Geo
 void seedDisplayMesh(const std::shared_ptr<const ON_Geometry>& g, std::shared_ptr<const DisplayMesh> mesh)
 {
     if (!g || !mesh) return;
-    auto& [m, cache] = displayCache();
+    auto& [m, cache] = ON_SubD::Cast(g.get()) ? subdDisplayCache() : displayCache();
     std::lock_guard<std::mutex> lock(m);
     // The meshes of geometry gone are let go now: a brush puts a new one in at every move.
     for (auto e = cache.begin(); e != cache.end();) e = e->second.first.expired() ? cache.erase(e) : std::next(e);
     cache[g.get()] = {g, std::move(mesh)};
+}
+
+void forgetGoneDisplayMeshes()
+{
+    auto& [m, cache] = displayCache();
+    std::lock_guard<std::mutex> lock(m);
+    for (auto e = cache.begin(); e != cache.end();) e = e->second.first.expired() ? cache.erase(e) : std::next(e);
 }
 
 std::shared_ptr<const std::vector<DisplayMesh>> cachedFaceMeshes(const std::shared_ptr<const ON_Geometry>& g)

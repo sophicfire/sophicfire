@@ -17,6 +17,7 @@
 #include "core/PrimitiveShape.h"
 
 namespace dn {
+class Document;
 
 // Whether a SubD is drawn smooth (its limit surface) or as its flat control net (SubDDisplayToggle).
 bool subdShownSmooth(const ON_SubD& s);
@@ -28,6 +29,12 @@ std::unique_ptr<ON_SubD> subdWithAppearanceToggled(const ON_SubD& s);
 // How many times the net is subdivided for drawing: the most (up to 4, at least 1) that keeps the drawn quads under
 // about 400,000.
 int subdDisplayLevels(const ON_SubD& s);
+// The quads its control net counts as (a quad 1, another face one for each of its edges).
+double subdControlQuads(const ON_SubD& s);
+// 2026-12-23: the budget for all the SubDs shown together (core/SubDView.h) worked out from the document's visible
+// SubDs; asked before each frame is drawn (it does nothing when neither the document nor the panel's level changed).
+// True when the levels changed.
+bool updateSubDBudget(const Document& doc);
 
 // The smooth surface as a mesh of quads: the net subdivided `levels` times (-1: subdDisplayLevels), each vertex on the
 // limit surface, normals the limit surface's (a vertex on a crease gets one copy per side, so creases stay sharp).
@@ -64,6 +71,11 @@ std::shared_ptr<const ON_Mesh> cachedSubDMesh(const std::shared_ptr<const ON_Geo
 std::shared_ptr<const ON_Mesh> meshOfObject(const std::shared_ptr<const ON_Geometry>& g);
 
 // Its control points, in the order its vertices are listed (PointsOn); the net's edges between them, by index.
+// After g.Transform(xf), when g is a SubD and xf is not a similarity (Scale1D, a gumball's one-way scale): a SubD's
+// corner points carry weights that depend on the angle between their sharp edges, and openNURBS leaves them unset when
+// the angles change; unset, the SubD is not valid, and the document refused it without a word (the user, 2026-12-26: a
+// membrane with a hole "cannot be scaled"). They are worked out again. Nothing for anything else.
+void subdAfterTransform(ON_Geometry& g, const ON_Xform& xf);
 std::vector<ON_3dPoint> subdControlPoints(const ON_SubD& s);
 std::vector<std::pair<int, int>> subdNetEdges(const ON_SubD& s);
 // A copy with control point i at points[i]; null when the count does not match.

@@ -324,7 +324,7 @@ bool runEnd(RunArgs& a, std::string& error, int streams)
         error = reg.error;
         return false;
     }
-    const std::vector<Tree>& in = *a.inTrees;
+    const TreeList& in = *a.inTrees;
     auto first = [&](size_t i) -> Data {
         if (i >= in.size()) return {};
         const Data d = in[i].flatten();

@@ -6,13 +6,13 @@ kicker: Saving your work, opening others', and sending models to printers, rende
 ---
 
 ::lead
-Sophicfire keeps its models in `.3dm` files, the format Rhino and many other programs read, so a model saved here opens elsewhere with its layers, blocks and dimensions. For everything else there is import and export: meshes for printers and game engines, drawings from CAD, glTF and USD for renderers and the web. This chapter goes through the File menu, then sends a part out as an STL file and reads it back.
+Sophicfire keeps its models in `.3dm` files, the format Rhino and many other programs read, so a model saved here opens elsewhere with its layers, blocks and dimensions. For everything else there is import and export: meshes for printers and game engines, drawings and exact solids from CAD (STEP, IGES), IFC for buildings, glTF and USD for renderers and the web. This chapter goes through the File menu, then sends a part out as an STL file and reads it back.
 ::
 
 ::learn In this chapter
 - `New`, `Open`, `Save`, `SaveAs`
 - `Import` and `Insert`: bringing other files into this model
-- `Export`: STL, OBJ, glTF, USD
+- `Export`: STEP, IGES, IFC, STL, OBJ, glTF, USD
 - What survives which format
 - `Print` and PDF
 ::
@@ -39,7 +39,7 @@ The File menu: new and open at the top; then saving (Save, Save As, Save Small â
 
 ## Bringing files in
 
-`Import` reads another file's objects into the current model: `.3dm`, `.skp`, `.dxf`, `.dwg`, `.stl`, `.obj`. They arrive where they were and are left selected, so you can move them at once. `Insert` brings a `.3dm` in as one block, or places a block of this model:
+`Import` reads another file's objects into the current model: `.3dm`, `.step`, `.iges`, `.ifc`, `.skp`, `.dxf`, `.dwg`, `.stl`, `.obj`, `.glb`, `.usd` (`.usda`, `.usdc`, `.usdz`). They arrive where they were and are left selected, so you can move them at once. `Insert` brings a `.3dm` in as one block, or places a block of this model:
 
 ```
 Import /tmp/part.stl
@@ -68,14 +68,26 @@ Import /tmp/part.stl
 
 Which format for what:
 
+- **STEP** (`.step`): mechanical CAD and workshops. Exact surfaces and solids with names, colours and layers; meshes are left out, and it says so.
+- **IGES** (`.igs`): CAD that takes only the older format. Exact surfaces, but names in plain letters and digits only.
+- **IFC** (`.ifc`): building information (BIM) programs. Sorted by storey and building element; several objects can make one assembly.
 - **STL**: 3D printing. Triangles only, no units, no colours.
-- **OBJ**: other modelling programs. A mesh, with groups by object.
-- **glTF** (`.glb`): renderers, web pages, AR. Meshes with colours and materials, in one file.
+- **OBJ**: other modelling programs. A mesh, with groups by object, and a `.mtl` beside it with the colours and the materials' images.
+- **glTF** (`.glb`): renderers, web pages, AR. Meshes with colours, materials and their images, in one file.
 - **USD** (`.usda`, `.usdz`): film and animation pipelines, Apple's AR.
 - **SketchUp** (`.skp`): SketchUp 2017 and later. Flat faces stay whole, curved surfaces become small flat faces with softened edges; blocks become components, layers tags, named views scenes.
 - **3dm**: anything that reads Rhino files. Everything is kept, NURBS exact.
 
 When a `.skp` is opened or imported, its components become blocks, its tags layers and its scenes named views. Its faces are Sketch objects, so you can go on pushing and pulling them; parts with very many faces become meshes. Textured materials keep only their average colour, and dimensions, texts and section planes are left out: the command line says how many. The `.skp` itself is never changed: `Save` writes a `.3dm`, `Export` a new `.skp`.
+
+STEP and IGES come in with every length converted from the file's unit to the model's; a part is a closed polysurface, ready for fillets and Booleans. glTF, OBJ and USD keep their colours, materials and images on the objects, and these go out again with an export.
+
+From an IFC file each building element becomes one object, on a layer for its storey and class, with door and window openings already cut and its properties kept as user text. An assembly in the file comes in as a group of objects, and goes out as an assembly again, with the same id.
+
+To make several objects one assembly in the IFC file you export, there are two ways:
+
+- With a block: each block instance is written as an assembly, and each object of the block is one of its parts. However often you place the block, its shapes are in the file only once, which keeps the file small; instances that are scaled or mirrored get shapes of their own, and the command line says how many.
+- Without a block: select the objects and type `SetUserText ifc_assembly "Rack 1"`. Objects with the same name become the parts of an assembly called Rack 1.
 
 ## Printing
 
@@ -100,8 +112,8 @@ An AI client saves and exports with `save_as` and `export` (glTF or USD for whol
 
 ::recap Recap
 - `.3dm` is Sophicfire's own format: `Save`, `SaveAs`, `Open`.
-- `Import` brings in 3dm, SketchUp, DXF, DWG, STL and OBJ; `Insert` brings in a 3dm as a block.
-- `Export` sends out STL, OBJ, SketchUp, glTF and USD; `-Export` with a path skips the file window.
+- `Import` brings in 3dm, STEP, IGES, IFC, SketchUp, DXF, DWG, STL, OBJ, glTF and USD; `Insert` brings in a 3dm as a block.
+- `Export` sends out STEP, IGES, IFC, STL, OBJ, SketchUp, glTF and USD; `-Export` with a path skips the file window.
 - `Print` prints a view or a layout, or saves it as a PDF.
 ::
 

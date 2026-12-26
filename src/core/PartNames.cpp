@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
 // Card 60A (docs/commands/batch60_ai_reliability.md): see PartNames.h.
+#include "core/SolidOrientation.h"
 #include "core/PartNames.h"
 
 #include <algorithm>
@@ -63,7 +64,7 @@ struct Print {
     bool moved = false;                   // a hint moved it (its freeform surface no longer where it was)
 };
 
-int outwardSignOf(const ON_Brep& b) { return b.IsSolid() && b.SolidOrientation() == -1 ? -1 : 1; }
+int outwardSignOf(const ON_Brep& b) { return markedInward(b) ? -1 : 1; }
 
 Print printOf(const ON_Brep& b, int fi, int sign, double tol)
 {

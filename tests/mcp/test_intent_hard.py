@@ -152,7 +152,7 @@ def box(x0, y0, z0, x1, y1, h):
 
 try:
     # ---- the tool lists the ops, with words and instructions
-    t, err = call("describe_tool", name="intent")
+    t, err = call("describe_tool", name="intent", full=True)
     d = json.loads(t) if not err else {}
     ops = {o["op"]: o for o in d.get("ops", [])}
     check(set(ops) >= HARD, "describe_tool intent lists the six hard-surface ops", ", ".join(sorted(ops)))

@@ -41,6 +41,7 @@
 #include "occt/OcctStretch.h"
 #include "occt/OcctFaceOps.h"  // batch 25B
 #include "occt/OcctRemoveFeature.h"
+#include "occt/OcctExchange.h"  // card STEP-IGES
 #endif
 #include "AppAwake.h"  // card 56B (card 64E's keepHeadlessAwake moved there)
 #include "StartupTrace.h"  // card 56D
@@ -104,8 +105,12 @@ int main(int argc, char** argv)
     // so std::isspace split names in the middle of a character (and tolower and the like could change such bytes). The
     // C library's character classes back to plain ASCII; Qt's own text handling and number formats are not affected.
     std::setlocale(LC_CTYPE, "C");
-    // Card 39I2: pictures of the dark theme from a test instance (the system's own look is left alone).
-    if (qgetenv("DNURBS_CALLOUT_THEME") == "dark") QGuiApplication::styleHints()->setColorScheme(Qt::ColorScheme::Dark);
+    // The interface is light, whatever the system is set to (the user, 2026-12-25: "只要浅色"). The icons and the
+    // windows' own colours are drawn for a light interface: on a dark system the icons' ink lines could not be seen and
+    // the status bar's light buttons got white text. No dark theme and no switch: one look, kept right.
+    // Card 39I2: pictures of the callout cards' dark form from a test instance (DNURBS_CALLOUT_THEME=dark).
+    QGuiApplication::styleHints()->setColorScheme(qgetenv("DNURBS_CALLOUT_THEME") == "dark" ? Qt::ColorScheme::Dark
+                                                                                              : Qt::ColorScheme::Light);
     dn::initOpenNurbs();
     QApplication::setApplicationName(QStringLiteral("Sophicfire"));
     QApplication::setOrganizationName(QStringLiteral("Sophicfire"));
@@ -132,6 +137,7 @@ int main(int argc, char** argv)
     dn::occt::installFaceOps();         // batch 25B: OffsetFace, DraftFace, Thicken (docs/commands/offset_draft_thicken.md)
     dn::FaceOpCommand::setBackground(true);
     dn::occt::installFeatureRemoval();  // batch 25C: RemoveFeature (docs/commands/remove_feature.md)
+    dn::occt::installCadExchange();     // card STEP-IGES: STEP and IGES files (docs/commands/step_iges.md)
 #endif
     dn::options::loadViewOptions();  // Settings > View (docs/commands/document_settings.md)
     dn::jewelry::ready::installPieceHook();  // card 66E: every JewelryPiece (and size set) checked for production
@@ -177,6 +183,9 @@ int main(int argc, char** argv)
     QCommandLineOption benchOrbit(QStringLiteral("bench-orbit"),
                                   QStringLiteral("Turn the Perspective viewport <n> times, print the time per frame, and quit."),
                                   QStringLiteral("n"));
+    QCommandLineOption benchSculpt(QStringLiteral("bench-sculpt"),
+                                   QStringLiteral("Make a ball of about <faces> triangles, sculpt set strokes over it, print the time per move and the memory, and quit."),
+                                   QStringLiteral("faces"));
     QCommandLineOption viewsFrom(QStringLiteral("views-from"),
                                  QStringLiteral("Set the viewports as a Markup's 说明.json saved them (to see a marked-up problem again)."),  // i18n: not shown
                                  QStringLiteral("json"));
@@ -194,14 +203,25 @@ int main(int argc, char** argv)
                                                   "unsaved changes go to a recovery file, nothing is asked."));
     QCommandLineOption openOpt(QStringLiteral("open"), QStringLiteral("A .3dm file to open at start."), QStringLiteral("file"));
     QCommandLineOption filesOpt(QStringLiteral("files"),
-                                QStringLiteral("Headless: a folder where save_as may write without asking (repeatable)."), QStringLiteral("folder"));
+                                QStringLiteral("Headless: a folder where save_as may write without asking (repeatable); once given, Import, Open, Insert and dn.readText read only there and in --read-files."), QStringLiteral("folder"));
+    // 2026-12-24 (docs/commands/feedback_0_4_0.md): with --files given, a file command that only reads (Import, Open,
+    // Insert ...) reads only there too; --read-files adds folders that may be read and never written (a shared library).
+    QCommandLineOption readFilesOpt(QStringLiteral("read-files"),
+                                    QStringLiteral("Headless: a folder (or a file) an AI client may read from but not write to; may be given several times."),
+                                    QStringLiteral("path"));
     QCommandLineOption recoveryOpt(QStringLiteral("recovery-dir"),
                                    QStringLiteral("Headless: where unsaved changes go on quit (default: the temporary folder's sophicfire-headless)."),
                                    QStringLiteral("folder"));
     QCommandLineOption parentOpt(QStringLiteral("parent-pid"), QStringLiteral("Headless: quit when this process is gone."), QStringLiteral("pid"));
     parentOpt.setFlags(QCommandLineOption::HiddenFromHelp);
-    cli.addOptions({registryDir, screenshot, run, saveAs, iconSheet, orbit, hover, flyout, hoverCorner, gumballDrag, benchOrbit, viewsFrom,
-                    control, controlSocket, language, headlessOpt, openOpt, filesOpt, recoveryOpt, parentOpt});
+    // 2026-12-25: given by the MCP bridge to the headless Sophicfire it starts after one that was stopped or crashed: the
+    // copy of the model that one kept, and the model's own file it goes on as (MainWindow::headlessRecover).
+    QCommandLineOption recoverOpt(QStringLiteral("recover"), QStringLiteral("Headless: the kept copy of a model to go on from."), QStringLiteral("file"));
+    recoverOpt.setFlags(QCommandLineOption::HiddenFromHelp);
+    QCommandLineOption recoverAsOpt(QStringLiteral("recover-as"), QStringLiteral("Headless: the file that model is saved as."), QStringLiteral("file"));
+    recoverAsOpt.setFlags(QCommandLineOption::HiddenFromHelp);
+    cli.addOptions({registryDir, screenshot, run, saveAs, iconSheet, orbit, hover, flyout, hoverCorner, gumballDrag, benchOrbit, benchSculpt, viewsFrom,
+                    control, controlSocket, language, headlessOpt, openOpt, filesOpt, readFilesOpt, recoveryOpt, parentOpt, recoverOpt, recoverAsOpt});
     cli.addPositionalArgument(QStringLiteral("file"), QStringLiteral("A .3dm file to open."));
     cli.process(app);
     dn::installLanguage(cli.value(language));
@@ -272,7 +292,8 @@ int main(int argc, char** argv)
     MainWindow& window = *new MainWindow(registry);
     dn::startupMark("main window built");
     if (quiet) window.setAttribute(Qt::WA_DontShowOnScreen);  // rendered and grabbed, never on screen
-    const QString toOpen = cli.isSet(openOpt) ? cli.value(openOpt) : cli.positionalArguments().value(0);
+    const QString recover = headless ? cli.value(recoverOpt) : QString(), recoverAs = cli.value(recoverAsOpt);
+    const QString toOpen = !recover.isEmpty() ? recoverAs : cli.isSet(openOpt) ? cli.value(openOpt) : cli.positionalArguments().value(0);
     // Card 64E, 56B: an instance that exists to answer AI calls (headless, or started with --control) is kept out of App
     // Nap for its whole life; a windowed one with AI control turned on later holds it while requests come
     // (ControlServer, AppAwake.h).
@@ -282,6 +303,8 @@ int main(int argc, char** argv)
         MainWindow::HeadlessSetup setup;
         setup.recoveryDir = cli.value(recoveryOpt);
         for (const QString& f : cli.values(filesOpt)) setup.files << QFileInfo(f).absoluteFilePath();
+        setup.filesGiven = cli.isSet(filesOpt);
+        for (const QString& f : cli.values(readFilesOpt)) setup.readFiles << QFileInfo(f).absoluteFilePath();
         if (!toOpen.isEmpty()) setup.files << QFileInfo(toOpen).absoluteFilePath();  // Save writes it back
         setup.parentPid = cli.value(parentOpt).toLongLong();
         window.setHeadless(setup);
@@ -291,7 +314,12 @@ int main(int argc, char** argv)
     if (!quiet) dn::update::start();  // card RELEASE: the update check (docs/commands/release.md), never in test runs
 #endif
     dn::startupMark("main window shown");
-    if (!toOpen.isEmpty()) {
+    if (!recover.isEmpty()) {
+        if (!window.headlessRecover(recover, recoverAs)) {
+            std::fprintf(stderr, "sophicfire-headless: cannot open the kept copy %s\n", qPrintable(recover));
+            return 4;
+        }
+    } else if (!toOpen.isEmpty()) {
         if (!window.openFile(toOpen) && headless) {
             std::fprintf(stderr, "sophicfire-headless: cannot open %s\n", qPrintable(toOpen));
             return 4;
@@ -301,7 +329,7 @@ int main(int argc, char** argv)
     else if (!quiet && !cli.isSet(run) && dn::options::openAtStart() == dn::options::OpenAtStart::LastFile &&
              QFileInfo::exists(dn::options::lastFile()))
         window.openFile(dn::options::lastFile());
-    if (!quiet && !cli.isSet(screenshot) && !cli.isSet(benchOrbit))
+    if (!quiet && !cli.isSet(screenshot) && !cli.isSet(benchOrbit) && !cli.isSet(benchSculpt))
         QTimer::singleShot(0, &window, [] { MainWindow::offerRecovery(); });
     if (cli.isSet(controlSocket)) window.setControlSocketPath(cli.value(controlSocket));
     if (cli.isSet(control) || headless) window.setAiControl(true);
@@ -337,6 +365,13 @@ int main(int argc, char** argv)
             });
     }
     if (cli.isSet(saveAs) && !window.saveTo(cli.value(saveAs))) return 3;
+    if (cli.isSet(benchSculpt)) {
+        const int n = cli.value(benchSculpt).toInt();
+        QTimer::singleShot(800, &window, [&window, n] {
+            window.benchSculpt(n);
+            QCoreApplication::exit(0);
+        });
+    }
     if (cli.isSet(benchOrbit)) {
         const int n = cli.value(benchOrbit).toInt();
         QTimer::singleShot(800, &window, [&window, n] {

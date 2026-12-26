@@ -213,9 +213,8 @@ bool runCache(RunArgs& a, std::string& error, const NodeKind& self, Graph inner,
         error = tr("Subnets inside subnets go too deep: does a saved node hold itself?");
         return false;
     }
-    const std::vector<Tree> none;
-    const std::vector<Tree>& allIn = a.inTrees ? *a.inTrees : none;
-    std::vector<Tree> ins(allIn.size() > 1 ? allIn.begin() + 1 : allIn.end(), allIn.end());
+    std::vector<Tree> ins;  // every input after the first
+    for (size_t i = 1; a.inTrees && i < a.inTrees->size(); ++i) ins.push_back((*a.inTrees)[i]);
     const std::string key = cacheKey(innerText(a.node) + '\x1d' + a.node.prop(kCacheSaltProp), ins);
     const std::string path = cacheFileOf(a.node);
     const size_t nOut = ports.outputs.size();

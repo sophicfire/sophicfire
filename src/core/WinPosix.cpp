@@ -326,6 +326,13 @@ double residentBytes()
     return K32GetProcessMemoryInfo(GetCurrentProcess(), &m, sizeof m) ? double(m.WorkingSetSize) : 0;
 }
 
+double physicalBytes()
+{
+    MEMORYSTATUSEX m;
+    m.dwLength = sizeof m;
+    return GlobalMemoryStatusEx(&m) ? double(m.ullTotalPhys) : 0;
+}
+
 double privateBytes()
 {
     PROCESS_MEMORY_COUNTERS_EX m{};

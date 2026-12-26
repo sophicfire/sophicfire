@@ -9,6 +9,7 @@
 
 #include <array>
 #include <memory>
+#include <utility>
 #include <cstdint>
 #include <vector>
 
@@ -25,6 +26,15 @@ struct DisplayMesh {
     // different normals: the flat triangle between them (those two points and the corner the two share). An outline found
     // from the normals (the ink display modes) runs through it to the tip; nothing else draws it. Only in cachedMesh.
     std::vector<std::array<int, 3>> poleFlats;
+    // Card SCULPT-AI-P (docs/commands/sculpt_ai.md): a mesh shown again at each move of a Sculpt stroke, with the same
+    // faces and as many points, only some of them moved. Meshes of one `liveSeries` (not 0) are such; `liveFrame` counts
+    // the moves, and `liveChanges` lists for the latest of them the points each moved (frame, points; one entry a frame,
+    // the newest last), so a view holding an earlier frame's points on the graphics card sends only those again
+    // (GlShadedRenderer::liveCached) instead of the whole mesh.
+    using LiveChanges = std::vector<std::pair<long, std::shared_ptr<const std::vector<int>>>>;
+    std::uint64_t liveSeries = 0;
+    long liveFrame = 0;
+    std::shared_ptr<const LiveChanges> liveChanges;
     int quadCount() const;
     int triangleCount() const;
     double area() const;
@@ -110,6 +120,9 @@ void refreshDisplayMeshes();
 // ---- batch 18, sculpt card (docs/commands/sculpt.md): a display mesh already made for this geometry (a mesh being
 // sculpted, worked out from the last one at each mouse move), kept as its cached mesh instead of making one.
 void seedDisplayMesh(const std::shared_ptr<const ON_Geometry>& g, std::shared_ptr<const DisplayMesh> mesh);
+// Roadmap 15: the seeded display meshes of geometry that is gone, let go now (seedDisplayMesh does it too, but only at
+// its next call: Sculpt asks before it takes a buffer back, so the one of the move before last has come back by then).
+void forgetGoneDisplayMeshes();
 // About how much memory a display mesh takes.
 size_t meshBytes(const DisplayMesh& m);
 // Lets go of the zebra stripes' finer meshes (made again when drawn); about how much they took (ClearAnalysisMeshes).

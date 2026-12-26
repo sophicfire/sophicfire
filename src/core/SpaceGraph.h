@@ -26,6 +26,7 @@
 //
 // Plain C++ and openNURBS, no Qt. Lengths in model units; `mm` model units per millimetre for the defaults.
 
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <vector>
@@ -43,7 +44,7 @@ namespace dn::space {
 using Pt = ON_2dPoint;
 using Ring = std::vector<Pt>;
 using Region = dn::urban::Region;
-using ObjectId = unsigned long long;
+using ObjectId = std::uint64_t;  // as everywhere else (Document.h); unsigned long long is another type where long is 64 bits
 
 enum class OpeningKind { Door, Window, Stair, Open };
 // "door", "window", "stair", "open" and back (also "opening", "passage" for open; "lift", "elevator" for stair).

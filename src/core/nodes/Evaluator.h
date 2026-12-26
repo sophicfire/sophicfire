@@ -9,6 +9,7 @@
 #include <chrono>
 #include <cstdint>
 #include <functional>
+#include <memory>
 #include <optional>
 #include <unordered_set>
 
@@ -17,9 +18,15 @@
 
 namespace dn::nodes {
 
+// Card NODEOPT (docs/commands/node_benchmark.md, 2026-12-23): the tree an input takes from its one link, not copied: the
+// source's own tree, shared with the source's state (read only, kept alive by the pointer). Null when the input is not
+// linked, takes several links (Graph::inputTree joins them), or its source has not computed that output.
+std::shared_ptr<const Tree> sharedInputTree(const Graph& g, NodeId id, const std::string& input);
+
 class Evaluator {
 public:
-    explicit Evaluator(Graph& graph) : m_graph(graph) {}
+    explicit Evaluator(Graph& graph);
+    ~Evaluator();
 
     // Does one step; true while dirty nodes remain (call again), false when everything is clean or stopped.
     bool step(EvalContext& ctx);
@@ -33,69 +40,28 @@ public:
     bool busy() const { return !m_stopped && m_graph.anyDirty(); }
     // How far the current pass has got (0..1) and the node being run now (0 when none).
     double progress() const;
-    NodeId current() const { return m_job ? m_job->node : 0; }
+    NodeId current() const;
     // The graph changed under a running job (a node removed, a link changed): the job is dropped and run again.
-    void drop() { m_job.reset(); }
+    void drop();
     // Batch 23: how far the pass has got when the node being run says it is `fraction` (0..1) through its own item.
     double progressWithin(double fraction) const;
     // Batch 23: called each time a node is done (its new state is in the graph), on the thread that steps.
     std::function<void(NodeId, const NodeState&)> finished;
 
 private:
-    struct Job {
-        NodeId node = 0;
-        const NodeKind* kind = nullptr;
-        std::vector<Tree> inputs;   // converted and modified, one tree per input
-        std::vector<Tree> outputs;  // one tree per output, filled branch by branch
-        std::vector<Path> paths;    // the output path of each matched branch
-        struct Unit {
-            int branch = 0, item = 0;
-        };
-        std::vector<Unit> units;    // every run: which branch, which item in it
-        // N-B: what each run gave, kept apart until the node is done (assemble() then makes the output trees).
-        struct Run {
-            std::vector<Data> out;
-            std::vector<std::vector<size_t>> groups;  // RunArgs::group
-            bool ok = true;       // false: it failed (warned), or an input item was empty (skipped)
-            bool skipped = false;
-        };
-        std::vector<Run> runs;
-        std::vector<std::string> warnings;
-        std::vector<std::string> notes;  // card N-G1: NodeState::notes
-        int items = 0, next = 0, failed = 0;
-        std::string firstError;
-        // Card N-G1: runs that failed with the same error, merged into one warning (121 lines of "Item n: Radius must be
-        // more than zero." became one): the error, where its line is in `warnings`, and which runs ("3" or "{0;1}(3)").
-        struct ItemError {
-            std::string error;
-            size_t line = 0;
-            std::vector<std::string> runs;
-        };
-        std::vector<ItemError> itemErrors;
-        double ms = 0;
-        unsigned graphRevision = 0;
-        std::shared_ptr<const Graph> inner;  // batch 23: a subnet's computed graph
-        // Card N-A (docs/commands/node_editor_gh.md): the limits it runs under (Limits.h), when it started, the memory then
-        // and the geometry objects it has made so far.
-        RunLimits limits;
-        std::chrono::steady_clock::time_point started;
-        double memoryAtStart = 0;
-        std::chrono::steady_clock::time_point memoryCheckAt;
-        long long newObjects = 0;
-        long long values = 0;  // every value its runs have given so far
-        // Card 38B: about how much memory what its runs have given holds (the values, and the geometry new to the graph by
-        // its own size), in bytes.
-        double madeBytes = 0;
-        // Card 40A: a kind with runBatch: every run's result, computed before the first (batched: done).
-        std::vector<BatchItem> batch;
-        bool batched = false;
-    };
+    // One node being computed: its inputs, what its runs gave so far, its limits (Evaluator.cpp; kept out of this header,
+    // which most of the node code includes, so that a change to it compiles one file).
+    struct Job;
     bool begin(NodeId id, EvalContext& ctx);  // false: finished at once (an error, empty input)
     void finish(const std::string& error);
     void assemble();  // N-B: the runs' results into the output trees (per-run branches, empty items)
     void mergeWarnings();  // card N-G1: one line per failing error with its runs, and repeated lines counted
     Graph& m_graph;
-    std::optional<Job> m_job;
+    std::unique_ptr<Job> m_job;
+    // Card NODEOPT: what the runs of a node use again one after another (a run's inputs), kept here and not made anew for
+    // every run (Evaluator.cpp).
+    struct Work;
+    std::unique_ptr<Work> m_work;
     bool m_stopped = false;
     int m_passDone = 0, m_passTotal = 0;
     // Card N-A: every geometry object the graph's computed nodes hold (each once), for the objects limit; made again at

@@ -586,7 +586,7 @@ void CommandRunner::applyHeld(bool firstPrompt)
 
 void CommandRunner::input(const Input& in)
 {
-    if (m_inputObserver)  // card 36B: the MCP input log
+    if (m_inputObserver && !(in.kind == Input::Kind::Drag && in.part == 1))  // card 36B: the MCP input log (not each move of a stroke)
         m_inputObserver(!m_cmd ? "no command running: " + describe(in)
                         : busy() ? "dropped, " + runningName() + " is busy: " + describe(in)
                                  : runningName() + " <- " + describe(in) + (m_prompt.selectObjects ? " (" + std::to_string(m_ctx.doc.selected().size()) + " selected)" : ""));

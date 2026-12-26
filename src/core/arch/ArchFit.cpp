@@ -471,6 +471,171 @@ std::vector<const Shell*> panes(const Analysis& A)
 
 double paneArea(const Shell& s) { return s.closed ? s.vertArea / 2 : s.vertArea; }
 
+// The building drawn in elevation from its four sides (level views along the two plan directions most of its walls and
+// glass run in): on a grid of 0.2 m cells each cell takes what stands nearest the viewer there, window (glass) or solid
+// (walls, the edges of floor slabs). This is the window share an elevation drawing shows. A fin or a mullion is seen
+// edge-on and counts by its edge, an opening's reveal not at all, a wall behind another once; other parts (roofs,
+// frames and screens, columns) are left out, as if not there. A court's faces, hidden behind the outer walls, are not
+// in it.
+struct Elevations {
+    double window = 0, solid = 0;  // cells
+};
+Elevations elevations(const Analysis& A)
+{
+    Elevations out;
+    struct Piece {
+        const Face* f;
+        char kind;  // 1 window, 2 solid
+    };
+    std::vector<Piece> pieces;
+    for (const Face& f : A.faces) {
+        const std::string& part = A.b->parts[size_t(f.part)].part;
+        const char kind = part == "glass" ? 1 : part == "wall" || part == "slab" || part == "floor" ? 2 : 0;
+        if (kind && f.box.IsValid() && std::fabs(f.n.z) < 0.999) pieces.push_back({&f, kind});
+    }
+    if (pieces.empty()) return out;
+    // The plan direction of the walls and glass, by area, the same for a direction and the one square to it.
+    double c4 = 0, s4 = 0;
+    for (const Shell& s : A.shells)
+        if ((s.name == "wall" || s.name == "glass") && !s.stick && s.length > 0) {
+            const double a = 4 * std::atan2(s.dir.y, s.dir.x);
+            c4 += s.vertArea * std::cos(a), s4 += s.vertArea * std::sin(a);
+        }
+    const double turn = (c4 != 0 || s4 != 0) ? std::atan2(s4, c4) / 4 : 0;
+    const ON_3dVector U(std::cos(turn), std::sin(turn), 0), V(-U.y, U.x, 0);
+    struct Ring {
+        std::vector<ON_2dPoint> p;
+        double s0 = 1e300, s1 = -1e300, z0 = 1e300, z1 = -1e300;
+        bool has(double x, double y) const
+        {
+            if (x < s0 || x > s1 || y < z0 || y > z1) return false;
+            bool in = false;
+            for (size_t i = 0, j = p.size() - 1; i < p.size(); j = i++)
+                if ((p[i].y > y) != (p[j].y > y) && x < (p[j].x - p[i].x) * (y - p[i].y) / (p[j].y - p[i].y) + p[i].x) in = !in;
+            return in;
+        }
+    };
+    for (int view = 0; view < 4; ++view) {
+        const ON_3dVector H = view < 2 ? U : V;                               // across the picture
+        const ON_3dVector W = (view % 2 ? -1.0 : 1.0) * (view < 2 ? V : U);  // away from the viewer
+        double s0 = 1e300, s1 = -1e300, z0 = 1e300, z1 = -1e300;
+        for (const Piece& pc : pieces)
+            for (int c = 0; c < 8; ++c) {
+                const ON_3dPoint q = pc.f->box.Corner(c & 1, (c >> 1) & 1, (c >> 2) & 1);
+                const double x = ON_3dVector(q) * H;
+                s0 = std::min(s0, x), s1 = std::max(s1, x), z0 = std::min(z0, q.z), z1 = std::max(z1, q.z);
+            }
+        const double cell = std::max(0.2 * A.m, std::max(s1 - s0, z1 - z0) / 500);
+        const int nx = std::clamp(int(std::ceil((s1 - s0) / cell)), 1, 500), nz = std::clamp(int(std::ceil((z1 - z0) / cell)), 1, 500);
+        std::vector<double> depth(size_t(nx) * size_t(nz), 1e300);
+        std::vector<char> kind(size_t(nx) * size_t(nz), 0);
+        auto range = [&](double lo, double hi, double o, int n, int& a, int& b) {
+            a = std::clamp(int(std::floor((lo - o) / cell)), 0, n - 1), b = std::clamp(int(std::floor((hi - o) / cell)), 0, n - 1);
+        };
+        auto put = [&](int i, int j, double d, char k) {
+            const size_t c = size_t(j) * size_t(nx) + size_t(i);
+            if (d < depth[c] - 1e-6 * A.m) depth[c] = d, kind[c] = k;
+        };
+        for (const Piece& pc : pieces) {
+            const Face& f = *pc.f;
+            const double nW = f.n * W;
+            if (f.planar && !f.loops.empty() && f.loops[0].size() >= 3) {
+                if (std::fabs(nW) < 0.02) continue;  // edge-on
+                std::vector<Ring> rings(f.loops.size());
+                for (size_t r = 0; r < f.loops.size(); ++r)
+                    for (const ON_3dPoint& q : f.loops[r]) {
+                        const double x = ON_3dVector(q) * H;
+                        Ring& g = rings[r];
+                        g.p.emplace_back(x, q.z);
+                        g.s0 = std::min(g.s0, x), g.s1 = std::max(g.s1, x), g.z0 = std::min(g.z0, q.z), g.z1 = std::max(g.z1, q.z);
+                    }
+                int i0, i1, j0, j1;
+                range(rings[0].s0, rings[0].s1, s0, nx, i0, i1), range(rings[0].z0, rings[0].z1, z0, nz, j0, j1);
+                const double nH = f.n * H;
+                for (int j = j0; j <= j1; ++j)
+                    for (int i = i0; i <= i1; ++i) {
+                        const double x = s0 + (i + 0.5) * cell, z = z0 + (j + 0.5) * cell;
+                        if (!rings[0].has(x, z)) continue;
+                        bool hole = false;
+                        for (size_t r = 1; r < rings.size() && !hole; ++r) hole = rings[r].p.size() >= 3 && rings[r].has(x, z);
+                        if (!hole) put(i, j, (f.d - x * nH - z * f.n.z) / nW, pc.kind);
+                    }
+                continue;
+            }
+            for (const Tri& t : f.tris) {
+                double x[3], d[3];
+                for (int k = 0; k < 3; ++k) x[k] = ON_3dVector(t[size_t(k)]) * H, d[k] = ON_3dVector(t[size_t(k)]) * W;
+                const double den = (t[1].z - t[2].z) * (x[0] - x[2]) + (x[2] - x[1]) * (t[0].z - t[2].z);
+                if (std::fabs(den) < 1e-12) continue;
+                int i0, i1, j0, j1;
+                range(std::min({x[0], x[1], x[2]}), std::max({x[0], x[1], x[2]}), s0, nx, i0, i1);
+                range(std::min({t[0].z, t[1].z, t[2].z}), std::max({t[0].z, t[1].z, t[2].z}), z0, nz, j0, j1);
+                for (int j = j0; j <= j1; ++j)
+                    for (int i = i0; i <= i1; ++i) {
+                        const double px = s0 + (i + 0.5) * cell, pz = z0 + (j + 0.5) * cell;
+                        const double a = ((t[1].z - t[2].z) * (px - x[2]) + (x[2] - x[1]) * (pz - t[2].z)) / den;
+                        const double b = ((t[2].z - t[0].z) * (px - x[2]) + (x[0] - x[2]) * (pz - t[2].z)) / den;
+                        if (a < 0 || b < 0 || a + b > 1) continue;
+                        put(i, j, a * d[0] + b * d[1] + (1 - a - b) * d[2], pc.kind);
+                    }
+            }
+        }
+        for (char k : kind) (k == 1 ? out.window : out.solid) += k ? 1 : 0;
+    }
+    return out;
+}
+
+// Panes side by side in one wall, at the same height, with only a mullion or a slender post between them (up to 0.35
+// m): one band of window. A long horizontal window is built as a row of panes between mullions, each near square, so
+// the panes one by one never read as long. Each band: its length and height (metres) and its glass area.
+struct WindowBand {
+    double length = 0, height = 0, area = 0;
+};
+std::vector<WindowBand> windowBands(const Analysis& A)
+{
+    struct Pane {
+        double angle, across, z0, z1, u0, u1, area;
+    };
+    std::vector<Pane> all;
+    for (const Shell* s : panes(A)) {
+        if (s->points.empty()) continue;
+        ON_2dVector dir = s->dir;
+        if (!dir.Unitize()) continue;
+        if (dir.x < -1e-9 || (std::fabs(dir.x) <= 1e-9 && dir.y < 0)) dir = -dir;
+        const ON_2dVector across(-dir.y, dir.x);
+        Pane p{std::atan2(dir.y, dir.x), 0, s->box.m_min.z, s->box.m_max.z, 1e300, -1e300, paneArea(*s)};
+        double sum = 0;
+        for (const ON_3dPoint& q : s->points) {
+            const double u = q.x * dir.x + q.y * dir.y;
+            p.u0 = std::min(p.u0, u), p.u1 = std::max(p.u1, u);
+            sum += q.x * across.x + q.y * across.y;
+        }
+        p.across = sum / double(s->points.size());
+        all.push_back(p);
+    }
+    std::sort(all.begin(), all.end(), [](const Pane& a, const Pane& b) { return a.u0 < b.u0; });
+    const double m = A.m, near = 0.15 * m, level = 0.1 * m, gap = 0.35 * m;
+    std::vector<bool> used(all.size(), false);
+    std::vector<WindowBand> out;
+    for (size_t i = 0; i < all.size(); ++i) {
+        if (used[i]) continue;
+        used[i] = true;
+        double u0 = all[i].u0, u1 = all[i].u1, area = all[i].area;
+        for (size_t j = i + 1; j < all.size(); ++j) {
+            if (used[j]) continue;
+            const Pane &a = all[i], &b = all[j];
+            if (std::fabs(a.angle - b.angle) > 0.02 || std::fabs(a.across - b.across) > near || std::fabs(a.z0 - b.z0) > level || std::fabs(a.z1 - b.z1) > level) continue;
+            if (b.u0 - u1 > gap) continue;  // sorted by u0: a later one may still join after others have
+            used[j] = true;
+            u1 = std::max(u1, b.u1), area += b.area;
+        }
+        WindowBand band;
+        band.length = (u1 - u0) / m, band.height = (all[i].z1 - all[i].z0) / m, band.area = area;
+        if (band.length > 0 && band.height > 0) out.push_back(band);
+    }
+    return out;
+}
+
 // Walls that enclose: wall and glass pieces that are no column, stick or low band.
 bool enclosing(const Shell& s) { return (s.name == "wall" || s.name == "glass") && !s.column && !s.stick && !s.band; }
 
@@ -728,11 +893,78 @@ const std::vector<ArchMeasure>& table()
              }
              return any ? true : (why = "no walls", false);
          }},
-        {"roof_pitch", "the roof's mean slope (degrees, by area; 0 flat)", "deg",
+        // 2026-12-23: of the roof seen from above. A pitched roof is built over a level slab (the top storey's
+        // ceiling), and that slab, though no one sees it, counted as flat roof: a Gothic roof built at 55 degrees as
+        // asked read 35, one at 35 read 19, and 18 styles failed their own pitch. A level roof face counts by the share
+        // of it no sloping roof face covers.
+        {"roof_pitch", "the roof's mean slope (degrees, by area; 0 flat; a level part under a sloping roof is not counted)", "deg",
          [](Analysis& A, double& v, std::string& why) {
-             double s = 0, w = 0;
+             std::vector<const Face*> up;
+             ON_BoundingBox bb;
              for (const Face& f : A.faces)
-                 if (A.b->parts[size_t(f.part)].part == "roof" && f.n.z > 0.1) s += f.area * std::acos(std::clamp(f.n.z, -1.0, 1.0)) * 180 / ON_PI, w += f.area;
+                 if (A.b->parts[size_t(f.part)].part == "roof" && f.n.z > 0.1) up.push_back(&f), bb.Union(f.box);
+             if (up.empty()) return why = "no roof", false;
+             auto slopeOf = [](const Face& f) { return std::acos(std::clamp(f.n.z, -1.0, 1.0)) * 180 / ON_PI; };
+             // The sloping faces' heights on a grid seen from above (cells 1/160 of the roof's longer side, 5 cm at
+             // the least).
+             const double ex = bb.m_max.x - bb.m_min.x, ey = bb.m_max.y - bb.m_min.y;
+             const double cell = std::max(std::max(ex, ey) / 160, 0.05 * A.m);
+             const int nx = std::clamp(int(std::ceil(ex / cell)), 1, 400), ny = std::clamp(int(std::ceil(ey / cell)), 1, 400);
+             std::vector<double> top(size_t(nx) * size_t(ny), -ON_DBL_MAX);
+             auto inRing = [](const std::vector<ON_3dPoint>& r, double x, double y) {
+                 bool in = false;
+                 for (size_t i = 0, j = r.size() - 1; i < r.size(); j = i++)
+                     if ((r[i].y > y) != (r[j].y > y) && x < (r[j].x - r[i].x) * (y - r[i].y) / (r[j].y - r[i].y) + r[i].x) in = !in;
+                 return in;
+             };
+             // Each cell whose middle the face covers in plan, with the face's height there.
+             auto cells = [&](const Face& f, const std::function<void(size_t, double)>& put) {
+                 auto range = [&](double lo, double hi, double o, int n, int& a, int& b) {
+                     a = std::clamp(int(std::floor((lo - o) / cell)), 0, n - 1), b = std::clamp(int(std::floor((hi - o) / cell)), 0, n - 1);
+                 };
+                 if (f.planar && !f.loops.empty() && f.loops[0].size() >= 3) {
+                     int i0, i1, j0, j1;
+                     range(f.box.m_min.x, f.box.m_max.x, bb.m_min.x, nx, i0, i1), range(f.box.m_min.y, f.box.m_max.y, bb.m_min.y, ny, j0, j1);
+                     for (int j = j0; j <= j1; ++j)
+                         for (int i = i0; i <= i1; ++i) {
+                             const double x = bb.m_min.x + (i + 0.5) * cell, y = bb.m_min.y + (j + 0.5) * cell;
+                             if (!inRing(f.loops[0], x, y)) continue;
+                             bool hole = false;
+                             for (size_t h = 1; h < f.loops.size() && !hole; ++h) hole = f.loops[h].size() >= 3 && inRing(f.loops[h], x, y);
+                             if (!hole) put(size_t(j) * size_t(nx) + size_t(i), (f.d - f.n.x * x - f.n.y * y) / f.n.z);
+                         }
+                     return;
+                 }
+                 for (const Tri& t : f.tris) {
+                     const double den = (t[1].y - t[2].y) * (t[0].x - t[2].x) + (t[2].x - t[1].x) * (t[0].y - t[2].y);
+                     if (std::fabs(den) < 1e-12) continue;
+                     int i0, i1, j0, j1;
+                     range(std::min({t[0].x, t[1].x, t[2].x}), std::max({t[0].x, t[1].x, t[2].x}), bb.m_min.x, nx, i0, i1);
+                     range(std::min({t[0].y, t[1].y, t[2].y}), std::max({t[0].y, t[1].y, t[2].y}), bb.m_min.y, ny, j0, j1);
+                     for (int j = j0; j <= j1; ++j)
+                         for (int i = i0; i <= i1; ++i) {
+                             const double x = bb.m_min.x + (i + 0.5) * cell, y = bb.m_min.y + (j + 0.5) * cell;
+                             const double a = ((t[1].y - t[2].y) * (x - t[2].x) + (t[2].x - t[1].x) * (y - t[2].y)) / den;
+                             const double b = ((t[2].y - t[0].y) * (x - t[2].x) + (t[0].x - t[2].x) * (y - t[2].y)) / den;
+                             if (a < 0 || b < 0 || a + b > 1) continue;
+                             put(size_t(j) * size_t(nx) + size_t(i), a * t[0].z + b * t[1].z + (1 - a - b) * t[2].z);
+                         }
+                 }
+             };
+             bool sloping = false;
+             for (const Face* f : up)
+                 if (slopeOf(*f) >= 5) sloping = true, cells(*f, [&](size_t c, double z) { top[c] = std::max(top[c], z); });
+             double s = 0, w = 0;
+             for (const Face* f : up) {
+                 const double slope = slopeOf(*f);
+                 double share = 1;
+                 if (sloping && slope < 5) {
+                     long long open = 0, covered = 0;
+                     cells(*f, [&](size_t c, double z) { (top[c] > z + 0.1 * A.m ? covered : open) += 1; });
+                     if (open + covered > 0) share = double(open) / double(open + covered);
+                 }
+                 s += f->area * share * slope, w += f->area * share;
+             }
              if (!(w > 0)) return why = "no roof", false;
              v = s / w;
              return true;
@@ -769,11 +1001,17 @@ const std::vector<ArchMeasure>& table()
                  4 / A.m;
              return true;
          }},
-        {"window_ratio", "glass over the facade's area (the mass's sides)", "share",
+        // 2026-12-23: the window share of the building's own elevations, not its glass over the sides of the mass it
+        // was made from. A style that makes less of the mass (a tower and a wing on a slab, a court, an open ground
+        // floor) read low however much glass it had (Arne Jacobsen: 0.27 on a 30 x 18 x 12 slab, built 0.5), and 26
+        // styles failed their own window share. With no wall and no glass, the mass's sides as before.
+        {"window_ratio", "the window share of the building's elevations: seen level from its four sides, glass against walls and floor edges (what stands nearest counts)", "share",
          [](Analysis& A, double& v, std::string& why) {
-             if (!(A.facadeArea > 0)) return why = "no facade", false;
+             const Elevations e = elevations(A);
+             if (e.window + e.solid > 0) return v = e.window / (e.window + e.solid), true;
              double g = 0;
              for (const Shell* s : panes(A)) g += paneArea(*s);
+             if (!(A.facadeArea > 0)) return why = "no facade", false;
              v = std::clamp(g / A.facadeArea, 0.0, 1.0);
              return true;
          }},
@@ -939,11 +1177,11 @@ const std::vector<ArchMeasure>& table()
              v = weightedMedian(t);
              return true;
          }},
-        {"window_wide", "how wide the panes are: width over height, the median by area (a band of window 3 or more)", "ratio",
+        {"window_wide", "how wide the windows are: width over height of each band of window (panes side by side with only mullions between), the median by "
+                        "glass area (a long horizontal window 3 or more)", "ratio",
          [](Analysis& A, double& v, std::string& why) {
              std::vector<std::pair<double, double>> t;
-             for (const Shell* s : panes(A))
-                 if (s->height > 0) t.push_back({s->length / s->height, paneArea(*s)});
+             for (const WindowBand& b : windowBands(A)) t.push_back({b.length / b.height, b.area});
              if (t.empty()) return why = "no glass", false;
              v = weightedMedian(t);
              return true;
@@ -1387,6 +1625,36 @@ std::vector<std::pair<std::string, Building>> fromDocument(const Document& doc, 
             if (k != part && k != "building") p.kind = k;
         }
         B.parts.push_back(std::move(p));
+    }
+    // No mass among the objects: ArchStyle and Building Rules hide the masses they build on, and a check with no ids
+    // (or with the pieces' ids) reads only what shows. Without the mass every measure that compares the building with it
+    // (walls running past it, the court cut into it, what hangs over it) read the pieces' own box and found nothing
+    // beyond it. So the hidden closed solids that lie where the pieces are, and are of their size, are taken.
+    if (masses.empty() && !by.empty()) {
+        ON_BoundingBox all;
+        for (const auto& [label, B] : by)
+            for (const Part& p : B.parts) {
+                ON_BoundingBox bb;
+                if (p.geometry && p.geometry->GetBoundingBox(bb, false) && bb.IsValid()) all.Union(bb);
+            }
+        if (all.IsValid()) {
+            const double reach = 0.05 * all.Diagonal().Length();
+            ON_BoundingBox roomy = all;
+            roomy.m_min -= ON_3dVector(reach, reach, reach), roomy.m_max += ON_3dVector(reach, reach, reach);
+            for (const Object& o : doc.objects()) {
+                if (!o.geometry || !o.hidden || o.reference) continue;
+                std::string layer;
+                if (o.layer >= 0 && size_t(o.layer) < doc.layers().size()) layer = doc.layers()[size_t(o.layer)].name;
+                if (!partOfLayer(layer).empty() || layer == kOriginalMassLayer) continue;
+                const ON_Brep* b = ON_Brep::Cast(o.geometry.get());
+                const ON_Extrusion* e = ON_Extrusion::Cast(o.geometry.get());
+                if (!((b && b->IsSolid()) || (e && e->IsSolid()))) continue;
+                ON_BoundingBox bb;
+                if (!o.geometry->GetBoundingBox(bb, false) || !bb.IsValid()) continue;
+                if (!roomy.Includes(bb) || bb.Diagonal().Length() < 0.3 * all.Diagonal().Length()) continue;
+                masses.push_back(o.geometry);
+            }
+        }
     }
     std::vector<std::pair<std::string, Building>> out;
     for (const std::string& l : order) {

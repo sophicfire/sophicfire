@@ -3,6 +3,7 @@
 // VoxelRemesh, QuadRemesh's guides, density and groups, RetopoDraw, ProjectToTarget, Polygroups
 // (docs/commands/remesh_retopo.md, section 5).
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <map>
@@ -311,6 +312,94 @@ TEST(remesh_retopo_5_symmetry_x)
         worst = std::max(worst, d);
     }
     CHECK(worst < 1e-6);
+}
+
+// 5b. Symmetry=Auto (the user, 2026-12-22: an even shape remeshed, sculpted evenly and quad remeshed came out uneven):
+// found by the surface, the points anywhere; about the object's own middle too; an uneven one laid out whole.
+// The user, 2026-12-22: QuadRemesh hung. One solve of many quads takes tens of seconds; Cancel must work within it.
+TEST(remesh_retopo_5c_cancel_while_solving)
+{
+    const ON_Mesh egg = *dn::meshEllipsoid(ON_xy_plane, 6, 4, 3, 100, 160);
+    dn::QuadRemeshSettings s;
+    s.targetQuads = 20000;
+    s.symmetry = 0;
+    using Clock = std::chrono::steady_clock;
+    const auto t0 = Clock::now();
+    auto asked = t0, said = t0;
+    double longest = 0;
+    bool stopped = false;
+    const auto r = dn::quadRemesh(egg, s, [&](double) {
+        const auto now = Clock::now();
+        longest = std::max(longest, std::chrono::duration<double>(now - asked).count());
+        asked = now;
+        if (!stopped && now - t0 > std::chrono::seconds(8)) stopped = true, said = now;
+        return !stopped;
+    });
+    const double after = std::chrono::duration<double>(Clock::now() - said).count();
+    std::printf("    cancelled after 8 s: ended %.2f s later, longest without asking %.2f s\n", after, longest);
+    CHECK(stopped && !r.ok && r.why == "Cancelled.");
+    CHECK(after < 5);
+}
+
+TEST(remesh_retopo_5b_symmetry_auto)
+{
+    const auto uneven = [](const std::vector<ON_3dPoint>& pts, int axis, double at) {
+        double worst = 0;
+        for (ON_3dPoint p : pts) {
+            p[axis] = 2 * at - p[axis];
+            double d = 1e300;
+            for (const auto& q : pts) d = std::min(d, p.DistanceTo(q));
+            worst = std::max(worst, d);
+        }
+        return worst;
+    };
+    dn::QuadRemeshSettings s;
+    s.targetQuads = 800;
+    s.symmetry = dn::kQuadSymmetryAuto;
+    // As the user did it: a shape remeshed (its triangles are not even), then pulled up on both sides alike.
+    ON_Mesh egg = *dn::meshEllipsoid(ON_xy_plane, 6, 4, 3, 30, 48);
+    dn::VoxelRemeshSettings vs;
+    vs.resolution = 64;
+    const auto v = dn::voxelRemesh({&egg}, vs);
+    CHECK(v.ok);
+    ON_Mesh ears = v.mesh;
+    for (int k = 0; k < ears.m_V.Count(); ++k) {
+        ON_3dPoint p = ears.Vertex(k);
+        const double r = P(std::abs(p.x), p.y, p.z).DistanceTo(P(3, 0.8, 2.3));
+        if (r < 2) p.z += 2 * std::pow(1 - r / 2, 2), p.y += 0.5 * (1 - r / 2);
+        ears.SetVertex(k, p);
+    }
+    std::vector<ON_3dPoint> own;
+    for (int k = 0; k < ears.m_V.Count(); ++k) own.push_back(ears.Vertex(k));
+    const auto found = dn::quadSymmetryOf(ears, s);
+    CHECK(found.axis == 0 && found.at == 0);
+    const auto r = dn::quadRemesh(ears, s);
+    std::printf("    auto: the input's points off by %.3f, the surface by %.4f; %d quads off by %.2g\n", uneven(own, 0, 0), found.worst, r.quads,
+                uneven(r.pts, 0, 0));
+    CHECK(r.ok && uneven(own, 0, 0) > 1e-3 && uneven(r.pts, 0, 0) < 1e-6);
+    CHECK(dn::quadMeshQuality(r.pts, r.faces).closedManifold());
+    // Away from the world planes: about its own middle, and left where it is.
+    ON_Mesh away = ears;
+    away.Translate(ON_3dVector(40, 7, 0));
+    const auto ra = dn::quadRemesh(away, s);
+    const auto fa = dn::quadSymmetryOf(away, s);
+    CHECK(fa.axis == 0 && std::abs(fa.at - 40) < 0.1);
+    CHECK(ra.ok && uneven(ra.pts, 0, fa.at) < 1e-6);
+    ON_BoundingBox ba, bi = away.BoundingBox();
+    for (const auto& p : ra.pts) ba.Set(p, ba.IsValid());
+    CHECK(ba.m_min.DistanceTo(bi.m_min) < 0.5 && ba.m_max.DistanceTo(bi.m_max) < 0.5);
+    // One ear only: not even across x, and its ear is kept.
+    ON_Mesh one = v.mesh;
+    for (int k = 0; k < one.m_V.Count(); ++k) {
+        ON_3dPoint p = one.Vertex(k);
+        const double q = p.DistanceTo(P(-3, 0.8, 2.3));
+        if (q < 2) p.z += 2 * std::pow(1 - q / 2, 2), p.y += 0.5 * (1 - q / 2);
+        one.SetVertex(k, p);
+    }
+    CHECK(dn::quadSymmetryOf(one, s).axis == -1);
+    // An uneven guide: laid out whole.
+    s.guides = {{P(2, -4, 1), P(3, -3, 2), P(4, 0, 2.5)}};
+    CHECK(dn::quadSymmetryOf(ears, s).axis == -1);
 }
 
 // 6. RetopoDraw on a ball: 4 meridians and 2 parallels; every cell they enclose is a face, every point on the ball.

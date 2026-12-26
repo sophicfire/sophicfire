@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
+#include "GlPrograms.h"
 #include "GlSdf.h"
 
 #include <QMatrix3x3>
@@ -217,10 +218,13 @@ QOpenGLShaderProgram* GlSdfRenderer::program(const std::string& code)
     auto it = m_programs.find(code);
     if (it != m_programs.end()) return it->second.get();
     if (m_programs.size() >= 24) m_programs.clear();  // shapes edited one after another: the old ones are not needed
-    auto p = std::make_unique<QOpenGLShaderProgram>();
+    // One for all the views of the window (GlPrograms.h): a shape's program was compiled once for each view showing it.
+    bool fresh = false;
+    auto p = sharedGlProgram("sdf:" + code, fresh);
     const std::string fragment = std::string(kFragmentHead) + GlClip::kGlsl + "\n" + code + kFragmentMain;
-    const bool ok = p->addShaderFromSourceCode(QOpenGLShader::Vertex, kVertex) &&
-                    p->addShaderFromSourceCode(QOpenGLShader::Fragment, QByteArray::fromStdString(fragment)) && p->link();
+    const bool ok = fresh ? p->addShaderFromSourceCode(QOpenGLShader::Vertex, kVertex) &&
+                                p->addShaderFromSourceCode(QOpenGLShader::Fragment, QByteArray::fromStdString(fragment)) && p->link()
+                          : p->isLinked();
     if (!ok) {
         qWarning("SDF ray-marching shader: %s", qPrintable(p->log()));
         m_failed.insert(code);

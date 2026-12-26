@@ -1507,6 +1507,12 @@ void NodeEditorWindow::startWorker()
     auto work = std::make_shared<Graph>(m_graph);
     const std::uint64_t stamp = m_graph.dataRevision();
     m_workStamp = stamp;
+    // Card NODEOPT: the nodes previewed now (of the top level, the one computed): what the preview needs of their
+    // results is made on the computing thread (Hooks::warmPreview), not on this one when the results come in. A node
+    // whose preview is switched on during the pass is done here as before.
+    auto shown = std::make_shared<std::unordered_set<NodeId>>();
+    if (m_hooks.warmPreview && &graph() == &m_graph)
+        for (NodeId id : previewedNodes()) shown->insert(id);
     // Card 40I: a pass begins: which nodes it computes shows by their state revisions going up.
     m_passRevisions.clear();
     for (const Node& n : m_graph.nodes())
@@ -1518,7 +1524,7 @@ void NodeEditorWindow::startWorker()
     m_busy = true;
     m_threadRunning = true;
     m_workProgress = 0;
-    m_worker = std::thread([this, work, stamp] {
+    m_worker = std::thread([this, work, stamp, shown] {
         Evaluator ev(*work);
         EvalContext ctx;
         ctx.model = m_workDoc.get();
@@ -1553,12 +1559,26 @@ void NodeEditorWindow::startWorker()
                 Qt::BlockingQueuedConnection);
             return ok;
         };
-        ev.finished = [this, stamp, work](NodeId id, const NodeState& s) {
+        ev.finished = [this, stamp, work, shown](NodeId id, const NodeState& s) {
             // Stopped part way: that node stays to do. Card 77J: except a Loop End stopped by Stop, which keeps the
             // rounds it finished (LoopPair.h).
             if (m_cancel) {
                 const Node* n = work->node(id);
                 if (!(m_stopRequested && s.error.empty() && n && dn::nodes::isLoopEndKey(n->kind))) return;
+            }
+            // Card NODEOPT: a previewed node's geometry (as Graph::geometryOf lists it, but points): its display
+            // meshes made here. They were made on the window's thread when the result came in, which held the window
+            // for as long as that took (2.3 s for one mesh of 2.4 million triangles).
+            if (shown->count(id) && m_hooks.warmPreview) {
+                std::vector<std::shared_ptr<const ON_Geometry>> results;
+                const NodeKind* k = work->kindOf(id);
+                for (size_t o = 0; o < s.trees.size(); ++o) {
+                    if (k && o < k->outputs.size() && k->outputs[o].aside) continue;
+                    for (const dn::nodes::Branch& b : s.trees[o].branches)
+                        for (const dn::nodes::Value& v : b.items)
+                            if (const auto* g = v.asGeometry(); g && *g) results.push_back(*g);
+                }
+                if (!results.empty()) m_hooks.warmPreview(results);
             }
             QMetaObject::invokeMethod(this, [this, id, s, stamp] { takeResult(id, s, stamp); }, Qt::QueuedConnection);
         };

@@ -173,13 +173,42 @@ struct Section {
     std::string label;
     double start = 0, length = 0;  // beats
     std::string role;              // entrance, development, climax, return
-    double intensity = -1;         // how intense (notes a beat, or given); -1 not known
+    double intensity = -1;         // how intense (0..1 from the events, or given in any unit); -1 not known
 };
 bool parseSections(const std::string& text, std::vector<Section>& out, std::string& why);
 bool isRole(const std::string& word);
-// Fills the roles not given, in order: the first is the entrance, the last the return, the most intense of the others the
-// climax (the longest when none has an intensity; a later one on a tie), the rest development. One section: entrance.
-void assignRoles(std::vector<Section>& s);
+// Fills the roles not given: the first is the entrance, the last the return, the rest development, and one climax.
+// With every section's intensity known (2026-12-23) the climax is the most intense section after the first (of the
+// middle ones a later one on a tie; the last only when it is above them all), and only when it is a tenth more intense
+// than the first: a piece whose opening is its most intense part has no climax, and a last section that is the peak is
+// the climax, not the return. Without intensities: the longest of the
+// middle sections (a later one on a tie), as before. One section: entrance. `why` (when given) says how the climax was
+// decided, in a sentence.
+void assignRoles(std::vector<Section>& s, std::string* why = nullptr);
+
+// 2026-12-23: how intense each section is, read from the events. Four measures: notes a beat, loudness (mean velocity
+// by how long each note sounds), register (the pitch nine tenths of its notes stay at or under) and texture (notes
+// sounding together, on average). Each is put on 0..1 (a share of the most among the sections; loudness of 127;
+// register its place round the middle of the piece's compass, two octaves at least to the scale), and the intensity is
+// the mean of the measures that differ between the sections by a tenth or more (of all four when none does: an even
+// piece). A section with no notes is 0.
+struct SectionMeasure {
+    int notes = 0;
+    double density = 0;    // notes a beat
+    double loudness = 0;   // 0..127
+    int high = -1;         // MIDI pitch; -1 no notes
+    double texture = 0;    // notes sounding together
+    double intensity = 0;  // 0..1
+};
+// `used` (when given) gets the measures that differ: "density", "loudness", "register", "texture".
+std::vector<SectionMeasure> measureSections(const std::vector<Ev>& ev, const std::vector<Section>& s, std::vector<std::string>* used = nullptr);
+// The intensities not given, filled from the events.
+void fillIntensities(const std::vector<Ev>& ev, std::vector<Section>& s);
+// Where each section sits between small (0) and large (1) by its intensity; empty when an intensity is not known. With
+// the intensities on 0..1 (given in another unit: as shares of the largest), the least intense is 0 and the most 1 when
+// they are half the scale apart or more; closer than that they stay round the middle in proportion (0.9 and 1.0 come
+// out 0.4 and 0.6), so an even piece gives even sizes.
+std::vector<double> intensityScale(const std::vector<Section>& s);
 
 // ---- interval ratios to dimension ratios ----------------------------------------------------------------------------
 // Just intonation's small whole-number ratio of an interval of `semitones` (0..12: 1:1, 16:15, 9:8, 6:5, 5:4, 4:3, 45:32,

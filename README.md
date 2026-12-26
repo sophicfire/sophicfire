@@ -2,7 +2,7 @@
 
 **3D modelling infrastructure for AI.** · [中文](README.zh-CN.md)
 
-Licence: [MPL 2.0](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party libraries. Why it exists and how it differs from other software: [positioning](docs/Sophicfire-positioning.md).
+Licence: [MPL 2.0](LICENSE). Ideas and bug reports are welcome, code from outside is not taken: see [CONTRIBUTING.md](CONTRIBUTING.md). Third-party libraries: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Why it exists and how it differs from other software: [positioning](docs/Sophicfire-positioning.md).
 
 ## In one sentence
 
@@ -48,8 +48,8 @@ Sophicfire has been designed to that requirement from the start. All work is jud
 
 ### 1. Every command is readable by AI
 
-- Each of the 1296 commands has its structure exported from the command itself: which inputs, in what order, whether each step wants a point, a number, a curve, a face or an edge, and every option's kind, values, default and whether it is remembered. When a command changes, its description follows; they never disagree.
-- On top sit hand-written guides: one for each of the 1281 commands and 1246 node kinds open to AI, plus 44 modelling topics, all with examples that have really been run.
+- Each of the 1314 commands has its structure exported from the command itself: which inputs, in what order, whether each step wants a point, a number, a curve, a face or an edge, and every option's kind, values, default and whether it is remembered. When a command changes, its description follows; they never disagree.
+- On top sit hand-written guides: one for each of the 1297 commands and 1246 node kinds open to AI, plus 48 modelling topics, all with examples that have really been run.
 - AI looks things up with `describe_command`, `find_commands` (find a command by plain words) and `get_guide`, not by reading help pages written for people.
 
 ### 2. A model is a design you can read, not just geometry
@@ -107,9 +107,10 @@ Sophicfire has been designed to that requirement from the start. All work is jud
 
 Saying this matters more than listing strengths:
 
-- The guides are now complete: every command and node kind open to AI has one, with examples run in both millimetre and metre models, all but a few. The 43 commands that read or write files or print (Open, Save, Export and so on) have each been run for real too, three of them only in part: Print was tried to PDF only, ImportOSM read a local file only, and the writing in ExportLinkedBlocks is covered by a unit test only.
-- Some complex operations (fillets after booleans on curved bodies, cutting smooth SubD) are not yet reliable and are being fixed.
-- A single reference image lacks information, so modelling from one image can't be exact. The direction is "likeness first, then accuracy", as in sketching, with multiple views and multiple rounds later.
+- Booleans, fillets, trims and blends now pass a fixed set of 79 hard cases, but some shapes still fail: a fillet that has to stop in the middle of a smooth surface, shelling a surface that has creases in it, and cutting a smooth SubD with a free shape (a plane works; for anything else, turn it into NURBS first). When Sophicfire can't make something, it is meant to say so and leave the model as it was.
+- Exchange with other programs has gaps: STEP and IGES carry no meshes, and a SubD goes out as NURBS surfaces; a few kinds of IFC shapes can't be read; USD comes in without animation, cameras or lights; FBX is not supported.
+- A single reference image lacks information, so modelling from one image can't be exact. An AI can compare its work with a reference model and correct it over several rounds; from one picture, aim for likeness first, then accuracy.
+- A few commands have been tried only in part: Print to PDF only, ImportOSM from a local file only, and the writing in ExportLinkedBlocks by a unit test only.
 - macOS 26 or later (Apple silicon), and Windows 10 or 11 (64-bit, graphics with OpenGL 4.1; the environment scenes need a Direct3D 12 graphics card). The Windows version is new: it is not signed yet and does not look for updates itself.
 
 ## Why "infrastructure"
@@ -122,11 +123,11 @@ How AI understands people, reads references and finds material is mainly the AI'
 
 | | |
 |---|---|
-| For AI | `Sophicfire --mcp`: 70+ MCP tools — read the model (objects, faces, edges, vertices, by index and by name), run commands, rehearse and undo a series of operations, check in numbers, intents, nodes, scripts; 1281 command guides, 1246 node guides and 44 modelling topics whose examples have really been run; three permission tiers (read, modelling, full). See [mcp.md](docs/mcp.md) |
-| Modelling | 1296 commands (NURBS curves, surfaces and solids, SubD, mesh, SDF, direct modelling, sculpting, voxels, jewellery, sketch and architecture tools); how each is used: [docs/commands](docs/commands), or `CommandHelp` in the app |
+| For AI | `Sophicfire --mcp`: 70+ MCP tools — read the model (objects, faces, edges, vertices, by index and by name), run commands, rehearse and undo a series of operations, check in numbers, intents, nodes, scripts; 1297 command guides, 1246 node guides and 48 modelling topics whose examples have really been run; three permission tiers (read, modelling, full). See [mcp.md](docs/mcp.md) |
+| Modelling | 1314 commands (NURBS curves, surfaces and solids, SubD, mesh, SDF, direct modelling, sculpting, voxels, jewellery, sketch and architecture tools); how each is used: [docs/commands](docs/commands), or `CommandHelp` in the app |
 | Nodes | Node editor and player, over 1,900 node kinds |
 | Tutorials | *Sophicfire Guide* (36 chapters; PDF: [English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-en.pdf), [中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Guide-zh.pdf)) and *Sophicfire Nodes* (23 chapters; PDF: [English](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-en.pdf), [中文](https://github.com/sophicfire/sophicfire/releases/latest/download/Sophicfire-Nodes-zh.pdf)); contents and sources in [docs/tutorials/book](docs/tutorials/book) |
-| Files | Reads and writes `.3dm` and SketchUp's `.skp`; imports DXF, STL, OBJ and glTF; exports STL, OBJ, glTF and USD |
+| Files | Reads and writes `.3dm`, STEP, IGES, IFC, SketchUp's `.skp`, STL, OBJ, glTF and USD; imports DXF |
 
 ## Download
 

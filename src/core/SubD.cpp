@@ -16,9 +16,11 @@
 #include <optional>
 #include <set>
 
+#include "core/Document.h"
 #include "core/MeshPrimitives.h"
 #include "core/Rebuild.h"
 #include "core/SubDSymmetry.h"
+#include "core/SubDFollow.h"
 #include "core/SubDView.h"
 #include "core/SurfaceTools.h"
 
@@ -333,17 +335,45 @@ std::unique_ptr<ON_SubD> subdWithAppearanceToggled(const ON_SubD& s)
     return out;
 }
 
-int subdDisplayLevels(const ON_SubD& s)
+double subdControlQuads(const ON_SubD& s)
 {
-    if (subdView().level >= 1) return subdView().level;  // set in the SubD panel
     unsigned quads = 0;
     ON_SubDFaceIterator fit(s);
     for (const ON_SubDFace* f = fit.FirstFace(); f; f = fit.NextFace()) quads += f->EdgeCount() == 4 ? 1 : f->EdgeCount();
-    int k = 1;
+    return double(quads);
+}
+
+int subdDisplayLevels(const ON_SubD& s)
+{
     // 修正 2026-11-24 (the user: a SubD of 5152 faces from Rhino looked faceted, its lines polylines): 25,000 quads
     // allowed one level for any net past about 1,500 faces; now up to 400,000 (the GPU draws millions).
-    while (k < 4 && double(quads) * std::pow(4.0, k + 1) <= 400000.0) ++k;
-    return k;
+    // 修正 2026-12-23: and all the SubDs shown together within a total (subdBudget, core/SubDView.h): a level set in
+    // the SubD panel as before while they fit.
+    return subdLevelsFor(subdControlQuads(s));
+}
+
+bool updateSubDBudget(const Document& doc)
+{
+    // Worked out again only when the document or the panel's level changed (every frame asks).
+    static const Document* lastDoc = nullptr;
+    static unsigned long lastChanges = 0;
+    static int lastLevel = -2;
+    static std::map<const ON_Geometry*, std::pair<std::weak_ptr<const ON_Geometry>, double>> counted;  // a SubD's quads, counted once
+    if (lastDoc == &doc && lastChanges == doc.changeCount() && lastLevel == subdView().level) return false;
+    lastDoc = &doc, lastChanges = doc.changeCount(), lastLevel = subdView().level;
+    std::vector<double> quads;
+    std::map<const ON_Geometry*, std::pair<std::weak_ptr<const ON_Geometry>, double>> kept;
+    for (const Object& o : doc.objects()) {
+        const auto* s = ON_SubD::Cast(o.geometry.get());
+        if (!s || !doc.isVisible(o) || !subdShownSmooth(*s)) continue;
+        double q = 0;
+        if (auto it = counted.find(o.geometry.get()); it != counted.end() && it->second.first.lock() == o.geometry) q = it->second.second;
+        else q = subdControlQuads(*s);
+        kept[o.geometry.get()] = {o.geometry, q};
+        quads.push_back(q);
+    }
+    counted.swap(kept);
+    return setSubDShownQuads(quads);
 }
 
 ON_Mesh subdSurfaceMesh(const ON_SubD& s, int levels)
@@ -440,6 +470,11 @@ std::vector<std::vector<ON_3dPoint>> subdWire(const ON_SubD& s)
 
 std::shared_ptr<const SubDShown> cachedSubDShown(const std::shared_ptr<const ON_Geometry>& g) { return cachedDisplay(g); }
 
+void seedSubDShown(const std::shared_ptr<const ON_Geometry>& g, std::shared_ptr<const SubDShown> shown)
+{
+    if (g && shown) cachedDisplay(g, std::move(shown));
+}
+
 void carrySubDShown(const std::shared_ptr<const ON_Geometry>& from, const std::shared_ptr<const ON_Geometry>& to, const ON_Xform& xf)
 {
     const auto* a = from ? ON_SubD::Cast(from.get()) : nullptr;
@@ -500,6 +535,13 @@ std::shared_ptr<const ON_Mesh> meshOfObject(const std::shared_ptr<const ON_Geome
     auto mesh = std::make_shared<const ON_Mesh>(subdSurfaceMesh(*s));
     cache[g.get()] = {g, mesh};
     return mesh;
+}
+
+void subdAfterTransform(ON_Geometry& g, const ON_Xform& xf)
+{
+    ON_SubD* s = ON_SubD::Cast(&g);
+    if (!s || xf.IsSimilarity() != 0) return;
+    if (!s->IsValid()) s->UpdateAllTagsAndSectorCoefficients(true);
 }
 
 std::vector<ON_3dPoint> subdControlPoints(const ON_SubD& s)

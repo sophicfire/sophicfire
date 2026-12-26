@@ -85,6 +85,30 @@ std::shared_ptr<const std::vector<WireSamples>> cachedSdfWire(const std::shared_
 // Card 77I: `runCos`, when given (and `creaseCos` above -1), gets each run's mean cosine between the faces on its edges
 // (an open edge counts as -1).
 std::vector<std::vector<ON_3dPoint>> meshEdgeRuns(const ON_Mesh& m, bool openOnly, double creaseCos = -2, std::vector<double>* runCos = nullptr);
+// Roadmap 15, item 4: a mesh of more faces than this is drawn in lines by a budget of points (wireframe(): the outline
+// whole, of the other edge runs one in k); up to it every edge is a line as before.
+inline constexpr int kDenseMeshFaces = 1000000;
+inline constexpr size_t kDenseMeshWirePoints = 1500000;
+// Runs of a dense mesh's edges kept to the budget. The runs are of very different lengths (a few go round the whole
+// mesh, most are short), so whole runs cannot be picked: each is cut into pieces of at most 48 points and of the pieces
+// one in k is kept, picked evenly over the list. What is left are short strokes of real edges all over the mesh.
+template <class Run>
+void thinDenseRuns(std::vector<Run>& runs)
+{
+    size_t total = 0;
+    for (const Run& run : runs) total += run.size();
+    if (total <= kDenseMeshWirePoints) return;
+    const size_t k = (total + kDenseMeshWirePoints - 1) / kDenseMeshWirePoints;
+    constexpr size_t kPiece = 48;
+    std::vector<Run> kept;
+    std::uint32_t n = 0;
+    for (const Run& run : runs)
+        for (size_t a = 0; a + 1 < run.size(); a += kPiece - 1, ++n) {
+            if ((n * 2654435761u >> 12) % k != 0) continue;
+            kept.emplace_back(run.begin() + std::ptrdiff_t(a), run.begin() + std::ptrdiff_t(std::min(run.size(), a + kPiece)));
+        }
+    runs = std::move(kept);
+}
 // Card 39S: per topology edge of `m`, 1 when it lies inside one n-gon (every face on it belongs to that n-gon): not
 // drawn and not picked, as the n-gon is one face.
 std::vector<char> meshNgonInnerEdges(const ON_Mesh& m);
@@ -92,6 +116,13 @@ std::vector<char> meshNgonInnerEdges(const ON_Mesh& m);
 // runs of edges with the points moved), kept instead of working them out (half a second for half a million faces, at
 // every mouse move): `kind` 0 its cachedOutline, 1 its cachedEdges, 2 its cachedWire (every edge).
 void seedMeshWires(const std::shared_ptr<const ON_Geometry>& g, int kind, std::shared_ptr<const std::vector<WireSamples>> ws);
+// Every edge of a dense mesh being sculpted, in pieces of which only those under the brush are new at each move
+// (SculptLiveEdges): what the views draw in place of its cachedWire while the geometry lives.
+void seedMeshWirePieces(const std::shared_ptr<const ON_Geometry>& g, std::vector<std::shared_ptr<const std::vector<WireSamples>>> pieces);
+std::vector<std::shared_ptr<const std::vector<WireSamples>>> seededMeshWirePieces(const std::shared_ptr<const ON_Geometry>& g);
+// A mesh with more faces than this shows only its outline in Shaded (its face edges would turn it black and slow); Sculpt
+// keeps the edges of any mesh up to it live. Card 39S: 20 000 -> 200 000.
+inline constexpr int kMeshWiresUpTo = 200000;
 // The lines seeded for it (kind as above); null when none were.
 std::shared_ptr<const std::vector<WireSamples>> seededMeshWires(const std::shared_ptr<const ON_Geometry>& g, int kind);
 // The polyline for one cached wire curve in a view (as screenPoints above).

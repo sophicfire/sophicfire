@@ -4,6 +4,7 @@
 #include "core/StyleFit.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdio>
 #include <map>
@@ -18,6 +19,8 @@
 #include "core/Measure.h"
 #include "core/Meshing.h"
 #include "core/ModelCheck.h"
+#include "core/ObjectInfo.h"
+#include "core/PointsFromObjects.h"
 
 namespace dn::form {
 
@@ -385,13 +388,66 @@ int seamLinesOf(const ON_Brep& b, const std::vector<EdgeRow>& edges, const Featu
     return lines;
 }
 
+// The planes (through `mid`, square to x, y, z) a polysurface is certainly not mirror-symmetric about: some 240 points of
+// a coarse mesh of it mirrored, one of them farther from that mesh than `far` (well past the check's tolerance and the
+// mesh's own deviation). The symmetry check itself (ModelCheck) measures every mirrored point to a fine mesh through a
+// grid, which is quick where the mirror lands on the shape and very slow where it lands far off it: on an S-bent lofted
+// body the three planes took 80 s, a blob-like one 5 s, each time style_fit was read. A plane this leaves in doubt is
+// still decided by the check.
+std::array<bool, 3> certainlyNotMirrored(const ON_Brep& b, const ON_3dPoint& mid, double tol)
+{
+    std::array<bool, 3> no = {false, false, false};
+    MeshSettings ms;
+    ms.maxDeviation = std::max(1e-4, 0.002 * b.BoundingBox().Diagonal().Length());
+    ms.maxAngle = 20;
+    const ON_Mesh m = closedMesh(b, ms);
+    struct T {
+        ON_3dPoint a, b, c;
+        ON_BoundingBox box;
+    };
+    std::vector<T> tris;
+    auto add = [&](int i, int j, int k) {
+        T t{ON_3dPoint(m.m_V[i]), ON_3dPoint(m.m_V[j]), ON_3dPoint(m.m_V[k]), ON_BoundingBox()};
+        t.box.Set(t.a, false), t.box.Set(t.b, true), t.box.Set(t.c, true);
+        tris.push_back(t);
+    };
+    for (int i = 0; i < m.m_F.Count(); ++i) {
+        const ON_MeshFace& f = m.m_F[i];
+        add(f.vi[0], f.vi[1], f.vi[2]);
+        if (f.vi[2] != f.vi[3]) add(f.vi[0], f.vi[2], f.vi[3]);
+    }
+    if (tris.empty() || m.m_V.Count() < 3) return no;
+    const double far = 2 * tol + 4 * ms.maxDeviation;
+    const int stride = std::max(1, m.m_V.Count() / 240);
+    for (int axis = 0; axis < 3; ++axis) {
+        for (int i = 0; i < m.m_V.Count() && !no[size_t(axis)]; i += stride) {
+            ON_3dPoint q(m.m_V[i]);
+            q[axis] = 2 * mid[axis] - q[axis];
+            bool near = false;
+            for (const T& t : tris) {
+                if (t.box.MinimumDistanceTo(q) > far) continue;
+                if (closestOnTriangle(q, t.a, t.b, t.c).DistanceTo(q) <= far) {
+                    near = true;
+                    break;
+                }
+            }
+            if (!near) no[size_t(axis)] = true;
+        }
+    }
+    return no;
+}
+
 int symmetryPlanes(const ON_Geometry& g, double maxDim)
 {
     Document doc;
     const ObjectId id = doc.add(g);
     if (!id) return 0;
-    int n = 0;
+    std::array<bool, 3> no = {false, false, false};
+    if (const Object* o = doc.find(id))
+        if (const ON_Brep* b = ON_Brep::Cast(o->geometry.get())) no = certainlyNotMirrored(*b, objectBox(doc, *o).Center(), 0.005 * maxDim);
+    int n = 0, at = 0;
     for (const char* axis : {"x", "y", "z"}) {
+        if (no[size_t(at++)]) continue;
         CheckRequest req;
         req.ids = {id};
         req.checks = {"symmetry"};
@@ -455,7 +511,7 @@ std::vector<MeasureKind>& measures()
             v = s.data().area > 0 ? s.data().filletArea / s.data().area : 0;
             return true;
         });
-        add("hard_edge_share", "the share of the edges' length that is sharp (faces meeting at more than 8 degrees), over at least four lengths of the shape; the edges of split lines and recesses are their detail and not counted", "share",
+        add("hard_edge_share", "the share of the edges' length that is sharp (faces meeting at more than 8 degrees), over at least four lengths of the shape; the edges of split lines and recessed panels are their detail and not counted (the rim of a scooped hollow or of an opening is)", "share",
             [needBrep](const FitShape& s, double& v, std::string& why) {
                 if (!needBrep(s, why)) return false;
                 // Card 61F: over at least four lengths of the shape, so a body with almost no edges (one smooth lofted skin
@@ -608,13 +664,24 @@ const FitShape::Data& FitShape::data() const
         i = j;
     }
     // 61B: hard_edge_share reads the shape's own edges: a split line's and a recess's edges are its detail, not its edges.
+    // A hollow scooped out of the skin, or an opening run into one (a pocket or cutout with no flat face: a bowl, a round
+    // hole a bowl cuts into), is the shape's own form and no panel: its rim is an edge of the shape. Left out, the sharp
+    // rims of a bowl and of the hole beside it passed "nearly no hard edges" (0.04) while the step rounding them had failed.
+    std::set<int> sculpted;
+    for (const Feature& f : d.features.features) {
+        if (f.type != "pocket" && f.type != "cutout") continue;
+        bool flat = false;
+        for (int fi : f.faces) flat = flat || (fi >= 0 && fi < b->m_F.Count() && b->m_F[fi].IsPlanar(nullptr, std::max(m_tol, 1e-6)));
+        if (!flat) sculpted.insert(f.faces.begin(), f.faces.end());
+    }
+    auto isDetail = [&](int fi) { return detail.count(fi) && !sculpted.count(fi); };
     if (!detail.empty()) {
         d.edgeLength = d.sharpLength = 0;
         for (const EdgeRow& er : d.edges) {
             if (er.seam) continue;
             int f0 = -1, f1 = -1;
             facesOf(er.index, f0, f1);
-            if (detail.count(f0) || detail.count(f1)) continue;
+            if (isDetail(f0) || isDetail(f1)) continue;
             d.edgeLength += er.length;
             if (er.sharp) d.sharpLength += er.length;
         }

@@ -143,7 +143,7 @@ Two more ways:
 ::step
 These three are brushes you drag in the view:
 
-- `TerrainSculpt`: select the terrain, press Return, drag over it. The brushes are `Raise`, `Lower`, `Smooth`, `Flatten` (to the height where you pressed), `Level` (to a given height) and `Noise`. Hold Shift to do the opposite (raise becomes lower); `[` and `]` change the brush size.
+- `TerrainSculpt`: select the terrain, press Enter, drag over it. The brushes are `Raise`, `Lower`, `Smooth`, `Flatten` (to the height where you pressed), `Level` (to a given height) and `Noise`. Hold Shift to do the opposite (raise becomes lower); `[` and `]` change the brush size.
 - `TerrainPaint`: paints grass, soil, road, water or a colour of your own (`Color=` Grass, Soil, Road, Water or Custom). The colours are saved with the file but are left behind when the terrain becomes a plain mesh.
 - `ScatterBrush`: paints on a mesh or terrain where trees and people should be thick or thin, then scatters them by that density. The answer counts them, for example 17 trees and 36 people. `Seed=` gives another random spread.
 ::

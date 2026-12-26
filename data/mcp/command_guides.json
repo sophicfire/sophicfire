@@ -1545,7 +1545,7 @@
       "select": "all",
       "example": "BooleanUnion",
       "makes": "1 closed polysurface, replacing the 2 inputs",
-      "notes": "Only closed solids are used; if any selected object is open nothing is changed. Solids that do not touch are left as they are. DeleteInput=No keeps the solids used (not remembered: each run starts with Yes). Card 34D: Fillet=r rounds the seams the Boolean makes (the edges where the solids met) in the same step (FilletType=Chamfer or Blend, G2); the message says how many seams and the new faces' smallest radius and G0 / G1 / G2. If they cannot be rounded nothing is changed and it says why. intent op=boolean runs it."
+      "notes": "Only closed solids are used; if any selected object is open nothing is changed. Solids that do not touch are left as they are. Solids that together close off a space (walls, a floor and a roof) give one solid with a hollow, and the answer says so. DeleteInput=No keeps the solids used (not remembered: each run starts with Yes). Card 34D: Fillet=r rounds the seams the Boolean makes (the edges where the solids met) in the same step (FilletType=Chamfer or Blend, G2); the message says how many seams and the new faces' smallest radius and G0 / G1 / G2. If they cannot be rounded nothing is changed and it says why. intent op=boolean runs it."
     },
     {
       "name": "BooleanDifference",
@@ -1594,7 +1594,7 @@
         "Enter"
       ],
       "makes": "1 closed polysurface, replacing the 2 inputs",
-      "notes": "Select the solids to keep before running it (they are taken as the first set and the selection is cleared), then select the cutters and press Enter. The cutters are used up. Only closed solids work. DeleteInput=No keeps the solids used (not remembered: each run starts with Yes). Card 34D: Fillet=r rounds the seams the Boolean makes (the edges where the solids met) in the same step (FilletType=Chamfer or Blend, G2); the message says how many seams and the new faces' smallest radius and G0 / G1 / G2. If they cannot be rounded nothing is changed and it says why. intent op=boolean runs it."
+      "notes": "Select the solids to keep before running it (they are taken as the first set and the selection is cleared), then select the cutters and press Enter. The cutters are used up. Only closed solids work. A cutter wholly inside the solid leaves a hollow: one solid with the hollow's faces in it, and the answer says so (1 hollow inside). What would be left thinner than ten tolerances (walls 0.002 at tolerance 0.001) is made with OCCT's Boolean where the program has it, and the answer says so; without it the difference is refused as too thin and both solids stay: make the walls thicker or the tolerance finer. DeleteInput=No keeps the solids used (not remembered: each run starts with Yes). Card 34D: Fillet=r rounds the seams the Boolean makes (the edges where the solids met) in the same step (FilletType=Chamfer or Blend, G2); the message says how many seams and the new faces' smallest radius and G0 / G1 / G2. If they cannot be rounded nothing is changed and it says why. intent op=boolean runs it."
     },
     {
       "name": "BooleanIntersection",
@@ -1717,7 +1717,7 @@
         "Enter"
       ],
       "makes": "changes the solid in place: its edge rounded (same id, still 1 closed polysurface)",
-      "notes": "The radius is remembered between runs, so give it every time. A number typed at the edge prompt also sets the radius. Edges must belong to polysurfaces; if the fillet fails the message says why and the solid is unchanged. Edges by index: select_parts id=ID edges=[i, ...] before it (it starts with the picked edges; given a size, run_command 'FilletEdge Radius=2' or a number typed next, it rounds them at once, one undo step, with no Enter; with no size it waits for one), or while it asks for edges send_input part={\"id\": ID, \"edge\": i} (indices from list_edges). Variable=Yes: each end of each chosen edge has its own radius (Radius= sets them all). Once the edges are chosen, StartRadius=r and EndRadius=r set every chosen edge's start and end, as list_edges gives them (start, end): select_parts id=ID edges=[i], run_command 'FilletEdge Radius=2 Variable=Yes', send_input text='EndRadius=6', send_input key=Enter rounds edge i from R2 at its start to R6 at its end. AddPoint, a point on an edge, then a radius adds one in between. While it waits the history's line starts 'Preview:' (the edges are not changed yet); Enter applies it."
+      "notes": "The radius is remembered between runs, so give it every time. A number typed at the edge prompt also sets the radius. Edges must belong to polysurfaces; if the fillet fails the message says why and the solid is unchanged. An edge in several pieces (the top edge of a loft through a section with corners: the Loft command divides the side along its folds, the edge with it) is rounded when every piece is chosen; one piece alone stops inside a curved face and is refused. A face that still has a fold in it is divided along it first, and the answer says so. Edges by index: select_parts id=ID edges=[i, ...] before it (it starts with the picked edges; given a size, run_command 'FilletEdge Radius=2' or a number typed next, it rounds them at once, one undo step, with no Enter; with no size it waits for one), or while it asks for edges send_input part={\"id\": ID, \"edge\": i} (indices from list_edges). Variable=Yes: each end of each chosen edge has its own radius (Radius= sets them all). Once the edges are chosen, StartRadius=r and EndRadius=r set every chosen edge's start and end, as list_edges gives them (start, end): select_parts id=ID edges=[i], run_command 'FilletEdge Radius=2 Variable=Yes', send_input text='EndRadius=6', send_input key=Enter rounds edge i from R2 at its start to R6 at its end. AddPoint, a point on an edge, then a radius adds one in between. While it waits the history's line starts 'Preview:' (the edges are not changed yet); Enter applies it."
     },
     {
       "name": "ChamferEdge",
@@ -4280,9 +4280,10 @@
             "None",
             "X",
             "Y",
-            "Z"
+            "Z",
+            "Auto"
           ],
-          "default": "None"
+          "default": "Auto (an object the same on both sides of a world plane, or of its own middle, gets quads the same on both sides; None lays it out whole)"
         },
         {
           "name": "Output",
@@ -4323,7 +4324,7 @@
       "select": "all",
       "example": "QuadRemesh TargetQuadCount=200 Output=Mesh Enter",
       "makes": "1 closed mesh (the original is kept)",
-      "notes": "In the window a dialog may open for the settings; typed Name=Value options at the prompt are taken first. The count is a target, not exact. Output=SubD makes a SubD instead of a mesh. DeleteInput=Yes takes the object remeshed away and leaves only the result (No keeps both, the new one over the old). Settings are remembered. Since card 39T3 (2026-11-25) the layout is chosen for the shape first: of the layouts tried, one further from the input than half a quad somewhere, or keeping a tenth fewer of the hard edges, loses to one that keeps them, even when its lines are tidier (a model with a part thinner than the quads may come out with more poles but with the part); the evening out moves points along the surface only, so tips stay pointed; an open edge cut in steps (a patch from a grid) is evened out at the quads' size first, so the rim has no teeth (a smooth rim is as before); edges of no length and faces of no area are taken out before the result is made. Import keeps a mesh with a few bad faces and says how many it left out. Since card 39T4 (2026-11-26) the quads' size follows the thickness too: where the surface comes back on itself within a few quads (a bar or leg, a plate's rim, a slot), the quads go round it about five times, the rest of the surface gets larger quads (to 2.5 times) so the count stays near the target, and only when that is not enough the count goes up, to at most about 1.5 times (the answer says so; a plate's broad faces keep large quads). ThinParts=Yes still makes the thin parts fine whatever the count. With Symmetry the cut's loops are put on the plane whole, so a closed input gives a closed result."
+      "notes": "The answer begins with \"Poor result, kept only to be looked at\" when the result has fewer than half the quads asked, many edges folded with a face the wrong way round, or lies further from the input than a quarter of a quad on average, with what to do about it (an input lying folded over itself is said: Remesh it in Sculpt or VoxelRemesh it first); do not build on such a result. A run of 5 s or more ends with a \"Time\" line: every layout made and its longest stages. Dense inputs take minutes (175,000 triangles to 20,000 quads: about three): wait, do not send the command again. In the window a dialog may open for the settings; typed Name=Value options at the prompt are taken first. The count is a target, not exact. Output=SubD makes a SubD instead of a mesh. DeleteInput=Yes takes the object remeshed away and leaves only the result (No keeps both, the new one over the old). Settings are remembered. Since card 39T3 (2026-11-25) the layout is chosen for the shape first: of the layouts tried, one further from the input than half a quad somewhere, or keeping a tenth fewer of the hard edges, loses to one that keeps them, even when its lines are tidier (a model with a part thinner than the quads may come out with more poles but with the part); the evening out moves points along the surface only, so tips stay pointed; an open edge cut in steps (a patch from a grid) is evened out at the quads' size first, so the rim has no teeth (a smooth rim is as before); edges of no length and faces of no area are taken out before the result is made. Import keeps a mesh with a few bad faces and says how many it left out. Since card 39T4 (2026-11-26) the quads' size follows the thickness too: where the surface comes back on itself within a few quads (a bar or leg, a plate's rim, a slot), the quads go round it about five times, the rest of the surface gets larger quads (to 2.5 times) so the count stays near the target, and only when that is not enough the count goes up, to at most about 1.5 times (the answer says so; a plate's broad faces keep large quads). ThinParts=Yes still makes the thin parts fine whatever the count. With Symmetry the cut's loops are put on the plane whole, so a closed input gives a closed result."
     },
     {
       "name": "Crease",
@@ -4489,7 +4490,7 @@
       ],
       "example": "Bridge 2 Enter",
       "makes": "changes the SubD in place: its two open ends joined by new faces (same id)",
-      "notes": "Only open edges count, so picking all edges of an open tube (SelSubDEdges) gives its two end loops. With runs on two SubDs, the second is joined into the first and goes away. The band meets both sides smoothly: creases along them are taken off (Crease puts them back). Picked faces are taken out and their openings bridged. Through MCP the parts go by index: select_parts id=ID edges=[...] (or faces=, vertices=; indices from list_edges, list_faces, list_vertices) before it starts, or send_input part={\"id\": ID, \"edge\": i} for each while it waits for parts, then Enter. Two picked faces side by side in one plane, facing the same way, are refused (the band would fold over itself): extrude them first and bridge faces that face each other. Card 34C: intent op=bridge id=ID from=\"group a\" to=\"group b\" segments=3 bridges two named face groups (or face lists, or conditions) in one call."
+      "notes": "Only open edges count, so picking all edges of an open tube (SelSubDEdges) gives its two end loops. With runs on two SubDs, the second is joined into the first and goes away. On a membrane (Membrane's result, or one edited since) the bridge is made a whole number of the membrane's grid cells long (2 faces long with its ResultDensity=2 where Segments=1 was asked), and the answer says so: Membrane run on it again then keeps its grid. The band meets both sides smoothly: creases along them are taken off (Crease puts them back). Picked faces are taken out and their openings bridged. Through MCP the parts go by index: select_parts id=ID edges=[...] (or faces=, vertices=; indices from list_edges, list_faces, list_vertices) before it starts, or send_input part={\"id\": ID, \"edge\": i} for each while it waits for parts, then Enter. Two picked faces side by side in one plane, facing the same way, are refused (the band would fold over itself): extrude them first and bridge faces that face each other. Card 34C: intent op=bridge id=ID from=\"group a\" to=\"group b\" segments=3 bridges two named face groups (or face lists, or conditions) in one call."
     },
     {
       "name": "InsertEdge",
@@ -13491,7 +13492,7 @@
     },
     {
       "name": "Import",
-      "what": "Reads a .3dm, .skp (SketchUp), .dxf, .stl, .obj, .glb (or DONG BALLOON LAB .json) file's objects into the model.",
+      "what": "Reads a .3dm, .step / .stp, .igs / .iges, .ifc (a building), .skp (SketchUp), .dxf, .stl, .obj, .glb (or DONG BALLOON LAB .json) file's objects into the model.",
       "select_first": false,
       "inputs": [
         "file path (text)"
@@ -13505,11 +13506,11 @@
       ],
       "example": "Import /tmp/dnurbs_guide_import.obj",
       "makes": "1 closed mesh",
-      "notes": "Use an absolute path; quote it if it has spaces. Typed alone, Import opens a file window in the app; with the path after the name it reads that file. The objects come in where they were and are left selected. A SketchUp .skp comes in with its components as blocks, tags as layers and scenes as named views; its faces are Sketch objects (PushPull works on them), parts with many faces meshes; the answer says what was left out. Through MCP it is a file command that only reads a file: it needs the Full permission and then runs without asking the user. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
+      "notes": "Use an absolute path; quote it if it has spaces. Typed alone, Import opens a file window in the app; with the path after the name it reads that file. The objects come in where they were and are left selected. STEP and IGES (.step, .stp, .igs, .iges; needs a build with OCCT) come in as exact geometry: closed and open polysurfaces, curves and points, every length converted from the file's unit to the model's, with the file's names, colours and layers (an IGES level n becomes the layer Level n); an assembly comes in flat, each part where it stands; loose faces that meet along their edges are joined (always in IGES, which is loose faces by nature); a face that cannot be brought in is counted in the answer, never dropped silently; a file that is empty, cut short or not STEP / IGES at all is refused with the reason and the model is left as it was. The answer gives the counts, the box and what came from the file: read it, then get_scene. An IFC file (.ifc; IFC2X3, IFC4, IFC4X3) comes in as a building's elements: a layer for each storey with a sublayer for each class (Level 1 > Wall), door and window openings cut out of their walls, rooms on Space sublayers that are switched off, each object with its class, storey, type, material and properties as user text (ifc_class, ifc_storey, Pset_WallCommon.FireRating ...); flat-faced bodies are closed polysurfaces, bodies given as triangles meshes; kinds of body it does not read are counted by kind in the answer (get_guide topic=ifc_files). A USD file (.usd, .usda, .usdc, .usdz; from Blender, Houdini, Maya, Omniverse or Sophicfire's own export) comes in as its meshes, subdivision cages as SubD, exact Cube / Sphere / Cylinder / Cone / Capsule solids, curves, point clouds and instances as blocks, each where the file puts it, the unit converted and Y up turned to Z up (both said in the answer), names, layers from the prims that hold several objects, material colours; cameras, lights and animation are not read and are counted in the answer; binary files (.usdc, .usdz) are read directly, on every system (get_guide topic=render_elsewhere). Materials' images come in with a .glb / .gltf, an .obj (its .mtl) and a USD file (card UVMAT): the meshes keep the file's texture coordinates, each object gets the material's colour, Metallic, Roughness and Opacity and its images as user text (material.Map, material.NormalMap, material.RoughnessMap, material.AoMap; material.Cutout = 1 where the image's alpha cuts holes), images that were inside a .glb or .usdz become files in <name>_textures beside the imported file (the answer names the folder), the render window shows them where the file's coordinates put them and an export writes them out again; the answer's 'Not kept:' lists what was not taken (a texture transform, a light image, an image whose file is not found). A SketchUp .skp comes in with its components as blocks, tags as layers and scenes as named views; its faces are Sketch objects (PushPull works on them), parts with many faces meshes; the answer says what was left out. Through MCP it is a file command that only reads a file: it needs the Full permission and then runs without asking the user. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
     },
     {
       "name": "Export",
-      "what": "Writes the selected objects to a file (.stl, .obj, .skp, .glb, .gltf, .usda, .usdz): its path typed after the name, or picked in a file window.",
+      "what": "Writes the selected objects to a file (.step, .stp, .igs, .iges, .ifc, .stl, .obj, .skp, .glb, .gltf, .usda, .usdz): its path typed after the name, or picked in a file window.",
       "select_first": true,
       "inputs": [
         "objects (selected), then Enter",
@@ -13522,14 +13523,14 @@
       "select": "all",
       "example": "Export /tmp/dnurbs_guide_selected.obj",
       "makes": "nothing; writes /tmp/dnurbs_guide_selected.obj",
-      "notes": "With the file's whole path after the name (Export /tmp/part.obj; also .stl, .skp, .glb, .gltf, .usda, .usdz) it writes the selected objects there with no window; Export alone asks for the file in a window. ExportAll /tmp/name.stl writes everything shown; a .3dm: SaveACopy, or ExportWithOrigin for the selected objects. Surfaces and solids are meshed. For SketchUp (.skp): flat faces are whole faces, curved surfaces small flat faces with softened edges, blocks components, layers tags, named views scenes; the file is read back and checked. Through MCP it is a file command: it needs the Full permission and the user is asked to allow each one. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
+      "notes": "With the file's whole path after the name (Export /tmp/part.obj; also .stl, .skp, .glb, .gltf, .usda, .usdz) it writes the selected objects there with no window; Export alone asks for the file in a window. An .obj carries texture coordinates (vt, numbered apart from the points, which stay as they are) and a .mtl beside it with each object's colour, values and images, the images copied into <name>_textures beside it (card UVMAT; .glb and .usd files carry them too, see ExportGltf and ExportUsd). ExportAll /tmp/name.stl writes everything shown; a .3dm: SaveACopy, or ExportWithOrigin for the selected objects. For CAD and manufacturing write .step (or .stp; AP214) or .igs / .iges (needs a build with OCCT): surfaces stay exact, in the model's unit, with names, colours and layers; a SubD goes out as NURBS patches, a block instance as its objects in place, meshes are left out and said; the file is read back at once and the answer ends in \"it matches\" or says what differs (how many closed, the volume, the box, the names): report that line. IGES holds plain ASCII names only and numbered levels instead of layer names; prefer STEP unless the other side asks for IGES. Through MCP the export tool does the same with op=step or op=iges (schema=AP242 or AP203 for STEP). For BIM programs write .ifc (IFC4): each object an element in a storey, its class from the building object it is (wall, door, window, slab, room ...), else from its user text ifc_class, else IfcBuildingElementProxy; storeys from the model's levels; flat-faced bodies as their own faces, curved ones as triangles; names, colours, materials and properties (user text Pset.Name) written, curves and points left out and said; read back at once (\"it matches\" or what differs). Through MCP: export op=ifc (schema=IFC2X3 for older programs); get_guide topic=ifc_files. To the other endings surfaces and solids are meshed. For SketchUp (.skp): flat faces are whole faces, curved surfaces small flat faces with softened edges, blocks components, layers tags, named views scenes; the file is read back and checked. Through MCP it is a file command: it needs the Full permission and the user is asked to allow each one. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
     },
     {
       "name": "ExportAll",
-      "what": "Writes every shown object to a file (.stl, .obj, .skp, .glb, .gltf, .usda, .usdz).",
+      "what": "Writes every shown object to a file (.step, .stp, .igs, .iges, .ifc, .stl, .obj, .skp, .glb, .gltf, .usda, .usdz).",
       "select_first": false,
       "inputs": [
-        "file path ending in .stl, .obj, .skp, .glb, .gltf, .usda or .usdz (text)"
+        "file path ending in .step, .stp, .igs, .iges, .ifc, .stl, .obj, .skp, .glb, .gltf, .usda or .usdz (text)"
       ],
       "options": [],
       "setup": [
@@ -13537,7 +13538,7 @@
       ],
       "example": "ExportAll /tmp/dnurbs_guide_export.stl",
       "makes": "nothing; writes /tmp/dnurbs_guide_export.stl",
-      "notes": "Use an absolute path. Typed alone (no path), the app asks for the file in a window. Surfaces and solids are meshed; hidden objects and objects on layers that are off are left out. It is not an undo step. Through MCP it is a file command: it needs the Full permission and the user is asked to allow each one. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
+      "notes": "Use an absolute path. Typed alone (no path), the app asks for the file in a window. To .step / .stp and .igs / .iges surfaces stay exact (see Export); to .ifc the objects go as a building's elements in storeys (see Export); to the other endings surfaces and solids are meshed; hidden objects and objects on layers that are off are left out. It is not an undo step. Through MCP it is a file command: it needs the Full permission and the user is asked to allow each one. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
     },
     {
       "name": "ExportGltf",
@@ -13556,6 +13557,14 @@
             "Fine"
           ],
           "default": "Medium (remembered)"
+        },
+        {
+          "name": "Textures",
+          "values": [
+            "Yes",
+            "No"
+          ],
+          "default": "Yes (remembered): texture coordinates on every mesh and the materials' images written with the file"
         }
       ],
       "setup": [
@@ -13564,7 +13573,7 @@
       "select": "all",
       "example": "ExportGltf /tmp/dnurbs_guide_export.glb",
       "makes": "nothing; writes /tmp/dnurbs_guide_export.glb",
-      "notes": "Surfaces and polysurfaces are meshed at Quality into a cache beside the object (the object is not changed); meshes go as they are, SubD as its subdivided mesh; curves, points and annotations are left out (ExportUsd Curves=Yes writes curves). The answer gives the objects, triangles and file size and what reading it back found. Not an undo step. Through MCP use the export tool (op=gltf): it needs the Full permission and the user is asked once. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
+      "notes": "Surfaces and polysurfaces are meshed at Quality into a cache beside the object (the object is not changed); meshes go as they are, SubD as its subdivided mesh; curves, points and annotations are left out (ExportUsd Curves=Yes writes curves). Textures=Yes (card UVMAT): every mesh gets texture coordinates (its own when it came in with them, else made in metres: floors and roofs in plan, walls unrolled along their length; placed by the material's tile size, rotation and offset) and the images the materials name (.png, .jpg) are written into the file; the answer says how many and which were left out and why. The answer gives the objects, triangles and file size and what reading it back found. Not an undo step. Through MCP use the export tool (op=gltf): it needs the Full permission and the user is asked once. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work. A ready material without an image of the user's (material.Name: red brick, oak, concrete ...) carries the pattern the Render Window draws for it, drawn as images at its real size."
     },
     {
       "name": "ExportUsd",
@@ -13583,6 +13592,14 @@
             "Fine"
           ],
           "default": "Medium (remembered)"
+        },
+        {
+          "name": "Textures",
+          "values": [
+            "Yes",
+            "No"
+          ],
+          "default": "Yes (remembered): texture coordinates on every mesh and the materials' images written with the file"
         },
         {
           "name": "SubD",
@@ -13607,7 +13624,7 @@
       "select": "all",
       "example": "ExportUsd /tmp/dnurbs_guide_export.usda",
       "makes": "nothing; writes /tmp/dnurbs_guide_export.usda",
-      "notes": "Options go before the path on one line (ExportUsd SubD=Mesh Curves=Yes /folder/a.usda). Unreal opens the .usda with its USD Stage; Blender with File > Import > Universal Scene Description. Not an undo step. Through MCP use the export tool (op=usd): it needs the Full permission and the user is asked once. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work."
+      "notes": "Options go before the path on one line (ExportUsd SubD=Mesh Curves=Yes /folder/a.usda). Textures=Yes (card UVMAT): texture coordinates on every mesh (primvars:st; a mesh's own, else made in metres and placed by the material's tile, numbered apart from the points so the points stay welded) and the materials' images as UsdUVTexture shaders, the files inside a .usdz or in <name>_textures beside a .usda; a SubD sent as a control cage has none (SubD=Mesh for coordinates). Unreal opens the .usda with its USD Stage; Blender with File > Import > Universal Scene Description. Not an undo step. Through MCP use the export tool (op=usd): it needs the Full permission and the user is asked once. The example's file is in /tmp only so that it runs on its own (card 58A): write where the user asks, never /tmp for the user's work. A ready material without an image of the user's (material.Name: red brick, oak, concrete ...) carries the pattern the Render Window draws for it, drawn as images at its real size."
     },
     {
       "name": "ExportWithOrigin",
@@ -22128,6 +22145,17 @@
       "notes": "Remembered while the program runs: Use, MinWire, MinHole, Metal, MinRib, Tool. Lengths are model units (the mm defaults are converted). A pattern mapped onto a surface is measured in the plane and the answer says the scale. In run_code: dn.tracery.check(name, {use, minWire, minHole, metal, minRib, tool}) gives {ok, summary, problems, minWire, minHole, holes, smallHoles, thinWires, sharpCusps, tightCorners, pieces, openRatio, barArea, outerArea, cutLength, volume, weight}; dn.tracery.cutlines(name, {format: 'svg'|'dxf', path}) gives the cut lines' text; docs/commands/tracery.md section 16."
     },
     {
+      "name": "TraceryPanel",
+      "what": "Shows the Tracery panel, a page of the right-hand panel column made for a person (again: back to Layers): the examples as pictures to start from (a click makes one), the tracery in the model with small pictures (Delete removes one with what is made from it), a design's frame, pattern and sizes as the Tracery command's own pictures and sliders (only those that apply, every slider live), a step graph's free values with sliders, the construction steps with their state (folded away for a design; a row and its circle in the views chosen from either side; steps added, changed and removed with a form), a replay of the construction in the views, the making check as a table.",
+      "select_first": false,
+      "inputs": [],
+      "options": [],
+      "example": "TraceryPanel",
+      "makes": "nothing; shows the panel",
+      "notes": "A panel for a person. Everything in it is done by an AI with the commands it stands on: Tracery (Example=, Frame=, Motif=, Count= ... makes a design; Edit=NAME with the same options changes one), TraceryGraph (set R 120 changes a value, text lists the steps with their state, a step line adds or changes one, remove NAME removes one with what is built on it; delete NAME deletes a graph), TraceryCheck (the making check), TraceryDrawing (the construction, Stage= one step of it), Tracery, TraceryField, TraceryCut, TraceryMap, TracerySolid.",
+      "needs": "app"
+    },
+    {
       "name": "TraceryDrawing",
       "what": "The construction plate of a tracery graph, design, pattern or solid (card 47F): on the left the construction as a geometry plate draws it (construction circles and lines in fine dashed red, only the used parts of big circles: short strokes through the points found on them and the arcs drawn on them; centres marked + when struck about a given point, * when found by tangency or through three points; radius lines with arrows to every point where a circle touches another; points lettered A, B, C ... and new centres a, b, c ..., a legend giving each letter's step), on the right the finished tracery (the bars in ink, moulding layers and solid rings in tones, a pattern's cut field, the solid). In the window a step slider (and Play) replays the construction: the givens, each step, each product, then the bars, the pattern and the solid; the step just made is drawn in a stronger red and named under the drawing. File= writes one stage (or the whole plate) as .svg or .png instead. Reads only: no undo step.",
       "select_first": true,
@@ -27440,6 +27468,55 @@
       "notes": "Saved with the model's settings (not an object change). The frame is in pixels, the same in a millimetre or a metre model. At present Width=, Height=, Aspect= and PerspectiveOnly= typed after the name are answered 'were not used' and the size stays (noted in docs/commands/batch77_plan.md): to get a picture of a given size, give ViewCaptureToFile its own Width= and Height=. Use the frame to compose a view before ViewCaptureToFile or an AI render from a fixed view."
     },
     {
+      "name": "MaskByBox",
+      "what": "Masks the part of meshes, SubDs or surfaces that lies inside a box given by two corners in model coordinates (card SCULPT-AI-G).",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs, surfaces or polysurfaces (selected before, or Id=)",
+        "Min=x,y,z and Max=x,y,z with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Min",
+          "values": [
+            "point"
+          ],
+          "default": "none: one corner, x,y,z"
+        },
+        {
+          "name": "Max",
+          "values": [
+            "point"
+          ],
+          "default": "none: the opposite corner, x,y,z"
+        },
+        {
+          "name": "Mode",
+          "values": [
+            "Replace",
+            "Add",
+            "Subtract",
+            "Intersect"
+          ],
+          "default": "Replace"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10"
+      ],
+      "select": "0",
+      "example": "MaskByBox Min=0,-20,-20 Max=20,20,20",
+      "makes": "changes the selected objects: masked where they lie in the box (here the half with x over 0)",
+      "notes": "The corners in any order, with no spaces inside them. A masked point is held (1; 0 is free): brushes leave it alone. Mode=Add joins the part to the mask there is, Subtract takes it away, Intersect keeps what both hold; Replace (the default) starts anew. The answer says what is masked now: points, percent of the area, the masked part's box (sculpt op=mask reads the same at any time). One undo step."
+    },
+    {
       "name": "MaskByCavity",
       "what": "Sculpt mask by cavity: masks the hollows of meshes or SubDs (creases and dents) so sculpt brushes leave them alone.",
       "select_first": true,
@@ -27461,7 +27538,279 @@
       "select": "0",
       "example": "MaskByCavity",
       "makes": "changes the selected objects: masked in their hollows",
-      "notes": "A mask is a value per vertex (0 free, 1 held) kept on the object; brushes in Sculpt and some commands (VoxelRemesh KeepMask) respect it. Amount scales how strong the mask is. MaskInvert flips it, MaskClear removes it. Sculpt's strokes (Stroke= for an AI) then leave the masked parts alone."
+      "notes": "A mask is a value per vertex (0 free, 1 held) kept on the object; brushes in Sculpt and some commands (VoxelRemesh KeepMask) respect it. Amount scales how strong the mask is. MaskInvert flips it, MaskClear removes it. Sculpt's strokes (Stroke= for an AI) then leave the masked parts alone. Id=3 (or Id=3,5) names the objects instead of the selection. The answer says what is masked now (points, percent of the area, the masked part's box). Masks by rule: MaskByCurvature, MaskByNormal, MaskByRange, MaskByGroup, MaskByBox, MaskBySphere; MaskGrow, MaskShrink, MaskFeather, MaskSharpen change a mask; MaskExtract makes the masked part an object."
+    },
+    {
+      "name": "MaskByCurvature",
+      "what": "Masks meshes, SubDs or surfaces by how they bend (card SCULPT-AI-G): the parts that bulge out, the hollows, or the flat parts, measured against a radius of curvature in model units.",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs, surfaces or polysurfaces (selected before, or Id=)",
+        "Kind= and Radius= with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Kind",
+          "values": [
+            "Convex",
+            "Concave",
+            "Flat"
+          ],
+          "default": "Convex"
+        },
+        {
+          "name": "Radius",
+          "values": [
+            "number"
+          ],
+          "default": "none: the radius of curvature in model units"
+        },
+        {
+          "name": "Mode",
+          "values": [
+            "Replace",
+            "Add",
+            "Subtract",
+            "Intersect"
+          ],
+          "default": "Replace"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10"
+      ],
+      "select": "0",
+      "example": "MaskByCurvature Kind=Convex Radius=12",
+      "makes": "changes the selected objects: masked where they bulge out more tightly than a radius of 12 (a ball of radius 10: all of it)",
+      "notes": "Kind=Convex: where the surface bulges out with a radius under Radius (ridges, bumps, tips); Kind=Concave: where it is hollow with a radius under Radius (creases, dents); Kind=Flat: where it bends less than Radius every way. A smaller Radius asks for tighter bends, so fewer points. The bend is measured over each point and the two rings of points round it: a feature smaller than two edges of the object is not seen (Sculpt's Remesh finer first). sculpt op=probe what=curvature gives the numbers at a place before choosing Radius. A masked point is held (1; 0 is free): brushes leave it alone. Mode=Add joins the part to the mask there is, Subtract takes it away, Intersect keeps what both hold; Replace (the default) starts anew. The answer says what is masked now: points, percent of the area, the masked part's box (sculpt op=mask reads the same at any time). One undo step."
+    },
+    {
+      "name": "MaskByGroup",
+      "what": "Masks the faces of Polygroups groups on meshes or SubDs (card SCULPT-AI-G).",
+      "select_first": true,
+      "inputs": [
+        "meshes or SubDs with face groups (selected before, or Id=)",
+        "Group= with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Group",
+          "values": [
+            "number"
+          ],
+          "default": "none: a group's number (several: Group=2,5)"
+        },
+        {
+          "name": "Mode",
+          "values": [
+            "Replace",
+            "Add",
+            "Subtract",
+            "Intersect"
+          ],
+          "default": "Replace"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshBox 0,0,0 10,10,0 10",
+        "SelAll",
+        "Polygroups By=Angle Angle=30 Enter"
+      ],
+      "select": "0",
+      "example": "MaskByGroup Group=1",
+      "makes": "changes the selected objects: masked on the faces of group 1 (one side of the box)",
+      "notes": "The groups are the ones Polygroups made (by angle, by connection, from a selection). With no groups on the object, or none of the numbers given, it says which groups there are and changes nothing. A masked point is held (1; 0 is free): brushes leave it alone. Mode=Add joins the part to the mask there is, Subtract takes it away, Intersect keeps what both hold; Replace (the default) starts anew. The answer says what is masked now: points, percent of the area, the masked part's box (sculpt op=mask reads the same at any time). One undo step."
+    },
+    {
+      "name": "MaskByNormal",
+      "what": "Masks the part of meshes, SubDs or surfaces that faces a direction, within an angle (card SCULPT-AI-G): everything facing up, the front, the underside.",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs, surfaces or polysurfaces (selected before, or Id=)",
+        "Direction= and Angle= with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Direction",
+          "values": [
+            "vector"
+          ],
+          "default": "none: dx,dy,dz, or X, -X, Y, -Y, Z, -Z"
+        },
+        {
+          "name": "Angle",
+          "values": [
+            "number"
+          ],
+          "default": "45 (degrees)"
+        },
+        {
+          "name": "Mode",
+          "values": [
+            "Replace",
+            "Add",
+            "Subtract",
+            "Intersect"
+          ],
+          "default": "Replace"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10"
+      ],
+      "select": "0",
+      "example": "MaskByNormal Direction=0,0,1 Angle=30",
+      "makes": "changes the selected objects: masked where they face up within 30 degrees (on a ball 6.7% of the area)",
+      "notes": "Direction is where the surface looks (its outward normal), not where the points are: Direction=Z Angle=90 is everything facing up at all. On a ball the part within 30 degrees of +Z is (1 - cos 30) / 2 = 6.70% of the area; a mesh of 20 x 40 faces gives that to within 1%, because a point at the border is held by the share of its own patch that is inside. A masked point is held (1; 0 is free): brushes leave it alone. Mode=Add joins the part to the mask there is, Subtract takes it away, Intersect keeps what both hold; Replace (the default) starts anew. The answer says what is masked now: points, percent of the area, the masked part's box (sculpt op=mask reads the same at any time). One undo step."
+    },
+    {
+      "name": "MaskByRange",
+      "what": "Masks the part of meshes, SubDs or surfaces within a range (card SCULPT-AI-G): of heights along a world axis, or of distances from a point, a curve or a plane.",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs, surfaces or polysurfaces (selected before, or Id=)",
+        "what the range is along or from (Axis=, Point=, Curve= or Plane=) and From= / To= with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Axis",
+          "values": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "default": "none: the range is along this world axis"
+        },
+        {
+          "name": "Point",
+          "values": [
+            "point"
+          ],
+          "default": "none: the range is the distance from this point"
+        },
+        {
+          "name": "Curve",
+          "values": [
+            "number"
+          ],
+          "default": "none: the range is the distance from this curve (its id)"
+        },
+        {
+          "name": "Plane",
+          "values": [
+            "text"
+          ],
+          "default": "none: ox,oy,oz,nx,ny,nz; the range is the signed distance from this plane (positive on its normal's side)"
+        },
+        {
+          "name": "From",
+          "values": [
+            "number"
+          ],
+          "default": "none: open below"
+        },
+        {
+          "name": "To",
+          "values": [
+            "number"
+          ],
+          "default": "none: open above"
+        },
+        {
+          "name": "Mode",
+          "values": [
+            "Replace",
+            "Add",
+            "Subtract",
+            "Intersect"
+          ],
+          "default": "Replace"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10"
+      ],
+      "select": "0",
+      "example": "MaskByRange Axis=Z From=5",
+      "makes": "changes the selected objects: masked from the height 5 up (on a ball of radius 10 a quarter of the area)",
+      "notes": "One of Axis=, Point=, Curve=, Plane= and at least one of From=, To=, in model units: MaskByRange Axis=Z From=10 To=20 is a band of heights; Point=0,0,10 To=5 everything within 5 of that point; Curve=7 To=2 a strip 2 wide either side of curve 7 (a seam, a ridge line drawn first); Plane=0,0,5,0,0,1 From=0 everything above that plane. A masked point is held (1; 0 is free): brushes leave it alone. Mode=Add joins the part to the mask there is, Subtract takes it away, Intersect keeps what both hold; Replace (the default) starts anew. The answer says what is masked now: points, percent of the area, the masked part's box (sculpt op=mask reads the same at any time). One undo step."
+    },
+    {
+      "name": "MaskBySphere",
+      "what": "Masks the part of meshes, SubDs or surfaces inside a ball given by its centre and radius in model coordinates (card SCULPT-AI-G).",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs, surfaces or polysurfaces (selected before, or Id=)",
+        "Centre=x,y,z and Radius= with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Centre",
+          "values": [
+            "point"
+          ],
+          "default": "none: x,y,z"
+        },
+        {
+          "name": "Radius",
+          "values": [
+            "number"
+          ],
+          "default": "none: model units"
+        },
+        {
+          "name": "Mode",
+          "values": [
+            "Replace",
+            "Add",
+            "Subtract",
+            "Intersect"
+          ],
+          "default": "Replace"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10"
+      ],
+      "select": "0",
+      "example": "MaskBySphere Centre=0,0,10 Radius=5",
+      "makes": "changes the selected objects: masked within 5 of the point 0,0,10",
+      "notes": "The distance is straight through space, not along the surface (MaskByRange Point= To= is the same rule; MaskGrow moves a border along the surface). A masked point is held (1; 0 is free): brushes leave it alone. Mode=Add joins the part to the mask there is, Subtract takes it away, Intersect keeps what both hold; Replace (the default) starts anew. The answer says what is masked now: points, percent of the area, the masked part's box (sculpt op=mask reads the same at any time). One undo step."
     },
     {
       "name": "MaskClear",
@@ -27477,7 +27826,106 @@
       "select": "0",
       "example": "MaskClear",
       "makes": "nothing; says there is no mask to clear here (with a mask: changes the objects, mask removed)",
-      "notes": "With no mask on the objects it says 'No mask to clear.' and changes nothing. MaskByCavity makes a mask, MaskInvert flips it."
+      "notes": "With no mask on the objects it says 'No mask to clear.' and changes nothing. MaskByCavity and the MaskBy... rules make a mask, MaskInvert flips it. Id=3 (or Id=3,5) names the objects instead of the selection."
+    },
+    {
+      "name": "MaskExtract",
+      "what": "Makes the masked part of a mesh a new object with a thickness (card SCULPT-AI-G): a shell over the masked faces, closed by walls along its border. The mesh itself stays as it is.",
+      "select_first": true,
+      "inputs": [
+        "meshes with a mask (selected before, or Id=)",
+        "Thickness= with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Thickness",
+          "values": [
+            "number"
+          ],
+          "default": "none: model units; negative: inwards"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10",
+        "MaskByNormal Direction=0,0,1 Angle=40 Id=1"
+      ],
+      "select": "0",
+      "example": "MaskExtract Thickness=0.5",
+      "makes": "1 closed mesh",
+      "notes": "The faces whose corners are all masked (by a half or more) are taken; one layer lies on the surface, the other Thickness away along the normals (negative: inside), with walls between them along the border. The answer gives the new object's id, its faces and, when closed, its volume (about the masked area times the thickness). Meshes only: Sculpt's Remesh makes a mesh of a SubD or surface. An armour plate, a strap, a panel: mask where it goes, extract, then sculpt the new object by itself."
+    },
+    {
+      "name": "MaskFeather",
+      "what": "Softens the border of the mask of meshes, SubDs or surfaces over a width in model units (card SCULPT-AI-G): the mask goes from held to free gradually, so a brush fades out across the border instead of stopping at a line.",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs or surfaces with a mask (selected before, or Id=)",
+        "Width= with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Width",
+          "values": [
+            "number"
+          ],
+          "default": "none: model units"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10",
+        "MaskByRange Axis=Z From=0 Id=1"
+      ],
+      "select": "0",
+      "example": "MaskFeather Width=4",
+      "makes": "changes the selected objects: the mask's border a ramp 4 wide (a half at the old border, free 2 beyond it, held 2 inside)",
+      "notes": "The ramp is measured along the surface and centred on the border, so the masked share of the area stays the same. A width under two edges of the object cannot be shown by its points: the answer says so. MaskSharpen makes the border a line again where it was."
+    },
+    {
+      "name": "MaskGrow",
+      "what": "Grows the mask of meshes, SubDs or surfaces: its border moves outwards by a distance in model units, measured along the surface (card SCULPT-AI-G).",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs or surfaces with a mask (selected before, or Id=)",
+        "Distance= with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Distance",
+          "values": [
+            "number"
+          ],
+          "default": "none: model units"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10",
+        "MaskBySphere Centre=0,0,10 Radius=5 Id=1"
+      ],
+      "select": "0",
+      "example": "MaskGrow Distance=2",
+      "makes": "changes the selected objects: the mask's border 2 further out all round",
+      "notes": "MaskShrink moves it back in: grown and then shrunk by the same distance the mask is what it was (no point changes sides; the border points' values differ by a few thousandths). A soft border (MaskFeather) becomes a line at its half-way. The answer gives the masked share of the area before and after."
     },
     {
       "name": "MaskInvert",
@@ -27493,11 +27941,70 @@
       "select": "0",
       "example": "MaskInvert",
       "makes": "changes the selected objects: mask inverted",
-      "notes": "With no mask the whole object becomes masked (inverting nothing held). MaskClear removes the mask."
+      "notes": "With no mask the whole object becomes masked (inverting nothing held). MaskClear removes the mask. Id=3 (or Id=3,5) names the objects instead of the selection. The answer says what is masked now (points, percent of the area, the masked part's box). To work on everything but a part: mask the part by a rule (MaskByNormal, MaskByRange ...), then MaskInvert."
+    },
+    {
+      "name": "MaskSharpen",
+      "what": "Makes the mask's border on meshes, SubDs or surfaces a line again (card SCULPT-AI-G): every point becomes held or free by which side of the half-way line it is on.",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs or surfaces with a mask (selected before, or Id=)"
+      ],
+      "options": [
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10",
+        "MaskByRange Axis=Z From=0 Id=1",
+        "MaskFeather Width=4 Id=1"
+      ],
+      "select": "0",
+      "example": "MaskSharpen",
+      "makes": "changes the selected objects: the mask's border sharp again where its half-way line was",
+      "notes": "After MaskFeather, after strokes of the Mask brush (which paints soft edges), or after MaskByCavity: the border goes where the mask passes a half. Points next to the border keep a value between 0 and 1: the share of their own patch that is inside, which keeps the masked area right on a coarse object."
+    },
+    {
+      "name": "MaskShrink",
+      "what": "Shrinks the mask of meshes, SubDs or surfaces: its border moves inwards by a distance in model units, measured along the surface (card SCULPT-AI-G).",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs or surfaces with a mask (selected before, or Id=)",
+        "Distance= with the name, on one line; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Distance",
+          "values": [
+            "number"
+          ],
+          "default": "none: model units"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the selected meshes, SubDs and surfaces (several: Id=3,5)"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10",
+        "MaskByRange Axis=Z From=0 Id=1"
+      ],
+      "select": "0",
+      "example": "MaskShrink Distance=2",
+      "makes": "changes the selected objects: the mask's border 2 further in all round",
+      "notes": "A part narrower than twice the distance goes altogether. MaskGrow moves the border out again. The answer gives the masked share of the area before and after."
     },
     {
       "name": "Sculpt",
-      "what": "Sculpt mode: brushes (Clay, Inflate, Crease, Flatten, Move, Smooth, Pinch, SnakeHook, Twist, Mask) dragged on meshes, SubDs or surfaces, or run along typed points (Stroke=), with symmetry.",
+      "what": "Sculpt mode: brushes (Clay, Inflate, Crease, Flatten, Move, Smooth, Pinch, SnakeHook, Twist, Mask; for hard surfaces Trim, Polish, Line, Planar) dragged on meshes, SubDs or surfaces, or run along typed points (Stroke=), with symmetry.",
       "select_first": true,
       "inputs": [
         "meshes, SubDs, surfaces or polysurfaces (selected before, or select then Enter)",
@@ -27517,7 +28024,11 @@
             "Pinch",
             "SnakeHook",
             "Twist",
-            "Mask"
+            "Mask",
+            "Trim",
+            "Polish",
+            "Line",
+            "Planar"
           ],
           "default": "Clay (remembered)"
         },
@@ -27585,9 +28096,10 @@
           "name": "DynamicTopology",
           "values": [
             "On",
-            "Off"
+            "Off",
+            "All"
           ],
-          "default": "On"
+          "default": "On (SnakeHook only); All: Clay, Standard, Inflate, Crease, Trim and Line also add points where the faces are larger than the detail"
         },
         {
           "name": "RemeshResolution",
@@ -27617,7 +28129,152 @@
       "select": "0",
       "example": "Sculpt Brush=Inflate Radius=3 Symmetry=Off Stroke=0,0,10;3,0,9 Enter",
       "makes": "changes the mesh in place: swollen along the stroke (same id)",
-      "notes": "Each Stroke= is one brush stroke along the points, seen from above; StrokeView=dx,dy,dz before it looks another way (0,1,0 from the front). Set Symmetry each time (X is the default and mirrors the stroke). Change Brush= between strokes in one line. An AI gets a cleaner form from commands where they fit: SubD with push_face / MoveFace / Bevel and Crease for organic forms, SoftEditSrf / SoftEditCrv for a soft pull at a point, CageEdit for a bulk bend, Smooth or MeshSmooth to relax, OffsetMesh or ShrinkWrap for thickness, VoxelRemesh to even a mesh. SubD keeps its smooth limit surface after sculpting."
+      "notes": "Each Stroke= is one brush stroke along the points, seen from above; StrokeView=dx,dy,dz before it looks another way (0,1,0 from the front). Set Symmetry each time (X is the default and mirrors the stroke). Change Brush= between strokes in one line. An AI gets a cleaner form from commands where they fit: SubD with push_face / MoveFace / Bevel and Crease for organic forms, SoftEditSrf / SoftEditCrv for a soft pull at a point, CageEdit for a bulk bend, Smooth or MeshSmooth to relax, OffsetMesh or ShrinkWrap for thickness, VoxelRemesh to even a mesh. SubD keeps its smooth limit surface after sculpting. Remesh inside Sculpt (RemeshResolution=N Remesh: an even closed mesh of triangles, about an Nth of the object's size each) keeps the object what it was: the same id, name, colour, layer and groups; only its geometry is the new mesh (a SubD or a surface becomes a mesh), and Undo inside Sculpt takes it back. The order of work, each brush and how to measure: get_guide topic=sculpt. In the window one view fills the area as the sculpting begins (the active view when it shows faces, else Perspective) and stays so afterwards; naming another view (a screenshot, a click) brings the four back."
+    },
+    {
+      "name": "SculptCut",
+      "what": "Cuts a mesh through with a plane, or with the surface a curve makes when drawn out along a direction; one side is kept and the cut is closed with faces (card SCULPT-AI-H). A flat face, a slot, a silhouette cut out of a block, in model coordinates.",
+      "select_first": true,
+      "inputs": [
+        "one mesh (selected before, or Id=)",
+        "the cutting surface with the name, on one line: Plane=ox,oy,oz;nx,ny,nz or Curve=<a curve's id>; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Plane",
+          "values": [
+            "ox,oy,oz;nx,ny,nz"
+          ],
+          "default": "none: a point on the plane and its normal"
+        },
+        {
+          "name": "Curve",
+          "values": [
+            "number"
+          ],
+          "default": "none: a curve's id; the cutting surface is the curve drawn out both ways along Direction="
+        },
+        {
+          "name": "Direction",
+          "values": [
+            "x,y,z"
+          ],
+          "default": "the normal of the curve's own plane (a straight curve, or one not in a plane, needs it)"
+        },
+        {
+          "name": "Keep",
+          "values": [
+            "Below",
+            "Above",
+            "Inside",
+            "Outside",
+            "Left",
+            "Right",
+            "x,y,z"
+          ],
+          "default": "a plane: Below (what the normal points away from). A closed curve: Inside or Outside, an open one: Left or Right, to be said. Any cut: a point x,y,z on the side to keep"
+        },
+        {
+          "name": "Cap",
+          "values": [
+            "Yes",
+            "No"
+          ],
+          "default": "Yes: the cut is closed with faces"
+        },
+        {
+          "name": "Tolerance",
+          "values": [
+            "number"
+          ],
+          "default": "a thousandth of the mesh's size: how far the cut line may lie from a curve's surface"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the one selected mesh"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10"
+      ],
+      "select": "0",
+      "example": "SculptCut Plane=0,0,6;0,0,1",
+      "makes": "changes the selected objects: what is above z = 6 is gone and the cut is closed, one undo step",
+      "notes": "The object keeps its id; one undo step. A plane cuts exactly: the faces are cut where they meet it, nothing is left on the other side, and the closing faces lie in the plane (a hole in the section stays a hole: a ring cut flat is closed with a band). A curve is drawn out both ways along Direction= without end (an open curve's two ends are carried on straight): the faces are first made finer where the curve crosses them, so a small circle inside one large face is cut out too, until the cut line lies within Tolerance= of the curve's surface; the curve's corners (a turn over 15 degrees) become points of the mesh, so a rectangle is cut with sharp corners; the closing faces are the wall along the curve (right round a closed curve). Left and Right are of the curve as it runs, seen with Direction= pointing at the eye (in the Top view with Direction=0,0,1: the left of the way the curve runs); a point (Keep=x,y,z) says the side without that question. The answer: faces and points before and after, the cut line (closed loops, open runs, its length, how far from the curve's surface), the closing faces and their area, the volume before and after with the share cut off when the mesh is closed (else the areas, and whether it is open), the box now. Refused with the reason, nothing changed: the cut does not reach the object, or would leave nothing; a curve with no side said. An open mesh is cut the same, but a cut line that ends on the mesh's own border is not closed (said). Meshes only: Sculpt's Remesh makes a mesh of a SubD or a surface; solids are cut with BooleanDifference, Trim or WireCut. Trim (the brush, SculptStroke Brush=Trim) cuts flat only under the brush and adds no faces; SculptCut cuts the whole object through."
+    },
+    {
+      "name": "SculptLevels",
+      "what": "A mesh's subdivision levels for sculpting (card SCULPT-AI-F): the masses on a coarse level, the details on a fine one. Each level keeps only what was sculpted on it, so a change on a low level carries the detail of the levels above along.",
+      "select_first": true,
+      "inputs": [
+        "one mesh (selected before, or Id=)",
+        "the action with the name, on one line: Add, Level=n, DeleteHigher, DeleteLower, Reset or List; it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Level",
+          "values": [
+            "number"
+          ],
+          "default": "none: Level=n shows level n (0 is the coarsest)"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the one selected mesh"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=8 AroundFaces=12 0,0,0 10"
+      ],
+      "select": "0",
+      "example": "SculptLevels Add",
+      "makes": "changes the selected objects: the mesh becomes level 0 and its subdivision (level 1) is shown, one undo step",
+      "notes": "Add subdivides the highest level once more and shows it (the first Add makes the mesh as it is level 0; Loop's rule on a mesh of triangles, Catmull and Clark's on any other; a coarse mesh shrinks as it is smoothed: the answer gives the volume before and after). Level=n shows level n: sculpt the masses at a low level with big brushes, go up for the smaller forms; coming back up, the detail sits where it was relative to the changed surface. Nothing hooks into the brushes: what any command moved on the mesh since, its faces kept (sculpt strokes, Sculpt), is taken up at the next SculptLevels or SculptLayer command, into the level shown or the current layer; sculpt op=levels reads how many points are waiting and where they will go. DeleteHigher drops the levels above the one shown; DeleteLower makes the one shown level 0. A command that changes the faces (Sculpt's Remesh, dynamic topology, an edit of the mesh) leaves the levels unusable: the commands then refuse and say so, and Reset drops levels and layers and keeps the mesh as shown. Every action is one undo step and answers what it did to the form: points and faces, how many points moved and how far, the volume. Meshes only (a SubD is its own coarse cage). Saved in the 3dm; another program reads the mesh of the level shown. Moving, turning or evenly scaling the object carries the levels along; an uneven scale or a mirror drops them."
+    },
+    {
+      "name": "SculptLayer",
+      "what": "Sculpt layers of a mesh (card SCULPT-AI-F): what is sculpted while a layer is the current one is kept in it, and its strength turns that up or down, or its switch takes it away and brings it back, without sculpting again.",
+      "select_first": true,
+      "inputs": [
+        "one mesh (selected before, or Id=)",
+        "the action with the name, on one line: New, Strength=x, On, Off, Merge, Delete, Current or List, with Name= for the layer meant (no Name=: the current layer); it runs at once"
+      ],
+      "options": [
+        {
+          "name": "Name",
+          "values": [
+            "text"
+          ],
+          "default": "the current layer (New without a name: Layer1, Layer2 ...)"
+        },
+        {
+          "name": "Strength",
+          "values": [
+            "number"
+          ],
+          "default": "none: Strength=x sets the layer's strength (1 as sculpted, 0 none of it, 0.5 exactly half, over 1 or below 0 allowed)"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "number"
+          ],
+          "default": "the one selected mesh"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=8 AroundFaces=12 0,0,0 10"
+      ],
+      "select": "0",
+      "example": "SculptLayer New Name=detail",
+      "makes": "changes the selected objects: the mesh carries a layer named detail, the current one; its form is the same, one undo step",
+      "notes": "New makes a layer on the level shown and makes it the current one: strokes made from now on (at that level) are kept in it. Strength=0.5 Name=detail shows half of what the layer holds, Off none of it, On all of it again: the form moves by exactly that share, and the answer says how many points moved and how far. Merge makes the layer part of its level as it shows now; Delete drops it with what it holds; Current Name=x makes another layer the one strokes go to, Current alone sends them to the level itself. A layer belongs to the level it was made on; strokes made while another level is shown go to that level, not to the layer. A stroke made while the layer's strength is 0.5 is kept twice as strong, so that it shows as made. Without levels the mesh as it is is level 0 (SculptLevels adds finer ones). sculpt op=layers reads the layers: name, level, strength, on or off, points moved, largest move. Layers are refused once the mesh's faces were changed (Remesh, dynamic topology): see SculptLevels Reset."
     },
     {
       "name": "SculptSubdividePatch",
@@ -27643,6 +28300,27 @@
             "Auto"
           ],
           "default": "Auto (the radius / 6)"
+        },
+        {
+          "name": "Symmetry",
+          "values": [
+            "Off",
+            "X",
+            "Y",
+            "Z",
+            "XY",
+            "XYZ"
+          ],
+          "default": "X (shared with Sculpt, remembered): the mirrored place is refined too; Off for the clicked place only"
+        },
+        {
+          "name": "SymmetryFrame",
+          "values": [
+            "World",
+            "CPlane",
+            "Object"
+          ],
+          "default": "World (shared with Sculpt, remembered)"
         }
       ],
       "setup": [
@@ -27662,6 +28340,196 @@
       ],
       "makes": "changes the selected objects: denser within 4 of the click",
       "notes": "The click must land on the object (send_input click=[x,y,z] at a point of its surface, here the sphere's top). Radius is in model units, so give it per model: 4 in a 10-unit-radius sphere, whatever the units. Without a click before Enter it is cancelled: nothing was drawn. For an even denser mesh everywhere use MeshRefine / VoxelRemesh, for SubD Subdivide."
+    },
+    {
+      "name": "SculptStroke",
+      "what": "One brush stroke at points given in model coordinates, by an amount in model units, with a measured report of what it did (card SCULPT-AI-A). For an AI: Sculpt's brushes without a view or a mouse.",
+      "select_first": true,
+      "inputs": [
+        "meshes, SubDs or surfaces (selected before, or Id=)",
+        "the options as Name=Value, Points= among them; it runs when they are given (Enter when typed one by one)"
+      ],
+      "options": [
+        {
+          "name": "Points",
+          "values": [
+            "x,y,z;x,y,z;..."
+          ],
+          "default": "none: required; one point is one dab, more a stroke through them"
+        },
+        {
+          "name": "Brush",
+          "values": [
+            "Clay",
+            "Standard",
+            "Inflate",
+            "Crease",
+            "Flatten",
+            "Move",
+            "Smooth",
+            "Pinch",
+            "SnakeHook",
+            "Twist",
+            "Mask",
+            "Trim",
+            "Polish",
+            "Line",
+            "Planar"
+          ],
+          "default": "Clay"
+        },
+        {
+          "name": "Radius",
+          "values": [
+            "number"
+          ],
+          "default": "the Sculpt panel's radius (read, not changed), else a tenth of the object's size"
+        },
+        {
+          "name": "Depth",
+          "values": [
+            "number"
+          ],
+          "default": "none; Clay, Standard, Inflate, Crease: how far the stroke's middle goes along the normal, in model units (+ out, - in); the strength is found for it. Line: the groove's depth (- in; + a ridge), required. Trim, Planar: how far the stroke's plane lies from the surface under the first point (- under it; Trim's default: 0.2 of the radius under)"
+        },
+        {
+          "name": "By",
+          "values": [
+            "dx,dy,dz"
+          ],
+          "default": "none; Move, SnakeHook: how far the place taken hold of goes"
+        },
+        {
+          "name": "Strength",
+          "values": [
+            "number"
+          ],
+          "default": "50 when neither Depth nor By is given (Sculpt's own strength, no units)"
+        },
+        {
+          "name": "On",
+          "values": [
+            "Surface",
+            "Space"
+          ],
+          "default": "Surface: the points are brought onto the object and the stroke runs along it; Space: straight between the points as given"
+        },
+        {
+          "name": "Falloff",
+          "values": [
+            "Brush",
+            "Smooth",
+            "Linear",
+            "Sharp",
+            "Flat"
+          ],
+          "default": "Brush (the brush's own)"
+        },
+        {
+          "name": "Invert",
+          "values": [
+            "Yes",
+            "No"
+          ],
+          "default": "No (with Depth the sign says the direction)"
+        },
+        {
+          "name": "Symmetry",
+          "values": [
+            "Off",
+            "X",
+            "Y",
+            "Z",
+            "XY",
+            "XZ",
+            "YZ",
+            "XYZ"
+          ],
+          "default": "Off"
+        },
+        {
+          "name": "SymmetryFrame",
+          "values": [
+            "World",
+            "CPlane",
+            "Object"
+          ],
+          "default": "World"
+        },
+        {
+          "name": "Spacing",
+          "values": [
+            "number"
+          ],
+          "default": "0.15 (of the radius, between dabs)"
+        },
+        {
+          "name": "DynamicTopology",
+          "values": [
+            "Yes",
+            "No"
+          ],
+          "default": "SnakeHook: Yes (a mesh gets points as it is pulled). Line: Yes (a mesh's faces are cut to the groove's line and rims). Clay, Standard, Inflate, Crease, Trim: only when DynamicTopology=Yes is given: the faces under the brush are first cut down to Detail"
+        },
+        {
+          "name": "Detail",
+          "values": [
+            "number",
+            "Auto"
+          ],
+          "default": "Auto (a fifth of the radius, or the faces' own size when they are finer); a number: the side length aimed at, in model units"
+        },
+        {
+          "name": "Width",
+          "values": [
+            "number"
+          ],
+          "default": "none; Line: the groove's width from rim to rim, in model units (else twice Radius=)"
+        },
+        {
+          "name": "Plane",
+          "values": [
+            "ox,oy,oz;nx,ny,nz"
+          ],
+          "default": "none; Trim, Planar: the plane itself, a point on it and its normal (not with Depth=)"
+        },
+        {
+          "name": "Normal",
+          "values": [
+            "nx,ny,nz"
+          ],
+          "default": "none; Polish: the face's direction (else fitted to the part under the stroke that faces one way)"
+        },
+        {
+          "name": "Angle",
+          "values": [
+            "number"
+          ],
+          "default": "35; Polish: points whose normal is within this many degrees of the face's direction belong to the face"
+        },
+        {
+          "name": "Dry",
+          "values": [
+            "Yes",
+            "No"
+          ],
+          "default": "No; Yes changes nothing and gives the same report"
+        },
+        {
+          "name": "Id",
+          "values": [
+            "id,id,..."
+          ],
+          "default": "the selection"
+        }
+      ],
+      "setup": [
+        "MeshSphere VerticalFaces=20 AroundFaces=40 0,0,0 10"
+      ],
+      "select": "0",
+      "example": "SculptStroke Brush=Clay Radius=3 Depth=0.5 Points=0,0,10;4,0,9.2",
+      "makes": "changes the selected objects: raised 0.5 along the stroke, one undo step",
+      "notes": "Nothing is remembered: every option starts from its default each time, and the Sculpt panel's settings are not changed. The answer is the report: how far the surface went along its normals as they were (signed: + out, - in; at the stroke's middle, the most, the mean), the volume before and after for a closed object (else why not), how the box changed, where, and notes (nothing within the radius at a point, too few points under the brush with the SculptSubdividePatch line to run first, a depth not reached and why, a mask in the way). Dry=Yes first to see what a stroke would do. Through MCP the sculpt tool runs this and adds the report as JSON. Hard surfaces (card SCULPT-AI-H), each against one plane or line for the whole stroke: Trim cuts away what stands above a plane and leaves the rest (SculptStroke Brush=Trim Radius=3 Plane=0,0,9;0,0,1 Points=0,0,10: nothing within the radius is above z = 9 afterwards; without Plane=, the plane of the surface under the first point, Depth= under it); Planar presses both sides onto the plane; Polish fits one flat face to the part under the stroke that faces one way (Normal= gives the direction) and slides the face's border points along the neighbouring face, so two polished faces meet in a sharp edge at the angle of their two directions; Line makes a V groove of Depth= and Width= along the points, sharp at the bottom and at both rims (on a mesh the faces are cut exactly at the line and the rims, so the numbers hold on any mesh: Depth=-0.3 Width=0.2 gives 0.3 and 0.2; on a SubD or surface only the control points there are move, and a note says so). The report then has the plane and how far the surface under the stroke lies from it now (highest, lowest), the groove as made (depth, width, points on its line and rims), and the sharpest turn under the stroke: the angle between the faces there, in degrees, and the largest fillet radius that would fit (0 turn: flat; a hard edge shows as its angle, made within one face's width). Too few points under the brush: instead of SculptSubdividePatch first, DynamicTopology=Yes lets the stroke itself cut the faces under it down to Detail= (model units) and says how many points it added and the side length before and after."
     },
     {
       "name": "Endobjectsnap",
@@ -37611,6 +38479,15 @@
           "default": "ClosestPoint"
         },
         {
+          "name": "Remesh",
+          "values": [
+            "Auto",
+            "Yes",
+            "No"
+          ],
+          "default": "Auto (not remembered: a mesh of triangles that starts far from the target is made of even triangles again on the way; Yes: a near one or one of quads too; No: every face kept, only points moved)"
+        },
+        {
           "name": "Fair",
           "values": [
             "0-1"
@@ -37661,7 +38538,7 @@
         "Enter"
       ],
       "makes": "changes the SubD in place: its points on the sphere (same id)",
-      "notes": "Used to wrap a clean SubD cage onto a scan or a sculpt (retopology by hand). The answer gives the creased edges before and after. KeepMirror keeps a reflected SubD symmetric."
+      "notes": "Used to wrap a clean SubD cage onto a scan or a sculpt (retopology by hand). The answer gives the creased edges before and after. KeepMirror keeps a reflected SubD symmetric. Bring a mesh near its target before projecting it (the big form first: Sculpt's large brushes, or scaled to the target's size; get_guide topic=sculpt_from_reference); a ball is not projected straight onto a bust. A mesh that is still far (95 of 100 of its points more than two of its edges away) is not refused: it is let down onto the target in steps along its own normals, and with Remesh=Auto made of even triangles again on the way, and the answer says that it started far, the steps, the faces before and after, how many are more than six times as long as wide, and that it is better brought near first; faces can still come out stretched or folded where the target turns sharply. The mesh keeps its id but not its faces; Remesh=No keeps them. A mesh that could not be projected is said with the reason, and the objects are selected again."
     },
     {
       "name": "RadiateFind",
@@ -39836,7 +40713,7 @@
         "HoldEdge: a point near an outer edge, or near a line of the coarse net inside, holds that section of it, again lets it go (WholeEdge=Yes: all of it)",
         "Hole: a point in a face",
         "Cut: a point on an edge between two faces",
-        "Bridge: a point on each section (a coarse face's side) to join on one open edge, then on the other, then Enter; a hole is taken whole and the second one bridges at once",
+        "Bridge: a point on each section (a coarse face's side) to join on one open edge, then on the other, then Enter (or MakeBridge); a hole is taken whole and the second one bridges at once. The answer says how many rows were made: BridgeSegments=N and FlipBridge change them and the way round",
         "Attach: a point on the cloth's edge, then an edge of another object (send_input part=)"
        ],
        "default": "Anchor"
@@ -39912,6 +40789,21 @@
        "default": "No (remembered; only with Tool=HoldEdge or Bridge)"
       },
       {
+       "name": "BridgeSegments",
+       "values": [
+        "0: as many rows of faces across the bridge's gap as keep its faces about square (1 to 8)",
+        "1 to 16: that many rows; given right after a bridge is made it changes that bridge (while it is the last change)"
+       ],
+       "default": "0 (only with Tool=Bridge; not remembered between runs)"
+      },
+      {
+       "name": "FlipBridge",
+       "values": [
+        "typed alone, with sections picked on both edges: they will be joined the other way round (first end to last end); typed right after a bridge of two open edges: that bridge is made again the other way round. Two edges of one cloth join one way round only: it is taken by itself and FlipBridge says so"
+       ],
+       "default": "the way round in which the two edges' points lie nearest (only with Tool=Bridge)"
+      },
+      {
        "name": "HoldRims",
        "values": [
         "Yes: a tube's or a cylinder's round rims held all along",
@@ -39983,7 +40875,7 @@
       "Enter"
      ],
      "makes": "1 SubD (named Membrane; the mesh is hidden)",
-     "notes": "The cloth is drawn together from the coarse object's own shape, so lift the coarse object's points first (a saddle: two opposite corners of the mesh up) or, with the mouse, drag the anchors. To lift anchors without the mouse use the node gen.membrane: its Anchors are the points where the cloth is held. A tent: anchors in the middle high, corners low. Tubes and branches: two sheets, a Hole in each, then Tool=Bridge with a point on each rim. It keeps its anchors and settings: run Membrane with the result selected to go on from them, replaced in one undo step. Commands that would reshape it by hand (PointsOn, Split ...) ask first: answer Convert to make it plain geometry."
+     "notes": "The cloth is drawn together from the coarse object's own shape, so lift the coarse object's points first (a saddle: two opposite corners of the mesh up) or, with the mouse, drag the anchors. To lift anchors without the mouse use the node gen.membrane: its Anchors are the points where the cloth is held. A tent: anchors in the middle high, corners low. Tubes and branches: two sheets, a Hole in each, then Tool=Bridge with a point on each rim. It keeps its anchors and settings: run Membrane with the result selected to go on from them, replaced in one undo step. Commands that would reshape it by hand (PointsOn, Split ...) ask first: answer Convert to make it plain geometry. A membrane edited as a SubD (points moved, whole grid cells of faces deleted, mirrored and stitched) and given to Membrane again keeps its faces as they are, on the grid it was made on (the same ResultDensity and Density), and says so. It is not drawn together once more: in that run Elasticity and EdgeTightness start at 0 and it keeps exactly the shape it was given; give Elasticity=40 (or any other) in that run to draw it together from there. The SubD Bridge on a membrane makes its bridge a whole number of grid cells long (2 faces long with ResultDensity=2, where Segments=1 was asked) and says so, so the grid stays; pick whole cell sides (with ResultDensity=2: two edges side by side that make one side of a cell). Where an edit left faces that no longer make up whole cells of that grid (one face deleted on its own, edges bridged that straddle two cells), the faces are still kept but the net itself is the grid, finer than before (ResultDensity=1 and a Density that keeps the cloth as fine as it was), and the answer says that too. To join two edges of a membrane its own Tool=Bridge is the direct way: it works on the grid's sections, with BridgeSegments and FlipBridge. Set ResultDensity in that run to divide the faces. Scaled one way (Scale1D, ScaleNU) it stays a membrane that opens again. With a Thickness the two sides stay clear of each other at a tip too (an anchor drawn up to a point, a leaning one as well): there the sides part along the direction that faces all the faces round the tip, by up to twice the half thickness. The SubD made with a Thickness has a wall between two sharp edges, as the tool shows it: its corners reach their anchors and each side's rim runs as the rim does without a thickness (check mesh_health: a closed solid)."
     },
     {
       "name": "EqualDistance",

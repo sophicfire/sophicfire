@@ -130,7 +130,7 @@ def run_example(e):
 
 try:
     call("run_command", command="Units Scale=No Millimeters")
-    t, e = call("describe_tool", name="intent")
+    t, e = call("describe_tool", name="intent", full=True)
     check(not e and '"op": "design"' in t and "A vague brief" in t, "describe_tool intent lists op=design", t[:300])
 
     clear()

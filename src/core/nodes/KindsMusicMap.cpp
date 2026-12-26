@@ -26,6 +26,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <cstdio>
 #include <map>
 #include <set>
 #include <sstream>
@@ -38,6 +39,7 @@
 #include "core/Tr.h"
 #include "core/nodes/Attributes.h"
 #include "core/nodes/KindsCommon.h"
+#include "core/nodes/ModelContent.h"
 
 #ifndef QT_TRANSLATE_NOOP
 #define QT_TRANSLATE_NOOP(scope, text) text
@@ -541,6 +543,9 @@ NodeKind solidVoidKind()
                 in("Thickness", Type::Number, num(300))};
     k.outputs = {out("Wall", Type::Geometry), listOut("Openings", Type::Geometry), listOut("Solids", Type::Geometry), out("Count", Type::Integer),
                  listOut("Starts", Type::Number), listOut("Lengths", Type::Number)};
+    // 2026-12-23: the wall is the result; the openings' outlines and the blocks lie in it. They are set aside: given
+    // downstream and baked when asked for by name (out=Openings), not drawn or baked with the wall.
+    k.outputs[1].aside = k.outputs[2].aside = true;
     k.run = [](RunArgs& a, std::string& error) {
         Events e;
         if (!readEvents(a.in[0], e, error)) return false;
@@ -555,10 +560,15 @@ NodeKind solidVoidKind()
         s.mullion = number(a.in[8]);
         s.merge = yes(a.in[9]);
         if (!positive(s.beatLength, "Beat Length", error) || !positive(band, "Band Height", error) || !positive(opening, "Opening", error) ||
-            !positive(step, "Pitch Step", error) || !notNegative(s.mullion, "Mullion", error) || !positive(margin, "Margin", error) ||
+            !positive(step, "Pitch Step", error) || !notNegative(s.mullion, "Mullion", error) || !notNegative(margin, "Margin", error) ||
             !notNegative(thick, "Thickness", error))
             return false;
         if (opening > 1) return error = tr("Opening is the share of a band an opening takes, above 0 and at most 1."), false;
+        // 2026-12-23: Margin 0 is a wall exactly as long as the piece and as high as its bands (to stand on a mass's
+        // face). An opening on its very edge (a rest at the start or the end) is a notch in the outline.
+        const bool flush = margin < 1e-9;
+        if (flush && opening > 1 - 1e-9)
+            return error = tr("Margin 0 needs an Opening under 1: an opening as high as its band would cut the wall's top or bottom edge."), false;
         if (rows == "pitch" && s.restsAreVoid)
             return error = tr("Rows pitch places notes by their pitch: use it with Voids notes (a rest has no pitch)."), false;
         // Rows: each voice (part, or the one band) a band, the first at the top; by pitch: one band a semitone step.
@@ -593,6 +603,12 @@ NodeKind solidVoidKind()
         for (const mm::Ev& v : e.ev) end = std::max(end, v.start + v.duration);
         const std::vector<mm::Opening> ops = mm::openings(e.ev, rowOf, s);
         std::vector<std::unique_ptr<ON_Curve>> holes;
+        const double wallLength = end * s.beatLength, edge = 1e-6 * std::max(1.0, wallLength);
+        struct Notch {
+            double x, y0, y1;  // how far in it reaches, and its bottom and top
+        };
+        std::vector<Notch> notchLeft, notchRight;
+        int spanning = 0;
         for (const mm::Opening& o : ops) {
             const auto [y0, y1] = openingY(o.row);
             const mm::Ev& first = e.ev[o.events.front()];
@@ -600,14 +616,52 @@ NodeKind solidVoidKind()
             fields.push_back({"row", Value::integer(o.row)});
             fields.push_back({"length", Value::number(o.length)});
             fields.push_back({"events", Value::integer((long long)o.events.size())});
-            holes.push_back(rectOf(pl, o.x0, o.x1, y0 + margin, y1 + margin));
-            a.out[1].push_back(tagged(std::unique_ptr<ON_Geometry>(holes.back()->Duplicate()), fields));
+            auto rect = rectOf(pl, o.x0, o.x1, y0 + margin, y1 + margin);
+            a.out[1].push_back(tagged(std::unique_ptr<ON_Geometry>(rect->Duplicate()), fields));
             a.out[4].push_back(Value::number(o.start));
             a.out[5].push_back(Value::number(o.length));
+            const bool atLeft = flush && o.x0 <= edge, atRight = flush && o.x1 >= wallLength - edge;
+            if (atLeft && atRight) ++spanning;
+            else if (atLeft) notchLeft.push_back({o.x1, y0, y1});
+            else if (atRight) notchRight.push_back({o.x0, y0, y1});
+            else holes.push_back(std::move(rect));
+        }
+        if (spanning) a.warnings.push_back(tr("%1 openings run the wall's whole length and were left out of it (Margin 0).", (long long)spanning));
+        // 2026-12-23: openings too small for the wall read as perforation, not as a rhythm (BWV 846 whole at a beat 1000:
+        // 250 wide on 128 m). Said, with what changes it; nothing is changed.
+        {
+            double least = 1e300;
+            for (const mm::Opening& o : ops) least = std::min(least, o.x1 - o.x0);
+            auto whole = [](double v) {
+                char buf[32];
+                std::snprintf(buf, sizeof buf, "%.0f", v);
+                return std::string(buf);
+            };
+            if (!ops.empty() && least > 0 && least * 150 < wallLength)
+                a.warnings.push_back(tr("The smallest openings are %1 wide on a wall %2 long (1/%3 of it): from where the whole wall is seen they read as "
+                                        "perforation. Fewer bars (music.events Bar From, Bar To) or a larger Beat Length make them windows.",
+                                        whole(least), whole(wallLength), (long long)std::llround(wallLength / least)));
         }
         a.out[3].push_back(Value::integer((long long)ops.size()));
         // The wall: its outline round everything, the openings as holes; Thickness out of the plane (behind it).
-        auto outline = rectOf(pl, -margin, end * s.beatLength + margin, 0, contentH + 2 * margin);
+        std::unique_ptr<ON_Curve> outline;
+        if (notchLeft.empty() && notchRight.empty()) outline = rectOf(pl, -margin, wallLength + margin, 0, contentH + 2 * margin);
+        else {
+            // Up the right edge and down the left, stepping in round each notch.
+            std::sort(notchRight.begin(), notchRight.end(), [](const Notch& p, const Notch& q) { return p.y0 < q.y0; });
+            std::sort(notchLeft.begin(), notchLeft.end(), [](const Notch& p, const Notch& q) { return p.y0 > q.y0; });
+            ON_Polyline p;
+            p.Append(pl.PointAt(0, 0));
+            p.Append(pl.PointAt(wallLength, 0));
+            for (const Notch& k : notchRight)
+                for (const auto& [x, y] : {std::pair{wallLength, k.y0}, std::pair{k.x, k.y0}, std::pair{k.x, k.y1}, std::pair{wallLength, k.y1}}) p.Append(pl.PointAt(x, y));
+            p.Append(pl.PointAt(wallLength, contentH));
+            p.Append(pl.PointAt(0, contentH));
+            for (const Notch& k : notchLeft)
+                for (const auto& [x, y] : {std::pair{0.0, k.y1}, std::pair{k.x, k.y1}, std::pair{k.x, k.y0}, std::pair{0.0, k.y0}}) p.Append(pl.PointAt(x, y));
+            p.Append(pl.PointAt(0, 0));
+            outline = std::make_unique<ON_PolylineCurve>(p);
+        }
         std::vector<const ON_Curve*> curves{outline.get()};
         for (const auto& h : holes) curves.push_back(h.get());
         const double tol = tolerance(a.ctx);
@@ -666,6 +720,7 @@ NodeKind densityKind()
                 in("Depth", Type::Number, num(200))};
     k.outputs = {listOut("Members", Type::Geometry), listOut("Windows", Type::Geometry), listOut("Spacing", Type::Number), listOut("Density", Type::Number),
                  out("Count", Type::Integer)};
+    k.outputs[1].aside = true;  // 2026-12-23: the windows' outlines lie behind the members; baked by name only
     k.run = [](RunArgs& a, std::string& error) {
         Events e;
         if (!readEvents(a.in[0], e, error)) return false;
@@ -734,6 +789,7 @@ NodeKind pitchKind()
                 in("Gap", Type::Number, num(0)),
                 pick(in("Chords", Type::Text, text("all")), {"all", "highest", "lowest"})};
     k.outputs = {listOut("Masses", Type::Geometry), listOut("Sizes", Type::Number), listOut("Tops", Type::Point), out("Count", Type::Integer)};
+    k.outputs[2].aside = true;  // 2026-12-23: the tops are points on the masses; baked by name only
     k.run = [](RunArgs& a, std::string& error) {
         Events e;
         if (!readEvents(a.in[0], e, error)) return false;
@@ -1113,26 +1169,34 @@ NodeKind formKind()
                 in("Width", Type::Number, num(6000)),
                 in("Height", Type::Number, num(4000)),
                 in("Gap", Type::Number, num(1000)),
-                multiline(in("Shape", Type::Text, text("entrance 0.6 0.6\ndevelopment 1 1\nclimax 1.4 2\nreturn 0.8 0.7")))};
+                multiline(in("Shape", Type::Text, text("entrance 0.6 0.6\ndevelopment 1 1\nclimax 1.4 2\nreturn 0.8 0.7"))),
+                pick(in("Size By", Type::Text, text("auto")), {"auto", "intensity", "role"})};
     k.outputs = {listOut("Zones", Type::Geometry), listOut("Masses", Type::Geometry), listOut("Roles", Type::Text), listOut("Labels", Type::Text),
-                 out("Path", Type::Geometry), out("Count", Type::Integer)};
+                 out("Path", Type::Geometry), out("Count", Type::Integer), listOut("Intensity", Type::Number), out("Report", Type::Text)};
+    // 2026-12-23: the masses are the result; the zones are their footprints and the path their centre line: set aside
+    // (given downstream, baked by name: out=Zones).
+    k.outputs[0].aside = k.outputs[4].aside = true;
     k.run = [](RunArgs& a, std::string& error) {
         std::vector<mm::Section> secs;
         if (!readSections(a.in[0], secs, error)) return false;
         if (secs.size() > 10000) return error = tr("%1 sections are too many.", (long long)secs.size()), false;
-        // Intensity from the events: notes a beat in each section.
+        // 2026-12-23: the intensities not given, from the events (notes a beat, loudness, register, texture: the measures
+        // that differ between the sections).
         if (!a.in[1].empty() && !a.in[1][0].empty()) {
             Events e;
             if (!readEvents(a.in[1], e, error)) return false;
-            for (mm::Section& s : secs) {
-                if (s.intensity >= 0) continue;
-                int notes = 0;
-                for (const mm::Ev& v : e.ev)
-                    if (!v.rest() && v.start >= s.start - 1e-7 && v.start < s.start + s.length - 1e-7) ++notes;
-                s.intensity = notes / s.length;
-            }
+            mm::fillIntensities(e.ev, secs);
         }
-        mm::assignRoles(secs);
+        std::string climax;
+        mm::assignRoles(secs, &climax);
+        // 2026-12-23: what sizes a zone. By intensity (when every section's is known) sections of the same music come out
+        // the same size and the most intense the largest, between the smallest and the largest factors Shape holds; by
+        // role each takes its role's factors, as before.
+        const std::string sizeBy = a.in.size() > 9 && !a.in[9].empty() ? lowerWord(a.in[9]) : std::string("auto");
+        if (sizeBy != "auto" && sizeBy != "intensity" && sizeBy != "role") return error = tr("Size By is auto, intensity or role."), false;
+        std::vector<double> scale = sizeBy == "role" ? std::vector<double>() : mm::intensityScale(secs);
+        if (sizeBy == "intensity" && scale.empty())
+            return error = tr("Size By intensity needs each section's intensity: link Events, or write intensity=0.8 on each section."), false;
         const ON_Plane pl = planeIn(a.in[2], ON_xy_plane);
         const ON_Curve* path = a.in[3].empty() ? nullptr : curveOf(a.in[3]);
         if (!a.in[3].empty() && !a.in[3][0].empty() && !path) return error = tr("Path: give a curve for the sequence to follow."), false;
@@ -1180,9 +1244,13 @@ NodeKind formKind()
         };
         ON_Polyline centres;
         double along = 0;
+        double fwLo = 1e300, fwHi = 0, fhLo = 1e300, fhHi = 0;
+        for (const auto& [role, factors] : shape)
+            fwLo = std::min(fwLo, factors.first), fwHi = std::max(fwHi, factors.first), fhLo = std::min(fhLo, factors.second), fhHi = std::max(fhHi, factors.second);
         for (size_t i = 0; i < secs.size(); ++i) {
             const mm::Section& s = secs[i];
-            const auto [fw, fh] = shape[s.role];
+            auto [fw, fh] = shape[s.role];
+            if (!scale.empty()) fw = fwLo + scale[i] * (fwHi - fwLo), fh = fhLo + scale[i] * (fhHi - fhLo);
             const double len = s.length * bl * fit, width = w * fw, height = h * fh;
             ON_3dPoint p0, p1;
             ON_3dVector x0, x1;
@@ -1205,8 +1273,16 @@ NodeKind formKind()
             const std::vector<std::pair<std::string, Value>> fields = {
                 {"index", Value::integer((long long)i + 1)}, {"label", Value::text(s.label)},      {"role", Value::text(s.role)},
                 {"start", Value::number(s.start)},           {"length", Value::number(s.length)}, {"intensity", Value::number(s.intensity)}};
-            a.out[0].push_back(tagged(std::make_unique<ON_PolylineCurve>(r), fields));
-            if (auto b = boxOf(f, 0, chord, -width / 2, width / 2, 0, height)) a.out[1].push_back(tagged(std::move(b), fields));
+            // 2026-12-23: a baked zone or mass is named by its section and role ("A entrance"), so the form reads in the model.
+            model::Attrs named;
+            named.name = s.label.empty() ? s.role : s.label + " " + s.role;
+            auto zone = std::make_unique<ON_PolylineCurve>(r);
+            model::putAttrs(*zone, named);
+            a.out[0].push_back(tagged(std::move(zone), fields));
+            if (auto b = boxOf(f, 0, chord, -width / 2, width / 2, 0, height)) {
+                model::putAttrs(*b, named);
+                a.out[1].push_back(tagged(std::move(b), fields));
+            }
             a.out[2].push_back(Value::text(s.role));
             a.out[3].push_back(Value::text(s.label));
             centres.Append(p0 + x * (chord / 2));
@@ -1214,9 +1290,11 @@ NodeKind formKind()
         }
         if (centres.Count() >= 2) a.out[4].push_back(geometry(std::make_unique<ON_PolylineCurve>(centres)));
         a.out[5].push_back(Value::integer((long long)secs.size()));
+        for (const mm::Section& s : secs) a.out[6].push_back(Value::number(s.intensity));
+        a.out[7].push_back(Value::text((scale.empty() ? std::string("sized by role") : std::string("sized by intensity")) + "; " + climax));
         return true;
     };
-    addKindDescription(k.key, QT_TRANSLATE_NOOP("DNURBS", "Form as a spatial sequence: one zone a section (label start length [role], one a line, JSON, or Form's (music.form) Sections linked as they are), in order along the plane's x or a Path, Beat Length a beat, Gap between; each a role (given, or worked out: the first the entrance, the last the return, the most intense of the others the climax by Events' notes a beat, else the longest, the rest development) whose Width and Height factors Shape sets. Zones are plan outlines, Masses boxes to give Building Rules"));
+    addKindDescription(k.key, QT_TRANSLATE_NOOP("DNURBS", "Form as a spatial sequence: one zone a section (label start length [role], one a line, JSON, or Form's (music.form) Sections linked as they are), in order along the plane's x or a Path, Beat Length a beat, Gap between. Size By auto: when each section's intensity is known (Form's Sections carry it, or Events are linked: notes a beat, loudness, register and texture, whichever differ) a zone's width and height follow it between the smallest and largest factors in Shape, so the same music comes back the same size and the most intense section is the largest; otherwise, or with Size By role, each takes its role's factors from Shape. Roles: the first the entrance, the last the return, the most intense section after the first the climax when it stands a tenth above the first (else no climax; without intensities the longest middle section), the rest development. Zones are plan outlines, Masses boxes to give Building Rules; Intensity and Report say what was decided"));
     return k;
 }
 

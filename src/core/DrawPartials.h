@@ -50,9 +50,9 @@ std::unique_ptr<ON_NurbsCurve> conicCorner(const ON_3dPoint& a, const ON_3dPoint
 // Extend's Type=Arc (on along the end's circle of curvature: an arc keeps its own, a straight end goes straight) and
 // Type=Smooth (the end span's own polynomial carried on: as smooth as the curve; lines and arcs as Natural) up to the
 // first of `boundaries` ahead. Null, with `why`, when nothing lies ahead or `c` is closed.
-enum class ExtendKind { Arc, Smooth };
+enum class ExtendToKind { Arc, Smooth };
 std::unique_ptr<ON_Curve> extendCurveTo(const ON_Curve& c, bool atEnd, const std::vector<const ON_Curve*>& boundaries,
-                                        double tol, std::string& why, ExtendKind kind);
+                                        double tol, std::string& why, ExtendToKind kind);
 
 // The Extend flyout's arc buttons: an arc leaving the chosen end tangent to it. ToPoint: ending at `p`; KeepRadius: on
 // the end's circle of curvature, ending where the ray from its centre through `p` meets it; Center: round `center`

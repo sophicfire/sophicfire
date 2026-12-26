@@ -1275,6 +1275,8 @@ json::Value toJson(const CommandSchema& s)
         if (!op.values.empty()) v.set("values", strings(op.values));
         if (!op.def.empty()) v.set("default", Value::string(op.def));
         if (!op.remembered.empty()) v.set("remembered", Value::string(op.remembered));
+        if (!op.range.empty()) v.set("range", Value::string(op.range));
+        if (!op.help.empty()) v.set("help", Value::string(op.help));
         v.set("step", Value::number(op.step));
         opts.push(std::move(v));
     }
@@ -1325,6 +1327,8 @@ CommandSchema fromJson(const json::Value& o)
             x.values = stringsOf(v.get("values"));
             x.def = v.str("default");
             x.remembered = v.str("remembered");
+            x.range = v.str("range");
+            x.help = v.str("help");
             x.step = int(v.num("step"));
             s.options.push_back(std::move(x));
         }

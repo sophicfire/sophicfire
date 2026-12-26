@@ -1034,3 +1034,161 @@ TEST(membrane_24_a_shallow_scalloped_rim_keeps_its_tips)
     anchorCorners(plain);
     CHECK(plain.fixedEdges.size() == 32 && holdRings(plain, false) && plain.anchors.size() == 32 && holdRings(plain, true) && plain.fixedEdges.size() == 32);
 }
+
+// The grid a membrane's net was made on, found again (membraneCoarser): a net that is a coarser cage with every face
+// divided in two each way. The user, 2026-12-26: after any SubD command the grid in Membrane was twice as fine.
+TEST(membrane_25_the_coarser_cage_of_a_net)
+{
+    MembraneModel m = membraneOf(sheet(8, 4, 10), 4);
+    CHECK(m.faces.size() == 32);
+    MembraneModel c = m;
+    CHECK(membraneCoarser(c) && c.faces.size() == 8 && c.points.size() == 15);
+    // The points kept are the net's own, the faces run the way they did.
+    ON_BoundingBox box;
+    for (const auto& p : c.points) box.Set(p, true);
+    CHECK(std::abs(box.Diagonal().x - 80) < 1e-9 && std::abs(box.Diagonal().y - 40) < 1e-9);
+    auto normal = [](const MembraneModel& x, size_t f) {
+        const auto& F = x.faces[f];
+        return ON_CrossProduct(x.points[size_t(F[1])] - x.points[size_t(F[0])], x.points[size_t(F[3])] - x.points[size_t(F[0])]);
+    };
+    bool same = true;
+    for (size_t f = 0; f < c.faces.size(); ++f) same = same && normal(c, f) * normal(m, 0) > 0 && std::abs(normal(c, f).Length() - 400) < 1e-6;
+    CHECK(same);
+    CHECK(membraneCoarser(c) && c.faces.size() == 2);
+    CHECK(!membraneCoarser(c) && c.faces.size() == 2);  // 2 x 1: no coarser, and left as it is
+    // A whole cell taken out: still such a net. One face of a cell: not.
+    auto without = [&](std::initializer_list<int> cells) {
+        MembraneModel x = m;
+        std::vector<std::array<int, 4>> kept;
+        for (size_t f = 0; f < x.faces.size(); ++f) {
+            ON_3dPoint mid = ON_3dPoint::Origin;
+            for (int v : x.faces[f]) mid += x.points[size_t(v)] / 4;
+            const int cell = int(mid.x / 10) + 8 * int(mid.y / 10);
+            if (std::find(cells.begin(), cells.end(), cell) == cells.end()) kept.push_back(x.faces[f]);
+        }
+        x.faces = kept;
+        return x;
+    };
+    MembraneModel hole = without({2, 3, 10, 11});
+    CHECK(hole.faces.size() == 28 && membraneCoarser(hole) && hole.faces.size() == 7);
+    MembraneModel one = without({2});
+    CHECK(!membraneCoarser(one) && one.faces.size() == 31);
+    MembraneModel shifted = without({3, 4, 11, 12});  // four faces, of two cells
+    CHECK(!membraneCoarser(shifted));
+    // A tube 16 round and 2 high fits two cages (one turned by a face): the one that keeps the tips.
+    ON_Mesh t;
+    for (int j = 0; j <= 2; ++j)
+        for (int i = 0; i < 16; ++i) t.SetVertex(j * 16 + i, ON_3dPoint(20 * std::cos(i * ON_PI / 8), 20 * std::sin(i * ON_PI / 8), 15 * j));
+    for (int j = 0; j < 2; ++j)
+        for (int i = 0; i < 16; ++i) t.SetQuad(t.FaceCount(), j * 16 + i, j * 16 + (i + 1) % 16, (j + 1) * 16 + (i + 1) % 16, (j + 1) * 16 + i);
+    for (int odd = 0; odd < 2; ++odd) {
+        MembraneModel tube = membraneOf(t, 4);
+        std::vector<ON_3dPoint> tips;
+        for (int i = odd; i < 16; i += 2) tube.tips.insert(i), tips.push_back(tube.points[size_t(i)]);
+        CHECK(membraneCoarser(tube) && tube.faces.size() == 8 && tube.tips.size() == 8);
+        bool kept = true;
+        for (const ON_3dPoint& p : tips) kept = kept && std::any_of(tube.tips.begin(), tube.tips.end(), [&](int v) { return tube.points[size_t(v)].DistanceTo(p) < 1e-9; });
+        CHECK(kept);
+    }
+    // A three-sided face: not.
+    ON_Mesh tri;
+    tri.SetVertex(0, ON_3dPoint(0, 0, 0)), tri.SetVertex(1, ON_3dPoint(10, 0, 0)), tri.SetVertex(2, ON_3dPoint(0, 10, 0));
+    tri.SetTriangle(0, 0, 1, 2);
+    MembraneModel three = membraneOf(tri, 4);
+    const size_t was = three.faces.size();
+    membraneCoarser(three);
+    CHECK(three.faces.size() <= was);
+}
+
+// The user, 2026-12-26: "Membrane 在bridge的时候，怎么选segments? 还有确定两个边的方向一致？" The rows across a bridge
+// are a number (BridgeSegments; 0: as many as fit), dashed lines show which ends will be joined before it is made, and
+// FlipBridge joins them the other way round; both still change the bridge just made.
+TEST(membrane_26_bridge_rows_and_which_way_round)
+{
+    Run r;
+    const auto a = r.doc.add(sheet(4, 4, 25)), b = r.doc.add(sheet(4, 4, 25, ON_3dPoint(150, 0, 0)));
+    r.doc.setSelection({a, b});
+    r.run.start("Membrane", "");
+    std::string said;
+    r.run.onMessage([&](const std::string& line) { said += line + "\n"; });
+    for (const char* w : {"Density=4", "Elasticity=0", "EdgeTightness=0", "MinNeck=0", "SnapToNodes=Yes", "Tool=Bridge", "WholeEdge=No", "BridgeSegments=0"}) r.run.typed(w);
+    CHECK(r.option("BridgeSegments") == "0" && r.option("FlipBridge") == "-");
+    auto guides = [&] { return r.run.preview(ON_3dPoint::UnsetPoint).guides; };
+    for (const char* w : {"100,40,0", "100,60,0"}) r.run.typed(w);
+    CHECK(r.option("FlipBridge") == "-" && guides().empty());  // one run so far
+    for (const char* w : {"150,40,0", "150,60,0"}) r.run.typed(w);
+    CHECK(r.option("FlipBridge").empty());
+    // Three points a run: three dashed lines, straight across.
+    auto straight = [&] {
+        const auto g = guides();
+        if (g.size() != 3) return -1;
+        int n = 0;
+        for (const auto& l : g) n += l.size() == 2 && std::abs(l[0].y - l[1].y) < 1 && std::abs(l[0].x - l[1].x) > 40;
+        return n;
+    };
+    CHECK(straight() == 3);
+    r.run.typed("FlipBridge");
+    CHECK(straight() == 1);  // crossed: only the middle one is straight
+    r.run.typed("FlipBridge");
+    CHECK(straight() == 3);
+    said.clear();
+    r.run.typed("MakeBridge");
+    CHECK(said.find("Bridged with 2 rows of faces") != std::string::npos);
+    CHECK(r.option("BridgeSegments") == "2" && r.option("FlipBridge").empty() && guides().empty());
+    // The bridge just made, with other rows, then the other way round and back: one step all along.
+    r.run.typed("BridgeSegments=4");
+    CHECK(r.option("BridgeSegments") == "4");
+    said.clear();
+    r.run.typed("FlipBridge");
+    CHECK(said.find("Bridged with 4 rows") != std::string::npos);
+    r.run.typed("FlipBridge");
+    r.run.typed("BridgeSegments=3");
+    r.run.typed("Undo");  // the bridge, whole
+    CHECK(r.option("FlipBridge") == "-");
+    r.run.typed("Redo");
+    r.run.typed("");
+    CHECK(!r.run.active() && r.made().size() == 1);
+    if (r.made().empty()) return;
+    auto model = [&] { return membraneOfRecord(*genRecordOf(*r.doc.find(r.made()[0])->geometry)); };
+    CHECK(model().faces.size() == 32 + 2 * 3);
+    CHECK(r.doc.find(r.made()[0])->geometry->IsValid());
+
+    // The other way round, made: the second sheet is turned over to fit, and it is still one cloth with two sides.
+    r.run.start("Undo", "");
+    r.doc.setSelection({a, b});
+    r.run.start("Membrane", "");
+    for (const char* w : {"Tool=Bridge", "BridgeSegments=2", "100,40,0", "100,60,0", "150,40,0", "150,60,0", "FlipBridge", "MakeBridge", ""}) r.run.typed(w);
+    CHECK(!r.run.active() && r.made().size() == 1);
+    if (!r.made().empty()) {
+        const MembraneModel m = model();
+        CHECK(m.faces.size() == 32 + 2 * 2);
+        // Every edge between two faces runs one way in one and the other way in the other.
+        std::map<std::pair<int, int>, int> runs;
+        for (const auto& f : m.faces)
+            for (int k = 0; k < 4; ++k) ++runs[{f[size_t(k)], f[size_t((k + 1) % 4)]}];
+        bool twoSides = true;
+        for (const auto& [e, n] : runs) twoSides = twoSides && n == 1;
+        CHECK(twoSides);
+    }
+
+    // Two edges of one cloth: one way round only. It is the one taken, whichever way the points meet best, and
+    // FlipBridge says why it stays.
+    Run one;
+    const auto s = one.doc.add(sheet(4, 4, 25));
+    one.doc.setSelection({s});
+    one.run.start("Membrane", "");
+    std::string heard;
+    one.run.onMessage([&](const std::string& line) { heard += line + "\n"; });
+    for (const char* w : {"Density=4", "Elasticity=0", "Tool=Bridge", "WholeEdge=No", "BridgeSegments=2", "0,40,0", "100,40,0", "MakeBridge"}) one.run.typed(w);
+    CHECK(heard.find("Bridged with 2 rows") != std::string::npos);
+    heard.clear();
+    one.run.typed("FlipBridge");
+    CHECK(heard.find("of one cloth") != std::string::npos);
+    one.run.typed("");
+    CHECK(!one.run.active() && one.made().size() == 1);
+    one.doc.setSelection({});
+    one.run.start("Membrane", "");
+    for (const char* w : {"WholeEdge=No", "Tool=Anchor"}) one.run.typed(w);
+    one.run.input(dn::Input::escape());
+}
+

@@ -359,7 +359,7 @@ QString argumentsError(const QJsonObject& a)
         name != u"slab" && name != u"stair" && name != u"roof")
         unknown << QStringLiteral("name");
     if (!unknown.isEmpty())
-        return QStringLiteral("error: intent op=%1 does not know %2 %3 (its arguments: %4, dry_run; describe_tool intent shows an example). Nothing was done.")
+        return QStringLiteral("error: intent op=%1 does not know %2 %3 (its arguments: %4, dry_run; describe_tool name=intent op=%1 shows them with an example). Nothing was done.")
             .arg(name, unknown.size() == 1 ? QStringLiteral("the argument") : QStringLiteral("the arguments"), unknown.join(QStringLiteral(", ")),
                  o->args.join(QStringLiteral(", ")));
     return {};

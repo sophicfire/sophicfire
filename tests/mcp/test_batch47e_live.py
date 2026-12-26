@@ -280,7 +280,9 @@ try:
     t = call("undo")
     g, t2 = code("return dn.tracery.get('%s').spec.bar;" % design)
     o2 = call("get_object", id=int(sid)) if sid else ""
-    check(g == g0 and o2 == o0, "one undo puts the window and its solid back", "bar %s (was %s)" % (g, g0))
+    # get_object's first line is the model's revision, which goes on counting through a change and its undo: left out.
+    same = [l for l in o2.splitlines() if not l.startswith("revision:")] == [l for l in o0.splitlines() if not l.startswith("revision:")]
+    check(g == g0 and same, "one undo puts the window and its solid back", "bar %s (was %s)" % (g, g0))
     g, t2 = code("const c = dn.tracery.check('%s', {use: 'jewellery', metal: 'silver'});\n"
                  "const x = dn.tracery.cutlines('%s', {format: 'dxf'});\n"
                  "return {pieces: c.pieces, weight: c.weight, dxf: x.text.indexOf('ARC') > 0, summary: c.summary};" % (steps, steps))

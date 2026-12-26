@@ -3,6 +3,7 @@
 """docs/commands/mcp.md: `DNURBS --mcp` speaks MCP on standard input and output. With no DNURBS window reachable (a
 socket path nothing listens on) it still answers the handshake and lists its tools, and a tool call says what to do."""
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -72,6 +73,7 @@ def headless_pass():
     r = talk(q, {"jsonrpc": "2.0", "id": 1, "method": "initialize",
                  "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "test-headless", "version": "1"}}})
     ok(r.get("result", {}).get("serverInfo", {}).get("name") == "sophicfire" and "Z is up" in r["result"].get("instructions", ""), "initialize")
+    ins_h = r.get("result", {}).get("instructions", "")
     print("     (initialize answered %.1f s after the start)" % (time.time() - t0))
     talk(q, {"jsonrpc": "2.0", "method": "notifications/initialized"})
     names = {t["name"] for t in talk(q, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]}
@@ -93,6 +95,8 @@ def headless_pass():
     ok(png[:8] == b"\x89PNG\r\n\x1a\n" and len(png) > 2000, "screenshot of the Perspective viewport (%d bytes)" % len(png))
     r = call(q, 11, "screenshot", {})
     ok(not r["result"].get("isError") and "Headless (no window)" in text(r), "screenshot with no view: the Perspective viewport")
+    g = text(call(q, 13, "get_guide", {"topic": "start"}))
+    ok(g == ins_h and len(g) > 20000, "get_guide topic=start: the instructions in full (%d characters)" % len(g))
     r = call(q, 12, "get_markup")
     ok(r["result"].get("isError") is True and "not available without a window" in text(r), "get_markup: not available without a window")
     out = finish(q, log)
@@ -183,6 +187,12 @@ check("Surfaces by numbers" in r["result"]["instructions"] and "level=\"G2\"" in
 check("Buildings (card 35C)" in r["result"]["instructions"] and "read_building" in r["result"]["instructions"],
       "instructions: buildings read back with read_building (35C)")
 ins = r["result"]["instructions"]
+# 2026-12-23: a client may show only the start of the instructions (one cut them at 4096 characters): which tool for
+# what, and where the whole text is read, come within the first 2000.
+check(0 < ins.find("Which tool") < 900 and 0 < ins.find("describe_tool name=NAME arg=ARG") < 2000 and "get_guide topic=start" in ins[:1000]
+      and all(w in ins[:2000] for w in ("run_command", "describe_command", "find_commands", "intent", "plan", "batch", "check", "nodes", "run_code",
+                                        "get_guide topic=logic", "get_scene", "list_faces")),
+      "instructions: which tool for what within the first 2000 characters (the lead ends at %d of %d)" % (ins.find("arg=ARG") + 8, len(ins)))
 check("想改结果，就改参数" in ins and "层高改了全楼跟着" in ins and "从左到右逐渐变大" in ins and "门的开合" in ins
       and "op=drive" in ins and "MorphBlend" in ins and "cloners op=bake" in ins and "get_guide live_modeling" in ins,
       "instructions: change a result by its values, the intent-to-tool lines (62F)")
@@ -210,6 +220,7 @@ want = ["get_state", "get_scene", "get_object", "list_faces", "list_edges",
         "view_proportions", "reference_image",  # cards 35L-0 / 35L-A
         "reference_mesh",  # card 39N
         "mesh_skeleton",  # card 39Y
+        "sculpt",  # card SCULPT-AI-A
         "storyboard",  # card 39X2
         "diagram",  # card 41C
         "run_code", "describe_script_api",  # card 37F
@@ -233,9 +244,99 @@ want = ["get_state", "get_scene", "get_object", "list_faces", "list_edges",
 check(names == want, "%d tools: " % len(want) + "" + ", ".join(names))
 check(all(t["inputSchema"]["type"] == "object" and t["description"] for t in r["result"]["tools"]), "each has a schema and a description")
 tools = {t["name"]: t for t in r["result"]["tools"]}
+# 2026-12-23 (docs/commands/mcp_tool_list.md): what tools/list gives is kept short: nodes and intent slim, a description
+# over 2000 characters ended at a sentence with the tool's ops and where the rest is read, an argument's over 400 the
+# same. The full definitions (what a call is checked against) are tools/list full=true, which the checks below read.
+listed = tools
+listed_bytes = len(json.dumps(r["result"]["tools"]))
+rf = rpc({"jsonrpc": "2.0", "id": 8999, "method": "tools/list", "params": {"full": True}})
+tools = {t["name"]: t for t in rf["result"]["tools"]}
+full_bytes = len(json.dumps(rf["result"]["tools"]))
+check(list(tools) == list(listed) and full_bytes > 300000 and listed_bytes < 0.82 * full_bytes,
+      "tools/list: %d bytes listed, %d in full (full=true)" % (listed_bytes, full_bytes))
+too_long = [n for n, t in listed.items() if len(t["description"]) > 2000]
+check(not too_long, "tools/list: no description over 2000 characters %s" % too_long)
+cut = [n for n in listed if listed[n]["description"] != tools[n]["description"] and n not in ("nodes", "intent")]
+check(len(cut) >= 8 and all(("describe_tool name=%s" % n) in listed[n]["description"] and listed[n]["description"].startswith(tools[n]["description"][:900])
+                            for n in cut), "tools/list: a cut description starts as the full one and says where the rest is (%s)" % ", ".join(cut))
+check("Its ops: place, remove, overlay, camera, measure" in listed["reference_image"]["description"], "tools/list: a cut description names the tool's ops")
+long_args = [(n, k) for n, t in listed.items() for k, v in t["inputSchema"]["properties"].items()
+             if len(v.get("description", "")) > 400 and (n, k) != ("select_parts", "where")]
+check(not long_args and len(listed["select_parts"]["inputSchema"]["properties"]["where"]["description"]) > 1000
+      and "describe_tool name=check arg=building" in listed["check"]["inputSchema"]["properties"]["building"]["description"],
+      "tools/list: no argument description over 400 characters (select_parts' where kept whole), each cut one says where the rest is %s" % long_args[:6])
+check(all(json.dumps({k: v for k, v in t["inputSchema"].items() if k != "properties"}) == json.dumps({k: v for k, v in tools[n]["inputSchema"].items() if k != "properties"})
+          and list(t["inputSchema"]["properties"]) == list(tools[n]["inputSchema"]["properties"]) for n, t in listed.items() if n not in ("nodes", "intent")),
+      "tools/list: every tool but nodes and intent keeps all its arguments, their types and values")
+# 2026-12-25 (roadmap 16, item 4): the five large tools that work by op are listed with brief arguments: an argument
+# that is for one op says which, in a few words that are the start of its full text; its type and values stay; the
+# tool's description says where an op's arguments are read in full, and describe_tool name=TOOL op=OP gives them.
+BRIEF = ("check", "diagram", "reference_image", "sculpt", "render_window")
+def _brief(n):
+    return [k for k, v in listed[n]["inputSchema"]["properties"].items() if v.get("description") != tools[n]["inputSchema"]["properties"][k].get("description")
+            and "(More: describe_tool" not in v.get("description", "")]
+check(all(len(json.dumps(listed[n])) < 0.75 * len(json.dumps(tools[n])) and len(json.dumps(listed[n])) < 10000 for n in BRIEF),
+      "tools/list: the five large op tools listed short (%s)" % ", ".join("%s %d of %d" % (n, len(json.dumps(listed[n])), len(json.dumps(tools[n]))) for n in BRIEF))
+check(all(len(_brief(n)) >= 15 and all(len(listed[n]["inputSchema"]["properties"][k]["description"]) <= 70
+                                        and tools[n]["inputSchema"]["properties"][k]["description"].startswith(listed[n]["inputSchema"]["properties"][k]["description"].split(" (")[0].split(",")[0])
+                                        for k in _brief(n)) for n in BRIEF),
+      "tools/list: a brief argument says what it is for, in the first words of its full text (%s)" % ", ".join("%s %d" % (n, len(_brief(n))) for n in BRIEF))
+check(all(("describe_tool name=%s op=NAME" % n) in listed[n]["description"] for n in BRIEF), "tools/list: each of the five says where an op's arguments are read in full")
+check(listed["sculpt"]["inputSchema"]["properties"]["rule"]["description"] == "mask" and len(listed["sculpt"]["inputSchema"]["properties"]["rule"]["enum"]) > 8
+      and listed["sculpt"]["inputSchema"]["properties"]["brush"] == tools["sculpt"]["inputSchema"]["properties"]["brush"]
+      and listed["sculpt"]["inputSchema"]["properties"]["dry"] == tools["sculpt"]["inputSchema"]["properties"]["dry"]
+      and listed["render_window"]["inputSchema"]["properties"]["amplitude"]["description"] == "physics quake"
+      and listed["diagram"]["inputSchema"]["properties"]["bands"]["description"] == "roles"
+      and listed["check"]["inputSchema"]["properties"]["colour_top"]["description"] == "colour_map",
+      "tools/list: sculpt's rule is 'mask' with its values, brush and dry whole; 'physics quake'; a card's number left out; an argument named for another")
+def _op(tool, op):
+    r_ = rpc({"jsonrpc": "2.0", "id": 8996, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": tool, "op": op}}})
+    return r_["result"]["content"][0]["text"], r_["result"].get("isError") is True
+_t, _e = _op("sculpt", "mask")
+_d = json.loads(_t)
+_own = {a_["name"]: a_ for a_ in _d["arguments"]}
+_all = {a_["name"] for a_ in _d["arguments_for_every_op"]}
+check(not _e and _d["op"] == "mask" and "rule" in _own and _own["rule"]["description"] == tools["sculpt"]["inputSchema"]["properties"]["rule"]["description"]
+      and "brush" not in _own and "since" not in _own and _all == {"dry", "id", "op", "radius"} and "op=mask" in _d["what"] and len(_t) < 8000,
+      "describe_tool name=sculpt op=mask: the mask's arguments in full, not the stroke's (%d characters; the tool in full %d)" % (len(_t), len(json.dumps(tools["sculpt"]))))
+_d = json.loads(_op("sculpt", "stroke")[0])
+check({"brush", "points", "depth", "by", "strength", "on"} <= {a_["name"] for a_ in _d["arguments"]} and "rule" not in {a_["name"] for a_ in _d["arguments"]},
+      "describe_tool name=sculpt op=stroke: the brush's arguments")
+_d = json.loads(_op("check", "deviation")[0])
+check(_d.get("check") == "deviation" and {"max_deviation", "way", "colour_map", "colour_top", "bands"} <= {a_["name"] for a_ in _d["arguments"]}
+      and "building" not in {a_["name"] for a_ in _d["arguments"]} | {a_["name"] for a_ in _d["arguments_for_every_check"]},
+      "describe_tool name=check op=deviation: a check by its name, with the arguments named for colour_map; building's are not there")
+_d = json.loads(_op("check", "building")[0])
+check([a_["name"] for a_ in _d["arguments"]] == ["building"] and len(_d["arguments"][0]["description"]) > 400, "describe_tool name=check op=building: the building argument in full")
+_d = json.loads(_op("diagram", "roles")[0])
+check({"role", "roles", "bands", "ids"} <= {a_["name"] for a_ in _d["arguments"]} and not {"explode_by", "gap", "wind_speed", "sheet"} & {a_["name"] for a_ in _d["arguments"]},
+      "describe_tool name=diagram op=roles: kind=exploded's arguments go with draw")
+_d = json.loads(_op("reference_image", "place")[0])
+check({"mode", "origin", "width"} == {a_["name"] for a_ in _d["arguments"]} and {"path", "opacity", "view"} <= {a_["name"] for a_ in _d["arguments_for_every_op"]},
+      "describe_tool name=reference_image op=place: mode=plane's origin and width with it")
+_d = json.loads(_op("render_window", "physics")[0])
+check({"tool", "gravity", "amplitude", "ball_speed"} <= {a_["name"] for a_ in _d["arguments"]} and "texture" not in {a_["name"] for a_ in _d["arguments"]},
+      "describe_tool name=render_window op=physics")
+_t, _e = _op("sculpt", "carve")
+check(_e and "no op \"carve\"" in _t and "stroke, mark, evaluate" in _t, "describe_tool name=sculpt op=carve: refused, the ops named")
+for _n in BRIEF:  # every argument is shown with some op, and with fewer than all of them unless it is for all
+    _props = tools[_n]["inputSchema"]["properties"]
+    _ops = _props.get("op", {}).get("enum") or _props["checks"]["items"]["enum"]
+    _seen = set()
+    for _o in _ops:
+        _d = json.loads(_op(_n, _o)[0])
+        _seen |= {a_["name"] for a_ in _d["arguments"]} | {a_["name"] for a_ in _d.get("arguments_for_every_op", _d.get("arguments_for_every_check", []))}
+    check(_seen == set(_props), "describe_tool name=%s op=...: every argument is shown with one of its %d ops %s" % (_n, len(_ops), sorted(set(_props) - _seen)))
+_r = rpc({"jsonrpc": "2.0", "id": 8998, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": "check", "arg": "likeness"}}})
+_a = json.loads(_r["result"]["content"][0]["text"])
+check(_a.get("tool") == "check" and _a["argument"]["name"] == "likeness"
+      and _a["argument"]["description"] == tools["check"]["inputSchema"]["properties"]["likeness"]["description"] and len(_r["result"]["content"][0]["text"]) < 6000,
+      "describe_tool name=check arg=likeness: that argument in full, nothing else")
+_r = rpc({"jsonrpc": "2.0", "id": 8997, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": "check", "arg": "likenes"}}})
+check(_r["result"].get("isError") is True and "likeness" in _r["result"]["content"][0]["text"], "describe_tool arg=: an unknown argument is refused with the tool's arguments")
 # Card NODEAI (docs/commands/nodes_for_ai.md): tools/list gives the nodes tool slim (the common ops' arguments, no op
 # enum, other arguments still taken); its full definition is describe_tool nodes, which the checks below read.
-slim = tools["nodes"]
+slim = listed["nodes"]
 check(len(json.dumps(slim)) < 6000 and slim["inputSchema"].get("additionalProperties") is True
       and "enum" not in slim["inputSchema"]["properties"]["op"] and "describe_tool name=nodes op=" in slim["description"]
       and all(k in slim["inputSchema"]["properties"] for k in ("op", "id", "ids", "kind", "name", "port", "value", "from", "out", "to", "in", "full", "nodes", "links")),
@@ -249,6 +350,29 @@ for _a in _d["arguments"]:
         _p["enum"] = _a["values"]
     _props[_a["name"]] = _p
 tools["nodes"] = {"name": "nodes", "description": _d["what"], "inputSchema": {"type": "object", "properties": _props}}
+# 2026-12-23 (docs/commands/mcp_tool_list.md): tools/list gives the intent tool slim too (the ops by family, the commonest
+# ops' arguments, other arguments still taken); its full definition is describe_tool intent, which the checks below read.
+slim = listed["intent"]
+check(len(json.dumps(slim)) < 7000 and len(slim["description"]) <= 2000 and slim["inputSchema"].get("additionalProperties") is True and slim["inputSchema"].get("required") == ["op"]
+      and "enum" not in slim["inputSchema"]["properties"]["op"] and "describe_tool name=intent op=" in slim["description"]
+      and all(w in slim["description"] for w in ("hole, fillet, chamfer", "drop, place, gap", "subd_from_blocks", "levels, walls", "ONE undo step"))
+      and all(k in slim["inputSchema"]["properties"] for k in ("op", "id", "ids", "on", "at", "say", "dry_run", "face", "edges", "feature", "radius",
+                                                               "diameter", "depth", "through", "plane", "keep", "expected_revision")),
+      "intent: listed slim (%d bytes), the ops by family, the commonest ops' arguments and where to read the rest" % len(json.dumps(slim)))
+_ops = tools["intent"]["inputSchema"]["properties"]["op"]["enum"]
+check(len(_ops) > 60 and all(re.search(r"\b%s\b" % o, slim["description"]) for o in _ops), "intent: the slim description names every op (%d)" % len(_ops))
+_l = rpc({"jsonrpc": "2.0", "id": 9006, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": "intent"}}})["result"]["content"][0]["text"]
+check(len(_l) < 25000 and [m for m in re.findall(r"^- (\w+): ", _l, re.M)] == _ops and "describe_tool name=intent op=NAME" in _l and "full=true" in _l,
+      "describe_tool intent: its ops one a line (%d characters; full=true gives everything)" % len(_l))
+_o = rpc({"jsonrpc": "2.0", "id": 9004, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": "intent", "op": "hole"}}})
+_o = json.loads(_o["result"]["content"][0]["text"])
+check("counterbore" in _o.get("arguments", []) and _o.get("example"), "describe_tool name=intent op=hole: its arguments (counterbore among them) and an example")
+# An argument the slim tool does not list is still taken (checked against the full definition): this call gets as far as
+# asking the window; one no op has is still refused by name.
+_r = rpc({"jsonrpc": "2.0", "id": 9005, "method": "tools/call", "params": {"name": "intent", "arguments": {
+    "op": "hole", "on": {"id": 1, "face": 0}, "diameter": 6, "depth": 4, "counterbore": {"diameter": 11, "depth": 2}}}})
+_t = _r["result"]["content"][0]["text"]
+check("counterbore" not in _t or "Unknown" not in _t, "intent: an argument the slim tool does not list (counterbore) is still taken")
 _o = rpc({"jsonrpc": "2.0", "id": 9002, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": "nodes", "op": "connect"}}})
 _o = json.loads(_o["result"]["content"][0]["text"])
 check(_o.get("op") == "connect" and [a["name"] for a in _o["arguments"]][:4] == ["from", "out", "to", "in"] and _o.get("example"),
@@ -300,6 +424,7 @@ check(all(k in ck for k in ("ids", "id", "checks", "against", "clearance", "min_
       and ck["checks"]["items"]["enum"] == ["valid", "closed", "volume", "area", "box", "clearance", "wall", "expect", "printable", "symmetry",
                                             "capacity",  # batch 33C
                                             "continuity", "curvature", "fairness", "reflection", "draft", "deviation",  # batch 34A
+                                            "volume_diff",  # card SCULPT-AI (2026-12-25: this list had not been given it, and the check failed since)
                                             "building",  # card 35C
                                             "openings",  # card 39J2
                                             "tracery",  # card 47F
@@ -348,7 +473,8 @@ check(all(k in ck["building"]["properties"] for k in ("reach", "exits", "door_wi
       "check building={reach, exits, door_width, wwr, cross_vent, max_symmetry, scale ...} (35C)")
 # Batch 30A: describe_tool answers without the window (like tools/list): every tool's arguments and an example call.
 for i, n in enumerate(names):
-    r = rpc({"jsonrpc": "2.0", "id": 500 + i, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": n}}})
+    # (intent: full=true, its whole definition; without it describe_tool intent lists its ops one a line, 2026-12-23)
+    r = rpc({"jsonrpc": "2.0", "id": 500 + i, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": n, "full": True} if n == "intent" else {"name": n}}})
     ok = r["result"].get("isError") is not True
     d = json.loads(r["result"]["content"][0]["text"]) if ok else {}
     args = {a["name"] for a in d.get("arguments", [])}
@@ -367,7 +493,7 @@ check(ia.get("required") == ["op"] and ia["properties"]["op"]["enum"][:7] == ["h
       and all(k in ia["properties"] for k in ("dry_run", "on", "at", "offset", "diameter", "depth", "through", "counterbore", "countersink",
                                               "edges", "feature", "face", "radius", "distance", "shape", "size", "height", "open_faces",
                                               "thickness", "plane", "keep", "id")), "intent: op and every op's arguments (33A)")
-r = rpc({"jsonrpc": "2.0", "id": 603, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": "intent"}}})
+r = rpc({"jsonrpc": "2.0", "id": 603, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": "intent", "full": True}}})
 d = json.loads(r["result"]["content"][0]["text"])
 check([o["op"] for o in d.get("ops", [])] == ia["properties"]["op"]["enum"]
       and all(o["example"]["arguments"]["op"] == o["op"] and set(o["example"]["arguments"]) - {"op"} <= set(o["arguments"]) for o in d["ops"]),
@@ -627,7 +753,7 @@ check(it["inputSchema"].get("required") == ["op"] and set(it["inputSchema"]["pro
     "place", "drop", "gap", "align", "distribute", "pattern", "respace", "mirror"} and "ONE undo step" in it["description"]
       and "dry_run" in it["inputSchema"]["properties"], "intent: op= the placement ops, one undo step, dry_run (33B)")
 check("intent op=drop" in ins and "describe_tool intent" in ins, "instructions: intents (33B)")
-r = rpc({"jsonrpc": "2.0", "id": 950, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": "intent"}}})
+r = rpc({"jsonrpc": "2.0", "id": 950, "method": "tools/call", "params": {"name": "describe_tool", "arguments": {"name": "intent", "full": True}}})
 d = json.loads(r["result"]["content"][0]["text"])
 ops = {o["op"]: o for o in d.get("ops", [])}
 check(set(ops) >= {"place", "drop", "gap", "align", "distribute", "pattern", "respace", "mirror"}

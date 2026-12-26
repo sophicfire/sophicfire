@@ -36,11 +36,24 @@ struct GenRecord {
 // Puts the record on the geometry (in place of one it has).
 void setGenRecord(ON_Geometry& g, const GenRecord& r);
 std::optional<GenRecord> genRecordOf(const ON_Geometry& g);
-// Whether it has one (quick: asked for each object drawn).
+// Whether it has one (quick: asked for each object drawn). What leaveMembraneNet leaves is not one.
 bool hasGenRecord(const ON_Geometry& g);
 // The record taken off: plain geometry from then on.
 void removeGenRecord(ON_Geometry& g);
-// Document::replace: an edit that is not a move (control points, a cut) leaves the settings no longer true, so they go.
+// What stays on a membrane once an edit took its settings away (genRecordAfterEdit, the Convert answer): that its net
+// came out of Membrane, and how finely: the faces along each side of a face of the coarse mesh it was made from (`net`)
+// and the cloth's (`cloth`). Membrane run on it again keeps its faces as they are (MembraneCommand: gather); the user,
+// 2026-12-26: a membrane with four faces deleted, then Membrane again, came out with four times the faces, each round.
+struct MembraneNet {
+    int net = 1, cloth = 1;
+};
+std::optional<MembraneNet> membraneNetOf(const ON_Geometry& g);
+// The same of a membrane that still has its record too: how its faces lie on its grid (`net` along a cell's side).
+std::optional<MembraneNet> membraneGridOf(const ON_Geometry& g);
+// In place of the record it has; nothing is left of another command's record.
+void leaveMembraneNet(ON_Geometry& g);
+// Document::replace: an edit that is not a move (control points, a cut) leaves the settings no longer true, so they go
+// (a membrane's: leaveMembraneNet).
 void genRecordAfterEdit(const ON_Geometry& before, ON_Geometry& after);
 // How many lost their settings so since last asked.
 int takeGenRecordsLost();

@@ -41,3 +41,11 @@
      ( 1.0 - smoothstep( low, high, x ) ), the same value: older WebGPUs (Edge WebView2 131 on Windows) refuse the first
      ("smoothstep called with 'low' not less than 'high'"). No such limits in a shader again: they pass on a Mac.
   15. src/engine/gpu/GPU.js: an adapter with fewer than 21 textures a shader stage is refused at once, with its number.
+  16. How the trees and shrubs look, a uniform of the plants' own (src/world/vegetation/VegNodes.js, vegParams.canopyLook:
+     light, climate, season) read in src/world/vegetation/VegMaterials.js: the leaves' colour times `light`; with the
+     temperate climate the four trees coloured as oak, beech, maple and birch (autumn and spring colours by season), the
+     shrubs plain with white flowers or red berries, beech bark grey and birch bark white, a far birch's trunk pale.
+     Tidewater's own look is canopyLook = (1, 0, 0, 0).
+  17. src/world/vegetation/Scatter.js, scatterVegetation: a temperate site (terrain.vegClimate) has no palms, young palms,
+     bananas, monsteras, elephant ears, heliconias or strelitzias; one palm in three is a tree instead, each banana clump a
+     shrub.

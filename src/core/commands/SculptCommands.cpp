@@ -7,6 +7,7 @@
 // their nets at each move and put in without recording (Document::swapGeometry); when the button comes up, only the
 // points the stroke changed are recorded (Document::recordPointsDelta with a SculptChange), not a copy of the object.
 #include <algorithm>
+#include <atomic>
 #include <deque>
 #include <mutex>
 #include <unordered_map>
@@ -17,6 +18,7 @@
 #include <optional>
 #include <sstream>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "core/Command.h"
@@ -25,6 +27,9 @@
 #include "core/QuadRemesh.h"
 #include "core/PointInput.h"
 #include "core/Sculpt.h"
+#include "core/SculptLevels.h"
+#include "core/SculptMaskRules.h"
+#include "core/SubDFollow.h"
 #include "core/SurfaceTools.h"
 #include "core/VoxelRemesh.h"
 
@@ -94,6 +99,41 @@ std::string symmetryText(const SculptSettings& s)
     return t.empty() ? "Off" : t;
 }
 
+// Symmetry and SymmetryFrame, for Sculpt and SculptSubdividePatch: whether the value was one; nothing for another option.
+std::optional<bool> symmetryOption(SculptSettings& s, const std::string& name, const std::string& value)
+{
+    if (isOption(name, "SymmetryFrame") && name.size() >= 9) {
+        using F = SculptSettings::SymmetryFrame;
+        if (value.empty()) return s.symFrame = F((int(s.symFrame) + 1) % 3), true;  // World, CPlane, Object, World ...
+        if (isOption(value, "World")) return s.symFrame = F::World, true;
+        if (isOption(value, "CPlane")) return s.symFrame = F::CPlane, true;
+        if (isOption(value, "Object")) return s.symFrame = F::Object, true;
+        return false;
+    }
+    if (isOption(name, "Symmetry") && name.size() >= 3) {
+        if (value.empty()) {  // Off, X, XY, XYZ, then off again
+            const int now = int(s.symX) + int(s.symY) + int(s.symZ);
+            const int next = (now + 1) % 4;
+            s.symX = next >= 1, s.symY = next >= 2, s.symZ = next >= 3;
+            return true;
+        }
+        const std::string v = lower(value);
+        if (v == "off" || v == "none") return s.symX = s.symY = s.symZ = false, true;
+        if (v.find_first_not_of("xyz") != std::string::npos) return false;
+        s.symX = v.find('x') != std::string::npos, s.symY = v.find('y') != std::string::npos, s.symZ = v.find('z') != std::string::npos;
+        return true;
+    }
+    return std::nullopt;
+}
+
+// Where the brush at `at` and its symmetric copies are.
+std::vector<ON_3dPoint> symmetricCentres(const ON_3dPoint& at, const SculptSettings& s, const ON_Plane& cplane, const ON_Plane& object)
+{
+    std::vector<ON_3dPoint> out;
+    for (const auto& d : sculptSymmetric({at, ON_3dVector::ZeroVector, false}, s, cplane, object)) out.push_back(d.centre);
+    return out;
+}
+
 // The geometry with its mask changed; null when it cannot have one.
 std::unique_ptr<ON_Geometry> withMask(const ON_Geometry& g, const std::vector<float>& mask)
 {
@@ -119,13 +159,14 @@ SculptSettings& rememberedSculpt()
 }
 
 namespace {
-
 // ---------------------------------------------------------------- Sculpt
 
 // Buffers given out under shared pointers that come back here when the last holder lets go (a mesh being sculpted is
 // made again at every mouse move: half a million faces copied each time took longer than the rest of the move). Each
 // remembers the move (`frame`) it showed, so only the vertices changed since need writing into it. Closed when the
 // command ends: then they are deleted.
+constexpr double kSculptCreaseDegrees = 30.0;  // a mesh's edges turning more than this are drawn as its creases
+
 template <class T>
 struct Recycler : std::enable_shared_from_this<Recycler<T>> {
     std::mutex lock;
@@ -182,23 +223,58 @@ struct Target {
     std::shared_ptr<const ON_Geometry> current;  // the object's geometry as last made (or seen)
     SculptNet net;
     // The stroke under way: the geometry as it began, the points as they were, which it touched.
+    // (Roadmap 15: a mesh whose faces stay through the stroke does not keep `strokeStart` nor `startP`, see `lazy`.)
     std::shared_ptr<const ON_Geometry> strokeStart;
     std::vector<ON_3dPoint> startP;
+    bool stroke = false;  // a stroke is under way
+    // Roadmap 15, the buffers of a stroke (docs/commands/sculpt_ai.md 11.3). A mesh whose faces stay as they are
+    // through the stroke (no dynamic topology) used to hold the whole mesh as the stroke began, only to read from it at
+    // the end what the changed vertices had been: that kept one more mesh and one more display mesh in memory than the
+    // moves need (2 million faces: 104 MB and 80 MB). Now each vertex's place and normal are noted the first time a move
+    // changes it (`beforeSlot`: a vertex's place in the lists, -1 while untouched), and nothing else is held.
+    bool lazy = false;
+    std::vector<int> beforeSlot, beforeIndex;
+    std::vector<ON_3dPoint> before;
+    std::vector<ON_3fPoint> before32;
+    std::vector<ON_3fVector> beforeN;
+    void forgetBefore()
+    {
+        for (int v : beforeIndex)
+            if (size_t(v) < beforeSlot.size()) beforeSlot[size_t(v)] = -1;
+        beforeIndex.clear(), before.clear(), before32.clear(), beforeN.clear();
+    }
+    // Card SCULPT-AI-H, a Line stroke: the surface and its normals as the stroke began (the groove is measured from
+    // them, so going over a place again does not cut it deeper).
+    std::vector<ON_3dPoint> startS;
+    std::vector<ON_3dVector> startN;
     std::vector<float> startMask;
     std::vector<char> touchedFlag;
     std::vector<int> touched;
     std::vector<int> movedNow;  // in this mouse move
     std::vector<int> slot;
-    std::shared_ptr<DisplayMesh> display;  // a mesh's display mesh, kept up to date at each move
+    // A mesh's display mesh as Sculpt took it: given to the first move as its buffer (roadmap 15: it used to stay here as
+    // a master copy that every move wrote into and the buffers were brought up to date from; they are brought up to date
+    // from the move's mesh itself now, and the copy is not kept). `series`: these faces' own number, 0 for what is not a
+    // mesh. `shownNow`: the display mesh of `current` (the next is copied from it when no buffer has come back).
+    std::shared_ptr<DisplayMesh> display;
+    std::uint64_t series = 0;
+    std::shared_ptr<const DisplayMesh> shownNow;
     // A mesh's recycled buffers: the moves made (`frame`) and the vertices each changed (the last few).
     std::shared_ptr<Recycler<ON_Mesh>> meshes;
     std::shared_ptr<Recycler<DisplayMesh>> displays;
     // A mesh's open edges and creases as runs of its points (worked out once; drawn from the points as they move).
     std::vector<std::vector<int>> outlineRuns, edgeRuns, allRuns;
     std::shared_ptr<const std::vector<WireSamples>> allWire;  // every edge as last made (carried along while dragging)
+    SculptLiveEdges liveEdges;  // a dense mesh's edges while a stroke is under way
     long frame = 0;
+    // A SubD: what it shows, kept up to date as its points move (SubDFollow.h); null: subdivided whole at each move.
+    std::shared_ptr<SubDFollower> follower;
+    std::vector<unsigned> followerIds;
     long maskFrame = 0;  // the last move that changed the mask (a buffer shown before it gets the whole mask again)
     std::deque<std::pair<long, std::vector<int>>> history;
+    // Card SCULPT-AI-P: the same for the views (DisplayMesh::liveChanges): the last moves' vertices, shared with the
+    // display meshes handed out, so the graphics card gets only the points a move changed.
+    DisplayMesh::LiveChanges live;
     // The vertices changed since move `f` (nothing when the history does not reach back that far).
     std::optional<std::vector<int>> changedSince(long f, size_t count) const
     {
@@ -266,8 +342,15 @@ public:
             for (auto& t : m_targets)
                 if (const auto* m = ON_Mesh::Cast(t.current.get()); m && t.meshes) {
                     std::shared_ptr<const ON_Geometry> plain = std::make_shared<const ON_Mesh>(*m);
+                    // Roadmap 15: its outline (its open edges) is the one Sculpt has drawn all along, from the net's
+                    // points where they are now. Left to the views it is found again through the mesh's whole topology:
+                    // 0.47 s at two million faces, most of what leaving Sculpt took. (A stroke that changed the faces
+                    // has made the mesh and its runs anew by now; the creases are not handed on: the strokes changed
+                    // where the surface turns.)
+                    if (m->NgonCount() == 0) seedMeshWires(plain, 0, wireOf(t.net, t.outlineRuns));
                     if (ctx.doc.find(t.id) && ctx.doc.find(t.id)->geometry == t.current) ctx.doc.swapGeometry(t.id, plain);
                     t.current = plain;
+                    t.shownNow.reset();
                 }
             ctx.doc.setSelection(ids());
             return done(m_strokes ? std::to_string(m_strokes) + (m_strokes == 1 ? " stroke." : " strokes.") : std::string());
@@ -320,6 +403,14 @@ private:
     bool m_invertStroke = false;
     bool m_topoStroke = false;  // this stroke splits and collapses faces (dynamic topology)
     SculptBrush m_strokeBrush = SculptBrush::Clay;
+    bool m_strokePlane = false;  // Trim, Planar: this stroke's plane
+    ON_3dPoint m_planeAt = ON_3dPoint::Origin;
+    ON_3dVector m_planeN = ON_3dVector::ZAxis;
+    static bool topoBrush(SculptBrush b)
+    {
+        return b == SculptBrush::Clay || b == SculptBrush::Standard || b == SculptBrush::Inflate || b == SculptBrush::Crease || b == SculptBrush::Trim ||
+               b == SculptBrush::Line;
+    }
     ON_3dPoint m_tip = ON_3dPoint::UnsetPoint, m_lastCast = ON_3dPoint::UnsetPoint, m_cursor = ON_3dPoint::UnsetPoint;
     ON_3dVector m_tipNormal = ON_3dVector::ZAxis;
     std::optional<ON_Plane> m_depth;  // Move, SnakeHook: the plane the brush stays in (its depth at the press)
@@ -327,8 +418,8 @@ private:
     mutable size_t m_hitTarget = 0;  // the object the brush was last over (its own symmetry frame in the preview)
     ON_3dPoint m_grabAt = ON_3dPoint::UnsetPoint;  // Move: where the press was
     int m_strokes = 0;
-    // Remesh steps made here (old and new object of each), and the ones undone (for Redo).
-    std::vector<std::vector<std::pair<ObjectId, ObjectId>>> m_remeshDone, m_remeshUndone;
+    // Remesh steps made here (the objects each remeshed), and the ones undone (for Redo).
+    std::vector<std::vector<ObjectId>> m_remeshDone, m_remeshUndone;
 
     std::vector<ObjectId> ids() const
     {
@@ -341,41 +432,92 @@ private:
     {
         const Object* o = doc.find(t.id);
         if (!o || !o->geometry) return false;
-        auto net = sculptNetOf(*o->geometry);
+        // Roadmap 15 (entering Sculpt on millions of faces): a mesh's edge runs are worked out on a thread of their own
+        // while the tree the brushes find faces by is built here: both only read the net, and at eight million faces
+        // each took about 0.65 s, one after the other.
+        const bool together = ON_Mesh::Cast(o->geometry.get()) != nullptr;
+        auto net = sculptNetOf(*o->geometry, !together);
         if (!net) return false;
-        t.net = std::move(*net);
-        prepare(t, o->geometry);
+        if (together) {
+            SculptEdgeRunSets sets;
+            std::thread side([&] { sets = sculptEdgeRunSets(*net, std::cos(kSculptCreaseDegrees * ON_PI / 180.0)); });
+            sculptBuildTree(*net);
+            side.join();
+            t.net = std::move(*net);
+            prepare(t, o->geometry, false, &sets);
+        } else {
+            t.net = std::move(*net);
+            prepare(t, o->geometry);
+        }
         return true;
+    }
+    // A SubD made at this move shown from its follower.
+    static void showFollowed(Target& t, const std::shared_ptr<const ON_Geometry>& g)
+    {
+        if (!t.follower || !t.follower->valid() || !t.follower->moveTo(t.net.P)) return;
+        seedSubDShown(g, t.follower->shown());
+        seedDisplayMesh(g, t.follower->display());
     }
     // Everything else Sculpt keeps for an object whose net is read (or, after a stroke that changed a mesh's faces, made
     // compact as the new mesh is): its display mesh, recycled buffers, lines, detail size.
-    static void prepare(Target& t, const std::shared_ptr<const ON_Geometry>& geometry, bool fromNet = false)
+    // (`ready`: the net's edge runs where they have been worked out already; they are taken from it.)
+    static void prepare(Target& t, const std::shared_ptr<const ON_Geometry>& geometry, bool fromNet = false,
+                        SculptEdgeRunSets* ready = nullptr)
     {
-        t.base = t.current = geometry;
+        // The geometry the net was read from is kept only where it is needed again (a brep is made again from its faces):
+        // a mesh's stayed in memory through the whole of Sculpt beside the buffers (roadmap 15).
+        t.current = geometry;
+        t.base = ON_Brep::Cast(geometry.get()) ? geometry : nullptr;
         t.display.reset();
+        t.shownNow.reset();
+        t.series = 0;
+        t.stroke = false, t.lazy = false;
+        t.forgetBefore();
+        t.beforeSlot.clear();
         if (t.meshes) t.meshes->close();
         if (t.displays) t.displays->close();
         t.meshes.reset(), t.displays.reset();
         t.frame = 0;
         t.maskFrame = 0;
         t.history.clear();
+        t.live.clear();
         t.outlineRuns.clear(), t.edgeRuns.clear(), t.allRuns.clear();
         t.allWire.reset();
+        t.liveEdges.clear();
         t.topo = false;
         t.topoCentres.clear();
+        // The same net as before (after an Undo, say): the follower goes on with the points where they are now.
+        if (const auto* sub = ON_SubD::Cast(geometry.get())) {
+            if (!t.follower || !t.follower->valid() || t.followerIds != t.net.subdIds) {
+                t.follower = SubDFollower::make(*sub);
+                t.followerIds = t.net.subdIds;
+            }
+            showFollowed(t, geometry);
+        } else {
+            t.follower.reset();
+        }
         if (const auto* m = ON_Mesh::Cast(geometry.get())) {
             t.dbl = m->HasDoublePrecisionVertices();
             if (!(t.detail > 0)) t.detail = sculptMeanEdgeLength(t.net);
             if (fromNet) t.display = displayFromNet(t.net);  // the net is the mesh, vertex for vertex
             else t.display = std::make_shared<DisplayMesh>(displayOf(*m));
+            // Card SCULPT-AI-P: these faces' own number (the faces stay as they are until the display mesh is made again).
+            static std::atomic<std::uint64_t> series{0};
+            t.display->liveSeries = t.series = ++series;
             t.meshes = std::make_shared<Recycler<ON_Mesh>>();
             t.displays = std::make_shared<Recycler<DisplayMesh>>();
             // Its outline, creases and edges as runs of the net's points (the net's points are the mesh's vertices joined
             // where they share a place, as its topology joins them).
-            auto sets = sculptEdgeRunSets(t.net, std::cos(30.0 * ON_PI / 180.0));
+            auto sets = ready ? std::move(*ready) : sculptEdgeRunSets(t.net, std::cos(kSculptCreaseDegrees * ON_PI / 180.0));
             t.outlineRuns = std::move(sets.outline);
             t.edgeRuns = std::move(sets.creases);
             t.allRuns = std::move(sets.all);
+            // Roadmap 15, item 4: a mesh of millions of faces keeps its lines to a budget, as the views do (Picking.h).
+            if (m->FaceCount() > kDenseMeshFaces) {
+                const size_t before = t.allRuns.size();
+                thinDenseRuns(t.allRuns);
+                if (t.allRuns.size() != before) t.allRuns.insert(t.allRuns.end(), t.outlineRuns.begin(), t.outlineRuns.end());
+            }
             t.allWire = wireOf(t.net, t.allRuns);
         }
         t.slot.assign(t.net.P.size(), -1);
@@ -476,7 +618,7 @@ private:
                      {"LazyMouse", s.lazy ? "On" : "Off"},
                      {"Frame", s.frame ? "On" : "Off"},
                      {"Spacing", num(s.spacing)},
-                     {"DynamicTopology", s.dynTopo ? "On" : "Off"},
+                     {"DynamicTopology", !s.dynTopo ? "Off" : s.dynTopoAll ? "All" : "On"},
                      {"Detail", s.detail > 0 ? num(s.detail) : "Auto"},
                      {"MaskClear", ""},
                      {"MaskInvert", ""},
@@ -517,36 +659,18 @@ private:
             const auto b = onOff(value);
             return b ? (s.invert = *b, true) : false;
         }
-        if (isOption(name, "SymmetryFrame") && name.size() >= 9) {
-            using F = SculptSettings::SymmetryFrame;
-            if (value.empty()) return s.symFrame = F((int(s.symFrame) + 1) % 3), true;  // World, CPlane, Object, World ...
-            if (isOption(value, "World")) return s.symFrame = F::World, true;
-            if (isOption(value, "CPlane")) return s.symFrame = F::CPlane, true;
-            if (isOption(value, "Object")) return s.symFrame = F::Object, true;
-            return false;
-        }
-        if (isOption(name, "Symmetry") && name.size() >= 3) {
-            if (value.empty()) {  // Off, X, XY, XYZ, then off again
-                const int now = int(s.symX) + int(s.symY) + int(s.symZ);
-                const int next = (now + 1) % 4;
-                s.symX = next >= 1, s.symY = next >= 2, s.symZ = next >= 3;
-                return true;
-            }
-            const std::string v = lower(value);
-            if (v == "off" || v == "none") return s.symX = s.symY = s.symZ = false, true;
-            if (v.find_first_not_of("xyz") != std::string::npos) return false;
-            s.symX = v.find('x') != std::string::npos, s.symY = v.find('y') != std::string::npos, s.symZ = v.find('z') != std::string::npos;
-            return true;
-        }
+        if (const auto ok = symmetryOption(s, name, value)) return *ok;
         if (isOption(name, "Frame") && name.size() >= 2) {  // the polygon frame shown or not
             if (value.empty()) return s.frame = !s.frame, true;
             const auto b = onOff(value);
             return b ? (s.frame = *b, true) : false;
         }
         if (isOption(name, "DynamicTopology") && name.size() >= 2) {  // SnakeHook adds and merges faces as it pulls
-            if (value.empty()) return s.dynTopo = !s.dynTopo, true;
+            // All (card SCULPT-AI-H): Clay, Standard, Inflate, Crease, Trim and Line add and merge faces under the brush too.
+            if (value.empty()) return s.dynTopo = !s.dynTopo, s.dynTopoAll = s.dynTopo && s.dynTopoAll, true;
+            if (lower(value) == "all") return s.dynTopo = s.dynTopoAll = true, true;
             const auto b = onOff(value);
-            return b ? (s.dynTopo = *b, true) : false;
+            return b ? (s.dynTopo = *b, s.dynTopoAll = false, true) : false;
         }
         if (isOption(name, "Detail") && name.size() >= 3) {  // 0 or Auto: each object's own
             if (value.empty()) return m_asking = "Detail", true;
@@ -643,12 +767,12 @@ private:
         }
         if (undo ? d.undo() : d.redo()) {
             m_said = (undo ? "Undo " : "Redo ") + step;
-            // Remesh replaced the objects: Sculpt goes back to (or on with) the ones the step took away (or made).
+            // Remesh gave the objects another mesh: Sculpt takes them afresh as they are now (before it, or after).
             if (step == kRemeshStep) {
                 auto& from = undo ? m_remeshDone : m_remeshUndone;
                 auto& to = undo ? m_remeshUndone : m_remeshDone;
                 if (!from.empty()) {
-                    retarget(d, from.back(), undo);
+                    retarget(d, from.back());
                     to.push_back(std::move(from.back()));
                     from.pop_back();
                 }
@@ -689,7 +813,7 @@ private:
             const Object* o = d.find(t.id);
             if (!o || !o->geometry) continue;
             int added = 0;
-            if (auto out = sculptSubdividePatch(*o->geometry, *m_lastHit, s.radius, s.edgeLength, added, why)) {
+            if (auto out = sculptSubdividePatch(*o->geometry, symmetricCentres(*m_lastHit, s, ctx.cplane, t.symFrame), s.radius, s.edgeLength, added, why)) {
                 d.replace(t.id, *out);
                 total += added;
             }
@@ -700,8 +824,9 @@ private:
     }
 
     // Remesh without leaving Sculpt (like ZBrush's DynaMesh; the user, 2026-11-17): each object voxel-remeshed into an
-    // even closed mesh, one voxel size for all, the mask carried over (KeepMask) and the old objects deleted
-    // (DeleteInput), as one undo step that Undo inside Sculpt takes back; Sculpt goes on with the new meshes.
+    // even closed mesh, one voxel size for all, the mask carried over (KeepMask), as one undo step that Undo inside
+    // Sculpt takes back; Sculpt goes on with the new meshes. Each object stays the object it was (card SCULPT-AI-E): its
+    // id, name, colour, layer and groups are kept, only its geometry is the new mesh (a SubD or a surface becomes a mesh).
     static constexpr const char* kRemeshStep = "Sculpt Remesh";
     void remeshHere(CommandContext& ctx)
     {
@@ -722,8 +847,8 @@ private:
         VoxelRemeshSettings v;
         v.resolution = s.remeshResolution;
         v.voxelSize = voxelRemeshStep(box, v);
-        v.keepMask = v.deleteInput = true;
-        std::vector<std::pair<ObjectId, ObjectId>> swaps;
+        v.keepMask = true;
+        std::vector<ObjectId> swaps;
         std::vector<ON_Mesh> made(m_targets.size());
         long triangles = 0;
         std::string why;
@@ -754,11 +879,10 @@ private:
             const Object* o = d.find(m_targets[k].id);
             if (!o || made[k].m_V.Count() == 0) continue;
             transferSculptMask({o->geometry.get()}, made[k]);  // KeepMask
-            const ObjectId id = d.add(made[k], o->layer);
-            if (!id) continue;
+            keepSculptLevels(*o->geometry, made[k]);  // card SCULPT-AI-F: they say that the faces changed
+            if (!d.replace(m_targets[k].id, made[k])) continue;  // the same object, its geometry the new mesh
             triangles += made[k].m_F.Count();
-            d.remove(m_targets[k].id);  // DeleteInput
-            swaps.push_back({m_targets[k].id, id});
+            swaps.push_back(m_targets[k].id);
         }
         d.endUndo();
         if (swaps.empty()) {
@@ -767,22 +891,19 @@ private:
         }
         m_remeshDone.push_back(swaps);
         m_remeshUndone.clear();
-        retarget(d, swaps, false);
+        retarget(d, swaps);
         m_said = "Remeshed: " + std::to_string(triangles) + " triangles (voxel " + num(v.voxelSize) + ")" +
                  (why.empty() ? "." : ". " + why);
     }
-    // The targets swapped for the other side of each pair (back: the first ones), loaded afresh; each keeps its own
-    // symmetry frame (the remeshed object is the same shape).
-    void retarget(Document& d, const std::vector<std::pair<ObjectId, ObjectId>>& swaps, bool back)
+    // The remeshed targets loaded afresh as the document has them now (after a Remesh, its undo or its redo); each
+    // keeps its own symmetry frame (the remeshed object is the same shape).
+    void retarget(Document& d, const std::vector<ObjectId>& remeshed)
     {
         for (auto& t : m_targets)
-            for (const auto& [before, after] : swaps)
-                if (t.id == (back ? after : before)) {
-                    t.id = back ? before : after;
-                    t.detail = 0;  // the remeshed object's own
-                    load(t, d);
-                    break;
-                }
+            if (std::find(remeshed.begin(), remeshed.end(), t.id) != remeshed.end()) {
+                t.detail = 0;  // the object's own, as it is now
+                load(t, d);
+            }
         m_lastHit.reset();
     }
 
@@ -836,7 +957,29 @@ private:
         const unsigned held = ctx.held();
         m_strokeBrush = (held & CommandContext::HeldShift) ? SculptBrush::Smooth : s.brush;
         m_invertStroke = s.invert != ((held & CommandContext::HeldOption) != 0 || in.text == "invert");
-        m_topoStroke = s.dynTopo && m_strokeBrush == SculptBrush::SnakeHook;
+        m_topoStroke = s.dynTopo && (m_strokeBrush == SculptBrush::SnakeHook || (s.dynTopoAll && topoBrush(m_strokeBrush)));
+        // Card SCULPT-AI-H: Trim and Planar work against one plane for the whole stroke, that of the surface where it
+        // began (Trim's a fifth of the radius under it at strength 50, less or more with the strength).
+        m_strokePlane = false;
+        if (m_strokeBrush == SculptBrush::Polish) {
+            // Polish: the plane that fits the face where the stroke began, for the whole stroke.
+            for (const auto& t : m_targets)
+                if (sculptPolishPlane(t.net, {at.first}, s.radius, s.polishAngle, nullptr, m_planeAt, m_planeN)) {
+                    m_strokePlane = true;
+                    break;
+                }
+        } else if (m_strokeBrush == SculptBrush::Trim || m_strokeBrush == SculptBrush::Planar) {
+            for (const auto& t : m_targets) {
+                ON_3dPoint mid;
+                ON_3dVector n;
+                if (!sculptRegionPlane(t.net, at.first, s.radius, mid, n)) continue;
+                const double in = m_strokeBrush == SculptBrush::Trim ? 0.2 * s.radius * std::clamp(s.strength, 0.0, kSculptMaxStrength) / 50.0 : 0.0;
+                m_strokePlane = true;
+                m_planeAt = at.first - n * (m_invertStroke ? -in : in);
+                m_planeN = n;
+                break;
+            }
+        }
         m_tip = m_lastCast = m_cursor = at.first;
         m_tipNormal = at.second;
         m_lastHit = at.first;
@@ -846,9 +989,17 @@ private:
             if (dir.Unitize()) m_depth = ON_Plane(at.first, dir);
         }
         for (auto& t : m_targets) {
-            t.strokeStart = t.current;
-            t.startP = t.net.P;
+            // Roadmap 15: a mesh whose faces stay keeps neither the mesh as it was nor every point's place (see `lazy`);
+            // Move reads the places of the points it holds.
+            t.lazy = t.net.kind == SculptNet::Kind::Mesh && t.meshes && !m_topoStroke;
+            t.stroke = true;
+            t.forgetBefore();
+            t.strokeStart = t.lazy ? nullptr : t.current;
+            if (t.lazy && m_strokeBrush != SculptBrush::Move) std::vector<ON_3dPoint>().swap(t.startP);
+            else t.startP = t.net.P;
             t.startMask = t.net.mask;
+            t.startS.clear(), t.startN.clear();
+            if (m_strokeBrush == SculptBrush::Line) t.startS = t.net.S, t.startN = t.net.N;
             t.touchedFlag.assign(t.net.P.size(), 0);
             t.touched.clear();
         }
@@ -958,10 +1109,13 @@ private:
         // Dynamic topology: SnakeHook's own curve (t^4) moves only the points next to the brush's middle, and with new
         // points made there at every move what it pulls out narrows to a hair; a smooth curve pulls a tube about the
         // brush's size (2026-11-18). A Falloff chosen in the panel still wins.
-        if (m_topoStroke && s.falloff == SculptFalloff::Brush) s.falloff = SculptFalloff::Smooth;
+        if (m_topoStroke && m_strokeBrush == SculptBrush::SnakeHook && s.falloff == SculptFalloff::Brush) s.falloff = SculptFalloff::Smooth;
         for (auto& t : m_targets) {
             // Each object's own copies (SymmetryFrame=Object mirrors about each one's own centre and axes).
-            const auto copies = sculptSymmetric({c, drag, false}, s, ctx.cplane, t.symFrame);
+            SculptDab first{c, drag, false};
+            if (m_strokePlane) first.hasPlane = true, first.planeAt = m_planeAt, first.planeNormal = m_planeN;
+            if (!t.startS.empty()) first.base = &t.startS, first.baseN = &t.startN;
+            const auto copies = sculptSymmetric(first, s, ctx.cplane, t.symFrame);
             SculptStep step;
             for (const auto& d : copies) sculptDab(t.net, s, m_strokeBrush, m_invertStroke, d, step, t.slot);
             if (m_topoStroke && t.net.kind == SculptNet::Kind::Mesh)
@@ -994,6 +1148,19 @@ private:
                         t.touchedFlag.resize(t.net.P.size(), 0);
                         t.slot.resize(t.net.P.size(), -1);
                         for (int p = r.firstNewPoint; p < int(t.net.P.size()); ++p) t.touchedFlag[size_t(p)] = 1, t.touched.push_back(p);
+                        // A Line stroke's start surface, for the new points: halfway between the two they were put between.
+                        if (!t.startS.empty())
+                            for (const auto& ab : r.parents) {
+                                const size_t a = size_t(ab[0]), b = size_t(ab[1]);
+                                if (a >= t.startS.size() || b >= t.startS.size()) {
+                                    t.startS.clear(), t.startN.clear();
+                                    break;
+                                }
+                                t.startS.push_back(0.5 * (t.startS[a] + t.startS[b]));
+                                ON_3dVector n = t.startN[a] + t.startN[b];
+                                if (!n.Unitize()) n = t.startN[a];
+                                t.startN.push_back(n);
+                            }
                     }
                     t.topoCentres.clear();
                 }
@@ -1005,6 +1172,7 @@ private:
                 sculptRefit(t.net, &t.movedNow);
             }
             if (g) {
+                if (t.net.kind == SculptNet::Kind::SubD) showFollowed(t, g);
                 t.current = g;
                 ctx.doc.swapGeometry(t.id, g);
             }
@@ -1033,6 +1201,17 @@ private:
         return t.detail > 0 ? std::min(t.detail, 0.5 * s.radius) : 0.5 * s.radius;
     }
 
+    // A mesh with at most this many faces has all its edge lines made again at each move; a denser one, up to what the
+    // views draw the edges of, those under the brush (the user, 2026-12-22: after a remesh the brush seemed to do nothing
+    // until it was let go, the lines still where they were); a denser one still, when the stroke ends.
+    static constexpr int kAllEdgesUpTo = 20000;
+    static void showLiveEdges(Target& t, const std::shared_ptr<const ON_Geometry>& g, int faces)
+    {
+        if (!t.allWire || faces <= kAllEdgesUpTo || faces > kMeshWiresUpTo) return;
+        t.liveEdges.update(t.net, t.movedNow);
+        seedMeshWirePieces(g, t.liveEdges.pieces());
+    }
+
     // A mesh whose faces changed in this stroke, made afresh from its net at each move (one vertex per point; points
     // left without faces stay in until the stroke ends), with its display mesh and lines.
     std::shared_ptr<const ON_Geometry> topoMesh(Target& t)
@@ -1042,8 +1221,7 @@ private:
         seedDisplayMesh(g, displayFromNet(t.net));
         // Lines: a light mesh's worked out from its net (its edges change at every move); a dense one's outline and creases
         // from the runs as the stroke began (an outline is never collapsed; a split on it shows when the stroke ends).
-        constexpr int kLiveEdgesUpTo = 20000;
-        if (m->m_F.Count() <= kLiveEdgesUpTo) {
+        if (m->m_F.Count() <= kAllEdgesUpTo) {
             const auto sets = sculptEdgeRunSets(t.net, std::cos(30.0 * ON_PI / 180.0));
             seedMeshWires(g, 0, wireOf(t.net, sets.outline));
             seedMeshWires(g, 1, wireOf(t.net, sets.creases));
@@ -1052,6 +1230,7 @@ private:
             seedMeshWires(g, 0, wireOf(t.net, t.outlineRuns));
             seedMeshWires(g, 1, wireOf(t.net, t.edgeRuns));
             if (t.allWire) seedMeshWires(g, 2, t.allWire);
+            showLiveEdges(t, g, m->m_F.Count());
         }
         return g;
     }
@@ -1063,6 +1242,19 @@ private:
         const auto* last = ON_Mesh::Cast(t.current.get());
         if (!last) return nullptr;
         const std::vector<int> verts = sculptMeshVertices(t.net, *last, t.movedNow);
+        // What these vertices were before the stroke, noted the first time a move changes them (`last` still has it).
+        if (t.lazy) {
+            if (t.beforeSlot.size() != size_t(last->VertexCount())) t.forgetBefore(), t.beforeSlot.assign(size_t(last->VertexCount()), -1);
+            const bool dbl = last->HasDoublePrecisionVertices(), normals = last->HasVertexNormals();
+            for (int v : verts) {
+                if (t.beforeSlot[size_t(v)] >= 0) continue;
+                t.beforeSlot[size_t(v)] = int(t.beforeIndex.size());
+                t.beforeIndex.push_back(v);
+                if (dbl) t.before.push_back(last->Vertex(v));
+                else t.before32.push_back(last->m_V[v]);
+                if (normals) t.beforeN.push_back(last->m_N[v]);
+            }
+        }
         ++t.frame;
         t.history.emplace_back(t.frame, verts);
         while (t.history.size() > 4) t.history.pop_front();
@@ -1073,38 +1265,71 @@ private:
             if (auto since = t.changedSince(back->second, size_t(last->VertexCount())); since && back->first->VertexCount() == last->VertexCount()) {
                 buf = std::move(back->first);
                 sculptUpdateMesh(*buf, t.net, *since, mask || back->second < t.maskFrame);
+                // Its box: the last mesh's (known) and this move's points (the moves before are in the last mesh's).
+                if (auto* live = dynamic_cast<SculptLiveMesh*>(buf.get())) {
+                    live->startFrom(last->BoundingBox());
+                    for (int v : verts) live->grow(buf->Vertex(v));
+                }
             }
         if (!buf) {
-            buf = std::make_unique<ON_Mesh>(*last);
-            sculptUpdateMesh(*buf, t.net, verts, mask);
+            // Roadmap 15, item 4: its box kept as it grows (SculptLiveMesh), not found again from every vertex.
+            auto live = std::make_unique<SculptLiveMesh>(*last);
+            sculptUpdateMesh(*live, t.net, verts, mask);
+            for (int v : verts) live->grow(live->Vertex(v));
+            buf = std::move(live);
         }
-        // The display mesh: the master copy kept up to date, a recycled one brought up to date from it.
-        if (t.display) {
-            for (int v : verts) {
-                t.display->vertices[size_t(v)] = buf->Vertex(v);
-                if (buf->HasVertexNormals()) t.display->normals[size_t(v)] = ON_3dVector(buf->m_N[v]);
-            }
+        // Card SCULPT-AI-P: what this move changed, for the views (the last eight moves kept).
+        std::shared_ptr<const DisplayMesh::LiveChanges> changes;
+        if (t.series) {
+            t.live.emplace_back(t.frame, std::make_shared<const std::vector<int>>(verts));
+            if (t.live.size() > 8) t.live.erase(t.live.begin());
+            changes = std::make_shared<const DisplayMesh::LiveChanges>(t.live);
         }
+        // The display mesh's points and normals are the move's mesh's (written below from `shownFrom`).
+        const ON_Mesh* shownFrom = buf.get();
         std::shared_ptr<const ON_Geometry> g = t.meshes->wrap(std::move(buf), t.frame);
-        // Its outline and creases from the runs (not worked out again from the mesh). Every edge: a mesh light enough for
-        // the views to draw all its edges over its faces (ViewportWidget's kMeshWiresUpTo) has them made again at each
-        // move, so they stay on the surface (the user, 2026-11-18: on a coarse sphere the lines and the surface drifted
-        // apart while sculpting); a denser one shows only its outline in Shaded, so its edges (wireframe views) stay as
-        // they were when the stroke began and are made again when it ends.
-        constexpr int kLiveEdgesUpTo = 20000;
+        // Its outline and creases from the runs (not worked out again from the mesh). Every edge: made again at each move
+        // on a light mesh, so they stay on the surface (the user, 2026-11-18: on a coarse sphere the lines and the surface
+        // drifted apart while sculpting); on a denser one those under the brush (showLiveEdges). Past what the views draw
+        // the edges of in Shaded, they (wireframe views) stay as they were when the stroke began and are made again when
+        // it ends.
         seedMeshWires(g, 0, wireOf(t.net, t.outlineRuns));
         seedMeshWires(g, 1, wireOf(t.net, t.edgeRuns));
-        if (t.allWire && last->FaceCount() <= kLiveEdgesUpTo) t.allWire = wireOf(t.net, t.allRuns);
+        if (t.allWire && last->FaceCount() <= kAllEdgesUpTo) t.allWire = wireOf(t.net, t.allRuns);
         if (t.allWire) seedMeshWires(g, 2, t.allWire);
-        if (t.display) {
+        showLiveEdges(t, g, last->FaceCount());
+        if (t.series) {
+            // The display mesh for this move: a buffer that came back, brought up to date with what changed since it was
+            // shown; else the one Sculpt made when it took the mesh (the first move), else a copy of the one shown now;
+            // these two with this move's changes written in. (Roadmap 15: no master copy beside them.)
+            const size_t count = size_t(shownFrom->VertexCount());
             std::unique_ptr<DisplayMesh> shown;
+            std::optional<std::vector<int>> since;
+            const std::vector<int>* write = &verts;
+            forgetGoneDisplayMeshes();  // the display mesh of the move before last comes back now, not after this one's
             if (auto back = t.displays->take())
-                if (auto since = t.changedSince(back->second, t.display->vertices.size())) {
+                if (back->first->vertices.size() == count && (since = t.changedSince(back->second, count))) {
                     shown = std::move(back->first);
-                    for (int v : *since) shown->vertices[size_t(v)] = t.display->vertices[size_t(v)], shown->normals[size_t(v)] = t.display->normals[size_t(v)];
+                    write = &*since;
                 }
-            if (!shown) shown = std::make_unique<DisplayMesh>(*t.display);
-            seedDisplayMesh(g, t.displays->wrap(std::move(shown), t.frame));
+            if (!shown && t.display && t.display.use_count() == 1 && t.display->vertices.size() == count) {
+                shown = std::make_unique<DisplayMesh>(std::move(*t.display));
+            } else if (!shown) {
+                if (t.shownNow && t.shownNow->vertices.size() == count) shown = std::make_unique<DisplayMesh>(*t.shownNow);
+                else shown = std::make_unique<DisplayMesh>(displayOf(*shownFrom)), write = nullptr;
+            }
+            t.display.reset();
+            if (write) {
+                const bool normals = shownFrom->HasVertexNormals();
+                for (int v : *write) {
+                    shown->vertices[size_t(v)] = shownFrom->Vertex(v);
+                    if (normals) shown->normals[size_t(v)] = ON_3dVector(shownFrom->m_N[v]);
+                }
+            }
+            shown->liveSeries = t.series, shown->liveFrame = t.frame, shown->liveChanges = changes;
+            std::shared_ptr<DisplayMesh> kept = t.displays->wrap(std::move(shown), t.frame);
+            t.shownNow = kept;
+            seedDisplayMesh(g, kept);
         }
         return g;
     }
@@ -1117,6 +1342,8 @@ private:
         Document& d = ctx.doc;
         bool any = false;
         for (auto& t : m_targets) {
+            // The stroke is over: the mesh left in the document finds its box from its vertices again (exactly).
+            if (const auto* live = dynamic_cast<const SculptLiveMesh*>(t.current.get())) live->exact();
             if (t.topo && t.strokeStart) {
                 // Its faces changed: the step keeps the whole mesh before (the geometry as the stroke began, exactly) and
                 // after (made compact: points without faces left out).
@@ -1124,6 +1351,7 @@ private:
                 any = true;
                 sculptCompact(t.net);
                 const auto made = sculptMeshFromNet(t.net, false, t.dbl);
+                keepSculptLevels(*t.strokeStart, *made);  // card SCULPT-AI-F: they say that the faces changed
                 const auto last = t.current;
                 d.swapGeometry(t.id, t.strokeStart);
                 const bool ok = d.replace(t.id, *made);
@@ -1134,14 +1362,18 @@ private:
                 else load(t, d);
                 continue;
             }
-            if (t.touched.empty() || !t.strokeStart) continue;
+            if (t.touched.empty() || !t.stroke) continue;
             auto change = std::make_shared<SculptChange>();
             change->kind = t.net.kind;
             bool maskChanged = false;
             if (t.net.kind == SculptNet::Kind::Mesh) {
+                // `lazy` (roadmap 15): no mesh kept from the stroke's start; what a vertex was is in the lists the moves
+                // filled (a vertex no move changed is as it was), its mask the point's as the stroke began.
                 const auto* before = ON_Mesh::Cast(t.strokeStart.get());
                 const auto* after = ON_Mesh::Cast(t.current.get());
-                if (!before || !after || before->VertexCount() != after->VertexCount()) continue;
+                if (!after) continue;
+                if (!t.lazy && (!before || before->VertexCount() != after->VertexCount())) continue;
+                if (t.lazy && (t.net.vertexPoint.size() != size_t(after->VertexCount()) || t.startMask.size() != t.net.P.size())) continue;
                 // The touched points' vertices and those whose normals changed with them.
                 std::vector<char> seen(size_t(after->VertexCount()), 0);
                 std::vector<int> verts;
@@ -1150,15 +1382,24 @@ private:
                         for (int v : after->m_F[t.net.faceOf[size_t(k)]].vi)
                             if (!seen[size_t(v)]) seen[size_t(v)] = 1, verts.push_back(v);
                 std::sort(verts.begin(), verts.end());
-                const auto mb = sculptMask(*before), ma = sculptMask(*after);
-                const bool normals = before->HasVertexNormals() && after->HasVertexNormals();
-                const bool dbl = before->HasDoublePrecisionVertices() || after->HasDoublePrecisionVertices();
+                const auto mb = t.lazy ? std::vector<float>() : sculptMask(*before);
+                const auto ma = sculptMask(*after);
+                const bool normals = (t.lazy || before->HasVertexNormals()) && after->HasVertexNormals();
+                const bool dbl = (!t.lazy && before->HasDoublePrecisionVertices()) || after->HasDoublePrecisionVertices();
                 for (int v : verts) {
                     change->index.push_back(v);
-                    if (dbl) change->before.push_back(before->Vertex(v)), change->after.push_back(after->Vertex(v));
-                    else change->before32.push_back(before->m_V[v]), change->after32.push_back(after->m_V[v]);
-                    if (normals) change->normalBefore.push_back(before->m_N[v]), change->normalAfter.push_back(after->m_N[v]);
-                    const float b = mb.empty() ? 0.f : mb[size_t(v)], a = ma.empty() ? 0.f : ma[size_t(v)];
+                    const int k = t.lazy && size_t(v) < t.beforeSlot.size() ? t.beforeSlot[size_t(v)] : -1;
+                    if (t.lazy) {
+                        if (dbl) change->before.push_back(k >= 0 ? t.before[size_t(k)] : after->Vertex(v)), change->after.push_back(after->Vertex(v));
+                        else change->before32.push_back(k >= 0 ? t.before32[size_t(k)] : after->m_V[v]), change->after32.push_back(after->m_V[v]);
+                        if (normals) change->normalBefore.push_back(k >= 0 ? t.beforeN[size_t(k)] : after->m_N[v]), change->normalAfter.push_back(after->m_N[v]);
+                    } else {
+                        if (dbl) change->before.push_back(before->Vertex(v)), change->after.push_back(after->Vertex(v));
+                        else change->before32.push_back(before->m_V[v]), change->after32.push_back(after->m_V[v]);
+                        if (normals) change->normalBefore.push_back(before->m_N[v]), change->normalAfter.push_back(after->m_N[v]);
+                    }
+                    const float b = t.lazy ? t.startMask[size_t(t.net.vertexPoint[size_t(v)])] : mb.empty() ? 0.f : mb[size_t(v)];
+                    const float a = ma.empty() ? 0.f : ma[size_t(v)];
                     change->maskBefore.push_back(b);
                     change->maskAfter.push_back(a);
                     maskChanged = maskChanged || a != b;
@@ -1187,9 +1428,22 @@ private:
             if (!t.allRuns.empty()) {  // the wireframe views' lines caught up with the stroke
                 t.allWire = wireOf(t.net, t.allRuns);
                 seedMeshWires(t.current, 2, t.allWire);
+                seedMeshWirePieces(t.current, {});
             }
             t.touched.clear();
             t.strokeStart.reset();
+        }
+        // Nothing of the stroke is held on to the next one (a press that changed nothing used to leave the mesh held).
+        for (auto& t : m_targets) {
+            t.strokeStart.reset();
+            t.stroke = false;
+            t.forgetBefore();
+            if (t.beforeIndex.capacity() > 4096) {  // a stroke over much of the mesh: its lists are not kept
+                std::vector<int>().swap(t.beforeIndex);
+                std::vector<ON_3dPoint>().swap(t.before);
+                std::vector<ON_3fPoint>().swap(t.before32);
+                std::vector<ON_3fVector>().swap(t.beforeN);
+            }
         }
         if (any) {
             d.endUndo();
@@ -1224,7 +1478,7 @@ public:
             // Batch 29B (docs/commands/mcp_ai_round3.md): options typed with the name are given first.
             if (!ctx.optionsWaiting) return apply(ctx);
             Prompt p = prompt();
-            p.enterAfterOptions = true;
+            p.enterAfterOptions = m_enterComing = true;
             return cont(p);
         }
         return cont(prompt());
@@ -1241,7 +1495,12 @@ public:
             }
             return cont(prompt());
         }
-        if (in.kind == Input::Kind::Text) return option(in.text) ? cont(prompt()) : cont(prompt(), "Unknown input: \"" + in.text + "\"");
+        if (in.kind == Input::Kind::Text) {
+            if (!option(in.text)) return cont(prompt(), "Unknown input: \"" + in.text + "\"");
+            // Card SCULPT-AI-G: the objects named by Id=, nothing more to wait for (the last option typed with the name).
+            if (!m_ids.empty() && !m_asking && !ctx.optionsWaiting && !m_enterComing) return apply(ctx);
+            return cont(prompt());
+        }
         if (in.kind != Input::Kind::Enter) return cont(prompt());
         return apply(ctx);
     }
@@ -1250,10 +1509,23 @@ private:
     Kind m_kind;
     double m_amount = 1;
     bool m_asking = false;
+    bool m_enterComing = false;   // the selection was ready and options came with the name: Enter follows them
+    std::vector<ObjectId> m_ids;  // Id=3 or Id=3,5: these objects, not the selected ones
     bool option(const std::string& text)
     {
-        if (m_kind != Kind::Cavity) return false;
         const auto [name, value] = splitOption(text);
+        if (isOption(name, "Id") && !value.empty()) {
+            std::vector<ObjectId> ids;
+            std::istringstream parts(value);
+            for (std::string part; std::getline(parts, part, ',');) {
+                const auto v = parseNumber(part);
+                if (!v || *v < 0) return false;
+                ids.push_back(ObjectId(*v));
+            }
+            m_ids = ids;
+            return !m_ids.empty();
+        }
+        if (m_kind != Kind::Cavity) return false;
         if (!isOption(name, "Amount")) return false;
         if (value.empty()) return m_asking = true, true;
         const auto v = parseNumber(value);
@@ -1278,9 +1550,15 @@ private:
     }
     Step apply(CommandContext& ctx)
     {
-        const auto ids = selectedSculptable(ctx.doc);
+        const auto ids = m_ids.empty() ? selectedSculptable(ctx.doc) : m_ids;
         if (ids.empty()) return cancelled("Nothing selected that can have a mask.");
+        for (ObjectId id : m_ids) {
+            const Object* o = ctx.doc.find(id);
+            if (!o || !o->geometry) return cancelled(std::string(name()) + ": no object with id " + std::to_string(id) + " (get_scene lists them). Nothing was changed.");
+            if (!sculptNetOf(*o->geometry)) return cancelled(std::string(name()) + ": object " + std::to_string(id) + " is not a mesh, SubD, surface or polysurface. Nothing was changed.");
+        }
         int n = 0;
+        std::string now;  // card SCULPT-AI-G: what is masked on each afterwards
         for (ObjectId id : ids) {
             const Object* o = ctx.doc.find(id);
             if (!o || !o->geometry) continue;
@@ -1288,10 +1566,14 @@ private:
             if (m_kind == Kind::Clear && !hasSculptMask(g)) continue;
             const std::vector<float> mask = m_kind == Kind::Clear ? std::vector<float>{} : m_kind == Kind::Invert ? invertedMask(g)
                                                                                                                  : sculptCavityMask(g, m_amount);
-            if (auto out = withMask(g, mask); out && ctx.doc.replace(id, *out)) ++n;
+            auto out = withMask(g, mask);
+            if (!out || !ctx.doc.replace(id, *out)) continue;
+            ++n;
+            if (m_kind == Kind::Clear) continue;
+            if (const auto s = maskSurfaceOf(*out)) now += "\n  object " + std::to_string(id) + ": " + maskReportText(maskReport(*s, s->net.mask)) + ".";
         }
         const char* what = m_kind == Kind::Clear ? "cleared" : m_kind == Kind::Invert ? "inverted" : "made by cavity";
-        return done(n ? "Mask " + std::string(what) + " on " + std::to_string(n) + (n == 1 ? " object." : " objects.") : "No mask to clear.");
+        return done(n ? "Mask " + std::string(what) + " on " + std::to_string(n) + (n == 1 ? " object." : " objects.") + now : "No mask to clear.");
     }
 };
 
@@ -1336,11 +1618,12 @@ public:
         int total = 0;
         std::string why;
         ctx.doc.beginUndo(name());
-        for (ObjectId id : m_ids) {
+        for (size_t k = 0; k < m_ids.size(); ++k) {
+            const ObjectId id = m_ids[k];
             const Object* o = ctx.doc.find(id);
             if (!o || !o->geometry) continue;
             int added = 0;
-            if (auto out = sculptSubdividePatch(*o->geometry, *at, s.radius, s.edgeLength, added, why)) {
+            if (auto out = sculptSubdividePatch(*o->geometry, symmetricCentres(*at, s, ctx.cplane, m_frames[k]), s.radius, s.edgeLength, added, why)) {
                 ctx.doc.replace(id, *out);
                 total += added;
             }
@@ -1357,10 +1640,15 @@ public:
         const auto at = where(ctx, cursor);
         if (!at) return pv;
         const double r = rememberedSculpt().radius;
-        ON_3dVector n = m_normal, from;
-        from.PerpendicularTo(n);
-        from.Unitize();
-        pv.shapes.push_back(circleGuide(*at, n, from, r));
+        // The circle, and its copies across the symmetry planes (dashed), as in Sculpt.
+        const auto copies = sculptSymmetric({*at, m_normal, false}, rememberedSculpt(), ctx.cplane, m_frames[m_hitObject]);
+        for (size_t k = 0; k < copies.size(); ++k) {
+            const ON_3dVector n = copies[k].drag;
+            ON_3dVector from;
+            from.PerpendicularTo(n);
+            from.Unitize();
+            (k == 0 ? pv.shapes : pv.guides).push_back(circleGuide(copies[k].centre, n, from, r));
+        }
         pv.markers.push_back(*at);
         pv.readout = "radius " + lengthText(ctx.doc, r);
         return pv;
@@ -1368,6 +1656,8 @@ public:
 
 private:
     std::vector<ObjectId> m_ids;
+    std::vector<ON_Plane> m_frames;  // each object's own frame (SymmetryFrame=Object), as it was when taken
+    mutable size_t m_hitObject = 0;  // the object under the cursor
     mutable std::vector<std::pair<std::shared_ptr<const ON_Geometry>, SculptNet>> m_nets;
     mutable ON_3dVector m_normal = ON_3dVector::ZAxis;
     std::string m_asking;
@@ -1384,6 +1674,11 @@ private:
     {
         m_ids = selected(ctx.doc);
         if (m_ids.empty()) return cancelled("Select meshes or SubDs.");
+        m_frames.clear();
+        for (ObjectId id : m_ids) {
+            const Object* o = ctx.doc.find(id);
+            m_frames.push_back(sculptObjectFrame(*o->geometry, o->frame));
+        }
         ctx.doc.clearSelection();
         if (!(rememberedSculpt().radius > 0)) {
             ON_BoundingBox box;
@@ -1404,6 +1699,7 @@ private:
                 (std::string(o) == "Radius" ? rememberedSculpt().radius : rememberedSculpt().edgeLength) = *v;
                 return true;
             }
+        if (const auto ok = symmetryOption(rememberedSculpt(), name, value)) return *ok;
         if (name.size() > 5 && isOption(name, "BrushSmaller")) return rememberedSculpt().radius /= 1.25, true;
         if (name.size() > 5 && isOption(name, "BrushLarger")) return rememberedSculpt().radius *= 1.25, true;
         return false;
@@ -1425,7 +1721,8 @@ private:
         p.brushDrag = true;
         p.noSnap = true;
         p.text = "Click where to add points. Press Enter when done";
-        p.options = {{"Radius", num(s.radius)}, {"EdgeLength", s.edgeLength > 0 ? num(s.edgeLength) : "Auto"}};
+        p.options = {{"Radius", num(s.radius)}, {"EdgeLength", s.edgeLength > 0 ? num(s.edgeLength) : "Auto"},
+                     {"Symmetry", symmetryText(s)}, {"SymmetryFrame", frameName(s.symFrame)}};
         return p;
     }
     std::optional<ON_3dPoint> where(const CommandContext& ctx, const ON_3dPoint& p) const
@@ -1443,8 +1740,9 @@ private:
         if (ctx.cursorRay) {
             double best = 1e300;
             std::optional<ON_3dPoint> out;
-            for (const auto& [g, net] : m_nets)
-                if (const auto h = sculptRayHit(net, *ctx.cursorRay); h && h->t < best) best = h->t, out = h->point, m_normal = h->normal;
+            for (size_t k = 0; k < m_nets.size(); ++k)
+                if (const auto h = sculptRayHit(m_nets[k].second, *ctx.cursorRay); h && h->t < best)
+                    best = h->t, out = h->point, m_normal = h->normal, m_hitObject = k;
             return out;
         }
         if (p.IsValid()) return p;

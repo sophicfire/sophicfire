@@ -25,7 +25,7 @@ Where this chapter ends: the node library on the left, five wired nodes in the m
 ::
 
 ::step {lang}/ne_empty.png frame
-Type `NodeEditor` on the command line and press Return, or click the node editor button on the toolbar. The editor opens in a window of its own.
+Type `NodeEditor` on the command line and press Enter, or click the node editor button on the toolbar. The editor opens in a window of its own.
 
 It has four parts: ((1)) the toolbar, with a box on the left for adding a node by name; ((2)) the node library, every node by category, with a filter on top; ((3)) the canvas, where the nodes go; ((4)) the settings of the selected node, empty while nothing is selected.
 mark 120,14,30 1
@@ -47,7 +47,7 @@ A Circle on Plane node, just placed on the canvas.
 ::step {lang}/ne_quickadd.png frame
 On an empty part of the canvas press [[Tab]], or tap [[Space]]: a search box opens where the pointer is.
 
-((1)) Type `circle`. Every node with "circle" in its name is listed. ((2)) Pick Circle on Plane with [[↑]] [[↓]] and press [[Return]] to place it.
+((1)) Type `circle`. Every node with "circle" in its name is listed. ((2)) Pick Circle on Plane with [[↑]] [[↓]] and press [[Enter]] to place it.
 mark 600,436,30 1
 mark 610,480,26 2
 ::
@@ -153,13 +153,13 @@ What the nodes draw in teal is a preview, not yet part of the model: it cannot b
 ## Comments and saving
 
 ::step {lang}/graph_frame.png
-Select the three sliders and press [[⌘G]]: a comment frame goes round them. Double-click its title to change the title, the note and the colour.
+Select the three sliders and press [[Cmd]]+[[G]]: a comment frame goes round them. Double-click its title to change the title, the note and the colour.
 
 A good graph has a frame and a sentence for each part, so it still reads well when you come back to it.
 ::
 
 ::step
-Press [[⌘S]] in the node editor to save the graph as a `.dnnodes` file; the graph is also saved inside the `.3dm` with the model.
+Press [[Cmd]]+[[S]] in the node editor to save the graph as a `.dnnodes` file; the graph is also saved inside the `.3dm` with the model.
 
 For ready-made examples, the `NodeExamples` command opens the example library: pick one and press Open.
 ::

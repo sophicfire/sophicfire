@@ -47,6 +47,9 @@ std::vector<std::string> numberChanges(const std::map<std::string, std::string>&
 // height, over its outline) for programs and checks that read rooms as solids. Made by room / layout volumes=true; they
 // follow their room at the end of every undo step (ArchObjectUpdate.cpp) and go when it goes.
 ObjectId addRoomVolume(Document& doc, ObjectId room, std::string* why = nullptr);
+// A room's volume as a solid, without adding it to the model (card IFC writes a room as an IfcSpace with it); null when
+// `room` is not a room or its outline does not close.
+std::unique_ptr<ON_Brep> roomVolume(const Document& doc, ObjectId room);
 void refreshRoomVolumes(Document& doc);
 // The user string a volume carries: its room's lasting id.
 extern const char* const kVolumeKey;

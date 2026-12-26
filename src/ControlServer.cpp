@@ -119,12 +119,18 @@ bool ControlServer::start(const QString& given, QString* why)
                         // the one being handled kept for answerNow, the outer one put back after.
                         const QPointer<QLocalSocket> outer = m_current;
                         const bool outerAnswered = m_answered;
+                        const QJsonValue outerSeq = m_seq;
+                        const bool outerProgress = m_wantsProgress;
+                        m_wantsProgress = doc.object().value(QStringLiteral("want_progress")).toBool();  // 2026-12-24
                         m_current = s;
                         m_answered = false;
+                        m_seq = doc.object().value(QStringLiteral("seq"));  // 2026-12-23: given back with the answer
+                        const QJsonValue seq = m_seq;
                         s->setProperty("dnAnswered", false);
                         const QPointer<ControlServer> self(this);
                         dn::awake::touch();  // card 56B: no App Nap while an AI client is working (and for a while after)
                         reply = m_handler(doc.object());
+                        if (!seq.isUndefined()) reply["seq"] = seq;
                         if (alive && nested) s->setProperty("dnAnswered", true);  // the outer one stays answered
                         if (!self) {
                             // Its window closed (Close) and took this server with it: the answer is still written,
@@ -138,6 +144,8 @@ bool ControlServer::start(const QString& given, QString* why)
                         const bool early = m_answered;
                         m_current = outer;
                         m_answered = outerAnswered;
+                        m_seq = outerSeq;
+                        m_wantsProgress = outerProgress;
                         if (early) continue;  // answered already, when its window opened
                     }
                     if (!alive || s->state() != QLocalSocket::ConnectedState) return;
@@ -164,10 +172,25 @@ bool ControlServer::answerNow(const QJsonObject& reply)
     m_answered = true;
     m_current->setProperty("dnAnswered", true);  // batch 31C: its connection's next request is read at once
     if (m_current->state() != QLocalSocket::ConnectedState) return false;
-    m_current->write(QJsonDocument(reply).toJson(QJsonDocument::Compact));
+    QJsonObject numbered = reply;
+    if (!m_seq.isUndefined()) numbered["seq"] = m_seq;  // 2026-12-23
+    m_current->write(QJsonDocument(numbered).toJson(QJsonDocument::Compact));
     m_current->write("\n");
     m_current->flush();
     return true;
+}
+
+void ControlServer::progress(const QString& what, double fraction)
+{
+    if (!m_wantsProgress || !m_current || m_answered || m_current->state() != QLocalSocket::ConnectedState) return;
+    if (m_progressSent.isValid() && m_progressSent.elapsed() < 500 && what == m_progressWhat) return;
+    m_progressSent.restart();
+    m_progressWhat = what;
+    QJsonObject line{{"progress", QJsonObject{{"what", what}, {"fraction", fraction}}}};
+    if (!m_seq.isUndefined()) line["seq"] = m_seq;
+    m_current->write(QJsonDocument(line).toJson(QJsonDocument::Compact));
+    m_current->write("\n");
+    m_current->flush();
 }
 
 void ControlServer::stop()

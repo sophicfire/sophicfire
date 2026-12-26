@@ -458,6 +458,45 @@ int setHistoryValue(Document& doc, ObjectId id, const std::string& key, double v
     return n;
 }
 
+int editHistory(Document& doc, ObjectId id, const std::function<bool(HistoryRecord&, std::string&)>& change, std::string* why)
+{
+    const Object* o = doc.find(id);
+    const HistoryRecord* r = o ? historyOf(*o) : nullptr;
+    if (!r) {
+        if (why) *why = o ? "object " + std::to_string(id) + " has no construction history (get_object's made_by says how it was made)"
+                          : "no object with id " + std::to_string(id);
+        return 0;
+    }
+    const ON_UUID run = r->run;
+    const Resolve resolve = [&](const ON_UUID& u) -> const ON_Geometry* {
+        const Object* p = doc.findUuid(u);
+        return p ? p->geometry.get() : nullptr;
+    };
+    std::vector<std::pair<ObjectId, HistoryRecord>> runs;  // every child of the same run
+    for (const Object& c : doc.objects())
+        if (const HistoryRecord* cr = historyOf(c); cr && cr->run == run) runs.emplace_back(c.id, *cr);
+    for (auto& [cid, rec] : runs) {
+        std::string reason;
+        if (!change(rec, reason)) {
+            if (why) *why = reason.empty() ? std::string("the value was refused") : reason;
+            return 0;
+        }
+    }
+    RunCache cache;
+    int n = 0;
+    for (auto& [cid, rec] : runs) {
+        std::string reason;
+        auto g = makeAgain(rec, resolve, doc.absoluteTolerance(), cache, reason, &doc);
+        if (!g) {
+            if (why) *why = objectLabel(doc, cid) + ": " + (reason.empty() ? std::string("could not be made with that value") : reason);
+            continue;
+        }
+        g_madeByHistory.insert(cid);
+        if (doc.replace(cid, *g)) ++n;
+    }
+    return n;
+}
+
 bool carryHistory(ON_Geometry& to, const ON_Geometry& from, const std::map<std::string, double>& values)
 {
     const HistoryRecord* r = recordOn(from);

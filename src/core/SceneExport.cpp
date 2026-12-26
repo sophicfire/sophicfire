@@ -15,6 +15,7 @@
 #include <filesystem>
 #include <fstream>
 #include <functional>
+#include <iterator>
 #include <map>
 #include <mutex>
 #include <set>
@@ -29,6 +30,11 @@
 #include "core/SubD.h"
 #include "core/arch/ArchObject.h"
 #include "core/nodes/Json.h"
+#include "core/ExportUv.h"
+#include "core/MaterialLibrary.h"
+#include "core/MaterialPatterns.h"
+#include "core/ImportedMaterials.h"
+#include "core/UsdImport.h"  // readAllowedByFolders
 
 namespace dn {
 
@@ -84,6 +90,43 @@ std::shared_ptr<const ON_Mesh> exportMeshCached(const std::shared_ptr<const ON_G
     return made;
 }
 
+// Card UVMAT: the export mesh with texture coordinates, by the same key and the unit it was made for.
+namespace {
+using UvKey = std::tuple<const ON_Geometry*, int, long long>;
+using UvMap = std::map<UvKey, std::pair<std::weak_ptr<const ON_Geometry>, std::shared_ptr<const ExportUvMesh>>>;
+std::pair<std::mutex, UvMap>& uvCache()
+{
+    static std::pair<std::mutex, UvMap> c;
+    return c;
+}
+const bool kUvCacheRegistered = registerCache([](bool s) {
+    auto& c = uvCache();
+    return sweepWeakMap("export meshes with texture coordinates (UVMAT)", c.first, c.second, s, [](const std::shared_ptr<const ExportUvMesh>& m) {
+        return m ? size_t(m->mesh.SizeOf()) + m->source.capacity() * sizeof(int) : size_t(0);
+    });
+});
+}  // namespace
+
+std::shared_ptr<const ExportUvMesh> exportMeshUvCached(const std::shared_ptr<const ON_Geometry>& g, int quality, double metresPerUnit)
+{
+    const auto plain = exportMeshCached(g, quality);
+    if (!plain) return nullptr;
+    quality = std::clamp(quality, 0, 2);
+    auto& [mx, map] = uvCache();
+    const UvKey key{g.get(), quality, std::llround(metresPerUnit * 1e9)};
+    {
+        std::lock_guard<std::mutex> lock(mx);
+        auto it = map.find(key);
+        if (it != map.end() && !it->second.first.expired()) return it->second.second;
+    }
+    auto fresh = std::make_shared<ExportUvMesh>();
+    fresh->mesh = meshWithUv(*plain, metresPerUnit, &fresh->source);
+    std::shared_ptr<const ExportUvMesh> made = std::move(fresh);
+    std::lock_guard<std::mutex> lock(mx);
+    map[key] = {g, made};
+    return made;
+}
+
 size_t exportMeshCacheEntries()
 {
     auto& [mx, map] = exportCache();
@@ -124,11 +167,123 @@ const char* sceneFormatName(SceneFormat f)
 // ------------------------------------------------------------------------------------------------- the scene, built
 namespace {
 
+std::string lowerOf(std::string s);
+
 struct Material {
     double r = 0.8, g = 0.8, b = 0.8, opacity = 1, metallic = 0, roughness = 0.5;
     std::string name;
-    auto key() const { return std::tuple(std::lround(r * 1000), std::lround(g * 1000), std::lround(b * 1000), std::lround(opacity * 1000), std::lround(metallic * 1000), std::lround(roughness * 1000)); }
+    // Card UVMAT: the images (files found, of a kind the format can hold; empty: none) and how they lie on the surface.
+    std::string map, normalMap, roughnessMap, aoMap;
+    // Batch 2, a built-in material's drawn pattern: its roughness with blue 255 (the form glTF reads beside a metal
+    // value), and whether the colour image's alpha is holes (perforated metal).
+    std::string roughnessPacked;
+    bool cutout = false;
+    std::string patternOf;  // the built-in material whose drawn pattern the colour image is
+    // Batch 3: the roughness image came in packed as glTF does it (roughness in green, metallic in blue: user text
+    // material.RoughnessPacked): glTF takes it as it is, on a metal too; USD reads its green.
+    bool roughnessGreen = false;
+    UvPlacement place;
+    bool textured() const { return !map.empty() || !normalMap.empty() || !roughnessMap.empty() || !aoMap.empty(); }
+    auto key() const
+    {
+        return std::tuple(std::lround(r * 1000), std::lround(g * 1000), std::lround(b * 1000), std::lround(opacity * 1000), std::lround(metallic * 1000),
+                          std::lround(roughness * 1000), map, normalMap, roughnessMap, aoMap, cutout, roughnessGreen, std::llround(place.w * 1e6), std::llround(place.h * 1e6),
+                          std::llround(place.rotation * 1e4), std::llround(place.offX * 1e6), std::llround(place.offY * 1e6));
+    }
 };
+// The placement that counts for a mesh's coordinates: a material without images leaves them in metres.
+inline UvPlacement placementOf(const Material* m) { return m && m->textured() ? m->place : UvPlacement(); }
+inline std::string imageMime(const std::string& path)
+{
+    const std::string e = lowerOf(std::filesystem::u8path(path).extension().string());
+    return e == ".png" ? "image/png" : e == ".jpg" || e == ".jpeg" ? "image/jpeg" : "";
+}
+inline bool slurpFile(const std::string& path, std::string& bytes)
+{
+    std::ifstream in(std::filesystem::u8path(path), std::ios::binary);
+    if (!in) return false;
+    bytes.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+    return !bytes.empty();
+}
+
+// Material values in an object's user text: Metallic, Roughness, Opacity (0..1) or Transparency, with or without a
+// "material." prefix.
+void materialValues(Material& m, const std::vector<std::pair<std::string, std::string>>& user)
+{
+    for (const auto& [k0, v] : user) {
+        std::string k = lowerOf(k0);
+        for (const char* pre : {"dnurbs.material.", "material."})
+            if (k.rfind(pre, 0) == 0) k = k.substr(std::strlen(pre));
+        char* end = nullptr;
+        const double x = std::strtod(v.c_str(), &end);
+        if (end == v.c_str() || !std::isfinite(x)) continue;
+        if (k == "metallic") m.metallic = std::clamp(x, 0.0, 1.0);
+        else if (k == "roughness") m.roughness = std::clamp(x, 0.0, 1.0);
+        else if (k == "opacity") m.opacity = std::clamp(x, 0.0, 1.0);
+        else if (k == "transparency") m.opacity = std::clamp(1 - x, 0.0, 1.0);
+    }
+}
+
+double srgbToLinear(int c);
+
+// The object's images (card THREE-TEX's material.Map ... in its user text) into `m`; `note`: one left out and why.
+void materialImages(Material& m, const Object& o, const std::string& docFolder, const std::function<void(const std::string&)>& note)
+{
+    const matlib::Textures t = matlib::textures(o);
+    auto text = [&](const char* key) {
+        for (const auto& [k, v] : o.userStrings)
+            if (lowerOf(k) == key) return v;
+        return std::string();
+    };
+    if (!t.any()) {
+        // Batch 2: no image of the user's; a built-in material (material.Name) that draws a pattern by formula in the
+        // render window carries that pattern, drawn as images (core/MaterialPatterns.h), at its real size.
+        std::string name = text("material.name");
+        if (name.empty()) name = text("dnurbs.material.name");
+        if (name.empty()) return;
+        const matlib::PatternFiles f = matlib::patternFiles(name);
+        if (!f.any()) return;
+        m.map = f.map, m.roughnessMap = f.roughnessMap, m.roughnessPacked = f.roughnessPacked, m.cutout = f.cutout;
+        if (!f.map.empty()) m.patternOf = name;
+        m.place = UvPlacement();
+        m.place.w = f.w, m.place.h = f.h;
+        // A roughness image multiplies, as in the render window: brushed steel is 0.4 in the panel and 1 x its image.
+        if (!f.roughnessMap.empty()) m.roughness = std::min(1.0, m.roughness * 2.5);
+        // A picture with colours of its own (rust, terrazzo ...) under the colour the material gave the object with it:
+        // as it is, on white; a colour the user changed tints it (the render window: runtime.js panelMaterialOf).
+        if (const matlib::Preset* p = f.ownColours ? matlib::preset(name) : nullptr) {
+            const unsigned long v = std::strtoul(p->colour + (p->colour[0] == '#' ? 1 : 0), nullptr, 16);
+            const double pr = srgbToLinear(int((v >> 16) & 255)), pg = srgbToLinear(int((v >> 8) & 255)), pb = srgbToLinear(int(v & 255));
+            if (std::abs(m.r - pr) < 1e-6 && std::abs(m.g - pg) < 1e-6 && std::abs(m.b - pb) < 1e-6) m.r = m.g = m.b = 1;
+        }
+        return;
+    }
+    auto found = [&](const std::string& stored, const char* relativeKey, const char* what) -> std::string {
+        if (stored.empty()) return {};
+        const std::string file = matlib::resolveTexture(stored, text(relativeKey), docFolder);
+        const std::string shown = std::filesystem::u8path(stored).filename().string();
+        if (file.empty()) return note(std::string(what) + " " + shown + ": the file is not found"), std::string();
+        // A Sophicfire kept to folders (headless, --files) writes no file from outside them into an export.
+        if (!readAllowedByFolders(file)) return note(std::string(what) + " " + shown + ": outside the folders this Sophicfire reads files from"), std::string();
+        if (imageMime(file).empty()) return note(std::string(what) + " " + shown + ": only .png and .jpg images are written into the file"), std::string();
+        return file;
+    };
+    m.map = found(t.map, "material.maprelative", "colour image");
+    m.normalMap = found(t.normalMap, "material.normalmaprelative", "normal image");
+    m.roughnessMap = found(t.roughnessMap, "material.roughnessmaprelative", "roughness image");
+    if (!m.roughnessMap.empty() && roughnessPacked(o)) m.roughnessGreen = true, m.roughnessPacked = m.roughnessMap;
+    if (!m.map.empty() && cutout(o)) m.cutout = true;  // batch 3: the image's alpha cuts holes (it came in so)
+    m.aoMap = found(t.aoMap, "material.aomaprelative", "occlusion image");
+    m.place.w = t.tileW, m.place.h = t.tileH, m.place.rotation = t.rotation;
+    const std::string off = text("material.tileoffset");
+    if (!off.empty()) {
+        char* end = nullptr;
+        const double x = std::strtod(off.c_str(), &end);
+        while (end && *end && (*end == ',' || *end == ' ' || *end == ';' || *end == 'x')) ++end;
+        const double y = end && *end ? std::strtod(end, nullptr) : 0;
+        if (std::isfinite(x) && std::isfinite(y)) m.place.offX = x, m.place.offY = y;
+    }
+}
 
 enum class K { Group, Mesh, Cage, Curve, Instance };
 
@@ -188,32 +343,39 @@ struct Builder {
         return int(nodes.size()) - 1;
     }
 
-    int material(const ON_Color& c, const std::vector<std::pair<std::string, std::string>>* user)
+    // Card UVMAT
+    std::vector<std::string> notes;   // images left out and why, each once
+    std::set<std::string> imagesUsed; // image files written
+    void note(const std::string& s)
+    {
+        if (std::find(notes.begin(), notes.end(), s) == notes.end()) notes.push_back(s);
+    }
+    std::shared_ptr<const ON_Mesh> meshOf(const std::shared_ptr<const ON_Geometry>& g, double metresPerUnit) const
+    {
+        if (!opt.textures) return exportMeshCached(g, opt.quality);
+        const auto uv = exportMeshUvCached(g, opt.quality, metresPerUnit);
+        return uv ? std::shared_ptr<const ON_Mesh>(uv, &uv->mesh) : nullptr;
+    }
+    void images(Material& m, const Object& o)
+    {
+        materialImages(m, o, opt.docFolder, [this](const std::string& s) { note(s); });
+    }
+
+    int material(const ON_Color& c, const std::vector<std::pair<std::string, std::string>>* user, const Object* object = nullptr)
     {
         Material m;
         m.r = srgbToLinear(c.Red()), m.g = srgbToLinear(c.Green()), m.b = srgbToLinear(c.Blue());
         if (c.Alpha() > 0 && c != ON_Color::UnsetColor) m.opacity = std::clamp(1.0 - c.Alpha() / 255.0, 0.0, 1.0);
         // Material values in the object's user text (65D / 66C / 70E fill these; a user can type them): Metallic,
         // Roughness, Opacity (0..1) or Transparency, with or without a "material." prefix.
-        if (user)
-            for (const auto& [k0, v] : *user) {
-                std::string k = lowerOf(k0);
-                for (const char* pre : {"dnurbs.material.", "material."})
-                    if (k.rfind(pre, 0) == 0) k = k.substr(std::strlen(pre));
-                char* end = nullptr;
-                const double x = std::strtod(v.c_str(), &end);
-                if (end == v.c_str() || !std::isfinite(x)) continue;
-                if (k == "metallic") m.metallic = std::clamp(x, 0.0, 1.0);
-                else if (k == "roughness") m.roughness = std::clamp(x, 0.0, 1.0);
-                else if (k == "opacity") m.opacity = std::clamp(x, 0.0, 1.0);
-                else if (k == "transparency") m.opacity = std::clamp(1 - x, 0.0, 1.0);
-            }
+        if (user) materialValues(m, *user);
+        if (object && opt.textures) images(m, *object);  // after the values: a drawn roughness image scales the value
         auto key = m.key();
         if (auto it = materialIndex.find(key); it != materialIndex.end()) return it->second;
         char name[64];
         std::snprintf(name, sizeof name, "Colour_%02X%02X%02X", c.Red(), c.Green(), c.Blue());
         m.name = name;
-        if (m.metallic != 0 || m.roughness != 0.5 || m.opacity != 1) m.name += "_" + std::to_string(materials.size());
+        if (m.metallic != 0 || m.roughness != 0.5 || m.opacity != 1 || m.textured()) m.name += "_" + std::to_string(materials.size());
         materials.push_back(m);
         materialIndex[key] = int(materials.size()) - 1;
         return int(materials.size()) - 1;
@@ -324,7 +486,7 @@ struct Builder {
         } else
             return -1;
         if (n.name.empty()) n.name = !o.name.empty() ? o.name : fallbackName.empty() ? kindWord(g) : fallbackName;
-        n.material = colourByParent ? -1 : material(colour, &o.userStrings);
+        n.material = colourByParent ? -1 : material(colour, &o.userStrings, &o);
         if (!member) objectExtras(o, n);
         else {
             n.extras.push_back({"layer", layerPath(o.layer)});
@@ -456,6 +618,11 @@ struct GltfWriter {
     std::string bin;
     json::Value accessors = json::Value::array(), views = json::Value::array(), meshes = json::Value::array(), gnodes = json::Value::array();
     std::map<const ON_Geometry*, std::array<int, 3>> geomAccessors;  // POSITION, NORMAL, indices
+    // Card UVMAT: TEXCOORD_0 by geometry and placement; the images, textures and the one sampler.
+    std::map<std::pair<const ON_Geometry*, std::array<long long, 5>>, int> uvAccessors;
+    json::Value images = json::Value::array(), textures = json::Value::array();
+    std::map<std::string, int> textureIndex;  // by file
+    int uvMeshes = 0;
     std::map<std::pair<const ON_Geometry*, int>, int> meshIndex;
     std::vector<int> meshUses;
     std::vector<Expected> expected;
@@ -479,7 +646,7 @@ struct GltfWriter {
         v.set("buffer", json::Value::number(0));
         v.set("byteOffset", json::Value::number(double(offset)));
         v.set("byteLength", json::Value::number(double(length)));
-        v.set("target", json::Value::number(target));
+        if (target > 0) v.set("target", json::Value::number(target));  // an image's view has none
         views.push(std::move(v));
         return int(views.items.size()) - 1;
     }
@@ -545,6 +712,61 @@ struct GltfWriter {
         return r;
     }
 
+    // Card UVMAT: the mesh's texture coordinates as glTF wants them (the image's origin at its upper left: v turned
+    // over). Coordinates made here are in metres and placed by the material's tile; a mesh's own go out as they are.
+    int uvAccessor(const ON_Geometry* g, const ON_Mesh& m, const UvPlacement& place)
+    {
+        const bool placed = uvGenerated(m);
+        const std::array<long long, 5> pk = placed ? std::array<long long, 5>{std::llround(place.w * 1e6), std::llround(place.h * 1e6), std::llround(place.rotation * 1e4),
+                                                                              std::llround(place.offX * 1e6), std::llround(place.offY * 1e6)}
+                                                   : std::array<long long, 5>{0, 0, 0, 0, 0};
+        const auto key = std::make_pair(g, pk);
+        if (auto it = uvAccessors.find(key); it != uvAccessors.end()) return it->second;
+        const int nv = m.VertexCount();
+        const size_t off = bin.size();
+        for (int i = 0; i < nv; ++i) {
+            ON_2dPoint c(m.m_T[i].x, m.m_T[i].y);
+            if (placed) c = placeUv(c, place);
+            const float f[2] = {float(c.x), float(1 - c.y)};
+            put(f, 8);
+        }
+        const int v = view(off, bin.size() - off, 34962);
+        json::Value a = json::Value::object();
+        a.set("bufferView", json::Value::number(v));
+        a.set("componentType", json::Value::number(5126));
+        a.set("count", json::Value::number(double(nv)));
+        a.set("type", json::Value::string("VEC2"));
+        accessors.push(std::move(a));
+        return uvAccessors[key] = int(accessors.items.size()) - 1;
+    }
+    // The texture for an image file (-1: it cannot be read): its bytes go into the buffer, once.
+    int texture(const std::string& file)
+    {
+        if (file.empty()) return -1;
+        if (auto it = textureIndex.find(file); it != textureIndex.end()) return it->second;
+        std::string bytes;
+        if (!slurpFile(file, bytes)) {
+            B.note("image " + std::filesystem::u8path(file).filename().string() + ": the file could not be read");
+            return textureIndex[file] = -1;
+        }
+        while (bin.size() % 4) bin += '\0';
+        const size_t off = bin.size();
+        bin += bytes;
+        const int v = view(off, bytes.size(), 0);
+        while (bin.size() % 4) bin += '\0';
+        json::Value im = json::Value::object();
+        im.set("name", json::Value::string(std::filesystem::u8path(file).stem().string()));
+        im.set("bufferView", json::Value::number(v));
+        im.set("mimeType", json::Value::string(imageMime(file)));
+        images.push(std::move(im));
+        json::Value tx = json::Value::object();
+        tx.set("source", json::Value::number(double(images.items.size()) - 1));
+        tx.set("sampler", json::Value::number(0));
+        textures.push(std::move(tx));
+        B.imagesUsed.insert(file);
+        return textureIndex[file] = int(textures.items.size()) - 1;
+    }
+
     int mesh(const XNode& n, const ON_Mesh& m, int material)
     {
         const std::pair<const ON_Geometry*, int> key{n.geom.get(), material};
@@ -554,6 +776,13 @@ struct GltfWriter {
         json::Value attrs = json::Value::object();
         attrs.set("POSITION", json::Value::number(acc[0]));
         attrs.set("NORMAL", json::Value::number(acc[1]));
+        bool ownUv = false;
+        if (B.opt.textures && m.HasTextureCoordinates()) {
+            const Material* mat = material >= 0 && material < int(B.materials.size()) ? &B.materials[size_t(material)] : nullptr;
+            attrs.set("TEXCOORD_0", json::Value::number(uvAccessor(n.geom.get(), m, placementOf(mat))));
+            ++uvMeshes;
+            ownUv = !uvGenerated(m);
+        }
         prim.set("attributes", std::move(attrs));
         prim.set("indices", json::Value::number(acc[2]));
         const int mat = material < 0 ? int(B.materials.size()) : material;  // the last: a plain grey
@@ -562,6 +791,13 @@ struct GltfWriter {
         prim.set("mode", json::Value::number(4));
         json::Value mj = json::Value::object();
         mj.set("name", json::Value::string(n.name));
+        // Batch 3: the coordinates are the mesh's own (it came in with them), not made here in metres: the render window
+        // uses them as they are instead of making its own.
+        if (ownUv) {
+            json::Value ex = json::Value::object();
+            ex.set("own_uv", json::Value::boolean(true));
+            mj.set("extras", std::move(ex));
+        }
         json::Value prims = json::Value::array();
         prims.push(std::move(prim));
         mj.set("primitives", std::move(prims));
@@ -599,7 +835,7 @@ struct GltfWriter {
             }
         }
         if (n.kind == K::Mesh) {
-            const auto m = exportMeshCached(n.geom, B.opt.quality);
+            const auto m = B.meshOf(n.geom, s);
             if (m) {
                 const int mi = mesh(n, *m, material);
                 ++meshUses[size_t(mi)];
@@ -665,12 +901,47 @@ struct GltfWriter {
                 pbr.set("baseColorFactor", std::move(base));
                 pbr.set("metallicFactor", json::Value::number(m.metallic));
                 pbr.set("roughnessFactor", json::Value::number(m.roughness));
+                // Card UVMAT: the material's images.
+                auto ref = [&](int index) {
+                    json::Value r = json::Value::object();
+                    r.set("index", json::Value::number(index));
+                    return r;
+                };
+                if (const int tx = texture(m.map); tx >= 0) pbr.set("baseColorTexture", ref(tx));
+                if (!m.roughnessMap.empty()) {
+                    // glTF reads roughness from the green and metal from the blue of one image; a grey roughness image
+                    // serves as it is only where the metal value is 0 (blue times 0).
+                    if (!m.roughnessPacked.empty()) {
+                        if (const int tx = texture(m.roughnessPacked); tx >= 0) pbr.set("metallicRoughnessTexture", ref(tx));
+                    } else if (m.metallic == 0) {
+                        if (const int tx = texture(m.roughnessMap); tx >= 0) pbr.set("metallicRoughnessTexture", ref(tx));
+                    } else
+                        B.note("roughness image " + std::filesystem::u8path(m.roughnessMap).filename().string() +
+                               ": left out of a metal material (glTF would read the same image as the metal value)");
+                }
                 mj.set("pbrMetallicRoughness", std::move(pbr));
-                if (m.opacity < 1) mj.set("alphaMode", json::Value::string("BLEND"));
+                if (const int tx = texture(m.normalMap); tx >= 0) mj.set("normalTexture", ref(tx));
+                if (const int tx = texture(m.aoMap); tx >= 0) mj.set("occlusionTexture", ref(tx));
+                if (m.cutout && !m.map.empty()) {  // holes: the colour image's alpha, cut at a half
+                    mj.set("alphaMode", json::Value::string("MASK"));
+                    mj.set("alphaCutoff", json::Value::number(0.5));
+                } else if (m.opacity < 1)
+                    mj.set("alphaMode", json::Value::string("BLEND"));
                 mj.set("doubleSided", json::Value::boolean(true));
                 mats.push(std::move(mj));
             }
             root.set("materials", std::move(mats));
+            if (!textures.items.empty()) {
+                json::Value samplers = json::Value::array(), sm = json::Value::object();
+                sm.set("magFilter", json::Value::number(9729));
+                sm.set("minFilter", json::Value::number(9987));
+                sm.set("wrapS", json::Value::number(10497));  // repeat: a tile
+                sm.set("wrapT", json::Value::number(10497));
+                samplers.push(std::move(sm));
+                root.set("samplers", std::move(samplers));
+                root.set("images", std::move(images));
+                root.set("textures", std::move(textures));
+            }
             root.set("accessors", std::move(accessors));
             root.set("bufferViews", std::move(views));
             json::Value bufs = json::Value::array(), b = json::Value::object();
@@ -774,8 +1045,35 @@ struct UsdWriter {
     long long triangles = 0;
     int instances = 0, meshNodes = 0, prototypesUsedTwice = 0;
     std::map<int, int> protoUses;
+    // Card UVMAT: the images the materials use, written beside the layer (a .usda) or into the package (a .usdz) under
+    // `imageFolder`; empty: no place for files (one object's layer for the live link), so no images.
+    std::string imageFolder;
+    bool nameByPath = false;  // the live folder: many layers share one textures folder, so a name says which file it is
+    std::vector<std::pair<std::string, std::string>> files;  // name under imageFolder, the file it is copied from
+    int uvMeshes = 0;
 
     UsdWriter(Builder& b, double scale) : B(b), s(scale) {}
+
+    // The asset path of an image (empty: not written), each file once, under a name safe in a path.
+    std::string asset(const std::string& file)
+    {
+        if (file.empty() || imageFolder.empty()) return {};
+        for (const auto& [name, from] : files)
+            if (from == file) return "./" + imageFolder + "/" + name;
+        const auto fp = std::filesystem::u8path(file);
+        const std::string ext = lowerOf(fp.extension().string());
+        std::string stem = usdIdent(fp.stem().string());
+        if (nameByPath) {
+            char h[24];
+            std::snprintf(h, sizeof h, "_%08x", unsigned(std::hash<std::string>{}(file) & 0xffffffffu));
+            stem += h;
+        }
+        std::string name = stem + ext;
+        for (int k = 2; std::any_of(files.begin(), files.end(), [&](const auto& e) { return e.first == name; }); ++k) name = stem + "_" + std::to_string(k) + ext;
+        files.push_back({name, file});
+        B.imagesUsed.insert(file);
+        return "./" + imageFolder + "/" + name;
+    }
 
     void ind(int d) { out.append(size_t(d) * 4, ' '); }
     void f(double v)
@@ -850,15 +1148,61 @@ struct UsdWriter {
         ind(d), out += "def Material " + usdString(name) + "\n";
         ind(d), out += "{\n";
         ind(d + 1), out += "token outputs:surface.connect = <" + scopePath + "/" + name + "/Surface.outputs:surface>\n";
+        // Card UVMAT: the images as UsdUVTexture shaders reading the mesh's "st"; the colour tints its image.
+        const std::string self = scopePath + "/" + name;
+        const std::string colour = asset(m.map), normal = asset(m.normalMap), rough = asset(m.roughnessMap), ao = asset(m.aoMap);
         ind(d + 1), out += "def Shader \"Surface\"\n";
         ind(d + 1), out += "{\n";
         ind(d + 2), out += "uniform token info:id = \"UsdPreviewSurface\"\n";
-        ind(d + 2), out += "color3f inputs:diffuseColor = ", p3(ON_3dPoint(m.r, m.g, m.b)), out += "\n";
+        if (!colour.empty()) ind(d + 2), out += "color3f inputs:diffuseColor.connect = <" + self + "/ColourImage.outputs:rgb>\n";
+        else ind(d + 2), out += "color3f inputs:diffuseColor = ", p3(ON_3dPoint(m.r, m.g, m.b)), out += "\n";
         ind(d + 2), out += "float inputs:metallic = ", f(m.metallic), out += "\n";
-        ind(d + 2), out += "float inputs:opacity = ", f(m.opacity), out += "\n";
-        ind(d + 2), out += "float inputs:roughness = ", f(m.roughness), out += "\n";
+        if (!normal.empty()) ind(d + 2), out += "normal3f inputs:normal.connect = <" + self + "/NormalImage.outputs:rgb>\n";
+        if (!ao.empty()) ind(d + 2), out += "float inputs:occlusion.connect = <" + self + "/OcclusionImage.outputs:r>\n";
+        if (m.cutout && !colour.empty()) {  // holes: the colour image's alpha, cut at a half
+            ind(d + 2), out += "float inputs:opacity.connect = <" + self + "/ColourImage.outputs:a>\n";
+            ind(d + 2), out += "float inputs:opacityThreshold = 0.5\n";
+        } else
+            ind(d + 2), out += "float inputs:opacity = ", f(m.opacity), out += "\n";
+        if (!rough.empty()) ind(d + 2), out += "float inputs:roughness.connect = <" + self + "/RoughnessImage.outputs:" + (m.roughnessGreen ? "g" : "r") + ">\n";
+        else ind(d + 2), out += "float inputs:roughness = ", f(m.roughness), out += "\n";
         ind(d + 2), out += "token outputs:surface\n";
         ind(d + 1), out += "}\n";
+        if (!colour.empty() || !normal.empty() || !rough.empty() || !ao.empty()) {
+            ind(d + 1), out += "def Shader \"Coordinates\"\n";
+            ind(d + 1), out += "{\n";
+            ind(d + 2), out += "uniform token info:id = \"UsdPrimvarReader_float2\"\n";
+            ind(d + 2), out += "string inputs:varname = \"st\"\n";
+            ind(d + 2), out += "float2 outputs:result\n";
+            ind(d + 1), out += "}\n";
+            auto image = [&](const char* prim, const std::string& file, bool isColour, bool isNormal, double scale) {
+                if (file.empty()) return;
+                ind(d + 1), out += std::string("def Shader \"") + prim + "\"\n";
+                ind(d + 1), out += "{\n";
+                ind(d + 2), out += "uniform token info:id = \"UsdUVTexture\"\n";
+                ind(d + 2), out += "asset inputs:file = @" + file + "@\n";
+                ind(d + 2), out += std::string("token inputs:sourceColorSpace = \"") + (isColour ? "sRGB" : "raw") + "\"\n";
+                ind(d + 2), out += "float2 inputs:st.connect = <" + self + "/Coordinates.outputs:result>\n";
+                ind(d + 2), out += "token inputs:wrapS = \"repeat\"\n";
+                ind(d + 2), out += "token inputs:wrapT = \"repeat\"\n";
+                if (isColour) {
+                    ind(d + 2), out += "float4 inputs:scale = (", f(m.r), out += ", ", f(m.g), out += ", ", f(m.b), out += ", 1)\n";
+                } else if (isNormal) {
+                    ind(d + 2), out += "float4 inputs:scale = (2, 2, 2, 1)\n";
+                    ind(d + 2), out += "float4 inputs:bias = (-1, -1, -1, 0)\n";
+                } else if (scale != 1) {
+                    ind(d + 2), out += "float4 inputs:scale = (", f(scale), out += ", ", f(scale), out += ", ", f(scale), out += ", 1)\n";
+                }
+                if (isColour && m.cutout) ind(d + 2), out += "float outputs:a\n";
+                const bool green = m.roughnessGreen && std::string(prim) == "RoughnessImage";
+                ind(d + 2), out += isColour || isNormal ? "float3 outputs:rgb\n" : green ? "float outputs:g\n" : "float outputs:r\n";
+                ind(d + 1), out += "}\n";
+            };
+            image("ColourImage", colour, true, false, 1);
+            image("NormalImage", normal, false, true, 1);
+            image("RoughnessImage", rough, false, false, m.roughness);  // the value multiplies the image, as in the render window
+            image("OcclusionImage", ao, false, false, 1);
+        }
         ind(d), out += "}\n";
     }
 
@@ -940,23 +1284,36 @@ struct UsdWriter {
         }
         if (n.kind == K::Instance && !n.xf.IsIdentity()) matrix(d + 1, n.xf);
         if (n.kind == K::Mesh) {
-            if (auto m = exportMeshCached(n.geom, B.opt.quality)) {
+            // Card UVMAT: the points stay the export mesh's (welded); coordinates made here are numbered apart from them
+            // (faceVarying with indices), so a seam doubles a coordinate and not a point.
+            const auto uv = B.opt.textures ? exportMeshUvCached(n.geom, B.opt.quality, s) : nullptr;
+            const auto plain = exportMeshCached(n.geom, B.opt.quality);
+            const bool apart = uv && !uv->source.empty() && plain;
+            const ON_Mesh* m = apart ? plain.get() : uv ? &uv->mesh : plain.get();  // points and normals
+            const ON_Mesh* fm = uv ? &uv->mesh : m;                                 // faces (and coordinates)
+            if (m) {
                 std::vector<ON_3dPoint> pts(size_t(m->VertexCount()));
                 for (int k = 0; k < m->VertexCount(); ++k) pts[size_t(k)] = ON_3dPoint(m->Vertex(k)) * s;
-                std::vector<int> counts, idx;
-                for (int k = 0; k < m->FaceCount(); ++k) {
-                    const ON_MeshFace& fc = m->m_F[k];
-                    int v[4] = {fc.vi[0], fc.vi[1], fc.vi[2], fc.vi[3]};
+                std::vector<int> counts, idx, stIdx;
+                for (int k = 0; k < fm->FaceCount(); ++k) {
+                    const ON_MeshFace& fc = fm->m_F[k];
+                    const int t[4] = {fc.vi[0], fc.vi[1], fc.vi[2], fc.vi[3]};  // corners in the mesh with coordinates
+                    int v[4];
+                    for (int q = 0; q < 4; ++q) v[q] = apart ? uv->source[size_t(t[q])] : t[q];
                     int c = fc.IsQuad() ? 4 : 3;
                     if (c == 4 && (v[0] == v[1] || v[1] == v[2] || v[2] == v[3] || v[3] == v[0] || v[0] == v[2] || v[1] == v[3])) {
                         // A quad with a repeated corner: its triangles as glTF writes them.
-                        for (auto t : {std::array<int, 3>{v[0], v[1], v[2]}, std::array<int, 3>{v[0], v[2], v[3]}})
-                            if (t[0] != t[1] && t[1] != t[2] && t[0] != t[2]) counts.push_back(3), idx.insert(idx.end(), t.begin(), t.end());
+                        for (auto tr : {std::array<int, 3>{0, 1, 2}, std::array<int, 3>{0, 2, 3}})
+                            if (v[tr[0]] != v[tr[1]] && v[tr[1]] != v[tr[2]] && v[tr[0]] != v[tr[2]]) {
+                                counts.push_back(3);
+                                for (int q : tr) idx.push_back(v[q]), stIdx.push_back(t[q]);
+                            }
                         continue;
                     }
                     if (c == 3 && (v[0] == v[1] || v[1] == v[2] || v[0] == v[2])) continue;
                     counts.push_back(c);
                     idx.insert(idx.end(), v, v + c);
+                    stIdx.insert(stIdx.end(), t, t + c);
                 }
                 extent(d + 1, pts);
                 ints(d + 1, "int[] faceVertexCounts", counts);
@@ -971,6 +1328,23 @@ struct UsdWriter {
                 ind(d + 2), out += "interpolation = \"vertex\"\n";
                 ind(d + 1), out += ")\n";
                 points(d + 1, "point3f[] points", pts);
+                if (B.opt.textures && fm->HasTextureCoordinates()) {
+                    // "st", the image's origin at its lower left; made here: metres placed by the material's tile.
+                    const bool placed = uvGenerated(*fm);
+                    const UvPlacement place = placementOf(n.material >= 0 ? &B.materials[size_t(n.material)] : nullptr);
+                    ind(d + 1), out += "texCoord2f[] primvars:st = [";
+                    for (int k = 0; k < fm->VertexCount(); ++k) {
+                        if (k) out += ", ";
+                        ON_2dPoint c(fm->m_T[k].x, fm->m_T[k].y);
+                        if (placed) c = placeUv(c, place);
+                        out += '(', f(c.x), out += ", ", f(c.y), out += ')';
+                    }
+                    out += "] (\n";
+                    ind(d + 2), out += apart ? "interpolation = \"faceVarying\"\n" : "interpolation = \"vertex\"\n";
+                    ind(d + 1), out += ")\n";
+                    if (apart) ints(d + 1, "int[] primvars:st:indices", stIdx);
+                    ++uvMeshes;
+                }
                 ind(d + 1), out += "uniform token subdivisionScheme = \"none\"\n";
                 ind(d + 1), out += "uniform bool doubleSided = 1\n";
             }
@@ -1133,26 +1507,35 @@ std::uint32_t crc32(const std::string& d)
 
 // A usdz: an uncompressed zip whose first file is the USD layer, each file's data starting at a multiple of 64 bytes
 // from the start of the package (padding in the local header's extra field).
-std::string usdzPackage(const std::string& name, const std::string& data)
+// Card UVMAT: more files after the layer (the materials' images), each (name in the package, its bytes).
+std::string usdzPackage(const std::vector<std::pair<std::string, std::string>>& entries)
 {
     std::string z;
     auto u16 = [&](std::uint16_t v) { z += char(v & 0xff), z += char(v >> 8); };
     auto u32 = [&](std::uint32_t v) { u16(std::uint16_t(v & 0xffff)), u16(std::uint16_t(v >> 16)); };
-    const std::uint32_t crc = crc32(data);
     const std::uint16_t date = (0 << 9) | (1 << 5) | 1;  // 1980-01-01
-    size_t pad = (64 - (30 + name.size() + 4) % 64) % 64;
-    u32(0x04034b50), u16(20), u16(0), u16(0), u16(0), u16(date), u32(crc), u32(std::uint32_t(data.size())), u32(std::uint32_t(data.size()));
-    u16(std::uint16_t(name.size())), u16(std::uint16_t(4 + pad));
-    z += name;
-    u16(0x1986), u16(std::uint16_t(pad));  // a padding extra field
-    z.append(pad, '\0');
-    z += data;
+    std::vector<std::uint32_t> offsets, crcs;
+    for (const auto& [name, data] : entries) {
+        const std::uint32_t crc = crc32(data);
+        offsets.push_back(std::uint32_t(z.size()));
+        crcs.push_back(crc);
+        const size_t pad = (64 - (z.size() + 30 + name.size() + 4) % 64) % 64;
+        u32(0x04034b50), u16(20), u16(0), u16(0), u16(0), u16(date), u32(crc), u32(std::uint32_t(data.size())), u32(std::uint32_t(data.size()));
+        u16(std::uint16_t(name.size())), u16(std::uint16_t(4 + pad));
+        z += name;
+        u16(0x1986), u16(std::uint16_t(pad));  // a padding extra field
+        z.append(pad, '\0');
+        z += data;
+    }
     const std::uint32_t cd = std::uint32_t(z.size());
-    u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(0), u16(date), u32(crc), u32(std::uint32_t(data.size())), u32(std::uint32_t(data.size()));
-    u16(std::uint16_t(name.size())), u16(0), u16(0), u16(0), u16(0), u32(0), u32(0);
-    z += name;
+    for (size_t k = 0; k < entries.size(); ++k) {
+        const auto& [name, data] = entries[k];
+        u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(0), u16(date), u32(crcs[k]), u32(std::uint32_t(data.size())), u32(std::uint32_t(data.size()));
+        u16(std::uint16_t(name.size())), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offsets[k]);
+        z += name;
+    }
     const std::uint32_t cdSize = std::uint32_t(z.size()) - cd;
-    u32(0x06054b50), u16(0), u16(0), u16(1), u16(1), u32(cdSize), u32(cd), u16(0);
+    u32(0x06054b50), u16(0), u16(0), u16(std::uint16_t(entries.size())), u16(std::uint16_t(entries.size())), u32(cdSize), u32(cd), u16(0);
     return z;
 }
 
@@ -1251,6 +1634,7 @@ SceneExportResult exportScene(const Document& doc, const std::vector<ObjectId>& 
         r.meshNodes = w.meshNodes;
         r.instances = w.instances;
         r.triangles = w.triangles;
+        r.uvMeshes = w.uvMeshes;
         for (int u : w.meshUses) r.sharedMeshes += u > 1 ? 1 : 0;
         r.bytes = (long long)std::filesystem::file_size(fsPath);
         if (*fmt == SceneFormat::Gltf) {
@@ -1260,14 +1644,37 @@ SceneExportResult exportScene(const Document& doc, const std::vector<ObjectId>& 
         }
     } else {
         UsdWriter w(b, s > 0 ? s : 1);
+        // Card UVMAT: the images go into the package, or into a folder beside a .usda.
+        w.imageFolder = *fmt == SceneFormat::Usdz ? std::string("textures") : usdIdent(fsPath.stem().string()) + "_textures";
         w.write(units);
+        std::vector<std::pair<std::string, std::string>> imageBytes;  // name under the folder, bytes
+        for (const auto& [name, from] : w.files) {
+            std::string bytes;
+            if (slurpFile(from, bytes)) imageBytes.push_back({name, std::move(bytes)});
+            else b.note("image " + std::filesystem::u8path(from).filename().string() + ": the file could not be read"), b.imagesUsed.erase(from);
+        }
+        if (*fmt == SceneFormat::Usda && !imageBytes.empty()) {
+            std::error_code ec;
+            const auto folder = fsPath.parent_path() / std::filesystem::u8path(w.imageFolder);
+            std::filesystem::create_directories(folder, ec);
+            for (const auto& [name, bytes] : imageBytes) {
+                std::ofstream im(folder / std::filesystem::u8path(name), std::ios::binary | std::ios::trunc);
+                im.write(bytes.data(), std::streamsize(bytes.size()));
+                if (!im) {
+                    r.report = "Could not export: an image beside the file could not be written: " + name;
+                    return r;
+                }
+            }
+        }
         std::ofstream out(fsPath, std::ios::binary | std::ios::trunc);
         if (!out) {
             r.report = "Could not export: the file could not be written: " + path;
             return r;
         }
         if (*fmt == SceneFormat::Usdz) {
-            const std::string z = usdzPackage(usdIdent(fsPath.stem().string()) + ".usda", w.out);
+            std::vector<std::pair<std::string, std::string>> entries{{usdIdent(fsPath.stem().string()) + ".usda", w.out}};
+            for (auto& [name, bytes] : imageBytes) entries.push_back({w.imageFolder + "/" + name, std::move(bytes)});
+            const std::string z = usdzPackage(entries);
             out.write(z.data(), std::streamsize(z.size()));
         } else
             out.write(w.out.data(), std::streamsize(w.out.size()));
@@ -1280,12 +1687,14 @@ SceneExportResult exportScene(const Document& doc, const std::vector<ObjectId>& 
         r.meshNodes = w.meshNodes;
         r.instances = w.instances;
         r.triangles = w.triangles;
+        r.uvMeshes = w.uvMeshes;
         r.sharedMeshes = w.prototypesUsedTwice;
         r.bytes = (long long)std::filesystem::file_size(fsPath);
     }
     const auto t1 = std::chrono::steady_clock::now();
     r.seconds = std::chrono::duration<double>(t1 - t0).count();
     r.ok = true;
+    r.images = int(b.imagesUsed.size());  // card UVMAT
     // ---- read back and compare
     if (opt.check) {
         std::vector<Expected> got;
@@ -1304,6 +1713,8 @@ SceneExportResult exportScene(const Document& doc, const std::vector<ObjectId>& 
             else r.differences.push_back("read back: " + err);
             const GltfCheck c = checkGltf(path);
             for (size_t k = 0; k < c.problems.size() && k < 6; ++k) r.differences.push_back("glTF rule: " + c.problems[k]);
+            // Card UVMAT: every image written is in the file read back.
+            if (opt.textures && c.images != r.images) r.differences.push_back(std::to_string(r.images) + " images written, " + std::to_string(c.images) + " read back");
         } else {
             r.checkedWith = "Sophicfire's minimal .usda reader (71A)";
             UsdRead u;
@@ -1314,6 +1725,15 @@ SceneExportResult exportScene(const Document& doc, const std::vector<ObjectId>& 
                 if (u.upAxis != "Z") r.differences.push_back("upAxis reads \"" + u.upAxis + "\", not Z");
                 if (std::abs(u.metersPerUnit - 1) > 1e-12) r.differences.push_back("metersPerUnit reads " + num(u.metersPerUnit) + ", not 1");
                 for (const auto& p : u.packageProblems) r.differences.push_back("usdz rule: " + p);
+                // Card UVMAT: a pair of coordinates a point, and every image the materials name is there.
+                for (const auto& g : u.gprims)
+                    if (g.type == "Mesh" && !g.uvOk()) {
+                        r.differences.push_back("\"" + g.name + "\": its texture coordinates do not fit its points and faces");
+                        break;
+                    }
+                for (const auto& im : u.missingImages) r.differences.push_back("image " + im + " is named and not there");
+                if (opt.textures && int(u.images.size()) != int(b.imagesUsed.size()))
+                    r.differences.push_back(std::to_string(b.imagesUsed.size()) + " images written, " + std::to_string(u.images.size()) + " read back");
             } else
                 r.differences.push_back("read back: " + err);
         }
@@ -1334,6 +1754,20 @@ SceneExportResult exportScene(const Document& doc, const std::vector<ObjectId>& 
     std::snprintf(t, sizeof t, ", %.2f s.", r.seconds);
     r.report += t;
     if (b.usd() && opt.subdCage) r.report += " SubD as control cages (catmullClark).";
+    // Card UVMAT
+    r.images = int(b.imagesUsed.size());
+    r.notes = b.notes;
+    if (opt.textures && r.uvMeshes) {
+        r.report += " Texture coordinates on " + std::to_string(r.uvMeshes) + (r.uvMeshes == 1 ? " mesh" : " meshes");
+        if (r.images) r.report += ", " + std::to_string(r.images) + (r.images == 1 ? " image" : " images") + " written with it";
+        r.report += ".";
+    }
+    if (!r.notes.empty()) {
+        r.report += " Left out: ";
+        for (size_t k = 0; k < r.notes.size() && k < 6; ++k) r.report += (k ? "; " : "") + r.notes[k];
+        if (r.notes.size() > 6) r.report += "; and " + std::to_string(r.notes.size() - 6) + " more";
+        r.report += ".";
+    }
     if (opt.check) {
         if (r.differences.empty())
             r.report += " Read back with " + r.checkedWith + ": objects, boxes, triangles and names match.";
@@ -1399,7 +1833,9 @@ ObjectFile exportObjectFile(const Document& doc, ObjectId id, SceneFormat f, con
     const double s = sc > 0 ? sc : 1;
     if (f == SceneFormat::Usda) {
         UsdWriter w(b, s);
+        w.imageFolder = "../textures", w.nameByPath = true;  // card UVMAT
         w.writeObject(on, exportUnitsWord(doc));
+        r.images = std::move(w.files);
         r.bytes = std::move(w.out);
         r.expected = std::move(w.expected);
         r.triangles = w.triangles;
@@ -1412,6 +1848,36 @@ ObjectFile exportObjectFile(const Document& doc, ObjectId id, SceneFormat f, con
     }
     r.ok = true;
     return r;
+}
+
+ExportMaterial exportMaterialOf(const Document& doc, const Object& o, const std::string& docFolder)
+{
+    ExportMaterial e;
+    ON_Color c = o.color;
+    if (c == ON_Color::UnsetColor) c = o.layer >= 0 && o.layer < int(doc.layers().size()) ? doc.layers()[size_t(o.layer)].color : ON_Color(200, 200, 200);
+    Material m;
+    if (c.Alpha() > 0 && c != ON_Color::UnsetColor) m.opacity = std::clamp(1.0 - c.Alpha() / 255.0, 0.0, 1.0);
+    materialValues(m, o.userStrings);
+    m.r = srgbToLinear(c.Red()), m.g = srgbToLinear(c.Green()), m.b = srgbToLinear(c.Blue());
+    materialImages(m, o, docFolder, [&](const std::string& s) {
+        if (std::find(e.notes.begin(), e.notes.end(), s) == e.notes.end()) e.notes.push_back(s);
+    });
+    e.r = c.Red() / 255.0, e.g = c.Green() / 255.0, e.b = c.Blue() / 255.0;
+    if (m.r == 1 && m.g == 1 && m.b == 1) e.r = e.g = e.b = 1;  // a picture with colours of its own: on white
+    // .mtl has no "image times colour" (a reader takes the image alone, or multiplies: both are met by a white Kd and the
+    // colour in the image): a drawn pattern under a colour gets an image of its own for that colour.
+    if (!m.patternOf.empty() && !(e.r == 1 && e.g == 1 && e.b == 1)) {
+        if (const std::string tinted = matlib::patternFileTinted(m.patternOf, c.Red(), c.Green(), c.Blue()); !tinted.empty()) {
+            m.map = tinted;
+            e.r = e.g = e.b = 1;
+            e.tintBaked = true;
+        }
+    }
+    e.opacity = m.opacity, e.metallic = m.metallic, e.roughness = m.roughness;
+    e.map = m.map, e.normalMap = m.normalMap, e.roughnessMap = m.roughnessMap, e.aoMap = m.aoMap;
+    e.cutout = m.cutout;
+    e.place = m.place;
+    return e;
 }
 
 }  // namespace dn

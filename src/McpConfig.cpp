@@ -211,6 +211,11 @@ bool mcpReadOnlyRequest(const QString& cmd)
                                         QStringLiteral("spaces"),  // card 72F: relations kind=spaces
                                         QStringLiteral("building"),  // card 35C: read_building
                                         QStringLiteral("component"),  // card 50D: describe_component
+                                        QStringLiteral("sculpt_probe"),  // card SCULPT-AI-C: curvature, sections, depth, normals read
+                                        QStringLiteral("sculpt_levels"),  // card SCULPT-AI-F: subdivision levels and sculpt layers read
+                                        QStringLiteral("sculpt_mask"),  // card SCULPT-AI-G: what is masked
+                                        QStringLiteral("sculpt_evaluation"),  // card SCULPT-AI-B: the last SculptEvaluate's report
+                                        QStringLiteral("sculpt_report"),  // card SCULPT-AI-A: the last SculptStroke's report (the stroke itself is run_command's)
                                         QStringLiteral("styles"),  // card 49F: own styles listed (style_image without keep: MainWindowMcp.cpp)
                                         QStringLiteral("proportions"), QStringLiteral("overlay"),  // cards 35L-0 / 35L-A
                                         QStringLiteral("logic"),   // card 35L-D: a layered plan noted for the eval, the notes read

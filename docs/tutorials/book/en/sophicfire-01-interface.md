@@ -49,11 +49,11 @@ A command is a short conversation: its name, then one answer per question. Red i
 ::
 
 ::step {lang}/sf01/cmd_prompt.png frame
-Type `Box` and press [[Return]]. The command line now asks for the first corner of the base. The blue words in brackets are **options**: click one, or type its name, to change how the box is drawn (from its centre, from three points, standing up).
+Type `Box` and press [[Enter]]. The command line now asks for the first corner of the base. The blue words in brackets are **options**: click one, or type its name, to change how the box is drawn (from its centre, from three points, standing up).
 ::
 
 ::step sf01/box.png
-Answer each question and press [[Return]] after it:
+Answer each question and press [[Enter]] after it:
 
 ```
 Box
@@ -73,18 +73,22 @@ In this book a command and its answers are often written on one line, like this:
 Box 0,0,0 40,30,0 20
 ```
 
-Read it as "start `Box`, then give these answers in this order". When you type by hand, give them one at a time as above. The word `Enter` in such a line stands for pressing [[Return]] (to accept or finish). A whole line like this runs as it is in a command file (`ReadCommandFile` plays a text file with one command per line) and from an AI client (see the AI box at the end of the chapter).
+Read it as "start `Box`, then give these answers in this order". When you type by hand, give them one at a time as above. The word `Enter` in such a line stands for pressing [[Enter]] (to accept or finish). A whole line like this runs as it is in a command file (`ReadCommandFile` plays a text file with one command per line) and from an AI client (see the AI box at the end of the chapter).
 
 Three keys do most of the steering:
 
-- [[Return]] finishes the current step, accepts a default, or ends a command that collects several things. On an empty command line, [[Return]] or [[Space]] runs the last command again.
+- [[Enter]] finishes the current step, accepts a default, or ends a command that collects several things. On an empty command line, [[Enter]] or [[Space]] runs the last command again.
 - [[Esc]] cancels the command that is running.
 - `Undo` ([[Cmd]]+[[Z]]) takes back the last command; `Redo` puts it back.
+
+::tip Keys on the Mac and on Windows
+This book gives the Mac's keys first and the Windows keys in brackets: Cmd (⌘) on the Mac is Ctrl on Windows, and Option (⌥) is Alt. Keys without brackets are the same on both, such as [[Shift]], [[Space]], [[Esc]] and [[Tab]]. [[Enter]] is marked return on some Mac keyboards. The pictures were taken on a Mac; the windows and menus on Windows are much the same.
+::
 
 ## Changing what you just made
 
 ::step {lang}/sf01/adjust.png frame natural=0.42
-When a command finishes, the **Adjust** panel at the lower right shows its last numbers. Type a new height, 25 for example, and press [[Return]]: the box is remade at the new height. There is no need to undo and start again.
+When a command finishes, the **Adjust** panel at the lower right shows its last numbers. Type a new height, 25 for example, and press [[Enter]]: the box is remade at the new height. There is no need to undo and start again.
 ::
 
 ## Tabs, buttons and the sidebar
@@ -143,8 +147,8 @@ An AI client connected to Sophicfire runs the same command lines with `run_comma
 
 ::recap Recap
 - The window: tabs and buttons on top, the sidebar on the left, four viewports in the middle, the command line below, panels on the right, the status bar at the bottom.
-- A command asks one question at a time. Answer with a point (`x,y,z`), a number or an option, then [[Return]].
-- [[Return]] finishes or repeats, [[Esc]] cancels, `Undo` takes back.
+- A command asks one question at a time. Answer with a point (`x,y,z`), a number or an option, then [[Enter]].
+- [[Enter]] finishes or repeats, [[Esc]] cancels, `Undo` takes back.
 - The Adjust panel changes the last command's numbers without starting again.
 ::
 

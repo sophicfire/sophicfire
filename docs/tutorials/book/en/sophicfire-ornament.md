@@ -29,7 +29,7 @@ ornament/foils.png | `Frame=Circle Motif=Foils Count=4 Cusps=Yes`: a ring of fou
 ::
 
 ::step ornament/rosette.png
-The ornament commands have no menu items or buttons: type them on the command line. Start with a ready-made example:
+The tracery commands are on the Tracery toolbar tab and in Curve > Tracery and Arches, and can be typed on the command line. Start with a ready-made example:
 
 ```
 Tracery Example=Rosette 0,0,0
@@ -58,6 +58,10 @@ Tracery Frame=Circle Motif=Foils Count=4 Cusps=Yes Size=100 BarWidth=6 0,0,0
 
 ::step ornament/window.png
 `Tracery Example=Window`: an equilateral pointed arch with two lancet lights and a cusped quatrefoil in the oculus above. The bars are trimmed clean from the centre lines: the openings drawn in by half a bar, neighbouring foils meeting in a sharp point.
+::
+
+::tip The Tracery panel
+`TraceryPanel` opens a panel on the right: click an example picture to make a design, then choose its pattern and drag the sliders while the views follow. The tracery already in the model is listed there too, to pick up again or delete; the construction can be replayed step by step and checked for whether it can be made.
 ::
 
 ::tip Edit the steps, not the control points

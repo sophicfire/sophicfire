@@ -6,6 +6,7 @@
 // one (OneView, CloseViewport) stays away until 4View opens all four again.
 
 #include <array>
+#include <cstddef>
 
 struct ViewportLayout {
     std::array<bool, 4> closed{};

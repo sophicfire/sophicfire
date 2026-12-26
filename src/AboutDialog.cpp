@@ -69,6 +69,7 @@ QString AboutDialog::thirdPartyText()
         {"three.js (MIT)", ":/legal/three-LICENSE.txt"},  // card THREE-RENDER: the render window
         {"OpenSKP (MIT)", ":/legal/openskp-LICENSE.txt"},  // docs/commands/skp.md: SketchUp files
         {"miniz (MIT)", ":/legal/miniz-LICENSE.txt"},
+        {"esbuild (MIT)", ":/legal/esbuild-LICENSE.txt"},  // card THREE-JS, item 1: newer JavaScript in scripts
         {"Rapier (Apache-2.0)", ":/legal/rapier-LICENSE.txt"},  // card THREE-PHYS: the render window's physics
     };
     for (const auto& l : licences) {

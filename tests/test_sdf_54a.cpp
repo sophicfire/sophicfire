@@ -235,11 +235,20 @@ TEST(sdf_54a_many_parts_speed)
     auto a = std::chrono::steady_clock::now();
     dn::SdfMeshSettings ms;
     ms.resolution = t.resolution;
+    // Roadmap 15, item 2 (2026-12-24): the whole meshing now works out only the parts near each point and takes a
+    // tenth of the time here (3.5 s -> 0.33 s). The exact conversion is measured, as when this test was written,
+    // against the whole meshing with every part everywhere.
+    dn::sdfSetNearParts(false);
     const ON_Mesh whole = dn::sdfMesh(t, ms);
     const double wholeS = std::chrono::duration<double>(std::chrono::steady_clock::now() - a).count();
+    dn::sdfSetNearParts(true);
+    a = std::chrono::steady_clock::now();
+    const ON_Mesh wholeNear = dn::sdfMesh(t, ms);
+    const double wholeNearS = std::chrono::duration<double>(std::chrono::steady_clock::now() - a).count();
+    CHECK(wholeNear.FaceCount() == whole.FaceCount());
     const auto r = dn::sdfExactMesh(t);
-    std::printf("  54A 60 parts: whole %.2f s (%d faces), exact %.2f s (%d faces; pieces %.2f, patches %.2f, stitch %.2f); %s\n", wholeS,
-                whole.FaceCount(), r.seconds, r.mesh.FaceCount(), r.piecesSeconds, r.patchSeconds, r.stitchSeconds, r.text().c_str());
+    std::printf("  54A 60 parts: whole %.2f s with every part everywhere, %.2f s with the near parts only (%d faces), exact %.2f s (%d faces; pieces %.2f, patches %.2f, stitch %.2f); %s\n",
+                wholeS, wholeNearS, whole.FaceCount(), r.seconds, r.mesh.FaceCount(), r.piecesSeconds, r.patchSeconds, r.stitchSeconds, r.text().c_str());
     CHECK(r.ok());
     CHECK(r.nakedEdges == 0);
     const double va = std::abs(volume54(r.mesh)), vb = std::abs(volume54(whole));

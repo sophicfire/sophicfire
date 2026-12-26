@@ -8,6 +8,7 @@
 #include <QFrame>
 #include <QGraphicsObject>
 #include <QGraphicsView>
+#include <QPixmap>
 #include <QStringList>
 #include <QWidget>
 #include <cstdint>
@@ -35,6 +36,9 @@ enum class NodeDetail { Full, Medium, Block };
 NodeDetail nodeDetail(double levelOfDetail);
 NodeDetail nodeDetail(const class QPainter* p);  // from the painter's transform (QStyleOptionGraphicsItem's level of detail)
 void setNodeDetailThresholds(double full, double block);
+// 2026-12-25: the canvas benchmark's switch (DNURBS_CANVAS_LEAN=off): false works out and draws everything as before
+// the far-out savings (a block's full look, every far-out wire as its curve), to measure what they save.
+void setNodeCanvasLean(bool on);
 std::pair<double, double> nodeDetailThresholds();  // {full, block}
 // Card NODEIMG (docs/commands/node_image_export.md): while a picture of the graph is drawn, every item draws in full
 // whatever the zoom (port names and values, slider values, panel text, frame notes) and wires as plainly as they can.
@@ -122,6 +126,9 @@ public:
     };
     struct Look {
         bool valid = false, exists = false;
+        // 2026-12-25: false when only what the far-out block draws was worked out (colours, the title, the flags; no
+        // port texts, no widths, no footer): look(true) from paint() at that zoom. A full one serves both.
+        bool full = true;
         const void* graph = nullptr;
         unsigned revision = 0, epoch = 0, stateRevision = 0;
         std::uint64_t data = 0;
@@ -145,11 +152,16 @@ public:
         std::vector<InLook> ins;
         std::vector<OutLook> outs;
         // Texts shortened to their room (elidedText is slow), filled as paint first draws them in this font.
+        // 2026-12-25: kept when the look is worked out again (results came in): a text is shortened again only when
+        // it or its room changed (before, every text of every node in view after every pass).
+        struct Short {
+            QString from, to;
+            double width = -1;
+        };
         QFont shortFont;
-        std::vector<QString> shortened;
-        std::vector<bool> shortenedSet;
+        std::vector<Short> shortened;
     };
-    const Look& look() const;
+    const Look& look(bool blockOnly = false) const;
 
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent* e) override;
@@ -415,6 +427,11 @@ private:
     } m_wire;
     bool m_panning = false, m_space = false, m_spaceUsed = false, m_minimapDrag = false;
     bool m_snap = false, m_minimap = true;
+    // 2026-12-25: the minimap's picture (the box, the frames, a rectangle a node), kept until a node's place, size or
+    // colour, a frame or the box changes (m_minimapKey: a number worked out of all of them every frame, far cheaper
+    // than drawing thousands of small rectangles again).
+    QPixmap m_minimapPicture;
+    std::uint64_t m_minimapKey = 0;
     QPoint m_panFrom;
     unsigned m_syncedRevision = ~0u;
     mutable Index m_index;  // card 40H

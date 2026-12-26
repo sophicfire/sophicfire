@@ -100,7 +100,7 @@ Step ConnectCommand::input(CommandContext& ctx, const Input& in)
     const ON_Curve* a = curveOf(ctx, m_first);
     if (!a) return {Step::State::Cancelled, {}, {}};
     connectChoice() = {m_join, m_natural ? ConnectExtension::Natural : ConnectExtension::Line};  // kept for next time
-    ConnectResult r = connectCurves(*a, m_firstAt, *c, in.point, connectChoice().ext, m_join, ctx.doc.absoluteTolerance());
+    ConnectCurvesResult r = connectCurves(*a, m_firstAt, *c, in.point, connectChoice().ext, m_join, ctx.doc.absoluteTolerance());
     if (!r.a) {
         m_first = 0;
         return cont(prompt(), r.why);

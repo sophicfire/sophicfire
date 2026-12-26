@@ -18,7 +18,7 @@ struct FilletEdge {
     ON_3dPoint keep;
 };
 
-struct FilletResult {
+struct LineFilletResult {
     ON_Line a, b;               // the segments trimmed or extended to the tangent points, same direction as given
     std::optional<ON_Arc> arc;  // from a's tangent point to b's; none for radius 0
     std::optional<ON_Line> chamfer;  // chamferLines: from a's cut point to b's; none for distances 0
@@ -29,11 +29,11 @@ struct FilletResult {
     bool ok() const { return error.empty(); }
 };
 
-FilletResult filletLines(const FilletEdge& a, const FilletEdge& b, double radius, double tol);
+LineFilletResult filletLines(const FilletEdge& a, const FilletEdge& b, double radius, double tol);
 
 // A straight chamfer from `da` along a's kept part to `db` along b's (measured from where the lines meet).
 // A distance too large gives the error "The distance is too large." with maxDistance set.
-FilletResult chamferLines(const FilletEdge& a, const FilletEdge& b, double da, double db, double tol);
+LineFilletResult chamferLines(const FilletEdge& a, const FilletEdge& b, double da, double db, double tol);
 
 // Between any two open curves in one plane (lines, arcs, free-form; docs/commands/fillet_chamfer_curves_2.md):
 // each keeps the part on `keepA` / `keepB`'s side of where they meet (the meeting nearest `near`), trimmed,

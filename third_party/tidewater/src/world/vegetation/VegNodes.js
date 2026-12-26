@@ -1,4 +1,4 @@
-import { Vector2, Vector3 } from '../../engine/index.js';
+import { Vector2, Vector3, Vector4 } from '../../engine/index.js';
 import { ShaderModule, UniformBlock } from '../../engine/gpu/Shader.js';
 import { commonModule } from '../../engine/render/wgsl/common.js';
 import { lodFadeModule } from '../../materials/LODFade.js';
@@ -40,6 +40,10 @@ export const vegParams = new UniformBlock( 'VegParams', {
 	// Crown variants: the per-instance variant picks a row of the lobe table (per-lobe size, 0 =
 	// dropped), 4 entries per vec4
 	lobeTable: [ `vec4f[${ LOBE_VEC4 }]`, Array.from( { length: LOBE_VEC4 }, ( _, i ) => [ 0, 1, 2, 3 ].map( ( c ) => LOBE_TABLE[ i * 4 + c ] ?? 0 ) ) ],
+	// (Sophicfire) how the trees and shrubs look: x how light their leaves are drawn (1: as Tidewater draws them),
+	// y the climate (0: the island's tropical trees, 1: temperate broadleaf), z a temperate wood's season (0 summer,
+	// 1 autumn, 2 spring)
+	canopyLook: [ 'vec4f', new Vector4( 1, 0, 0, 0 ) ],
 }, { label: 'vegParams' } );
 
 // three-style `{ value }` handles

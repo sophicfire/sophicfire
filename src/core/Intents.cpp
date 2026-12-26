@@ -174,7 +174,7 @@ std::vector<IntentArg> intentAllArguments()
     std::string opNames;
     for (const IntentOp& o : intentOps()) opNames += (opNames.empty() ? "" : ", ") + std::string(o.op);
     static std::string opWhat;
-    opWhat = "The intent: " + opNames + " (describe_tool intent lists each with its arguments and an example).";
+    opWhat = "The intent: " + opNames + " (describe_tool intent lists each with its arguments; describe_tool name=intent op=NAME gives one in full with an example).";
     std::vector<IntentArg> all = {{"op", "string", opWhat.c_str()},
                                   {"dry_run", "boolean", "Work it out on a copy and say what it would do; the model is left as it was."}};
     for (const IntentOp& o : intentOps())
@@ -190,8 +190,8 @@ std::string intentArgumentError(const json::Value& args)
     const std::string op = args.str("op");
     const IntentOp* o = intentOp(op);
     if (!o)
-        return op.empty() ? "error: intent needs op: one of " + names + " (describe_tool intent shows each). Nothing was done."
-                          : "error: intent has no op '" + op + "' (its ops: " + names + "; describe_tool intent shows each). Nothing was done.";
+        return op.empty() ? "error: intent needs op: one of " + names + " (describe_tool intent lists them). Nothing was done."
+                          : "error: intent has no op '" + op + "' (its ops: " + names + "; describe_tool intent lists them). Nothing was done.";
     std::vector<std::string> unknown;
     for (const auto& [k, v] : args.fields) {
         if (k == "op" || k == "dry_run") continue;
@@ -202,7 +202,7 @@ std::string intentArgumentError(const json::Value& args)
     for (const std::string& u : unknown) list += (list.empty() ? "" : ", ") + u;
     for (const IntentArg& a : o->args) own += std::string(", ") + a.name;
     return "error: intent op=" + op + " does not take " + list + " (its arguments: " + own +
-           "; describe_tool intent shows an example). Nothing was done.";
+           "; describe_tool name=intent op=" + op + " shows them with an example). Nothing was done.";
 }
 
 // ------------------------------------------------------------------------------------------------ helpers

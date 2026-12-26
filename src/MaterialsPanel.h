@@ -122,6 +122,7 @@ private:
     void fillSaved();
     void showSelection();
     void addSwatch(QGridLayout* grid, int index, const QString& id, const QString& name, const QPixmap& pm);
+    void addSwatch(QGridLayout* grid, int index, const QString& id, const QString& name, const QIcon& icon);
     void sliderMoved(const QString& key, int value);
     void pickColour();
     std::vector<dn::ObjectId> selection() const;

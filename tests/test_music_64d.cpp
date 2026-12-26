@@ -230,7 +230,7 @@ void motifGraphChecks(const std::string& xml, const char* file, int wantStatemen
     }
 }
 
-// The form graph: Read Music -> Form -> Form to Sequence (Events too, so the densest middle section is the climax).
+// The form graph: Read Music -> Form -> Form to Sequence (Form's Sections carry each section's intensity; Events too).
 struct FormRun {
     std::vector<std::string> labels, roles;
     std::vector<ON_BoundingBox> zones;
@@ -323,20 +323,24 @@ TEST(music_64d_2_motifs_feed_map_motif)
     CHECK(t.error("mm").empty() && t.out("mm", "Shapes").size() == t.out("mo", "Marks").size());
 }
 
-// music.form -> music.map_form with no conversion: the ABA piece as entrance, climax, return; BWV 846's one section as an
+// music.form -> music.map_form with no conversion: the ABA piece as entrance, development, return (2026-12-23: its B is
+// calmer than A, so it is no climax, and the zones are sized by intensity); BWV 846's one section as an
 // entrance. The same sections as read_music op=form's JSON give the same zones.
 TEST(music_64d_3_form_feeds_map_form)
 {
     const FormRun aba = formGraph(abaXml(), "aba_form.musicxml");
     std::printf("  aba: %zu zones\n", aba.zones.size());
     CHECK(aba.labels == (std::vector<std::string>{"A", "B", "A"}));
-    CHECK(aba.roles == (std::vector<std::string>{"entrance", "climax", "return"}));
+    CHECK(aba.roles == (std::vector<std::string>{"entrance", "development", "return"}));
     // Each zone as long as its section (16 beats x 1000), in order along x, no gap.
     bool placed = aba.zones.size() == 3;
     for (size_t i = 0; i < aba.zones.size() && placed; ++i) placed = near(aba.zones[i].m_min.x, 16000.0 * double(i)) && near(aba.zones[i].m_max.x, 16000.0 * double(i + 1));
     CHECK(placed);
-    // The climax is the widest (Shape climax 1.4).
-    if (aba.zones.size() == 3) CHECK(aba.zones[1].m_max.y - aba.zones[1].m_min.y > aba.zones[0].m_max.y - aba.zones[0].m_min.y + 1);
+    // Sized by intensity (2026-12-23): the two A's the same width, the calmer B narrower.
+    if (aba.zones.size() == 3) {
+        const double wa = aba.zones[0].m_max.y - aba.zones[0].m_min.y, wb = aba.zones[1].m_max.y - aba.zones[1].m_min.y, wc = aba.zones[2].m_max.y - aba.zones[2].m_min.y;
+        CHECK(near(wa, wc, 1e-6) && wb < wa - 1);
+    }
     const FormRun bwv = formGraph(dn_test_music::bwv846Bars1to4(), "bwv846_form.musicxml");
     CHECK(bwv.labels == (std::vector<std::string>{"A"}) && bwv.roles == (std::vector<std::string>{"entrance"}));
     CHECK(bwv.zones.size() == 1 && near(bwv.zones[0].m_max.x - bwv.zones[0].m_min.x, 16000));
@@ -350,7 +354,7 @@ TEST(music_64d_3_form_feeds_map_form)
     const std::string sections = dn::json::write(*j->get("form")->get("sections"));
     std::vector<mm::Section> parsed;
     CHECK(mm::parseSections(sections, parsed, why));
-    CHECK(parsed.size() == 3 && parsed[1].role == "climax" && near(parsed[2].length, 16));
+    CHECK(parsed.size() == 3 && parsed[1].role == "development" && parsed[1].intensity >= 0 && near(parsed[2].length, 16));
     CHECK(j->get("form")->str("sections_text") == "A 0 16; B 16 16; A 32 16");
     // And the JSON without length (start and end only) still reads.
     std::vector<mm::Section> old;
@@ -377,9 +381,9 @@ TEST(music_64d_4_summary_for_space)
     const auto sa = dn::music::analyse(aba);
     const std::string ta = dn::music::structureText(aba, sa);
     std::printf("%s", ta.c_str());
-    CHECK(has(ta, "Roles: A entrance, B climax, A return") && has(ta, "Space: sections \"A 0 16; B 16 16; A 32 16\"") && has(ta, "ternary (ABA)"));
+    CHECK(has(ta, "Roles: A entrance, B development, A return (no climax") && has(ta, "Space: sections \"A 0 16; B 16 16; A 32 16\"") && has(ta, "ternary (ABA)"));
     CHECK(has(ta, "Density: peak bar"));
-    CHECK((dn::music::sectionRoles(aba, sa.form) == std::vector<std::string>{"entrance", "climax", "return"}));
+    CHECK((dn::music::sectionRoles(aba, sa.form) == std::vector<std::string>{"entrance", "development", "return"}));
 }
 
 // The four-step sheet: four tiles in order, score -> rhythm -> grid -> mass, labels apart, the grammar's checks.

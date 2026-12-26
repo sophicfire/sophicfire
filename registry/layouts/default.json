@@ -5804,6 +5804,43 @@
     {
      "action": "sculpt.subdivide_patch",
      "label": "Subdivide Patch"
+    },
+    {
+     "action": "sculpt.stroke",
+     "label": "Stroke at Points"
+    },
+    {
+     "action": "sculpt.mark",
+     "label": "Mark the Form"
+    },
+    {
+     "action": "sculpt.evaluate",
+     "label": "What Changed Since a Mark"
+    },
+    {
+     "separator": true
+    },
+    {
+     "action": "sculpt.levels",
+     "label": "Subdivision Levels"
+    },
+    {
+     "action": "sculpt.layer",
+     "label": "Sculpt Layers"
+    },
+    {
+     "separator": true
+    },
+    {
+     "action": "sculpt.cut",
+     "label": "Cut with a Plane or Curve"
+    },
+    {
+     "separator": true
+    },
+    {
+     "submenu": "menu.sculpt_mask",
+     "label": "Mask by Rule"
     }
    ],
    "order_verified": true
@@ -5837,6 +5874,157 @@
     {
      "action": "sculpt.subdivide_patch",
      "label": "Subdivide Patch"
+    },
+    {
+     "action": "sculpt.stroke",
+     "label": "Stroke at Points"
+    },
+    {
+     "action": "sculpt.mark",
+     "label": "Mark the Form"
+    },
+    {
+     "action": "sculpt.evaluate",
+     "label": "What Changed Since a Mark"
+    },
+    {
+     "separator": true
+    },
+    {
+     "action": "sculpt.levels",
+     "label": "Subdivision Levels"
+    },
+    {
+     "action": "sculpt.layer",
+     "label": "Sculpt Layers"
+    },
+    {
+     "separator": true
+    },
+    {
+     "action": "sculpt.cut",
+     "label": "Cut with a Plane or Curve"
+    },
+    {
+     "separator": true
+    },
+    {
+     "submenu": "menu.sculpt_subd_mask",
+     "label": "Mask by Rule"
+    }
+   ],
+   "order_verified": true
+  },
+  {
+   "id": "menu.sculpt_mask",
+   "label": "Mask by Rule",
+   "items": [
+    {
+     "action": "sculpt.mask_by_curvature",
+     "label": "Mask by Curvature"
+    },
+    {
+     "action": "sculpt.mask_by_normal",
+     "label": "Mask by Facing"
+    },
+    {
+     "action": "sculpt.mask_by_range",
+     "label": "Mask by Range"
+    },
+    {
+     "action": "sculpt.mask_by_group",
+     "label": "Mask by Polygroup"
+    },
+    {
+     "action": "sculpt.mask_by_box",
+     "label": "Mask in a Box"
+    },
+    {
+     "action": "sculpt.mask_by_sphere",
+     "label": "Mask in a Ball"
+    },
+    {
+     "separator": true
+    },
+    {
+     "action": "sculpt.mask_grow",
+     "label": "Grow Mask"
+    },
+    {
+     "action": "sculpt.mask_shrink",
+     "label": "Shrink Mask"
+    },
+    {
+     "action": "sculpt.mask_feather",
+     "label": "Feather Mask"
+    },
+    {
+     "action": "sculpt.mask_sharpen",
+     "label": "Sharpen Mask"
+    },
+    {
+     "separator": true
+    },
+    {
+     "action": "sculpt.mask_extract",
+     "label": "Extract Masked Part"
+    }
+   ],
+   "order_verified": true
+  },
+  {
+   "id": "menu.sculpt_subd_mask",
+   "label": "Mask by Rule",
+   "items": [
+    {
+     "action": "sculpt.mask_by_curvature",
+     "label": "Mask by Curvature"
+    },
+    {
+     "action": "sculpt.mask_by_normal",
+     "label": "Mask by Facing"
+    },
+    {
+     "action": "sculpt.mask_by_range",
+     "label": "Mask by Range"
+    },
+    {
+     "action": "sculpt.mask_by_group",
+     "label": "Mask by Polygroup"
+    },
+    {
+     "action": "sculpt.mask_by_box",
+     "label": "Mask in a Box"
+    },
+    {
+     "action": "sculpt.mask_by_sphere",
+     "label": "Mask in a Ball"
+    },
+    {
+     "separator": true
+    },
+    {
+     "action": "sculpt.mask_grow",
+     "label": "Grow Mask"
+    },
+    {
+     "action": "sculpt.mask_shrink",
+     "label": "Shrink Mask"
+    },
+    {
+     "action": "sculpt.mask_feather",
+     "label": "Feather Mask"
+    },
+    {
+     "action": "sculpt.mask_sharpen",
+     "label": "Sharpen Mask"
+    },
+    {
+     "separator": true
+    },
+    {
+     "action": "sculpt.mask_extract",
+     "label": "Extract Masked Part"
     }
    ],
    "order_verified": true
@@ -6446,6 +6634,13 @@
    "id": "menu.curve_tracery",
    "label": "Tracery and Arches",
    "items": [
+    {
+     "action": "curve.tracery_panel",
+     "label": "Tracery Panel"
+    },
+    {
+     "separator": true
+    },
     {
      "action": "curve.tracery",
      "label": "Tracery"
@@ -18510,9 +18705,15 @@
    "label": "Tracery",
    "buttons": [
     {
+     "left": "curve.tracery_panel",
+     "right": null,
+     "label": "Tracery panel: start here. Click an example's picture and it is made; then change it with pictures and sliders, delete it, go on from it",
+     "right_label": null
+    },
+    {
      "left": "curve.tracery",
      "right": "curve.tracery_graph",
-     "label": "Tracery: a motif (foils, petals, mouchettes, star) in a circle, pointed arch or rectangle, by compass steps",
+     "label": "Tracery: a new one placed with a click (a motif in a circle, pointed arch or rectangle, by compass steps); afterwards it is changed in the Tracery panel",
      "right_label": "Tracery graph: the construction steps, typed one by one"
     },
     {

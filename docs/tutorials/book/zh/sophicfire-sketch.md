@@ -136,7 +136,7 @@ SketchLine 0,3000,3000 8000,3000,3000 Enter
 ::tip 切开、跟随、擦掉
 - `SketchCut` 沿一个面把体块整个切成两块，另一半成为单独的 Sketch 物体。
 - `SketchFollowMe` 让一个面（轮廓）沿一条边或一圈边扫过去，做檐口、踢脚线。
-- `SketchEraser` 擦掉一条边，两边的面合成一个；按住 Shift 是隐藏边，按住 Ctrl 是柔化边。
+- `SketchEraser` 擦掉一条边，两边的面合成一个；按住 [[Shift]] 是隐藏边，按住 [[Ctrl]] 是柔化边（Mac 和 Windows 都是这个键）。
 ::
 
 ## 上色和 Sketch 显示

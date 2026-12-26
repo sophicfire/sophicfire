@@ -171,8 +171,21 @@ std::string linkTypeWarning(Type from, Type to, const std::string& fromText, con
     return what + ": these types do not convert, so the input gets empty items (nodes_kinds finds a node that turns one into the other)";
 }
 
+namespace {
+// Where a fingerprint's settings start (not a character of messages).
+constexpr char kSettingsFrom = '\x1f';
+// A fingerprint's settings: what the node is set to, apart from what computing it gave.
+std::string settingsOf(const std::string& f)
+{
+    const size_t at = f.find(kSettingsFrom);
+    return at == std::string::npos ? f : f.substr(at + 1);
+}
+}  // namespace
+
 std::string nodeFingerprint(const Graph& g, const Node& n)
 {
+    // Two parts, kSettingsFrom between them (card NODEOPT, touchedRows): what computing it gave (how often it was
+    // computed, whether it waits, its error, warnings and notes), then its own settings.
     std::string f = n.kind;
     const NodeState* s = g.state(n.id);
     if (s) f += "|r" + std::to_string(s->revision) + (s->dirty ? "d" : "") + "|e" + s->error;
@@ -180,6 +193,7 @@ std::string nodeFingerprint(const Graph& g, const Node& n)
         for (const std::string& w : s->warnings) f += "|w" + w;
     if (s)
         for (const std::string& w : s->notes) f += "|n" + w;
+    f += kSettingsFrom;
     for (const auto& [port, data] : n.values) {
         f += "|v" + port + "=";
         for (size_t i = 0; i < data.size() && i < 50; ++i) f += toText(data[i]) + ";";
@@ -198,6 +212,91 @@ std::map<NodeId, std::string> graphFingerprints(const Graph& g)
 {
     std::map<NodeId, std::string> out;
     for (const Node& n : g.nodes()) out[n.id] = nodeFingerprint(g, n);
+    return out;
+}
+
+TouchedRows touchedRows(const std::map<NodeId, std::string>& before, const Graph& after, const std::vector<NodeId>& changed,
+                        const std::vector<NodeId>& named, size_t allUpTo, size_t most)
+{
+    TouchedRows out;
+    const std::set<NodeId> byName(named.begin(), named.end());
+    std::set<NodeId> all(changed.begin(), changed.end());
+    all.insert(byName.begin(), byName.end());
+    if (all.size() <= allUpTo) {
+        for (const Node& n : after.nodes())
+            if (all.count(n.id)) out.listed.push_back(n.id);
+        return out;
+    }
+    std::set<NodeId> feeds;  // nodes something takes an output of
+    for (const Link& l : after.links()) feeds.insert(l.from);
+    enum class What { Edited, Trouble, End, Quiet };
+    std::vector<std::pair<NodeId, What>> what;
+    size_t edited = 0;
+    for (const Node& n : after.nodes()) {
+        if (!all.count(n.id)) continue;
+        const NodeState* s = after.state(n.id);
+        const auto was = before.find(n.id);
+        What w = What::Quiet;
+        if (byName.count(n.id) || was == before.end() || settingsOf(was->second) != settingsOf(nodeFingerprint(after, n))) w = What::Edited;
+        else if (s && (!s->error.empty() || !s->warnings.empty() || s->dirty)) w = What::Trouble;
+        else if (!feeds.count(n.id)) w = What::End;
+        what.push_back({n.id, w});
+        if (w == What::Edited) ++edited;
+    }
+    size_t trouble = most;
+    size_t ends = std::max<size_t>(edited < most ? most - edited : 0, 4);
+    for (const auto& [id, w] : what) {
+        if (w == What::Edited) out.listed.push_back(id);
+        else if (w == What::Trouble && trouble > 0) out.listed.push_back(id), --trouble;
+        else if (w == What::Trouble) out.troubled.push_back(id);
+        else if (w == What::End && ends > 0) out.listed.push_back(id), --ends;
+        else out.quiet.push_back(id);
+    }
+    return out;
+}
+
+StateRows stateRows(const Graph& g, size_t allUpTo, size_t most)
+{
+    StateRows out;
+    std::set<NodeId> feeds, fed;  // nodes something takes an output of; nodes a link feeds
+    for (const Link& l : g.links()) feeds.insert(l.from), fed.insert(l.to);
+    std::set<NodeId> listed;
+    size_t trouble = most, starts = most, ends = most;
+    for (const Node& n : g.nodes()) {
+        const NodeState* s = g.state(n.id);
+        const bool troubled = s && (!s->error.empty() || !s->warnings.empty() || s->dirty);
+        const bool start = !fed.count(n.id), end = !feeds.count(n.id);
+        out.troubled += troubled;
+        out.starts += start;
+        out.ends += end;
+        if (troubled && trouble > 0) listed.insert(n.id), --trouble;
+        else if (start && starts > 0) listed.insert(n.id), --starts;
+        else if (end && ends > 0) listed.insert(n.id), --ends;
+    }
+    const bool all = g.nodes().size() <= allUpTo;
+    std::map<std::string, size_t> kinds;
+    for (const Node& n : g.nodes()) {
+        if (all || listed.count(n.id)) out.listed.push_back(n.id);
+        else out.rest.push_back(n.id), ++kinds[n.kind];
+    }
+    out.kinds.assign(kinds.begin(), kinds.end());
+    std::stable_sort(out.kinds.begin(), out.kinds.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
+    return out;
+}
+
+std::string idRanges(std::vector<NodeId> ids, size_t most)
+{
+    std::sort(ids.begin(), ids.end());
+    ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
+    std::string out;
+    size_t ranges = 0;
+    for (size_t i = 0; i < ids.size();) {
+        size_t j = i;
+        while (j + 1 < ids.size() && ids[j + 1] == ids[j] + 1) ++j;
+        if (ranges++ >= most) return out + " ...";
+        out += (out.empty() ? "" : ", ") + std::to_string(ids[i]) + (j > i ? "-" + std::to_string(ids[j]) : std::string());
+        i = j + 1;
+    }
     return out;
 }
 

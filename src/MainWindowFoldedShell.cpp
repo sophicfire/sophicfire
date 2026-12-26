@@ -9,6 +9,7 @@
 #include <QStackedWidget>
 
 #include "FoldedShellPanel.h"
+#include "GenerativePanel.h"
 
 void MainWindow::updateFoldedShellPanel()
 {
@@ -23,7 +24,8 @@ void MainWindow::updateFoldedShellPanel()
         m_panels->addWidget(m_foldedShellPanel);
     }
     if (m_panels->currentWidget() != m_foldedShellPanel) {
-        m_foldedShellPanelBefore = std::max(0, m_panels->currentIndex());
+        // From the first prompt's panel (the Generative one): what was shown before that one comes back at the end.
+        m_foldedShellPanelBefore = m_generativePanel && m_panels->currentWidget() == m_generativePanel ? m_generativePanelBefore : std::max(0, m_panels->currentIndex());
         m_panels->setCurrentWidget(m_foldedShellPanel);
     }
     m_foldedShellPanel->refresh();

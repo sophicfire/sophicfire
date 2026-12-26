@@ -61,7 +61,22 @@ struct ToolInput {
     // value text).
     std::vector<std::string> choices, values;
     double min = -std::numeric_limits<double>::infinity(), max = std::numeric_limits<double>::infinity();
+    // Card TOOL-IF (docs/commands/tool_interface.md). `exposed`: the option is an input of any node (`port`: a number,
+    // whole number, yes / no or text that is not linked), not a value node's own value. `inside`: the subnet nodes the node
+    // sits in, outermost first (empty: the tool's own graph). `help`: one line on what the option does.
+    bool exposed = false;
+    std::vector<nodes::NodeId> inside;
+    std::string help;
     bool isOption() const { return kind != Kind::Geometry; }
+    std::string where() const;  // "node 7 Factor", "node 9/3 Count" (inside subnet 9)
+};
+// Card TOOL-IF: something the graph works out that the tool says after each run ("Area = 5400"): an output of one of the
+// graph's own nodes (not inside a subnet).
+struct ToolOutput {
+    nodes::NodeId node = 0;
+    std::string port;  // the node's output (empty: its first)
+    std::string name;  // as said: "Area"
+    std::string help;
 };
 const char* kindWord(ToolInput::Kind k);  // "geometry", "number", "integer", "toggle", "choice", "text", "colour", "point"
 
@@ -76,6 +91,7 @@ struct NodeTool {
     std::string author;
     std::string graph;                 // the .dnnodes text
     std::vector<ToolInput> inputs;     // geometry inputs first, then options, each in reading order
+    std::vector<ToolOutput> outputs;   // card TOOL-IF: what it reports after each run
     std::vector<const ToolInput*> geometryInputs() const;
     std::vector<const ToolInput*> options() const;
     const ToolInput* option(const std::string& name) const;  // by name, case-insensitive
@@ -84,6 +100,13 @@ struct NodeTool {
 // ---- making a tool
 // Everything in the graph that can be an input (see the top of this file), with names made unique; geometry first.
 std::vector<ToolInput> candidateInputs(const nodes::Graph& graph);
+// Card TOOL-IF: every other input that can be made an option by naming it (MakeRequest::expose): each input of a node
+// that is not linked and holds a number, a whole number, yes / no or a text, in the graph and inside its subnets (not
+// inside a saved node: its own parameters are inputs of the node). Not named yet (name empty); label "Scale: Factor".
+std::vector<ToolInput> exposableInputs(const nodes::Graph& graph);
+// Card TOOL-IF: the outputs that can be reported: every output of the graph's own nodes that holds numbers, texts or
+// yes / no now (after the graph was computed), with what it holds now as `help`.
+std::vector<ToolOutput> reportableOutputs(const nodes::Graph& graph);
 // Why `name` cannot be a tool's command name (empty: it can). A name taken by a built-in command, a window command
 // (`taken`, may be empty) or another tool (unless `replacing` names it) is refused.
 std::string checkCommandName(const std::string& name, const std::function<bool(const std::string&)>& taken = {},
@@ -94,7 +117,19 @@ struct MakeRequest {
     std::string graph, command, name, nameZh, description, descriptionZh, icon = "generated", menu, author;
     bool toolbar = true, live = false;
     std::vector<nodes::NodeId> inputs;  // the nodes chosen as inputs (empty: all candidates)
+    bool autoInputs = true;             // card TOOL-IF: false: only the candidates in `inputs` (none when it is empty)
     std::map<nodes::NodeId, std::string> names;  // own names for some inputs (option names)
+    // Card TOOL-IF.
+    struct Expose {
+        std::vector<nodes::NodeId> inside;  // the subnets it is in, outermost first
+        nodes::NodeId node = 0;
+        std::string port, name, help;
+        std::optional<double> min, max;
+    };
+    std::vector<Expose> expose;                                   // inputs made options by name
+    std::map<std::string, std::string> help;                      // by option name: a line on what it does
+    std::map<std::string, std::pair<double, double>> ranges;      // by option name: its range (numbers)
+    std::vector<ToolOutput> outputs;                              // what the tool reports
 };
 std::optional<NodeTool> makeTool(const MakeRequest& r, std::string* why = nullptr,
                                  const std::function<bool(const std::string&)>& taken = {});
@@ -177,7 +212,12 @@ struct RunResult {
     // Card 77J (71F): per geometry, which output it is (outputKey: the output node's name, else its id, and the item's
     // place among that node's results), so live results are matched to their objects by output, not by order.
     std::vector<double> keys;
+    // Card TOOL-IF: what the tool reports, in its outputs' order: the name and what the output holds ("5400", "3 values:
+    // 1, 2, 3"; "(nothing)" when the output is empty).
+    std::vector<std::pair<std::string, std::string>> readouts;
 };
+// "Area = 5400; Count = 12." (empty when there is none).
+std::string readoutLine(const std::vector<std::pair<std::string, std::string>>& readouts);
 double outputKey(const nodes::Graph& g, nodes::NodeId node, size_t item);
 // Card 75B: a tool with Python not allowed yet (scriptsAllowed) is not computed: ok false and `why` says so.
 // The graph computed with these inputs: `picks` are the objects (lasting ids as text, "{...}") for each geometry input in
@@ -185,6 +225,20 @@ double outputKey(const nodes::Graph& g, nodes::NodeId node, size_t item);
 RunResult compute(const NodeTool& t, const Document& model, const std::vector<std::vector<std::string>>& picks, const Values& values);
 // Adds a computed run's results to `doc` (model definitions, then objects with their attributes); the new objects.
 std::vector<ObjectId> addResults(Document& doc, const RunResult& r, int* definitions = nullptr);
+
+// ---- live results (card TOOL-IF)
+// A live result of a node tool (its construction history names the tool), read as the tool's own words. Empty / false
+// when the object is not such a result or the tool is not loaded.
+bool isLiveResult(const Object& o);
+// Its options as they are now: name -> value as typed ("Height" -> "2", "Size" -> "Large", "Flip" -> "No").
+std::map<std::string, std::string> liveOptions(const Object& o);
+// What the tool reports for it now: computed from its parents as they are in `doc` (kept until they or the options
+// change, so asking twice costs one computing).
+std::vector<std::pair<std::string, std::string>> liveReadouts(const Document& doc, const Object& o);
+// A new value for one of its options, typed in the tool's words ("Large", "Yes", "12", a text): set, and every result of
+// that run made again (one undo step is the caller's). The number of objects made again; 0 and `why` when the key is
+// not an option, the value is not one of its values or outside its range, or nothing could be made.
+int setLiveOption(Document& doc, ObjectId id, const std::string& key, const std::string& typed, std::string* why = nullptr);
 
 // ---- for AI clients and the help
 // The tool's structure in describe_command's form (steps, options with kinds, values and defaults).

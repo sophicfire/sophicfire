@@ -1090,6 +1090,38 @@ Deformed deform(const ON_Geometry& g, const Morph& m, double tol, const Creases&
     for (int v = 0; v < b->m_V.Count(); ++v) b->m_V[v].point = m(b->m_V[v].point);
     b->Compact();
     b->ClearBoundingBox();  // the copy kept the original's
+    // And the original's edge tolerances: measured again on the deformed shape. Each face is rebuilt to within the tolerance,
+    // or kept as it came out once it has kMaxPoints a direction, and each edge on its own, so an edge can lie a little off
+    // its face afterwards (a filleted bar tapered by 1.35: a rim 0.06 to 0.09 off the fillet), and a tolerance of 0.001
+    // that said otherwise left the solid one "an edge does not lie on its face" away from valid. An edge farther off than
+    // the tolerance asked says so in its own tolerance (check valid then counts it as an edge joined with a gap).
+    if (tol > 0) {
+        for (int ei = 0; ei < b->m_E.Count(); ++ei) {
+            ON_BrepEdge& edge = b->m_E[ei];
+            const ON_Interval ed = edge.Domain();
+            double gap = 0;
+            for (int k = 0; k < edge.m_ti.Count(); ++k) {
+                const ON_BrepTrim& t = b->m_T[edge.m_ti[k]];
+                const ON_BrepFace* f = t.Face();
+                const ON_Surface* sf = f ? f->SurfaceOf() : nullptr;
+                if (!sf) continue;
+                const ON_Interval td = t.Domain();
+                for (int i = 0; i <= 16; ++i) {
+                    const double at = i / 16.0;
+                    const ON_3dPoint uv = t.PointAt(td.ParameterAt(at));
+                    const ON_3dPoint on = sf->PointAt(uv.x, uv.y);
+                    // Where the edge is at the same share of its length is no nearer than its nearest point: within the
+                    // tolerance there, the nearest point is not looked for.
+                    if (edge.PointAt(ed.ParameterAt(t.m_bRev3d ? 1 - at : at)).DistanceTo(on) <= tol) continue;
+                    gap = std::max(gap, edge.PointAt(closestParameter(edge, on)).DistanceTo(on));
+                }
+            }
+            if (gap <= tol || gap <= edge.m_tolerance) continue;
+            edge.m_tolerance = gap;
+            for (int vi : edge.m_vi)
+                if (vi >= 0 && vi < b->m_V.Count() && b->m_V[vi].m_tolerance < gap) b->m_V[vi].m_tolerance = gap;
+        }
+    }
     // A deformation that mirrors (FlowAlongSrf can, with the corners picked) turns a solid inside out: face it out again.
     if (b->IsSolid()) {
         const ON_BoundingBox box = src->BoundingBox();

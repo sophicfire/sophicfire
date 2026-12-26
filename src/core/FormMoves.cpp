@@ -5,6 +5,7 @@
 #include "core/FormMoves.h"
 
 #include "core/AlignShapes.h"
+#include "core/Check.h"
 #include "core/SectionCage.h"
 
 #include <algorithm>
@@ -365,21 +366,42 @@ MoveExpansion hole(const MoveContext& c)
     const int count = std::max(1, int(m.num("count", 1)));
     const int along = s.side[u] >= s.side[v] ? u : v;
     const double margin = 0.1 * s.side[a] + d;
+    // Each hole goes through the middle of the body at its station, and is no wider than most of the room the body has
+    // around it there: the box's middle line runs beside a bent body (an S-bent bar: the hole came out a notch in its
+    // side, or missed), and a hole sized by the box cuts a body thinner than its box in two.
+    const double kMostOfWidth = 0.72;
+    double least = d, most = 0;
+    int moved = 0, narrowed = 0;
+    std::vector<ON_3dPoint> centres;
     for (int i = 0; i < count; ++i) {
         ON_3dPoint cpt = s.box.Center();
         if (count > 1) cpt[along] = s.box.m_min[along] + s.side[along] * (double(i) + 0.5) / double(count);
         else if (m.get("at")) cpt[along] = s.box.m_min[along] + s.side[along] * m.num("at");
+        centres.push_back(cpt);
+    }
+    const auto spots = holeSpots(*s.brep, a, along, centres, 0.5 * d / kMostOfWidth * 1.001);
+    for (int i = 0; i < count; ++i) {
+        ON_3dPoint cpt = spots[size_t(i)].centre;
+        double di = d;
+        moved += spots[size_t(i)].moved;
+        if (const double room = spots[size_t(i)].room; room > 0 && di > kMostOfWidth * 2 * room) di = kMostOfWidth * 2 * room, ++narrowed;
+        least = std::min(least, di), most = std::max(most, di);
         cpt[a] = s.box.m_min[a] - margin;
-        e.calls.push_back(runStep(std::string("Cylinder Axis=") + (a == 0 ? "X" : a == 1 ? "Y" : "Z") + " " + pt(cpt) + " " + num(0.5 * d) + " " +
+        e.calls.push_back(runStep(std::string("Cylinder Axis=") + (a == 0 ? "X" : a == 1 ? "Y" : "Z") + " " + pt(cpt) + " " + num(0.5 * di) + " " +
                                   num(s.side[a] + 2 * margin)));
     }
+    if (moved) e.notes.push_back(std::to_string(moved) + (moved == 1 ? " hole" : " holes") + " moved off the box's middle line onto the middle of the body there");
+    if (narrowed)
+        e.notes.push_back(std::to_string(narrowed) + (narrowed == 1 ? " hole" : " holes") + " made narrower than D" + num(d) + ": at most " + num(kMostOfWidth) +
+                          " of the body's own width there, seen along the hole");
     e.calls.push_back(selectStep({target()}));
     e.calls.push_back(runStep("BooleanDifference"));
     std::vector<Json> cutters;
     for (int i = 0; i < count; ++i) cutters.push_back(Json::string("$" + std::to_string(i + 1)));
     e.calls.push_back(selectStep(cutters));
     e.calls.push_back(keyStep("Enter"));
-    e.summary = std::to_string(count) + " hole" + (count > 1 ? "s" : "") + " D" + num(d) + " through along " + axisName(a);
+    e.summary = std::to_string(count) + " hole" + (count > 1 ? "s" : "") + " D" + num(least) + (most > least * 1.001 ? " to D" + num(most) : std::string()) +
+                " through along " + axisName(a);
     return e;
 }
 
@@ -648,8 +670,12 @@ MoveExpansion proportion(const MoveContext& c)
             }
     }
     if (std::fabs(f[0] - 1) < 1e-3 && std::fabs(f[1] - 1) < 1e-3 && std::fabs(f[2] - 1) < 1e-3) return e.skip = "the shape already has these proportions", e;
+    // About the middle of its footing: the shape stays standing where it stood (scaled about its own middle, one resting on
+    // the ground sank into it, or lifted off it, by half the change in its height).
+    ON_3dPoint about = s.box.Center();
+    about.z = s.box.m_min.z;
     e.calls.push_back(selectStep({target()}));
-    e.calls.push_back(runStep("ScaleNU " + pt(s.box.Center()) + " " + num(f[0]) + "," + num(f[1]) + "," + num(f[2])));
+    e.calls.push_back(runStep("ScaleNU " + pt(about) + " " + num(f[0]) + "," + num(f[1]) + "," + num(f[2])));
     e.summary = "proportion toward " + num(r[0]) + " : " + num(r[1]) + " : " + num(r[2]) + " (scaled x" + num(f[0]) + " y" + num(f[1]) + " z" + num(f[2]) + ")";
     return e;
 }
@@ -1503,6 +1529,20 @@ MovesRun runMoves(const ON_Geometry& shape, const Json& ops, const Json& style, 
         r.steps.push_back(out);
     }
     if (options.cancel && options.cancel->load()) r.cancelled = true;
+    // A run that leaves the shape no longer a valid polysurface says so (check checks=["valid"] reads the same), on the
+    // first step whose result is not valid: the steps are kept and "done", but "done" alone hid it (two holes through a
+    // bent, filleted bar: an edge 0.01 off its face, five steps of five "done"). The result is looked at once, after the
+    // run; only a result that is not valid has the steps' results looked at one by one for where it began.
+    if (const ON_Brep* rb = ON_Brep::Cast(r.result.get()); rb && !r.cancelled && !checkGeometry(*rb, options.tol).valid) {
+        for (StepOutcome& st : r.steps) {
+            const ON_Brep* sb = st.status == "done" ? ON_Brep::Cast(st.geometry.get()) : nullptr;
+            if (!sb) continue;
+            const CheckResult cr = checkGeometry(*sb, options.tol);
+            if (cr.valid) continue;
+            st.notes.push_back("after this step the shape is " + cr.summary + " The step is kept; check checks=[\"valid\"] says the same.");
+            break;
+        }
+    }
     return r;
 }
 

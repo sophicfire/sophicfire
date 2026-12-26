@@ -70,14 +70,25 @@ QJsonObject MainWindow::mcpMusicRequest(const QJsonObject& req)
     if (op == u"read" && !path.isEmpty()) {
         dn::music::Score s;
         std::string why;
-        if (!dn::music::readMusicFile(QDir::cleanPath(path).toStdString(), s, why)) return fail(q(why));
+        // 2026-12-23: repeats are played out unless repeats="written".
+        const QString repeats = req.value(QStringLiteral("repeats")).toString(QStringLiteral("played")).trimmed().toLower();
+        if (repeats != u"played" && repeats != u"written") return fail(QStringLiteral("read_music: repeats is played (the default) or written."));
+        dn::music::ReadOptions options;
+        options.expandRepeats = repeats != u"written";
+        if (!dn::music::readMusicFile(QDir::cleanPath(path).toStdString(), s, why, options)) return fail(q(why));
         if (!name.empty()) s.name = name;
         if (m_runner.active()) m_runner.input(dn::Input::escape());
         m_doc.beginUndo("[AI] read_music");
         dn::music::keepScore(m_doc, s, "[AI] read_music");
         m_doc.endUndo();
-        const QString said = QStringLiteral("Read %1 and kept it in the model as \"%2\" (one undo step): %3.")
-                                 .arg(QFileInfo(path).fileName(), q(s.name), q(dn::music::summary(s)));
+        // 2026-12-23: what was read in a simplified way (repeats played out, dynamic marks, grace notes left out) and
+        // the next call, so the structure is one call away.
+        QStringList notes;
+        for (const std::string& n : s.notes) notes << q(n);
+        const QString said = QStringLiteral("Read %1 and kept it in the model as \"%2\" (one undo step): %3.%4 Next: read_music op=summary gives its "
+                                            "structure (form, roles, intensity) and a nodes call that puts it in space.")
+                                 .arg(QFileInfo(path).fileName(), q(s.name), q(dn::music::summary(s)),
+                                      notes.isEmpty() ? QString() : QStringLiteral(" Notes: %1.").arg(notes.join(QStringLiteral("; "))));
         say(QStringLiteral("[AI] read_music: %1").arg(q(dn::music::summary(s))));  // i18n: as is
         return {{"ok", true}, {"said", said}, {"score", scoreJson(s)}};
     }

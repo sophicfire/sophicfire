@@ -186,33 +186,11 @@ private:
     std::shared_ptr<const PanelSpec> panel() const
     {
         using namespace tracery::panel;
-        auto titles = [](std::vector<std::string> v) {
-            for (auto& w : v) w = title(w);
-            return v;
-        };
         const double z = m_big;
         std::string hint = !m_why.empty() ? m_why : m_ghost.why;
         if (!hint.empty()) hint += "\n\n";
         hint += m_edit.empty() ? tr("Click in the view where it goes (Done: at the origin). Double-click it later to change it.") : tr("Done or Enter keeps the changes, Esc cancels.");
-        return tracery::panel::panel("Tracery", QT_TRANSLATE_NOOP("DNURBS", "Tracery"), "curve.tracery", {
-            gallery("Example", QT_TRANSLATE_NOOP("DNURBS", "Start from an example"), QT_TRANSLATE_NOOP("DNURBS", "Sets everything below; change it from there"), titles(motifExampleNames()), motifExamplePictures(),
-                    {QT_TRANSLATE_NOOP("DNURBS", "Six circles"), QT_TRANSLATE_NOOP("DNURBS", "Whirling rose"), QT_TRANSLATE_NOOP("DNURBS", "Gothic window"), QT_TRANSLATE_NOOP("DNURBS", "Two mouchettes"), QT_TRANSLATE_NOOP("DNURBS", "Three whirls"), QT_TRANSLATE_NOOP("DNURBS", "Five-point star"), QT_TRANSLATE_NOOP("DNURBS", "Packed circles"), QT_TRANSLATE_NOOP("DNURBS", "Square quatrefoil")}),
-            gallery("Frame", QT_TRANSLATE_NOOP("DNURBS", "Outer frame"), QT_TRANSLATE_NOOP("DNURBS", "The outline it fills"), titles(frameNames()), framePictures(), {QT_TRANSLATE_NOOP("DNURBS", "Round window"), QT_TRANSLATE_NOOP("DNURBS", "Pointed arch"), QT_TRANSLATE_NOOP("DNURBS", "Rectangle")}),
-            gallery("Motif", QT_TRANSLATE_NOOP("DNURBS", "Pattern inside"), QT_TRANSLATE_NOOP("DNURBS", "What fills the frame"), titles(motifNames()), motifPictures(),
-                    {QT_TRANSLATE_NOOP("DNURBS", "Foils"), QT_TRANSLATE_NOOP("DNURBS", "Turning petals"), QT_TRANSLATE_NOOP("DNURBS", "Mouchettes"), QT_TRANSLATE_NOOP("DNURBS", "Star"), QT_TRANSLATE_NOOP("DNURBS", "Polygon"), QT_TRANSLATE_NOOP("DNURBS", "Packed circles"), QT_TRANSLATE_NOOP("DNURBS", "Frame alone")}),
-            slider("Count", QT_TRANSLATE_NOOP("DNURBS", "Number round"), QT_TRANSLATE_NOOP("DNURBS", "How many foils, petals or points"), 3, 24, 0),
-            toggle("Cusps", QT_TRANSLATE_NOOP("DNURBS", "Cusps"), QT_TRANSLATE_NOOP("DNURBS", "Foils run together with points between them; off: separate round openings")),
-            slider("Levels", QT_TRANSLATE_NOOP("DNURBS", "Filling rounds"), QT_TRANSLATE_NOOP("DNURBS", "How many times the gaps are filled with smaller circles"), 0, 4, 0),
-            slider("Hub", QT_TRANSLATE_NOOP("DNURBS", "Hub"), QT_TRANSLATE_NOOP("DNURBS", "The round middle, as a part of the radius"), 0, 0.7, 2),
-            length("Size", QT_TRANSLATE_NOOP("DNURBS", "Size"), QT_TRANSLATE_NOOP("DNURBS", "The circle's radius, the arch's span, the rectangle's width"), 4 * z, false),
-            length("Height", QT_TRANSLATE_NOOP("DNURBS", "Height"), QT_TRANSLATE_NOOP("DNURBS", "The rectangle's height (left end: square)"), 6 * z, true, "Square"),
-            choice("Arch", QT_TRANSLATE_NOOP("DNURBS", "Arch"), QT_TRANSLATE_NOOP("DNURBS", "How pointed the arch is"), titles(archNames()), {QT_TRANSLATE_NOOP("DNURBS", "Equilateral"), QT_TRANSLATE_NOOP("DNURBS", "Lancet (taller)"), QT_TRANSLATE_NOOP("DNURBS", "Drop (lower)")}),
-            choice("Lights", QT_TRANSLATE_NOOP("DNURBS", "Lights"), QT_TRANSLATE_NOOP("DNURBS", "2: two lancets with a round opening over them; 0: one circle in the head"), {"0", "2"}),
-            length("Jambs", QT_TRANSLATE_NOOP("DNURBS", "Jambs"), QT_TRANSLATE_NOOP("DNURBS", "The arch's straight sides below the curve"), 3 * z, true),
-            length("BarWidth", QT_TRANSLATE_NOOP("DNURBS", "Bar width"), QT_TRANSLATE_NOOP("DNURBS", "How wide the bars are"), z / 4, false),
-            slider("Layers", QT_TRANSLATE_NOOP("DNURBS", "Moulding layers"), QT_TRANSLATE_NOOP("DNURBS", "Bars stepped like a stone moulding"), 1, 6, 0),
-            length("Depth", QT_TRANSLATE_NOOP("DNURBS", "Depth"), QT_TRANSLATE_NOOP("DNURBS", "0: flat. Above 0: a solid this deep"), z, true),
-        }, std::move(hint));
+        return tracery::panel::panel("Tracery", QT_TRANSLATE_NOOP("DNURBS", "Tracery"), "curve.tracery", designRows(z, true), std::move(hint));
     }
 
     Step change(CommandContext& ctx)
@@ -236,22 +214,7 @@ private:
             return p;
         }
         p.text = m_edit.empty() ? tr("Centre of the tracery (Enter: at the origin)") : trArgs("Change %1, then press Enter", {m_edit});
-        p.options = {{"Frame", title(s.frame)},
-                     {"Motif", title(s.motif)},
-                     {"Count", std::to_string(s.count)},
-                     {"Size", num(s.size)},
-                     {"BarWidth", num(s.bar)},
-                     {"Layers", std::to_string(s.layers)},
-                     {"Cusps", s.cusps ? "Yes" : "No"},
-                     {"Depth", num(s.depth)}};
-        if (s.frame == "arch") {
-            p.options.push_back({"Arch", title(s.arch)});
-            p.options.push_back({"Lights", std::to_string(s.lights)});
-            p.options.push_back({"Jambs", num(s.jambs)});
-        }
-        if (s.frame == "rectangle") p.options.push_back({"Height", s.height > 0 ? num(s.height) : std::string("Square")});
-        if (s.motif == "fill") p.options.push_back({"Levels", std::to_string(s.levels)});
-        if (s.motif == "mouchettes") p.options.push_back({"Hub", num(s.hub)});
+        p.options = designOptions(s);
         p.options.push_back({"Example", ""});
         p.panel = panel();
         return p;

@@ -11,6 +11,7 @@
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QGraphicsPathItem>
 #include <QGraphicsScene>
 #include <QPixmap>
 #include <QStringList>
@@ -75,6 +76,7 @@ int nodeCanvasBench(const char* file)
 
     // Card 40H: DNURBS_CANVAS_DETAIL=full draws every zoom in full detail (as before 40H), to tell what the levels save.
     if (const char* d = std::getenv("DNURBS_CANVAS_DETAIL"); d && std::string(d) == "full") setNodeDetailThresholds(1e-9, 1e-10);
+    if (const char* lean = std::getenv("DNURBS_CANVAS_LEAN"); lean && std::string(lean) == "off") setNodeCanvasLean(false);
     QElapsedTimer t;
     t.start();
     ed.loadDocumentGraph(text);
@@ -255,6 +257,74 @@ int nodeCanvasBench(const char* file)
     canvas->fitAll();
     QApplication::processEvents();
     drag("fit_all_drag");
+    // 2026-12-25 (roadmap 16, item 5): what a pass's results cost on the window's thread, apart from computing them:
+    // refreshNodes() alone (every node told to work out what it draws again), then the frame after it, at 62 % (node
+    // bodies drawn in full), at 30 % and with everything in view.
+    for (int i = 0; i < 20; ++i) {
+        QElapsedTimer ft;
+        ft.start();
+        canvas->refreshNodes();
+        v.push_back(double(ft.nsecsElapsed()) / 1e6);
+    }
+    add("refresh_nodes");
+    auto refreshed = [&](const char* name) {
+        QApplication::processEvents();
+        for (int i = 0; i < 20; ++i) v.push_back(frame());  // the same view with nothing new, to compare
+        add((std::string("still_frame_") + name).c_str());
+        for (int i = 0; i < 20; ++i) {
+            canvas->refreshNodes();
+            v.push_back(frame());
+        }
+        add((std::string("refreshed_frame_") + name).c_str());
+    };
+    canvas->resetZoom();
+    canvas->scale(0.62, 0.62);
+    canvas->centerOn(canvas->scene()->itemsBoundingRect().center());
+    refreshed("62");
+    canvas->resetZoom();
+    canvas->scale(0.3, 0.3);
+    canvas->centerOn(canvas->scene()->itemsBoundingRect().center());
+    refreshed("30");
+    canvas->fitAll();
+    refreshed("fit_all");
+    // 2026-12-25: DNURBS_CANVAS_PARTS=1: where a frame's time goes, by taking kinds of items out of the picture one after
+    // the other (the wires' ends, the wires, the nodes; what is left is the background, the minimap and the view's own
+    // work), at 100 % and with everything in view.
+    if (const char* parts = std::getenv("DNURBS_CANVAS_PARTS"); parts && *parts) {
+        std::vector<QGraphicsItem*> nodes, wires, others;
+        for (QGraphicsItem* i : canvas->scene()->items()) {
+            if (dynamic_cast<NodeItem*>(i)) nodes.push_back(i);
+            else if (dynamic_cast<QGraphicsPathItem*>(i)) wires.push_back(i);
+            else others.push_back(i);
+        }
+        auto show = [](const std::vector<QGraphicsItem*>& v, bool on) {
+            for (QGraphicsItem* i : v) i->setVisible(on);
+        };
+        auto timed = [&](const char* name) {
+            QApplication::processEvents();
+            for (int i = 0; i < 20; ++i) v.push_back(frame());
+            add(name);
+        };
+        for (int pass = 0; pass < 2; ++pass) {
+            const std::string at = pass ? "fit_all" : "100";
+            if (pass) canvas->fitAll();
+            else {
+                canvas->resetZoom();
+                canvas->centerOn(canvas->scene()->itemsBoundingRect().center());
+            }
+            show(nodes, true), show(wires, true), show(others, true);
+            timed(("parts_" + at + "_all").c_str());
+            show(others, false);
+            timed(("parts_" + at + "_no_others").c_str());
+            show(wires, false);
+            timed(("parts_" + at + "_nodes_only").c_str());
+            show(nodes, false);
+            timed(("parts_" + at + "_nothing").c_str());
+        }
+        show(nodes, true), show(wires, true), show(others, true);
+        out += ", \"items\": {\"nodes\": " + std::to_string(nodes.size()) + ", \"wires\": " + std::to_string(wires.size()) + ", \"others\": " +
+               std::to_string(others.size()) + "}";
+    }
     std::printf("NODEBENCH {\"nodes\": %zu, \"links\": %zu, \"load_ms\": %.1f, \"compute_ms\": %.1f, %s}\n", ed.graph().nodes().size(),
                 ed.graph().links().size(), loadMs, computeMs, out.c_str());
     return 0;

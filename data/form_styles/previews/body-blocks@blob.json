@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit body-blocks: 4 of 4 pass\n  pass axis_aligned_share 1 (at least 0.95) - only right angles\n  pass pieces 30 (at least 8) - built from many blocks\n  pass upright 1.27 (at least 1.1) - it stands\n  pass fillet_share 0 (at most 0.01) - no curve survives\n",
- "seconds": 1,
+ "seconds": 0,
  "measures": {
   "elongation": 1.47,
   "flatness": 1.159,

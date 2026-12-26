@@ -1,6 +1,6 @@
 {
  "id": "mirror-void",
- "hash": "87c8ccbdf8d53193",
+ "hash": "2108040b2470467d",
  "name": "Mirror surface, concavity and void",
  "name_zh": "镜面连续曲面、凹面、虚空",
  "made": true,
@@ -19,7 +19,7 @@
   "min_radius": 0,
   "max_radius": 0,
   "fillet_share": 0,
-  "hard_edge_share": 0.05054,
+  "hard_edge_share": 0.6436,
   "seam_lines": 0,
   "symmetry_planes": 2,
   "through_holes": 0,

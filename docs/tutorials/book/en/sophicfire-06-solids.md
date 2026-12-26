@@ -62,7 +62,7 @@ sf06/bool_difference.png | `BooleanDifference`: the box with the cylinder cut ou
 sf06/bool_intersection.png | `BooleanIntersection`: only where both are
 ::
 
-For `BooleanUnion`, select both and run it. For `BooleanDifference`, select what to keep (the box), run the command, click what to take away (the cylinder), and press [[Return]]. `BooleanIntersection` asks the same way. The inputs are replaced by the result.
+For `BooleanUnion`, select both and run it. For `BooleanDifference`, select what to keep (the box), run the command, click what to take away (the cylinder), and press [[Enter]]. `BooleanIntersection` asks the same way. The inputs are replaced by the result.
 
 ## A bracket
 
@@ -77,7 +77,7 @@ ExtrudeCrv Solid=Yes DeleteInput=Yes 40
 ```
 
 ::step sf06/bracket_2.png
-Round the inside corner and chamfer the two outer vertical edges. Run the command, click the edges, press [[Return]]:
+Round the inside corner and chamfer the two outer vertical edges. Run the command, click the edges, press [[Enter]]:
 
 ```
 FilletEdge Radius=6
@@ -88,7 +88,7 @@ ChamferEdge Distance=3
 ::
 
 ::step sf06/bracket_3.png
-`RoundHole` drills holes: give the size and the head, then click on a face once for each hole and press [[Return]]:
+`RoundHole` drills holes: give the size and the head, then click on a face once for each hole and press [[Enter]]:
 ::
 
 ```
@@ -104,7 +104,7 @@ Here two holes on the base plate, at `36,20` and `50,20`. `Head` can also be `Co
 ::
 
 ::step sf06/shell.png
-`Shell` hollows a solid out. Give the wall thickness, click the faces that should be open (here the top), and press [[Return]]:
+`Shell` hollows a solid out. Give the wall thickness, click the faces that should be open (here the top), and press [[Enter]]:
 
 ```
 Box 0,0,0 50,40,0 30

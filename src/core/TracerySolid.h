@@ -142,6 +142,16 @@ struct CheckResult {
     bool ok = true;
     std::vector<std::string> problems;
     std::string summary;      // in words
+    // Where the problems are, in the model (the Tracery panel lists them and shows the one clicked; at most 200):
+    // kind "wire" (a bar under the limit, at its centre line's middle), "hole" (an opening under the limit, at its
+    // middle), "cusp" (a point sharper than 30 degrees, at the corner). `size`: the width or diameter measured.
+    struct Mark {
+        std::string kind;
+        ON_3dPoint at;
+        double size = 0;
+        std::string text;
+    };
+    std::vector<Mark> marks;
 };
 // The checks of a source (and its solid when given).
 CheckResult checkSource(const SolidSource& src, const CheckSpec& spec, const ON_Geometry* solid);

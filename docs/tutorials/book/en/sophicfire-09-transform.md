@@ -54,7 +54,7 @@ Mirror -10,0,0 -10,10,0
 Select the original before each `Copy` and before `Mirror`.
 ::
 
-- `Move` takes a base point and a target point. `Copy` is the same but leaves the original, and keeps asking for targets until [[Return]], so one `Copy` can place many copies.
+- `Move` takes a base point and a target point. `Copy` is the same but leaves the original, and keeps asking for targets until [[Enter]], so one `Copy` can place many copies.
 - `Rotate` takes a centre and an angle (or a reference point and a second point), turning about an axis square to the construction plane. `Rotate3D` turns about any axis.
 - `Scale` takes an origin and a factor; `Scale1D` and `Scale2D` stretch in one or two directions.
 - `Mirror` takes two points of the mirror line and makes a mirrored copy.
@@ -85,7 +85,7 @@ Each copy is turned with its position, so the seats all face the table.
 ::
 
 ::step sf09/arraycrv.png
-`ArrayCrv` copies along a curve. Select the box, run `ArrayCrv`, click the curve, type `Items=12` and press [[Return]]:
+`ArrayCrv` copies along a curve. Select the box, run `ArrayCrv`, click the curve, type `Items=12` and press [[Enter]]:
 ::
 
 ```

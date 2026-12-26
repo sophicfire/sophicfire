@@ -201,12 +201,15 @@ const ThreeExample kExamples[] = {
      "const vase = new THREE.Mesh(new THREE.LatheGeometry(pts, 48));\n"
      "// as: 'mesh': three.js's triangles (the default 'auto' revolves the profile as a NURBS solid).\n"
      "return dn.addThree(vase, { as: 'mesh', name: 'Vase', color: [196, 120, 80] });"},
-    {"torus_knot", "A torus knot with a coloured material",
+    {"torus_knot", "A torus knot with a coloured material: a NURBS solid, a circle swept along the knot's curve",
      "const knot = new THREE.Mesh(\n"
      "  new THREE.TorusKnotGeometry(40, 12, 160, 20, 2, 3),\n"
      "  new THREE.MeshStandardMaterial({ color: 0x2f7fd0 }));\n"
      "knot.position.set(0, 60, 0);  // 60 up: three.js's Y is the model's Z\n"
-     "return dn.addThree(knot, { name: 'Knot' });"},
+     "// Rebuilt the way it is generated, and measured against three.js's own vertices (parts[0].deviation).\n"
+     "// as: 'mesh' gives three.js's triangles.\n"
+     "const r = dn.addThree(knot, { name: 'Knot' });\n"
+     "return [r.id, r.parts[0].kind, r.parts[0].deviation];"},
     {"holed_plate", "A rounded plate with four holes, extruded with a bevel (ExtrudeGeometry), as a mesh",
      "const w = 120, d = 80, r = 8;\n"
      "const s = new THREE.Shape();\n"
@@ -298,13 +301,26 @@ const ThreeExample kExamples[] = {
      "g.center();\n"
      "const r = dn.addThree(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x303840 })), { as: 'nurbs', name: 'Title', group: 'Title' });\n"
      "return r.made.length;"},
-    {"parametric_mesh", "ParametricGeometry stays a mesh (its function cannot be read); as 'auto' says so",
+    {"parametric_surface", "ParametricGeometry rebuilt as a NURBS surface through its function's points, with how far off it is",
      "const { ParametricGeometry } = dn.three.addon('geometries/ParametricGeometry');\n"
+     "// A smooth function of u, v (0..1): a surface through its points, checked against other points of the function.\n"
+     "const wave = (u, v, target) => target.set(120 * u, 10 * Math.sin(2 * Math.PI * u) * Math.cos(Math.PI * v), 80 * v);\n"
+     "const a = dn.addThree(new THREE.Mesh(new ParametricGeometry(wave, 20, 10)), { name: 'Wave' });\n"
+     "// three.js's klein has a crease: no smooth surface follows it within the tolerance. 'auto' keeps the mesh and\n"
+     "// says why (meshed); as: 'nurbs' makes the surface and gives the deviation.\n"
      "const { klein } = dn.three.addon('geometries/ParametricFunctions');\n"
      "const g = new ParametricGeometry(klein, 60, 30);\n"
-     "g.scale(4, 4, 4);\n"
-     "const r = dn.addThree(new THREE.Mesh(g), { as: 'auto', name: 'Klein' });\n"
-     "return [r.parts[0].as, r.meshed];"},
+     "g.scale(4, 4, 4); g.translate(200, 0, 0);\n"
+     "const b = dn.addThree(new THREE.Mesh(g), { as: 'nurbs', name: 'Klein' });\n"
+     "return [a.parts[0].as, a.parts[0].deviation, b.parts[0].as, b.parts[0].deviation];"},
+    {"rebuild_from_triangles", "A mesh with no way of generating it (vertices moved by hand) made NURBS from its triangles",
+     "const g = new THREE.SphereGeometry(20, 48, 32), p = g.getAttribute('position');\n"
+     "for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (1 + 0.3 * Math.sin(p.getY(i) / 6)));\n"
+     "// as: 'rebuild': exact forms and forms with a way of generating them as 'nurbs' makes them; a mesh like this one\n"
+     "// by QuadRemesh -> a SubD fitted back onto the mesh -> its NURBS. parts[0].deviation: how far the mesh's vertices\n"
+     "// lie from the result. For a mesh already in the model: dn.rebuildMesh(mesh, {quads}).\n"
+     "const r = dn.addThree(new THREE.Mesh(g), { as: 'rebuild', quads: 300, name: 'Blob' });\n"
+     "return [r.parts[0].kind, r.parts[0].deviation, r.fromTriangles];"},
 };
 
 }  // namespace
@@ -331,7 +347,7 @@ const Addon kAddons[] = {
     {"curves/NURBSUtils", "B-spline and NURBS maths: calcBSplinePoint, calcNURBSDerivatives, calcSurfacePoint ..."},
     {"curves/NURBSVolume", "a trivariate NURBS volume (points only)"},
     {"curves/CurveExtras", "classic curves: GrannyKnot, HeartCurve, VivianiCurve, KnotCurve, HelixCurve, TrefoilKnot, TorusKnot, CinquefoilKnot ... (fitted through points)"},
-    {"geometries/ParametricGeometry", "ParametricGeometry(func(u, v, target), slices, stacks): a mesh"},
+    {"geometries/ParametricGeometry", "ParametricGeometry(func(u, v, target), slices, stacks): dn.addThree rebuilds it as a NURBS surface through the function's points"},
     {"geometries/ParametricFunctions", "klein, mobius, mobius3d, plane functions for ParametricGeometry"},
     {"geometries/RoundedBoxGeometry", "RoundedBoxGeometry(width, height, depth, segments, radius): as: 'nurbs' gives a box with its edges filleted"},
     {"geometries/ConvexGeometry", "ConvexGeometry(points): the convex hull as a mesh"},
@@ -430,7 +446,11 @@ QString threeReference()
     out << QStringLiteral(
         "Not there: the WebGL renderer (WebGLRenderer is not in this build), textures and image loading, controls, the DOM "
         "(no document, window, canvas), animation frames, and add-ons that need any of them, workers, WebAssembly or the "
-        "network (GLTFLoader, DRACOLoader, KTX2Loader, TTFLoader, SimplifyModifier ...). Nothing reads the network.");
+        "network (GLTFLoader, DRACOLoader, KTX2Loader, TTFLoader, SimplifyModifier ...). Nothing reads the network. What needs a "
+        "browser (the renderer, lights and shadows, materials and textures, controls, post-processing) is the render window's: "
+        "a script asks it with dn.render.open('Daylight'), dn.render.scene(code), dn.render.material(objs, 'copper'), "
+        "dn.render.environment(path), dn.render.camera({follow}), dn.render.play('walk'); the window does them after the script "
+        "and the run's answer says what it said (describe_script_api name=render).");
     // Card THREE-JS2 (docs/commands/three_js_scripts_2.md).
     out << QStringLiteral(
         "\nAs NURBS (card THREE-JS2): dn.addThree(object, {as: 'nurbs'}) makes each geometry from its own parameters, not "
@@ -446,10 +466,35 @@ QString threeReference()
         "exact (curved outlines grown within the model's tolerance); extrudePath -> a sweep along the path (approximated: three.js's "
         "own frames are followed only at its start); TubeGeometry -> a pipe along its path. The object's position, rotation "
         "and scale (also non-uniform) and the geometry's own translate / rotateX / scale / center / applyMatrix4 are followed "
-        "exactly; a geometry whose vertices were edited, TorusKnotGeometry, the polyhedra, ParametricGeometry and every "
-        "other geometry stay meshes. as: 'auto' (the default) makes NURBS where they are exact, meshes elsewhere; "
-        "'nurbs' also makes the approximated ones as NURBS; 'mesh' makes every Mesh a mesh object. The answer adds parts [{name, geometry, as ('nurbs' / 'mesh'), kind (solid, surface, "
-        "polysurface, curve, mesh), ids, exact, note}] and meshed (what stayed a mesh and why).");
+        "exactly. CapsuleGeometry -> its profile (two quarter circles and a line) revolved, exact. The polyhedra "
+        "(Tetrahedron, Octahedron, Dodecahedron, Icosahedron, PolyhedronGeometry, ConvexGeometry) -> flat faces joined into "
+        "a solid, triangles in one plane made one face (a dodecahedron: 12 pentagons), exact; with detail above 0 it is a "
+        "ball of many small flat faces: 'auto' keeps the mesh, 'nurbs' makes the faces.");
+    out << QStringLiteral(
+        "Rebuilt, not converted (forms with no exact NURBS are made again the way they are generated, and measured): "
+        "TorusKnotGeometry -> a circle of the tube's radius swept along the knot's own curve, a closed solid (p and q with "
+        "a common factor: the curve runs over itself, a mesh); ParametricGeometry -> a surface through points of its "
+        "function(u, v) (as few as keep it within tolerance of the function's other points; a seam where the function "
+        "closes and a pole where a side is one point are found). Each such part has rebuilt: true and deviation: the "
+        "farthest that three.js's own vertices (the knot) or other points of the function (the parametric surface) lie "
+        "from the NURBS made, in model units. Within the model's tolerance it counts as made; farther off (a function "
+        "with a crease or fine ripples), as: 'auto' keeps three.js's mesh and says the deviation in meshed, as: 'nurbs' "
+        "makes the surface anyway.");
+    out << QStringLiteral(
+        "A geometry whose vertices were changed by hand (setX ..., or numbers written into the array, with or without "
+        "needsUpdate), a plain BufferGeometry and every geometry not named above have no way of generating them left to "
+        "follow: they stay meshes under 'auto' and 'nurbs'. as: 'rebuild' makes those too, from their triangles: "
+        "QuadRemesh into quads ({quads}: how many; default a quarter of the triangles, 200 to 2000), a SubD of those "
+        "fitted back onto the mesh, the SubD's NURBS; deviation says how far the mesh's vertices lie from the result "
+        "(this is an approximation of a smooth form: sharp edges soften unless QuadRemesh finds them; seconds, not "
+        "milliseconds). The same for a mesh already in the model: dn.rebuildMesh(mesh, {quads, as: 'nurbs' | 'subd', "
+        "keep, fit, hardEdges}).");
+    out << QStringLiteral(
+        "as: 'auto' (the default) makes NURBS where they are exact or rebuilt within the model's tolerance, meshes "
+        "elsewhere; 'nurbs' also makes the approximated ones as NURBS; 'rebuild' also remakes from triangles what would "
+        "stay a mesh; 'mesh' makes every Mesh a mesh object. The answer adds parts [{name, geometry, as ('nurbs' / "
+        "'mesh'), kind (solid, surface, polysurface, curve, mesh), ids, exact, rebuilt, deviation, note}], meshed (what "
+        "stayed a mesh and why) and, with 'rebuild', fromTriangles (what was remade from its triangles and why).");
     out << QStringLiteral(
         "Curves: dn.addThree(curve) makes a curve object, exactly: LineCurve(3) and the Bezier curves as they are (same "
         "parameter), EllipseCurve / ArcCurve as rational NURBS arcs, CatmullRomCurve3 (centripetal, chordal, catmullrom with "
@@ -485,7 +530,7 @@ QString threeReference()
         "{id, ids, made, triangles, dropped, skipped}:\n"
         "- object: a Mesh, a Group / Scene / any Object3D (every visible Mesh below it, its world matrix applied; an "
         "InstancedMesh gives one object per instance), or a BufferGeometry alone (one mesh as it is).\n"
-        "- With as: 'mesh' each Mesh becomes one mesh object (the default 'auto' makes NURBS where exact: below) with three.js's vertex normals; indexed and non-indexed geometry "
+        "- With as: 'mesh' each Mesh becomes one mesh object (the default 'auto' makes NURBS where exact or rebuilt within tolerance: below) with three.js's vertex normals; indexed and non-indexed geometry "
         "both work; vertices at one place with one normal are joined (non-indexed geometry is welded so), triangles with "
         "no area are dropped (counted in dropped). Lines, Points and hidden objects are left out (named in skipped).\n"
         "- Units: one three.js unit is one model unit (dn.units()); scale multiplies (e.g. 1000 for metres in a "
@@ -499,15 +544,16 @@ QString threeReference()
         "- Like every dn call it is part of the run's one undo step, and running the script again (a saved script, a code "
         "generator, the script node) makes the same objects again.");
     out << QStringLiteral(
-        "\nSyntax: scripts run in Qt's JavaScript engine (Qt 6.12, QJSEngine), not a browser. Safe: ES2016 and before "
-        "(let / const, arrow functions, classes with methods, getters and static methods, extends, template strings, "
-        "destructuring, default and rest parameters, spread in calls and arrays, for-of, Map / Set, generators, **, "
-        "Array.includes, Object.entries / values, padStart), and also ?. and ?? and 1_000. Not accepted: async / await, "
-        "object spread and rest ({...a}), class fields (x = 1 in a class body, static or #private), static blocks, "
-        "optional catch binding (catch without (e)), ??=, ||=, BigInt (1n), and newer library functions (Array.flat / "
-        "flatMap / at / findLast, Object.fromEntries / hasOwn, String.replaceAll, regex named groups, globalThis, "
-        "structuredClone). A script is not rewritten before it runs, so write it at that level. An error inside three.js "
-        "is reported at the line of your script that called it.");
+        "\nSyntax: write the JavaScript you would write for a browser. Scripts run in Qt's JavaScript engine (Qt 6.12, "
+        "QJSEngine), which takes ES2016 and also ?. and ?? and 1_000; a script it refuses for its syntax is rewritten to "
+        "ES2016 first (esbuild, about 25 ms, a note says so): object spread and rest ({...a}), class fields (x = 1 in a "
+        "class body, static or #private), static blocks, optional catch binding, ?\?=, ||=, async / await (an async "
+        "function gives a Promise; the script's answer does not wait for it, so keep modeling code synchronous). A script "
+        "the engine takes as it is runs untouched. Errors are reported at the script's own lines either way, and an error "
+        "inside three.js at the line of your script that called it. Library functions added for scripts: Array.flat / "
+        "flatMap / at / findLast / findLastIndex, Object.fromEntries / hasOwn, String.replaceAll / at / trimStart / "
+        "trimEnd, globalThis. Still not there: BigInt (1n), regex named groups and lookbehind, structuredClone, and "
+        "everything a browser gives (document, window, fetch, timers).");
     out << QStringLiteral("\nExamples (each runs as it is in run_code):");
     int n = 0;
     const ThreeExample* ex = threeExamples(n);

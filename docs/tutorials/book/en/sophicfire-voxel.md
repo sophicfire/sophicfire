@@ -48,7 +48,7 @@ Cells of 6: an L of blocks clicked onto the base plate, with one more block stac
 ::
 
 ::step voxel/edit.png
-Run `VoxelEdit` with nothing selected and press Return for a new voxel object; a base plate appears in the view:
+Run `VoxelEdit` with nothing selected and press Enter for a new voxel object; a base plate appears in the view:
 
 ```
 VoxelEdit CellSize=6 GridSize=12 Color=#d67848
@@ -116,7 +116,7 @@ voxel/from_image.png | After VoxelFromImage
 VoxelFromImage Resolution=16 Thickness=6 Colors=5 CellSize=3 apple.png
 ```
 
-Then click (or press Return) to place it: the middle of the picture's bottom edge goes there.
+Then click (or press Enter) to place it: the middle of the picture's bottom edge goes there.
 
 - `Resolution` is the number of cells along the picture's long side;
 - `Thickness` how thick it is, in cells;

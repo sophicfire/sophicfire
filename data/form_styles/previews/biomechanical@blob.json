@@ -1,6 +1,6 @@
 {
  "id": "biomechanical",
- "hash": "c17a06838464507a",
+ "hash": "0c5ce9f3d9f09c4d",
  "name": "Biomechanical",
  "name_zh": "生物机械",
  "made": true,
@@ -13,7 +13,7 @@
   "fillet_share: 0, needs at least 0.25 (0.25 short)"
  ],
  "fit": "style_fit biomechanical: 3 of 4 pass\n  pass bands 6 (at least 4) - many raised rings along the body\n  pass elongation 2.04 (at least 2) - a long body\n  FAIL fillet_share 0 (at least 0.25) - a soft inner body; 0, needs at least 0.25 (0.25 short)\n  pass face_count 74 (at least 60) - segmented: many parts\n",
- "seconds": 24,
+ "seconds": 16,
  "measures": {
   "elongation": 2.038,
   "flatness": 1.078,
@@ -34,13 +34,13 @@
   "pits": 0,
   "bands": 6,
   "dips": 2,
-  "end_taper": 0.9999,
+  "end_taper": 1,
   "feature_lines": 3.088,
   "detail_zone": 0.4902,
   "pieces": 1,
   "repeat": 1,
   "slab_levels": 22,
-  "twist": 0.784,
+  "twist": 0.8531,
   "developable_share": 0.2991,
   "concave_share": 0,
   "axis_aligned_share": 0.2991,

@@ -10,7 +10,9 @@ export const renderer = 'environment';
 export const environment = {
     terrain: { type: 'island' },
     ocean: { on: true },
-    vegetation: { on: true, density: 0.6 },
+    // the trees: 'tropical' (palms, a rainforest canopy, bananas) or 'temperate' (oak, beech, maple, birch; then
+    // season: 'summer', 'autumn' or 'spring')
+    vegetation: { on: true, density: 0.6, climate: 'tropical' },
     daylight: { time: 15.5 },
     weather: { clouds: 0.49, fog: 0, rain: 0, snow: 0, wind: 7 },
 };

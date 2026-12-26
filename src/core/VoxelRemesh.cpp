@@ -3,6 +3,9 @@
 // VoxelRemesh (docs/commands/remesh_retopo.md). See VoxelRemesh.h.
 #include "core/VoxelRemesh.h"
 
+#include <cstdlib>
+#include <cstdio>
+#include <chrono>
 #include <algorithm>
 #include <cmath>
 
@@ -37,18 +40,30 @@ VoxelRemeshResult voxelRemesh(const std::vector<const ON_Mesh*>& pieces, const V
         R.mesh = ON_Mesh();
         return R;
     };
+    // DNURBS_VOXELREMESH_DEBUG: what each step took, to stderr.
+    const bool dbg = std::getenv("DNURBS_VOXELREMESH_DEBUG") != nullptr;
+    auto last = std::chrono::steady_clock::now();
+    auto took = [&](const char* what) {
+        if (!dbg) return;
+        const auto now = std::chrono::steady_clock::now();
+        std::fprintf(stderr, "  voxel remesh: %-28s %.2f s\n", what, std::chrono::duration<double>(now - last).count());
+        last = now;
+    };
     TriangleTree tree(trianglesOfMeshes(pieces));
     if (tree.empty()) {
         R.why = "Nothing to remesh.";
         return R;
     }
+    took("tree of the pieces");
     const double h = voxelRemeshStep(tree.box(), s, &R.voxels);
     R.voxel = h;
     SolidFieldSettings fs;
     fs.h = h;
     ScalarGrid sdf = solidSignedDistance(tree, fs, [&](double x) { return go(0.6 * x); });
     if (sdf.count() == 0) return cancelled();
+    took("signed distance");
     ON_Mesh iso = isoSurface(sdf, 0, [&](double x) { return go(0.6 + 0.1 * x); });
+    took("surface of the field");
     if (!go(0.7)) return cancelled();
     sdf.v.clear();
     sdf.v.shrink_to_fit();
@@ -57,6 +72,7 @@ VoxelRemeshResult voxelRemesh(const std::vector<const ON_Mesh*>& pieces, const V
         return R;
     }
     taubinSmooth(iso, std::max(0, s.smooth));
+    took("smoothed");
     if (!go(0.75)) return cancelled();
     // Even triangles of about a voxel, kept on the smoothed surface.
     TriangleTree ref(trianglesOfMeshes({&iso}));
@@ -67,7 +83,9 @@ VoxelRemeshResult voxelRemesh(const std::vector<const ON_Mesh*>& pieces, const V
         const auto n = ref.nearest(p, 4 * h);
         return n.triangle >= 0 ? n.point : p;
     };
+    took("tree of the surface");
     ON_Mesh out = isotropicRemesh(iso, rs, [&](double x) { return go(0.75 + 0.24 * x); });
+    took("even triangles");
     if (out.m_F.Count() == 0) return cancelled();
     out.DestroyTopology();
     rebuildMeshNormals(out);

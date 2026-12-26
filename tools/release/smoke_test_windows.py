@@ -106,6 +106,9 @@ def main():
         check(json.dumps(ask({'cmd': 'object', 'ids': ids})) != before, 'FilletEdge rounds edges')
         js = json.dumps(ask({'cmd': 'code', 'action': 'run', 'seconds': 30, 'code': 'var s = 0; for (var i = 0; i < 200000; ++i) s += i % 7; print(s);'}, 90))
         check('599994' in js, 'JavaScript runs')
+        # Newer syntax goes through the package's own esbuild (card THREE-JS, item 1).
+        js = json.dumps(ask({'cmd': 'code', 'action': 'run', 'seconds': 30, 'code': 'class K { #x = 40; get() { return {...{v: this.#x}}; } } let w = null; w ??= 2; print("got " + (new K().get().v + w));'}, 90))
+        check('got 42' in js, 'newer JavaScript runs, rewritten by esbuild' + ('' if 'got 42' in js else ': ' + js[:400]))
         model = os.path.join(scratch, '模型 一.3dm')
         text, bad = mcp.call('save_as', {'path': model})
         check(os.path.isfile(model) and os.path.getsize(model) > 1000, 'saves to a path with Chinese letters' + ('' if not bad else ': ' + text[:200]))

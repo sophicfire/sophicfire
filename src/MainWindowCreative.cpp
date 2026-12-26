@@ -28,6 +28,7 @@ public:
         settle();
         return o;
     }
+    std::string renderWhy() const override { return {}; }  // dn.render: the window does them after the run
 };
 
 }  // namespace
@@ -52,11 +53,14 @@ QString MainWindow::runEditorJavaScript(const QString& text, bool& failed, int& 
     opt.summary = first.left(60);
     // Card THREE-JS2: the user's own script reads files (dn.readText); one an MCP client runs here goes by its permission.
     opt.readFiles = !m_controlViaMcp || mcpTier() >= 2;
+    if (headless() && m_headlessSetup.filesGiven)  // 2026-12-24: as Import: only in the folders it was started with
+        opt.readRefused = [this](const QString& path) { return headlessAllows(QStringLiteral("dn.readText"), path, true) ? QString() : headlessReadRefusedText(); };
     m_codeRunning = true;
     QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-    const dn::code::RunResult res = dn::code::runCode(host, opt);
+    dn::code::RunResult res = dn::code::runCode(host, opt);
     QGuiApplication::restoreOverrideCursor();
     m_codeRunning = false;
+    if (!res.render.isEmpty()) res.notes << runScriptRenderRequests(res.render);  // dn.render
     for (auto* v : m_viewports) v->update();
     failed = !res.ok;
     line = res.line;

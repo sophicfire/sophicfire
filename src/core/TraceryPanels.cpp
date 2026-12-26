@@ -4,6 +4,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 
 #include "core/Document.h"
 #include "core/Meshing.h"
@@ -15,6 +17,10 @@
 #include "core/TraceryMouldings.h"
 #include "core/TraceryPattern.h"
 #include "core/TracerySolid.h"
+
+#ifndef QT_TRANSLATE_NOOP
+#define QT_TRANSLATE_NOOP(scope, x) x
+#endif
 
 namespace dn::tracery {
 
@@ -37,6 +43,23 @@ std::vector<ON_3dPoint> pointsAlong(const ON_Curve& c, int arcSteps)
     return out;
 }
 
+// A flat region's loops, each as one closed line.
+void addLoops(const ON_Brep& b, panel::Row::Picture& p)
+{
+    for (int i = 0; i < b.m_L.Count(); ++i) {
+        std::vector<ON_2dPoint> loop;
+        const ON_BrepLoop& l = b.m_L[i];
+        for (int k = 0; k < l.m_ti.Count(); ++k) {
+            const ON_BrepTrim& tr = b.m_T[l.m_ti[k]];
+            if (tr.m_ei < 0) continue;
+            auto pts = pointsAlong(b.m_E[tr.m_ei], 10);
+            if (tr.m_bRev3d) std::reverse(pts.begin(), pts.end());
+            for (const auto& q : pts) loop.emplace_back(q.x, q.y);
+        }
+        if (loop.size() > 2) p.lines.push_back(std::move(loop));
+    }
+}
+
 panel::Row::Picture barsPicture(const MotifSpec& s)
 {
     panel::Row::Picture p;
@@ -45,19 +68,7 @@ panel::Row::Picture barsPicture(const MotifSpec& s)
     if (!g) return p;
     const Evaluation e = evaluate(*g);
     std::string why;
-    if (const auto b = makeBars(*g, e, 1e-3, why))
-        for (int i = 0; i < b->m_L.Count(); ++i) {
-            std::vector<ON_2dPoint> loop;
-            const ON_BrepLoop& l = b->m_L[i];
-            for (int k = 0; k < l.m_ti.Count(); ++k) {
-                const ON_BrepTrim& tr = b->m_T[l.m_ti[k]];
-                if (tr.m_ei < 0) continue;
-                auto pts = pointsAlong(b->m_E[tr.m_ei], 10);
-                if (tr.m_bRev3d) std::reverse(pts.begin(), pts.end());
-                for (const auto& q : pts) loop.emplace_back(q.x, q.y);
-            }
-            if (loop.size() > 2) p.lines.push_back(std::move(loop));
-        }
+    if (const auto b = makeBars(*g, e, 1e-3, why)) addLoops(*b, p);
     return p;
 }
 
@@ -210,6 +221,167 @@ std::shared_ptr<const std::vector<Row::Picture>> mouldingPictures()
 }
 
 }  // namespace panel
+
+namespace {
+
+std::string titleWord(std::string s)
+{
+    if (!s.empty()) s[0] = char(std::toupper(static_cast<unsigned char>(s[0])));
+    return s;
+}
+std::string lowerWord(std::string s)
+{
+    for (char& c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
+    return s;
+}
+std::string numText(double v)
+{
+    char buf[48];
+    std::snprintf(buf, sizeof buf, "%.4f", v);
+    std::string s = buf;
+    while (!s.empty() && s.back() == '0') s.pop_back();
+    if (!s.empty() && s.back() == '.') s.pop_back();
+    return s;
+}
+
+}  // namespace
+
+std::vector<panel::Row> designRows(double big, bool examples, bool pictures)
+{
+    using namespace panel;
+    auto titles = [](std::vector<std::string> v) {
+        for (auto& w : v) w = titleWord(w);
+        return v;
+    };
+    const double z = big;
+    std::vector<Row> rows = {
+            gallery("Example", QT_TRANSLATE_NOOP("DNURBS", "Start from an example"), QT_TRANSLATE_NOOP("DNURBS", "Sets everything below; change it from there"), titles(motifExampleNames()), pictures ? motifExamplePictures() : nullptr,
+                    {QT_TRANSLATE_NOOP("DNURBS", "Six circles"), QT_TRANSLATE_NOOP("DNURBS", "Whirling rose"), QT_TRANSLATE_NOOP("DNURBS", "Gothic window"), QT_TRANSLATE_NOOP("DNURBS", "Two mouchettes"), QT_TRANSLATE_NOOP("DNURBS", "Three whirls"), QT_TRANSLATE_NOOP("DNURBS", "Five-point star"), QT_TRANSLATE_NOOP("DNURBS", "Packed circles"), QT_TRANSLATE_NOOP("DNURBS", "Square quatrefoil")}),
+            gallery("Frame", QT_TRANSLATE_NOOP("DNURBS", "Outer frame"), QT_TRANSLATE_NOOP("DNURBS", "The outline it fills"), titles(frameNames()), pictures ? framePictures() : nullptr, {QT_TRANSLATE_NOOP("DNURBS", "Round window"), QT_TRANSLATE_NOOP("DNURBS", "Pointed arch"), QT_TRANSLATE_NOOP("DNURBS", "Rectangle")}),
+            gallery("Motif", QT_TRANSLATE_NOOP("DNURBS", "Pattern inside"), QT_TRANSLATE_NOOP("DNURBS", "What fills the frame"), titles(motifNames()), pictures ? motifPictures() : nullptr,
+                    {QT_TRANSLATE_NOOP("DNURBS", "Foils"), QT_TRANSLATE_NOOP("DNURBS", "Turning petals"), QT_TRANSLATE_NOOP("DNURBS", "Mouchettes"), QT_TRANSLATE_NOOP("DNURBS", "Star"), QT_TRANSLATE_NOOP("DNURBS", "Polygon"), QT_TRANSLATE_NOOP("DNURBS", "Packed circles"), QT_TRANSLATE_NOOP("DNURBS", "Frame alone")}),
+            slider("Count", QT_TRANSLATE_NOOP("DNURBS", "Number round"), QT_TRANSLATE_NOOP("DNURBS", "How many foils, petals or points"), 3, 24, 0),
+            toggle("Cusps", QT_TRANSLATE_NOOP("DNURBS", "Cusps"), QT_TRANSLATE_NOOP("DNURBS", "Foils run together with points between them; off: separate round openings")),
+            slider("Levels", QT_TRANSLATE_NOOP("DNURBS", "Filling rounds"), QT_TRANSLATE_NOOP("DNURBS", "How many times the gaps are filled with smaller circles"), 0, 4, 0),
+            slider("Hub", QT_TRANSLATE_NOOP("DNURBS", "Hub"), QT_TRANSLATE_NOOP("DNURBS", "The round middle, as a part of the radius"), 0, 0.7, 2),
+            length("Size", QT_TRANSLATE_NOOP("DNURBS", "Size"), QT_TRANSLATE_NOOP("DNURBS", "The circle's radius, the arch's span, the rectangle's width"), 4 * z, false),
+            length("Height", QT_TRANSLATE_NOOP("DNURBS", "Height"), QT_TRANSLATE_NOOP("DNURBS", "The rectangle's height (left end: square)"), 6 * z, true, "Square"),
+            choice("Arch", QT_TRANSLATE_NOOP("DNURBS", "Arch"), QT_TRANSLATE_NOOP("DNURBS", "How pointed the arch is"), titles(archNames()), {QT_TRANSLATE_NOOP("DNURBS", "Equilateral"), QT_TRANSLATE_NOOP("DNURBS", "Lancet (taller)"), QT_TRANSLATE_NOOP("DNURBS", "Drop (lower)")}),
+            choice("Lights", QT_TRANSLATE_NOOP("DNURBS", "Lights"), QT_TRANSLATE_NOOP("DNURBS", "2: two lancets with a round opening over them; 0: one circle in the head"), {"0", "2"}),
+            length("Jambs", QT_TRANSLATE_NOOP("DNURBS", "Jambs"), QT_TRANSLATE_NOOP("DNURBS", "The arch's straight sides below the curve"), 3 * z, true),
+            length("BarWidth", QT_TRANSLATE_NOOP("DNURBS", "Bar width"), QT_TRANSLATE_NOOP("DNURBS", "How wide the bars are"), z / 4, false),
+            slider("Layers", QT_TRANSLATE_NOOP("DNURBS", "Moulding layers"), QT_TRANSLATE_NOOP("DNURBS", "Bars stepped like a stone moulding"), 1, 6, 0),
+            length("Depth", QT_TRANSLATE_NOOP("DNURBS", "Depth"), QT_TRANSLATE_NOOP("DNURBS", "0: flat. Above 0: a solid this deep"), z, true),
+    };
+    if (!examples) rows.erase(rows.begin());
+    return rows;
+}
+
+panel::Row::Picture thumbnail(const Graph& graph)
+{
+    Graph g = graph;
+    g.plane = ON_xy_plane;
+    panel::Row::Picture p;
+    if (specOf(g)) {  // a design: its bars, flat
+        std::string why;
+        setRoot(g, "depth", "0", &why);
+        if (const auto b = makeBars(g, evaluate(g), 1e-3, why)) addLoops(*b, p);
+        if (!p.lines.empty()) {
+            p.fill = true;
+            return p;
+        }
+    }
+    const Evaluation e = evaluate(g);
+    const bool drawn = std::any_of(e.products.begin(), e.products.end(), [](const ProductResult& r) { return r.status == Status::Ok && !isConstruction(r.name); });
+    for (const ProductResult& r : e.products) {
+        if (r.status != Status::Ok || (drawn && isConstruction(r.name))) continue;
+        for (const ProductCurve& c : r.curves) {
+            std::vector<ON_2dPoint> l;
+            for (const auto& q : pointsAlong(toNurbs(g, c), 10)) l.emplace_back(q.x, q.y);
+            if (l.size() > 1) p.lines.push_back(std::move(l));
+        }
+    }
+    return p;
+}
+
+std::vector<OptionState> designOptions(const MotifSpec& s)
+{
+    std::vector<OptionState> o = {{"Frame", titleWord(s.frame)},
+                                  {"Motif", titleWord(s.motif)},
+                                  {"Count", std::to_string(s.count)},
+                                  {"Size", numText(s.size)},
+                                  {"BarWidth", numText(s.bar)},
+                                  {"Layers", std::to_string(s.layers)},
+                                  {"Cusps", s.cusps ? "Yes" : "No"},
+                                  {"Depth", numText(s.depth)}};
+    if (s.frame == "arch") {
+        o.push_back({"Arch", titleWord(s.arch)});
+        o.push_back({"Lights", std::to_string(s.lights)});
+        o.push_back({"Jambs", numText(s.jambs)});
+    }
+    if (s.frame == "rectangle") o.push_back({"Height", s.height > 0 ? numText(s.height) : std::string("Square")});
+    if (s.motif == "fill") o.push_back({"Levels", std::to_string(s.levels)});
+    if (s.motif == "mouchettes") o.push_back({"Hub", numText(s.hub)});
+    return o;
+}
+
+bool setDesignOption(MotifSpec& s, const std::string& option, const std::string& value, std::string& why)
+{
+    why.clear();
+    MotifSpec next = s;
+    const std::string v = lowerWord(value);
+    auto word = [&](const std::vector<std::string>& names, std::string& field) {
+        if (std::find(names.begin(), names.end(), v) == names.end()) return why = option + ": " + value + "?", false;
+        field = v;
+        return true;
+    };
+    auto number = [&](double& field, bool zeroOk) {
+        char* end = nullptr;
+        const double x = std::strtod(value.c_str(), &end);
+        if (value.empty() || end == value.c_str() || !std::isfinite(x) || x < 0 || (!zeroOk && x == 0)) return why = option + (zeroOk ? " must be a number not below 0." : " must be a number above 0."), false;
+        field = x;
+        return true;
+    };
+    auto count = [&](int& field, int lo, int hi) {
+        char* end = nullptr;
+        const double x = std::strtod(value.c_str(), &end);
+        if (value.empty() || end == value.c_str() || !std::isfinite(x) || std::lround(x) < lo || std::lround(x) > hi) return why = option + " must be " + std::to_string(lo) + " to " + std::to_string(hi) + ".", false;
+        field = int(std::lround(x));
+        return true;
+    };
+    bool ok = false;
+    if (option == "Frame") ok = word(frameNames(), next.frame);
+    else if (option == "Motif") ok = word(motifNames(), next.motif);
+    else if (option == "Arch") ok = word(archNames(), next.arch);
+    else if (option == "Count") ok = count(next.count, 2, 24);
+    else if (option == "Size") ok = number(next.size, false);
+    else if (option == "BarWidth") ok = number(next.bar, false);
+    else if (option == "Layers") ok = count(next.layers, 1, 6);
+    else if (option == "Depth") ok = number(next.depth, true);
+    else if (option == "Lights") ok = count(next.lights, 0, 2);
+    else if (option == "Jambs") ok = number(next.jambs, true);
+    else if (option == "Levels") ok = count(next.levels, 0, 4);
+    else if (option == "Hub") ok = number(next.hub, true);
+    else if (option == "Height") {
+        if (v == "square") next.height = 0, ok = true;
+        else ok = number(next.height, true);
+    } else if (option == "Cusps") {
+        if (v == "yes" || v == "1") next.cusps = true, ok = true;
+        else if (v == "no" || v == "0") next.cusps = false, ok = true;
+        else why = "Cusps: Yes or No.";
+    } else if (option == "Example") {
+        const auto ex = motifExample(v);
+        if (!ex) return why = "Example: " + value + "?", false;
+        next = *ex;
+        ok = true;
+    } else
+        why = "No option " + option + ".";
+    if (!ok) return false;
+    if (next.motif != "mouchettes" && next.count < 3) next.count = 3;  // a count the motif cannot take is put right, as the command does
+    if (const auto problems = checkSpec(next); !problems.empty()) return why = problems.front(), false;
+    s = next;
+    return true;
+}
 
 void Ghost::add(const ON_Brep& b, const ON_Color& color)
 {

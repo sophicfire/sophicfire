@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit pierced-mass: 4 of 4 pass\n  pass through_holes 1 (at least 1, at most 1) - one hole right through\n  pass planar_share 0.000635 (at most 0.1) - soft all over: no flat face\n  pass elongation 1.4 (at most 1.6) - compact, nearly cubic\n  pass fill 0.475 (at most 0.8) - a large part of it open\n",
- "seconds": 13,
+ "seconds": 5,
  "measures": {
   "elongation": 1.395,
   "flatness": 1.17,
@@ -40,7 +40,7 @@
   "slab_levels": 2,
   "twist": 13.24,
   "developable_share": 0.4261,
-  "concave_share": 0.2897,
+  "concave_share": 0,
   "axis_aligned_share": 0.0006352,
   "thickness_share": 0.1524,
   "upright": 0.7168,

@@ -27,6 +27,9 @@ import { Capsule } from 'three/addons/math/Capsule.js';
 import { createWalker } from '../walk.js';
 import { createStopPlayer } from '../show.js';
 import { autoChoice, autoMaterial, preset, presets, ruleMaterial, splitPanes } from '../materials.js';
+import { surfaceUv } from '../surface_uv.js';
+import { Texture } from '/app/tidewater/src/engine/gpu/Texture.js';
+import { generateMipmaps } from '/app/tidewater/src/engine/gpu/Mipmaps.js';
 import { measureFrames } from './Measure.js';
 import { Batches } from './Batches.js';
 
@@ -34,7 +37,9 @@ import { Batches } from './Batches.js';
 export const ENV_DEFAULTS = {
     terrain: { type: 'coast', ground: 2.5, shore: 70, beach: 40, pad: 40, hills: 40, seed: 7, seaFacing: 180 },
     ocean: { on: true },
-    vegetation: { on: true, density: 0.6 },
+    // climate: 'tropical' (the island's own plants) or 'temperate' (no palms; oak, beech, maple, birch); season: a
+    // temperate wood's ('summer', 'autumn', 'spring'); light: how light the trees' leaves are drawn (EnvApp.canopyLook)
+    vegetation: { on: true, density: 0.6, climate: 'tropical', season: 'summer', light: 1.45 },
     atmosphere: { clouds: true },
     weather: { clouds: 0.49, fog: 0, wind: 7, windDir: 200, rain: 0, snow: 0 },
     daylight: { time: 16.2, azimuth: 0, speed: 0 },
@@ -106,8 +111,10 @@ const merge = (env) => {
 // The same choice as the ordinary page (materials.js): a material picked in Sophicfire's Materials panel (the object's
 // material.Name user text), else the automatic rules (building pieces, words in the name or the layer, opacity,
 // metallic), else its colour. The three.js material that gives is turned into Tidewater's: colour, roughness,
-// metalness, clearcoat, emission; a drawn texture by its average colour (no textures here yet); glass as reflective,
-// see-through glass (no refraction).
+// metalness, clearcoat, emission; its drawn textures (colour, roughness, holes) as the engine's own, laid in metres along
+// the surface as on the ordinary page (2026-12-24, docs/commands/feedback_0_4_0.md: wood grain and mosaic did not show
+// in an environment scene, so close views had to go back to an ordinary scene); glass as reflective, see-through glass
+// (no refraction). Not here yet: the user's own images (material.Map ...) and normal maps.
 const DROP = new Set(['sophicfire_id', 'uuid', 'layer', 'tags', 'url', 'arch_kind', 'face_names', 'block', 'cloner', 'name']);
 const toSrgb = (c) => Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055));
 function infoOf(gm, extras, pane) {
@@ -141,7 +148,9 @@ function libraryMaterial(info) {
         return { m, why: 'panel', name };
     }
     const choice = autoChoice(info);
-    if (choice) { const m = autoMaterial(choice, info); return { m, why: choice.why, name: ruleMaterial[choice.rule] || choice.rule }; }
+    if (choice) { const m = autoMaterial(choice, info); return { m, why: choice.why, name: ruleMaterial[choice.rule] || choice.rule, guess: !choice.guess ? null
+                         : info.archKind && /building piece/.test(choice.why) ? `a ${info.archKind.replace('_', ' ')} with no material named`
+                         : /in its name/.test(choice.why) ? 'a word in the name for what it is' : 'a word in the layer for what it is' }; }
     return null;
 }
 // the average colour of a drawn texture (linear), once per texture
@@ -163,28 +172,116 @@ function averageOf(tex) {
     averages.set(tex, out);
     return out;
 }
+// A drawn texture (a canvas) or an image as the engine's texture with all its smaller levels, once for each image and
+// colour space. three.js turns a canvas upside down when it uploads it (flipY); the rows are turned here the same way.
+const engineTextures = new WeakMap();   // image -> { 'srgb' | 'linear' (+ ' flipped'): Texture or null }
+const unfinished = [];                  // textures whose smaller levels are still to be made
+function finishTextures() {
+    if (!unfinished.length || !GPU.device) return;
+    for (const t of unfinished.splice(0)) {
+        try { t.getGPU(); generateMipmaps(t); } catch (err) { note('warning', `a material's texture has no smaller levels (${err && err.message ? err.message : err}): it may shimmer far away`); }
+    }
+}
+function engineTexture(tex, colour) {
+    const image = tex && tex.image;
+    if (!image || !(image.width > 0) || !(image.height > 0)) return null;
+    let e = engineTextures.get(image);
+    if (!e) engineTextures.set(image, e = {});
+    const k = (colour ? 'srgb' : 'linear') + (tex.flipY ? ' flipped' : '');
+    if (k in e) return e[k];
+    e[k] = null;
+    try {
+        const w = Math.min(2048, image.width), h = Math.min(2048, image.height);
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        if (tex.flipY) { ctx.translate(0, h); ctx.scale(1, -1); }
+        ctx.drawImage(image, 0, 0, w, h);
+        const d = ctx.getImageData(0, 0, w, h).data;
+        const t = new Texture({ label: 'library ' + k, width: w, height: h, format: colour ? 'rgba8unorm-srgb' : 'rgba8unorm', mips: true,
+                                data: new Uint8Array(d.buffer, d.byteOffset, d.byteLength), sampler: 'aniso4Repeat' });
+        // The model is read before the engine has its device, and the texture is made on the GPU when it is first
+        // drawn: its smaller levels are made at the start of a frame (finishTextures), not here.
+        unfinished.push(t);
+        e[k] = t;
+    } catch (err) { note('warning', `a material's texture could not be made (${err && err.message ? err.message : err}): its average colour is drawn`); }
+    return e[k];
+}
+// three.js's placing of a texture (repeat, rotation, offset: texture.matrix) as two uniforms: uv' = (A.xy . uv, A.zw . uv) + B
+function uvTransform(tex) {
+    tex.updateMatrix();
+    const e = tex.matrix.elements;
+    return { a: [e[0], e[3], e[1], e[4]], b: [e[6], e[7]] };
+}
+// The maps of a library material that an environment scene draws: what to give the engine's material (textures,
+// uniforms, the surface's code), or null when it has none. `map` multiplies the colour, `roughnessMap` the roughness
+// (its green, as three.js reads it), `alphaMap` cuts holes (perforated metal).
+function mapsOf(m) {
+    const out = { textures: {}, uniforms: {}, code: '', map: false, rough: false, alpha: false };
+    const add = (tex, colour, name, line) => {
+        const t = engineTexture(tex, colour);
+        if (!t) return false;
+        const x = uvTransform(tex);
+        out.textures[name] = t;
+        out.uniforms[name + 'A'] = ['vec4f', x.a];
+        out.uniforms[name + 'B'] = ['vec2f', x.b];
+        out.code += `\t{ let t = textureSample( ${name}, smpAniso4Repeat, vec2f( dot( mat.${name}A.xy, in.uv ), dot( mat.${name}A.zw, in.uv ) ) + mat.${name}B ); ${line} }\n`;
+        return true;
+    };
+    if (m.map) out.map = add(m.map, true, 'sfMap', 's.albedo = s.albedo * t.rgb;');
+    if (m.roughnessMap) out.rough = add(m.roughnessMap, false, 'sfRough', 's.roughness = clamp( s.roughness * t.g, 0.03, 1.0 );');
+    if (m.alphaMap) out.alpha = add(m.alphaMap, false, 'sfAlpha', 's.alpha = s.alpha * t.g;');
+    return out.code ? out : null;
+}
 function tidewaterOf(m) {
     let col = m.color ? [m.color.r, m.color.g, m.color.b] : [0.8, 0.8, 0.8];
-    const avg = averageOf(m.map);
+    const maps = mapsOf(m);
+    // a texture that could not be made: its average colour, as before
+    const avg = maps && maps.map ? null : averageOf(m.map);
     if (avg) col = col.map((v, k) => v * avg[k] * 1.25);
     let rough = m.roughness ?? 0.8;
-    if (m.roughnessMap) rough = Math.min(1, rough * 0.6);
+    if (m.roughnessMap && !(maps && maps.rough)) rough = Math.min(1, rough * 0.6);
     const metal = m.metalness ?? 0;
+    // what the maps add to the engine's material
+    const textured = (p) => {
+        if (!maps) return p;
+        p.textures = maps.textures;
+        p.uniforms = maps.uniforms;
+        p.surface = maps.code;
+        if (maps.alpha) p.alphaTest = 0.5;
+        return p;
+    };
+    const done = (mat) => { if (maps) mat.sfUv = true; return mat; };
     const glassy = (m.transmission || 0) > 0.3 || (m.transparent && m.opacity < 0.95);
     if (glassy) {
         // glass: the tint of its body colour, see-through, reflecting the sky; frosted glass less clear
         const tint = m.attenuationColor && (m.transmission || 0) > 0.3 ? [m.attenuationColor.r, m.attenuationColor.g, m.attenuationColor.b] : col;
         const base = [0.55 + 0.35 * tint[0], 0.6 + 0.35 * tint[1], 0.62 + 0.35 * tint[2]].map((v) => Math.min(1, v));
         const opacity = m.transmission > 0.3 ? Math.min(0.85, 0.2 + 0.9 * rough + (1 - m.transmission) * 0.6) : m.opacity;
-        const g = physical({ color: base, roughness: Math.max(0.02, rough * 0.6), metalness: Math.min(0.5, metal), transparent: true, opacity,
-                             ior: m.ior || 1.5, clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, side: 'double', depthWrite: false });
+        const g = physical(textured({ color: base, roughness: Math.max(0.02, rough * 0.6), metalness: Math.min(0.5, metal), transparent: true, opacity,
+                             ior: m.ior || 1.5, clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, side: 'double', depthWrite: false }));
         g.isGlass = true;
-        return g;
+        return done(g);
     }
-    const p = { color: col, roughness: Math.max(0.03, rough), metalness: metal, side: 'double' };
+    const p = textured({ color: col, roughness: Math.max(0.03, rough), metalness: metal, side: 'double' });
     if (m.emissive && m.emissive.getHex() !== 0) { p.emissive = [m.emissive.r, m.emissive.g, m.emissive.b]; p.emissiveIntensity = m.emissiveIntensity ?? 1; }
-    if (m.clearcoat) return physical(Object.assign(p, { clearcoat: m.clearcoat, clearcoatRoughness: m.clearcoatRoughness ?? 0.1 }));
-    return standard(p);
+    if (m.clearcoat) return done(physical(Object.assign(p, { clearcoat: m.clearcoat, clearcoatRoughness: m.clearcoatRoughness ?? 0.1 })));
+    return done(standard(p));
+}
+// A mesh whose material draws a texture needs coordinates: metres along its surface (surface_uv.js: floors by plan,
+// walls unrolled), as the ordinary page gives them. Vertices are doubled where two faces want different ones, so the
+// geometry is made again; nothing is done for a mesh that has them.
+function ensureUv(mesh) {
+    const g = mesh.geometry;
+    if (!mesh.material || !mesh.material.sfUv || g.attributes.uv || !g.index || !g.attributes.normal) return;
+    const q = surfaceUv(g.attributes.position.array, g.attributes.normal.array, g.index.array);
+    const geo = new BufferGeometry();
+    geo.setAttribute('position', new Float32BufferAttribute(q.position, 3));
+    geo.setAttribute('normal', new Float32BufferAttribute(q.normal, 3));
+    geo.setAttribute('uv', new Float32BufferAttribute(q.uv, 2));
+    geo.setIndex(new Uint32BufferAttribute(Uint32Array.from(q.index), 1));
+    mesh.geometry = geo;
+    g.dispose();
 }
 // A material for a part: the library's, else its colour (no colour of its own: Sophicfire's default black layer is
 // drawn light concrete).
@@ -195,13 +292,17 @@ function materialFor(gm, extras, pane) {
     const info = infoOf(gm, extras, pane);
     const lib = libraryMaterial(info);
     let mat, name;
-    if (lib) { mat = tidewaterOf(lib.m); name = lib.name; }
+    let guess = null, source = 'colour', why = '';
+    if (lib) { mat = tidewaterOf(lib.m); name = lib.name; guess = lib.guess || null; source = lib.why === 'panel' ? 'panel' : 'automatic'; why = lib.why === 'panel' ? '' : lib.why; }
     else {
         const c = info.color;
         if (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 0.03) { mat = tidewaterOf(preset('concrete')); name = 'concrete (no colour)'; }
         else { mat = standard({ color: c, roughness: Math.min(0.95, info.roughness), metalness: info.metallic, side: 'double' }); name = 'its colour'; }
     }
     mat.sfName = name;
+    mat.sfGuess = guess;   // chosen from what the part is, not from a material's name: what it went by (materials() lists these)
+    mat.sfSource = source;
+    mat.sfWhy = why;
     return mat;
 }
 
@@ -251,6 +352,7 @@ function meshesOf(buffer) {
                     if (!p.attributes.NORMAL) geo.computeVertexNormals();
                     const mat = materialFor(gm, extras, pane);
                     const mesh = new Mesh(geo, mat);
+                    ensureUv(mesh);
                     mesh.sfLayer = extras.layer || '';
                     mesh.sfName = extras.name || '';
                     mesh.castShadow = !mat.isGlass;
@@ -683,6 +785,7 @@ async function build(env) {
     drawModel();
     placeModel();
     app.beforeFrame = (dt) => { playStep(dt); showStep(dt); siteDraw(); };
+    app.onFrame = finishTextures;   // (after the frame has begun: the smaller levels are drawn with the frame's own commands)
     app.onPlanting = () => say('Planting…');
     app.onPlanted = (ms) => { say(''); note('info', `the site changed in place: ${JSON.stringify(ms)}`); };
     siteResume();
@@ -744,7 +847,7 @@ async function measureNow() {
 function buildKey(env) {
     const terrain = Object.assign({}, env.terrain);
     for (const k of ['place', 'shoreline', 'shape', 'cover', 'padCover', 'fitted']) delete terrain[k];
-    return JSON.stringify({ terrain, atmosphere: env.atmosphere, density: env.vegetation.density,
+    return JSON.stringify({ terrain, atmosphere: env.atmosphere, density: env.vegetation.density, climate: env.vegetation.climate === 'temperate',
                             plants: env.vegetation.on !== false && !(app && app.vegetation) && built });
 }
 
@@ -1098,6 +1201,7 @@ function setStopMaterials(list) {
         }
         if (m.material !== mat) {
             m.material = mat;
+            ensureUv(m);
             m.castShadow = !mat.isGlass;
             m.layers.set(mat.isGlass ? LAYERS.TRANSPARENT : LAYERS.OPAQUE);
         }
@@ -1121,6 +1225,9 @@ panel.innerHTML = `
   <label class="check"><input type="checkbox" data-k="ocean.on"> Sea</label>
   <label class="check"><input type="checkbox" data-k="vegetation.on"> Plants</label>
   <label>Plants <input type="range" min="0" max="1" step="0.05" data-k="vegetation.density"><span></span></label>
+  <label>Trees <select data-k="vegetation.climate"><option value="tropical">Tropical</option><option value="temperate">Temperate</option></select></label>
+  <label>Season <select data-k="vegetation.season"><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="spring">Spring</option></select></label>
+  <label>Trees' light <input type="range" min="0.6" max="2.2" step="0.05" data-k="vegetation.light"><span></span></label>
   <label>Time <input type="range" min="4.5" max="20.5" step="0.25" data-k="daylight.time"><span></span></label>
   <label>Clouds <input type="range" min="0" max="1" step="0.05" data-k="weather.clouds"><span></span></label>
   <label>Fog <input type="range" min="0" max="1" step="0.05" data-k="weather.fog"><span></span></label>
@@ -1173,6 +1280,7 @@ function panelFrom(env) {
     const inland = panelEnv.terrain.type === 'inland';
     panel.querySelector('[data-k="ocean.on"]').disabled = inland;
     panel.querySelector('[data-k="terrain.seaFacing"]').disabled = inland;
+    panel.querySelector('[data-k="vegetation.season"]').disabled = panelEnv.vegetation.climate !== 'temperate';   // the tropics have none
 }
 function valueOf(el) { return el.type === 'checkbox' ? el.checked : el.tagName === 'SELECT' && el.dataset.k !== 'terrain.seaFacing' ? el.value : Number(el.value); }
 // the scene's code with this environment block in it
@@ -1227,7 +1335,7 @@ for (const el of panel.querySelectorAll('[data-k]')) {
         setK(panelEnv, el.dataset.k, valueOf(el));
         if (el.nextElementSibling && el.nextElementSibling.tagName === 'SPAN') el.nextElementSibling.textContent = shown(el.dataset.k, Number(el.value));
         // shown at once where it can be; the rest when written back (built again)
-        if (!['terrain.type', 'terrain.seaFacing', 'vegetation.density'].includes(el.dataset.k)) app.applyLive(merge(panelEnv));
+        if (!['terrain.type', 'terrain.seaFacing', 'vegetation.density', 'vegetation.climate'].includes(el.dataset.k)) app.applyLive(merge(panelEnv));
     });
     el.addEventListener('change', () => { clearTimeout(writeTimer); writeTimer = setTimeout(writeBack, 150); });
 }
@@ -1855,11 +1963,44 @@ window.sfHost = {
     duration() { return duration; },
     setDuration(s) { duration = s; return duration; },
     materials() {
+        // the groups as the ordinary page gives them: which material, from where (the panel, the automatic rules, the
+        // colour), why, how many objects and triangles, examples
         const chosen = new Map();
-        for (const p of parts.values()) for (const m of p.meshes) chosen.set(m.material.sfName, (chosen.get(m.material.sfName) || 0) + (m.geometry.index ? m.geometry.index.count / 3 : 0));
-        const groups = [...chosen.entries()].sort((a, b) => b[1] - a[1]).map(([name, triangles]) => ({ material: name, triangles: Math.round(triangles) }));
-        return { groups, layers: [], presets: Object.keys(presets), environment: app ? app.env : null,
-                 note: 'An environment scene uses the render window\'s material library (the Materials panel, then the automatic rules); textures are drawn as their average colour.' };
+        for (const [id, p] of parts) for (const m of p.meshes) {
+            const mat = m.material, k = mat.sfName + '|' + (mat.sfSource || 'colour');
+            let g = chosen.get(k);
+            if (!g) chosen.set(k, g = { rule: mat.sfName, source: mat.sfSource || 'colour', whys: new Set(), ids: new Set(), triangles: 0, names: new Set(), layers: new Set(), mat });
+            g.ids.add(id);
+            g.triangles += m.geometry.index ? m.geometry.index.count / 3 : 0;
+            if (mat.sfWhy && g.whys.size < 3) g.whys.add(mat.sfWhy);
+            if (g.names.size < 4 && (p.name || m.sfName)) g.names.add(p.name || m.sfName);
+            if (g.layers.size < 4) g.layers.add(m.sfLayer || '');
+        }
+        const told = (mat) => {
+            const d = { roughness: +(+mat.roughness).toFixed(2), metalness: +(+mat.metalness).toFixed(2) };
+            if (mat.isGlass) d.glass = true;
+            const maps = Object.keys(mat.bindings || {}).map((k) => ({ sfMap: 'colour', sfRough: 'roughness', sfAlpha: 'holes' })[k]).filter(Boolean);
+            if (maps.length) d.textures = maps;
+            return d;
+        };
+        const groups = [...chosen.values()].sort((a, b) => b.triangles - a.triangles).map((g) => ({
+            rule: g.rule, source: g.source, why: [...g.whys].join('; '), objects: g.ids.size, triangles: Math.round(g.triangles), names: [...g.names], layers: [...g.layers],
+            material: told(g.mat), ids: g.ids.size <= 12 ? [...g.ids] : undefined }));
+        // the materials chosen from what a part is, not from a material's name (as the ordinary page lists them)
+        const unsure = new Map();
+        for (const [id, p] of parts) for (const m of p.meshes) {
+            const by = m.material.sfGuess;
+            if (!by) continue;
+            const k = m.material.sfName + '|' + by;
+            let u = unsure.get(k);
+            if (!u) unsure.set(k, u = { material: m.material.sfName, by, ids: new Set(), examples: new Set() });
+            u.ids.add(id);
+            if (u.examples.size < 4 && (p.name || m.sfName)) u.examples.add(p.name || m.sfName);
+        }
+        const guessed = [...unsure.values()].map((u) => ({ material: u.material, by: u.by, objects: u.ids.size, examples: [...u.examples], ids: [...u.ids].slice(0, 40) }))
+            .sort((a, b) => b.objects - a.objects);
+        return { auto: true, groups, guessed, layers: [], presets: Object.keys(presets), environment: app ? app.env : null,
+                 note: 'An environment scene uses the render window\'s material library (the Materials panel, then the automatic rules), with the library\'s drawn textures (colour, roughness, holes) laid in metres along the surface; the user\'s own images and normal maps are not drawn here yet.' };
     },
     chosenFor() { return []; },
     sceneGeometry() { return { added: 0, count: 0, names: [], objects: [] }; },

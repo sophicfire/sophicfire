@@ -115,6 +115,10 @@ void MainWindow::setMcpTier(int tier)
         m_mcpTierActions[i]->setChecked(i == tier);
     }
     updateAiBadgeMcp();
+    // 2026-12-24: the folders allowed for writing in this session are taken back with any change of the permission.
+    if (!m_mcpWriteFolders.isEmpty()) say(qtr("[AI] the folders allowed for writing in this session are no longer allowed (the MCP permission was set)."));
+    m_mcpWriteFolders.clear();
+    m_mcpWrittenFiles.clear();
 }
 
 void MainWindow::addMcpMenu(QMenu* tools)
@@ -505,6 +509,13 @@ std::optional<QJsonObject> MainWindow::mcpGate(const QJsonObject& req, const QSt
         // Card N-D (docs/commands/node_editor_gh.md): at Full, a command that only reads a file into the model (Open,
         // Import, Insert ...) runs without asking: the user gave Full for that. Ones that write files are still asked.
         if (const Command* c = m_reg.commandByName(name); c && dn::fileCommandOnlyReads(c->name.toStdString())) {
+            // 2026-12-24 (docs/commands/feedback_0_4_0.md): a headless Sophicfire started with --files reads only there
+            // (and in --read-files): Import of a file anywhere on the machine ran, while save_as outside was refused.
+            // Several people on one machine must not read each other's files. With no --files it reads as before.
+            if (headless() && m_headlessSetup.filesGiven && !headlessAllows(line.trimmed(), QString(), true)) {
+                m_mcpFileAsk = QStringLiteral("not read (outside the folders this headless Sophicfire was started with): %1").arg(line.trimmed());
+                return mcpFail(headlessReadRefusedText());
+            }
             m_mcpFileAsk = QStringLiteral("run without asking (Full permission; it only reads a file): %1").arg(line.trimmed());
             say(qtr("[AI] %1 reads a file: run without asking (Full permission).").arg(line.trimmed()));
             continue;
@@ -515,8 +526,17 @@ std::optional<QJsonObject> MainWindow::mcpGate(const QJsonObject& req, const QSt
         // Batch 31C (docs/commands/ai_native_plan_check.md): the client is answered at once that DNURBS waits for the
         // user (it was left with no answer until the user chose); what the user chose, and the run, show in `state`
         // (file_command, last_run). The question is still asked the same way.
+        // 2026-12-24 (docs/commands/feedback_0_4_0.md): the files it writes (Save alone: the model's own file); in a
+        // folder the user allowed for this session nothing is asked, so the client is not told to wait either.
+        QStringList writes = askedPaths(line.trimmed(), QString());
+        if (writes.isEmpty() && !m_path.isEmpty() && line.trimmed().section(u' ', 1).trimmed().isEmpty()) {
+            QString bare = name;
+            while (!bare.isEmpty() && (bare.front() == u'-' || bare.front() == u'_')) bare.remove(0, 1);
+            if (bare.compare(QStringLiteral("Save"), Qt::CaseInsensitive) == 0) writes << m_path;
+        }
+        const bool asks = !mcpWriteFree(writes);
         m_mcpFileAsk = QStringLiteral("waiting for the user to allow in Sophicfire: %1").arg(line.trimmed());
-        if (m_control && !headless() && (cmd == u"run" || cmd == u"type"))  // card 60D: headless answers at once
+        if (m_control && !headless() && asks && (cmd == u"run" || cmd == u"type"))  // card 60D: headless answers at once
             m_control->answerNow({{"ok", true},
                                   {"waiting_for_user",
                                    QStringLiteral("Sophicfire is asking the user to allow %1 (a file command); nothing has run yet. Wait for "
@@ -524,10 +544,11 @@ std::optional<QJsonObject> MainWindow::mcpGate(const QJsonObject& req, const QSt
                                        .arg(line.trimmed())},
                                   {"running", QString()},
                                   {"prompt", QString()}});
-        const bool allowed = mcpAsk(qtr("AI wants to use a file command"),
-                                    qtr("An AI client connected through MCP wants to run:\n\n%1\n\nAllow it?").arg(line.trimmed()), QString(),
-                                    line.trimmed());
-        if (allowed) m_mcpFileAsk = QStringLiteral("the user allowed: %1").arg(line.trimmed());
+        const bool allowed = mcpAskWrite(qtr("AI wants to use a file command"),
+                                         qtr("An AI client connected through MCP wants to run:\n\n%1\n\nAllow it?").arg(line.trimmed()), QString(),
+                                         line.trimmed(), writes);
+        if (allowed) m_mcpFileAsk = (asks ? QStringLiteral("the user allowed: %1") : QStringLiteral("not asked (the folder is allowed for this session): %1")).arg(line.trimmed()) +
+                                       (asks && !m_mcpWriteNote.isEmpty() ? QStringLiteral(" (%1)").arg(m_mcpWriteNote) : QString());
         else if (m_mcpAskTimedOut)  // card N-A: nobody answered (a test instance's ai/askSeconds)
             m_mcpFileAsk = QStringLiteral("nobody answered within %1 s, not allowed (the user must confirm it in Sophicfire): %2").arg(m_mcpAskTimedOut).arg(line.trimmed());
         else m_mcpFileAsk = QStringLiteral("the user did not allow: %1").arg(line.trimmed());
@@ -668,14 +689,24 @@ QJsonObject MainWindow::mcpRequest(const QJsonObject& req, const QString& cmd)
         if (aiOrigin() && dn::paused::commandPaused(name.toStdString()))  // card PAUSEAI
             return {{"ok", false}, {"error", QString::fromStdString(dn::paused::commandMessage(name.toStdString())) + u'.'}, {"paused", true}};
         // Card 71F: a node tool: its structure and guide from its inputs.
-        if (const dn::nodetools::NodeTool* t = dn::nodetools::findTool(name.toStdString()))
-            return {{"ok", true},
-                    {"name", QString::fromStdString(t->command)},
-                    {"structure", QString::fromStdString(dn::commandSchemaJson(dn::nodetools::schemaOf(*t), 1))},
-                    {"guide", QString::fromStdString(dn::commandGuideJson(dn::nodetools::guideOf(*t)))},
-                    {"note", QStringLiteral("%1 is a node tool: a node graph saved as a command (in your asset library, kind node_tool). Its "
-                                            "inputs:\n%2")
-                                 .arg(QString::fromStdString(t->command), QString::fromStdString(dn::nodetools::describe(*t)))}};
+        if (const dn::nodetools::NodeTool* t = dn::nodetools::findTool(name.toStdString())) {
+            QJsonObject d{{"ok", true},
+                          {"name", QString::fromStdString(t->command)},
+                          {"structure", QString::fromStdString(dn::commandSchemaJson(dn::nodetools::schemaOf(*t), 1))},
+                          {"guide", QString::fromStdString(dn::commandGuideJson(dn::nodetools::guideOf(*t)))},
+                          {"note", QStringLiteral("%1 is a node tool: a node graph saved as a command (in your asset library, kind node_tool). Its "
+                                                  "inputs:\n%2")
+                                       .arg(QString::fromStdString(t->command), QString::fromStdString(dn::nodetools::describe(*t)))}};
+            // Card TOOL-IF: what its answer reports after each run.
+            QJsonArray reports;
+            for (const dn::nodetools::ToolOutput& u : t->outputs) {
+                QJsonObject o{{"name", QString::fromStdString(u.name)}};
+                if (!u.help.empty()) o["help"] = QString::fromStdString(u.help);
+                reports.append(o);
+            }
+            if (!reports.isEmpty()) d["reports"] = reports;
+            return d;
+        }
         const Command* c = nullptr;
         const QList<Command> all = m_reg.commands();
         for (const Command& k : all)

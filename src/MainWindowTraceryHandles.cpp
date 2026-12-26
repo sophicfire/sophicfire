@@ -17,6 +17,7 @@
 
 #include "MainWindow.h"
 #include "TraceryHandlesUi.h"
+#include "TraceryPanel.h"
 #include "ViewportWidget.h"
 #include "core/TraceryDoc.h"
 
@@ -104,7 +105,10 @@ void MainWindow::installTraceryHandles()
     });
     connect(c, &TraceryHandleController::message, this, [this](const QString& s) { say(s); });
     QPointer<TraceryHandleController> guard(c);
-    ViewportWidget::setTraceryPainter([guard](const ViewportWidget* vp, QPainter& p) {
+    QPointer<MainWindow> self(this);
+    ViewportWidget::setTraceryPainter([guard, self](const ViewportWidget* vp, QPainter& p) {
+        // The Tracery panel's construction (its replay, the step clicked, a check's place) under the grips.
+        if (self && self->m_traceryPanel && self->m_traceryPanel->overlayShown()) self->m_traceryPanel->paintOverlay(p, traceryProjector(vp));
         if (guard) guard->paint(p, traceryProjector(vp));
     });
 }

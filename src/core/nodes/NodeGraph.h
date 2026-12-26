@@ -13,8 +13,10 @@
 //   Trees      what flows along a link is a data tree: branches with paths, each a flat list (DataTree.h).
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <iterator>
 #include <map>
 #include <memory>
 #include <optional>
@@ -69,6 +71,54 @@ struct Node;
 struct EvalContext;
 class Graph;
 
+// A wholeTree kind's inputs, each as its whole tree (RunArgs::inTrees): read as a list of trees ((*a.inTrees)[i], size(),
+// a loop over it). Card NODEOPT (docs/commands/node_benchmark.md, 2026-12-23): the trees are not the list's own. An input
+// that takes its one link as it is reads the source's own tree; it was copied for every such node, a whole tree each.
+class TreeList {
+public:
+    class const_iterator {
+    public:
+        using iterator_category = std::forward_iterator_tag;
+        using value_type = Tree;
+        using difference_type = std::ptrdiff_t;
+        using pointer = const Tree*;
+        using reference = const Tree&;
+        const_iterator() = default;
+        explicit const_iterator(const Tree* const* at) : m_at(at) {}
+        reference operator*() const { return **m_at; }
+        pointer operator->() const { return *m_at; }
+        const_iterator& operator++()
+        {
+            ++m_at;
+            return *this;
+        }
+        const_iterator operator++(int)
+        {
+            const_iterator t = *this;
+            ++m_at;
+            return t;
+        }
+        bool operator==(const const_iterator& o) const { return m_at == o.m_at; }
+        bool operator!=(const const_iterator& o) const { return m_at != o.m_at; }
+
+    private:
+        const Tree* const* m_at = nullptr;
+    };
+    size_t size() const { return m_trees.size(); }
+    bool empty() const { return m_trees.empty(); }
+    const Tree& operator[](size_t i) const { return *m_trees[i]; }
+    const Tree& at(size_t i) const { return *m_trees.at(i); }
+    const Tree& front() const { return *m_trees.front(); }
+    const Tree& back() const { return *m_trees.back(); }
+    const_iterator begin() const { return const_iterator(m_trees.data()); }
+    const_iterator end() const { return const_iterator(m_trees.data() + m_trees.size()); }
+    // Adds a tree to the list: not copied, it must be there for as long as the list is read.
+    void add(const Tree& tree) { m_trees.push_back(&tree); }
+
+private:
+    std::vector<const Tree*> m_trees;
+};
+
 // What one run of a node is given and gives back.
 struct RunArgs {
     const Node& node;
@@ -83,7 +133,7 @@ struct RunArgs {
     int items = 1;
     // A wholeTree kind only (NodeKind::wholeTree): every input's whole tree (converted), and one tree per output to fill
     // (an output left with no branches gets `out` as the plain list {0}). Null for every other kind.
-    const std::vector<Tree>* inTrees = nullptr;
+    const TreeList* inTrees = nullptr;
     std::vector<Tree>* outTrees = nullptr;
     // Batch 23: a subnet (or a saved subnet node) puts the graph it computed inside here, so the editor can show the
     // results of the nodes inside it (NodeState::inner). Null when nobody keeps it.

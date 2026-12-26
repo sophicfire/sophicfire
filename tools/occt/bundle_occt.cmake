@@ -104,8 +104,10 @@ Open CASCADE Technology (OCCT) 7.9.3: libTK*.dylib
   Licence: GNU LGPL 2.1 with the Open CASCADE exception (OCCT/LICENSE_LGPL_21.txt, OCCT/OCCT_LGPL_EXCEPTION.txt).
   Used unmodified, linked dynamically: you may replace these libraries with your own build of the same version.
   Source: https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V7_9_3
-          (also https://dev.opencascade.org/release). DNURBS uses the modules TKernel TKMath TKG2d TKG3d TKGeomBase
-          TKBRep TKGeomAlgo TKTopAlgo TKPrim TKShHealing TKBO TKBool TKFillet TKOffset.
+          (also https://dev.opencascade.org/release). Sophicfire uses the modules TKernel TKMath TKG2d TKG3d TKGeomBase
+          TKBRep TKGeomAlgo TKTopAlgo TKPrim TKShHealing TKBO TKBool TKFillet TKOffset, and for STEP and IGES files
+          TKDE TKXSBase TKDESTEP TKDEIGES TKXCAF TKLCAF TKCDF with the modules those load (TKCAF TKVCAF TKV3d
+          TKService TKMesh TKHLR).
 
 oneTBB 2022 (libtbb.12.dylib, libtbbmalloc.2.dylib), needed by OCCT's foundation classes.
   Licence: Apache License 2.0 (oneTBB/LICENSE.txt).

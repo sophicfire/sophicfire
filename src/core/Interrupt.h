@@ -38,8 +38,28 @@ private:
 
 // True once the innermost scope open on this thread has given up (and from then on). Cheap: call it in long loops.
 bool interrupted();
+
+// True while a scope is open on this thread: the work is someone's step with a time limit (a form language's move, a node
+// graph's run). The limit is looked at on this thread alone, so work handed to another thread runs without it: a command
+// that computes in the background for a person watching does its work here instead while this is true.
+bool interruptScopeOpen();
 // The memory this process uses now, in MB (macOS: its footprint, as Activity Monitor's Memory column; 0 when unknown).
 double processMemoryMB();
+// The machine's memory in MB (0 when unknown).
+double physicalMemoryMB();
+// 2026-12-23: how much memory a headless Sophicfire (one an AI client runs, nobody at it) may use before it is stopped,
+// in MB: three quarters of the machine's memory, 4 GB at the least. DNURBS_HEADLESS_MEMORY_MB sets another (0: no
+// limit). One such Sophicfire, left without its client in the middle of a command, grew to 129 GB on a 24 GB machine
+// and filled its swap: every program on it slowed to a crawl.
+double headlessMemoryLimitMB();
+// 2026-12-25: a headless Sophicfire near its memory limit asks the work under way to stop before the limit ends the
+// process (and the model with it): from then on interrupted() is true in every open scope (reason Memory), and a
+// command that shows its progress is stopped at its next step (MainWindow::showProgress). Asked by the thread that
+// watches the memory; read and cleared on the main thread when the request under way has been answered.
+void askMemoryStop(double usedMB);
+bool memoryStopAsked();
+double memoryStopUsedMB();  // what was in use when it was asked (0: not asked)
+void clearMemoryStop();
 // Gives memory freed but still held by the allocator back to the system (after a node stopped by a limit dropped what it
 // made); nothing where that cannot be done.
 void releaseFreeMemory();

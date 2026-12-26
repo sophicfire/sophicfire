@@ -47,6 +47,7 @@ import { AirHaze } from '/app/tidewater/src/post/AirHaze.js';
 import { updateCameraVelocity, useStaticVelocity } from '/app/tidewater/src/post/CameraVelocity.js';
 import { Vegetation } from '/app/tidewater/src/world/Vegetation.js';
 import { VegSite } from '/app/tidewater/src/world/vegetation/Scatter.js';
+import { vegParams } from '/app/tidewater/src/world/vegetation/VegNodes.js';
 
 // Tidewater's plant scatter reads its island: forest above 9 m and on slopes, dune plants in its bay. On a site that
 // can say where its forest and beach are (SiteTerrain.forestAt, inBeach), the scatter asks the site instead.
@@ -167,6 +168,8 @@ export class EnvApp {
 			WORLD.village.center.set( place.cx, 0, place.cz );
 			WORLD.spawn.position.set( place.cx, 0, place.cz );
 			this.terrainData.vegDensity = env.vegetation?.density ?? 0.6;
+			this.terrainData.vegClimate = env.vegetation?.climate === 'temperate' ? 'temperate' : 'tropical';
+			this.canopyLook( env );
 			this.plant( env.vegetation?.footprints || [] );
 
 		}
@@ -698,9 +701,24 @@ fn terrainWetness( xz: vec2f, h: f32 ) -> vec2f {
 
 	}
 
+	// 2026-12-24 (docs/commands/feedback_0_4_0.md): how the trees and shrubs look. vegetation.light: how light their
+	// leaves are drawn (1: as Tidewater draws them, a deep Caribbean forest that came out nearly black beside a
+	// building in sun; 1.45 by default); vegetation.climate: 'tropical' (the island's own plants) or 'temperate' (no
+	// palms, bananas or large tropical leaves; the trees as oak, beech, maple and birch, the shrubs plain or
+	// flowering white); vegetation.season for a temperate wood: 'summer', 'autumn', 'spring'.
+	canopyLook( env ) {
+
+		const v = env.vegetation || {};
+		const light = Number.isFinite( + v.light ) ? Math.min( 2.5, Math.max( 0.5, + v.light ) ) : 1.45;
+		const season = { summer: 0, autumn: 1, fall: 1, spring: 2 }[ String( v.season || 'summer' ).toLowerCase() ] ?? 0;
+		vegParams.fields.canopyLook.value.set( light, v.climate === 'temperate' ? 1 : 0, season, 0 );
+
+	}
+
 	applyLive( env ) {
 
 		this.env = env;
+		this.canopyLook( env );
 		const d = env.daylight || {};
 		Object.assign( this.settings, { timeOfDay: d.time ?? 16.2, sunAzimuth: d.azimuth ?? 0, timeSpeed: d.speed ?? 0 } );
 		this.seaOn = env.terrain?.type !== 'inland' && env.ocean?.on !== false;

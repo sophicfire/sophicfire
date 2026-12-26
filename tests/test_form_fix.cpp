@@ -5,6 +5,7 @@
 // creases kept as borders), and the bases are made NURBS that way before the language's steps; a groove across the body
 // crosses one just cut along a loop; the vehicle phrase ("blades") no longer gives the paused vehicle language.
 #include <algorithm>
+#include <cerrno>
 #include <chrono>
 #include <cstdio>
 #include <string>
@@ -30,6 +31,16 @@
 #include "occt/OcctMoveFace.h"
 #include "occt/OcctRemoveFeature.h"
 #include "occt/OcctStretch.h"
+#ifndef _WIN32
+#include <signal.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+#include "core/Check.h"
+#ifdef __APPLE__
+#include <libproc.h>
+#endif
+#endif
 #endif
 
 namespace fm = dn::form;
@@ -374,3 +385,64 @@ TEST(formfix_77n_recess_not_deeper_than_the_wall)
             if (st.name == "pour joints" || st.name == "vents" || st.name == "speed lines") CHECK(st.status == "done" && st.seconds < 40);
     }
 }
+
+#if defined(DNURBS_GUIDES_WITH_OCCT) && !defined(_WIN32)
+// 2026-12-23 (docs/commands/batch61_form_styles.md "2026-12-23 现状和修正"): restrained-industrial's split line on the
+// S-bent bar never came back. After the groove's Boolean, OCCT's merging of the faces in one surface
+// (ShapeUpgrade_UnifySameDomain, which looks at no time limit) ran on with its memory growing: 129 GB in a worker left
+// behind. It now runs in a child with limits (occt/OcctStretch.cpp, unifiedInTime) and the step is an answer. The run is
+// made in a child of this test with a watch of its own, so that a version without the limit fails here instead of
+// taking the machine's memory.
+TEST(formopt_split_line_on_the_bent_bar_comes_back)
+{
+    asInTheApp();
+    const auto tube = fm::testShape("tube");
+    CHECK(tube != nullptr);
+    if (!tube) return;
+    std::fflush(stdout);
+    const pid_t pid = fork();
+    CHECK(pid >= 0);
+    if (pid < 0) return;
+    if (pid == 0) {
+        int code = 3;
+        Json style, ops;
+        std::string why;
+        if (dn::style::forms().resolve("restrained-industrial", style, why) && fm::opsOf(style, Json::object(), ops, why)) {
+            const auto r = fm::runMoves(*tube, ops, style, fm::RunOptions{});  // the app's limits: 25 s a step, 70 s a run
+            std::printf("%s\n", r.report(false).c_str());
+            const ON_Brep* b = r.result ? ON_Brep::Cast(r.result.get()) : nullptr;
+            code = b && b->IsSolid() && dn::checkGeometry(*b, 0.001).valid ? 0 : 2;
+        }
+        std::fflush(stdout);
+        _exit(code);
+    }
+    const double kSeconds = 240, kBytes = 4.0 * 1024 * 1024 * 1024;
+    const auto t0 = std::chrono::steady_clock::now();
+    const auto seconds = [&] { return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(); };
+    double most = 0;
+    bool stopped = false;
+    int status = 0;
+    for (;;) {
+        const pid_t ended = waitpid(pid, &status, WNOHANG);
+        if (ended == pid) break;
+        if (ended < 0 && errno != EINTR) break;
+#ifdef __APPLE__
+        rusage_info_v2 use{};
+        if (proc_pid_rusage(pid, RUSAGE_INFO_V2, reinterpret_cast<rusage_info_t*>(&use)) == 0) most = std::max(most, double(use.ri_phys_footprint));
+#endif
+        if (seconds() > kSeconds || most > kBytes) {
+            kill(pid, SIGKILL);  // this test's own child, by its id
+            while (waitpid(pid, &status, 0) < 0 && errno == EINTR) {
+            }
+            stopped = true;
+            break;
+        }
+        usleep(200 * 1000);
+    }
+    std::printf("  formopt split line on the bent bar: back in %.1f s, the run's own memory at most %.0f MB%s\n", seconds(), most / (1024 * 1024),
+                stopped ? " (stopped by the test's watch)" : "");
+    CHECK(!stopped);
+    CHECK(most < kBytes);
+    CHECK(!stopped && WIFEXITED(status) && WEXITSTATUS(status) == 0);  // every step an answer, the result a valid solid
+}
+#endif

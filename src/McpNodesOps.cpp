@@ -27,8 +27,9 @@ const std::vector<OpLine>& opLines()
 {
     static const std::vector<OpLine> lines = {
         // The common ones (the slim tool's description names them too).
-        {"state", "wait_s", "The graph: every node a line (id, kind, inputs with values or links, outputs with counts and first values, errors), "
-                            "groups, loops. Read Only.", R"({"op": "state"})"},
+        {"state", "wait_s ids full", "The graph: a node a line (id, kind, inputs with values or links, outputs with counts and first values, errors), "
+                                     "groups, loops. A graph of more than 60 nodes: its nodes with an error or warnings, its starts and its ends, the "
+                                     "others counted by kind with their ids; ids=[...] lists the nodes you name, full=true every node. Read Only.", R"({"op": "state"})"},
         {"build", "nodes links disconnect remove clear frames subnets prefix bake replace wait_s",
          "A whole graph, or changes to one, in one call and one undo step; tried on a copy first, so a mistake changes nothing and names "
          "the entry. nodes=[{name, kind, set: {Port: value}, props, preview, mods, watch, x, y}] (leave out kind to change a node there, "
@@ -176,7 +177,9 @@ QJsonObject slimNodesTool(const QJsonObject& full)
         "when the node has one); disconnect to in; remove id|ids; state (every node); problems (failing or warning nodes, upstream first); "
         "find query; data id port (all of an output, by pages); bake [ids] [out]; undo, redo. An edit answers only the nodes it touched "
         "(computed again, an error come or gone), with warnings (a set on a linked input, types that do not convert, the link a connect "
-        "replaced); full=true lists every node. A node line: id, kind, inputs 'Name:Type = value' or 'Name:Type <- 3.Points', outputs "
+        "replaced); full=true lists every node. More than 40 touched (a value at the head of a long chain): the changed nodes, the first "
+        "with an error or warning and the ends are listed, the rest counted with their ids (computed_again). A node line: id, kind, "
+        "inputs 'Name:Type = value' or 'Name:Type <- 3.Points', outputs "
         "'Name:Type xN: first values', error, warnings. Other ops (preview, freeze, prop, modifier, reference, template, params, subnet, "
         "explain, comment, image, wedge, ui, physics, save_tool, pickpoints, limits, profile, save, load, script ...): describe_tool name=nodes "
         "op=NAME gives one op's arguments and an example; get_guide topic=nodes the method; nodes_kinds finds kinds; describe_node KIND "
@@ -201,7 +204,7 @@ QJsonObject slimNodesTool(const QJsonObject& full)
         {"in", "connect, disconnect: its input (left out on connect: its only one)."},
         {"add", "connect: keep the input's links and add this one after them."},
         {"mods", "connect: the input's modifiers in the same step, 'graft' or 'flatten,simplify'."},
-        {"full", "An edit's answer lists every node, not only the ones it touched."},
+        {"full", "An edit's answer lists every node, not only the ones it touched (or, past 40 touched, the ones that say something)."},
         {"nodes", "build: [{\"name\": \"cols\", \"kind\": \"slider\", \"set\": {\"Min\": 1, \"Max\": 40, \"Value\": 12}}, ...]; no kind: a node there, by name."},
         {"links", "build: [\"cols.Value -> sx.Count\", \"a.Series -> b.Z [graft]\"], names or ids."},
         {"query", "find: words a node's name, kind, id or input value contains."},

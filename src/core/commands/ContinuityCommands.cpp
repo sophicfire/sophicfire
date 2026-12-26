@@ -162,7 +162,7 @@ Preview GConCommand::preview(const CommandContext& ctx, const ON_3dPoint&) const
     m.curves.push_back(line(r.a.point + r.a.out * size, r.a.point - r.a.out * size));
     m.curves.push_back(line(r.b.point - r.b.out * size, r.b.point + r.b.out * size));
     pv.marks.push_back(m);
-    for (const CurveEnd* e : {&r.a, &r.b}) {
+    for (const ContinuityEnd* e : {&r.a, &r.b}) {
         if (e->straight) continue;
         const double radius = 1 / e->curvature.Length();
         ON_3dVector toCentre = e->curvature;

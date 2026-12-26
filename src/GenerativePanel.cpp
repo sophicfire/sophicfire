@@ -37,8 +37,10 @@ const dn::OptionState* optionOf(const dn::Prompt& p, const QString& name)
     return nullptr;
 }
 
+}  // namespace
+
 // A Gallery picture: its lines fitted into a square, drawn at the screen's own density.
-QIcon pictureIcon(const dn::PanelSpec::Row::Picture& pic, int side, double ratio)
+QIcon galleryPictureIcon(const dn::PanelSpec::Row::Picture& pic, int side, double ratio)
 {
     ON_BoundingBox box;
     for (const auto& l : pic.lines)
@@ -64,7 +66,12 @@ QIcon pictureIcon(const dn::PanelSpec::Row::Picture& pic, int side, double ratio
     return QIcon(px);
 }
 
-}  // namespace
+const char* galleryButtonStyle()
+{
+    return "QToolButton { border: 1px solid #D3D6DA; border-radius: 5px; background: #FFFFFF; color: #2B2F36; }"
+           "QToolButton:hover { border-color: #8FB4F0; }"
+           "QToolButton:checked { border: 2px solid #1F6FEB; background: #E6F0FF; }";
+}
 
 GenerativePanel::GenerativePanel(dn::CommandRunner& runner, std::function<void()> after, QWidget* parent)
     : QWidget(parent), m_runner(runner), m_after(std::move(after))
@@ -92,6 +99,17 @@ GenerativePanel::GenerativePanel(dn::CommandRunner& runner, std::function<void()
     titleRow->addWidget(m_title);
     titleRow->addStretch(1);
     box->addLayout(titleRow);
+    // What the tool makes, then what to do now (PanelSpec::about, step). Light colours: the interface is light only.
+    m_about = new QLabel(m_page);
+    m_about->setObjectName(QStringLiteral("generativeAbout"));
+    m_about->setWordWrap(true);
+    m_about->setStyleSheet(QStringLiteral("color: #4A4F57;"));
+    box->addWidget(m_about);
+    m_step = new QLabel(m_page);
+    m_step->setObjectName(QStringLiteral("generativeStep"));
+    m_step->setWordWrap(true);
+    m_step->setStyleSheet(QStringLiteral("background: #EAF2FB; border: 1px solid #B9D2EE; border-radius: 5px; padding: 6px; color: #1F3A5F;"));
+    box->addWidget(m_step);
     m_body = new QWidget(m_page);
     box->addWidget(m_body);
     m_done = new QPushButton(qtr("Done"), m_page);
@@ -100,6 +118,12 @@ GenerativePanel::GenerativePanel(dn::CommandRunner& runner, std::function<void()
     connect(m_done, &QPushButton::clicked, this, [this] {
         flush();
         if (!running()) return;
+        // Asked to pick objects and none is picked: Enter would end the command with nothing made. It stays, and says so.
+        if (m_runner.prompt().selectObjects && m_runner.document().selected().empty()) {
+            m_nothingPicked = true;
+            refresh();
+            return;
+        }
         m_runner.typed(std::string());
         if (m_after) m_after();
     });
@@ -130,6 +154,7 @@ void GenerativePanel::build(const dn::PanelSpec& spec)
     m_icon->setPixmap(QIcon(QString::fromStdString(spec.icon)).pixmap(22, 22));
     m_title->setText(qtr(spec.title.c_str()));
     m_hint->setText(qtr(spec.hint.c_str()));
+    m_nothingPicked = false;
     auto* form = new QGridLayout(m_body);
     form->setContentsMargins(0, 0, 0, 0);
     form->setHorizontalSpacing(6);
@@ -198,7 +223,7 @@ void GenerativePanel::build(const dn::PanelSpec& spec)
                 b->setCheckable(true);
                 b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
                 b->setIconSize(QSize(38, 38));
-                if (s.pictures && i < s.pictures->size()) b->setIcon(pictureIcon((*s.pictures)[i], 38, devicePixelRatioF()));
+                if (s.pictures && i < s.pictures->size()) b->setIcon(galleryPictureIcon((*s.pictures)[i], 38, devicePixelRatioF()));
                 QFont small = b->font();
                 small.setPointSizeF(small.pointSizeF() * 0.8);
                 b->setFont(small);
@@ -207,9 +232,7 @@ void GenerativePanel::build(const dn::PanelSpec& spec)
                 b->setToolTip(word);
                 b->setFixedSize(60, 60);
                 b->setFocusPolicy(Qt::NoFocus);
-                b->setStyleSheet(QStringLiteral("QToolButton { border: 1px solid #D3D6DA; border-radius: 5px; background: #FFFFFF; color: #2B2F36; }"
-                                                "QToolButton:hover { border-color: #8FB4F0; }"
-                                                "QToolButton:checked { border: 2px solid #1F6FEB; background: #E6F0FF; }"));
+                b->setStyleSheet(QString::fromLatin1(galleryButtonStyle()));
                 grid->addWidget(b, int(i) / kAcross, int(i) % kAcross);
                 connect(b, &QToolButton::clicked, this, [this, option, value] {
                     type(QStringLiteral("%1=%2").arg(option, value));
@@ -276,6 +299,16 @@ void GenerativePanel::refresh()
     const auto spec = p.panel;
     if (m_command != QLatin1String(spec->command.c_str())) build(*spec);
     m_hint->setText(qtr(spec->hint.c_str()));
+    m_hint->setVisible(!spec->hint.empty());
+    m_about->setText(qtr(spec->about.c_str()));
+    m_about->setVisible(!spec->about.empty());
+    if (!p.selectObjects || !m_runner.document().selected().empty()) m_nothingPicked = false;
+    QString step = qtr(spec->step.c_str());
+    if (m_nothingPicked) step += (step.isEmpty() ? QString() : QStringLiteral("\n\n")) + qtr("Nothing is selected yet: click the object in a view first.");
+    m_step->setText(step);
+    m_step->setVisible(!step.isEmpty());
+    m_done->setText(spec->done.empty() ? qtr("Done") : qtr(spec->done.c_str()));
+    m_done->setEnabled(spec->ready);
     for (const auto& s : spec->rows) {
         const QString option = QString::fromStdString(s.option);
         Row& r = m_rows[option];

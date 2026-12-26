@@ -26,6 +26,7 @@
 
 #include "core/Command.h"
 #include "core/Document.h"
+#include "core/arch/StyleMoves.h"
 #include "core/arch/ArchStyle.h"
 #include "core/arch/ArchFit.h"
 #include "core/arch/ArchStyleOwn.h"
@@ -323,7 +324,18 @@ private:
         nodes::EvalContext ec;
         ec.model = &ctx.doc;
         nodes::Evaluator ev(g);
-        ev.runAll(ec);
+        // 2026-12-23: what each of the style's moves did, said in the answer (below). ArchStyle said how many objects
+        // it made and nothing of the moves: a move that could not be made on this mass (an atrium the plan is too
+        // small for, a corner cut that is no knife edge) was left out or made otherwise in silence, and the one asking
+        // (an AI client reads only this answer) took the building for the style as written.
+        std::vector<std::string> moveLines;
+        {
+            struct Log {
+                explicit Log(std::vector<std::string>* l) { dn::arch::moves::reportLog() = l; }
+                ~Log() { dn::arch::moves::reportLog() = nullptr; }
+            } log(&moveLines);
+            ev.runAll(ec);
+        }
         const nodes::NodeState* state = g.state(id);
         if (!state || !state->error.empty()) return cont(said + "ArchStyle: " + (state ? state->error : std::string("not made")));
         ctx.doc.holdUndo(true);  // the bake joins this command's undo step
@@ -356,6 +368,18 @@ private:
                 }
         for (const std::string& w : state->warnings) msg += "\n  " + w;
         for (const std::string& l : typeLines) msg += "\n  " + l;
+        if (!moveLines.empty()) {
+            // Each line once (several buildings of one style say the same), the first 24.
+            std::vector<std::string> once;
+            for (const std::string& l : moveLines)
+                if (std::find(once.begin(), once.end(), l) == once.end()) once.push_back(l);
+            size_t done = 0;
+            for (const std::string& l : once)
+                if (l.find(": done") != std::string::npos) ++done;
+            msg += "\n  The style's moves (" + std::to_string(done) + " of " + std::to_string(once.size()) + " done):";
+            for (size_t i = 0; i < once.size() && i < 24; ++i) msg += "\n    " + once[i];
+            if (once.size() > 24) msg += "\n    ... and " + std::to_string(once.size() - 24) + " more";
+        }
         (void)regrouped;
         return {Step::State::Done, {}, msg};
     }

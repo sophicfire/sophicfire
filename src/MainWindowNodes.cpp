@@ -303,6 +303,25 @@ NodeEditorWindow* MainWindow::nodeEditor(bool create)
         nodesPreviewChanged();
         if (m_nodeHandles) m_nodeHandles->refresh();  // card 44D
     };
+    // Card NODEOPT (docs/commands/node_benchmark.md, 2026-12-23): what nodesPreviewChanged() asks of a result that can
+    // take long, asked on the computing thread as soon as the node is done: a polysurface's or mesh's display mesh (the
+    // one the preview draws: coarse, or the usual one for a result with a colour of its own) and a large mesh's edges.
+    // Both are kept by the geometry under their own locks (core/Meshing.cpp, core/Picking.cpp), so the window's thread
+    // finds them made. SubDs and whatever else the preview draws are left to the window's thread as before.
+    h.warmPreview = [](const std::vector<std::shared_ptr<const ON_Geometry>>& results) {
+        static const dn::DisplayPrecision coarse{dn::MeshPrecision::Coarse};
+        for (const auto& geo : results) {
+            if (!geo) continue;
+            const ON_Mesh* mesh = ON_Mesh::Cast(geo.get());
+            if (!mesh && !ON_Brep::Cast(geo.get())) continue;
+            ON_Color own;
+            const bool tagged = dn::nodes::display::colourOf(*geo, own);
+            // A mesh with a colour at each vertex is drawn from its own vertices (displayPreview): no display mesh.
+            const bool vertexColours = mesh && !tagged && mesh->m_C.Count() == mesh->m_V.Count() && mesh->m_V.Count() > 0;
+            if (!vertexColours) tagged ? dn::cachedMesh(geo) : dn::cachedMesh(geo, &coarse);
+            if (mesh && mesh->FaceCount() > 4000) dn::cachedEdges(geo);  // meshCreases: a smaller mesh's are not kept
+        }
+    };
     h.say = [this](const QString& s) { say(s); };
     h.edited = [this](const QString& step) { actionsNodeEdit(step); };  // card 71D
     h.saveAsTool = [this] { makeNodeToolDialog(); };                    // card 71F (MainWindowNodeTools.cpp)
@@ -686,6 +705,11 @@ void MainWindow::nodesPreviewChanged()
         v->setNodePreview(pv, wires);
         v->setNodeOverlay(overlay);
     }
+    // 2026-12-23 (docs/commands/node_benchmark.md, "大网格的内存"): the results this preview replaced are gone, but their
+    // display meshes, edges and the views' buffers stayed: those are let go when the model changes (card MEM1), and a
+    // graph computed again changes no object. A graph of large meshes grew 0.4 to 0.8 GB each time a value was changed
+    // (4.1 GB built, 6.0 GB three changes later). The same release, a moment after the last preview of a pass.
+    memoryDocChanged();
 }
 
 // Card 37A: op=pick / op=reference (above). The node's id and what it holds, or nothing and `why`.
@@ -871,8 +895,15 @@ QJsonObject MainWindow::nodesControl(const QJsonObject& reqIn)
     };
     auto describe = [&] {
         const Graph& g = ed->graph();  // batch 23: the level shown now (an op may have gone into or out of a subnet)
+        // Card NODEOPT (docs/commands/node_benchmark.md, 2026-12-23): answer=brief leaves out the list of every node (with
+        // up to 1000 values a port), link and group. The MCP `nodes` tool asks for it (MainWindowMcpNodes.cpp): it writes
+        // its own rows from the graph, and this list was written on every call to be thrown away.
+        const bool brief = req.value(QStringLiteral("answer")).toString() == u"brief";
+        static const std::vector<Node> noNodes;
+        static const std::vector<Link> noLinks;
+        static const std::vector<Group> noGroups;
         QJsonArray nodes;
-        for (const Node& n : g.nodes()) {
+        for (const Node& n : brief ? noNodes : g.nodes()) {
             const NodeKind* k = findKind(n.kind);
             const NodeState* s = g.state(n.id);
             QJsonObject o{{"id", qint64(n.id)}, {"kind", QString::fromStdString(n.kind)}, {"x", n.x}, {"y", n.y}, {"preview", n.preview}};
@@ -952,11 +983,11 @@ QJsonObject MainWindow::nodesControl(const QJsonObject& reqIn)
             nodes.append(o);
         }
         QJsonArray links;
-        for (const Link& l : g.links())
+        for (const Link& l : brief ? noLinks : g.links())
             links.append(QJsonObject{{"from", qint64(l.from)}, {"out", QString::fromStdString(l.out)}, {"to", qint64(l.to)},
                                      {"in", QString::fromStdString(l.in)}});
         QJsonArray groups;
-        for (const Group& gr : g.groups()) {
+        for (const Group& gr : brief ? noGroups : g.groups()) {
             QJsonArray m;
             for (NodeId x : gr.members) m.append(qint64(x));
             QJsonObject go{{"id", gr.id}, {"name", QString::fromStdString(gr.name)}, {"members", m}};

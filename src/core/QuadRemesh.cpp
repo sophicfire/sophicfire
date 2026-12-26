@@ -14,6 +14,7 @@
 #include <thread>
 #include <map>
 #include <numeric>
+#include <optional>
 #include <queue>
 #include <random>
 #include <unordered_map>
@@ -28,6 +29,7 @@
 #include "core/WinPosix.h"
 #endif
 
+#include "core/Interrupt.h"
 #include "core/IsoRemesh.h"
 #include "core/Meshing.h"
 #include "core/MeshReduce.h"
@@ -533,9 +535,12 @@ inline std::pair<V3, V3> matchCross(const V3& q0, const V3& n0, const V3& q1, co
     return {A[ba], dot(A[ba], B[bb]) < 0 ? -B[bb] : B[bb]};
 }
 
-void smoothCross(Level& L, int sweeps, const std::vector<int>& order)
+// `go`: asked after every sweep (false: stop here). Twenty-four sweeps of the finest level of a large mesh take seconds:
+// asked only once a level, a Cancel given then was not taken up for 5.5 s (20 000 quads of a 32 000-face mesh).
+bool smoothCross(Level& L, int sweeps, const std::vector<int>& order, const std::function<bool()>& go = {})
 {
-    for (int s = 0; s < sweeps; ++s)
+    for (int s = 0; s < sweeps; ++s) {
+        if (s > 0 && go && !go()) return false;
         for (int i : order) {
             const V3& n = L.n[size_t(i)];
             if (L.cdir[size_t(i)].Length() > 0) {
@@ -555,6 +560,8 @@ void smoothCross(Level& L, int sweeps, const std::vector<int>& order)
             if (L.curvW[size_t(i)] > 0) take(across(L.curv[size_t(i)], n), n, L.curvW[size_t(i)]);
             if (w > 0) L.q[size_t(i)] = sum;
         }
+    }
+    return true;
 }
 
 inline P3 middlePoint(const P3& p0, const V3& n0, const P3& p1, const V3& n1)
@@ -599,10 +606,12 @@ inline std::pair<P3, P3> matchGrid(const P3& p0, const V3& n0, const V3& q0, con
     return {r0, r1};
 }
 
-void smoothGrid(Level& L, int sweeps, const std::vector<int>& order, const std::vector<char>* corner,
-                const std::vector<V3>* lineDir)
+// (`go`: as smoothCross's.)
+bool smoothGrid(Level& L, int sweeps, const std::vector<int>& order, const std::vector<char>* corner,
+                const std::vector<V3>* lineDir, const std::function<bool()>& go = {})
 {
-    for (int s = 0; s < sweeps; ++s)
+    for (int s = 0; s < sweeps; ++s) {
+        if (s > 0 && go && !go()) return false;
         for (int i : order) {
             const size_t I = size_t(i);
             const P3& v = L.v[I];
@@ -630,6 +639,8 @@ void smoothGrid(Level& L, int sweeps, const std::vector<int>& order, const std::
             }
             L.o[I] = o;
         }
+    }
+    return true;
 }
 
 struct UnionFind {
@@ -1388,6 +1399,8 @@ void relaxQuads(std::vector<P3>& pts, const std::vector<std::vector<int>>& faces
 
 namespace {
 
+size_t layoutsAtOnceBytes();  // below: what layouts made at the same time may take
+
 // Card 39T3 (39T improvement card 5): an open edge that runs in steps (a patch cut from a grid along a ragged outline:
 // 39T's open_patch) evened out along itself at the quads' size before it becomes a line of the layout. Each step's
 // turn was taken as a corner of the result, so the rim followed the steps as teeth and spikes. Along each run of open
@@ -1563,13 +1576,38 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
                                 bool splitAll)
 {
     QuadRemeshResult R;
-    auto go = [&](double f) { return !progress || progress(f); };
+    // DNURBS_QUADREMESH_DEBUG: the longest a stage went without asking whether to go on (a window frozen that long, a
+    // Cancel not seen that long) is printed with the stage's name.
+    const bool gapDebug = std::getenv("DNURBS_QUADREMESH_DEBUG") != nullptr;
+    auto askedAt = std::chrono::steady_clock::now();
+    double longestGap = 0;
+    auto go = [&](double f) {
+        if (gapDebug) {
+            const auto now = std::chrono::steady_clock::now();
+            longestGap = std::max(longestGap, std::chrono::duration<double>(now - askedAt).count());
+            askedAt = now;
+        }
+        return !progress || progress(f);
+    };
     auto cancelled = [&] {
         R.ok = false;
         R.why = "Cancelled.";
         return R;
     };
     if (!go(0)) return cancelled();
+    // 2026-12-23: the seconds of each stage (QuadRemeshResult::stages), for the command's answer.
+    auto stageFrom = std::chrono::steady_clock::now();
+    auto stage = [&](const char* name) {
+        const auto now = std::chrono::steady_clock::now();
+        R.stages.emplace_back(name, std::chrono::duration<double>(now - stageFrom).count());
+        if (gapDebug) {
+            longestGap = std::max(longestGap, std::chrono::duration<double>(now - askedAt).count());
+            if (longestGap > 0.5) std::fprintf(stderr, "  stage '%s': %.2f s, %.2f s of it without asking\n", name, R.stages.back().second, longestGap);
+            longestGap = 0;
+            askedAt = now;
+        }
+        stageFrom = now;
+    };
 
     ON_Mesh in(input);
     in.DestroyTopology();
@@ -1599,6 +1637,10 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
 
     // The working mesh: points about a third of a quad apart (no more than about 250 000 of them).
     double h = S.globalLayout && !S.densityPaint && !splitAll ? s0 / 2.4 : s0 / 3;
+    // 2026-12-24, tried and not taken: the point-by-point layout at size on the coarser mesh too (s0 / 2.4). The bust of
+    // 174,574 faces went from 81 s to 69 s, but that layout then came out different enough on the voxel copy to be
+    // kept there over the whole-surface one (it kept the shape better by the rule), and the result was the one with
+    // 649 poles instead of 328. Record: docs/commands/quadremesh_speed.md, section 7.
     const double maxPoints = 250000;
     if (area / (0.433 * h * h) / 2 > maxPoints) h = std::sqrt(area / (0.433 * 2 * maxPoints));
     const double wantTris = 2.0 * area / (0.433 * h * h) / 2;
@@ -1652,6 +1694,7 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
     }
     if (!refine(T, h * 4 / 3, [&] { return go(0.12); })) return cancelled();
     if (!go(0.2)) return cancelled();
+    stage("working mesh");
 
     // ---- batch 18 (docs/commands/remesh_retopo.md): guide lines (GuideCurves, polygroup borders). Each is followed by a
     // path of working edges (the cheapest way from point to point near it), whose points are moved onto it; the path's
@@ -2054,7 +2097,9 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
     }
     // The bending directions smoothed over the surface (as crosses, the strong ones counting most), so the pull on the
     // quads' lines is steady and not the noise of single points.
+    if (!go(0.21)) return cancelled();
     for (int pass = 0; pass < 6; ++pass) {
+        if (!go(0.22)) return cancelled();
         std::vector<V3> nc(L0.curv);
         std::vector<double> nw(L0.curvW);
         for (size_t i = 0; i < nv; ++i) {
@@ -2135,7 +2180,9 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
         // when thickness sizing is off. feat / farTri: card 39T4's thickness or gap and the far side's triangle.
         std::vector<double> cap(nv, inf), feat(nv, inf);
         std::vector<int> farTri(nv, -1);
+        if (!go(0.23)) return cancelled();
         for (size_t i = 0; i < nv; ++i) {
+            if ((i & 4095) == 4095 && !go(0.23)) return cancelled();
             const V3 n = L0.n[i];
             if (!std::isfinite(n.x) || !std::isfinite(n.y) || !std::isfinite(n.z) || n.Length() < 0.5) continue;
             double t = 0;
@@ -2382,6 +2429,7 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
         for (size_t i = 0; i < nv; ++i) L0.scale[i] = std::clamp(L0.scale[i] * k, 0.2 * s0, 3 * s0);
     }
     if (!go(0.25)) return cancelled();
+    stage("curvature and sizes");
 
     // ---- the levels
     // The user, 2026-11-18: with the global layout one of the two layouts follows the principal curvature much more
@@ -2415,9 +2463,11 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
             if (l == int(levels.size()) - 1) L.q[i] = L.curvW[i] > 0 ? across(L.curv[i], L.n[i]) : anyAcross(L.n[i]);
             else L.q[i] = across(levels[size_t(l) + 1].q[size_t(L.parent[i])], L.n[i]);
         }
-        smoothCross(L, l == 0 ? 2 * sweeps : sweeps, orderOf(L.v.size()));
-        if (!go(0.25 + 0.25 * double(levels.size() - size_t(l)) / double(levels.size()))) return cancelled();
+        const double at = 0.25 + 0.25 * double(levels.size() - size_t(l)) / double(levels.size());
+        if (!smoothCross(L, l == 0 ? 2 * sweeps : sweeps, orderOf(L.v.size()), [&] { return go(at); })) return cancelled();
+        if (!go(at)) return cancelled();
     }
+    stage("directions");
     // ---- the user, 2026-11-18 ("结构线不够漂亮"): the grid integrated over the whole surface at once (QuadParam.h):
     // each triangle's cross from its points' crosses (along a hard, open or guide edge: that edge), a seamless (u, v)
     // with whole-number steps across its cuts; the grid corner of each point is then the nearest whole-number (u, v).
@@ -2462,8 +2512,11 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
         pin.gridPoint = corner;
         pin.fieldSweeps = 0;
         pin.go = [&] { return go(0.5); };
+        pin.directBytes = layoutsAtOnceBytes() / 4;  // the grid's direct solver: a quarter of what layouts may take
         const auto tp = std::chrono::steady_clock::now();
+        stage("grid set up");
         gp = seamlessParam(pin);
+        stage("grid solved over the whole surface");
         const double tpar = std::chrono::duration<double>(std::chrono::steady_clock::now() - tp).count();
         if (!gp.ok && !go(0.5)) return cancelled();
         useGlobal = gp.ok && double(gp.flipped) <= 0.03 * double(nfT);
@@ -2515,8 +2568,9 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
             o = o - L.n[i] * dot(L.n[i], o - L.v[i]);
             L.o[i] = gridRound(o, L.q[i], cross(L.n[i], L.q[i]), L.v[i], L.scale[i]);
         }
-        smoothGrid(L, sweeps, orderOf(L.v.size()), l == 0 ? &corner : nullptr, l == 0 ? &lineDir : nullptr);
-        if (!go(0.5 + 0.3 * double(levels.size() - size_t(l)) / double(levels.size()))) return cancelled();
+        const double at = 0.5 + 0.3 * double(levels.size() - size_t(l)) / double(levels.size());
+        if (!smoothGrid(L, sweeps, orderOf(L.v.size()), l == 0 ? &corner : nullptr, l == 0 ? &lineDir : nullptr, [&] { return go(at); })) return cancelled();
+        if (!go(at)) return cancelled();
     }
 
     // ---- the output: points on one grid corner joined, points a step apart joined by an edge
@@ -2592,6 +2646,7 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
         }
     }
     if (!go(0.85)) return cancelled();
+    stage("grid point by point");
     std::vector<int> cluster(nv, -1);
     int nc = 0;
     std::vector<int> rootId(nv, -1);
@@ -2738,6 +2793,7 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
         return R;
     }
     if (!go(0.9)) return cancelled();
+    stage("faces from the grid");
 
     // ---- points used only; put back on the surface and evened out
     std::vector<int> map(size_t(nc), -1);
@@ -3013,8 +3069,12 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
             faces.swap(cut);
             pairTriangles(outP, faces, [&](int a, int b) { return lineBetween(a, b) >= 0; }, middle);
         }
-        for (size_t i = 0; i < outP.size(); ++i) outP[i] = placeFine(i, outP[i]);
+        for (size_t i = 0; i < outP.size(); ++i) {
+            if ((i & 4095) == 4095 && !go(0.91)) return cancelled();
+            outP[i] = placeFine(i, outP[i]);
+        }
         if (!go(0.92)) return cancelled();
+        stage("quads only, back on the surface");
         std::vector<char> fixed(outP.size(), 0);
         for (size_t i = 0; i < outP.size(); ++i) fixed[i] = outCorner[i] >= 0 || outLine[i] >= 0;
         reducePoles(outP, faces, fixed);
@@ -3038,6 +3098,7 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
             outLine.swap(l2);
         }
         if (!go(0.94)) return cancelled();
+        stage("poles taken out");
         const size_t n3 = outP.size();
         std::vector<std::vector<int>> rnb(n3);
         for (const auto& f : faces)
@@ -3230,7 +3291,11 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
         }
         for (int round = 0; round < 3; ++round) {
             const bool fixedSome = untangle();
-            for (int it = 0; it < 8; ++it) relaxQuads(outP, faces, rnb, pinned, lined, 0.6, placeFine, surfaceNormal, &wanted);
+            if (!go(0.95)) return cancelled();
+            for (int it = 0; it < 8; ++it) {
+                relaxQuads(outP, faces, rnb, pinned, lined, 0.6, placeFine, surfaceNormal, &wanted);
+                if (!go(0.95)) return cancelled();
+            }
             if (!fixedSome && round > 0) break;
         }
         // Points of long hard lines (three quads and more: a box's edges, not the short noisy lines of a voxel groove)
@@ -3256,7 +3321,10 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
                     rnb[i].swap(keep);
                 }
             if (restoreCorners() > 0 || back)
-                for (int it = 0; it < 6; ++it) relaxQuads(outP, faces, rnb, pinned, lined, 0.5, placeFine, surfaceNormal, &wanted);
+                for (int it = 0; it < 6; ++it) {
+                    relaxQuads(outP, faces, rnb, pinned, lined, 0.5, placeFine, surfaceNormal, &wanted);
+                    if (!go(0.95)) return cancelled();
+                }
         }
         // Guide lines (GuideCurves, polygroup borders) where the layout left no point of the line near them (a slit,
         // where the guide ran level with a row of quads): bridged by the cheapest way along the result's edges
@@ -3460,6 +3528,7 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
             }
         }
         if (!go(0.97)) return cancelled();
+        stage("evened out");
     }
     const size_t np2 = outP.size();
 
@@ -3637,6 +3706,7 @@ QuadRemeshResult quadRemeshPass(const ON_Mesh& input, const QuadRemeshSettings& 
     R.faces = std::move(faces);
     for (const auto& f : R.faces) (f.size() == 4 ? R.quads : f.size() == 3 ? R.triangles : R.others)++;
     R.ok = true;
+    stage("finishing");
     go(1);
     return R;
 }
@@ -3671,6 +3741,23 @@ size_t residentBytes()
 // same time: 60 % of the 1.5 GB a test instance is allowed (the rest is the program itself and room to spare).
 constexpr size_t kTwoAtOnceBytes = size_t(900) << 20;
 
+// 2026-12-23 (the user: 174,574 faces to 20,000 quads took 431 s, the layouts one after the other): that limit is a
+// test instance's. Sophicfire as the user or an AI client runs it has the machine's memory: a sixth of it for layouts
+// made at the same time (900 MB at the least, 8 GB at the most; 4 GB on a 24 GB machine). A test instance (scratch
+// settings, DNURBS_SETTINGS_DIR; its harness stops it at 1.5 GB) keeps the 900 MB. DNURBS_QUADREMESH_MEMORY_MB sets
+// another.
+size_t layoutsAtOnceBytes()
+{
+    if (const char* e = std::getenv("DNURBS_QUADREMESH_MEMORY_MB"); e && *e) {
+        char* end = nullptr;
+        const double v = std::strtod(e, &end);
+        if (end != e && v > 0) return size_t(v) << 20;
+    }
+    if (std::getenv("DNURBS_SETTINGS_DIR")) return kTwoAtOnceBytes;
+    const double all = physicalMemoryMB();
+    return all > 0 ? size_t(std::clamp(all / 6, 900.0, 8192.0)) << 20 : kTwoAtOnceBytes;
+}
+
 // Measured on the 39T meshes, both layouts one after the other (scratch driver, card 39W1): a global pass's peak is
 // 1.02-1.20 times what the process has grown by when its seamless system is set up (setSeamlessSystemHook); the second
 // layout (quads twice the size, a coarser working mesh) adds about 0.4-0.45 of the first (both at once, 39T numbers).
@@ -3689,8 +3776,10 @@ constexpr double kPeakOverHalf = 8;
 // DNURBS_QUADREMESH_SEQUENTIAL: always one after the other. Gives the most the process grew by.
 double twoPasses(size_t base, std::atomic<bool>& stop, const std::function<QuadRemeshResult(const std::function<bool(double)>&)>& first,
                  const std::function<QuadRemeshResult(const std::function<bool(double)>&)>& second, QuadRemeshResult& r, QuadRemeshResult& q,
-                 const std::function<bool(const QuadRemeshResult&)>& skipSecond, bool dbg, double knownPeak = 0)
+                 const std::function<bool(const QuadRemeshResult&)>& skipSecond, bool dbg, double knownPeak = 0,
+                 const std::function<bool()>& look = {})
 {
+    const size_t atOnce = layoutsAtOnceBytes();
     // How the process grows: looked at every 20 ms on a thread of its own while the passes run.
     std::atomic<bool> done{false}, tooBig{false}, secondRunning{false};
     std::atomic<size_t> peak{base};
@@ -3698,7 +3787,7 @@ double twoPasses(size_t base, std::atomic<bool>& stop, const std::function<QuadR
         while (!done.load()) {
             const size_t rss = residentBytes();
             if (rss > peak.load()) peak = rss;
-            if (secondRunning.load() && base > 0 && rss > base && rss - base > kTwoAtOnceBytes) tooBig = true;
+            if (secondRunning.load() && base > 0 && rss > base && rss - base > atOnce) tooBig = true;
             std::this_thread::sleep_for(std::chrono::milliseconds(20));
         }
     });
@@ -3714,7 +3803,7 @@ double twoPasses(size_t base, std::atomic<bool>& stop, const std::function<QuadR
         std::lock_guard<std::mutex> lock(mu);
         if (decided) return;
         const double want = (early ? kPeakOverHalf : kPeakOverSystem) * grown() * (1 + kSecondOverFirst);
-        const bool fits = !firstEnded && !sequential && base > 0 && want <= double(kTwoAtOnceBytes);
+        const bool fits = !firstEnded && !sequential && base > 0 && want <= double(atOnce);
         if (early && !fits) {
             if (dbg) std::fprintf(stderr, "  first layout holds %.0f MB at one half: not clearly small\n", grown() / 1048576);
             return;
@@ -3730,13 +3819,14 @@ double twoPasses(size_t base, std::atomic<bool>& stop, const std::function<QuadR
         return !stop.load();
     };
     setSeamlessSystemHook([&] { decide(false, false); });
-    if (knownPeak > 0 && !sequential && base > 0 && 1.5 * knownPeak <= double(kTwoAtOnceBytes)) {
+    if (knownPeak > 0 && !sequential && base > 0 && 1.5 * knownPeak <= double(atOnce)) {
         std::lock_guard<std::mutex> lock(mu);
         decided = 1;
         if (dbg) std::fprintf(stderr, "  passes before took %.0f MB: the second beside the first\n", knownPeak / 1048576);
     }
     const std::function<bool(double)> secondProgress = [&](double) { return !stop.load() && !tooBig.load(); };
     bool secondRan = false;
+    std::atomic<bool> secondEnded{false};
     std::thread other([&] {
         std::unique_lock<std::mutex> lock(mu);
         cv.wait(lock, [&] { return decided != 0; });
@@ -3746,23 +3836,29 @@ double twoPasses(size_t base, std::atomic<bool>& stop, const std::function<QuadR
         secondRunning = true;
         q = second(secondProgress);
         secondRunning = false;
+        secondEnded = true;
     });
     r = first(firstProgress);
     setSeamlessSystemHook({});
     if (!r.ok && r.why == "Cancelled.") stop = true;
     if (dbg) std::fprintf(stderr, "  first layout ended, %.0f MB at most so far\n", grown() / 1048576);
     decide(true, false);
+    // Waiting for the second, the window still answers and can cancel (`look`, on this thread).
+    while (look && decided == 1 && !secondEnded.load()) {
+        if (!stop.load()) look();
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
     other.join();
     const bool stopped = secondRan && !q.ok && q.why == "Cancelled.";
     const bool redo = !stop.load() && (!secondRan || stopped);
-    if (redo && stopped && dbg) std::fprintf(stderr, "  both at once took more than %zu MB: the second made again alone\n", kTwoAtOnceBytes >> 20);
+    if (redo && stopped && dbg) std::fprintf(stderr, "  both at once took more than %zu MB: the second made again alone\n", atOnce >> 20);
     if (redo) {
         if (skipSecond && skipSecond(r)) {
             q = QuadRemeshResult();
             q.why = "Not made.";
         } else {
             q = QuadRemeshResult();
-            const std::function<bool(double)> alone = [&](double) { return !stop.load(); };
+            const std::function<bool(double)> alone = [&](double) { return !stop.load() && (!look || look()); };
             q = second(alone);
         }
     }
@@ -3787,6 +3883,7 @@ struct ShapeRef {
 struct ShapeFit {
     double devMax = 0, devMean = 0;  // both ways, model units
     double sharpKept = -1;           // share of `sharp` within a tenth of an edge of the result's edges (-1: none)
+    int foldFaults = 0;              // folded edges that are a fault of the layout (see foldFaults), set by who asks
 };
 
 ShapeRef shapeRef(const ON_Mesh& input, const QuadRemeshSettings& S)
@@ -3844,6 +3941,64 @@ ShapeRef shapeRef(const ON_Mesh& input, const QuadRemeshSettings& S)
     }
     R.tree = TriangleTree(std::move(tris));
     return R;
+}
+
+// 2026-12-23: the folded edges of a layout (two faces turning back on each other, quadMeshQuality) that are a fault of
+// the layout. Where the input itself turns back within less than a quad (a rim, a blade, a strand of hair thinner than
+// the quads) a layout has one face on each side of it, and that edge counts as folded though nothing is wrong: every
+// layout of such a shape has them, and making it again (the local way, from a voxel copy) cannot take them away. On
+// the user's bust all eight layouts had 12 to 552 of them. A fold is a fault when one of its two faces lies the wrong
+// way round on the input (its normal against the input's under its middle). DNURBS_QUADREMESH_ALLFOLDS: every folded
+// edge counts, as before.
+int foldFaults(const ShapeRef& ref, const QuadRemeshResult& x)
+{
+    if (!x.ok || x.faces.empty() || ref.tree.empty()) return 0;
+    const size_t nf = x.faces.size();
+    std::vector<V3> fn(nf, V3(0, 0, 0));
+    for (size_t f = 0; f < nf; ++f) {
+        const auto& F = x.faces[f];
+        V3 n(0, 0, 0);
+        for (size_t a = 1; a + 1 < F.size(); ++a) n += cross(x.pts[size_t(F[a])] - x.pts[size_t(F[0])], x.pts[size_t(F[a + 1])] - x.pts[size_t(F[0])]);
+        fn[f] = unit(n);
+    }
+    std::unordered_map<std::uint64_t, std::array<int, 2>> ef;
+    std::vector<std::pair<int, int>> folded;
+    for (size_t f = 0; f < nf; ++f) {
+        const auto& F = x.faces[f];
+        for (size_t a = 0; a < F.size(); ++a) {
+            const std::uint64_t k = key(F[a], F[(a + 1) % F.size()]);
+            auto it = ef.find(k);
+            if (it == ef.end()) {
+                ef[k] = {int(f), -1};
+            } else if (it->second[1] < 0) {
+                it->second[1] = int(f);
+                if (dot(fn[size_t(it->second[0])], fn[f]) < -0.5) folded.emplace_back(it->second[0], int(f));
+            }
+        }
+    }
+    if (folded.empty()) return 0;
+    if (std::getenv("DNURBS_QUADREMESH_ALLFOLDS")) return int(folded.size());
+    const auto& tris = ref.tree.triangles();
+    // The input's normal under a face's middle, against the face's own.
+    auto with = [&](int f) {
+        const auto& F = x.faces[size_t(f)];
+        P3 c(0, 0, 0);
+        for (int v : F) c += x.pts[size_t(v)];
+        c = c / double(F.size());
+        const auto n = ref.tree.nearest(c);
+        if (n.triangle < 0) return 0.0;
+        const auto& t = tris[size_t(n.triangle)];
+        return dot(fn[size_t(f)], unit(cross(t[1] - t[0], t[2] - t[0])));
+    };
+    // Which way round the layout is against the input as a whole (an input facing inward is laid out facing outward).
+    double sum = 0;
+    const size_t stride = std::max<size_t>(1, nf / 2000);
+    for (size_t f = 0; f < nf; f += stride) sum += with(int(f));
+    const double sign = sum < 0 ? -1 : 1;
+    int faults = 0;
+    for (const auto& [a, b] : folded)
+        if (sign * with(a) < 0.2 || sign * with(b) < 0.2) ++faults;
+    return faults;
 }
 
 ShapeFit shapeFit(const ShapeRef& ref, const QuadRemeshResult& x)
@@ -3920,11 +4075,56 @@ ShapeFit shapeFit(const ShapeRef& ref, const QuadRemeshResult& x)
 // way gives a box its eight poles only.
 // `base`: the process's resident memory when QuadRemesh started (the budget for two at once counts from there, so a
 // second call, on the voxel copy, does not start from the memory the first left resident).
-QuadRemeshResult bestLayout(const ON_Mesh& input, const QuadRemeshSettings& S, const std::function<bool(double)>& progress, double a, double b,
-                            size_t base)
+double secondsSince(const std::chrono::steady_clock::time_point& t0)
 {
+    return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+}
+
+// The triangles a pass works on, about (quadRemeshPass's working mesh: points a third of a quad apart, 2.4 to a quad's
+// edge for the whole-surface grid at size; an input of up to three times that many is not reduced).
+double workingTriangles(double area, size_t inputTriangles, int targetQuads, bool global, bool split)
+{
+    const int target = split ? std::max(8, (std::max(8, targetQuads) + 3) / 4) : std::max(8, targetQuads);
+    const double s0 = std::sqrt(area / target);
+    double h = global && !split ? s0 / 2.4 : s0 / 3;
+    const double maxPoints = 250000;
+    if (area / (0.433 * h * h) / 2 > maxPoints) h = std::sqrt(area / (0.433 * 2 * maxPoints));
+    const double want = area / (0.433 * h * h);
+    return double(inputTriangles) > 3 * want ? 1.5 * want : std::max(double(inputTriangles), 1.15 * want);
+}
+
+// What the four layouts of an input take when made at the same time, about, in bytes. Measured on the user's bust
+// (174,574 triangles, 20,000 quads; 2026-12-23): a whole-surface pass peaked at 2.8 to 3.4 KB a working triangle, a
+// point-by-point one under 1 KB; counted here as 4 KB and 1.5 KB. 2026-12-24: a whole-surface pass also holds its
+// grid's factor now (333 MB at 302,106 unknowns, about 1.1 KB a working triangle): 5 KB.
+double fourLayoutsBytes(const ON_Mesh& input, const QuadRemeshSettings& S)
+{
+    const double area = meshFacesArea(input);
+    size_t tris = 0;
+    for (int f = 0; f < input.m_F.Count(); ++f) tris += input.m_F[f].IsQuad() ? 2 : 1;
+    if (!(area > 0) || tris == 0) return 0;
+    return 5120.0 * (workingTriangles(area, tris, S.targetQuads, true, false) + workingTriangles(area, tris, S.targetQuads, true, true)) +
+           1536.0 * (workingTriangles(area, tris, S.targetQuads, false, false) + workingTriangles(area, tris, S.targetQuads, false, true));
+}
+
+// `made` (2026-12-23): every layout pass run, in the order they ended, with its seconds and stages; `together`: they
+// were made at the same time (their seconds then add up to more than the whole took).
+QuadRemeshResult bestLayoutOf(const ON_Mesh& input, const QuadRemeshSettings& S, const std::function<bool(double)>& progress, double a, double b,
+                              size_t base, std::vector<QuadRemeshResult::Timing>& made, bool& together)
+{
+    together = false;
     const bool dbg = std::getenv("DNURBS_QUADREMESH_DEBUG") != nullptr;
     std::atomic<bool> stop{false};
+    std::mutex madeMu;
+    auto timed = [&](const char* what, const QuadRemeshSettings& set, const std::function<bool(double)>& prog, bool split) {
+        const auto t0 = std::chrono::steady_clock::now();
+        QuadRemeshResult x = quadRemeshPass(input, set, prog, split);
+        QuadRemeshResult::Timing t{what, secondsSince(t0), x.stages};
+        if (!x.ok) t.what += x.why == "Cancelled." ? " (stopped)" : " (not made)";
+        std::lock_guard<std::mutex> lock(madeMu);
+        made.push_back(std::move(t));
+        return x;
+    };
     // The progress from this thread only; a false from it stops the other pass too.
     auto part = [&](double from, double to) -> std::function<bool(double)> {
         if (!progress) return [&stop](double) { return !stop.load(); };
@@ -3945,10 +4145,13 @@ QuadRemeshResult bestLayout(const ON_Mesh& input, const QuadRemeshSettings& S, c
         std::lock_guard<std::mutex> lock(fitMu);
         auto it = fits.find(&x);
         if (it != fits.end() && it->second.first == x.faces.size() && !x.faces.empty()) return it->second.second;
-        const ShapeFit f = shapeFit(ref, x);
+        ShapeFit f = shapeFit(ref, x);
+        f.foldFaults = foldFaults(ref, x);
         fits[&x] = {x.faces.size(), f};
         return f;
     };
+    // 2026-12-23: folds that are the layout's fault only (a fold where the input turns back itself is none).
+    auto folds = [&](const QuadRemeshResult& x, const QuadMeshQuality& m) { return m.foldedEdges > 0 ? fitOf(x).foldFaults : 0; };
     // A layout that lost the shape: somewhere further from the input (either way) than half a quad's edge.
     // DNURBS_QUADREMESH_SHAPEPICK=0: layouts chosen as before 39T3 (by tidiness only), for comparison.
     const char* pickEnv = std::getenv("DNURBS_QUADREMESH_SHAPEPICK");
@@ -3966,7 +4169,7 @@ QuadRemeshResult bestLayout(const ON_Mesh& input, const QuadRemeshSettings& S, c
     auto good = [&](const QuadRemeshResult& x) {
         if (!x.ok) return false;
         const QuadMeshQuality m = quadMeshQuality(x.pts, x.faces);
-        return m.triangles + m.others == 0 && m.meanAngleDev <= 9 && m.meanAspect <= 1.3 && m.foldedEdges == 0 && m.closedManifold() && m.valence4Share >= 0.9 &&
+        return m.triangles + m.others == 0 && m.meanAngleDev <= 9 && m.meanAspect <= 1.3 && folds(x, m) == 0 && m.closedManifold() && m.valence4Share >= 0.9 &&
                int(x.corners.size()) >= x.sharpCorners && !shapeLost(x);
     };
     // Clearly fine, so the other layout is not made when it had to wait: quads only and sound (an open input may keep
@@ -3978,15 +4181,85 @@ QuadRemeshResult bestLayout(const ON_Mesh& input, const QuadRemeshSettings& S, c
         const QuadMeshQuality m = quadMeshQuality(x.pts, x.faces);
         const bool sound = inputOpen ? m.nonManifoldEdges == 0 && m.pinchedPoints == 0 && m.misorientedEdges == 0 && m.degenerateFaces == 0 : m.closedManifold();
         const double off = std::abs(double(m.faces) - target) / double(target);
-        return m.triangles + m.others == 0 && sound && m.foldedEdges == 0 && off <= 0.1 && m.valence4Share >= 0.995 && m.meanAngleDev <= 4 &&
+        return m.triangles + m.others == 0 && sound && folds(x, m) == 0 && off <= 0.1 && m.valence4Share >= 0.995 && m.meanAngleDev <= 4 &&
                m.meanAspect <= 1.15 && !shapeLost(x);
     };
     // r: quads at their size; q: quads twice the size, each cut in four.
     QuadRemeshResult r, q;
-    const std::function<bool(double)> whole = part(0, 1);
-    const double globalPeak = twoPasses(
-        base, stop, [&](const std::function<bool(double)>& hook) { return quadRemeshPass(input, S, [&](double f) { return hook(f) && whole(f); }, false); },
-        [&](const std::function<bool(double)>& prog) { return quadRemeshPass(input, S, prog, true); }, r, q, enough, dbg);
+    double reached = 0;
+    const std::function<bool(double)> toWhole = part(0, 1);
+    const std::function<bool(double)> whole = [&](double f) { return toWhole(reached = f); };
+    const std::function<bool()> look = [&] { return toWhole(reached); };
+    // 2026-12-23 (the user: 174,574 faces to 20,000 quads took 431 s): the four layouts of an input (the two the
+    // whole-surface way, and the two point by point that are compared with them when neither came out well) were made
+    // one after the other on a large input; when they fit in the memory layouts may take (layoutsAtOnceBytes) all four
+    // are made at the same time, each on a thread of its own. The two point by point are stopped as soon as one of the
+    // first two has come out well, and are then not looked at: what is chosen is chosen as before.
+    // DNURBS_QUADREMESH_SEQUENTIAL: never.
+    QuadRemeshSettings L = S;
+    L.globalLayout = false;
+    QuadRemeshResult lr, lq;
+    bool localsMade = false, askedToStop = false;
+    double globalPeak = 0;
+    const double fourNeed = S.globalLayout ? fourLayoutsBytes(input, S) : 0;
+    const bool four = S.globalLayout && fourNeed > 0 && fourNeed <= double(layoutsAtOnceBytes()) && !std::getenv("DNURBS_QUADREMESH_GLOBALONLY") &&
+                      !std::getenv("DNURBS_QUADREMESH_SEQUENTIAL") && !std::getenv("DNURBS_QUADREMESH_EXACTLINES") && std::thread::hardware_concurrency() >= 4;
+    if (four) {
+        together = true;
+        if (dbg) std::fprintf(stderr, "  the four layouts at the same time: about %.0f MB of the %zu MB layouts may take\n", fourNeed / 1048576, layoutsAtOnceBytes() >> 20);
+        std::atomic<bool> stopLocals{false}, qDone{false}, lrDone{false}, lqDone{false};
+        const std::function<bool(double)> beside = [&](double) { return !stop.load(); };
+        const std::function<bool(double)> besideLocal = [&](double) { return !stop.load() && !stopLocals.load(); };
+        // 2026-12-24: all four on threads of their own, and this thread only asks whether to go on, every 20 ms (the
+        // window answers, a Cancel is seen at once): a layout has stages that go seconds without asking, and with the
+        // one at size made on this thread the window stood still that long (6 s measured) and a Cancel waited too.
+        std::atomic<double> at{0};
+        std::atomic<bool> rDone{false};
+        std::thread tr([&] {
+            r = timed("whole-surface grid, quads at size", S, [&](double f) {
+                at = f;
+                return !stop.load();
+            }, false);
+            rDone = true;
+        });
+        std::thread tq([&] {
+            q = timed("whole-surface grid, quads twice the size cut in four", S, beside, true);
+            qDone = true;
+        });
+        std::thread tlr([&] {
+            if (S.localFallback == 1) lr = timed("point-by-point grid, quads at size", L, besideLocal, false);
+            lrDone = true;
+        });
+        std::thread tlq([&] {
+            if (S.localFallback == 1) lq = timed("point-by-point grid, quads twice the size cut in four", L, besideLocal, true);
+            lqDone = true;
+        });
+        auto waitFor = [&](const std::atomic<bool>& done) {
+            while (!done.load()) {
+                if (!stop.load() && !whole(at.load())) stop = true, askedToStop = true;
+                std::this_thread::sleep_for(std::chrono::milliseconds(20));
+            }
+        };
+        waitFor(rDone);
+        waitFor(qDone);
+        localsMade = S.localFallback == 1 && !stop.load() && !good(r) && !good(q);
+        if (!localsMade) stopLocals = true;
+        waitFor(lrDone);
+        waitFor(lqDone);
+        tr.join();
+        tq.join();
+        tlr.join();
+        tlq.join();
+        if (dbg) std::fprintf(stderr, "  the four layouts done: the process holds %.0f MB more than at the start (not their most: that was higher while they were going)\n", residentBytes() > base ? double(residentBytes() - base) / 1048576 : 0.0);
+    } else {
+        globalPeak = twoPasses(
+            base, stop, [&](const std::function<bool(double)>& hook) { return timed(S.globalLayout ? "whole-surface grid, quads at size" : "point-by-point grid, quads at size", S, [&](double f) { return hook(f) && whole(f); }, false); },
+            [&](const std::function<bool(double)>& prog) { return timed(S.globalLayout ? "whole-surface grid, quads twice the size cut in four" : "point-by-point grid, quads twice the size cut in four", S, prog, true); }, r, q, enough, dbg, 0, look);
+    }
+    if (askedToStop && !cancelled(r)) {  // stopped while the others were waited for: stopped, whatever was already made
+        r = QuadRemeshResult();
+        r.why = "Cancelled.";
+    }
     if (cancelled(r)) return r;
     if (stop.load()) return cancelled(q) ? q : r;
     if (!q.ok && q.why == "Not made.") {
@@ -4007,15 +4280,22 @@ QuadRemeshResult bestLayout(const ON_Mesh& input, const QuadRemeshSettings& S, c
     showFit("split", q);
     // A layout the global way that came out poor (corners far from square, long quads, triangles left, folds) is made
     // again the local way, and the better of the two kept, unless the other layout came out well (it is kept then).
-    if (S.globalLayout && !std::getenv("DNURBS_QUADREMESH_GLOBALONLY")) {
-        auto sc = [](const QuadRemeshResult& x) {
+    // localFallback 2: with neither whole-surface layout sound the point-by-point ones are not made (see the setting).
+    auto soundAsItIs = [&](const QuadRemeshResult& x) {
+        if (!x.ok) return false;
+        const QuadMeshQuality m = quadMeshQuality(x.pts, x.faces);
+        return m.closedManifold() && m.triangles + m.others == 0 && folds(x, m) == 0;
+    };
+    const bool locals = S.localFallback == 1 || (S.localFallback == 2 && (good(r) || good(q) || soundAsItIs(r) || soundAsItIs(q)));
+    if (dbg && S.localFallback == 2 && !locals) std::fprintf(stderr, "  neither whole-surface layout is sound: the point-by-point ones are not made on this input\n");
+    if (S.localFallback == 2 && !locals && S.globalLayout) r.pointByPointLeftOut = q.pointByPointLeftOut = true;
+    if (S.globalLayout && locals && !std::getenv("DNURBS_QUADREMESH_GLOBALONLY")) {
+        auto sc = [&](const QuadRemeshResult& x) {
             if (!x.ok) return -1e9;
             const QuadMeshQuality m = quadMeshQuality(x.pts, x.faces);
             return m.valence4Share - 0.01 * m.meanAngleDev - 0.2 * (m.meanAspect - 1) - (m.triangles + m.others > 0 ? 0.3 : 0.0) -
-                   (m.foldedEdges > 0 ? 0.5 : 0.0);
+                   (folds(x, m) > 0 ? 0.5 : 0.0);
         };
-        QuadRemeshSettings L = S;
-        L.globalLayout = false;
         // Card 39T3: one that keeps the shape clearly worse (see shapeWorse) is not taken, however tidy.
         auto keepBetter = [&](QuadRemeshResult& x, QuadRemeshResult&& l) {
             if (dbg) std::fprintf(stderr, "  poor global layout (%.3f), local %.3f\n", sc(x), sc(l));
@@ -4028,27 +4308,28 @@ QuadRemeshResult bestLayout(const ON_Mesh& input, const QuadRemeshSettings& S, c
             }
         };
         if (!good(r) && !good(q)) {
-            QuadRemeshResult lr, lq;
-            twoPasses(
-                base, stop,
-                [&](const std::function<bool(double)>& hook) { return quadRemeshPass(input, L, [&](double f) { return hook(f) && whole(f); }, false); },
-                [&](const std::function<bool(double)>& prog) { return quadRemeshPass(input, L, prog, true); }, lr, lq, {}, dbg, std::max(globalPeak, 1.0));
+            if (!localsMade)
+                twoPasses(
+                    base, stop,
+                    [&](const std::function<bool(double)>& hook) { return timed("point-by-point grid, quads at size", L, [&](double f) { return hook(f) && whole(f); }, false); },
+                    [&](const std::function<bool(double)>& prog) { return timed("point-by-point grid, quads twice the size cut in four", L, prog, true); }, lr, lq, {}, dbg,
+                    std::max(globalPeak, 1.0), look);
             if (cancelled(lr)) return lr;
             if (stop.load()) return cancelled(lq) ? lq : lr;
             keepBetter(r, std::move(lr));
             keepBetter(q, std::move(lq));
         } else if (r.ok && r.sharpCorners > 0 && std::getenv("DNURBS_QUADREMESH_EXACTLINES")) {
-            QuadRemeshResult l = quadRemeshPass(input, L, part(0, 1), false);
+            QuadRemeshResult l = timed("point-by-point grid, quads at size", L, part(0, 1), false);
             if (cancelled(l)) return l;
             keepBetter(r, std::move(l));
         }
     }
     if (!q.ok) return r;
     if (!r.ok) return q;
-    auto score = [](const QuadRemeshResult& x) {
+    auto score = [&](const QuadRemeshResult& x) {
         const QuadMeshQuality m = quadMeshQuality(x.pts, x.faces);
         return m.valence4Share - 0.005 * m.meanAngleDev - 0.1 * (m.meanAspect - 1) - (m.closedManifold() ? 0.0 : 0.5) -
-               (m.foldedEdges > 0 ? 0.5 : 0.0);
+               (folds(x, m) > 0 ? 0.5 : 0.0);
     };
     const bool rQuads = r.triangles + r.others == 0, qQuads = q.triangles + q.others == 0;
     QuadRemeshResult* pick = nullptr;
@@ -4061,7 +4342,7 @@ QuadRemeshResult bestLayout(const ON_Mesh& input, const QuadRemeshSettings& S, c
     // Card 39T3: one folding over itself where the other does not is not chosen even with quads only (machined_part
     // at 2000: once its few triangles were paired off, the split layout with 24 folded edges won on quads only, and the
     // voxel copy it then needed lost the hard edges).
-    const int rFold = quadMeshQuality(r.pts, r.faces).foldedEdges, qFold = quadMeshQuality(q.pts, q.faces).foldedEdges;
+    const int rFold = folds(r, quadMeshQuality(r.pts, r.faces)), qFold = folds(q, quadMeshQuality(q.pts, q.faces));
     if (byShape && (rFold > 0) != (qFold > 0)) pick = rFold > 0 ? &q : &r;
     // Card 39T4: quads only does not decide for one that lost the shape where the other is less than half as far off
     // (a generated chair at 2000: the split layout, quads only, 8.8 quads off the input against 3.4 at size).
@@ -4075,11 +4356,36 @@ QuadRemeshResult bestLayout(const ON_Mesh& input, const QuadRemeshSettings& S, c
     return std::move(*pick);
 }
 
-bool sound(const QuadRemeshResult& r)
+// The better layout of `input` (bestLayoutOf), with what it took: "layouts on <on>" and each layout made under it.
+QuadRemeshResult bestLayout(const ON_Mesh& input, const QuadRemeshSettings& S, const std::function<bool(double)>& progress, double a, double b,
+                            size_t base, const char* on)
 {
+    std::vector<QuadRemeshResult::Timing> made;
+    bool together = false;
+    const auto t0 = std::chrono::steady_clock::now();
+    QuadRemeshResult r = bestLayoutOf(input, S, progress, a, b, base, made, together);
+    r.timings.clear();
+    r.timings.push_back({std::string("layouts on ") + on + (together ? ", made at the same time" : ""), secondsSince(t0), {}});
+    for (auto& t : made) {
+        t.what = "  " + t.what;
+        r.timings.push_back(std::move(t));
+    }
+    return r;
+}
+
+// Closed, quads only, and no fold that is the layout's fault. `faults` (when given) gets those folds' count; `ref`: the
+// input's shape, made here from `input` when it is needed and not given.
+bool sound(const QuadRemeshResult& r, const ON_Mesh& input, const QuadRemeshSettings& S, int* faults = nullptr, const ShapeRef* ref = nullptr)
+{
+    if (faults) *faults = 0;
     if (!r.ok) return false;
     const QuadMeshQuality m = quadMeshQuality(r.pts, r.faces);
-    return m.closedManifold() && m.foldedEdges == 0 && m.triangles + m.others == 0;
+    int bad = 0;
+    if (m.foldedEdges > 0) bad = ref ? foldFaults(*ref, r) : foldFaults(shapeRef(input, S), r);
+    if (faults) *faults = bad;
+    if (std::getenv("DNURBS_QUADREMESH_DEBUG") && m.foldedEdges > 0)
+        std::fprintf(stderr, "  %d folded edges, %d of them the layout's fault (the rest where the input turns back itself)\n", m.foldedEdges, bad);
+    return m.closedManifold() && bad == 0 && m.triangles + m.others == 0;
 }
 
 // Card 39Y: the few faces that keep a result from being a SubD (a generated chair: 1 non-manifold edge, 2 pinched
@@ -4119,9 +4425,107 @@ void soundUp(QuadRemeshResult& r)
 
 QuadRemeshResult quadRemeshLayouts(const ON_Mesh& input, const QuadRemeshSettings& S0, const std::function<bool(double)>& progress);
 
+QuadSymmetry quadSymmetryOf(const ON_Mesh& m, const QuadRemeshSettings& s)
+{
+    QuadSymmetry best;
+    if (m.m_F.Count() == 0 || (s.densityPaint && m.m_C.Count() == m.m_V.Count())) return best;
+    const ON_BoundingBox box = m.BoundingBox();
+    const double size = box.Diagonal().Length();
+    if (!(size > 0)) return best;
+    // What the quads could show: nothing off by more than a third of one, nearly all of it within a twelfth.
+    const double quad = std::sqrt(std::max(meshFacesArea(m), 0.0) / std::max(8, s.targetQuads));
+    const double most = quad / 3, nearly = quad / 12;
+    std::vector<ON_3dPoint> pts;
+    const int nv = m.m_V.Count(), nf = m.m_F.Count();
+    constexpr int kMost = 20000;
+    for (int k = 0; k < nv; k += 1 + nv / kMost) pts.push_back(m.Vertex(k));
+    for (int k = 0; k < nf; k += 1 + nf / kMost) {
+        const ON_MeshFace& f = m.m_F[k];
+        ON_3dPoint c = m.Vertex(f.vi[0]) + ON_3dVector(m.Vertex(f.vi[1])) + ON_3dVector(m.Vertex(f.vi[2]));
+        pts.push_back(f.IsTriangle() ? c / 3.0 : (c + ON_3dVector(m.Vertex(f.vi[3]))) / 4.0);
+    }
+    std::optional<TriangleTree> tree;
+    double bestMost = 1e300;
+    for (int axis = 0; axis < 3; ++axis) {
+        const double middle = 0.5 * (box.m_min[axis] + box.m_max[axis]);
+        // The world plane when the object lies evenly about it, else the one through its middle.
+        const double at = std::abs(middle) <= 0.5 * most ? 0 : middle;
+        if (box.m_max[axis] - box.m_min[axis] < 2 * quad) continue;
+        if (!tree) tree.emplace(trianglesOfMeshes({&m}));
+        std::vector<double> off;
+        off.reserve(pts.size());
+        bool even = true;
+        for (ON_3dPoint p : pts) {
+            p[axis] = 2 * at - p[axis];
+            const auto n = tree->nearest(p, 1.01 * most);
+            if (n.triangle < 0 || n.point.DistanceTo(p) > most) {
+                even = false;
+                break;
+            }
+            off.push_back(n.point.DistanceTo(p));
+        }
+        if (!even) continue;
+        const double worst = *std::max_element(off.begin(), off.end());
+        auto at98 = off.begin() + std::ptrdiff_t(0.98 * double(off.size() - 1));
+        std::nth_element(off.begin(), at98, off.end());
+        if (*at98 > nearly) continue;
+        // The guides as even as the mesh.
+        for (const auto& g : s.guides) {
+            for (size_t k = 0; even && k < g.size(); k += 1 + g.size() / 50) {
+                ON_3dPoint p = g[k];
+                p[axis] = 2 * at - p[axis];
+                even = std::any_of(s.guides.begin(), s.guides.end(), [&](const std::vector<ON_3dPoint>& o) {
+                    for (size_t j = 0; j + 1 < o.size(); ++j)
+                        if (ON_Line(o[j], o[j + 1]).MinimumDistanceTo(p) <= most) return true;
+                    return false;
+                });
+            }
+            if (!even) break;
+        }
+        if (!even) continue;
+        // The evenest; of those about as even (a ball), x before y before z.
+        if (best.axis < 0 || *at98 < 0.5 * bestMost - 1e-6 * size) best = {axis, at, worst}, bestMost = *at98;
+    }
+    return best;
+}
+
 QuadRemeshResult quadRemesh(const ON_Mesh& input, const QuadRemeshSettings& S0, const std::function<bool(double)>& progress)
 {
-    return quadRemeshLayouts(input, S0, progress);
+    if (S0.symmetry != kQuadSymmetryAuto) return quadRemeshLayouts(input, S0, progress);
+    QuadRemeshSettings s = S0;
+    const QuadSymmetry even = quadSymmetryOf(input, S0);
+    s.symmetry = even.axis + 1;
+    if (even.axis < 0) return quadRemeshLayouts(input, s, progress);
+    // About the plane through its middle: moved onto the world plane for the work, and back.
+    ON_3dVector shift = ON_3dVector::ZeroVector;
+    shift[even.axis] = -even.at;
+    ON_Mesh moved(input);
+    if (even.at != 0) {
+        moved.Translate(shift);
+        for (auto& g : s.guides)
+            for (auto& p : g) p += shift;
+    }
+    QuadRemeshResult r = quadRemeshLayouts(moved, s, progress);
+    if (even.at != 0)
+        for (auto& p : r.pts) p -= shift;
+    if (r.why == "Cancelled.") return r;
+    // The halves did not go together (open along the middle, or faces doubled there): laid out whole, unless that is no
+    // sounder. A few folds elsewhere are no reason to: from about 8000 quads most layouts have some, whole ones too, and
+    // the second go only took longer than the first (2026-12-22, the user: QuadRemesh hung).
+    bool apart = !r.ok;
+    if (r.ok) {
+        const QuadMeshQuality m = quadMeshQuality(r.pts, r.faces);
+        apart = (m.openEdges > 0 || m.nonManifoldEdges > 0 || m.misorientedEdges > 0) && quadMeshQuality(input).openEdges == 0;
+    }
+    if (apart) {
+        s = S0;
+        s.symmetry = 0;
+        QuadRemeshResult whole = quadRemeshLayouts(input, s, progress);
+        if (whole.why == "Cancelled.") return whole;
+        if (!r.ok || sound(whole, input, s)) return whole;
+    }
+    r.note += std::string(r.note.empty() ? "" : " ") + "Even on both sides of " + "XYZ"[even.axis] + " (Symmetry=Auto).";
+    return r;
 }
 
 // The layouts made and the better kept (and the voxel copy's when the mesh folds through itself).
@@ -4140,38 +4544,331 @@ QuadRemeshResult quadRemeshLayouts(const ON_Mesh& input, const QuadRemeshSetting
     const double size = in.BoundingBox().Diagonal().Length();
     if (size > 0) weldMesh(in, 180, 1e-9 * size);
     in.DestroyTopology();
-    const bool closed = in.m_F.Count() > 0 && quadMeshQuality(in).openEdges == 0;
+    const QuadMeshQuality inQ = quadMeshQuality(in);
+    const bool closed = in.m_F.Count() > 0 && inQ.openEdges == 0;
     const size_t base = residentBytes();
-    QuadRemeshResult r = bestLayout(in, S, progress, 0, closed ? 0.6 : 1, base);
-    if (!r.ok || !closed || sound(r) || std::getenv("DNURBS_QUADREMESH_GLOBALONLY")) {
-        if (r.ok && progress) progress(1);
-        return r;
-    }
-    // A closed mesh that still came out unsound folds through itself or is thinner than a quad somewhere (a hard
-    // sculpt): remeshed from a voxel copy of it (VoxelRemesh, voxels a third of a quad), which is one clean closed
-    // surface, the way one would by hand.
+    const auto began = std::chrono::steady_clock::now();
+    // 2026-12-24 (the user: 174,574 faces to 20,000 quads within 60 s): the voxel copy, from which a closed input whose
+    // layout came out unsound is laid out again, was made after the input's layouts were done (17 s there). An input
+    // that lies folded over itself somewhere is the kind that needs the copy, so for such an input it is made beside
+    // the input's layouts, on a thread of its own, and is ready when they are; it is thrown away when the input's
+    // layout is sound after all. The same copy either way. Only where the four layouts fit in memory side by side.
+    // DNURBS_QUADREMESH_COPYAFTER: made after, as before (to compare times). DNURBS_QUADREMESH_COPYBESIDE: beside
+    // also for an input with no folded edge (to test that a copy not needed is stopped at once).
     const double area = meshFacesArea(in);
     VoxelRemeshSettings vs;
     vs.voxelSize = std::sqrt(area / std::max(8, S.targetQuads)) / 3;
     vs.smooth = 1;
-    VoxelRemeshResult v = voxelRemesh({&in}, vs, progress ? [&progress](double f) { return progress(0.6 + 0.1 * f); } : std::function<bool(double)>());
-    if (!v.ok) return r;
-    QuadRemeshResult q = bestLayout(v.mesh, S, progress, 0.7, 1, base);
-    if (!q.ok || !sound(q)) return q.ok && quadMeshQuality(q.pts, q.faces).foldedEdges < quadMeshQuality(r.pts, r.faces).foldedEdges ? q : r;
-    // Card 39T4: the voxel copy's layout, sound but clearly further from the input than the first (thin bars lost in the
-    // voxels), is not taken: the first, with its folds, keeps the shape (it still makes a SubD).
-    if (const char* e = std::getenv("DNURBS_QUADREMESH_SHAPEPICK"); !(e && std::string(e) == "0")) {
+    VoxelRemeshResult v;
+    double copySeconds = 0;
+    std::atomic<bool> stopCopy{false}, copyDone{false};
+    // 2026-12-24, next: the copy was ready at 33 s on that bust and then waited till the input's layouts ended at 56 s,
+    // three of the four cores idle from 35 s on (only the point-by-point layout at size still going). The copy's
+    // layouts are now begun on the copy's thread beside what is left of the input's; they are stopped when the
+    // input's layout is sound after all. Memory: only where the copy's four fit side by side by the count, and what
+    // the process has grown by so far plus half that count fits too. Half, because two sets do not need their most
+    // at the same moment (a layout needs its most while its grid is solved): the bust's two whole-surface layouts
+    // with the copy's four beside them were counted at 5.9 GB and the process grew by 3.5 GB at most. That is a
+    // rule of thumb, so while both are going the growth is watched: past what layouts may take, the copy's are
+    // stopped and made after, as before. Where it does not fit when the copy is ready (that bust: grown by 3.0 to
+    // 3.2 GB with the input's four going, the copy's counted at 3.6 GB, 4 GB allowed) it is asked again every
+    // 0.2 s, now with a tenth of the allowance kept free: the input's whole-surface layouts end well before its
+    // point-by-point ones (35 s against 54 s there) and give their memory back. The same layouts, so the same
+    // result.
+    // DNURBS_QUADREMESH_LAYOUTSAFTER: never begun beside (to compare times).
+    QuadRemeshResult early;
+    std::atomic<bool> earlyBegun{false}, inputDone{false}, threadDone{false}, overMemory{false};
+    std::atomic<double> earlyAt{0};
+    double earlyWaited = 0;  // seconds the copy's layouts waited for memory before they were begun beside the input's
+    std::thread copyThread;
+    struct Joined {
+        std::atomic<bool>& stop;
+        std::thread& thread;
+        ~Joined()
+        {
+            stop = true;
+            if (thread.joinable()) thread.join();
+        }
+    } joined{stopCopy, copyThread};
+    const double sideBySide = S.globalLayout ? fourLayoutsBytes(in, S) : 0;
+    const bool ahead = closed && (inQ.foldedEdges > 0 || std::getenv("DNURBS_QUADREMESH_COPYBESIDE")) && sideBySide > 0 && sideBySide <= double(layoutsAtOnceBytes()) && std::thread::hardware_concurrency() >= 4 &&
+                       !std::getenv("DNURBS_QUADREMESH_GLOBALONLY") && !std::getenv("DNURBS_QUADREMESH_SEQUENTIAL") && !std::getenv("DNURBS_QUADREMESH_COPYAFTER");
+    const size_t mayTake = layoutsAtOnceBytes();
+    if (ahead)
+        copyThread = std::thread([&] {
+            const auto from = std::chrono::steady_clock::now();
+            v = voxelRemesh({&in}, vs, [&](double) { return !stopCopy.load(); });
+            copySeconds = secondsSince(from);
+            copyDone = true;
+            if (v.ok && !stopCopy.load() && !inputDone.load() && !std::getenv("DNURBS_QUADREMESH_LAYOUTSAFTER") && !std::getenv("DNURBS_QUADREMESH_EXACTLINES")) {
+                const double need = fourLayoutsBytes(v.mesh, S);
+                const bool dbgCopy = std::getenv("DNURBS_QUADREMESH_DEBUG") != nullptr;
+                const auto asked = std::chrono::steady_clock::now();
+                bool fits = false, said = false;
+                while (need > 0 && need <= double(mayTake) && !stopCopy.load() && !inputDone.load()) {
+                    const size_t now = residentBytes();
+                    const double grown = now > base ? double(now - base) : 0;
+                    // Asked again later, a tenth of the allowance is kept free: the process was at a low then (layouts
+                    // just ended) and what is left of the input's can still grow.
+                    fits = grown + need / 2 <= (said ? 0.9 : 1.0) * double(mayTake);
+                    if (dbgCopy && (fits || !said))
+                        std::fprintf(stderr, "  the voxel copy is there after %.1f s, the input's layouts still going: its layouts %s (grown by %.0f MB so far, its four counted at %.0f MB, layouts may take %zu MB)\n",
+                                     copySeconds, fits ? (said ? "begun beside them now" : "begun beside them") : "wait for memory", grown / 1048576, need / 1048576, mayTake >> 20);
+                    said = true;
+                    if (fits) break;
+                    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+                }
+                if (fits && !stopCopy.load() && !inputDone.load()) {
+                    earlyWaited = secondsSince(asked);
+                    earlyBegun = true;
+                    early = bestLayout(v.mesh, S, [&](double f) {
+                        earlyAt = f;
+                        return !stopCopy.load();
+                    }, 0, 1, base, "the voxel copy");
+                }
+            }
+            threadDone = true;
+        });
+    // While the copy's layouts go beside the input's: what the process has grown by is watched (see above).
+    size_t mostTogether = 0;  // the most the process had grown by while both were going (for the debug line)
+    const std::function<bool(double)> watched = [&](double f) {
+        if (earlyBegun.load() && !threadDone.load() && !overMemory.load()) {
+            const size_t now = residentBytes();
+            if (now > base) mostTogether = std::max(mostTogether, now - base);
+            if (now > base && now - base > mayTake) overMemory = true, stopCopy = true;
+        }
+        return !progress || progress(f);
+    };
+    if (S.phase) S.phase(ahead ? "layouts on the input, a voxel copy of it beside them" : "layouts on the input");
+    // 2026-12-24 an experiment, 2026-12-26 the way it is done (the user's go-ahead of 2026-12-25; record:
+    // quadremesh_speed.md, sections 8 and 9; DNURBS_QUADREMESH_INPUTWHOLEFIRST=0: as before): on an input folded over
+    // itself (the kind the voxel copy is for, and the copy is on its way), with no hard edges to keep, the
+    // point-by-point layouts are not made on the input when both whole-surface layouts came out unsound: the input is
+    // laid out again from the copy anyway, where all four are made. Less work (83 of that bust's 270 thread-seconds).
+    // Where the input's own layout turns out to be the one handed back after all, and it is not a poor one, the
+    // point-by-point layouts are made then and the choice made as it always was (below).
+    QuadRemeshSettings onInput = S;
+    const char* wholeFirst = std::getenv("DNURBS_QUADREMESH_INPUTWHOLEFIRST");
+    if (ahead && !S.detectHardEdges && S.localFallback == 1 && !(wholeFirst && std::string(wholeFirst) == "0")) onInput.localFallback = 2;
+    QuadRemeshResult r = bestLayout(in, onInput, ahead ? watched : progress, 0, closed ? 0.6 : 1, base, "the input");
+    inputDone = true;
+    // 2026-12-23: what every step took, on whichever result goes back.
+    std::vector<QuadRemeshResult::Timing> spent = r.timings;
+    // And how that result stands (QuadRemeshResult::Standing): far fewer quads than asked, many edges folded with a
+    // face the wrong way round, or far from the input, and it is said to be poor, with what the input has to do with it.
+    auto judged = [&](QuadRemeshResult& x) {
+        if (!x.ok || x.faces.empty() || in.m_F.Count() == 0) return;
+        if (x.standing.foldFaults >= 0) return;  // judged already
+        const auto from = std::chrono::steady_clock::now();
         const ShapeRef ref = shapeRef(in, S);
-        const ShapeFit fr = shapeFit(ref, r), fq = shapeFit(ref, q);
+        const ShapeFit fit = shapeFit(ref, x);
+        auto& st = x.standing;
+        st.asked = S.targetQuads;
+        st.quad = ref.quad;
+        st.devMean = fit.devMean;
+        st.devMax = fit.devMax;
+        st.foldFaults = foldFaults(ref, x);
+        st.inputFolded = inQ.foldedEdges;
+        st.inputEdges = (3 * inQ.triangles + 4 * inQ.quads) / 2;
+        const int faces = int(x.faces.size());
+        auto num = [](double v) {
+            char b[32];
+            std::snprintf(b, sizeof b, "%.3g", v);
+            return std::string(b);
+        };
+        std::string what;
+        auto add = [&](const std::string& t) { what += (what.empty() ? "" : "; ") + t; };
+        if (st.asked >= 200 && faces < st.asked / 2) add(std::to_string(faces) + " faces where about " + std::to_string(st.asked) + " quads were asked");
+        if (st.foldFaults > std::max(10, faces / 100))
+            add(std::to_string(st.foldFaults) + " of its edges are folded with a face the wrong way round on the input");
+        if (st.quad > 0 && st.devMean > 0.25 * st.quad)
+            add("it lies " + num(st.devMean) + " from the input on average, " + num(st.devMean / st.quad) + " of a quad's edge (" + num(st.quad) + ")");
+        if (!what.empty()) {
+            const bool inputFolds = st.inputFolded > std::max(20, st.inputEdges / 200);
+            x.poor = "Poor result, kept only to be looked at (do not build on it): " + what + "." +
+                     (inputFolds ? " The input lies folded over itself along " + std::to_string(st.inputFolded) + " of its " + std::to_string(st.inputEdges) +
+                                       " edges (faces lying back on their neighbours, as a mesh pulled onto another from far away is left), and the layout takes "
+                                       "those folds for thin parts: make it of even faces first (Sculpt's Remesh, VoxelRemesh, or ProjectToTarget again with "
+                                       "Remesh=Yes), then QuadRemesh."
+                                 : " VoxelRemesh or Sculpt's Remesh on the input first, or a higher TargetQuadCount, may do better.");
+        }
         if (std::getenv("DNURBS_QUADREMESH_DEBUG"))
-            std::fprintf(stderr, "  voxel copy's layout: deviation max %.4g against the first's %.4g\n", fq.devMax, fr.devMax);
-        if (fq.devMax > 0.5 * ref.quad && fq.devMax > 1.5 * fr.devMax) {
-            if (progress) progress(1);
-            return r;
+            std::fprintf(stderr, "  standing: %d faces of %d asked, %d fold faults, deviation mean %.4g max %.4g (quad %.4g); the input: %d folded of %d edges; %.2f s%s\n",
+                         faces, st.asked, st.foldFaults, st.devMean, st.devMax, st.quad, st.inputFolded, st.inputEdges, secondsSince(from),
+                         x.poor.empty() ? "" : "; POOR");
+    };
+    auto timedOut = [&](QuadRemeshResult x) {
+        judged(x);
+        spent.push_back({"all", secondsSince(began), {}});
+        x.timings = spent;
+        return x;
+    };
+    int rFaults = 0;
+    if (!r.ok || !closed || sound(r, in, S, &rFaults) || std::getenv("DNURBS_QUADREMESH_GLOBALONLY")) {
+        if (ahead) {
+            // The copy is not needed: stopped where it is.
+            const auto from = std::chrono::steady_clock::now();
+            const bool was = copyDone.load(), laying = earlyBegun.load() && !threadDone.load();
+            stopCopy = true;
+            copyThread.join();
+            if (std::getenv("DNURBS_QUADREMESH_DEBUG"))
+                std::fprintf(stderr, "  the voxel copy made beside the input's layouts is not needed: %s, %.2f s to stop\n",
+                             laying ? "its layouts were going" : was ? "it was ready" : "stopped", secondsSince(from));
+        }
+        if (r.ok && progress) progress(1);
+        return timedOut(std::move(r));
+    }
+    // A closed mesh that still came out unsound folds through itself or is thinner than a quad somewhere (a hard
+    // sculpt): remeshed from a voxel copy of it (VoxelRemesh, voxels a third of a quad), which is one clean closed
+    // surface, the way one would by hand.
+    const auto voxelFrom = std::chrono::steady_clock::now();
+    const char* onCopy = "layouts on the voxel copy (the input's own came out unsound)";
+    bool saidOnCopy = false;
+    if (ahead) {
+        // Made beside the input's layouts: usually ready by now, and its own layouts on their way.
+        if (S.phase && !copyDone.load()) S.phase("voxel copy of the input");
+        while (!threadDone.load()) {
+            const bool laying = earlyBegun.load();
+            if (laying && !saidOnCopy) {
+                saidOnCopy = true;
+                if (S.phase) S.phase(onCopy);
+            }
+            if (progress && !progress(laying ? 0.7 + 0.3 * earlyAt.load() : 0.65)) stopCopy = true;
+            std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        }
+        copyThread.join();
+        spent.push_back({"voxel copy of the input (" + std::to_string(v.ok ? v.mesh.m_F.Count() : 0) + " faces), made beside the input's layouts", copySeconds, {}});
+        if (std::getenv("DNURBS_QUADREMESH_DEBUG"))
+            std::fprintf(stderr, "  the voxel copy was made beside the input's layouts (%.1f s)%s; waited %.1f s more\n", copySeconds,
+                         overMemory.load() ? ", its layouts begun beside them and stopped (too much memory together)" : earlyBegun.load() ? ", its layouts begun beside them" : "",
+                         secondsSince(voxelFrom));
+        if (std::getenv("DNURBS_QUADREMESH_DEBUG") && earlyBegun.load())
+            std::fprintf(stderr, "  the copy's layouts waited %.1f s for memory before they were begun; with the input's still going the process grew by %zu MB at most (layouts may take %zu MB)\n",
+                         earlyWaited, mostTogether >> 20, mayTake >> 20);
+    } else {
+        if (S.phase) S.phase("voxel copy of the input");
+        v = voxelRemesh({&in}, vs, progress ? [&progress](double f) { return progress(0.6 + 0.1 * f); } : std::function<bool(double)>());
+        spent.push_back({"voxel copy of the input (" + std::to_string(v.ok ? v.mesh.m_F.Count() : 0) + " faces)", secondsSince(voxelFrom), {}});
+    }
+    QuadRemeshResult q;
+    if (v.ok) {
+        if (earlyBegun.load() && !(!early.ok && early.why == "Cancelled.")) {
+            q = std::move(early);
+            if (!q.timings.empty()) q.timings.front().what += ", begun beside the input's layouts";
+        } else {
+            if (S.phase && !saidOnCopy) S.phase(onCopy);
+            q = bestLayout(v.mesh, S, progress, 0.7, 1, base, "the voxel copy");
+        }
+        spent.insert(spent.end(), q.timings.begin(), q.timings.end());
+    }
+    // The voxel copy's layout is measured against the input too (its folds, its shape).
+    int qFaults = 0;
+    const bool qSound = q.ok && sound(q, in, S, &qFaults);
+    // Which of the two goes back: the input's own layout `first` (with its faults), or the voxel copy's (`clean`: as a
+    // sound layout of one clean closed surface).
+    auto chosen = [&](QuadRemeshResult& first, int firstFaults, bool& clean) -> QuadRemeshResult* {
+        clean = false;
+        if (!q.ok) return &first;
+        if (!qSound) {
+            bool copys = qFaults < firstFaults;
+            // 2026-12-24: with as many faults as the first, the voxel copy's is still the better when it has fewer poles
+            // and is no further from the input at its worst place (the bust of 174,574 faces: 328 poles against 649, 1.3
+            // quads off against 2.9). Before the grid was solved directly the first had more faults there, so this was
+            // the layout kept anyway.
+            if (qFaults == firstFaults && !std::getenv("DNURBS_QUADREMESH_GLOBALONLY")) {
+                const ShapeRef ref = shapeRef(in, S);
+                const ShapeFit fr = shapeFit(ref, first), fq = shapeFit(ref, q);
+                const QuadMeshQuality mr = quadMeshQuality(first.pts, first.faces), mq = quadMeshQuality(q.pts, q.faces);
+                copys = mq.poles < mr.poles && fq.devMax <= fr.devMax && mq.closedManifold() >= mr.closedManifold() &&
+                        mq.triangles + mq.others <= mr.triangles + mr.others;
+                if (std::getenv("DNURBS_QUADREMESH_DEBUG"))
+                    std::fprintf(stderr, "  as many faults (%d): the voxel copy's %d poles, deviation max %.4g, the first's %d, %.4g: %s\n", qFaults, mq.poles, fq.devMax,
+                                 mr.poles, fr.devMax, copys ? "the voxel copy's kept" : "the first kept");
+            }
+            return copys ? &q : &first;
+        }
+        // Card 39T4: the voxel copy's layout, sound but clearly further from the input than the first (thin bars lost in
+        // the voxels), is not taken: the first, with its folds, keeps the shape (it still makes a SubD).
+        if (const char* e = std::getenv("DNURBS_QUADREMESH_SHAPEPICK"); !(e && std::string(e) == "0")) {
+            const ShapeRef ref = shapeRef(in, S);
+            const ShapeFit fr = shapeFit(ref, first), fq = shapeFit(ref, q);
+            if (std::getenv("DNURBS_QUADREMESH_DEBUG"))
+                std::fprintf(stderr, "  voxel copy's layout: deviation max %.4g against the first's %.4g\n", fq.devMax, fr.devMax);
+            if (fq.devMax > 0.5 * ref.quad && fq.devMax > 1.5 * fr.devMax) return &first;
+        }
+        clean = true;
+        return &q;
+    };
+    bool clean = false;
+    QuadRemeshResult* kept = chosen(r, rFaults, clean);
+    // 2026-12-26: the input's own layout is the one to hand back, and the point-by-point layouts were left out on the
+    // input (above), so it was never compared with them. Unless it is a poor one anyway (they are not made to change one
+    // poor result for another: measured, 35 to 60 s more on a bust for that), the input is laid out again with them, and
+    // the choice made as it always was: a sound one goes back as it is, else it stands against the copy's again.
+    const bool copyStopped = !q.ok && q.why == "Cancelled.";  // (the user's Cancel: nothing more is begun)
+    if (kept == &r && r.pointByPointLeftOut && !copyStopped) {
+        judged(r);
+        // (DNURBS_QUADREMESH_AGAINALWAYS: for a poor one too, to check that what comes of it is what the way before gave.)
+        if (r.poor.empty() || std::getenv("DNURBS_QUADREMESH_AGAINALWAYS")) {
+            if (std::getenv("DNURBS_QUADREMESH_DEBUG"))
+                std::fprintf(stderr, "  the input's own layout is the one kept, and it was made without the point-by-point ones: the input is laid out again with them\n");
+            if (S.phase) S.phase("layouts on the input again, the point-by-point ones with them");
+            QuadRemeshResult again = bestLayout(in, S, progress, 0.7, 1, base, "the input, again");
+            spent.insert(spent.end(), again.timings.begin(), again.timings.end());
+            if (!again.ok && again.why == "Cancelled.") return timedOut(std::move(again));
+            if (again.ok) {
+                int faults = 0;
+                if (sound(again, in, S, &faults)) {
+                    if (progress) progress(1);
+                    return timedOut(std::move(again));
+                }
+                r = std::move(again);
+                rFaults = faults;
+                kept = chosen(r, rFaults, clean);
+            }
         }
     }
-    q.note = "The mesh folds through itself; it was remeshed from a voxel copy of it (as VoxelRemesh), so the result is one clean closed surface.";
-    return q;
+    if (progress) progress(1);
+    if (kept == &q && clean)
+        q.note = "The mesh folds through itself; it was remeshed from a voxel copy of it (as VoxelRemesh), so the result is one clean closed surface.";
+    return timedOut(std::move(*kept));
+}
+
+std::string quadRemeshTimeLine(const QuadRemeshResult& r)
+{
+    if (r.timings.empty()) return {};
+    auto secs = [](double x) {
+        char b[32];
+        std::snprintf(b, sizeof b, x >= 10 ? "%.0f s" : "%.1f s", x);
+        return std::string(b);
+    };
+    std::string out, group;
+    bool inGroup = false;
+    double all = 0;
+    for (const auto& t : r.timings) {
+        if (t.what == "all") {
+            all += t.seconds;
+            continue;
+        }
+        const bool layout = t.what.rfind("  ", 0) == 0;
+        if (!layout) {
+            if (inGroup) out += ")";
+            inGroup = false;
+            out += (out.empty() ? "" : "; ") + t.what + " " + secs(t.seconds);
+            continue;
+        }
+        out += std::string(inGroup ? "; " : " (") + t.what.substr(2) + " " + secs(t.seconds);
+        inGroup = true;
+        // The stages that count: a tenth of the layout or more, the longest first, three at most.
+        std::vector<std::pair<std::string, double>> st(t.stages);
+        std::sort(st.begin(), st.end(), [](const auto& x, const auto& y) { return x.second > y.second; });
+        std::string parts;
+        for (size_t i = 0; i < st.size() && i < 3; ++i)
+            if (st[i].second >= 0.1 * t.seconds && st[i].second >= 0.05) parts += (parts.empty() ? "" : ", ") + st[i].first + " " + secs(st[i].second);
+        if (!parts.empty()) out += ": " + parts;
+    }
+    if (inGroup) out += ")";
+    return "Time " + secs(all) + ": " + out + ".";
 }
 
 ON_Mesh quadRemeshMesh(const QuadRemeshResult& r)

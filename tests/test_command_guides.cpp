@@ -49,6 +49,7 @@
 #ifdef DNURBS_GUIDES_WITH_OCCT
 // Also built into dnurbs_occt_tests: there the OCCT operations are installed as the app does (src/main.cpp), and the
 // guides that need OCCT run too.
+#include "occt/OcctExchange.h"
 #include "occt/OcctFaceOps.h"
 #include "occt/OcctFillet.h"
 #include "occt/OcctMoveFace.h"
@@ -594,6 +595,7 @@ TEST(command_guides_2_examples_run)
         dn::occt::installDirectEdit();
         dn::occt::installFaceOps();
         dn::occt::installFeatureRemoval();
+        dn::occt::installCadExchange();
         return true;
     }();
     (void)installed;
@@ -700,12 +702,28 @@ TEST(modeling_guide_1_well_formed)
     }
     // Card 71G: export and live sync, the asset library, node graphs saved as tools.
     for (const auto& [topic, words] : std::vector<std::pair<const char*, std::vector<const char*>>>{
-             {"render_elsewhere", {"export op=live path=", "op=live_status", "USD Stage", "objects: N, triangles: N", "Read back with", "--files"}},
+             {"render_elsewhere", {"export op=live path=", "op=live_status", "USD Stage", "objects: N, triangles: N", "Read back with", "--files",
+                                   // Card USD-IN: a USD file read in.
+                                   "Import /whole/path/scene.usdz", "subdivisionScheme catmullClark", "scaled by 1000 into millimeters", "usd_material", "Not brought in: 1 x Camera",
+                                   "binary, read through", "DNURBS_USDCAT", "animation is not read", "Images not kept:", "material.Map and so on"}},
+             // Roadmap 15, item 2: a long command is seen computing and can be stopped.
+             {"sculpt_from_reference", {"get_state has 'computing'", "send_input key=Escape", "other calls are refused meanwhile"}},
+             // Card STEP-IGES: STEP and IGES to and from other CAD programs.
+             {"cad_files", {"export op=step path=", "op=iges", "schema=AP242", "it matches", "it differs", "Import /whole/path/part.step", "Level 1", "1 inch = 25.4 millimeters",
+                            "could not be brought in", "were not tried in testing"}},
+             // Card IFC: a building's elements to and from BIM programs.
+             {"ifc_files", {"Import /whole/path/house.ifc", "export op=ifc path=", "schema=IFC2X3", "'Level 1' > 'Wall'", "switched off", "ifc_class", "Pset_WallCommon.FireRating",
+                            "IfcBuildingElementProxy", "SetUserText ifc_class IfcColumn", "ArchLevel", "it matches", "it differs", "Not brought in: 3 x IfcAdvancedBrep",
+                            "1 meter = 1000 millimeters", "were not tried in testing"}},
              // Card THREE-RENDER: the render window's scenes.
              {"render_window", {"render_window op=set_scene code=", "sf.fitShadow", "three/addons/", "metres, Y up", "op=record path=/Users/me/", "sf.onFrame", "sf.material(match, material)", "op=material selection=selected", "op=materials", "transmission: 1", "anisotropy", "CanvasTexture", "sf.glassShadows = false", "user text material.Name", "Materials panel", "material=automatic", "texture=/Users/me/", "tile=[0.24, 0.12]", "op=environment path=", "sf.texture(path", "images not found", "Waterfront, Night", "sf.onRender", "op=play seconds=4", "sf.onKey((event, down)", "op=show action=add", "view=current", "render_window op=physics", "action=bake", "op=scene_geometry action=add", "sf.stage(obj)"}},
              {"assets", {"assets op=find query=", "assets op=place asset=builtin:tree-round", "lands on the slab's top", "on=<id>", "assets op=save", "one plan call"}},
              {"node_tools", {"nodes op=save_tool command=", "Pick from Model", "key=name value=Height", "run_command \"LiftBox Height=8 Size=Large\"",
-                             "adjust_last options=", "describe_command LiftBox", "kind=actions"}},
+                             "adjust_last options=", "describe_command LiftBox", "kind=actions",
+                             // Card TOOL-IF: any input as an option, what a tool reports, live results in its words.
+                             "nodes op=tool_inputs", "save_tool expose=[{\"node\": 7, \"port\": \"Factor\"", "\"9/3\"", "ranges={\"Height\": [0, 50]}",
+                             "refused, never clamped", "save_tool outputs=[", "Area = 5400; Count = 12.", "made_by.history.tool", "reports_before",
+                             "the last run's values"}},
              // Card 64D: from a score's structure to space, methods not recipes.
              {"music_space", {"read_music op=summary", "Relations before masses", "Which node for which intent", "music.map_form", "music.map_motif",
                               "A facade", "A plan sequence", "A pattern", "diagram source=music"}},
@@ -749,6 +767,7 @@ TEST(modeling_guide_2_examples_run)
         dn::occt::installDirectEdit();
         dn::occt::installFaceOps();
         dn::occt::installFeatureRemoval();
+        dn::occt::installCadExchange();
         return true;
     }();
     (void)installed;

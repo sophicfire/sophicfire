@@ -5,6 +5,8 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <optional>
 #include <type_traits>
 
@@ -1283,8 +1285,48 @@ void intersectFaces(const Face& A, const Face& B, double tol, std::vector<FaceCu
             // Where the new trace runs along one traced before, that part is the same curve again: keep
             // only the new runs (each with the point where it meets the old curve, so they join up).
             if (!traces.empty() && !fwd.closed) {
-                std::vector<bool> old(fwd.pts.size());
-                for (size_t i = 0; i < fwd.pts.size(); ++i) old[i] = known(fwd.pts[i], fwd.qs[i], runReach);
+                // 2026-12-26 (card HARD, 13_free_loft_between_sections): a point past the END of a traced part is not
+                // on it. A trace stops where the curve turns on a sudden (a surface's crease), and the next one comes up
+                // to the same place from the other side; its last points, within runReach (0.035 here) of the first
+                // one's end, were taken for traced and dropped, so the two pieces ended 0.036 apart and a level cut
+                // round a creased loft came in four pieces that did not join ("The cut must run from edge to edge").
+                // 1: on a traced part; 2: past a trace's end, within 2 tol of it (they meet there: that end is given);
+                // 0: new.
+                std::vector<int> old(fwd.pts.size());
+                std::vector<ON_3dPoint> endP(fwd.pts.size());
+                std::vector<Q> endQ(fwd.pts.size());
+                for (size_t k = 0; k < fwd.pts.size(); ++k) {
+                    const ON_3dPoint& p = fwd.pts[k];
+                    int found = 0;
+                    for (const Trace& t : traces) {
+                        // The nearest place of this trace (of its part on the same side of a closed surface's seam).
+                        const size_t n = t.pts.size();
+                        double nearest = ON_DBL_MAX;
+                        bool pastEnd = false;
+                        size_t end = 0;
+                        for (size_t i = 0; i + 1 < n; ++i) {
+                            bool sameSide = true;
+                            for (int j = 0; j < 4; ++j) sameSide = sameSide && std::abs(fwd.qs[k].p[j] - t.qs[i].p[j]) < 0.25 * span[j];
+                            if (!sameSide) continue;
+                            const ON_Line seg(t.pts[i], t.pts[i + 1]);
+                            double s = 0;
+                            if (!seg.ClosestPointTo(p, &s)) s = 0;
+                            const double d = p.DistanceTo(seg.PointAt(std::clamp(s, 0.0, 1.0)));
+                            if (d >= nearest) continue;
+                            nearest = d;
+                            const bool before = !t.closed && i == 0 && s < 0, after = !t.closed && i + 2 == n && s > 1;
+                            pastEnd = before || after;
+                            end = before ? 0 : n - 1;
+                        }
+                        if (pastEnd) {
+                            if (!found && nearest <= 2 * tol) found = 2, endP[k] = t.pts[end], endQ[k] = t.qs[end];
+                        } else if (nearest < runReach) {
+                            found = 1;
+                            break;
+                        }
+                    }
+                    old[k] = found;
+                }
                 std::vector<Trace> runs;
                 for (size_t i = 0; i < fwd.pts.size();) {
                     if (old[i]) {
@@ -1297,6 +1339,8 @@ void intersectFaces(const Face& A, const Face& B, double tol, std::vector<FaceCu
                     Trace r;
                     r.pts.assign(fwd.pts.begin() + long(lo), fwd.pts.begin() + long(hi));
                     r.qs.assign(fwd.qs.begin() + long(lo), fwd.qs.begin() + long(hi));
+                    if (lo < i && old[lo] == 2) r.pts.front() = endP[lo], r.qs.front() = endQ[lo];
+                    if (hi > j && old[j] == 2) r.pts.back() = endP[j], r.qs.back() = endQ[j];
                     if (r.pts.size() >= 2) runs.push_back(std::move(r));
                     i = j;
                 }

@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: MPL-2.0
 // Sculpting (docs/commands/sculpt.md, batch 18). See Sculpt.h for how it is put together. The brushes' formulas follow
 // the user's own DONG CLAY (its performStroke), written again in C++ for nets of meshes, SubDs and NURBS surfaces.
+#include "core/Picking.h"
 #include "core/Sculpt.h"
 
 #include <algorithm>
+#include <thread>
 #include <cctype>
 #include <cmath>
 #include <iterator>
@@ -15,6 +17,7 @@
 
 #include "core/ControlPoints.h"
 #include "core/Meshing.h"
+#include "core/PointsFromObjects.h"  // closestOnTriangle
 #include "core/SurfaceTools.h"
 
 namespace dn {
@@ -259,7 +262,8 @@ std::string lowered(std::string t)
 }
 
 const char* const kBrushNames[kSculptBrushCount] = {"Clay",   "Standard", "Inflate", "Crease",    "Flatten", "Move",
-                                                    "Smooth", "Pinch",    "SnakeHook", "Twist", "Mask"};
+                                                    "Smooth", "Pinch",    "SnakeHook", "Twist", "Mask",
+                                                    "Trim",   "Polish",   "Line",      "Planar"};
 const char* const kFalloffNames[5] = {"Brush", "Smooth", "Linear", "Sharp", "Flat"};
 
 template <class E, size_t N>
@@ -331,12 +335,28 @@ void resetBox(float lo[3], float hi[3])
     for (int a = 0; a < 3; ++a) lo[a] = 1e30f, hi[a] = -1e30f;
 }
 
-int buildNode(SculptBvh& t, const SculptNet& net, const std::vector<ON_3dPoint>& centre, int first, int count, int parent)
+// How many nodes the tree over `count` faces has. A stretch of faces is always cut exactly in half, so the answer hangs
+// on the count alone; `sizes` keeps each count met (no more than two a level).
+int bvhNodeCount(int count, std::unordered_map<int, int>& sizes)
 {
-    const int me = int(t.nodes.size());
-    t.nodes.push_back({});
-    t.nodes.back().parent = parent;
-    resetBox(t.nodes.back().lo, t.nodes.back().hi);
+    if (count <= 4) return 1;
+    if (auto it = sizes.find(count); it != sizes.end()) return it->second;
+    const int half = count / 2;
+    const int n = 1 + bvhNodeCount(half, sizes) + bvhNodeCount(count - half, sizes);
+    sizes[count] = n;
+    return n;
+}
+
+// Node `me` and all below it. Roadmap 15 (entering Sculpt on millions of faces): the nodes are in a vector sized
+// beforehand, a node's left child right after it and its right child after the whole left tree (the numbering they had
+// when each was appended as it was made), so the two halves share nothing and the top `threads` levels build theirs on
+// a thread each. The tree is the same node for node: each half's faces are sorted among themselves as before.
+int buildNode(SculptBvh& t, const SculptNet& net, const std::vector<ON_3dPoint>& centre, int first, int count, int parent, int me,
+              const std::unordered_map<int, int>& sizes, int threads)
+{
+    t.nodes[size_t(me)] = {};
+    t.nodes[size_t(me)].parent = parent;
+    resetBox(t.nodes[size_t(me)].lo, t.nodes[size_t(me)].hi);
     if (count <= 4) {
         SculptBvh::Node& n = t.nodes[size_t(me)];
         for (int k = first; k < first + count; ++k) faceBox(net, t.order[size_t(k)], n.lo, n.hi);
@@ -352,8 +372,15 @@ int buildNode(SculptBvh& t, const SculptNet& net, const std::vector<ON_3dPoint>&
     const int half = count / 2;
     std::nth_element(t.order.begin() + first, t.order.begin() + first + half, t.order.begin() + first + count,
                      [&](int a, int b) { return centre[size_t(a)][axis] < centre[size_t(b)][axis]; });
-    const int l = buildNode(t, net, centre, first, half, me);
-    const int r = buildNode(t, net, centre, first + half, count - half, me);
+    const int l = me + 1, r = l + (half <= 4 ? 1 : sizes.at(half));
+    if (threads > 0 && count > 100000) {
+        std::thread other([&] { buildNode(t, net, centre, first, half, me, l, sizes, threads - 1); });
+        buildNode(t, net, centre, first + half, count - half, me, r, sizes, threads - 1);
+        other.join();
+    } else {
+        buildNode(t, net, centre, first, half, me, l, sizes, 0);
+        buildNode(t, net, centre, first + half, count - half, me, r, sizes, 0);
+    }
     SculptBvh::Node& n = t.nodes[size_t(me)];
     n.left = l;
     n.right = r;
@@ -385,8 +412,9 @@ std::shared_ptr<SculptBvh> buildBvh(const SculptNet& net)
             if (p >= 0) c += ON_3dVector(net.S[size_t(p)]), ++n;
         centre[size_t(f)] = ON_3dPoint(c / std::max(1, n));
     }
-    t->nodes.reserve(size_t(nf) + 8);  // (fewer than nf: leaves of 3 or 4 faces, and the nodes above them)
-    buildNode(*t, net, centre, 0, nf, -1);
+    std::unordered_map<int, int> sizes;
+    t->nodes.resize(size_t(bvhNodeCount(nf, sizes)));
+    buildNode(*t, net, centre, 0, nf, -1, 0, sizes, 2);  // two levels of halves: four threads at the most
     return t;
 }
 
@@ -580,10 +608,31 @@ bool readMesh(const ON_Mesh& m, SculptNet& net)
     std::iota(order.begin(), order.end(), 0);
     std::vector<ON_3dPoint> X(static_cast<size_t>(nv));
     for (int i = 0; i < nv; ++i) X[size_t(i)] = meshVertex(m, i);
-    std::sort(order.begin(), order.end(), [&](int a, int b) {
+    const auto before = [&](int a, int b) {
         const ON_3dPoint &p = X[size_t(a)], &q = X[size_t(b)];
         return p.x != q.x ? p.x < q.x : p.y != q.y ? p.y < q.y : p.z != q.z ? p.z < q.z : a < b;
-    });
+    };
+    if (nv > 400000) {
+        // Roadmap 15: four quarters sorted on a thread each, then merged. No two vertices are equal in this order (the
+        // index decides), so there is one sorted order and this is it.
+        const auto b0 = order.begin();
+        const std::ptrdiff_t q = std::ptrdiff_t(order.size() / 4);
+        {
+            std::thread t1([&] { std::sort(b0, b0 + q, before); });
+            std::thread t2([&] { std::sort(b0 + q, b0 + 2 * q, before); });
+            std::thread t3([&] { std::sort(b0 + 2 * q, b0 + 3 * q, before); });
+            std::sort(b0 + 3 * q, order.end(), before);
+            t1.join(), t2.join(), t3.join();
+        }
+        {
+            std::thread t1([&] { std::inplace_merge(b0, b0 + q, b0 + 2 * q, before); });
+            std::inplace_merge(b0 + 2 * q, b0 + 3 * q, order.end(), before);
+            t1.join();
+        }
+        std::inplace_merge(b0, b0 + 2 * q, order.end(), before);
+    } else {
+        std::sort(order.begin(), order.end(), before);
+    }
     net.vertexPoint.assign(size_t(nv), -1);
     std::vector<int> first;  // each point's first vertex
     for (size_t k = 0; k < order.size(); ++k) {
@@ -715,7 +764,7 @@ bool readBrep(const ON_Brep& b, SculptNet& net)
 
 }  // namespace
 
-std::optional<SculptNet> sculptNetOf(const ON_Geometry& g)
+std::optional<SculptNet> sculptNetOf(const ON_Geometry& g, bool withTree)
 {
     SculptNet net;
     bool ok = false;
@@ -726,8 +775,13 @@ std::optional<SculptNet> sculptNetOf(const ON_Geometry& g)
     buildAdjacency(net);
     computeAllNormals(net);
     net.size = boxSize(net.S);
-    net.bvh = buildBvh(net);
+    if (withTree) net.bvh = buildBvh(net);
     return net;
+}
+
+void sculptBuildTree(SculptNet& net)
+{
+    net.bvh = buildBvh(net);
 }
 
 // ---------------------------------------------------------------- refresh, refit, queries
@@ -916,6 +970,79 @@ std::vector<int> sculptPointsNear(const SculptNet& net, const ON_3dPoint& c, dou
     return out;
 }
 
+std::optional<SculptNearest> sculptClosest(const SculptNet& net, const ON_3dPoint& p)
+{
+    if (!net.bvh || (net.bvh->nodes.empty() && net.bvh->extra.empty())) return std::nullopt;
+    const SculptBvh& t = *net.bvh;
+    double best = 1e300;
+    SculptNearest out;
+    auto face = [&](int f) {
+        const auto& F = net.faces[size_t(f)];
+        if (F[0] < 0) return;  // dead (dynamic topology)
+        auto test = [&](int a, int b, int c) {
+            const ON_3dPoint q = closestOnTriangle(p, net.S[size_t(a)], net.S[size_t(b)], net.S[size_t(c)]);
+            const double d2 = q.DistanceToSquared(p);
+            if (d2 >= best) return;
+            best = d2;
+            out.point = q;
+            out.face = f;
+            out.corner = {a, b, c};
+        };
+        test(F[0], F[1], F[2]);
+        if (F[3] >= 0 && F[3] != F[2]) test(F[0], F[2], F[3]);
+    };
+    for (int f : t.extra) face(f);
+    std::vector<int> stack;
+    if (!t.nodes.empty()) stack.push_back(0);
+    while (!stack.empty()) {
+        const int k = stack.back();
+        stack.pop_back();
+        const SculptBvh::Node& n = t.nodes[size_t(k)];
+        // (A little slack: the boxes are in floats.)
+        if (boxDistance2(n, p) > best * (1 + 1e-6) + 1e-12) continue;
+        if (n.left >= 0) {
+            // The nearer child last, so it is looked at first.
+            const double dl = boxDistance2(t.nodes[size_t(n.left)], p), dr = boxDistance2(t.nodes[size_t(n.right)], p);
+            stack.push_back(dl < dr ? n.right : n.left);
+            stack.push_back(dl < dr ? n.left : n.right);
+            continue;
+        }
+        for (int q = n.first; q < n.first + n.count; ++q) face(t.order[size_t(q)]);
+    }
+    if (out.face < 0) return std::nullopt;
+    out.distance = std::sqrt(best);
+    // Its weights on the triangle's corners (by areas; a triangle of no area: all on the nearest corner).
+    const ON_3dPoint &A = net.S[size_t(out.corner[0])], &B = net.S[size_t(out.corner[1])], &C = net.S[size_t(out.corner[2])];
+    const ON_3dVector n = ON_CrossProduct(B - A, C - A);
+    const double area2 = n * n;
+    if (area2 > 1e-300) {
+        out.weight[1] = ON_CrossProduct(out.point - A, C - A) * n / area2;
+        out.weight[2] = ON_CrossProduct(B - A, out.point - A) * n / area2;
+        out.weight[1] = std::clamp(out.weight[1], 0.0, 1.0);
+        out.weight[2] = std::clamp(out.weight[2], 0.0, 1.0 - out.weight[1]);
+        out.weight[0] = 1 - out.weight[1] - out.weight[2];
+    } else {
+        int nearest = 0;
+        for (int k = 1; k < 3; ++k)
+            if (net.S[size_t(out.corner[size_t(k)])].DistanceToSquared(p) < net.S[size_t(out.corner[size_t(nearest)])].DistanceToSquared(p)) nearest = k;
+        out.weight[size_t(nearest)] = 1;
+    }
+    ON_3dVector fn = net.faceN[size_t(out.face)];
+    if (!fn.Unitize()) {
+        fn = net.N[size_t(out.corner[0])] * out.weight[0] + net.N[size_t(out.corner[1])] * out.weight[1] + net.N[size_t(out.corner[2])] * out.weight[2];
+        if (!fn.Unitize()) fn = ON_3dVector::ZAxis;
+    }
+    out.normal = fn;
+    return out;
+}
+
+SculptNet sculptCopy(const SculptNet& net)
+{
+    SculptNet out = net;
+    if (net.bvh) out.bvh = std::make_shared<SculptBvh>(*net.bvh);
+    return out;
+}
+
 // ---------------------------------------------------------------- dabs
 
 namespace {
@@ -943,12 +1070,131 @@ double shaped(double t, SculptFalloff f, double power)
 
 }  // namespace
 
+double sculptFalloffValue(double t, SculptFalloff f, double power) { return shaped(std::clamp(t, 0.0, 1.0), f, power); }
+
+bool sculptRegionPlane(const SculptNet& net, const ON_3dPoint& centre, double radius, ON_3dPoint& at, ON_3dVector& normal)
+{
+    const auto idx = sculptPointsNear(net, centre, radius);
+    if (idx.empty()) return false;
+    ON_3dVector n(0, 0, 0), mid(0, 0, 0);
+    for (int i : idx) n += net.N[size_t(i)], mid += ON_3dVector(net.S[size_t(i)]);
+    if (!n.Unitize()) return false;
+    at = ON_3dPoint(mid / double(idx.size()));
+    normal = n;
+    return true;
+}
+
+bool sculptPolishPlane(const SculptNet& net, const std::vector<ON_3dPoint>& centres, double radius, double degrees, const ON_3dVector* given,
+                       ON_3dPoint& at, ON_3dVector& normal, double* spread)
+{
+    std::vector<int> idx;
+    {
+        std::vector<char> seen(net.P.size(), 0);
+        for (const auto& c : centres)
+            for (int i : sculptPointsNear(net, c, radius))
+                if (!seen[size_t(i)]) seen[size_t(i)] = 1, idx.push_back(i);
+    }
+    if (idx.empty()) return false;
+    ON_3dVector n0 = ON_3dVector::ZeroVector;
+    if (given) n0 = *given;
+    else {
+        for (const auto& c : centres)
+            for (int i : sculptPointsNear(net, c, 0.5 * radius)) n0 += net.N[size_t(i)];
+        if (n0.IsZero())
+            for (int i : idx) n0 += net.N[size_t(i)];
+    }
+    if (!n0.Unitize()) return false;
+    const double angle = std::clamp(degrees, 1.0, 89.0) * ON_PI / 180.0;
+    const double cosMove = std::cos(angle), cosFit = std::cos(std::min(angle, 15.0 * ON_PI / 180.0));
+    std::vector<int> fit, all;
+    for (int i : idx) {
+        const double cs = net.N[size_t(i)] * n0;
+        if (cs >= cosMove) all.push_back(i);
+        if (cs >= cosFit) fit.push_back(i);
+    }
+    if (fit.size() < 6) fit = all;
+    if (fit.empty()) return false;
+    ON_3dVector mean(0, 0, 0);
+    for (int i : fit) mean += ON_3dVector(net.S[size_t(i)]);
+    mean /= double(fit.size());
+    at = ON_3dPoint(mean);
+    normal = n0;
+    if (!given && fit.size() >= 3) {
+        double xx = 0, yy = 0, zz = 0, xy = 0, yz = 0, xz = 0;
+        for (int i : fit) {
+            const ON_3dVector v = ON_3dVector(net.S[size_t(i)]) - mean;
+            xx += v.x * v.x, yy += v.y * v.y, zz += v.z * v.z, xy += v.x * v.y, yz += v.y * v.z, xz += v.x * v.z;
+        }
+        double e1 = 0, e2 = 0, e3 = 0;
+        ON_3dVector E1, E2, E3;
+        if (ON_Sym3x3EigenSolver(xx, yy, zz, xy, yz, xz, &e1, E1, &e2, E2, &e3, E3)) {
+            ON_3dVector least = std::abs(e1) <= std::abs(e2) && std::abs(e1) <= std::abs(e3) ? E1 : std::abs(e2) <= std::abs(e3) ? E2 : E3;
+            // The flattest direction, when it is the face's own (a strip of points in a line fits any plane round it).
+            if (least.Unitize() && std::abs(least * n0) >= cosMove) normal = least * n0 < 0 ? -least : least;
+        }
+    }
+    if (spread) {
+        *spread = 0;
+        for (int i : all) *spread = std::max(*spread, std::abs((net.S[size_t(i)] - at) * normal));
+    }
+    return true;
+}
+
+namespace {
+
+// Card SCULPT-AI-H, the Line brush: a V groove. The radius is its half width, and a point at the distance x across from
+// the brush's middle is to lie depth x (1 - x / radius) below where the surface was when the stroke began, along the
+// normal it had there. A point is only ever taken deeper, never back: the dabs along a stroke leave the groove their
+// cones have in common, with a sharp bottom under the stroke's line and sharp rims half a width either side, however
+// the dabs overlap. Inverted (or a negative depth): a ridge of the same section.
+void lineDab(const SculptNet& net, const SculptSettings& s, bool invert, const SculptDab& dab, SculptStep& step, std::vector<int>& slot)
+{
+    const double r = s.radius;
+    const double st = std::clamp(s.strength, 0.0, kSculptMaxStrength);
+    double depth = dab.lineDepth != 0 ? dab.lineDepth : r * st / 50.0;
+    if (invert) depth = -depth;
+    if (depth == 0) return;
+    // The points as they are now lie up to the depth below where they were: the reach is taken that much wider.
+    const auto idx = sculptPointsNear(net, dab.centre, std::sqrt(r * r + depth * depth) * 1.001);
+    if (idx.empty()) return;
+    if (slot.size() != net.P.size()) slot.assign(net.P.size(), -1);
+    for (int i : idx) {
+        const size_t u = size_t(i);
+        const double free = 1 - std::clamp(double(net.mask[u]), 0.0, 1.0);
+        if (free <= 0) continue;
+        const ON_3dPoint& S = net.S[u];
+        const ON_3dPoint B = dab.base && u < dab.base->size() ? (*dab.base)[u] : S;
+        ON_3dVector bn = dab.baseN && u < dab.baseN->size() ? (*dab.baseN)[u] : net.N[u];
+        if (!bn.Unitize()) continue;
+        const ON_3dVector off = B - dab.centre;
+        const double x = (off - bn * (off * bn)).Length();  // across, whatever depth the brush's middle is at
+        if (x >= r) continue;
+        const double want = depth * (1 - x / r) * free;  // below where it was
+        const double now = (B - S) * bn;
+        if (depth > 0 ? want <= now : want >= now) continue;
+        const ON_3dVector d = bn * (now - want);
+        int& k = slot[u];
+        if (k < 0) {
+            k = int(step.points.size());
+            step.points.push_back(i);
+            step.delta.push_back(d);
+            step.maskDelta.push_back(0.f);
+        } else if (d.LengthSquared() > step.delta[size_t(k)].LengthSquared()) step.delta[size_t(k)] = d;  // two copies: the deeper, not both
+    }
+}
+
+}  // namespace
+
 void sculptDab(const SculptNet& net, const SculptSettings& s, SculptBrush brush, bool invert, const SculptDab& dab,
                SculptStep& step, std::vector<int>& slot)
 {
     const double r = s.radius;
     if (!(r > 0)) return;
     const ON_3dPoint c = dab.centre;
+    if (brush == SculptBrush::Line) {
+        lineDab(net, s, invert, dab, step, slot);
+        return;
+    }
     const auto idx = sculptPointsNear(net, c, r);
     if (idx.empty()) return;
     if (slot.size() != net.P.size()) slot.assign(net.P.size(), -1);
@@ -986,7 +1232,38 @@ void sculptDab(const SculptNet& net, const SculptSettings& s, SculptBrush brush,
         step.delta[size_t(k)] += d;
         step.maskDelta[size_t(k)] += m;
     };
+    // Card SCULPT-AI-H: the brushes that work against a plane. They go all the way at once (strength 50 and over; less:
+    // that share), and across the whole brush unless a falloff is chosen: a cut that fades out is not a flat face.
+    const bool planeBrush = brush == SculptBrush::Trim || brush == SculptBrush::Planar || brush == SculptBrush::Polish;
+    ON_3dPoint planeAt = plane;
+    ON_3dVector planeN = n;
+    const double planeRate = std::min(1.0, st / 50.0);
+    std::vector<char> member;  // Polish: the points of the face being polished (by idx's order)
+    const double polishCos = std::cos(std::clamp(s.polishAngle, 1.0, 89.0) * ON_PI / 180.0);
+    if (brush == SculptBrush::Trim || brush == SculptBrush::Planar) {
+        if (dab.hasPlane) planeAt = dab.planeAt, planeN = dab.planeNormal;
+        else if (brush == SculptBrush::Trim) planeAt = plane - n * (sign * h);
+    } else if (brush == SculptBrush::Polish) {
+        // The face under the brush: its plane (the stroke's, or the one that fits it here) and its points, those whose
+        // normals are near the plane's.
+        if (dab.hasPlane) planeAt = dab.planeAt, planeN = dab.planeNormal;
+        else if (!sculptPolishPlane(net, {c}, r, s.polishAngle, dab.hasNormal ? &dab.planeNormal : nullptr, planeAt, planeN)) return;
+        // (A point is of the face when its normal is near the plane's, or when one of the faces it is a corner of lies
+        // that way: the points along the face's border with another face belong to both.)
+        member.assign(idx.size(), 0);
+        for (size_t k = 0; k < idx.size(); ++k) {
+            const size_t u = size_t(idx[k]);
+            bool in = net.N[u] * planeN >= polishCos;
+            for (int j = net.faceStart[u]; j < net.faceEnd[u] && !in; ++j) {
+                const ON_3dVector& fn = net.faceN[size_t(net.faceOf[size_t(j)])];
+                in = fn * planeN >= polishCos * fn.Length() && fn.LengthSquared() > 0;
+            }
+            member[k] = in ? 1 : 0;
+        }
+    }
+    size_t at = 0;
     for (int i : idx) {
+        const size_t order = at++;
         const ON_3dPoint& S = net.S[size_t(i)];
         const double t = 1 - S.DistanceTo(c) / r;
         if (t <= 0) continue;
@@ -998,6 +1275,40 @@ void sculptDab(const SculptNet& net, const SculptSettings& s, SculptBrush brush,
         const double free = 1 - std::clamp(double(net.mask[size_t(i)]), 0.0, 1.0);
         if (free <= 0) continue;
         ON_3dVector d(0, 0, 0);
+        if (planeBrush) {
+            const double above = (S - planeAt) * planeN;  // over the plane: positive
+            const double w = planeRate * (s.falloff == SculptFalloff::Brush ? 1.0 : shaped(t, s.falloff, 0));
+            bool moves = true;
+            if (brush == SculptBrush::Trim) moves = invert ? above < 0 : above > 0;  // inverted it fills: what lies below is raised
+            else if (brush == SculptBrush::Polish) moves = member[order] || above > 0;
+            if (!moves || above == 0) continue;
+            ON_3dVector go = planeN * -above;
+            if (brush == SculptBrush::Polish) {
+                // Polish keeps edges: a point that also belongs to another face (one of the polished face's points with
+                // neighbours that are not; or a point of another face that stands above the plane) slides along that
+                // other face onto the plane, not straight down, so it stays on both and the two meet in a line.
+                ON_3dVector other(0, 0, 0);
+                if (member[order]) {
+                    // The other face: the faces round the point that do not lie the plane's way (by their areas).
+                    for (int k = net.faceStart[size_t(i)]; k < net.faceEnd[size_t(i)]; ++k)
+                        if (const ON_3dVector& fn = net.faceN[size_t(net.faceOf[size_t(k)])]; fn * planeN < polishCos * fn.Length()) other += fn;
+                } else other = net.N[size_t(i)];
+                if (other.Unitize()) {
+                    const ON_3dVector along = planeN - other * (planeN * other);  // the way to the plane within the other face
+                    const double gain = along * planeN;
+                    if (gain > 0.15) {
+                        go = along * (-above / gain);
+                        // (Not past its neighbours: a point that slid further than half the way to the nearest of them
+                        // could fold a face over. What is left to go, the next dab takes.)
+                        double nearest = 1e300;
+                        for (int k = net.ringStart[size_t(i)]; k < net.ringEnd[size_t(i)]; ++k) nearest = std::min(nearest, S.DistanceTo(net.S[size_t(net.ring[size_t(k)])]));
+                        if (const double len = go.Length(); nearest < 1e300 && len > 0.5 * nearest) go = go * (0.5 * nearest / len);
+                    }
+                }
+            }
+            add(i, go * (w * free), 0.f);
+            continue;
+        }
         switch (brush) {
         case SculptBrush::Clay: {
             // Pushed out along the region's normal, with a little pressed towards its plane.
@@ -1046,7 +1357,11 @@ void sculptDab(const SculptNet& net, const SculptSettings& s, SculptBrush brush,
             d = (ON_3dPoint(avg) - net.P[size_t(i)]) * mix;
             break;
         }
-        case SculptBrush::Mask: break;
+        case SculptBrush::Mask:
+        case SculptBrush::Trim:
+        case SculptBrush::Polish:
+        case SculptBrush::Line:
+        case SculptBrush::Planar: break;
         }
         if (!d.IsZero()) add(i, d * free, 0.f);
     }
@@ -1101,6 +1416,8 @@ std::vector<SculptDab> sculptSymmetric(const SculptDab& dab, const SculptSetting
             d.centre = m * d.centre;
             d.drag = m * d.drag;
             d.mirrored = !d.mirrored;
+            if (d.hasPlane) d.planeAt = m * d.planeAt;
+            if (d.hasPlane || d.hasNormal) d.planeNormal = m * d.planeNormal;
             out.push_back(d);
         }
     }
@@ -1253,6 +1570,19 @@ void sculptUpdateMesh(ON_Mesh& out, const SculptNet& net, const std::vector<int>
         any = any || values[size_t(v)] > 0;
     }
     setSculptMask(out, any ? values : std::vector<float>{});
+}
+
+bool SculptLiveMesh::GetBBox(double* boxmin, double* boxmax, bool bGrowBox) const
+{
+    if (!m_liveBox.IsNotEmpty()) return ON_Mesh::GetBBox(boxmin, boxmax, bGrowBox);
+    ON_BoundingBox b = m_liveBox;
+    if (bGrowBox && boxmin && boxmax) {
+        const ON_BoundingBox given{ON_3dPoint(boxmin), ON_3dPoint(boxmax)};
+        if (given.IsNotEmpty()) b.Union(given);
+    }
+    if (boxmin) boxmin[0] = b.m_min.x, boxmin[1] = b.m_min.y, boxmin[2] = b.m_min.z;
+    if (boxmax) boxmax[0] = b.m_max.x, boxmax[1] = b.m_max.y, boxmax[2] = b.m_max.z;
+    return true;
 }
 
 std::unique_ptr<ON_Geometry> sculptRebuild(const ON_Geometry& g, const SculptNet& net, const std::vector<int>* moved)
@@ -1637,6 +1967,7 @@ struct TopoEdit {
         if (!n.Unitize()) n = net.N[size_t(a)];
         const int m = addPoint(0.5 * (net.P[size_t(a)] + net.P[size_t(b)]), n, 0.5f * (net.mask[size_t(a)] + net.mask[size_t(b)]));
         net.S[size_t(m)] = 0.5 * (net.S[size_t(a)] + net.S[size_t(b)]);
+        result.parents.push_back({a, b});
         for (int f : faces) {
             const auto F = net.faces[size_t(f)];
             for (int k = 0; k < 3; ++k) {
@@ -1650,6 +1981,38 @@ struct TopoEdit {
         }
         ++result.splits;
         return true;
+    }
+    // Longest side first (card SCULPT-AI-H). A side is cut only after any longer side of the two faces on it. Cut across
+    // its shorter sides again and again, a face whose longest side is never cut (it lies outside the brush, both ends
+    // out of reach) turns into a fan of slivers that never ends: its apex goes half way to one end, then half way to the
+    // other, for ever. Where the longer side cannot be cut, this one is left as it is.
+    bool splitLongestFirst(int a, int b, int depth)
+    {
+        for (int guard = 0; guard < 8; ++guard) {
+            if (!complete(a)) std::swap(a, b);
+            if (!complete(a)) return false;
+            auto faces = edgeFaces(a, b);
+            if (faces.empty()) return false;
+            bool quad = false;
+            for (int f : faces) quad = quad || cornerCount(net.faces[size_t(f)]) == 4;
+            if (quad) {
+                for (int f : faces) triangulate(f);
+                faces = edgeFaces(a, b);
+            }
+            int x = -1, y = -1;
+            double longest = len(a, b) * 1.0001;
+            for (int f : faces) {
+                const auto F = net.faces[size_t(f)];
+                for (int k = 0; k < 3; ++k) {
+                    const int u = F[size_t(k)], v = F[size_t((k + 1) % 3)];
+                    if ((u == a && v == b) || (u == b && v == a)) continue;
+                    if (const double d = len(u, v); d > longest) longest = d, x = u, y = v;
+                }
+            }
+            if (x < 0) return split(a, b);
+            if (depth <= 0 || !splitLongestFirst(x, y, depth - 1)) return false;
+        }
+        return false;
     }
     bool collapse(int a, int b)
     {
@@ -1874,7 +2237,7 @@ double sculptMeanEdgeLength(const SculptNet& net)
 }
 
 SculptTopoResult sculptDynamicTopology(SculptNet& net, const std::vector<ON_3dPoint>& centres, double radius, double detail,
-                                       const std::vector<int>* moved, int maxSplits)
+                                       const std::vector<int>* moved, int maxSplits, bool splitOnly)
 {
     SculptTopoResult none;
     none.firstNewPoint = int(net.P.size());
@@ -1943,7 +2306,7 @@ SculptTopoResult sculptDynamicTopology(SculptNet& net, const std::vector<ON_3dPo
             if (!(e.len(s.a, s.b) > e.above)) continue;
             const int a = e.complete(s.a) ? s.a : s.b, b = a == s.a ? s.b : s.a;
             if (!e.complete(a) || e.edgeFaces(a, b).empty()) continue;  // gone already
-            e.split(a, b);
+            e.splitLongestFirst(a, b, 6);
         }
         // New points under the brush join the core (one cut just outside it would otherwise start cutting outwards).
         for (int p = before; p < int(net.P.size()); ++p)
@@ -1954,7 +2317,7 @@ SculptTopoResult sculptDynamicTopology(SculptNet& net, const std::vector<ON_3dPo
                 }
     }
     // Collapses, shortest first.
-    {
+    if (!splitOnly) {
         auto todo = sides([&](double l) { return l < e.below; });
         std::sort(todo.begin(), todo.end(), [](const Edge& x, const Edge& y) { return x.length < y.length; });
         for (const auto& s : todo) {
@@ -1993,7 +2356,7 @@ SculptTopoResult sculptDynamicTopology(SculptNet& net, const std::vector<ON_3dPo
     // outline stay, and so do the points the brush itself moved in this move (they lead the pull: relaxed, they would be
     // drawn back along it and the pulled part would fall out of the brush). Without it the new faces come out as slivers
     // and a pulled horn as a thin folded blade.
-    {
+    if (!splitOnly) {
         std::vector<int> relax;
         std::vector<ON_3dVector> by;
         for (int i : pts) {
@@ -2066,6 +2429,109 @@ SculptTopoResult sculptDynamicTopology(SculptNet& net, const std::vector<ON_3dPo
     return e.result;
 }
 
+int sculptTriangulateAt(SculptNet& net, const std::vector<int>& points)
+{
+    if (net.kind != SculptNet::Kind::Mesh) return 0;
+    int cut = 0;
+    std::vector<char> seen(net.faces.size(), 0);
+    const size_t np = net.P.size();
+    for (int p : points) {
+        if (p < 0 || size_t(p) >= np) continue;
+        for (int k = net.faceStart[size_t(p)]; k < net.faceEnd[size_t(p)]; ++k) {
+            const int f = net.faceOf[size_t(k)];
+            if (seen[size_t(f)]) continue;
+            seen[size_t(f)] = 1;
+            const std::array<int, 4> F = net.faces[size_t(f)];
+            if (cornerCount(F) != 4) continue;
+            const bool first = net.S[size_t(F[0])].DistanceTo(net.S[size_t(F[2])]) <= net.S[size_t(F[1])].DistanceTo(net.S[size_t(F[3])]);
+            net.faces[size_t(f)] = first ? std::array<int, 4>{F[0], F[1], F[2], -1} : std::array<int, 4>{F[0], F[1], F[3], -1};
+            net.faces.push_back(first ? std::array<int, 4>{F[0], F[2], F[3], -1} : std::array<int, 4>{F[1], F[2], F[3], -1});
+            ++cut;
+        }
+    }
+    if (!cut) return 0;
+    buildAdjacency(net);
+    computeAllNormals(net);
+    if (net.bvh) net.bvh = buildBvh(net);
+    net.vertexPoint.resize(net.P.size());
+    std::iota(net.vertexPoint.begin(), net.vertexPoint.end(), 0);
+    net.vfStart.clear(), net.vf.clear();
+    return cut;
+}
+
+std::vector<int> sculptCutEdges(SculptNet& net, const std::vector<SculptEdgeCut>& cuts)
+{
+    std::vector<int> made(cuts.size(), -1);
+    if (net.kind != SculptNet::Kind::Mesh || cuts.empty()) return made;
+    auto key = [](int a, int b) {
+        if (a > b) std::swap(a, b);
+        return (static_cast<long long>(a) << 32) | static_cast<unsigned int>(b);
+    };
+    const int np = int(net.P.size());
+    std::unordered_map<long long, int> at;  // side -> its new point
+    std::vector<int> work;                  // faces that may have a cut side
+    std::vector<char> queued(net.faces.size(), 0);
+    for (size_t i = 0; i < cuts.size(); ++i) {
+        const SculptEdgeCut& c = cuts[i];
+        if (c.a < 0 || c.b < 0 || c.a >= np || c.b >= np || c.a == c.b || !(c.t > 0 && c.t < 1)) continue;
+        if (auto it = at.find(key(c.a, c.b)); it != at.end()) {
+            made[i] = it->second;
+            continue;
+        }
+        const size_t a = size_t(c.a), b = size_t(c.b);
+        std::vector<int> on;
+        for (int k = net.faceStart[a]; k < net.faceEnd[a]; ++k) {
+            const int f = net.faceOf[size_t(k)];
+            if (TopoEdit::hasEdge(net.faces[size_t(f)], c.a, c.b)) on.push_back(f);
+        }
+        if (on.empty()) continue;
+        const int m = int(net.P.size());
+        net.P.push_back(net.P[a] + (net.P[b] - net.P[a]) * c.t);
+        net.S.push_back(net.S[a] + (net.S[b] - net.S[a]) * c.t);
+        ON_3dVector n = net.N[a] * (1 - c.t) + net.N[b] * c.t;
+        if (!n.Unitize()) n = net.N[a];
+        net.N.push_back(n);
+        net.mask.push_back(float(net.mask[a] * (1 - c.t) + net.mask[b] * c.t));
+        at[key(c.a, c.b)] = m;
+        made[i] = m;
+        for (int f : on)
+            if (!queued[size_t(f)]) queued[size_t(f)] = 1, work.push_back(f);
+    }
+    if (at.empty()) return made;
+    auto add = [&](const std::array<int, 4>& q) {
+        net.faces.push_back(q);
+        work.push_back(int(net.faces.size()) - 1);
+    };
+    while (!work.empty()) {
+        const int f = work.back();
+        work.pop_back();
+        const std::array<int, 4> F = net.faces[size_t(f)];
+        const int n = cornerCount(F);
+        int side = -1, m = -1;
+        for (int k = 0; k < n && side < 0; ++k)
+            if (auto it = at.find(key(F[size_t(k)], F[size_t((k + 1) % n)])); it != at.end()) side = k, m = it->second;
+        if (side < 0) continue;
+        if (n == 4) {  // across its shorter diagonal first
+            const bool first = net.S[size_t(F[0])].DistanceTo(net.S[size_t(F[2])]) <= net.S[size_t(F[1])].DistanceTo(net.S[size_t(F[3])]);
+            net.faces[size_t(f)] = first ? std::array<int, 4>{F[0], F[1], F[2], -1} : std::array<int, 4>{F[0], F[1], F[3], -1};
+            work.push_back(f);
+            add(first ? std::array<int, 4>{F[0], F[2], F[3], -1} : std::array<int, 4>{F[1], F[2], F[3], -1});
+            continue;
+        }
+        const int u = F[size_t(side)], v = F[size_t((side + 1) % 3)], w = F[size_t((side + 2) % 3)];
+        net.faces[size_t(f)] = {u, m, w, -1};
+        work.push_back(f);
+        add({m, v, w, -1});
+    }
+    buildAdjacency(net);
+    computeAllNormals(net);
+    if (net.bvh) net.bvh = buildBvh(net);
+    net.vertexPoint.resize(net.P.size());
+    std::iota(net.vertexPoint.begin(), net.vertexPoint.end(), 0);
+    net.vfStart.clear(), net.vf.clear();
+    return made;
+}
+
 std::unique_ptr<ON_Mesh> sculptMeshFromNet(const SculptNet& net, bool compact, bool doublePrecision)
 {
     auto m = std::make_unique<ON_Mesh>();
@@ -2108,15 +2574,20 @@ std::unique_ptr<ON_Mesh> sculptMeshFromNet(const SculptNet& net, bool compact, b
 
 namespace {
 
-std::unique_ptr<ON_Geometry> subdivideMeshPatch(const ON_Mesh& m, const ON_3dPoint& centre, double radius, double edgeLength,
-                                                int& added)
+bool nearAny(const ON_3dPoint& p, const std::vector<ON_3dPoint>& centres, double r2)
+{
+    return std::any_of(centres.begin(), centres.end(), [&](const ON_3dPoint& c) { return p.DistanceToSquared(c) <= r2; });
+}
+
+std::unique_ptr<ON_Geometry> subdivideMeshPatch(const ON_Mesh& m, const std::vector<ON_3dPoint>& centres, double radius,
+                                                double edgeLength, int& added)
 {
     auto net = sculptNetOf(m);
     if (!net) return nullptr;
     const auto mask = sculptMask(m);
     const int nv = m.VertexCount();
     const double r2 = radius * radius, e2 = edgeLength * edgeLength;
-    auto within = [&](int v) { return meshVertex(m, v).DistanceToSquared(centre) <= r2; };
+    auto within = [&](int v) { return nearAny(meshVertex(m, v), centres, r2); };
     auto pointKey = [&](int a, int b) {
         int pa = net->vertexPoint[size_t(a)], pb = net->vertexPoint[size_t(b)];
         if (pa > pb) std::swap(pa, pb);
@@ -2250,7 +2721,7 @@ std::unique_ptr<ON_Geometry> subdivideMeshPatch(const ON_Mesh& m, const ON_3dPoi
     return out;
 }
 
-std::unique_ptr<ON_Geometry> subdivideSubDPatch(const ON_SubD& s, const ON_3dPoint& centre, double radius, int& added)
+std::unique_ptr<ON_Geometry> subdivideSubDPatch(const ON_SubD& s, const std::vector<ON_3dPoint>& centres, double radius, int& added)
 {
     auto out = std::make_unique<ON_SubD>(s);
     const double r2 = radius * radius;
@@ -2259,7 +2730,7 @@ std::unique_ptr<ON_Geometry> subdivideSubDPatch(const ON_SubD& s, const ON_3dPoi
     for (const ON_SubDFace* f = fit.FirstFace(); f; f = fit.NextFace()) {
         bool in = false;
         for (unsigned k = 0; k < f->EdgeCount() && !in; ++k)
-            if (const ON_SubDVertex* v = f->Vertex(k)) in = v->SurfacePoint().DistanceToSquared(centre) <= r2;
+            if (const ON_SubDVertex* v = f->Vertex(k)) in = nearAny(v->SurfacePoint(), centres, r2);
         if (in) faces.Append(f);
     }
     if (faces.Count() == 0) return nullptr;
@@ -2288,22 +2759,75 @@ std::unique_ptr<ON_Geometry> subdivideSubDPatch(const ON_SubD& s, const ON_3dPoi
 
 }  // namespace
 
-std::unique_ptr<ON_Geometry> sculptSubdividePatch(const ON_Geometry& g, const ON_3dPoint& centre, double radius, double edgeLength,
-                                                  int& added, std::string& why)
+std::unique_ptr<ON_Geometry> sculptSubdividePatch(const ON_Geometry& g, const std::vector<ON_3dPoint>& centres, double radius,
+                                                  double edgeLength, int& added, std::string& why)
 {
     added = 0;
     if (const auto* m = ON_Mesh::Cast(&g)) {
-        auto out = subdivideMeshPatch(*m, centre, radius, edgeLength > 0 ? edgeLength : radius / 6, added);
+        auto out = subdivideMeshPatch(*m, centres, radius, edgeLength > 0 ? edgeLength : radius / 6, added);
         if (!out) why = "No edges there are longer than the edge length.";
         return out;
     }
     if (const auto* s = ON_SubD::Cast(&g)) {
-        auto out = subdivideSubDPatch(*s, centre, radius, added);
+        auto out = subdivideSubDPatch(*s, centres, radius, added);
         if (!out) why = "No SubD faces there.";
         return out;
     }
     why = "Only meshes and SubDs are subdivided in patches (use InsertKnot or Rebuild on surfaces).";
     return nullptr;
+}
+
+// ---------------------------------------------------------------- live edges
+
+int SculptLiveEdges::update(const SculptNet& net, const std::vector<int>& moved)
+{
+    const size_t np = net.P.size();
+    std::vector<char> dirty(size_t(kSide * kSide * kSide), 0);
+    // The lists made afresh (compacted): their places say nothing about what changed.
+    if (m_pieceOf.empty() || np < m_pieceOf.size() || net.ring.size() < m_ringSize) {
+        m_box = ON_BoundingBox();
+        for (const auto& p : net.P) m_box.Set(p, m_box.IsValid());
+        m_pieceOf.clear(), m_ringAt.clear();
+        m_points.assign(dirty.size(), {});
+        m_lines.assign(dirty.size(), nullptr);
+        std::fill(dirty.begin(), dirty.end(), 1);
+    }
+    // A point keeps its piece wherever it is moved.
+    for (size_t i = m_pieceOf.size(); i < np; ++i) {
+        int cell = 0;
+        for (int a = 0; a < 3; ++a) {
+            const double side = m_box.m_max[a] - m_box.m_min[a];
+            const double u = side > 0 ? (net.P[i][a] - m_box.m_min[a]) / side : 0;
+            cell = cell * kSide + int(std::clamp(u, 0.0, 1.0 - 1e-9) * kSide);
+        }
+        m_pieceOf.push_back(cell);
+        m_points[size_t(cell)].push_back(int(i));
+        m_ringAt.push_back(-1);
+    }
+    // An edge is its lower point's: a moved point's edges are in its own piece and its neighbours'.
+    for (int p : moved) {
+        dirty[size_t(m_pieceOf[size_t(p)])] = 1;
+        for (int k = net.ringStart[size_t(p)]; k < net.ringEnd[size_t(p)]; ++k) dirty[size_t(m_pieceOf[size_t(net.ring[size_t(k)])])] = 1;
+    }
+    for (size_t i = 0; i < np; ++i)
+        if (m_ringAt[i] != net.ringStart[i]) m_ringAt[i] = net.ringStart[i], dirty[size_t(m_pieceOf[i])] = 1;
+    m_ringSize = net.ring.size();
+    int made = 0;
+    for (size_t c = 0; c < dirty.size(); ++c) {
+        if (!dirty[c] || m_points[c].empty()) continue;
+        auto lines = std::make_shared<std::vector<WireSamples>>();
+        lines->reserve(m_points[c].size() * 3);
+        for (int p : m_points[c])
+            for (int k = net.ringStart[size_t(p)]; k < net.ringEnd[size_t(p)]; ++k)
+                if (const int q = net.ring[size_t(k)]; q > p) {
+                    WireSamples& w = lines->emplace_back();
+                    w.pts = {net.P[size_t(p)], net.P[size_t(q)]};
+                    w.exact = true;
+                }
+        m_lines[c] = std::move(lines);
+        ++made;
+    }
+    return made;
 }
 
 // ---------------------------------------------------------------- MaskByCavity

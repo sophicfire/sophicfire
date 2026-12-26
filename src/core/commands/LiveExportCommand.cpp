@@ -114,9 +114,15 @@ public:
         if (l == "off" || l == "stop") return turnOff(live);
         if (l == "status") return {Step::State::Done, {}, live.status()};
         if (!t.empty() && (isFullPath(t) || t[0] == '~')) return turnOn(ctx, live, t);
-        if (l.rfind("folder=", 0) == 0) return turnOn(ctx, live, unquote(t.substr(7)));
+        // Folder= is given like the other options typed with the name (the command line, an AI client): with more of them
+        // to come it waits for the last, so that Format and Scope typed after it are used.
+        if (l.rfind("folder=", 0) == 0) {
+            m_folder = unquote(t.substr(7));
+            return ctx.optionsWaiting ? cont(prompt(live)) : turnOn(ctx, live, m_folder);
+        }
         std::string why;
         if (!option(t, why)) return m_folder.clear(), cont(prompt(live), why);
+        if (!m_folder.empty() && !ctx.optionsWaiting) return turnOn(ctx, live, m_folder);
         return cont(prompt(live));
     }
 

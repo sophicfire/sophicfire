@@ -1647,13 +1647,30 @@ CheckResult checkSource(const SolidSource& src, const CheckSpec& spec, const ON_
     const double minRib = spec.minRib > 0 ? spec.minRib : 3 * mm;
     const double tool = spec.tool > 0 ? spec.tool : 3 * mm;
     const double scale = src.morph ? src.scale : 1;
+    // Where a problem is, for the Tracery panel: a point of the source's plane put in the model.
+    auto inModel = [&](Vec2 p) { return src.morph ? src.morph(ON_3dPoint(p.x, p.y, 0)) : src.plane.PointAt(p.x, p.y); };
+    auto startOf = [](const ProductCurve& c) { return c.isArc ? Vec2{c.c.x + c.r * std::cos(c.a0), c.c.y + c.r * std::sin(c.a0)} : c.p0; };
+    auto middleOf = [&](const ProductCurve& c) {
+        if (!c.parts.empty()) return startOf(c.parts.front());
+        if (c.isArc) return Vec2{c.c.x + c.r * std::cos(c.a0 + (c.full ? 0 : c.sweep / 2)), c.c.y + c.r * std::sin(c.a0 + (c.full ? 0 : c.sweep / 2))};
+        return Vec2{(c.p0.x + c.p1.x) / 2, (c.p0.y + c.p1.y) / 2};
+    };
+    auto mark = [&](const char* kind, Vec2 at, double size, std::string text) {
+        if (C.marks.size() < 200) C.marks.push_back({kind, inModel(at), size, std::move(text)});
+    };
+    auto inMm = [&](double v) { return num(v / mm) + " mm"; };
     // wires (ribs)
     double hwMin = 1e300;
     for (double h : src.halfWidths) hwMin = std::min(hwMin, h);
     C.minWire = src.halfWidths.empty() ? 0 : 2 * hwMin * scale;
     const double limitW = jewel ? minWire : minRib;
-    for (double h : src.halfWidths)
-        if (2 * h * scale < limitW * (1 - 1e-9)) ++C.thinWires;
+    for (size_t k = 0; k < src.halfWidths.size(); ++k) {
+        const double h = src.halfWidths[k];
+        if (2 * h * scale < limitW * (1 - 1e-9)) {
+            ++C.thinWires;
+            if (k < src.skeleton.size()) mark("wire", middleOf(src.skeleton[k]), 2 * h * scale, std::string(jewel ? "wire " : "rib ") + inMm(2 * h * scale) + " wide, under " + inMm(limitW));
+        }
+    }
     // regions
     const std::vector<RegionFace> faces = sourceFaces(src);
     C.pieces = int(faces.size());
@@ -1669,7 +1686,15 @@ CheckResult checkSource(const SolidSource& src, const CheckSpec& spec, const ON_
             C.cutLength += loopLength(h);
             const double d = 2 * inRadius(h) * scale;
             holeMin = std::min(holeMin, d);
-            if (d < (jewel ? minHole : tool) * (1 - 1e-9)) ++C.smallHoles;
+            if (d < (jewel ? minHole : tool) * (1 - 1e-9)) {
+                ++C.smallHoles;
+                Vec2 mid{0, 0};
+                for (const ProductCurve& e : h.edges) {
+                    const Vec2 q = middleOf(e);
+                    mid.x += q.x / double(h.edges.size()), mid.y += q.y / double(h.edges.size());
+                }
+                if (!h.edges.empty()) mark("hole", mid, d, std::string(jewel ? "hole " : "gap ") + inMm(d) + " across, under " + inMm(jewel ? minHole : tool));
+            }
             // corners: sharp cusps (jewellery) and inside corners a round cutter cannot make (panel)
             const size_t n = h.edges.size();
             for (size_t k = 0; k < n; ++k) {
@@ -1680,7 +1705,10 @@ CheckResult checkSource(const SolidSource& src, const CheckSpec& spec, const ON_
                 // the opening's corner angle: π - turn for a left turn (convex for the opening)
                 // a point sharper than 30 degrees: a cusp of metal into the opening (a right turn) or a sliver of the
                 // opening between two bars (a left turn)
-                if (std::fabs(turn) > 5 * kPi / 6) ++C.sharpCusps;
+                if (std::fabs(turn) > 5 * kPi / 6) {
+                    ++C.sharpCusps;
+                    if (jewel) mark("cusp", startOf(e1), 0, "a point sharper than 30 degrees");
+                }
                 if (turn > 1e-3) ++C.tightCorners;  // a corner of the opening: a round cutter leaves its radius
             }
             for (const ProductCurve& e : h.edges)

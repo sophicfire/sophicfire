@@ -5,6 +5,7 @@
 // its rows as sliders with their numbers, drop-downs, ticks and buttons. Everything is typed to the command as its
 // options ("Spacing=12"); a slider being dragged types its value a few times a second, so the preview follows.
 
+#include <QIcon>
 #include <QWidget>
 
 #include <functional>
@@ -21,10 +22,16 @@ class QSlider;
 class QTimer;
 class QToolButton;
 
+#include "core/Command.h"
+
 namespace dn {
 class CommandRunner;
-struct PanelSpec;
 }
+
+// A Gallery's small picture and its buttons' look, shared with the Tracery page of the panel column (the same pictures
+// there, so the two read as one).
+QIcon galleryPictureIcon(const dn::PanelSpec::Row::Picture& pic, int side, double ratio);
+const char* galleryButtonStyle();
 
 class GenerativePanel : public QWidget {
 public:
@@ -44,6 +51,8 @@ public:
     QPushButton* button(const QString& option) const;
     QToolButton* picture(const QString& option, const QString& choice) const;  // a Gallery's
     QPushButton* done() const { return m_done; }
+    QLabel* about() const { return m_about; }  // what the tool makes
+    QLabel* step() const { return m_step; }    // what to do now (hidden when the step is the panel's own values)
     bool rowShown(const QString& option) const;
 
 protected:
@@ -79,5 +88,8 @@ private:
     QLabel* m_icon = nullptr;
     QLabel* m_title = nullptr;
     QLabel* m_hint = nullptr;
+    QLabel* m_about = nullptr;
+    QLabel* m_step = nullptr;
+    bool m_nothingPicked = false;  // Continue was pressed with nothing selected: said in the step until something is
     QPushButton* m_done = nullptr;
 };

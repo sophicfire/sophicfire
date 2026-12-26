@@ -33,7 +33,9 @@ BrepPieces cutBrep(const ON_Brep& target, const std::vector<const ON_Geometry*>&
 
 // The same, with the cuts given: each lies on face `faceA` of `target`, with its curve in space (`curve`)
 // and in that face's (u, v) (`uvA`). Other members of FaceCut are not used.
-BrepPieces splitAlong(const ON_Brep& target, const std::vector<FaceCut>& cuts, double tol);
+// Cuts that cross one another are broken where they meet. `breakAtBorder` (cutBrep sets it): a cut that touches or
+// crosses the boundary on its way is broken there too (core/SplitBrep.h: splitFaces).
+BrepPieces splitAlong(const ON_Brep& target, const std::vector<FaceCut>& cuts, double tol, bool breakAtBorder = false);
 
 // The faces of one region, joined as they are in `whole`.
 std::unique_ptr<ON_Brep> regionBrep(const BrepPieces& p, int region);

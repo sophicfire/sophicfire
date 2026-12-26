@@ -10,6 +10,7 @@
 // past a limit; a size guard stops a script that makes too many objects or control points. The whole script is one
 // undo step, and a script that throws (or is stopped) is taken back whole; a dry run is always taken back.
 
+#include <functional>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QJsonValue>
@@ -45,6 +46,9 @@ struct RunOptions {
     // default (script nodes, code generators, Modeling permission). readFilesWhy: what a refused read says.
     bool readFiles = false;
     QString readFilesWhy;
+    // 2026-12-24: asked for each file before it is read: why this one may not be (empty: it may). A headless Sophicfire
+    // started with --files reads only in its folders.
+    std::function<QString(const QString& path)> readRefused;
 };
 
 struct RunResult {
@@ -59,6 +63,9 @@ struct RunResult {
     QString undo;              // the undo step ("[AI] code: ..."), empty when nothing was kept
     bool dryRun = false;
     QStringList notes;         // things to know that are not errors
+    // dn.render: what the script asked of the render window, in order (render_window's arguments: {op, ...}). Left for
+    // the window to do after a run that was kept; empty after a dry run or a failure (a note says so).
+    QJsonArray render;
 };
 
 // Runs the script on `host`: begin, the script, end. Never throws.

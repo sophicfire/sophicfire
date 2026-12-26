@@ -122,7 +122,7 @@ private:
     Prompt prompt() const
     {
         Prompt p;
-        p.text = "File to import (.3dm, .skp, .dxf, .dwg, .stl, .obj, .glb / .gltf or a DONG BALLOON LAB .json)";
+        p.text = "File to import (.3dm, .step / .stp, .igs / .iges, .skp, .dxf, .dwg, .stl, .obj, .glb / .gltf or a DONG BALLOON LAB .json)";
         p.options.push_back({"AsReference", m_asReference ? "Yes" : "No"});
         const auto o = m_orient.find("orient");
         p.options.push_back({"Orient", o != m_orient.end() ? o->second : "No"});
@@ -167,6 +167,13 @@ private:
     }
     Step run(CommandContext& ctx, const std::string& path)
     {
+        // Card USD-IN: the window is told of the import once, when it is all in, not once for each object added, named,
+        // put on its layer and selected (20,000 block instances took more than 90 s in the window, 0.2 s here).
+        struct Hold {
+            Document& doc;
+            explicit Hold(Document& d) : doc(d) { doc.holdNotify(true); }
+            ~Hold() { doc.holdNotify(false); }
+        } hold(ctx.doc);
         std::vector<ObjectId> ids;
         std::string report;
         if (!importFile(ctx.doc, path, ON_Xform::IdentityTransformation, ids, report)) return {Step::State::Cancelled, {}, report};
@@ -387,7 +394,7 @@ private:
     static Prompt prompt()
     {
         Prompt p;
-        p.text = "File name to export everything shown to (.stl, .obj, .skp, .glb, .gltf, .usda or .usdz)";
+        p.text = "File name to export everything shown to (.step, .igs, .ifc, .stl, .obj, .skp, .glb, .gltf, .usda or .usdz)";
         return p;
     }
     static Step run(CommandContext& ctx, const std::string& path)

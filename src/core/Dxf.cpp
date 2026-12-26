@@ -4,10 +4,10 @@
 // group code and a value; sections HEADER, TABLES (LAYER), BLOCKS and ENTITIES are read, the others passed over.
 #include "core/Dxf.h"
 
-#ifdef _WIN32
-#include <locale.h>
-#else
+#if defined(__APPLE__) || defined(__FreeBSD__)
 #include <xlocale.h>
+#else
+#include <locale.h>
 #endif
 
 #include <algorithm>

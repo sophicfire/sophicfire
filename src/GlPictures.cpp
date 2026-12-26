@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
 // Batch 19, views_windows card (docs/commands/views_windows.md): see GlPictures.h.
+#include "GlPrograms.h"
 #include "GlPictures.h"
 
 #include <QFileInfo>
@@ -52,7 +53,9 @@ QImage GlPictureRenderer::read(const QString& path)
 
 void GlPictureRenderer::initialize()
 {
-    m_program = std::make_unique<QOpenGLShaderProgram>();
+    bool fresh1 = false;
+    m_program = sharedGlProgram("pictures.1", fresh1);  // one for all the views of the window (GlPrograms.h)
+    if (fresh1) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_program->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
         #version 330 core
         layout(location = 0) in vec3 pos;
@@ -83,6 +86,7 @@ void GlPictureRenderer::initialize()
             fragColor = vec4(c.rgb * c.a, c.a);
         })");
     m_program->link();
+    }
     m_vao = std::make_unique<QOpenGLVertexArrayObject>();
     m_vao->create();
     m_buffer = std::make_unique<QOpenGLBuffer>(QOpenGLBuffer::VertexBuffer);

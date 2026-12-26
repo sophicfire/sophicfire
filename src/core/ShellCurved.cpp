@@ -10,6 +10,7 @@
 #include "core/Boolean.h"
 #include "core/Cutting.h"
 #include "core/CurveMath.h"
+#include "core/DivideCreases.h"
 #include "core/ExtendSrf.h"
 #include "core/Meshing.h"
 #include "core/OffsetSrf.h"
@@ -376,6 +377,13 @@ MoveFacesResult shellCurved(const ON_Brep& b, const std::vector<int>& open, doub
         auto moved = offsetFace(*one, -t, tol, why);
         if (!moved) {
             r.why = why.empty() ? std::string("A face could not be moved in by the wall thickness.") : why;
+            // 2026-12-26 (card HARD): a face that folds along lines (a loft through a section with a corner) was refused
+            // with "The distance is larger than the surface's bend radius", at a thickness far under what
+            // maxShellThickness gives for it (0.5 of 1.83): the reason is the fold, not the bending.
+            if (const size_t folds = creasesOf(f, false, ON_PI / 180.0).size())
+                r.why = "A face folds along " + std::to_string(folds) + (folds == 1 ? " line (a crease)" : " lines (creases)") +
+                        ": moved in by the wall thickness it would tear or cross itself along them, and a shell across folds is not made yet. "
+                        "Make the face without the fold (a loft through smooth sections, or Rebuild).";
             return r;
         }
         // An angled edge it could not be grown past (a trimmed edge, not one of its surface's) and whose moved edge

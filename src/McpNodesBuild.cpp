@@ -237,7 +237,10 @@ QJsonObject saveAsTool()
              QStringLiteral("Saves the model as a .3dm file at path, in one call: Sophicfire asks the user once (as SaveAs does, saying the "
                             "path and whether a file is replaced) and answers when they have chosen, with the file's size. Afterwards "
                             "the window works on that file. Full permission. Other formats: run_command Export. A node graph is saved "
-                            "with nodes op=save path=.")},
+                            "with nodes op=save path=. The user may answer \"Yes, and new files in this folder\": for the rest of the session "
+                            "new files in that folder (and files you wrote there) are then saved, exported and rendered to without the "
+                            "question, and the answer says so; a file that was there before is still asked about. So keep one output "
+                            "folder for a job, and save early.")},
             {"inputSchema", QJsonObject{{"type", "object"}, {"properties", props}, {"required", QJsonArray{"path"}}}}};
 }
 

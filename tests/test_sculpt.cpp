@@ -18,6 +18,7 @@
 #include "core/PrimitiveShape.h"
 #include "core/Sculpt.h"
 #include "core/SubD.h"
+#include "core/SubDFollow.h"
 #include "testing.h"
 #include "timing.h"
 
@@ -398,6 +399,103 @@ TEST(sculpt_8_half_million_faces_fast)
     CHECK(s.doc.undoName() == "Sculpt");
 }
 
+// Card SCULPT-AI-P (docs/commands/sculpt_ai.md): the display mesh of each move says which points the move changed
+// (DisplayMesh::liveSeries, liveFrame, liveChanges), so a view sends only those to the graphics card. Here three "views"
+// keep a copy of the points as a card would: one brought up to date at every move, one at every third, one at every
+// eleventh (further back than the list reaches: it must see that and take every point). Each must end up with exactly
+// the mesh's points and normals, or a view would show a stale surface.
+TEST(sculpt_p_live_changes_complete)
+{
+    Session s;
+    const auto id = s.doc.add(sphereMesh(5, 160, 80));
+    s.doc.setSelection({id});
+    s.type({"Sculpt", "Brush=Clay", "Radius=0.8", "Strength=60", "Symmetry=Off", "DynamicTopology=Off"});
+    struct View {
+        int every = 1;
+        std::uint64_t series = 0;
+        long frame = 0;
+        std::vector<ON_3dPoint> points;
+        std::vector<ON_3dVector> normals;
+        int whole = 0, partial = 0;
+        void show(const dn::DisplayMesh& m)
+        {
+            if (series != m.liveSeries || points.size() != m.vertices.size()) {
+                series = m.liveSeries, frame = m.liveFrame, points = m.vertices, normals = m.normals, ++whole;
+                return;
+            }
+            if (frame == m.liveFrame) return;
+            const auto& lc = m.liveChanges;
+            const bool reaches = lc && !lc->empty() && m.liveFrame > frame && lc->front().first <= frame + 1 && lc->back().first == m.liveFrame &&
+                                 lc->back().first - lc->front().first + 1 == long(lc->size());
+            if (!reaches) {
+                points = m.vertices, normals = m.normals, ++whole;
+            } else {
+                for (const auto& [f, verts] : *lc)
+                    if (f > frame)
+                        for (int v : *verts) points[size_t(v)] = m.vertices[size_t(v)], normals[size_t(v)] = m.normals[size_t(v)];
+                ++partial;
+            }
+            frame = m.liveFrame;
+        }
+        bool same(const dn::DisplayMesh& m) const
+        {
+            if (points.size() != m.vertices.size()) return false;
+            for (size_t i = 0; i < points.size(); ++i)
+                if (points[i] != m.vertices[i] || normals[i] != m.normals[i]) return false;
+            return true;
+        }
+    };
+    View each{1}, third{3}, far{11};
+    std::uint64_t series = 0;
+    long lastFrame = 0;
+    int moves = 0, wrong = 0, steps = 0;
+    size_t fewest = 0, most = 0;
+    for (int stroke = 0; stroke < 2; ++stroke) {
+        for (int k = 0; k <= 24; ++k) {
+            s.run.setCursorRay(down(-1.2 + 0.1 * k, (stroke ? 0.9 : -0.4) + 0.2 * std::sin(0.4 * k)), {});
+            dn::Input in;
+            in.kind = dn::Input::Kind::Drag;
+            in.part = k == 0 ? 0 : 1;
+            s.run.input(in);
+            const auto dm = dn::cachedMesh(s.doc.find(id)->geometry);
+            if (!dm || !dm->liveSeries) continue;  // nothing moved yet (the press beside the object)
+            ++moves;
+            if (!series) series = dm->liveSeries;
+            CHECK(dm->liveSeries == series);  // the same faces all along
+            if (lastFrame) steps += dm->liveFrame == lastFrame + 1 || dm->liveFrame == lastFrame;
+            lastFrame = dm->liveFrame;
+            CHECK(dm->liveChanges && !dm->liveChanges->empty() && dm->liveChanges->back().first == dm->liveFrame);
+            CHECK(dm->liveChanges && dm->liveChanges->size() <= 8);
+            if (dm->liveChanges && !dm->liveChanges->empty()) {
+                const size_t n = dm->liveChanges->back().second->size();
+                fewest = fewest ? std::min(fewest, n) : n, most = std::max(most, n);
+            }
+            for (View* v : {&each, &third, &far})
+                if (moves % v->every == 0 || v->points.empty()) {
+                    v->show(*dm);
+                    wrong += !v->same(*dm);
+                }
+        }
+        dn::Input up;
+        up.kind = dn::Input::Kind::Drag;
+        up.part = 2;
+        s.run.input(up);
+    }
+    std::printf("  sculpt live changes: %d moves, a move changes %zu to %zu of %zu points; views: whole/partial %d/%d, %d/%d, %d/%d\n", moves,
+                fewest, most, each.points.size(), each.whole, each.partial, third.whole, third.partial, far.whole, far.partial);
+    CHECK(moves >= 40);
+    CHECK(steps == moves - 1);          // a frame a move, none skipped
+    CHECK(wrong == 0);                  // every view holds exactly the mesh's points
+    CHECK(each.whole == 1 && each.partial >= moves - 8);  // sent whole once, then only what moved (a move that moved nothing: nothing)
+    CHECK(third.whole == 1 && third.partial >= 10);       // three moves back: the list reaches
+    CHECK(far.whole >= 3);                                // eleven back: it does not, and the view sees that
+    CHECK(most * 4 < each.points.size());                 // a move changes a small part of the mesh
+    s.type({""});
+    // After the stroke and after Sculpt the object's own display mesh is an ordinary one again.
+    const auto after = dn::cachedMesh(s.doc.find(id)->geometry);
+    CHECK(after && after->vertices.size() > 0);
+}
+
 // 9: saved and opened again: the mask is still there and the shape the same (the file read as Rhino would: the mask is
 // DNURBS user data, the mesh an ordinary mesh).
 TEST(sculpt_9_mask_saved_in_3dm)
@@ -507,6 +605,122 @@ TEST(sculpt_subdivide_patch_mesh_and_subd)
     s.run.input({dn::Input::Kind::Enter});
     const auto* sd = ON_SubD::Cast(s.geometry(sid));
     CHECK(sd && sd->VertexCount() > before);
+}
+
+// Symmetry holds for Subdivide too (the user, 2026-12-22): both sides gain the same points, a face both copies reach once.
+TEST(sculpt_subdivide_patch_is_symmetric)
+{
+    // The different places of the points (a mesh's seam has two vertices at one place).
+    const auto places = [](const ON_Geometry* g) {
+        std::vector<ON_3dPoint> all, p;
+        if (const auto* m = ON_Mesh::Cast(g)) all = verticesOf(*m);
+        if (const auto* sd = ON_SubD::Cast(g)) {
+            ON_SubDVertexIterator it(*sd);
+            for (const ON_SubDVertex* v = it.FirstVertex(); v; v = it.NextVertex()) all.push_back(v->ControlNetPoint());
+        }
+        for (const auto& a : all)
+            if (std::none_of(p.begin(), p.end(), [&](const ON_3dPoint& b) { return b.DistanceTo(a) < 1e-4; })) p.push_back(a);
+        return p;
+    };
+    const auto mirrored = [&](const ON_Geometry* g) {
+        const auto p = places(g);
+        return !p.empty() && std::all_of(p.begin(), p.end(), [&](const ON_3dPoint& a) {
+            return std::any_of(p.begin(), p.end(), [&](const ON_3dPoint& b) { return b.DistanceTo(P(-a.x, a.y, a.z)) < 1e-4; });
+        });
+    };
+    const auto points = [&](const ON_Geometry* g) { return int(places(g).size()); };
+    ON_SubD ball = subdSphere(5);
+    ball.GlobalSubdivide(2u);
+    ball.ClearInactiveLevels();  // as the commands leave it
+    const ON_Mesh sphere = sphereMesh(5, 16, 8);
+    for (const ON_Geometry* shape : {static_cast<const ON_Geometry*>(&ball), static_cast<const ON_Geometry*>(&sphere)})
+        for (const bool inSculpt : {true, false}) {
+            const auto gained = [&](const char* symmetry, double x, bool& even) {
+                Session s;
+                const auto id = ON_SubD::Cast(shape) ? s.doc.add(ball) : s.doc.add(sphere);
+                const int before = points(s.geometry(id));
+                CHECK(mirrored(s.geometry(id)));
+                s.doc.setSelection({id});
+                if (inSculpt) {
+                    s.type({"Sculpt", "Move", "Radius=1.5", symmetry});
+                    s.stroke({down(x, 0.3)});  // pressed and let go: nothing moves
+                    s.type({"Subdivide"});
+                } else {
+                    s.type({"SculptSubdividePatch", "Radius=1.5", symmetry});
+                    s.stroke({down(x, 0.3)});
+                }
+                s.run.input({dn::Input::Kind::Enter});
+                even = mirrored(s.geometry(id));
+                return points(s.geometry(id)) - before;
+            };
+            bool even = false;
+            const int one = gained("Symmetry=Off", 3, even);
+            CHECK(one > 0 && !even);
+            const int two = gained("Symmetry=X", 3, even);
+            std::printf("  subdivide patch: %d points on one side, %d with symmetry, even: %d\n", one, two, int(even));
+            CHECK(two == 2 * one && even);
+            // Across the plane: the two copies overlap, no face refined twice.
+            const int middle = gained("Symmetry=X", 0.4, even);
+            CHECK(middle > 0 && even);
+            CHECK(middle < 2 * gained("Symmetry=Off", 0.4, even));
+        }
+}
+
+// The edges a view draws follow the brush at every move on a dense mesh too (the user, 2026-12-22: after a remesh the
+// strokes showed only when let go), made again only near the brush.
+TEST(sculpt_dense_mesh_edges_follow_live)
+{
+    const ON_Mesh sphere = sphereMesh(10, 240, 120);  // 28800 faces
+    using Edge = std::array<double, 6>;
+    const auto edgeOf = [](ON_3dPoint a, ON_3dPoint b) {
+        for (int k = 0; k < 3; ++k) a[k] = double(float(a[k])) + 0.0, b[k] = double(float(b[k])) + 0.0;  // no -0
+        if (std::lexicographical_compare(&b.x, &b.x + 3, &a.x, &a.x + 3)) std::swap(a, b);
+        return Edge{a.x, a.y, a.z, b.x, b.y, b.z};
+    };
+    const auto tidy = [](std::vector<Edge>& e) { std::sort(e.begin(), e.end()), e.erase(std::unique(e.begin(), e.end()), e.end()); };
+    for (const char* brush : {"Clay", "Move", "SnakeHook"}) {
+        Session s;
+        const auto id = s.doc.add(sphere);
+        s.doc.setSelection({id});
+        s.type({"Sculpt", brush, "Radius=2", "Symmetry=X"});
+        std::vector<std::shared_ptr<const std::vector<dn::WireSamples>>> before;
+        for (int k = 0; k < 6; ++k) {
+            // Above the sphere's side, moving out and along.
+            s.run.setCursorRay(ON_Line(P(3 + 0.4 * k, -50, 2 + 0.3 * k), P(3 + 0.4 * k, 50, 2 + 0.3 * k)), {});
+            dn::Input in;
+            in.kind = dn::Input::Kind::Drag;
+            in.part = k == 0 ? 0 : 1;
+            s.run.input(in);
+            if (k == 0) continue;
+            const auto g = s.doc.find(id)->geometry;
+            const auto pieces = dn::seededMeshWirePieces(g);
+            CHECK(!pieces.empty());
+            std::vector<Edge> shown, real;
+            for (const auto& piece : pieces)
+                if (piece)
+                    for (const auto& w : *piece) shown.push_back(edgeOf(w.pts[0], w.pts[1]));
+            const auto* m = ON_Mesh::Cast(g.get());
+            for (int f = 0; f < m->FaceCount(); ++f) {
+                const ON_MeshFace& F = m->m_F[f];
+                const int n = F.IsTriangle() ? 3 : 4;
+                for (int c = 0; c < n; ++c)
+                    if (F.vi[c] != F.vi[(c + 1) % n]) real.push_back(edgeOf(m->Vertex(F.vi[c]), m->Vertex(F.vi[(c + 1) % n])));
+            }
+            tidy(shown), tidy(real);
+            CHECK(shown == real);
+            if (k > 1) {
+                int kept = 0, all = 0;
+                for (size_t c = 0; c < pieces.size(); ++c)
+                    if (pieces[c]) ++all, kept += c < before.size() && pieces[c] == before[c];
+                if (k == 5) std::printf("  live edges, %s: %d of %d pieces kept in a move, %d edges\n", brush, kept, all, int(shown.size()));
+                CHECK(kept > all / 2);
+            }
+            before = pieces;
+        }
+        s.stroke({ON_Line(P(5, -50, 3.5), P(5, 50, 3.5))});
+        s.run.input({dn::Input::Kind::Enter});
+        CHECK(dn::seededMeshWirePieces(s.doc.find(id)->geometry).empty());
+    }
 }
 
 TEST(sculpt_mask_by_cavity_masks_hollows)
@@ -743,8 +957,10 @@ TEST(sculpt_undo_redo_inside_the_mode)
 }
 
 // The user, 2026-11-17: the remesh tools in Sculpt. Remesh voxel-remeshes each sculpted object without leaving Sculpt
-// (like ZBrush's DynaMesh): one undo step ("Sculpt Remesh") that adds the new meshes with the mask carried over and
-// deletes the old objects; Sculpt goes on with the new meshes, and Undo / Redo inside Sculpt swap them back and forth.
+// (like ZBrush's DynaMesh): one undo step ("Sculpt Remesh") that gives each object its new mesh with the mask carried
+// over; Sculpt goes on with them, and Undo / Redo inside Sculpt take the step back and make it again. Card SCULPT-AI-E
+// (docs/commands/sculpt_ai.md): each stays the object it was, its id, name and colour kept (a SubD becomes a mesh under
+// its own id), so whoever holds the id goes on using it.
 TEST(sculpt_remesh_inside_the_mode)
 {
     Session s;
@@ -761,21 +977,29 @@ TEST(sculpt_remesh_inside_the_mode)
         g->Transform(move);
         s.doc.replace(b, *g);
     }
-    const size_t stepsBefore = s.doc.undoCount();
+    s.doc.setObjectName(a, "clay");
+    s.doc.setObjectName(b, "ball");
+    s.doc.setObjectColor(a, ON_Color(200, 80, 40));
+    const auto before = verticesOf(*ON_Mesh::Cast(s.geometry(a)));
+    const size_t stepsBefore = s.doc.undoCount(), objectsBefore = s.doc.objects().size();
     s.doc.setSelection({a, b});
     s.type({"Sculpt", "RemeshResolution=48", "Remesh"});
     CHECK(s.run.active());
     CHECK(s.doc.undoName() == "Sculpt Remesh");
     CHECK(s.doc.undoCount() == stepsBefore + 1);
-    CHECK(s.doc.find(a) == nullptr && s.doc.find(b) == nullptr);
-    std::vector<dn::ObjectId> made;
-    for (const auto& o : s.doc.objects())
-        if (ON_Mesh::Cast(o.geometry.get())) made.push_back(o.id);
-    CHECK(made.size() == 2);
-    if (made.size() != 2) return;
+    // The same two objects, each now its remeshed mesh: ids, names and colour as they were.
+    CHECK(s.doc.objects().size() == objectsBefore);
+    const dn::Object* oa = s.doc.find(a);
+    const dn::Object* ob = s.doc.find(b);
+    CHECK(oa != nullptr && ob != nullptr);
+    if (!oa || !ob) return;
+    CHECK(oa->name == "clay" && ob->name == "ball");
+    CHECK(oa->color == ON_Color(200, 80, 40));
+    const ON_Mesh* na = ON_Mesh::Cast(s.geometry(a));
+    const ON_Mesh* nb = ON_Mesh::Cast(s.geometry(b));
+    CHECK(na != nullptr && nb != nullptr);
+    if (!na || !nb) return;
     // Each its own closed mesh of even triangles, where it was.
-    const ON_Mesh* na = ON_Mesh::Cast(s.geometry(made[0]));
-    const ON_Mesh* nb = ON_Mesh::Cast(s.geometry(made[1]));
     CHECK(na->IsClosed() && nb->IsClosed());
     CHECK(std::abs(na->BoundingBox().Center().x) < 0.5 && std::abs(nb->BoundingBox().Center().x - 20) < 0.5);
     // The mask kept: the +X cap masked, the rest not.
@@ -790,35 +1014,41 @@ TEST(sculpt_remesh_inside_the_mode)
     CHECK(s.said.find("Remeshed:") != std::string::npos);
     // Sculpt goes on with the new mesh: a stroke on its unmasked side moves it.
     const auto r0 = verticesOf(*na);
+    CHECK(r0 != before);
     s.type({"Brush=Clay", "Radius=1.5", "Strength=60", "Symmetry=Off"});
     s.stroke({fromRight(0, 0), fromRight(0.5, 0)});  // from +X: the masked cap, nothing moves
-    CHECK(verticesOf(*ON_Mesh::Cast(s.geometry(made[0]))) == r0);
+    CHECK(verticesOf(*ON_Mesh::Cast(s.geometry(a))) == r0);
     s.stroke({ON_Line(P(-50, 0, 0), P(50, 0, 0)), ON_Line(P(-50, 0.5, 0), P(50, 0.5, 0))});  // from -X
-    const auto r1 = verticesOf(*ON_Mesh::Cast(s.geometry(made[0])));
+    const auto r1 = verticesOf(*ON_Mesh::Cast(s.geometry(a)));
     CHECK(r1 != r0);
-    // Undo inside Sculpt: the stroke, then the remesh (the old objects back, and sculpted).
+    // Undo inside Sculpt: the stroke, then the remesh (the objects as they were before it: the old mesh, the SubD).
     s.type({"Undo"});
-    CHECK(verticesOf(*ON_Mesh::Cast(s.geometry(made[0]))) == r0);
+    CHECK(verticesOf(*ON_Mesh::Cast(s.geometry(a))) == r0);
     s.type({"Undo"});  // the stroke on the masked cap (a step that moved nothing)
     CHECK(s.doc.undoName() == "Sculpt Remesh");
     s.type({"Undo"});
     CHECK(s.run.active());
     CHECK(s.doc.find(a) != nullptr && s.doc.find(b) != nullptr);
-    CHECK(s.doc.find(made[0]) == nullptr);
-    if (!s.doc.find(a)) return;
+    CHECK(s.doc.objects().size() == objectsBefore);
+    if (!s.doc.find(a) || !ON_Mesh::Cast(s.geometry(a))) return;
     const auto o0 = verticesOf(*ON_Mesh::Cast(s.geometry(a)));
-    // Redo: the remeshed ones again, and Sculpt works on them.
+    CHECK(o0 == before);
+    CHECK(ON_SubD::Cast(s.geometry(b)) != nullptr);
+    CHECK(s.doc.find(a)->name == "clay");
+    // Redo: remeshed again, and Sculpt works on it.
     s.type({"Redo"});
-    CHECK(s.doc.find(a) == nullptr && s.doc.find(made[0]) != nullptr);
+    CHECK(ON_Mesh::Cast(s.geometry(b)) != nullptr);
+    CHECK(verticesOf(*ON_Mesh::Cast(s.geometry(a))) == r0);
     s.stroke({ON_Line(P(-50, 0, 0), P(50, 0, 0)), ON_Line(P(-50, 0.5, 0), P(50, 0.5, 0))});
-    CHECK(verticesOf(*ON_Mesh::Cast(s.geometry(made[0]))) != r0);
+    CHECK(verticesOf(*ON_Mesh::Cast(s.geometry(a))) != r0);
     s.type({"Undo", "Undo"});
-    CHECK(s.doc.find(a) != nullptr);
-    // A stroke now goes on the old object.
+    CHECK(verticesOf(*ON_Mesh::Cast(s.geometry(a))) == before);
+    // A stroke now goes on the object as it was before the remesh.
     s.stroke({ON_Line(P(-50, 0, 0), P(50, 0, 0)), ON_Line(P(-50, 0.5, 0), P(50, 0.5, 0))});
     CHECK(verticesOf(*ON_Mesh::Cast(s.geometry(a))) != o0);
     s.run.input({dn::Input::Kind::Enter});
     CHECK(!s.run.active());
+    CHECK(s.doc.find(a) != nullptr && s.doc.find(a)->name == "clay");
 }
 
 // The user, 2026-11-17: more Strength. 1 to 500 now; at 500 a Standard dab goes five times as far as at 100; Move still
@@ -1001,6 +1231,161 @@ TEST(sculpt_live_edges_cheap_at_the_limit)
     CHECK(s.doc.undoName() == "Sculpt");  // the stroke did change the mesh
     std::printf("  20 000 faces with live edges: a move takes %.2f ms on average, %.2f ms at most\n", total / moves, worst);
     CHECK(total / moves < 30.0);
+    s.run.input({dn::Input::Kind::Enter});
+}
+
+// ---------------------------------------------------------------- a SubD's drawing kept up to date (2026-12-22)
+
+namespace {
+
+// Every shown face corner, line point and vertex where subdividing the whole net again puts it; the normals within
+// `degrees` of the smooth surface's own.
+void checkFollows(const dn::SubDFollower& f, const ON_SubD& s, double degrees)
+{
+    const auto got = f.shown();
+    const auto shaded = f.display();
+    const dn::SubDShown want = dn::subdSmoothShown(s, dn::subdDisplayLevels(s));
+    CHECK(got->mesh.FaceCount() == want.mesh.FaceCount());
+    CHECK(int(shaded->faces.size()) == want.mesh.FaceCount());
+    CHECK(got->faceOwner == want.faceOwner);
+    CHECK(got->wireOwner == want.wireOwner);
+    CHECK(got->wire.size() == want.wire.size());
+    CHECK(got->vertices.size() == want.vertices.size());
+    if (got->mesh.FaceCount() != want.mesh.FaceCount() || got->wire.size() != want.wire.size() || got->vertices.size() != want.vertices.size()) return;
+    double off = 0, turned = 0;
+    for (int k = 0; k < want.mesh.FaceCount(); ++k)
+        for (int i = 0; i < 4; ++i) {
+            const int a = got->mesh.m_F[k].vi[i], b = want.mesh.m_F[k].vi[i], c = shaded->faces[size_t(k)][size_t(i)];
+            off = std::max({off, got->mesh.Vertex(a).DistanceTo(want.mesh.Vertex(b)), shaded->vertices[size_t(c)].DistanceTo(want.mesh.Vertex(b))});
+            turned = std::max(turned, ON_3dVector::Angle(ON_3dVector(got->mesh.m_N[a]), ON_3dVector(want.mesh.m_N[b])));
+        }
+    for (size_t k = 0; k < want.wire.size(); ++k) {
+        CHECK(got->wire[k].size() == want.wire[k].size());
+        for (size_t i = 0; i < std::min(got->wire[k].size(), want.wire[k].size()); ++i) off = std::max(off, got->wire[k][i].DistanceTo(want.wire[k][i]));
+    }
+    for (size_t k = 0; k < want.vertices.size(); ++k) {
+        CHECK(got->vertices[k].first == want.vertices[k].first);
+        off = std::max(off, got->vertices[k].second.DistanceTo(want.vertices[k].second));
+    }
+    CHECK(off < 1e-5);
+    CHECK(turned * 180 / ON_PI < degrees);
+    std::printf("  off by %.1e at most, normals by %.2f degrees\n", off, turned * 180 / ON_PI);
+}
+
+std::vector<ON_3dPoint> pointsById(const ON_SubD& s)
+{
+    std::vector<std::pair<unsigned, ON_3dPoint>> v;
+    ON_SubDVertexIterator it(s);
+    for (const ON_SubDVertex* p = it.FirstVertex(); p; p = it.NextVertex()) v.push_back({p->m_id, p->ControlNetPoint()});
+    std::sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+    std::vector<ON_3dPoint> out;
+    for (const auto& p : v) out.push_back(p.second);
+    return out;
+}
+
+// Follows some moves of a few points and is checked after each.
+void followSome(ON_SubD s, double degrees)
+{
+    auto f = dn::SubDFollower::make(s);
+    CHECK(f != nullptr);
+    if (!f) return;
+    checkFollows(*f, s, degrees);
+    for (int round = 0; round < 3; ++round) {
+        ON_SubDVertexIterator it(s);
+        int k = 0;
+        for (const ON_SubDVertex* v = it.FirstVertex(); v; v = it.NextVertex(), ++k)
+            if (k % 7 == round) const_cast<ON_SubDVertex*>(v)->SetControlNetPoint(v->ControlNetPoint() + ON_3dVector(0.05 * round, 0.04, 0.06), true);
+        s.ClearEvaluationCache();
+        CHECK(f->moveTo(pointsById(s)));
+        checkFollows(*f, s, degrees);
+    }
+}
+
+}  // namespace
+
+TEST(sculpt_subd_follower_as_subdivided)
+{
+    // A smooth ball of quads, one with a creased face, an open sheet with triangles in it, a dart (a crease that ends inside).
+    auto ball = [] { return std::make_unique<ON_SubD>(subdSphere(3)); };
+    followSome(*ball(), 6);
+    {
+        auto s = ball();  // a crease along every edge of one face, and round one point
+        ON_SimpleArray<ON_SubDComponentPtr> some;
+        ON_SubDFaceIterator fit(*s);
+        const ON_SubDFace* f = fit.FirstFace();
+        for (unsigned i = 0; i < f->EdgeCount(); ++i) some.Append(ON_SubDComponentPtr::Create(f->Edge(i)));
+        s->SetEdgeTags(some, ON_SubDEdgeTag::Crease);
+        s->UpdateAllTagsAndSectorCoefficients(true);
+        followSome(*s, 10);
+    }
+    {
+        // A sheet with a triangle in it and open edges.
+        ON_Mesh m;
+        for (int j = 0; j < 5; ++j)
+            for (int i = 0; i < 5; ++i) m.SetVertex(j * 5 + i, ON_3dPoint(i, j, 0.2 * i * j));
+        int k = 0;
+        for (int j = 0; j < 4; ++j)
+            for (int i = 0; i < 4; ++i) {
+                const int a = j * 5 + i;
+                if (i == 1 && j == 1) m.SetTriangle(k++, a, a + 1, a + 6), m.SetTriangle(k++, a, a + 6, a + 5);
+                else m.SetQuad(k++, a, a + 1, a + 6, a + 5);
+            }
+        const auto s = dn::subdFromMesh(m, false);
+        CHECK(s != nullptr);
+        if (s) followSome(*s, 10);
+    }
+    {
+        auto s = ball();
+        ON_SimpleArray<ON_SubDComponentPtr> one;
+        ON_SubDEdgeIterator it(*s);
+        one.Append(ON_SubDComponentPtr::Create(it.FirstEdge()));
+        s->SetEdgeTags(one, ON_SubDEdgeTag::Crease);
+        s->UpdateAllTagsAndSectorCoefficients(true);
+        followSome(*s, 30);
+    }
+}
+
+// A stroke on a SubD of a few thousand faces: what it shows is ready with each move.
+TEST(sculpt_subd_moves_fast)
+{
+    Session s;
+    ON_SubD ball = subdSphere(5);
+    ball.GlobalSubdivide(3u);  // 6144 faces
+    ball.ClearLowerSubdivisionLevels(ball.ActiveLevelIndex());
+    const auto id = s.doc.add(ball);
+    s.doc.setSelection({id});
+    s.type({"Sculpt", "Brush=Clay", "Radius=2", "Symmetry=Off"});
+    s.run.setCursorRay(fromRight(0, 0), {});
+    dn::Input in;
+    in.kind = dn::Input::Kind::Drag;
+    in.part = 0;
+    s.run.input(in);
+    double worst = 0, total = 0;
+    const int moves = 20;
+    for (int k = 1; k <= moves; ++k) {
+        s.run.setCursorRay(fromRight(-3 + 0.3 * k, 0), {});
+        in.part = 1;
+        const auto t0 = std::chrono::steady_clock::now();
+        s.run.input(in);
+        const auto g = s.doc.find(id)->geometry;
+        const auto shown = dn::cachedSubDShown(g);
+        const auto mesh = dn::cachedMesh(g);
+        const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+        CHECK(shown && mesh && int(mesh->faces.size()) == shown->mesh.FaceCount());
+        worst = std::max(worst, ms), total += ms;
+    }
+    in.part = 2;
+    s.run.input(in);
+    std::printf("  a SubD of %u faces: a move takes %.1f ms on average, %.1f ms at most\n", ON_SubD::Cast(s.doc.find(id)->geometry.get())->FaceCount(),
+                total / moves, worst);
+    // Against the same net subdivided whole, as each move did before.
+    const ON_SubD& now = *ON_SubD::Cast(s.doc.find(id)->geometry.get());
+    const auto t0 = std::chrono::steady_clock::now();
+    const auto whole = dn::subdSmoothShown(now, dn::subdDisplayLevels(now));
+    const double wholeMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    std::printf("  subdivided whole: %.1f ms\n", wholeMs);
+    CHECK(whole.mesh.FaceCount() > 0);
+    CHECK(total / moves < 0.5 * wholeMs);
     s.run.input({dn::Input::Kind::Enter});
 }
 
@@ -1291,4 +1676,188 @@ TEST(sculpt_dyntopo_pulls_a_tube)
                 widthOn, widthOff);
     CHECK(reachOn > 0.9 * reachOff);
     CHECK(widthOn > 0.5);  // the brush is 3 across
+}
+
+// Roadmap 15, item 4: the mesh shown while a stroke moves it keeps its box (it grows by the points moved, it is not
+// found again from every vertex); when the stroke ends the box is exact again.
+TEST(sculpt_live_mesh_box)
+{
+    const auto close = [](double a, double b) { return std::abs(a - b) < 1e-5; };
+    const ON_Mesh sphere = sphereMesh(10, 96, 48);
+    const ON_BoundingBox b0 = sphere.BoundingBox();
+    {
+        dn::SculptLiveMesh live(sphere);
+        CHECK(ON_Mesh::Cast(&live) != nullptr);
+        CHECK(live.BoundingBox().m_min == b0.m_min && live.BoundingBox().m_max == b0.m_max);
+        live.m_V[5] = ON_3fPoint(0, 0, 30);
+        live.InvalidateBoundingBoxes();
+        live.grow(P(0, 0, 30));
+        CHECK(close(live.BoundingBox().m_max.z, 30));
+        CHECK(close(live.BoundingBox().m_min.z, b0.m_min.z));
+        // Pushed back in: the kept box stays as large until the stroke ends.
+        live.m_V[5] = sphere.m_V[5];
+        live.InvalidateBoundingBoxes();
+        CHECK(close(live.BoundingBox().m_max.z, 30));
+        // Grown onto a box given.
+        double lo[3] = {-50, -50, -50}, hi[3] = {-40, -40, -40};
+        CHECK(live.GetBBox(lo, hi, true));
+        CHECK(close(lo[0], -50) && close(hi[2], 30));
+        live.exact();
+        CHECK(close(live.BoundingBox().m_max.z, b0.m_max.z));
+        // Brought up to date from another mesh: that one's box, then the points moved.
+        live.startFrom(ON_BoundingBox(P(-1, -1, -1), P(1, 1, 1)));
+        live.grow(P(0, 4, 0));
+        CHECK(close(live.BoundingBox().m_max.y, 4) && close(live.BoundingBox().m_max.x, 1));
+        // A copy is a plain mesh with its own, exact box.
+        std::unique_ptr<ON_Object> copy(live.Duplicate());
+        CHECK(ON_Mesh::Cast(copy.get()) != nullptr);
+        CHECK(dynamic_cast<dn::SculptLiveMesh*>(copy.get()) == nullptr);
+        CHECK(close(ON_Mesh::Cast(copy.get())->BoundingBox().m_max.y, b0.m_max.y));
+    }
+    const auto exactBox = [](const ON_Mesh& m) {
+        ON_BoundingBox b;
+        for (int v = 0; v < m.VertexCount(); ++v) b.Set(ON_3dPoint(m.Vertex(v)), b.IsValid());
+        return b;
+    };
+    const auto same = [](const ON_BoundingBox& a, const ON_BoundingBox& b) {
+        return a.m_min.DistanceTo(b.m_min) < 1e-5 && a.m_max.DistanceTo(b.m_max) < 1e-5;
+    };
+    for (const char* brush : {"Move", "Clay", "Smooth"}) {
+        Session s;
+        const auto id = s.doc.add(sphere);
+        s.doc.setSelection({id});
+        s.type({"Sculpt", brush, "Radius=3", "Strength=100", "Symmetry=Off"});
+        // From the top, out to the side: the Move brush pulls the top out of the first box.
+        int live = 0;
+        for (int k = 0; k < 8; ++k) {
+            s.run.setCursorRay(ON_Line(P(0.9 * k, 0.2 * k, 50), P(0.9 * k, 0.2 * k, -50)), {});
+            dn::Input in;
+            in.kind = dn::Input::Kind::Drag;
+            in.part = k == 0 ? 0 : 1;
+            s.run.input(in);
+            const auto* m = ON_Mesh::Cast(s.geometry(id));
+            CHECK(m != nullptr);
+            if (!m) return;
+            live += dynamic_cast<const dn::SculptLiveMesh*>(m) != nullptr;
+            // While it moves: never smaller than the mesh.
+            const ON_BoundingBox kept = m->BoundingBox(), real = exactBox(*m);
+            CHECK(kept.Includes(real) || same(kept, real));
+        }
+        CHECK(live >= 6);
+        {
+            dn::Input in;
+            in.kind = dn::Input::Kind::Drag;
+            in.part = 2;
+            s.run.input(in);
+        }
+        // The stroke over: exact.
+        const auto* after = ON_Mesh::Cast(s.geometry(id));
+        CHECK(after && same(after->BoundingBox(), exactBox(*after)));
+        if (std::string(brush) == "Move") CHECK(after && !same(after->BoundingBox(), b0));
+        // A second stroke starts from that mesh (recycled buffers): still never smaller, exact when over.
+        s.stroke({down(-3, 2), down(-4, 2.5), down(-5, 3), down(-6, 3.5)});
+        after = ON_Mesh::Cast(s.geometry(id));
+        CHECK(after && same(after->BoundingBox(), exactBox(*after)));
+        s.run.input({dn::Input::Kind::Enter});
+        after = ON_Mesh::Cast(s.geometry(id));
+        CHECK(after && same(after->BoundingBox(), exactBox(*after)));
+        s.type({"Undo"});
+        s.type({"Undo"});
+        after = ON_Mesh::Cast(s.geometry(id));
+        CHECK(after && same(after->BoundingBox(), b0));
+    }
+}
+
+// Roadmap 15, item 4: a large mesh's edge lines are made without leaving a topology with the mesh (168 bytes a face,
+// kept before with every version in the undo list), and they are the same lines.
+TEST(sculpt_large_mesh_edges_leave_no_topology)
+{
+    ON_Mesh open = sphereMesh(10, 720, 300);  // 216,000 faces
+    // A hole: the faces of one patch left out, so there is an outline.
+    ON_Mesh holed;
+    holed.m_V = open.m_V;
+    for (int f = 0; f < open.FaceCount(); ++f)
+        if (f % 720 > 40 || f / 720 < 100 || f / 720 > 130) holed.m_F.Append(open.m_F[f]);
+    CHECK(holed.FaceCount() > 200000);
+    CHECK(!holed.HasMeshTopology());
+    const auto total = [](const std::vector<std::vector<ON_3dPoint>>& runs) {
+        size_t n = 0;
+        double len = 0;
+        for (const auto& r : runs) {
+            n += r.size();
+            for (size_t k = 1; k < r.size(); ++k) len += r[k].DistanceTo(r[k - 1]);
+        }
+        return std::pair<size_t, double>(n, len);
+    };
+    testing::Stopwatch sw;
+    const auto all = dn::meshEdgeRuns(holed, false);
+    const double ms = sw.wall() * 1000;
+    const auto outline = dn::meshEdgeRuns(holed, true);
+    std::vector<double> cosines;
+    const auto creases = dn::meshEdgeRuns(holed, false, std::cos(30.0 * ON_PI / 180.0), &cosines);
+    CHECK(!holed.HasMeshTopology());
+    // The same with a topology of its own (as a mesh that had one before is still read).
+    ON_Mesh with = holed;
+    with.Topology();
+    CHECK(with.HasMeshTopology());
+    const auto all2 = dn::meshEdgeRuns(with, false);
+    const auto outline2 = dn::meshEdgeRuns(with, true);
+    CHECK(with.HasMeshTopology());
+    CHECK(all.size() == all2.size() && outline.size() == outline2.size());
+    CHECK(total(all).first == total(all2).first);
+    CHECK(std::abs(total(all).second - total(all2).second) < 1e-6 * total(all2).second);
+    CHECK(!outline.empty());
+    CHECK(std::abs(total(outline).second - total(outline2).second) < 1e-9 + 1e-9 * total(outline2).second);
+    CHECK(creases.size() == cosines.size());
+    std::printf("  edge runs of %d faces without a topology kept: %.0f ms, %zu runs, %zu points\n", holed.FaceCount(), ms, all.size(),
+                total(all).first);
+}
+
+// Roadmap 15, item 4: above a million faces a mesh's lines are kept to a budget of points; the outline stays whole.
+TEST(sculpt_dense_mesh_wire_budget)
+{
+    // Below the limit: every edge, as before.
+    {
+        const ON_Mesh small = sphereMesh(10, 200, 100);
+        std::vector<std::vector<ON_3dPoint>> runs = dn::meshEdgeRuns(small, false);
+        size_t points = 0;
+        for (const auto& r : runs) points += r.size();
+        size_t shown = 0;
+        for (const auto& r : dn::wireframe(small)) shown += r.size();
+        CHECK(shown == points);
+    }
+    ON_Mesh ball = sphereMesh(10, 1600, 700);
+    ON_Mesh holed;
+    holed.m_V = ball.m_V;
+    for (int f = 0; f < ball.FaceCount(); ++f)
+        if (f % 1600 > 60 || f / 1600 < 300 || f / 1600 > 360) holed.m_F.Append(ball.m_F[f]);
+    CHECK(holed.FaceCount() > dn::kDenseMeshFaces);
+    const auto outline = dn::meshEdgeRuns(holed, true);
+    double outlineLength = 0;
+    size_t outlinePoints = 0;
+    for (const auto& r : outline) {
+        outlinePoints += r.size();
+        for (size_t k = 1; k < r.size(); ++k) outlineLength += r[k].DistanceTo(r[k - 1]);
+    }
+    CHECK(outlineLength > 1);
+    testing::Stopwatch sw;
+    const auto wires = dn::wireframe(holed);
+    const double ms = sw.wall() * 1000;
+    size_t points = 0;
+    for (const auto& r : wires) points += r.size();
+    CHECK(points > dn::kDenseMeshWirePoints / 4);
+    CHECK(points <= dn::kDenseMeshWirePoints + dn::kDenseMeshWirePoints / 10 + outlinePoints);
+    // The outline whole: its last runs are the open edges, to their full length.
+    double tail = 0;
+    for (size_t k = wires.size() - outline.size(); k < wires.size(); ++k)
+        for (size_t i = 1; i < wires[k].size(); ++i) tail += wires[k][i].DistanceTo(wires[k][i - 1]);
+    CHECK(std::abs(tail - outlineLength) < 1e-6 * outlineLength);
+    // The lines kept lie all over the mesh, not in one part of it: every eighth of the ball has some.
+    int octants[8] = {};
+    for (const auto& r : wires)
+        if (!r.empty()) ++octants[(r[0].x > 0) + 2 * (r[0].y > 0) + 4 * (r[0].z > 0)];
+    for (int o : octants) CHECK(o > 0);
+    CHECK(!holed.HasMeshTopology());
+    std::printf("  wires of %d faces: %zu points in %zu runs (budget %zu), %.0f ms\n", holed.FaceCount(), points, wires.size(),
+                dn::kDenseMeshWirePoints, ms);
 }

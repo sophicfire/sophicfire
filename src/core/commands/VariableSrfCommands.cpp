@@ -783,7 +783,7 @@ public:
         }
         if (ObjectId(in.object) == m_first) return cont(prompt(), "Pick a different surface.");
         const double tol = ctx.doc.absoluteTolerance();
-        ConnectResult r = connectSurfaces(*surfaceOf(ctx, m_first), m_firstAt, *surfaceOf(ctx, in.object), in.point, radius(), tol);
+        ConnectSurfacesResult r = connectSurfaces(*surfaceOf(ctx, m_first), m_firstAt, *surfaceOf(ctx, in.object), in.point, radius(), tol);
         if (!r.first || !r.second) return {Step::State::Cancelled, {}, r.why + " Nothing made."};
         if (!ctx.doc.replace(m_first, *r.first) || !ctx.doc.replace(in.object, *r.second))
             return {Step::State::Cancelled, {}, "The connected surfaces are not valid."};

@@ -16,6 +16,7 @@
 namespace dn::tracery {
 
 struct MotifSpec;
+struct Graph;
 
 namespace panel {
 
@@ -37,6 +38,20 @@ std::shared_ptr<const std::vector<Row::Picture>> archPictures();
 std::shared_ptr<const std::vector<Row::Picture>> mouldingPictures();
 
 }  // namespace panel
+
+// The Tracery command's panel as data, shared with the Tracery page of the panel column (docs/commands/tracery.md
+// section 19.3; the user, 2026-12-25: the command's panel with its small pictures is the one that reads clearly): its
+// rows (`examples`: with the row of examples first), the options that apply to a spec with their values as typed (a
+// rectangle has a Height, an arch its Arch, Lights and Jambs ...), and one option's value taken into a spec (false with
+// `why` when it is not one or the spec cannot be made with it).
+// Roadmap 15, item 5: pictures = false leaves the galleries' pictures out (working them out takes about 80 ms the first
+// time; a panel built with the window asks for them when it is shown).
+std::vector<panel::Row> designRows(double big, bool examples, bool pictures = true);
+// A small picture of a tracery for a list: a design's bars filled (as the galleries draw a motif), another graph's drawn
+// curves as lines (its construction left out when it draws anything else). In the graph's own plane.
+panel::Row::Picture thumbnail(const Graph& g);
+std::vector<OptionState> designOptions(const MotifSpec& s);
+bool setDesignOption(MotifSpec& s, const std::string& option, const std::string& value, std::string& why);
 
 // The would-be result: shaded faces and lines.
 struct Ghost {

@@ -30,7 +30,12 @@ struct SplitResult {
 // Curves running along a face's own boundary are ignored (they would not divide it).
 // `edgePoints`: further points where edges are to be split (edge index, point on it), e.g. for Join
 // where another surface's edge ends partway along one.
+// Curves on one face that cross one another, or of which one ends on another, are broken where they meet.
+// `breakAtBorder`: a curve that touches or crosses its face's boundary on its way is broken there too, where it meets
+// one loop of the boundary in two places or more (a circle touching the four sides of a square: the four corners are
+// four pieces). For curves a user gives; not for cuts whose edges must match another solid's edge for edge (a Boolean:
+// the other solid's face has that curve unbroken).
 SplitResult splitFaces(const ON_Brep& b, const std::vector<FaceCurve>& curves, double tol,
-                       const std::vector<std::pair<int, ON_3dPoint>>& edgePoints = {});
+                       const std::vector<std::pair<int, ON_3dPoint>>& edgePoints = {}, bool breakAtBorder = false);
 
 }  // namespace dn

@@ -24,6 +24,7 @@ struct Piece {
     bool cut = false;  // across the face (walked both ways) rather than boundary (walked one way)
     ON_Surface::ISO iso = ON_Surface::not_iso;
     int edge = -1;     // the input's edge a boundary piece runs along
+    int loop = -1;     // which of the face's loops a boundary piece is part of
 };
 
 struct Node {
@@ -155,6 +156,235 @@ double trimParameterNear(const Piece& pc, const ON_Surface& s, const ON_3dPoint&
     return at(t) <= dist ? t : std::nan("");
 }
 
+// A curve as a chain of points, and how far the curve may lie from the chain: to rule out, cheaply, that two curves
+// come near each other (finding where two cell outlines of some hundred points meet took 25 ms a pair, and of 300
+// cells on one face 94 pairs have boxes that overlap and none meets).
+struct Chain {
+    std::vector<ON_3dPoint> p;
+    double off = 0;
+};
+
+Chain chainOf(const ON_Curve& c)
+{
+    Chain ch;
+    const int spans = c.SpanCount();
+    std::vector<double> knots(size_t(spans) + 1);
+    if (spans < 1 || !c.GetSpanVector(knots.data())) {
+        ch.off = 1e300;  // unknown: never ruled out
+        return ch;
+    }
+    const int parts = c.Degree() <= 1 ? 1 : 4;
+    for (int i = 0; i < spans; ++i)
+        for (int k = 0; k < parts; ++k) ch.p.push_back(c.PointAt(knots[size_t(i)] + (knots[size_t(i) + 1] - knots[size_t(i)]) * k / parts));
+    ch.p.push_back(c.PointAt(knots[size_t(spans)]));
+    if (parts > 1) {
+        // Between two points of the chain a smooth span bulges most near the middle: twice what is measured there.
+        size_t at = 0;
+        for (int i = 0; i < spans; ++i)
+            for (int k = 0; k < parts; ++k, ++at) {
+                const ON_3dPoint m = c.PointAt(knots[size_t(i)] + (knots[size_t(i) + 1] - knots[size_t(i)]) * (k + 0.5) / parts);
+                ch.off = std::max(ch.off, 2 * m.DistanceTo(ON_Line(ch.p[at], ch.p[at + 1]).ClosestPointTo(m)));
+            }
+    }
+    return ch;
+}
+
+// The distance between two straight pieces.
+double pieceDistance(const ON_3dPoint& p1, const ON_3dPoint& q1, const ON_3dPoint& p2, const ON_3dPoint& q2)
+{
+    const ON_3dVector d1 = q1 - p1, d2 = q2 - p2, r = p1 - p2;
+    const double a = d1 * d1, e = d2 * d2, f = d2 * r;
+    double s = 0, u = 0;
+    if (a <= 1e-300 && e <= 1e-300) return r.Length();
+    if (a <= 1e-300) u = std::clamp(f / e, 0.0, 1.0);
+    else {
+        const double c = d1 * r;
+        if (e <= 1e-300) s = std::clamp(-c / a, 0.0, 1.0);
+        else {
+            const double b = d1 * d2, den = a * e - b * b;
+            if (den > 1e-300 * a * e) s = std::clamp((b * f - c * e) / den, 0.0, 1.0);
+            u = (b * s + f) / e;
+            if (u < 0) u = 0, s = std::clamp(-c / a, 0.0, 1.0);
+            else if (u > 1) u = 1, s = std::clamp((b - c) / a, 0.0, 1.0);
+        }
+    }
+    return ((p1 + s * d1) - (p2 + u * d2)).Length();
+}
+
+// Whether two curves can come within `dist` of each other at all.
+bool mayMeet(const Chain& a, const ON_BoundingBox& boxA, const Chain& b, const ON_BoundingBox& boxB, double dist)
+{
+    if (a.off > 1e200 || b.off > 1e200) return true;
+    const double reach = a.off + b.off + dist;
+    auto within = [&](const Chain& ch, const ON_BoundingBox& box) {  // the chain's pieces that come near the other's box
+        std::vector<size_t> out;
+        for (size_t i = 0; i + 1 < ch.p.size(); ++i) {
+            ON_BoundingBox one;
+            one.Set(ch.p[i], false), one.Set(ch.p[i + 1], true);
+            if (one.MinimumDistanceTo(box) <= reach) out.push_back(i);
+        }
+        return out;
+    };
+    const std::vector<size_t> ia = within(a, boxB);
+    if (ia.empty()) return false;
+    const std::vector<size_t> ib = within(b, boxA);
+    for (size_t i : ia)
+        for (size_t j : ib)
+            if (pieceDistance(a.p[i], a.p[i + 1], b.p[j], b.p[j + 1]) <= reach) return true;
+    return false;
+}
+
+// Where curves a and b meet, as points of `a`. Hits side by side, along which the two stay within tol of each other,
+// are one meeting: a touching gives many (a circle of radius 5 stays within 0.001 of its tangent over a length of 0.2)
+// and is the one point where the two are nearest; two curves that run along each other for a stretch (the same line
+// found from two faces of a cutter) do not meet in a point at all: the stretch's two ends are given, and a curve whose
+// own ends they are is then left whole, as it was before. A closed `a` met at its seam: the seam point itself.
+std::vector<ON_3dPoint> meetings(const ON_Curve& a, const ON_Curve& b, double tol)
+{
+    std::vector<CurveHit> hits = intersectCurves(a, b, tol);
+    std::sort(hits.begin(), hits.end(), [](const CurveHit& x, const CurveHit& y) { return x.ta < y.ta; });
+    auto off = [&](double ta) {
+        const ON_3dPoint p = a.PointAt(ta);
+        return p.DistanceTo(b.PointAt(closestParameter(b, p)));
+    };
+    auto near = [&](double ta) { return off(ta) <= 2 * tol; };
+    // How far towards `end` the two stay near each other, from `from` (where they are).
+    auto reach = [&](double from, double end) {
+        const bool atEnd = near(end);
+        if (atEnd && near(0.5 * (from + end))) return end;
+        double lo = from, hi = atEnd ? 0.5 * (from + end) : end;
+        for (int k = 0; k < 30; ++k) {
+            const double m = 0.5 * (lo + hi);
+            (near(m) ? lo : hi) = m;
+        }
+        return lo;
+    };
+    std::vector<ON_3dPoint> out;
+    const ON_Interval d = a.Domain();
+    const bool closed = a.IsClosed();
+    bool seam = false;
+    for (size_t i = 0; i < hits.size();) {
+        size_t j = i;
+        while (j + 1 < hits.size() && near(0.5 * (hits[j].ta + hits[j + 1].ta))) ++j;
+        double from = hits[i].ta, to = hits[j].ta;
+        i = j + 1;
+        if (!(to > from)) {  // one hit: a crossing
+            out.push_back(a.PointAt(from));
+            continue;
+        }
+        from = reach(from, d.Min());
+        to = reach(to, d.Max());
+        if (closed && (from <= d.Min() || to >= d.Max())) {
+            seam = true;
+            continue;
+        }
+        // An open curve that leaves the other from its own end (a fillet's arc leaving the edge it is tangent to: within
+        // tolerance of it for the first 4.5 of its length at radius 5000) meets it at that end.
+        if (from <= d.Min() || to >= d.Max()) {
+            if (from <= d.Min()) out.push_back(a.PointAtStart());
+            if (to >= d.Max()) out.push_back(a.PointAtEnd());
+            continue;
+        }
+        // Along each other: near all the way. A touching is nearest in one point and a parabola's distance off from
+        // there (within a tenth of its farthest over a third of the stretch), a flat crossing over a tenth of it.
+        const int n = 16;
+        double offs[n + 1], farthest = 0;
+        for (int k = 0; k <= n; ++k) farthest = std::max(farthest, offs[k] = off(from + (to - from) * k / n));
+        int flat = 0;
+        for (int k = 0; k <= n; ++k) flat += offs[k] <= std::max(0.1 * farthest, 1e-6 * tol);
+        if (flat >= 11 && a.PointAt(from).DistanceTo(a.PointAt(to)) > 10 * tol) {
+            out.push_back(a.PointAt(from));
+            out.push_back(a.PointAt(to));
+            continue;
+        }
+        // The middle of the stretch: its two ends, where the two part by 2 tol, are found sharply, and a touching or a
+        // flat crossing lies evenly between them. (Looking for the nearest point itself is looking for the lowest
+        // point of a flat valley: an ellipse touching a circle of radius 1.5 was placed 0.006 off.)
+        out.push_back(a.PointAt(0.5 * (from + to)));
+    }
+    if (seam) out.push_back(a.PointAtStart());
+    return out;
+}
+
+// 2026-12-25 (card HARD: 13_both_diagonals, 13_grid_of_18): cuts on one face that cross one another, or of which one
+// ends on another, are broken there, so that every piece ends where the others' pieces end (one node: the walk round
+// the face's pieces takes any number of pieces at a node). Before, a cut was taken whole from end to end: two diagonals
+// gave one face that was not valid, eighteen lines sixteen overlapping pieces, and nothing was said.
+// 13_circle_touching_border: a cut that touches the face's boundary on its way (a circle touching the four sides of a
+// square) is broken there too; its new ends are then put on the boundary like any cut's ends, and what lies either
+// side of the touching point is a piece of its own (the four corners were one piece, joined in the four points).
+// Only where the cut meets that loop of the boundary in two places or more (its own ends on it counted): between two
+// places lies something the cut closes off. A cut that touches a loop once closes off nothing there and stays whole,
+// as before (a hole that touches the hole beside it in one point: test hole_grid_and_ellipse).
+void breakWhereCutsMeet(std::vector<Piece>& cuts, const std::vector<Piece>& boundary, const ON_Surface& s, double tol, bool atBorder)
+{
+    if (cuts.empty() || (cuts.size() < 2 && !atBorder)) return;
+    auto grown = [&](const ON_Curve& c) {
+        ON_BoundingBox b = c.BoundingBox();
+        b.m_min -= ON_3dVector(tol, tol, tol);
+        b.m_max += ON_3dVector(tol, tol, tol);
+        return b;
+    };
+    std::vector<ON_BoundingBox> box;
+    for (const Piece& c : cuts) box.push_back(grown(*c.xyz));
+    std::vector<std::unique_ptr<Chain>> chain(cuts.size());
+    auto chainOfCut = [&](size_t i) -> const Chain& {
+        if (!chain[i]) chain[i] = std::make_unique<Chain>(chainOf(*cuts[i].xyz));
+        return *chain[i];
+    };
+    std::vector<std::vector<double>> at(cuts.size());  // per cut: parameters of its (u, v) curve
+    auto mark = [&](size_t i, const ON_3dPoint& p) {
+        const Piece& c = cuts[i];
+        // At one of its own ends (a closed one's seam) it is not broken: an end meeting another cut, or lying on the
+        // border, is what the walk expects.
+        if (p.DistanceTo(c.xyz->PointAtStart()) <= 10 * tol || p.DistanceTo(c.xyz->PointAtEnd()) <= 10 * tol) return;
+        const double t = trimParameterNear(c, s, p, 10 * tol);
+        if (!std::isnan(t)) at[i].push_back(t);
+    };
+    bool any = false;
+    for (size_t i = 0; i < cuts.size(); ++i)
+        for (size_t j = i + 1; j < cuts.size(); ++j) {
+            if (box[i].IsDisjoint(box[j]) || !mayMeet(chainOfCut(i), box[i], chainOfCut(j), box[j], 2 * tol)) continue;
+            for (const ON_3dPoint& p : meetings(*cuts[i].xyz, *cuts[j].xyz, tol)) mark(i, p), mark(j, p), any = true;
+        }
+    std::vector<std::vector<std::pair<int, ON_3dPoint>>> touches(cuts.size());  // per cut: the loop, and where
+    for (const Piece& b : boundary) {
+        if (!atBorder) break;
+        if (!b.xyz) continue;
+        const ON_BoundingBox bb = grown(*b.xyz);
+        std::unique_ptr<Chain> border;
+        for (size_t i = 0; i < cuts.size(); ++i) {
+            if (box[i].IsDisjoint(bb)) continue;
+            if (!border) border = std::make_unique<Chain>(chainOf(*b.xyz));
+            if (!mayMeet(chainOfCut(i), box[i], *border, bb, 2 * tol)) continue;
+            for (const ON_3dPoint& p : meetings(*cuts[i].xyz, *b.xyz, tol)) {
+                bool known = false;  // a corner of the boundary is found on both pieces that end in it
+                for (const auto& [loop, q] : touches[i]) known = known || (loop == b.loop && q.DistanceTo(p) <= 10 * tol);
+                if (!known) touches[i].push_back({b.loop, p});
+            }
+        }
+    }
+    for (size_t i = 0; i < cuts.size(); ++i)
+        for (const auto& [loop, p] : touches[i]) {
+            int onLoop = 0;
+            for (const auto& other : touches[i]) onLoop += other.first == loop;
+            if (onLoop >= 2) mark(i, p), any = true;
+        }
+    if (!any) return;
+    std::vector<Piece> out;
+    for (size_t i = 0; i < cuts.size(); ++i) {
+        if (at[i].empty()) {
+            out.push_back(std::move(cuts[i]));
+            continue;
+        }
+        for (Piece& part : splitPiece(std::move(cuts[i]), at[i], s)) {
+            part.cut = true;
+            out.push_back(std::move(part));
+        }
+    }
+    cuts = std::move(out);
+}
+
 // The pieces of one face, cut along the curves on it, as loops of halves; then built as faces.
 struct FaceSplit {
     std::vector<Piece> pieces;
@@ -180,7 +410,7 @@ int nodeFor(std::vector<Node>& nodes, const ON_2dPoint& uv, const ON_3dPoint& p,
 }  // namespace
 
 SplitResult splitFaces(const ON_Brep& in, const std::vector<FaceCurve>& curves, double tol,
-                       const std::vector<std::pair<int, ON_3dPoint>>& extraEdgePoints)
+                       const std::vector<std::pair<int, ON_3dPoint>>& extraEdgePoints, bool breakAtBorder)
 {
     SplitResult result;
     auto out = std::make_unique<ON_Brep>();
@@ -209,6 +439,7 @@ SplitResult splitFaces(const ON_Brep& in, const std::vector<FaceCurve>& curves, 
                 Piece pc;
                 pc.uv.reset(t->DuplicateCurve());
                 pc.iso = t->m_iso;
+                pc.loop = li;
                 if (const ON_BrepEdge* e = t->Edge()) {
                     pc.xyz.reset(e->DuplicateCurve());
                     if (t->m_bRev3d) pc.xyz->Reverse();
@@ -227,6 +458,7 @@ SplitResult splitFaces(const ON_Brep& in, const std::vector<FaceCurve>& curves, 
             pc.cut = true;
             (alongBoundary(*fc.curve, boundary, tol) ? along : w.cuts).push_back(std::move(pc));
         }
+        breakWhereCutsMeet(w.cuts, boundary, *s, tol, breakAtBorder);
         // Where cuts end on the boundary: split the boundary there and move the cut's ends onto it.
         w.splitAt.assign(boundary.size(), {});
         auto endsOnBoundary = [&](Piece& c, bool move) {

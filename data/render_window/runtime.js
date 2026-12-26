@@ -20,7 +20,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
-import { autoChoice, autoMaterial, describeMatch, describeMaterial, matcherOf, preset, presets, ruleMaterial, splitPanes } from './materials.js';
+import { autoChoice, autoMaterial, describeMatch, describeMaterial, matcherOf, ownColours, preset, presets, ruleMaterial, splitPanes } from './materials.js';
 import { surfaceUv } from './surface_uv.js';
 import { Octree } from 'three/addons/math/Octree.js';
 import { Capsule } from 'three/addons/math/Capsule.js';
@@ -239,6 +239,14 @@ function readGlb(buffer) {
                 if (!nor) geo.setIndex(new THREE.BufferAttribute(idx, 1)), geo.computeVertexNormals(), geo.setIndex(null);
                 const part = { material: materialKey(json.materials && json.materials[p.material]), position: geo.attributes.position.array,
                                normal: geo.attributes.normal.array, index: idx, extras };
+                // Card UVMAT, batch 3: a mesh that came in with texture coordinates of its own (the file says so): kept,
+                // and used for the object's images instead of the coordinates in metres made here. glTF's v runs down.
+                const meshExtras = json.meshes[n.mesh].extras;
+                if (meshExtras && meshExtras.own_uv && p.attributes.TEXCOORD_0 !== undefined) {
+                    const uv = accessor(p.attributes.TEXCOORD_0, true).slice();
+                    for (let k = 1; k < uv.length; k += 2) uv[k] = 1 - uv[k];
+                    if (uv.length / 2 === part.position.length / 3) part.uv = uv;
+                }
                 const kind = extras.arch_kind;
                 const split = (kind === 'window' || kind === 'curtain_wall' || kind === 'door') ? splitPanes(part.position, idx) : null;
                 if (split) {
@@ -320,6 +328,11 @@ function panelChoice(info) {
         const pair = (f) => (userKey(info, f) || '').split(/[ ,;x×]+/).map(Number).filter(Number.isFinite);
         const tile = pair('tilesize');
         c.tex = Object.assign(tex, { tile: tile.length ? tile : [1, 1], rotation: parseFloat(userKey(info, 'tilerotation')) || 0, offset: pair('tileoffset') });
+        // Batch 3: the mesh's own coordinates say where the image lies: no tile size, turn or shift (as an export).
+        if (info.ownUv) Object.assign(c.tex, { tile: [1, 1], rotation: 0, offset: [], own: true });
+        // The colour image's alpha cuts holes (material.Cutout: leaves, fences, perforated sheets that came in with a file).
+        const cut = (userKey(info, 'cutout') || '').trim().toLowerCase();
+        if (tex.map && cut && cut !== '0' && cut !== 'no' && cut !== 'false') c.tex.cutout = true;
     }
     c.key = `p:${c.name}:${c.hex}:${c.roughness}:${c.metallic}:${c.opacity}` + (c.tex ? ':' + JSON.stringify(c.tex) : '');
     return c;
@@ -327,7 +340,9 @@ function panelChoice(info) {
 function panelMaterialOf(info) {
     const c = panelChoice(info);
     const m = preset(c.name);
-    const col = new THREE.Color().setRGB(info.color[0], info.color[1], info.color[2], THREE.LinearSRGBColorSpace);
+    let col = new THREE.Color().setRGB(info.color[0], info.color[1], info.color[2], THREE.LinearSRGBColorSpace);
+    // A picture with colours of its own (rust, terrazzo ...) under the colour the panel gave with it: shown as it is.
+    if (ownColours[c.name] && !c.tex && String(c.hex || '').toLowerCase() === ownColours[c.name]) col = new THREE.Color(1, 1, 1);
     if (!m.emissive || m.emissive.getHex() === 0) m.color.copy(col);
     if (m.transmission > 0 && m.attenuationColor) m.attenuationColor.copy(col);
     // A roughness map multiplies: brushed steel (map, 1 in the page) is 0.4 in the panel.
@@ -341,6 +356,8 @@ function panelMaterialOf(info) {
         // Under a colour image the object is white; were the file missing, the ready material's own colour shows.
         const fallbackColor = c.hex === 'ffffff' || c.hex === '#ffffff' ? preset(c.name).color.clone() : m.color.clone();
         texturize(m, Object.assign({ tint: true, fallbackColor }, c.tex));
+        if (c.tex.own) m.userData.ownUv = true;
+        if (c.tex.cutout) { m.alphaTest = 0.5; m.transparent = false; m.depthWrite = true; }
     }
     m.side = THREE.DoubleSide;
     m.name = c.name;
@@ -454,7 +471,7 @@ function partInfo(id, name, part) {
     for (const [k, v] of Object.entries(e)) if (!DROP.has(k) && !k.startsWith('arch_')) userText[k] = v;
     const rgb255 = d.color.map(toSrgb);
     return { id, name: name || '', layer: e.layer || '', userText, archKind: e.arch_kind || '', pane: !!part.pane,
-             color: d.color, rgb255, hex: '#' + rgb255.map((v) => v.toString(16).padStart(2, '0')).join(''),
+             ownUv: !!part.uv, color: d.color, rgb255, hex: '#' + rgb255.map((v) => v.toString(16).padStart(2, '0')).join(''),
              opacity: d.opacity, metallic: d.metalness, roughness: d.roughness };
 }
 function groupOf(part) {
@@ -590,7 +607,8 @@ function rebuildChunks() {
         // made once a part and kept).
         const cells = wantsCells(mat);
         const withUv = needsUv(mat) || cells;
-        const src = (p) => (withUv ? (p.unrolled || (p.unrolled = surfaceUv(p.position, p.normal, p.index))) : p);
+        const own = !!(mat.userData && mat.userData.ownUv);   // batch 3: the parts' own coordinates
+        const src = (p) => (withUv ? (own && p.uv ? p : (p.unrolled || (p.unrolled = surfaceUv(p.position, p.normal, p.index)))) : p);
         let nv = 0, ni = 0;
         for (const parts of c.members.values()) for (const p of parts) { if (!shownPart(p)) continue; const q = src(p); nv += q.position.length; ni += q.index.length; }
         const pos = new Float32Array(nv), nor = new Float32Array(nv), uv = withUv ? new Float32Array((nv / 3) * 2) : null;
@@ -1678,7 +1696,7 @@ async function startPhysics(o = {}) {
                 const mat = materialFor(groupOf(p));
                 // a textured material: its coordinates along the surface and the brick cells, as the merged meshes have
                 const cells = wantsCells(mat);
-                const q = (needsUv(mat) || cells) ? (p.unrolled || (p.unrolled = surfaceUv(p.position, p.normal, p.index))) : p;
+                const q = (needsUv(mat) || cells) ? (mat.userData && mat.userData.ownUv && p.uv ? p : (p.unrolled || (p.unrolled = surfaceUv(p.position, p.normal, p.index)))) : p;
                 const local = new Float32Array(q.position.length);
                 for (let k = 0; k < q.position.length; k += 3) {
                     local[k] = q.position[k] - b.centre[0]; local[k + 1] = q.position[k + 1] - b.centre[1]; local[k + 2] = q.position[k + 2] - b.centre[2];
@@ -2063,7 +2081,7 @@ window.sfHost = {
     // Card THREE-MAT: the materials now: the groups (which rule chose each, how many objects, triangles, a few names and
     // layers, the material's values) and the layers.
     materials() {
-        const groups = new Map();
+        const groups = new Map(), unsure = new Map();
         for (const [id, o] of objects)
             for (const p of o.parts || []) {
                 let g = groups.get(p.group);
@@ -2073,6 +2091,17 @@ window.sfHost = {
                 if (g.examples.size < 4 && p.info.name) g.examples.add(p.info.name);
                 if (p.auto && p.group === p.auto.key && g.whys.size < 3) g.whys.add(p.auto.why);
                 if (g.layers.size < 4) g.layers.add(p.info.layer);
+                // 2026-12-24: a choice made only from what the part is (materials.js, guess): gathered by what was
+                // chosen and what the guess went by, for the client to check before a final picture.
+                if (p.auto && p.group === p.auto.key && p.auto.guess) {
+                    const by = p.info.archKind && /building piece/.test(p.auto.why) ? `a ${p.info.archKind.replace('_', ' ')} with no material named`
+                             : /in its name/.test(p.auto.why) ? 'a word in the name for what it is' : 'a word in the layer for what it is';
+                    const k = p.auto.rule + '|' + by;
+                    let u = unsure.get(k);
+                    if (!u) unsure.set(k, (u = { material: ruleMaterial[p.auto.rule] || p.auto.rule, by, ids: new Set(), examples: new Set() }));
+                    u.ids.add(id);
+                    if (u.examples.size < 5) u.examples.add(p.info.name ? `${p.info.name}${p.info.layer ? ' (layer ' + p.info.layer + ')' : ''}` : `layer ${p.info.layer || '(none)'}`);
+                }
             }
         const out = [];
         for (const g of groups.values()) {
@@ -2084,8 +2113,10 @@ window.sfHost = {
                        ids: g.ids.size <= 12 ? [...g.ids] : undefined });
         }
         out.sort((a, b) => b.triangles - a.triangles);
+        const guessed = [...unsure.values()].map((u) => ({ material: u.material, by: u.by, objects: u.ids.size, examples: [...u.examples],
+                                                          ids: [...u.ids].slice(0, 40) })).sort((a, b) => b.objects - a.objects);
         return { auto: autoMaterials, overrides: overrides.map((o, i) => `#${i + 1} ${o.match}: ${o.material.type}${o.material.name ? ' "' + o.material.name + '"' : ''}`),
-                 groups: out, layers: sf.layers, presets: Object.keys(presets), drawCalls: drawCallsNow(),
+                 groups: out, guessed, layers: sf.layers, presets: Object.keys(presets), drawCalls: drawCallsNow(),
                  images: [...imageCache.entries()].map(([path, e]) => ({ path, state: e.state })), missingImages: [...missingImages],
                  environment: environmentInfo };
     },

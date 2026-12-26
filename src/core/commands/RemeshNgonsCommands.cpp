@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
 // QuadRemesh, ShrinkWrap, AddNgonsToMesh, DeleteMeshNgons, PackSubDFaces, 3DFace (docs/commands/remesh_ngons.md).
+#include <memory>
 #include <algorithm>
 #include <cctype>
 #include <chrono>
@@ -78,6 +79,26 @@ std::function<bool(double)> progressOf(const CommandContext& ctx, std::string wh
     return [f, what](double x) { return f(what, x); };
 }
 
+// 2026-12-24 (the 0.4.0 use report: no word of progress in a long run): QuadRemesh's progress says what is being made
+// ("Remeshing: layouts on the voxel copy ..."), not only that it is remeshing. The settings with the layout's `phase`
+// set to keep the text, and the progress that shows it.
+struct RemeshProgress {
+    std::shared_ptr<std::string> what = std::make_shared<std::string>("Remeshing");
+    QuadRemeshSettings with(QuadRemeshSettings s) const
+    {
+        auto w = what;
+        s.phase = [w](const std::string& phase) { *w = "Remeshing: " + phase; };
+        return s;
+    }
+    std::function<bool(double)> progress(const CommandContext& ctx) const
+    {
+        if (!ctx.progress) return {};
+        auto f = ctx.progress;
+        auto w = what;
+        return [f, w](double x) { return f(*w, x); };
+    }
+};
+
 // The progress window closed (the work is over, however it ended).
 void progressDone(const CommandContext& ctx)
 {
@@ -108,7 +129,11 @@ void addWire(Preview& pv, const std::vector<ON_3dPoint>& pts, const std::vector<
 
 QuadRemeshSettings& rememberedRemesh()
 {
-    static QuadRemeshSettings s;
+    static QuadRemeshSettings s = [] {
+        QuadRemeshSettings d;
+        d.symmetry = kQuadSymmetryAuto;  // the user, 2026-12-22: an even shape came out with uneven quads
+        return d;
+    }();
     return s;
 }
 
@@ -223,7 +248,7 @@ private:
     Prompt prompt() const
     {
         Prompt p;
-        static const char* sym[] = {"None", "X", "Y", "Z"};
+        static const char* sym[] = {"None", "X", "Y", "Z", "Auto"};
         if (!m_selected) {
             p.text = "Meshes, surfaces, polysurfaces or SubD objects to remesh (curves picked with them are guides). Press Enter when done";
             p.selectObjects = true;
@@ -247,7 +272,7 @@ private:
         p.options = {{"TargetQuadCount", std::to_string(m_s.targetQuads)},
                      {"AdaptiveSize", number(m_s.adaptiveSize)},
                      {"DetectHardEdges", m_s.detectHardEdges ? "Yes" : "No"},
-                     {"Symmetry", sym[std::clamp(m_s.symmetry, 0, 3)]},
+                     {"Symmetry", sym[std::clamp(m_s.symmetry, 0, 4)]},
                      {"Output", m_s.outputSubD ? "SubD" : "Mesh"},
                      {"GuideCurves", std::to_string(m_guideIds.size())},
                      {"KeepPolygroups", m_s.keepPolygroups ? "Yes" : "No"},
@@ -294,8 +319,8 @@ private:
             return true;
         }
         if (is(n, "symmetry")) {
-            if (v.empty()) m_s.symmetry = (m_s.symmetry + 1) % 4;
-            else m_s.symmetry = v == "x" ? 1 : v == "y" ? 2 : v == "z" ? 3 : 0;
+            if (v.empty()) m_s.symmetry = (m_s.symmetry + 1) % 5;
+            else m_s.symmetry = v == "x" ? 1 : v == "y" ? 2 : v == "z" ? 3 : v == "auto" ? kQuadSymmetryAuto : 0;
             return true;
         }
         if (is(n, "output")) {
@@ -396,7 +421,8 @@ private:
             m_s = s;
             m_preview.clear();
             for (ObjectId id : m_ids) {
-                QuadRemeshResult r = quadRemesh(meshOf(ctx, id), settingsFor(ctx, id), progressOf(ctx, "Remeshing"));
+                const RemeshProgress shown;
+                QuadRemeshResult r = quadRemesh(meshOf(ctx, id), shown.with(settingsFor(ctx, id)), shown.progress(ctx));
                 progressDone(ctx);
                 if (r.ok) m_preview.push_back(std::move(r));
                 else if (r.why == "Cancelled.") break;
@@ -465,14 +491,17 @@ private:
         std::vector<ObjectId> made;
         std::string why;
         long quads = 0, tris = 0, inFaces = 0;
-        std::string note;
+        std::string note, times, poor;
         for (ObjectId id : m_ids) {
             const Object* o = ctx.doc.find(id);
             if (!o) continue;
             const ON_Mesh m = meshOf(ctx, id);
             inFaces += m.m_F.Count();
-            QuadRemeshResult r = quadRemesh(m, settingsFor(ctx, id), progressOf(ctx, "Remeshing"));
+            const RemeshProgress shown;
+            QuadRemeshResult r = quadRemesh(m, shown.with(settingsFor(ctx, id)), shown.progress(ctx));
             progressDone(ctx);
+            // 2026-12-23: where the time went (the first object's, when several), said when the command took 5 s or more.
+            if (times.empty()) times = quadRemeshTimeLine(r);
             if (!r.ok) {
                 if (why.empty()) why = r.why;
                 if (r.why == "Cancelled.") break;
@@ -481,6 +510,7 @@ private:
             quads += r.quads;
             tris += r.triangles;
             if (!r.note.empty() && note.empty()) note = r.note;  // remeshed from a voxel copy (the user, 2026-11-17)
+            if (!r.poor.empty() && poor.empty()) poor = r.poor;  // 2026-12-23: said first, before the counts
             const int layer = o->layer;
             // The painted density kept on the mesh (its vertex colours) for next time.
             if (m_paint.count(id))
@@ -506,11 +536,13 @@ private:
         }
         if (made.empty()) return cancelled(why.empty() ? "Nothing was remeshed." : why);
         ctx.doc.setSelection(made);
-        std::string msg = "Remeshed " + count(long(made.size()), "object", "objects") + ": " + count(quads, "quad", "quads");
+        std::string msg = (poor.empty() ? std::string() : poor + "\n") + "Remeshed " + count(long(made.size()), "object", "objects") + ": " +
+                          count(quads, "quad", "quads");
         if (tris) msg += ", " + count(tris, "triangle", "triangles");
         msg += " (from " + count(inFaces, "face", "faces") + ", " + secondsSince(t0) + ").";
         if (!why.empty()) msg += " " + why;
         if (!note.empty()) msg += " " + note;
+        if (!times.empty() && std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() >= 5) msg += "\n" + times;
         return {Step::State::Done, {}, msg};
     }
 

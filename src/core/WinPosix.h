@@ -70,6 +70,7 @@ int spawnProcess(pid_t* pid, const std::vector<std::string>& args, const int fds
 double cpuSeconds(pid_t pid);       // the processor time it has used; negative when it cannot be read
 double residentBytes();             // this process's memory in use (its working set), 0 when it cannot be read
 double privateBytes();              // what it holds of its own
+double physicalBytes();             // the machine's memory, 0 when it cannot be read
 double processAgeMs();              // since it was started; negative when it cannot be read
 std::string selfFolder();           // the folder this program is in, UTF-8, without a slash at the end
 }  // namespace dn::winposix

@@ -23,7 +23,7 @@ A little creature sculpted from a ball: Clay built the brow, Crease cut the mout
 ## The Sculpt tab and Sculpt mode
 
 ::hero {lang}/sculpt_window.png frame
-A mesh selected and `Sculpt` run: the brush panel opens on the right and the command line shows the brush and its options.
+A mesh selected and `Sculpt` run: the Sculpt panel opens on the right and the command line shows the brush and its options. The panel can also be opened at any time from the sculpting icon in the right-hand column: select an object and click a brush to start, click Done to finish.
 ::
 
 ::step {lang}/sculpt_tab.png frame
@@ -126,7 +126,7 @@ Finally Smooth softens the corner of the mouth (as does any brush with [[Shift]]
 Sculpt Brush=Smooth Radius=10 Strength=80 Symmetry=Off
 ```
 
-The other brushes: `Standard` pushes, `Flatten` presses flat, `Pinch` draws towards the centre, `SnakeHook` pulls out horns and tentacles, `Twist` turns about the normal.
+The other brushes: `Standard` pushes, `Flatten` presses flat, `Pinch` draws towards the centre, `SnakeHook` pulls out horns and tentacles, `Twist` turns about the normal. Four are for hard surfaces: `Trim` cuts down what stands above a plane, `Planar` brings both sides onto it, `Polish` makes flat faces with clear edges, and `Line` cuts a groove of a given depth and width.
 ::
 
 ## Symmetry and masks
@@ -140,12 +140,21 @@ The other brushes: `Standard` pushes, `Flatten` presses flat, `Pinch` draws towa
 
 - `Brush=Mask` paints the mask, [[Option]] wipes it;
 - `MaskInvert` inverts it, `MaskClear` clears it;
-- `MaskByCavity` masks by relief: hollows are masked, so a later Inflate or Smooth over the whole leaves the carved details alone.
+- `MaskByCavity` masks by relief: hollows are masked, so a later Inflate or Smooth over the whole leaves the carved details alone;
+- by rule: `MaskByNormal` masks what faces a direction, `MaskByCurvature` goes by how the form bends, `MaskByRange` by height or distance; `MaskGrow` and `MaskShrink` move the border, `MaskFeather` softens it; `MaskExtract Thickness=2` makes the masked part a new object with a thickness.
 ::
 
 ::tip Surfaces and SubD sculpt too
 On SubD and NURBS surfaces the brushes move control points: the result is still a smooth SubD or surface, and their own commands carry on from there. Where the control points are too sparse, `SculptSubdividePatch` adds more in that area. A polysurface first asks whether to explode it; with its seams kept, the control points on both sides of a seam move together, so it does not open.
 ::
+
+## Levels and sculpt layers
+
+- `SculptLevels Add` adds a level of subdivision to a mesh. Shape the masses on a coarse level and the details on a fine one, going from one to another with `SculptLevels Level=0` and so on; when the masses change on a coarse level, the details move along.
+- `SculptLayer New Name=detail` starts a sculpt layer that keeps the strokes made after it; `SculptLayer Strength=0.5` turns them down by half, `SculptLayer Off` takes them away for the moment.
+- `SculptCut Plane=0,0,0;0,0,1` cuts a mesh with a plane, keeps one side and closes the cut.
+
+Levels and layers are for meshes only. Once Remesh or dynamic topology has changed the mesh's faces, the levels made before no longer fit, and the command says so.
 
 ## After sculpting: quad remesh
 
@@ -165,11 +174,11 @@ QuadRemesh TargetQuadCount=600 Output=SubD Enter
 ::
 
 ::tip Polygroups to guide the topology
-`Polygroups By=Angle` splits a mesh into groups at sharp bends; `QuadRemesh KeepPolygroups=Yes` lays quad edges along the group borders; `GroupsToCreases` turns the borders into SubD creases. To draw topology lines by hand, `RetopoDraw`.
+`Polygroups By=Angle` splits a mesh into groups at sharp bends; `QuadRemesh KeepPolygroups=Yes` lays quad edges along the group borders; `GroupsToCreases` turns the borders into SubD creases. To draw topology lines by hand, `RetopoDraw`. On a shape that is the same on both sides, `QuadRemesh` makes the quads the same on both sides too (`Symmetry=Auto`, the default); use `Symmetry=None` when small differences between the sides are meant to stay.
 ::
 
 ::ai Letting AI do it
-Sculpting is done by dragging, and an AI working through MCP has no mouse, so the sculpting itself is better left to people. The AI can take the two ends: preparing and merging meshes with `VoxelRemesh`, tidying the result with `QuadRemesh` and `Polygroups`, and checking the mesh with `check mesh_health`. For relief worked out by rule, SDF (chapter 20) or modifiers (chapter 16) suit an AI better.
+An AI has no mouse, but it can make strokes with `SculptStroke`: points in model coordinates, a radius and a depth in model units, and each stroke reports how much it really changed. With a reference model, it brings the big form close with broad strokes first, then lays it onto the reference with `ProjectToTarget`, and finishes with `QuadRemesh` and `check mesh_health`. Shaping freely, and judging what looks good, is still better left to people. For relief worked out by rule, SDF (chapter 20) or modifiers (chapter 16) suit an AI better.
 ::
 
 ::recap Recap

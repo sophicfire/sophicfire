@@ -52,6 +52,7 @@ public:
         return o;
     }
     std::function<std::string(const std::string&)> m_lineGate;
+    std::string renderWhy() const override { return {}; }  // dn.render: the window does them after the run
     std::optional<QJsonObject> tool(const QString& name, const QJsonObject& args) override
     {
         if (!m_tools) m_tools = mcpToolsInProcess([this](const QJsonObject& q) { return m_control(q); });
@@ -238,6 +239,8 @@ QJsonObject MainWindow::mcpCodeRequest(const QJsonObject& req)
     opt.params = values;
     // Card THREE-JS2: dn.readText / dn.readBytes read files at Full permission only (the control socket's own clients too).
     opt.readFiles = !m_controlViaMcp || mcpTier() >= 2;
+    if (headless() && m_headlessSetup.filesGiven)  // 2026-12-24: as Import: only in the folders it was started with
+        opt.readRefused = [this](const QString& path) { return headlessAllows(QStringLiteral("dn.readText"), path, true) ? QString() : headlessReadRefusedText(); };
     if (!opt.readFiles)
         opt.readFilesWhy = QStringLiteral("reading files needs Full permission; Sophicfire gives this MCP client %1 (the user can change it in "
                                           "Sophicfire: Tools > MCP Permissions). Give the file's text in the script instead (a string), or ask the user. "
@@ -282,6 +285,8 @@ QJsonObject MainWindow::mcpCodeRequest(const QJsonObject& req)
         res.notes << QStringLiteral("saved as script %1 (params %2): run_code script=%1 params={...} runs it again, replacing these objects")
                          .arg(saveAs, compactJson(values));
     }
+    // dn.render: the window's part, after the run and its undo step are closed.
+    if (!res.render.isEmpty()) res.notes << runScriptRenderRequests(res.render);
     if (!res.ok) say(QStringLiteral("[AI] run_code failed: %1").arg(res.line > 0 ? QStringLiteral("line %1: %2").arg(res.line).arg(res.error) : res.error));  // i18n: as is
     QApplication::processEvents(QEventLoop::ExcludeUserInputEvents | QEventLoop::ExcludeSocketNotifiers);
     QJsonObject out{{"ok", true}, {"failed", !res.ok}, {"text", dn::code::runResultText(res)}, {"made", res.made}, {"changed", res.changed},

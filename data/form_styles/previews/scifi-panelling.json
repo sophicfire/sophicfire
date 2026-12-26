@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit scifi-panelling: 5 of 5 pass\n  pass detail_zone 0.76 (at least 0.5) - the small parts gathered at one end\n  pass face_count 85 (at least 45) - many parts: plates, insets, studs\n  pass hard_edge_share 1 (at least 0.6) - hard edges throughout\n  pass bosses 6 (at least 3) - studs in the cluster\n  pass chamfers 1 (at least 1) - faceted, cut corners\n",
- "seconds": 4,
+ "seconds": 14,
  "measures": {
   "elongation": 4.704,
   "flatness": 1.568,

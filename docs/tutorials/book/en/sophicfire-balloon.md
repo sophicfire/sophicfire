@@ -45,7 +45,7 @@ The pictures of this chapter use the Balloon display. It is a display mode of th
 ## Drawing a balloon tube
 
 ::step balloon/tube.png
-Each click of `BalloonTube` is a point on the tube's centre line; Return ends it:
+Each click of `BalloonTube` is a point on the tube's centre line; Enter ends it:
 
 ```
 BalloonTube Radius=5 0,0,0 20,0,25 45,0,30 60,0,10 Enter
@@ -73,7 +73,7 @@ balloon/color.png | BalloonColor: a colour for each
 BalloonArray Mode=Polar Count=6 Axis=Z
 ```
 
-then pick the tube and press Return. `Count` includes the original; `Mode=Linear` lines them up with `Axis` and `Spacing`.
+then pick the tube and press Enter. `Count` includes the original; `Mode=Linear` lines them up with `Axis` and `Spacing`.
 ::
 
 ::step balloon/color.png
@@ -83,7 +83,7 @@ then pick the tube and press Return. `Count` includes the original; `Mode=Linear
 BalloonColor Color=3
 ```
 
-Pick a tube and press Return. The next tube you draw takes that colour too.
+Pick a tube and press Enter. The next tube you draw takes that colour too.
 ::
 
 ::pair
@@ -98,7 +98,7 @@ balloon/tween.png | BalloonTween Count=2: two in between, shape and thickness ch
 BalloonTween Count=2
 ```
 
-Pick the two tubes and press Return. `BalloonMirror Axis=X Center=0,0,0` mirrors a copy across a plane, the easiest way to a matching pair of ears or wings.
+Pick the two tubes and press Enter. `BalloonMirror Axis=X Center=0,0,0` mirrors a copy across a plane, the easiest way to a matching pair of ears or wings.
 ::
 
 ## Breaking and joining

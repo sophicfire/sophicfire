@@ -155,7 +155,7 @@ Prompt FilletCommand::prompt() const
     return p;
 }
 
-FilletResult FilletCommand::corner(const ON_Line& a, const ON_3dPoint& keepA, const ON_Line& b, const ON_3dPoint& keepB,
+LineFilletResult FilletCommand::corner(const ON_Line& a, const ON_3dPoint& keepA, const ON_Line& b, const ON_3dPoint& keepB,
                                    bool firstIsA, double tol) const
 {
     if (!m_chamfer) return filletLines({a, keepA}, {b, keepB}, s_radius, tol);
@@ -163,7 +163,7 @@ FilletResult FilletCommand::corner(const ON_Line& a, const ON_3dPoint& keepA, co
     return chamferLines({a, keepA}, {b, keepB}, da, db, tol);
 }
 
-std::string FilletCommand::tooLarge(const CommandContext& ctx, const FilletResult& r, bool firstIsA) const
+std::string FilletCommand::tooLarge(const CommandContext& ctx, const LineFilletResult& r, bool firstIsA) const
 {
     if (!m_chamfer) return "The radius is too large; at most " + lengthText(ctx.doc, r.maxRadius) + ".";
     const double first = r.maxDistance[firstIsA ? 0 : 1], second = r.maxDistance[firstIsA ? 1 : 0];
@@ -342,7 +342,7 @@ Step FilletCommand::corner(CommandContext& ctx, const Pick& first, const Pick& s
     }
     const ON_Line la = segmentOf(pl, a), lb = segmentOf(pl, b);
     const bool firstIsA = first.segment == a;
-    const FilletResult r = corner(la, la.from, lb, lb.to, firstIsA, tol);
+    const LineFilletResult r = corner(la, la.from, lb, lb.to, firstIsA, tol);
     if (!r.ok()) {
         if (r.error == "The radius is too large." || r.error == "The distance is too large.")
             return cont(prompt(), tooLarge(ctx, r, firstIsA));
@@ -427,7 +427,7 @@ Step FilletCommand::fillet(CommandContext& ctx, const Pick& first, const Pick& s
     const auto pb = partOf(second, why);
     if (!pb) return cont(prompt(), why);
 
-    const FilletResult r = corner(pa->line, pa->keep, pb->line, pb->keep, true, tol);
+    const LineFilletResult r = corner(pa->line, pa->keep, pb->line, pb->keep, true, tol);
     if (!r.ok()) {
         if (r.error == "The radius is too large." || r.error == "The distance is too large.")
             return cont(prompt(), tooLarge(ctx, r, true));

@@ -229,6 +229,21 @@ GltfCheck checkGltf(const std::string& path)
                             break;
                         }
             }
+            // Card UVMAT: texture coordinates, one a vertex, two numbers each, all finite.
+            if (const json::Value* ta = at->get("TEXCOORD_0")) {
+                std::vector<double> tv;
+                int tc = 0;
+                if (int(ta->n) < 0 || int(ta->n) >= int(accs.size()) || !accessorFloats(int(ta->n), tv, tc) || tc != 2) bad("mesh " + std::to_string(mi) + ": TEXCOORD_0 cannot be read");
+                else {
+                    if (double(tv.size() / 2) != A.num("count")) bad("mesh " + std::to_string(mi) + ": TEXCOORD_0 has not one pair a vertex");
+                    for (double x : tv)
+                        if (!std::isfinite(x)) {
+                            bad("mesh " + std::to_string(mi) + ": a TEXCOORD_0 is not a number");
+                            break;
+                        }
+                    ++c.uvMeshes;
+                }
+            }
             if (const json::Value* ii = p.get("indices")) {
                 std::vector<double> idx;
                 int ic = 0;
@@ -256,6 +271,55 @@ GltfCheck checkGltf(const std::string& path)
             if (const json::Value* bc = pbr->get("baseColorFactor"))
                 for (const auto& v : bc->items)
                     if (v.n < 0 || v.n > 1) bad("material " + std::to_string(i) + "'s baseColorFactor is out of 0..1");
+    // Card UVMAT: images in the file and of a kind glTF allows, textures and what the materials point at in range.
+    {
+        const auto &images = arr("images"), &textures = arr("textures"), &samplers = arr("samplers");
+        c.images = int(images.size()), c.textures = int(textures.size());
+        for (size_t i = 0; i < images.size(); ++i) {
+            const json::Value& im = images[i];
+            std::string bytes;
+            if (im.get("bufferView")) {
+                const int vi = int(im.num("bufferView", -1));
+                const std::string mime = im.str("mimeType");
+                if (mime != "image/png" && mime != "image/jpeg") bad("image " + std::to_string(i) + "'s mimeType is not image/png or image/jpeg");
+                if (vi < 0 || vi >= int(views.size())) {
+                    bad("image " + std::to_string(i) + "'s bufferView is out of range");
+                    continue;
+                }
+                const json::Value& v = views[size_t(vi)];
+                if (v.get("target")) bad("image " + std::to_string(i) + "'s bufferView has a target (only vertex data has one)");
+                const int b = int(v.num("buffer", -1));
+                if (b >= 0 && b < int(data.size()) && v.num("byteOffset") + v.num("byteLength") <= double(data[size_t(b)].size()))
+                    bytes = data[size_t(b)].substr(size_t(v.num("byteOffset")), size_t(v.num("byteLength")));
+            } else if (!im.str("uri").empty()) {
+                const auto f = std::filesystem::u8path(path).parent_path() / std::filesystem::u8path(im.str("uri"));
+                if (!readFile(f.string(), bytes)) bad("image " + std::to_string(i) + "'s file " + im.str("uri") + " is missing");
+            } else
+                bad("image " + std::to_string(i) + " has neither a bufferView nor a uri");
+            const bool png = bytes.size() > 8 && bytes.compare(0, 4, "\x89PNG") == 0, jpeg = bytes.size() > 3 && std::uint8_t(bytes[0]) == 0xff && std::uint8_t(bytes[1]) == 0xd8;
+            if (!bytes.empty() && !png && !jpeg) bad("image " + std::to_string(i) + " is neither a PNG nor a JPEG");
+        }
+        for (size_t i = 0; i < textures.size(); ++i) {
+            const int src = int(textures[i].num("source", -1));
+            if (src < 0 || src >= int(images.size())) bad("texture " + std::to_string(i) + "'s source is out of range");
+            if (textures[i].get("sampler") && (int(textures[i].num("sampler")) < 0 || int(textures[i].num("sampler")) >= int(samplers.size())))
+                bad("texture " + std::to_string(i) + "'s sampler is out of range");
+        }
+        auto textureRef = [&](const json::Value* holder, const char* key, size_t mi) {
+            const json::Value* r = holder ? holder->get(key) : nullptr;
+            if (!r) return;
+            const int ti = int(r->num("index", -1));
+            if (ti < 0 || ti >= int(textures.size())) bad("material " + std::to_string(mi) + "'s " + key + " is out of range");
+            else ++c.textureUses;
+        };
+        for (size_t i = 0; i < mats.size(); ++i) {
+            const json::Value* pbr = mats[i].get("pbrMetallicRoughness");
+            textureRef(pbr, "baseColorTexture", i);
+            textureRef(pbr, "metallicRoughnessTexture", i);
+            textureRef(&mats[i], "normalTexture", i);
+            textureRef(&mats[i], "occlusionTexture", i);
+        }
+    }
     // nodes: one parent at most, no cycles, mesh in range
     std::vector<int> parents(nodes.size(), 0);
     std::vector<int> uses(meshes.size(), 0);
@@ -635,6 +699,8 @@ void countPrims(const std::vector<UPrim>& ps, UsdRead& out)
         ++out.prims;
         if (auto it = p.meta.find("instanceable"); it != p.meta.end() && it->second.s == "true") ++out.instanceable;
         if (p.type == "Material") ++out.materials;
+        if (auto it = p.attrs.find("inputs:file"); it != p.attrs.end() && !it->second.s.empty())  // card UVMAT
+            if (std::find(out.images.begin(), out.images.end(), it->second.s) == out.images.end()) out.images.push_back(it->second.s);
         countPrims(p.kids, out);
     }
 }
@@ -731,6 +797,14 @@ bool readLayers(std::unique_ptr<ULayer> rootLayer, UsdRead& out, std::string* er
                     q.Transform(world);
                     g.box.Set(q * mpu, true);
                 }
+            if (auto it = p.attrs.find("points"); it != p.attrs.end()) g.points = int(it->second.nums.size() / 3);
+            // Card UVMAT: coordinates one a point, or numbered apart (primvars:st:indices, one a face corner, each in range).
+            if (auto it = p.attrs.find("primvars:st"); it != p.attrs.end()) g.uvs = int(it->second.nums.size() / 2);
+            if (auto it = p.attrs.find("primvars:st:indices"); it != p.attrs.end()) {
+                g.uvIndices = int(it->second.nums.size());
+                for (double c : it->second.nums) g.uvIndexPast = g.uvIndexPast || c < 0 || c >= g.uvs;
+            }
+            if (auto it = p.attrs.find("faceVertexIndices"); it != p.attrs.end()) g.corners = int(it->second.nums.size());
             if (auto it = p.attrs.find("faceVertexCounts"); it != p.attrs.end())
                 for (double c : it->second.nums) g.triangles += std::max(0LL, (long long)c - 2);
             if (auto it = p.attrs.find("creaseLengths"); it != p.attrs.end()) g.creases = int(it->second.nums.size());
@@ -807,9 +881,35 @@ bool readUsd(const std::string& path, UsdRead& out, std::string* error)
             if (error) *error = "its layer is binary (usdc), which this minimal reader does not read";
             return false;
         }
-        return readUsdaText(bytes.substr(at, size), out, error);
+        // Card UVMAT: the files after the layer (the materials' images), each stored and 64-byte aligned.
+        out.packageFiles.push_back(name);
+        for (size_t h = at + size; h + 30 <= bytes.size() && le32(bytes, h) == 0x04034b50u;) {
+            const std::uint16_t m = le16(bytes, h + 8), nl = le16(bytes, h + 26), el = le16(bytes, h + 28);
+            const std::uint32_t sz = le32(bytes, h + 18);
+            const size_t dat = h + 30 + size_t(nl) + el;
+            const std::string nm = bytes.substr(h + 30, nl);
+            if (dat + sz > bytes.size()) {
+                out.packageProblems.push_back("its file " + nm + " runs past the package's end");
+                break;
+            }
+            if (m != 0) out.packageProblems.push_back("its file " + nm + " is compressed (a usdz stores its files uncompressed)");
+            if (dat % 64) out.packageProblems.push_back("its file " + nm + "'s data starts at byte " + std::to_string(dat) + ", not a multiple of 64");
+            out.packageFiles.push_back(nm);
+            h = dat + sz;
+        }
+        if (!readUsdaText(bytes.substr(at, size), out, error)) return false;
+        for (const std::string& im : out.images) {
+            const std::string inside = im.rfind("./", 0) == 0 ? im.substr(2) : im;
+            if (std::find(out.packageFiles.begin(), out.packageFiles.end(), inside) == out.packageFiles.end()) out.missingImages.push_back(im);
+        }
+        return true;
     }
-    return readUsdaFile(std::move(bytes), path, out, error);
+    if (!readUsdaFile(std::move(bytes), path, out, error)) return false;
+    for (const std::string& im : out.images) {  // card UVMAT: the images beside the file
+        std::error_code ec;
+        if (!std::filesystem::exists(std::filesystem::u8path(path).parent_path() / std::filesystem::u8path(im), ec)) out.missingImages.push_back(im);
+    }
+    return true;
 }
 
 }  // namespace dn

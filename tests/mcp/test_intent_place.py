@@ -112,7 +112,7 @@ def clearance(a, b):
 
 try:
     # ---- the tool is there, with every op described and an example for each
-    t, err = call("describe_tool", name="intent")
+    t, err = call("describe_tool", name="intent", full=True)
     d = json.loads(t) if not err else {}
     ops = {o["op"]: o for o in d.get("ops", [])}
     check(set(ops) >= {"place", "drop", "gap", "align", "distribute", "pattern", "respace", "mirror"}, "describe_tool intent lists the eight ops",

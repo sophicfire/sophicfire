@@ -14,6 +14,7 @@
 #include "core/CommandSchema.h"
 #include "core/nodes/Json.h"
 #ifdef DNURBS_SCHEMA_WITH_OCCT
+#include "occt/OcctExchange.h"
 #include "occt/OcctFaceOps.h"
 #include "occt/OcctFillet.h"
 #include "occt/OcctMoveFace.h"
@@ -45,6 +46,7 @@ int main(int argc, char** argv)
         dn::occt::installDirectEdit();
         dn::occt::installFaceOps();
         dn::occt::installFeatureRemoval();
+        dn::occt::installCadExchange();
     };
 #endif
     std::ifstream in(argv[1]);

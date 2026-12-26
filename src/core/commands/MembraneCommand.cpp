@@ -63,6 +63,7 @@ struct Settings {
     bool joinHoles = true;   // holes side by side are one opening
     bool wholeFace = false;  // Hole: a click takes the whole flat part
     bool wholeEdge = false;  // HoldEdge, Bridge: a click takes the whole edge, not one section of it
+    int bridgeRows = 0;      // Bridge: rows of faces across the gap (0: as many as keep the faces about square)
 };
 Settings& remembered()
 {
@@ -78,7 +79,7 @@ public:
 
     Step start(CommandContext& ctx, const std::string& args) override
     {
-        m_s = remembered();
+        m_s = m_start = remembered();
         std::vector<ObjectId> ids = ctx.doc.selected();
         if (args.rfind("add ", 0) == 0) {  // come back after something was drawn (comesBack): the membrane, then the new pieces
             std::istringstream in(args.substr(4));
@@ -232,6 +233,10 @@ public:
         mark.color = ON_Color(232, 71, 43);
         if (m_first) addChain(mark, *m_first);
         for (const Rim& r : m_pieces) addChain(mark, r);
+        // Bridge: which point of one run goes to which of the other, before it is made (dashed).
+        if (m_stage == Stage::Shape && m_tool == Tool::Bridge && !m_shape.empty())
+            if (const auto* pairs = pending())
+                for (const auto& [a, b] : *pairs) pv.guides.push_back({onCloth(a), onCloth(b)});
         if (m_stage == Stage::Shape && ctx.cursorRay)
             if (const auto s = under(ctx)) {
                 if (m_tool == Tool::Anchor) pv.dots.push_back(m_s.nodes ? node(*s, true).at : s->at);
@@ -286,6 +291,7 @@ private:
             o.push_back({"Join", m_s.join ? "Yes" : "No", {}, K::Toggle});
         }
         if ((m_tool == Tool::Bridge || m_tool == Tool::Edge) && m_stage != Stage::Select) o.push_back({"WholeEdge", m_s.wholeEdge ? "Yes" : "No", {}, K::Toggle});
+        if (m_tool == Tool::Bridge && m_stage != Stage::Select) o.push_back({"BridgeSegments", std::to_string(m_bridged ? m_bridged->rows : m_s.bridgeRows), {}, K::Number});
         if (m_tool == Tool::Hole && m_stage != Stage::Select) {
             o.push_back({"JoinHoles", m_model.joinHoles ? "Yes" : "No", {}, K::Toggle});
             o.push_back({"WholeFace", m_s.wholeFace ? "Yes" : "No", {}, K::Toggle});
@@ -298,6 +304,7 @@ private:
         o.push_back({"KeepObject", m_s.keep ? "Yes" : "No", {}, K::Toggle});
         if (m_stage != Stage::Select) {
             if (!m_pieces.empty()) o.push_back({"MakeBridge", ""});
+            if (m_tool == Tool::Bridge && ((m_bridged && m_bridged->open) || pending())) o.push_back({"FlipBridge", ""});
             o.push_back({"Add", ""});
             o.push_back({"ClearAnchors", ""});
             if (!m_undo.empty() || !m_pieces.empty()) o.push_back({"Undo", ""});
@@ -315,7 +322,16 @@ private:
         p->command = kName;
         p->title = QT_TRANSLATE_NOOP("DNURBS", "Membrane");
         p->icon = ":/assets/icons/surface.membrane.svg";
+        p->about = QT_TRANSLATE_NOOP("DNURBS", "A stretched cloth held at anchors, made from a coarse mesh, a SubD or a surface. Holes, cuts and bridges are added with clicks.");
+        if (m_stage == Stage::Select) {
+            p->step = QT_TRANSLATE_NOOP("DNURBS", "Step 1 of 2: click a coarse mesh, a SubD or an untrimmed surface in a view, then press Continue (or Enter).");
+            p->done = QT_TRANSLATE_NOOP("DNURBS", "Continue");
+        } else if (m_stage == Stage::Add) {
+            p->step = QT_TRANSLATE_NOOP("DNURBS", "Click another mesh, SubD, surface or membrane in a view (or draw one now), then press Continue (or Enter).");
+            p->done = QT_TRANSLATE_NOOP("DNURBS", "Continue");
+        }
         p->rows = {
+            {R::Kind::Slider, "Cells", QT_TRANSLATE_NOOP("DNURBS", "Cells on a surface"), QT_TRANSLATE_NOOP("DNURBS", "A surface is divided into this many coarse faces each way (a mesh or a SubD keeps its own faces)"), 1, 20, 1, 50, 0},
             {R::Kind::Choice, "Tool", QT_TRANSLATE_NOOP("DNURBS", "Clicks"), QT_TRANSLATE_NOOP("DNURBS", "What a click on the membrane does: an anchor, a whole edge held, a hole, a cut, a bridge between two edges, or an edge attached to another object"), 0, 0, 0, 0, 0, {kTools, kTools + 6}},
             {R::Kind::Toggle, "WholeEdge", QT_TRANSLATE_NOOP("DNURBS", "Take whole edges"), QT_TRANSLATE_NOOP("DNURBS", "On: a click takes the whole edge. Off: click the sections you want, one by one")},
             {R::Kind::Toggle, "JoinHoles", QT_TRANSLATE_NOOP("DNURBS", "Join holes side by side"), QT_TRANSLATE_NOOP("DNURBS", "On: holes in faces next to each other are one large hole. Off: each face has its own")},
@@ -333,13 +349,16 @@ private:
             {R::Kind::Choice, "ResultDensity", QT_TRANSLATE_NOOP("DNURBS", "SubD faces per grid cell"), QT_TRANSLATE_NOOP("DNURBS", "The finished SubD's faces along each side of a coarse face. Fewer: a light net to edit, its flat and smooth views clearly different. More: closer to the cloth shown here"), 0, 0, 0, 0, 0, {"1", "2", "4", "8", "16", "32"}},
             {R::Kind::Slider, "Thickness", QT_TRANSLATE_NOOP("DNURBS", "Thickness"), QT_TRANSLATE_NOOP("DNURBS", "0: a sheet. Otherwise a solid this thick"), 0, size / 20, 0, 1e9, dec},
             {R::Kind::Toggle, "KeepObject", QT_TRANSLATE_NOOP("DNURBS", "Keep the object shown"), QT_TRANSLATE_NOOP("DNURBS", "Otherwise the coarse mesh is hidden once the membrane is made")},
+            {R::Kind::Slider, "BridgeSegments", QT_TRANSLATE_NOOP("DNURBS", "Bridge rows"), QT_TRANSLATE_NOOP("DNURBS", "Rows of faces across the bridge's gap. 0: as many as keep its faces about square. Also changes the bridge just made"), 0, 8, 0, 16, 0},
             {R::Kind::Button, "MakeBridge", QT_TRANSLATE_NOOP("DNURBS", "Bridge the Picked Sections"), QT_TRANSLATE_NOOP("DNURBS", "Joins the sections picked on one edge to those on the other (Enter does the same)")},
+            {R::Kind::Button, "FlipBridge", QT_TRANSLATE_NOOP("DNURBS", "Join the Other Way Round"), QT_TRANSLATE_NOOP("DNURBS", "Which end of one edge goes to which end of the other, swapped: for the sections picked (the dashed lines show it) or for the bridge just made")},
             {R::Kind::Button, "Add", QT_TRANSLATE_NOOP("DNURBS", "Add Another Piece..."), QT_TRANSLATE_NOOP("DNURBS", "Another mesh, SubD or membrane taken in, to bridge to")},
             {R::Kind::Button, "ClearAnchors", QT_TRANSLATE_NOOP("DNURBS", "Clear Anchors"), QT_TRANSLATE_NOOP("DNURBS", "Takes out every anchor and held edge")},
             {R::Kind::Button, "Undo", QT_TRANSLATE_NOOP("DNURBS", "Undo Last Change"), QT_TRANSLATE_NOOP("DNURBS", "The last click or drag taken back")},
             {R::Kind::Button, "Redo", QT_TRANSLATE_NOOP("DNURBS", "Redo Change"), QT_TRANSLATE_NOOP("DNURBS", "The change taken back, made again")},
         };
-        if (pieceMode()) p->hint = QT_TRANSLATE_NOOP("DNURBS", "Click sections next to each other on one edge, then on the other edge; click one again to let it go. Enter bridges them. Holes are taken whole.");
+        if (m_stage == Stage::Select || m_stage == Stage::Add) p->hint = QT_TRANSLATE_NOOP("DNURBS", "Esc cancels.");
+        else if (pieceMode()) p->hint = QT_TRANSLATE_NOOP("DNURBS", "Click sections next to each other on one edge, then on the other edge; click one again to let it go. Dashed lines show which ends will be joined: Join the Other Way Round swaps them. Enter bridges them; Bridge rows and Join the Other Way Round still change the bridge just made. Holes are taken whole.");
         else p->hint = QT_TRANSLATE_NOOP("DNURBS", "Click on the membrane to add an anchor, click an anchor to take it out, drag it to move it, drag its arrow to lift it. Enter or Done makes it, Esc cancels.");
         return p;
     }
@@ -355,6 +374,7 @@ private:
             p.selectObjects = true;
             p.selectKinds = SelectSurfaces | SelectPolysurfaces | SelectSubD | SelectMeshes;
             if (m_stage == Stage::Select) p.options = options();
+            p.panel = panel();
             p.startsCommands = m_stage == Stage::Add;
             if (m_stage == Stage::Add) p.backspaceTyped = "Undo";
             return p;
@@ -447,13 +467,44 @@ private:
         }
         for (; m_sourcesIn < m_sources.size(); ++m_sourcesIn) {
             const Object* o = ctx.doc.find(m_sources[m_sourcesIn]);
-            MembraneModel m = membraneOf(*o->geometry, m_s.cells, &why);
+            // A membrane's net that was edited since (GenRecord: membraneNetOf) may have more faces than a coarse mesh.
+            const auto net = membraneNetOf(*o->geometry);
+            MembraneModel m = membraneOf(*o->geometry, m_s.cells, &why, net ? 40000 : 4000);
             if (m.empty()) {
                 m_sources.resize(m_sourcesIn);
                 return false;
             }
             if (m_model.empty()) m_layer = o->layer;
             m.s = m_model.empty() ? m_s.m : m_model.s;
+            // Each of its faces is one of the result's already, so the result keeps them (ResultDensity 1) and the cloth
+            // is as fine as it was. Divided again as a coarse mesh is, it came out with four times the faces each round
+            // (the user, 2026-12-26).
+            // The grid it was made on is found again where the net still is that grid's cells divided evenly
+            // (membraneCoarser; the user, 2026-12-26, second report: with the net itself as the grid, the grid was
+            // twice as fine after any SubD command); where it is not, the net is the grid.
+            if (net && m_model.empty()) {
+                m_net = true;
+                int cells = 1;  // the result's faces along a side of a grid cell
+                while (cells < net->net && membraneCoarser(m)) cells *= 2;
+                if (!m_setDensity) m.s.density = std::max(1, net->cloth * cells / std::max(1, net->net));
+                while (m.s.density > 1 && m.faces.size() * size_t(m.s.density) * size_t(m.s.density) > 400000) m.s.density /= 2;
+                if (!m_setResult) m_s.result = cells;
+                // The user, 2026-12-26 ("从 0 开始"): it was edited by hand, so it is not drawn together again as it is
+                // taken. The cloth starts as the net was left and its own size is that shape's (keepShape; the points
+                // the grid does not have are in `shape`), and Elasticity and EdgeTightness start at 0 unless typed:
+                // nothing pulls, so it stays as it was put until one of them is raised.
+                m.keepShape = true;
+                if (!m_setElasticity) m.s.elasticity = 0;
+                if (!m_setTightness) m.s.tightness = 0;
+                if (cells >= net->net)
+                    m_note = tr("It is a membrane that was edited: its grid is found again (%1 cells) and its faces are kept as they are (ResultDensity=%2, Density=%3).", std::to_string(m.faces.size()),
+                                std::to_string(m_s.result), std::to_string(m.s.density));
+                else
+                    m_note = tr("It is a membrane that was edited: its faces are kept as they are (ResultDensity=%1, Density=%2). Its grid is finer than it was (%3 cells): the faces no longer make up the old "
+                                "grid's cells of %4 by %4 all over (a face added or taken out on its own, a bridge one face wide).",
+                                std::to_string(m_s.result), std::to_string(m.s.density), std::to_string(m.faces.size()), std::to_string(net->net / cells));
+                if (!m_setElasticity && !m_setTightness) m_note += " " + tr("Elasticity and EdgeTightness start at 0, so it keeps the shape it was given: raise Elasticity to draw it together.");
+            }
             m.joinHoles = m_model.empty() ? m_s.joinHoles : m_model.joinHoles;
             anchorCorners(m);
             if (!(m_model.empty() ? m_s.holdRims : m_holdRims)) holdRings(m, false);
@@ -487,7 +538,7 @@ private:
         if (!gather(ctx, why)) return {Step::State::Cancelled, {}, why};
         ctx.doc.clearSelection();
         m_stage = Stage::Shape;
-        return reshape(ctx);
+        return reshape(ctx, std::exchange(m_note, {}));
     }
 
     // ---- working it out
@@ -508,9 +559,10 @@ private:
         return {model, m_s.thickness, m_s.holeSize, m_s.transition, m_sources, m_old, ctx.cursorRay.has_value() && !waiting(ctx), {}};
     }
     Was was(const CommandContext& ctx) const { return was(ctx, m_model); }
-    void keep(Was w) { m_undo.push_back(std::move(w)), m_redo.clear(); }
+    void keep(Was w) { m_undo.push_back(std::move(w)), m_redo.clear(), m_bridged.reset(); }
     void back(CommandContext& ctx, Was w)
     {
+        m_bridged.reset(), m_otherWay = false;
         m_model = std::move(w.model);
         m_s.thickness = w.thickness, m_s.holeSize = w.holeSize, m_s.transition = w.transition;
         showAfter(ctx, w);
@@ -870,6 +922,8 @@ private:
             }
             if (pieceMode()) {
                 const auto is = std::find_if(m_pieces.begin(), m_pieces.end(), [&](const Rim& q) { return q.hole == r->hole && q.chain.pts == r->chain.pts; });
+                if (m_pieces.empty()) m_otherWay = false;
+                m_bridged.reset();  // the next bridge is begun: the last is no longer "the bridge just made"
                 if (is != m_pieces.end()) m_pieces.erase(is);
                 else m_pieces.push_back(*r);
                 if (m_pieces.size() == 2 && m_pieces[0].hole >= 0 && m_pieces[1].hole >= 0) return bridgePieces(ctx);
@@ -911,33 +965,121 @@ private:
         if (sides.size() > 2) return cont(tr("The sections picked make %1 separate runs: pick two, each without a gap.", std::to_string(sides.size())));
         return bridge(ctx, sides[0], sides[1]);
     }
-    Step bridge(CommandContext& ctx, const Rim& a, const Rim& b)
+    // The two sides bridged in m_model (as it was when they were picked): `rows` 0 for as many as keep the coarse faces
+    // about square, `other` for the other way round. Gives the rows made (0 with `why`: m_model is as it was).
+    int bridgeSides(const Rim& a, const Rim& b, int rows, bool other, bool* usedOther, bool* open, std::string& why)
     {
         const MembraneModel before = m_model;
-        std::string why;
         std::map<int, int> to;
         const EdgeChain ca = a.hole >= 0 ? bakeHole(m_model, a.hole, &to) : a.chain;
         const EdgeChain cb = b.hole >= 0 ? bakeHole(m_model, to.count(b.hole) ? to[b.hole] : b.hole) : b.chain;
         if (ca.pts.size() < 2 || cb.pts.size() < 2) {
             m_model = before;
-            return cont(tr("Click an open edge or a hole of the membrane."));
+            why = tr("Click an open edge or a hole of the membrane.");
+            return 0;
         }
-        // As many rows as keep the coarse faces about square.
-        ON_3dPoint ma = ON_3dPoint::Origin, mb = ON_3dPoint::Origin;
-        double side = 0;
-        for (int v : ca.pts) ma += m_model.points[size_t(v)];
-        for (int v : cb.pts) mb += m_model.points[size_t(v)];
-        for (size_t i = 0; i + 1 < ca.pts.size(); ++i) side += m_model.points[size_t(ca.pts[i])].DistanceTo(m_model.points[size_t(ca.pts[i + 1])]);
-        side /= double(std::max<size_t>(1, ca.pts.size() - 1));
-        const double gap = (ma / double(ca.pts.size())).DistanceTo(mb / double(cb.pts.size()));
-        const int rows = std::clamp(int(std::lround(gap / std::max(side, 1e-9))), 1, 8);
-        if (!bridgeMembrane(m_model, ca, cb, rows, &why)) {
+        if (rows <= 0) {
+            ON_3dPoint ma = ON_3dPoint::Origin, mb = ON_3dPoint::Origin;
+            double side = 0;
+            for (int v : ca.pts) ma += m_model.points[size_t(v)];
+            for (int v : cb.pts) mb += m_model.points[size_t(v)];
+            for (size_t i = 0; i + 1 < ca.pts.size(); ++i) side += m_model.points[size_t(ca.pts[i])].DistanceTo(m_model.points[size_t(ca.pts[i + 1])]);
+            side /= double(std::max<size_t>(1, ca.pts.size() - 1));
+            const double gap = (ma / double(ca.pts.size())).DistanceTo(mb / double(cb.pts.size()));
+            rows = std::clamp(int(std::lround(gap / std::max(side, 1e-9))), 1, 8);
+        }
+        if (!bridgeMembrane(m_model, ca, cb, rows, &why, other, usedOther)) {
             m_model = before;
+            return 0;
+        }
+        if (open) *open = !ca.closed && !cb.closed;
+        return rows;
+    }
+    static std::string bridgedSaid(int rows, bool open)
+    {
+        return open ? tr("Bridged with %1 rows of faces. BridgeSegments changes how many, FlipBridge joins the two edges the other way round (both while it is the last change).", std::to_string(rows))
+                    : tr("Bridged with %1 rows of faces. BridgeSegments changes how many (while it is the last change).", std::to_string(rows));
+    }
+    Step bridge(CommandContext& ctx, const Rim& a, const Rim& b)
+    {
+        MembraneModel before = m_model;
+        std::string why;
+        bool used = false, open = false;
+        const int rows = bridgeSides(a, b, m_s.bridgeRows, m_otherWay, &used, &open, why);
+        if (!rows) return cont(why);
+        m_pieces.clear();
+        m_otherWay = false;
+        keep(was(ctx, before));
+        m_bridged = Bridged{std::move(before), a, b, used, rows, open};
+        return reshape(ctx, bridgedSaid(rows, open));
+    }
+    // The bridge just made, made again with other rows or the other way round: the same step, not a new one.
+    Step bridgeAgain(CommandContext& ctx, int rows, bool other)
+    {
+        Bridged b = *m_bridged;
+        const MembraneModel after = m_model;
+        m_model = b.before;
+        std::string why;
+        bool used = other;
+        const int made = bridgeSides(b.a, b.b, rows, other, &used, nullptr, why);
+        if (!made) {
+            m_model = after;
             return cont(why);
         }
-        m_pieces.clear();
-        keep(was(ctx, before));
-        return reshape(ctx);
+        const bool same = used == b.other && other != b.other;  // asked the other way round, and it could not be
+        b.other = used, b.rows = made;
+        m_bridged = std::move(b);
+        return reshape(ctx, same ? tr("These two edges are of one cloth: they join this way round only (the other would twist it so that it has no two sides).") : bridgedSaid(made, m_bridged->open));
+    }
+    // The sections picked so far, when they are two runs of open edge: the points that would be joined, as pairs of cage
+    // points (first to first ... last to last), the way round they would be. Kept until the picks change.
+    const std::vector<std::pair<int, int>>* pending() const
+    {
+        std::vector<int> key{m_otherWay ? 1 : 0, int(m_model.faces.size())};
+        for (const Rim& r : m_pieces) key.insert(key.end(), {r.hole, r.chain.pts.empty() ? -1 : r.chain.pts.front(), r.chain.pts.empty() ? -1 : r.chain.pts.back()});
+        if (key != m_pendingKey) {
+            m_pendingKey = key;
+            m_pending2.clear();
+            std::vector<std::pair<int, int>> edges;
+            bool holes = false;
+            for (const Rim& r : m_pieces)
+                if (r.hole >= 0 || r.chain.pts.size() < 2) holes = true;
+                else edges.push_back({r.chain.pts[0], r.chain.pts[1]});
+            if (!holes && edges.size() >= 2) {
+                SubDNet net;
+                net.pts = m_model.points;
+                for (const auto& f : m_model.faces) {
+                    net.faces.push_back({f[0], f[1], f[2]});
+                    if (f[3] != f[2]) net.faces.back().push_back(f[3]);
+                }
+                const auto chains = openEdgeChains(net, edges, nullptr);
+                if (chains.size() == 2 && !chains[0].closed && !chains[1].closed) {
+                    MembraneModel trial = m_model;
+                    bool used = m_otherWay;
+                    if (bridgeMembrane(trial, chains[0], chains[1], 1, nullptr, m_otherWay, &used)) {
+                        const std::vector<int>& P = chains[0].pts;
+                        const std::vector<int> Q = bridgeOrder(m_model.points, chains[0], chains[1], used);
+                        if (P.size() == Q.size())
+                            for (size_t i = 0; i < P.size(); ++i) m_pending2.push_back({P[i], Q[i]});
+                        else m_pending2 = {{P.front(), Q.front()}, {P.back(), Q.back()}};
+                    }
+                }
+            }
+        }
+        return m_pending2.empty() ? nullptr : &m_pending2;
+    }
+    // Where a point of the cage's open edge is on the cloth as it is drawn.
+    ON_3dPoint onCloth(int cagePoint) const
+    {
+        const ON_3dPoint at = m_model.points[size_t(cagePoint)];
+        ON_3dPoint best = at;
+        double d = 1e300;
+        for (size_t i = 0; i < m_shape.rim.size(); ++i) {
+            if (m_shape.rimCage[i].first != cagePoint && m_shape.rimCage[i].second != cagePoint) continue;
+            for (int v : {m_shape.rim[i].first, m_shape.rim[i].second})
+                if (const double x = m_shape.rest[size_t(v)].DistanceTo(at); x < d) d = x, best = m_shape.x[size_t(v)];
+        }
+        return best;
     }
 
     EdgeChain baked(const Rim& r) { return r.hole >= 0 ? bakeHole(m_model, r.hole) : r.chain; }
@@ -1092,15 +1234,21 @@ private:
         const auto eq = text.find('=');
         const std::string key = text.substr(0, eq), value = eq == std::string::npos ? std::string() : text.substr(eq + 1);
         static const char* names[] = {"Tool", "Cells", "Density", "Elasticity", "EdgeTightness", "MinNeck", "HoleSize", "TransitionWidth", "Join", "SnapToNodes", "WholeEdge", "WholeFace", "JoinHoles", "HoldRims",
-                                      "Output", "Thickness", "KeepObject", "MakeBridge", "Add", "ClearAnchors", "Undo", "Redo", "ResultDensity"};
+                                      "Output", "Thickness", "KeepObject", "MakeBridge", "Add", "ClearAnchors", "Undo", "Redo", "ResultDensity", "BridgeSegments", "FlipBridge"};
         std::string n;
         for (const char* x : names)
             if (n.empty() && starts(x, key)) n = x;
         if (n.empty()) return cont(tr("Unknown input: \"%1\"", text));
         const bool shaping = m_stage == Stage::Shape;
-        if (n == "Add" || n == "ClearAnchors" || n == "Undo" || n == "Redo" || n == "MakeBridge") {
+        if (n == "Add" || n == "ClearAnchors" || n == "Undo" || n == "Redo" || n == "MakeBridge" || n == "FlipBridge") {
             if (!shaping) return cont();
             if (n == "MakeBridge") return m_pieces.empty() ? cont(tr("Pick the sections to bridge first.")) : bridgePieces(ctx);
+            if (n == "FlipBridge") {
+                if (m_pieces.empty() && m_bridged && m_bridged->open) return bridgeAgain(ctx, m_bridged->rows, !m_bridged->other);
+                if (m_pieces.empty()) return cont(tr("Bridge two open edges first, or pick the sections to bridge."));
+                m_otherWay = !m_otherWay;  // for the sections picked: the dashed lines show it
+                return cont();
+            }
             if (n == "Add") {
                 m_stage = Stage::Add;
                 return cont();
@@ -1108,6 +1256,7 @@ private:
             if (n == "Undo") {
                 if (!m_pieces.empty()) {  // the last section picked
                     m_pieces.pop_back();
+                    if (m_pieces.empty()) m_otherWay = false;
                     return cont();
                 }
                 if (m_undo.empty()) return cont(tr("Nothing to undo."));
@@ -1180,6 +1329,13 @@ private:
             if (!(*v >= 1 && *v <= 32)) return cont(tr("Type a number from %1 to %2.", "1", "32"));
             m_s.result = 1;
             while (m_s.result < *v - 1e-9) m_s.result *= 2;
+            m_setResult = true;
+            return cont();
+        }
+        if (n == "BridgeSegments") {
+            if (!(*v >= 0 && *v <= 16)) return cont(tr("Type a number from %1 to %2.", "0", "16"));
+            m_s.bridgeRows = int(std::lround(*v));
+            if (shaping && m_bridged) return bridgeAgain(ctx, m_s.bridgeRows, m_bridged->other);
             return cont();
         }
         std::string no;
@@ -1198,12 +1354,15 @@ private:
             while (d < *v - 1e-9) d *= 2;
             if (m_model.faces.size() * size_t(d) * size_t(d) > 400000) return cont(tr("That would make more than 400000 faces: use a lower Density."));
             m.density = d;
+            m_setDensity = true;
         } else if (n == "Elasticity") {
             if (!within(0, 100, no)) return cont(no);
             m.elasticity = *v;
+            m_setElasticity = true;
         } else if (n == "EdgeTightness") {
             if (!within(0, 1000, no)) return cont(no);
             m.tightness = *v;
+            m_setTightness = true;
         } else if (n == "MinNeck") {
             if (!within(0, 100, no)) return cont(no);
             m.neck = *v;
@@ -1233,6 +1392,7 @@ private:
     void stepped(const CommandContext& ctx, Was before)
     {
         if (waiting(ctx)) return;  // given with the command's name: no step of its own
+        m_bridged.reset();
         if (!m_undo.empty() && m_undo.back().option == before.option) return m_redo.clear();
         keep(std::move(before));
     }
@@ -1290,6 +1450,12 @@ private:
         Settings kept = m_s;
         kept.m = m_model.s;
         kept.thickness = kept.transition = 0;
+        kept.bridgeRows = 0;  // a bridge of the next membrane: as many rows as fit again
+        // What was set for an edited net alone is not what the next coarse mesh starts with.
+        if (m_net && !m_setDensity) kept.m.density = m_start.m.density;
+        if (m_net && !m_setResult) kept.result = m_start.result;
+        if (m_net && !m_setElasticity) kept.m.elasticity = m_start.m.elasticity;
+        if (m_net && !m_setTightness) kept.m.tightness = m_start.m.tightness;
         remembered() = kept;
         std::string msg = tr("A membrane on %1 anchors.", std::to_string(m_model.anchors.size()));
         if (!note.empty()) msg += " " + note;
@@ -1351,7 +1517,9 @@ private:
         bool moved = false;
     };
 
-    Settings m_s;
+    Settings m_s, m_start;  // m_start: as remembered when it began
+    bool m_net = false, m_setDensity = false, m_setResult = false, m_setElasticity = false, m_setTightness = false;  // made from an edited membrane's net; set by hand in this run
+    std::string m_note;
     std::vector<ObjectId> m_sources, m_old;
     size_t m_sourcesIn = 0, m_oldIn = 0;
     std::vector<Other> m_others;
@@ -1372,6 +1540,19 @@ private:
     std::optional<Rim> m_first;
     bool m_rings = false, m_holdRims = true;  // there are rims or rings to hold all along; they are
     std::vector<Rim> m_pieces;  // Bridge: the sections (and holes) picked so far
+    // The user, 2026-12-26: "Membrane 在bridge的时候，怎么选segments? 还有确定两个边的方向一致？" The bridge just made
+    // (until anything else changes): its rows and which way round are changed on it.
+    struct Bridged {
+        MembraneModel before;
+        Rim a, b;
+        bool other = false;  // joined the other way round than the points meet best
+        int rows = 1;
+        bool open = true;    // two open runs (a hole's rim has no other way round)
+    };
+    std::optional<Bridged> m_bridged;
+    bool m_otherWay = false;  // for the sections picked now
+    mutable std::vector<int> m_pendingKey;
+    mutable std::vector<std::pair<int, int>> m_pending2;
     int m_lastHole = -1, m_dragged = -1;
     bool m_vertical = false, m_moved = false, m_stale = false;
     ON_3dPoint m_from, m_grab;

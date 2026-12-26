@@ -37,11 +37,31 @@
 #include <gp_Pln.hxx>
 #include <gp_Trsf.hxx>
 
+#include <BinTools.hxx>
+
+#include <cerrno>
 #include <chrono>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
+#include <sstream>
+#include <string>
 
+#ifndef _WIN32
+#include <fcntl.h>
+#include <poll.h>
+#include <signal.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#endif
+#ifdef __APPLE__
+#include <libproc.h>
+#include <mach/mach_time.h>
+#endif
+
+#include "core/Interrupt.h"
 #include "occt/OcctConvert.h"
 #include "occt/OcctProgress.h"
 
@@ -171,6 +191,128 @@ TopoDS_Shape unified(const TopoDS_Shape& s)
     ShapeUpgrade_UnifySameDomain u(s, Standard_True, Standard_True, Standard_False);
     u.Build();
     return u.Shape();
+}
+
+// The same after a Boolean, where it must not be able to take the app with it. UnifySameDomain cannot be stopped (no
+// progress range, no time limit), and on a split line cut into an S-bent pipe (2026-12-23, a form language's groove) it
+// never came back: 766 of 766 samples in IntUnifyFaces, its memory growing until the process was killed at 129 GB. So
+// after a Boolean it runs in a child process: for at most kUnifySeconds of processor time (four times that on the clock,
+// on a busy machine), kUnifyBytes of memory of its own, and no longer than the work's own time limit. A child stopped,
+// crashed or without an answer leaves the Boolean's result as it is: valid, the faces the Boolean split still split.
+const double kUnifySeconds = 8;
+const double kUnifyBytes = 2.0 * 1024 * 1024 * 1024;
+
+#ifndef _WIN32
+// The processor seconds a child has used and the memory that is its own (what it wrote since the fork); false when
+// they cannot be read (then only the clock limits it).
+bool childUse(pid_t pid, double& seconds, double& bytes)
+{
+#ifdef __APPLE__
+    proc_taskinfo t{};
+    rusage_info_v2 ri{};
+    if (proc_pidinfo(pid, PROC_PIDTASKINFO, 0, &t, sizeof t) != int(sizeof t)) return false;
+    if (proc_pid_rusage(pid, RUSAGE_INFO_V2, reinterpret_cast<rusage_info_t*>(&ri)) != 0) return false;
+    static const double tick = [] {
+        mach_timebase_info_data_t b{};
+        return mach_timebase_info(&b) == KERN_SUCCESS && b.denom ? 1e-9 * double(b.numer) / double(b.denom) : 1e-9;
+    }();
+    seconds = tick * double(t.pti_total_user + t.pti_total_system);
+    bytes = double(ri.ri_phys_footprint);
+    return true;
+#else
+    (void)pid, (void)seconds, (void)bytes;
+    return false;
+#endif
+}
+
+bool writeAllTo(int fd, const char* p, size_t left)
+{
+    while (left) {
+        const ssize_t n = write(fd, p, left);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) return false;
+        p += n;
+        left -= size_t(n);
+    }
+    return true;
+}
+#endif
+
+TopoDS_Shape unifiedInTime(const TopoDS_Shape& s)
+{
+#ifdef _WIN32
+    return unified(s);
+#else
+    int fd[2];
+    if (pipe(fd) != 0) return unified(s);  // no pipe: as before, here
+    std::fflush(stdout);
+    std::fflush(stderr);
+    const pid_t pid = fork();
+    if (pid < 0) {
+        close(fd[0]);
+        close(fd[1]);
+        return unified(s);
+    }
+    if (pid == 0) {
+        // The child: the merging, its answer down the pipe, then gone without running anything of the parent's.
+        close(fd[0]);
+        signal(SIGPIPE, SIG_IGN);
+        alarm(unsigned(4 * kUnifySeconds) + 5);  // in case the parent is gone
+        std::string bytes;
+        try {
+            std::ostringstream os(std::ios::binary);
+            BinTools::Write(unified(s), os);
+            bytes = os.str();
+        } catch (...) {
+            bytes.clear();
+        }
+        const uint64_t size = bytes.size();
+        const bool ok = writeAllTo(fd[1], reinterpret_cast<const char*>(&size), sizeof size) && writeAllTo(fd[1], bytes.data(), bytes.size());
+        close(fd[1]);
+        _exit(ok ? 0 : 3);
+    }
+    close(fd[1]);
+    fcntl(fd[0], F_SETFL, fcntl(fd[0], F_GETFL) | O_NONBLOCK);
+    using Clock = std::chrono::steady_clock;
+    const auto latest = Clock::now() + std::chrono::milliseconds(long(4 * kUnifySeconds * 1000));
+    std::string all;
+    bool stopped = false, ended = false;
+    char buf[65536];
+    while (!ended) {
+        double used = 0, own = 0;
+        if (dn::interrupted() || Clock::now() >= latest || (childUse(pid, used, own) && (used >= kUnifySeconds || own >= kUnifyBytes))) {
+            stopped = true;
+            break;
+        }
+        pollfd p{fd[0], POLLIN, 0};
+        const int n = poll(&p, 1, 50);
+        if (n < 0 && errno != EINTR) break;
+        if (n <= 0) continue;
+        const ssize_t got = read(fd[0], buf, sizeof buf);
+        if (got > 0) all.append(buf, size_t(got));
+        else if (got == 0) ended = true;
+        else if (errno != EAGAIN && errno != EINTR) break;
+    }
+    close(fd[0]);
+    if (!ended) kill(pid, SIGKILL);  // this call's own child, by its id
+    int status = 0;
+    while (waitpid(pid, &status, 0) < 0 && errno == EINTR) {
+    }
+    uint64_t size = 0;
+    if (!stopped && ended && all.size() > sizeof size) {
+        std::memcpy(&size, all.data(), sizeof size);
+        if (all.size() == sizeof size + size) {
+            try {
+                std::istringstream is(all.substr(sizeof size), std::ios::binary);
+                TopoDS_Shape out;
+                BinTools::Read(out, is);
+                if (!out.IsNull()) return out;
+            } catch (...) {
+            }
+        }
+    }
+    return s;
+#endif
 }
 
 }  // namespace
@@ -315,11 +457,11 @@ std::vector<std::unique_ptr<ON_Brep>> booleanSolids(const ON_Brep& a, const ON_B
         if (op == DirectBooleanOp::Union) {
             BRepAlgoAPI_Fuse f;
             if (!builtInTime(f, sa, sb, why)) return out;
-            r = unified(f.Shape());
+            r = unifiedInTime(f.Shape());
         } else if (op == DirectBooleanOp::Difference) {
             BRepAlgoAPI_Cut c;
             if (!builtInTime(c, sa, sb, why)) return out;
-            r = unified(c.Shape());
+            r = unifiedInTime(c.Shape());
         } else {
             BRepAlgoAPI_Common c;
             if (!builtInTime(c, sa, sb, why)) return out;
@@ -367,7 +509,7 @@ std::vector<std::unique_ptr<ON_Brep>> fuseMany(const std::vector<const ON_Brep*>
                 if (why.empty()) why = "OCCT's fuse failed.";
                 return out;
             }
-            r = unified(f.Shape());
+            r = unifiedInTime(f.Shape());
         }
         if (!shapeValid(r)) {
             why = "OCCT's fuse made an invalid result.";
@@ -438,7 +580,7 @@ std::vector<std::unique_ptr<ON_Brep>> cutMany(const ON_Brep& body, const std::ve
             r = c.Shape();
         }
         lap("boolean");
-        r = unified(r);
+        r = unifiedInTime(r);
         lap("unify");
         bool any = false;
         for (TopExp_Explorer x(r, TopAbs_SOLID); x.More(); x.Next()) any = true;

@@ -26,7 +26,7 @@ namespace {
 ON_BoundingBox workBox(const Drawing& d)
 {
     ON_BoundingBox b;
-    auto grow = [&](const ON_2dPoint& p) { b.Set(ON_3dPoint(p.x, p.y, 0), b.IsValid() ? TRUE : FALSE); };
+    auto grow = [&](const ON_2dPoint& p) { b.Set(ON_3dPoint(p.x, p.y, 0), b.IsValid()); };
     for (const auto& l : d.lines)
         if (l.pen != Pen::Ground && l.pen != Pen::Thin)
             for (const auto& p : l.pts) grow(p);
@@ -212,7 +212,7 @@ void planDims(Drawing& d, const std::vector<GridLine>& grids, const ON_BoundingB
     for (const auto& f : d.fills)
         if (f.what == "poche")
             for (const auto& r : f.rings)
-                for (const auto& p : r) cut.Set(ON_3dPoint(p.x, p.y, 0), cut.IsValid() ? TRUE : FALSE);
+                for (const auto& p : r) cut.Set(ON_3dPoint(p.x, p.y, 0), cut.IsValid());
     if (!cut.IsValid()) cut = work;
     // Openings: the corners of the cut lying in a band along the facade (as deep as a thick wall).
     const double band = 0.6 * M, merge = 0.05 * M;
@@ -269,7 +269,7 @@ void planRooms(const Document& doc, Drawing& d, double M)
         a = std::abs(a) / 2;
         // The point inside furthest from the outline (a coarse search, then a finer one round the best).
         ON_BoundingBox b;
-        for (const auto& p : r) b.Set(ON_3dPoint(p.x, p.y, 0), b.IsValid() ? TRUE : FALSE);
+        for (const auto& p : r) b.Set(ON_3dPoint(p.x, p.y, 0), b.IsValid());
         auto inside = [&](const ON_2dPoint& p) {
             bool in = false;
             for (size_t i = 0, j = r.size() - 1; i < r.size(); j = i++)
@@ -452,7 +452,7 @@ void addTitle(Drawing& d, const ON_BoundingBox& below, double M)
 ON_BoundingBox allBox(const Drawing& d)
 {
     ON_BoundingBox b;
-    auto grow = [&](const ON_2dPoint& p) { b.Set(ON_3dPoint(p.x, p.y, 0), b.IsValid() ? TRUE : FALSE); };
+    auto grow = [&](const ON_2dPoint& p) { b.Set(ON_3dPoint(p.x, p.y, 0), b.IsValid()); };
     for (const auto& l : d.lines)
         for (const auto& p : l.pts) grow(p);
     for (const auto& f : d.fills)

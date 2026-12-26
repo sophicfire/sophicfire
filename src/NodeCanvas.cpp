@@ -51,6 +51,7 @@
 #include <algorithm>
 #include <climits>
 #include <cmath>
+#include <cstring>
 #include <map>
 #include <set>
 #include <tuple>
@@ -75,6 +76,12 @@
 #include "core/nodes/PointPick.h"  // card NPICK
 
 using namespace dn::nodes;
+
+// 2026-12-25: the far-out savings on (setNodeCanvasLean, the canvas benchmark turns them off to measure them).
+namespace {
+bool g_lean = true;
+}
+void setNodeCanvasLean(bool on) { g_lean = on; }
 
 namespace {
 
@@ -466,8 +473,12 @@ public:
         if (nodeDetail(p) == NodeDetail::Block) {
             // Card 40H: far out, a thin line in the type's colour (no halo, no double line, no order). Card 40M: only
             // the wires drawn normally (a long one faded in the middle counts, a hidden one under the mouse too).
+            // 2026-12-25: one pixel wide (it was 1.2): Qt draws a cosmetic pen of up to one pixel by its fast line
+            // drawing, a wider one by stroking the curve into a shape and filling that (5000 wires in view: 7 of a
+            // frame's 8.5 ms).
             if (how == Drawn::Faint || how == Drawn::Hidden) return;
-            QPen pen(isSelected() ? kPicked : colour, 1.2);
+            // A little darker than the type's colour, so the thinner line reads as before.
+            QPen pen(isSelected() ? kPicked : g_lean ? colour.darker(125) : colour, g_lean ? 1.0 : 1.2);
             pen.setCosmetic(true);
             p->setPen(pen);
             p->setBrush(Qt::NoBrush);
@@ -1121,7 +1132,7 @@ std::optional<QRectF> fieldRect(const NodeKind& k, int input, bool linked)
 }
 }  // namespace
 
-const NodeItem::Look& NodeItem::look() const
+const NodeItem::Look& NodeItem::look(bool blockOnly) const
 {
     const Graph& g = m_editor->graph();
     NodeCanvas* canvas = canvasOf(this);
@@ -1130,9 +1141,16 @@ const NodeItem::Look& NodeItem::look() const
     const NodeId computing = m_editor->computingNode();
     Look& L = m_look;
     if (L.valid && L.graph == &g && L.revision == g.revision() && L.data == g.dataRevision() && L.epoch == epoch && L.state == s &&
-        (!s || (L.stateRevision == s->revision && L.dirty == s->dirty && L.stopped == s->stopped)) && L.computing == computing)
+        (!s || (L.stateRevision == s->revision && L.dirty == s->dirty && L.stopped == s->stopped)) && L.computing == computing &&
+        (L.full || blockOnly))
         return L;
-    L = Look{};
+    {
+        // The shortened texts outlive the look (paint() checks each against its text and room).
+        std::vector<Look::Short> shortened = std::move(L.shortened);
+        const QFont shortFont = L.shortFont;
+        L = Look{};
+        if (g_lean) L.shortened = std::move(shortened), L.shortFont = shortFont;
+    }
     L.valid = true;
     L.graph = &g;
     L.revision = g.revision();
@@ -1176,7 +1194,12 @@ const NodeItem::Look& NodeItem::look() const
         const auto it = m.find(port);
         return it == m.end() ? 0u : it->second;
     };
-    if (k) {
+    // 2026-12-25: far out a node is a block in its colour (paintBlock): its ports' texts, their widths and the footer
+    // are not drawn and not worked out (with thousands of nodes in view they were, for every node, each time results
+    // came in). A Slider's or Number's value is read from its ports, so those are worked out in full.
+    const bool full = !blockOnly || (k && (k->key == "slider" || k->key == "number"));
+    L.full = full;
+    if (k && full) {
         L.ins.resize(k->inputs.size());
         for (int i = 0; i < int(k->inputs.size()); ++i) {
             const Port& port = k->inputs[size_t(i)];
@@ -1259,6 +1282,7 @@ const NodeItem::Look& NodeItem::look() const
             L.timeText = (t.container ? QStringLiteral("\u03a3 ") : QString()) + NodeEditorWindow::timeText(t.ms);
         }
     }
+    if (!full) return L;
     // Footer: the problem, or how long it took and how many results.
     L.hasFooterPen = true;
     if (n->bypass) {
@@ -1424,12 +1448,12 @@ void NodeItem::paint(QPainter* p, const QStyleOptionGraphicsItem*, QWidget*)
 {
     // Card 40H: what is drawn comes from look() (worked out when something changed, not every frame); how much of it
     // depends on the zoom (nodeDetail): all of it from 60 %, the band, name and ports from 30 %, a block below.
-    const Look& L = look();
+    const double lod = QStyleOptionGraphicsItem::levelOfDetailFromTransform(p->worldTransform());
+    const NodeDetail detail = nodeDetail(lod);
+    const Look& L = look(g_lean && detail == NodeDetail::Block && !m_reroute);
     if (!L.exists) return;
     const NodeKind* k = L.kind;
     p->setRenderHint(QPainter::Antialiasing);
-    const double lod = QStyleOptionGraphicsItem::levelOfDetailFromTransform(p->worldTransform());
-    const NodeDetail detail = nodeDetail(lod);
     if (m_reroute) {
         // A dot on the link, in its type's colour, the link drawn through it.
         const QColor c = L.rerouteColour;
@@ -1498,17 +1522,18 @@ void NodeItem::paint(QPainter* p, const QStyleOptionGraphicsItem*, QWidget*)
     // Card 40H: texts shortened to their room once per look (and painter font), not every frame. Slots: 0 the title,
     // 1 the footer, then three per input (name, field's name, value), then one per output.
     Look& M = m_look;
-    if (M.shortenedSet.empty() || M.shortFont != f) {
+    if (M.shortened.size() != 2 + 3 * L.ins.size() + L.outs.size() || M.shortFont != f) {
         M.shortFont = f;
-        M.shortened.assign(2 + 3 * L.ins.size() + L.outs.size(), QString());
-        M.shortenedSet.assign(M.shortened.size(), false);
+        M.shortened.assign(2 + 3 * L.ins.size() + L.outs.size(), Look::Short{});
     }
     auto shortened = [&](size_t slot, const QString& s, const QFontMetricsF& fm, double width) -> const QString& {
-        if (!M.shortenedSet[slot]) {
-            M.shortened[slot] = elided(s, fm, width);
-            M.shortenedSet[slot] = true;
+        Look::Short& c = M.shortened[slot];
+        if (c.width != width || c.from != s) {
+            c.to = elided(s, fm, width);
+            c.from = s;
+            c.width = width;
         }
-        return M.shortened[slot];
+        return c.to;
     };
     f.setPointSizeF(11);
     f.setBold(true);
@@ -2462,9 +2487,11 @@ void NodeCanvas::refreshNodes()
 {
     ++m_epoch;  // card 40H: computed results came in: every node works out what it draws again
     const bool timing = m_editor->timingShown();  // card 40I
+    // 2026-12-25: the whole viewport is drawn again below (the view's update mode is FullViewportUpdate): asking each
+    // of thousands of nodes for its own repaint as well cost 3.5 ms of the next frame and changed nothing.
     for (auto& [id, it] : m_items) {
         it->setTimeRoom(timing);
-        it->update();
+        if (!g_lean) it->update();
     }
     // Computed results tell an Any output's real type: the links take its colour.
     for (QGraphicsItem* i : m_linkItems)
@@ -3578,29 +3605,73 @@ void NodeCanvas::drawForeground(QPainter* p, const QRectF&)
     if (box.width() < 60 || box.height() < 40) return;
     p->save();
     p->resetTransform();
-    p->setRenderHint(QPainter::Antialiasing);
-    p->setPen(QPen(QColor(150, 156, 166), 1));
-    p->setBrush(QColor(250, 251, 253, 225));
-    p->drawRoundedRect(box, 6, 6);
-    p->setClipRect(box.adjusted(2, 2, -2, -2));
     const MiniMap mm(box, contentRect());
-    for (QGraphicsItem* gi : m_groupItems) {
-        const auto* fr = static_cast<GroupItem*>(gi);
-        QColor c = frameColour(fr->group().colour);
-        c.setAlpha(90);
-        p->setPen(Qt::NoPen);
-        p->setBrush(c);
-        p->drawRect(mm.to(gi->sceneBoundingRect()).intersected(box));
-    }
     const Index& ix = index();  // card 40H: a colour per kind, kept
-    for (const auto& [id, it] : m_items) {
+    auto nodeColour = [&](NodeId id, const NodeItem* it) {
         QColor c = ix.bandOf(id);
         if (it->isSelected()) c = kPicked;
         else if (m_findOn && m_findHits.count(id)) c = findColour();  // card 40J: the matches stand out
         else if (m_findOn) c.setAlpha(70);
-        p->setBrush(c);
-        p->drawRect(mm.to(QRectF(it->pos(), it->size())));
-    }
+        return c;
+    };
+    // The box, the frames and the nodes: drawn by `to`, on the view or into the kept picture.
+    auto drawMap = [&](QPainter* q) {
+        q->setRenderHint(QPainter::Antialiasing);
+        q->setPen(QPen(QColor(150, 156, 166), 1));
+        q->setBrush(QColor(250, 251, 253, 225));
+        q->drawRoundedRect(box, 6, 6);
+        q->setClipRect(box.adjusted(2, 2, -2, -2));
+        for (QGraphicsItem* gi : m_groupItems) {
+            const auto* fr = static_cast<GroupItem*>(gi);
+            QColor c = frameColour(fr->group().colour);
+            c.setAlpha(90);
+            q->setPen(Qt::NoPen);
+            q->setBrush(c);
+            q->drawRect(mm.to(gi->sceneBoundingRect()).intersected(box));
+        }
+        for (const auto& [id, it] : m_items) {
+            q->setBrush(nodeColour(id, it));
+            q->drawRect(mm.to(QRectF(it->pos(), it->size())));
+        }
+    };
+    // 2026-12-25: with many nodes the picture is kept (5000 small rectangles were drawn again every frame, 4 ms of
+    // each, whatever was in view): a number out of everything it shows says whether it still holds.
+    if (g_lean && m_items.size() >= 200) {
+        const qreal dpr = p->device() ? p->device()->devicePixelRatioF() : 1.0;
+        std::uint64_t key = 1469598103934665603ull;
+        auto mix = [&](std::uint64_t v) { key = (key ^ v) * 1099511628211ull; };
+        auto mixNumber = [&](double d) {
+            std::uint64_t u = 0;
+            std::memcpy(&u, &d, sizeof u);
+            mix(u);
+        };
+        auto mixRect = [&](const QRectF& r) { mixNumber(r.x()), mixNumber(r.y()), mixNumber(r.width()), mixNumber(r.height()); };
+        mixRect(box), mixRect(mm.content), mixNumber(dpr);
+        for (QGraphicsItem* gi : m_groupItems) {
+            mixRect(gi->sceneBoundingRect());
+            mix(frameColour(static_cast<GroupItem*>(gi)->group().colour).rgba());
+        }
+        for (const auto& [id, it] : m_items) {
+            mix(id), mixNumber(it->pos().x()), mixNumber(it->pos().y()), mixNumber(it->size().width()), mixNumber(it->size().height());
+            mix(nodeColour(id, it).rgba());
+        }
+        const QPointF corner(std::floor(box.left()) - 1, std::floor(box.top()) - 1);
+        if (key != m_minimapKey || m_minimapPicture.isNull()) {
+            const QSize size(int(std::ceil(box.right() - corner.x())) + 2, int(std::ceil(box.bottom() - corner.y())) + 2);
+            QPixmap picture(size * dpr);
+            picture.setDevicePixelRatio(dpr);
+            picture.fill(Qt::transparent);
+            QPainter q(&picture);
+            q.translate(-corner);
+            drawMap(&q);
+            q.end();
+            m_minimapPicture = picture;
+            m_minimapKey = key;
+        }
+        p->drawPixmap(corner, m_minimapPicture);
+        p->setRenderHint(QPainter::Antialiasing);
+        p->setClipRect(box.adjusted(2, 2, -2, -2));
+    } else drawMap(p);
     // The part in view.
     p->setPen(QPen(kPicked, 1.6));
     p->setBrush(QColor(240, 140, 30, 30));

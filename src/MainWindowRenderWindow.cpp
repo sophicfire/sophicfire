@@ -236,7 +236,7 @@ std::optional<QJsonObject> MainWindow::mcpRenderWindowGate(const QJsonObject& re
     if (path.isEmpty()) return failed(why);
     const QString said = QStringLiteral("render_window %1 %2").arg(op, path);
     m_mcpFileAsk = QStringLiteral("waiting for the user to allow in Sophicfire: %1").arg(said);
-    const bool allowed = mcpAsk(op == u"record" ? qtr("AI wants to record a video") : qtr("AI wants to save a picture"),
+    const bool allowed = mcpAskWrite(op == u"record" ? qtr("AI wants to record a video") : qtr("AI wants to save a picture"),
                                 op == u"record" ? qtr("An AI client connected through MCP wants to record the render window's animation into this file. Allow it?")
                                                 : qtr("An AI client connected through MCP wants to save a picture of the render window to this file. Allow it?"),
                                 path, said);
@@ -248,11 +248,35 @@ std::optional<QJsonObject> MainWindow::mcpRenderWindowGate(const QJsonObject& re
     return std::nullopt;
 }
 
+QStringList MainWindow::runScriptRenderRequests(const QJsonArray& requests)
+{
+    QStringList out;
+    for (const auto& v : requests) {
+        QJsonObject req = v.toObject();
+        const QString op = req.value(QStringLiteral("op")).toString();
+        req["cmd"] = QStringLiteral("render_window");
+        QJsonObject r;
+        if (m_controlViaMcp) {
+            if (const std::optional<QJsonObject> refused = mcpRenderWindowGate(req, mcpTier())) r = *refused;
+        }
+        if (r.isEmpty()) r = mcpRenderWindowRequest(req);
+        const QString text = r.value(QStringLiteral("ok")).toBool() ? r.value(QStringLiteral("text")).toString() : r.value(QStringLiteral("error")).toString();
+        out << QStringLiteral("render window %1%2: %3").arg(op, r.value(QStringLiteral("ok")).toBool() ? QString() : QStringLiteral(" FAILED"), text.simplified());
+        if (!r.value(QStringLiteral("ok")).toBool() && (!RenderWebView::available() || headless())) {
+            if (requests.size() > 1) out << QStringLiteral("render window: the other %1 request(s) were not tried").arg(requests.size() - 1);
+            break;
+        }
+    }
+    return out;
+}
+
 QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
 {
     const QString op = req.value(QStringLiteral("op")).toString(QStringLiteral("status")).toLower();
     if (!RenderWebView::available()) return failed(RenderWebView::unavailableText());
-    if (headless()) return failed(QStringLiteral("The render window is not opened in a program run without windows (headless)."));
+    // Card UVMAT: op=material with a ready material's name or images only writes on the objects (user text), which an
+    // export carries: that works in a program without windows too. Everything else needs the window.
+    if (headless() && op != u"material") return failed(QStringLiteral("The render window is not opened in a program run without windows (headless)."));
     auto ok = [](QJsonObject o) {
         o["ok"] = true;
         return o;
@@ -587,6 +611,10 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
             return failed(QStringLiteral("There is no ready material \"%1\"; there are %2. Or give a three.js expression.").arg(material, names.join(QStringLiteral(", "))));
         }
     }
+    if (headless())
+        return failed(QStringLiteral("The render window is not opened in a program run without windows (headless): there op=material takes a ready "
+                                     "material's name (red brick, brushed steel ...), automatic, or images (texture=, tile= ...), which are written "
+                                     "on the objects and go along with an export; a three.js expression needs the window."));
 
     // A scene given with open, or set_scene: the document's scene, one undo step.
     QString code;
@@ -598,11 +626,16 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
                 return failed(QStringLiteral("scene is Studio, Daylight, Waterfront or Night, not %1 (for your own scene give code=).").arg(scene));
             code = scene;
         }
-        if (op == u"set_scene" && code.trimmed().isEmpty()) return failed(QStringLiteral("set_scene takes code= (an ES module, default export setup(sf)) or scene=Studio|Daylight|Waterfront|Night."));
+        if (op == u"set_scene" && code.trimmed().isEmpty()) return failed(QStringLiteral("set_scene takes code= (an ES module, default export setup(sf)) or scene=Studio|Daylight|Waterfront|Night|Coast|Island|Inland."));
         if (!code.trimmed().isEmpty()) setRenderScene(code);
     }
     const bool opened = m_renderWindow.isNull();
+    // The request that opens the window is answered when its scene has loaded, with what the scene said: not at once as
+    // "a window opened" (MainWindow::eventFilter), which left a script's run_code, and op=open itself, without its answer.
+    const bool asking = m_mcpAsking;
+    m_mcpAsking = true;
     RenderWindow* w = showRenderWindow();
+    m_mcpAsking = asking;
     if (!w->waitLoaded(opened ? 300000 : 60000) && !w->pageReady())
         return failed(QStringLiteral("The render window's page did not come up: %1").arg(w->status(2000).value(QStringLiteral("live")).toString()));
     // Card SCENE-GEOM: the forms the scene's code adds that the model does not have: listed, added to the model, or kept
@@ -788,6 +821,22 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
         // Card SCENE-GEOM: forms the scene adds that the model lacks: AI asks the user about them.
         const QString geom = RenderWindow::sceneGeometryText(s.value(QStringLiteral("sceneGeometry")).toObject());
         if (!geom.isEmpty()) out["text"] = out.value(QStringLiteral("text")).toString() + QLatin1Char(' ') + geom;
+        // 2026-12-24 (docs/commands/feedback_0_4_0.md): materials the automatic choice only guessed (from what a part
+        // is, not from a material's name), said here so they are checked before a picture, not found wrong after it.
+        if (const QJsonArray guessed = w->materials(5000).value(QStringLiteral("guessed")).toArray(); !guessed.isEmpty()) {
+            int n = 0;
+            QStringList kinds;
+            for (const auto& v : guessed) {
+                n += v.toObject().value(QStringLiteral("objects")).toInt();
+                if (kinds.size() < 4) kinds << QStringLiteral("%1 as %2").arg(v.toObject().value(QStringLiteral("objects")).toInt()).arg(v.toObject().value(QStringLiteral("material")).toString());
+            }
+            out["text"] = out.value(QStringLiteral("text")).toString() +
+                          QStringLiteral(" Materials: %1 object(s) have theirs by a guess from what they are, not from a material's name (%2%3): "
+                                         "render_window op=materials lists them under 'Guessed'; check them before a final picture and set what "
+                                         "is wrong with op=material.")
+                              .arg(n)
+                              .arg(kinds.join(QStringLiteral(", ")), guessed.size() > 4 ? QStringLiteral(", ...") : QString());
+        }
         return ok(out);
     }
     if (op == u"status") {
@@ -870,9 +919,19 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
         QBuffer buf(&png);
         buf.open(QIODevice::WriteOnly);
         img.save(&buf, "PNG");
+        // 2026-12-24 (the user: when the render window does not look good, tell the AI to rework it with three.js): the
+        // picture comes with what to do when it is not good enough, said where the AI looks at it.
+        const QString rework =
+            w->sceneName().isEmpty()
+                ? QStringLiteral(" Not good enough yet? The look is the scene's three.js code: change it (op=get_scene gives it, op=set_scene "
+                                 "code= takes it) and look again; get_guide topic=render_window says what to change for what.")
+                : QStringLiteral(" This is the ready-made scene as it comes. If the picture is not good enough (flat or dark light, no mood, "
+                                 "dull or wrong materials, a bare background), rework it in three.js: op=get_scene gives this scene's code, "
+                                 "change the lights, exposure, sky, materials or post-processing and send it with op=set_scene code=, then "
+                                 "look again; get_guide topic=render_window says what to change for what.");
         return ok({{"png", QString::fromLatin1(png.toBase64())}, {"size", QJsonArray{img.width(), img.height()}},
                    {"text", QStringLiteral("The render window, %1 x %2, scene %3.").arg(img.width()).arg(img.height())
-                                .arg(w->sceneName().isEmpty() ? QStringLiteral("(the document's code)") : w->sceneName())}});
+                                    .arg(w->sceneName().isEmpty() ? QStringLiteral("(the document's code)") : w->sceneName()) + rework}});
     }
     // record
     QString why;

@@ -649,7 +649,10 @@ ProjectToTargetSettings& rememberedProject()
 
 class ProjectToTargetCommand : public Command {
 public:
-    ProjectToTargetCommand() : m_s(rememberedProject()) {}
+    ProjectToTargetCommand() : m_s(rememberedProject())
+    {
+        m_s.remesh = 0;  // Remesh starts from Auto at every run: a No left from an earlier run would bring the fans back
+    }
     const char* name() const override { return "ProjectToTarget"; }
 
     Step start(CommandContext& ctx, const std::string& args) override
@@ -667,7 +670,7 @@ public:
 
     Step input(CommandContext& ctx, const Input& in) override
     {
-        if (in.kind == Input::Kind::Escape) return cancelled();
+        if (in.kind == Input::Kind::Escape) return stopped(ctx, {});
         if (in.kind == Input::Kind::Text) {
             if (!m_asking.empty()) {
                 const std::string n = m_asking;
@@ -693,6 +696,15 @@ public:
     }
 
 private:
+    // 2026-12-23 (the user: after "Nothing was projected." the same command typed again stopped at its first prompt):
+    // a run that ends without projecting leaves the objects it was given selected again, as they were when it began
+    // (it takes the selection off them to ask for the target).
+    Step stopped(CommandContext& ctx, const std::string& why)
+    {
+        if (m_stage == 1 && !m_ids.empty()) ctx.doc.setSelection(m_ids);
+        return why.empty() ? cancelled() : cancelled(why);
+    }
+
     // The targets: Target= ids, else the selected objects, else (card FIT-D) the model's references (locked, maybe
     // hidden: they cannot be selected).
     Step finish(CommandContext& ctx)
@@ -701,7 +713,7 @@ private:
         std::string said;
         for (ObjectId id : m_targets) {
             const Object* o = ctx.doc.find(id);
-            if (!o || !o->geometry || !hasSurface(*o->geometry)) return cancelled("Target " + std::to_string(id) + " is not a mesh, SubD or surface.");
+            if (!o || !o->geometry || !hasSurface(*o->geometry)) return stopped(ctx, "Target " + std::to_string(id) + " is not a mesh, SubD or surface.");
             if (std::find(m_ids.begin(), m_ids.end(), id) == m_ids.end()) targets.push_back(id);
         }
         if (targets.empty())
@@ -714,7 +726,7 @@ private:
             if (!targets.empty()) said = " onto the model's reference" + std::string(targets.size() == 1 ? "" : "s");
         }
         if (targets.empty())
-            return cancelled("Select the object to project onto (or give Target=5, a list Target=5,6; a reference is taken when none is selected).");
+            return stopped(ctx, "Select the object to project onto (or give Target=5, a list Target=5,6; a reference is taken when none is selected).");
         return run(ctx, targets, said);
     }
 
@@ -739,6 +751,7 @@ private:
         p.options = {{"Iterations", std::to_string(m_s.iterations)},
                      {"Smooth", number(m_s.smooth)},
                      {"Direction", m_s.alongNormal ? "Normal" : "ClosestPoint"},
+                     {"Remesh", m_s.remesh > 0 ? "Yes" : m_s.remesh < 0 ? "No" : "Auto"},
                      {"Fair", number(m_s.fair)},
                      {"KeepCreases", m_s.keepCreases ? "Yes" : "No"},
                      {"KeepMirror", m_s.keepMirrorPlane ? "Yes" : "No"},
@@ -811,6 +824,12 @@ private:
             else m_s.alongNormal = is(v, "normal");
             return true;
         }
+        if (n.size() >= 3 && is(n, "remesh")) {
+            if (v.empty()) m_s.remesh = m_s.remesh == 0 ? 1 : m_s.remesh > 0 ? -1 : 0;
+            else if (const auto y = yesNo(v)) m_s.remesh = *y ? 1 : -1;
+            else m_s.remesh = 0;
+            return true;
+        }
         return false;
     }
 
@@ -829,13 +848,13 @@ private:
         std::vector<const ON_Mesh*> mp;
         for (const auto& m : meshes) mp.push_back(&m);
         const auto tree = std::make_shared<TriangleTree>(trianglesOfMeshes(mp));
-        if (tree->empty()) return cancelled("The target has no surface.");
+        if (tree->empty()) return stopped(ctx, "The target has no surface.");
         // Card FIT-B: Hold= curves (feature lines a loop was snapped onto): points on them stay on them.
         ProjectToTargetSettings settings = m_s;
         for (ObjectId id : m_hold) {
             const Object* o = ctx.doc.find(id);
             const ON_Curve* c = o ? ON_Curve::Cast(o->geometry.get()) : nullptr;
-            if (!c) return cancelled("Hold " + std::to_string(id) + " is not a curve (Hold= takes the curves loops were snapped onto).");
+            if (!c) return stopped(ctx, "Hold " + std::to_string(id) + " is not a curve (Hold= takes the curves loops were snapped onto).");
             std::vector<ON_3dPoint> line;
             const ON_Interval d = c->Domain();
             for (int k = 0; k <= 400; ++k) line.push_back(c->PointAt(d.ParameterAt(k / 400.0)));
@@ -844,6 +863,7 @@ private:
         const auto t0 = std::chrono::steady_clock::now();
         int changed = 0;
         std::string why, kept;
+        bool startedFar = false;  // a mesh was let down from far: the answer ends with what is better done (see below)
         for (ObjectId id : m_ids) {
             const Object* o = ctx.doc.find(id);
             if (!o) continue;
@@ -869,20 +889,61 @@ private:
                             ".";
                 }
             } else if (const auto* m = ON_Mesh::Cast(o->geometry.get())) {
-                ON_Mesh r = projectMeshToTarget(*m, *tree, settings, progressOf(ctx, "Projecting"));
+                ProjectMeshReport rep;
+                ON_Mesh r = projectMeshToTarget(*m, *tree, settings, progressOf(ctx, "Projecting"), &rep);
                 progressDone(ctx);
                 if (r.m_F.Count() == 0) {
                     why = "Cancelled.";
                     break;
                 }
-                if (ctx.doc.replace(id, r)) ++changed;
+                if (!ctx.doc.replace(id, r)) {
+                    // What comes back from the projection has no face without area any more; should the mesh still not
+                    // be one the model takes, say which object and what is wrong with it (it used to end as "Nothing was
+                    // projected." with no reason).
+                    ON_wString text;
+                    ON_TextLog log(text);
+                    r.IsValid(&log);
+                    ON_String utf8(text);
+                    std::string reason(utf8.Array() ? utf8.Array() : "");
+                    while (!reason.empty() && (reason.back() == '\n' || reason.back() == ' ')) reason.pop_back();
+                    if (const size_t nl = reason.find('\n'); nl != std::string::npos) reason.resize(nl);
+                    if (why.empty())
+                        why = "Mesh " + std::to_string(id) + " could not be kept as projected" + (reason.empty() ? std::string(".") : ": " + reason) +
+                              " It is as it was.";
+                    continue;
+                }
+                ++changed;
+                const std::string name = " Mesh " + std::to_string(id) + ": ";
+                if (rep.far) {
+                    startedFar = true;
+                    kept += name + "it started far from the target (95 of 100 of its points more than " + number(rep.startedOff) + " away, its edges " +
+                            number(rep.edge) + " long), so it was let down onto it in " + std::to_string(rep.steps) + " steps" +
+                            (rep.remeshed ? " and made of even triangles again on the way (Remesh=Auto; Remesh=No keeps its faces and only moves its points): " +
+                                                count(rep.faces, "face", "faces") + ", " + std::to_string(rep.facesIn) + " before"
+                                          : std::string(", every face kept")) +
+                            "; " + std::to_string(rep.longAfter) + " of them more than six times as long as wide (" + std::to_string(rep.longBefore) + " before).";
+                } else if (rep.remeshed)
+                    kept += name + "made of even triangles again on the target (Remesh=Yes): " + count(rep.faces, "face", "faces") + ", " +
+                            std::to_string(rep.facesIn) + " before.";
+                else if (rep.longAfter > rep.longBefore + rep.faces / 200)
+                    kept += name + std::to_string(rep.longAfter) + " of its " + std::to_string(rep.faces) + " faces came out more than six times as long as wide (" +
+                            std::to_string(rep.longBefore) + " before): it has too few points where the target needs them. Remesh=Yes makes it of even triangles again on the target.";
+                if (rep.collapsed > 0)
+                    kept += name + count(rep.collapsed, "face", "faces") + " that came out without area " + (rep.collapsed == 1 ? "was" : "were") +
+                            " taken out (their points landed on one place).";
             }
         }
-        if (!changed) return cancelled(why.empty() ? "Nothing was projected." : why);
+        if (!changed) return stopped(ctx, why.empty() ? "Nothing was projected." : why);
         ctx.doc.setSelection(m_ids);
         std::string onto;
         for (ObjectId id : targets) onto += (onto.empty() ? "" : ", ") + std::to_string(id);
-        return done("Projected " + count(changed, "object", "objects") + said + " (target " + onto + ", " + secondsSince(t0) + ")." + kept);
+        // 2026-12-24 (the user: a ball projected straight onto a reference is not the way; the big form first, and
+        // projected once it is near): a mesh that started far is still let down, and the answer says what is better.
+        if (startedFar)
+            kept += " A mesh is better brought near its target first (the big form: Sculpt's large brushes, or scaled to the target's size) and "
+                    "projected then: started far it only takes the target's form, and faces can come out stretched or folded where the target turns sharply.";
+        return done("Projected " + count(changed, "object", "objects") + said + " (target " + onto + ", " + secondsSince(t0) + ")." + kept +
+                    (why.empty() || why == "Cancelled." ? std::string() : " " + why));
     }
 
     ProjectToTargetSettings m_s;

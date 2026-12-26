@@ -11,6 +11,7 @@
 #include <memory>
 #include <set>
 
+#include "core/SolidOrientation.h"
 #include "core/BrepWhere.h"
 #include "core/Annotation.h"
 #include "core/arch/ArchObject.h"  // card 35A
@@ -341,7 +342,7 @@ ON_3dVector faceNormal(const ON_Brep& b, const ON_BrepFace& f, double u, double 
     if (!s) return ON_3dVector::ZeroVector;
     ON_3dVector n = s->NormalAt(u, v);
     if (f.m_bRev) n = -n;
-    if (b.IsSolid() && b.SolidOrientation() == -1) n = -n;
+    if (markedInward(b)) n = -n;
     return unit(n);
 }
 

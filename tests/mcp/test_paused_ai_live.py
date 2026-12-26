@@ -110,8 +110,11 @@ try:
           and "base_surface" in ck["checks"]["items"]["enum"], "check: no vehicle_* item in the enum; style_fit, base_surface kept", ck["checks"]["items"]["enum"])
     check("vehicle" not in ck["kind"]["enum"], "check: no kind=vehicle", ck["kind"]["enum"])
     check("vehicle" not in tools["reference_image"]["inputSchema"]["properties"]["op"]["enum"], "reference_image: no op=vehicle")
-    check("vehicle" not in tools["intent"]["inputSchema"]["properties"]["op"]["enum"] and "jewelry" in json.dumps(tools["intent"]),
-          "intent: no op=vehicle (jewelry kept)")
+    # 2026-12-23: tools/list gives intent slim (its ops named in the description, by family); the full list of ops is
+    # describe_tool intent's.
+    full_ops = [o["op"] for o in json.loads(call("describe_tool", name="intent", full=True)[0]).get("ops", [])]
+    check("vehicle" not in json.dumps(tools["intent"]) and "jewelry" in json.dumps(tools["intent"]) and "vehicle" not in full_ops
+          and "jewelry" in full_ops, "intent: no op=vehicle, listed or described (jewelry kept)")
     check("vehicle" not in tools["describe_style"]["inputSchema"]["properties"]["kind"]["enum"], "describe_style: no kind=vehicle")
     dump = json.dumps(listed)
     bad = [w for w in ("vehicle_package", "vehicle_surface", "vehicle_anatomy", "op=vehicle", "kind=vehicle", "ClothSim", "Vehicle line",

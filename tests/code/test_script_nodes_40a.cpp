@@ -354,3 +354,29 @@ TEST(js40_items_share_one_model)
     std::printf("    first circle at x %g\n", x0);
     CHECK(fresh && std::abs(x0 - 10) < 1e-9);
 }
+
+// Card THREE-JS, item 1: the JavaScript node takes newer syntax too (rewritten once for all its items), and an item's
+// error names the line as written.
+TEST(js40_newer_syntax_in_a_node)
+{
+    Node40 js(true, {{"x", Type::Integer, false}}, {{"y", Type::Integer, false}},
+              "class Step { size = 3; grow(n) { return {...{v: n}, s: this.size}; } }\n"
+              "const r = new Step().grow(x);\n"
+              "y = r.v * r.s;\n",
+              {{"x", numbers(20)}});
+    js.compute();
+    if (!js.st().error.empty()) std::printf("    node: %s\n", js.st().error.c_str());
+    CHECK(js.st().error.empty() && js.out(0).size() == 20);
+    bool right = js.out(0).size() == 20;
+    for (size_t i = 0; right && i < 20; ++i) right = *js.out(0)[i].asInteger() == (long long)(i * 3);
+    CHECK(right);
+    Node40 bad(true, {{"x", Type::Integer, false}}, {{"y", Type::Integer, false}},
+               "const o = {...{v: x}};\n\nif (o.v === 2) nothingHere();\ny = o.v;\n", {{"x", numbers(4)}});
+    bad.compute();
+    bool named = false;
+    for (const std::string& w : bad.st().warnings) {
+        std::printf("    node: %s\n", w.c_str());
+        named = named || (w.find("line 3") != std::string::npos && w.find("nothingHere") != std::string::npos);
+    }
+    CHECK(named && bad.out(0).size() == 4);
+}

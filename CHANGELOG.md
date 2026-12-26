@@ -7,6 +7,80 @@ Each stable release of Sophicfire has a section here, in Chinese and English; th
 `tools/release/notes.py` (`docs/commands/release.md`). Semantic versioning: fixes raise the third number, new features
 the second, changes that break files or plug-ins the first.
 
+## 0.5.0 - 2026-12-26
+
+### 中文
+
+能和 CAD、BIM 软件互换文件了：STEP、IGES、IFC 都能读写。Sculpt 有了自己的面板和更多工具，几百万个面也能雕。很多慢的地方变快了。
+
+- **STEP 和 IGES：** 导入是精确的曲面和实体，可以直接倒圆角、做布尔；导出后会自动读回来核对。
+- **IFC：** 导入建筑模型，每个构件一个物体，按楼层和类别分图层，门窗洞已经挖好，属性留在物体上；也能导出，图块实例写成装配体，同一个图块的形体在文件里只写一份；读进来的装配体再导出仍是装配体。
+- **USD 导入，材质和贴图：** 可以读入 USD 文件，文本和二进制的（`.usda`、`.usdc`、`.usdz`）都直接读，Mac 和 Windows 都行。导出 glTF、USD、OBJ 时带上贴图坐标和材质图片；从这些格式导入的颜色、材质和贴图会保留，再导出时一起带走。
+- **Sculpt：** 右侧有自己的面板，开始雕刻时单个视图铺满。新增细分层级、雕刻图层、按规则遮罩、用平面或曲线切开，以及做硬表面的 Trim、Planar、Polish、Line 笔刷。画笔跟得上鼠标，进出几百万个面的网格快了很多。
+- **AI 也能雕刻：** AI 可以按坐标、半径和深度下笔，每一笔都报告实际改了多少，还能和参考模型比较、贴到参考模型上。
+- **QuadRemesh：** 左右对称的物体，四边形也保持对称；大网格更快，点 Cancel 很快就停；结果不好时会直接说明。
+- **Membrane：** 改过的膜再做时，面数和形状不再变；桥接可以设排数、换方向；加厚度后角和尖顶位置正确。
+- **Generative：** 每个工具点一下按钮就打开面板，告诉你下一步做什么。
+- **花窗格面板：** 点例图就能做出一个设计，拖滑块实时变化，可以回放作图过程。
+- **环境场景：** 材质的贴图会显示出来，树不再发黑，多了温带植物和春夏秋三季。
+- **布尔、倒圆角和裁切：** 一组困难情况里原来失败的 9 种都修好了，比如实体里挖空腔、互相交叉的切割、很薄的壁。
+- **建筑风格、形式语言、音乐到形式：** 逐个检查，改正了不准的地方。
+- **检查和最近点：** 边或曲线带折角时，找最近点有时会找错，检查因此把好的墙报成坏的，已修正。
+- **更快、更省内存：** 启动更快；很多零件的 SDF、几千个节点的画布、大模型的显示都更快；同时显示几百个 SubD 不再占满内存。
+- **AI 连接（MCP）：** 命令超时以后，后面的回答不再错位；长命令能看到进度，也能中途停下。
+- **脚本：** 支持较新的 JavaScript 写法；更多 three.js 形体能变成 NURBS。
+- **界面：** 固定为浅色，系统设成深色时图标也看得清。
+- **Live Sync：** 状态条不再越变越宽、把窗口撑开。
+- **教程：** 更新了文件、雕刻、花窗格和 Generative 几章；快捷键后面的括号里写了 Windows 的按键。
+
+目前的限制：STEP 和 IGES 不带网格，SubD 写成 NURBS 曲面；IFC 里少数构件的形状读不了，会说明数量；USD 不读动画、相机和灯光；FBX 还不支持。
+
+### English
+
+Files can now be exchanged with CAD and BIM programs: STEP, IGES and IFC are read and written. Sculpt has a panel of its
+own and more tools, and copes with meshes of millions of faces. Many slow places are faster.
+
+- **STEP and IGES:** they come in as exact surfaces and solids, ready for fillets and Booleans; an exported file is read
+  back and checked.
+- **IFC:** a building comes in with one object for each element, layers by storey and class, door and window openings
+  already cut and its properties kept on the objects; IFC is written too, a block instance as an
+  assembly of its parts with the block's bodies in the file once; an assembly read from a file is an assembly again
+  when written.
+- **USD import, materials and images:** USD files can be read, text and binary
+  (`.usda`, `.usdc`, `.usdz`), on the Mac and on Windows. glTF, USD and OBJ exports carry texture coordinates and the
+  materials' images; colours, materials and images that come in with these formats are kept and go out again.
+- **Sculpt:** a panel of its own on the right, and one view fills the area as sculpting begins. New: subdivision levels,
+  sculpt layers, masks by rule, cutting with a plane or a curve, and the hard-surface brushes Trim, Planar, Polish and Line.
+  Strokes keep up with the mouse, and entering and leaving meshes of millions of faces is much faster.
+- **AI can sculpt too:** strokes by coordinates, radius and depth, each reporting how much it really changed, with
+  comparison against a reference model and projection onto it.
+- **QuadRemesh:** objects that are the same on both sides get quads that are the same on both sides; large meshes are
+  faster, Cancel stops it quickly, and a poor result is said to be poor.
+- **Membrane:** an edited membrane taken again keeps its faces and shape; a bridge has a number of rows and can be joined
+  the other way round; with a thickness, corners and tips are where they should be.
+- **Generative:** every tool opens its panel at one click and says what to do next.
+- **Tracery panel:** click an example picture to make a design, drag its sliders and see it change, replay the
+  construction.
+- **Environment scenes:** the materials' images are shown, trees are no longer nearly black, and there are temperate
+  plants in spring, summer and autumn.
+- **Booleans, fillets and trims:** the nine failures in a set of hard cases are fixed, such as a hollow inside a solid,
+  cuts that cross one another and very thin walls.
+- **Architectural styles, form languages and music to form:** checked one by one, and corrected where they were inaccurate.
+- **Checks and nearest points:** the nearest point of a curve or an edge with corners was sometimes the wrong one, and good
+  walls were reported as not valid because of it; fixed.
+- **Faster, with less memory:** start-up, SDF objects of many parts, node canvases of thousands of nodes and the display of
+  large models are faster; showing hundreds of SubDs at once no longer fills the memory.
+- **AI connection (MCP):** after a command times out, later answers no longer get mixed up; long commands show their
+  progress and can be stopped.
+- **Scripts:** newer JavaScript can be used; more three.js shapes become NURBS.
+- **Interface:** always light, so icons stay readable when the system is set to dark.
+- **Live Sync:** its status no longer grows until it pushes the window apart.
+- **Tutorials:** the chapters on files, sculpting, tracery and the Generative tools are updated, and
+  shortcuts give the Windows keys in brackets.
+
+Limits for now: STEP and IGES carry no meshes, and a SubD is written as NURBS surfaces; a few kinds of IFC shapes are not
+read, and the report says how many; animation, cameras and lights in USD are not read; FBX is not supported yet.
+
 ## 0.4.0 - 2026-12-22
 
 ### 中文

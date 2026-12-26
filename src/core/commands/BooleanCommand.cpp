@@ -214,7 +214,19 @@ Step BooleanCommand::run(CommandContext& ctx)
         }
     ctx.doc.clearSelection();
     if (!made.empty()) ctx.doc.setSelection(made);
-    const std::string how = r.note.empty() ? "" : " " + r.note;  // card 42D: faces in one plane, and how it was made
+    std::string how = r.note.empty() ? "" : " " + r.note;  // card 42D: faces in one plane, and how it was made
+    // Card HARD (12_void_inside): a solid with a hollow is one object; said, since nothing of a hollow shows from outside.
+    int hollows = 0;
+    for (size_t i = 0; i < r.breps.size(); ++i) {
+        if (r.unchanged[i] >= 0) continue;
+        ON_SimpleArray<ON_Brep*> parts;
+        const int n = (rounded[i] ? *rounded[i] : *r.breps[i]).GetConnectedComponents(parts, true);
+        for (int k = 0; k < parts.Count(); ++k) delete parts[k];
+        hollows += std::max(0, n - 1);
+    }
+    if (hollows > 0 && !made.empty())
+        how += " " + std::to_string(hollows) + (hollows == 1 ? " hollow" : " hollows") +
+               " inside (closed, not seen from outside; part of the solid: its volume is the solid's less the hollow).";
     if (!m_deleteInput) {
         if (made.empty()) return {Step::State::Done, {}, "Nothing is left of the overlap; the " + solids(used.size()) + " are kept." + how};
         return {Step::State::Done, {}, solids(made.size()) + " made; the " + solids(used.size()) + " used are kept (DeleteInput=No)." + roundMsg + how};

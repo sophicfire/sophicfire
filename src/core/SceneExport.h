@@ -30,6 +30,7 @@
 
 #include "opennurbs.h"
 #include "core/Document.h"
+#include "core/ExportUv.h"
 
 namespace dn {
 
@@ -39,6 +40,13 @@ namespace dn {
 // sync writes only what changed, 71E's asset thumbnails draw these meshes. Quality 0 coarse, 1 medium, 2 fine (as Mesh and
 // Export); a SubD gives its subdivided surface (levels by quality: 1, 2, 3). Null for geometry with no faces.
 std::shared_ptr<const ON_Mesh> exportMeshCached(const std::shared_ptr<const ON_Geometry>& g, int quality);
+// Card UVMAT: the same mesh with texture coordinates (core/ExportUv.h meshWithUv), kept beside it.
+// `source`: see meshWithUv (empty: the mesh's own coordinates, its vertices are the export mesh's).
+struct ExportUvMesh {
+    ON_Mesh mesh;
+    std::vector<int> source;
+};
+std::shared_ptr<const ExportUvMesh> exportMeshUvCached(const std::shared_ptr<const ON_Geometry>& g, int quality, double metresPerUnit);
 // How many meshes the cache holds (tests), and how many were made since the program started (a second export of the same
 // objects makes none).
 size_t exportMeshCacheEntries();
@@ -55,6 +63,11 @@ struct SceneExportOptions {
     bool subdCage = true;   // USD: SubD as its control cage (catmullClark); false (and always in glTF): subdivided
     bool curves = false;    // USD: curves as BasisCurves (glTF leaves curves out)
     bool check = true;      // read the file back and compare
+    // Card UVMAT (docs/commands/uv_materials_export.md): texture coordinates on every mesh (its own, else made in
+    // metres by the render window's rule, core/ExportUv.h) and the materials' images (material.Map, .NormalMap,
+    // .RoughnessMap, .AoMap) written into the file, placed by the material's tile size, rotation and offset.
+    bool textures = true;
+    std::string docFolder;  // the 3dm's folder, to find an image stored by its relative path (empty: not saved)
 };
 
 struct SceneExportResult {
@@ -71,7 +84,26 @@ struct SceneExportResult {
     double checkSeconds = 0;          // reading back
     std::string checkedWith;          // which reader checked it
     std::vector<std::string> differences;  // what the read-back found different (empty: it matches)
+    // Card UVMAT
+    int uvMeshes = 0;                 // meshes written with texture coordinates
+    int images = 0;                   // image files written into (or beside) the file
+    std::vector<std::string> notes;   // images left out and why (not found, a kind of file the format cannot hold)
 };
+
+// Card UVMAT: an object's material as the exporters read it (for the OBJ writer too): its colour (else its layer's),
+// the values in its user text, the image files found (png, jpg) and how they lie on the surface.
+struct ExportMaterial {
+    double r = 0.8, g = 0.8, b = 0.8;  // the colour as shown, 0..1
+    double opacity = 1, metallic = 0, roughness = 0.5;
+    std::string map, normalMap, roughnessMap, aoMap;
+    bool cutout = false;  // the colour image's alpha is holes (a built-in material's drawn pattern: perforated metal)
+    // The colour image is a built-in material's drawn pattern with the colour worked into it (r, g, b are 1 then): for
+    // .mtl, whose materials cannot tint an image.
+    bool tintBaked = false;
+    UvPlacement place;
+    std::vector<std::string> notes;  // images left out and why
+};
+ExportMaterial exportMaterialOf(const Document& doc, const Object& o, const std::string& docFolder);
 
 // Writes these objects to `path` (its ending picks the format). Hidden objects given are written too: the caller chooses.
 SceneExportResult exportScene(const Document& doc, const std::vector<ObjectId>& ids, const std::string& path, const SceneExportOptions& opt = {});
@@ -90,6 +122,9 @@ struct ObjectFile {
     std::string name;     // the object's name as written (its own, else its kind and id)
     long long triangles = 0;
     std::vector<ExportedGprim> expected;  // what a reader walking the file finds, in walk order
+    // Card UVMAT, f Usda: the images the object's materials name, as (file name, the file to copy from): the layer
+    // refers to them as ../textures/<file name> (the live folder's textures/ beside objects/). A .glb holds its own.
+    std::vector<std::pair<std::string, std::string>> images;
 };
 // One object as a file of its own: f Usda gives a layer whose defaultPrim "Object" holds the object's prim and its Looks
 // (block prototypes as class prims beside it), for a root layer to reference; f Glb a .glb whose scene root is the object
@@ -112,6 +147,9 @@ struct GltfCheck {
     std::vector<std::string> problems;
     int nodes = 0, meshes = 0, accessors = 0, materials = 0, bufferViews = 0;
     int meshNodes = 0;     // nodes with a mesh
+    // Card UVMAT: primitives with TEXCOORD_0 (one pair a vertex, finite), images (in the file or beside it, PNG or
+    // JPEG), textures, and how many of the materials' image slots point at one.
+    int uvMeshes = 0, images = 0, textures = 0, textureUses = 0;
     int sharedMeshes = 0;  // meshes used by two or more nodes
     int maxMeshUses = 0;   // the most nodes one mesh has
     std::string up;        // asset.extras.up ("Y" when we wrote it)
@@ -147,6 +185,12 @@ struct UsdRead {
         long long triangles = 0;  // a Mesh's faces as triangles (n - 2 each)
         int creases = 0;
         bool underInstance = false;
+        // Card UVMAT: the mesh's points and face corners; its primvars:st pairs (-1: it has none); primvars:st:indices
+        // (-1: none, the coordinates are one a point) and whether one of them is past the pairs.
+        int points = 0, corners = 0;
+        int uvs = -1, uvIndices = -1;
+        bool uvIndexPast = false;
+        bool uvOk() const { return uvs < 0 || (uvIndices < 0 ? uvs == points : uvIndices == corners && !uvIndexPast); }
     };
     std::vector<Gprim> gprims;  // walk order
     std::vector<std::string> problems;  // what could not be read (the reader stops at the first)
@@ -157,6 +201,9 @@ struct UsdRead {
     // read (readUsd only); `layers` counts the files read, `missing` lists referenced files that could not be read.
     int layers = 1;
     std::vector<std::string> missing;
+    // Card UVMAT: the image files the materials name (inputs:file), those not found (in the package, or beside the file
+    // for readUsd of a .usda), and a usdz's files by name.
+    std::vector<std::string> images, missingImages, packageFiles;
 };
 bool readUsd(const std::string& path, UsdRead& out, std::string* error = nullptr);
 bool readUsdaText(const std::string& text, UsdRead& out, std::string* error = nullptr);

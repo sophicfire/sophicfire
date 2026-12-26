@@ -194,13 +194,14 @@ void check(const Task& t, const Made& made, Outcome& o)
 {
     const Expect& e = t.expect;
     auto fail = [&](const std::string& s) { o.failures.push_back(s); };
+    for (const std::string& p : made.problems) fail(p);  // card HARD: what the task measured itself
     if (e.refused) {
-        if (!made.breps.empty()) fail("made " + std::to_string(made.breps.size()) + " piece(s); the right answer is a refusal");
+        if (!made.breps.empty() || !made.curves.empty()) fail("made " + std::to_string(made.breps.size() + made.curves.size()) + " piece(s); the right answer is a refusal");
         else if (made.why.empty()) fail("refused without a reason");
         return;
     }
     if (made.breps.empty()) {
-        fail("nothing made" + (made.why.empty() ? std::string() : ": " + made.why));
+        if (made.curves.empty()) fail("nothing made" + (made.why.empty() ? std::string() : ": " + made.why));
         return;
     }
     const Measured& m = o.m;
@@ -260,6 +261,7 @@ Outcome run(const Task& t)
         made.why = "threw";
     }
     o.ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    if (made.opMs >= 0) o.ms = made.opMs;  // card HARD: the operation alone
     std::vector<const ON_Brep*> bs;
     for (const auto& b : made.breps) bs.push_back(b.get());
     o.why = made.why;

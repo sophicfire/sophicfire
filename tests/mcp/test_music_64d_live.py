@@ -238,7 +238,7 @@ try:
     check(sec.get("role") == "entrance" and sec.get("length") == 16 and j.get("density", {}).get("even") is True and
           j.get("form", {}).get("sections_text") == "A 0 16", "summary JSON: the section's role and length, the density even", str(j)[:800])
     t, e, _ = call("read_music", op="summary", name="aba")
-    check(not e and "Roles: A entrance, B climax, A return" in t and "ternary (ABA)" in t, "summary ABA: entrance, climax, return", t[:2000])
+    check(not e and "Roles: A entrance, B development, A return (no climax" in t and "ternary (ABA)" in t, "summary ABA: entrance, development, return (a calm B is no climax)", t[:2000])
     t, e, _ = call("get_guide", topic="music_space")
     check(not e and "Which node for which intent" in t and "music.map_form" in t and "diagram source=music" in t, "get_guide topic=music_space", t[:600])
     # 64B into 64C through nodes, no conversion.

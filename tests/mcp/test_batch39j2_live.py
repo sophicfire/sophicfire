@@ -144,7 +144,7 @@ try:
         check(not err and "intent op=socket" in t and "ExtrudeSubD Inset=" in t, "row 7: find_commands '%s' finds the socket method" % q, t[:600])
     t, err = call("describe_command", name="ExtrudeSubD")
     check(not err and "socket" in t and "Inset=2 -8" in t and "intent op=socket" in t, "row 7: describe_command ExtrudeSubD has the socket recipe", t[:400])
-    t, err = call("describe_tool", name="intent")
+    t, err = call("describe_tool", name="intent", full=True)
     check(not err and '"op": "socket"' in t.replace("\\", ""), "row 7: describe_tool intent has op=socket with an example", t[:300])
 
     # ---- row 7: three sockets in one step (intent op=socket) on the three arm ends

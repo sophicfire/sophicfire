@@ -24,6 +24,7 @@
 #include "core/CageTopology.h"
 #include "core/Command.h"
 #include "core/CursorWidth.h"
+#include "core/GenRecord.h"
 #include "core/PointInput.h"
 #include "core/SubD.h"
 #include "core/SubDEdit.h"
@@ -1905,7 +1906,19 @@ private:
             // Card 35L-B: loops of different point counts are joined with some three-sided faces; said, with how to even them.
             if (chains[0].closed && chains[1].closed && chains[0].pts.size() != chains[1].pts.size())
                 out.said = " Some of them are three-sided: " + bridgeCountAdvice(int(chains[0].pts.size()), int(chains[1].pts.size())) + ".";
-            out.faces = bridgeChains(net, chains[0], chains[1], segments(), &why);
+            // On a membrane (or its net edited since) a grid cell is `net` faces along its side: a bridge fewer faces
+            // long leaves faces that are part of no cell, and Membrane run on it again then has to take the net itself
+            // as its grid, twice as fine (the user, 2026-12-26: "用了subd的bridge，再点回Membrane 就会被细分一次").
+            // The bridge is made a whole number of cells long.
+            int rows = segments();
+            if (const Object* o = doc.find(first); o && o->geometry)
+                if (const auto grid = membraneGridOf(*o->geometry); grid && grid->net > 1 && rows % grid->net) {
+                    const int fit = (rows / grid->net + 1) * grid->net;
+                    out.said += " It is a membrane: the bridge is " + std::to_string(fit) + " faces long, not " + std::to_string(rows) + ", so that it makes whole cells of the membrane's grid (" +
+                                std::to_string(grid->net) + " by " + std::to_string(grid->net) + " faces a cell) and Membrane keeps that grid.";
+                    rows = fit;
+                }
+            out.faces = bridgeChains(net, chains[0], chains[1], rows, &why);
             if (out.faces.empty()) {
                 why = "Nothing was bridged." + (why.empty() ? std::string() : " " + why);
                 return false;

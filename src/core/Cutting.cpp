@@ -167,7 +167,7 @@ BrepPieces cutBrep(const ON_Brep& target, const std::vector<const ON_Geometry*>&
         for (auto& fc : bc.cuts)
             if (fc.curve && fc.uvA) cuts.push_back(std::move(fc));
     }
-    BrepPieces r = splitAlong(target, cuts, tol);
+    BrepPieces r = splitAlong(target, cuts, tol, true);
     if (r.warning.empty()) r.warning = out.warning;
     return r;
 }
@@ -193,7 +193,7 @@ double uvArea(const ON_BrepFace& f)
 }
 }  // namespace
 
-BrepPieces splitAlong(const ON_Brep& target, const std::vector<FaceCut>& cuts, double tol)
+BrepPieces splitAlong(const ON_Brep& target, const std::vector<FaceCut>& cuts, double tol, bool breakAtBorder)
 {
     BrepPieces out;
     out.cut = !cuts.empty();
@@ -204,7 +204,7 @@ BrepPieces splitAlong(const ON_Brep& target, const std::vector<FaceCut>& cuts, d
         out.fromFace.resize(size_t(target.m_F.Count()));
         std::iota(out.fromFace.begin(), out.fromFace.end(), 0);
     } else {
-        SplitResult sr = splitFaces(target, fcs, tol);
+        SplitResult sr = splitFaces(target, fcs, tol, {}, breakAtBorder);
         if (!sr.brep) {
             out.warning = "The surface could not be cut there.";
             return out;

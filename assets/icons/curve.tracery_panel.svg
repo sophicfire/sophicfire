@@ -1,0 +1,6 @@
+<!-- Copyright (c) 2026 Wendong Wang -->
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Tracery Panel (docs/commands/tracery.md section 19): a panel sheet: a small trefoil in its ring at the top, under it three rows of the steps table, each with its state dot (two worked out, one failed in red) and its line (Sophicfire's own, docs/commands/ui_placement.md) -->
+  <rect x="2.2" y="1.6" width="19.6" height="20.8" rx="1.4" fill="#FFFFFF" stroke="#17191C" stroke-width="1.2"/><circle cx="12" cy="7.4" r="4.4" fill="#D3D6D2" stroke="#17191C" stroke-width="1"/><circle cx="12" cy="5.5" r="1.75" fill="#FFFFFF" stroke="#17191C" stroke-width="0.8"/><circle cx="10.35" cy="8.35" r="1.75" fill="#FFFFFF" stroke="#17191C" stroke-width="0.8"/><circle cx="13.65" cy="8.35" r="1.75" fill="#FFFFFF" stroke="#17191C" stroke-width="0.8"/><circle cx="5.6" cy="14.2" r="1.1" fill="#3A965C"/><path d="M8.2 14.2 H18.6" fill="none" stroke="#17191C" stroke-width="1.1" stroke-linecap="round"/><circle cx="5.6" cy="17" r="1.1" fill="#3A965C"/><path d="M8.2 17 H16.4" fill="none" stroke="#17191C" stroke-width="1.1" stroke-linecap="round"/><circle cx="5.6" cy="19.8" r="1.1" fill="#E8472B"/><path d="M8.2 19.8 H18.6" fill="none" stroke="#17191C" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

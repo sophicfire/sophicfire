@@ -16,6 +16,7 @@ namespace dn {
 
 class CommandRunner {
 public:
+    const Document& document() const { return m_ctx.doc; }
     explicit CommandRunner(Document& doc) : m_ctx{doc}
     {
         m_ctx.repeatMode = [this](int mode) {  // Repeat (docs/commands/tools_files.md)

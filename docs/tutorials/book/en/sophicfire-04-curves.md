@@ -35,7 +35,7 @@ Polygon NumSides=6 235,10,0 245,10,0
 Helix Turns=4 175,50,0 175,50,30 10
 ```
 
-- `Line` takes two ends. `Polyline` takes any number of points; [[Return]] ends it, `Close` closes it.
+- `Line` takes two ends. `Polyline` takes any number of points; [[Enter]] ends it, `Close` closes it.
 - `Rectangle` takes two opposite corners, `Circle` a centre and a radius.
 - `Arc` takes a centre, a start point and an angle (here half a turn).
 - `Ellipse` takes a centre, the end of one axis, then the end of the other.
@@ -73,7 +73,7 @@ Circle 80,50,0 20
 ::
 
 ::step sf04/edit_2.png
-Select both and run `CurveBoolean`. The two curves cut the plane into three regions: the rectangle alone, the circle alone, and the part where they overlap. Click inside each region you want to keep (here all three), then [[Return]]: the outline round them becomes one closed curve. Click only the overlap and you get the shape they share.
+Select both and run `CurveBoolean`. The two curves cut the plane into three regions: the rectangle alone, the circle alone, and the part where they overlap. Click inside each region you want to keep (here all three), then [[Enter]]: the outline round them becomes one closed curve. Click only the overlap and you get the shape they share.
 ::
 
 ```

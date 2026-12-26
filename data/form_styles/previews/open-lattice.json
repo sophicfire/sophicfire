@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit open-lattice: 3 of 3 pass\n  pass repeat 44 (at least 6) - one bar module repeated many times\n  pass axis_aligned_share 1 (at least 0.95) - square bars on a grid\n  pass thickness_share 0.00488 (at most 0.08) - bars, not mass\n",
- "seconds": 1,
+ "seconds": 0,
  "measures": {
   "elongation": 4.81,
   "flatness": 1.635,

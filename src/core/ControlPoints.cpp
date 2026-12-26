@@ -729,6 +729,7 @@ std::unique_ptr<ON_Geometry> transformedTarget(const Document& doc, ObjectId id,
     // A hatch's pattern grows and shrinks with it (docs/commands/hatch.md).
     if (auto* h = ON_Hatch::Cast(g.get())) h->ScalePattern(xf);
     if (!g || !g->Transform(xf)) return nullptr;
+    subdAfterTransform(*g, xf);
     // A mirror image turns a solid inside out as far as its parameters go: its normals have to face out again.
     // A SubD mirrored: its faces turned back to face out (docs/commands/subd_basics.md).
     if (auto* s = ON_SubD::Cast(g.get()); s && xf.Determinant() < 0) s->ReverseOrientation();

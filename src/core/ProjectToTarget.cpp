@@ -6,8 +6,10 @@
 #include <algorithm>
 #include <cmath>
 #include <map>
+#include <thread>
 #include <vector>
 
+#include "core/IsoRemesh.h"
 #include "core/MeshWeld.h"
 #include "core/VoxelField.h"
 
@@ -266,15 +268,270 @@ ON_Mesh splitMeshFaces(const ON_Mesh& m0)
     return out;
 }
 
+namespace {
+
+// fn(i) for every i below n, on up to eight threads (each i on its own: what fn writes for one i no other i reads).
+template <class Fn>
+void forEach(int n, const Fn& fn)
+{
+    const int nt = n < 4000 ? 1 : int(std::clamp(std::thread::hardware_concurrency(), 1u, 8u));
+    if (nt <= 1) {
+        for (int i = 0; i < n; ++i) fn(i);
+        return;
+    }
+    std::vector<std::thread> pool;
+    for (int t = 0; t < nt; ++t)
+        pool.emplace_back([&, t] {
+            const int from = int(std::int64_t(n) * t / nt), to = int(std::int64_t(n) * (t + 1) / nt);
+            for (int i = from; i < to; ++i) fn(i);
+        });
+    for (auto& th : pool) th.join();
+}
+
+// Each point's neighbours along edges, once each.
+std::vector<std::vector<int>> neighboursOnce(const ON_Mesh& m)
+{
+    std::vector<std::vector<int>> nb(static_cast<size_t>(m.m_V.Count()));
+    for (int f = 0; f < m.m_F.Count(); ++f) {
+        const ON_MeshFace& F = m.m_F[f];
+        const int k = F.IsQuad() ? 4 : 3;
+        for (int i = 0; i < k; ++i) nb[size_t(F.vi[i])].push_back(F.vi[(i + 1) % k]), nb[size_t(F.vi[(i + 1) % k])].push_back(F.vi[i]);
+    }
+    for (auto& l : nb) {
+        std::sort(l.begin(), l.end());
+        l.erase(std::unique(l.begin(), l.end()), l.end());
+    }
+    return nb;
+}
+
+// Faces more than `ratio` times as long as wide, and faces without area (a corner twice as stored, or all on a line).
+void longAndFlat(const ON_Mesh& m, double ratio, int& longOnes, int& flat)
+{
+    longOnes = flat = 0;
+    for (int f = 0; f < m.m_F.Count(); ++f) {
+        const ON_MeshFace& F = m.m_F[f];
+        const int k = F.IsQuad() ? 4 : 3;
+        bool same = false;
+        double longest = 0, twice = 0;
+        for (int i = 0; i < k; ++i) {
+            const ON_3fPoint a = m.m_V[F.vi[i]], b = m.m_V[F.vi[(i + 1) % k]];
+            if (a == b) same = true;
+            longest = std::max(longest, P3(a).DistanceTo(P3(b)));
+        }
+        for (int i = 1; i + 1 < k; ++i) twice += ON_CrossProduct(P3(m.m_V[F.vi[i]]) - P3(m.m_V[F.vi[0]]), P3(m.m_V[F.vi[i + 1]]) - P3(m.m_V[F.vi[0]])).Length();
+        if (k == 4) twice /= 2;  // a quad's width: its area over its longest side
+        if (same || twice <= 1e-12 * longest * longest) ++flat;
+        else if (longest * longest > ratio * twice) ++longOnes;
+    }
+}
+
+// The points of `m` set to `p`, its vertex normals worked out again.
+void setPoints(ON_Mesh& m, const std::vector<P3>& p)
+{
+    for (int i = 0; i < m.m_V.Count(); ++i) m.SetVertex(i, p[size_t(i)]);
+    m.ComputeVertexNormals();
+}
+
+// One slide along the surface: every point towards the mean of its neighbours by `by`, without the part along its
+// normal.
+void slide(const ON_Mesh& m, const std::vector<std::vector<int>>& nb, std::vector<P3>& p, double by)
+{
+    const size_t nv = p.size();
+    std::vector<P3> q(p);
+    for (size_t i = 0; i < nv; ++i) {
+        if (nb[i].empty()) continue;
+        V3 mean(0, 0, 0);
+        for (int j : nb[i]) mean += V3(p[size_t(j)]);
+        mean /= double(nb[i].size());
+        V3 d = P3(mean) - p[i];
+        const V3 n = m.HasVertexNormals() ? V3(m.m_N[int(i)]) : V3(0, 0, 0);
+        d -= n * (n * d);
+        q[i] = p[i] + by * d;
+    }
+    p.swap(q);
+}
+
+}  // namespace
+
 ON_Mesh projectMeshToTarget(const ON_Mesh& m0, const TriangleTree& target, const ProjectToTargetSettings& P,
-                            const std::function<bool(double)>& progress)
+                            const std::function<bool(double)>& progress, ProjectMeshReport* report)
 {
     auto go = [&](double f) { return !progress || progress(f); };
     ON_Mesh m(m0);
     m.DestroyTopology();
     const double reach = target.box().Diagonal().Length() * 0.25;
     const int its = std::max(1, P.iterations);
-    for (int it = 0; it < its; ++it) {
+    ProjectMeshReport rep;
+    double furthest = 0;
+    {
+        int flat = 0;
+        longAndFlat(m, 6, rep.longBefore, flat);
+    }
+    // 2026-12-23: how far the mesh starts from its target, against its own edges. A point sent straight to where it
+    // lands from several edges away lands with its neighbours wherever the target is nearest (all on one corner, along
+    // one rim), and the faces between come out as fans and spikes, or without area.
+    {
+        const int nv = m.m_V.Count();
+        std::vector<double> d(static_cast<size_t>(nv));
+        forEach(nv, [&](int i) { d[size_t(i)] = target.nearest(m.Vertex(i)).distance; });
+        double sum = 0;
+        long edges = 0;
+        for (int f = 0; f < m.m_F.Count(); ++f) {
+            const ON_MeshFace& F = m.m_F[f];
+            const int k = F.IsQuad() ? 4 : 3;
+            for (int i = 0; i < k; ++i) sum += m.Vertex(F.vi[i]).DistanceTo(m.Vertex(F.vi[(i + 1) % k])), ++edges;
+        }
+        rep.edge = edges ? sum / double(edges) : 0;
+        if (nv > 0) {
+            std::sort(d.begin(), d.end());
+            rep.startedOff = d[std::min(d.size() - 1, size_t(0.95 * double(d.size())))];
+            furthest = d.back();
+        }
+        rep.far = rep.edge > 0 && rep.startedOff > 2 * rep.edge;
+    }
+    const double slideBy = 0.5 * std::clamp(P.smooth, 0.0, 1.0);
+    rep.facesIn = m.m_F.Count();
+    // The edge even triangles are made at: the mesh's own, made shorter as the mesh's area shrinks on its way (a ball
+    // is larger than what it wraps), so it has about as many faces after as before.
+    auto areaOf = [](const ON_Mesh& x) {
+        double a = 0;
+        for (int f = 0; f < x.m_F.Count(); ++f) {
+            const ON_MeshFace& F = x.m_F[f];
+            const ON_3dPoint p0 = x.Vertex(F.vi[0]), p1 = x.Vertex(F.vi[1]), p2 = x.Vertex(F.vi[2]);
+            a += 0.5 * ON_CrossProduct(p1 - p0, p2 - p0).Length();
+            if (F.IsQuad()) a += 0.5 * ON_CrossProduct(p2 - p0, x.Vertex(F.vi[3]) - p0).Length();
+        }
+        return a;
+    };
+    const double area0 = areaOf(m);
+    double evenLength = rep.edge;
+    auto lengthNow = [&](const ON_Mesh& x) {
+        const double a = areaOf(x);
+        return area0 > 0 && a > 0 ? rep.edge * std::sqrt(std::min(1.0, a / area0)) : rep.edge;
+    };
+    // Even triangles again once the mesh lies on the target (see ProjectToTargetSettings::remesh).
+    bool cancelledEven = false;
+    auto evenOut = [&](double from, double to) {
+        bool quads = false;
+        for (int f = 0; f < m.m_F.Count() && !quads; ++f) quads = m.m_F[f].IsQuad();
+        const bool wanted = P.remesh > 0 || (P.remesh == 0 && rep.far && !quads);
+        if (!wanted || rep.edge <= 0 || m.m_F.Count() == 0) return;
+        int flat = 0;
+        longAndFlat(m, 6, rep.longLanded, flat);
+        ON_Mesh in(m);
+        if (quads) in.ConvertQuadsToTriangles();
+        in.DestroyTopology();
+        weldMesh(in, 180, 0);
+        in.CullDegenerateFaces();
+        in.Compact();
+        in.DestroyTopology();
+        IsoRemeshSettings is;
+        is.length = evenLength = rep.far ? lengthNow(in) : rep.edge;
+        is.rounds = 6;
+        is.project = [&target](const ON_3dPoint& q) {
+            const auto n = target.nearest(q);
+            return n.triangle >= 0 ? n.point : q;
+        };
+        ON_Mesh even = isotropicRemesh(in, is, [&](double x) { return go(from + (to - from) * x); });
+        if (even.m_F.Count() == 0) {
+            cancelledEven = true;
+            return;
+        }
+        even.DestroyTopology();
+        m = std::move(even);
+        rep.remeshed = true;
+    };
+    if (rep.far) {
+        // Brought to the target the way a balloon is let down onto it: each step every point moves along its own
+        // normal only, towards where that normal meets the target (the nearer way; where it meets nothing within
+        // reach, by the part of its way to the nearest point that lies along the normal), and by no more than half an
+        // edge; then the points slide along the mesh towards their neighbours. What gathers points is going sideways
+        // (everything outside a corner has that corner as its nearest point, everything beside a rim that rim), so
+        // nothing goes sideways until the mesh is within a quarter of an edge of the target: then every point lands
+        // the way asked, with less than an edge to go. The slide is at least a quarter here, whatever Smooth says.
+        //
+        // A mesh that may be remeshed (see ProjectToTargetSettings::remesh) is made of even triangles again every few
+        // steps on the way, where it is (not put on anything): a ball round a bust has to stretch over the shoulders
+        // and shrink over the head, and faces left to stretch for sixty steps lie over each other by the time they
+        // land.
+        bool quads = false;
+        for (int f = 0; f < m.m_F.Count() && !quads; ++f) quads = m.m_F[f].IsQuad();
+        const bool onTheWay = P.remesh > 0 || (P.remesh == 0 && !quads);
+        if (onTheWay && quads) m.ConvertQuadsToTriangles();
+        std::vector<std::vector<int>> nb = neighboursOnce(m);
+        int nv = m.m_V.Count();
+        std::vector<P3> p(static_cast<size_t>(nv));
+        for (int i = 0; i < nv; ++i) p[size_t(i)] = m.Vertex(i);
+        double step = 0.5 * rep.edge;
+        int most = std::min(800, int(std::ceil(furthest / step)) + 24);
+        const double by = std::max(slideBy, 0.25);
+        const int after = 12;  // rounds on the target afterwards: slide, land
+        const int every = 6;   // steps between two evenings-out on the way
+        std::vector<double> along;
+        for (int k = 0; k < most; ++k) {
+            setPoints(m, p);
+            along.assign(static_cast<size_t>(nv), 0);
+            forEach(nv, [&](int i) {
+                const V3 n = m.HasVertexNormals() ? V3(m.m_N[i]) : V3(0, 0, 0);
+                double t = 0;
+                if (n.Length() > 0 && target.ray(p[size_t(i)], n, t, nullptr, true) && std::abs(t) <= reach) along[size_t(i)] = t;
+                else along[size_t(i)] = n * (landing(target, p[size_t(i)], n, false, reach) - p[size_t(i)]);
+            });
+            int still = 0;
+            double toGo = 0;
+            for (int i = 0; i < nv; ++i) {
+                const V3 n = m.HasVertexNormals() ? V3(m.m_N[i]) : V3(0, 0, 0);
+                if (std::abs(along[size_t(i)]) > 0.5 * step) ++still;
+                toGo = std::max(toGo, std::abs(along[size_t(i)]) - step);
+                p[size_t(i)] += n * std::clamp(along[size_t(i)], -step, step);
+            }
+            rep.steps = k + 1;
+            setPoints(m, p);
+            for (int sweep = 0; sweep < 2; ++sweep) slide(m, nb, p, by);
+            if (!go(0.7 * (k + 1.0) / most / its)) return ON_Mesh();
+            const bool arrived = still <= nv / 500;  // all but one in five hundred within a quarter of an edge
+            if (onTheWay && (arrived || (k + 1) % every == 0)) {
+                for (int i = 0; i < nv; ++i) m.SetVertex(i, p[size_t(i)]);
+                m.DestroyTopology();
+                weldMesh(m, 180, 0);
+                m.CullDegenerateFaces();
+                m.Compact();
+                m.DestroyTopology();
+                IsoRemeshSettings is;
+                is.length = evenLength = lengthNow(m);
+                is.rounds = 1;
+                ON_Mesh even = isotropicRemesh(m, is);
+                if (even.m_F.Count() > 0) {
+                    even.DestroyTopology();
+                    m = std::move(even);
+                    rep.remeshed = true;
+                    // Shorter edges, shorter steps (half an edge still), and as many more of them as the way left needs.
+                    step = 0.5 * evenLength;
+                    most = std::min(800, std::max(most, k + 1 + int(std::ceil(std::max(toGo, 0.0) / step)) + 24));
+                    nb = neighboursOnce(m);
+                    nv = m.m_V.Count();
+                    p.resize(static_cast<size_t>(nv));
+                    for (int i = 0; i < nv; ++i) p[size_t(i)] = m.Vertex(i);
+                }
+            }
+            if (arrived) break;
+        }
+        for (int r = 0; r < after; ++r) {
+            setPoints(m, p);
+            if (r > 0) slide(m, nb, p, by);
+            // The first landing the way asked; on the target after it, the nearest point (along the normal a point
+            // slid off a rim would fly across).
+            forEach(nv, [&](int i) {
+                const V3 n = m.HasVertexNormals() ? V3(m.m_N[i]) : V3(0, 0, 0);
+                p[size_t(i)] = landing(target, p[size_t(i)], n, r == 0 && P.alongNormal, reach);
+            });
+            if (!go((0.7 + 0.2 * (r + 1.0) / after) / its)) return ON_Mesh();
+        }
+        for (int i = 0; i < nv; ++i) m.SetVertex(i, p[size_t(i)]);
+        evenOut(0.9 / its, 1.0 / its);
+        if (cancelledEven) return ON_Mesh();
+    }
+    for (int it = rep.far ? 1 : 0; it < its; ++it) {
         if (it > 0) m = splitMeshFaces(m);
         const int nv = m.m_V.Count();
         std::vector<std::vector<int>> nb(static_cast<size_t>(nv));
@@ -286,7 +543,7 @@ ON_Mesh projectMeshToTarget(const ON_Mesh& m0, const TriangleTree& target, const
         for (int r = 0; r < 3; ++r) {
             m.ComputeVertexNormals();
             std::vector<P3> p(static_cast<size_t>(nv));
-            for (int i = 0; i < nv; ++i) {
+            forEach(nv, [&](int i) {
                 P3 q = m.Vertex(i);
                 const V3 n = m.HasVertexNormals() ? V3(m.m_N[i]) : V3(0, 0, 0);
                 if (P.smooth > 0 && r > 0 && !nb[size_t(i)].empty()) {
@@ -295,16 +552,69 @@ ON_Mesh projectMeshToTarget(const ON_Mesh& m0, const TriangleTree& target, const
                     mean /= double(nb[size_t(i)].size());
                     V3 d = P3(mean) - q;
                     d -= n * (n * d);
-                    q += 0.5 * std::clamp(P.smooth, 0.0, 1.0) * d;
+                    q += slideBy * d;
                 }
                 p[size_t(i)] = landing(target, q, n, P.alongNormal, reach);
-            }
+            });
             for (int i = 0; i < nv; ++i) m.SetVertex(i, p[size_t(i)]);
             if (!go((it + (r + 1.0) / 3) / its)) return ON_Mesh();
+        }
+        if (it == 0) {
+            evenOut(0.95 / its, 1.0 / its);
+            if (cancelledEven) return ON_Mesh();
+        }
+    }
+    // Faces left without area (points that landed on one place: a corner of the target, or closer together than the
+    // mesh's numbers tell apart): first their points are slid apart along the target a few times; what is still
+    // without area then is taken out, its points made one, so what goes back is a mesh that can be stored
+    // (Document::replace takes no mesh with such a face: the command used to say "Nothing was projected.").
+    {
+        int longOnes = 0, flat = 0;
+        longAndFlat(m, 6, longOnes, flat);
+        for (int round = 0; round < 6 && flat > 0; ++round) {
+            const std::vector<std::vector<int>> nb = neighboursOnce(m);
+            const int nv = m.m_V.Count();
+            std::vector<char> at(static_cast<size_t>(nv), 0);
+            for (int f = 0; f < m.m_F.Count(); ++f) {
+                const ON_MeshFace& F = m.m_F[f];
+                const int k = F.IsQuad() ? 4 : 3;
+                bool same = false;
+                double longest = 0, twice = 0;
+                for (int i = 0; i < k; ++i) {
+                    const ON_3fPoint a = m.m_V[F.vi[i]], b = m.m_V[F.vi[(i + 1) % k]];
+                    if (a == b) same = true;
+                    longest = std::max(longest, P3(a).DistanceTo(P3(b)));
+                }
+                for (int i = 1; i + 1 < k; ++i)
+                    twice += ON_CrossProduct(P3(m.m_V[F.vi[i]]) - P3(m.m_V[F.vi[0]]), P3(m.m_V[F.vi[i + 1]]) - P3(m.m_V[F.vi[0]])).Length();
+                if (same || twice <= 1e-12 * longest * longest)
+                    for (int i = 0; i < k; ++i) at[size_t(F.vi[i])] = 1;
+            }
+            m.ComputeVertexNormals();
+            std::vector<P3> p(static_cast<size_t>(nv));
+            for (int i = 0; i < nv; ++i) p[size_t(i)] = m.Vertex(i);
+            std::vector<P3> q(p);
+            slide(m, nb, q, 0.5);
+            for (int i = 0; i < nv; ++i)
+                if (at[size_t(i)]) m.SetVertex(i, landing(target, q[size_t(i)], V3(0, 0, 0), false, reach));
+            longAndFlat(m, 6, longOnes, flat);
+        }
+        if (flat > 0) {
+            const int before = m.m_F.Count();
+            weldMesh(m, 180, 0);
+            m.CullDegenerateFaces();
+            m.Compact();
+            rep.collapsed = before - m.m_F.Count();
         }
     }
     m.DestroyTopology();
     rebuildMeshNormals(m);
+    {
+        int flat = 0;
+        longAndFlat(m, 6, rep.longAfter, flat);
+        rep.faces = m.m_F.Count();
+    }
+    if (report) *report = rep;
     return m;
 }
 

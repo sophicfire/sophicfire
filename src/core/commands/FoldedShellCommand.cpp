@@ -16,6 +16,10 @@
 #include "core/History.h"
 #include "core/PointInput.h"
 
+#ifndef QT_TRANSLATE_NOOP
+#define QT_TRANSLATE_NOOP(scope, text) text
+#endif
+
 namespace dn {
 
 namespace {
@@ -318,6 +322,17 @@ private:
             p.text = "Select centerline curves (lines or polylines in a plane). Press Enter when done";
             p.selectObjects = true;
             p.selectKinds = SelectCurves;
+            {  // the panel from the first prompt (the user, 2026-12-26); once curves are picked the window shows FoldedShell's own
+                auto spec = std::make_shared<PanelSpec>();
+                spec->command = "FoldedShell";
+                spec->title = QT_TRANSLATE_NOOP("DNURBS", "Folded Shell");
+                spec->icon = ":/assets/icons/surface.folded_shell.svg";
+                spec->about = QT_TRANSLATE_NOOP("DNURBS", "A shell folded from strips along centerline curves: it is shaped live from them, then made as a SubD, a mesh, surfaces or lines.");
+                spec->step = QT_TRANSLATE_NOOP("DNURBS", "Step 1 of 2: click the centerline curves in a view (lines or polylines in one plane), then press Continue (or Enter).");
+                spec->done = QT_TRANSLATE_NOOP("DNURBS", "Continue");
+                spec->hint = QT_TRANSLATE_NOOP("DNURBS", "Esc cancels.");
+                p.panel = spec;
+            }
             break;
         case Stage::Value:
             p.foldedShell = true;

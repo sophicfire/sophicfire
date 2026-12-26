@@ -361,6 +361,50 @@ void MainWindow::makeNodeToolDialog()
 
 // The tool made from the request (command, name, name_zh, description(_zh), icon, menu, toolbar, live, inputs [node ids],
 // names {node id: name}, graph: the text, else the node editor's) and kept.
+namespace {
+// A node named in a request: a number, or "9/3" (node 3 inside subnet 9; deeper: "9/4/3").
+bool nodePathOf(const QJsonValue& v, std::vector<dn::nodes::NodeId>& inside, dn::nodes::NodeId& node)
+{
+    if (v.isDouble()) {
+        node = dn::nodes::NodeId(v.toVariant().toULongLong());
+        return node != 0;
+    }
+    if (!v.isString()) return false;
+    const QStringList parts = v.toString().split(u'/', Qt::SkipEmptyParts);
+    if (parts.isEmpty()) return false;
+    for (int i = 0; i < parts.size(); ++i) {
+        bool ok = false;
+        const qulonglong id = parts[i].trimmed().toULongLong(&ok);
+        if (!ok || id == 0) return false;
+        if (i + 1 < parts.size()) inside.push_back(dn::nodes::NodeId(id));
+        else node = dn::nodes::NodeId(id);
+    }
+    return true;
+}
+
+QJsonObject toolInputJson(const nt::ToolInput& i)
+{
+    QJsonObject o{{"name", q(i.name)}, {"kind", QLatin1String(nt::kindWord(i.kind))}};
+    if (i.inside.empty()) o["node"] = qint64(i.node);
+    else {
+        QString path;
+        for (dn::nodes::NodeId id : i.inside) path += QString::number(qulonglong(id)) + u'/';
+        o["node"] = path + QString::number(qulonglong(i.node));
+    }
+    if (!i.port.empty()) o["port"] = q(i.port);
+    if (i.isOption()) o["default"] = q(i.def);
+    if (!i.choices.empty()) {
+        QJsonArray c;
+        for (const auto& s : i.choices) c.append(q(s));
+        o["choices"] = c;
+    }
+    if (std::isfinite(i.min)) o["min"] = i.min;
+    if (std::isfinite(i.max)) o["max"] = i.max;
+    if (!i.help.empty()) o["help"] = q(i.help);
+    return o;
+}
+}  // namespace
+
 QJsonObject MainWindow::saveNodeTool(const QJsonObject& req, bool ai)
 {
     nt::MakeRequest r;
@@ -389,6 +433,46 @@ QJsonObject MainWindow::saveNodeTool(const QJsonObject& req, bool ai)
     for (const auto& v : req.value(QStringLiteral("inputs")).toArray()) r.inputs.push_back(dn::nodes::NodeId(v.toVariant().toULongLong()));
     const QJsonObject names = req.value(QStringLiteral("names")).toObject();
     for (auto it = names.begin(); it != names.end(); ++it) r.names[dn::nodes::NodeId(it.key().toULongLong())] = it.value().toString().toStdString();
+    // Card TOOL-IF (docs/commands/tool_interface.md): inputs of any node made options by naming them, help and ranges for
+    // options, what the tool reports.
+    r.autoInputs = req.value(QStringLiteral("auto_inputs")).toBool(true);
+    for (const auto& v : req.value(QStringLiteral("expose")).toArray()) {
+        const QJsonObject o = v.toObject();
+        nt::MakeRequest::Expose e;
+        if (!nodePathOf(o.value(QStringLiteral("node")), e.inside, e.node))
+            return fail(QStringLiteral("save_tool expose: each item names a node, {\"node\": 7, \"port\": \"Factor\"} (inside a subnet: \"node\": \"9/3\", "
+                                       "node 3 inside subnet 9; nodes op=tool_inputs lists what can be named)."));
+        for (const auto& s : o.value(QStringLiteral("inside")).toArray()) e.inside.push_back(dn::nodes::NodeId(s.toVariant().toULongLong()));
+        e.port = o.value(QStringLiteral("port")).toString().toStdString();
+        e.name = o.value(QStringLiteral("name")).toString().toStdString();
+        e.help = o.value(QStringLiteral("help")).toString().toStdString();
+        if (o.value(QStringLiteral("min")).isDouble()) e.min = o.value(QStringLiteral("min")).toDouble();
+        if (o.value(QStringLiteral("max")).isDouble()) e.max = o.value(QStringLiteral("max")).toDouble();
+        r.expose.push_back(std::move(e));
+    }
+    const QJsonObject helps = req.value(QStringLiteral("help")).toObject();
+    for (auto it = helps.begin(); it != helps.end(); ++it) r.help[it.key().toStdString()] = it.value().toString().toStdString();
+    const QJsonObject ranges = req.value(QStringLiteral("ranges")).toObject();
+    for (auto it = ranges.begin(); it != ranges.end(); ++it) {
+        const QJsonArray a = it.value().toArray();
+        if (a.size() != 2 || (!a[0].isDouble() && !a[1].isDouble()))
+            return fail(QStringLiteral("save_tool ranges: {\"Height\": [0, 50]} (null for a side without a limit)."));
+        r.ranges[it.key().toStdString()] = {a[0].isDouble() ? a[0].toDouble() : -std::numeric_limits<double>::infinity(),
+                                             a[1].isDouble() ? a[1].toDouble() : std::numeric_limits<double>::infinity()};
+    }
+    for (const auto& v : req.value(QStringLiteral("outputs")).toArray()) {
+        nt::ToolOutput u;
+        const QJsonObject o = v.toObject();
+        std::vector<dn::nodes::NodeId> inside;
+        if (!nodePathOf(v.isObject() ? o.value(QStringLiteral("node")) : v, inside, u.node) || !inside.empty())
+            return fail(QStringLiteral("save_tool outputs: each item names a node of the graph and its output, {\"node\": 12, \"port\": \"Area\", "
+                                       "\"name\": \"Area\"} (an output inside a subnet: bring it out through a Subnet Output; nodes op=tool_inputs "
+                                       "lists what can be reported)."));
+        u.port = o.value(QStringLiteral("port")).toString().toStdString();
+        u.name = o.value(QStringLiteral("name")).toString().toStdString();
+        u.help = o.value(QStringLiteral("help")).toString().toStdString();
+        r.outputs.push_back(std::move(u));
+    }
     std::string why;
     const auto t = nt::makeTool(r, &why);
     if (!t) return fail(q(why) + QStringLiteral("."));
@@ -400,26 +484,58 @@ QJsonObject MainWindow::saveNodeTool(const QJsonObject& req, bool ai)
     say((ai ? QStringLiteral("[AI] ") : QString()) + qtr("Node tool %1 saved: it is a command now (%2).").arg(q(t->command), q(nt::exampleLine(*t))));
     if (m_assetPanel) m_assetPanel->refresh();
     QJsonArray ins;
-    for (const nt::ToolInput& i : t->inputs) {
-        QJsonObject o{{"name", q(i.name)}, {"kind", QLatin1String(nt::kindWord(i.kind))}, {"node", qint64(i.node)}};
-        if (i.isOption()) o["default"] = q(i.def);
-        if (!i.choices.empty()) {
-            QJsonArray c;
-            for (const auto& s : i.choices) c.append(q(s));
-            o["choices"] = c;
-        }
-        ins.append(o);
+    for (const nt::ToolInput& i : t->inputs) ins.append(toolInputJson(i));
+    QJsonArray outs;
+    QStringList reported;
+    for (const nt::ToolOutput& u : t->outputs) {
+        QJsonObject o{{"name", q(u.name)}, {"node", qint64(u.node)}, {"port", q(u.port)}};
+        if (!u.help.empty()) o["help"] = q(u.help);
+        outs.append(o);
+        reported << q(u.name);
     }
+    QJsonObject res{{"ok", true},
+                    {"command", q(t->command)},
+                    {"replaced", replaced},
+                    {"inputs", ins},
+                    {"example", q(nt::exampleLine(*t))},
+                    {"asset", QStringLiteral("user:tool-") + q(t->command).toLower()},
+                    {"said", QStringLiteral("Node tool %1 saved (in your asset library; it comes back at each start). Run it with run_command \"%2\" "
+                                            "(objects selected first, or given at its prompt); describe_command %1 shows its inputs; Live=Yes keeps "
+                                            "the results following their input objects.")
+                                 .arg(q(t->command), q(nt::exampleLine(*t))) +
+                                 (reported.isEmpty() ? QString()
+                                                     : QStringLiteral(" Each run's answer reports %1; on a live result get_object shows them and "
+                                                                      "set_history_value changes an option by its name.")
+                                                           .arg(reported.join(QStringLiteral(", "))))}};
+    if (!outs.isEmpty()) res["reports"] = outs;
+    return res;
+}
+
+// Card TOOL-IF: nodes op=tool_inputs: what the node editor's graph offers a tool: the inputs that are options by
+// themselves, every other input that can be made one by naming it (save_tool expose=), and the outputs that can be
+// reported (save_tool outputs=), with what they hold now.
+QJsonObject MainWindow::nodeToolInputsRequest(const QJsonObject&)
+{
+    NodeEditorWindow* ed = nodeEditor(false);
+    if (!ed || ed->rootGraph().nodes().empty()) return fail(QStringLiteral("The node editor has no graph (nodes op=build or add makes one)."));
+    const dn::nodes::Graph& g = ed->rootGraph();
+    QJsonArray automatic, can, outs;
+    for (const nt::ToolInput& i : nt::candidateInputs(g)) automatic.append(toolInputJson(i));
+    for (const nt::ToolInput& i : nt::exposableInputs(g)) {
+        QJsonObject o = toolInputJson(i);
+        o.remove(QStringLiteral("name"));
+        o["label"] = q(i.label);
+        can.append(o);
+    }
+    for (const nt::ToolOutput& u : nt::reportableOutputs(g)) outs.append(QJsonObject{{"node", qint64(u.node)}, {"port", q(u.port)}, {"now", q(u.help)}});
     return {{"ok", true},
-            {"command", q(t->command)},
-            {"replaced", replaced},
-            {"inputs", ins},
-            {"example", q(nt::exampleLine(*t))},
-            {"asset", QStringLiteral("user:tool-") + q(t->command).toLower()},
-            {"said", QStringLiteral("Node tool %1 saved (in your asset library; it comes back at each start). Run it with run_command \"%2\" "
-                                    "(objects selected first, or given at its prompt); describe_command %1 shows its inputs; Live=Yes keeps "
-                                    "the results following their input objects.")
-                         .arg(q(t->command), q(nt::exampleLine(*t)))}};
+            {"automatic", automatic},
+            {"can_expose", can},
+            {"can_report", outs},
+            {"said", QStringLiteral("automatic: options without being named (save_tool inputs=[node ids] keeps only some, auto_inputs=false none). "
+                                    "can_expose: made options by naming them, save_tool expose=[{\"node\": N or \"S/N\" inside subnet S, \"port\": "
+                                    "P, \"name\": ..., \"min\": ..., \"max\": ..., \"help\": ...}]. can_report: said after each run, save_tool "
+                                    "outputs=[{\"node\": N, \"port\": P, \"name\": ...}] (computed outputs only: compute the graph first).")}};
 }
 
 // ---------------------------------------------------------------- the control channel (tests and pictures only)

@@ -289,6 +289,20 @@ TEST(arch65a_measure_roofs)
     walls(low, 10, 10, 0, 6);
     add(low, "roof", box(0, 0, 6, 10, 10, 6.3));
     CHECK(near(measure(low, "wall_over_roof"), 0, 1e-9));
+    // 2026-12-23: a pitched roof over a level slab (the top storey's ceiling): the slab is not seen and not counted; a
+    // level roof beside the pitched one (a lower wing's) is.
+    af::Building over = building(box(0, 0, 0, 10, 10, 6));
+    walls(over, 10, 10, 0, 6);
+    add(over, "roof", box(0, 0, 6, 10, 10, 6.3));
+    add(over, "roof", slope(0, -1, 10, 5, 6.3, rise, 0.2));
+    add(over, "roof", slope(0, 11, 10, 5, 6.3, rise, 0.2));
+    const double covered = measure(over, "roof_pitch");
+    std::printf("    a 30 degree gable over a level slab reads %.1f\n", covered);
+    CHECK(covered > 27 && covered < 31);
+    add(over, "roof", box(10, 0, 3, 16, 10, 3.3));  // 60 m2 of level roof next to it
+    const double beside = measure(over, "roof_pitch");
+    std::printf("    with a level wing roof beside it %.1f\n", beside);
+    CHECK(beside > 15 && beside < 26);
     bool ok = true;
     af::Building none = building(box(0, 0, 0, 10, 10, 6));
     walls(none, 10, 10, 0, 6);
@@ -303,10 +317,66 @@ TEST(arch65a_measure_glass_and_screens)
     walls(b, 10, 10, 0, 6);
     for (int i = 0; i < 4; ++i) add(b, "glass", box(1 + 2.2 * i, 0.5, 2, 3 + 2.2 * i, 0.52, 3.5));
     const double wr = measure(b, "window_ratio");
-    CHECK(near(wr, 4 * 3.03 / 240, 0.002));
+    // 2026-12-23: the window share of the four elevations. These panes stand behind whole walls: no elevation shows
+    // them.
+    CHECK(near(wr, 0, 1e-9));
+    {
+        // A 10 x 10 x 6 house with one opening 4 x 3 in its south wall and a pane in it, set back 0.15: the south
+        // elevation is 12 of 60 window, the other three are blank.
+        af::Building e = building(box(0, 0, 0, 10, 10, 6));
+        add(e, "wall", box(0, 0, 0, 3, 0.3, 6));   // left of the opening
+        add(e, "wall", box(7, 0, 0, 10, 0.3, 6));  // right of it
+        add(e, "wall", box(3, 0, 0, 7, 0.3, 1));   // under it
+        add(e, "wall", box(3, 0, 4, 7, 0.3, 6));   // over it
+        add(e, "wall", box(0, 9.7, 0, 10, 10, 6));
+        add(e, "wall", box(0, 0.3, 0, 0.3, 9.7, 6));
+        add(e, "wall", box(9.7, 0.3, 0, 10, 9.7, 6));
+        add(e, "glass", box(3, 0.15, 1, 7, 0.17, 4));
+        const double plain = measure(e, "window_ratio");
+        std::printf("    one opening 4 x 3 in a 10 x 10 x 6 house reads %.4f (12 / 240 = 0.05)\n", plain);
+        CHECK(near(plain, 12.0 / 240, 0.004));
+        // Fins 1 m deep and 0.6 wide on the two blank sides, east and west: wall pieces across the facade. Seen from
+        // the south and north they widen the picture by a metre each side (2 x 6 more solid in each); from east and
+        // west they stand in front of the wall. The window share falls only by that: 12 / 264.
+        for (int i = 0; i < 5; ++i) {
+            add(e, "wall", box(-1, 1 + 2 * i, 0, 0, 1.6 + 2 * i, 6));
+            add(e, "wall", box(10, 1 + 2 * i, 0, 11, 1.6 + 2 * i, 6));
+        }
+        const double fins = measure(e, "window_ratio");
+        std::printf("    with ten fins 1 m deep on its blank sides %.4f (12 / 264 = 0.0455)\n", fins);
+        CHECK(near(fins, 12.0 / 264, 0.004));
+        // A slab edge between two storeys of glass all round: glass 2.8 high, slab 0.3: 2 x 2.8 of 6.2 on each side.
+        af::Building g = building(box(0, 0, 0, 10, 10, 6.2));
+        add(g, "slab", box(0, 0, 0, 10, 10, 0.3));
+        add(g, "slab", box(0, 0, 3.1, 10, 10, 3.4));
+        for (int k = 0; k < 2; ++k) {
+            const double z = 0.3 + 3.1 * k;
+            add(g, "glass", box(0, 0, z, 10, 0.02, z + 2.8));
+            add(g, "glass", box(0, 9.98, z, 10, 10, z + 2.8));
+            add(g, "glass", box(0, 0.02, z, 0.02, 9.98, z + 2.8));
+            add(g, "glass", box(9.98, 0.02, z, 10, 9.98, z + 2.8));
+        }
+        const double curtain = measure(g, "window_ratio");
+        std::printf("    two storeys of glass between slab edges %.4f (5.6 / 6.2 = 0.903)\n", curtain);
+        CHECK(near(curtain, 5.6 / 6.2, 0.02));
+    }
     CHECK(near(measure(b, "reveal_depth"), 0.51, 0.01));
-    CHECK(near(measure(b, "window_wide"), 2 / 1.5, 0.01));
-    CHECK(near(measure(b, "window_tall"), 1.5 / 2, 0.01));
+    // 2026-12-23: panes with only a mullion between them (0.2 m here) are one band of window: 8.6 long, 1.5 high. A long
+    // horizontal window is built as such a row, and pane by pane it never read as long.
+    CHECK(near(measure(b, "window_wide"), 8.6 / 1.5, 0.01));
+    CHECK(near(measure(b, "window_tall"), 1.5 / 2, 0.01));  // the panes themselves, as before
+    {
+        // The same panes a metre apart are four windows; panes one above the other are not a band either.
+        af::Building apart = building(box(0, 0, 0, 14, 10, 6));
+        walls(apart, 14, 10, 0, 6);
+        for (int i = 0; i < 4; ++i) add(apart, "glass", box(1 + 3 * i, 0.5, 2, 3 + 3 * i, 0.52, 3.5));
+        CHECK(near(measure(apart, "window_wide"), 2 / 1.5, 0.01));
+        af::Building stacked = building(box(0, 0, 0, 10, 10, 6));
+        walls(stacked, 10, 10, 0, 6);
+        add(stacked, "glass", box(4, 0.5, 1, 6, 0.52, 2.5));
+        add(stacked, "glass", box(4, 0.5, 2.6, 6, 0.52, 4.1));
+        CHECK(near(measure(stacked, "window_wide"), 2 / 1.5, 0.01));
+    }
     CHECK(near(measure(b, "opening_variety"), 0, 1e-6));
     CHECK(near(measure(b, "opening_density"), 4 / 240.0 * 100, 1e-6));
     CHECK(near(measure(b, "slit_share"), 0, 1e-9));

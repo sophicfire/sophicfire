@@ -43,7 +43,8 @@
 #include "code/CodeApi.h"
 #include "code/CodeCreative.h"  // card 39E: p5-style creative coding
 #include "code/CodeHost.h"
-#include "code/CodeThree.h"  // card THREE-JS: three.js in scripts
+#include "code/CodeThree.h"
+#include "code/CodeTranspile.h"  // card THREE-JS: three.js in scripts
 #include "code/CodeThreeNurbs.h"  // card THREE-JS2: three.js as NURBS
 #include "core/BrepWhere.h"
 #include "core/ClippingSection.h"  // card CODEGEN2: dn.section
@@ -836,8 +837,14 @@ public:
             QJsonObject a;
             if (m.geometry.empty()) {
                 a = {{"ok", false}, {"why", m.why}};
-            } else if (autoMode && !m.exact) {
-                a = {{"ok", false}, {"why", QStringLiteral("not exact as NURBS (as: 'auto' makes it a mesh): ") + m.notes.join(QStringLiteral("; "))}};
+            } else if (autoMode && !m.exact && !(m.rebuilt && m.deviation >= 0 && m.deviation <= tol)) {
+                // Roadmap item 10: a form made again the way it is generated counts when its own points lie within
+                // the model's tolerance of the result (measured); farther off, 'auto' keeps three.js's mesh.
+                a = {{"ok", false},
+                     {"why", (m.rebuilt ? QStringLiteral("rebuilt as NURBS it lies farther from the three.js form than the model's tolerance %1 "
+                                                         "(as: 'auto' keeps the mesh; as: 'nurbs' makes the NURBS): ").arg(tol, 0, 'g', 3)
+                                        : QStringLiteral("not exact as NURBS (as: 'auto' makes it a mesh): ")) +
+                                 m.notes.join(QStringLiteral("; "))}};
             } else {
                 QJsonArray ids;
                 const std::string name = it.value(QStringLiteral("name")).toString().toStdString();
@@ -850,6 +857,8 @@ public:
                     ids.append(qint64(id));
                 }
                 a = {{"ok", true}, {"ids", ids}, {"kind", m.kind}, {"exact", m.exact}, {"notes", QJsonArray::fromStringList(m.notes)}};
+                if (m.rebuilt) a.insert(QStringLiteral("rebuilt"), true);
+                if (m.deviation >= 0) a.insert(QStringLiteral("deviation"), m.deviation);
             }
             answers.append(a);
         }
@@ -874,6 +883,8 @@ public:
         if (path.startsWith(QStringLiteral("~/"))) path = QDir::homePath() + path.mid(1);
         const QFileInfo fi(path);
         if (path.isEmpty() || !fi.isAbsolute()) return fail(QStringLiteral("%1: give the file's whole path (/Users/... or ~/...); got %2").arg(QLatin1String(what), pathIn));
+        if (m_opt.readRefused)
+            if (const QString why = m_opt.readRefused(fi.absoluteFilePath()); !why.isEmpty()) return fail(QStringLiteral("%1: %2").arg(QLatin1String(what), why));
         if (!fi.exists()) return fail(QStringLiteral("%1: no file %2").arg(QLatin1String(what), path));
         if (!fi.isFile()) return fail(QStringLiteral("%1: %2 is not a file").arg(QLatin1String(what), path));
         if (fi.size() > kThreeReadLimit)
@@ -1495,6 +1506,31 @@ public:
         return js(variantOf(out));
     }
 
+    // Roadmap item 10 (dn.rebuildMesh): how far a mesh's vertices (at most `most`, spread evenly over them) lie from the
+    // objects rebuilt from it: {deviation, checked, vertices, faces}. Reads only.
+    Q_INVOKABLE QJSValue meshOff(double sourceId, const QJSValue& idsJs, double most)
+    {
+        if (!enter(false)) return {};
+        const Object* src = m_host.doc().find(ObjectId(sourceId));
+        const ON_Mesh* mesh = src ? ON_Mesh::Cast(src->geometry.get()) : nullptr;
+        if (!mesh) return fail(QStringLiteral("rebuildMesh: object %1 is not a mesh").arg(qint64(sourceId)));
+        std::vector<const ON_Geometry*> made;
+        for (const QJsonValue v : jsonOfJs(idsJs).toArray())
+            if (const Object* o = m_host.doc().find(ObjectId(v.toDouble()))) made.push_back(o->geometry.get());
+        const int nv = mesh->VertexCount(), want = std::clamp(int(most), 1, 20000), step = std::max(1, nv / want);
+        std::vector<ON_3dPoint> pts;
+        const bool dbl = mesh->HasDoublePrecisionVertices();
+        for (int i = 0; i < nv; i += step) pts.push_back(dbl ? mesh->m_dV[i] : ON_3dPoint(mesh->m_V[i]));
+        int counted = 0;
+        const double off = farthestFromMade(made, pts, m_host.doc().absoluteTolerance(), counted);
+        QVariantMap out;
+        if (off >= 0 && counted) out.insert(QStringLiteral("deviation"), off);
+        out.insert(QStringLiteral("checked"), counted);
+        out.insert(QStringLiteral("vertices"), nv);
+        out.insert(QStringLiteral("faces"), mesh->FaceCount());
+        return js(out);
+    }
+
     // Card CODEGEN2: where a plane cuts an object (its display mesh, as clipping sections cut it), as polylines of points,
     // read only (nothing is added). The plane: {origin, normal} or one of {x: n}, {y: n}, {z: n}. Each loop {points,
     // closed, length, min, max}.
@@ -1676,6 +1712,28 @@ public:
         if (!r->value(QStringLiteral("ok")).toBool(true)) return fail(QStringLiteral("check: %1").arg(r->value(QStringLiteral("error")).toString()));
         return js(r->toVariantMap());
     }
+
+    // dn.render: a request for the render window (render_window's arguments), kept for the window to do after the run.
+    Q_INVOKABLE QJSValue render(const QJSValue& reqJs)
+    {
+        if (!enter(false)) return {};
+        if (const std::string why = m_host.renderWhy(); !why.empty()) return fail(QStringLiteral("dn.render: %1").arg(QString::fromStdString(why)));
+        const QJsonObject req = jsonOfJs(reqJs).toObject();
+        const QString op = req.value(QStringLiteral("op")).toString();
+        static const QStringList offered = {QStringLiteral("open"),   QStringLiteral("set_scene"), QStringLiteral("material"), QStringLiteral("environment"),
+                                            QStringLiteral("camera"), QStringLiteral("play"),      QStringLiteral("close")};
+        if (!offered.contains(op))
+            return fail(QStringLiteral("dn.render: %1 is not offered to scripts (these are: %2; pictures, videos and status: the render_window tool "
+                                       "after the script)").arg(op.isEmpty() ? QStringLiteral("no op") : op, offered.join(QStringLiteral(", "))));
+        if (op == u"set_scene" && req.value(QStringLiteral("code")).toString().trimmed().isEmpty() && req.value(QStringLiteral("scene")).toString().trimmed().isEmpty())
+            return fail(QStringLiteral("dn.render.scene takes the scene's code (an ES module, export default function setup(sf) {...}) or Studio, Daylight, Waterfront or Night"));
+        if (op == u"material" && !req.contains(QStringLiteral("material")) && !req.contains(QStringLiteral("texture")))
+            return fail(QStringLiteral("dn.render.material takes the objects and a ready material's name (or {texture: path, tile: [w, h]})"));
+        if (renderRequests.size() >= 40) return fail(QStringLiteral("dn.render: more than 40 requests in one script"));
+        renderRequests.append(req);
+        return QJSValue(true);
+    }
+    QJsonArray renderRequests;
 
     Q_INVOKABLE void print(const QString& text)
     {
@@ -1902,9 +1960,132 @@ int scriptLineOf(const QJSValue& error)
     return 0;
 }
 
-// The words a script may not use: module loading reads files.
-QString forbiddenWords(const QString& code)
+// Card THREE-JS, item 1: the script's body as a function. A body the engine refuses with a SyntaxError is rewritten to
+// ES2016 by esbuild and tried again (code/CodeTranspile.h); `how` then holds the rewrite, for the lines of later errors.
+// A body wrong in any syntax gives esbuild's own message at the line as written.
+struct ScriptFunction {
+    QJSValue fn;        // the function, or the error
+    Transpiled how;     // how.ok: the function is the rewritten script
+    QString fault;      // set when fn is an error: the message
+    int line = 0;       // and its line in the script as written
+    QString note;       // something to tell (the rewrite, or that esbuild is not there)
+};
+
+QString messageOf(const QJSValue& error)
 {
+    QString fault = error.property(QStringLiteral("message")).toString();
+    const QString name = error.property(QStringLiteral("name")).toString();
+    if (fault.isEmpty()) fault = error.toString();
+    else if (!name.isEmpty() && name != u"Error") fault = name + QStringLiteral(": ") + fault;
+    return fault;
+}
+
+// The line of the script as written an error came from, whether or not the script was rewritten.
+int writtenLineOf(const QJSValue& error, const Transpiled& how)
+{
+    const int line = scriptLineOf(error);
+    return how.ok && line > 0 ? writtenLine(how, line) : line;
+}
+
+ScriptFunction scriptFunction(QJSEngine& engine, const QString& body)
+{
+    static const QString head = QStringLiteral("(function (params) {"), tail = QStringLiteral("\n})");
+    ScriptFunction r;
+    r.fn = engine.evaluate(head + body + tail, QStringLiteral("dnurbs-script"), 1);
+    if (!r.fn.isError()) return r;
+    r.fault = messageOf(r.fn);
+    r.line = scriptLineOf(r.fn);
+    if (r.fn.property(QStringLiteral("name")).toString() != u"SyntaxError") return r;
+    Transpiled t = transpileScript(body);
+    if (!t.ok) {
+        if (t.missing) r.note = t.error;
+        else if (t.errorLine > 0) {  // wrong in any syntax: esbuild's message says what is wrong better
+            r.fault = QStringLiteral("SyntaxError: ") + t.error;
+            r.line = t.errorLine;
+        } else r.note = QStringLiteral("newer JavaScript syntax could not be rewritten: ") + t.error;
+        return r;
+    }
+    QJSValue fn = engine.evaluate(head + t.code + tail, QStringLiteral("dnurbs-script"), 1);
+    if (fn.isError()) {  // still refused: the first error stands, with what was tried
+        r.note = QStringLiteral("rewritten to ES2016 by esbuild, and the engine still refused it: %1").arg(messageOf(fn));
+        return r;
+    }
+    r.note = t.ms > 0 ? QStringLiteral("newer JavaScript syntax: rewritten to ES2016 by esbuild in %1 ms (error lines are the script's own)").arg(t.ms, 0, 'f', 0)
+                      : QStringLiteral("newer JavaScript syntax: rewritten to ES2016 by esbuild (error lines are the script's own)");
+    r.fn = fn;
+    r.how = std::move(t);
+    r.fault.clear();
+    r.line = 0;
+    return r;
+}
+
+// The script with what is inside its strings and comments blanked (line breaks kept): a scene's code carried in a string
+// for dn.render.scene has its own `import` lines, which are the render window's, not this script's. A template's ${...}
+// parts are code and stay.
+QString codeOnly(const QString& code)
+{
+    QString out = code;
+    const int n = int(code.size());
+    std::vector<int> templates;  // for each open template literal, how deep in braces its ${ was opened
+    int depth = 0;
+    auto blank = [&](int i) {
+        if (out[i] != u'\n') out[i] = u' ';
+    };
+    int i = 0;
+    auto templateText = [&]() {  // from inside a template's text to its end or its next ${
+        while (i < n) {
+            if (code[i] == u'\\' && i + 1 < n) {
+                blank(i), blank(i + 1);
+                i += 2;
+            } else if (code[i] == u'`') {
+                ++i;
+                return;
+            } else if (code[i] == u'$' && i + 1 < n && code[i + 1] == u'{') {
+                templates.push_back(depth++);
+                i += 2;
+                return;
+            } else blank(i++);
+        }
+    };
+    while (i < n) {
+        const QChar c = code[i];
+        if (c == u'/' && i + 1 < n && code[i + 1] == u'/') {
+            while (i < n && code[i] != u'\n') blank(i++);
+        } else if (c == u'/' && i + 1 < n && code[i + 1] == u'*') {
+            blank(i), blank(i + 1);
+            i += 2;
+            while (i < n && !(code[i] == u'*' && i + 1 < n && code[i + 1] == u'/')) blank(i++);
+            if (i < n) {
+                blank(i), blank(i + 1);
+                i += 2;
+            }
+        } else if (c == u'"' || c == u'\'') {
+            ++i;
+            while (i < n && code[i] != c && code[i] != u'\n') {
+                if (code[i] == u'\\' && i + 1 < n) blank(i++);
+                blank(i++);
+            }
+            if (i < n) ++i;
+        } else if (c == u'`') {
+            ++i;
+            templateText();
+        } else if (c == u'{') {
+            ++depth, ++i;
+        } else if (c == u'}') {
+            --depth, ++i;
+            if (!templates.empty() && templates.back() == depth) {
+                templates.pop_back();
+                templateText();
+            }
+        } else ++i;
+    }
+    return out;
+}
+
+// The words a script may not use: module loading reads files.
+QString forbiddenWords(const QString& whole)
+{
+    const QString code = codeOnly(whole);
     static const QRegularExpression importCall(QStringLiteral("(^|[^.\\w$])import\\s*[(\\s{*\"']"));
     if (importCall.match(code).hasMatch()) return QStringLiteral("import is not available in run_code (a script reads no files; everything is in dn; three.js's add-ons: "
                               "dn.three.addon('loaders/SVGLoader'))");
@@ -1971,18 +2152,26 @@ RunResult runCode(Host& host, const RunOptions& in)
         }
     });
 
+    engine.evaluate(QString::fromUtf8(scriptPolyfills()), QStringLiteral("dnurbs-polyfills"), 1);  // card THREE-JS, item 1
     QJSValue prelude = engine.evaluate(QString::fromUtf8(codePrelude()), QStringLiteral("dnurbs-api"), 1);
     if (!prelude.isError()) prelude = engine.evaluate(QString::fromUtf8(creativePrelude()), QStringLiteral("dnurbs-creative"), 1);  // card 39E
     QJSValue value;
-    QString fault;
+    QString fault, syntaxFault;
+    int syntaxLine = 0;
+    Transpiled how;  // card THREE-JS, item 1: set when the script ran rewritten to ES2016
     if (prelude.isError()) {
         fault = QStringLiteral("the dn library did not load: %1").arg(prelude.toString());
     } else {
         QJSValue params = engine.toScriptValue(opt.params.toVariantMap());
         // The script is the body of a function: `return` gives the answer's value; its line 1 is the program's line 1.
-        QJSValue fn = engine.evaluate(QStringLiteral("(function (params) {") + creativeWrap(opt.code) + QStringLiteral("\n})"), QStringLiteral("dnurbs-script"), 1);
+        ScriptFunction script = scriptFunction(engine, creativeWrap(opt.code));
+        const QJSValue fn = script.fn;
+        how = script.how;
+        if (!script.note.isEmpty()) api.notes << script.note;
         if (fn.isError()) {
             value = fn;
+            syntaxFault = script.fault;
+            syntaxLine = script.line;
         } else {
             value = fn.call({params});
             // Card 39E: the shapes still waiting are made (their ids are then in what the script returned).
@@ -1993,12 +2182,12 @@ RunResult runCode(Host& host, const RunOptions& in)
         }
         if (value.isError() || api.stopped) {
             if (api.stopped) fault = api.stopWhy;
-            else {
-                fault = value.property(QStringLiteral("message")).toString();
-                const QString name = value.property(QStringLiteral("name")).toString();
-                if (fault.isEmpty()) fault = value.toString();
-                else if (!name.isEmpty() && name != u"Error") fault = name + QStringLiteral(": ") + fault;
-                res.line = scriptLineOf(value);
+            else if (!syntaxFault.isEmpty()) {
+                fault = syntaxFault;
+                res.line = syntaxLine;
+            } else {
+                fault = messageOf(value);
+                res.line = writtenLineOf(value, how);
             }
         }
     }
@@ -2060,6 +2249,11 @@ RunResult runCode(Host& host, const RunOptions& in)
         }
     }
     res.ok = fault.isEmpty();
+    // dn.render: the window does these after a run that is kept.
+    if (!api.renderRequests.isEmpty()) {
+        if (res.ok && !opt.dryRun) res.render = api.renderRequests;
+        else if (res.ok) res.notes << QStringLiteral("dry run: the render window was not touched (%1 request%2 would go to it)").arg(api.renderRequests.size()).arg(api.renderRequests.size() == 1 ? "" : "s");
+    }
     res.error = fault;
 
     // What the run did, read before the end (a dry run's model is put back then).
@@ -2122,9 +2316,14 @@ QString runResultText(const RunResult& r)
     } else if (r.dryRun) {
         out << QStringLiteral("dry run: the script works; on the model it would make these changes (the model, the window and the undo "
                               "history are as they were; ids a run makes next are the ones shown):");
+    } else if (!r.render.isEmpty() && r.made.isEmpty() && r.changed.isEmpty() && r.removed.isEmpty()) {
+        // dn.render only: the undo step named here would be an older one.
+        out << QStringLiteral("done: the model is unchanged; what the render window was asked (below) makes undo steps of its own (a scene, a material).");
     } else {
         out << QStringLiteral("done as one undo step (%1): undo once takes the whole script back.")
                    .arg(r.undo.isEmpty() ? QStringLiteral("nothing changed") : r.undo);
+        if (!r.render.isEmpty())
+            out << QStringLiteral("What the render window was asked (below) came after it and makes undo steps of its own (a scene, a material).");
     }
     if (r.ok) {
         const int limit = 60;
@@ -2170,6 +2369,8 @@ struct CodeSession::Impl {
     std::chrono::steady_clock::time_point deadline;
     double rss0 = 0;
     std::thread watchdog;
+    Transpiled how;      // card THREE-JS, item 1: the item function is the script rewritten to ES2016 (how.ok)
+    QString scriptNote;  // and the note that says so
     QJSValue item, reset;  // card 40A: the JavaScript node's code as a function, and what puts the globals back
 };
 
@@ -2192,6 +2393,7 @@ CodeSession::CodeSession(double seconds, int maxObjects, long long maxPoints) : 
     QJSEngine::setObjectOwnership(d->api.get(), QJSEngine::CppOwnership);
     d->engine.globalObject().setProperty(QStringLiteral("__dnHost"), d->engine.newQObject(d->api.get()));
     d->engine.globalObject().setProperty(QStringLiteral("__dnCreativeHost"), d->engine.newQObject(d->api.get()));
+    d->engine.evaluate(QString::fromUtf8(scriptPolyfills()), QStringLiteral("dnurbs-polyfills"), 1);  // card THREE-JS, item 1
     QJSValue prelude = d->engine.evaluate(QString::fromUtf8(codePrelude()), QStringLiteral("dnurbs-api"), 1);
     if (!prelude.isError()) prelude = d->engine.evaluate(QString::fromUtf8(creativePrelude()), QStringLiteral("dnurbs-creative"), 1);
     if (prelude.isError()) {
@@ -2256,11 +2458,14 @@ bool CodeSession::prepareItems(const QString& body, QString& error)
 {
     if (!d->fault.isEmpty()) return error = d->fault, false;
     if (const QString w = forbiddenWords(body); !w.isEmpty()) return error = w, false;
-    d->item = d->engine.evaluate(QStringLiteral("(function (params) {") + body + QStringLiteral("\n})"), QStringLiteral("dnurbs-script"), 1);
+    ScriptFunction script = scriptFunction(d->engine, body);
+    d->item = script.fn;
+    d->how = script.how;
+    d->scriptNote = script.note;
     if (d->item.isError()) {
-        const int line = scriptLineOf(d->item);
-        QString msg = d->item.property(QStringLiteral("message")).toString();
-        if (msg.isEmpty()) msg = d->item.toString();
+        const int line = script.line;
+        QString msg = script.fault;
+        if (!script.note.isEmpty()) msg += QStringLiteral(" (") + script.note + u')';
         error = line > 0 ? QStringLiteral("line %1: %2").arg(line).arg(msg) : msg;
         d->item = QJSValue();
         return false;
@@ -2323,7 +2528,7 @@ RunResult CodeSession::runItem(const QJsonObject& params)
         const QString name = value.property(QStringLiteral("name")).toString();
         if (fault.isEmpty()) fault = value.toString();
         else if (!name.isEmpty() && name != u"Error") fault = name + QStringLiteral(": ") + fault;
-        res.line = scriptLineOf(value);
+        res.line = writtenLineOf(value, d->how);
     }
     if (d->run.active()) {
         d->run.input(Input::escape());
@@ -2332,6 +2537,10 @@ RunResult CodeSession::runItem(const QJsonObject& params)
     }
     res.printed = d->api->printed;
     res.notes = d->api->notes;
+    if (!d->scriptNote.isEmpty()) {  // said once, with the first item
+        res.notes.prepend(d->scriptNote);
+        d->scriptNote.clear();
+    }
     res.calls = d->api->calls;
     if (fault.isEmpty() && !value.isUndefined()) res.returned = jsonOfJs(value);
     res.ok = fault.isEmpty();

@@ -66,7 +66,7 @@ try:
     check(not e and "wheelbase" in t and "fender_peak" in t, "describe_style kind=vehicle name=schema", t[:400])
     t, e = call("get_guide", topic="vehicles")
     check(not e and "intent op=vehicle" in t and "reference_image op=vehicle" in t, "get_guide topic=vehicles", t[:400])
-    t, e = call("describe_tool", name="intent")
+    t, e = call("describe_tool", name="intent", full=True)
     check(not e and '"op": "vehicle"' in t, "describe_tool intent lists op=vehicle", t[:300])
 
     n0 = len(objects())

@@ -15,7 +15,7 @@
   "fillet_share: 0, needs at least 0.3 (0.3 short)"
  ],
  "fit": "style_fit consumer-unibody: 2 of 5 pass\n  pass fillet_tiers 0 (at most 2) - one big radius (a smaller second at most): no stepped tiers\n  FAIL max_radius 0 (at least 0.35) - the radius is big against the thickness; 0, needs at least 0.35 (0.35 short)\n  pass hard_edge_share 0 (at most 0.12) - almost no hard edge\n  FAIL flatness 2.31 (at least 2.5) - a thin slab; 2.31, needs at least 2.5 (0.186 short)\n  FAIL fillet_share 0 (at least 0.3) - soft all over: much of the surface is the one radius; 0, needs at least 0.3 (0.3 short)\n",
- "seconds": 8,
+ "seconds": 6,
  "measures": {
   "elongation": 3.335,
   "flatness": 2.314,
@@ -42,7 +42,7 @@
   "pieces": 1,
   "repeat": 1,
   "slab_levels": 3,
-  "twist": 0.462,
+  "twist": 0.5285,
   "developable_share": 0.0535,
   "concave_share": 0,
   "axis_aligned_share": 0.043,

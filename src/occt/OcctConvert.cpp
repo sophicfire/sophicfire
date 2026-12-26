@@ -10,6 +10,7 @@
 
 #include <BRepBuilderAPI_NurbsConvert.hxx>
 #include <BRepCheck_Analyzer.hxx>
+#include <BRepClass3d_SolidClassifier.hxx>
 #include <BRepGProp.hxx>
 #include <BRepLib.hxx>
 #include <BRepTools.hxx>
@@ -461,6 +462,7 @@ TopoDS_Shape toShapeImpl(const ON_Brep& b, std::string& why, std::vector<TopoDS_
         ++pieces;
     }
     std::vector<TopoDS_Shape> parts;
+    std::vector<TopoDS_Shell> closedShell;  // per part: its shell when closed (null when not)
     for (int p = 0; p < pieces; ++p) {
         TopoDS_Shell Sh;
         B.MakeShell(Sh);
@@ -482,8 +484,49 @@ TopoDS_Shape toShapeImpl(const ON_Brep& b, std::string& why, std::vector<TopoDS_
             B.MakeSolid(So);
             B.Add(So, Sh);
             parts.push_back(So);
-        } else
+            closedShell.push_back(Sh);
+        } else {
             parts.push_back(Sh);
+            closedShell.push_back(TopoDS_Shell());
+        }
+    }
+    // 2026-12-25 (card HARD, 12_void_inside): a closed piece whose faces face in is a hollow of the solid it lies in
+    // (the brep of a solid with a hollow has two closed pieces that share no edge): its shell goes into that solid, as
+    // OCCT keeps a solid's hollows. As a solid of its own it was turned to face out below, and a box with a hollow went
+    // out as two boxes, one inside the other.
+    if (parts.size() > 1) {
+        std::vector<double> volume(parts.size(), 0);
+        for (size_t i = 0; i < parts.size(); ++i) {
+            if (closedShell[i].IsNull()) continue;
+            GProp_GProps g;
+            BRepGProp::VolumeProperties(parts[i], g);
+            volume[i] = g.Mass();
+        }
+        std::vector<int> into(parts.size(), -1);
+        bool any = false;
+        for (size_t i = 0; i < parts.size(); ++i) {
+            if (!(volume[i] < 0)) continue;
+            TopExp_Explorer vx(parts[i], TopAbs_VERTEX);
+            if (!vx.More()) continue;
+            const gp_Pnt at = BRep_Tool::Pnt(TopoDS::Vertex(vx.Current()));
+            for (size_t j = 0; j < parts.size(); ++j) {
+                if (!(volume[j] > 0) || (into[i] >= 0 && volume[j] >= volume[size_t(into[i])])) continue;
+                BRepClass3d_SolidClassifier in(parts[j], at, 1e-7);
+                if (in.State() == TopAbs_IN) into[i] = int(j);  // the smallest solid that holds it
+            }
+            any = any || into[i] >= 0;
+        }
+        if (any) {
+            std::vector<TopoDS_Shape> kept;
+            for (size_t i = 0; i < parts.size(); ++i)
+                if (into[i] >= 0) {
+                    TopoDS_Solid holder = TopoDS::Solid(parts[size_t(into[i])]);
+                    B.Add(holder, closedShell[i]);
+                }
+            for (size_t i = 0; i < parts.size(); ++i)
+                if (into[i] < 0) kept.push_back(parts[i]);
+            parts = std::move(kept);
+        }
     }
     TopoDS_Shape result;
     if (parts.size() == 1)
@@ -841,7 +884,30 @@ std::unique_ptr<ON_Brep> brepOfFaces(const TopoDS_Shape& s, std::string& why)
                 const ON_3dPoint qa = srf->PointAt(pa.x, pa.y), qz = srf->PointAt(pz.x, pz.y);
                 const ON_Interval du = srf->Domain(0), dv = srf->Domain(1);
                 // A real gap (left for IsValid to report): apart on the surface, or a sizeable part of the face's domain.
-                if (!(qa.DistanceTo(qz) <= tol) || gap2d > 1e-3 * std::max(du.Length(), dv.Length())) continue;
+                if (!(qa.DistanceTo(qz) <= tol)) continue;
+                const double across = std::max(du.Length(), dv.Length());
+                if (gap2d > 1e-3 * across) {
+                    // 2026-12-26 (card HARD, 11_free_loft_rim): on a small face a gap inside the vertex's tolerance is
+                    // more than a thousandth of the face's domain (a fillet's piece 0.6 x 0.6 at a crease: the ends
+                    // 0.0016 apart in (u, v), 0.0013 on the surface, the vertex's tolerance 0.0023; OCCT's fillet was
+                    // thrown away as "not valid"). It is small too when the straight way between the two ends in
+                    // (u, v) stays within the tolerance on the surface (so not across a closed surface's seam, where
+                    // the two ends are one point and a whole turn apart) and the surface has a normal along it (not a
+                    // pole's side, many (u, v) for one point), up to a fiftieth of the domain.
+                    if (gap2d > 0.02 * across) continue;
+                    double way = 0;
+                    bool regular = true;
+                    ON_3dPoint before = qa;
+                    for (int i = 1; i <= 4; ++i) {
+                        const ON_3dPoint uv = pa + (i / 4.0) * (pz - pa);
+                        ON_3dPoint q;
+                        ON_3dVector su, sv;
+                        if (!srf->Ev1Der(uv.x, uv.y, q, su, sv) || !(ON_CrossProduct(su, sv).Length() > 1e-6 * su.Length() * sv.Length())) regular = false;
+                        way += before.DistanceTo(q);
+                        before = q;
+                    }
+                    if (!regular || way > tol) continue;
+                }
             }
             const bool aSeam = seams.count(loop.m_ti[k]) > 0, zSeam = seams.count(loop.m_ti[(k + 1) % n]) > 0;
             const ON_3dPoint m = aSeam && !zSeam ? pa : zSeam && !aSeam ? pz : 0.5 * (pa + pz);
@@ -945,5 +1011,9 @@ int shapeEdgeCount(const TopoDS_Shape& s)
         if (!BRep_Tool::Degenerated(TopoDS::Edge(m(i)))) ++n;
     return n;
 }
+
+// Card STEP-IGES: the curve conversions, for curves that stand alone (not edges of a polysurface).
+Handle(Geom_BSplineCurve) toBSplineCurve(const ON_NurbsCurve& c) { return curve3d(c); }
+ON_NurbsCurve toNurbsCurve(const Handle(Geom_Curve)& c, double first, double last) { return nurbs3d(c, first, last); }
 
 }  // namespace dn::occt

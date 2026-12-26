@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <memory>
 
 #include "core/Interrupt.h"
 #include "core/Tr.h"
@@ -56,6 +57,92 @@ void carryAttributes(const std::vector<Data>& in, std::vector<Data>& out, std::v
 }
 
 }  // namespace
+
+struct Evaluator::Job {
+    NodeId node = 0;
+    const NodeKind* kind = nullptr;
+    // One tree per input, converted and modified. Card NODEOPT: the source's own tree, shared with its state and not
+    // copied, when the input takes it as it is (one link, no modifiers, nothing to convert); else a tree of its own.
+    struct Input {
+        std::shared_ptr<const Tree> shared;
+        Tree own;
+        const Tree& tree() const { return shared ? *shared : own; }
+    };
+    std::vector<Input> inputs;
+    TreeList wholeInputs;  // a wholeTree kind's inputs as one list of trees (RunArgs::inTrees): the trees of `inputs`
+    std::vector<Tree> outputs;  // one tree per output, filled branch by branch
+    std::vector<Path> paths;    // the output path of each matched branch
+    struct Unit {
+        int branch = 0, item = 0;
+    };
+    std::vector<Unit> units;    // every run: which branch, which item in it
+    // N-B: what each run gave, kept apart until the node is done (assemble() then makes the output trees).
+    struct Run {
+        std::vector<Data> out;
+        std::vector<std::vector<size_t>> groups;  // RunArgs::group
+        bool ok = true;       // false: it failed (warned), or an input item was empty (skipped)
+        bool skipped = false;
+    };
+    std::vector<Run> runs;
+    std::vector<std::string> warnings;
+    std::vector<std::string> notes;  // card N-G1: NodeState::notes
+    int items = 0, next = 0, failed = 0;
+    std::string firstError;
+    // Card N-G1: runs that failed with the same error, merged into one warning (121 lines of "Item n: Radius must be
+    // more than zero." became one): the error, where its line is in `warnings`, and which runs ("3" or "{0;1}(3)").
+    struct ItemError {
+        std::string error;
+        size_t line = 0;
+        std::vector<std::string> runs;
+    };
+    std::vector<ItemError> itemErrors;
+    double ms = 0;
+    unsigned graphRevision = 0;
+    std::shared_ptr<const Graph> inner;  // batch 23: a subnet's computed graph
+    // Card N-A (docs/commands/node_editor_gh.md): the limits it runs under (Limits.h), when it started, the memory then
+    // and the geometry objects it has made so far.
+    RunLimits limits;
+    std::chrono::steady_clock::time_point started;
+    double memoryAtStart = 0;
+    std::chrono::steady_clock::time_point memoryCheckAt;
+    long long newObjects = 0;
+    long long values = 0;  // every value its runs have given so far
+    // Card 38B: about how much memory what its runs have given holds (the values, and the geometry new to the graph by
+    // its own size), in bytes.
+    double madeBytes = 0;
+    // Card 40A: a kind with runBatch: every run's result, computed before the first (batched: done).
+    std::vector<BatchItem> batch;
+    bool batched = false;
+    // Card NODEOPT: the node's "runs" = "join" setting, read once (it was looked up for every run).
+    bool joinRuns = false;
+};
+
+// Card NODEOPT (docs/commands/node_benchmark.md, 2026-12-23): a run's inputs and its groups, used again by the next run.
+// They were made for every run of every node: a list per input and the list of them, the groups' list (about ten small
+// allocations a run before the kind did anything). Kept apart from the job: a run may stop the evaluator from inside
+// (its progress callback), which drops the job while the kind still reads its inputs.
+struct Evaluator::Work {
+    std::vector<Data> in;
+    std::vector<std::vector<size_t>> groups;
+};
+
+Evaluator::Evaluator(Graph& graph) : m_graph(graph), m_work(std::make_unique<Work>()) {}
+Evaluator::~Evaluator() = default;
+NodeId Evaluator::current() const { return m_job ? m_job->node : 0; }
+void Evaluator::drop() { m_job.reset(); }
+
+std::shared_ptr<const Tree> sharedInputTree(const Graph& g, NodeId id, const std::string& input)
+{
+    const std::vector<Link> wires = g.linksInto(id, input);
+    if (wires.size() != 1) return nullptr;  // none: the input's own value; several: Graph::inputTree joins them
+    const Link& l = wires.front();
+    const NodeKind* from = g.kindOf(l.from);
+    const NodeState* s = g.state(l.from);
+    const int o = from ? from->outputIndex(l.out) : -1;
+    if (!s || o < 0 || size_t(o) >= s->trees.size()) return nullptr;
+    const std::shared_ptr<const OutputBlock>& block = s->trees.block();
+    return std::shared_ptr<const Tree>(block, &block->trees()[size_t(o)]);
+}
 
 double Evaluator::progress() const
 {
@@ -167,6 +254,10 @@ void Evaluator::finish(const std::string& error)
     }
     m_job.reset();
     ++m_passDone;
+    // Card NODEOPT: a run's input lists are used again by the next node's runs, but a long one is not kept (a whole list
+    // of 100,000 values would stay held until the evaluator goes).
+    for (Data& d : m_work->in)
+        if (d.capacity() > 64) Data().swap(d);
 }
 
 void Evaluator::mergeWarnings()
@@ -336,15 +427,16 @@ std::string Evaluator::checkLimits(bool memory, bool more)
     Job& job = *m_job;
     const RunLimits& l = job.limits;
     const auto now = std::chrono::steady_clock::now();
-    // Card N-G1: the advice by case: one run (one object) cannot be grafted or flattened smaller.
-    const std::string fixes = job.items <= 1 ? limitFixesOneObject() : limitFixes();
+    // Card N-G1: the advice by case: one run (one object) cannot be grafted or flattened smaller. Card NODEOPT: written
+    // only when a limit is passed (it was made, and in another language looked up, after every run of every node).
+    auto fixes = [&job] { return job.items <= 1 ? limitFixesOneObject() : limitFixes(); };
     // Values: ten times the results limit (768 runs each giving 3,072 numbers made 2.4 million values).
     if (job.values > 10 * l.runs)
         return tr("Stopped after %1 of %2 runs: it has made %3 values, more than the limit of %4 for one node (ten times its results limit). %5",
-                  std::to_string(job.next), std::to_string(job.items), std::to_string(job.values), std::to_string(10 * l.runs), fixes);
+                  std::to_string(job.next), std::to_string(job.items), std::to_string(job.values), std::to_string(10 * l.runs), fixes());
     if (job.newObjects > 0 && (long long)m_held.size() + job.newObjects > l.objects)
         return tr("Stopped at %1 objects: with the %2 the graph holds already that is more than the limit of %3 objects for one recompute. %4",
-                  std::to_string(job.newObjects), std::to_string(m_held.size()), std::to_string(l.objects), fixes);
+                  std::to_string(job.newObjects), std::to_string(m_held.size()), std::to_string(l.objects), fixes());
     if (more && std::chrono::duration<double>(now - job.started).count() > l.seconds)
         return tr("Stopped after %1 s, the time limit for one node: simplify what it is given, or raise the limit (Limits in the node editor; MCP: nodes op=limits).",
                   wholeText(l.seconds));
@@ -352,7 +444,7 @@ std::string Evaluator::checkLimits(bool memory, bool more)
         job.memoryCheckAt = now + std::chrono::milliseconds(5);
         const double m = processMemoryMB(), ceiling = memoryCeiling();
         if (m > ceiling)
-            return tr("Stopped: Sophicfire uses %1 MB, above the limit of %2 MB; what this node made is dropped. %3", wholeText(m), wholeText(l.memoryMB), fixes);
+            return tr("Stopped: Sophicfire uses %1 MB, above the limit of %2 MB; what this node made is dropped. %3", wholeText(m), wholeText(l.memoryMB), fixes());
         // What the runs so far took, times the runs still to do: stopped before it gets there (768 copies of a mesh took
         // DNURBS from 0.3 to 2 GB in 0.4 s). Card 38B: the growth counted is at most about what the node's results hold
         // (twice that, and 16 MB): DNURBS's memory also moves with work that is not this node's (the viewports drawing the
@@ -363,7 +455,7 @@ std::string Evaluator::checkLimits(bool memory, bool more)
             const double expect = job.memoryAtStart + grown * double(job.items) / double(job.next);
             if (expect > ceiling)
                 return tr("Stopped after %1 of %2 runs: at this rate Sophicfire would use about %3 MB, above the limit of %4 MB; what this node made is dropped. %5",
-                          std::to_string(job.next), std::to_string(job.items), wholeText(expect), wholeText(l.memoryMB), fixes);
+                          std::to_string(job.next), std::to_string(job.items), wholeText(expect), wholeText(l.memoryMB), fixes());
         }
     }
     return {};
@@ -373,7 +465,7 @@ bool Evaluator::begin(NodeId id, EvalContext& ctx)
 {
     const Node* node = m_graph.node(id);
     const NodeKind* kind = node ? findKind(node->kind) : nullptr;
-    m_job.emplace();
+    m_job = std::make_unique<Job>();
     m_job->node = id;
     m_job->graphRevision = m_graph.revision();
     m_job->limits = runLimits();
@@ -386,6 +478,7 @@ bool Evaluator::begin(NodeId id, EvalContext& ctx)
         return false;
     }
     m_job->kind = kind;
+    m_job->joinRuns = node->prop("runs") == "join";
     // Card 40L: frozen with a result: it stays as it is (same outputs, same revision), only no longer waiting. Told as a
     // result all the same (the editor's thread copies states back through `finished`), so a pass ends.
     if (NodeState* s = m_graph.state(id); node->frozen && s && s->revision > 0) {
@@ -407,11 +500,32 @@ bool Evaluator::begin(NodeId id, EvalContext& ctx)
     bool anyItem = false, nothing = false;
     for (const Port& p : kind->inputs) {
         const auto mod = node->inputMods.find(p.name);
-        Tree conv = m_graph.inputTree(id, p.name);
-        if (mod != node->inputMods.end()) conv = applyModifiers(conv, mod->second);
+        // Card NODEOPT: an input that takes one link as it is (no modifiers, every item of the port's type already) reads
+        // its source's own tree, shared with the source's state. Was a copy of the whole tree for every input of every
+        // node, kept while the node ran.
+        Job::Input input;
+        if (mod == node->inputMods.end())
+            if (std::shared_ptr<const Tree> source = sharedInputTree(m_graph, id, p.name)) {
+                bool asItIs = true;
+                if (p.type != Type::Any)
+                    for (const Branch& b : source->branches) {
+                        for (const Value& v : b.items)
+                            if (!v.empty() && v.type() != p.type) {
+                                asItIs = false;
+                                break;
+                            }
+                        if (!asItIs) break;
+                    }
+                if (asItIs) input.shared = std::move(source);
+            }
+        Tree& conv = input.own;
+        if (!input.shared) {
+            conv = m_graph.inputTree(id, p.name);
+            if (mod != node->inputMods.end()) conv = applyModifiers(conv, mod->second);
+        }
         // Card NODEDRAG: converted in place, only the items not of the port's type already (was a second copy of every
         // input, item by item).
-        if (p.type != Type::Any)
+        if (p.type != Type::Any && !input.shared)
             for (Branch& b : conv.branches)
                 for (Value& v : b.items) {
                     if (v.empty() || v.type() == p.type) continue;
@@ -431,15 +545,16 @@ bool Evaluator::begin(NodeId id, EvalContext& ctx)
         }
         if (!p.wholeList && !kind->wholeTree) {
             anyItem = true;
-            if (conv.empty() && !p.optional) {
+            if (input.tree().empty() && !p.optional) {
                 m_job->warnings.push_back(tr("%1 is empty: nothing to do.", p.name));
                 nothing = true;
             }
         }
-        m_job->inputs.push_back(std::move(conv));
+        m_job->inputs.push_back(std::move(input));
     }
     (void)ctx;
     if (kind->wholeTree) {
+        for (const Job::Input& in : m_job->inputs) m_job->wholeInputs.add(in.tree());  // RunArgs::inTrees (not copied)
         m_job->units.push_back({0, 0});
         m_job->items = 1;
         return true;
@@ -453,12 +568,12 @@ bool Evaluator::begin(NodeId id, EvalContext& ctx)
     // when several tie). Inputs with fewer branches repeat their last one.
     size_t most = 0, master = 0;
     for (size_t i = 0; i < m_job->inputs.size(); ++i)
-        if (m_job->inputs[i].branches.size() > most) most = m_job->inputs[i].branches.size(), master = i;
+        if (m_job->inputs[i].tree().branches.size() > most) most = m_job->inputs[i].tree().branches.size(), master = i;
     if (most == 0) {
         most = 1;
         m_job->paths.push_back({0});
     } else
-        for (size_t b = 0; b < most; ++b) m_job->paths.push_back(m_job->inputs[master].branches[b].path);
+        for (size_t b = 0; b < most; ++b) m_job->paths.push_back(m_job->inputs[master].tree().branches[b].path);
     bool warnedEmpty = false;
     std::vector<std::pair<int, int>> spans;  // card N-A: each branch's runs, counted before they are made
     long long runs = 0;
@@ -470,7 +585,7 @@ bool Evaluator::begin(NodeId id, EvalContext& ctx)
         for (size_t i = 0; i < m_job->inputs.size(); ++i) {
             const Port& p = kind->inputs[i];
             if (p.wholeList) continue;
-            const Data& d = branchOf(m_job->inputs[i], b);
+            const Data& d = branchOf(m_job->inputs[i].tree(), b);
             if (d.empty()) {
                 if (!p.optional) {
                     empty = true;
@@ -500,20 +615,20 @@ bool Evaluator::begin(NodeId id, EvalContext& ctx)
     if (!over.empty()) {
         std::string shapes;
         for (size_t i = 0; i < m_job->inputs.size(); ++i) {
-            if (kind->inputs[i].wholeList || m_job->inputs[i].count() <= 1) continue;
+            if (kind->inputs[i].wholeList || m_job->inputs[i].tree().count() <= 1) continue;
             if (!shapes.empty()) shapes += "; ";
-            shapes += tr("%1: %2 branches, %3 items", kind->inputs[i].name, std::to_string(m_job->inputs[i].branches.size()),
-                         std::to_string(m_job->inputs[i].count()));
+            shapes += tr("%1: %2 branches, %3 items", kind->inputs[i].name, std::to_string(m_job->inputs[i].tree().branches.size()),
+                         std::to_string(m_job->inputs[i].tree().count()));
         }
         // Card NODEGAP: the usual cause named: a tree of many branches against one plain list (each branch takes the whole
         // list again). Grafting the list gives each branch one item of its own, which is what such a graph usually means.
         std::string hint;
         if (most > 1)
             for (size_t i = 0; i < m_job->inputs.size() && hint.empty(); ++i) {
-                const Tree& t = m_job->inputs[i];
+                const Tree& t = m_job->inputs[i].tree();
                 if (kind->inputs[i].wholeList || t.branches.size() != 1 || t.branches[0].items.size() < 2) continue;
                 for (size_t j = 0; j < m_job->inputs.size(); ++j)
-                    if (j != i && !kind->inputs[j].wholeList && m_job->inputs[j].branches.size() == most) {
+                    if (j != i && !kind->inputs[j].wholeList && m_job->inputs[j].tree().branches.size() == most) {
                         const size_t n = t.branches[0].items.size();
                         hint = n == most ? tr("%1 is one plain list of %2 items, used whole in each of the %3 branches of %4: Graft %1 so each "
                                               "branch takes its own item (%3 branches, %2 items: one each).",
@@ -537,17 +652,17 @@ bool Evaluator::begin(NodeId id, EvalContext& ctx)
         size_t many = kind->inputs.size(), flat = kind->inputs.size();
         for (size_t i = 0; i < m_job->inputs.size(); ++i) {
             if (kind->inputs[i].wholeList) continue;
-            const Tree& t = m_job->inputs[i];
+            const Tree& t = m_job->inputs[i].tree();
             if (t.branches.size() == most && many == kind->inputs.size()) many = i;
             if (t.branches.size() == 1 && t.branches[0].items.size() > 1 && flat == kind->inputs.size()) flat = i;
         }
         if (many < kind->inputs.size() && flat < kind->inputs.size()) {
-            const size_t n = m_job->inputs[flat].branches[0].items.size();
+            const size_t n = m_job->inputs[flat].tree().branches[0].items.size();
             // Card N-G1: grafted on purpose (each item against the whole list), it is what was asked: a note, not a warning.
             const auto gm = node->inputMods.find(kind->inputs[many].name);
             // Card 77H: grafted upstream too (an output's Graft, a Graft Tree node): every branch holds one item, which is a
             // graft's shape, so the crossing is what was asked.
-            const Tree& mt = m_job->inputs[many];
+            const Tree& mt = m_job->inputs[many].tree();
             const bool graftShape = std::all_of(mt.branches.begin(), mt.branches.end(), [](const auto& br) { return br.items.size() <= 1; });
             if ((gm != node->inputMods.end() && (gm->second & ModGraft)) || graftShape)
                 m_job->notes.push_back(tr("%1 is grafted: each of its %2 branches meets all %3 items of %4 (%5 runs, every item against all).",
@@ -566,17 +681,17 @@ bool Evaluator::begin(NodeId id, EvalContext& ctx)
     if (most == 1) {
         size_t a = kind->inputs.size(), b = kind->inputs.size();
         for (size_t i = 0; i < m_job->inputs.size(); ++i) {
-            if (kind->inputs[i].wholeList || m_job->inputs[i].branches.empty()) continue;
-            const size_t n = m_job->inputs[i].branches[0].items.size();
+            if (kind->inputs[i].wholeList || m_job->inputs[i].tree().branches.empty()) continue;
+            const size_t n = m_job->inputs[i].tree().branches[0].items.size();
             if (n < 2) continue;
             if (a == kind->inputs.size()) a = i;
-            else if (b == kind->inputs.size() && n != m_job->inputs[a].branches[0].items.size()) b = i;
+            else if (b == kind->inputs.size() && n != m_job->inputs[a].tree().branches[0].items.size()) b = i;
         }
         if (b < kind->inputs.size())
             m_job->warnings.push_back(tr("%1 has %2 items and %3 has %4: they are paired item by item, the shorter repeating its last. "
                                          "For each item against all of the others, Graft %1 (each of its items then meets the whole of %3).",
-                                         kind->inputs[a].name, std::to_string(m_job->inputs[a].branches[0].items.size()), kind->inputs[b].name,
-                                         std::to_string(m_job->inputs[b].branches[0].items.size())));
+                                         kind->inputs[a].name, std::to_string(m_job->inputs[a].tree().branches[0].items.size()), kind->inputs[b].name,
+                                         std::to_string(m_job->inputs[b].tree().branches[0].items.size())));
     }
     m_job->items = int(m_job->units.size());
     if (m_job->items == 0) {
@@ -608,25 +723,27 @@ bool Evaluator::step(EvalContext& ctx)
     const Job::Unit unit = job.units[size_t(item)];
     const bool whole = job.kind->wholeTree;
     // A run's inputs (and whether one of its items is empty).
+    // (Card NODEOPT: written into the lists `in` has already, so the runs of a node use the same lists again.)
     auto inputsOf = [&](const Job::Unit& u, std::vector<Data>& in, bool& emptyItem) {
-        in.reserve(job.inputs.size());
+        in.resize(job.inputs.size());
         for (size_t i = 0; i < job.inputs.size(); ++i) {
             const Port& p = job.kind->inputs[i];
-            if (whole) in.push_back(job.inputs[i].flatten());
-            else if (p.wholeList) in.push_back(branchOf(job.inputs[i], size_t(u.branch)));
+            Data& one = in[i];
+            if (whole) one = job.inputs[i].tree().flatten();
+            else if (p.wholeList) one = branchOf(job.inputs[i].tree(), size_t(u.branch));
             else {
-                const Data& d = branchOf(job.inputs[i], size_t(u.branch));
+                const Data& d = branchOf(job.inputs[i].tree(), size_t(u.branch));
                 const Value* v = d.empty() ? nullptr : &d[std::min(size_t(u.item), d.size() - 1)];  // shorter lists repeat their last value
                 if (v && v->empty()) {  // N-B: an empty item (one upstream could not compute) gives empty results, not a run
                     if (!p.optional) emptyItem = true;
                     v = nullptr;
                 }
-                if (!v) in.push_back({});  // an optional input left empty
-                else in.push_back({*v});
+                one.clear();  // an optional input left empty stays so
+                if (v) one.push_back(*v);
             }
         }
     };
-    std::vector<Data> in;
+    std::vector<Data>& in = m_work->in;
     bool emptyItem = false;
     inputsOf(unit, in, emptyItem);
     // Card 40A: a kind that does all its runs at once does them now, before the first (its results wait in job.batch).
@@ -641,16 +758,24 @@ bool Evaluator::step(EvalContext& ctx)
     }
     std::vector<Data> out(job.kind->outputs.size());
     std::vector<Tree> outTrees(whole ? job.kind->outputs.size() : 0);
-    std::vector<std::vector<size_t>> groups(whole ? 0 : job.kind->outputs.size());
+    std::vector<std::vector<size_t>>& groups = m_work->groups;  // card NODEOPT: the same list for every run, emptied
+    groups.resize(whole ? 0 : job.kind->outputs.size());
+    for (std::vector<size_t>& sizes : groups) sizes.clear();
+    // What a run keeps of them: nothing when it split no output (nearly every run of every kind).
+    auto groupsKept = [&groups] {
+        for (const std::vector<size_t>& sizes : groups)
+            if (!sizes.empty()) return groups;
+        return std::vector<std::vector<size_t>>{};
+    };
     std::string error;
     const Node* node = m_graph.node(job.node);
     RunArgs args{*node, in, out, job.warnings, ctx, item, job.items};
     if (whole) {
-        args.inTrees = &job.inputs;
+        args.inTrees = &job.wholeInputs;
         args.outTrees = &outTrees;
     } else {
         args.groups = &groups;
-        args.joinRuns = node->prop("runs") == "join";
+        args.joinRuns = job.joinRuns;
     }
     args.inner = &job.inner;
     if (const NodeState* was = m_graph.state(job.node)) args.previousInner = was->inner.get();  // card 41A
@@ -732,7 +857,7 @@ bool Evaluator::step(EvalContext& ctx)
             if (job.failed++ == 0) job.firstError = error;
         } else {
             // What the failed run gave on outputs kept on an error (a command node's Message) is still given.
-            if (!whole && keepsOnError(*job.kind)) job.runs.push_back({std::move(out), std::move(groups), false, false});
+            if (!whole && keepsOnError(*job.kind)) job.runs.push_back({std::move(out), groupsKept(), false, false});
             finish(error);
             return pending();
         }
@@ -766,7 +891,7 @@ bool Evaluator::step(EvalContext& ctx)
     if (whole)
         for (size_t o = 0; o < out.size(); ++o)
             job.outputs[o] = outTrees[o].branches.empty() ? Tree::list(std::move(out[o])) : std::move(outTrees[o]);
-    else job.runs.push_back({std::move(out), std::move(groups), ok, false});
+    else job.runs.push_back({std::move(out), groupsKept(), ok, false});
     if (job.next >= job.items) {
         std::string error;
         if (job.failed == job.items) {
@@ -775,10 +900,10 @@ bool Evaluator::step(EvalContext& ctx)
             // (Explode Curve's 20 branches into MeshFromLines: each run got one curve's lines and closed nothing).
             if (job.paths.size() > 1)
                 for (size_t i = 0; i < job.inputs.size(); ++i)
-                    if (job.inputs[i].branches.size() > 1) {
+                    if (job.inputs[i].tree().branches.size() > 1) {
                         error += " " + tr("%1 has %2 branches, so the node ran once for each branch, with only that branch's items; to use all "
                                           "of them in one run, Flatten %1 (or join the branches upstream).",
-                                          job.kind->inputs[i].name, std::to_string(job.inputs[i].branches.size()));
+                                          job.kind->inputs[i].name, std::to_string(job.inputs[i].tree().branches.size()));
                         break;
                     }
         }

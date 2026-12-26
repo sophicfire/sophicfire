@@ -30,8 +30,11 @@
 #ifdef Q_OS_WIN
 #include <fcntl.h>
 #include <io.h>
+#else
+#include <poll.h>
 #endif
 #include "AppPlaces.h"
+#include "core/Interrupt.h"  // the memory a headless Sophicfire may use
 #include <cstring>
 
 #include "core/IntentPlace.h"  // card N-G3: placement ops for find_commands
@@ -57,6 +60,7 @@
 #include "McpDiagram.h"  // card 41C
 #include "McpStoryboard.h"  // card 39X2
 #include "McpMesh.h"  // card 39N: reference_mesh
+#include "McpSculpt.h"  // card SCULPT-AI-A: sculpt
 #include "McpCode.h"  // card 37F: run_code, describe_script_api
 #include "McpStyles.h"  // card 49A: describe_style, find_styles
 #include "McpDesignMoves.h"  // card 74B: find_moves, describe_move, apply_move
@@ -261,11 +265,16 @@ QJsonArray toolList()
         return props;
     };
     return {
-        tool("get_state", QStringLiteral("What Sophicfire is doing now: the command running (if any) and its prompt, how many objects and how many are selected, the model's units (what numbers in commands mean) and its tolerance (Units Tolerance=0.001 sets it: a metre model turned into millimetres keeps 1 mm, too coarse for fine work). Read Only.")),
+        tool("get_state", QStringLiteral("What Sophicfire is doing now: the command running (if any) and its prompt (while a long command computes: 'computing' with what it is at, its percent and the seconds so far; send_input key=Escape stops it), how many objects and how many are selected, the model's units (what numbers in commands mean) and its tolerance (Units Tolerance=0.001 sets it: a metre model turned into millimetres keeps 1 mm, too coarse for fine work). Read Only.")),
         tool("get_scene", QStringLiteral("Every object in the model: id, kind (Mesh, Brep, NurbsCurve ...), layer, name, selected, hidden, locked, "
                                          "and its bounding box on the world axes (min, max) and size (x, y, z), in the model's units; its tags and how many "
                                          "of its faces are named (name_object); modifiers (its layer count), cloner, field (card 62F). A 'live' line first "
-                                         "names the document's parameters and kept relations: change a result through them. Read Only.")),
+                                         "names the document's parameters and kept relations: change a result through them. In a model of more than "
+                                         "120 objects the alike ones (same kind, layer and name: a row of windows, the bricks) are one row with their "
+                                         "ids as ranges, their count and the box round them all. Read Only."),
+             {{"all", prop("boolean", QStringLiteral("Every object on its own row, however many."))},
+              {"layer", prop("string", QStringLiteral("Only the objects on this layer (its name or full path, any case), each on its own row."))},
+              {"name", prop("string", QStringLiteral("Only the objects whose name contains this (any case), each on its own row."))}}),
         // Batch 26A (docs/commands/mcp_knowledge.md): what an object is, and a polysurface's faces and edges by index.
         tool("get_object",
              QStringLiteral("Details of objects by id: box, size and centre; for a curve its degree, control points, closed, planar, length, "
@@ -350,7 +359,10 @@ QJsonArray toolList()
               {"kind", QJsonObject{{"type", "string"}, {"enum", QJsonArray{"history", "actions", "revisions"}}, {"description", QStringLiteral("history (default): the command history as said; actions: what was done, as command lines; revisions: each change with who made it.")}}},
               {"format", QJsonObject{{"type", "string"}, {"enum", QJsonArray{"lines", "macro", "python"}}, {"description", QStringLiteral("With kind=actions: lines (default), macro (a command file's text) or python (a script's text).")}}}}),
         tool("screenshot", QStringLiteral("A picture of the whole Sophicfire window, or of one viewport. Read Only."),
-             {{"view", view}, {"max_width", prop("integer", QStringLiteral("Scaled down to at most this many pixels wide (default 1400)."))}}),
+             {{"view", view},
+              {"width", prop("integer", QStringLiteral("One viewport drawn again this many pixels wide (16 to 4096), whatever the window's size (Perspective when no view= is given); height alone or both work too, the other side following the view's shape. For a closer look at details ask for more pixels here, not with max_width."))},
+              {"height", prop("integer", QStringLiteral("One viewport drawn again this many pixels high (16 to 4096); with width, the picture has that shape and shows all the view did, with more round it on the longer side."))},
+              {"max_width", prop("integer", QStringLiteral("The picture scaled down to at most this many pixels wide (default 1400; with width= or height=, the size asked). It never makes a picture larger: width= does. A headless Sophicfire (no window) draws its viewport this wide when no width= is given."))}}),
         tool("find_commands", QStringLiteral("Search Sophicfire's commands (they follow Rhino's names: Circle, Box, ExtrudeCrv, BooleanUnion, SDFNew ...) by words; gives each one's name, id, label, menu, its one-line 'what' and whether it has a guide (describe_command). Each word counts where it is found (the name, the label, the 'what', the menu), best first; a command that has none of the words is not listed, so plain words work ('array along a curve', 'round the edges of a solid'). Read Only."),
              {{"query", prop("string", QStringLiteral("Words to look for, e.g. 'fillet edge' or 'sphere'."))},
               {"limit", prop("integer", QStringLiteral("At most this many (default 20)."))}},
@@ -373,12 +385,15 @@ QJsonArray toolList()
                             "takes, what it is) and an example call with its arguments as JSON. With no name: every tool's name and "
                             "example. name=intent op=window: that one intent op only (intent's full description is long). Read Only."),
              {{"name", prop("string", QStringLiteral("The tool's name, e.g. 'push_face'; leave it out for all of them."))},
-              {"op", prop("string", QStringLiteral("With name=intent or name=nodes: only this op (its arguments, what it does, an example)."))}}),
+              {"op", prop("string", QStringLiteral("With name=intent or name=nodes: only this op (its arguments, what it does, an example). With name=check (a check's "
+                                                    "name), diagram, reference_image, sculpt or render_window: the arguments that op takes, in full."))},
+              {"arg", prop("string", QStringLiteral("Only this argument of the tool, in full (tools/list shortens the long ones)."))},
+              {"full", prop("boolean", QStringLiteral("name=intent: every op with all its arguments described at once (about 140 KB), not the list of ops."))}}),
         // Batch 27C (docs/commands/mcp_ai_modeling.md): the modeling guide, also served as MCP resources.
         tool("get_guide",
              QStringLiteral("Sophicfire's modeling guide for AI clients, by topic: short steps and runnable examples written as the tool calls "
                             "to make (run_command, select, send_input). With no topic: the topics, one line each (basics, curves, surfaces, "
-                            "solids, fillets, mesh_subd, sdf, tracery, nodes, organise, drawings, architecture, building_tasks, code, creative, errors, logic, styles); topic=logic/levels reads one section. Read the topic before a task of its kind; building_tasks is the table of which node or command does each building and site task (blocks, lots, a building by rule, roofs, terrain, maps, analyses, diagrams). "
+                            "solids, fillets, mesh_subd, sdf, tracery, nodes, organise, drawings, architecture, building_tasks, code, creative, errors, logic, styles, cad_files, ifc_files); topic=logic/levels reads one section. Read the topic before a task of its kind; building_tasks is the table of which node or command does each building and site task (blocks, lots, a building by rule, roofs, terrain, maps, analyses, diagrams). "
                             "The same text is offered as resources (dnurbs://guide/TOPIC). Read Only."),
              {{"topic", prop("string", QStringLiteral("A topic's name, e.g. 'solids'; leave it out for the list."))}}),
         tool("get_markup", QStringLiteral("The newest problem the user marked up in Sophicfire (Markup): their notes, where they circled, and the marked picture. Read Only.")),
@@ -404,7 +419,7 @@ QJsonArray toolList()
              {{"command", prop("string", QStringLiteral("One or more lines of commands."))}}, {"command"}),
         tool("send_input",
              QStringLiteral("Gives the command that is waiting (see get_state's prompt) one input: text (a number, an option such as 'Shape=Box', "
-                            "coordinates '1,2,3'; Enter is pressed after it unless enter=false), a key alone (Enter, Escape, Tab, Delete ...), "
+                            "coordinates '1,2,3'; Enter is pressed after it unless enter=false), a key alone (Enter, Escape, Tab, Delete ...; Escape also stops a command that is computing), "
                             "or a click at a model point in a viewport, or part: a face or an edge by name or index ({\"id\": 3, \"face\": \"top\"} or "
                             "{\"id\": 3, \"edge\": \"side.north|top\"}, names and indices from list_faces / list_edges) for a command waiting for a face or an edge "
                             "(FilletEdge, MoveFace, ExtractSrf, DupEdge ...): as a click at the face's middle or the edge's midpoint, but "
@@ -571,7 +586,7 @@ QJsonArray withNodeTools(QJsonArray list)
                     {"enum", QJsonArray{"open", "state", "kinds", "add", "set", "connect", "disconnect", "remove", "move", "preview", "select",
                                         "group", "pick", "undo", "redo", "bake", "save", "load", "stop", "close", "prop", "modifier", "script",
                                         "progress", "cancel", "limits", "profile", "find", "problems", "data", "watch", "freeze", "handles", "pickpoints",
-                                        "wedge", "save_tool", "loop_storyboard", "loop_round", "ui", "physics", "image"}},
+                                        "wedge", "save_tool", "tool_inputs", "loop_storyboard", "loop_round", "ui", "physics", "image"}},
                     {"description", QStringLiteral("What to do (see the tool's description).")}};
     // Batch 30D: the description says how a tree against a plain list multiplies the runs.
     list.append(tool(
@@ -599,7 +614,13 @@ QJsonArray withNodeTools(QJsonArray list)
             "save_tool command=Name [name= name_zh= description= menu=Tools toolbar=true live=false inputs=[node ids] names={id: name}] (the graph "
             "becomes a command of its own, kept in the user's asset library: its Pick from Model nodes ask for objects, its Number, Slider, "
             "Boolean and Value List nodes and inputs with fixed values become options Name=Value; run it with run_command, describe_command "
-            "shows it), ui action=get|auto|set|add|remove|move|edit|clear|open|value|click|pick [tool=Name] (card 72A: the graph's own "
+            "shows it. Any other input of any node, also inside a subnet, is made an option by naming it: expose=[{\"node\": 7, \"port\": "
+            "\"Factor\", \"name\": \"Scale\", \"min\": 0.1, \"max\": 10, \"help\": \"how many times larger\"}] (\"node\": \"9/3\" is node 3 inside "
+            "subnet 9), no value node needed; help={\"Height\": \"...\"} and ranges={\"Height\": [0, 50]} for options by name (a value outside "
+            "its range is refused, never clamped); outputs=[{\"node\": 12, \"port\": \"Area\", \"name\": \"Area\"}] is what the tool reports: "
+            "each run answers \"Area = 5400; ...\", and a live result (Live=Yes) keeps them current (get_object made_by.history.tool, "
+            "set_history_value by an option's name). tool_inputs lists what the graph offers: options by themselves, what expose= can name, "
+            "what outputs= can report with the values now), ui action=get|auto|set|add|remove|move|edit|clear|open|value|click|pick [tool=Name] (card 72A: the graph's own "
             "window, so the user works it without the node editor and a tool's panel: containers column, columns, tabs/tab, group; controls "
             "slider, number, dropdown, toggle, colour, file, pick, button bound to node= [port=]; results value, text, table, chart, view3d; "
             "get lists the layout, its items' ids and values; add entry={\"type\":\"slider\",\"node\":3,\"min\":0,\"max\":20} parent= index=; "
@@ -667,7 +688,8 @@ QJsonArray withNodeTools(QJsonArray list)
          {"add", prop("boolean", QStringLiteral("connect: keep the input's links and add this one after them."))},
          // Card NODEAI (docs/commands/nodes_for_ai.md): an edit answers only the nodes it touched; full=true every node.
          {"full", prop("boolean", QStringLiteral("set, connect, disconnect, remove, prop, modifier ...: the answer lists every node of the graph, "
-                                                 "not only the ones the edit touched (computed again, an error come or gone)."))},
+                                                 "not only the ones the edit touched (computed again, an error come or gone). state: every node of "
+                                                 "a graph of more than 60 nodes too."))},
          {"on", prop("boolean", QStringLiteral("preview: show it or not."))},
          {"name", prop("string", QStringLiteral("group: its name."))},
          {"key", prop("string", QStringLiteral("prop: the setting's key."))},
@@ -710,6 +732,21 @@ QJsonArray withNodeTools(QJsonArray list)
          {"toolbar", prop("boolean", QStringLiteral("save_tool: on the Node Tools toolbar (default true)."))},
          {"live", prop("boolean", QStringLiteral("save_tool: results kept live by default (Live=Yes)."))},
          {"names", QJsonObject{{"type", "object"}, {"description", QStringLiteral("save_tool: own names for inputs, {\"<node id>\": \"Height\"}.")}}},
+         // Card TOOL-IF (docs/commands/tool_interface.md).
+         {"expose", QJsonObject{{"type", "array"},
+                                {"items", QJsonObject{{"type", "object"}}},
+                                {"description", QStringLiteral("save_tool: inputs of any node made options by naming them, [{\"node\": 7, \"port\": \"Factor\", "
+                                                               "\"name\": \"Scale\", \"min\": 0.1, \"max\": 10, \"help\": \"how many times larger\"}]; "
+                                                               "\"node\": \"9/3\" is node 3 inside subnet 9. The input must not be linked and holds a number, a "
+                                                               "whole number, yes / no or a text (tool_inputs lists them).")}}},
+         {"help", QJsonObject{{"type", "object"}, {"description", QStringLiteral("save_tool: a line on what an option does, by its name: {\"Height\": \"how far up\"}.")}}},
+         {"ranges", QJsonObject{{"type", "object"}, {"description", QStringLiteral("save_tool: a number option's range, by its name: {\"Height\": [0, 50]} (null for a side without a limit). A value outside it is refused.")}}},
+         {"outputs", QJsonObject{{"type", "array"},
+                                 {"items", QJsonObject{{"type", QJsonArray{"object", "integer"}}}},
+                                 {"description", QStringLiteral("save_tool: what the tool reports after each run, [{\"node\": 12, \"port\": \"Area\", \"name\": "
+                                                                "\"Area\", \"help\": \"...\"}] (a node id alone: its first output). A result that only feeds a "
+                                                                "reported node (a Volume node) is still added.")}}},
+         {"auto_inputs", prop("boolean", QStringLiteral("save_tool: false leaves out the options the graph gives by itself (value nodes), keeping only inputs=[...] and expose=[...]; default true."))},
          {"limit", prop("integer", QStringLiteral("wedge results: at most this many rows (default 30); loop_storyboard: at most this many frames (default 8)."))},
          // Card 72B: loop_storyboard.
          {"stream", prop("string", QStringLiteral("loop_storyboard: the stream whose kept rounds are drawn (A, B ...; default A)."))},
@@ -893,7 +930,7 @@ QJsonObject checkTool()
                        {"items", QJsonObject{{"type", "string"},
                                              {"enum", QJsonArray{"valid", "closed", "volume", "area", "box", "clearance", "wall", "expect",
                                                                  "printable", "symmetry", "capacity", "continuity", "curvature",
-                                                                 "fairness", "reflection", "draft", "deviation", "building", "openings",
+                                                                 "fairness", "reflection", "draft", "deviation", "volume_diff", "building", "openings",
                                                                  "tracery", "curved", "style_fit", "vehicle_package", "vehicle_surface",
                                                                  "vehicle_anatomy", "mesh_health", "base_surface", "likeness"}}}},  // card PAUSEAI: paused ones taken out below
                        {"description", QStringLiteral("Which checks; left out: valid, closed, volume, area and box (with ids: openings, the open rims and recess mouths counted), plus those the other "
@@ -927,7 +964,12 @@ QJsonObject checkTool()
                                "surface, before and after a rebuild: the largest distance, where, and the mean; max_deviation; together=true: several ids as one shape against a reference; card FIT-C, for fitting a model to a reference: "
                                "way=\"to\" (ids to against: how far ours strays) / \"from\" (against to ids: what of the reference we miss) / \"both\", "
                                "half=\"y\" (only the side of the world plane y = 0 where the ids lie: a half model), regions=[{name, box | faces | ids}] "
-                               "each with mean, p95 and max and the worst named, colour_map=true colours the model in bands (DeviationMap)). Each "
+                               "each with mean, p95 and max and the worst named, and the sides: too_much (the ids outside the reference: share of the area, mean, max and where) "
+                               "and too_little (inside it), signed_mean; ids alone in a model with references (SetReference): against them, as way=\"both\"; "
+                               "colour_map=true colours the model in bands (DeviationMap)); "
+                               "volume_diff (card SCULPT-AI-D: the ids against against, or the model's references, by volume on a grid of cells: "
+                               "too_much, the volume the ids fill and the reference does not, and too_little, each with its share and the "
+                               "largest places with centre, size, thickness and deepest point; cell= the cells' size). Each "
                                "says how it was sampled. Building (card 35C): building={\"reach\": true, \"exits\": [1, null], \"door_width\": [850, null], "
                                "\"wwr\": {\"S\": [0.3, 0.5]}, \"cross_vent\": true, \"max_symmetry\": 50, \"scale\": true ...} checks the "
                                "rooms and walls read_building reads (which room, door or facade fails, and its numbers). Curved "
@@ -970,6 +1012,7 @@ QJsonObject checkTool()
                 {{"ids", ids},
                  {"id", prop("integer", QStringLiteral("One object (the same as ids=[id])."))},
                  {"checks", checks},
+                 {"all", prop("boolean", QStringLiteral("A check of the whole model (no ids): every row, the passing ones too (left out when there are more than 40 rows)."))},
                  {"against", against},
                  {"clearance", prop("number", QStringLiteral("clearance: the least gap required between the groups."))},
                  {"min_wall", prop("number", QStringLiteral("wall, printable: the thinnest wall allowed."))},
@@ -992,6 +1035,7 @@ QJsonObject checkTool()
                  {"max_inflections_total", prop("integer", QStringLiteral("fairness: at most this many inflections over all the sections."))},
                  {"min_draft", prop("number", QStringLiteral("draft: degrees required."))},
                  {"max_deviation", prop("number", QStringLiteral("deviation: the largest distance allowed."))},
+                 {"cell", prop("number", QStringLiteral("volume_diff: the cells' size in model units (left out: the two shapes' longest side / 96)."))},
                  {"curved", QJsonObject{{"type", "object"},
                                         {"description", QStringLiteral("curved (card 59E-2): its limits, each optional: min_radius (1 m), max_inflections (2 in one "
                                                                        "section), panel (1.5 m), bend_limit (1.5: % of a panel's diagonal its corners may be off "
@@ -1008,7 +1052,7 @@ QJsonObject checkTool()
                  {"together", prop("boolean", QStringLiteral("deviation: the ids taken together as one shape against against (a frame and its seat against one reference mesh); left out, each id against each, so each id's far side is the part the others cover."))},
                  // Card FIT-C (docs/commands/fit_to_reference.md): deviation for fitting.
                  {"way", QJsonObject{{"type", "string"}, {"enum", QJsonArray{"to", "from", "both"}},
-                                     {"description", QStringLiteral("deviation for fitting (card FIT-C): \"to\" the ids (our model) to against (the reference; left out: the model's references), \"from\" the reference to ours, \"both\"; each with mean, p95 and max, weighted by area. The ids taken together.")}}},
+                                     {"description", QStringLiteral("deviation for fitting (card FIT-C): \"to\" the ids (our model) to against (the reference; left out: the model's references), \"from\" the reference to ours, \"both\"; each with mean, p95 and max, weighted by area, and the sides (too_much: ours outside the reference; too_little: inside it). The ids taken together.")}}},
                  {"half", QJsonObject{{"description", QStringLiteral("deviation: a half model: \"y\" keeps only points on the side of the world plane y = 0 where the ids lie (\"+y\" / \"-y\" says which), or {\"axis\": \"y\", \"at\": 0, \"side\": 1}.")},
                                       {"anyOf", QJsonArray{QJsonObject{{"type", "string"}}, QJsonObject{{"type", "object"}}}}}},
                  {"regions", QJsonObject{{"type", "array"}, {"description", QStringLiteral("deviation: regions measured on their own, each {\"name\", \"box\": {\"min\": [x,y,z], \"max\": [x,y,z]}} or {\"name\", \"faces\": [our SubD's face ids]} or {\"name\", \"ids\": [some of the ids]}; the answer lists each and names the worst by p95.")},
@@ -1206,11 +1250,14 @@ QJsonArray designTools()
                             "same time) again from its parents, keeping its id. One undo step. Modeling permission. An object a code "
                             "generator made (made_by.generator, card CODEGEN): key is one of its parameters; the generator's script runs "
                             "again with the value (the objects keep their ids, the steps done on them since are made again), at Modeling "
-                            "while the script is unchanged since it was saved."),
+                            "while the script is unchanged since it was saved. A live result of a node tool (made_by.history.tool): key is "
+                            "one of the tool's options (tool.options), value as the option is typed (\"Large\", \"Yes\", 12, a text); a "
+                            "value outside its range is refused; the answer has the options and what the tool reports now (reports) and "
+                            "reported before (reports_before)."),
              {{"id", prop("integer", QStringLiteral("The object (get_object says made_by.history or made_by.generator)."))},
-              {"key", prop("string", QStringLiteral("The value's name, as made_by.history.values (or made_by.generator.values) lists it."))},
+              {"key", prop("string", QStringLiteral("The value's name, as made_by.history.values (or made_by.generator.values) lists it; a node tool's result: an option's name (made_by.history.tool.options)."))},
               {"value", QJsonObject{{"type", QJsonArray{"number", "string", "boolean", "array"}},
-                                    {"description", QStringLiteral("Its new value (a number; a generator's parameter may also be text, Yes/No, a point [x,y,z] or a list).")}}}},
+                                    {"description", QStringLiteral("Its new value (a number; a generator's parameter or a node tool's option may also be text, Yes/No, a point [x,y,z] or a list).")}}}},
              QJsonArray{"id", "key", "value"}),
     };
 }
@@ -1302,7 +1349,7 @@ QJsonObject intentTool()
                                "E.g. op=hole on={\"id\": 3, \"face\": 5} diameter=6 through=true; op=fillet id=3 feature=0 "
                                "radius=1; op=cut_plane id=3 plane={\"origin\": [0, 0, 5], \"normal\": [0, 0, 1]} keep=above. "
                                "dry_run=true says what it would do and leaves the model as it was. describe_tool intent lists every "
-                               "op's arguments with an example.")
+                               "op with its arguments; describe_tool name=intent op=NAME gives one in full with an example.")
                     .arg(ops.join(QStringLiteral(", "))),
                 props, {"op"});
 }
@@ -1405,7 +1452,7 @@ QJsonObject mergedIntentTool()
     op["type"] = QStringLiteral("string");
     op["enum"] = QJsonArray::fromStringList(allIntentOps());
     if (!op.contains(QStringLiteral("description")))
-        op["description"] = QStringLiteral("Which intent; describe_tool intent lists each with its arguments and an example.");
+        op["description"] = QStringLiteral("Which intent; describe_tool intent lists each with its arguments; describe_tool name=intent op=NAME gives one in full with an example.");
     props["op"] = op;
     schema["properties"] = props;
     a["inputSchema"] = schema;
@@ -1428,6 +1475,395 @@ QJsonObject mergedIntentTool()
                                         "(say=\"third floor, south facade, 1.2 m from the left corner, window A\"; storey= side= "
                                         "from_corner= spacing= count=), asking back when a choice is open.");
     return a;
+}
+
+// 2026-12-23: the intent tool as tools/list gives it. The full one (65 ops, 206 arguments, 44 KB: a seventh of the whole
+// tool list) went to every client on every connection, and a client uses a handful of its ops in a session. tools/list
+// now names the ops by family and gives the arguments of the commonest ones; every other argument is still taken (the
+// full definition stays what a call is checked against and what describe_tool intent gives), and describe_tool
+// name=intent op=NAME gives one op: what it does, its arguments, an example. The same as the nodes tool (card NODEAI).
+QJsonObject slimIntentTool(const QJsonObject& full)
+{
+    QJsonObject t = full;
+    const QJsonObject schema = full.value(QStringLiteral("inputSchema")).toObject();
+    const QJsonObject props = schema.value(QStringLiteral("properties")).toObject();
+    QStringList solid;
+    for (const dn::IntentOp& o : dn::intentOps()) solid << QString::fromLatin1(o.op);
+    const std::vector<std::pair<QString, QStringList>> families = {
+        {QStringLiteral("features on a solid"), solid},
+        {QStringLiteral("placing parts and features"), placementIntentOps()},
+        {QStringLiteral("free-form and curved buildings"), dnmcp::freeform::opNames()},
+        {QStringLiteral("SubD"), dnmcp::subdIntentOps()},
+        {QStringLiteral("hard surface"), dnmcp::hard::opNames()},
+        {QStringLiteral("form languages"), dnmcp::formstyle::opNames()},
+        {QStringLiteral("jewelry"), dnmcp::jewelry::opNames()},
+        {QStringLiteral("vehicles"), dn::paused::intentOpDomain("vehicle") ? QStringList() : dnmcp::vehicle::opNames()},
+        {QStringLiteral("design moves"), dnmcp::design::opNames()},
+        {QStringLiteral("architecture"), dnmcp::arch::opNames()},
+    };
+    QStringList lines, named;
+    for (const auto& [what, ops] : families) {
+        if (ops.isEmpty()) continue;
+        lines << QStringLiteral("%1: %2").arg(what, ops.join(QStringLiteral(", ")));
+        named += ops;
+    }
+    QStringList rest;  // an op no family above names
+    for (const auto& v : props.value(QStringLiteral("op")).toObject().value(QStringLiteral("enum")).toArray())
+        if (!named.contains(v.toString())) rest << v.toString();
+    if (!rest.isEmpty()) lines << QStringLiteral("and: %1").arg(rest.join(QStringLiteral(", ")));
+    // Within 2000 characters (a client may cut a description there), the examples last.
+    t["description"] = QStringLiteral(
+                           "Says what you want done, by ids, faces, edges, features and names instead of coordinates: Sophicfire works out the "
+                           "points and runs its own commands for it (marked [AI] in its history) as ONE undo step, all taken back if a step "
+                           "fails. The answer lists the new and changed objects, what was measured after, and the calls it expanded to. "
+                           "dry_run=true does it on a copy and leaves the model as it was. op= picks the intent; %1. Every op has its own "
+                           "arguments: describe_tool name=intent op=NAME gives one op's arguments and an example, read it before an op's "
+                           "first use (the arguments listed here are the commonest ops'; the others are taken too). Modeling permission. "
+                           "E.g. op=hole on={\"id\": 3, \"face\": 5} diameter=6 through=true; op=fillet id=3 feature=0 radius=1; "
+                           "op=mass say=\"a twisted tower\" size=[30, 30] height=120 building=true.")
+                           .arg(lines.join(QStringLiteral("; ")));
+    // The arguments listed: a short line each. No type where an op or another takes it in several shapes (the full
+    // definition, which a call is checked against, has them all).
+    struct Kept {
+        const char* name;
+        const char* type;  // "" none
+        const char* what;
+    };
+    static const Kept kept[] = {
+        {"op", "string", "The intent: one of the ops the description names."},
+        {"id", "", "The object worked on: its id (get_scene) or its name."},
+        {"ids", "array", "Several objects, by id or name."},
+        {"on", "object", "Where on a part: {\"id\": 3, \"face\": 5}, the middle of face 5 of object 3 (list_faces); the object by id or name, the face by index or name."},
+        {"at", "array", "A point [x, y, z] in world coordinates, where an op takes one (hole: on the face instead of its middle)."},
+        {"say", "string", "mass, jewelry, openings: the brief's own words, Chinese or English."},
+        {"dry_run", "boolean", "Done on a copy and answered; the model stays as it was."},
+        {"face", "", "A face's index or name (list_faces)."},
+        {"edges", "", "Edge indices (list_edges), or \"all\"."},
+        {"feature", "", "A feature's number (list_features): a hole, a boss, a fillet chain."},
+        {"radius", "number", "fillet, round_corners: the radius."},
+        {"distance", "number", "chamfer: how far along each face from the edge. gap: the gap wanted."},
+        {"diameter", "number", "hole: its diameter."},
+        {"depth", "number", "hole, pocket, groove, recess: how deep from the face."},
+        {"through", "", "hole, pocket: right through the solid (true)."},
+        {"height", "number", "boss: how far it stands out. floors: the storey height. mass: the mass's height."},
+        {"size", "", "boss, pocket: [width, length] on the face. mass: the footprint [w, d]."},
+        {"thickness", "number", "shell, thicken, walls, slab: the thickness."},
+        {"open_faces", "array", "shell: the faces left open (indices or names); none: a closed hollow."},
+        {"plane", "", "cut_plane, mirror: {\"origin\": [x, y, z], \"normal\": [x, y, z]}, or {\"z\": 30}."},
+        {"keep", "", "cut_plane: both (the default), above or below."},
+        {"building", "boolean", "mass: build on the mass (walls on its own surface, windows, roof, floors)."},
+    };
+    QJsonObject slim;
+    for (const Kept& k : kept) {
+        const QString name = QString::fromLatin1(k.name);
+        if (!props.contains(name)) continue;
+        QJsonObject p{{"description", QString::fromUtf8(k.what)}};
+        if (*k.type) p["type"] = QString::fromLatin1(k.type);
+        slim[name] = p;
+    }
+    if (props.contains(QStringLiteral("expected_revision"))) slim["expected_revision"] = props.value(QStringLiteral("expected_revision"));
+    QJsonObject sch{{"type", "object"}, {"properties", slim}, {"additionalProperties", true}};
+    if (schema.contains(QStringLiteral("required"))) sch["required"] = schema.value(QStringLiteral("required"));
+    t["inputSchema"] = sch;
+    return t;
+}
+
+// A text cut at the last sentence that ends within cap characters (not inside brackets, not after "e.g."); no such
+// place in its last two fifths: at a word, with " ...".
+QString cutAtSentence(const QString& s, qsizetype cap)
+{
+    if (s.size() <= cap) return s;
+    auto open = [&s](qsizetype n) {
+        int depth = 0;
+        for (qsizetype i = 0; i < n; ++i) {
+            const QChar c = s[i];
+            if (c == u'(' || c == u'[' || c == u'{') ++depth;
+            else if (c == u')' || c == u']' || c == u'}') --depth;
+        }
+        return depth > 0;
+    };
+    for (qsizetype k = cap - 1; k >= cap * 3 / 5; --k) {
+        if (s[k] != u'.' || k + 1 >= s.size() || !(s[k + 1] == u' ' || s[k + 1] == u'\n')) continue;
+        const QStringView before = QStringView(s).left(k);
+        if (before.endsWith(u"e.g") || before.endsWith(u"E.g") || before.endsWith(u"i.e") || before.endsWith(u"..")) continue;
+        if (open(k)) continue;
+        return s.left(k + 1);
+    }
+    const qsizetype k = s.lastIndexOf(u' ', cap - 5);
+    return s.left(k > 0 ? k : cap - 4) + QStringLiteral(" ...");
+}
+
+// 2026-12-23 (docs/commands/mcp_tool_list.md): what tools/list gives. The full definitions came to 316 KB (about 80 000
+// tokens before the user has said a word), and a client that cuts a description short (the Claude apps do) cut it in
+// the middle of a sentence with nothing to say there was more. So: the two tools with many ops (nodes, intent) are
+// given slim; a description over kToolCap characters ends at a sentence, names the tool's ops and says where the rest
+// is; an argument's description over kArgCap ends at a sentence and says where the rest is. Nothing is lost: a call is
+// still checked against the full definition, describe_tool NAME gives a tool in full, describe_tool name=NAME arg=ARG
+// one argument. DNURBS_MCP_FULL_TOOLS=1 gives the full definitions in tools/list as before.
+constexpr qsizetype kToolCap = 2000, kArgCap = 400;
+
+// 2026-12-24 (docs/commands/feedback_0_4_0.md): the compact tool set, for a client that puts every listed tool into its
+// context (the list is about 245 KB): `Sophicfire --mcp --tools compact`, or DNURBS_MCP_TOOLS=compact. tools/list then
+// gives the tools nearly every session uses, as they are listed otherwise, and one more, use_tool, which calls any
+// other tool by name (each named there with its first sentence; describe_tool NAME gives its arguments). Nothing is
+// lost: every tool is still there and checked as before.
+bool s_compactTools = false;
+bool compactTools() { return s_compactTools || qEnvironmentVariable("DNURBS_MCP_TOOLS").compare(QStringLiteral("compact"), Qt::CaseInsensitive) == 0; }
+
+const QStringList& coreToolNames()
+{
+    static const QStringList names{"get_state",     "get_scene",        "get_object",    "find_objects", "list_faces", "list_edges", "run_command",
+                                   "send_input",    "select",           "select_parts",  "screenshot",   "set_camera", "find_commands",
+                                   "describe_command", "describe_tool", "get_guide",     "undo",         "redo",       "check",      "intent",
+                                   "run_code",      "batch",            "save_as",       "export",       "name_object"};
+    return names;
+}
+
+QJsonArray compactToolList(const QJsonArray& listed)
+{
+    QJsonArray out;
+    QStringList others, lines;
+    for (const auto& v : listed) {
+        const QJsonObject t = v.toObject();
+        const QString name = t.value(QStringLiteral("name")).toString();
+        if (coreToolNames().contains(name)) {
+            out.append(t);
+            continue;
+        }
+        others << name;
+        QString first = t.value(QStringLiteral("description")).toString();
+        if (const qsizetype dot = first.indexOf(QStringLiteral(". ")); dot > 0) first.truncate(dot);
+        if (first.size() > 150) first = first.left(147).trimmed() + QStringLiteral("...");
+        lines << QStringLiteral("%1: %2").arg(name, first);
+    }
+    out.append(QJsonObject{
+        {"name", "use_tool"},
+        {"description", QStringLiteral("Calls one of Sophicfire's other tools by name: name=TOOL arguments={...}, answered as that tool answers. "
+                                       "describe_tool name=TOOL gives its arguments and an example first. The other tools: ") +
+                            lines.join(QStringLiteral("; ")) + QStringLiteral(".")},
+        {"inputSchema",
+         QJsonObject{{"type", "object"},
+                     {"properties", QJsonObject{{"name", QJsonObject{{"type", "string"}, {"enum", QJsonArray::fromStringList(others)}, {"description", "The tool to call."}}},
+                                                {"arguments", QJsonObject{{"type", "object"}, {"description", "That tool's arguments, as describe_tool gives them."}, {"additionalProperties", true}}}}},
+                     {"required", QJsonArray{"name"}}}}});
+    return out;
+}
+
+// use_tool's call turned into the call it stands for (the tool's name and its arguments); false with `why` when no tool is named.
+bool unwrapUseTool(QString& tool, QJsonObject& given, QString& why)
+{
+    if (tool != u"use_tool") return true;
+    const QString name = given.value(QStringLiteral("name")).toString().trimmed();
+    QJsonValue args = given.value(QStringLiteral("arguments"));
+    if (args.isString()) args = QJsonDocument::fromJson(args.toString().toUtf8()).object();  // arguments given as JSON text
+    if (name.isEmpty() || name == u"use_tool") {
+        why = QStringLiteral("use_tool takes name=TOOL (one of the tools its description names) and arguments={...}.");
+        return false;
+    }
+    tool = name;
+    given = args.toObject();
+    return true;
+}
+
+// 2026-12-25 (roadmap 16, item 4; docs/commands/mcp_tool_list.md): the five large tools that work by op (check, diagram,
+// reference_image, sculpt, render_window: 38 to 73 arguments each, 65 KB of the list together). Nearly every argument
+// of theirs says first which op it is for ("physics quake: metres the ground moves", "mask rule=cavity: how strong").
+// tools/list keeps that start and leaves the rest to describe_tool name=TOOL op=OP (an op's arguments in full) and
+// arg=ARG (one): every argument is still listed with its type and values, a call is still checked against the full
+// definition. Kept whole: the arguments the commonest ops need (named here) and those that are for no one op.
+const QHash<QString, QStringList>& briefArgTools()
+{
+    static const QHash<QString, QStringList> kept{
+        {QStringLiteral("check"), {"ids", "id", "checks", "expect", "all"}},
+        {QStringLiteral("diagram"), {"op", "kind", "source", "style", "ids"}},
+        {QStringLiteral("reference_image"), {"op", "path", "mode", "points", "known"}},
+        {QStringLiteral("sculpt"), {"op", "id", "brush", "points", "radius", "depth", "by", "strength", "on"}},
+        {QStringLiteral("render_window"), {"op", "scene", "code", "path", "material"}},
+    };
+    return kept;
+}
+
+// The words an op tool's ops go by: its op argument's values, or (check has no op) its checks' values.
+QStringList opWordsOf(const QJsonObject& props)
+{
+    QJsonArray values = props.value(QStringLiteral("op")).toObject().value(QStringLiteral("enum")).toArray();
+    if (values.isEmpty()) values = props.value(QStringLiteral("checks")).toObject().value(QStringLiteral("items")).toObject().value(QStringLiteral("enum")).toArray();
+    QStringList out;
+    for (const auto& v : values) out << v.toString();
+    return out;
+}
+
+QStringList wordsOf(const QString& text)
+{
+    static const QRegularExpression word(QStringLiteral("[A-Za-z0-9_]+"));
+    QStringList out;
+    auto it = word.globalMatch(text);
+    while (it.hasNext()) out << it.next().captured();
+    return out;
+}
+
+// What an argument is for: the start of its description up to the first colon, when that names what it belongs to
+// ("show add/update", "probe section", "kind=exploded / program_stack", "colour_map"): within 70 characters, no
+// sentence end, no quote, brackets closed, and in it one of the tool's ops, a name=value, or nothing but another
+// argument's name. Empty: an argument for no one op ("A viewport's name: Perspective, Top ...", "true: nothing is
+// changed"). The card a thing came with ("(card 42D)") is left out of it.
+QString argFor(const QString& description, const QJsonObject& props)
+{
+    const qsizetype colon = description.indexOf(u':');
+    if (colon <= 0 || colon > 70) return {};
+    QString head = description.left(colon);
+    if (head.contains(QStringLiteral(". ")) || head.contains(u'"') || head.contains(u'\'')) return {};
+    int depth = 0;
+    for (const QChar c : head) {
+        if (c == u'(') ++depth;
+        else if (c == u')') --depth;
+        if (depth < 0) return {};
+    }
+    if (depth != 0) return {};
+    static const QRegularExpression card(QStringLiteral("\\s*\\(card [^)]*\\)"));
+    head.remove(card);
+    head = head.trimmed();
+    if (head.isEmpty()) return {};
+    if (head.contains(u'=') || props.contains(head)) return head;
+    const QStringList ops = opWordsOf(props);
+    for (const QString& w : wordsOf(head))
+        if (ops.contains(w, Qt::CaseInsensitive)) return head;
+    return {};
+}
+
+// Does the argument `name` of `tool`, described so, belong to `op`? One whose start names the op does, one that names
+// other ops does not; one that names another argument (kind=exploded, colour_map) goes with that argument. One that
+// says nothing of the kind: an argument named as an op is that op's (check's building, tracery, expect); sculpt's are
+// its stroke's but for the object, the try and the radius; any other is for every op.
+bool argIsFor(const QString& tool, const QString& name, const QString& description, const QString& op, const QJsonObject& props, int depth = 0)
+{
+    if (name == u"op") return true;
+    const QStringList ops = opWordsOf(props);
+    const QString head = argFor(description, props);
+    if (head.isEmpty()) {
+        if (ops.contains(name, Qt::CaseInsensitive)) return name.compare(op, Qt::CaseInsensitive) == 0;
+        static const QStringList sculptShared{QStringLiteral("id"), QStringLiteral("dry"), QStringLiteral("radius")};
+        if (tool == u"sculpt" && !sculptShared.contains(name)) return op.compare(QStringLiteral("stroke"), Qt::CaseInsensitive) == 0;
+        return true;
+    }
+    bool namesAnOp = false;
+    for (const QString& w : wordsOf(head)) {
+        if (w.compare(op, Qt::CaseInsensitive) == 0) return true;
+        if (ops.contains(w, Qt::CaseInsensitive)) namesAnOp = true;
+    }
+    if (namesAnOp) return false;
+    if (depth >= 2) return true;
+    auto of = [&](const QString& other) {
+        return argIsFor(tool, other, props.value(other).toObject().value(QStringLiteral("description")).toString(), op, props, depth + 1);
+    };
+    if (props.contains(head) && head != name) return of(head);
+    static const QRegularExpression given(QStringLiteral("([A-Za-z_]+)="));
+    auto it = given.globalMatch(head);
+    while (it.hasNext())
+        if (const QString other = it.next().captured(1); props.contains(other) && other != name) return of(other);
+    return true;
+}
+
+// What a tool's own text says of one op: its pieces (sentences, and the parts between semicolons) that name the op
+// ("op=NAME"; a check: the check's name), in their order, at most `cap` characters.
+QString opTextOf(const QString& description, const QString& op, bool byOpEquals, qsizetype cap)
+{
+    QStringList pieces;
+    int depth = 0;
+    qsizetype from = 0;
+    for (qsizetype i = 0; i < description.size(); ++i) {
+        const QChar c = description[i];
+        if (c == u'(' || c == u'[' || c == u'{') ++depth;
+        else if (c == u')' || c == u']' || c == u'}') depth = qMax(0, depth - 1);
+        const bool ends = depth == 0 && (c == u'.' || c == u';') && (i + 1 == description.size() || description[i + 1] == u' ');
+        if (!ends) continue;
+        pieces << description.mid(from, i + 1 - from).trimmed();
+        from = i + 1;
+    }
+    if (from < description.size()) pieces << description.mid(from).trimmed();
+    const QString name = QRegularExpression::escape(op);
+    const QRegularExpression names(byOpEquals ? QStringLiteral("\\bop=%1(?![A-Za-z0-9_])").arg(name)
+                                               : QStringLiteral("(?<![A-Za-z0-9_=])%1(?![A-Za-z0-9_])").arg(name));
+    QString out;
+    for (const QString& piece : pieces) {
+        if (!names.match(piece).hasMatch()) continue;
+        if (out.size() + piece.size() + 1 > cap) {
+            if (out.isEmpty()) out = cutAtSentence(piece, cap);
+            break;
+        }
+        out += (out.isEmpty() ? QString() : QStringLiteral(" ")) + piece;
+    }
+    return out;
+}
+
+QJsonArray listedTools(QJsonArray tools)
+{
+    if (qEnvironmentVariableIntValue("DNURBS_MCP_FULL_TOOLS") > 0) return tools;
+    tools = dnmcp::nodesops::withSlimNodesTool(std::move(tools));
+    for (qsizetype i = 0; i < tools.size(); ++i) {
+        QJsonObject t = tools[i].toObject();
+        const QString name = t.value(QStringLiteral("name")).toString();
+        if (name == u"nodes") continue;
+        if (name == u"intent") {
+            tools[i] = slimIntentTool(t);
+            continue;
+        }
+        bool changed = false;
+        QJsonObject schema = t.value(QStringLiteral("inputSchema")).toObject();
+        QJsonObject props = schema.value(QStringLiteral("properties")).toObject();
+        const auto brief = briefArgTools().constFind(name);
+        const bool briefTool = brief != briefArgTools().constEnd();
+        for (auto it = props.begin(); it != props.end(); ++it) {
+            QJsonObject p = it.value().toObject();
+            const QString d = p.value(QStringLiteral("description")).toString();
+            if (briefTool && !brief->contains(it.key())) {
+                // What it is for and its type and values; an object's fields are describe_tool's (arg=).
+                if (const QString head = argFor(d, props); !head.isEmpty()) {
+                    p["description"] = head;
+                    p.remove(QStringLiteral("properties"));
+                    it.value() = p;
+                    changed = true;
+                    continue;
+                }
+                if (p.contains(QStringLiteral("properties")) && QJsonDocument(p).toJson(QJsonDocument::Compact).size() > 600) {
+                    p.remove(QStringLiteral("properties"));
+                    p["description"] = cutAtSentence(d, kArgCap - 70) + QStringLiteral(" (More: describe_tool name=%1 arg=%2.)").arg(name, it.key());
+                    it.value() = p;
+                    changed = true;
+                    continue;
+                }
+            }
+            // select_parts' where is how parts are picked by a condition, read in most sessions: kept whole there; the
+            // list_ tools' where says the same and is cut like the others.
+            if (d.size() <= kArgCap || (name == u"select_parts" && it.key() == u"where")) continue;
+            p["description"] = cutAtSentence(d, kArgCap - 70) + QStringLiteral(" (More: describe_tool name=%1 arg=%2.)").arg(name, it.key());
+            it.value() = p;
+            changed = true;
+        }
+        // A tool listed with brief arguments says so, and where an op's arguments are read in full.
+        const QString briefNote = !briefTool ? QString()
+                                  : name == u"check" ? QStringLiteral(" An argument described here by a few words only is for the check they name: describe_tool name=check "
+                                                                      "op=NAME (the check's name) gives that check's arguments in full.")
+                                                     : QStringLiteral(" An argument described here by a few words only is for the op they name: describe_tool name=%1 op=NAME "
+                                                                      "gives that op's arguments in full; read it before an op's first use.").arg(name);
+        if (const QString d = t.value(QStringLiteral("description")).toString(); d.size() + briefNote.size() > kToolCap) {
+            QStringList ops;
+            for (const auto& v : props.value(QStringLiteral("op")).toObject().value(QStringLiteral("enum")).toArray()) ops << v.toString();
+            QString tail = QStringLiteral(" More of this text: describe_tool name=%1; one argument in full: describe_tool name=%1 arg=NAME.").arg(name);
+            if (!ops.isEmpty() && ops.join(QStringLiteral(", ")).size() <= 420)
+                tail = QStringLiteral(" Its ops: %1.").arg(ops.join(QStringLiteral(", "))) + tail;
+            t["description"] = cutAtSentence(d, kToolCap - tail.size() - briefNote.size()) + tail + briefNote;
+            changed = true;
+        } else if (briefTool) {
+            t["description"] = d + briefNote;
+            changed = true;
+        }
+        if (!changed) continue;
+        schema["properties"] = props;
+        t["inputSchema"] = schema;
+        tools[i] = t;
+    }
+    return tools;
 }
 
 // ---- card 60C (docs/commands/batch60_ai_reliability.md): the document's revision through MCP -----------------------
@@ -1644,6 +2080,7 @@ QJsonArray allTools()
     list.append(dnmcp::building::tool());  // card 35C
     for (const auto& t : dnmcp::logic::tools()) list.append(t);  // cards 35L-0 / 35L-A: view_proportions, reference_image
     for (const auto& t : dnmcp::mesh::tools()) list.append(t);  // card 39N: reference_mesh; card 39Y: mesh_skeleton
+    list.append(dnmcp::sculpt::tool());  // card SCULPT-AI-A: strokes by numbers
     list.append(dnmcp::storyboard::tool());  // card 39X2: the storyboard
     list.append(dnmcp::diagram::tool());     // card 41C: step diagrams
     for (const auto& t : dnmcp::code::tools()) list.append(t);  // card 37F: run_code, describe_script_api
@@ -1731,6 +2168,7 @@ const std::vector<ToolExample>& toolExamples()
         {"get_history", "{\"kind\": \"actions\", \"lines\": 15}", "The last 15 actions the user took, as command lines (card 71D)."},
         {"get_history", "{\"kind\": \"revisions\", \"lines\": 10}", "The last 10 revisions, each marked [AI] or user (card 77K)."},
         {"screenshot", "{\"view\": \"Perspective\", \"max_width\": 1000}", "A picture of the Perspective viewport."},
+        {"screenshot", "{\"from\": \"SW\", \"width\": 2400}", "The model from the south-west, drawn 2400 pixels wide to see its details (2026-12-24)."},
         {"find_commands", "{\"query\": \"round the edges of a solid\"}", "Command names for plain words (FilletEdge first)."},
         {"describe_command", "{\"name\": \"FilletEdge\"}", "FilletEdge's steps, options and its guide."},
         {"describe_tool", "{\"name\": \"push_face\"}", "push_face's arguments and an example."},
@@ -1823,6 +2261,7 @@ const std::vector<ToolExample>& toolExamples()
     static const bool logic = [] {  // cards 35L-0 / 35L-A: view_proportions, reference_image
         for (const auto& x : dnmcp::logic::examples()) e.push_back({x.tool, x.arguments, x.note});
         for (const auto& x : dnmcp::mesh::examples()) e.push_back({x.tool, x.arguments, x.note});  // card 39N
+        for (const auto& x : dnmcp::sculpt::examples()) e.push_back({x.tool, x.arguments, x.note});  // card SCULPT-AI-A
         for (const auto& x : dnmcp::storyboard::examples()) e.push_back({x.tool, x.arguments, x.note});  // card 39X2
         for (const auto& x : dnmcp::diagram::examples()) e.push_back({x.tool, x.arguments, x.note});     // card 41C
         for (const auto& x : dnmcp::designmoves::examples()) e.push_back({x.tool, x.arguments, x.note});  // card 74B
@@ -2064,6 +2503,17 @@ QJsonObject withNote(QJsonObject r, const QStringList& said)
     return r;
 }
 
+// 2026-12-23 (roadmap item 15): a call that took 2 s or more says so, after its answer, so a client knows what is slow
+// here and plans by it (it had no way to tell a 0.1 s call from a 40 s one).
+QJsonObject withTime(QJsonObject r, qint64 ms)
+{
+    if (ms < 2000) return r;
+    QJsonArray c = r.value(QStringLiteral("content")).toArray();
+    c.append(QJsonObject{{"type", "text"}, {"text", QStringLiteral("(this call took %1 s)").arg(double(ms) / 1000.0, 0, 'f', 1)}});
+    r["content"] = c;
+    return r;
+}
+
 // describe_tool's answer for one tool (nullopt when there is no such tool).
 std::optional<QJsonObject> describeTool(const QString& name)
 {
@@ -2109,26 +2559,321 @@ std::optional<QJsonObject> describeTool(const QString& name)
     return std::nullopt;
 }
 
-class Bridge {
-public:
-    explicit Bridge(QString path) : m_path(std::move(path)) {}
+// ---- 2026-12-23 (docs/commands/mcp_tool_list.md): answers that fit ---------------------------------------------------
+// What a tool call answers goes into the AI client's context whole, and a client refuses or files away an answer that
+// is too long (one at about 25 000 tokens). Measured on a building of 321 objects: check with no ids 141 KB (1584
+// passing rows), get_scene 66 KB, the command that made it 27 KB (one line an object, its own words last),
+// describe_tool intent 141 KB. So, in what goes back to the client (not in what the bridge's own code reads):
+// - a run of more than kManyRows "new:" or "changed:" lines: the alike ones (same kind, name, layer) are one line with
+//   their ids as ranges and their sizes' range; a long "new object ids" list is written as ranges;
+// - get_scene on more than kManyObjects objects: the alike ones are one row (ids, count, the box round them all);
+//   all=true lists every object, layer= / name= only those;
+// - check on the whole model (no ids) with more than kManyRows rows: the passing rows are left out and counted
+//   (all=true keeps them); a run of "not checked" lines that say the same is one line;
+// - any answer over kAnswerCap characters ends at a line with what was left out (4 x that with all=true / full=true).
+// DNURBS_MCP_FULL_ANSWERS=1 gives the answers as before (scripts that read every row: tools/eval/evallib.py sets it).
+constexpr int kManyRows = 40, kManyObjects = 120;
+constexpr qsizetype kAnswerCap = 90000;
 
-    void handle(const QJsonObject& msg)
+bool fullAnswers() { return qEnvironmentVariableIntValue("DNURBS_MCP_FULL_ANSWERS") > 0; }
+
+// Ids as ranges: 2, 3, 4, 7, 9, 10 -> "2-4, 7, 9, 10".
+QString idRanges(QList<qint64> ids)
+{
+    std::sort(ids.begin(), ids.end());
+    QStringList parts;
+    for (qsizetype i = 0; i < ids.size();) {
+        qsizetype j = i;
+        while (j + 1 < ids.size() && ids[j + 1] == ids[j] + 1) ++j;
+        if (j - i >= 2) parts << QStringLiteral("%1-%2").arg(ids[i]).arg(ids[j]);
+        else
+            for (qsizetype k = i; k <= j; ++k) parts << QString::number(ids[k]);
+        i = j + 1;
+    }
+    return parts.join(QStringLiteral(", "));
+}
+
+// A run of "new: id ..." (or "changed: id ...") lines with the alike ones as one line.
+QStringList alikeObjectLines(const QStringList& run)
+{
+    static const QRegularExpression re(QStringLiteral("^(new|changed): id (\\d+) (\\S+)(?: (\\S+) x (\\S+) x (\\S+))?( .*)?$"));
+    struct Group {
+        QString word, kind, rest;
+        QList<qint64> ids;
+        double lo[3] = {0, 0, 0}, hi[3] = {0, 0, 0};
+        bool sized = false;
+        QStringList lines;  // as they were, for a group of one or two
+    };
+    QList<Group> groups;
+    QHash<QString, int> at;
+    for (const QString& line : run) {
+        const auto m = re.match(line);
+        if (!m.hasMatch()) return run;  // not the lines this knows: left as they are
+        const QString key = m.captured(1) + QLatin1Char('|') + m.captured(3) + QLatin1Char('|') + m.captured(7);
+        auto it = at.find(key);
+        if (it == at.end()) {
+            it = at.insert(key, int(groups.size()));
+            Group g;
+            g.word = m.captured(1), g.kind = m.captured(3), g.rest = m.captured(7);
+            groups.append(g);
+        }
+        Group& g = groups[*it];
+        g.ids << m.captured(2).toLongLong();
+        g.lines << line;
+        if (!m.captured(4).isEmpty()) {
+            const double v[3] = {m.captured(4).toDouble(), m.captured(5).toDouble(), m.captured(6).toDouble()};
+            for (int k = 0; k < 3; ++k) {
+                g.lo[k] = g.sized ? std::min(g.lo[k], v[k]) : v[k];
+                g.hi[k] = g.sized ? std::max(g.hi[k], v[k]) : v[k];
+            }
+            g.sized = true;
+        }
+    }
+    QStringList out;
+    for (const Group& g : groups) {
+        if (g.ids.size() < 3) {
+            out << g.lines;
+            continue;
+        }
+        QString line = QStringLiteral("%1: %2 x %3%4: ids %5").arg(g.word).arg(g.ids.size()).arg(g.kind, g.rest, idRanges(g.ids));
+        if (g.sized) {
+            QStringList size;
+            bool same = true;
+            for (int k = 0; k < 3; ++k) {
+                same = same && g.lo[k] == g.hi[k];
+                size << (g.lo[k] == g.hi[k] ? QString::number(g.lo[k], 'g', 6) : QStringLiteral("%1..%2").arg(QString::number(g.lo[k], 'g', 4), QString::number(g.hi[k], 'g', 4)));
+            }
+            line += QStringLiteral("; %1 %2").arg(same ? QStringLiteral("each") : QStringLiteral("sizes"), size.join(QStringLiteral(" x ")));
+        }
+        out << line;
+    }
+    return out;
+}
+
+// get_scene's rows with the alike ones as one row: the same in everything but id, box, size, selected and named faces.
+QStringList alikeSceneRows(const QList<QJsonObject>& rows, int* groupsMade)
+{
+    struct Group {
+        QJsonObject shared;
+        QList<qint64> ids;
+        double lo[3], hi[3], slo[3], shi[3];
+        int selected = 0;
+        QList<QJsonObject> firstTwo;  // as they were, for a group of one or two
+    };
+    QList<Group> groups;
+    QHash<QString, int> at;
+    auto three = [](const QJsonValue& v, double* out) {
+        const QJsonArray a = v.toArray();
+        for (int k = 0; k < 3; ++k) out[k] = a.at(k).toDouble();
+        return a.size() == 3;
+    };
+    for (const QJsonObject& row : rows) {
+        QJsonObject shared = row;
+        for (const char* k : {"id", "min", "max", "size", "selected", "named_faces", "stamp"}) shared.remove(QLatin1String(k));
+        const QString key = QString::fromUtf8(QJsonDocument(shared).toJson(QJsonDocument::Compact));
+        double mn[3] = {0, 0, 0}, mx[3] = {0, 0, 0}, sz[3] = {0, 0, 0};
+        const bool boxed = three(row.value(QStringLiteral("min")), mn) && three(row.value(QStringLiteral("max")), mx) && three(row.value(QStringLiteral("size")), sz);
+        const auto it = boxed ? at.constFind(key) : at.constEnd();  // an object with no box is a row of its own
+        if (it == at.constEnd()) {
+            Group g;
+            g.shared = shared;
+            g.firstTwo << row;
+            g.ids << row.value(QStringLiteral("id")).toInteger();
+            g.selected += row.value(QStringLiteral("selected")).toBool();
+            for (int k = 0; k < 3; ++k) g.lo[k] = mn[k], g.hi[k] = mx[k], g.slo[k] = g.shi[k] = sz[k];
+            groups.append(g);
+            if (boxed) at.insert(key, int(groups.size()) - 1);
+            continue;
+        }
+        Group& g = groups[*it];
+        if (g.firstTwo.size() < 2) g.firstTwo << row;
+        g.ids << row.value(QStringLiteral("id")).toInteger();
+        g.selected += row.value(QStringLiteral("selected")).toBool();
+        for (int k = 0; k < 3; ++k) {
+            g.lo[k] = std::min(g.lo[k], mn[k]), g.hi[k] = std::max(g.hi[k], mx[k]);
+            g.slo[k] = std::min(g.slo[k], sz[k]), g.shi[k] = std::max(g.shi[k], sz[k]);
+        }
+    }
+    QStringList out;
+    for (const Group& g : groups) {
+        if (g.ids.size() < 3) {
+            for (const QJsonObject& row : g.firstTwo) out << compactRow(row);
+            continue;
+        }
+        if (groupsMade) ++*groupsMade;
+        auto arr = [](const double* v) { return QJsonArray{v[0], v[1], v[2]}; };
+        QJsonObject row = g.shared;
+        row["ids"] = idRanges(g.ids);
+        row["count"] = int(g.ids.size());
+        if (g.selected) row["selected"] = g.selected == g.ids.size() ? QJsonValue(true) : QJsonValue(QStringLiteral("%1 of them").arg(g.selected));
+        row["min"] = arr(g.lo), row["max"] = arr(g.hi);  // the box round them all
+        if (g.slo[0] == g.shi[0] && g.slo[1] == g.shi[1] && g.slo[2] == g.shi[2]) row["each_size"] = arr(g.slo);
+        else row["sizes_from"] = arr(g.slo), row["sizes_to"] = arr(g.shi);
+        out << compactRow(row);
+    }
+    return out;
+}
+
+// One text of an answer, made to fit (see above). tool and args: the call it answers.
+QString fitText(const QString& tool, const QJsonObject& args, const QString& text)
+{
+    const bool all = args.value(QStringLiteral("all")).toBool() || args.value(QStringLiteral("full")).toBool();
+    QStringList lines = text.split(QLatin1Char('\n'));
+    bool changed = false;
+    // 1. runs of "new:" / "changed:" lines
     {
-        const QJsonValue id = msg.value(QStringLiteral("id"));
-        const QString method = msg.value(QStringLiteral("method")).toString();
-        if (id.isUndefined()) return;  // a notification (initialized, cancelled ...): nothing to answer
-        auto reply = [&](const QJsonObject& result) { send({{"jsonrpc", "2.0"}, {"id", id}, {"result", result}}); };
-        if (method == u"initialize") {
-            const QJsonObject params = msg.value(QStringLiteral("params")).toObject();
-            m_client = params.value(QStringLiteral("clientInfo")).toObject().value(QStringLiteral("name")).toString();
-            QString version = params.value(QStringLiteral("protocolVersion")).toString();
-            if (version.isEmpty() || version > QLatin1String(kProtocol)) version = QString::fromLatin1(kProtocol);
-            reply({{"protocolVersion", version},
-                   {"capabilities", QJsonObject{{"tools", QJsonObject{{"listChanged", false}}},
-                                                {"resources", QJsonObject{{"listChanged", false}, {"subscribe", false}}}}},
-                   {"serverInfo", QJsonObject{{"name", "sophicfire"}, {"title", "Sophicfire"}, {"version", QCoreApplication::applicationVersion()}}},
-                   {"instructions",
+        QStringList out;
+        for (qsizetype i = 0; i < lines.size();) {
+            qsizetype indent = 0;  // a call inside a batch or a plan is written two spaces in
+            while (indent < lines[i].size() && lines[i][indent] == u' ') ++indent;
+            const QStringView body = QStringView(lines[i]).mid(indent);
+            const QString word = (body.startsWith(u"new: id ") ? QStringLiteral("new: id ") : body.startsWith(u"changed: id ") ? QStringLiteral("changed: id ") : QString());
+            if (word.isEmpty()) {
+                out << lines[i++];
+                continue;
+            }
+            const QString start = QString(indent, u' ') + word;
+            QStringList run;
+            qsizetype j = i;
+            for (; j < lines.size() && lines[j].startsWith(start); ++j) run << lines[j].mid(indent);
+            if (run.size() > kManyRows) {
+                const QStringList grouped = alikeObjectLines(run);
+                if (grouped.size() < run.size()) {
+                    out << QString(indent, u' ')
+                               + QStringLiteral("(%1 %2 objects: the alike ones (same kind, name and layer) are one line, with their ids; get_object ids=[..] gives any of them)")
+                                     .arg(run.size()).arg(word.startsWith(u'n') ? QStringLiteral("new") : QStringLiteral("changed"));
+                    changed = true;
+                }
+                for (const QString& g : grouped) out << QString(indent, u' ') + g;
+            } else {
+                out << lines.mid(i, j - i);
+            }
+            i = j;
+        }
+        lines = out;
+    }
+    // 2. a long list of ids
+    static const QRegularExpression idList(QStringLiteral("^(new object ids|removed object ids): \\[ ([-\\d, ]+) \\]$"));
+    for (QString& line : lines) {
+        const auto m = idList.match(line);
+        if (!m.hasMatch()) continue;
+        QList<qint64> ids;
+        for (const QString& t : m.captured(2).split(QLatin1Char(','), Qt::SkipEmptyParts)) ids << t.trimmed().toLongLong();
+        if (ids.size() <= kManyRows) continue;
+        line = QStringLiteral("%1: %2 (%3 ids)").arg(m.captured(1), idRanges(ids)).arg(ids.size());
+        changed = true;
+    }
+    // 3. get_scene: the alike objects as one row
+    if (tool == u"get_scene" && !all && !args.contains(QStringLiteral("layer")) && !args.contains(QStringLiteral("name"))) {
+        const qsizetype head = lines.indexOf(QStringLiteral("objects (one a line):"));
+        qsizetype end = head + 1;
+        QList<QJsonObject> rows;
+        while (head >= 0 && end < lines.size() && lines[end].startsWith(QStringLiteral("{\"id\":"))) {
+            rows << QJsonDocument::fromJson(lines[end].toUtf8()).object();
+            ++end;
+        }
+        if (rows.size() > kManyObjects) {
+            int groups = 0;
+            const QStringList grouped = alikeSceneRows(rows, &groups);
+            if (groups > 0) {
+                QStringList out = lines.mid(0, head);
+                out << QStringLiteral("objects (%1; the alike ones, same kind, layer and name, are one row: ids as ranges, count, min and max the box round them "
+                                      "all, each_size or sizes_from / sizes_to; get_scene all=true lists every object, layer= or name= only those, each on "
+                                      "its own row):")
+                           .arg(rows.size());
+                out << grouped << lines.mid(end);
+                lines = out;
+                changed = true;
+            }
+        }
+    }
+    // 4. check on the whole model: the passing rows left out; "not checked" lines that say the same as one
+    if (tool == u"check" && !all && !args.contains(QStringLiteral("ids")) && !args.contains(QStringLiteral("id"))) {
+        const qsizetype head = lines.indexOf(QStringLiteral("results (one a line):"));
+        qsizetype end = head + 1;
+        while (head >= 0 && end < lines.size() && lines[end].startsWith(u'{')) ++end;
+        if (head >= 0 && end - head - 1 > kManyRows) {
+            QStringList kept;
+            int passed = 0;
+            for (qsizetype i = head + 1; i < end; ++i) {
+                if (QJsonDocument::fromJson(lines[i].toUtf8()).object().value(QStringLiteral("pass")).toBool()) ++passed;
+                else kept << lines[i];
+            }
+            if (passed > 0) {
+                QStringList out = lines.mid(0, head);
+                out << QStringLiteral("results (the rows that did not pass; the %1 that passed are left out of a check of the whole model: check ids=[..] "
+                                      "gives an object's numbers, all=true every row):")
+                           .arg(passed);
+                if (kept.isEmpty()) out << QStringLiteral("(none)");
+                out << kept << lines.mid(end);
+                lines = out;
+                changed = true;
+            }
+        }
+        static const QRegularExpression skipped(QStringLiteral("^- object (\\d+) (.*)$"));
+        QStringList out;
+        for (qsizetype i = 0; i < lines.size();) {
+            const auto m = skipped.match(lines[i]);
+            if (!m.hasMatch()) {
+                out << lines[i++];
+                continue;
+            }
+            QList<qint64> ids{m.captured(1).toLongLong()};
+            qsizetype j = i + 1;
+            for (; j < lines.size(); ++j) {
+                const auto n = skipped.match(lines[j]);
+                if (!n.hasMatch() || n.captured(2) != m.captured(2)) break;
+                ids << n.captured(1).toLongLong();
+            }
+            if (ids.size() > 3) {
+                out << QStringLiteral("- objects %1 (%2 of them), each %3").arg(idRanges(ids)).arg(ids.size()).arg(m.captured(2));
+                changed = true;
+            } else {
+                out << lines.mid(i, j - i);
+            }
+            i = j;
+        }
+        lines = out;
+    }
+    QString fitted = changed ? lines.join(QLatin1Char('\n')) : text;
+    // 5. the net
+    const qsizetype cap = all ? 4 * kAnswerCap : kAnswerCap;
+    if (fitted.size() > cap) {
+        qsizetype k = fitted.lastIndexOf(QLatin1Char('\n'), cap);
+        if (k < cap / 2) k = cap;
+        const qsizetype whole = fitted.size();
+        fitted = fitted.left(k) + QStringLiteral("\n(This answer is cut here: %1 of its %2 characters are shown, so that it fits an AI client's context. Ask for less at "
+                                                 "a time: fewer ids, a filter (layer=, name=, query=), a limit, one part or one op.)")
+                                      .arg(k).arg(whole);
+    }
+    return fitted;
+}
+
+// A tool call's answer as it goes back to the client.
+QJsonObject fitForClient(const QString& tool, const QJsonObject& args, QJsonObject result)
+{
+    if (fullAnswers()) return result;
+    QJsonArray content = result.value(QStringLiteral("content")).toArray();
+    bool changed = false;
+    for (qsizetype i = 0; i < content.size(); ++i) {
+        QJsonObject c = content[i].toObject();
+        if (c.value(QStringLiteral("type")).toString() != u"text") continue;
+        const QString was = c.value(QStringLiteral("text")).toString();
+        if (was.size() < 2000) continue;
+        const QString now = fitText(tool, args, was);
+        if (now == was) continue;
+        c["text"] = now;
+        content[i] = c;
+        changed = true;
+    }
+    if (changed) result["content"] = content;
+    return result;
+}
+
+// What initialize gives as the server's instructions; get_guide topic=start gives the same text (clients cut it short).
+QString serverInstructions()
+{
+    return
                     QStringLiteral("Sophicfire is a NURBS modeler like Rhino. Commands follow Rhino's names and are run as typed on the command line "
                                    "(run_command), units are the model's (get_state). Look before and after changing things (get_scene, "
                                    "screenshot). The user sees every step in Sophicfire, marked [AI], and can undo it. What you may do is set by "
@@ -2138,6 +2883,17 @@ public:
                             "\n\nLook first: before changing an object, look at it: get_scene gives every object's size, "
                             "get_object its details (closed, volume ...), list_faces and list_edges a solid's faces and edges by index "
                             "(type, where, neighbours, tangent, fillets), each with a lasting name (top, hole1.wall, side.north|top). Names survive edits; indices don't."
+                            // 2026-12-23 (docs/commands/mcp_tool_list.md): a client may cut this text short (the Claude
+                            // desktop app's Code tab at 4096 characters of 44 143, measured), so what comes first has to
+                            // stand alone: which tool for what, and where the rest is read. Kept within the first 2000.
+                            "\n\nWhich tool (this text is long and some clients show only its start: get_guide topic=start gives all of it):\n"
+                            "- a command by its name: run_command (describe_command NAME: its steps and options; find_commands: names by plain words);\n"
+                            "- a usual feature on a part, parts put in place, a building, a SubD form: intent (describe_tool name=intent op=NAME);\n"
+                            "- calls that belong together: plan or batch, all or nothing, one undo step; a result with requirements (sizes, gaps, walls, "
+                            "continuity): check before handing in;\n"
+                            "- parametric work: nodes; geometry worked out by code: run_code; from a reference image or a vague brief: get_guide topic=logic first;\n"
+                            "- before a task of a kind: get_guide (no topic: the topics). tools/list keeps long descriptions short: describe_tool NAME gives "
+                            "a tool in full with an example call, describe_tool name=NAME arg=ARG one argument."
                             "\n\nUsing commands:\n"
                             "- Numbers are in the model's units (get_state 'units', usually millimeters). Z is up; the Top view looks down "
                             "on the XY plane. Points are typed x,y,z with no spaces ('10,0,5'); 'x,y' alone is on the construction plane "
@@ -2255,7 +3011,43 @@ public:
                         + QString::fromLatin1(kBatch71Instructions)  // card 71G
                         + QString::fromUtf8(kLiveInstructions)  // card 62F
                         + QString::fromLatin1(dnmcp::logic::kInstructions)  // cards 35L-0 / 35L-A
-                        + QString::fromLatin1(dnmcp::code::kInstructions)}});  // card 37F
+                        + QString::fromLatin1(dnmcp::code::kInstructions);
+}
+
+// 2026-12-24: with the compact tool set, the instructions are their lead alone (which tool for what, written on
+// 2026-12-23 to stand by itself) and where the rest is read; the whole text is 45 000 characters.
+QString compactInstructions()
+{
+    const QString all = serverInstructions();
+    const QString mark = QStringLiteral("describe_tool name=NAME arg=ARG one argument.");
+    const qsizetype at = all.indexOf(mark);
+    return (at > 0 ? all.left(at + mark.size()) : cutAtSentence(all, 2000)) +
+           QStringLiteral("\n\nThis Sophicfire lists a compact tool set: the tools used most. Every other tool (plan, nodes, render_window, "
+                          "reference_image, list_vertices, set_history_value ...) is called through use_tool name=TOOL arguments={...}; "
+                          "use_tool's description names them, describe_tool name=TOOL gives one's arguments. The rest of this text (points and "
+                          "options, picking faces and edges, plans, checks, nodes, the modeling logic): get_guide topic=start.");
+}
+
+class Bridge {
+public:
+    explicit Bridge(QString path) : m_path(std::move(path)) {}
+
+    void handle(const QJsonObject& msg)
+    {
+        const QJsonValue id = msg.value(QStringLiteral("id"));
+        const QString method = msg.value(QStringLiteral("method")).toString();
+        if (id.isUndefined()) return;  // a notification (initialized, cancelled ...): nothing to answer
+        auto reply = [&](const QJsonObject& result) { send({{"jsonrpc", "2.0"}, {"id", id}, {"result", result}}); };
+        if (method == u"initialize") {
+            const QJsonObject params = msg.value(QStringLiteral("params")).toObject();
+            m_client = params.value(QStringLiteral("clientInfo")).toObject().value(QStringLiteral("name")).toString();
+            QString version = params.value(QStringLiteral("protocolVersion")).toString();
+            if (version.isEmpty() || version > QLatin1String(kProtocol)) version = QString::fromLatin1(kProtocol);
+            reply({{"protocolVersion", version},
+                   {"capabilities", QJsonObject{{"tools", QJsonObject{{"listChanged", false}}},
+                                                {"resources", QJsonObject{{"listChanged", false}, {"subscribe", false}}}}},
+                   {"serverInfo", QJsonObject{{"name", "sophicfire"}, {"title", "Sophicfire"}, {"version", QCoreApplication::applicationVersion()}}},
+                   {"instructions", compactTools() ? compactInstructions() : serverInstructions()}});
             return;
         }
         if (method == u"ping") return reply({});
@@ -2287,16 +3079,50 @@ public:
         }
         // Card NODEAI (docs/commands/nodes_for_ai.md): the nodes tool slim; its full definition is describe_tool's and
         // what arguments are checked against.
-        if (method == u"tools/list") return reply({{"tools", dnmcp::nodesops::withSlimNodesTool(allTools())}});
+        // full=true (no client sends it; the tests and a curious reader do): the definitions in full, as calls are checked.
+        if (method == u"tools/list")
+            {
+                const bool full = msg.value(QStringLiteral("params")).toObject().value(QStringLiteral("full")).toBool();
+                const QJsonArray listed = full ? allTools() : listedTools(allTools());
+                return reply({{"tools", !full && compactTools() ? compactToolList(listed) : listed}});  // 2026-12-24: the compact set
+            }
         if (method == u"tools/call") {
             const QJsonObject params = msg.value(QStringLiteral("params")).toObject();
-            const QString tool = params.value(QStringLiteral("name")).toString();
-            reply(checkedCall(tool, params.value(QStringLiteral("arguments")).toObject()));  // 59G guesses, 32A unknown, 60C types and revision
+            QString tool = params.value(QStringLiteral("name")).toString();
+            QJsonObject given = params.value(QStringLiteral("arguments")).toObject();
+            if (QString why; !unwrapUseTool(tool, given, why)) return reply(textResult(why, true));  // 2026-12-24: the compact set's use_tool
+            // 2026-12-24 (docs/commands/feedback_0_4_0.md): a client that gave a progress token is sent
+            // notifications/progress while the call takes long (noteProgress).
+            m_progressToken = params.value(QStringLiteral("_meta")).toObject().value(QStringLiteral("progressToken"));
+            m_callTimer.start();
+            m_progressLastMs = 0;
+            m_progressLast = 0;
+            m_progressText.clear();
+            const QJsonObject result = fitForClient(tool, given, checkedCall(tool, given));  // 59G guesses, 32A unknown, 60C types and revision; 2026-12-23: made to fit
+            m_progressToken = QJsonValue(QJsonValue::Undefined);
+            reply(result);
             return;
         }
         send({{"jsonrpc", "2.0"}, {"id", id}, {"error", QJsonObject{{"code", -32601}, {"message", QStringLiteral("Unknown method %1").arg(method)}}}});
     }
 
+    // 2026-12-23, `--mcp --headless`: what to do when the Sophicfire this bridge started is no longer there. `revive`
+    // says why it ended and starts a new one (empty when it is still running).
+    void setRevive(std::function<QString()> revive) { m_revive = std::move(revive); }
+    // Nobody is left to read this bridge's answers: its AI client has gone (set while waiting for the window).
+    bool clientGone() const { return m_clientGone; }
+    // Whether the other end of standard output is gone: a pipe with no reader (the AI client quit or was killed). A
+    // file or a terminal never is. Standard input at its end is no sign of it: a script may write its requests, close,
+    // and still read the answers.
+    static bool nobodyReads()
+    {
+#ifdef Q_OS_WIN
+        return false;  // not looked at on Windows yet: there the wait for the window's answer runs out first
+#else
+        struct pollfd out = {1, POLLOUT, 0};
+        return ::poll(&out, 1, 0) > 0 && (out.revents & (POLLERR | POLLHUP | POLLNVAL)) != 0;
+#endif
+    }
     // Card 37F: the window's own tools for run_code (mcpToolsInProcess): requests go to `direct`, as a plan's calls do.
     void setDirect(std::function<QJsonObject(const QJsonObject&)> direct)
     {
@@ -2347,62 +3173,194 @@ public:
                 if (auto refused = staleRevision(tool, want.toInteger())) return withNote(*refused, guessed);
         }
         m_seenRevision = -1;
+        m_gaveUp.clear();
+        m_writeNote.clear();
+        m_memoryNote.clear();
+        QElapsedTimer took;
+        took.start();
         QJsonObject r = call(tool, args);
+        const qint64 tookMs = took.elapsed();
+        if (!m_memoryNote.isEmpty()) {  // 2026-12-25: said after the tool's own answer
+            QJsonArray c = r.value(QStringLiteral("content")).toArray();
+            c.append(QJsonObject{{"type", "text"}, {"text", std::exchange(m_memoryNote, QString())}});
+            r["content"] = c;
+        }
+        if (!m_writeNote.isEmpty()) {  // 2026-12-24: said after the tool's own answer
+            QJsonArray c = r.value(QStringLiteral("content")).toArray();
+            c.append(QJsonObject{{"type", "text"}, {"text", QStringLiteral("(%1)").arg(std::exchange(m_writeNote, QString()))}});
+            r["content"] = c;
+        }
+        // 2026-12-23: a request of this call was given up on (the window still working after the wait): that is the
+        // call's answer, whatever the tool made of the requests after it (send_input went on to compare the scene
+        // and said "none new" of a remesh still running).
+        if (!m_gaveUp.isEmpty()) return withNote(textResult(std::exchange(m_gaveUp, {}), true), guessed);
+        r = withTime(r, tookMs);
         const bool reading = revisionReadingTools().contains(tool), changing = revisionCheckedTools().contains(tool);
-        if (m_seenRevision >= 0 && ((reading && !r.value(QStringLiteral("isError")).toBool()) || changing)) r = withRevision(r, m_seenRevision, reading);
+        // 2026-12-23: check's first line is its verdict ("PASS: ..." / "FAIL: ..."), so its revision goes last, as for a
+        // changing tool (it had "revision: N" first, and the verdict second).
+        if (m_seenRevision >= 0 && ((reading && !r.value(QStringLiteral("isError")).toBool()) || changing))
+            r = withRevision(r, m_seenRevision, reading && tool != u"check");
         return withNote(r, guessed);
     }
 
 private:
     std::function<QJsonObject(const QJsonObject&)> m_direct;  // card 37F
+    QString m_writeNote;  // 2026-12-24: the window's write_note of this call
+    QString m_memoryNote;  // 2026-12-25: the window's memory_note of this call
+    // 2026-12-24: progress for a client that gave a token with its tools/call (MCP notifications/progress): what the
+    // window says its work is at, or that it is still working, with the seconds so far; at most one every `everyMs`.
+    QJsonValue m_progressToken{QJsonValue::Undefined};
+    QElapsedTimer m_callTimer;
+    qint64 m_progressLastMs = 0;
+    double m_progressLast = 0;
+    QString m_progressText;
+    bool wantsProgress() const { return !m_direct && (m_progressToken.isString() || m_progressToken.isDouble()); }
+    void noteProgress(qint64 everyMs)
+    {
+        if (!wantsProgress()) return;
+        const qint64 ms = m_callTimer.elapsed();
+        if (ms - m_progressLastMs < everyMs) return;
+        m_progressLastMs = ms;
+        const double value = std::max(double(ms) / 1000.0, m_progressLast + 0.001);  // always more than the one before
+        m_progressLast = value;
+        send({{"jsonrpc", "2.0"},
+              {"method", "notifications/progress"},
+              {"params", QJsonObject{{"progressToken", m_progressToken},
+                                     {"progress", value},
+                                     {"message", QStringLiteral("%1 (%2 s so far)").arg(m_progressText.isEmpty() ? QStringLiteral("Sophicfire is working on it") : m_progressText).arg(ms / 1000)}}}});
+    }
+    std::function<QString()> m_revive;  // 2026-12-23: headless: why the Sophicfire ended, and a new one started
+    bool m_clientGone = false;
     QString m_path, m_client;
     QLocalSocket m_socket;
     QByteArray m_pending;
+    qint64 m_seq = 0;  // 2026-12-23: the number of the last request sent (ask)
+    QString m_gaveUp;  // 2026-12-23: why a request of the tool call under way was given up on; its later requests are not sent
     // Card 39M2a: what was on screen when the command still waiting began (its picks and clicks came in later calls), so
     // the call that ends it tells what the whole command changed on screen.
     QJsonObject m_lookAtStart;
 
     // One request to the window; its answer, or {"ok": false, "error": why}.
-    QJsonObject ask(QJsonObject req, int waitMs = 600000)
+    // How long one request waits for its answer: 600 s; DNURBS_MCP_WAIT_MS sets another (tests of what happens after
+    // the wait ran out, without waiting ten minutes).
+    static int defaultWaitMs()
+    {
+        static const int ms = [] {
+            bool ok = false;
+            const int v = qEnvironmentVariableIntValue("DNURBS_MCP_WAIT_MS", &ok);
+            return ok && v >= 100 ? v : 600000;
+        }();
+        return ms;
+    }
+    QJsonObject ask(QJsonObject req, int waitMs = defaultWaitMs())
     {
         if (m_direct) {  // card 37F: answered in this process (run_code's dn.intent ...)
             req["via"] = "mcp";
             return seen(m_direct(req));
         }
+        if (!m_gaveUp.isEmpty()) return {{"ok", false}, {"still_running", true}, {"error", m_gaveUp}};  // not sent: each would wait as long again
+        if (m_clientGone) return {{"ok", false}, {"error", QStringLiteral("The AI client has gone.")}};
         if (m_socket.state() != QLocalSocket::ConnectedState) {
             m_socket.abort();
             m_socket.connectToServer(m_path);
-            if (!m_socket.waitForConnected(1500))
+            if (!m_socket.waitForConnected(1500)) {
+                if (const QString ended = m_revive ? m_revive() : QString(); !ended.isEmpty()) {
+                    m_gaveUp = ended;  // the tool call's whole answer
+                    return {{"ok", false}, {"error", ended}};
+                }
                 return {{"ok", false},
                         {"error", QStringLiteral("Sophicfire is not reachable: it is not running, or Tools > Allow AI Control is off in it. Ask the user to "
                                                  "open Sophicfire and turn on Tools > Allow AI Control.")}};
+            }
         }
         req["via"] = "mcp";
         req["client"] = m_client;
+        if (wantsProgress()) req["want_progress"] = true;  // 2026-12-24: the window says what long work is at
         req["bridge_tools"] = 39;  // batch 39 (storyboard ...): a window tells an older bridge, still connected, by its absence
+        // 2026-12-23: every request numbered and its answer told by the number. Before, answers were paired with
+        // requests by their order alone: a command that took longer than the wait (QuadRemesh on 414,000 faces: 664 s)
+        // was given up on, its answer came later and was read as the answer to the next request, and every answer
+        // after it was the one before's (shifted or empty answers, "objects removed"), until the client was started
+        // again.
+        const qint64 seq = ++m_seq;
+        req["seq"] = seq;
         m_socket.write(QJsonDocument(req).toJson(QJsonDocument::Compact) + '\n');
         m_socket.flush();
         QElapsedTimer t;
         t.start();
-        while (!m_pending.contains('\n')) {
-            if (!m_socket.waitForReadyRead(int(std::max<qint64>(1, waitMs - t.elapsed())))) {
-                if (m_socket.state() != QLocalSocket::ConnectedState)
-                    return {{"ok", false}, {"error", QStringLiteral("Sophicfire closed the connection (AI control turned off, or Sophicfire quit).")}};
-                if (t.elapsed() >= waitMs) return {{"ok", false}, {"error", QStringLiteral("Sophicfire did not answer in time.")}};
+        for (;;) {
+            while (!m_pending.contains('\n')) {
+                // In slices of a second: between them a look at whether anybody still reads the answers.
+                if (!m_socket.waitForReadyRead(int(std::clamp<qint64>(waitMs - t.elapsed(), 1, 1000)))) {
+                    if (m_socket.state() != QLocalSocket::ConnectedState) {
+                        m_pending.clear();
+                        // Headless: the Sophicfire this bridge started ended (stopped for its memory, or it crashed).
+                        if (const QString ended = m_revive ? m_revive() : QString(); !ended.isEmpty()) {
+                            m_socket.abort();
+                            m_gaveUp = ended;
+                            return {{"ok", false}, {"error", ended}};
+                        }
+                        return {{"ok", false}, {"error", QStringLiteral("Sophicfire closed the connection (AI control turned off, or Sophicfire quit).")}};
+                    }
+                    // 2026-12-23: the AI client quit or was killed while this waited: nobody will read the answer. The
+                    // wait ends here (before, it went on for up to ten minutes, and with it a headless Sophicfire at
+                    // full CPU); the bridge then ends and takes its headless Sophicfire with it.
+                    if (nobodyReads()) {
+                        m_socket.abort();
+                        m_pending.clear();
+                        m_clientGone = true;
+                        logLine(QStringLiteral("the AI client has gone while Sophicfire was still working: no more waiting"));
+                        return {{"ok", false}, {"error", QStringLiteral("The AI client has gone.")}};
+                    }
+                    if (t.elapsed() >= waitMs) {
+                        // Given up on: the connection is let go with it, so its answer, when it comes, goes nowhere
+                        // (a window older than the numbers would otherwise still shift the answers). The command
+                        // itself goes on in Sophicfire; the next request connects again and waits for it to finish.
+                        m_socket.abort();
+                        m_pending.clear();
+                        m_gaveUp = QStringLiteral("Sophicfire has not answered after %1 s: it is still working on this (it was not cancelled, and "
+                                                         "what it makes will be in the model when it finishes). The next call waits until it is done, "
+                                                         "or, for a command that shows its progress, is answered meanwhile: get_state then has "
+                                                         "'computing' (what, percent, seconds so far) until it is done, and send_input key=Escape "
+                                                         "stops it. Do not run it again.")
+                                       .arg(waitMs >= 1000 ? QString::number(waitMs / 1000) : QString::number(waitMs / 1000.0));
+                        return {{"ok", false}, {"still_running", true}, {"error", m_gaveUp}};
+                    }
+                    noteProgress(5000);  // 2026-12-24: every 5 s of waiting, to a client that asked
+                    continue;
+                }
+                m_pending += m_socket.readAll();
+            }
+            const qsizetype end = m_pending.indexOf('\n');
+            const QByteArray line = m_pending.left(end);
+            m_pending.remove(0, end + 1);
+            const QJsonDocument doc = QJsonDocument::fromJson(line);
+            if (!doc.isObject()) return QJsonObject{{"ok", false}, {"error", QStringLiteral("Sophicfire answered something unreadable.")}};
+            // An answer with another request's number is a late one: dropped, and the wait goes on. (A window older
+            // than the numbers gives none back: taken as it comes, as before.)
+            const QJsonValue got = doc.object().value(QStringLiteral("seq"));
+            if (got.isDouble() && got.toInteger() != seq) continue;
+            // 2026-12-24: a line saying what the work is at (ControlServer::progress), not the answer: passed on.
+            if (doc.object().contains(QStringLiteral("progress")) && !doc.object().contains(QStringLiteral("ok"))) {
+                const QJsonObject pr = doc.object().value(QStringLiteral("progress")).toObject();
+                m_progressText = pr.value(QStringLiteral("what")).toString();
+                if (const double f = pr.value(QStringLiteral("fraction")).toDouble(); f > 0 && f < 1) m_progressText += QStringLiteral(", %1%").arg(qRound(f * 100));
+                noteProgress(1000);
                 continue;
             }
-            m_pending += m_socket.readAll();
+            QJsonObject r = doc.object();
+            r.remove(QStringLiteral("seq"));
+            return seen(r);
         }
-        const qsizetype end = m_pending.indexOf('\n');
-        const QByteArray line = m_pending.left(end);
-        m_pending.remove(0, end + 1);
-        const QJsonDocument doc = QJsonDocument::fromJson(line);
-        return doc.isObject() ? seen(doc.object()) : QJsonObject{{"ok", false}, {"error", QStringLiteral("Sophicfire answered something unreadable.")}};
     }
     // Card 60C: the revision the window's answer says, kept for the call's own answer.
     QJsonObject seen(QJsonObject r)
     {
         if (r.value(QStringLiteral("revision")).isDouble()) m_seenRevision = r.value(QStringLiteral("revision")).toInteger();
+        // 2026-12-24: what a question about writing a file came to (the user allowed the folder for the session).
+        if (const QString n = r.value(QStringLiteral("write_note")).toString(); !n.isEmpty()) m_writeNote = n;
+        // 2026-12-25: a headless Sophicfire near its memory limit asked the work under way to stop (MainWindowHeadless.cpp).
+        if (const QString n = r.value(QStringLiteral("memory_note")).toString(); !n.isEmpty()) m_memoryNote = n;
         return r;
     }
 
@@ -2576,7 +3534,8 @@ private:
             << QStringLiteral("prompt: %1").arg(state.value(QStringLiteral("prompt")).toString())
             << QStringLiteral("new object ids: %1").arg(pretty(made).simplified())
             << QStringLiteral("removed object ids: %1").arg(pretty(gone).simplified());
-        if (!running.isEmpty()) out << QStringLiteral("(The command is waiting for input: continue with send_input, or send_input key=Escape to stop it.)");
+        if (state.contains(QStringLiteral("computing"))) out << QStringLiteral("(The command is computing, not waiting for input: get_state shows 'computing' until it is done; send_input key=Escape stops it.)");
+        else if (!running.isEmpty()) out << QStringLiteral("(The command is waiting for input: continue with send_input, or send_input key=Escape to stop it.)");
         if (!added.isEmpty()) out << QString() << QStringLiteral("history:") << added;
         // Card 42D (42C's C10): a command that failed (or was cancelled) and changed nothing is an error to the client too,
         // not only in its words: a client that reads isError alone took a failed Boolean for done.
@@ -3232,7 +4191,9 @@ private:
                 if (!o.contains(QStringLiteral("revision"))) o["revision"] = revision;
                 text = QString::fromUtf8(QJsonDocument(o).toJson(text.contains(QLatin1Char('\n')) ? QJsonDocument::Indented : QJsonDocument::Compact)).trimmed();
             } else if (first) {
-                text = QStringLiteral("revision: %1\n").arg(revision) + text;
+                // (Not a second time: get_object's and get_scene's own text starts with the line already.)
+                const QString line = QStringLiteral("revision: %1\n").arg(revision);
+                if (!text.startsWith(line)) text = line + text;
             } else {
                 text += QStringLiteral("%1revision: %2").arg(text.endsWith(QLatin1Char('\n')) ? QString() : QStringLiteral("\n")).arg(revision);
             }
@@ -3453,11 +4414,12 @@ private:
             if (!dn::intentOp(op.toStdString()))
                 return textResult((op.isEmpty() ? QStringLiteral("error: intent needs op=, one of %1") : QStringLiteral("error: intent has no op '%2'; op= is one of %1"))
                                           .arg(allIntentOps().join(QStringLiteral(", ")), op)
-                                      + QStringLiteral(" (describe_tool intent shows each with an example). Nothing was done."), true);
+                                      + QStringLiteral(" (describe_tool intent lists them; describe_tool name=intent op=NAME shows one with an example). Nothing was done."), true);
             if (auto r = intentCall(name, a)) return *r;  // batch 33A
         }
         if (name == u"check") {  // batch 31B: the window checks (read only)
             QJsonObject req = a;
+            req.remove(QStringLiteral("all"));  // 2026-12-23: the bridge's own (every row of a whole-model check: fitText)
             req["cmd"] = QStringLiteral("check");
             // Card 47F: the tracery check (its construction's relations), answered here and taken out of the rest
             QString traceryText;
@@ -3537,6 +4499,8 @@ private:
         }
         if (auto r = dnmcp::logic::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;  // cards 35L-0 / 35L-A
         if (auto r = dnmcp::mesh::call([this](const QString& t, const QJsonObject& x) { return call(t, x); }, name, a)) return *r;  // card 39N
+        if (auto r = dnmcp::sculpt::call([this](const QString& t, const QJsonObject& x) { return call(t, x); }, [this](const QJsonObject& q) { return ask(q); }, name, a))
+            return *r;  // card SCULPT-AI-A
         if (auto r = dnmcp::storyboard::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;  // card 39X2
         if (auto r = dnmcp::diagram::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;     // card 41C
         if (auto r = dnmcp::schedule::call([this](const QJsonObject& q) { return ask(q); }, name, a)) return *r;    // card 51B
@@ -3612,8 +4576,24 @@ private:
             return textResult(rowsText(r, key));
         };
         if (name == u"get_scene") {
-            const QJsonObject r = ask({{"cmd", "scene"}});
+            QJsonObject r = ask({{"cmd", "scene"}});
             if (!r.value(QStringLiteral("ok")).toBool()) return textResult(errorOf(r), true);
+            // 2026-12-23: only a layer's objects, or those of a name (in a big model the alike ones are one row: fitText).
+            if (const QString layer = a.value(QStringLiteral("layer")).toString().trimmed(), named = a.value(QStringLiteral("name")).toString().trimmed();
+                !layer.isEmpty() || !named.isEmpty()) {
+                QJsonArray kept;
+                const QJsonArray every = r.value(QStringLiteral("objects")).toArray();
+                for (const auto& v : every) {
+                    const QJsonObject o = v.toObject();
+                    if (!layer.isEmpty() && o.value(QStringLiteral("layer")).toString().compare(layer, Qt::CaseInsensitive) != 0
+                        && o.value(QStringLiteral("layer_path")).toString().compare(layer, Qt::CaseInsensitive) != 0)
+                        continue;
+                    if (!named.isEmpty() && !o.value(QStringLiteral("name")).toString().contains(named, Qt::CaseInsensitive)) continue;
+                    kept.append(o);
+                }
+                r["objects"] = kept;
+                r["shown"] = QStringLiteral("%1 of the model's %2 objects").arg(kept.size()).arg(every.size());
+            }
             QString text = rowsText(r, QStringLiteral("objects"));
             // Card 39I (docs/commands/callout.md): the user's callouts still open.
             const QJsonObject c = ask({{"cmd", "callouts"}, {"op", "list"}});
@@ -3687,6 +4667,12 @@ private:
             QJsonObject req{{"cmd", "screenshot"}};
             if (a.contains(QStringLiteral("view"))) req["view"] = a.value(QStringLiteral("view"));
             if (a.contains(QStringLiteral("display"))) req["display"] = a.value(QStringLiteral("display"));  // card 37E
+            // 2026-12-24: a size asked (the viewport drawn again off the screen); max_width goes along for a headless
+            // Sophicfire, whose viewport has no size of its own worth keeping.
+            const bool sized = a.value(QStringLiteral("width")).toInt(0) > 0 || a.value(QStringLiteral("height")).toInt(0) > 0;
+            for (const char* k : {"width", "height", "max_width"})
+                if (a.contains(QLatin1String(k))) req[QLatin1String(k)] = a.value(QLatin1String(k));
+            if (sized && !a.contains(QStringLiteral("view"))) req["view"] = QStringLiteral("Perspective");
             if (a.contains(QStringLiteral("from"))) {  // card 59G: from a side, framed
                 QJsonObject cam = lookFrom(a.value(QStringLiteral("view")).toString(QStringLiteral("Perspective")), a.value(QStringLiteral("from")).toString());
                 if (cam.contains(QStringLiteral("error"))) return textResult(cam.value(QStringLiteral("error")).toString(), true);
@@ -3730,7 +4716,8 @@ private:
                     }
                 }
             }
-            return imageResult(r.value(QStringLiteral("png")).toString(), a.value(QStringLiteral("max_width")).toInt(1400), composed + r.value(QStringLiteral("note")).toString());
+            return imageResult(r.value(QStringLiteral("png")).toString(), a.value(QStringLiteral("max_width")).toInt(sized ? 0 : 1400),
+                               composed + r.value(QStringLiteral("note")).toString());
         }
         if (name == u"find_commands") {
             QJsonObject r = simple({{"cmd", "commands"}, {"query", a.value(QStringLiteral("query"))}, {"limit", a.value(QStringLiteral("limit")).toInt(20)}});
@@ -3817,6 +4804,20 @@ private:
                 content.replace(0, c0);
                 r["content"] = content;
             }
+            // 2026-12-23: every hint put first ends with its own "Commands:" line, so an answer with two of them had the
+            // line twice and the second hint read as part of the command list ("panelize the facade": the buildings'
+            // hint, "Commands:", then the intent that does it). One stays: the one before the commands.
+            if (!r.value(QStringLiteral("isError")).toBool()) {
+                QJsonArray content = r.value(QStringLiteral("content")).toArray();
+                QJsonObject c0 = content.at(0).toObject();
+                const QString text = c0.value(QStringLiteral("text")).toString(), line = QStringLiteral("\nCommands:\n");
+                const qsizetype last = text.lastIndexOf(line);
+                if (last > 0 && text.left(last).contains(line)) {
+                    c0["text"] = text.left(last).replace(line, QStringLiteral("\n")) + text.mid(last);
+                    content.replace(0, c0);
+                    r["content"] = content;
+                }
+            }
             return r;
         }
         if (name == u"get_guide") {
@@ -3825,6 +4826,9 @@ private:
             if (!r.value(QStringLiteral("ok")).toBool()) return textResult(errorOf(r), true);
             const QString topic = a.value(QStringLiteral("topic")).toString().trimmed();
             if (topic.isEmpty()) return textResult(QString::fromStdString(dn::guideTopicList()));
+            // 2026-12-23: the server's instructions in full, for a client that showed only their start.
+            if (topic.compare(QStringLiteral("start"), Qt::CaseInsensitive) == 0 || topic.compare(QStringLiteral("instructions"), Qt::CaseInsensitive) == 0)
+                return textResult(serverInstructions());
             if (const auto text = dn::guideText(topic.toStdString())) return textResult(QString::fromStdString(*text));  // 35L: also topic/section
             // Card 58G (item 29): "sketch" is the Sketch objects (SketchWall, SketchRoof, push / pull), whose method is in
             // architecture, not the p5-style sketches the word count found (creative); that topic is named too.
@@ -3869,6 +4873,28 @@ private:
                 }
                 return textResult(lines.join(QLatin1Char('\n')));
             }
+            if (const QString arg = a.value(QStringLiteral("arg")).toString().trimmed(); !arg.isEmpty()) {
+                // 2026-12-23: one argument in full (tools/list shortens the long ones and points here).
+                const auto d = describeTool(n);
+                if (!d) return textResult(QStringLiteral("No tool named %1. describe_tool with no name lists them.").arg(n), true);
+                QStringList names;
+                for (const auto& v : d->value(QStringLiteral("arguments")).toArray()) {
+                    const QJsonObject one = v.toObject();
+                    names << one.value(QStringLiteral("name")).toString();
+                    if (names.last().compare(arg, Qt::CaseInsensitive) != 0) continue;
+                    QJsonObject out{{"tool", d->value(QStringLiteral("tool"))}, {"argument", one}};
+                    for (const auto& t : allTools())  // its shape too (an object's fields, a list's items)
+                        if (t.toObject().value(QStringLiteral("name")) == d->value(QStringLiteral("tool"))) {
+                            QJsonObject shape = t.toObject().value(QStringLiteral("inputSchema")).toObject().value(QStringLiteral("properties"))
+                                                    .toObject().value(names.last()).toObject();
+                            shape.remove(QStringLiteral("description"));
+                            if (shape.contains(QStringLiteral("properties")) || shape.contains(QStringLiteral("items")) || shape.contains(QStringLiteral("anyOf")))
+                                out["shape"] = shape;
+                        }
+                    return textResult(pretty(out));
+                }
+                return textResult(QStringLiteral("%1 has no argument \"%2\". Its arguments: %3.").arg(n, arg, names.join(QStringLiteral(", "))), true);
+            }
             if (const QString op = a.value(QStringLiteral("op")).toString().trimmed(); !op.isEmpty() && n.compare(QStringLiteral("nodes"), Qt::CaseInsensitive) == 0) {
                 // Card NODEAI: one of the nodes tool's ops.
                 QString why;
@@ -3877,12 +4903,64 @@ private:
                         if (const auto d = dnmcp::nodesops::describeNodesOp(v.toObject(), op, &why)) return textResult(pretty(*d));
                 return textResult(why, true);
             }
+            // 2026-12-25: one op of a tool listed with brief arguments (check: one check, by its name as op=): the
+            // arguments that op takes, in full, with those that are for no one op.
+            if (const auto d = describeTool(n); d && briefArgTools().contains(d->value(QStringLiteral("tool")).toString())) {
+                if (const QString op = a.value(QStringLiteral("op")).toString().trimmed(); !op.isEmpty()) {
+                    const QString tool = d->value(QStringLiteral("tool")).toString();
+                    QJsonObject props;
+                    for (const auto& v : allTools())
+                        if (v.toObject().value(QStringLiteral("name")).toString() == tool)
+                            props = v.toObject().value(QStringLiteral("inputSchema")).toObject().value(QStringLiteral("properties")).toObject();
+                    const QStringList ops = opWordsOf(props);
+                    if (!ops.contains(op, Qt::CaseInsensitive))
+                        return textResult(QStringLiteral("%1 has no %2 \"%3\". It has: %4.").arg(tool, tool == u"check" ? QStringLiteral("check") : QStringLiteral("op"), op,
+                                                                                               ops.join(QStringLiteral(", "))), true);
+                    QJsonArray own, general;
+                    for (const auto& v : d->value(QStringLiteral("arguments")).toArray()) {
+                        const QJsonObject one = v.toObject();
+                        const QString arg = one.value(QStringLiteral("name")).toString(), text = one.value(QStringLiteral("description")).toString();
+                        if (!argIsFor(tool, arg, text, op, props)) continue;
+                        bool every = true;
+                        for (const QString& other : ops) every = every && argIsFor(tool, arg, text, other, props);
+                        (every ? general : own).append(one);
+                    }
+                    const bool isCheck = tool == u"check";
+                    QJsonObject out{{"tool", tool}, {isCheck ? "check" : "op", op}};
+                    if (const QString what = opTextOf(d->value(QStringLiteral("what")).toString(), op, !isCheck, 1600); !what.isEmpty()) out["what"] = what;
+                    out["arguments"] = own;
+                    out[isCheck ? "arguments_for_every_check" : "arguments_for_every_op"] = general;
+                    out["more"] = QStringLiteral("The tool's whole text (what it answers, examples): describe_tool name=%1. One argument's shape: describe_tool name=%1 arg=NAME.").arg(tool);
+                    return textResult(pretty(out));
+                }
+            }
             if (const QString op = a.value(QStringLiteral("op")).toString().trimmed(); !op.isEmpty()) {  // card 37E: one intent op
                 QJsonObject one;
                 if (const QString why = dnmcp::logic::intentOpDescription(n, describeTool(n).value_or(QJsonObject{}), op, one); !why.isEmpty()) return textResult(why, true);
                 return textResult(pretty(one));
             }
-            if (const auto d = describeTool(n)) return textResult(pretty(*d));
+            if (const auto d = describeTool(n)) {
+                // 2026-12-23: intent in full is 141 KB (65 ops, 206 arguments described twice over). Its ops, one a
+                // line, come first; one op in full is op=NAME, everything at once full=true.
+                if (d->contains(QStringLiteral("ops")) && !a.value(QStringLiteral("full")).toBool()) {
+                    const QJsonArray ops = d->value(QStringLiteral("ops")).toArray();
+                    QStringList lines{QStringLiteral("intent: says what you want done by ids, faces, edges, features and names; one undo step; dry_run=true tries it on a "
+                                                     "copy. Its %1 ops, each with what it does and [its arguments]. One op in full (its arguments described, what "
+                                                     "it needs, an example that runs): describe_tool name=intent op=NAME. Everything at once (about 140 KB): "
+                                                     "describe_tool name=intent full=true.")
+                                          .arg(ops.size()),
+                                      QString()};
+                    for (const auto& v : ops) {
+                        const QJsonObject o = v.toObject();
+                        QStringList names;
+                        for (const auto& x : o.value(QStringLiteral("arguments")).toArray()) names << x.toString();
+                        lines << QStringLiteral("- %1: %2 [%3]").arg(o.value(QStringLiteral("op")).toString(),
+                                                                    cutAtSentence(o.value(QStringLiteral("what")).toString(), 220), names.join(QStringLiteral(", ")));
+                    }
+                    return textResult(lines.join(QLatin1Char('\n')));
+                }
+                return textResult(pretty(*d));
+            }
             return textResult(QStringLiteral("No tool named %1. describe_tool with no name lists them; describe_command describes a Sophicfire command.").arg(n), true);
         }
         if (name == u"describe_command") {
@@ -4008,6 +5086,8 @@ private:
             }
             if (!r.value(QStringLiteral("ok")).toBool()) return textResult(errorOf(r), true);
             if (r.contains(QStringLiteral("waiting_for_user"))) return textResult(r.value(QStringLiteral("waiting_for_user")).toString());  // batch 31C
+            // Roadmap 15, item 2: Escape while a command computes asked it to stop (it has not stopped yet).
+            if (r.contains(QStringLiteral("stopping"))) return textResult(r.value(QStringLiteral("stopping")).toString());
             // Batch 28A: Enter with nothing waiting did nothing (it does not repeat the last command through MCP).
             if (r.contains(QStringLiteral("nothing"))) return textResult(r.value(QStringLiteral("nothing")).toString());
             if (said.isEmpty()) return outcome(b);
@@ -4202,7 +5282,20 @@ struct HeadlessChild {
     QProcess proc;
     QString socket;
     bool own = false;  // the socket path was made here (removed at the end)
+    QString checkpointInfo;  // 2026-12-25: where it says which copy of the model it keeps (MainWindow::headlessCheckpoint)
 };
+
+// 2026-12-25: what a headless Sophicfire that ended unasked kept of its model: {} when nothing (or nothing readable).
+// "file" the copy (or, with "saved_file", the model's own saved file), "original" the model's own file, "revision",
+// "objects", "at" (ms since the epoch).
+QJsonObject keptCopy(const QString& infoPath)
+{
+    if (infoPath.isEmpty()) return {};
+    QFile f(infoPath);
+    if (!f.open(QIODevice::ReadOnly)) return {};
+    const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
+    return QFileInfo::exists(o.value(QStringLiteral("file")).toString()) ? o : QJsonObject();
+}
 
 // One request on its own connection (the quit at the end); {} when nothing answers.
 QJsonObject askOnce(const QString& path, const QJsonObject& req, int ms)
@@ -4219,14 +5312,27 @@ QJsonObject askOnce(const QString& path, const QJsonObject& req, int ms)
     return QJsonDocument::fromJson(got.left(got.indexOf('\n'))).object();
 }
 
-bool startHeadless(HeadlessChild& c, int argc, char** argv, const char* socketPath)
+// `kept` (keptCopy): the model the one before this kept is opened in it, in place of the --open file.
+bool startHeadless(HeadlessChild& c, int argc, char** argv, const char* socketPath, const QJsonObject& kept = {})
 {
     QStringList args{QStringLiteral("--headless")};
     for (int i = 1; i < argc; ++i) {  // the options meant for the headless Sophicfire go on to it
         const QByteArray a = argv[i];
-        if ((a == "--open" || a == "--files" || a == "--recovery-dir" || a == "--language" || a == "--registry") && i + 1 < argc)
-            args << QString::fromUtf8(a) << QString::fromUtf8(argv[++i]);
+        if ((a == "--open" || a == "--files" || a == "--read-files" || a == "--recovery-dir" || a == "--language" || a == "--registry") && i + 1 < argc) {
+            const QString value = QString::fromUtf8(argv[++i]);
+            if (a == "--open" && !kept.isEmpty()) continue;
+            args << QString::fromUtf8(a) << value;
+        }
     }
+    if (!kept.isEmpty()) {
+        const QString file = kept.value(QStringLiteral("file")).toString(), original = kept.value(QStringLiteral("original")).toString();
+        if (kept.value(QStringLiteral("saved_file")).toBool()) args << QStringLiteral("--open") << file;
+        else {
+            args << QStringLiteral("--recover") << file;
+            if (!original.isEmpty()) args << QStringLiteral("--recover-as") << original;
+        }
+    }
+    c.checkpointInfo.clear();
     c.socket = socketPath && *socketPath ? dn::controlChannelName(QString::fromUtf8(socketPath)) : QString();
     if (c.socket.isEmpty()) {  // a short one of its own (a socket path is at most 104 bytes)
         c.socket = dn::ownControlChannel(QStringLiteral("sophicfire-headless-%1").arg(QCoreApplication::applicationPid()));
@@ -4247,7 +5353,8 @@ bool startHeadless(HeadlessChild& c, int argc, char** argv, const char* socketPa
             logLine(QStringLiteral("headless: Sophicfire ended at start (exit code %1)").arg(c.proc.exitCode()));
             return false;
         }
-        if (askOnce(c.socket, {{"cmd", "state"}}, 2000).value(QStringLiteral("ok")).toBool()) {
+        if (const QJsonObject state = askOnce(c.socket, {{"cmd", "state"}}, 2000); state.value(QStringLiteral("ok")).toBool()) {
+            c.checkpointInfo = state.value(QStringLiteral("checkpoint_info")).toString();
             logLine(QStringLiteral("headless Sophicfire ready in %1 ms (pid %2, socket %3)").arg(t.elapsed()).arg(c.proc.processId()).arg(c.socket));
             return true;
         }
@@ -4258,16 +5365,23 @@ bool startHeadless(HeadlessChild& c, int argc, char** argv, const char* socketPa
     return false;
 }
 
-void endHeadless(HeadlessChild& c)
+// `hurry`: the AI client went while the headless Sophicfire was still working on its command: nobody waits for what it
+// makes, so it gets 5 s to answer the quit request (30 s otherwise), then the signal, then it is killed.
+void endHeadless(HeadlessChild& c, bool hurry)
 {
     if (c.proc.state() == QProcess::NotRunning) return;
-    const QJsonObject r = askOnce(c.socket, {{"cmd", "quit"}}, 30000);
+    const QJsonObject r = askOnce(c.socket, {{"cmd", "quit"}}, hurry ? 5000 : 30000);
     const QString kept = r.value(QStringLiteral("recovery")).toString();
-    logLine(kept.isEmpty() ? QStringLiteral("headless Sophicfire quit: nothing unsaved")
-                           : QStringLiteral("headless Sophicfire quit: unsaved changes kept in %1").arg(kept));
-    if (!c.proc.waitForFinished(15000)) {
-        c.proc.terminate();  // it keeps the changes on this signal too
-        if (!c.proc.waitForFinished(10000)) c.proc.kill();
+    logLine(r.isEmpty() ? QStringLiteral("headless Sophicfire did not answer the quit request (still working)")
+            : kept.isEmpty() ? QStringLiteral("headless Sophicfire quit: nothing unsaved")
+                             : QStringLiteral("headless Sophicfire quit: unsaved changes kept in %1").arg(kept));
+    if (!c.proc.waitForFinished(hurry ? 3000 : 15000)) {
+        c.proc.terminate();  // it keeps the changes on this signal too, when its event loop turns
+        if (!c.proc.waitForFinished(hurry ? 5000 : 10000)) {
+            logLine(QStringLiteral("headless Sophicfire did not quit: killed"));
+            c.proc.kill();
+            c.proc.waitForFinished(5000);
+        }
     }
     if (c.own) QFile::remove(c.socket);
 }
@@ -4284,14 +5398,63 @@ int runMcpBridge(int argc, char** argv, const char* socketPath)
     QCoreApplication::setApplicationVersion(QStringLiteral(DNURBS_APP_VERSION));  // card RELEASE: project() in CMakeLists.txt
     bool headless = false;
     for (int i = 1; i < argc; ++i) headless = headless || !std::strcmp(argv[i], "--headless");
+    for (int i = 1; i + 1 < argc; ++i)  // 2026-12-24: --tools compact
+        if (!std::strcmp(argv[i], "--tools")) s_compactTools = !qstricmp(argv[i + 1], "compact");
     HeadlessChild child;
     if (headless && !startHeadless(child, argc, argv, socketPath)) return 6;
     Bridge bridge(headless ? child.socket : socketPathFor(socketPath));
+    if (headless)
+        bridge.setRevive([&child, argc, argv, socketPath]() -> QString {
+            // Still running (it only closed the connection): nothing to say here.
+            if (child.proc.state() != QProcess::NotRunning && !child.proc.waitForFinished(3000)) return {};
+            const bool crashed = child.proc.exitStatus() == QProcess::CrashExit;
+            const int code = child.proc.exitCode();
+            const double limit = dn::headlessMemoryLimitMB();
+            const QString why = !crashed && code == 4
+                                    ? QStringLiteral("it used more memory than a headless Sophicfire may (%1 GB on this machine; DNURBS_HEADLESS_MEMORY_MB sets "
+                                                     "another limit) and was stopped before it took the machine down")
+                                          .arg(limit / 1024.0, 0, 'f', 1)
+                                    : crashed ? QStringLiteral("it crashed") : QStringLiteral("it quit (exit code %1)").arg(code);
+            logLine(QStringLiteral("headless Sophicfire ended: %1").arg(why));
+            // 2026-12-25: the model it kept as it went (a copy written whenever the model had changed and nothing was
+            // being done) is opened in the new one, so what is lost is the command under way and what came after the
+            // copy, not the model.
+            const QString keptInfo = child.checkpointInfo;
+            const QJsonObject kept = keptCopy(keptInfo);
+            const QString copy = kept.value(QStringLiteral("file")).toString();
+            const qint64 age = (QDateTime::currentMSecsSinceEpoch() - kept.value(QStringLiteral("at")).toInteger()) / 1000;
+            bool again = startHeadless(child, argc, argv, socketPath, kept);
+            const bool reopened = again && !kept.isEmpty();
+            // The note of the one that ended: a saved file opened again needs it no more (a kept copy's goes when the
+            // new one has kept its own; one that could not be opened stays, named below).
+            if (reopened && kept.value(QStringLiteral("saved_file")).toBool()) QFile::remove(keptInfo);
+            if (!again && !kept.isEmpty()) again = startHeadless(child, argc, argv, socketPath);  // the copy itself could not be opened
+            const QString smaller = QStringLiteral("Go on in smaller steps (fewer copies at once, coarser meshes, lower subdivision), and save_as now and then.");
+            if (reopened) {
+                logLine(QStringLiteral("headless Sophicfire started again with %1").arg(copy));
+                const QString what = kept.value(QStringLiteral("saved_file")).toBool()
+                                         ? QStringLiteral("The model had no unsaved changes when it was last looked at (%1 s before): its file %2 is open again in a new "
+                                                          "Sophicfire").arg(age).arg(copy)
+                                         : QStringLiteral("The model as it was %1 s before (%2 objects; a copy is kept whenever the model has changed and nothing is being "
+                                                          "done) is open again in a new Sophicfire, with unsaved changes").arg(age).arg(kept.value(QStringLiteral("objects")).toInt());
+                return QStringLiteral("The headless Sophicfire this connection worked in has ended: %1. The command under way did not finish. %2: get_scene shows "
+                                      "what is there. What was made after that copy is lost, and so are the undo steps, the selection and ids of objects made "
+                                      "after it; revisions count from the start again. %3").arg(why, what, smaller);
+            }
+            return QStringLiteral("The headless Sophicfire this connection worked in has ended: %1. The command under way did not finish, and the model "
+                                  "that was open is lost (%2). %3")
+                .arg(why, kept.isEmpty() ? QStringLiteral("it was not saved, and no copy of it had been kept yet")
+                                         : QStringLiteral("its kept copy %1 could not be opened").arg(copy),
+                     again ? QStringLiteral("A new, empty Sophicfire has been started: get_state shows it. Build the model again in smaller steps "
+                                            "(fewer copies at once, coarser meshes, lower subdivision), and save_as now and then.")
+                           : QStringLiteral("A new one could not be started: start the MCP server again."));
+        });
     logLine(QStringLiteral("ready"));
     struct End {
         HeadlessChild* c;
-        ~End() { if (c) endHeadless(*c); }
-    } end{headless ? &child : nullptr};
+        const Bridge* bridge;
+        ~End() { if (c) endHeadless(*c, bridge->clientGone()); }
+    } end{headless ? &child : nullptr, &bridge};
     std::string line;
     while (std::getline(std::cin, line)) {
         if (line.empty()) continue;
@@ -4302,6 +5465,7 @@ int runMcpBridge(int argc, char** argv, const char* socketPath)
             continue;
         }
         bridge.handle(doc.object());
+        if (bridge.clientGone()) break;  // nobody reads the answers any more
     }
     return 0;
 }

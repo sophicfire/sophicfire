@@ -62,7 +62,7 @@ sf06/bool_difference.png | `BooleanDifference` 差集：盒子挖掉圆柱
 sf06/bool_intersection.png | `BooleanIntersection` 交集：只留两者都占的地方
 ::
 
-`BooleanUnion`：两个都选上，运行。`BooleanDifference`：先选要留下的（盒子），运行命令，点要拿掉的（圆柱），按 [[Return]]。`BooleanIntersection` 也这样问。原来的物体被结果替换掉。
+`BooleanUnion`：两个都选上，运行。`BooleanDifference`：先选要留下的（盒子），运行命令，点要拿掉的（圆柱），按 [[Enter]]。`BooleanIntersection` 也这样问。原来的物体被结果替换掉。
 
 ## 一个支架
 
@@ -77,7 +77,7 @@ ExtrudeCrv Solid=Yes DeleteInput=Yes 40
 ```
 
 ::step sf06/bracket_2.png
-内角倒圆，外侧两条竖边倒角。运行命令，点边，按 [[Return]]：
+内角倒圆，外侧两条竖边倒角。运行命令，点边，按 [[Enter]]：
 
 ```
 FilletEdge Radius=6
@@ -88,7 +88,7 @@ ChamferEdge Distance=3
 ::
 
 ::step sf06/bracket_3.png
-`RoundHole` 钻孔：给尺寸和孔头，然后每个孔在面上点一下，按 [[Return]]：
+`RoundHole` 钻孔：给尺寸和孔头，然后每个孔在面上点一下，按 [[Enter]]：
 ::
 
 ```
@@ -104,7 +104,7 @@ RoundHole Diameter=8 Depth=Through Direction=Normal Head=Counterbore
 ::
 
 ::step sf06/shell.png
-`Shell` 把实体挖空。给壁厚，点要开口的面（这里是顶面），按 [[Return]]：
+`Shell` 把实体挖空。给壁厚，点要开口的面（这里是顶面），按 [[Enter]]：
 
 ```
 Box 0,0,0 50,40,0 30

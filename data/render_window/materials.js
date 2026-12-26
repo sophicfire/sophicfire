@@ -406,6 +406,11 @@ export const presets = {
     'led strip': () => standard({ color: srgb('#ffffff'), emissive: srgb('#ffffff'), emissiveIntensity: 6, roughness: 0.4 }),
     'neon': () => standard({ color: srgb('#ff4fa0'), emissive: srgb('#ff3d96'), emissiveIntensity: 5, roughness: 0.4 }),
 };
+// Card UVMAT, batch 2: the materials whose picture has colours of its own (rust, patina, terrazzo chips, grass), with the
+// colour the Materials panel writes on an object for them (src/core/MaterialLibrary.cpp). While an object still has that
+// colour the picture shows as it is; a colour the user changed tints it. (Before: the panel's colour always multiplied
+// the picture, and rust on rust came out nearly black.) tools/eval/pattern_compare.mjs checks this list against the C++.
+export const ownColours = { 'corten steel': '#8a4a2b', 'copper patina': '#6fa58f', 'terrazzo': '#e4e0d8', 'green roof': '#5b7a3a', 'grass': '#5e8a3a' };
 export function preset(name) {
     const make = presets[String(name).trim().toLowerCase()];
     if (!make) throw new Error(`sf.preset: no material "${name}"; there are ${Object.keys(presets).join(', ')}`);
@@ -418,6 +423,11 @@ export function preset(name) {
 // Words in the object's name or layer path, first match wins (so 钢筋混凝土 is concrete and 钢化玻璃 glass). Latin-script
 // words (English, and the usual Italian, French, German and Spanish ones: models come named in many languages) stand
 // alone, not inside other words; Chinese ones anywhere.
+// 2026-12-24 (docs/commands/feedback_0_4_0.md): a row is [rule, a material's own words, the same in Chinese, words for
+// what a part is, the same in Chinese]. A material's own word (oak, glass, steel) says what the part is made of; a word
+// for what it is (floor, wall, pool, lamp, railing) only suggests it. So a material's word anywhere in the name or the
+// layers wins over a word for what the part is ("oak floor" was concrete, a pool's mosaic water), and a choice made
+// only from what the part is is marked a guess, which op=materials lists for an AI client to check.
 const WORDS = [
     // Card THREE-MAT3: words that name one of the library's materials outright, before the general ones.
     ['etfe', ['etfe'], ['气枕']],
@@ -436,13 +446,19 @@ const WORDS = [
     ['asphalt', ['asphalt', 'tarmac', 'asfalto'], ['沥青']],
     ['gravel', ['gravel', 'ghiaia'], ['砾石', '碎石']],
     ['snow', ['snow', 'neve'], ['积雪']],
+    // 2026-12-24: a pool's mosaic, tilework, a beach and a teak deck have materials in the library; they were water,
+    // roof tiles, the object's colour and concrete.
+    ['mosaic', ['mosaic', 'mosaics', 'mosaico'], ['马赛克']],
+    ['ceramic', ['ceramic', 'ceramics', 'porcelain', 'ceramica', 'gres'], ['瓷砖', '陶瓷', '地砖']],
+    ['sand', ['sand', 'sabbia', 'sable'], ['沙滩', '沙地'], ['beach', 'spiaggia', 'plage']],
+    ['teak', ['teak', 'decking'], ['柚木']],
     ['frosted', ['frosted', 'satin', 'satinato', 'satinata', 'sandblasted', 'opaline', 'milchglas', 'depoli'], ['磨砂', '毛玻璃']],
     ['glass', ['glass', 'glazing', 'glazed', 'pane', 'panes', 'pvb', 'interlayer', 'vetro', 'vetri', 'verre', 'glas', 'vidrio', 'cristal'], ['玻璃']],
-    ['concrete', ['concrete', 'cement', 'slab', 'slabs', 'core', 'cores', 'column', 'columns', 'beam', 'beams', 'floor', 'floors', 'foundation',
-                  'stair', 'stairs', 'calcestruzzo', 'cemento', 'beton', 'béton', 'hormigon', 'hormigón'],
-     ['混凝土', '水泥', '楼板', '柱', '梁', '基础', '核心筒', '楼梯']],
-    ['water', ['water', 'pool', 'lake', 'river', 'sea', 'acqua', 'eau', 'wasser', 'agua'], ['水面', '水池', '湖', '河', '海', '水']],
-    ['light', ['light', 'lights', 'lamp', 'lamps', 'led', 'emissive', 'neon', 'luce', 'luci', 'lumiere', 'lumière', 'licht', 'luz'], ['灯', '发光']],
+    ['concrete', ['concrete', 'cement', 'calcestruzzo', 'cemento', 'beton', 'béton', 'hormigon', 'hormigón'], ['混凝土', '水泥'],
+     ['slab', 'slabs', 'core', 'cores', 'column', 'columns', 'beam', 'beams', 'floor', 'floors', 'foundation', 'stair', 'stairs'],
+     ['楼板', '柱', '梁', '基础', '核心筒', '楼梯']],
+    ['water', ['water', 'acqua', 'eau', 'wasser', 'agua'], ['水面', '水'], ['pool', 'lake', 'river', 'sea'], ['水池', '湖', '河', '海']],
+    ['light', ['emissive', 'neon', 'led'], ['发光'], ['light', 'lights', 'lamp', 'lamps', 'luce', 'luci', 'lumiere', 'lumière', 'licht', 'luz'], ['灯']],
     ['rubber', ['rubber', 'epdm', 'gasket', 'gaskets', 'seal', 'sealant', 'guarnizione', 'guarnizioni', 'sigillante'], ['橡胶', '密封']],
     ['brick', ['brick', 'bricks', 'masonry', 'mattone', 'mattoni', 'laterizio', 'brique', 'ziegel', 'ladrillo'], ['砖']],
     ['stone', ['stone', 'marble', 'granite', 'travertine', 'limestone', 'trachyte', 'pietra', 'marmo', 'granito', 'travertino', 'trachite',
@@ -452,16 +468,17 @@ const WORDS = [
     ['copper', ['copper', 'rame', 'cuivre', 'kupfer', 'cobre'], ['铜']],
     ['brass', ['brass', 'gold', 'ottone', 'laiton', 'messing', 'laton', 'latón'], ['黄铜', '金']],
     ['aluminium', ['aluminium', 'aluminum', 'alu', 'alluminio'], ['铝']],
-    ['steel', ['steel', 'stainless', 'metal', 'iron', 'chrome', 'railing', 'railings', 'handrail', 'cable', 'cables', 'inox', 'acciaio',
-               'ferro', 'acier', 'stahl', 'edelstahl', 'acero', 'metallo'], ['不锈钢', '钢', '铁', '金属', '栏杆', '扶手', '索']],
-    ['frame', ['frame', 'frames', 'mullion', 'mullions', 'transom', 'telaio', 'telai'], ['窗框', '框', '竖梃']],
-    ['roof', ['roof', 'roofs', 'tile', 'tiles', 'tetto', 'copertura'], ['屋顶', '屋面', '瓦']],
-    ['plaster', ['wall', 'walls', 'partition', 'partitions', 'plaster', 'render', 'intonaco'], ['墙', '抹灰', '涂料']],
+    ['steel', ['steel', 'stainless', 'metal', 'iron', 'chrome', 'inox', 'acciaio', 'ferro', 'acier', 'stahl', 'edelstahl', 'acero', 'metallo'],
+     ['不锈钢', '钢', '铁', '金属'], ['railing', 'railings', 'handrail', 'cable', 'cables'], ['栏杆', '扶手', '索']],
+    ['frame', [], [], ['frame', 'frames', 'mullion', 'mullions', 'transom', 'telaio', 'telai'], ['窗框', '框', '竖梃']],
+    ['roof', [], ['瓦'], ['roof', 'roofs', 'tile', 'tiles', 'tetto', 'copertura'], ['屋顶', '屋面']],
+    ['plaster', ['plaster', 'render', 'intonaco'], ['抹灰', '涂料'], ['wall', 'walls', 'partition', 'partitions'], ['墙']],
 ];
-const wordRules = WORDS.map(([rule, en, zh]) => ({
-    rule,
-    test: new RegExp(`(?:^|[^a-zà-ÿ])(?:${en.join('|')})(?:[^a-zà-ÿ]|$)${zh.length ? '|' + zh.join('|') : ''}`),
-}));
+const wordTest = (en, zh) => (en.length || zh.length
+    ? new RegExp([en.length ? `(?:^|[^a-zà-ÿ])(?:${en.join('|')})(?:[^a-zà-ÿ]|$)` : '', zh.join('|')].filter(Boolean).join('|'))
+    : null);
+const wordRules = WORDS.map(([rule, en, zh]) => ({ rule, test: wordTest(en, zh || []) })).filter((w) => w.test);
+const partRules = WORDS.map(([rule, , , en = [], zh = []]) => ({ rule, test: wordTest(en, zh) })).filter((w) => w.test);
 // Sophicfire's building pieces (src/core/arch: kindName).
 const KINDS = {
     wall: 'plaster', slab: 'concrete', column: 'concrete', beam: 'concrete', stair: 'concrete', roof: 'roof',
@@ -471,36 +488,53 @@ export const ruleMaterial = {
     etfe: 'etfe cushion', ptfe: 'ptfe membrane', polycarbonate: 'twin-wall polycarbonate', corten: 'corten steel', patina: 'copper patina',
     perforated: 'perforated metal', galvanised: 'galvanised steel', zinc: 'zinc', titanium: 'titanium', charred: 'charred timber',
     travertine: 'travertine', terrazzo: 'terrazzo', grass: 'grass', asphalt: 'asphalt', gravel: 'gravel', snow: 'snow',
+    mosaic: 'glazed tile', ceramic: 'ceramic tile', sand: 'sand', teak: 'teak decking',
     frosted: 'frosted glass', rubber: 'rubber', bronze: 'bronze', glass: 'glass', concrete: 'concrete', water: 'water', light: 'light', brick: 'brick', stone: 'stone', wood: 'wood',
     copper: 'copper', brass: 'brass', aluminium: 'aluminium', steel: 'steel', frame: 'dark metal', roof: 'roof', plaster: 'plaster',
 };
 
 // The automatic choice for one part: {rule, why, key} or null (its colour material). info: {name, layer, archKind,
 // opacity, metallic, color (linear rgb), pane}.
-const wordCache = new Map();
-function wordRule(text) {
+const wordCache = new Map(), partCache = new Map();
+function ruleIn(rules, cache, text) {
     if (!text) return null;
-    if (wordCache.has(text)) return wordCache.get(text);
+    if (cache.has(text)) return cache.get(text);
     const t = text.toLowerCase();
     let r = null;
-    for (const w of wordRules) if (w.test.test(t)) { r = w.rule; break; }
-    wordCache.set(text, r);
+    for (const w of rules) if (w.test.test(t)) { r = w.rule; break; }
+    cache.set(text, r);
     return r;
 }
+const wordRule = (text) => ruleIn(wordRules, wordCache, text);   // a material's own word
+const partRule = (text) => ruleIn(partRules, partCache, text);   // a word for what the part is
+// The choice: {rule, why, key} and, when it was made only from what the part is (not from a material's word), guess:
+// true. In order: the glass of a window; a material's word in the name, then in the layers (the part's own layer first);
+// a building piece's kind; a word for what the part is, in the name, then in the layers; its opacity; its metallic.
 export function autoChoice(info) {
     const hex = info.hex || '';
     if (info.pane) return { rule: 'glass', why: `the glass of a ${info.archKind.replace('_', ' ')}`, key: 'a:glass' };
-    if (info.archKind && KINDS[info.archKind]) return { rule: KINDS[info.archKind], why: `a ${info.archKind.replace('_', ' ')} (building piece)`, key: 'a:' + KINDS[info.archKind] };
     // A dark object is not glass whatever its name says ("glass support", "Appoggio vetro"): glass is drawn light.
-    const dark = info.rgb255 && info.rgb255[0] * 0.2126 + info.rgb255[1] * 0.7152 + info.rgb255[2] * 0.0722 < 80;
+    // 2026-12-24 (docs/commands/feedback_0_4_0.md): but plain black is Sophicfire's default layer, an object that was
+    // given no colour at all, and then its name is believed: a model made through MCP is mostly such objects, and
+    // every "glass ..." in it was drawn as concrete.
+    const none = info.rgb255 && Math.max(info.rgb255[0], info.rgb255[1], info.rgb255[2]) <= 2;
+    const dark = info.rgb255 && !none && info.rgb255[0] * 0.2126 + info.rgb255[1] * 0.7152 + info.rgb255[2] * 0.0722 < 80;
     const ok = (r) => r && !(dark && (r === 'glass' || r === 'frosted'));
+    const segs = (info.layer || '').split('::');
     const byName = wordRule(info.name);
     if (ok(byName)) return { rule: byName, why: `"${info.name}" in its name`, key: 'a:' + byName };
     // The layer's own name first, then its parents'.
-    const segs = (info.layer || '').split('::');
     for (let i = segs.length - 1; i >= 0; --i) {
         const r = wordRule(segs[i]);
         if (ok(r)) return { rule: r, why: `layer "${info.layer}"`, key: 'a:' + r };
+    }
+    if (info.archKind && KINDS[info.archKind])
+        return { rule: KINDS[info.archKind], why: `a ${info.archKind.replace('_', ' ')} (building piece), no material named`, key: 'a:' + KINDS[info.archKind], guess: true };
+    const partName = partRule(info.name);
+    if (ok(partName)) return { rule: partName, why: `"${info.name}" in its name says what it is, not what it is made of`, key: 'a:' + partName, guess: true };
+    for (let i = segs.length - 1; i >= 0; --i) {
+        const r = partRule(segs[i]);
+        if (ok(r)) return { rule: r, why: `layer "${info.layer}" says what it is, not what it is made of`, key: 'a:' + r, guess: true };
     }
     if (info.opacity < 0.999) return { rule: 'tinted', why: `its opacity ${info.opacity.toFixed(2)}`, key: `a:tinted:${hex}` };
     if (info.metallic >= 0.5) return { rule: 'metal', why: `its metallic ${info.metallic.toFixed(2)}`, key: `a:metal:${hex}` };

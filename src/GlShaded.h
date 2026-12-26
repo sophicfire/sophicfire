@@ -11,6 +11,7 @@
 #include <array>
 #include <cstdint>
 #include <map>
+#include <unordered_set>
 #include <memory>
 #include <vector>
 
@@ -89,6 +90,9 @@ public:
     size_t cachedEntries() const { return m_cache.size(); }
     size_t cachedBytes() const;
     size_t dropGone();
+    // Roadmap 15, item 3: views of one window share what is on the card, so the bytes of all views are counted once
+    // each: adds the entries and bytes not in `seen` yet, and puts them there.
+    void cardUse(std::unordered_set<const void*>& seen, size_t& entries, size_t& bytes) const;
     // How the faces look in the display modes (docs/commands/display_modes.md).
     struct Style {
         float alpha = 1;         // Ghosted: see-through faces
@@ -162,21 +166,27 @@ public:
 private:
     struct Cached;
     Cached* cached(const Item& item);  // the item's mesh on the card (put there when it is not yet)
+    // Card SCULPT-AI-P: a mesh of a Sculpt stroke (DisplayMesh::liveSeries): one place on the card for the whole stroke,
+    // where each move sends only the points it changed (the faces sent once).
+    Cached* liveCached(const Item& item);
+    std::unique_ptr<Cached> makeCached(const Item& item, bool live);
     bool frameEdges(Cached& slot);     // its faces' edges on the card too (made once a mesh); false: none
     std::unique_ptr<GlSdfRenderer> m_sdf;                // card 37C: SDF objects ray-marched
-    std::unique_ptr<QOpenGLShaderProgram> m_depthOnly;   // the shadow map
-    std::unique_ptr<QOpenGLShaderProgram> m_ground;      // shadows on the ground
+    std::shared_ptr<QOpenGLShaderProgram> m_depthOnly;   // the shadow map
+    std::shared_ptr<QOpenGLShaderProgram> m_ground;      // shadows on the ground
     unsigned m_shadowFbo = 0, m_shadowTex = 0;
     int m_shadowSize = 2048;
     bool m_shadowOn = false;
     float m_shadowStrength = 0.5f;
     float m_sunOffset = 0.f;  // a shadow-map texel in model units
     ON_Xform m_sunClip = ON_Xform::IdentityTransformation;
-    std::unique_ptr<QOpenGLShaderProgram> m_program;
-    std::unique_ptr<QOpenGLShaderProgram> m_geometry;
-    std::unique_ptr<QOpenGLShaderProgram> m_contours;
+    std::shared_ptr<QOpenGLShaderProgram> m_program;
+    std::shared_ptr<QOpenGLShaderProgram> m_geometry;
+    std::shared_ptr<QOpenGLShaderProgram> m_contours;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;
-    std::map<const dn::DisplayMesh*, std::unique_ptr<Cached>> m_cache;
+    std::map<const dn::DisplayMesh*, std::shared_ptr<Cached>> m_cache;  // roadmap 15, item 3: shared by a window's views
+    std::map<std::uint64_t, std::unique_ptr<Cached>> m_live;  // by DisplayMesh::liveSeries
+    long m_draws = 0;  // draw() calls: a live place not used for a while is let go
     struct EdgeCache {
         std::uint64_t key = 0;  // a fingerprint of the faces
         QOpenGLBuffer buffer{QOpenGLBuffer::IndexBuffer};
@@ -231,8 +241,8 @@ public:
     void paper(const float tint[3], float grain);
 
 private:
-    std::unique_ptr<QOpenGLShaderProgram> m_program;
-    std::unique_ptr<QOpenGLShaderProgram> m_paper;
+    std::shared_ptr<QOpenGLShaderProgram> m_program;
+    std::shared_ptr<QOpenGLShaderProgram> m_paper;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;
     unsigned m_fbo = 0, m_normals = 0, m_positions = 0, m_flats = 0, m_depth = 0;
     int m_w = 0, m_h = 0;
@@ -285,6 +295,7 @@ public:
     size_t cachedEntries() const { return m_cache.size(); }
     size_t cachedBytes() const;
     size_t dropGone();
+    void cardUse(std::unordered_set<const void*>& seen, size_t& entries, size_t& bytes) const;  // as GlShadedRenderer's
     void draw(const std::vector<Item>& items, const ON_Xform& clip, int width, int height, const Depth& depth);
 
 private:
@@ -295,14 +306,14 @@ private:
     // to some objects remakes only the batches they are in, and a still view draws a large drawing in a few calls.
     // Each batch also keeps coarser copies of its lines (points snapped to grids of a few sizes), and a frame draws the
     // coarsest whose grid is well under a pixel where the batch is seen: a whole drawing in view draws a few segments
-    // per curve, not hundreds. What a batch holds is worked out once for all views (they share it); each view keeps its
-    // own buffer on the card.
+    // per curve, not hundreds. What a batch holds is worked out once for all views (they share it), and so is its buffer
+    // on the card for the views of one window (roadmap 15, item 3).
     struct Batch;
     void drawBatch(const std::vector<const Item*>& items, size_t from, size_t to, std::uint64_t key, const ON_Xform& clip, int width,
                    int height, const Depth& depth);
-    std::unique_ptr<QOpenGLShaderProgram> m_program;
+    std::shared_ptr<QOpenGLShaderProgram> m_program;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;
-    std::map<const std::vector<dn::WireSamples>*, std::unique_ptr<Cached>> m_cache;
+    std::map<const std::vector<dn::WireSamples>*, std::shared_ptr<Cached>> m_cache;
     std::map<std::uint64_t, std::unique_ptr<Batch>> m_batches;
     std::uint64_t m_drawCount = 0;
 };

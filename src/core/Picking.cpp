@@ -382,6 +382,33 @@ void seedMeshWires(const std::shared_ptr<const ON_Geometry>& g, int kind, std::s
     map[g.get()] = {g, std::move(ws)};
 }
 
+namespace {
+using WirePieces = std::vector<std::shared_ptr<const std::vector<WireSamples>>>;
+std::map<const ON_Geometry*, std::pair<std::weak_ptr<const ON_Geometry>, WirePieces>>& seededPieces()  // under seededLock
+{
+    static std::map<const ON_Geometry*, std::pair<std::weak_ptr<const ON_Geometry>, WirePieces>> map;
+    return map;
+}
+}  // namespace
+
+void seedMeshWirePieces(const std::shared_ptr<const ON_Geometry>& g, WirePieces pieces)
+{
+    if (!g) return;
+    std::lock_guard<std::mutex> l(seededLock());
+    auto& map = seededPieces();
+    for (auto e = map.begin(); e != map.end();) e = e->second.first.expired() ? map.erase(e) : std::next(e);
+    if (pieces.empty()) map.erase(g.get());
+    else map[g.get()] = {g, std::move(pieces)};
+}
+
+WirePieces seededMeshWirePieces(const std::shared_ptr<const ON_Geometry>& g)
+{
+    if (!g) return {};
+    std::lock_guard<std::mutex> l(seededLock());
+    const auto it = seededPieces().find(g.get());
+    return it != seededPieces().end() && it->second.first.lock() == g ? it->second.second : WirePieces{};
+}
+
 std::shared_ptr<const std::vector<WireSamples>> cachedWire(const std::shared_ptr<const ON_Geometry>& g)
 {
     if (!g) return std::make_shared<const std::vector<WireSamples>>();
@@ -450,6 +477,17 @@ std::vector<std::vector<ON_3dPoint>> meshEdgeRuns(const ON_Mesh& m, bool openOnl
 {
     std::vector<std::vector<ON_3dPoint>> out;
     if (runCos) runCos->clear();
+    // Roadmap 15, item 4: a large mesh's topology (168 bytes a face) was built here for the lines and then stayed with
+    // the mesh for good, with every version of it the undo list holds. A mesh that has none yet is not given one: the
+    // runs are made from a copy of its vertices and faces alone (the topology comes from those only), which goes with
+    // its topology when the runs are made. The mesh itself is not touched (it may be read on another thread).
+    if (!m.HasMeshTopology() && m.FaceCount() > 200000 && m.NgonCount() == 0) {
+        ON_Mesh light;
+        light.m_V = m.m_V;
+        light.m_F = m.m_F;
+        if (m.HasDoublePrecisionVertices()) light.m_dV = m.m_dV;
+        if (light.Topology().m_tope.Count() > 0 && light.HasMeshTopology()) return meshEdgeRuns(light, openOnly, creaseCos, runCos);
+    }
     const ON_MeshTopology& top = m.Topology();
     const int ne = top.m_tope.Count();
     std::vector<char> used = meshNgonInnerEdges(m);  // card 39S: an n-gon's inner edges count as used
@@ -1185,7 +1223,18 @@ std::vector<std::unique_ptr<ON_Curve>> wireCurves(const ON_Geometry& g)
     }
     if (const auto* me = ON_Mesh::Cast(&g)) {
         // Every mesh edge, joined into as few runs as can be.
-        for (auto& run : meshEdgeRuns(*me, false)) {
+        auto runs = meshEdgeRuns(*me, false);
+        // Roadmap 15, item 4: a mesh of millions of faces. Its edges are closer together than a pixel, so all of them
+        // drawn are one filled shape, and kept as lines they took more memory than the mesh itself (about 420 bytes a
+        // face). Above a million faces the lines are kept to a budget of points: the open edges (the outline) all of
+        // them, of the others one run in k, picked evenly over the mesh, so that the form still reads as a net of lines.
+        if (me->FaceCount() > kDenseMeshFaces) {
+            const size_t before = runs.size();
+            thinDenseRuns(runs);
+            if (runs.size() != before)
+                for (auto& open : meshEdgeRuns(*me, true)) runs.push_back(std::move(open));
+        }
+        for (auto& run : runs) {
             ON_Polyline pl;
             for (const auto& p : run) pl.Append(p);
             out.push_back(std::make_unique<ON_PolylineCurve>(pl));

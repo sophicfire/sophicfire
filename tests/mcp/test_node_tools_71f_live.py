@@ -247,9 +247,11 @@ try:
     # At its prompts: typed, the box given at the prompt.
     want = graph_result(ids, box, 3, True, "Small")
     before = {o["id"] for o in objects()}
+    # Every option is given: a tool starts from its last run's values (card 77J), not from its defaults.
     run("StackedBox")
     call("send_input", text="Height=3")
-    call("send_input", text="Flip")
+    call("send_input", text="Flip=Yes")
+    call("send_input", text="Size=Small")
     call("send_input", object={"id": box})
     call("send_input", key="Enter")
     made = new_ids(before)
@@ -258,7 +260,7 @@ try:
     # Live: the result follows the box.
     before = {o["id"] for o in objects()}
     ask({"cmd": "select", "ids": [box], "mode": "set"})
-    run("StackedBox Live=Yes")
+    run("StackedBox Height=5 Flip=No Size=Small Live=Yes")
     live = new_ids(before)
     check(len(live) == 1, "a live result", live)
     ask({"cmd": "select", "ids": [box], "mode": "set"})

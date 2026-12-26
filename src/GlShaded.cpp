@@ -1,11 +1,14 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
+#include "GlPrograms.h"
 #include "GlShaded.h"
 
 #include <QMatrix3x3>
 #include <QMatrix4x4>
 #include <QOpenGLBuffer>
+#include <QCoreApplication>
 #include <QOpenGLContext>
+#include <QTimer>
 #include <QOpenGLFunctions>
 #include <QOpenGLShaderProgram>
 #include <QOpenGLVertexArrayObject>
@@ -28,10 +31,42 @@
 #include "core/Meshing.h"
 #include "core/Picking.h"
 #include "core/SdfGlsl.h"
+#include "core/SystemMemory.h"
 #include <chrono>
 #include <deque>
 #include <cstdio>
 #include <cstdlib>
+
+// Roadmap 15, item 3 (2026-12-25): what is on the card is kept once for all the views whose contexts share objects (the
+// views of one window: Qt makes their contexts share). Measured before: a mesh of 500,000 faces kept its lines four
+// times, once a view (53.5 MB each). Each view's renderer holds a reference; the first to need a buffer fills it, the
+// others find it here by what it was made from and by the context group it lives in; it goes when the last lets go
+// (QOpenGLBuffer frees it in whichever context of the group is current, or when one next is). Used on the GUI thread.
+namespace {
+const void* cardGroup() { return QOpenGLContextGroup::currentContextGroup(); }
+template <typename T>
+class CardShare {
+public:
+    // The entry for `what` in the current group, if one lives and `same` says it is still that thing's.
+    template <typename Same>
+    std::shared_ptr<T> find(const void* what, Same same)
+    {
+        const auto it = m_held.find({what, cardGroup()});
+        if (it == m_held.end()) return nullptr;
+        auto held = it->second.lock();
+        return held && same(*held) ? held : nullptr;
+    }
+    void keep(const void* what, const std::shared_ptr<T>& entry)
+    {
+        m_held[{what, cardGroup()}] = entry;
+        dn::sweepGoneAsItGrows(m_held, m_sweptAt, [](const auto& v) { return v.expired(); });
+    }
+
+private:
+    std::map<std::pair<const void*, const void*>, std::weak_ptr<T>> m_held;
+    size_t m_sweptAt = 0;
+};
+}  // namespace
 
 struct GlShadedRenderer::Cached {
     std::weak_ptr<const dn::DisplayMesh> mesh;
@@ -44,6 +79,10 @@ struct GlShadedRenderer::Cached {
     QOpenGLBuffer edges{QOpenGLBuffer::IndexBuffer};  // the faces' edges, two indices each (made when first asked for)
     int edgeCount = -1;
     size_t bytes = 0;  // card MEM1: vertices and indices on the card
+    // Card SCULPT-AI-P (liveCached): the move whose points are on the card, how many points, and the draw that last used it.
+    long liveFrame = 0;
+    size_t liveVertices = 0;
+    long used = 0;
 };
 
 struct GlShadedRenderer::Merged {
@@ -339,7 +378,9 @@ QVector4D alongView(const ON_Xform& view, const ON_Xform& local)
 
 void GlShadedRenderer::initialize()
 {
-    m_program = std::make_unique<QOpenGLShaderProgram>();
+    bool fresh1 = false;
+    m_program = sharedGlProgram("shaded.1", fresh1);  // one for all the views of the window (GlPrograms.h)
+    if (fresh1) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_program->addShaderFromSourceCode(QOpenGLShader::Vertex, kShadedVertex);
     m_program->addShaderFromSourceCode(QOpenGLShader::Fragment, R"(
         #version 330 core
@@ -614,7 +655,10 @@ void GlShadedRenderer::initialize()
             fragColor = vec4(min(c * k, vec3(1.0)), outAlpha);
         })");
     if (!m_program->link()) qWarning("shaded mesh shader: %s", qPrintable(m_program->log()));
-    m_geometry = std::make_unique<QOpenGLShaderProgram>();
+    }
+    bool fresh2 = false;
+    m_geometry = sharedGlProgram("shaded.2", fresh2);  // one for all the views of the window (GlPrograms.h)
+    if (fresh2) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_geometry->addShaderFromSourceCode(QOpenGLShader::Vertex, kShadedVertex);
     m_geometry->addShaderFromSourceCode(QOpenGLShader::Fragment, R"(
         #version 330 core
@@ -636,7 +680,10 @@ void GlShadedRenderer::initialize()
             outFlat = vec4(flatLen > 0.0 ? flatN / flatLen : outNormal.xyz, 1.0);
         })");
     if (!m_geometry->link()) qWarning("shaded geometry shader: %s", qPrintable(m_geometry->log()));
-    m_contours = std::make_unique<QOpenGLShaderProgram>();
+    }
+    bool fresh3 = false;
+    m_contours = sharedGlProgram("shaded.3", fresh3);  // one for all the views of the window (GlPrograms.h)
+    if (fresh3) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_contours->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
         #version 330 core
         layout(location = 0) in vec3 pos;
@@ -760,16 +807,104 @@ void GlShadedRenderer::initialize()
             fragColor = vec4(colour.rgb, a);
         })");
     if (!m_contours->link()) qWarning("contour shader: %s", qPrintable(m_contours->log()));
+    }
     m_vao = std::make_unique<QOpenGLVertexArrayObject>();
     m_vao->create();
+}
+
+namespace {
+// A point as the card holds it: x, y, z relative to the middle, then its normal.
+inline void pointData(const dn::DisplayMesh& mesh, size_t i, const ON_3dPoint& centre, float* d)
+{
+    const ON_3dVector p = mesh.vertices[i] - centre;
+    const ON_3dVector& n = mesh.normals[i];
+    d[0] = float(p.x), d[1] = float(p.y), d[2] = float(p.z);
+    d[3] = float(n.x), d[4] = float(n.y), d[5] = float(n.z);
+}
+}  // namespace
+
+GlShadedRenderer::Cached* GlShadedRenderer::liveCached(const Item& item)
+{
+    const dn::DisplayMesh& mesh = *item.mesh;
+    const size_t n = mesh.vertices.size();
+    auto& slot = m_live[mesh.liveSeries];
+    if (!slot || slot->liveVertices != n) {
+        slot = makeCached(item, true);
+        slot->liveVertices = n;
+        slot->liveFrame = mesh.liveFrame;
+        slot->used = m_draws;
+        return slot.get();
+    }
+    slot->used = m_draws;
+    if (slot->liveFrame == mesh.liveFrame) {  // the same move (drawn again, or in another pass)
+        slot->mesh = item.mesh;
+        return slot.get();
+    }
+    // The points moved since the frame on the card, when the list of changes reaches back to it without a gap.
+    std::vector<int> changed;
+    bool reaches = false;
+    if (const auto& lc = mesh.liveChanges;
+        lc && !lc->empty() && mesh.liveFrame > slot->liveFrame && lc->front().first <= slot->liveFrame + 1 && lc->back().first == mesh.liveFrame &&
+        lc->back().first - lc->front().first + 1 == long(lc->size())) {
+        reaches = true;
+        for (const auto& [frame, points] : *lc)
+            if (frame > slot->liveFrame && points) changed.insert(changed.end(), points->begin(), points->end());
+        std::sort(changed.begin(), changed.end());
+        changed.erase(std::unique(changed.begin(), changed.end()), changed.end());
+        if (!changed.empty() && (changed.front() < 0 || size_t(changed.back()) >= n)) reaches = false;
+    }
+    slot->vertices.bind();
+    if (!reaches || changed.size() * 3 > n) {
+        // Too far back (a view not painted for a while), or most of the mesh: every point again, the faces as they are.
+        std::vector<float> data(n * 6);
+        for (size_t i = 0; i < n; ++i) pointData(mesh, i, slot->centre, data.data() + i * 6);
+        slot->vertices.write(0, data.data(), int(data.size() * sizeof(float)));
+        ON_BoundingBox box;
+        for (const ON_3dPoint& p : mesh.vertices) box.Set(p, box.IsValid());
+        slot->box = box;
+    } else {
+        // In runs of neighbouring numbers (a gap of a few points is sent along: fewer, larger pieces).
+        std::vector<float> data;
+        for (size_t a = 0; a < changed.size();) {
+            size_t b = a;
+            while (b + 1 < changed.size() && changed[b + 1] - changed[b] <= 48) ++b;
+            const size_t first = size_t(changed[a]), count = size_t(changed[b]) - first + 1;
+            data.resize(count * 6);
+            for (size_t i = 0; i < count; ++i) pointData(mesh, first + i, slot->centre, data.data() + i * 6);
+            slot->vertices.write(int(first * 6 * sizeof(float)), data.data(), int(count * 6 * sizeof(float)));
+            a = b + 1;
+        }
+        for (int v : changed) slot->box.Set(mesh.vertices[size_t(v)], true);  // grows only: good for the depth range
+    }
+    slot->mesh = item.mesh;
+    slot->liveFrame = mesh.liveFrame;
+    return slot.get();
 }
 
 GlShadedRenderer::Cached* GlShadedRenderer::cached(const Item& item)
 {
     const dn::DisplayMesh* mesh = item.mesh.get();
     if (!mesh || mesh->faces.empty()) return nullptr;
+    if (mesh->liveSeries && mesh->normals.size() == mesh->vertices.size()) return liveCached(item);
     auto& slot = m_cache[mesh];
     if (!slot || slot->mesh.lock() != item.mesh) {
+        // Roadmap 15, item 3: one copy on the card for the views that share it (a mesh being sculpted, above, stays the
+        // view's own: its points are rewritten move by move).
+        static CardShare<Cached> shared;
+        slot = shared.find(mesh, [&](const Cached& c) { return c.mesh.lock() == item.mesh; });
+        if (!slot) {
+            slot = makeCached(item, false);
+            shared.keep(mesh, slot);
+        }
+    }
+    return slot.get();
+}
+
+std::unique_ptr<GlShadedRenderer::Cached> GlShadedRenderer::makeCached(const Item& item, bool live)
+{
+    const dn::DisplayMesh* mesh = item.mesh.get();
+    std::unique_ptr<Cached> slot;
+    {
         // Made once: x, y, z relative to the middle and the normal of each point; three indices a triangle.
         slot = std::make_unique<Cached>();
         slot->mesh = item.mesh;
@@ -777,15 +912,10 @@ GlShadedRenderer::Cached* GlShadedRenderer::cached(const Item& item)
         for (const ON_3dPoint& p : mesh->vertices) box.Set(p, box.IsValid());
         slot->centre = box.IsValid() ? box.Center() : ON_3dPoint::Origin;
         slot->box = box;
-        std::vector<float> data(mesh->vertices.size() * 6);
-        for (size_t i = 0; i < mesh->vertices.size(); ++i) {
-            const ON_3dVector p = mesh->vertices[i] - slot->centre;
-            const ON_3dVector& n = mesh->normals[i];
-            float* d = data.data() + i * 6;
-            d[0] = float(p.x), d[1] = float(p.y), d[2] = float(p.z);
-            d[3] = float(n.x), d[4] = float(n.y), d[5] = float(n.z);
-        }
-        std::vector<GLuint> tri;
+        // Roadmap 15, item 3: both arrays handed straight back after they are on the card.
+        dn::ScratchVector<float> data(mesh->vertices.size() * 6);
+        for (size_t i = 0; i < mesh->vertices.size(); ++i) pointData(*mesh, i, slot->centre, data.data() + i * 6);
+        dn::ScratchVector<GLuint> tri;
         tri.reserve(mesh->faces.size() * 6);
         for (const auto& fc : mesh->faces) {
             tri.insert(tri.end(), {GLuint(fc[0]), GLuint(fc[1]), GLuint(fc[2])});
@@ -796,7 +926,7 @@ GlShadedRenderer::Cached* GlShadedRenderer::cached(const Item& item)
             if (size_t(std::max({fc[0], fc[1], fc[2]})) < mesh->vertices.size()) tri.insert(tri.end(), {GLuint(fc[0]), GLuint(fc[1]), GLuint(fc[2])});
         slot->poleCount = int(tri.size()) - slot->indexCount;  // card 77M: after the faces, for the outlines alone
         slot->vertices.create();
-        slot->vertices.setUsagePattern(QOpenGLBuffer::StaticDraw);
+        slot->vertices.setUsagePattern(live ? QOpenGLBuffer::DynamicDraw : QOpenGLBuffer::StaticDraw);
         slot->vertices.bind();
         slot->vertices.allocate(data.data(), int(data.size() * sizeof(float)));
         slot->indices.create();
@@ -805,13 +935,24 @@ GlShadedRenderer::Cached* GlShadedRenderer::cached(const Item& item)
         slot->indices.allocate(tri.data(), int(tri.size() * sizeof(GLuint)));
         slot->bytes = data.size() * sizeof(float) + tri.size() * sizeof(GLuint);
     }
-    return slot.get();
+    return slot;
+}
+
+void GlShadedRenderer::cardUse(std::unordered_set<const void*>& seen, size_t& entries, size_t& bytes) const
+{
+    for (const auto& [k, c] : m_cache)
+        if (c && seen.insert(c.get()).second) ++entries, bytes += c->bytes + size_t(std::max(c->edgeCount, 0)) * sizeof(GLuint);
+    for (const auto& [k, c] : m_live)
+        if (c && seen.insert(c.get()).second) ++entries, bytes += c->bytes;
+    for (const auto& [k, m] : m_merged)
+        if (m && seen.insert(m.get()).second) ++entries, bytes += m->bytes;
 }
 
 size_t GlShadedRenderer::cachedBytes() const
 {
     size_t b = 0;
     for (const auto& [k, c] : m_cache) b += c ? c->bytes + size_t(std::max(c->edgeCount, 0)) * sizeof(GLuint) : 0;
+    for (const auto& [k, c] : m_live) b += c ? c->bytes + size_t(std::max(c->edgeCount, 0)) * sizeof(GLuint) : 0;
     for (const auto& [k, m] : m_merged) b += m->bytes;
     return b;
 }
@@ -820,7 +961,10 @@ size_t GlShadedRenderer::dropGone()
 {
     size_t b = 0;
     for (auto it = m_cache.begin(); it != m_cache.end();)
-        if (it->second->mesh.expired()) b += it->second->bytes, it = m_cache.erase(it);
+        if (it->second->mesh.expired()) b += it->second.use_count() == 1 ? it->second->bytes : 0, it = m_cache.erase(it);  // shared: the last view's
+        else ++it;
+    for (auto it = m_live.begin(); it != m_live.end();)
+        if (it->second->mesh.expired() && it->second->used < m_draws) b += it->second->bytes, it = m_live.erase(it);
         else ++it;
     for (auto it = m_merged.begin(); it != m_merged.end();) {
         const auto& ms = it->second->meshes;
@@ -835,6 +979,11 @@ void GlShadedRenderer::draw(const std::vector<Item>& items, const ON_Xform& clip
 {
     // Meshes no longer drawn (their object changed or went) let go.
     for (auto it = m_cache.begin(); it != m_cache.end();) it = it->second->mesh.expired() ? m_cache.erase(it) : std::next(it);
+    // Card SCULPT-AI-P: a stroke's place stays between its moves (each move's mesh is gone by the next); let go once its
+    // mesh is gone and it has not been drawn for a while (the stroke over, the object changed or gone).
+    ++m_draws;
+    for (auto it = m_live.begin(); it != m_live.end();)
+        it = it->second->mesh.expired() && m_draws - it->second->used > 60 ? m_live.erase(it) : std::next(it);
     if (!m_program || items.empty()) return;
     QOpenGLFunctions* f = QOpenGLContext::currentContext()->functions();
     m_program->bind();
@@ -1203,7 +1352,9 @@ bool GlShadedRenderer::renderShadowMap(const std::vector<Item>& items, const ON_
     if (!ctx || items.empty()) return false;
     QOpenGLExtraFunctions* f = ctx->extraFunctions();
     if (!m_depthOnly) {
-        m_depthOnly = std::make_unique<QOpenGLShaderProgram>();
+        bool fresh4 = false;
+        m_depthOnly = sharedGlProgram("shaded.4", fresh4);  // one for all the views of the window (GlPrograms.h)
+        if (fresh4) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
         m_depthOnly->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
             #version 330 core
             layout(location = 0) in vec3 pos;
@@ -1213,6 +1364,7 @@ bool GlShadedRenderer::renderShadowMap(const std::vector<Item>& items, const ON_
             #version 330 core
             void main() {})");
         if (!m_depthOnly->link()) qWarning("shadow map shader: %s", qPrintable(m_depthOnly->log()));
+        }
     }
     // The picture's own framebuffer and viewport, put back after: read before the shadow map's own is made (a capture
     // draws into a framebuffer of its own, not the context's default one; docs/commands/display_modes_more.md).
@@ -1272,7 +1424,9 @@ void GlShadedRenderer::drawGroundShadow(const ON_Xform& clip, const ON_BoundingB
     if (!m_shadowOn || !m_shadowTex || !area.IsValid()) return;
     QOpenGLExtraFunctions* f = QOpenGLContext::currentContext()->extraFunctions();
     if (!m_ground) {
-        m_ground = std::make_unique<QOpenGLShaderProgram>();
+        bool fresh5 = false;
+        m_ground = sharedGlProgram("shaded.5", fresh5);  // one for all the views of the window (GlPrograms.h)
+        if (fresh5) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
         m_ground->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
             #version 330 core
             layout(location = 0) in vec3 pos;
@@ -1303,6 +1457,7 @@ void GlShadedRenderer::drawGroundShadow(const ON_Xform& clip, const ON_BoundingB
                 fragColor = vec4(0.12, 0.13, 0.16, shade * shadowStrength * 0.75);
             })");
         if (!m_ground->link()) qWarning("ground shadow shader: %s", qPrintable(m_ground->log()));
+        }
     }
     const float x0 = float(area.m_min.x), y0 = float(area.m_min.y), x1 = float(area.m_max.x), y1 = float(area.m_max.y);
     const float quad[] = {x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y0, 0, x1, y1, 0, x0, y1, 0};
@@ -1447,7 +1602,9 @@ GlScreenEffects::~GlScreenEffects()
 
 void GlScreenEffects::initialize()
 {
-    m_program = std::make_unique<QOpenGLShaderProgram>();
+    bool fresh6 = false;
+    m_program = sharedGlProgram("shaded.6", fresh6);  // one for all the views of the window (GlPrograms.h)
+    if (fresh6) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_program->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
         #version 330 core
         void main() {  // one triangle over the whole view
@@ -1534,6 +1691,7 @@ void GlScreenEffects::initialize()
             fragColor = vec4(0.0, 0.0, 0.0, dark);
         })");
     if (!m_program->link()) qWarning("screen effects shader: %s", qPrintable(m_program->log()));
+    }
     m_vao = std::make_unique<QOpenGLVertexArrayObject>();
     m_vao->create();
 }
@@ -1542,7 +1700,9 @@ void GlScreenEffects::paper(const float tint[3], float grain)
 {
     auto* f = QOpenGLContext::currentContext()->extraFunctions();
     if (!m_paper) {
-        m_paper = std::make_unique<QOpenGLShaderProgram>();
+        bool fresh7 = false;
+        m_paper = sharedGlProgram("shaded.7", fresh7);  // one for all the views of the window (GlPrograms.h)
+        if (fresh7) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
         m_paper->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
             #version 330 core
             void main() {
@@ -1567,6 +1727,7 @@ void GlScreenEffects::paper(const float tint[3], float grain)
                 fragColor = vec4(tint * (1.0 - grain * n), 1.0);
             })");
         if (!m_paper->link()) qWarning("paper shader: %s", qPrintable(m_paper->log()));
+        }
     }
     if (!m_paper->isLinked()) return;
     const GLboolean depthWas = f->glIsEnabled(GL_DEPTH_TEST), blendWas = f->glIsEnabled(GL_BLEND);
@@ -1676,13 +1837,22 @@ void GlScreenEffects::compose(const Params& p)
 
 // ---------------------------------------------------------------- wires
 
-struct GlWireRenderer::Cached {
+struct GlWireRenderer::Cached {  // roadmap 15, item 3: shared by the views of a window (CardShare)
     std::weak_ptr<const std::vector<dn::WireSamples>> wire;
     ON_3dPoint centre;
     QOpenGLBuffer segments{QOpenGLBuffer::VertexBuffer};
     int count = 0;
     size_t bytes = 0;  // card MEM1
 };
+
+namespace {
+// A batch's segments on the card (roadmap 15, item 3: once for the views that share it).
+struct BatchCard {
+    QOpenGLBuffer segments{QOpenGLBuffer::VertexBuffer};
+    size_t bytes = 0;
+    const void* group = nullptr;
+};
+}  // namespace
 
 // Card PERF-DWG: what a batch holds, worked out once and shared by every view's renderer: its segments placed in the
 // model (from its centre, so the floats stay small), then the same lines with their points snapped to coarser grids, one
@@ -1696,17 +1866,22 @@ struct BatchSegment {
 };
 static_assert(sizeof(BatchSegment) == 40);
 
+// Roadmap 15, item 3: a batch's segments in memory are taken from the system and handed straight back when let go (a
+// mesh of 500,000 faces: 48 MB, held four seconds; freed to the general allocator they stayed with the process).
+using BatchLines = dn::ScratchVector<BatchSegment>;
 struct BatchData {
     std::vector<std::weak_ptr<const std::vector<dn::WireSamples>>> wires;  // a wire gone: made again
     ON_3dPoint centre;
     ON_BoundingBox box;  // in the model
     bool clipped = true;
-    std::vector<BatchSegment> segments;  // every level, finest first (while it is made; then in `lines`)
+    BatchLines segments;  // every level, finest first (while it is made; then in `lines`)
     // Card 56E: the segments, held by the batch only while the views put them on the card (a few seconds, see
     // keepFresh), then let go: each view keeps its copy on the card, the CPU copy is made again only when a view needs
     // it later (a view shown afterwards).
-    std::weak_ptr<const std::vector<BatchSegment>> lines;
+    std::weak_ptr<const BatchLines> lines;
     size_t lineCount = 0;
+    // Roadmap 15, item 3: where it is on the card already, one entry a context group (batchLock held).
+    mutable std::vector<std::weak_ptr<BatchCard>> cards;
     struct Level {
         double grid = 0;  // the snapping grid (0: the fine lines)
         size_t first = 0, count = 0;
@@ -1721,8 +1896,7 @@ struct BatchData {
 
 struct GlWireRenderer::Batch {
     std::shared_ptr<const BatchData> data;
-    QOpenGLBuffer segments{QOpenGLBuffer::VertexBuffer};
-    size_t bytes = 0;
+    std::shared_ptr<BatchCard> card;
     std::uint64_t used = 0;  // the draw it was last drawn in
 };
 
@@ -1730,18 +1904,26 @@ size_t GlWireRenderer::cachedBytes() const
 {
     size_t b = 0;
     for (const auto& [k, c] : m_cache) b += c ? c->bytes : 0;
-    for (const auto& [k, c] : m_batches) b += c ? c->bytes : 0;
+    for (const auto& [k, c] : m_batches) b += c && c->card ? c->card->bytes : 0;
     return b;
+}
+
+void GlWireRenderer::cardUse(std::unordered_set<const void*>& seen, size_t& entries, size_t& bytes) const
+{
+    for (const auto& [k, c] : m_cache)
+        if (c && seen.insert(c.get()).second) ++entries, bytes += c->bytes;
+    for (const auto& [k, c] : m_batches)
+        if (c && c->card && seen.insert(c->card.get()).second) ++entries, bytes += c->card->bytes;
 }
 
 size_t GlWireRenderer::dropGone()
 {
     size_t b = 0;
     for (auto it = m_cache.begin(); it != m_cache.end();)
-        if (it->second->wire.expired()) b += it->second->bytes, it = m_cache.erase(it);
+        if (it->second->wire.expired()) b += it->second.use_count() == 1 ? it->second->bytes : 0, it = m_cache.erase(it);
         else ++it;
     for (auto it = m_batches.begin(); it != m_batches.end();)
-        if (it->second->data->gone()) b += it->second->bytes, it = m_batches.erase(it);
+        if (it->second->data->gone()) b += it->second->card && it->second->card.use_count() == 1 ? it->second->card->bytes : 0, it = m_batches.erase(it);
         else ++it;
     return b;
 }
@@ -1751,7 +1933,9 @@ GlWireRenderer::~GlWireRenderer() = default;
 
 void GlWireRenderer::initialize()
 {
-    m_program = std::make_unique<QOpenGLShaderProgram>();
+    bool fresh8 = false;
+    m_program = sharedGlProgram("shaded.8", fresh8);  // one for all the views of the window (GlPrograms.h)
+    if (fresh8) {  // (what is inside is not moved in, so that the shaders' text stays as it was)
     m_program->addShaderFromSourceCode(QOpenGLShader::Vertex, R"(
         #version 330 core
         layout(location = 0) in vec3 a;  // per segment
@@ -1859,6 +2043,7 @@ void GlWireRenderer::initialize()
             fragColor = vec4(vColour.rgb, a);
         })");
     if (!m_program->link()) qWarning("wire shader: %s", qPrintable(m_program->log()));
+    }
     m_vao = std::make_unique<QOpenGLVertexArrayObject>();
     m_vao->create();
 }
@@ -1973,14 +2158,10 @@ const FineWire& fineWire(const std::shared_ptr<const std::vector<dn::WireSamples
 
 // Card 56E: batches' segments made lately, held a few seconds so every view finds them to put on its card; called with
 // batchLock held.
-std::vector<std::pair<std::chrono::steady_clock::time_point, std::shared_ptr<const std::vector<BatchSegment>>>>& freshLines()
+std::vector<std::pair<std::chrono::steady_clock::time_point, std::shared_ptr<const BatchLines>>>& freshLines()
 {
-    static std::vector<std::pair<std::chrono::steady_clock::time_point, std::shared_ptr<const std::vector<BatchSegment>>>> held;
+    static std::vector<std::pair<std::chrono::steady_clock::time_point, std::shared_ptr<const BatchLines>>> held;
     return held;
-}
-void keepFresh(std::shared_ptr<const std::vector<BatchSegment>> lines)
-{
-    freshLines().emplace_back(std::chrono::steady_clock::now(), std::move(lines));
 }
 void dropStaleLines()
 {
@@ -1989,6 +2170,25 @@ void dropStaleLines()
     held.erase(std::remove_if(held.begin(), held.end(), [&](const auto& e) { return now - e.first > std::chrono::seconds(4); }),
                held.end());
 }
+// Roadmap 15, item 3: let go by the clock too, not only at the next draw (a still window does not draw: a large mesh's
+// 48 MB of lines stayed in memory until the view was next touched). batchLock held.
+bool g_linesTimer = false;
+void armLinesTimer()
+{
+    if (g_linesTimer || !QCoreApplication::instance()) return;
+    g_linesTimer = true;
+    QTimer::singleShot(4500, QCoreApplication::instance(), [] {
+        std::lock_guard<std::mutex> lock(batchLock());
+        g_linesTimer = false;
+        dropStaleLines();
+        if (!freshLines().empty()) armLinesTimer();
+    });
+}
+void keepFresh(std::shared_ptr<const BatchLines> lines)
+{
+    freshLines().emplace_back(std::chrono::steady_clock::now(), std::move(lines));
+    armLinesTimer();
+}
 
 // The batch's lines worked out: placed, then snapped to coarser and coarser grids (each four times the last), kept while
 // a level still has clearly fewer segments than the one before.
@@ -1996,11 +2196,15 @@ std::shared_ptr<const BatchData> makeBatch(const std::vector<const GlWireRendere
 {
     auto out = std::make_shared<BatchData>();
     out->clipped = items[from]->clipped;
+    // Roadmap 15, item 3: a run reads its points where the wire keeps them (alive while the batch is made); only a moved
+    // item's points are copied. (Before: every point copied once more, 27 MB for a mesh of 500,000 faces.)
     struct Run {
-        std::vector<ON_3dPoint> pts;
+        const std::vector<ON_3dPoint>* points;
         BatchSegment look;
     };
     std::vector<Run> runs;
+    std::deque<std::vector<ON_3dPoint>> movedPoints;
+    size_t fineCount = 0;
     for (size_t k = from; k < to; ++k) {
         const GlWireRenderer::Item& item = *items[k];
         out->wires.push_back(item.wire);
@@ -2012,42 +2216,56 @@ std::shared_ptr<const BatchData> makeBatch(const std::vector<const GlWireRendere
         look.bias = item.bias;
         look.owner = item.owner;
         for (const auto* poly : f.polylines) {
-            Run r{*poly, look};
-            if (moved)
-                for (ON_3dPoint& p : r.pts) p.Transform(item.move);
-            for (const ON_3dPoint& p : r.pts) out->box.Set(p, out->box.IsValid());
-            runs.push_back(std::move(r));
+            Run r{poly, look};
+            if (moved) {
+                auto& own = movedPoints.emplace_back(*poly);
+                for (ON_3dPoint& p : own) p.Transform(item.move);
+                r.points = &own;
+            }
+            for (const ON_3dPoint& p : *r.points) out->box.Set(p, out->box.IsValid());
+            fineCount += r.points->size() - 1;
+            runs.push_back(r);
         }
     }
     out->centre = out->box.IsValid() ? out->box.Center() : ON_3dPoint::Origin;
-    auto put = [&](const ON_3dPoint& a, const ON_3dPoint& b, const BatchSegment& look) {
+    auto put = [&](BatchLines& to, const ON_3dPoint& a, const ON_3dPoint& b, const BatchSegment& look) {
         BatchSegment s = look;
         const ON_3dVector u = a - out->centre, v = b - out->centre;
         s.a[0] = float(u.x), s.a[1] = float(u.y), s.a[2] = float(u.z);
         s.b[0] = float(v.x), s.b[1] = float(v.y), s.b[2] = float(v.z);
-        out->segments.push_back(s);
+        to.push_back(s);
     };
+    // Roadmap 15, item 3: room for everything at once (the fine lines, and levels each at most half the one before:
+    // twice the fine lines in all), so the array never grows by copying itself into a larger one (measured before: 80,
+    // 60 and 48 MB blocks for 48 MB of lines). From the system the part never written costs nothing. A level is worked
+    // out apart and added only when it is kept.
+    const bool large = fineCount * 2 * sizeof(BatchSegment) >= dn::ScratchAllocator<BatchSegment>::kFromSystem;
+    out->segments.reserve(large ? fineCount * 2 + 16 : fineCount);
+    BatchLines level;
     // The fine lines.
     for (const Run& r : runs)
-        for (size_t i = 1; i < r.pts.size(); ++i) put(r.pts[i - 1], r.pts[i], r.look);
+        for (size_t i = 1; i < r.points->size(); ++i) put(out->segments, (*r.points)[i - 1], (*r.points)[i], r.look);
     out->levels.push_back({0, 0, out->segments.size()});
     // Coarser levels: each point snapped to the grid's nearest corner, a segment kept where its ends land apart (a curve
     // smaller than the grid kept as one short segment: well under a pixel when the level is drawn, a dot).
     const double size = out->box.IsValid() ? out->box.Diagonal().Length() : 0;
     if (size > 0) {
+        level.reserve(fineCount);
         for (double grid = size * 1e-5; grid < size * 0.05; grid *= 4) {
             const size_t first = out->segments.size();
+            level.clear();
             auto snap = [&](const ON_3dPoint& p) {
                 const ON_3dVector d = p - out->centre;
                 return out->centre + ON_3dVector(std::round(d.x / grid) * grid, std::round(d.y / grid) * grid, std::round(d.z / grid) * grid);
             };
             for (const Run& r : runs) {
-                ON_3dPoint last = snap(r.pts[0]);
+                const std::vector<ON_3dPoint>& pts = *r.points;
+                ON_3dPoint last = snap(pts[0]);
                 bool any = false;
-                for (size_t i = 1; i < r.pts.size(); ++i) {
-                    const ON_3dPoint q = snap(r.pts[i]);
+                for (size_t i = 1; i < pts.size(); ++i) {
+                    const ON_3dPoint q = snap(pts[i]);
                     if (q == last) continue;
-                    put(last, q, r.look);
+                    put(level, last, q, r.look);
                     last = q;
                     any = true;
                 }
@@ -2055,28 +2273,26 @@ std::shared_ptr<const BatchData> makeBatch(const std::vector<const GlWireRendere
                     // Smaller than the grid: still a dot as wide as its line (as the fine level draws it), from its first
                     // point to its farthest.
                     size_t far = 1;
-                    for (size_t i = 2; i < r.pts.size(); ++i)
-                        if (r.pts[i].DistanceTo(r.pts[0]) > r.pts[far].DistanceTo(r.pts[0])) far = i;
-                    put(r.pts[0], r.pts[far], r.look);
+                    for (size_t i = 2; i < pts.size(); ++i)
+                        if (pts[i].DistanceTo(pts[0]) > pts[far].DistanceTo(pts[0])) far = i;
+                    put(level, pts[0], pts[far], r.look);
                 }
             }
-            const size_t count = out->segments.size() - first;
+            const size_t count = level.size();
             // Card 56E: a level is kept only at half the one before or fewer (a dense mesh's levels at 65% held as
             // much again as its fine lines, on each view's card).
-            if (count * 2 > out->levels.back().count) {  // not much fewer: not worth a level
-                out->segments.resize(first);
-                continue;
-            }
+            if (count * 2 > out->levels.back().count) continue;  // not much fewer: not worth a level
+            out->segments.insert(out->segments.end(), level.begin(), level.end());
             out->levels.push_back({grid, first, count});
         }
     }
-    out->segments.shrink_to_fit();
+    if (!large) out->segments.shrink_to_fit();
     if (std::getenv("DNURBS_BATCH_TRACE")) {  // card 56E: what a batch's levels hold
         std::fprintf(stderr, "batch %zu runs:", runs.size());
         for (const BatchData::Level& l : out->levels) std::fprintf(stderr, " [grid %g: %zu]", l.grid, l.count);
         std::fprintf(stderr, " = %.1f MB\n", double(out->segments.size() * sizeof(BatchSegment)) / 1048576.0);
     }
-    auto lines = std::make_shared<const std::vector<BatchSegment>>(std::move(out->segments));
+    auto lines = std::make_shared<const BatchLines>(std::move(out->segments));
     out->segments = {};
     out->lines = lines;
     out->lineCount = lines->size();
@@ -2135,18 +2351,32 @@ void GlWireRenderer::drawBatch(const std::vector<const Item*>& items, size_t fro
     if (!slot) {
         slot = std::make_unique<Batch>();
         slot->data = sharedBatch(key, items, from, to);
-        std::shared_ptr<const std::vector<BatchSegment>> lines;
+        // Roadmap 15, item 3: on the card already for a view that shares it? Then that buffer.
+        const void* group = cardGroup();
+        std::shared_ptr<const BatchLines> lines;
         {
             std::lock_guard<std::mutex> lock(batchLock());
-            lines = slot->data->lines.lock();
-            if (!lines || lines->size() != slot->data->lineCount) lines = makeBatch(items, from, to)->lines.lock();  // let go: again
+            auto& cards = slot->data->cards;
+            cards.erase(std::remove_if(cards.begin(), cards.end(), [](const auto& w) { return w.expired(); }), cards.end());
+            for (const auto& w : cards)
+                if (auto c = w.lock(); c && c->group == group) slot->card = std::move(c);
+            if (!slot->card) {
+                lines = slot->data->lines.lock();
+                if (!lines || lines->size() != slot->data->lineCount) lines = makeBatch(items, from, to)->lines.lock();  // let go: again
+            }
         }
-        const size_t n = lines ? lines->size() : 0;
-        slot->segments.create();
-        slot->segments.setUsagePattern(QOpenGLBuffer::StaticDraw);
-        slot->segments.bind();
-        slot->segments.allocate(n ? lines->data() : nullptr, int(n * sizeof(BatchSegment)));
-        slot->bytes = n * sizeof(BatchSegment);
+        if (!slot->card) {
+            const size_t n = lines ? lines->size() : 0;
+            slot->card = std::make_shared<BatchCard>();
+            slot->card->group = group;
+            slot->card->segments.create();
+            slot->card->segments.setUsagePattern(QOpenGLBuffer::StaticDraw);
+            slot->card->segments.bind();
+            slot->card->segments.allocate(n ? lines->data() : nullptr, int(n * sizeof(BatchSegment)));
+            slot->card->bytes = n * sizeof(BatchSegment);
+            std::lock_guard<std::mutex> lock(batchLock());
+            slot->data->cards.push_back(slot->card);
+        }
     }
     slot->used = m_drawCount;
     const BatchData& d = *slot->data;
@@ -2169,7 +2399,7 @@ void GlWireRenderer::drawBatch(const std::vector<const Item*>& items, size_t fro
     m_program->setUniformValue("clip", QMatrix4x4(values));
     m_program->setUniformValue("alongView", alongView(depth.hide.view, at));
     GlClip::apply(*m_program, at, d.clipped);
-    slot->segments.bind();
+    slot->card->segments.bind();
     const int stride = int(sizeof(BatchSegment));
     const size_t base = level->first * sizeof(BatchSegment);
     for (GLuint k = 0; k < 5; ++k) f->glEnableVertexAttribArray(k);
@@ -2273,15 +2503,21 @@ void GlWireRenderer::draw(const std::vector<Item>& items, const ON_Xform& clip, 
         }
         flushRun();
         auto& slot = m_cache[wire];
-        if (!slot || slot->wire.lock() != item.wire) {
-            slot = std::make_unique<Cached>();
+        static CardShare<Cached> sharedWires;  // roadmap 15, item 3
+        if (!slot || slot->wire.lock() != item.wire) slot = sharedWires.find(wire, [&](const Cached& c) { return c.wire.lock() == item.wire; });
+        if (!slot) {
+            slot = std::make_shared<Cached>();
+            sharedWires.keep(wire, slot);
             slot->wire = item.wire;
             ON_BoundingBox box;
             for (const auto& w : *wire)
                 for (const ON_3dPoint& p : w.pts) box.Set(p, box.IsValid());
             slot->centre = box.IsValid() ? box.Center() : ON_3dPoint::Origin;
             const double tol = box.IsValid() ? std::max(1e-9, 2e-4 * box.Diagonal().Length()) : 1e-3;
-            std::vector<float> data;
+            dn::ScratchVector<float> data;  // roadmap 15, item 3: handed straight back after it is on the card
+            size_t points = 0;
+            for (const auto& w : *wire) points += w.pts.size();
+            data.reserve(points * 6);  // a line or polyline: exact; a curve refined finer grows it
             for (const auto& w : *wire) {
                 finePolyline(w, tol, poly);
                 for (size_t i = 1; i < poly.size(); ++i) {

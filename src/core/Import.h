@@ -28,6 +28,12 @@ struct ObjPart {
     std::string material;
     ON_Color colour = ON_Color::UnsetColor;
     ON_Mesh mesh;
+    // Card UVMAT, batch 3: the rest of the material in the .mtl. Values -1: not said. Images as whole paths (a path in
+    // the .mtl is from the .mtl's folder): map_Kd; norm, map_Bump or bump (taken as a normal image); map_Pr.
+    double metallic = -1, roughness = -1, opacity = -1;  // Pm, Pr, d (or 1 - Tr)
+    std::string map, normalMap, roughnessMap;
+    bool cutout = false;             // map_d names the colour image: its alpha cuts holes
+    std::vector<std::string> notes;  // lines of the material that are not read (map_Ks, a map_d of another image ...)
 };
 bool readObjParts(const std::string& path, std::vector<ObjPart>& parts, ON::LengthUnitSystem* units = nullptr,
                   std::string* error = nullptr);

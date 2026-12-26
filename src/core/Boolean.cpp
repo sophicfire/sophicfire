@@ -211,6 +211,17 @@ struct Solid {
     std::vector<bool> polysMade;
 };
 
+// 2026-12-25 (card HARD, 12_sliver_walls). A piece within ten tolerances of a face of the other solid, facing the same
+// way, is taken to lie ON it: faces meant to be one are often a few tolerances apart (a building worked out in metres
+// and scaled to millimetres; two surfaces fitted to one shape). So a wall thinner than ten tolerances is taken for
+// lying on the cutter and dropped. Taking two flat faces more than 1.5 tolerances apart as apart was tried: the test
+// groups passed, and the thin walls were still not made (their pieces do not close up: points within ten tolerances
+// are one point when a face is split and when the pieces are joined), so the classing is left as it was. What is new
+// is that the case is seen and said: beyond this distance two faces are not in one plane, and a difference that leaves
+// nothing while faces lay that far off the cutter is an error (a pocket that left walls 0.002 thick at tolerance 0.001
+// gave nothing and no error; the command said "Nothing is left" and removed both solids).
+double inOnePlaneWithin(double tol) { return 1.5 * tol; }
+
 // Card 77L: a piece touching surface `g` along a line or at a point only (a groove's flat floor and the round floor of a
 // ring of the same depth crossing it): the point of the piece farthest off `g`, when it is clearly off. False when the
 // piece lies on `g` all over.
@@ -240,11 +251,12 @@ bool clearlyOff(const ON_BrepFace& piece, const ON_Surface& g, double tol, Probe
     return found;
 }
 
-Side sideOf(const ON_BrepFace& piece, Solid& other, double tol)
+Side sideOf(const ON_BrepFace& piece, Solid& other, double tol, double* onAt = nullptr)
 {
     Probe pr = probe(piece);
     if (!pr.ok) return Side::Unknown;
     bool moved = false;
+
     // Lying on one of the other solid's faces (in the same plane): which way the two face.
     const double near = std::max(10 * tol, 3 * other.deviation);  // closer than this: the fine mesh decides
     double closest = 1e300;
@@ -270,6 +282,7 @@ Side sideOf(const ON_BrepFace& piece, Solid& other, double tol)
             moved = true, closest = 1e300, gi = -1;
             continue;
         }
+        if (onAt) *onAt = d;
         return ng * pr.n > 0 ? Side::OnSame : Side::OnOpposite;
     }
     if (closest < near) {
@@ -476,8 +489,11 @@ BooleanResult ownBooleanSolids(const ON_Brep& a, const ON_Brep& b, BooleanOp op,
     solidB.polysMade.assign(size_t(b.m_F.Count()), false);
     out.meet = !cuts.cuts.empty();
     std::vector<bool> keepA(size_t(sa.brep->m_F.Count())), keepB(size_t(sb.brep->m_F.Count()));
+    double onFarthest = 0;  // of the pieces taken to lie on the other solid's faces: the farthest off
     for (int i = 0; i < sa.brep->m_F.Count(); ++i) {
-        const Side s = sideOf(sa.brep->m_F[i], solidB, tol);
+        double onAt = 0;
+        const Side s = sideOf(sa.brep->m_F[i], solidB, tol, &onAt);
+        onFarthest = std::max(onFarthest, onAt);
         if (s == Side::Unknown) {
             out.error = "A piece of the first solid could not be placed inside or outside the second.";
             return out;
@@ -494,15 +510,26 @@ BooleanResult ownBooleanSolids(const ON_Brep& a, const ON_Brep& b, BooleanOp op,
         out.meet = out.meet || s == Side::OnSame || s == Side::OnOpposite;
         keepB[size_t(i)] = keepFromB(s, op);
     }
-    if (op == BooleanOp::Difference && !out.meet && std::find(keepB.begin(), keepB.end(), true) != keepB.end()) {
-        out.error = "The second solid lies wholly inside the first; a hollow inside a solid is not made yet.";
-        return out;
-    }
+    // 2026-12-25 (card HARD, 12_void_inside): the second solid wholly inside the first, taken out, leaves a hollow: the
+    // first solid's faces and the second's turned, two closed parts that share no edge, put together as one solid below.
+    // (Refused until now: "a hollow inside a solid is not made yet".) The two do meet: the first is not as it was.
+    if (op == BooleanOp::Difference && !out.meet && std::find(keepB.begin(), keepB.end(), true) != keepB.end()) out.meet = true;
     ON_Brep joined = onlyFaces(*sa.brep, keepA);
     ON_Brep fromB = onlyFaces(*sb.brep, keepB);
     if (op == BooleanOp::Difference) fromB.Flip();
     joined.Append(fromB);
-    if (joined.m_F.Count() == 0) return out;  // nothing left (e.g. solids that do not overlap, intersected)
+    if (joined.m_F.Count() == 0) {
+        // Nothing left (solids that do not overlap, intersected; a solid wholly inside its cutter). Not when the first
+        // solid's faces were only taken to lie on the cutter's while they are more than a tolerance off them (curved
+        // walls thinner than ten tolerances): that is not nothing, and it is said.
+        if (op == BooleanOp::Difference && onFarthest > inOnePlaneWithin(tol)) {
+            char text[64];
+            std::snprintf(text, sizeof text, "%.6g", onFarthest);
+            out.error = std::string("What would be left is thinner than ten tolerances: faces of the first solid lie ") + text +
+                        " from the second's. Make the walls thicker, or the model's tolerance finer.";
+        }
+        return out;
+    }
     weld(joined, 10 * tol);
     joined.SetTrimTypeFlags(true);
     for (int i = 0; i < joined.m_E.Count(); ++i) joined.m_E[i].m_tolerance = std::max(joined.m_E[i].m_tolerance, tol);
@@ -529,6 +556,41 @@ BooleanResult ownBooleanSolids(const ON_Brep& a, const ON_Brep& b, BooleanOp op,
         }
         p->SetSolidOrientationForExperts(1);  // faces out: see the inputs' check above
         out.breps.push_back(std::move(p));
+    }
+    // A closed part whose faces face in is not a solid of its own: it is a hollow of the part it lies in (the hollow
+    // above; a union of walls, floor and roof that close off a room). It was given as a second solid, inside out.
+    if (out.breps.size() > 1) {
+        std::vector<DisplayMesh> meshes;
+        std::vector<double> volume;
+        for (const auto& p : out.breps) {
+            meshes.push_back(meshBrep(*p, coarseMesh(*p, tol)));
+            volume.push_back(signedVolume(meshes.back()));
+        }
+        std::vector<int> into(out.breps.size(), -1);
+        bool any = false;
+        for (size_t i = 0; i < out.breps.size(); ++i) {
+            if (!(volume[i] < 0) || out.breps[i]->m_V.Count() == 0) continue;
+            const ON_3dPoint at = out.breps[i]->m_V[0].point;
+            for (size_t j = 0; j < out.breps.size(); ++j)  // the smallest solid that holds it
+                if (volume[j] > 0 && std::abs(winding(meshes[j], at)) > 0.5 && (into[i] < 0 || volume[j] < volume[size_t(into[i])])) into[i] = int(j);
+            if (into[i] < 0) {
+                out.error = "The result has a closed part facing in that lies in no solid.";
+                out.breps.clear();
+                return out;
+            }
+            any = true;
+        }
+        if (any) {
+            for (size_t i = 0; i < out.breps.size(); ++i)
+                if (into[i] >= 0) out.breps[size_t(into[i])]->Append(*out.breps[i]);
+            std::vector<std::unique_ptr<ON_Brep>> kept;
+            for (size_t i = 0; i < out.breps.size(); ++i) {
+                if (into[i] >= 0) continue;
+                out.breps[i]->SetSolidOrientationForExperts(1);
+                kept.push_back(std::move(out.breps[i]));
+            }
+            out.breps = std::move(kept);
+        }
     }
     return out;
 }
@@ -558,6 +620,7 @@ struct CoplanarFace {
     int fa = -1, fb = -1;
     ON_3dVector out;  // b's face's outward normal
     ON_Plane plane;
+    double apart = 0;  // how far a's face lies from b's plane
 };
 
 bool planeOfFace(const ON_BrepFace& f, double tol, ON_Plane& pl)
@@ -594,7 +657,7 @@ std::vector<CoplanarFace> coplanarFaces(const ON_Brep& a, const ON_Brep& b, doub
             if (!overlap) continue;
             ON_3dVector n = pb.zaxis * double(orient);
             n.Unitize();
-            out.push_back({i, j, n, pb});
+            out.push_back({i, j, n, pb, std::abs(p.DistanceTo(pb.origin))});
         }
     }
     return out;
@@ -722,12 +785,28 @@ BooleanResult booleanSolids(const ON_Brep& a, const ON_Brep& b, BooleanOp op, do
                     BooleanResult out;
                     out.meet = true;
                     out.breps = std::move(r);
-                    out.note = "The pieces did not close up (" + own.error + "); made with OCCT's Boolean instead.";
+                    // (An own Boolean that left nothing because of thin walls says what it found; "make the walls
+                    // thicker" is advice for when nothing is made.)
+                    const size_t thinAt = own.error.find(" Make the walls thicker");
+                    out.note = own.error.find("thinner than ten tolerances") != std::string::npos
+                                   ? "The own Boolean does not make this (" + own.error.substr(0, thinAt) + "); made with OCCT's Boolean instead."
+                                   : "The pieces did not close up (" + own.error + "); made with OCCT's Boolean instead.";
                     return out;
                 }
             }
             return own;
         }
+        // 2026-12-25 (card HARD, 12_sliver_walls): flat faces near each other and not in one plane (a wall or a gap
+        // thinner than ten tolerances): said as that, and not nudged (a nudge is for faces in one plane).
+        double nearest = 1e300, inOnePlane = 0;
+        for (const CoplanarFace& c : cop) {
+            if (c.apart <= inOnePlaneWithin(tol)) ++inOnePlane;
+            else nearest = std::min(nearest, c.apart);
+        }
+        const bool thin = inOnePlane == 0;
+        const std::string thinText = thin ? "faces of the two solids lie " + lengthText(nearest) + " apart, a wall or a gap thinner than ten tolerances (" +
+                                                lengthText(10 * tol) + ")"
+                                          : std::string();
         if (solidBooleaningInstalled()) {
             std::string why;
             auto r = directBoolean(a, b, directOpOf(op), tol, why);
@@ -735,9 +814,15 @@ BooleanResult booleanSolids(const ON_Brep& a, const ON_Brep& b, BooleanOp op, do
                 BooleanResult out;
                 out.meet = true;
                 out.breps = std::move(r);
-                out.note = "Faces lay in one plane (" + coplanarText(cop) + "); made with OCCT's Boolean, which takes them exactly.";
+                out.note = thin ? "The own Boolean does not make this: " + thinText + "; made with OCCT's Boolean instead."
+                                : "Faces lay in one plane (" + coplanarText(cop) + "); made with OCCT's Boolean, which takes them exactly.";
                 return out;
             }
+        }
+        if (thin) {
+            if (own.error.find("thinner than ten tolerances") == std::string::npos)
+                own.error += " The likely cause: " + thinText + ". Make it thicker, or the model's tolerance finer, then try again.";
+            return own;
         }
         const double d = nudgeLength(tol);
         for (const ON_3dVector& v : nudgesFor(cop)) {

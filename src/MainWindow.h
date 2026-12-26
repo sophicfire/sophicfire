@@ -10,6 +10,7 @@
 #include <QDateTime>
 #include <QElapsedTimer>
 #include <QPointer>
+#include <QSet>
 // The interface skeleton. Every menu, toolbar and sidebar button comes from the registry;
 // commands that are not implemented yet report so in the command history.
 
@@ -86,6 +87,9 @@ public:
     // Turns the Perspective viewport `frames` times, painting each, and prints the average time per
     // frame and per stage (for --bench-orbit).
     void benchOrbit(int frames);
+    // Card SCULPT-AI-P (--bench-sculpt): a ball of about `faces` triangles made, Sculpt entered and a set stroke dragged
+    // over it as a hand does; prints the time of each move (its handling, its painting, by view and stage) and the memory.
+    void benchSculpt(int faces);
     // The same, as text; turnBack: the view turned back where it was afterwards (for the control channel).
     QString benchOrbitText(int frames, bool turnBack);
     // Moves a simulated cursor to a world point in the named viewport (for --hover screenshots).
@@ -132,12 +136,17 @@ public:
     struct HeadlessSetup {
         QString recoveryDir;     // where the recovery file goes (made when needed)
         QStringList files;       // folders (and single files) save_as may write without asking
+        bool filesGiven = false; // --files was given: reading (Import, Open ...) is kept to these folders too
+        QStringList readFiles;   // --read-files: folders (and files) that may be read, never written
         qint64 parentPid = 0;    // quit (keeping a recovery file) when this process is gone: the `--mcp --headless` bridge
     };
     void setHeadless(const HeadlessSetup& setup);
     static bool headless();
     QString headlessRecoveryPath() const;   // where unsaved changes would go now
     QString headlessKeepChanges();          // writes them there if there are any: the path, or empty (nothing unsaved / failed)
+    // 2026-12-25: a headless Sophicfire started again after one that was stopped for its memory or crashed: the copy that
+    // one kept (headlessCheckpoint) opened, going on as the model's own file `as` (empty: untitled), with unsaved changes.
+    bool headlessRecover(const QString& file, const QString& as);
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
@@ -162,6 +171,18 @@ private:
     // Long work's progress (QuadRemesh, ShrinkWrap; MainWindowProgress.cpp): false when Cancel was pressed.
     bool showProgress(const std::string& what, double fraction);
     QProgressDialog* m_progress = nullptr;
+    // Roadmap 15, item 2 (docs/commands/long_commands.md): a request of an AI client that comes while a command
+    // computes is read inside the progress window's own turn of the event loop. computingNow() is then what the work
+    // is at (command, what, percent, seconds), else empty; computingWords() the same as a sentence's
+    // start. m_stopComputing: the client asked to stop it (send_input key=Escape), as the window's Cancel does.
+    QJsonObject computingNow() const;
+    bool isProgressWindow(const QObject* w) const;
+    static QString computingWords(const QJsonObject& computing);
+    int m_inProgressEvents = 0;
+    bool m_stopComputing = false;
+    QElapsedTimer m_computeTimer;
+    QString m_computeWhat;
+    double m_computeFraction = 0;
     void buildMenus();
     void fillMenu(QMenu* menu, const Menu& def, QMenu* appRoleHost);
     QWidget* buildToolbarArea();
@@ -316,6 +337,8 @@ private:
     void dragPoints(ViewportWidget* vp, const QPointF& start, const QPointF& screen, bool done);
     // Gumball (docs/commands/gumball.md).
     void updateGumball();
+    void updateGumballSoon();
+    bool m_gumballSoon = false;  // card USD-IN: one update of the gumball is waiting for the event loop
     void dragGumball(ViewportWidget* vp, dn::GumballPart part, const QPointF& start, const QPointF& screen, int phase);
     void typeGumball(ViewportWidget* vp, dn::GumballPart part);
     bool m_dragging = false;  // control points being dragged
@@ -863,10 +886,35 @@ private:
     // Card 60D (MainWindowHeadless.cpp): what a headless Sophicfire answers for the window-only requests, the question
     // it cannot ask (nobody there), and its quit.
     std::optional<QJsonObject> headlessRefusal(const QJsonObject& req, const QString& cmd);
-    bool headlessAllows(const QString& said, const QString& detail);
+    bool headlessAllows(const QString& said, const QString& detail, bool reading = false);
+    // The whole paths a question is about: the one in `detail` (save_as's path), and any in the command line `said`.
+    static QStringList askedPaths(const QString& said, const QString& detail);
+    static QString canonicalFile(const QString& path);  // as the file system has it, for a file that need not be there yet
+    // 2026-12-24 (docs/commands/feedback_0_4_0.md): the question before an AI client writes a file. It offers a third
+    // answer, "Yes, and new files in this folder": until Sophicfire quits (or the MCP permission is changed), a new file
+    // in that folder or under it is then written without the question, and so is a file an AI client itself wrote in
+    // this session; a file that was there before is still asked about. `paths`: the files (none given: askedPaths).
+    bool mcpAskWrite(const QString& title, const QString& question, const QString& detail, const QString& said, QStringList paths = {});
+    // Whether mcpAskWrite would write these without asking (every one a new file, or the AI's own, in an allowed folder).
+    bool mcpWriteFree(const QStringList& paths) const;
+    int mcpAskBox(const QString& title, const QString& question, const QString& detail, const QString& said, const QString& thirdButton);  // 0 no, 1 yes, 2 the third
+    QStringList m_mcpWriteFolders;       // the folders allowed so, canonical
+    QSet<QString> m_mcpWrittenFiles;     // files an AI client was allowed to write in this session, canonical
+    QString m_mcpWriteNote;              // what the last write question came to, for the client's answer (write_note)
+    QString headlessReadRefusedText() const;
     QString headlessRefusedText() const;
     void headlessQuit(const QString& why);
     HeadlessSetup m_headlessSetup;
+    // 2026-12-25 (MainWindowHeadless.cpp): the copy of the model a headless Sophicfire keeps as it goes, for the one
+    // started after it was stopped or crashed; and the requests under way, for the memory watch.
+    void headlessCheckpoint();
+    QString headlessCheckpointInfoPath() const;
+    void headlessRequestBegan();
+    void headlessRequestEnded(QJsonObject& answer);
+    qint64 m_checkpointRevision = -1;  // the document's revision the copy holds
+    qint64 m_checkpointTookMs = 0;     // how long the last one took to write
+    QElapsedTimer m_checkpointClock;   // since the last one
+    QString m_recoveredFrom;           // the copy this one was started from: removed once it has kept its own
     bool m_headlessRefused = false;  // the last question was not asked: headless
     QString m_mcpFileAsk;      // batch 31C: the last file command asked about: waiting, allowed or not (state's file_command)
     QString m_mcpClientName;
@@ -987,15 +1035,27 @@ private:
     void terrainDrag(ViewportWidget* vp, const QPointF& screen, int phase);
     bool m_terrainDragging = false;
     // ---- Batch 18, sculpt card (docs/commands/sculpt.md, MainWindowSculpt.cpp): Option and right-button strokes, the
-    // number keys for brushes, Shift + scroll for the radius, and the brush panel in the right-hand panel stack.
+    // number keys for brushes, Shift + scroll for the radius, and the Sculpt panel (its own button in the panel column).
     bool sculptEvent(QObject* watched, QEvent* event);
     void sculptCursor(ViewportWidget* vp, const QPointF& screen);
     ON_Line sculptRay(ViewportWidget* vp, const QPointF& screen) const;  // a parallel view's from far behind it
     void updateSculptPanel();
+    // Card SCULPT-AI-P (the user, 2026-12-24: nobody sculpts in four small views): as the sculpting begins the view worked
+    // in fills the area (the active one when it shows faces, else the Perspective view). It stays so when Sculpt ends
+    // (the user, the same day: put back each time, the views would keep changing; four views again are the user's to ask for).
+    void updateSculptView();
+    // While a stroke is dragged only the view it is in is painted at each move; the others when the button comes up.
+    bool paintHeld(const ViewportWidget* v) const { return m_sculptDragging && m_sculptView && v != m_sculptView; }
+    ViewportWidget* m_sculptView = nullptr;       // the view the stroke under way is in
+    bool m_sculptViewDone = false;                // decided once for this run of Sculpt
     void buildSculptPanel();
+    void addSculptPanel();
     int m_sculptDragging = 0;  // 1: Option + left drag, 3: a plain left drag (the right button turns the view)
     QWidget* m_sculptPanel = nullptr;
+    QAction* m_sculptPanelAction = nullptr;
     int m_sculptPanelBefore = 0;
+    bool m_sculptPanelAuto = false;   // it came by itself as Sculpt began: the panel before it back at the end
+    bool m_sculptPanelShown = false;  // already shown for the Sculpt under way
     std::function<void(const dn::SculptSettings&)> m_sculptRefresh;
     // ---- Batch 18, balloon card, 修正 2026-11-17 (docs/commands/balloon.md, MainWindowBalloon.cpp): the Balloon panel,
     // shown while a balloon command runs, and kept (BalloonPanel, or a button of it used) until closed.
@@ -1274,6 +1334,9 @@ private:
     QString setRenderEnvironment(const QString& path, double intensity, double rotation, bool background);
     QString documentFolder() const;
     QJsonObject mcpRenderWindowRequest(const QJsonObject& req);
+    // dn.render: what a script asked of the render window (RunResult::render), done in order after the run; each
+    // answer as a line. An MCP client's run is held to its permission as the render_window tool is.
+    QStringList runScriptRenderRequests(const QJsonArray& requests);
     std::optional<QJsonObject> mcpRenderWindowGate(const QJsonObject& req, int tier);
     QPointer<class RenderWindow> m_renderWindow;
     // Card THREE-MAT2 (MainWindowMaterials.cpp): the Materials panel (a page of the right-hand panels).
@@ -1347,6 +1410,7 @@ private:
     void makeNodeToolDialog();
     class QDialog* buildNodeToolDialog(const QJsonObject& fill);
     QJsonObject saveNodeTool(const QJsonObject& req, bool ai);
+    QJsonObject nodeToolInputsRequest(const QJsonObject& req);  // card TOOL-IF
     QJsonObject nodeToolUiRequest(const QJsonObject& req);
     // Card 72A (MainWindowNodeUi.cpp, core/NodeUi.h): a node graph's own window. NodeUI [path], ToolPanel <tool>, the node
     // editor's Window..., a tool with a window opened from its menu item or button; MCP's nodes op=ui and the control
@@ -1404,6 +1468,12 @@ private:
     void installTraceryHandles();
     QJsonObject traceryUiRequest(const QJsonObject& req);
     class TraceryHandleController* m_traceryHandles = nullptr;
+    // The Tracery panel (docs/commands/tracery.md section 19, MainWindowTraceryPanel.cpp).
+    void addTraceryPanel(class QStackedWidget* stack, class QToolBar* strip, class QActionGroup* group);
+    bool runTraceryPanelCommand(const QString& name);
+    void traceryPanelDocChanged();
+    QJsonObject traceryPanelUi(const QJsonObject& req);
+    class TraceryPanel* m_traceryPanel = nullptr;
     // ---- Batch 27D (docs/commands/mcp_ai_modeling.md, MainWindowMcpNodes.cpp): the node editor and Python scripts for
     // MCP clients: the gate for `nodes`, `nodes_kinds`, `describe_node` and `script`, compact node answers, and a script
     // run whose output the client reads back.

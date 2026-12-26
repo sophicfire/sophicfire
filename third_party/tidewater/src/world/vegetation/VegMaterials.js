@@ -621,13 +621,40 @@ fn vegCanopyLeafColor( seed: f32, cr: f32, isShrub: bool ) -> vec3f {
 	let iv = vegHash12( vec2f( seed * 17.3, 4.1 ) );
 	let iv2 = vegHash12( vec2f( seed * 5.9, 8.3 ) );
 	var c = select( vegPick4( spT, t0, t1, t2, t3 ), vegPick3( spS, s0, s1, s2 ), isShrub ) * ( iv * 0.36 + 0.74 );
+	// (Sophicfire) a temperate wood (vegParams.canopyLook.y): the same four trees as oak (deep green), beech or lime
+	// (fresh green), maple (yellow-green) and birch (light green), the shrubs as hazel, hawthorn and privet; in
+	// autumn each tree turned as far as its own number says (oak russet, beech copper, maple red, birch yellow), in
+	// spring the young leaves light and yellow-green.
+	let look = vegParams.canopyLook;
+	let temperate = look.y > 0.5;
+	if ( temperate ) {
+		let m0 = mix( ${ C( 0x3d5c25 ) }, ${ C( 0x4f712d ) }, cr );
+		let m1 = mix( ${ C( 0x4b7a2d ) }, ${ C( 0x609036 ) }, cr );
+		let m2 = mix( ${ C( 0x5b8730 ) }, ${ C( 0x76a03b ) }, cr );
+		let m3 = mix( ${ C( 0x67963d ) }, ${ C( 0x86ae4b ) }, cr );
+		let h0 = mix( ${ C( 0x4a7029 ) }, ${ C( 0x5f8632 ) }, cr );
+		let h1 = mix( ${ C( 0x3c5f27 ) }, ${ C( 0x50752d ) }, cr );
+		let h2 = mix( ${ C( 0x35552a ) }, ${ C( 0x466a30 ) }, cr );
+		var tc = select( vegPick4( spT, m0, m1, m2, m3 ), vegPick3( spS, h0, h1, h2 ), isShrub );
+		if ( look.z > 0.5 && look.z < 1.5 ) {
+			let a0 = mix( ${ C( 0x7d5626 ) }, ${ C( 0x93682c ) }, cr );
+			let a1 = mix( ${ C( 0xa87028 ) }, ${ C( 0xc48c30 ) }, cr );
+			let a2 = mix( ${ C( 0xa83a24 ) }, ${ C( 0xd2682a ) }, cr );
+			let a3 = mix( ${ C( 0xc49a2c ) }, ${ C( 0xe0ba3c ) }, cr );
+			let b0 = mix( ${ C( 0x9a7a2a ) }, ${ C( 0xb4902f ) }, cr );
+			let turned = select( vegPick4( spT, a0, a1, a2, a3 ), vegPick3( spS, b0, a2, tc ), isShrub );
+			tc = mix( tc, turned, smoothstep( 0.12, 0.6, iv2 + ( cr - 0.5 ) * 0.5 ) );
+		}
+		if ( look.z > 1.5 ) { tc = mix( tc, ${ C( 0x8fb445 ) }, 0.4 ); }
+		c = tc * ( iv * 0.3 + 0.8 );
+	}
 	// a few trees dry / dropping leaves (brown-olive), or flowering (flamboyant, orange-red)
 	let treeK = select( 1.0, 0.0, isShrub );
 	let dry = step( iv2, 0.035 ) * treeK;
 	c = mix( c, mix( ${ C( 0x5c5234 ) }, ${ C( 0x6e5a3a ) }, cr ), dry * 0.5 );
-	let flower = step( 0.988, iv2 ) * treeK * step( 0.5, cr );
+	let flower = step( 0.988, iv2 ) * treeK * step( 0.5, cr ) * select( 1.0, 0.0, temperate );
 	c = mix( c, ${ C( 0x8a4a2c ) }, flower * 0.5 );
-	return mix( vec3f( luminance( c ) ), c, 0.85 );
+	return mix( vec3f( luminance( c ) ), c, 0.85 ) * look.x;
 }
 
 fn vegBarkColor( n: f32, n2: f32 ) -> vec3f {
@@ -651,7 +678,9 @@ fn vegImpostorColor( seed: f32, cr: f32, leaf: f32, bright: f32, isGroup1: bool 
 	let leafC = vegCanopyLeafColor( seed, cr, isGroup1 ) * ( bright * 1.4 );
 	// limbs and twigs seen through the crown gaps are in the crown's shade: dark and a little
 	// green-brown, and the leaves dominate the blend (grey limbs made far crowns read grey-beige)
-	let barkC = mix( ${ C( 0x1c1a13 ) }, ${ C( 0x2e2b20 ) }, ( bright - 0.4 ) / 0.5 );
+	var barkC = mix( ${ C( 0x1c1a13 ) }, ${ C( 0x2e2b20 ) }, ( bright - 0.4 ) / 0.5 );
+	// (Sophicfire) a far birch keeps its pale trunk
+	if ( vegParams.canopyLook.y > 0.5 && ! isGroup1 && vegTreeSpecies( seed ) > 2.5 ) { barkC = mix( ${ C( 0x6a685f ) }, ${ C( 0xb9b7ab ) }, ( bright - 0.4 ) / 0.5 ); }
 	let c = mix( barkC, leafC, smoothstep( 0.05, 0.55, leaf ) );
 	// far crowns keep their green through the haze (a little more saturated than the near canopy)
 	return max( mix( vec3f( luminance( c ) ), c, 1.25 ), vec3f( 0.0 ) );
@@ -713,10 +742,15 @@ export function createCanopyMaterial( leafAtlas, reach = 20 ) {
 	var c = vegCanopyLeafColor( seed, cr, isShrub ) * bright;
 	// species details: red-veined old leaves (sea grape), variegation (croton), flowers (hibiscus)
 	let shrub0 = isShrub && spS < 0.5; let shrub1 = isShrub && spS == 1.0; let shrub2 = isShrub && spS > 1.5;
-	c = mix( c, ${ C( 0x7a3a22 ) }, smoothstep( 0.86, 0.98, cell ) * 0.55 * select( 0.0, 1.0, shrub0 ) );
+	// (Sophicfire) a temperate wood has none of the tropical shrubs' marks; its third shrub flowers white (hawthorn),
+	// with red berries in autumn
+	let look = vegParams.canopyLook;
+	let tropical = select( 1.0, 0.0, look.y > 0.5 );
+	c = mix( c, ${ C( 0x7a3a22 ) }, smoothstep( 0.86, 0.98, cell ) * 0.55 * select( 0.0, 1.0, shrub0 ) * tropical );
 	let vari = select( ${ C( 0x7a3a22 ) }, ${ C( 0x9a8a30 ) }, fract( cell * 7.3 ) > 0.5 );
-	c = mix( c, vari, smoothstep( 0.72, 0.9, cell ) * 0.55 * select( 0.0, 1.0, shrub1 ) );
-	c = select( c, ${ C( 0xb3261e ) }, shrub2 && cell > 0.92 );
+	c = mix( c, vari, smoothstep( 0.72, 0.9, cell ) * 0.55 * select( 0.0, 1.0, shrub1 ) * tropical );
+	let bloom = select( select( ${ C( 0xe6e4d6 ) }, ${ C( 0x9a1d17 ) }, look.z > 0.5 && look.z < 1.5 ), ${ C( 0xb3261e ) }, tropical > 0.5 ) * look.x;
+	c = select( c, bloom, shrub2 && cell > 0.92 );
 	// trees: a few old leaves turning red / yellow before they drop (sea almond)
 	let treeK = select( 1.0, 0.0, isShrub );
 	c = mix( c, mix( ${ C( 0x8a7a3a ) }, ${ C( 0x7e3e22 ) }, step( 0.992, fract( cell * 3.7 ) ) ), step( 0.984, fract( cell * 3.7 ) ) * treeK * 0.6 );
@@ -733,6 +767,16 @@ export function createCanopyMaterial( leafAtlas, reach = 20 ) {
 		var bark = vegBarkColor( vegNoise( vec2f( st.x * 30.0, st.y * 2.5 + seed * 40.0 ) ), n2 );
 		// moss and epiphytes on the humid lower trunk and the upper sides of the limbs
 		bark = mix( bark, mix( ${ C( 0x2c3a18 ) }, ${ C( 0x44552a ) }, n2 ), smoothstep( 0.45, 0.7, vegNoise( vec2f( st.x * 9.0, st.y * 1.3 + seed * 11.0 ) ) + ( 0.35 - hfB ) * 0.6 ) * 0.7 );
+		// (Sophicfire) temperate trees: beech and lime smooth and grey, birch white with dark marks across; little moss
+		if ( tropical < 0.5 && ! isShrub ) {
+			let plain = vegBarkColor( vegNoise( vec2f( st.x * 30.0, st.y * 2.5 + seed * 40.0 ) ), n2 );
+			let grey = mix( ${ C( 0x5f5e55 ) }, ${ C( 0x86857a ) }, n2 );
+			let marks = smoothstep( 0.62, 0.74, vegNoise( vec2f( st.x * 5.0 + seed * 7.0, st.y * 46.0 + seed * 31.0 ) ) );
+			let white = mix( mix( ${ C( 0xc9c7bb ) }, ${ C( 0xe4e2d8 ) }, n2 ), ${ C( 0x2a2722 ) }, marks );
+			bark = mix( bark, plain, 0.6 );
+			bark = select( bark, grey, spT > 0.5 && spT < 1.5 );
+			bark = select( bark, white, spT > 2.5 );
+		}
 		albedo = bark;
 	}
 	s.albedo = albedo;

@@ -25,6 +25,16 @@ struct ThreeNurbsMade {
     bool exact = true; // false: within the model's tolerance or an approximation (note says which)
     QStringList notes;
     QString why;
+    // Roadmap item 10 (the user, 2026-12-23: "出不了精确 NURBS 的曲面，就重建"): a form with no exact NURBS, made again
+    // the way it is generated (a circle swept along a torus knot's curve, a surface through a function's u, v points).
+    // deviation: the farthest any of `checked` points of the three.js form lies from the NURBS made, in the model's
+    // units (below 0: not measured). Within the model's tolerance it counts as made (as: 'auto' keeps it).
+    bool rebuilt = false;
+    double deviation = -1;
+    int checked = 0;
+    // Where on the one surface made each of the spec's check points belongs (its u, v), when the maker knows it: the
+    // nearest point is then looked for from there (a surface that goes through itself has other sheets near).
+    std::vector<ON_2dPoint> checkStarts;
 };
 
 // The transform from three.js's local coordinates to the model's: `matrix` three.js's Matrix4.elements (16 numbers,
@@ -33,5 +43,9 @@ ON_Xform threeModelXform(const QJsonArray& matrix, bool yUp, double scale);
 
 // One spec (see code/CodeThreeLib.cpp's specOf) made and turned by `xf`. tol: the model's absolute tolerance.
 ThreeNurbsMade threeNurbs(const QJsonObject& spec, const ON_Xform& xf, double tol);
+
+// Roadmap item 10, the triangles' route (dn.rebuildMesh): how far `points` lie at most from the objects made (NURBS
+// polysurfaces; a SubD is measured on its NURBS form), `counted` the points measured. Below 0: nothing to measure on.
+double farthestFromMade(const std::vector<const ON_Geometry*>& made, const std::vector<ON_3dPoint>& points, double tol, int& counted);
 
 }  // namespace dn::code

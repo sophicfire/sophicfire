@@ -237,13 +237,14 @@ void uiPlacementChecks(int& checks, int& failed)
         CHECK(curve.indexOf(QStringLiteral("menu:menu.curve_tracery")) == curve.indexOf(QStringLiteral("menu:menu.curve_generative")) + 1);
         QStringList tr = itemsOf(reg, QStringLiteral("menu.curve_tracery"));
         tr.removeAll(QStringLiteral("-"));
-        CHECK(tr == (QStringList{QStringLiteral("curve.tracery"), QStringLiteral("curve.tracery_graph"), QStringLiteral("curve.tracery_drawing"),
+        // 2026-12-24: TraceryPanel first in the menu and on the tab (docs/commands/tracery.md section 19).
+        CHECK(tr == (QStringList{QStringLiteral("curve.tracery_panel"), QStringLiteral("curve.tracery"), QStringLiteral("curve.tracery_graph"), QStringLiteral("curve.tracery_drawing"),
                                  QStringLiteral("curve.tracery_field"), QStringLiteral("curve.tracery_cut"), QStringLiteral("curve.tracery_map"),
                                  QStringLiteral("curve.tracery_solid"), QStringLiteral("curve.tracery_check"), QStringLiteral("curve.arch"),
                                  QStringLiteral("curve.volute"), QStringLiteral("curve.moulding")}));
         CHECK(tabs.indexOf(QStringLiteral("tb.tracery")) == tabs.indexOf(QStringLiteral("tb.scale_tools")) + 1);
         const Toolbar* tt = reg.toolbar(QStringLiteral("tb.tracery"));
-        CHECK(tt && tt->label == u"Tracery" && tt->buttons.size() == 8);
+        CHECK(tt && tt->label == u"Tracery" && tt->buttons.size() == 9);
         QStringList every;
         if (tt)
             for (const auto& b : tt->buttons) {

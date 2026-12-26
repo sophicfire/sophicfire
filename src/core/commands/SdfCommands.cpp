@@ -168,8 +168,8 @@ ON_Plane frameOf(const SdfObject& o, const SdfPath& p)
         if (n->source) b = n->source->BoundingBox();
         if (!b.IsValid() && n->field && n->field->count() > 0) {
             const ScalarGrid& g = *n->field;
-            b.Set(g.origin, FALSE);
-            b.Set(g.node(g.nx - 1, g.ny - 1, g.nz - 1), TRUE);
+            b.Set(g.origin, false);
+            b.Set(g.node(g.nx - 1, g.ny - 1, g.nz - 1), true);
         }
         if (b.IsValid()) at = b.Center();
     }

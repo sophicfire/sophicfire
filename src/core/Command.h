@@ -296,6 +296,12 @@ struct PanelSpec {
     std::string command, title, icon;  // icon: ":/assets/icons/....svg"
     std::vector<Row> rows;
     std::string hint;
+    // The user, 2026-12-26: of the Generative tools only Differential Growth showed a panel at the click on its button; the
+    // others showed nothing until an object was picked. The panel is there from the first prompt now and says:
+    std::string about;  // what the tool makes, in a sentence or two (under the title, at every step)
+    std::string step;   // what to do now, when it is not the panel's own values ("Step 1 of 2: click ... in a view")
+    std::string done;   // the button's word at this step (empty: Done)
+    bool ready = true;  // false: the button would do nothing yet (no curve picked): greyed
 };
 
 struct Prompt {

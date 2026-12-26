@@ -18,7 +18,10 @@ function keyOf(mesh) {
     const state = m.pipelineKey().split('.').slice(2).join('.');   // without its id and version
     const values = m.uniformBlock.order.map((k) => [k, value(m.uniforms[k].value)]);
     return JSON.stringify([state, m.defines, m.vertex, m.surface, m.shadow, m.output, m.lit, !!m.isGlass, values,
-        mesh.castShadow, mesh.receiveShadow, mesh.layers.mask, Object.keys(m.bindings).length ? m.id : 0]);
+        mesh.castShadow, mesh.receiveShadow, mesh.layers.mask,
+        // its textures by which they are (the library's are shared: two parts of one material go into one piece), and
+        // whether the mesh has coordinates for them
+        Object.entries(m.bindings).map(([k, b]) => [k, b && b.texture && b.texture.isTexture ? 't' + b.texture.id : 'm' + m.id]), !!mesh.geometry.attributes.uv]);
 }
 
 export class Batches {
@@ -96,12 +99,14 @@ export class Batches {
         let nv = 0, ni = 0;
         for (const m of piece.meshes) { nv += m.geometry.attributes.position.count; ni += m.geometry.index.count; }
         const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), I = new Uint32Array(ni);
+        const U = piece.meshes.every((m) => m.geometry.attributes.uv) ? new Float32Array(nv * 2) : null;   // a textured material's coordinates
         const box = new Box3();
         let v = 0, i = 0;
         for (const m of piece.meshes) {
             const g = m.geometry, idx = g.index.array;
             P.set(g.attributes.position.array, v * 3);
             N.set(g.attributes.normal.array, v * 3);
+            if (U) U.set(g.attributes.uv.array, v * 2);
             for (let k = 0; k < idx.length; k++) I[i + k] = idx[k] + v;
             v += g.attributes.position.count;
             i += idx.length;
@@ -110,6 +115,7 @@ export class Batches {
         const geo = new BufferGeometry();
         geo.setAttribute('position', new BufferAttribute(P, 3));
         geo.setAttribute('normal', new BufferAttribute(N, 3));
+        if (U) geo.setAttribute('uv', new BufferAttribute(U, 2));
         geo.setIndex(new BufferAttribute(I, 1));
         geo.boundingBox = box;
         geo.boundingSphere = box.getBoundingSphere(new Sphere());

@@ -15,6 +15,9 @@
 #include <set>
 #include <sstream>
 
+#include "core/CadExchange.h"
+#include "core/IfcExchange.h"
+#include "core/UsdImport.h"
 #include "core/Balloon.h"
 #include "core/DwgConvert.h"  // card DWG-A
 #include "core/File3dm.h"
@@ -22,6 +25,7 @@
 #include "core/Skp.h"
 #include "core/NamedViews.h"
 #include "core/Gltf.h"  // card 39N
+#include "core/ImportedMaterials.h"  // card UVMAT, batch 3
 #include "core/Voxel.h"  // batch 18, voxel card: DONG VOXEL projects
 
 namespace dn {
@@ -204,8 +208,56 @@ bool readObjParts(const std::string& path, std::vector<ObjPart>& out, ON::Length
     };
     std::vector<Part> parts(1);
     std::map<std::string, ON_Color> kd;  // card 54C: materials' diffuse colours (from the mtllib files)
+    struct MtlMore {  // card UVMAT, batch 3
+        double metallic = -1, roughness = -1, opacity = -1;
+        std::string map, normalMap, roughnessMap, holes;
+        std::vector<std::string> notes;
+    };
+    std::map<std::string, MtlMore> more;
     auto readMtl = [&](const std::string& name) {
         const std::string dir = path.find_last_of("/\\") == std::string::npos ? std::string() : path.substr(0, path.find_last_of("/\\") + 1);
+        std::string mtlDir = dir;
+        if (const size_t s = name.find_last_of("/\\"); s != std::string::npos) mtlDir = dir + name.substr(0, s + 1);
+        // An image line: options first (-s 1 1 1, -o, -t, -mm, -bm, -clamp ...), then the file's name, which may hold blanks.
+        auto imageOf = [&](std::istringstream& ms) -> std::string {
+            std::string rest;
+            std::getline(ms >> std::ws, rest);
+            size_t at = 0;
+            auto word = [&]() {
+                while (at < rest.size() && std::isspace(static_cast<unsigned char>(rest[at]))) ++at;
+                const size_t a = at;
+                while (at < rest.size() && !std::isspace(static_cast<unsigned char>(rest[at]))) ++at;
+                return rest.substr(a, at - a);
+            };
+            auto isNumber = [](const std::string& s) {
+                char* end = nullptr;
+                std::strtod(s.c_str(), &end);
+                return !s.empty() && end && *end == 0;
+            };
+            for (;;) {
+                while (at < rest.size() && std::isspace(static_cast<unsigned char>(rest[at]))) ++at;
+                if (at >= rest.size() || rest[at] != '-') break;
+                const std::string opt = word();
+                if (opt == "-o" || opt == "-s" || opt == "-t") {  // one to three numbers
+                    for (int k = 0; k < 3; ++k) {
+                        const size_t back = at;
+                        if (!isNumber(word())) {
+                            at = back;
+                            break;
+                        }
+                    }
+                } else if (opt == "-mm") word(), word();
+                else word();
+            }
+            std::string file = rest.substr(std::min(at, rest.size()));
+            while (!file.empty() && std::isspace(static_cast<unsigned char>(file.back()))) file.pop_back();
+            if (file.empty()) return {};
+            for (char& c : file)
+                if (c == '\\') c = '/';
+            std::filesystem::path p = std::filesystem::u8path(file);
+            if (!p.is_absolute()) p = std::filesystem::u8path(mtlDir) / p;
+            return p.lexically_normal().string();
+        };
         std::ifstream mf(dir + name);
         std::string ml, current;
         while (std::getline(mf, ml)) {
@@ -214,12 +266,29 @@ bool readObjParts(const std::string& path, std::vector<ObjPart>& out, ON::Length
             std::string w;
             ms >> w;
             if (w == "newmtl") std::getline(ms >> std::ws, current);
-            else if (w == "Kd" && !current.empty()) {
+            else if (current.empty()) continue;
+            else if (w == "Kd") {
                 double r = 0, g = 0, b = 0;
                 ms >> r >> g >> b;
                 auto c = [](double x) { return int(std::lround(std::clamp(x, 0.0, 1.0) * 255)); };
                 kd[current] = ON_Color(c(r), c(g), c(b));
-            }
+            } else if (w == "Pm" || w == "Pr" || w == "d" || w == "Tr") {
+                double x = -1;
+                if (ms >> x) {
+                    x = std::clamp(x, 0.0, 1.0);
+                    MtlMore& mm = more[current];
+                    (w == "Pm" ? mm.metallic : w == "Pr" ? mm.roughness : mm.opacity) = w == "Tr" ? 1 - x : x;
+                }
+            } else if (w == "map_Kd") more[current].map = imageOf(ms);
+            else if (w == "norm" || w == "map_Bump" || w == "map_bump" || w == "bump") {
+                // norm is a normal image; map_Bump is written for normal images too by the programs that write most
+                // .obj files today (a true height image would need another reading): the last one named wins, norm first.
+                const std::string f = imageOf(ms);
+                if (w == "norm" || more[current].normalMap.empty()) more[current].normalMap = f;
+            } else if (w == "map_Pr") more[current].roughnessMap = imageOf(ms);
+            else if (w == "map_d") more[current].holes = imageOf(ms);
+            else if (w.rfind("map_", 0) == 0 || w == "disp" || w == "decal" || w == "refl")
+                more[current].notes.push_back(w);
         }
     };
     std::string line;
@@ -324,6 +393,16 @@ bool readObjParts(const std::string& path, std::vector<ObjPart>& out, ON::Length
         part.name = p.name;
         part.material = p.material;
         if (auto it = kd.find(p.material); it != kd.end()) part.colour = it->second;
+        if (auto it = more.find(p.material); it != more.end()) {
+            part.metallic = it->second.metallic, part.roughness = it->second.roughness, part.opacity = it->second.opacity;
+            part.map = it->second.map, part.normalMap = it->second.normalMap, part.roughnessMap = it->second.roughnessMap;
+            part.notes = it->second.notes;
+            // map_d: the colour image itself (its alpha cuts holes) is kept as that; an image of its own is not taken.
+            if (!it->second.holes.empty()) {
+                if (it->second.holes == part.map) part.cutout = true;
+                else part.notes.push_back("map_d");
+            }
+        }
         part.mesh = std::move(m);
         out.push_back(std::move(part));
     }
@@ -456,23 +535,79 @@ void addDocumentObjects(Document& doc, const Document& src, const ON_Xform& xf, 
 static bool importGltf(Document& doc, const std::string& path, const ON_Xform& place, std::vector<ObjectId>& ids, std::string& report)
 {
     const std::string file = std::filesystem::path(path).filename().string();
-    std::vector<GltfMesh> meshes;
+    GltfScene scene;
     std::string error;
-    if (!readGltf(path, meshes, &error)) {
+    if (!readGltfScene(path, scene, &error)) {
         report = "Could not read " + file + ": " + error + ".";
         return false;
     }
+    std::vector<GltfMesh>& meshes = scene.meshes;
+    // Card UVMAT, batch 3: the materials. An image inside the file is kept as a file (the Materials panel, the render
+    // window and an export read image files); one the .gltf names beside it is used where it is.
+    ImportedImages kept(path);
+    std::vector<std::string> imageFile(scene.images.size());
+    std::vector<std::string> notes;
+    auto note = [&](const std::string& s) {
+        if (std::find(notes.begin(), notes.end(), s) == notes.end()) notes.push_back(s);
+    };
+    auto fileOf = [&](int i) -> std::string {
+        if (i < 0 || i >= int(scene.images.size())) return {};
+        const GltfImage& g = scene.images[size_t(i)];
+        if (!imageFile[size_t(i)].empty()) return imageFile[size_t(i)];
+        if (g.missing) {
+            note("image " + g.name + ": " + (g.file.empty() ? "it could not be read from the file" : "the file is not found"));
+            return {};
+        }
+        if (!g.file.empty()) {
+            if (!readAllowedByFolders(g.file)) {
+                note("image " + g.name + ": outside the folders this Sophicfire reads files from");
+                return {};
+            }
+            return imageFile[size_t(i)] = g.file;
+        }
+        const std::string f = kept.keep(g.name, g.bytes);
+        if (f.empty()) note("image " + g.name + ": " + (imageKind(g.bytes).empty() ? "not a .png, .jpg or .webp image" : "it could not be written beside the file"));
+        return imageFile[size_t(i)] = f;
+    };
+    std::vector<ImportedMaterial> looks(scene.materials.size());
+    std::vector<bool> made(scene.materials.size(), false);
+    int materialsUsed = 0, imagesUsed = 0;
+    auto lookOf = [&](int mi) -> const ImportedMaterial& {
+        ImportedMaterial& l = looks[size_t(mi)];
+        if (made[size_t(mi)]) return l;
+        made[size_t(mi)] = true;
+        ++materialsUsed;
+        const GltfMaterial& g = scene.materials[size_t(mi)];
+        auto srgb = [](double v) {
+            v = std::clamp(v, 0.0, 1.0);
+            return int(std::lround((v <= 0.0031308 ? v * 12.92 : 1.055 * std::pow(v, 1 / 2.4) - 0.055) * 255));
+        };
+        l.name = g.name;
+        l.colour = ON_Color(srgb(g.r), srgb(g.g), srgb(g.b));
+        l.metallic = g.metallic, l.roughness = g.roughness, l.opacity = g.opacity;
+        l.map = fileOf(g.map), l.normalMap = fileOf(g.normalMap), l.roughnessMap = fileOf(g.roughnessMap), l.aoMap = fileOf(g.aoMap);
+        l.roughnessPacked = !l.roughnessMap.empty();
+        l.cutout = g.cutout && !l.map.empty();
+        for (const std::string& f : {l.map, l.normalMap, l.roughnessMap, l.aoMap}) imagesUsed += f.empty() ? 0 : 1;
+        for (const std::string& n : g.notes) note(g.name + ": " + n);
+        return l;
+    };
     const double s = unitScale(ON::LengthUnitSystem::Meters, doc.units());
     const ON_Xform xf = place * ON_Xform::DiagonalTransformation(s);
     size_t faces = 0, vertices = 0;
     ON_BoundingBox box;
     int dropped = 0;
-    for (auto& [name, m] : meshes) {
+    for (auto& [name, m, material] : meshes) {
         if (!xf.IsIdentity()) m.Transform(xf);
         dropped += mendMeshFaces(m);  // card 39T3: a bad face costs only itself
         const ObjectId id = m.m_F.Count() > 0 ? doc.add(m) : ObjectId(0);
         if (!id) continue;
         if (!name.empty()) doc.setObjectName(id, name);
+        if (material >= 0) {
+            const ImportedMaterial& l = lookOf(material);
+            applyImportedMaterial(doc, id, l);
+            if (l.hasImages() && !m.HasTextureCoordinates()) note((name.empty() ? std::string("a mesh") : name) + " has images but no texture coordinates in the file (they are laid in metres, as on any object)");
+        }
         faces += size_t(m.FaceCount());
         vertices += size_t(m.VertexCount());
         box.Union(m.BoundingBox());
@@ -486,10 +621,19 @@ static bool importGltf(Document& doc, const std::string& path, const ON_Xform& p
     const ON_3dVector d = box.Diagonal();
     std::snprintf(buf, sizeof buf,
                   "Imported %zu %s (%zu faces, %zu vertices) from %s: size %g x %g x %g, from (%g, %g, %g) to (%g, %g, %g). "
-                  "glTF is in meters with +Y up: scaled by %g to %s and turned +Z up; materials and textures are not read.",
+                  "glTF is in meters with +Y up: scaled by %g to %s and turned +Z up.",
                   ids.size(), ids.size() == 1 ? "mesh" : "meshes", faces, vertices, file.c_str(), d.x, d.y, d.z, box.m_min.x,
                   box.m_min.y, box.m_min.z, box.m_max.x, box.m_max.y, box.m_max.z, s, unitName(doc.units()));
     report = buf;
+    if (materialsUsed > 0) {
+        report += " " + std::to_string(materialsUsed) + (materialsUsed == 1 ? " material" : " materials") + " kept on the objects (colour, metallic, roughness, opacity)";
+        if (imagesUsed > 0) {
+            report += ", with " + std::to_string(imagesUsed) + (imagesUsed == 1 ? " image" : " images");
+            if (!kept.folder().empty()) report += ": " + kept.said("file");
+        }
+        report += ". The meshes keep the file's texture coordinates; the render window shows the images and an export writes them out again.";
+    }
+    for (size_t i = 0; i < notes.size(); ++i) report += (i ? "; " : " Not kept: ") + notes[i] + (i + 1 == notes.size() ? "." : "");
     if (dropped > 0) report += " Left out " + std::to_string(dropped) + (dropped == 1 ? " face" : " faces") + " with two corners at one place or no area.";
     return true;
 }
@@ -505,12 +649,18 @@ bool importFile(Document& doc, const std::string& path, const ON_Xform& place, s
     const bool isGltf = endsWith(path, ".glb") || endsWith(path, ".gltf");  // card 39N
     const bool isDrawing = endsWith(path, ".dxf") || endsWith(path, ".dwg");  // card DWG-A (docs/commands/dwg_import.md)
     const bool isSkp = endsWith(path, ".skp");  // docs/commands/skp.md
-    if (only3dm ? !is3dm : !(is3dm || isStl || isObj || isJson || isGltf || isDrawing || isSkp)) {
+    const bool isCad = isCadFile(path);  // card STEP-IGES (docs/commands/step_iges.md): .step, .stp, .igs, .iges
+    const bool isIfc = isIfcFile(path);  // card IFC (docs/commands/ifc.md): a building's elements
+    const bool isUsd = isUsdFile(path);  // card USD-IN (docs/commands/usd_import.md): .usd, .usda, .usdc, .usdz
+    if (only3dm ? !is3dm : !(is3dm || isStl || isObj || isJson || isGltf || isDrawing || isSkp || isCad || isIfc || isUsd)) {
         report = only3dm ? "Insert reads .3dm files."
-                         : "Import reads .3dm, .skp (SketchUp), .dxf, .dwg (through a converter you install), .stl, .obj, .glb / .gltf, and DONG "
-                           "VOXEL, DONG BALLOON LAB or DONG WEINKLE .json files.";
+                         : "Import reads .3dm, .step / .stp, .igs / .iges, .ifc (buildings), .skp (SketchUp), .dxf, .dwg (through a converter you install), .stl, .obj, "
+                           ".glb / .gltf, .usd / .usda / .usdc / .usdz, and DONG VOXEL, DONG BALLOON LAB or DONG WEINKLE .json files.";
         return false;
     }
+    if (isCad) return importCad(doc, path, place, ids, report);
+    if (isIfc) return importIfc(doc, path, place, ids, report);
+    if (isUsd) return importUsd(doc, path, place, ids, report);
     if (isGltf) return importGltf(doc, path, place, ids, report);
     if (isSkp) {
         Document src;
@@ -613,8 +763,13 @@ bool importFile(Document& doc, const std::string& path, const ON_Xform& place, s
     }
     std::vector<std::pair<std::string, ON_Mesh>> meshes;
     std::vector<ON_Color> colours;  // card 54C: per mesh, its material's colour (unset: the layer's)
-    int textured = 0;
-    std::set<std::string> materials;
+    std::vector<ImportedMaterial> looks;  // card UVMAT, batch 3: per mesh, the rest of its material
+    std::vector<std::string> lookNotes;
+    int textured = 0, imagesKept = 0;
+    std::set<std::string> materials, imageFiles;
+    auto lookNote = [&](const std::string& s) {
+        if (std::find(lookNotes.begin(), lookNotes.end(), s) == lookNotes.end()) lookNotes.push_back(s);
+    };
     if (isStl) {
         ON_Mesh m;
         if (readStl(path, m, &fileUnits, &error)) meshes.emplace_back(std::string(), std::move(m));
@@ -629,6 +784,33 @@ bool importFile(Document& doc, const std::string& path, const ON_Xform& place, s
             }
             textured += p.mesh.HasTextureCoordinates() ? 1 : 0;
             colours.push_back(p.colour);
+            ImportedMaterial l;
+            l.name = p.material;
+            l.colour = p.colour;
+            l.metallic = p.metallic, l.roughness = p.roughness, l.opacity = p.opacity;
+            // An image that is there is kept; one that is not is said.
+            auto image = [&](const std::string& f, const char* what) -> std::string {
+                if (f.empty()) return {};
+                std::error_code ec;
+                const std::string fileName = std::filesystem::u8path(f).filename().string();
+                if (!std::filesystem::is_regular_file(std::filesystem::u8path(f), ec)) {
+                    lookNote(std::string(what) + " " + fileName + " of " + p.material + ": the file is not found");
+                    return {};
+                }
+                if (!readAllowedByFolders(f)) {
+                    lookNote(std::string(what) + " " + fileName + " of " + p.material + ": outside the folders this Sophicfire reads files from");
+                    return {};
+                }
+                imageFiles.insert(f);
+                return f;
+            };
+            l.map = image(p.map, "colour image"), l.normalMap = image(p.normalMap, "normal image"), l.roughnessMap = image(p.roughnessMap, "roughness image");
+            l.cutout = p.cutout && !l.map.empty();
+            // A .mtl's colour image stands alone for most programs that read one (some multiply it by Kd; the programs
+            // that write Kd 0.8 beside every image do not mean a tint): the image as it is, on white.
+            if (!l.map.empty()) l.colour = ON_Color(255, 255, 255);
+            for (const std::string& n : p.notes) lookNote(n + " of " + p.material + " (not a kind of image a material here takes)");
+            looks.push_back(std::move(l));
             meshes.emplace_back(name, std::move(p.mesh));
         }
     }
@@ -655,6 +837,10 @@ bool importFile(Document& doc, const std::string& path, const ON_Xform& place, s
         }
         if (!name.empty()) doc.setObjectName(id, name);
         if (mi < colours.size() && colours[mi] != ON_Color::UnsetColor) doc.setObjectColor(id, colours[mi]);  // card 54C
+        if (mi < looks.size() && (looks[mi].hasImages() || looks[mi].metallic >= 0 || looks[mi].roughness >= 0 || looks[mi].opacity >= 0)) {
+            applyImportedMaterial(doc, id, looks[mi]);
+            imagesKept += looks[mi].hasImages() ? 1 : 0;
+        }
         vertices += size_t(m.VertexCount());
         ids.push_back(id);
     }
@@ -663,6 +849,10 @@ bool importFile(Document& doc, const std::string& path, const ON_Xform& place, s
     if (!materials.empty())  // card 54C
         report += " " + std::to_string(materials.size()) + " material(s): their names in the objects' names, their colours (Kd) as the objects' colours.";
     if (textured > 0) report += " " + std::to_string(textured) + " mesh(es) with texture coordinates (vt).";
+    if (!imageFiles.empty())
+        report += " " + std::to_string(imageFiles.size()) + (imageFiles.size() == 1 ? " image" : " images") + " of the .mtl kept on " + std::to_string(imagesKept) +
+                  (imagesKept == 1 ? " object" : " objects") + " (map_Kd, norm / map_Bump, map_Pr, with Pm, Pr and d): the render window shows them and an export writes them out again.";
+    for (size_t i = 0; i < lookNotes.size(); ++i) report += (i ? "; " : " Not kept: ") + lookNotes[i] + (i + 1 == lookNotes.size() ? "." : "");
     if (dropped > 0 || mended > 0) {
         report += " Left out " + std::to_string(dropped) + (dropped == 1 ? " face" : " faces") +
                   " with two corners at one place or no area";

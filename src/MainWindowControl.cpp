@@ -30,6 +30,7 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDoubleSpinBox>
+#include <QElapsedTimer>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QFormLayout>
@@ -44,6 +45,7 @@
 #include "CommandButton.h"
 #include "McpBuilding.h"  // card 35C: check's building requirements
 #include "McpComponents.h"  // card 50D: describe_component with the document
+#include "McpSculpt.h"  // card SCULPT-AI-A: the last SculptStroke's report
 #include "ControlServer.h"
 #include "MainWindow.h"
 #include "McpPartsFilters.h"  // card 39H3
@@ -262,6 +264,7 @@ dn::CheckRequest checkRequestOf(const QJsonObject& req, QString& why)
     if (const auto m = number(req, "max_inflections_total")) q.maxInflectionsTotal = int(*m);  // card 37E
     q.maxDeviation = number(req, "max_deviation");
     q.together = req.value(QStringLiteral("together")).toBool();  // card 39Z: deviation with the ids taken together
+    q.cell = number(req, "cell");  // card SCULPT-AI-D: volume_diff's cell size
     // Card FIT-C (docs/commands/fit_to_reference.md): deviation for fitting: way, half, regions.
     if (const QJsonValue w = req.value(QStringLiteral("way")); w.isString()) q.fitWay = w.toString().trimmed().toLower().toStdString();
     if (const QJsonValue h = req.value(QStringLiteral("half")); !h.isUndefined() && !h.isNull()) {
@@ -593,8 +596,13 @@ QPixmap MainWindow::grabWindow() const
 // MCP bridge tells a client the revision it read (reading tools) or left (changing ones) without asking again.
 QJsonObject MainWindow::handleControl(const QJsonObject& req)
 {
+    m_mcpWriteNote.clear();
+    if (headless()) headlessRequestBegan();
     QJsonObject r = handleControlRequest(req);
+    if (headless()) headlessRequestEnded(r);  // 2026-12-25: stopped for memory: said with the answer
     r["revision"] = qint64(m_doc.revision());
+    // 2026-12-24: what a question about writing a file came to (a folder allowed for the session, or not asked for that).
+    if (!m_mcpWriteNote.isEmpty()) r["write_note"] = std::exchange(m_mcpWriteNote, QString());
     return r;
 }
 
@@ -606,6 +614,28 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
         explicit Lap(bool o) : on(o) { if (on) dn::ioLap("control: run asked"); }
         ~Lap() { if (on) dn::ioLap("control: run answered"); }
     } lap(cmd == u"run");
+    // Roadmap 15, item 2 (docs/commands/long_commands.md): the request came while a command computes (read inside its
+    // progress window's turn of the event loop). What reads is answered, with what the work is at; Escape asks the
+    // work to stop (the command ends as cancelled at its next step); anything else is refused and told why. Before,
+    // Escape was dropped without a word and the answer showed the command's last prompt as if it waited for input.
+    if (const QJsonObject computing = computingNow(); !computing.isEmpty()) {
+        if (cmd == u"key") {
+            const auto key = keyNamed(req.value(QStringLiteral("key")).toString());
+            if (key && *key == Qt::Key_Escape) {
+                m_stopComputing = true;
+                return done({{"computing", computing},
+                             {"stopping", QStringLiteral("%1: asked to stop. It stops at its next step, most often within a few seconds, and ends as cancelled with the "
+                                                         "model as it was; get_state shows 'computing' until it has stopped.")
+                                              .arg(computingWords(computing))}});
+            }
+        }
+        static const QStringList reads = {QStringLiteral("state"), QStringLiteral("scene"), QStringLiteral("object"), QStringLiteral("history"),
+                                          QStringLiteral("revision"), QStringLiteral("memory"), QStringLiteral("hello")};
+        if (!reads.contains(cmd))
+            return fail(QStringLiteral("%1: nothing can be run, typed, picked or changed until it has finished. get_state shows 'computing' "
+                                       "(what, percent, seconds) while it works and no 'computing' once it is done; send_input key=Escape stops it.")
+                            .arg(computingWords(computing)));
+    }
     // Acting while the user runs a command of their own would get in their way: not done.
     static const QStringList acting = {QStringLiteral("click"), QStringLiteral("tab"), QStringLiteral("menu"), QStringLiteral("type"),
                                        QStringLiteral("key"), QStringLiteral("view"), QStringLiteral("press"), QStringLiteral("set"),
@@ -676,6 +706,11 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
         return mcpDesignRequest(req, cmd);  // tracery_relations: card 47F; spaces: card 72F
     if (cmd == u"building") return mcpBuildingRequest(req);  // card 35C (src/MainWindowMcpBuilding.cpp)
     if (cmd == u"component") return done(dnmcp::components::windowAnswer(m_doc, req));  // card 50D: describe_component (McpComponents.cpp)
+    if (cmd == u"sculpt_evaluation") return dnmcp::sculpt::evaluationAnswer(req.value(QStringLiteral("picture")).toBool(true));  // card SCULPT-AI-B
+    if (cmd == u"sculpt_probe") return dnmcp::sculpt::probeAnswer(m_doc, req);  // card SCULPT-AI-C: the form read in numbers
+    if (cmd == u"sculpt_levels") return dnmcp::sculpt::levelsAnswer(m_doc, req);  // card SCULPT-AI-F: levels and layers read
+    if (cmd == u"sculpt_mask") return dnmcp::sculpt::maskAnswer(m_doc, req);  // card SCULPT-AI-G: what is masked
+    if (cmd == u"sculpt_report") return dnmcp::sculpt::windowAnswer();  // card SCULPT-AI-A: the last SculptStroke's report (McpSculpt.cpp)
     if (cmd == u"styles" || cmd == u"style_write" || cmd == u"design_move" || cmd == u"style_image" || cmd == u"style_sheet" || cmd == u"form_style" || cmd == u"form_image" || cmd == u"vehicle_image") return mcpStylesRequest(req, cmd);  // card 49F (MainWindowStyles.cpp)
     if (cmd == u"callouts") return mcpCalloutsRequest(req);
     if (cmd == u"schedule") {  // card 51B (MainWindowSchedule.cpp)
@@ -717,6 +752,16 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
     if (cmd == u"schedule_ui") return scheduleUiRequest(req);  // card 51B: tests and pictures only (not offered through MCP)
     if (cmd == u"storyboard") return mcpStoryboardRequest(req);
     if (cmd == u"diagram") return mcpDiagramRequest(req);          // card 41C (MainWindowMcpDiagram.cpp)    // card 39X2 (MainWindowStoryboard.cpp)
+    if (cmd == u"tracery_panel_ui") {  // the Tracery panel: tests and pictures only (not offered through MCP)
+        // Not while the user runs a command (reading what the panel shows is allowed); a command one of its buttons
+        // starts here is the channel's, as one run by "run" is.
+        const QString op = req.value(QStringLiteral("op")).toString(QStringLiteral("state"));
+        if (op != u"state" && m_runner.active() && !m_aiOwns)
+            return fail(QStringLiteral("The user is running %1: not touched (ask them, or wait).").arg(QString::fromStdString(m_runner.runningName())));
+        const QJsonObject r = traceryPanelUi(req);
+        if (op == u"press") m_aiOwns = m_runner.active();
+        return r;
+    }
     if (cmd == u"tracery_ui") return traceryUiRequest(req);  // card 47B: tests only (not offered through MCP)
     if (cmd == u"storyboard_ui") return storyboardUiRequest(req);  // card 39X2: tests only (not offered through MCP)  // card 39I (src/MainWindowCallouts.cpp)
     if (cmd == u"logic" && req.value(QStringLiteral("action")).toString() == u"structure") return mcpStructureRequest(m_doc, req);  // card 39L (McpStructure.h)
@@ -752,6 +797,11 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
         if (dn::update::configured()) o["update"] = dn::update::stateJson();  // card RELEASE: a newer version, for AI clients
 #endif
         o["prompt"] = QString::fromStdString(m_runner.promptLine());
+        // Roadmap 15, item 2: the command is computing, not waiting at that prompt.
+        if (const QJsonObject computing = computingNow(); !computing.isEmpty()) {
+            o["computing"] = computing;
+            o["prompt"] = computingWords(computing) + QStringLiteral(": not waiting for input. send_input key=Escape stops it.");
+        }
         o["objects"] = int(m_doc.objects().size());
         o["selected"] = int(m_doc.selected().size());
         // Card UNDO1: what the undo history keeps of its own (as worked out when each step was made) and its cap (0: none).
@@ -779,6 +829,9 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
         if (headless()) {  // card 60D: no window on screen; where unsaved changes go on quit, where files may be written
             o["headless"] = true;
             o["recovery_file"] = headlessRecoveryPath();
+            o["checkpoint_info"] = headlessCheckpointInfoPath();  // 2026-12-25: read by the bridge when this one ends unasked
+            o["model_file"] = m_path;  // 2026-12-25: where the model is saved ("": never saved) and whether it has changes not saved there
+            o["unsaved_changes"] = isWindowModified();
             o["files"] = QJsonArray::fromStringList(m_headlessSetup.files);
         }
         return done(o);
@@ -1001,13 +1054,42 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
                         want = ViewportWidget::DisplayMode::Shaded;
                         note += QStringLiteral("Drawn Shaded: the Perspective view is set to Wireframe (display=\"as_is\" shoots it as it is). ");
                     }
-                    if (want && *want != keep) vp->setDisplayMode(*want);
-                    shot = req.value(QStringLiteral("gumball")).toBool(false) ? vp->grab() : vp->grabWithoutGumball();  // card 58G: no gumball unless asked
-                    if (want && *want != keep) vp->setDisplayMode(keep);
+                    // 2026-12-24 (docs/commands/feedback_0_4_0.md): width= / height= draw the view again at that size, off
+                    // the screen (as ViewCaptureToFile does), instead of grabbing the widget's own pixels: a headless
+                    // Sophicfire's viewport is 499 x 352, and max_width only ever made a picture smaller. Headless
+                    // with no size asked: max_width across (1400 when that is not given either).
+                    int askW = req.value(QStringLiteral("width")).toInt(0), askH = req.value(QStringLiteral("height")).toInt(0);
+                    if (askW <= 0 && askH <= 0 && headless()) askW = std::clamp(req.value(QStringLiteral("max_width")).toInt(1400), 64, 4096);
+                    const QSize seen = vp->width() > 0 && vp->height() > 0 ? vp->size() : QSize(4, 3);
+                    double zoom = 0, cx = 0, cy = 0;  // a sized picture: the view enlarged by `zoom` about its middle
+                    if (askW > 0 || askH > 0) {
+                        if (askW <= 0) askW = qRound(double(askH) * seen.width() / seen.height());
+                        if (askH <= 0) askH = qRound(double(askW) * seen.height() / seen.width());
+                        if (askW < 16 || askH < 16 || askW > 4096 || askH > 4096)
+                            return fail(QStringLiteral("width and height are 16 to 4096 pixels each (asked: %1 x %2).").arg(askW).arg(askH));
+                        ViewportWidget::CaptureOptions o;
+                        o.width = askW, o.height = askH;
+                        o.grid = o.axes = true;  // as on the screen (a view with its grid off draws none here either)
+                        if (want) o.mode = *want;
+                        QString why;
+                        const QImage img = vp->capture(o, &why);
+                        if (img.isNull()) return fail(why.isEmpty() ? QStringLiteral("The picture could not be drawn at %1 x %2.").arg(askW).arg(askH) : why);
+                        shot = QPixmap::fromImage(img);
+                        shot.setDevicePixelRatio(1.0);
+                        zoom = ViewportWidget::captureZoom(seen, QSize(askW, askH));
+                        cx = askW / 2.0 - seen.width() / 2.0 * zoom, cy = askH / 2.0 - seen.height() / 2.0 * zoom;
+                        if (req.value(QStringLiteral("gumball")).toBool(false)) note += QStringLiteral("A picture drawn at a size asked has no gumball. ");
+                    } else {
+                        if (want && *want != keep) vp->setDisplayMode(*want);
+                        shot = req.value(QStringLiteral("gumball")).toBool(false) ? vp->grab() : vp->grabWithoutGumball();  // card 58G: no gumball unless asked
+                        if (want && *want != keep) vp->setDisplayMode(keep);
+                    }
                     // card 48D: compose's frame (the root rectangle in the view), in the view's own pixels
                     if (const QJsonArray c = req.value(QStringLiteral("crop")).toArray(); c.size() == 4) {
                         const double k = shot.devicePixelRatio();
-                        const QRect r = QRectF(c.at(0).toDouble() * k, c.at(1).toDouble() * k, c.at(2).toDouble() * k, c.at(3).toDouble() * k).toAlignedRect() & shot.rect();
+                        const QRect r = (zoom > 0 ? QRectF(cx + c.at(0).toDouble() * zoom, cy + c.at(1).toDouble() * zoom, c.at(2).toDouble() * zoom, c.at(3).toDouble() * zoom)
+                                                  : QRectF(c.at(0).toDouble() * k, c.at(1).toDouble() * k, c.at(2).toDouble() * k, c.at(3).toDouble() * k))
+                                            .toAlignedRect() & shot.rect();
                         if (!r.isEmpty()) shot = shot.copy(r);
                     }
                     const QString empty = mcpViewEmptyNote(vp);
@@ -1535,14 +1617,45 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
             }
             // "path": places the drag goes through on its way to "to" (a lasso's loop, a brush stroke).
             QPointF from = *at;
+            // "timed" (Sculpt's speed, 2026-12-22): every view painted after each move, as while a person drags; the answer
+            // has each move's milliseconds (its handling, then its painting) and the release's.
+            const bool timed = req.value(QStringLiteral("timed")).toBool(false);
+            QJsonArray handled, painted;
+            // Card SCULPT-AI-P: with them each view's paints and where their time went (the stages --bench-orbit names),
+            // summed over the drag.
+            if (timed)
+                for (ViewportWidget* v : m_viewports) v->m_stageTimes = {}, v->m_frames = 0;
+            auto stages = [&] {
+                QJsonObject all;
+                for (ViewportWidget* v : m_viewports) {
+                    if (!v->m_frames) continue;
+                    const auto& s = v->m_stageTimes;
+                    all.insert(v->title(), QJsonObject{{"paints", v->m_frames}, {"grid", s[0]}, {"mesh_build", s[1]}, {"mesh_draw", s[2]},
+                                                       {"lines_build", s[3]}, {"lines_draw", s[4]}, {"rest", s[5]}});
+                }
+                return all;
+            };
+            auto step = [&](QEvent::Type t, const QPointF& p, Qt::MouseButton b, Qt::MouseButtons buttons) {
+                if (!timed) return send(t, p, b, buttons);
+                QElapsedTimer clock;
+                clock.start();
+                send(t, p, b, buttons);
+                handled.append(double(clock.nsecsElapsed()) / 1e6);
+                clock.restart();
+                QCoreApplication::sendPostedEvents();
+                for (ViewportWidget* v : m_viewports)
+                    if (v->isVisible() && !paintHeld(v)) v->repaint();  // card SCULPT-AI-P: as a stroke's moves paint
+                painted.append(double(clock.nsecsElapsed()) / 1e6);
+            };
             for (const QJsonValue& v : req.value(QStringLiteral("path")).toArray())
                 if (const auto via = placeOf(v)) {
-                    for (int k = 1; k <= 6; ++k) send(QEvent::MouseMove, from + (*via - from) * (k / 6.0), Qt::NoButton, button);
+                    for (int k = 1; k <= 6; ++k) step(QEvent::MouseMove, from + (*via - from) * (k / 6.0), Qt::NoButton, button);
                     from = *via;
                 }
-            for (int k = 1; k <= 12; ++k) send(QEvent::MouseMove, from + (*to - from) * (k / 12.0), Qt::NoButton, button);
+            for (int k = 1; k <= 12; ++k) step(QEvent::MouseMove, from + (*to - from) * (k / 12.0), Qt::NoButton, button);
             // Card SDF-PP: "hold": the button stays down (a picture of the drag on its way), until "release".
-            if (!req.value(QStringLiteral("hold")).toBool(false)) send(QEvent::MouseButtonRelease, *to, button, Qt::NoButton);
+            if (!req.value(QStringLiteral("hold")).toBool(false)) step(QEvent::MouseButtonRelease, *to, button, Qt::NoButton);
+            if (timed) return after({{"handled_ms", handled}, {"painted_ms", painted}, {"stages_ms", stages()}});
         } else {
             send(QEvent::MouseButtonRelease, *at, button, Qt::NoButton);
         }

@@ -13,13 +13,13 @@ namespace dn {
 
 enum class ConnectExtension { Line, Natural };
 
-struct ConnectResult {
+struct ConnectCurvesResult {
     std::unique_ptr<ON_Curve> a, b;  // the two curves, meeting; or, joined, `a` alone
     std::string why;                 // when they could not be made to meet
 };
 // `a` and `b` lengthened or shortened at the ends nearest `nearA` and `nearB` until they meet. Line: ends lengthened
 // along their end tangents; Natural: lines straight on, arcs round their circles. `join`: one curve.
-ConnectResult connectCurves(const ON_Curve& a, const ON_3dPoint& nearA, const ON_Curve& b, const ON_3dPoint& nearB,
+ConnectCurvesResult connectCurves(const ON_Curve& a, const ON_3dPoint& nearA, const ON_Curve& b, const ON_3dPoint& nearB,
                             ConnectExtension ext, bool join, double tol);
 
 // `c` closed: its ends put together when they are within `gap`, otherwise joined by a line. Null when it is closed

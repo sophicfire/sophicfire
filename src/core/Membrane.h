@@ -55,6 +55,14 @@ struct MembraneModel {
     std::set<std::pair<int, int>> cuts;     // edges cut open
     std::vector<MembraneSeam> seams;
     MembraneSettings s;
+    // A membrane that was edited by hand and given to Membrane again (the user, 2026-12-26): the cloth starts as the net
+    // was left, not as a first guess stretched between the anchors, and its own size is that shape's, so that with
+    // Elasticity 0 nothing pulls and it stays as it was put. `shape`: the points the cage does not have (the net's
+    // points between the cage's), for the cage's first division, its second ...: where that division puts a point (the
+    // ones before it placed as the net has them), and where the net has it. Divided further than its net (the cloth
+    // finer than the faces), a SubD's goes on as a SubD does: the cloth is its smooth surface (MembraneShape::lift).
+    bool keepShape = false;
+    std::vector<std::vector<std::pair<ON_3dPoint, ON_3dPoint>>> shape;
 
     bool empty() const { return faces.empty(); }
     static std::pair<int, int> key(int a, int b) { return a < b ? std::make_pair(a, b) : std::make_pair(b, a); }
@@ -62,7 +70,14 @@ struct MembraneModel {
 
 // The cage of a SubD, a mesh (each with no more than a few thousand faces) or an untrimmed surface (`cells` each way).
 // Empty with `why` for anything else. Nothing is anchored.
-MembraneModel membraneOf(const ON_Geometry& g, int cells, std::string* why = nullptr);
+// `most`: the faces it may have (a membrane's own net, edited and taken again, may have more: its cloth is no finer for it).
+MembraneModel membraneOf(const ON_Geometry& g, int cells, std::string* why = nullptr, size_t most = 4000);
+// A cage read from a membrane's own net (membraneOf: nothing anchored yet), where that net is a coarser cage with every
+// face divided in two each way: that coarser cage, and true. The points that stay are the net's own; `tips` are kept
+// where they stay. False, and nothing changed, where the net is not such a division all over (a face taken out of a
+// cell, a bridge one face wide, a three-sided face). Where two cages fit (a tube: one, and the same turned by a face),
+// the one that keeps the most tips.
+bool membraneCoarser(MembraneModel& m);
 // What holds it to begin with, for each part of the cage: a sheet's corners (points of one face only); another shape's
 // corners, where its sharp edges and rims turn, as anchors, and those that run round gently (a tube's rims) held along.
 // Each rim is judged on its own; a SubD's points kept sharp are its corners.
@@ -88,6 +103,14 @@ struct MembraneShape {
     std::vector<std::vector<std::vector<int>>> seamColumns;  // per seam, in order along it: the points from the rim in
     int steps = 0;
     bool coarser = false;  // than the cloth (membraneResult)
+    // Of an edited membrane taken again (MembraneModel::keepShape) that is a SubD: the cloth is the smooth surface, the
+    // net that was given runs outside it. `lift`: of each point of that net, how far the net's point is from the
+    // cloth's own place there (the result's net is the cloth's points moved by it: with nothing changed, the net as it
+    // was given); `liftCells`: how finely divided the grid is that it is for. `given`: this shape's points get it, and
+    // none is moved out for the smooth surface to pass through (membraneNet).
+    std::vector<ON_3dVector> lift;
+    int liftCells = 0;
+    bool given = false;
     bool empty() const { return faces.empty(); }
 };
 
@@ -104,6 +127,9 @@ MembraneShape membraneResult(const MembraneModel& m, const MembraneShape& s, int
 ON_Mesh membraneMesh(const MembraneShape& s, double thickness = 0);
 SubDNet membraneNet(const MembraneShape& s, std::vector<int>* to = nullptr);  // `to`: shape point -> net point
 std::unique_ptr<ON_SubD> membraneSubD(const MembraneShape& s, double thickness, std::string* why = nullptr);
+// How far each point of a sheet goes, for a thickness of two, to either side: its normal, and where the sheet turns
+// sharply round a point (a tip) the direction that faces all the faces there, up to twice as long.
+std::vector<ON_3dVector> thicknessNormals(const std::vector<ON_3dPoint>& x, const std::vector<std::array<int, 4>>& faces);
 // The coarse net's lines on the cloth (pairs of shape points), and those lines kept with the result, so they are drawn on
 // it as they were while it was shaped (cachedSubDRim): pairs of the result's points, the record's last list.
 std::vector<std::pair<int, int>> membraneLines(const MembraneShape& s);
@@ -124,8 +150,11 @@ std::set<int> membraneHole(const MembraneModel& m, int face);
 bool bakeCuts(MembraneModel& m);
 // Another membrane added (its points after these); gives the offset of its points.
 int appendMembrane(MembraneModel& m, const MembraneModel& other);
-// Faces from one open chain to another, `rows` deep, in one cloth.
-bool bridgeMembrane(MembraneModel& m, const EdgeChain& a, const EdgeChain& b, int rows, std::string* why = nullptr);
+// Faces from one open chain to another, `rows` deep, in one cloth. Joined the way round the two meet best (bridgeOrder),
+// or with `otherWay` the other; where that way would twist one cloth so that it has no two sides, the way that does not
+// is taken instead (`usedOther`: the way it was joined).
+bool bridgeMembrane(MembraneModel& m, const EdgeChain& a, const EdgeChain& b, int rows, std::string* why = nullptr, bool otherWay = false,
+                    bool* usedOther = nullptr);
 
 // ---- joined to something else
 

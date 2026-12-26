@@ -399,6 +399,46 @@ var dn = {
   },
   crease: function (subd, edges) { return drive([{ select: [] }, parts(subd, 'edge', edges), { line: 'Crease' }, { enter: true }]); },
   toNurbs: function (objs) { return onSelected(ids(objs), 'ToNURBS DeleteInput=Yes'); },
+  // Roadmap item 10: a mesh of triangles with no way of generating it left to follow (a scan, a sculpt, three.js
+  // vertices moved by hand) made again as NURBS: QuadRemesh into quads, a SubD of those, the SubD's NURBS, each by its
+  // command, and how far the mesh's own vertices lie from what was made.
+  rebuildMesh: function (objs, o) {
+    o = opts(o);
+    var as = o.as === undefined ? 'nurbs' : String(o.as).toLowerCase();
+    if (as !== 'nurbs' && as !== 'subd') throw new Error("dn.rebuildMesh: as is 'nurbs' (the default) or 'subd'; got " + JSON.stringify(o.as));
+    var list = ids(objs), out = { made: [], removed: [], parts: [] };
+    if (!list.length) throw new Error('dn.rebuildMesh: give a mesh (or several)');
+    list.forEach(function (id) {
+      var before = plain(H.meshOff(id, [], 1));   // throws when it is not a mesh
+      var quads = o.quads === undefined ? Math.max(200, Math.min(2000, Math.round(before.faces / 4))) : Math.round(num(o.quads, 'dn.rebuildMesh: quads'));
+      if (!(quads >= 20)) throw new Error('dn.rebuildMesh: quads is a number from 20 up');
+      var q = drive([{ select: [id] }, { line: 'QuadRemesh TargetQuadCount=' + quads + ' AdaptiveSize=' + (o.adaptive === undefined ? 50 : num(o.adaptive, 'dn.rebuildMesh: adaptive')) +
+                     ' DetectHardEdges=' + yesNo(o.hardEdges !== false) + ' Symmetry=None Output=SubD DeleteInput=No' }, { enter: true }]);
+      if (!q.made.length) throw new Error('dn.rebuildMesh: QuadRemesh made nothing of mesh ' + id);
+      var made = q.made;
+      // The SubD's smooth surface lies inside its net of quads: its control points are moved until the surface lies on
+      // the mesh (ProjectToTarget, the net kept as it is: one projection, no further level).
+      if (o.fit !== false) {
+        var f = onSelected(made, 'ProjectToTarget Iterations=1 Smooth=0.1 Direction=ClosestPoint Remesh=No Fair=0 KeepCreases=Yes KeepMirror=No Hold=None Target=' + id);
+        if (f.ids.length) made = f.ids;
+      }
+      if (as === 'nurbs') {
+        var n = onSelected(made, 'ToNURBS DeleteInput=Yes');
+        if (!n.made.length) throw new Error('dn.rebuildMesh: the SubD of mesh ' + id + ' could not be made NURBS');
+        made = n.made;
+      }
+      var off = plain(H.meshOff(id, made, o.check === undefined ? 2000 : num(o.check, 'dn.rebuildMesh: check')));
+      var part = { from: id, ids: made, as: as, quads: quads, checked: off.checked };
+      if (off.deviation !== undefined) part.deviation = off.deviation;
+      out.parts.push(part);
+      out.made = out.made.concat(made);
+      if (!o.keep) { H.remove([id]); out.removed.push(id); }
+    });
+    var r = R({ made: out.made, removed: out.removed });
+    r.parts = out.parts;
+    r.deviation = out.parts.reduce(function (m, p) { return p.deviation === undefined ? m : Math.max(m, p.deviation); }, 0);
+    return r;
+  },
 
   // transforms (exact: by a matrix; copy: true leaves the objects and makes moved copies)
   transform: function (objs, matrix, o) {
@@ -523,6 +563,32 @@ var dn = {
   check: function (args) { var a = opts(args); a.cmd = 'check'; return H.request(a); },
   tool: function (name, args) { return R(H.tool(String(name), opts(args))); }
 };
+// The render window from a script: each call is kept and done by the window after the script has ended (in order).
+(function () {
+  var builtin = { studio: 'Studio', daylight: 'Daylight', waterfront: 'Waterfront', night: 'Night' };
+  function scene(req, what) {
+    if (what === undefined || what === null || what === '') return req;
+    var t = String(what), b = builtin[t.trim().toLowerCase()];
+    if (b) req.scene = b; else req.code = t;
+    return req;
+  }
+  function send(op, o) { var r = Object.assign({}, opts(o)); r.op = op; return H.render(r); }
+  dn.render = {
+    open: function (what) { return H.render(scene({ op: 'open' }, what)); },
+    scene: function (what) { return H.render(scene({ op: 'set_scene' }, what)); },
+    material: function (objs, material, o) {
+      var r = Object.assign({}, opts(o)); r.op = 'material';
+      if (objs === 'selected') r.selection = objs; else r.ids = ids(objs, 'objects');
+      if (material && typeof material === 'object') Object.assign(r, material); else if (material !== undefined && material !== null) r.material = String(material);
+      return H.render(r);
+    },
+    environment: function (path, o) { var r = Object.assign({}, opts(o)); r.op = 'environment'; r.path = path ? String(path) : 'none'; return H.render(r); },
+    camera: function (o) { return send('camera', typeof o === 'string' ? { view: o } : typeof o === 'boolean' ? { follow: o } : o); },
+    play: function (o) { return send('play', o === false ? { on: false } : typeof o === 'string' ? { mode: o } : o); },
+    close: function () { return H.render({ op: 'close' }); },
+    call: function (o) { return H.render(Object.assign({}, opts(o))); }
+  };
+})();
 // Architecture objects: the intents' architecture ops by name (dn.arch.walls({...}) is dn.intent({op: 'walls', ...})).
 dn.arch = {};
 ['levels', 'walls', 'room', 'door', 'window', 'windows', 'slab', 'stair', 'roof', 'set', 'move', 'delete', 'name_many', 'layout'].forEach(function (op) {
@@ -638,10 +704,29 @@ dn.styles = function (query, o) { var a = Object.assign({}, opts(o)); a.query = 
 function threeTrack(m) {
   var B = m.BufferGeometry && m.BufferGeometry.prototype;
   if (!B || B.__dnTracked) return;
-  var apply = B.applyMatrix4, copy = B.copy;
+  var apply = B.applyMatrix4, copy = B.copy, setAttribute = B.setAttribute;
   Object.defineProperty(B, '__dnTracked', { value: true });
+  // Roadmap item 10: vertices moved by hand are also seen when the script does not say needsUpdate (setX, or numbers
+  // written into the array): a number worked out of every coordinate when the geometry sets its vertices, kept beside
+  // it and worked out again when dn.addThree reads it. (Before, such a ball was made as the exact ball it no longer was.)
+  function sumOf(g) {
+    var pos = g.getAttribute ? g.getAttribute('position') : null, a = pos && pos.array, s = 0;
+    if (!a) return 0;
+    for (var i = 0, n = a.length; i < n; i++) s += a[i] * ((i % 251) + 1);
+    return s;
+  }
+  function mark(g, v) { Object.defineProperty(g, '__dnSum', { value: v, writable: true, configurable: true }); }
+  function asMade(g) { return g.__dnSum === undefined || g.__dnSum === sumOf(g); }
+  Object.defineProperty(B, '__dnAsMade', { value: function () { return asMade(this); } });
+  B.setAttribute = function (name, attribute) {
+    var r = setAttribute.call(this, name, attribute);
+    if (name === 'position' && this.__dnSum === undefined) mark(this, sumOf(this));
+    return r;
+  };
   B.applyMatrix4 = function (matrix) {
+    var was = asMade(this);
     var r = apply.call(this, matrix), prev = this.__dnApplied;
+    mark(this, was ? sumOf(this) : NaN);
     var acc = prev ? new m.Matrix4().multiplyMatrices(matrix, prev) : matrix.clone();
     Object.defineProperty(this, '__dnApplied', { value: acc, writable: true, configurable: true });
     var pos = this.getAttribute('position');
@@ -650,6 +735,7 @@ function threeTrack(m) {
   };
   B.copy = function (source) {
     var r = copy.call(this, source);
+    mark(this, asMade(source) ? sumOf(this) : NaN);
     if (source.__dnApplied) Object.defineProperty(this, '__dnApplied', { value: source.__dnApplied.clone(), writable: true, configurable: true });
     var pos = this.getAttribute('position'), sp = source.getAttribute('position');
     Object.defineProperty(this, '__dnVersion', { value: pos && sp && sp.version === (source.__dnVersion || 0) ? pos.version : -1, writable: true, configurable: true });
@@ -747,7 +833,7 @@ function threeLib() {
 dn.addThree = function (obj, o) {
   o = opts(o);
   var as = o.as === undefined || o.as === null ? 'auto' : o.as;  // the user, 2026-12-16: NURBS by default where exact
-  if (as !== 'mesh' && as !== 'nurbs' && as !== 'auto') throw new Error("dn.addThree: as is 'auto' (the default), 'nurbs' or 'mesh'; got " + JSON.stringify(o.as));
+  if (as !== 'mesh' && as !== 'nurbs' && as !== 'auto' && as !== 'rebuild') throw new Error("dn.addThree: as is 'auto' (the default), 'nurbs', 'rebuild' or 'mesh'; got " + JSON.stringify(o.as));
   if (!obj || typeof obj !== 'object')
     throw new Error('dn.addThree: give a three.js Mesh, Group, Scene or other Object3D, a BufferGeometry, or a curve; got ' + (obj === null ? 'null' : typeof obj));
   var loose = !(obj.isObject3D || obj.isBufferGeometry);
@@ -767,7 +853,7 @@ dn.addThree = function (obj, o) {
     r.meshed = [];
     return r;
   }
-  return threeLib().addThree(obj, o, as, { collect: threeCollect, payload: threePayload, colour: colour, yUp: yUp, scale: scale, layer: layer });
+  return threeLib().addThree(obj, o, as, { collect: threeCollect, payload: threePayload, colour: colour, yUp: yUp, scale: scale, layer: layer, rebuildMesh: dn.rebuildMesh });
 };
 // Card THREE-JS2: three.js's add-ons (examples/jsm) and fonts made from the system's.
 dn.three = Object.freeze({
@@ -981,11 +1067,24 @@ const std::vector<ApiFunction>& apiFunctions()
          "const b = dn.box([0, 0, 0], [10, 10, 10]);\nconst r = dn.check({ids: [b.id], checks: ['closed', 'volume']});\nreturn r.pass;", true},
         {"tool", "calls", "dn.tool(name, args)", "Another Sophicfire tool that works on the model: find_objects, relations, list_features, read_building, name_object, set_history_value, describe_command ...",
          "dn.box([0, 0, 0], [10, 10, 10]);\nreturn dn.tool('describe_command', {name: 'Box'}).text.length > 0;", true},
+        {"render", "calls", "dn.render.open(scene), .scene(code), .material(objs, name, {...}), .environment(path, {...}), .camera({follow, view}), .play(mode), .close(), .call({op, ...})",
+         "The render window (the model drawn by three.js with lights, materials, textures, shadows, post-processing, controls: what the script engine's "
+         "THREE leaves out) asked from a script. The calls are kept and done by the window, in order, after the script has ended and its "
+         "changes are kept (so the window shows what the script made); the answer of the run then says what the window said (a scene's "
+         "errors with line numbers, the frame rate). scene / open take Studio, Daylight, Waterfront or Night, or a scene's code (an ES module: "
+         "import * as THREE from 'three'; export default function setup(sf) {...}; get_guide topic=render_window); material takes objects "
+         "(or 'selected') and a ready material's name ('copper', 'automatic') or {texture: path, tile: [w, h]}. A dry run leaves the window "
+         "alone. call takes the render_window tool's own arguments (op open, set_scene, material, environment, camera, play, close). Pictures, videos and status are the render_window tool's, after the script. Not in script nodes or code generators.",
+         "const b = dn.box([0, 0, 0], [4000, 3000, 2800]);\ndn.render.open('Daylight');\ndn.render.material(b, 'concrete');", true},
         {"print", "calls", "print(...), console.log(...)", "Text for the answer (values as JSON).", "print('hello', {a: 1}, [1, 2]);", false},
         // Card THREE-JS (docs/commands/three_js_scripts.md)
-        {"addThree", "three.js", "dn.addThree(object, {yUp, scale, name, layer, color, group})",
-         "JavaScript only. three.js meshes into the model as mesh objects (not NURBS): a Mesh, a Group / Scene / Object3D (every visible Mesh "
-         "below it, world matrix applied) or a BufferGeometry; one mesh object per Mesh, with three.js's normals. The global THREE "
+        {"addThree", "three.js", "dn.addThree(object, {as, yUp, scale, name, layer, color, group, quads})",
+         "JavaScript only. three.js objects into the model: a Mesh, a Group / Scene / Object3D (every visible Mesh below it, world matrix "
+         "applied) or a BufferGeometry. as: 'auto' (the default) makes NURBS where the geometry has an exact form or is rebuilt within the "
+         "model's tolerance the way it is generated (a torus knot: a circle swept along its curve; a ParametricGeometry: a surface through "
+         "its function's points; parts[i].rebuilt and .deviation say so) and one mesh object per other Mesh; 'nurbs' also the approximated "
+         "ones; 'rebuild' also remakes from its triangles what would stay a mesh (quads: how many quads QuadRemesh is asked for); 'mesh' "
+         "makes meshes with three.js's normals. The global THREE "
          "(three.js r187's geometry, maths, curves and shapes; no renderer, textures or DOM) loads when a script first reads it. "
          "yUp (default true) turns three.js's Y-up into the model's Z-up ((x, y, z) -> (x, -z, y)); one three.js unit is one model "
          "unit times scale (default 1). color [r, g, b], 0xrrggbb, '#rrggbb' or a THREE.Color (else the material's). Returns "
@@ -993,7 +1092,18 @@ const std::vector<ApiFunction>& apiFunctions()
          "name=three: what THREE has, the syntax the engine takes, examples.",
          "const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(40, 12, 120, 16), new THREE.MeshStandardMaterial({ color: 0x2f7fd0 }));\n"
          "knot.position.y = 60;  // three.js's up is the model's Z\n"
-         "const r = dn.addThree(knot, { name: 'Knot' });\nreturn [r.id, r.triangles];", false},
+         "const r = dn.addThree(knot, { name: 'Knot' });\nreturn [r.id, r.parts[0].kind, r.parts[0].deviation];", false},
+        // Roadmap item 10.
+        {"rebuildMesh", "three.js", "dn.rebuildMesh(meshes, {quads, as, keep, fit, hardEdges, check})",
+         "A mesh already in the model with no way of generating it left to follow (a scan, a sculpt, an imported or hand-edited mesh) made "
+         "again as NURBS from its triangles: QuadRemesh into quads (quads: how many; default a quarter of the triangles, 200 to 2000), a SubD "
+         "of those fitted back onto the mesh (fit: false leaves the SubD as QuadRemesh gave it), the SubD's NURBS (as: 'subd' stops at the "
+         "SubD). The mesh is replaced (keep: true leaves it). Returns {id, ids, made, removed, deviation, parts [{from, ids, as, quads, "
+         "deviation, checked}]}: deviation is the farthest that `checked` of the mesh's vertices (check: at most how many, default 2000) lie "
+         "from the result, in model units. An approximation of a smooth form: more quads come nearer and take longer (seconds); a form that "
+         "has a way of generating it (a revolve, a sweep, a surface through points) is better made that way.",
+         "const m = dn.addThree(new THREE.Mesh(new THREE.IcosahedronGeometry(20, 4)), { as: 'mesh' });\n"
+         "const r = dn.rebuildMesh(m.id, { quads: 200 });\nreturn [r.id, r.deviation];", false},
         // Card THREE-JS2 (docs/commands/three_js_scripts_2.md).
         {"three.nurbs", "three.js", "dn.addThree(object or curve, {as: 'auto' | 'nurbs' | 'mesh', ...})",
          "JavaScript only. The default as: 'auto' makes three.js's geometries from their parameters as NURBS: Box, RoundedBox (add-on, edges "

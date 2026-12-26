@@ -21,6 +21,10 @@
 #include "core/DiffGrowth.h"
 #include "core/PointInput.h"
 
+#ifndef QT_TRANSLATE_NOOP
+#define QT_TRANSLATE_NOOP(scope, text) text
+#endif
+
 namespace dn {
 
 namespace {
@@ -677,6 +681,7 @@ private:
         }
         p.text = m_curve ? "Press Enter to make the ribbon (or click another curve)" : "Select a planar curve for the ribbon";
         p.pickCurve = true;
+        p.panel = panel();
         p.options = {{"Height", num(m_p.height)},
                      {"WaveAmplitude", num(m_p.waveAmplitude)},
                      {"Wavelength", num(m_p.wavelength)},
@@ -684,6 +689,37 @@ private:
                      {"Wavelength2", num(m_p.wavelength2)},
                      {"BaseOffset", num(m_p.baseOffset)},
                      {"EdgeCurves", m_edges ? "Yes" : "No"}};
+        return p;
+    }
+
+    // The panel (GenerativePanel), from the first prompt: the user, 2026-12-26.
+    std::shared_ptr<const PanelSpec> panel() const
+    {
+        using R = PanelSpec::Row;
+        auto p = std::make_shared<PanelSpec>();
+        // The sliders' reach: from the curve's size once there is one, else from the values there are.
+        const double size = m_size > 0 ? m_size : std::max({100.0, 4 * std::abs(m_p.height), 8 * m_p.wavelength});
+        const int dec = std::clamp(3 - int(std::floor(std::log10(std::max(size, 1e-9)))), 0, 6);
+        p->command = "GrowthRibbon";
+        p->title = QT_TRANSLATE_NOOP("DNURBS", "Growth Ribbon");
+        p->icon = ":/assets/icons/surface.growth_ribbon.svg";
+        p->about = QT_TRANSLATE_NOOP("DNURBS", "A wavy strip standing on a planar curve: its bottom edge follows the curve, its top edge waves.");
+        p->rows = {
+            {R::Kind::Slider, "Height", QT_TRANSLATE_NOOP("DNURBS", "Height"), QT_TRANSLATE_NOOP("DNURBS", "How high the strip stands on the curve"), 0, size / 2, -1e9, 1e9, dec},
+            {R::Kind::Slider, "WaveAmplitude", QT_TRANSLATE_NOOP("DNURBS", "Wave size"), QT_TRANSLATE_NOOP("DNURBS", "How far the top edge swings to each side"), 0, size / 4, 0, 1e9, dec},
+            {R::Kind::Slider, "Wavelength", QT_TRANSLATE_NOOP("DNURBS", "Wave length"), QT_TRANSLATE_NOOP("DNURBS", "The length of one wave along the curve"), size / 200, size / 2, 1e-6, 1e9, dec},
+            {R::Kind::Slider, "Wave2Amplitude", QT_TRANSLATE_NOOP("DNURBS", "Second wave size"), QT_TRANSLATE_NOOP("DNURBS", "A second, usually finer wave on top of the first (0: none)"), 0, size / 4, 0, 1e9, dec},
+            {R::Kind::Slider, "Wavelength2", QT_TRANSLATE_NOOP("DNURBS", "Second wave length"), QT_TRANSLATE_NOOP("DNURBS", "The length of one wave of the second"), size / 200, size / 2, 1e-6, 1e9, dec},
+            {R::Kind::Slider, "BaseOffset", QT_TRANSLATE_NOOP("DNURBS", "Base offset"), QT_TRANSLATE_NOOP("DNURBS", "The bottom edge moved sideways off the curve"), -size / 4, size / 4, -1e9, 1e9, dec},
+            {R::Kind::Toggle, "EdgeCurves", QT_TRANSLATE_NOOP("DNURBS", "Also make the two edges as curves"), QT_TRANSLATE_NOOP("DNURBS", "The bottom and the top edge as curves of their own, beside the surface")},
+        };
+        if (!m_curve) {
+            p->step = QT_TRANSLATE_NOOP("DNURBS", "Step 1 of 2: click a planar curve in a view. The ribbon is drawn on it at once.");
+            p->ready = false;
+            p->hint = QT_TRANSLATE_NOOP("DNURBS", "Esc cancels.");
+        } else {
+            p->hint = QT_TRANSLATE_NOOP("DNURBS", "The ribbon follows the sliders. Click another curve to move it there. Enter or Done makes it, Esc cancels.");
+        }
         return p;
     }
 
@@ -731,6 +767,7 @@ private:
         m_result = {};
         const ON_Curve* c = curveOf(ctx.doc, m_curve);
         if (!c) return "The curve is gone.";
+        m_size = c->BoundingBox().Diagonal().Length();  // the panel's sliders reach as far as the curve is large
         ON_Plane plane;
         const double tol = std::max(ctx.doc.absoluteTolerance(), 1e-6);
         if (!growthPlane(*c, ctx.cplane, tol, plane)) return "The curve must lie in one plane.";
@@ -746,6 +783,7 @@ private:
     bool m_edges = true;
     std::string m_asking;
     ObjectId m_curve = 0;
+    double m_size = 0;
     RibbonResult m_result;
 };
 

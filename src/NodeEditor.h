@@ -57,6 +57,11 @@ public:
         // calls graphChanged) and is to be called before the document's text is read; a null `flush`: nothing waits.
         std::function<void(std::function<void()> flush)> graphTextPending;
         std::function<void()> previewChanged;                       // results or the selection changed
+        // Card NODEOPT (docs/commands/node_benchmark.md, 2026-12-23): called on the computing thread, not the window's,
+        // with the geometry a previewed node has just given, before the window is told of the result: whoever draws
+        // the preview makes there what takes long (the display meshes), so the window's thread finds it made. Must be
+        // safe to call from any thread. May be empty.
+        std::function<void(const std::vector<std::shared_ptr<const ON_Geometry>>& results)> warmPreview;
         std::function<void(const QString&)> say;                    // a line for the command history
         // Card 71D: after an edit made with an undo step (its name), for the "All actions" recorder. May be empty.
         std::function<void(const QString& step)> edited;

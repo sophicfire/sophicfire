@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit slice-stack: 4 of 4 pass\n  pass slab_levels 17 (at least 10) - read as many parallel slices\n  pass twist 73.8 (at least 25) - the sections turn as they rise\n  pass pieces 18 (at least 8) - built from separate slices\n  pass upright 1.65 (at least 1.1) - it rises\n",
- "seconds": 1,
+ "seconds": 0,
  "measures": {
   "elongation": 1.732,
   "flatness": 1.051,

@@ -49,4 +49,30 @@ constexpr double kMostOfWall = 0.4;  // card 77N: a recess takes at most this sh
 // when nothing is met. A panel deeper than that goes through a container's wall or eats up its neck.
 double materialBehind(const ON_Brep& b, const std::vector<std::pair<ON_3dPoint, ON_3dPoint>>& rays);
 
+// One stretch of a plane's cut through the shape's mesh (FormMovesSculpt.cpp cutsOf): where it lies across an axis, and
+// the box of the part of the cut in it.
+struct CutStretch {
+    double lo = 0, hi = 0;
+    ON_BoundingBox box;
+};
+
+// Where round holes along axis `a` (0 x, 1 y, 2 z) can go, read off the shape's mesh: each centre (its coordinate on `a`
+// does not matter) moved, across the third axis, onto the middle of the body where the plane square to `along` through it
+// cuts the shape (the widest stretch of the cut: one body, or the bigger of two legs), and the room there: how far from
+// the centre, the least over 16 directions square to `a`, the shape's outline seen along `a` reaches (looked for up to
+// `most`; a hole of that radius just touches the outline, a wider one cuts the body in two). room 0: the centre is off
+// the body. The shape's box says neither where a bent body is nor how thick: a hole through an S-bent bar came out a
+// notch in its side, and one as wide as the bar is thick cut it in two.
+struct HoleSpot {
+    ON_3dPoint centre;
+    double room = 0;
+    bool moved = false;
+};
+std::vector<HoleSpot> holeSpots(const ON_Brep& b, int a, int along, const std::vector<ON_3dPoint>& centres, double most);
+
+// The body's own stretch across axis `w` where each plane square to `along` (at the coordinates `at` on it) cuts the
+// shape's mesh: from, to (the widest stretch when the cut is in several; from > to where the plane misses the shape).
+// Bosses and perforations the box's width put beside the body are laid across this instead. (FormMovesSculpt.cpp)
+std::vector<std::pair<double, double>> stretchesAcross(const ON_Brep& b, int along, const std::vector<double>& at, int w);
+
 }  // namespace dn::form

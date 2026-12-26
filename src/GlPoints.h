@@ -31,7 +31,7 @@ public:
 
 private:
     struct Cached;
-    std::unique_ptr<QOpenGLShaderProgram> m_program;
+    std::shared_ptr<QOpenGLShaderProgram> m_program;
     std::unique_ptr<QOpenGLVertexArrayObject> m_vao;
     std::map<const ON_Geometry*, std::unique_ptr<Cached>> m_cache;
 };

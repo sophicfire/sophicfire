@@ -9,10 +9,12 @@
 #include <QJsonDocument>
 #include <QStringList>
 
+#include "core/RenderScene.h"
+
 namespace dnmcp::renderwindow {
 
 const char* const kInstructions =
-    "\n\nRender window (card THREE-RENDER): render_window op=open scene=Studio|Daylight|Waterfront|Night opens a window where the model is drawn "
+    "\n\nRender window (card THREE-RENDER): render_window op=open scene=Studio|Daylight|Waterfront|Night|Coast|Island|Inland opens a window where the model is drawn "
     "by three.js in a scene, in real time, following the viewport's camera; the scene is an ES module you write (import * as THREE from "
     "'three'; addons from 'three/addons/...'; export default function setup(sf) {...}), kept in the document: render_window op=set_scene "
     "code=\"...\" sets it (one undo step) and answers its errors with line numbers and the frame rate; op=screenshot shows you the picture; "
@@ -66,7 +68,8 @@ const char* const kSfHelp =
     "material keeps its colour. "
     "Which material wins (card THREE-MAT2): the scene's sf.material, then the object's own (user text material.Name, a ready material's "
     "name, with its colour and material.Roughness / .Metallic / .Opacity: the Materials panel and op=material write it), then the "
-    "automatic one. Glass shadows: glass casts no dark shadow; the main sun's light through it is tinted by its colour (clear glass "
+    "automatic one. op=material with a ready material's name or images only writes on the objects, so it also works in a program "
+    "run without windows, and an export (glTF, USD, OBJ) carries the material's pattern with it. Glass shadows: glass casts no dark shadow; the main sun's light through it is tinted by its colour (clear glass "
     "a little less light, tinted glass a coloured patch, frosted a lighter one); sf.glassShadows = false turns that off. "
     "Ready materials (card THREE-MAT3): 108 in 12 groups (op=materials lists them; sf.presets), e.g. 'low-e green glass', 'corten steel', "
     "'travertine', 'board-formed concrete', 'charred timber', 'etfe cushion', 'warm light'. "
@@ -83,6 +86,15 @@ const char* const kSfHelp =
 namespace {
 
 QJsonObject prop(const char* type, const QString& d) { return {{"type", type}, {"description", d}}; }
+
+// 2026-12-24: the scene option's values are the built-in scenes themselves (they were written out here, and Coast,
+// Island and Inland, added by card ENV, were missing: a client that went by the tool's options never used them).
+QJsonArray sceneNames()
+{
+    QJsonArray names;
+    for (const std::string& n : dn::render::builtinScenes()) names.append(QString::fromStdString(n));
+    return names;
+}
 
 QJsonObject textResult(const QString& t, bool error = false)
 {
@@ -134,10 +146,14 @@ QJsonObject tool()
     return {{"name", "render_window"},
             {"description",
              QStringLiteral("The render window: the model drawn by three.js in a scene, in real time, in the system web view (Mac). "
-                            "op=open [scene=Studio|Daylight|Waterfront|Night or code=...] opens it (the model sent by live sync, the camera following "
+                            "op=open [scene=Studio|Daylight|Waterfront|Night (three.js scenes) | Coast|Island|Inland (environment scenes: a site round the "
+                            "building with sea, waves, grass and trees (tropical, or temperate with a season: Inland), close views too; "
+                            "get_guide topic=render_window, 'Environment scenes', says what can be set) "
+                            "or code=...] opens it (the model sent by live sync, the camera following "
                             "the active viewport); op=set_scene code=\"<ES module>\" sets the document's scene (one undo step, saved in the "
                             "3dm), loads it and answers its errors with line numbers (none: 'no errors') and the frame rate; op=get_scene gives "
-                            "the scene's code and what sf offers; op=screenshot [width= height=] the window's picture; op=camera follow=true|false "
+                            "the scene's code and what sf offers; op=screenshot [width= height=] the window's picture (not good enough? the look is "
+                            "the scene's three.js code: get_scene, change it, set_scene, look again); op=camera follow=true|false "
                             "or view=\"named view\"; op=save_image path=.png [width= height=] and op=record path=.mp4 [seconds= (default the "
                             "scene's sf.duration) fps=30 width=1920 height=1080] write files frame by frame (Full permission, the user is asked); "
                             "op=status: frame rate, objects, triangles, errors and the page's log; op=close. Materials are automatic "
@@ -185,8 +201,10 @@ QJsonObject tool()
                           QJsonObject{{"op", QJsonObject{{"type", "string"},
                                                        {"enum", QJsonArray{"open", "set_scene", "get_scene", "materials", "material", "environment", "screenshot", "camera", "save_image", "record", "status", "close", "play", "show", "physics", "scene_geometry"}},
                                                        {"description", "What to do (default status)."}}},
-                                      {"scene", QJsonObject{{"type", "string"}, {"enum", QJsonArray{"Studio", "Daylight", "Waterfront", "Night"}},
-                                                          {"description", "open / set_scene: a built-in scene."}}},
+                                      {"scene", QJsonObject{{"type", "string"}, {"enum", sceneNames()},
+                                                          {"description", "open / set_scene: a built-in scene. Studio, Daylight, Waterfront, Night: three.js scenes. Coast, Island, "
+                                                                          "Inland: environment scenes, a site round the building (sea and waves, grass, plants, weather); "
+                                                                          "get_guide topic=render_window, 'Environment scenes'."}}},
                                       {"code", prop("string", QStringLiteral("open / set_scene: the scene, an ES module whose default export is setup(sf)."))},
                                       {"follow", prop("boolean", QStringLiteral("camera: follow the active viewport (true) or keep the window's own camera (false)."))},
                                       {"view", prop("string", QStringLiteral("camera: show this named view (it stops following); play: start the walk there; show add/update: the stop's named view ('current': the window's camera kept as a new one)."))},
@@ -328,6 +346,23 @@ std::optional<QJsonObject> call(const Ask& ask, const QString& name, const QJson
                 QStringList ids;
                 for (const auto& v : g.value(QStringLiteral("ids")).toArray()) ids << QString::number(v.toInt());
                 out << QStringLiteral("    ids: ") + ids.join(QStringLiteral(", "));
+            }
+        }
+        // 2026-12-24 (docs/commands/feedback_0_4_0.md): the choices made only from what a part is (a floor, a wall, a
+        // pool), not from a material's name: the ones to check before a final picture.
+        if (const QJsonArray guessed = m.value(QStringLiteral("guessed")).toArray(); !guessed.isEmpty()) {
+            out << QStringLiteral("Guessed (chosen from what a part is, not from a material's name: check these before a final picture; set what is "
+                                  "wrong with op=material ids=[...] material=NAME, or name the material in the object's or the layer's name):");
+            for (const auto& gv : guessed) {
+                const QJsonObject g = gv.toObject();
+                QStringList ex, ids;
+                for (const auto& v : g.value(QStringLiteral("examples")).toArray()) ex << v.toString();
+                for (const auto& v : g.value(QStringLiteral("ids")).toArray()) ids << QString::number(v.toInt());
+                const int n = g.value(QStringLiteral("objects")).toInt();
+                out << QStringLiteral("- %1 object(s) as %2, by %3: %4; ids %5%6")
+                           .arg(n)
+                           .arg(g.value(QStringLiteral("material")).toString(), g.value(QStringLiteral("by")).toString(), ex.join(QStringLiteral(", ")),
+                                ids.join(QStringLiteral(", ")), n > ids.size() ? QStringLiteral(" ...") : QString());
             }
         }
         const QJsonArray ov = m.value(QStringLiteral("overrides")).toArray();

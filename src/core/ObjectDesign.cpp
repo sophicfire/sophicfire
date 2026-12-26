@@ -20,6 +20,7 @@
 #include "core/Fields.h"  // card 62D
 #include "core/Generators.h"  // card CODEGEN
 #include "core/Modifiers.h"  // card 62A
+#include "core/NodeTools.h"  // card TOOL-IF
 #include "core/Measure.h"
 #include "core/SubDRegions.h"
 #include "core/arch/ArchObject.h"  // card 37E: find_objects kind= takes architecture kinds
@@ -797,7 +798,29 @@ Info madeByInfo(const Document& doc, const Object& o)
         hi.set("follows_parents", Info::of(historySettings().update && allThere));
         std::string how = "Recomputable (construction history): change a parent (move its control points, Move or edit it) and this "
                           "object is made again from it, keeping its id";
-        if (!h->values.empty()) {
+        // Card TOOL-IF: a live result of a node tool: its options as the tool takes them (words, not places in a list)
+        // and what the tool reports for it now.
+        std::map<std::string, std::string> toolOptions;
+        if (nodetools::isLiveResult(o)) {
+            Info ti = Info::mapOf();
+            ti.set("command", Info::of(h->command));
+            toolOptions = nodetools::liveOptions(o);
+            Info opts = Info::mapOf();
+            for (const auto& [k, v] : toolOptions) opts.set(k, Info::of(v));
+            ti.set("options", std::move(opts));
+            const auto reports = nodetools::liveReadouts(doc, o);
+            if (!reports.empty()) {
+                Info rp = Info::mapOf();
+                for (const auto& [name, text] : reports) rp.set(name, Info::of(text));
+                ti.set("reports", std::move(rp));
+            }
+            hi.set("tool", std::move(ti));
+        }
+        if (!toolOptions.empty()) {
+            how += "; or change one of the tool's options (tool.options, in the tool's own words; describe_command " + h->command +
+                   " gives their values and ranges) and make it again: set_history_value {\"id\": " + std::to_string(o.id) + ", \"key\": \"" +
+                   toolOptions.begin()->first + "\", \"value\": \"" + toolOptions.begin()->second + "\"}";
+        } else if (!h->values.empty()) {
             const std::string k = h->values.begin()->first;
             how += "; or change one of the values above and make it again: set_history_value {\"id\": " + std::to_string(o.id) +
                    ", \"key\": \"" + k + "\", \"value\": " + fmt(h->values.begin()->second) + "}";

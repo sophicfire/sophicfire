@@ -82,7 +82,7 @@ def swap_ids(value, box_id):
 
 try:
     # ---- describe_tool intent: every op with its arguments and an example; each example runs.
-    text, err = call("describe_tool", {"name": "intent"})
+    text, err = call("describe_tool", {"name": "intent", "full": True})
     d = json.loads(text) if not err else {}
     ops = d.get("ops", [])
     check(len(ops) >= 7 and all(o.get("arguments") and o.get("example", {}).get("arguments", {}).get("op") == o["op"] for o in ops),

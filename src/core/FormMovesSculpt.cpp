@@ -42,11 +42,13 @@
 #include "core/ExtrudeVariants.h"
 #include "core/FlowForms.h"
 #include "core/FormMoves.h"
+#include "core/FormMovesHard.h"
 #include "core/FormStyle.h"
 #include "core/Interrupt.h"
 #include "core/Measure.h"
 #include "core/Meshing.h"
 #include "core/Proportion.h"
+#include "core/SplitIso.h"
 #include "core/StyleFit.h"
 
 namespace dn::form {
@@ -172,6 +174,60 @@ struct Inside {
         return votes >= 2;
     }
 };
+
+// Where planes square to axis `along` (at the coordinates `at` on it) cut the shape's mesh: for each plane the cut's
+// stretches across axis `w` (the cut's segments laid on that axis and merged), longest first, each with the box of the
+// part of the cut in it. One body gives one stretch; two legs side by side across `w` give two. No stretch: the plane
+// misses the shape. (The moves that follow a shape's own sections read them here: 25 exact sections of a lofted
+// polysurface took 5 to 50 s; the mesh is within 0.3 % of the shape's diagonal, enough for a section's size and middle.)
+std::vector<std::vector<CutStretch>> cutsOf(const Inside& in, int along, const std::vector<double>& at, int w)
+{
+    struct Seg {
+        double lo, hi;
+        ON_BoundingBox box;
+    };
+    std::vector<std::vector<Seg>> segs(at.size());
+    for (const auto& tri : in.t) {
+        const ON_3dPoint P[3] = {in.v[size_t(tri[0])], in.v[size_t(tri[1])], in.v[size_t(tri[2])]};
+        const double lo = std::min({P[0][along], P[1][along], P[2][along]}), hi = std::max({P[0][along], P[1][along], P[2][along]});
+        for (size_t k = 0; k < at.size(); ++k) {
+            const double x = at[k];
+            if (x < lo || x > hi) continue;
+            ON_3dPoint q[2];
+            int n = 0;
+            for (int e = 0; e < 3 && n < 2; ++e) {
+                const ON_3dPoint& A = P[e];
+                const ON_3dPoint& B = P[(e + 1) % 3];
+                const double da = A[along] - x, db = B[along] - x;
+                if ((da > 0) == (db > 0)) continue;  // both on one side (a corner on the plane goes with the side under it)
+                q[n++] = A + (da / (da - db)) * (B - A);
+            }
+            if (n < 2) continue;
+            Seg sg;
+            sg.lo = std::min(q[0][w], q[1][w]), sg.hi = std::max(q[0][w], q[1][w]);
+            sg.box.Set(q[0], false);
+            sg.box.Set(q[1], true);
+            segs[k].push_back(sg);
+        }
+    }
+    const double eps = 1e-6 * std::max(in.box.Diagonal().Length(), 1e-9);
+    std::vector<std::vector<CutStretch>> out(at.size());
+    for (size_t k = 0; k < at.size(); ++k) {
+        std::sort(segs[k].begin(), segs[k].end(), [](const Seg& x, const Seg& y) { return x.lo < y.lo; });
+        for (const Seg& sg : segs[k]) {
+            if (!out[k].empty() && sg.lo <= out[k].back().hi + eps) {
+                out[k].back().hi = std::max(out[k].back().hi, sg.hi);
+                out[k].back().box.Union(sg.box);
+            } else {
+                CutStretch c;
+                c.lo = sg.lo, c.hi = sg.hi, c.box = sg.box;
+                out[k].push_back(c);
+            }
+        }
+        std::sort(out[k].begin(), out[k].end(), [](const CutStretch& x, const CutStretch& y) { return x.hi - x.lo > y.hi - y.lo; });
+    }
+    return out;
+}
 
 std::unique_ptr<ON_Brep> boxBrep(const ON_3dPoint& o, ON_3dVector x, ON_3dVector y, const ON_3dVector& z)
 {
@@ -329,15 +385,22 @@ MoveExpansion carve(const MoveContext& c)
     const double size = std::clamp(m.num("size", 0.6), 0.05, 1.2);
     const double depth = std::max(m.num("depth", 0.3), 0.02) * s.minDim();
     const double au = 0.5 * size * s.side[f.u], av = 0.5 * size * s.side[f.v];
-    // Where the face's middle meets the shape: a blob's box face touches it only at one point, a box's all over.
+    // Where the face meets the shape: a blob's box face touches it only at one point, a box's all over. The place is the
+    // face's middle, or `at` along the long side (across the face when the face is the end), from one end (0) to the other
+    // (1); the surface is looked for there, from the middle of the shape's own section at that station (a blob's top is
+    // lower away from its middle, and a bent body does not lie on its box's middle line: the dish hung over the surface
+    // or beside the body).
     Inside in(*s.brep);
-    const ON_3dPoint centre = s.box.Center();
-    ON_3dPoint at = surfaceToward(in, centre, f.n, 0.5 * s.side[f.axis] * 1.05);
-    if (m.get("at")) {
-        // Along the long side (or across the face when the face is the end): `at` from one end (0) to the other (1).
-        const int k = s.longAxis == f.axis ? f.u : s.longAxis;
-        at[k] = s.box.m_min[k] + std::clamp(m.num("at"), 0.0, 1.0) * s.side[k];
+    const int k = s.longAxis == f.axis ? f.u : s.longAxis;
+    ON_3dPoint from = s.box.Center();
+    if (m.get("at")) from[k] = s.box.m_min[k] + std::clamp(m.num("at"), 0.0, 1.0) * s.side[k];
+    if (const auto cuts = cutsOf(in, k, {from[k]}, 3 - k - f.axis); !cuts[0].empty()) {
+        const ON_3dPoint mid = cuts[0].front().box.Center();
+        for (int x = 0; x < 3; ++x)
+            if (x != k) from[x] = mid[x];
     }
+    const double toFace = f.n[f.axis] > 0 ? s.box.m_max[f.axis] - from[f.axis] : from[f.axis] - s.box.m_min[f.axis];
+    const ON_3dPoint at = surfaceToward(in, from, f.n, std::max(toFace, 1e-9) * 1.05);
     // Upright (on top) its across axes are x and y; turned onto the face's normal they follow it.
     // The ellipsoid's own x goes where the turn onto the normal takes it: give that axis the size across it.
     double h1 = au, h2 = av;
@@ -815,6 +878,59 @@ MoveExpansion sliceStack(const MoveContext& c)
     return e;
 }
 
+// The shape's own sections along axis `a`, for `body`: at each of kOwnStations places the outer sections' half extents
+// across (u, v) and their middle. `follows` is false when there is nothing to follow: the shape is no closed polysurface,
+// too few stations cut it, or it is a prism (every section alike and in line: a box, a cylinder along its axis), which
+// its box already describes.
+constexpr int kOwnStations = 25;
+struct OwnSections {
+    bool follows = false;
+    std::vector<double> t, hu, hv, cu, cv;
+    double maxU = 0, maxV = 0;
+    // Linear between the stations, the first and last held to the ends.
+    double at(const std::vector<double>& y, double x) const
+    {
+        if (x <= t.front()) return y.front();
+        if (x >= t.back()) return y.back();
+        const size_t i = size_t(std::upper_bound(t.begin(), t.end(), x) - t.begin());
+        const double w = (x - t[i - 1]) / std::max(t[i] - t[i - 1], 1e-12);
+        return y[i - 1] + (y[i] - y[i - 1]) * w;
+    }
+};
+
+OwnSections ownSections(const MoveShape& s, int a, int u, int v)
+{
+    OwnSections p;
+    if (!s.brep || !s.brep->IsSolid()) return p;
+    const Inside in(*s.brep);
+    if (in.t.empty() || interrupted()) return p;
+    std::vector<double> ts, at;
+    for (int i = 0; i < kOwnStations; ++i) {
+        const double t = 0.5 - 0.5 * std::cos(ON_PI * (double(i) + 0.5) / double(kOwnStations));  // denser at the ends, none on them
+        ts.push_back(t), at.push_back(s.box.m_min[a] + t * s.side[a]);
+    }
+    const auto cuts = cutsOf(in, a, at, u);
+    for (size_t i = 0; i < cuts.size(); ++i) {
+        ON_BoundingBox box;
+        for (const CutStretch& c : cuts[i]) box.Union(c.box);
+        if (!box.IsValid()) continue;
+        p.t.push_back(ts[i]);
+        p.hu.push_back(0.5 * (box.m_max[u] - box.m_min[u])), p.hv.push_back(0.5 * (box.m_max[v] - box.m_min[v]));
+        p.cu.push_back(0.5 * (box.m_max[u] + box.m_min[u])), p.cv.push_back(0.5 * (box.m_max[v] + box.m_min[v]));
+    }
+    if (p.t.size() < size_t(kOwnStations) * 3 / 5) return OwnSections();
+    double minU = 1e300, minV = 1e300, drift = 0;
+    for (size_t i = 0; i < p.t.size(); ++i) {
+        p.maxU = std::max(p.maxU, p.hu[i]), p.maxV = std::max(p.maxV, p.hv[i]);
+        minU = std::min(minU, p.hu[i]), minV = std::min(minV, p.hv[i]);
+        drift = std::max({drift, std::fabs(p.cu[i] - p.cu[0]), std::fabs(p.cv[i] - p.cv[0])});
+    }
+    if (!(p.maxU > 0) || !(p.maxV > 0)) return OwnSections();
+    const double same = 1e-3 * std::max(p.maxU, p.maxV);
+    p.follows = p.maxU - minU > same || p.maxV - minV > same || drift > same;
+    return p;
+}
+
 // Card 61F: the shape remade as one smooth lofted body, sized by its box: superellipse sections (`round` 1 an ellipse,
 // 0 nearly square) along `axis`, the near end rounded off over `nose` of the length and the far one over `tail`, the far
 // end `scale` of the near one, the middle swelling by `swell` (below 0 a waist), the far end lifted by `lift` and swayed
@@ -849,21 +965,46 @@ MoveExpansion body(const MoveContext& c)
         const double q = 1 - x / over;
         return std::max(least, std::sqrt(std::max(0.0, 1 - q * q)));
     };
-    auto profile = [&](double t) {
-        return (1 + (scale - 1) * t) * (1 + swell * std::sin(ON_PI * t)) * endRound(t, nose, 0.05) * endRound(1 - t, tail, 0.04);
+    // The language's contour along the axis (its taper, its swell, its rounded ends), 1 at its fullest.
+    auto contour = [&](double t) {
+        const double ends = endRound(t, nose, 0.05) * endRound(1 - t, tail, 0.04);
+        return (1 + (scale - 1) * t) * (1 + swell * std::sin(ON_PI * t)) * ends;
     };
     double fmax = 0;
-    for (int i = 0; i <= 200; ++i) fmax = std::max(fmax, profile(i / 200.0));
+    for (int i = 0; i <= 200; ++i) fmax = std::max(fmax, contour(i / 200.0));
     if (!(fmax > 0)) return e.gap = "body: the profile has no size", e;
+    // The shape's own sections, when the move asks for them (`follow` yes) and it has any to follow (a box or a mesh
+    // has none): the body keeps each section's middle, so a bent bar stays bent, and each section's size cut down to the
+    // language's contour where the shape is fuller than it (a blob's own pointed end is not tapered a second time; a
+    // bar's blunt end is rounded off). The language sets the roundness of the sections either way. Not the default:
+    // measured on every language through MCP (2026-12-23), a language's own mass made that way on an S-bent bar, which
+    // `proportion` had stretched first, came out a thin wavy wall, no longer the language's mass, and slower to mesh
+    // and to check; sized by the box it is the language's mass in the shape's place.
+    OwnSections own;
+    if (lower(m.str("follow")) == "yes") own = ownSections(s, a, u, v);
+    if (interrupted()) return e.gap = "body ran out of time", e;
+    // The size at t: a share of the box's (no sections followed) or of the shape's own section there.
+    auto profile = [&](double t) {
+        const double f = contour(t) / fmax;
+        if (!own.follows) return f;
+        const double r = std::sqrt((own.at(own.hu, t) / own.maxU) * (own.at(own.hv, t) / own.maxV));
+        return r > 1e-9 ? std::min(1.0, f / r) : 1.0;
+    };
     const ON_3dPoint cen = s.box.Center();
     const double halfU = 0.5 * s.side[u], halfV = 0.5 * s.side[v];
     const int K = 28;
     // The section at t (0..1 along the axis), its size times g.
     auto section = [&](double t, double g) -> std::unique_ptr<ON_Curve> {
-        const double k = std::max(0.02, profile(t) / fmax) * g;
-        const double A = halfU * k, Bt = halfV * k, Bb = Bt * (1 - 0.45 * flat);
-        const double pb = p + 8 * flat;
+        const double k = std::max(0.02, profile(t)) * g;
+        double A = halfU * k, Bt = halfV * k;
         ON_3dPoint o = cen;
+        if (own.follows) {
+            A = std::max(0.02 * own.maxU, own.at(own.hu, t) * profile(t)) * g;
+            Bt = std::max(0.02 * own.maxV, own.at(own.hv, t) * profile(t)) * g;
+            o[u] = own.at(own.cu, t), o[v] = own.at(own.cv, t);
+        }
+        const double Bb = Bt * (1 - 0.45 * flat);
+        const double pb = p + 8 * flat;
         o[a] = s.box.m_min[a] + t * s.side[a];
         o[u] += shift * t * t;
         o[v] = (flat > 0 ? s.box.m_min[v] + Bb : o[v]) + lift * t * t;
@@ -928,7 +1069,7 @@ MoveExpansion body(const MoveContext& c)
     e.summary = (segments > 1 ? std::to_string(segments) + " lapped plates" : std::string("one smooth lofted body")) + " along " + axisName(a) + ", round " +
                 num(round) + ", nose " + num(nose) + ", tail " + num(tail) + (scale != 1 ? ", far end " + num(scale) : "") +
                 (swell != 0 ? ", swell " + num(swell) : "") + (flat > 0 ? ", flat underside " + num(flat) : "") + (lift != 0 ? ", lifted " + num(lift) : "") +
-                (shift != 0 ? ", swayed " + num(shift) : "");
+                (shift != 0 ? ", swayed " + num(shift) : "") + (own.follows ? ", following the shape's own sections" : ", sized by the shape's box");
     return e;
 }
 
@@ -1389,8 +1530,11 @@ void addSculptMoves(std::vector<MoveKind>& v)
                        "slabs, thicknesses even or by a `rhythm` (48D); `smooth`: one lofted face through the turned sections instead (59B "
                        "FlowLoft). Made in core.",
         "切片堆叠", sliceStack);
-    put("body", "Remakes the shape as one smooth lofted body sized by its box: superellipse sections (`round` 1 an ellipse, 0 nearly square) along "
-                "`axis`, the near end rounded over `nose` of the length and the far end over `tail`, the far end `scale` of the near one, `swell` in the "
+    put("body", "Remakes the shape as one smooth lofted body: superellipse sections (`round` 1 an ellipse, 0 nearly square) along "
+                "`axis`, sized by the shape's box (`follow` yes: each the size and at the middle of the shape's own section there "
+                "instead, so a bent bar stays bent and a blob keeps its outline; not on a mesh or a SubD), the near end rounded over "
+                "`nose` of the length and the far end over `tail` (following: where the shape's own end is blunter), the far end "
+                "`scale` of the near one, `swell` in the "
                 "middle (below 0 a waist), the far end lifted by `lift` and swayed by `shift`; `flat` flattens the underside onto the ground; "
                 "`segments` makes it of that many plates, each lapping over the next (`gap`: apart). Non-rational, "
                 "so later Taper, Bend, Twist and holes work on it. Made in core.",
@@ -1424,11 +1568,113 @@ struct Samples {
     double developable = 0, concave = 0;
 };
 
-// Curvature samples over every face (an n x n grid in each face's domain, kept to the trimmed face by a point-in-face
-// test on its outer loop's box: a rough share is enough).
+// A hollow place on a face: where, and the normal out of the material there.
+struct HollowAt {
+    ON_3dPoint p;
+    ON_3dVector n;
+};
+
+// Whether the segment from `from` to `to` meets triangle a b c.
+bool segmentMeets(const ON_3dPoint& from, const ON_3dPoint& to, const ON_3dPoint& a, const ON_3dPoint& b, const ON_3dPoint& c)
+{
+    const ON_3dVector d = to - from, e1 = b - a, e2 = c - a;
+    const ON_3dVector h = ON_CrossProduct(d, e2);
+    const double det = e1 * h;
+    if (std::fabs(det) <= 1e-12 * e1.Length() * e2.Length() * d.Length()) return false;
+    const ON_3dVector s = from - a;
+    const double u = (s * h) / det;
+    if (u < 0 || u > 1) return false;
+    const ON_3dVector q = ON_CrossProduct(s, e1);
+    const double v = (d * q) / det;
+    if (v < 0 || u + v > 1) return false;
+    const double t = (e2 * q) / det;
+    return t >= 0 && t <= 1;
+}
+
+// The faces that are the wall of a way through (a hole from mouth to mouth), not a dish. The `hollow` faces (bent inward
+// nearly all over) joined through shared edges make groups; a group is a way through when its normals look inward all
+// the way round (they cancel), they are all square to one direction (its axis), and the line along that axis through the
+// group's middle leaves the shape at both ends without meeting it. A blind hole's line meets its floor, a dish's normals
+// do not cancel, a trough's look one way: those stay hollows. `at`: each face's hollow samples inside its trims.
+std::vector<char> waysThrough(const ON_Brep& b, const std::vector<char>& hollow, const std::vector<std::vector<HollowAt>>& at, double diag)
+{
+    const int F = b.m_F.Count();
+    std::vector<char> through(size_t(F), 0);
+    std::vector<int> parent(static_cast<size_t>(F));
+    for (int i = 0; i < F; ++i) parent[size_t(i)] = i;
+    std::function<int(int)> find = [&](int x) { return parent[size_t(x)] == x ? x : parent[size_t(x)] = find(parent[size_t(x)]); };
+    for (int ei = 0; ei < b.m_E.Count(); ++ei) {
+        const ON_BrepEdge& e = b.m_E[ei];
+        if (e.m_ti.Count() != 2) continue;
+        const int f0 = b.m_T[e.m_ti[0]].FaceIndexOf(), f1 = b.m_T[e.m_ti[1]].FaceIndexOf();
+        if (f0 >= 0 && f1 >= 0 && f0 != f1 && hollow[size_t(f0)] && hollow[size_t(f1)]) parent[size_t(find(f0))] = find(f1);
+    }
+    std::map<int, std::vector<int>> groups;
+    for (int i = 0; i < F; ++i)
+        if (hollow[size_t(i)]) groups[find(i)].push_back(i);
+    std::unique_ptr<ON_Mesh> mesh;
+    for (const auto& [root, faces] : groups) {
+        ON_3dVector sum(0, 0, 0), where(0, 0, 0);
+        double m[3][3] = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
+        int n = 0;
+        for (int fi : faces)
+            for (const HollowAt& h : at[size_t(fi)]) {
+                sum += h.n;
+                where += ON_3dVector(h.p);
+                for (int r = 0; r < 3; ++r)
+                    for (int c = 0; c < 3; ++c) m[r][c] += h.n[r] * h.n[c];
+                ++n;
+            }
+        if (n < 6 || sum.Length() > 0.25 * n) continue;
+        const ON_3dPoint mid = ON_3dPoint(where / double(n));
+        // The direction the normals are most nearly square to: the largest of trace x I - M, by repeated multiplying.
+        const double tr = m[0][0] + m[1][1] + m[2][2];
+        ON_3dVector axis(0, 0, 0);
+        double least = 1e300;
+        for (int start = 0; start < 3; ++start) {
+            ON_3dVector x(start == 0 ? 1.0 : 0.0, start == 1 ? 1.0 : 0.0, start == 2 ? 1.0 : 0.0);
+            for (int it = 0; it < 80; ++it) {
+                ON_3dVector y;
+                for (int r = 0; r < 3; ++r) y[r] = tr * x[r] - (m[r][0] * x[0] + m[r][1] * x[1] + m[r][2] * x[2]);
+                if (!y.Unitize()) break;
+                x = y;
+            }
+            double q = 0;
+            for (int r = 0; r < 3; ++r) q += x[r] * (m[r][0] * x[0] + m[r][1] * x[1] + m[r][2] * x[2]);
+            if (q < least) least = q, axis = x;
+        }
+        if (!(least < 0.1 * n)) continue;  // no one axis (a ball-shaped hollow)
+        if (!mesh) {
+            MeshSettings ms;
+            ms.maxDeviation = std::max(1e-4, 0.004 * diag);
+            mesh = std::make_unique<ON_Mesh>(closedMesh(b, ms));
+        }
+        const bool dbl = mesh->HasDoublePrecisionVertices();
+        auto vertex = [&](int i) { return dbl ? mesh->m_dV[i] : ON_3dPoint(mesh->m_V[i]); };
+        bool meets = mesh->m_F.Count() == 0;  // no mesh: not judged
+        for (const double side : {-1.0, 1.0}) {
+            const ON_3dPoint to = mid + side * 2.0 * diag * axis;
+            for (int f = 0; f < mesh->m_F.Count() && !meets; ++f) {
+                const ON_MeshFace& mf = mesh->m_F[f];
+                meets = segmentMeets(mid, to, vertex(mf.vi[0]), vertex(mf.vi[1]), vertex(mf.vi[2])) ||
+                        (mf.vi[3] != mf.vi[2] && segmentMeets(mid, to, vertex(mf.vi[0]), vertex(mf.vi[2]), vertex(mf.vi[3])));
+            }
+        }
+        if (!meets)
+            for (int fi : faces) through[size_t(fi)] = 1;
+    }
+    return through;
+}
+
+// Curvature samples over every face (an n x n grid in each face's domain: a rough share is enough). The concave share
+// leaves out the walls of ways through (waysThrough): a hole right through is counted by through_holes, not as a dish.
 Samples curvatureSamples(const ON_Brep& b, double diag)
 {
     Samples out;
+    const int F = b.m_F.Count();
+    std::vector<double> concaveArea(static_cast<size_t>(F), 0.0);
+    std::vector<char> hollow(static_cast<size_t>(F), 0);
+    std::vector<std::vector<HollowAt>> at(static_cast<size_t>(F));
     const double kFlat = 1.0 / (4.0 * diag * diag);   // |K| under this: developable (a sphere of radius 2 x the size is "flat")
     const double kTight = 2.0 / std::max(diag, 1e-9);   // concave when it bends inward tighter than half the size
     for (int fi = 0; fi < b.m_F.Count(); ++fi) {
@@ -1459,13 +1705,20 @@ Samples curvatureSamples(const ON_Brep& b, double diag)
                 ++all;
                 if (std::fabs(gauss) < kFlat) ++dev;
                 // Bending toward the outward normal (a dish seen from outside) more tightly than half the size.
-                if (mean > 0 && std::max(k1, k2) > kTight) ++con;
+                if (mean > 0 && std::max(k1, k2) > kTight) {
+                    ++con;
+                    if (insideTrims(f, u, v)) at[size_t(fi)].push_back({P, N});
+                }
             }
         if (all) {
             out.developable += area * double(dev) / all;
-            out.concave += area * double(con) / all;
+            concaveArea[size_t(fi)] = area * double(con) / all;
+            hollow[size_t(fi)] = 5 * con >= 4 * all;
         }
     }
+    const std::vector<char> through = waysThrough(b, hollow, at, diag);
+    for (int fi = 0; fi < F; ++fi)
+        if (!through[size_t(fi)]) out.concave += concaveArea[size_t(fi)];
     return out;
 }
 
@@ -1501,6 +1754,65 @@ std::vector<ON_3dPoint> meshPoints(const ON_Brep& b)
 }
 
 }  // namespace
+
+std::vector<std::pair<double, double>> stretchesAcross(const ON_Brep& b, int along, const std::vector<double>& at, int w)
+{
+    std::vector<std::pair<double, double>> out;
+    for (const auto& cut : cutsOf(Inside(b), along, at, w)) out.push_back(cut.empty() ? std::make_pair(1.0, 0.0) : std::make_pair(cut.front().lo, cut.front().hi));
+    return out;
+}
+
+std::vector<HoleSpot> holeSpots(const ON_Brep& b, int a, int along, const std::vector<ON_3dPoint>& centres, double most)
+{
+    const Inside in(b);
+    const int w = 3 - a - along;
+    std::vector<double> stations;
+    for (const ON_3dPoint& c : centres) stations.push_back(c[along]);
+    const auto cuts = cutsOf(in, along, stations, w);
+    ON_3dVector da(0, 0, 0);
+    da[a] = 1;
+    const double before = in.box.m_min[a] - 0.01 * std::max(in.box.Diagonal().Length(), 1e-9);
+    // Does the line along `a` through p meet the shape (p inside the shape's outline seen along `a`)?
+    auto meets = [&](ON_3dPoint p) {
+        p[a] = before;
+        return in.crossings(p, da) > 0;
+    };
+    std::vector<HoleSpot> out;
+    for (size_t i = 0; i < centres.size(); ++i) {
+        HoleSpot h;
+        h.centre = centres[i];
+        if (!cuts[i].empty()) {
+            const double mid = 0.5 * (cuts[i].front().lo + cuts[i].front().hi);  // the body there: its widest stretch across
+            h.moved = std::fabs(mid - h.centre[w]) > 0.01 * std::max(in.box.m_max[w] - in.box.m_min[w], 1e-9);
+            if (h.moved) h.centre[w] = mid;
+        }
+        if (meets(h.centre) && most > 0) {
+            // Outward in 16 directions square to `a`, in 12 steps up to `most`; the first step outside is halved 8 times.
+            h.room = most;
+            for (int k = 0; k < 16; ++k) {
+                const double ang = 2 * ON_PI * double(k) / 16.0;
+                ON_3dVector dir(0, 0, 0);
+                dir[along] = std::cos(ang), dir[w] = std::sin(ang);
+                double inside = 0, outside = -1;
+                for (int j = 1; j <= 12 && outside < 0; ++j) {
+                    const double r = most * double(j) / 12.0;
+                    if (r > h.room) break;  // another direction is already nearer
+                    if (meets(h.centre + r * dir)) inside = r;
+                    else outside = r;
+                }
+                if (outside < 0) continue;
+                for (int j = 0; j < 8; ++j) {
+                    const double r = 0.5 * (inside + outside);
+                    if (meets(h.centre + r * dir)) inside = r;
+                    else outside = r;
+                }
+                h.room = std::min(h.room, inside);
+            }
+        }
+        out.push_back(h);
+    }
+    return out;
+}
 
 void addSculptMeasures(std::vector<MeasureKind>& v)
 {
@@ -1637,7 +1949,9 @@ void addSculptMeasures(std::vector<MeasureKind>& v)
             v = smp.area > 0 ? smp.developable / smp.area : 0;
             return true;
         });
-    put("concave_share", "the share of the surface hollowed inward (a dish or a void seen from outside), tighter than half the size", "share",
+    put("concave_share", "the share of the surface hollowed inward (a dish or a blind void seen from outside), tighter than half the size; the wall of a hole "
+                         "right through is not counted (through_holes counts those)",
+        "share",
         [needBrep](const FitShape& s, double& v, std::string& why) {
             if (!needBrep(s, why)) return false;
             const Samples smp = curvatureSamples(*s.brep(), s.box().Diagonal().Length());

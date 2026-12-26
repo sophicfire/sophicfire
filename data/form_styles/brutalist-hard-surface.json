@@ -54,7 +54,7 @@
   "sequence": {
     "ops": [
       {"op": "proportion", "name": "heavy", "note": "toward a squat heavy block"},
-      {"op": "groove", "name": "bays", "axis": "long", "count": 2, "width": 0.1, "depth": 0.24, "finish": "none", "note": "one deep cut across at the golden cut", "at": 0.33},
+      {"op": "groove", "name": "bays", "axis": "long", "count": 2, "width": 0.1, "depth": 0.24, "finish": "none", "note": "two deep wide cuts across, dividing the block into piers", "at": 0.33},
       {"op": "groove", "name": "pour joints", "axis": "short", "count": 2, "at": 0.3, "span": 0.4, "width": 0.05, "depth": 0.14, "finish": "none", "optional": true, "note": "two deep square joints right round, like pours (crossing the first cut: Groove may refuse a crossing, 34D's gap)"},
       {"op": "recess", "name": "sunken opening", "on": "top", "depth": 0.32, "margin": 0.24, "finish": "none", "note": "one deep sunken opening, black inside"}
     ]

@@ -10,6 +10,7 @@
 
 #include "core/ControlPoints.h"
 #include "core/PointInput.h"
+#include "core/SubD.h"
 #include "core/SubDPicking.h"
 #include "core/SurfaceTools.h"
 
@@ -415,6 +416,7 @@ size_t applyGumball(Document& doc, const ON_Xform& xf, bool copy)
             if (!o) continue;
             std::unique_ptr<ON_Geometry> g(o->geometry->Duplicate());
             if (!g || !g->Transform(xf)) continue;
+            subdAfterTransform(*g, xf);
             const ON_Plane frame = transformedFrame(o->frame, xf);
             const int linetype = o->linetype;
             const std::string name = o->name;
@@ -431,10 +433,8 @@ size_t applyGumball(Document& doc, const ON_Xform& xf, bool copy)
     } else {
         // A cage's captives moved with it are left to it (docs/commands/cage_edit.md).
         for (ObjectId id : withoutCaptivesOfMoved(doc, transformTargets(doc)))
-            if (auto g = transformedTarget(doc, id, xf)) {
-                doc.replace(id, *g, movesPointsOnly(doc, id) ? nullptr : &xf);
-                ++n;
-            }
+            if (auto g = transformedTarget(doc, id, xf))
+                if (doc.replace(id, *g, movesPointsOnly(doc, id) ? nullptr : &xf)) ++n;
     }
     doc.endUndo();
     return n;

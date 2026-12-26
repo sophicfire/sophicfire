@@ -869,6 +869,65 @@ std::unique_ptr<ON_NurbsSurface> surfaceFromGrid(const std::vector<std::vector<O
     return makeSurface(du, dv, clampedUniform(du, int(cols), 0, 1), clampedUniform(dv, int(rows), 0, 1), cv);
 }
 
+std::unique_ptr<ON_NurbsSurface> surfaceThroughGrid(const std::vector<std::vector<ON_3dPoint>>& grid, bool closedU, bool closedV,
+                                                    std::vector<double>* us, std::vector<double>* vs)
+{
+    const size_t nr = grid.size(), nc = nr ? grid[0].size() : 0;
+    if (nr < 2 || nc < 2) return nullptr;
+    for (const auto& row : grid)
+        if (row.size() != nc) return nullptr;
+    // Columns (rows) carried on round the seam on each side; the end conditions' effect dies away by about a quarter a
+    // span, so eight spans leave nothing of it at the seam.
+    const size_t wu = closedU && nc >= 5 ? std::min<size_t>(8, nc - 2) : 0;
+    const size_t wv = closedV && nr >= 5 ? std::min<size_t>(8, nr - 2) : 0;
+    const auto wrapped = [](long i, size_t n, bool closed) {
+        if (!closed) return size_t(i);
+        const long period = long(n) - 1;
+        long m = i % period;
+        if (m < 0) m += period;
+        return size_t(m);
+    };
+    const size_t R = nr + 2 * wv, C = nc + 2 * wu;
+    std::vector<std::vector<ON_3dPoint>> ext(R, std::vector<ON_3dPoint>(C));
+    for (size_t r = 0; r < R; ++r)
+        for (size_t c = 0; c < C; ++c)
+            ext[r][c] = grid[wrapped(long(r) - long(wv), nr, wv > 0)][wrapped(long(c) - long(wu), nc, wu > 0)];
+    const int du = std::clamp(3, 1, int(C) - 1), dv = std::clamp(3, 1, int(R) - 1);
+    const auto tu = averagedChords(ext);
+    std::vector<std::vector<ON_3dPoint>> cols(C, std::vector<ON_3dPoint>(R));
+    for (size_t r = 0; r < R; ++r)
+        for (size_t c = 0; c < C; ++c) cols[c][r] = ext[r][c];
+    const auto tv = averagedChords(cols);
+    if (tu.empty() || tv.empty()) return nullptr;
+    const auto ku = averagedKnots(tu, du), kv = averagedKnots(tv, dv);
+    auto rows = ext;
+    if (!interpolateRows(rows, tu, ku, du)) return nullptr;
+    std::vector<std::vector<ON_3dPoint>> across(C, std::vector<ON_3dPoint>(R));
+    for (size_t r = 0; r < R; ++r)
+        for (size_t c = 0; c < C; ++c) across[c][r] = rows[r][c];
+    if (!interpolateRows(across, tv, kv, dv)) return nullptr;
+    auto s = makeSurface(du, dv, ku, kv, across);
+    if (!s) return nullptr;
+    if (wu && !s->Trim(0, ON_Interval(tu[wu], tu[wu + nc - 1]))) return nullptr;
+    if (wv && !s->Trim(1, ON_Interval(tv[wv], tv[wv + nr - 1]))) return nullptr;
+    // The seam's two sides are the same points but for rounding: made the same numbers, so the surface is closed.
+    if (wu)
+        for (int j = 0; j < s->CVCount(1); ++j) {
+            ON_3dPoint q;
+            s->GetCV(0, j, q);
+            s->SetCV(s->CVCount(0) - 1, j, q);
+        }
+    if (wv)
+        for (int i = 0; i < s->CVCount(0); ++i) {
+            ON_3dPoint q;
+            s->GetCV(i, 0, q);
+            s->SetCV(i, s->CVCount(1) - 1, q);
+        }
+    if (us) us->assign(tu.begin() + long(wu), tu.begin() + long(wu + nc));
+    if (vs) vs->assign(tv.begin() + long(wv), tv.begin() + long(wv + nr));
+    return s->IsValid() ? std::move(s) : nullptr;
+}
+
 // --- DevLoft ---------------------------------------------------------------------------------------------------------
 
 namespace {

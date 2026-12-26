@@ -136,6 +136,8 @@ struct SubDNurbsContinuity {
     std::string text() const;  // "84 seams: 36 G2, 24 G1, 24 G0; worst angle 7.2° at ..."
 };
 SubDNurbsContinuity subdNurbsContinuity(const std::shared_ptr<const ON_Geometry>& g, double tol);
+// Whether it has been measured for this geometry already (kept while the geometry lives): `out` gets it. Costs nothing.
+bool subdNurbsContinuityKnown(const std::shared_ptr<const ON_Geometry>& g, double tol, SubDNurbsContinuity* out);
 
 // ---- named face groups (Object::faceLabels on a SubD: the faces' name, followed through edits, kept in the 3dm file)
 

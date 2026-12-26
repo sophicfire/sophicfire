@@ -60,7 +60,7 @@ Select the house and run:
 Bricks Mode=Bricks Units=Real Enter
 ```
 
-The `Enter` at the end builds it. Without it, the view first shows the bricks laid out and the command line says how many pieces, how many layers, whether it is all one piece and how many weak spots; changing an option lays them out again, and Return builds when you are happy.
+The `Enter` at the end builds it. Without it, the view first shows the bricks laid out and the command line says how many pieces, how many layers, whether it is all one piece and how many weak spots; changing an option lays them out again, and Enter builds when you are happy.
 
 - `Units=Real` uses standard sizes: studs 8 mm apart, bricks 9.6 mm high (converted to the file's units); a number sets your own stud spacing, everything else in proportion;
 - `Studs=` with a number scales the form to that many studs across; `Model` keeps its size;
@@ -103,7 +103,7 @@ BricksSteps: the current layer shown as usual, the layers below faded, the ones 
 BricksSteps Ghost=Yes
 ```
 
-Step 1 shows only the bottom layer; each Return (or `Next`) goes up one. `Previous`, `First`, `Last` and `Step=5` jump around. Return or [[Esc]] on the last step ends it, and every layer is shown again.
+Step 1 shows only the bottom layer; each Enter (or `Next`) goes up one. `Previous`, `First`, `Last` and `Step=5` jump around. Enter or [[Esc]] on the last step ends it, and every layer is shown again.
 ::
 
 ::step

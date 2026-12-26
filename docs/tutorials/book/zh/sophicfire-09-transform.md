@@ -54,7 +54,7 @@ Mirror -10,0,0 -10,10,0
 每次 `Copy` 和 `Mirror` 之前，先选中原件。
 ::
 
-- `Move` 要一个基点和一个目标点。`Copy` 一样，但原件留着，而且一直问目标点直到按 [[Return]]，所以一次 `Copy` 能放好几份。
+- `Move` 要一个基点和一个目标点。`Copy` 一样，但原件留着，而且一直问目标点直到按 [[Enter]]，所以一次 `Copy` 能放好几份。
 - `Rotate` 要一个中心和一个角度（或者一个参考点和第二个点），绕垂直于工作平面的轴转。`Rotate3D` 绕任意轴转。
 - `Scale` 要一个基点和一个倍数；`Scale1D`、`Scale2D` 只在一个或两个方向上拉伸。
 - `Mirror` 要镜像线上的两点，做出镜像的副本。
@@ -85,7 +85,7 @@ Cylinder 0,0,0 10 12
 ::
 
 ::step sf09/arraycrv.png
-`ArrayCrv` 沿曲线复制。选中盒子，运行 `ArrayCrv`，点曲线，打 `Items=12`，按 [[Return]]：
+`ArrayCrv` 沿曲线复制。选中盒子，运行 `ArrayCrv`，点曲线，打 `Items=12`，按 [[Enter]]：
 ::
 
 ```

@@ -87,6 +87,7 @@ void nodeCanvasLodChecks(int& checks, int& failed);  // card 40H
 void nodeImageChecks(int& checks, int& failed);  // card NODEIMG
 void nodeTimingChecks(int& checks, int& failed);  // card 40I
 void nodeDragChecks(int& checks, int& failed);  // card NODEDRAG
+void nodePreviewWarmChecks(int& checks, int& failed);  // card NODEOPT
 void nodeAiChecks(int& checks, int& failed);  // card NODEAI
 void nodeFindChecks(int& checks, int& failed);  // card 40J
 void nodeExplainChecks(int& checks, int& failed);  // card 40E
@@ -110,6 +111,7 @@ void tilePickerChecks(int& checks, int& failed);  // card TILE-LIB
 void historyActionsChecks(int& checks, int& failed);  // card 71D
 void growthPanelChecks(int& checks, int& failed);  // batch 18, differential_growth card
 void materialsPanelChecks(int& checks, int& failed);  // card THREE-MAT2
+void traceryPanelChecks(int& checks, int& failed);  // the Tracery panel (tracery.md section 19)
 void renderShowPanelChecks(int& checks, int& failed);  // card THREE-SHOW
 void sdfRegionPanelChecks(int& checks, int& failed);  // card SDFR-2
 void foldedShellPanelChecks(int& checks, int& failed);  // batch 18, folded_shell card
@@ -183,6 +185,14 @@ int main(int argc, char** argv)
         int checks = 0, failed = 0;
         genSliderPanelChecks(checks, failed);
         std::printf("%s genslider (%d checks, %d failed)\n", failed ? "FAIL" : "PASS", checks, failed);
+        return failed ? 1 : 0;
+    }
+    if (const char* only = std::getenv("DNURBS_PANEL_NODEOPT"); only && *only) {  // card NODEOPT: the editor's computing and previews alone
+        int checks = 0, failed = 0;
+        nodeDragChecks(checks, failed);
+        nodePreviewWarmChecks(checks, failed);
+        nodePreviewFreezeChecks(checks, failed);
+        std::printf("%s node_computing (%d checks, %d failed)\n", failed ? "FAIL" : "PASS", checks, failed);
         return failed ? 1 : 0;
     }
     if (const char* only = std::getenv("DNURBS_PANEL_77R"); only && *only) {  // card 77R: the pick mode switch alone
@@ -1215,6 +1225,7 @@ int main(int argc, char** argv)
     historyActionsChecks(checks, failed);  // card 71D (tests/panel/test_history_actions_71d.cpp)
     growthPanelChecks(checks, failed);  // batch 18, differential_growth card (tests/panel/test_growth_panel.cpp)
     materialsPanelChecks(checks, failed);  // card THREE-MAT2 (tests/panel/test_materials_panel.cpp)
+    traceryPanelChecks(checks, failed);  // the Tracery panel (tests/panel/test_tracery_panel.cpp)
     renderShowPanelChecks(checks, failed);  // card THREE-SHOW (tests/panel/test_render_show_panel.cpp)
     sdfRegionPanelChecks(checks, failed);  // card SDFR-2 (tests/panel/test_sdf_region_panel_sdfr2.cpp)
     foldedShellPanelChecks(checks, failed);  // batch 18, folded_shell card (tests/panel/test_folded_shell_panel.cpp)
@@ -1228,6 +1239,7 @@ int main(int argc, char** argv)
     nodeImageChecks(checks, failed);  // card NODEIMG, the graph as a picture (tests/panel/test_node_image_nodeimg.cpp)
     nodeTimingChecks(checks, failed);  // card 40I, the timing heat map (tests/panel/test_node_timing_40i.cpp)
     nodeDragChecks(checks, failed);  // card NODEDRAG, a value dragged (tests/panel/test_node_drag_nodedrag.cpp)
+    nodePreviewWarmChecks(checks, failed);  // card NODEOPT, a previewed node's display meshes (tests/panel/test_node_preview_nodeopt.cpp)
     nodeAiChecks(checks, failed);  // card NODEAI, a node added with a name (tests/panel/test_node_ai_nodeai.cpp)
     nodeFindChecks(checks, failed);  // card 40J, find nodes and the problems list (tests/panel/test_node_find_40j.cpp)
     nodeWatchChecks(checks, failed);  // card 40K, watched values (tests/panel/test_node_watch_40k.cpp)

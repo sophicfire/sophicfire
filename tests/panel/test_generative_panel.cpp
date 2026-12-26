@@ -8,9 +8,11 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDoubleSpinBox>
+#include <QLabel>
 #include <QPushButton>
 #include <QSlider>
 #include <cstdio>
+#include <cstdlib>
 #include <memory>
 #include <string>
 
@@ -38,6 +40,164 @@ std::string option(const dn::CommandRunner& run, const char* name)
     return "-";
 }
 }  // namespace
+
+// The user, 2026-12-26: "generative 里除了differential growth 一点就有面板，其他都没有，是不是也加上。" Each Generative
+// command shows its panel from its first prompt, with nothing selected: what the tool makes, what to do now, and a button
+// that says what it does at this step and does not end the command while nothing is picked.
+static void firstPromptChecks()
+{
+    const QString step1 = QStringLiteral("Step 1 of 2");
+    // Membrane, EqualDistance, FlatPanels, FoldedShell: asked to pick an object first.
+    for (const char* name : {"Membrane", "EqualDistance", "FlatPanels", "FoldedShell"}) {
+        dn::Document doc;
+        dn::CommandRunner run(doc);
+        GenerativePanel panel(run, [] {});
+        run.typed(name);
+        CHECK(run.active() && run.prompt().panel && run.prompt().panel->command == name);
+        if (!run.active() || !run.prompt().panel) continue;
+        CHECK(run.prompt().selectObjects);
+        panel.refresh();
+        CHECK(!panel.about()->isHidden() && panel.about()->text().size() > 30);
+        CHECK(!panel.step()->isHidden() && panel.step()->text().startsWith(step1));
+        CHECK(panel.done()->text() == QLatin1String("Continue") && panel.done()->isEnabled());
+        // Continue with nothing picked: the command stays and the step says why.
+        panel.done()->click();
+        CHECK(run.active() && run.prompt().selectObjects);
+        CHECK(panel.step()->text().contains(QLatin1String("Nothing is selected yet")));
+        if (const char* shot = std::getenv("DNURBS_PANEL_GEN_SHOT"); shot && *shot) {  // a look at it
+            panel.resize(300, 640);
+            panel.grab().save(QString::fromLocal8Bit(shot) + QLatin1Char('/') + QLatin1String(name) + QStringLiteral("_step1.png"));
+        }
+        // Something picked: the note goes, and Continue goes on to the tool's own values.
+        dn::ObjectId id = 0;
+        if (std::string(name) == "FoldedShell") {
+            id = doc.add(ON_LineCurve(ON_3dPoint(0, 0, 0), ON_3dPoint(100, 0, 0)));
+        } else {
+            const auto plane = std::make_unique<ON_PlaneSurface>(ON_Plane::World_xy);
+            plane->SetExtents(0, ON_Interval(0, 100), true), plane->SetExtents(1, ON_Interval(0, 80), true);
+            const std::unique_ptr<ON_Brep> face(plane->BrepForm());
+            id = doc.add(*face);
+        }
+        doc.setSelection({id});
+        panel.refresh();
+        CHECK(!panel.step()->text().contains(QLatin1String("Nothing is selected yet")));
+        panel.done()->click();
+        CHECK(run.active() && !run.prompt().selectObjects);
+        if (std::string(name) == "FoldedShell") {
+            CHECK(run.prompt().foldedShell && !run.prompt().panel);  // its own panel from here (FoldedShellPanel)
+        } else {
+            CHECK(run.prompt().panel != nullptr);
+            panel.refresh();
+            CHECK(panel.done()->text() == QLatin1String("Done"));
+            CHECK(!panel.about()->isHidden());
+            if (std::string(name) != "EqualDistance") CHECK(panel.step()->isHidden());  // the panel's own values now
+        }
+        for (int i = 0; i < 4 && run.active(); ++i) run.input(dn::Input::escape());
+        CHECK(!run.active());
+    }
+    // Membrane before the object is picked: what a surface is divided into can be set, the click tools are not shown yet.
+    {
+        dn::Document doc;
+        dn::CommandRunner run(doc);
+        GenerativePanel panel(run, [] {});
+        run.typed("Membrane");
+        panel.refresh();
+        const QString cells = QStringLiteral("Cells");
+        CHECK(panel.rowShown(cells) && !panel.rowShown(QStringLiteral("Tool")) && panel.rowShown(QStringLiteral("Density")));
+        if (panel.spin(cells)) {
+            panel.spin(cells)->setValue(6);
+            panel.flush();
+            CHECK(option(run, "Cells") == "6");
+            panel.spin(cells)->setValue(4);
+            panel.flush();
+        }
+        run.input(dn::Input::escape());
+    }
+    // Membrane's Bridge (the user, 2026-12-26: how are the segments chosen, and which way round the two edges go?): a
+    // slider for the rows with the tool, a button for the other way round once sections are picked on both edges.
+    {
+        dn::Document doc;
+        dn::CommandRunner run(doc);
+        GenerativePanel panel(run, [] {});
+        ON_Mesh sheets[2];
+        for (int s = 0; s < 2; ++s) {
+            for (int j = 0; j <= 4; ++j)
+                for (int i = 0; i <= 4; ++i) sheets[s].SetVertex(j * 5 + i, ON_3dPoint(150 * s + 25 * i, 25 * j, 0));
+            for (int j = 0; j < 4; ++j)
+                for (int i = 0; i < 4; ++i) sheets[s].SetQuad(sheets[s].FaceCount(), j * 5 + i, j * 5 + i + 1, (j + 1) * 5 + i + 1, (j + 1) * 5 + i);
+        }
+        doc.setSelection({doc.add(sheets[0]), doc.add(sheets[1])});
+        run.typed("Membrane");
+        for (const char* w : {"Density=4", "Tool=Anchor", "WholeEdge=No"}) run.typed(w);
+        panel.refresh();
+        const QString rows = QStringLiteral("BridgeSegments"), flip = QStringLiteral("FlipBridge");
+        CHECK(!panel.rowShown(rows) && !panel.rowShown(flip));
+        run.typed("Tool=Bridge");
+        panel.refresh();
+        CHECK(panel.rowShown(rows) && !panel.rowShown(flip) && panel.spin(rows));
+        for (const char* w : {"100,40,0", "100,60,0", "150,40,0", "150,60,0"}) run.typed(w);
+        panel.refresh();
+        CHECK(panel.rowShown(flip) && panel.rowShown(QStringLiteral("MakeBridge")));
+        run.typed("MakeBridge");
+        panel.refresh();
+        CHECK(option(run, "BridgeSegments") == "2" && panel.rowShown(flip));
+        if (panel.spin(rows)) {
+            CHECK(std::abs(panel.spin(rows)->value() - 2) < 1e-9);  // what was made, shown
+            panel.spin(rows)->setValue(5);
+            panel.flush();
+            CHECK(option(run, "BridgeSegments") == "5");
+        }
+        if (const char* shot = std::getenv("DNURBS_PANEL_GEN_SHOT"); shot && *shot) {
+            panel.resize(300, 760);
+            panel.grab().save(QString::fromLocal8Bit(shot) + QStringLiteral("/Membrane_bridge.png"));
+        }
+        for (const char* w : {"BridgeSegments=0", "Tool=Anchor"}) run.typed(w);
+        for (int i = 0; i < 4 && run.active(); ++i) run.input(dn::Input::escape());
+    }
+    // GrowthRibbon: a panel of its own all along; nothing to make until a curve is picked.
+    {
+        dn::Document doc;
+        dn::CommandRunner run(doc);
+        GenerativePanel panel(run, [] {});
+        run.typed("GrowthRibbon");
+        CHECK(run.active() && run.prompt().panel && run.prompt().panel->command == "GrowthRibbon");
+        panel.refresh();
+        CHECK(!panel.step()->isHidden() && panel.step()->text().startsWith(step1));
+        CHECK(!panel.done()->isEnabled() && !panel.about()->isHidden());
+        CHECK(panel.rowShown(QStringLiteral("Height")) && panel.rowShown(QStringLiteral("EdgeCurves")));
+        if (const char* shot = std::getenv("DNURBS_PANEL_GEN_SHOT"); shot && *shot) {
+            panel.resize(300, 640);
+            panel.grab().save(QString::fromLocal8Bit(shot) + QStringLiteral("/GrowthRibbon_step1.png"));
+        }
+        run.input(dn::Input::escape());
+
+        ON_Circle circle(ON_Plane::World_xy, 50);
+        const dn::ObjectId id = doc.add(ON_ArcCurve(circle));
+        doc.setSelection({id});
+        run.typed("GrowthRibbon");
+        CHECK(run.active() && run.prompt().panel);
+        panel.refresh();
+        CHECK(panel.step()->isHidden() && panel.done()->isEnabled() && panel.done()->text() == QLatin1String("Done"));
+        const QString height = QStringLiteral("Height");
+        CHECK(panel.spin(height) != nullptr);
+        if (panel.spin(height)) {
+            panel.spin(height)->setValue(12);
+            panel.flush();
+            CHECK(option(run, "Height") == "12");
+            panel.refresh();
+            CHECK(panel.slider(height)->maximum() > panel.slider(height)->minimum());
+        }
+        if (panel.toggle(QStringLiteral("EdgeCurves"))) {
+            const bool was = option(run, "EdgeCurves") == "Yes";
+            panel.toggle(QStringLiteral("EdgeCurves"))->click();
+            CHECK((option(run, "EdgeCurves") == "Yes") != was);
+            panel.toggle(QStringLiteral("EdgeCurves"))->click();
+        }
+        const size_t before = doc.objects().size();
+        panel.done()->click();
+        CHECK(!run.active() && doc.objects().size() > before);
+    }
+}
 
 void generativePanelChecks(int& checks, int& failed)
 {
@@ -161,4 +321,5 @@ void generativePanelChecks(int& checks, int& failed)
         CHECK(s->value() == was);
     }
     run.input(dn::Input::escape());
+    firstPromptChecks();
 }

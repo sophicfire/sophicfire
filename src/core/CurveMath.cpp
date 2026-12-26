@@ -49,6 +49,27 @@ double refineClosest(const ON_Curve& c, const ON_3dPoint& p, double t)
     return t;
 }
 
+// The nearest point of the piece [lo, hi] (no kink inside it): by Newton from the chord's nearest point; where that leaves
+// the piece or ends farther away, by narrowing the piece down.
+double narrowClosest(const ON_Curve& c, const ON_3dPoint& p, double lo, double hi)
+{
+    auto dist = [&](double t) { return c.PointAt(t).DistanceTo(p); };
+    double s = 0;
+    ON_Line(c.PointAt(lo), c.PointAt(hi)).ClosestPointTo(p, &s);
+    const double t0 = lo + (hi - lo) * std::clamp(s, 0.0, 1.0), n = refineClosest(c, p, t0);
+    if (n >= lo && n <= hi && dist(n) <= dist(t0)) return n;
+    constexpr double g = 0.6180339887498949;
+    double a = lo, b = hi, x = b - g * (b - a), y = a + g * (b - a), dx = dist(x), dy = dist(y);
+    for (int i = 0; i < 50; ++i) {
+        if (dx <= dy) b = y, y = x, dy = dx, x = b - g * (b - a), dx = dist(x);
+        else a = x, x = y, dx = dy, y = a + g * (b - a), dy = dist(y);
+    }
+    double best = dx <= dy ? x : y;
+    for (double t : {lo, hi, t0})
+        if (dist(t) < dist(best)) best = t;
+    return best;
+}
+
 }  // namespace
 
 double closestParameter(const ON_Curve& c, const ON_3dPoint& p)
@@ -59,9 +80,11 @@ double closestParameter(const ON_Curve& c, const ON_3dPoint& p)
         return l->Domain().ParameterAt(std::clamp(t, 0.0, 1.0));
     }
     const auto ts = sampleParameters(c, 16);
+    std::vector<ON_3dPoint> at;
+    for (double t : ts) at.push_back(c.PointAt(t));
     // Refine the few best samples (a point can be nearly as close to two parts of a curve).
     std::vector<std::pair<double, double>> cand;  // distance, parameter
-    for (double t : ts) cand.push_back({c.PointAt(t).DistanceTo(p), t});
+    for (size_t i = 0; i < ts.size(); ++i) cand.push_back({at[i].DistanceTo(p), ts[i]});
     std::sort(cand.begin(), cand.end());
     double best = c.Domain().Min(), bestD = ON_DBL_MAX;
     for (size_t i = 0; i < std::min<size_t>(4, cand.size()); ++i) {
@@ -71,6 +94,22 @@ double closestParameter(const ON_Curve& c, const ON_3dPoint& p)
             bestD = d;
             best = t;
         }
+    }
+    // By a kink (a polyline's corner) that is not enough: the best samples can all be on the wrong side of it (where the
+    // samples stand closer together), and Newton can jump from side to side and end farther away than it began. So the
+    // pieces between samples whose chords come nearer than what was found are searched too.
+    std::vector<std::pair<double, size_t>> near;  // distance to the chord, piece
+    for (size_t i = 0; i + 1 < ts.size(); ++i) {
+        const double d = ON_Line(at[i], at[i + 1]).MinimumDistanceTo(p);
+        if (d < bestD * (1 - 1e-9) - 1e-12) near.push_back({d, i});
+    }
+    const size_t tries = std::min<size_t>(4, near.size());
+    std::partial_sort(near.begin(), near.begin() + std::ptrdiff_t(tries), near.end());
+    for (size_t k = 0; k < tries && near[k].first < bestD; ++k) {
+        const size_t i = near[k].second;
+        const double t = narrowClosest(c, p, ts[i], ts[i + 1]);
+        const double d = c.PointAt(t).DistanceTo(p);
+        if (d < bestD * (1 - 1e-9) - 1e-12) bestD = d, best = t;
     }
     for (double t : {c.Domain().Min(), c.Domain().Max()})
         if (c.PointAt(t).DistanceTo(p) < bestD) {

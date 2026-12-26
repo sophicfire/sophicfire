@@ -464,15 +464,17 @@ NodeKind formKind()
         auto start = makeColumn("start", Domain::Point, AType::Number, n);
         auto end = makeColumn("end", Domain::Point, AType::Number, n);
         auto ret = makeColumn("returns", Domain::Point, AType::Text, n);
+        auto intensity = makeColumn("intensity", Domain::Point, AType::Number, n);  // 2026-12-23: Form to Sequence sizes by it
         for (size_t i = 0; i < n; ++i) {
             const music::Section& sec = f.sections[i];
             pts.emplace_back(sec.start, 0, 0);
             label->txt[i] = sec.label, from->ints[i] = sec.barFrom, to->ints[i] = sec.barTo, start->num[i] = sec.start, end->num[i] = sec.end;
             ret->txt[i] = sec.returnOf >= 0 ? f.sections[size_t(sec.returnOf)].label : std::string();
+            intensity->num[i] = sec.intensity;
             a.out[1].push_back(Value::text(sec.label));
         }
         auto attrs = std::make_shared<Attributes>();
-        attrs->columns = {label, from, to, start, end, ret};
+        attrs->columns = {label, from, to, start, end, ret, intensity};
         a.out[0].push_back(Value::geometry(withAttributes(GeomPtr(cloudOf(pts).release()), attrs)));
         for (const auto& l : f.barLabels) a.out[2].push_back(Value::text(l));
         a.out[3].push_back(Value::text(f.kind));
@@ -481,6 +483,7 @@ NodeKind formKind()
                                            (e.transpose >= 0 ? "+" : "") + std::to_string(e.transpose) + (e.tonal ? " tonal" : "")));
         std::string report = f.kind + ": " + f.letters;
         for (const auto& note : f.notes) report += "; " + note;
+        if (!f.climax.empty()) report += "; " + f.climax;
         a.out[5].push_back(Value::text(report));
         return true;
     };

@@ -32,20 +32,25 @@ DOC = os.path.join(ROOT, "docs", "内核分层题.md")
 LEVELS = {
     "01": "基本体", "02": "布尔", "03": "挤出和旋转", "04": "样条、扫掠、放样", "05": "圆角", "06": "倒角",
     "07": "抽壳和偏移", "08": "阵列和镜像", "09": "曲面建筑", "10": "综合件",
+    # Card HARD (docs/commands/hard_cases.md): the hard cases of the four core commands.
+    "11": "圆角难例", "12": "布尔难例", "13": "修剪难例", "14": "混接难例",
 }
+HARD = ("11", "12", "13", "14")
 # Which levels a change touches: source paths (substrings) -> levels; then the levels built on them.
 TOUCHES = [
     ("src/core/Measure", "all"), ("src/occt/OcctConvert", "all"), ("tests/kernel_ladder/Ladder", "all"),
     ("tests/kernel_ladder/shapes.h", "all"), ("tests/kernel_ladder/main.cpp", "all"),
-    ("src/core/RoundSolids", "01"), ("src/core/SurfaceTools", "01 03"),
-    ("src/core/Boolean", "02"), ("src/core/SurfaceIntersect", "02"), ("src/core/Intersect", "02"), ("src/occt/OcctStretch", "02"),
+    ("src/core/RoundSolids", "01 11"), ("src/core/SurfaceTools", "01 03"),
+    ("src/core/Boolean", "02 12"), ("src/core/SurfaceIntersect", "02 12 13"), ("src/core/Intersect", "02 12 13"),
+    ("src/occt/OcctStretch", "02 12"), ("src/core/SplitBrep", "02 12 13"), ("src/core/Cutting", "13"),
     ("src/core/Loft", "04"), ("src/core/Sweep", "04"), ("src/core/Pipe", "04"),
-    ("src/core/FilletEdge", "05 06"), ("src/core/SolidKernel", "05 06"), ("src/occt/OcctFillet", "05 06"),
+    ("src/core/FilletEdge", "05 06 11"), ("src/core/SolidKernel", "05 06 11"), ("src/occt/OcctFillet", "05 06 11"),
+    ("src/core/Blend", "14"),
     ("src/core/ShellCurved", "07"), ("src/core/OffsetSrf", "07"), ("src/core/FaceOps", "07"), ("src/occt/OcctFaceOps", "07"),
     ("src/core/FlowForms", "09"), ("src/core/arch/Mass", "09"), ("src/core/arch/Building", "09"),
 ]
-BUILT_ON = {"01": "02 03 04 05 06 07 08 09 10", "02": "05 06 07 08 10", "03": "05 10", "04": "07 08", "05": "06 07 08 10",
-            "09": "10"}
+BUILT_ON = {"01": "02 03 04 05 06 07 08 09 10 11 12 13 14", "02": "05 06 07 08 10 11 12", "03": "05 10 11",
+            "04": "07 08 11 12 13 14", "05": "06 07 08 10 11 12", "09": "10", "13": "14"}
 
 
 def affected(since):
@@ -161,6 +166,8 @@ def write_doc(rows, golden, known_list):
     L.append("生成于 %s，本机负载 %s；基线取于 %s（负载 %s）。共 %d 题，过了 %d 题。" % (
         datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), load(), golden.get("taken", {}).get("date", "—"),
         golden.get("taken", {}).get("load", "—"), total, passed))
+    for level, when in sorted(golden.get("taken_levels", {}).items()):
+        L.append("%s 层的基线另取于 %s（负载 %s）。" % (level, when.get("date", "—"), when.get("load", "—")))
     L.append("")
     L.append("“前沿”是每层第一个不过的题：内核下一步该修的地方。")
     L.append("")
@@ -169,6 +176,22 @@ def write_doc(rows, golden, known_list):
     for level, n, p, k, f, ms in t:
         front = "—" if not f else "`%s`（%s）" % (f["id"], "已知" if f["status"] == "known" else f["status"])
         L.append("| %s | %s | %d | %d | %d | %s | %.0f |" % (level, LEVELS.get(level, ""), n, p, k, front, ms))
+    hard = [x for x in t if x[0] in HARD]
+    if hard:
+        L.append("")
+        L.append("## 难例基准（11–14 层）")
+        L.append("")
+        L.append("倒角、布尔、修剪、混接各一套固定难例（docs/commands/hard_cases.md）。成功率 = 过了的题 / 题数；耗时只算被测操作本身，"
+                 "不算造输入和 OCCT 对照。")
+        L.append("")
+        L.append("| 一套 | 题数 | 过了 | 成功率 | 耗时合计 (ms) | 最慢的一题 |")
+        L.append("|---|---|---|---|---|---|")
+        for level, n, p, k, f, ms in hard:
+            slow = max((r for r in rows if r["level"] == level), key=lambda r: r["ms"])
+            L.append("| %s %s | %d | %d | %.0f%% | %.0f | `%s`（%.0f） |" % (level, LEVELS[level], n, p, 100.0 * p / n, ms, slow["id"], slow["ms"]))
+        n = sum(x[1] for x in hard)
+        p = sum(x[2] for x in hard)
+        L.append("| 合计 | %d | %d | %.0f%% | %.0f | |" % (n, p, 100.0 * p / n, sum(x[5] for x in hard)))
     L.append("")
     L.append("## 已知不过（KNOWN_FAILING）")
     L.append("")
@@ -260,6 +283,13 @@ def main():
                "taken": {"date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), "load": load(), "repeat": a.repeat,
                          "machine": "%s %s, %d cores" % (platform.system(), platform.machine(), os.cpu_count() or 0)},
                "tasks": dict(sorted(tasks.items()))}
+        # Levels whose baseline was taken apart from the rest: the rest keeps its own date and load.
+        if not whole and golden.get("taken"):
+            apart = dict(golden.get("taken_levels", {}))
+            for level in sorted({r["level"] for r in rows}):
+                apart[level] = {k: out["taken"][k] for k in ("date", "load", "repeat")}
+            out["taken"] = golden["taken"]
+            out["taken_levels"] = apart
         with open(GOLDEN, "w", encoding="utf-8") as f:
             json.dump(out, f, indent=1, ensure_ascii=False)
             f.write("\n")

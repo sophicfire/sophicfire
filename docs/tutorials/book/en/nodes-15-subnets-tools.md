@@ -33,7 +33,7 @@ Three comment frames divide ten nodes into three parts: Field, Height and Blocks
 ::
 
 ::step
-Select some nodes, choose Comment Frame… from the right-click menu (or press [[Ctrl]] [[G]]), and give it a title and a line of description. This graph has three parts:
+Select some nodes, choose Comment Frame… from the right-click menu (or press [[Cmd]]+[[G]]), and give it a title and a line of description. This graph has three parts:
 
 - **Field**: a grid and the point that drives it;
 - **Height**: distance remapped to 3 … 36;

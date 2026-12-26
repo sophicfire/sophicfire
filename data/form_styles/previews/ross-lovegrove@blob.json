@@ -9,11 +9,11 @@
  "done": 7,
  "steps": 8,
  "gaps": [
-  "step 8 fillet: failed: gave up: out of time (75 s a step, 210 s a run; the kernel was too slow on this shape)"
+  "step 8 fillet: failed: gave up: out of time (50 s a step, 140 s a run; the kernel was too slow on this shape)"
  ],
  "misses": [],
  "fit": "style_fit ross-lovegrove: 4 of 4 pass\n  pass through_holes 4 (at least 3) - a series of openings\n  pass end_taper 0 (at most 0.6) - thinning to one end\n  pass fillet_share 0.0291 (at least 0.02) - the rims rounded (at most 0.45 of a hole's radius)\n  pass seam_lines 0 (at most 0) - no seams\n",
- "seconds": 145,
+ "seconds": 81,
  "measures": {
   "elongation": 5.303,
   "flatness": 1.6,
@@ -42,7 +42,7 @@
   "slab_levels": 0,
   "twist": 180.1,
   "developable_share": 0.2522,
-  "concave_share": 0.2522,
+  "concave_share": 0,
   "axis_aligned_share": 0,
   "thickness_share": 0.05944,
   "upright": 0.1886,

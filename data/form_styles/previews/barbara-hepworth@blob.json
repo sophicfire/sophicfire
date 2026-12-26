@@ -1,6 +1,6 @@
 {
  "id": "barbara-hepworth",
- "hash": "9cd63981e56daa29",
+ "hash": "66b740eacfce91f3",
  "name": "Barbara Hepworth: upright form, one clean opening",
  "name_zh": "芭芭拉·赫普沃斯：立起的形，一个干净的洞",
  "made": true,
@@ -11,7 +11,7 @@
  "gaps": [],
  "misses": [],
  "fit": "style_fit barbara-hepworth: 4 of 4 pass\n  pass through_holes 1 (at least 1, at most 1) - one clean hole\n  pass upright 1.39 (at least 1.2) - upright\n  pass flatness 3.18 (at least 2) - a thin slab\n  pass hard_edge_share 0 (at most 0.12) - edges rounded\n",
- "seconds": 7,
+ "seconds": 2,
  "measures": {
   "elongation": 4.428,
   "flatness": 3.183,
@@ -38,7 +38,7 @@
   "pieces": 10,
   "repeat": 2,
   "slab_levels": 0,
-  "twist": 1.455,
+  "twist": 1.595,
   "developable_share": 0.1602,
   "concave_share": 0.08699,
   "axis_aligned_share": 0,

@@ -320,6 +320,12 @@ std::string volumeKeyOf(const Object& o)
 
 }  // namespace
 
+std::unique_ptr<ON_Brep> roomVolume(const Document& doc, ObjectId room)
+{
+    std::string name;
+    return volumeOf(doc, room, name);
+}
+
 ObjectId addRoomVolume(Document& doc, ObjectId room, std::string* why)
 {
     const Object* r = doc.find(room);

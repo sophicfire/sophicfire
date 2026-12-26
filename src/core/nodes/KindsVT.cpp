@@ -183,7 +183,7 @@ NodeKind branching(NodeKind k, BranchRun f)
     const std::vector<Port> ports = k.inputs;
     const size_t outs = k.outputs.size();
     k.run = [f, ports, outs](RunArgs& a, std::string& error) {
-        const std::vector<Tree>& trees = *a.inTrees;
+        const TreeList& trees = *a.inTrees;
         // An item input with nothing at all: nothing to do (as the evaluator says for other kinds).
         for (size_t i = 0; i < ports.size(); ++i)
             if (!ports[i].wholeList && !ports[i].optional && trees[i].empty()) {

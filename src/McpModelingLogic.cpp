@@ -381,7 +381,8 @@ QJsonArray extendPlanTool(QJsonArray tools)
         if (n == u"screenshot")  // card 37E
             props["display"] = prop("string", QStringLiteral("Shoot one viewport in this display mode (shaded, wireframe, ghosted, xray, rendered ...; "
                                                              "the view keeps its own). Left out: a Perspective view set to Wireframe is "
-                                                             "shot Shaded and the answer says so; \"as_is\": as the view is."));
+                                                             "shot Shaded and the answer says so; \"as_is\": as the view is. rendered: the "
+                                                             "objects' own colours, glass and water that have a material see-through."));
         // Card 59G: the side to look from in one word (scoring 59E-2's clients guessed camera="SW", direction=[...]).
         props["from"] = prop("string", QStringLiteral("Perspective: look from this side, about 30 degrees down, and frame the model: a compass word (SW, SE, NE, "
                                                       "NW, S, N, E, W), an elevation straight on (Front from -y, Back, Right, Left; card 62F) or \"top\" "
@@ -389,7 +390,8 @@ QJsonArray extendPlanTool(QJsonArray tools)
         schema["properties"] = props;
         t["inputSchema"] = schema;
         t["description"] = t.value(QStringLiteral("description")).toString() +
-                           (n == u"screenshot" ? QStringLiteral(" fit=true frames the model first (Modeling permission then); a view that shows nothing of the model is framed "
+                           (n == u"screenshot" ? QStringLiteral(" width= / height= draw one viewport again at that size (up to 4096), for details the window's own size does not show. "
+                                                                "fit=true frames the model first (Modeling permission then); a view that shows nothing of the model is framed "
                                                                 "and shot again, said in the answer (card 59G). from=\"SW\" looks from the south-west, framed. "
                                                                 "A Perspective view in Wireframe is shot Shaded unless display= says otherwise. "
                                                                 "compose={object, at: \"eye_UR\", root: \"phi\"} frames it on a root rectangle's eye and cuts the picture to that rectangle (card 48D).")

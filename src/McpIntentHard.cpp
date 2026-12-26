@@ -706,7 +706,7 @@ QString argumentsError(const QJsonObject& a)
     for (auto it = a.begin(); it != a.end(); ++it)
         if (it.key() != u"op" && it.key() != u"dry_run" && !o->args.contains(it.key())) unknown << it.key();
     if (!unknown.isEmpty())
-        return QStringLiteral("error: intent op=%1 does not know %2 %3 (its arguments: %4, dry_run; describe_tool intent shows an example). Nothing was done.")
+        return QStringLiteral("error: intent op=%1 does not know %2 %3 (its arguments: %4, dry_run; describe_tool name=intent op=%1 shows them with an example). Nothing was done.")
             .arg(name, unknown.size() == 1 ? QStringLiteral("the argument") : QStringLiteral("the arguments"), unknown.join(QStringLiteral(", ")),
                  o->args.join(QStringLiteral(", ")));
     return {};

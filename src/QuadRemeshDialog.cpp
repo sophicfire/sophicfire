@@ -38,9 +38,9 @@ std::optional<dn::QuadRemeshSettings> QuadRemeshDialog::ask(QWidget* parent, con
     hard->setChecked(start.detectHardEdges);
     hard->setToolTip(qtr("Edges where faces meet at more than 30 degrees stay edges (creases in a SubD)"));
     auto* symmetry = new QComboBox(&dlg);
-    symmetry->addItems({qtr("None"), QStringLiteral("X"), QStringLiteral("Y"), QStringLiteral("Z")});
-    symmetry->setCurrentIndex(std::clamp(start.symmetry, 0, 3));
-    symmetry->setToolTip(qtr("Remesh one side of the world plane across this axis and mirror it"));
+    symmetry->addItems({qtr("None"), QStringLiteral("X"), QStringLiteral("Y"), QStringLiteral("Z"), qtr("Auto")});
+    symmetry->setCurrentIndex(std::clamp(start.symmetry, 0, dn::kQuadSymmetryAuto));
+    symmetry->setToolTip(qtr("Remesh one side of the world plane across this axis and mirror it. Auto: when the object is the same on both sides"));
     auto* output = new QComboBox(&dlg);
     output->addItems({QStringLiteral("SubD"), qtr("Mesh")});
     output->setCurrentIndex(start.outputSubD ? 0 : 1);
