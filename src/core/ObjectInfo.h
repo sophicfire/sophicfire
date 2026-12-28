@@ -61,7 +61,10 @@ std::string objectKindName(const ON_Geometry& g);
 std::string notSelectableWhy(const Document& doc, const Object& o);
 
 // get_object: the details of one object by its kind.
-Info objectDetails(const Document& doc, const Object& o);
+// 2026-12-27: `measureForm` false leaves out what is worked out from the whole shape and takes long: its openings, a
+// SubD's extraordinary points and its NURBS form's seams (0.6 s for each of 75 balloons a script had made, for a row of
+// its answer that shows none of it).
+Info objectDetails(const Document& doc, const Object& o, bool measureForm = true);
 
 // list_faces / list_edges: up to `limit` (at most 500) rows from index `from`, with "next" when there are more. A
 // polysurface (or surface, or extrusion) only; otherwise "error". Each face says whether it is a fillet, as decided

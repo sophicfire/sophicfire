@@ -7,6 +7,46 @@ Each stable release of Sophicfire has a section here, in Chinese and English; th
 `tools/release/notes.py` (`docs/commands/release.md`). Semantic versioning: fixes raise the third number, new features
 the second, changes that break files or plug-ins the first.
 
+## 0.5.1 - 2026-12-29
+
+### 中文
+
+- **IFC 导出：** 用 `BuildingFromMass` 和 `ArchStyle` 做的建筑，导出后墙、楼板、窗、幕墙、楼梯、屋顶各有自己的类别，不再全是通用构件；阳台归在它自己那一层；没有楼层物体时，按建筑的各层写出楼层。
+- **结构构件：** 画成实体的梁柱，面的朝向原来是反的，已改正；导出 IFC 后核对体积，不再误报不一致。
+- **网格布尔：** 在同一个网格上连着切很多次，不再越切越慢（连减 40 个球，从 217 秒降到 16 秒）；切的时候有进度，可以中途取消，取消后模型不变。
+- **ProjectToTarget：** 目标上有洞、网格在那里还盖着一层皮时，这层皮留在原处，不再被扯成长条；命令会说明洞的位置和宽度，以及怎么开洞。
+- **笼子（Cage）：** 笼子的框可以捕捉了：角、边的中点、边上任意位置；控制点打开时，控制网格的点和线也可以。
+- **剖切面：** 剖切面的框也可以捕捉了：角、边的中点、边上任意位置。
+- **气球：** 转换出来的管和画的时候一样了：短管、急弯和点挨得很近的地方，以前会起棱、收腰。以前转换的气球放回工作台再转换一次就会变好。
+- **气球：** 转换之后还能按气球编辑：选中后点 Balloon 面板的“编辑点”，或在工作台里直接点它，改点、半径、颜色，断开、连接、删除都行；选中后在面板里改“半径”，气球马上变粗变细；再转换时改的是原来的物体，图层、名字和编号不变。
+- **气球：** 整体移动、旋转或缩放过的气球，断开、连接、补间时按它现在的位置和粗细来。
+- **脚本：** 一段脚本连续做很多物体时，内存不再成倍上涨。以前约 50 到 70 个气球就会触发内存保护、整批撤回，现在一次 150 个也能做完；脚本做完后给出结果也快得多（75 个短气球从 45 秒降到 6 秒）。
+- **在透视图里标立面：** `Dim`、`DimAligned` 量墙上的宽和高时，尺寸立在墙面上，尺寸线就在光标所在的位置；以前会躺到地上，光标移到天空里还会不显示。离地的水平边，往上拉就立着，往旁边拉就水平着出去。选得不对时按 Tab 换成平躺或立起来，也可以输入离开的距离。
+- **捕捉标注的线：** 尺寸线的两头、中点和线上任意处都能捕捉，尺寸界线可以沿着捕捉，几排尺寸很容易对齐。
+- **标注的控制点：** 选中尺寸或引线后 `PointsOn`，可以拖量的点、尺寸线和数字，数值跟着变。
+- **导出 `.skp`：** 标注和文字也带过去了，以前在 SketchUp 里看不到。直线标注成为 SketchUp 自己的尺寸，文字、引线和圆点成为它的文字；半径、角度等标注是边线加文字。颜色和字体用 SketchUp 自己的设置。
+- **渲染窗口：** AI 写的场景（“文档里的场景”），换到其他场景后不再消失：它一直留在场景列表里，随时能选回来，也随文件保存。以前换走就被覆盖了。
+- **EqualDistance：** 有些间距下会悄悄少掉几条条带（留下一圈空缺），已改正；万一还有做不出来的，命令会说明。
+
+### English
+
+- **IFC export:** a building made with `BuildingFromMass` or `ArchStyle` goes out with its walls, slabs, windows, curtain walls, stairs and roofs in their own classes, no longer all as generic elements; a balcony is in the storey it belongs to; when the model has no levels, the file's storeys are the building's.
+- **Structure members:** the faces of members drawn as solids looked inward and now look outward; an IFC export of them no longer reports a volume that differs.
+- **Mesh Booleans:** cutting the same mesh many times no longer gets slower with each cut (40 balls taken away: 16 s, was 217 s); the work shows its progress and can be cancelled, which leaves the model unchanged.
+- **ProjectToTarget:** where the target has a hole and the mesh still has a skin over it, the skin stays where it was, no longer pulled into long slivers; the command says where the holes are, how wide, and how to open them.
+- **Cage:** object snaps work on a cage's frame: its corners, the middle of an edge, anywhere along an edge; with its control points shown, the points and lines of its net too.
+- **Clipping planes:** object snaps work on a clipping plane's frame: its corners, the middle of a side, anywhere along a side.
+- **Balloons:** converted tubes have the shape that was drawn; short tubes, tight bends and points close together used to come out with ridges and waists. Balloons converted before are put right by taking them into the lab and converting again.
+- **Balloons:** converted balloons can be edited as balloons again: select them and press Edit in the Balloon panel, or click them in the lab, then change points, radius and colour, break, join or delete. With a balloon selected, the panel's Radius makes it thicker or thinner at once. Convert changes the same objects, with their layers, names and IDs kept.
+- **Balloons:** a balloon moved, turned or scaled as an object is broken, joined and tweened where it is now and at its present thickness.
+- **Scripts:** a script that makes many objects one after another no longer drives the memory up many times over. About 50 to 70 balloons used to reach the memory guard, which took all of them back; 150 in one go now work. The script's answer comes much sooner too (75 short balloons: 6 s, was 45 s).
+- **Dimensions on an elevation in Perspective:** `Dim` and `DimAligned` of a width or a height on a wall stand in the wall's plane, their line where the cursor is; they used to lie on the ground, and nothing showed with the cursor over the sky. A level edge above the ground: pulled up, it stands; pulled aside, it goes out level. Tab lays one flat or stands it up when the choice is not the one wanted, and a distance can be typed.
+- **Snaps on dimensions:** the ends and the middle of a dimension line, and anywhere along it and its extension lines, so rows of dimensions line up easily.
+- **Control points on dimensions:** `PointsOn` on a dimension or a leader, then drag the points it measures, its line or its number; what it measures follows.
+- **Exporting `.skp`:** dimensions and texts go along; they used to be left out, so SketchUp showed none. Linear dimensions become SketchUp's own, and texts, leaders and dots its texts; radius, angle and the other dimensions are edges with a text. Colours and fonts are SketchUp's own settings.
+- **Render Window:** a scene written by AI (Document scene) no longer disappears when another scene is chosen: it stays in the scene list, can be chosen again and is saved with the file. Choosing another scene used to overwrite it.
+- **EqualDistance:** at some spacings a few strips were left out without a word, leaving a gap round the object; they are all made now, and the command says so if one ever cannot be.
+
 ## 0.5.0 - 2026-12-26
 
 ### 中文

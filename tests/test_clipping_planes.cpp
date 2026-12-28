@@ -11,6 +11,7 @@
 #include "core/CommandRunner.h"
 #include "core/File3dm.h"
 #include "core/Picking.h"
+#include "core/Snap.h"
 #include "testing.h"
 
 namespace {
@@ -263,4 +264,41 @@ TEST(clipping_plane_on_a_face_and_its_corners)
         CHECK(std::abs(nc[0].DistanceTo(nc[1]) * nc[0].DistanceTo(nc[2]) - 8 * 7) < 1e-6);
     }
     (void)cid;
+}
+
+// The user (2026-12-27): object snaps on a clipping plane's frame, as on a cage's.
+TEST(clipping_plane_osnap_on_the_frame)
+{
+    const dn::Projector top = [](const ON_3dPoint& p) { return ON_2dPoint(500 + 20 * p.x, 500 - 20 * p.y); };
+    auto near = [&](double x, double y, double dx, double dy) { return ON_2dPoint(500 + 20 * x + dx, 500 - 20 * y + dy); };
+    dn::Document doc;
+    dn::CommandRunner run(doc);
+    const dn::ObjectId id = drawPlane(doc, run, P(-10, -6), P(10, 6));
+    CHECK(id != 0);
+    if (!id) return;
+    dn::SnapSettings s;  // End, Mid, Int, Near
+    dn::SnapResult r = dn::findSnap(doc, top, near(10, 6, 3, 2), s);
+    CHECK(r.kind == dn::SnapKind::End && r.point.DistanceTo(P(10, 6)) < 1e-9);
+    r = dn::findSnap(doc, top, near(0, -6, 2, 3), s);
+    CHECK(r.kind == dn::SnapKind::Mid && r.point.DistanceTo(P(0, -6)) < 1e-9);
+    r = dn::findSnap(doc, top, near(4, 6, 0, 4), s);
+    CHECK(r.kind == dn::SnapKind::Near && r.point.DistanceTo(P(4, 6)) < 1e-6);
+    CHECK(!dn::findSnap(doc, top, near(0, 0, 0, 0), s));  // the arrow is nothing to snap to
+    CHECK(!dn::findSnap(doc, top, near(10, 6, 3, 2), s, std::nullopt, {}, {}, {id}));
+    // A line crossing its side: Int.
+    doc.add(ON_LineCurve(P(6, 0), P(6, 16)));
+    r = dn::findSnap(doc, top, near(6, 6, 2, 2), s);
+    CHECK(r.kind == dn::SnapKind::Int && r.point.DistanceTo(P(6, 6)) < 1e-9);
+
+    // Tilted every way, on in the view: its own frame is never cut away by it.
+    for (int k = 1; k <= 60; ++k) {
+        ON_Plane pl(P(31.7 * k, -12.3 * k, 7.1 * k), ON_3dVector(std::sin(k), std::cos(1.7 * k), std::sin(0.3 * k) + 0.2));
+        ON_PlaneEquation e;
+        CHECK(e.Create(pl.origin, pl.zaxis));
+        const auto c = dn::makeClippingPlane(pl, -500.0 / k, 900.0 / k, -300, 200, doc.viewportIds());
+        const auto frame = dn::clippingPlaneLines(c).front();
+        for (size_t i = 0; i + 1 < frame.size(); ++i)
+            for (const double t : {0.0, 0.31, 0.5}) CHECK(!dn::clippedAway({e}, frame[i] + (frame[i + 1] - frame[i]) * t));
+        CHECK(dn::clippedAway({e}, pl.PointAt(3, 4, 1e-4)));
+    }
 }

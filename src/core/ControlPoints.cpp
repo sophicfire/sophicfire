@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "ControlPoints.h"
 
+#include "core/DimPoints.h"
 #include "core/UndoEditMore.h"
 #include "core/SoftTransform.h"
 #include "core/SubDMirrorEdit.h"
@@ -316,6 +317,8 @@ std::vector<ON_3dPoint> controlPoints(const ON_Geometry& g)
         return {cp->m_plane.PointAt(u[0], v[0]), cp->m_plane.PointAt(u[1], v[0]), cp->m_plane.PointAt(u[0], v[1]),
                 cp->m_plane.PointAt(u[1], v[1])};
     }
+    // A dimension or a leader (docs/commands/dim_linear.md, section 8; the user, 2026-12-28).
+    if (const auto* a = ON_Annotation::Cast(&g)) return dimensionPoints(*a);
     // A SubD (docs/commands/subd_basics.md): its control net's points.
     if (const auto* s = ON_SubD::Cast(&g)) return subdControlPoints(*s);
     // A mesh: its vertices, one per place (a vertex split along a sharp edge is still one point to pick and move).
@@ -371,6 +374,7 @@ std::vector<ON_3dPoint> controlPolygon(const ON_Geometry& g)
 std::vector<std::vector<ON_3dPoint>> controlPolygons(const ON_Geometry& g)
 {
     std::vector<std::vector<ON_3dPoint>> out;
+    if (ON_Annotation::Cast(&g)) return out;  // a dimension's own lines join its points
     if (const auto* mc = ON_MorphControl::Cast(&g); mc && mc->m_varient == 3) {
         // A cage's net: the lines of control points along each of its three directions.
         const ON_NurbsCage& c = mc->m_nurbs_cage;
@@ -565,6 +569,7 @@ std::unique_ptr<ON_Geometry> withControlPoints(const ON_Geometry& g, const std::
         out->SetExtents(1, ON_Interval(box.m_min.y, box.m_max.y), true);
         return out;
     }
+    if (const auto* a = ON_Annotation::Cast(&g)) return withDimensionPoints(*a, points, tNotMovedWhy);
     if (const auto* s = ON_SubD::Cast(&g)) return subdWithControlPoints(*s, points);
     if (const auto* m = ON_Mesh::Cast(&g)) {
         // Every vertex at a place moved with it; normals worked out again from the faces each vertex is in (a vertex

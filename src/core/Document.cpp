@@ -455,6 +455,7 @@ void Document::reset(std::vector<Layer> layers, int currentLayer)
     m_hideSets.clear();  // card B-A: Hide A / Show A ...
     m_layerStates.clear();
     m_balloonLab.clear();  // BalloonLab's balloons (docs/commands/balloon.md)
+    m_labHidden.clear();
     m_nodeGraph.clear();  // batch 21, nodes card
     m_guides.clear();  // batch 19, curve_guides_uv card
     m_callouts = CalloutSet();  // card 39I
@@ -483,6 +484,7 @@ bool Document::isVisible(const Object& o) const
     if (!(m_layerOverride && m_layerOverride->show.count(o.layer)) && !layerShown(o.layer)) return false;
     if (m_blockEdit && o.id == m_blockEdit->instance) return false;  // its objects are shown, being edited, instead
     if (m_stepHidden.count(o.id)) return false;  // batch 23, bricks card: BricksSteps' layers above
+    if (m_labHidden.count(o.id)) return false;   // BalloonLab draws it, being edited, instead
     return !o.hidden || m_reveal == Reveal::Hidden;
 }
 

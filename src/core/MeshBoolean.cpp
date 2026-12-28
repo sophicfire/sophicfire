@@ -1467,7 +1467,7 @@ MeshBooleanResult booleanOnce(const ON_Mesh& a, const ON_Mesh& b, MeshBoolOp op,
     whole = e.lostFaces == 0 && (!solids || out.FaceCount() == 0 || out.IsClosed());
     if (solids && !out.IsClosed()) closeSmallGaps(out);
     // Card 58H: the flat faces round the cut meshed again without the spiky triangles where the inputs' facets met.
-    if (evenFlat && out.FaceCount() > 0 && !std::getenv("DN_MESHBOOL_NO_EVEN")) r.evenRegions = evenFlatRegions(out).regions;  // (the variable: for before pictures)
+    if (evenFlat && out.FaceCount() > 0 && !std::getenv("DN_MESHBOOL_NO_EVEN")) r.evenRegions = evenFlatRegions(out, 15, {&a, &b}).regions;  // (the variable: for before pictures)
     if (out.FaceCount() > 0) r.meshes.push_back(std::move(out));
     return r;
 }
@@ -1490,9 +1490,25 @@ MeshBooleanResult meshBoolean(const ON_Mesh& a, const ON_Mesh& b, MeshBoolOp op,
 }
 
 MeshBooleanResult meshBooleanSets(const std::vector<const ON_Mesh*>& first, const std::vector<const ON_Mesh*>& second, MeshBoolOp op,
-                                  bool evenFlat)
+                                  bool evenFlat, const std::function<bool(double)>& progress)
 {
     MeshBooleanResult r;
+    // One step a pair cut; `progress` false stops the work: nothing made, error "Cancelled.".
+    size_t steps = 0, step = 0;
+    if (op == MeshBoolOp::Difference) steps = first.size() * second.size();
+    else steps = first.size() + second.size();
+    bool stopped = false;
+    auto tick = [&] {
+        ++step;
+        if (!stopped && progress && !progress(std::min(0.999, double(step) / double(std::max<size_t>(steps, 1))))) stopped = true;
+        return !stopped;
+    };
+    auto cancelled = [&] {
+        MeshBooleanResult c;
+        c.error = "Cancelled.";
+        return c;
+    };
+    if (progress && !progress(0)) return cancelled();
     auto unionOf = [&](const std::vector<const ON_Mesh*>& set, ON_Mesh& acc) {
         if (set.empty()) return false;
         acc = *set[0];
@@ -1501,6 +1517,7 @@ MeshBooleanResult meshBooleanSets(const std::vector<const ON_Mesh*>& first, cons
             r.met = r.met || s.met;
             r.lostFaces += s.lostFaces;
             acc = s.meshes.empty() ? ON_Mesh() : s.meshes[0];
+            if (!tick()) return false;
         }
         return true;
     };
@@ -1508,12 +1525,14 @@ MeshBooleanResult meshBooleanSets(const std::vector<const ON_Mesh*>& first, cons
         std::vector<const ON_Mesh*> all = first;
         all.insert(all.end(), second.begin(), second.end());
         ON_Mesh acc;
-        if (unionOf(all, acc) && acc.FaceCount()) r.meshes.push_back(std::move(acc));
+        const bool ok = unionOf(all, acc);
+        if (stopped) return cancelled();
+        if (ok && acc.FaceCount()) r.meshes.push_back(std::move(acc));
         return r;
     }
     if (op == MeshBoolOp::Intersection) {
         ON_Mesh a, b;
-        if (!unionOf(first, a) || !unionOf(second, b)) return r;
+        if (!unionOf(first, a) || !unionOf(second, b)) return stopped ? cancelled() : r;
         MeshBooleanResult s = meshBoolean(a, b, MeshBoolOp::Intersection, evenFlat);
         r.met = r.met || s.met;
         r.lostFaces += s.lostFaces;
@@ -1528,6 +1547,7 @@ MeshBooleanResult meshBooleanSets(const std::vector<const ON_Mesh*>& first, cons
             r.met = r.met || s.met;
             r.lostFaces += s.lostFaces;
             acc = s.meshes.empty() ? ON_Mesh() : s.meshes[0];
+            if (!tick()) return cancelled();
         }
         if (acc.FaceCount()) r.meshes.push_back(std::move(acc));
     }

@@ -388,6 +388,9 @@ public:
     // Whether a point is cut away here (by the clipping planes as last drawn): it is not drawn, picked or snapped to.
     bool clippedAway(const ON_3dPoint& p) const;
     // Asked when the left button goes down: true when a drag from there should move control points.
+    // Whether the mouse's moves are told (cursorMoved, with an unset point) over the sky too, where its ray does not meet the
+    // construction plane: while a command runs, for snaps and faces there (docs/commands/dim_linear.md, section 7).
+    void setSkyMoves(std::function<bool()> test) { m_skyMoves = std::move(test); }
     void setPointDragTest(std::function<bool(ViewportWidget*, const QPointF&)> test) { m_pointDragTest = std::move(test); }
     // ---- Lasso and brush selection (docs/commands/select_lasso_brush.md). The tool the next left drag uses: 0 none (a
     // box), 1 a lasso, 2 a brush whose round tip has `brushRadius` pixels (drawn round the cursor while it is on). An
@@ -593,6 +596,7 @@ private:
     bool m_pointPress = false;  // the left button went down on a control point
     bool m_pointDragging = false;
     std::function<bool(ViewportWidget*, const QPointF&)> m_pointDragTest;
+    std::function<bool()> m_skyMoves;
     QPointF m_boxStart, m_boxEnd;
     // Lasso and brush (setStrokeTool).
     int m_strokeTool = 0;

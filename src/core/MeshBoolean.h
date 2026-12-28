@@ -11,6 +11,7 @@
 // points and no cracks open. Triangles lying in one plane and overlapping are cut along each other's edges; the
 // overlapping part is kept once (facing the same way) or dropped (facing each other) as the operation needs.
 
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -41,8 +42,10 @@ MeshBooleanResult meshBoolean(const ON_Mesh& a, const ON_Mesh& b, MeshBoolOp op,
 
 // The sets: Union of all of `first` (the second set unused); Difference: each of `first` less every one of `second`
 // (one mesh each); Intersection: the union of `first` with the union of `second`.
+// `progress` (optional) is told how far the work is (0..1) after each pair is cut; when it answers false the work stops,
+// nothing is made and `error` is "Cancelled.".
 MeshBooleanResult meshBooleanSets(const std::vector<const ON_Mesh*>& first, const std::vector<const ON_Mesh*>& second,
-                                  MeshBoolOp op, bool evenFlat = true);
+                                  MeshBoolOp op, bool evenFlat = true, const std::function<bool(double)>& progress = {});
 
 // `a` cut by the closed mesh `cutter`: its parts inside and outside, each connected piece a mesh of its own. A closed `a`
 // gives closed pieces (a ∩ cutter and a − cutter); an open one gives its open pieces. `met` false: not cut.

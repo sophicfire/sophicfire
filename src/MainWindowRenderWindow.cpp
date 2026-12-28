@@ -91,9 +91,7 @@ bool MainWindow::runRenderWindowCommand(const QString& text)
     }
     showRenderWindow();
     // The scene by its name (Studio, Night ...), not the first line of its code (an import line said nothing; the user, 2026-12-16).
-    const QString name = QString::fromStdString(dn::render::builtinScene(dn::render::documentScene(m_doc)));
-    say(qtr("RenderWindow: scene %1. Scenes, Follow viewport, Save Image and Record Video are in its toolbar.")
-            .arg(name.isEmpty() ? qtr("Document scene") : qtr(name.toUtf8().constData())));
+    say(qtr("RenderWindow: scene %1. Scenes, Follow viewport, Save Image and Record Video are in its toolbar.").arg(RenderWindow::shownSceneLabel(m_doc)));
     return true;
 }
 
@@ -114,7 +112,15 @@ RenderWindow* MainWindow::showRenderWindow()
             const double dist = std::max(eye.DistanceTo(vp->targetPoint()), 1e-6);
             return dn::render::pageCamera(eye, eye + forward * dist, up, false, vp->lensLength(), 0, vp->width(), vp->height(), s);
         };
-        h.setScene = [this](const QString& scene) { setRenderScene(scene); };
+        h.setScene = [this](const QString& scene) {
+            // From the window: a scene chosen, or a built-in one changed there (its environment panel).
+            setRenderScene(scene, QString::fromStdString(dn::render::builtinScene(dn::render::documentScene(m_doc))));
+        };
+        h.removeScene = [this] {
+            if (!dn::render::removeOwnScene(m_doc, "Remove render scene")) return;
+            setWindowModified(true);
+            say(qtr("Render Window: the scene is taken out of the document; Undo brings it back."));
+        };
         h.say = [this](const QString& line) { say(line); };
         h.docFolder = [this] { return documentFolder(); };
         h.setEnvironment = [this](const QString& path, double intensity, double rotation, bool background) {
@@ -153,13 +159,12 @@ RenderWindow* MainWindow::showRenderWindow()
     return m_renderWindow;
 }
 
-void MainWindow::setRenderScene(const QString& scene)
+void MainWindow::setRenderScene(const QString& scene, const QString& from)
 {
     const QString builtin = QString::fromStdString(dn::render::builtinScene(scene.toStdString()));
     const std::string value = (builtin.isEmpty() ? scene : builtin).toStdString();
-    if (dn::render::documentScene(m_doc) == value) return;
-    m_doc.changeDocumentText(dn::render::kSceneKey, value, builtin.isEmpty() ? "Render scene" : "Render scene " + value);
-    setWindowModified(true);
+    if (dn::render::changeScene(m_doc, value, builtin.isEmpty() ? "Render scene" : "Render scene " + value, from.toStdString()))
+        setWindowModified(true);
 }
 
 QString MainWindow::documentFolder() const { return m_path.isEmpty() ? QString() : QFileInfo(m_path).absolutePath(); }
@@ -172,7 +177,7 @@ QString MainWindow::setRenderEnvironment(const QString& path, double intensity, 
     const std::string line = path.isEmpty() ? std::string() : dn::render::environmentLine(path.toStdString(), intensity, rotation, background);
     const std::string code = dn::render::setEnvironmentLine(base.toStdString(), line);
     if (code == base.toStdString()) return {};
-    m_doc.changeDocumentText(dn::render::kSceneKey, code, path.isEmpty() ? "Render no environment image" : "Render environment image");
+    dn::render::changeScene(m_doc, code, path.isEmpty() ? "Render no environment image" : "Render environment image", builtin.toStdString());
     setWindowModified(true);
     return path.isEmpty() ? qtr("Render Window: no environment image (the scene's own light).")
                           : qtr("Render Window: environment image %1 (intensity %2, turned %3 degrees%4).")
@@ -289,7 +294,10 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
     if (op == u"get_scene") {
         const QString scene = QString::fromStdString(dn::render::documentScene(m_doc));
         const QString builtin = QString::fromStdString(dn::render::builtinScene(scene.toStdString()));
-        return ok({{"name", builtin}, {"code", builtin.isEmpty() ? scene : RenderWindow::builtinSceneCode(builtin)},
+        QJsonArray own;
+        for (const dn::render::OwnScene& s : dn::render::ownScenes(m_doc))
+            own.append(QJsonObject{{"number", s.id}, {"from", QString::fromStdString(s.from)}, {"shown", s.shown}});
+        return ok({{"name", builtin}, {"code", builtin.isEmpty() ? scene : RenderWindow::builtinSceneCode(builtin)}, {"own_scenes", own},
                    {"open", !m_renderWindow.isNull()}});
     }
     if (op == u"status" && !m_renderWindow) return ok({{"open", false}, {"text", QStringLiteral("The render window is not open (render_window op=open).")}});
@@ -626,7 +634,19 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
                 return failed(QStringLiteral("scene is Studio, Daylight, Waterfront or Night, not %1 (for your own scene give code=).").arg(scene));
             code = scene;
         }
-        if (op == u"set_scene" && code.trimmed().isEmpty()) return failed(QStringLiteral("set_scene takes code= (an ES module, default export setup(sf)) or scene=Studio|Daylight|Waterfront|Night|Coast|Island|Inland."));
+        // One of the document's own scenes, kept while another was shown.
+        if (const int number = req.value(QStringLiteral("own_scene")).toInt(); number > 0) {
+            QStringList numbers;
+            code.clear();
+            for (const dn::render::OwnScene& s : dn::render::ownScenes(m_doc)) {
+                numbers << QString::number(s.id);
+                if (s.id == number) code = QString::fromStdString(s.code);
+            }
+            if (code.isEmpty())
+                return failed(QStringLiteral("The document has no own scene %1 (%2).").arg(number)
+                                  .arg(numbers.isEmpty() ? QStringLiteral("it has none") : QStringLiteral("it has ") + numbers.join(QStringLiteral(", "))));
+        }
+        if (op == u"set_scene" && code.trimmed().isEmpty()) return failed(QStringLiteral("set_scene takes code= (an ES module, default export setup(sf)), scene=Studio|Daylight|Waterfront|Night|Coast|Island|Inland or own_scene= (a number get_scene lists)."));
         if (!code.trimmed().isEmpty()) setRenderScene(code);
     }
     const bool opened = m_renderWindow.isNull();
@@ -879,7 +899,7 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
             const dn::Object* o = m_doc.find(dn::ObjectId(id));
             names << (o && !o->name.empty() ? QString::fromStdString(o->name) + QStringLiteral(" (%1)").arg(id) : QString::number(id));
         }
-        m_doc.changeDocumentText(dn::render::kSceneKey, code.toStdString(), "Render material");
+        dn::render::changeScene(m_doc, code.toStdString(), "Render material", builtin.toStdString());
         setWindowModified(true);
         const QJsonObject r = w->reloadScene(20000);
         const bool good = r.value(QStringLiteral("ok")).toBool();

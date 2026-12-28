@@ -738,11 +738,13 @@ std::string skpWriteLine(const SkpReport& r, const std::string& file)
     if (r.instances) s += ", " + counted(r.instances, "component", "components") + " of " + counted(r.blocks, "definition", "definitions");
     if (r.groups) s += ", " + counted(r.groups, "group", "groups");
     if (r.curves) s += ", " + counted(r.curves, "curve as edges", "curves as edges");
+    if (r.dimensions) s += ", " + counted(r.dimensions, "dimension", "dimensions");
+    if (r.texts) s += ", " + counted(r.texts, "text", "texts");
     if (r.tags) s += ", " + counted(r.tags, "tag", "tags");
     if (r.scenes) s += ", " + counted(r.scenes, "scene", "scenes");
     s += ".";
     if (r.meshes) s += " Curved surfaces are written as small flat faces.";
-    if (r.skipped) s += " " + counted(r.skipped, "object has", "objects have") + " no kind in SketchUp (points, dimensions, text ...) and was left out.";
+    if (r.skipped) s += " " + counted(r.skipped, "object has", "objects have") + " no kind in SketchUp (points, hatches, lights ...) and was left out.";
     for (const auto& n : r.notes) s += " " + n;
     return s;
 }

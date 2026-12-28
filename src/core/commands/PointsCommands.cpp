@@ -4,6 +4,7 @@
 
 #include "core/Cage.h"
 #include "core/ControlPoints.h"
+#include "core/DimPoints.h"
 #include "core/MoveEdge.h"
 
 namespace dn {
@@ -20,7 +21,7 @@ Prompt selectPrompt()
 
 Step PointsOnCommand::turnOn(CommandContext& ctx)
 {
-    size_t curves = 0, surfaces = 0, poly = 0, meshes = 0, clouds = 0, subds = 0, cages = 0, clips = 0;
+    size_t curves = 0, surfaces = 0, poly = 0, meshes = 0, clouds = 0, subds = 0, cages = 0, clips = 0, dims = 0;
     for (ObjectId id : ctx.doc.selected()) {
         const Object* o = ctx.doc.find(id);
         if (!o) continue;
@@ -43,6 +44,10 @@ Step PointsOnCommand::turnOn(CommandContext& ctx)
             // A clipping plane's four corners (docs/commands/clipping_planes.md; the user, 2026-11-15).
             ctx.doc.setPointsOn(id, true);
             ++clips;
+        } else if (const auto* a = ON_Annotation::Cast(o->geometry.get()); a && !dimensionPoints(*a).empty()) {
+            // A dimension's points, line and number; a leader's points (docs/commands/dim_linear.md, section 8).
+            ctx.doc.setPointsOn(id, true);
+            ++dims;
         } else if (ON_Mesh::Cast(o->geometry.get())) {
             // A mesh's vertices, one per place (docs/commands/mesh_primitives.md, 修正 of 2026-11-13).
             ctx.doc.setPointsOn(id, true);
@@ -63,7 +68,7 @@ Step PointsOnCommand::turnOn(CommandContext& ctx)
     std::string msg;
     auto add = [&](const std::string& t) { msg += (msg.empty() ? "" : " ") + t; };
     auto many = [](size_t n, const char* one, const char* more) { return std::to_string(n) + " " + (n == 1 ? one : more); };
-    if (curves || surfaces || poly || meshes || clouds || subds || cages || clips) {
+    if (curves || surfaces || poly || meshes || clouds || subds || cages || clips || dims) {
         std::string what;
         if (curves) what = many(curves, "curve", "curves");
         if (surfaces) what += (what.empty() ? "" : " and ") + many(surfaces, "surface", "surfaces");
@@ -73,6 +78,7 @@ Step PointsOnCommand::turnOn(CommandContext& ctx)
         if (subds) what += (what.empty() ? "" : " and ") + many(subds, "SubD object", "SubD objects");
         if (cages) what += (what.empty() ? "" : " and ") + many(cages, "cage", "cages");
         if (clips) what += (what.empty() ? "" : " and ") + many(clips, "clipping plane", "clipping planes");
+        if (dims) what += (what.empty() ? "" : " and ") + many(dims, "dimension", "dimensions");
         add("Control points on for " + what + ".");
     }
     if (msg.empty()) msg = "No curves, surfaces or meshes selected.";

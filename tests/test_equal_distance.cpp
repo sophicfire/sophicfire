@@ -396,3 +396,34 @@ TEST(equal_distance_6_valid_results)
                         for (const auto& x : equalDistanceStrips(f, o)) CHECK(x.mesh.IsValid());
                 }
 }
+
+// Lines that cross a flat triangle (P, Q, R on one line) cut two of its sides at the same place: every strip is still
+// valid and none of the surface is missing.
+TEST(equal_distance_7_lines_through_a_flat_triangle)
+{
+    EqualDistanceField f;
+    f.mesh.v = {ON_3dPoint(0, 0, 0), ON_3dPoint(1, 0, 0), ON_3dPoint(2, 0, 0), ON_3dPoint(1, -1, 0), ON_3dPoint(1, 1, 0)};
+    f.mesh.t = {{0, 1, 2}, {0, 3, 2}, {0, 1, 4}, {1, 2, 4}};
+    std::swap(f.mesh.t[0][1], f.mesh.t[0][2]);
+    for (const auto& p : f.mesh.v) f.distance.push_back(p.x), f.normal.push_back(ON_3dVector::ZAxis);
+    f.farthest = 2;
+    for (double thickness : {0.0, 0.1}) {
+        EqualDistanceOptions o;
+        o.spacing = 0.8, o.thickness = thickness;
+        const auto strips = equalDistanceStrips(f, o);
+        CHECK(strips.size() == 3);
+        double area = 0;
+        for (const auto& x : strips) {
+            CHECK(x.mesh.IsValid());
+            area += areaOf(x.mesh);
+            bool oriented = false, open = true;
+            if (thickness > 0) CHECK(x.mesh.IsManifold(true, &oriented, &open) && oriented && !open);
+        }
+        if (thickness == 0) CHECK(std::abs(area - 2) < 1e-9);
+    }
+    for (auto profile : {EqualDistanceProfile::Square, EqualDistanceProfile::Round}) {
+        EqualDistanceOptions o;
+        o.spacing = 0.8, o.output = EqualDistanceOutput::Relief, o.profile = profile, o.height = 0.1;
+        CHECK(equalDistanceRelief(f, o).IsValid());
+    }
+}

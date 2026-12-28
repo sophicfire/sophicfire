@@ -164,6 +164,8 @@ void MainWindow::buildBalloonPanel()
     // A word for the lab (it starts first when it is not running).
     auto lab = [this, run, labOn](const QString& word) {
         m_balloonPanelPinned = true;
+        // Started with balloons selected it takes them in to edit; Draw is for a new one, so they are left alone.
+        if (!labOn() && word == u"Draw") m_doc.clearSelection();
         if (!labOn()) run(QStringLiteral("BalloonLab"));
         if (!labOn() || word.isEmpty()) return;
         m_runner.typed(word.toStdString());
@@ -247,7 +249,7 @@ void MainWindow::buildBalloonPanel()
     auto* convertRow = new QHBoxLayout;
     auto* finish = new QPushButton(qtr("Convert (Enter)"), panel);
     finish->setObjectName(QStringLiteral("balloonConvert"));
-    finish->setToolTip(qtr("Make every balloon of the lab Sophicfire objects: centerlines with their SubD (or NURBS) tubes, with History, colours kept"));
+    finish->setToolTip(qtr("Make every balloon of the lab Sophicfire objects: centerlines with their SubD (or NURBS) tubes, with History, colours kept. Balloons converted before are changed in place"));
     finish->setDefault(true);
     auto* cancel = new QPushButton(qtr("Leave (Esc)"), panel);
     cancel->setObjectName(QStringLiteral("balloonLeave"));
@@ -266,7 +268,7 @@ void MainWindow::buildBalloonPanel()
         if (labOn()) m_runner.typed("Leave");
         else if (m_runner.active()) m_runner.input(dn::Input::escape());
     });
-    convertRow->addWidget(finish);
+    box->addWidget(finish);  // a row of its own: with the other two beside it its text was cut off
     convertRow->addWidget(cancel);
     convertRow->addWidget(discard);
     box->addLayout(convertRow);
@@ -293,9 +295,16 @@ void MainWindow::buildBalloonPanel()
     radius->setDecimals(3);
     radius->setRange(0.001, 1e5);
     radius->setSingleStep(0.02);
-    connect(radius, qOverload<double>(&QDoubleSpinBox::valueChanged), this, [type, radius, &s] {
+    // With converted balloons selected and no command running: the lab takes them in and changes them (as its buttons do).
+    auto onPicked = [this] { return !m_runner.active() && !dn::balloonsAmong(m_doc, m_doc.selected()).empty(); };
+    connect(radius, qOverload<double>(&QDoubleSpinBox::valueChanged), this, [type, lab, onPicked, radius, &s] {
+        const QString value = QString::number(radius->value(), 'g', 12);
+        if (onPicked()) {
+            lab(QStringLiteral("Radius=%1").arg(value));
+            return;
+        }
         s.radius = radius->value();
-        type(QStringLiteral("Radius"), QString::number(s.radius));
+        type(QStringLiteral("Radius"), value);
     });
     auto* curve = new QComboBox(panel);
     curve->setObjectName(QStringLiteral("balloonCurve"));
@@ -303,7 +312,11 @@ void MainWindow::buildBalloonPanel()
     curve->addItem(qtr("Steady"), QStringLiteral("Centripetal"));
     curve->addItem(qtr("Taut"), QStringLiteral("Chordal"));
     curve->setToolTip(qtr("Smooth: Catmull-Rom; Steady: centripetal; Taut: chordal"));
-    connect(curve, &QComboBox::activated, this, [type, curve, &s](int i) {
+    connect(curve, &QComboBox::activated, this, [type, lab, onPicked, curve, &s](int i) {
+        if (onPicked()) {
+            lab(QStringLiteral("Curve=%1").arg(curve->currentData().toString()));
+            return;
+        }
         s.kind = dn::BalloonCurve(i);
         type(QStringLiteral("Curve"), curve->currentData().toString());
     });
@@ -380,6 +393,12 @@ void MainWindow::buildBalloonPanel()
         if (m_runner.active()) m_runner.typed("Rebuild");
     });
     int r = 0;
+    auto* radiusOf = new QLabel(panel);  // whose radius and curve: the selected balloons' or the next tube's
+    radiusOf->setObjectName(QStringLiteral("balloonRadiusOf"));
+    radiusOf->setWordWrap(true);
+    radiusOf->setStyleSheet(QStringLiteral("color: #6B7078;"));
+    tube->addWidget(radiusOf, r++, 0, 1, 3);
+    radius->setToolTip(qtr("From the centerline to the surface: half the diameter. With balloons selected they change at once"));
     tube->addWidget(new QLabel(qtr("Radius"), panel), r, 0);
     tube->addWidget(radius, r++, 1, 1, 2);
     tube->addWidget(new QLabel(qtr("Curve"), panel), r, 0);
@@ -615,7 +634,7 @@ void MainWindow::buildBalloonPanel()
     inflate->addWidget(thickness, r++, 1);
     inflate->addWidget(inflateGo, r++, 0, 1, 2);
 
-    auto* hint = new QLabel(qtr("Select balloons in the view (a tube or its centerline), then use a button. Edit a centerline's points and its tube follows (History)."), panel);
+    auto* hint = new QLabel(qtr("Select balloons in the view (a tube or its centerline), then use a button. To edit converted balloons again, select them and press Edit, or click them in the lab; Convert then changes the same objects."), panel);
     hint->setWordWrap(true);
     hint->setStyleSheet(QStringLiteral("color: #6B7078;"));
     box->addWidget(hint);
@@ -636,7 +655,11 @@ void MainWindow::buildBalloonPanel()
         const std::string& kept = m_doc.balloonLab();
         int keptCount = 0;
         for (size_t at = kept.find("\"type\""); at != std::string::npos; at = kept.find("\"type\"", at + 1)) ++keptCount;
-        startLab->setText(keptCount ? qtr("Go on in the balloon lab (%1 balloons kept)", QString::number(keptCount)) : qtr("Start balloon lab"));
+        const size_t picked = inLab ? 0 : dn::balloonsAmong(m_doc, m_doc.selected()).size();
+        startLab->setText(picked == 1  ? qtr("Edit the selected balloon in the lab")
+                          : picked     ? qtr("Edit the %1 selected balloons in the lab", QString::number(qulonglong(picked)))
+                          : keptCount  ? qtr("Go on in the balloon lab (%1 balloons kept)", QString::number(keptCount))
+                                       : qtr("Start balloon lab"));
         finish->setEnabled(inLab || !running.empty());
         cancel->setEnabled(inLab || !running.empty());
         labState->setText(inLab ? qtr("In the balloon lab (%1). Keys over a view: D E M V, B J R H, Delete, ⌘Z ⌘Y; Enter: Convert.",
@@ -647,13 +670,26 @@ void MainWindow::buildBalloonPanel()
                 b9(rebuildCount), b10(tweenCount), b11(arrayCount), b12(arrayAxis), b13(arraySpacing), b14(polarCount), b15(polarAxis),
                 b16(pressure), b17(stretch), b18(steps), b19(thickness);
             auto setD = [](QDoubleSpinBox* w, double v) {
-                if (!w->hasFocus()) w->setValue(v);
+                const auto* line = w->findChild<QLineEdit*>();
+                if (!w->hasFocus() || !line || !line->isModified()) w->setValue(v);  // not while a value is being typed
             };
             auto setI = [](QSpinBox* w, int v) {
                 if (!w->hasFocus()) w->setValue(v);
             };
-            setD(radius, st.radius);
-            curve->setCurrentIndex(int(st.kind));
+            // One converted balloon selected: its own radius and curve, to be changed from there.
+            double shownRadius = st.radius;
+            int shownCurve = int(st.kind);
+            if (picked == 1 && !m_runner.active())
+                if (const auto i = dn::balloonCurrentInfo(m_doc, dn::balloonsAmong(m_doc, m_doc.selected()).front())) {
+                    shownRadius = i->radius;
+                    if (!i->sphere) shownCurve = int(i->kind);
+                }
+            const size_t n = inLab ? size_t(st.labSelected) : m_runner.active() ? 0 : picked;
+            radiusOf->setText(n == 1 ? qtr("The selected balloon:")
+                              : n    ? qtr("The %1 selected balloons:", QString::number(qulonglong(n)))
+                                     : qtr("The next tube:"));
+            setD(radius, shownRadius);
+            curve->setCurrentIndex(shownCurve);
             plane->setCurrentIndex(st.plane);
             setD(offset, st.offset);
             snap->setChecked(st.snap);
@@ -708,6 +744,12 @@ void MainWindow::balloonLabRay(ViewportWidget* vp, const QPointF& screen)
         const double px = std::hypot(b.x() - a.x(), b.y() - a.y());
         return std::isfinite(px) && px > 1e-12 ? eps / px : 0.0;
     });
+}
+
+// The selection changed with no command running: the start button says whether it edits the selected balloons.
+void MainWindow::balloonPanelDocChanged()
+{
+    if (m_balloonRefresh && m_balloonPanel && m_panels->currentWidget() == m_balloonPanel && !m_runner.active()) m_balloonRefresh();
 }
 
 bool MainWindow::balloonLabAction(const QString& name)

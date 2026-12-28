@@ -159,6 +159,16 @@ public:
     {
         m_ctx.cursorRay = ray;
         m_ctx.pixelSize = std::move(pixelSize);
+        m_ctx.cursorLook.reset();
+        m_ctx.cursorSnapped = m_ctx.cursorLoose = false;
+    }
+    // After setCursorRay: the way the cursor's viewport looks, and whether its point is an object snap's.
+    void setCursorView(const ON_3dVector& look, bool snapped, bool parallel = false, bool loose = false)
+    {
+        m_ctx.cursorLook = look;
+        m_ctx.cursorSnapped = snapped;
+        m_ctx.cursorParallel = parallel;
+        m_ctx.cursorLoose = snapped && loose;
     }
     void setLockHeld(std::function<bool()> f) { m_ctx.lockHeld = std::move(f); }
     void setHeldKeys(std::function<unsigned()> f) { m_ctx.heldKeys = std::move(f); }

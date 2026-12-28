@@ -137,26 +137,15 @@ std::vector<ON_3dPoint> deduped(const std::vector<ON_3dPoint>& pts, double minDi
     return out;
 }
 
-// Rotation-minimizing frames along points with tangents (the double reflection way), from a first normal.
-void carryFrames(const std::vector<ON_3dPoint>& c, const std::vector<ON_3dVector>& T, std::vector<ON_3dVector>& N)
+// v turned by the least rotation that takes the unit vector a to b (they are not opposite).
+ON_3dVector turned(const ON_3dVector& v, const ON_3dVector& a, const ON_3dVector& b)
 {
-    N.resize(c.size());
-    for (size_t i = 0; i + 1 < c.size(); ++i) {
-        const ON_3dVector v1 = c[i + 1] - c[i];
-        const double c1 = v1 * v1;
-        if (c1 < 1e-24) {
-            N[i + 1] = N[i];
-            continue;
-        }
-        const ON_3dVector rL = N[i] - (2.0 / c1) * (v1 * N[i]) * v1;
-        const ON_3dVector tL = T[i] - (2.0 / c1) * (v1 * T[i]) * v1;
-        const ON_3dVector v2 = T[i + 1] - tL;
-        const double c2 = v2 * v2;
-        ON_3dVector n = c2 < 1e-24 ? rL : rL - (2.0 / c2) * (v2 * rL) * v2;
-        n = n - (n * T[i + 1]) * T[i + 1];
-        if (!n.Unitize()) n = N[i];
-        N[i + 1] = n;
-    }
+    const ON_3dVector h = a + b;
+    const double hh = h * h;
+    if (hh < 1e-12) return v;
+    // Two reflections: across a, then across the bisector.
+    const ON_3dVector w = v - 2 * (v * a) * a;
+    return w - (2 / hh) * (w * h) * h;
 }
 
 ON_3dVector anyPerpendicular(const ON_3dVector& t)
@@ -330,6 +319,118 @@ double BalloonPath::nearest(const ON_3dPoint& p, double* distance) const
     return along;
 }
 
+// ---------------------------------------------------------------- rings along a path
+
+BalloonRings balloonRings(const BalloonPath& path, double radius, double step)
+{
+    BalloonRings out;
+    out.closed = path.closed;
+    std::vector<ON_3dPoint> p;
+    for (const ON_3dPoint& q : path.pts)
+        if (p.empty() || q.DistanceTo(p.back()) > 1e-9 * radius) p.push_back(q);
+    if (p.size() < 2 || !(radius > 0) || !(step > 0)) return out;
+    if (!path.closed) {
+        // A centerline that hardly leaves one straight piece (a jitter, or out and back again) beside its radius is that
+        // piece: following its turns would only fold the surface over itself.
+        ON_3dPoint a = p.front(), b = a;
+        for (int pass = 0; pass < 3; ++pass) {  // the farthest pair, near enough
+            for (const ON_3dPoint& q : p)
+                if (q.DistanceTo(a) > b.DistanceTo(a)) b = q;
+            std::swap(a, b);
+        }
+        if (p.front().DistanceTo(b) < p.front().DistanceTo(a)) std::swap(a, b);
+        double off = 0;
+        const ON_Line chord(a, b);
+        for (const ON_3dPoint& q : p) off = std::max(off, q.DistanceTo(chord.ClosestPointTo(q)));
+        if (off < 0.12 * radius) p = {a, b};
+    }
+    // The path followed finely: along it, and turning on the spot at a corner. `u` counts the way of the tube's outer
+    // side, the length and the radius times the turning, so rings even in u are even where the surface is widest.
+    struct Knot {
+        double u;
+        ON_3dPoint p;
+        ON_3dVector t, n;
+    };
+    std::vector<Knot> k;
+    const size_t segs = p.size() - 1;
+    std::vector<ON_3dVector> d(segs);
+    for (size_t i = 0; i < segs; ++i) d[i] = p[i + 1] - p[i], d[i].Unitize();
+    auto angle = [](const ON_3dVector& a, const ON_3dVector& b) { return std::atan2(ON_CrossProduct(a, b).Length(), a * b); };
+    auto push = [&](const ON_3dPoint& at, const ON_3dVector& t) {
+        if (k.empty()) {
+            k.push_back({0, at, t, anyPerpendicular(t)});
+            return;
+        }
+        const Knot& e = k.back();
+        k.push_back({e.u + at.DistanceTo(e.p) + radius * angle(e.t, t), at, t, turned(e.n, e.t, t)});
+    };
+    constexpr double kCorner = 20 * kPi / 180, kTurn = 5 * kPi / 180;
+    auto vertex = [&](const ON_3dPoint& at, const ON_3dVector& in, const ON_3dVector& back) {
+        const double a = angle(in, back);
+        if (a < kCorner) {
+            ON_3dVector t = in + back;
+            t.Unitize();
+            push(at, t);
+            return;
+        }
+        ON_3dVector side = back - (back * in) * in;  // the turn's plane
+        if (!side.Unitize()) side = anyPerpendicular(in);
+        const int n = int(std::ceil(a / kTurn));
+        for (int i = 0; i <= n; ++i) push(at, std::cos(a * i / n) * in + std::sin(a * i / n) * side);
+    };
+    // An open end's tangent carries on the turning next to it.
+    auto endTangent = [&](const ON_3dVector& own, const ON_3dVector& next) {
+        if (angle(own, next) >= kCorner) return own;
+        ON_3dVector m = own + next;
+        m.Unitize();
+        return 2 * (own * m) * own - m;
+    };
+    if (path.closed) {
+        // From the middle of the turn at the seam round to it again.
+        ON_3dVector t = d[segs - 1] + d[0];
+        const bool smooth = angle(d[segs - 1], d[0]) < kCorner && t.Unitize();
+        push(p[0], smooth ? t : d[0]);
+        for (size_t i = 1; i < segs; ++i) vertex(p[i], d[i - 1], d[i]);
+        if (smooth) push(p[segs], t);
+        else vertex(p[segs], d[segs - 1], d[0]);
+    } else {
+        push(p[0], segs > 1 ? endTangent(d[0], d[1]) : d[0]);
+        for (size_t i = 1; i < segs; ++i) vertex(p[i], d[i - 1], d[i]);
+        push(p[segs], segs > 1 ? endTangent(d[segs - 1], d[segs - 2]) : d[segs - 1]);
+    }
+    const double U = k.back().u;
+    out.way = U;
+    const int steps = std::clamp(int(std::ceil(U / (step * radius) - 1e-9)), path.closed ? 4 : 1, 1200);
+    // A closed one: the twist left at the end spread evenly, so its last ring meets its first.
+    double twist = 0;
+    if (path.closed) {
+        const ON_3dVector b0 = ON_CrossProduct(k[0].t, k[0].n);
+        twist = std::atan2(k.back().n * b0, k.back().n * k[0].n);
+    }
+    size_t at = 0;
+    auto ringAt = [&](double u) {
+        while (at + 2 < k.size() && k[at + 1].u < u) ++at;
+        const Knot &a = k[at], &b = k[at + 1];
+        const double f = b.u > a.u ? std::clamp((u - a.u) / (b.u - a.u), 0.0, 1.0) : 0;
+        BalloonRing g;
+        g.center = a.p + f * (b.p - a.p);
+        g.t = (1 - f) * a.t + f * b.t;
+        if (!g.t.Unitize()) g.t = a.t;
+        g.n = (1 - f) * a.n + f * b.n;
+        g.n = g.n - (g.n * g.t) * g.t;
+        if (!g.n.Unitize()) g.n = anyPerpendicular(g.t);
+        if (twist != 0) {
+            const double w = -twist * u / U;
+            g.n = std::cos(w) * g.n + std::sin(w) * ON_CrossProduct(g.t, g.n);
+        }
+        return g;
+    };
+    for (int i = 0; i < (path.closed ? steps : steps + 1); ++i) out.rings.push_back(ringAt(U * i / steps));
+    at = 0;
+    out.middle = ringAt(0.5 * U);
+    return out;
+}
+
 // ---------------------------------------------------------------- the tube
 
 BalloonTubeMade balloonTube(const ON_Curve& centerline, const BalloonTubeOptions& o, double tol)
@@ -347,38 +448,23 @@ BalloonTubeMade balloonTube(const ON_Curve& centerline, const BalloonTubeOptions
         m.error = "The centerline is too short for a tube of this radius.";
         return m;
     }
-    // Rings about 0.9 radius apart along the centerline (the user's tool: segments by length).
-    const int segs = std::clamp(int(std::ceil(L / (0.9 * r))), closed ? 4 : 1, 600);
-    const int ringCount = closed ? segs : segs + 1;
-    std::vector<ON_3dPoint> c(static_cast<size_t>(ringCount));
-    std::vector<ON_3dVector> T(static_cast<size_t>(ringCount)), N;
-    for (int k = 0; k < ringCount; ++k) {
-        const double s = L * k / segs;
-        c[size_t(k)] = path.pointAt(s);
-        T[size_t(k)] = path.tangentAt(s);
+    // Rings about 0.9 radius apart along the tube's outer side (the user's tool: segments by length).
+    const BalloonRings along = balloonRings(path, r, 0.9);
+    if (along.rings.empty()) {
+        m.error = "The centerline is too short for a tube of this radius.";
+        return m;
     }
-    std::vector<ON_3dPoint> cc = c;
-    std::vector<ON_3dVector> TT = T;
-    if (closed) cc.push_back(c[0]), TT.push_back(T[0]);  // carried all the way round, to see the twist left
-    N.assign(1, anyPerpendicular(T[0]));
-    carryFrames(cc, TT, N);
-    if (closed) {
-        // Spread the twist left at the end evenly over the rings, so the loop's last ring meets its first.
-        const ON_3dVector b0 = ON_CrossProduct(T[0], N[0]);
-        const double twist = std::atan2(N.back() * b0, N.back() * N[0]);
-        for (int k = 0; k < ringCount; ++k) {
-            const double a = -twist * k / ringCount;
-            const ON_3dVector bk = ON_CrossProduct(T[size_t(k)], N[size_t(k)]);
-            N[size_t(k)] = std::cos(a) * N[size_t(k)] + std::sin(a) * bk;
-        }
-        N.resize(size_t(ringCount));
-    }
+    // A centerline under half a radius long: its two end rings would lie nearly on each other, and a smooth surface through
+    // both folds between them. One ring does: in the middle, or at the end left open.
+    const bool oneRing = !closed && along.way < 0.5 * r && (o.capStart || o.capEnd);
     SubDNet net;
-    auto ring = [&](const ON_3dPoint& centre, const ON_3dVector& n, const ON_3dVector& b, double rad) {
+    // A ring round `centre`, its points raised along d on the sphere there: the even ones by upEven, the odd by upOdd.
+    auto ring = [&](const ON_3dPoint& centre, const ON_3dVector& n, const ON_3dVector& b, const ON_3dVector& d = ON_3dVector::ZeroVector,
+                    double upEven = 0, double upOdd = 0) {
         const int base = int(net.pts.size());
         for (int j = 0; j < kBalloonSides; ++j) {
-            const double a = 2 * kPi * j / kBalloonSides;
-            net.pts.push_back(centre + rad * (std::cos(a) * n + std::sin(a) * b));
+            const double a = 2 * kPi * j / kBalloonSides, up = j % 2 ? upOdd : upEven;
+            net.pts.push_back(centre + r * (std::cos(up) * (std::cos(a) * n + std::sin(a) * b) + std::sin(up) * d));
         }
         return base;
     };
@@ -389,23 +475,25 @@ BalloonTubeMade balloonTube(const ON_Curve& centerline, const BalloonTubeOptions
         }
     };
     std::vector<int> rings;
-    for (int k = 0; k < ringCount; ++k) {
-        const ON_3dVector b = ON_CrossProduct(T[size_t(k)], N[size_t(k)]);
-        rings.push_back(ring(c[size_t(k)], N[size_t(k)], b, r));
-    }
-    for (int k = 0; k + 1 < ringCount; ++k) band(rings[size_t(k)], rings[size_t(k) + 1]);
+    auto body = [&](const BalloonRing& g) { rings.push_back(ring(g.center, g.n, ON_CrossProduct(g.t, g.n))); };
+    if (oneRing) body(!o.capStart ? along.rings.front() : !o.capEnd ? along.rings.back() : along.middle);
+    else
+        for (const BalloonRing& g : along.rings) body(g);
+    for (size_t k = 0; k + 1 < rings.size(); ++k) band(rings[k], rings[k + 1]);
     if (closed) band(rings.back(), rings.front());
-    // A round cap: two rings up the half sphere (45 and 72 degrees) and a 3 x 3 grid of faces over the top.
+    // A round cap: two rings up the half sphere and four faces over the top. The rings are evenly spread (30 degrees, then
+    // 55 at the four corners of the top and 59 between them, where three faces and four meet): crowded towards the pole,
+    // as they were (45 and 72), the surface swells and dips between them and the highlights show it.
     auto cap = [&](int end) {
-        const size_t k = end == 0 ? 0 : size_t(ringCount - 1);
-        const ON_3dVector d = end == 0 ? -T[k] : T[k];
-        const ON_3dVector n = N[k], b = ON_CrossProduct(T[k], N[k]);
-        const double up1 = 45 * kPi / 180, up2 = 72 * kPi / 180;
-        const int r1 = ring(c[k] + r * std::sin(up1) * d, n, b, r * std::cos(up1));
-        const int r2 = ring(c[k] + r * std::sin(up2) * d, n, b, r * std::cos(up2));
+        const BalloonRing& g = end == 0 ? along.rings.front() : along.rings.back();
+        const ON_3dVector d = end == 0 ? -g.t : g.t;
+        const ON_3dVector n = g.n, b = ON_CrossProduct(g.t, g.n);
+        const double deg = kPi / 180;
+        const int r1 = ring(g.center, n, b, d, 30 * deg, 30 * deg);
+        const int r2 = ring(g.center, n, b, d, 55 * deg, 59 * deg);
         const int pole = int(net.pts.size());
-        net.pts.push_back(c[k] + r * d);
-        band(rings[k], r1);
+        net.pts.push_back(g.center + r * d);
+        band(end == 0 ? rings.front() : rings.back(), r1);
         band(r1, r2);
         const int q = r2;
         net.faces.push_back({q + 0, q + 1, pole, q + 7});
@@ -431,7 +519,7 @@ BalloonTubeMade balloonTube(const ON_Curve& centerline, const BalloonTubeOptions
     bool watertight = closed || (o.capStart && o.capEnd);
     if (!watertight && !net.faces.empty()) {
         // Open ends: the first band face should face away from its ring's centre.
-        const ON_3dVector out = net.center(0) - c[0];
+        const ON_3dVector out = net.center(0) - along.rings[0].center;
         vol = out * net.normal(0);
     }
     if (vol < 0)
@@ -442,7 +530,7 @@ BalloonTubeMade balloonTube(const ON_Curve& centerline, const BalloonTubeOptions
         m.error = why.empty() ? "The tube's SubD could not be made." : why;
         return m;
     }
-    m.rings = ringCount;
+    m.rings = int(rings.size());
     m.controlPoints = int(net.pts.size());
     // The mark: what BalloonBreak, BalloonJoin and the snapping read.
     BalloonInfo info;
@@ -472,6 +560,13 @@ BalloonTubeMade balloonTube(const ON_Curve& centerline, const BalloonTubeOptions
 
 // ---------------------------------------------------------------- marks
 
+// The transforms the geometry went through since its strings were written (openNURBS keeps them with user data).
+static ON_Xform markXform(const ON_Geometry& g)
+{
+    const ON_UserStringList* s = ON_UserStringList::FromObject(&g);
+    return s && s->m_userdata_xform.IsValid() ? s->m_userdata_xform : ON_Xform::IdentityTransformation;
+}
+
 std::optional<BalloonInfo> balloonInfo(const ON_Geometry& g)
 {
     const std::string kind = userString(g, kKind);
@@ -480,10 +575,15 @@ std::optional<BalloonInfo> balloonInfo(const ON_Geometry& g)
     info.sphere = kind == "sphere";
     info.radius = std::atof(userString(g, kRadius).c_str());
     if (!(info.radius > 0)) return std::nullopt;
+    // Moved, turned or scaled since it was marked: the strings stay as written, their user data keeps the transform.
+    const ON_Xform moved = markXform(g);
+    const bool still = moved.IsIdentity();
+    if (!still) info.radius *= std::cbrt(std::abs(moved.Determinant()));
+    if (!(info.radius > 0)) return std::nullopt;
     if (info.sphere) {
         const auto c = pointsOf(userString(g, kCenter));
         if (c.empty()) return std::nullopt;
-        info.center = c[0];
+        info.center = still ? c[0] : moved * c[0];
         return info;
     }
     info.closed = userString(g, kClosed) == "1";
@@ -494,6 +594,10 @@ std::optional<BalloonInfo> balloonInfo(const ON_Geometry& g)
     info.through = pointsOf(userString(g, kThrough));
     info.path = pointsOf(userString(g, kPath));
     if (info.path.empty()) return std::nullopt;
+    if (!still) {
+        for (ON_3dPoint& p : info.through) p = moved * p;
+        for (ON_3dPoint& p : info.path) p = moved * p;
+    }
     return info;
 }
 
@@ -502,6 +606,8 @@ void markBalloon(ON_Geometry& g, const BalloonInfo& info)
     char b[64];
     std::snprintf(b, sizeof b, "%.12g", info.radius);
     g.SetUserString(kKind, info.sphere ? L"sphere" : L"tube");
+    // The points written are where they are now.
+    if (ON_UserStringList* s = ON_UserStringList::FromObject(&g)) s->m_userdata_xform = ON_Xform::IdentityTransformation;
     g.SetUserString(kRadius, wide(b));
     if (info.sphere) {
         g.SetUserString(kCenter, wide(pointsText({info.center})));
@@ -884,6 +990,19 @@ std::vector<std::unique_ptr<ON_Geometry>> balloonTubeAgain(const HistoryRecord& 
     return out;
 }
 
+void recordTube(Document& doc, ObjectId tube, ObjectId curve, const BalloonTubeOptions& o)
+{
+    HistoryRecord h;
+    h.command = "BalloonTube";
+    h.values = {{"radius", o.radius}, {"capStart", o.capStart ? 1.0 : 0.0}, {"capEnd", o.capEnd ? 1.0 : 0.0},
+                {"nurbs", o.nurbs ? 1.0 : 0.0}};
+    HistorySettings& hs = historySettings();
+    const bool was = hs.record;
+    hs.record = true;
+    recordHistory(doc, {tube}, {curve}, h);
+    hs.record = was;
+}
+
 }  // namespace
 
 BalloonAdded addBalloonTube(Document& doc, const std::vector<ON_3dPoint>& pts, bool closed, BalloonCurve kind,
@@ -908,16 +1027,27 @@ BalloonAdded addBalloonTube(Document& doc, const std::vector<ON_3dPoint>& pts, b
         return added;
     }
     // History: the tube follows its centerline (always recorded: the card keeps the centerline with the tube).
-    HistoryRecord h;
-    h.command = "BalloonTube";
-    h.values = {{"radius", o.radius}, {"capStart", o.capStart ? 1.0 : 0.0}, {"capEnd", o.capEnd ? 1.0 : 0.0},
-                {"nurbs", o.nurbs ? 1.0 : 0.0}};
-    HistorySettings& hs = historySettings();
-    const bool was = hs.record;
-    hs.record = true;
-    recordHistory(doc, {added.tube}, {added.curve}, h);
-    hs.record = was;
+    recordTube(doc, added.tube, added.curve, o);
     return added;
+}
+
+bool replaceBalloonTube(Document& doc, ObjectId tube, const ON_Curve* centerline, const BalloonTubeOptions& o, std::string* why)
+{
+    const ObjectId own = balloonCenterlineOf(doc, tube);
+    std::unique_ptr<ON_Curve> line(centerline ? centerline->DuplicateCurve() : balloonCenterlineCurve(doc, tube).release());
+    if (!doc.find(tube) || !line) {
+        if (why) *why = "The tube's centerline could not be made.";
+        return false;
+    }
+    BalloonTubeMade m = balloonTube(*line, o, doc.absoluteTolerance());
+    if (!m.geometry) {
+        if (why) *why = m.error;
+        return false;
+    }
+    if (own && centerline && !doc.replace(own, *line)) return false;
+    if (!doc.replace(tube, *m.geometry)) return false;
+    if (own) recordTube(doc, tube, own, o);
+    return true;
 }
 
 ObjectId balloonCenterlineOf(const Document& doc, ObjectId tube)
@@ -1099,7 +1229,7 @@ ON_Color colourOf(const std::string& hex)
 
 }  // namespace
 
-bool readDongBalloons(const std::string& text, std::vector<DongBalloon>& out, std::string& why)
+bool readDongBalloons(const std::string& text, std::vector<DongBalloon>& out, std::string& why, std::vector<std::string>* taken)
 {
     JsonReader r{text, 0, {}};
     Json root;
@@ -1112,6 +1242,10 @@ bool readDongBalloons(const std::string& text, std::vector<DongBalloon>& out, st
         why = "There is no list of balloons in it.";
         return false;
     }
+    if (taken)
+        if (const Json* t = root.type == Json::Type::Object ? root.get("taken") : nullptr; t && t->type == Json::Type::Array)
+            for (const Json& v : t->a)
+                if (v.type == Json::Type::String) taken->push_back(v.s);
     int skipped = 0;
     for (const Json& item : list->a) {
         const Json* type = item.get("type");
@@ -1126,6 +1260,7 @@ bool readDongBalloons(const std::string& text, std::vector<DongBalloon>& out, st
         if (const Json* v = item.get("hidden"); v && v->type == Json::Type::Bool) b.hidden = v->b;
         if (const Json* v = item.get("color"); v && v->type == Json::Type::String) b.color = colourOf(v->s);
         if (const Json* v = item.get("material"); v && v->type == Json::Type::String) b.material = v->s;
+        if (const Json* v = item.get("source"); v && v->type == Json::Type::String) b.source = v->s;
         if (b.sphere) {
             const auto c = pointOf(item.get("center"));
             if (!c) {
@@ -1150,14 +1285,14 @@ bool readDongBalloons(const std::string& text, std::vector<DongBalloon>& out, st
         }
         out.push_back(std::move(b));
     }
-    if (out.empty()) {
+    if (out.empty() && !(taken && !taken->empty())) {
         why = skipped ? "None of its balloons could be read." : "It has no balloons.";
         return false;
     }
     return true;
 }
 
-std::string writeDongBalloons(const std::vector<DongBalloon>& balloons)
+std::string writeDongBalloons(const std::vector<DongBalloon>& balloons, const std::vector<std::string>& taken)
 {
     auto num = [](double v) {
         char b[40];
@@ -1176,7 +1311,13 @@ std::string writeDongBalloons(const std::vector<DongBalloon>& balloons)
         return o + "\"";
     };
     auto kindName = [](BalloonCurve k) { return k == BalloonCurve::Centripetal ? "centripetal" : k == BalloonCurve::Chordal ? "chordal" : "catmullrom"; };
-    std::string out = "{\n  \"app\": \"Dong Balloon Lab\",\n  \"version\": \"2.6\",\n  \"source\": \"DNURBS BalloonLab\",\n  \"balloons\": [";
+    std::string out = "{\n  \"app\": \"Dong Balloon Lab\",\n  \"version\": \"2.6\",\n  \"source\": \"DNURBS BalloonLab\",\n";
+    if (!taken.empty()) {
+        out += "  \"taken\": [";
+        for (size_t i = 0; i < taken.size(); ++i) out += (i ? ", " : "") + str(taken[i]);
+        out += "],\n";
+    }
+    out += "  \"balloons\": [";
     int t = 0, s = 0;
     for (size_t i = 0; i < balloons.size(); ++i) {
         const DongBalloon& b = balloons[i];
@@ -1197,6 +1338,7 @@ std::string writeDongBalloons(const std::vector<DongBalloon>& balloons)
             out += ", \"color\": \"" + std::string(c) + "\"";
         }
         if (!b.material.empty()) out += ", \"material\": " + str(b.material);
+        if (!b.source.empty()) out += ", \"source\": " + str(b.source);
         out += ", \"hidden\": " + std::string(b.hidden ? "true" : "false") + "}";
     }
     return out + "\n  ]\n}\n";
@@ -1292,20 +1434,26 @@ std::optional<BalloonInfo> balloonCurrentInfo(const Document& doc, ObjectId ball
     return info;
 }
 
-ObjectId addBalloonSphere(Document& doc, const ON_3dPoint& center, double radius, int layer)
+std::unique_ptr<ON_Geometry> balloonSphere(const ON_3dPoint& center, double radius)
 {
-    if (!center.IsValid() || !(radius > 0)) return 0;
+    if (!center.IsValid() || !(radius > 0)) return nullptr;
     PrimitiveShape shape;
     shape.kind = PrimitiveShape::Kind::Sphere;
     shape.circle = ON_Circle(ON_Plane(center, ON_3dVector::ZAxis), radius);
     auto s = subdForShape(shape, SubDFaceCounts{});
-    if (!s) return 0;
+    if (!s) return nullptr;
     BalloonInfo info;
     info.sphere = true;
     info.radius = radius;
     info.center = center;
     markBalloon(*s, info);
-    return doc.add(*s, layer);
+    return s;
+}
+
+ObjectId addBalloonSphere(Document& doc, const ON_3dPoint& center, double radius, int layer)
+{
+    const auto s = balloonSphere(center, radius);
+    return s ? doc.add(*s, layer) : 0;
 }
 
 std::vector<ObjectId> balloonsAmong(const Document& doc, const std::vector<ObjectId>& ids)

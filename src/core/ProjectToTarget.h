@@ -80,6 +80,20 @@ struct ProjectMeshReport {
     // `longLanded` of them were more than six times as long as wide when they had landed.
     bool remeshed = false;
     int facesIn = 0, longLanded = 0;
+    // 2026-12-27 (the user, a Taihu stone: "is this a broken face?"): places where the target has an opening (a hole
+    // through it, a deep hollow) and the mesh a skin over it. The skin's points have nowhere to land but the opening's
+    // walls, each on the wall nearest to it, and the faces between them were pulled across the opening as long slivers
+    // lying over each other; a Remesh after that left pierced films and loose crumbs. Moving points cannot open a hole.
+    // So each such place is found (edges much longer than the mesh's own whose middle is off the target) and said, with
+    // where and how wide; where the faces are kept (no remesh, one iteration) its points are put back where they were
+    // (`held` of them), so the skin stays a clean cap to be cut open (a ball, MeshBooleanDifference) and projected again.
+    struct Span {
+        ON_3dPoint centre = ON_3dPoint::Origin;
+        double across = 0;
+        int faces = 0;
+    };
+    std::vector<Span> spans;  // the widest first
+    int held = 0;
 };
 // A mesh far from its target is brought to it in steps (see ProjectMeshReport); one already near it goes as before, each
 // point to where it lands, three rounds, sliding by `smooth` in between.

@@ -16,7 +16,10 @@
 #include <openskp/parser.hpp>
 #include <openskp/triangulator.hpp>
 
+#include "core/Annotation.h"
+#include "core/AnnotationStyles.h"
 #include "core/Blocks.h"
+#include "core/Dimension.h"
 #include "core/MaterialLibrary.h"
 #include "core/SceneExport.h"
 #include "core/SketchModel.h"
@@ -54,11 +57,24 @@ struct InstanceOut {
     int material = -1, layer = -1;
     bool hidden = false;
 };
+struct DimOut {
+    P a, b, offset;    // the points measured, and from them to the dimension line
+    std::string text;  // empty: SketchUp measures and writes it itself
+    int layer = -1;
+};
+struct TextOut {
+    std::string text;
+    P at;                      // what it is on; the words stand at its end when it has a leader
+    std::optional<P> leader;
+    int layer = -1;
+};
 struct Content {
     std::vector<FaceOut> faces;
     std::vector<LineOut> lines;
     std::vector<InstanceOut> instances;
-    bool empty() const { return faces.empty() && lines.empty() && instances.empty(); }
+    std::vector<DimOut> dims;
+    std::vector<TextOut> texts;
+    bool empty() const { return faces.empty() && lines.empty() && instances.empty() && dims.empty() && texts.empty(); }
 };
 struct DefOut {
     std::string name, description;
@@ -452,6 +468,66 @@ struct Writer {
         return true;
     }
 
+    // ---- dimensions, texts and leaders (docs/commands/skp.md, section 10)
+    int decimals = -1;  // the most a dimension shows: the file's own setting then, so SketchUp writes as many
+
+    void edges(const std::vector<ON_3dPoint>& pts, Content& out) const
+    {
+        LineOut l;
+        for (const ON_3dPoint& q : pts) {
+            const P p = at(q);
+            if (l.points.empty() || std::hypot(p[0] - l.points.back()[0], p[1] - l.points.back()[1], p[2] - l.points.back()[2]) >= kWeld) l.points.push_back(p);
+        }
+        if (l.points.size() > 1) out.lines.push_back(std::move(l));
+    }
+    static P vec(const ON_3dVector& v, double scale) { return {v.x * scale, v.y * scale, v.z * scale}; }
+
+    // The number SketchUp would write itself is the one shown: only digits, and this length.
+    bool measured(const std::string& text, double length)
+    {
+        if (text.empty() || text.find_first_not_of("0123456789.") != std::string::npos) return false;
+        const size_t dot = text.find('.');
+        const int places = dot == std::string::npos ? 0 : int(text.size() - dot - 1);
+        if (std::abs(std::strtod(text.c_str(), nullptr) - length) > 0.5001 * std::pow(10.0, -places)) return false;
+        decimals = std::max(decimals, std::min(places, 6));
+        return true;
+    }
+
+    void annotation(const ON_Annotation& a, Content& out)
+    {
+        DimDrawing dr = anyDimensionDrawing(a, doc.effectiveDimStyle(a), doc.modelSpaceAnnotationScaling());
+        dr.text = expandTextFields(doc, dr.text);
+        if (const auto* d = ON_DimLinear::Cast(&a)) {
+            // SketchUp's own: it measures between two points level with each other. Points that are not (a width taken from
+            // a low corner to a high one): from the one nearer the line, and an edge up from the other.
+            ON_3dPoint p1, p2, a1, a2, line, words;
+            if (d->Get3dPoints(&p1, &p2, &a1, &a2, &line, &words) && a1.DistanceTo(a2) * scale >= kWeld) {
+                const ON_3dVector o1 = a1 - p1, o2 = a2 - p2, off = o1.Length() <= o2.Length() ? o1 : o2;
+                const ON_3dPoint q1 = a1 - off, q2 = a2 - off;
+                const double length = a1.DistanceTo(a2);
+                out.dims.push_back({at(q1), at(q2), vec(off, scale), measured(dr.text, length) ? std::string() : dr.text});
+                edges({p1, q1}, out);
+                edges({p2, q2}, out);
+                return;
+            }
+        }
+        if (dr.text.empty() && dr.lines.empty()) return;
+        // A straight leader: SketchUp's own.
+        if (const auto* l = ON_Leader::Cast(&a); l && !dr.text.empty()) {
+            ON_3dPoint tip, end;
+            if (l->PointCount() == 2 && l->Point3d(0, tip) && l->Point3d(1, end)) {
+                out.texts.push_back({dr.text, at(tip), vec(end - tip, scale)});
+                return;
+            }
+        }
+        // The rest (radius, angle, ordinate, a leader with bends) as edges with the words by them.
+        for (const auto& l : dr.lines) edges(l, out);
+        for (size_t i = 0; i < dr.arrows.size(); ++i)
+            if (i >= dr.arrowKinds.size() || ON_Arrowhead::arrow_type(dr.arrowKinds[i]) != ON_Arrowhead::arrow_type::None)
+                edges({dr.arrows[i][1], dr.arrows[i][0], dr.arrows[i][2]}, out);
+        if (!dr.text.empty()) out.texts.push_back({dr.text, at(dr.textCenter), std::nullopt});
+    }
+
     // An object's (or a member's) own shape, uncoloured and untagged. False: SketchUp has no kind for it.
     const Content& shape(const std::shared_ptr<const ON_Geometry>& g)
     {
@@ -459,7 +535,9 @@ struct Writer {
         if (!fresh) return it->second;
         Content& c = it->second;
         if (SketchModel::isSketch(*g) && sketch(*g, c)) return c;
-        if (const auto* cv = ON_Curve::Cast(g.get())) curve(*cv, c);
+        if (const auto* a = ON_Annotation::Cast(g.get())) annotation(*a, c);
+        else if (const auto* dot = ON_TextDot::Cast(g.get())) c.texts.push_back({expandTextFields(doc, annotationText(*dot)), at(dot->CenterPoint()), std::nullopt});
+        else if (const auto* cv = ON_Curve::Cast(g.get())) curve(*cv, c);
         else if (ON_Mesh::Cast(g.get()) || ON_Brep::Cast(g.get()) || ON_Surface::Cast(g.get()) || ON_Extrusion::Cast(g.get()) || ON_SubD::Cast(g.get()))
             if (const auto m = exportMeshCached(g, quality)) meshed(*m, c);
         return c;
@@ -475,6 +553,14 @@ struct Writer {
         for (LineOut l : from.lines) {
             l.layer = layer;
             to.lines.push_back(std::move(l));
+        }
+        for (DimOut d : from.dims) {
+            d.layer = layer;
+            to.dims.push_back(std::move(d));
+        }
+        for (TextOut t : from.texts) {
+            t.layer = layer;
+            to.texts.push_back(std::move(t));
         }
     }
 
@@ -550,11 +636,12 @@ struct Writer {
             // Lying loose, as things drawn in SketchUp do: Sketch objects and curves, and what is alone in its group.
             // Everything else is a group of its own, so touching objects do not run into each other.
             const bool alone = !top && g.objects.size() == 1 && g.groups.empty();
-            if (!o->hidden && (alone || (isSketch && !(top && isSketchGroup(*o))) || (isCurve && !isSketch))) {
+            const bool annotationOnly = c.faces.empty() && c.lines.empty();  // a dimension or text: loose too
+            if (!o->hidden && (alone || annotationOnly || (isSketch && !(top && isSketchGroup(*o))) || (isCurve && !isSketch))) {
                 put(c, to, mat, layer);
                 continue;
             }
-            DefOut d{o->name.empty() ? "Object" : o->name, "", true, {}};
+            DefOut d{!o->name.empty() ? o->name : ON_Annotation::Cast(o->geometry.get()) ? "Dimension" : "Object", "", true, {}};
             put(c, d.in, mat, -1);
             defs.push_back(std::move(d));
             to.instances.push_back({int(defs.size()) - 1, ON_Xform::IdentityTransformation, o->name, -1, layer, o->hidden});
@@ -575,7 +662,7 @@ struct Writer {
 struct Emitter {
     Writer& w;
     std::vector<int> material, layer;
-    int lost = 0, split = 0;
+    int lost = 0, split = 0, dims = 0, texts = 0;
 
     std::optional<int> handle(const std::vector<int>& table, int i) const
     {
@@ -658,6 +745,28 @@ struct Emitter {
                 ++lost;
             }
         }
+        for (const DimOut& d : c.dims) {
+            sk::DimensionOptions o;
+            o.layer = handle(layer, d.layer);
+            o.text = d.text;
+            try {
+                to.add_dimension(d.a, d.b, d.offset, o);
+                ++dims;
+            } catch (const sk::SkpWriteError&) {
+                ++lost;
+            }
+        }
+        for (const TextOut& t : c.texts) {
+            sk::TextOptions o;
+            o.layer = handle(layer, t.layer);
+            if (!t.leader) o.leader_type = 0, o.display_leader = false;
+            try {
+                to.add_text(t.text, t.at, t.leader.value_or(P{0, 0, 0}), o);
+                ++texts;
+            } catch (const sk::SkpWriteError&) {
+                ++lost;
+            }
+        }
     }
 
     template <class To> void instances(To& to, const Content& c, const std::vector<sk::ComponentDefinitionBuilder*>& made)
@@ -736,6 +845,7 @@ bool writeSkp(const Document& doc, const std::vector<ObjectId>& ids, const std::
 {
     const double scale = doc.units() == ON::LengthUnitSystem::None ? 1 / 25.4 : ON::UnitScale(doc.units(), ON::LengthUnitSystem::Inches);
     Writer w{doc, quality, report, scale};
+    setDimensionModelUnits(doc.units());  // the worker process has no window to set it: the numbers as the model shows them
     Writer::Group top;
     for (ObjectId id : ids) {
         const Object* o = doc.find(id);
@@ -749,13 +859,14 @@ bool writeSkp(const Document& doc, const std::vector<ObjectId>& ids, const std::
     }
     w.contents(top, w.root, true);
     if (w.root.empty()) {
-        error = "there is nothing SketchUp has a kind for (surfaces, polysurfaces, SubD, meshes, curves, Sketch objects and blocks are written).";
+        error = "there is nothing SketchUp has a kind for (surfaces, polysurfaces, SubD, meshes, curves, Sketch objects, blocks, dimensions and texts are written).";
         return false;
     }
     try {
         auto b = sk::create();
         sk::DocumentOptions d;
         d.length_unit = lengthUnit(doc.units());
+        if (w.decimals >= 0) d.length_precision = w.decimals;
         b->set_document_options(d);
         Emitter e{w, {}, {}};
         for (const auto& m : w.materials)
@@ -793,11 +904,16 @@ bool writeSkp(const Document& doc, const std::vector<ObjectId>& ids, const std::
         const Tally want = tally(w.root, sums);
         // The camera: all of it from the south-west above, unless a named view is there.
         const ON_BoundingBox& box = want.box;
-        const double size = std::max(box.Diagonal().Length(), 1.0);
+        ON_BoundingBox seen = box;  // with the dimensions and texts
+        for (const DimOut& i : w.root.dims)
+            for (const P* p : {&i.a, &i.b})
+                for (double k : {0.0, 1.0}) seen.Set(ON_3dPoint((*p)[0] + k * i.offset[0], (*p)[1] + k * i.offset[1], (*p)[2] + k * i.offset[2]), seen.IsValid());
+        for (const TextOut& i : w.root.texts) seen.Set(ON_3dPoint(i.at[0], i.at[1], i.at[2]), seen.IsValid());
+        const double size = std::max(seen.Diagonal().Length(), 1.0);
         auto pt = [](const ON_3dPoint& p) { return P{p.x, p.y, p.z}; };
         sk::CameraOptions cam;
-        cam.target = pt(box.Center());
-        cam.eye = pt(box.Center() + ON_3dVector(-0.55, -0.95, 0.65) * size * 1.5);
+        cam.target = pt(seen.Center());
+        cam.eye = pt(seen.Center() + ON_3dVector(-0.55, -0.95, 0.65) * size * 1.5);
         cam.up = P{0, 0, 1};
         b->set_camera(cam);
         std::set<std::string> scenes;
@@ -825,6 +941,8 @@ bool writeSkp(const Document& doc, const std::vector<ObjectId>& ids, const std::
         report.materials = int(w.materials.size());
         report.tags = int(w.layers.size());
         report.scenes = int(scenes.size());
+        report.dimensions = e.dims;
+        report.texts = e.texts;
         report.box = box;
         for (ON_3dPoint* p : {&report.box.m_min, &report.box.m_max}) *p = *p / scale;
         if (e.lost) report.notes.push_back(std::to_string(e.lost) + (e.lost == 1 ? " face or edge was" : " faces or edges were") + " too small to write.");
@@ -832,12 +950,19 @@ bool writeSkp(const Document& doc, const std::vector<ObjectId>& ids, const std::
         const sk::SkpModel back = sk::SkpFile::open(std::filesystem::u8path(path)).parse({});
         std::map<sk::EntityId, Tally> known;
         const Tally got = tally(back, back.root(), known, 0);
+        int dims = int(back.root().dimensions.size()), texts = int(back.root().texts.size());
+        for (const auto& [id, def] : back.definitions) dims += int(def.dimensions.size()), texts += int(def.texts.size());
+        if (dims != e.dims || texts != e.texts) {
+            char text[200];
+            std::snprintf(text, sizeof text, "CHECK IT: read back, the file has %d dimensions and %d texts instead of %d and %d.", dims, texts, e.dims, e.texts);
+            report.notes.push_back(text);
+        }
         const double off = std::max(got.box.m_min.DistanceTo(box.m_min), got.box.m_max.DistanceTo(box.m_max));
         if (got.faces != want.faces || !(off <= 0.01 + size * 1e-6)) {
             char text[200];
             std::snprintf(text, sizeof text, "CHECK IT: read back, the file has %lld faces instead of %lld, and its size differs by %g in.", got.faces, want.faces, off);
             report.notes.push_back(text);
-        } else report.notes.push_back("Read back and checked: the same faces and size.");
+        } else if (report.notes.empty() || report.notes.back().find("CHECK IT") != 0) report.notes.push_back("Read back and checked: the same faces and size.");
         return true;
     } catch (const std::exception& e) {
         error = e.what();

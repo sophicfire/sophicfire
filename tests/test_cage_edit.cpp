@@ -12,6 +12,7 @@
 #include "core/CommandRunner.h"
 #include "core/ControlPoints.h"
 #include "core/File3dm.h"
+#include "core/Snap.h"
 #include "core/SubD.h"
 #include "testing.h"
 #include "timing.h"
@@ -444,4 +445,61 @@ TEST(cage_points_on)
     doc.setSelection({cage});
     run.typed("PointsOn");
     CHECK(!run.active() && doc.pointsOn(cage));
+}
+
+// The user (2026-12-27): object snaps did not work on the cage's frame.
+TEST(cage_osnap_on_the_frame)
+{
+    const dn::Projector top = [](const ON_3dPoint& p) { return ON_2dPoint(500 + 20 * p.x, 500 - 20 * p.y); };
+    auto near = [&](double x, double y, double dx, double dy) { return ON_2dPoint(500 + 20 * x + dx, 500 - 20 * y + dy); };
+    dn::Document doc;
+    dn::CommandRunner run(doc);
+    const auto made = dn::makeCage(ON_BoundingBox(P(-10, -10, -10), P(10, 10, 10)), ON_xy_plane, dn::CageOptions());
+    CHECK(made != nullptr);
+    if (!made) return;
+    const dn::ObjectId cage = doc.add(*made);
+    dn::SnapSettings s;  // End, Mid, Int, Near
+    auto snap = [&](const ON_2dPoint& at, const std::vector<dn::ObjectId>& skip = {}) {
+        return dn::findSnap(doc, top, at, s, std::nullopt, {}, {}, skip);
+    };
+    auto onZ = [](const ON_3dPoint& p) { return std::abs(std::abs(p.z) - 10) < 1e-9; };
+    for (const bool points : {false, true}) {
+        if (points) doc.setPointsOn(cage, true);
+        else doc.allPointsOff();
+        CHECK(doc.pointsOn(cage) == points);
+        // A corner, the middle of an edge, anywhere on an edge.
+        dn::SnapResult r = snap(near(10, 10, 3, 2));
+        CHECK(r.kind == dn::SnapKind::End && std::abs(r.point.x - 10) < 1e-9 && std::abs(r.point.y - 10) < 1e-9 && onZ(r.point));
+        r = snap(near(0, 10, 2, 3));
+        CHECK(r.kind == dn::SnapKind::Mid && std::abs(r.point.x) < 1e-9 && std::abs(r.point.y - 10) < 1e-9);
+        r = snap(near(6, 10, 0, 4));
+        CHECK(r.kind == dn::SnapKind::Near && std::abs(r.point.y - 10) < 1e-9 && std::abs(r.point.x - 6) < 0.01);
+        // A control point on the face (x = 10/3): the net is there only with the points shown.
+        r = snap(near(10.0 / 3, 10.0 / 3, 3, 2));
+        if (points) CHECK(r.kind == dn::SnapKind::End && std::abs(r.point.x - 10.0 / 3) < 1e-9 && std::abs(r.point.y - 10.0 / 3) < 1e-9);
+        else CHECK(!r);
+        // No Mids and no crossings in the middle of the net's fields.
+        CHECK(!snap(near(0, 0, 0, 0)));
+        // Skipped (its own points dragged), hidden, or locked with SnapToLocked off: nothing.
+        CHECK(!snap(near(10, 10, 3, 2), {cage}));
+    }
+    doc.allPointsOff();
+    s.lockedObjects = false;
+    doc.setSelection({cage});
+    run.typed("Lock");
+    CHECK(!snap(near(10, 10, 3, 2)));
+    run.typed("Unlock");
+    CHECK(bool(snap(near(10, 10, 3, 2))));
+
+    // Bent: the frame's own curve, not the control points.
+    dragPoints(doc, cage, ON_Xform::TranslationTransformation(ON_3dVector(0, 6, 0)), [](int i, int j, int, int) { return j == 3 && (i == 1 || i == 2); });
+    const auto* mc = ON_MorphControl::Cast(doc.find(cage)->geometry.get());
+    const auto lines = dn::cageLines(*mc);
+    const auto edges = dn::cageEdgeCurves(*mc);
+    CHECK(edges.size() == 12 && lines.size() == 12);
+    for (size_t e = 0; e < edges.size() && e < lines.size(); ++e)
+        for (size_t i = 0; i < lines[e].size(); ++i)
+            CHECK(edges[e]->PointAt(edges[e]->Domain().ParameterAt(double(i) / double(lines[e].size() - 1))).DistanceTo(lines[e][i]) < 1e-9);
+    const dn::SnapResult r = snap(near(0, 14.5, 2, 2));  // 10 + 3/4 of 6
+    CHECK(r.kind == dn::SnapKind::Mid && std::abs(r.point.x) < 1e-6 && std::abs(r.point.y - 14.5) < 1e-6);
 }

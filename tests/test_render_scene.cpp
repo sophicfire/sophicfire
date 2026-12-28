@@ -6,11 +6,13 @@
 // loads only what changed.
 #include <cctype>
 #include <cmath>
+#include <filesystem>
 #include <fstream>
 #include <sstream>
 #include <string>
 
 #include "core/Document.h"
+#include "core/File3dm.h"
 #include "core/RenderScene.h"
 #include "testing.h"
 
@@ -37,6 +39,74 @@ TEST(render_scene_document_text_and_undo)
     CHECK(dn::render::documentScene(doc) == "Waterfront");
     CHECK(doc.undo());
     CHECK(dn::render::documentScene(doc) == "Studio");
+}
+
+// The document's own scenes stay when a built-in one is chosen (the user, 2026-12-28: "Document scene" was gone after
+// switching, and its code with it): chosen again, changed apart, kept in the file, each change one undo step.
+TEST(render_scene_own_scenes_kept)
+{
+    using namespace dn::render;
+    dn::Document doc;
+    const std::string ai = "export default function (sf) { /* one: \"quotes\"\n */ }\n";
+    const std::string coast = "export const renderer = 'environment';\nexport const environment = { type: 'coast' };\n";
+    CHECK(ownScenes(doc).empty());
+    CHECK(changeScene(doc, ai, "Render scene"));
+    CHECK(!changeScene(doc, ai, "Render scene"));
+    CHECK(ownScenes(doc).size() == 1 && ownScenes(doc)[0].shown && ownScenes(doc)[0].id == 1);
+
+    // Away and back.
+    CHECK(changeScene(doc, "Night", "Render scene Night"));
+    CHECK(documentScene(doc) == "Night");
+    auto own = ownScenes(doc);
+    CHECK(own.size() == 1 && !own[0].shown && own[0].code == ai);
+    CHECK(changeScene(doc, "Coast", "Render scene Coast"));
+    CHECK(ownScenes(doc).size() == 1);
+    CHECK(changeScene(doc, own[0].code, "Render scene"));
+    own = ownScenes(doc);
+    CHECK(documentScene(doc) == ai && own.size() == 1 && own[0].shown && own[0].id == 1);
+
+    // A built-in one changed is a scene of its own; the AI's stays.
+    changeScene(doc, "Coast", "Render scene Coast");
+    CHECK(changeScene(doc, coast, "Render scene", "Coast"));
+    own = ownScenes(doc);
+    CHECK(own.size() == 2 && own[0].code == ai && !own[0].shown && own[1].id == 2 && own[1].from == "Coast" && own[1].shown);
+    // Its next change is the same scene.
+    CHECK(changeScene(doc, coast + "// more plants\n", "Render scene", ""));
+    own = ownScenes(doc);
+    CHECK(own.size() == 2 && own[1].id == 2 && own[1].from == "Coast" && own[1].code == coast + "// more plants\n");
+    // A three.js scene set over the environment scene does not take its place.
+    CHECK(changeScene(doc, ai + "// new\n", "Render scene"));
+    own = ownScenes(doc);
+    CHECK(own.size() == 3 && own[2].id == 3 && own[2].shown && own[1].code == coast + "// more plants\n");
+    // From one own scene straight to another.
+    CHECK(changeScene(doc, ai, "Render scene"));
+    own = ownScenes(doc);
+    CHECK(own.size() == 3 && own[0].shown && !own[1].shown && !own[2].shown && own[2].code == ai + "// new\n");
+
+    // One undo step each, both texts together.
+    CHECK(doc.undo());
+    own = ownScenes(doc);
+    CHECK(documentScene(doc) == ai + "// new\n" && own.size() == 3 && own[2].shown && own[0].code == ai);
+    CHECK(doc.redo());
+    CHECK(documentScene(doc) == ai && ownScenes(doc).size() == 3);
+
+    // Taken out: the others stay; Undo brings it back. A built-in one cannot be taken out.
+    CHECK(removeOwnScene(doc, "Remove render scene"));
+    CHECK(documentScene(doc) == "Studio" && ownScenes(doc).size() == 2);
+    CHECK(!removeOwnScene(doc, "Remove render scene"));
+    CHECK(doc.undo());
+    CHECK(documentScene(doc) == ai && ownScenes(doc).size() == 3);
+
+    // Saved and opened again with a built-in one shown.
+    changeScene(doc, "Studio", "Render scene Studio");
+    const std::string path = (std::filesystem::temp_directory_path() / "sf_own_scenes.3dm").string();
+    std::string why;
+    CHECK(dn::write3dm(doc, path, &why));
+    dn::Document again;
+    CHECK(dn::read3dm(again, path, &why));
+    std::filesystem::remove(path);
+    own = ownScenes(again);
+    CHECK(documentScene(again) == "Studio" && own.size() == 3 && own[0].code == ai && own[1].from == "Coast");
 }
 
 TEST(render_scene_page_axes_and_camera)

@@ -643,4 +643,44 @@ std::vector<std::vector<ON_3dPoint>> cageLines(const ON_MorphControl& m)
     return out;
 }
 
+std::vector<std::unique_ptr<ON_Curve>> cageEdgeCurves(const ON_MorphControl& m)
+{
+    std::vector<std::unique_ptr<ON_Curve>> out;
+    const auto lines = cageLines(m);  // in the same order as below
+    if (lines.empty()) return out;
+    const ON_NurbsCage& c = m.m_nurbs_cage;
+    const double tiny = 1e-9 * (1 + c.BoundingBox().Diagonal().Length());
+    for (int dir = 0; dir < 3; ++dir) {
+        const int a = (dir + 1) % 3, b = (dir + 2) % 3;
+        for (int ea = 0; ea < 2; ++ea)
+            for (int eb = 0; eb < 2; ++eb) {
+                const std::vector<ON_3dPoint>& line = lines[out.size()];
+                // The control points of the volume along the edge are the edge's own (its knots are clamped).
+                auto nc = std::make_unique<ON_NurbsCurve>(3, c.m_is_rat != 0, c.Order(dir), c.CVCount(dir));
+                ON_Polyline through;
+                for (int i = 0; i < c.CVCount(dir); ++i) {
+                    int at[3];
+                    at[dir] = i, at[a] = ea ? c.CVCount(a) - 1 : 0, at[b] = eb ? c.CVCount(b) - 1 : 0;
+                    ON_4dPoint h;
+                    c.GetCV(at[0], at[1], at[2], h);
+                    nc->SetCV(i, h);
+                    through.Append(ON_3dPoint(h));
+                }
+                for (int k = 0; k < nc->KnotCount(); ++k) nc->SetKnot(k, c.Knot(dir, k));
+                const bool same = nc->IsValid() && nc->PointAtStart().DistanceTo(line.front()) <= tiny &&
+                                  nc->PointAtEnd().DistanceTo(line.back()) <= tiny &&
+                                  nc->PointAt(nc->Domain().Mid()).DistanceTo(line[line.size() / 2]) <= tiny;
+                if (same && nc->IsLinear(tiny)) out.push_back(std::make_unique<ON_LineCurve>(line.front(), line.back()));
+                else if (same && nc->Order() == 2) out.push_back(std::make_unique<ON_PolylineCurve>(through));
+                else if (same) out.push_back(std::move(nc));
+                else {  // a cage from elsewhere, not clamped: as it is drawn
+                    ON_Polyline pl;
+                    for (const ON_3dPoint& p : line) pl.Append(p);
+                    out.push_back(std::make_unique<ON_PolylineCurve>(pl));
+                }
+            }
+    }
+    return out;
+}
+
 }  // namespace dn

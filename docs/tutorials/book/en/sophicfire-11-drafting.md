@@ -49,6 +49,10 @@ The first gives the length, the second the width, the third places the big hole'
 
 `Dim` measures along X or Y, whichever is nearer the direction of the two points. `DimAligned` measures along the slant between them, and `DimAngle` measures the angle between two lines.
 
+A wall is dimensioned the same way in Perspective: snap to two of its corners, then pull the line above the wall or beside it, and the dimension stands in the wall's plane. A level edge above the ground stands when pulled up and goes out level when pulled aside. Two points on the ground lie flat; Tab changes one to the other. The lines of dimensions already there can be snapped to: put the next one at an end of the first, and the two line up.
+
+A dimension can be changed after it is placed: select it, run `PointsOn`, and drag a point it measures, an end of its line or its number; the value follows.
+
 ## Radius, notes and hatches
 
 ::step sf11/notes.png

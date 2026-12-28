@@ -31,6 +31,25 @@ std::string builtinScene(const std::string& text);
 // The document's scene: what kSceneKey holds, Studio when nothing.
 std::string documentScene(const Document& doc);
 
+// The document's own scenes (written by AI, or a built-in one changed in the window). kSceneKey holds the one shown;
+// the others are kept in kOwnScenesKey while another scene is shown, so choosing a built-in one loses nothing:
+// {"shown":{"id":2,"from":"Coast"},"kept":[{"id":1,"from":"","code":".."}]}.
+inline constexpr const char* kOwnScenesKey = "sophicfire.render.ownscenes";
+struct OwnScene {
+    int id = 1;
+    std::string from;  // the built-in scene it was made from, or empty
+    std::string code;
+    bool shown = false;
+};
+std::vector<OwnScene> ownScenes(const Document& doc);  // by number, the shown one among them
+// Shows `value` (a built-in scene's name or a scene's code), one undo step. The document's own scene shown before is
+// kept when a built-in one or another kept one takes its place; code over code changes the one shown (unless
+// one is an environment scene and the other is not); code over a built-in one is a new scene of the document's, made from `from`. False: it is shown already.
+bool changeScene(Document& doc, const std::string& value, const std::string& step, const std::string& from = {});
+// Takes the document's own scene that is shown out of the document and shows Studio, one undo step. False: a built-in
+// one is shown.
+bool removeOwnScene(Document& doc, const std::string& step);
+
 // A point and a direction in the page's frame.
 std::array<double, 3> pointToPage(const ON_3dPoint& p, double metersPerUnit);
 std::array<double, 3> vectorToPage(const ON_3dVector& v);  // unitised

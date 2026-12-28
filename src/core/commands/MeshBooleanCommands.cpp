@@ -190,7 +190,15 @@ Step MeshBooleanCommand::run(CommandContext& ctx, const std::vector<ObjectId>& s
         note = count(cut, "mesh", "meshes") + " split into " + count(made.size(), "piece", "pieces") + ".";
     } else {
         const MeshBoolOp op = m_kind == Kind::Union ? MeshBoolOp::Union : m_kind == Kind::Difference ? MeshBoolOp::Difference : MeshBoolOp::Intersection;
-        MeshBooleanResult r = meshBooleanSets(a, b, op);
+        // Many cutters, or dense meshes, take a while: the progress window (with Cancel; Escape through MCP) is fed.
+        std::function<bool(double)> progress;
+        if (ctx.progress) progress = [&ctx](double x) { return ctx.progress("Cutting meshes", x); };
+        MeshBooleanResult r = meshBooleanSets(a, b, op, true, progress);
+        if (ctx.progress) ctx.progress("", 1);
+        if (r.error == "Cancelled.") {
+            ctx.doc.clearSelection();
+            return {Step::State::Cancelled, {}, "Cancelled. Nothing was changed."};
+        }
         lost = r.lostFaces;
         if (!r.met) {
             if (m_kind == Kind::Intersection && r.meshes.empty()) return done("The meshes do not overlap. Nothing was changed.");

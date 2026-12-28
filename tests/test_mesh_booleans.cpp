@@ -4,6 +4,8 @@
 // section 5).
 #include <chrono>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
@@ -11,6 +13,7 @@
 #include "core/Measure.h"
 #include "core/MeshBoolean.h"
 #include "core/MeshEditing.h"
+#include "core/MeshEvenFlat.h"
 #include "core/MeshPrimitives.h"
 #include "core/MeshWeld.h"
 #include "core/commands/MeshBooleanCommands.h"
@@ -347,4 +350,60 @@ TEST(mesh_boolean_sharp_edges)
             }
         CHECK(onCut > 0 && flatCorners == onCut);
     }
+}
+
+// A dense form less many small balls one after another (the sculpting way of opening holes): each cut must stay quick.
+TEST(mesh_boolean_many_small_cutters_stay_quick)
+{
+    ON_Mesh acc = sphere(500, 120, 180);  // 43,000 triangles
+    const int n = std::getenv("DN_BOOL_BENCH") ? std::atoi(std::getenv("DN_BOOL_BENCH")) : 12;
+    double worst = 0, total = 0;
+    for (int i = 0; i < n; ++i) {
+        const double a = 2.399963 * i, z = 400.0 * (2.0 * (i + 0.5) / n - 1.0), rr = std::sqrt(500.0 * 500.0 - z * z);
+        const ON_Mesh ball = sphere(30 + 5 * (i % 4), 10, 16, ON_3dPoint(rr * std::cos(a), rr * std::sin(a), z));
+        const auto t0 = std::chrono::steady_clock::now();
+        auto d = dn::meshBoolean(acc, ball, dn::MeshBoolOp::Difference);
+        const double s = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+        worst = std::max(worst, s);
+        total += s;
+        CHECK(d.meshes.size() == 1 && d.lostFaces == 0);
+        if (d.meshes.size() != 1) break;
+        acc = d.meshes[0];
+        if (std::getenv("DN_BOOL_BENCH")) std::printf("cut %d: %.2f s, %d faces\n", i, s, acc.FaceCount());
+    }
+    CHECK(closedOutward(acc));
+    if (std::getenv("DN_BOOL_BENCH")) std::printf("total %.1f s, worst %.2f s\n", total, worst);
+    // What made each cut slower than the last: the flat faces of every earlier cut worked through again. Given the
+    // inputs, only faces this cut went through are looked at: a mesh against itself has none.
+    ON_Mesh again(acc);
+    CHECK(dn::evenFlatRegions(again, 15, {&acc}).regions == 0);
+    // One more cut far from the others: only its own flat faces are meshed again (a ball's few facets), not the earlier ones'.
+    const ON_Mesh last = sphere(30, 10, 16, ON_3dPoint(0, 0, 500));
+    auto d = dn::meshBoolean(acc, last, dn::MeshBoolOp::Difference);
+    CHECK(d.meshes.size() == 1 && d.evenRegions <= 10 * 16);
+}
+
+// Many cutters at once: the work says how far it is after each, and stops when told to (nothing made).
+TEST(mesh_boolean_sets_progress_and_cancel)
+{
+    const ON_Mesh body = box(0, 0, 0, 100, 20, 20, 4);
+    std::vector<ON_Mesh> balls;
+    for (int i = 0; i < 6; ++i) balls.push_back(sphere(6, 8, 12, ON_3dPoint(10 + 15 * i, 10, 20)));
+    std::vector<const ON_Mesh*> second;
+    for (const ON_Mesh& b : balls) second.push_back(&b);
+    std::vector<double> told;
+    auto all = dn::meshBooleanSets({&body}, second, dn::MeshBoolOp::Difference, true, [&](double x) {
+        told.push_back(x);
+        return true;
+    });
+    CHECK(all.error.empty() && all.meshes.size() == 1);
+    CHECK(told.size() == 7 && told.front() == 0 && told.back() > 0.99 && told.back() < 1);
+    for (size_t i = 1; i < told.size(); ++i) CHECK(told[i] > told[i - 1]);
+    int calls = 0;
+    auto stopped = dn::meshBooleanSets({&body}, second, dn::MeshBoolOp::Difference, true, [&](double) { return ++calls < 3; });
+    CHECK(stopped.error == "Cancelled." && stopped.meshes.empty());
+    CHECK(calls == 3);
+    // The same result with and without being watched.
+    auto plain = dn::meshBooleanSets({&body}, second, dn::MeshBoolOp::Difference);
+    CHECK(plain.meshes.size() == 1 && all.meshes.size() == 1 && plain.meshes[0].FaceCount() == all.meshes[0].FaceCount());
 }

@@ -501,6 +501,23 @@ public:
         notify();
     }
     bool stepHidden(ObjectId id) const { return m_stepHidden.count(id) != 0; }
+    // BalloonLab (docs/commands/balloon.md, 修正 2026-12-27): the converted balloons it is working on again, not shown as
+    // objects meanwhile (the lab draws them). Not part of the undo history; cleared when the lab ends.
+    void setLabHidden(std::set<ObjectId> ids)
+    {
+        if (ids == m_labHidden) return;
+        m_labHidden = std::move(ids);
+        notify();
+    }
+    // The same when the command is dropped (another command, closing the window): the window is not told, the next
+    // drawing sees the change.
+    void clearLabHidden()
+    {
+        if (m_labHidden.empty()) return;
+        m_labHidden.clear();
+        ++m_changeCount;
+    }
+    const std::set<ObjectId>& labHidden() const { return m_labHidden; }
     // SketchEditGroup (docs/commands/sketch_groups_paint.md): the Sketch group being edited (0: none). The rest of the model
     // is drawn faded and cannot be picked (as for BlockEdit); drawing goes into the group. Not part of the undo history.
     std::uint64_t sketchGroupEdit() const { return m_sketchGroupEdit && find(m_sketchGroupEdit) ? m_sketchGroupEdit : 0; }
@@ -1014,6 +1031,7 @@ private:
     std::optional<BlockEditState> m_blockEdit;
     std::uint64_t m_sketchGroupEdit = 0;
     std::set<ObjectId> m_stepHidden, m_stepFaded;  // batch 23, bricks card: BricksSteps
+    std::set<ObjectId> m_labHidden;                // BalloonLab
     std::set<SketchPart> m_sketchParts;
     std::vector<std::pair<ObjectId, int>> m_edgeParts;  // batch 16: edges picked on their own, in the order picked
     std::map<ObjectId, const ON_Geometry*> m_edgePartsOf;

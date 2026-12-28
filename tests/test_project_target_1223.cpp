@@ -301,3 +301,92 @@ TEST(project_1223_file)
             std::fclose(f);
         }
 }
+
+// 2026-12-27 (the user, a Taihu stone): the target has a hole through it and the mesh a skin over the hole (a ring, and
+// a flat pebble round it). With the faces kept, the skin is not pulled across the hole: it is found, said (where, how
+// wide) and left where it was, and no more faces come out as long slivers than without the hole.
+TEST(project_1227_skin_over_a_hole_is_left_and_said)
+{
+    ON_Mesh ring = *dn::meshTorus(ON_Circle(ON_xy_plane, 100), 30, 48, 120);
+    ring.ConvertQuadsToTriangles();
+    ring.DestroyTopology();
+    const dn::TriangleTree tree(dn::trianglesOfMeshes({&ring}));
+    ON_Mesh pebble = *dn::meshEllipsoid(ON_xy_plane, 134, 134, 33, 60, 120);
+    pebble.ConvertQuadsToTriangles();
+    pebble.DestroyTopology();
+    pebble.ComputeVertexNormals();
+    dn::ProjectToTargetSettings ps;
+    ps.iterations = 1;
+    ps.remesh = -1;
+    dn::ProjectMeshReport rep;
+    const ON_Mesh out = dn::projectMeshToTarget(pebble, tree, ps, {}, &rep);
+    CHECK(out.m_F.Count() == pebble.m_F.Count());
+    CHECK(out.IsValid());
+    std::printf("    skin over a hole: %zu places, %d points held, long faces %d before, %d after\n", rep.spans.size(), rep.held, rep.longBefore, rep.longAfter);
+    for (const auto& s : rep.spans) std::printf("      at %.0f,%.0f,%.0f about %.0f across, %d faces\n", s.centre.x, s.centre.y, s.centre.z, s.across, s.faces);
+    CHECK(rep.spans.size() >= 1 && rep.spans.size() <= 2);
+    CHECK(rep.held > 0);
+    for (const auto& s : rep.spans) {
+        CHECK(std::hypot(s.centre.x, s.centre.y) < 25);  // over the ring's hole
+        CHECK(s.across > 120 && s.across < 160);  // the hole is 140 wide
+    }
+    // The skin's middle is where it was (above and below the hole), not on the ring.
+    double top = -1e9, bottom = 1e9;
+    for (int i = 0; i < out.m_V.Count(); ++i)
+        if (std::hypot(out.Vertex(i).x, out.Vertex(i).y) < 20) top = std::max(top, out.Vertex(i).z), bottom = std::min(bottom, out.Vertex(i).z);
+    CHECK(top > 25 && bottom < -25);
+    CHECK(rep.longAfter <= rep.longBefore + out.m_F.Count() / 50);
+    // A target without a hole: nothing said, nothing held.
+    const ON_Mesh ball = ballOfTriangles(ON_3dPoint(0, 0, 0), 100, 80, 120);
+    const dn::TriangleTree whole(dn::trianglesOfMeshes({&ball}));
+    dn::ProjectMeshReport none;
+    dn::projectMeshToTarget(ballOfTriangles(ON_3dPoint(0, 0, 0), 108, 40, 60), whole, ps, {}, &none);
+    CHECK(none.spans.empty() && none.held == 0);
+}
+
+// A mesh projected onto a target, both from .obj files of triangles (the measuring tool for skins over openings; runs
+// only with the files given):
+//   DNURBS_PROJECT_OBJ_MESH=<.obj> DNURBS_PROJECT_OBJ_TARGET=<.obj> [DNURBS_PROJECT_OUT=<.obj>] ./dnurbs_tests project_1227_files
+TEST(project_1227_files)
+{
+    const char* a = std::getenv("DNURBS_PROJECT_OBJ_MESH");
+    const char* b = std::getenv("DNURBS_PROJECT_OBJ_TARGET");
+    if (!a || !*a || !b || !*b) return;
+    auto read = [](const char* path) {
+        ON_Mesh m;
+        if (FILE* f = std::fopen(path, "r")) {
+            char line[256];
+            while (std::fgets(line, sizeof line, f)) {
+                double x, y, z;
+                int i, j, k;
+                if (std::sscanf(line, "v %lf %lf %lf", &x, &y, &z) == 3) m.SetVertex(m.m_V.Count(), ON_3dPoint(x, y, z));
+                else if (std::sscanf(line, "f %d %d %d", &i, &j, &k) == 3) m.SetTriangle(m.m_F.Count(), i - 1, j - 1, k - 1);
+            }
+            std::fclose(f);
+        }
+        m.ComputeVertexNormals();
+        return m;
+    };
+    const ON_Mesh mesh = read(a), target = read(b);
+    CHECK(mesh.m_F.Count() > 0 && target.m_F.Count() > 0);
+    if (mesh.m_F.Count() == 0 || target.m_F.Count() == 0) return;
+    const dn::TriangleTree tree(dn::trianglesOfMeshes({&target}));
+    dn::ProjectToTargetSettings ps;
+    ps.iterations = 1;
+    ps.smooth = 0.3;
+    ps.remesh = -1;
+    dn::ProjectMeshReport rep;
+    const auto t0 = std::chrono::steady_clock::now();
+    const ON_Mesh out = dn::projectMeshToTarget(mesh, tree, ps, {}, &rep);
+    std::printf("    %d faces, %.1f s: %zu openings with a skin over them, %d points held; long faces %d before, %d after; valid %d\n", out.m_F.Count(),
+                std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(), rep.spans.size(), rep.held, rep.longBefore, rep.longAfter,
+                int(out.IsValid()));
+    for (const auto& s : rep.spans) std::printf("      at %.0f,%.0f,%.0f about %.0f across (%d faces)\n", s.centre.x, s.centre.y, s.centre.z, s.across, s.faces);
+    CHECK(out.IsValid());
+    if (const char* o = std::getenv("DNURBS_PROJECT_OUT"); o && *o)
+        if (FILE* f = std::fopen(o, "w")) {
+            for (int i = 0; i < out.m_V.Count(); ++i) std::fprintf(f, "v %.5f %.5f %.5f\n", out.Vertex(i).x, out.Vertex(i).y, out.Vertex(i).z);
+            for (int i = 0; i < out.m_F.Count(); ++i) std::fprintf(f, "f %d %d %d\n", out.m_F[i].vi[0] + 1, out.m_F[i].vi[1] + 1, out.m_F[i].vi[2] + 1);
+            std::fclose(f);
+        }
+}

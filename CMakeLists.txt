@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Wendong Wang
 # SPDX-License-Identifier: MPL-2.0
 cmake_minimum_required(VERSION 3.24)
-project(DNURBS VERSION 0.5.0 LANGUAGES C CXX)
+project(DNURBS VERSION 0.5.1 LANGUAGES C CXX)
 if(WIN32)
   enable_language(RC)
 endif()

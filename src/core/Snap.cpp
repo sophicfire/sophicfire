@@ -3,6 +3,9 @@
 #include "Snap.h"
 #include "core/CurveGuidesUV.h"
 #include "core/Blocks.h"
+#include "core/Cage.h"
+#include "core/ClippingPlane.h"
+#include "core/Dimension.h"
 
 #include "core/ControlPoints.h"
 #include "core/CurveMath.h"
@@ -391,6 +394,92 @@ SnapResult findSnap(const Document& doc, const Projector& project, const ON_2dPo
                 curves.push_back(lc);
             }
         }
+    // Cages near the cursor (docs/commands/cage_edit.md; the user, 2026-12-27: the cage's frame could not be snapped to):
+    // their twelve edges, and with their control points shown the net drawn between those (its points are Ends; no Mids,
+    // which would lie everywhere, and no crossings within one cage but the edges' own).
+    std::map<const ON_Curve*, ObjectId> cageEdges, cageNets;
+    for (const Object& o : doc.objects()) {
+        const auto* mc = ON_MorphControl::Cast(o.geometry.get());
+        if (!mc || !usable(o)) continue;
+        const bool net = doc.pointsOn(o.id);
+        ON_BoundingBox box = mc->BoundingBox();
+        if (net)
+            for (const ON_3dPoint& q : controlPoints(*mc)) box.Set(q, true);
+        if (!boxNearCursor(box, project, cursor, 2 * settings.tolerance)) continue;
+        for (auto& e : cageEdgeCurves(*mc)) {
+            cageEdges[e.get()] = o.id;
+            curves.push_back(e.get());
+            edges.push_back(std::move(e));
+        }
+        if (!net) continue;
+        for (const auto& line : controlPolygons(*mc)) {
+            ON_Polyline pl;
+            for (const ON_3dPoint& q : line) pl.Append(q);
+            if (pl.Count() < 2) continue;
+            auto n = std::make_unique<ON_PolylineCurve>(pl);
+            cageNets[n.get()] = o.id;
+            curves.push_back(n.get());
+            edges.push_back(std::move(n));
+        }
+    }
+    // Clipping planes near the cursor (docs/commands/clipping_planes.md; the user, 2026-12-27): their rectangle (not the
+    // arrow), a closed polyline: corners, middles of sides, along them, and its centre.
+    for (const Object& o : doc.objects()) {
+        const auto* cp = o.geometry ? asClippingPlane(*o.geometry) : nullptr;
+        if (!cp || !usable(o)) continue;
+        const auto drawn = clippingPlaneLines(*cp);
+        if (drawn.empty()) continue;
+        ON_Polyline frame;
+        for (const ON_3dPoint& q : drawn.front()) frame.Append(q);
+        auto f = std::make_unique<ON_PolylineCurve>(frame);
+        if (!boxNearCursor(f->BoundingBox(), project, cursor, 2 * settings.tolerance)) continue;
+        curves.push_back(f.get());
+        edges.push_back(std::move(f));
+    }
+    // Dimensions, leaders and centre marks near the cursor (docs/commands/dim_linear.md, section 7; the user, 2026-12-28):
+    // the lines as drawn. The dimension line has ends and a middle; the extension lines can be snapped along and crossed,
+    // but their ends give nothing: one lies a small gap off the point measured, where it would be taken for that point.
+    std::set<const ON_Curve*> dimLines, dimPlain;
+    std::vector<std::pair<SnapKind, ON_3dPoint>> dimPoints;
+    auto takeAnnotation = [&](const ON_Geometry& g) {
+        if (ON_Text::Cast(&g) || !isShownDimension(g)) return;
+        const DimDrawing dr = anyDimensionDrawing(g, defaultDimStyle());  // as its lines are drawn (wireCurves)
+        const bool linear = ON_DimLinear::Cast(&g) != nullptr, angular = ON_DimAngular::Cast(&g) != nullptr;
+        const bool ordinate = ON_DimOrdinate::Cast(&g) != nullptr;
+        for (size_t i = 0; i < dr.lines.size(); ++i) {
+            const auto& l = dr.lines[i];
+            if (l.size() < 2) continue;
+            const bool extension = (linear && i < 2) || (angular && i > 0);
+            std::unique_ptr<ON_Curve> c;
+            if (angular && i == 0) {
+                const ON_Arc arc(l.front(), l[l.size() / 2], l.back());
+                if (arc.IsValid()) c = std::make_unique<ON_ArcCurve>(arc);
+            }
+            if (!c) {
+                ON_Polyline pl;
+                for (const ON_3dPoint& q : l) pl.Append(q);
+                c = std::make_unique<ON_PolylineCurve>(pl);
+            }
+            if (!boxNearCursor(c->BoundingBox(), project, cursor, 2 * settings.tolerance)) continue;
+            dimLines.insert(c.get());
+            if (extension || ordinate) dimPlain.insert(c.get());
+            if (ordinate) dimPoints.emplace_back(SnapKind::End, l.back());
+            curves.push_back(c.get());
+            edges.push_back(std::move(c));
+        }
+    };
+    for (const Object& o : doc.objects()) {
+        if (!o.geometry || !usable(o)) continue;
+        if (ON_Annotation::Cast(o.geometry.get())) takeAnnotation(*o.geometry);
+    }
+    auto sameCage = [&](const ON_Curve* a, const ON_Curve* b) {  // one of them a line of the net the other belongs to
+        auto cageOf = [&](const ON_Curve* c) {
+            if (const auto n = cageNets.find(c); n != cageNets.end()) return n->second;
+            const auto e = cageEdges.find(c);
+            return e != cageEdges.end() ? e->second : ObjectId(0);
+        };
+        return (cageNets.count(a) || cageNets.count(b)) && cageOf(a) == cageOf(b);
+    };
     // Work in progress: chains of two or more points become temporary polylines; a lone point
     // can still be snapped to as an End.
     std::vector<std::unique_ptr<ON_PolylineCurve>> temporary;
@@ -439,6 +528,8 @@ SnapResult findSnap(const Document& doc, const Projector& project, const ON_2dPo
     };
     if (on(SnapKind::End))
         for (const ON_3dPoint& p : lonePoints) add(SnapKind::End, p);
+    for (const auto& [k, p] : dimPoints)
+        if (on(k)) add(k, p);
     if (on(SnapKind::Point)) {
         // Control points shown with PointsOn, and point objects (locked ones too).
         for (ObjectId id : doc.objectsWithPointsOn()) {
@@ -582,12 +673,12 @@ SnapResult findSnap(const Document& doc, const Projector& project, const ON_2dPo
         const auto& sg = segs.back();
         if (!sg.empty()) {
             // Lines and polylines: every vertex is an end, every segment has a midpoint (not a guide's).
-            const bool guide = guideCurves.count(c) != 0;
+            const bool guide = guideCurves.count(c) != 0 || dimPlain.count(c) != 0;  // no ends or middles of its own
             if (on(SnapKind::End) && !guide) {
                 add(SnapKind::End, sg.front().from);
                 for (const ON_Line& l : sg) add(SnapKind::End, l.to);
             }
-            if (on(SnapKind::Mid) && !guide)
+            if (on(SnapKind::Mid) && !guide && !cageNets.count(c))
                 for (const ON_Line& l : sg) add(SnapKind::Mid, l.PointAt(0.5));
             if (on(SnapKind::Knot) && !guide)  // card osnap_oneshot: a polyline's knots are its vertices
                 for (size_t k = 0; k + 1 < sg.size(); ++k) add(SnapKind::Knot, sg[k].to);
@@ -659,6 +750,8 @@ SnapResult findSnap(const Document& doc, const Projector& project, const ON_2dPo
                     if (auto p = segmentIntersection(segs[i][a], segs[i][b])) add(SnapKind::Int, *p);
             for (size_t j = i + 1; j < curves.size(); ++j) {
                 if (!nearCursor[j]) continue;
+                if (!cageNets.empty() && sameCage(curves[i], curves[j])) continue;
+                const bool ofDim = dimLines.count(curves[i]) || dimLines.count(curves[j]);  // true crossings only
                 // Exact intersections involving circles and arcs.
                 if (arcs[i] || arcs[j]) {
                     std::vector<ON_3dPoint> pts;
@@ -685,6 +778,7 @@ SnapResult findSnap(const Document& doc, const Projector& project, const ON_2dPo
                             }
                     if (any) continue;
                 }
+                if (ofDim) continue;
                 // A long free-form curve (a dense fitted edge) only round the part under the cursor: crossings anywhere
                 // else are no snap, and the whole of two such curves takes seconds (修正 2026-11-24).
                 const auto pi = pieceNear(*curves[i], nearT[i]), pj = pieceNear(*curves[j], nearT[j]);

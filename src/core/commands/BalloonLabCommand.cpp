@@ -13,6 +13,8 @@
 //   (Cmd+Shift+Z): the lab's undo and redo (a point being drawn is taken back first).
 // - Tween, linear and polar arrays, mirror, duplicate, a sphere, colours, the brush's style on the selected: the panel's
 //   buttons (typed as words).
+// - 2026-12-27 (the user: a balloon's thickness could not be changed while editing it): out of Draw, Radius and Curve
+//   are the selected balloons' (Style was needed after them); one selected gives them its own. In Draw, the next tube's.
 // - Esc: the break tool off, else the tube being drawn dropped, else the selection cleared; with nothing of those, the
 //   lab is left. Its balloons are not lost: they are kept with the document after every change (Document::balloonLab,
 //   saved in the file), and the next BalloonLab goes on with them, however the lab ended (Esc, Leave, another command).
@@ -74,6 +76,10 @@ bool rayThrough(const CommandContext& ctx, const ON_3dPoint& p)
 class BalloonLabCommand : public Command {
 public:
     const char* name() const override { return "BalloonLab"; }
+    ~BalloonLabCommand() override
+    {
+        if (m_doc) m_doc->clearLabHidden();  // left in any way: the objects it stood for are shown again
+    }
 
     Step start(CommandContext& ctx, const std::string& args) override
     {
@@ -82,10 +88,25 @@ public:
         // The balloons kept from before (not converted): the lab goes on with them.
         std::string msg;
         if (!ctx.doc.balloonLab().empty()) {
-            m_scene.load(ctx.doc.balloonLab());
+            m_scene.load(ctx.doc.balloonLab(), ctx.doc);
             const size_t n = m_scene.items().size();
-            msg = "The balloon lab goes on with its " + std::to_string(n) + (n == 1 ? " balloon." : " balloons.");
+            msg = n ? "The balloon lab goes on with its " + std::to_string(n) + (n == 1 ? " balloon." : " balloons.")
+                    : "The balloon lab goes on; Convert removes " + std::to_string(m_scene.pending()) + " converted before.";
             if (!m_scene.items().empty()) m_mode = Mode::Select;
+        }
+        // Balloons selected (converted before, or BalloonTube's): worked on again (修正 2026-12-27).
+        m_doc = &ctx.doc;
+        if (const auto picked = balloonsAmong(ctx.doc, ctx.doc.selected()); !picked.empty()) {
+            std::string why;
+            const auto in = m_scene.takeIn(ctx.doc, picked, false, &why);
+            if (!in.empty()) {
+                ctx.doc.clearSelection();
+                m_mode = in.size() == 1 ? Mode::Edit : Mode::Select;
+                brushFrom(in);
+                msg += (msg.empty() ? "" : " ") + std::to_string(in.size()) + (in.size() == 1 ? " balloon" : " balloons") +
+                       " taken into the lab; Convert changes " + (in.size() == 1 ? "it" : "them") + " in place.";
+            }
+            if (in.size() < picked.size() && !why.empty()) msg += (msg.empty() ? "" : " ") + why;
         }
         m_kept = m_scene.revision();
         std::string w;
@@ -101,7 +122,8 @@ public:
         Preview pv;
         for (const LabBalloon& b : m_scene.items()) {
             if (b.hidden) continue;
-            pv.meshes.push_back({m_scene.mesh(b), b.color == ON_Color::UnsetColor ? kDefault : b.color});
+            const ON_Color own = b.color == ON_Color::UnsetColor ? b.shown : b.color;
+            pv.meshes.push_back({m_scene.mesh(b), own == ON_Color::UnsetColor ? kDefault : own});
             if (!m_scene.isSelected(b.id)) continue;
             PreviewMarks mk;
             mk.color = kPicked;
@@ -143,16 +165,23 @@ public:
         }
         // The break tool: where the cut would be.
         if (m_break && ctx.cursorRay)
-            if (const auto h = m_scene.hit(*ctx.cursorRay))
-                if (const LabBalloon* b = m_scene.find(int(h->id)); b && !b->sphere) {
-                    const BalloonPath& path = m_scene.path(*b);
-                    const double at = path.nearest(h->point);
+            if (const auto h = hit(ctx, *ctx.cursorRay)) {
+                BalloonInfo info;
+                if (h->second) {
+                    if (const Object* o = ctx.doc.find(h->first.id)) info = balloonInfo(*o->geometry).value_or(info);
+                } else if (const LabBalloon* b = m_scene.find(int(h->first.id))) {
+                    info = m_scene.info(*b);
+                }
+                if (!info.sphere && !info.path.empty()) {
+                    const BalloonPath path = balloonPath(info.path, info.closed);
+                    const double at = path.nearest(h->first.point);
                     PreviewMarks cut;
                     cut.color = ON_Color(230, 0, 140);
                     cut.width = 3.2f;
-                    cut.dots = {path.pointAt(at - b->radius), path.pointAt(at + b->radius)};
+                    cut.dots = {path.pointAt(at - info.radius), path.pointAt(at + info.radius)};
                     pv.marks.push_back(std::move(cut));
                 }
+            }
         pv.readout = std::string(modeName()) + (m_break ? " · Break" : "") + " · " + std::to_string(m_scene.visibleCount()) + " balloons";
         return pv;
     }
@@ -179,12 +208,16 @@ private:
         // The balloons kept with the document after every change, so nothing is lost when the lab ends in any way (Esc,
         // another command, closing the window: it is saved with the file). While a drag goes on the window is not told.
         if (m_scene.revision() != m_kept || (m_quietKeep && m_drag == Drag::None)) {
-            ctx.doc.setBalloonLab(m_scene.items().empty() ? std::string() : m_scene.toJson(), m_drag == Drag::None);
+            ctx.doc.setBalloonLab(m_scene.toJson(), m_drag == Drag::None);
             m_quietKeep = m_drag != Drag::None;
             m_kept = m_scene.revision();
         }
+        // The objects it works on again are drawn by the lab meanwhile.
+        const auto taken = st.state == Step::State::Continue ? m_scene.takenObjects(ctx.doc) : std::vector<std::uint64_t>{};
+        ctx.doc.setLabHidden({taken.begin(), taken.end()});
         BalloonSettings& r = balloonSettings();
         r.radius = m_o.radius, r.kind = m_o.kind, r.plane = m_o.plane, r.offset = m_o.offset, r.snap = m_o.snap;
+        r.labSelected = st.state == Step::State::Continue && onSelected() ? int(m_scene.selected().size()) : 0;
         r.snapOffset = m_o.snapOffset, r.closed = m_o.closed, r.nurbs = m_o.nurbs, r.rebuild = m_o.rebuild;
         return st;
     }
@@ -195,8 +228,9 @@ private:
         p.balloonLab = true;
         p.wantsRay = true;
         if (m_confirm) {
-            p.text = "Discard the balloon lab's " + std::to_string(m_scene.items().size()) +
-                     " balloons for good? (Enter: no, keep them)";
+            const int n = m_scene.pending();
+            p.text = "Discard the balloon lab's " + std::to_string(n) + (n == 1 ? " balloon" : " balloons") +
+                     " for good? (Enter: no, keep them)";
             p.options = {{"Yes", ""}, {"No", ""}, {"Convert", ""}};
             return p;
         }
@@ -299,6 +333,22 @@ private:
         if (m != Mode::Draw) m_pts.clear();
     }
 
+    // Whether Radius and Curve are the selected balloons' now (else the next tube's).
+    bool onSelected() const { return m_mode != Mode::Draw && !m_scene.selected().empty(); }
+
+    // After a setting: Radius or Curve on the selected balloons. The same setting again and again (a spin box's arrows)
+    // is one step of the lab's undo.
+    std::string toSelected(const std::string& o)
+    {
+        if (!onSelected() || (o != "Radius" && o != "Curve")) return {};
+        const bool more = m_same.option == o && m_same.revision == m_scene.revision() && m_same.ids == m_scene.selected();
+        const int n = o == "Radius" ? m_scene.radiusSelected(m_o.radius, !more) : m_scene.curveSelected(m_o.kind, !more);
+        if (!n) return {};
+        m_same = {o, m_scene.revision(), m_scene.selected()};
+        const std::string who = n == 1 ? "1 balloon" : std::to_string(n) + " balloons";
+        return o == "Radius" ? "Radius " + num(m_o.radius) + " on " + who + "." : std::string(balloonCurveName(m_o.kind)) + " on " + who + ".";
+    }
+
     ON_Plane drawPlane(const CommandContext& ctx) const
     {
         ON_Plane p = m_o.plane == 1 ? ON_xy_plane : m_o.plane == 3 ? ON_yz_plane : ctx.cplane;
@@ -314,12 +364,55 @@ private:
     {
         if (ctx.cursorRay) {
             if (m_o.snap)
-                if (const auto h = m_scene.hit(*ctx.cursorRay, m_o.snapOffset)) return {h->point, true};
+                if (const auto h = hit(ctx, *ctx.cursorRay, m_o.snapOffset)) return {h->first.point, true};
             double t = 0;
             if (ON_Intersect(*ctx.cursorRay, drawPlane(ctx), &t)) return {ctx.cursorRay->PointAt(t), false};
         }
         if (given.IsValid()) return {given, false};
         return {ON_3dPoint::UnsetPoint, false};
+    }
+
+    // The first balloon the ray meets, the lab's or one of the document's (second: true) that the lab does not hold.
+    std::optional<std::pair<BalloonHit, bool>> hit(const CommandContext& ctx, const ON_Line& ray, double offset = 0) const
+    {
+        const auto own = m_scene.hit(ray, offset);
+        if (m_shapesAt != ctx.doc.changeCount() || !m_shapesRead) {
+            m_shapes.clear();
+            for (const Object& o : ctx.doc.objects())
+                if (o.geometry && ctx.doc.isVisible(o))
+                    if (auto info = balloonInfo(*o.geometry)) m_shapes.push_back({o.id, std::move(*info)});
+            m_shapesAt = ctx.doc.changeCount();
+            m_shapesRead = true;
+        }
+        const auto other = m_shapes.empty() ? std::nullopt : balloonRayHit(m_shapes, ray, offset);
+        if (other && (!own || other->distance < own->distance)) return std::make_pair(*other, true);
+        if (own) return std::make_pair(*own, false);
+        return std::nullopt;
+    }
+
+    // The lab's balloon under the ray: one of the document's is taken in first (a step of the lab's undo). 0: none.
+    int take(CommandContext& ctx, const ON_Line& ray, BalloonHit* at, std::string* why, bool shift = false)
+    {
+        const auto h = hit(ctx, ray);
+        if (!h) return 0;
+        if (at) *at = h->first;
+        if (!h->second) return int(h->first.id);
+        const std::vector<int> before = m_scene.selected();
+        const auto in = m_scene.takeIn(ctx.doc, {h->first.id}, true, why);
+        if (in.empty()) return 0;
+        if (shift) m_scene.select(before);  // the click adds it
+        else brushFrom(in);
+        return in[0];
+    }
+
+    // One balloon selected: the panel's radius and curve are its own, so they are changed from there.
+    void brushFrom(const std::vector<int>& in)
+    {
+        if (in.size() != 1) return;
+        const LabBalloon* b = m_scene.find(in[0]);
+        if (!b) return;
+        m_o.radius = b->radius;
+        if (!b->sphere) m_o.kind = b->kind;
     }
 
     Step handled(CommandContext& ctx, const Input& in)
@@ -352,7 +445,8 @@ private:
             if (in.kind != Input::Kind::Text) return cont(prompt());
             std::string why;
             if (!set(o, in.text, why)) return cont(prompt(), why);
-            return cont(prompt());
+            const std::string msg = toSelected(o);
+            return cont(prompt(), msg);
         }
         if (in.kind == Input::Kind::Enter) {
             if (m_mode == Mode::Draw && !m_pts.empty()) {
@@ -372,7 +466,7 @@ private:
             if (msg == "\x01convert") return convert(ctx);
             if (msg == "\x01leave") return leave();
             if (msg == "\x01discard") {
-                if (m_scene.items().empty()) return {Step::State::Cancelled, {}, "The balloon lab was left; it had no balloons."};
+                if (!m_scene.pending()) return leave();
                 m_pts.clear();
                 m_break = false;
                 m_confirm = true;
@@ -388,7 +482,10 @@ private:
             ctx.cursorRay = keep;
             return cont(prompt(), msg);
         }
-        if (in.kind == Input::Kind::Drag) return cont(prompt(), drag(ctx, in));
+        if (in.kind == Input::Kind::Drag) {
+            const std::string msg = drag(ctx, in);  // first: the prompt shows the clicked balloon's radius
+            return cont(prompt(), msg);
+        }
         return cont(prompt());
     }
 
@@ -445,9 +542,15 @@ private:
                 m_pts.pop_back();
                 return "The last point taken back.";
             }
-            return m_scene.undo() ? "Undone (in the lab)." : "Nothing to undo in the lab.";
+            const bool undone = m_scene.undo();
+            brushFrom(m_scene.selected());
+            return undone ? "Undone (in the lab)." : "Nothing to undo in the lab.";
         }
-        if (is("Redo", key)) return m_scene.redo() ? "Redone (in the lab)." : "Nothing to redo in the lab.";
+        if (is("Redo", key)) {
+            const bool redone = m_scene.redo();
+            brushFrom(m_scene.selected());
+            return redone ? "Redone (in the lab)." : "Nothing to redo in the lab.";
+        }
         if (is("Tween", key)) {
             if (!value.empty())
                 if (const auto n = parseNumber(value)) st.tweenCount = std::clamp(int(std::lround(*n)), 1, 32);
@@ -529,10 +632,10 @@ private:
                     else if (k == "Curve") m_o.kind = BalloonCurve((int(m_o.kind) + 1) % 3);
                     else if (k == "Plane") m_o.plane = (m_o.plane + 1) % 4;
                     else m_pending = k;
-                    return {};
+                    return k == "Curve" ? toSelected(k) : std::string();
                 }
                 if (!set(o, value, why)) return why;
-                return {};
+                return toSelected(o);
             }
         return "Unknown option.";
     }
@@ -558,18 +661,19 @@ private:
     // Esc with nothing else to drop, the panel's Leave: the lab ends, its balloons kept for the next BalloonLab.
     Step leave()
     {
-        if (m_scene.items().empty()) return {Step::State::Cancelled, {}, "The balloon lab was left."};
+        const int n = m_scene.pending();
+        if (!n) return {Step::State::Cancelled, {}, m_scene.items().empty() ? "The balloon lab was left." : "The balloon lab was left; nothing was changed."};
         return {Step::State::Cancelled, {},
-                "The balloon lab was left; its " + std::to_string(m_scene.items().size()) +
-                    (m_scene.items().size() == 1 ? " balloon is" : " balloons are") +
+                "The balloon lab was left; its " + std::to_string(n) + (n == 1 ? " balloon is" : " balloons are") +
                     " kept (BalloonLab goes on with them, saved with the file; Convert makes them objects)."};
     }
 
     Step convert(CommandContext& ctx)
     {
         if (!m_pts.empty()) finishTube();
-        if (m_scene.items().empty()) return {Step::State::Done, {}, "The balloon lab was left; it had no balloons."};
+        if (m_scene.items().empty() && !m_scene.pending()) return {Step::State::Done, {}, "The balloon lab was left; it had no balloons."};
         std::string report;
+        ctx.doc.setLabHidden({});  // shown again, so they can be selected
         const auto ids = m_scene.convert(ctx.doc, m_o.nurbs, &report);
         std::vector<ObjectId> tubes;
         for (auto id : ids)
@@ -585,10 +689,11 @@ private:
     {
         if (m_break) {
             if (!ctx.cursorRay) return "Click on a tube.";
-            const auto h = m_scene.hit(*ctx.cursorRay);
-            if (!h) return "Click on a tube.";
+            BalloonHit h;
             std::string why;
-            return m_scene.breakAt(int(h->id), h->point, &why) ? "Broken (round ends both sides)." : why;
+            const int id = take(ctx, *ctx.cursorRay, &h, &why);
+            if (!id) return why.empty() ? "Click on a tube." : why;
+            return m_scene.breakAt(id, h.point, &why) ? "Broken (round ends both sides)." : why;
         }
         if (m_mode == Mode::Draw) {
             const auto p = drawPoint(ctx, at);
@@ -597,15 +702,17 @@ private:
             ctx.lastPoint = p.first;
             return p.second ? "On a balloon." : "";
         }
-        std::optional<BalloonHit> h;
-        if (ctx.cursorRay) h = m_scene.hit(*ctx.cursorRay);
-        if (!h) {
+        std::string why;
+        const size_t before = m_scene.items().size();
+        const int id = ctx.cursorRay ? take(ctx, *ctx.cursorRay, nullptr, &why, shift) : 0;
+        if (!id) {
             if (!shift) m_scene.select({});
-            return {};
+            return why;
         }
-        if (shift) m_scene.toggle(int(h->id));
-        else m_scene.select({int(h->id)});
-        return {};
+        if (shift) m_scene.toggle(id);
+        else m_scene.select({id});
+        brushFrom(m_scene.selected());
+        return m_scene.items().size() > before ? "Taken into the lab; Convert changes it in place." : "";
     }
 
     // The selected balloons' point nearest the ray, within 10 pixels: (balloon, index; -1 a sphere's centre).
@@ -654,13 +761,14 @@ private:
                     return {};
                 }
             if (m_mode == Mode::Move)
-                if (const auto h = m_scene.hit(ray)) {
-                    if (!m_scene.isSelected(int(h->id))) {
-                        if (shift) m_scene.toggle(int(h->id));
-                        else m_scene.select({int(h->id)});
+                if (BalloonHit h; const int id = take(ctx, ray, &h, nullptr, shift)) {
+                    if (!m_scene.isSelected(id)) {
+                        if (shift) m_scene.toggle(id);
+                        else m_scene.select({id});
+                        brushFrom(m_scene.selected());
                     }
-                    m_plane = ON_Plane(h->point, look);
-                    m_last = h->point;
+                    m_plane = ON_Plane(h.point, look);
+                    m_last = h.point;
                     m_drag = Drag::Move;
                     m_moved = false;
                     return {};
@@ -706,6 +814,11 @@ private:
     }
 
     BalloonLabScene m_scene;
+    Document* m_doc = nullptr;
+    // The document's balloons as shapes for the mouse ray, read again when the document changed.
+    mutable std::vector<BalloonShape> m_shapes;
+    mutable unsigned long m_shapesAt = 0;
+    mutable bool m_shapesRead = false;
     BalloonSettings m_o;
     ON_Plane m_cplane = ON_xy_plane;
     Mode m_mode = Mode::Draw;
@@ -718,6 +831,11 @@ private:
     ON_Plane m_plane;
     ON_3dPoint m_last;
     double m_nudge = 0.1;
+    struct Same {
+        std::string option;
+        int revision = -1;
+        std::vector<int> ids;
+    } m_same;  // the setting last put on the selected
 };
 
 }  // namespace dn

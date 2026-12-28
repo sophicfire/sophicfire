@@ -365,6 +365,9 @@ struct Prompt {
     // Batch 18, balloon card (docs/commands/balloon.md): the window gives the mouse ray (CommandContext::cursorRay) for
     // this point, as it does for sketchInfer, without the inference (BalloonTube's SnapToBalloons, BalloonBreak's pick).
     bool wantsRay = false;
+    // With wantsRay: the ray alone is enough (Dim's line on a wall): over the sky, where it does not meet the construction
+    // plane, the point given is one on the ray.
+    bool rayEnough = false;
     // Points on any curve or surface edge (OrientOnCrv): the preview gets the cursor's point on the one under it, with
     // it in CommandContext::curveUnderCursor (edge index, or -1 for a curve object); a click gives Input::Kind::Edge
     // with the point (a snap's point when one applies). Objects in `notUnderCursor` are passed over.
@@ -558,6 +561,12 @@ struct CommandContext {
     // input, tests). lockHeld: true while Shift is held (the inference shown stays locked).
     std::optional<ON_Line> cursorRay;
     std::function<double(const ON_3dPoint&)> pixelSize;
+    // With cursorRay (Dim, docs/commands/dim_linear.md): the way that viewport looks, and whether the cursor's point is an
+    // object snap's (else it is only where the ray meets the construction plane).
+    std::optional<ON_3dVector> cursorLook;
+    bool cursorSnapped = false;
+    bool cursorLoose = false;     // snapped anywhere along something (Near), not to a point of it
+    bool cursorParallel = false;  // a parallel view: the ray has no start
     std::function<bool()> lockHeld;
     // Sketch tools (docs/commands/sketch_edit_tools.md, sketch_groups_paint.md): the modifier keys held now (HeldKey bits:
     // SketchEraser's Shift and Ctrl, SketchMove's copy, SketchPaint's sample and replace); without it none are.

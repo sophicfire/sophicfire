@@ -2026,6 +2026,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
         <translation>%1 层，楼面 %2 平方米（净高不到 2.2 米的 %3 平方米），%4 个面</translation>
     </message>
     <message>
+        <source>%1 more could not be made: there are gaps there. Try a slightly different spacing.</source>
+        <translation>另有 %1 个没能做出来，那里留有空缺。换一个稍微不同的间距试试。</translation>
+    </message>
+    <message>
         <source>%1 strands stop at faces that are not quads.</source>
         <translation>%1 股在非四边面处中断。</translation>
     </message>
@@ -11738,6 +11742,22 @@ Quit Claude Desktop (Claude &gt; Quit Claude), then press &quot;Quit, Add&quot;.
         <translation>转换</translation>
     </message>
     <message>
+        <source>The selected balloon:</source>
+        <translation>选中的气球：</translation>
+    </message>
+    <message>
+        <source>The %1 selected balloons:</source>
+        <translation>选中的 %1 个气球：</translation>
+    </message>
+    <message>
+        <source>The next tube:</source>
+        <translation>下一根管：</translation>
+    </message>
+    <message>
+        <source>From the centerline to the surface: half the diameter. With balloons selected they change at once</source>
+        <translation>从中线到表面的距离，是直径的一半。选中气球时改了马上生效</translation>
+    </message>
+    <message>
         <source>Convert (Enter)</source>
         <translation>转换（回车）</translation>
     </message>
@@ -14413,6 +14433,14 @@ Quit Claude Desktop (Claude &gt; Quit Claude), then press &quot;Quit, Add&quot;.
     <message>
         <source>Document scene</source>
         <translation>文档里的场景</translation>
+    </message>
+    <message>
+        <source>Remove This Scene</source>
+        <translation>删掉这个场景</translation>
+    </message>
+    <message>
+        <source>Render Window: the scene is taken out of the document; Undo brings it back.</source>
+        <translation>渲染窗口：已从文档里删掉这个场景，撤销可以找回。</translation>
     </message>
     <message>
         <source>Document settings changed (%1 objects scaled).</source>
@@ -18897,6 +18925,14 @@ SHA-256：%2
         <translation>自动播放</translation>
     </message>
     <message>
+        <source>Edit the selected balloon in the lab</source>
+        <translation>在工作台里编辑选中的气球</translation>
+    </message>
+    <message>
+        <source>Edit the %1 selected balloons in the lab</source>
+        <translation>在工作台里编辑选中的 %1 个气球</translation>
+    </message>
+    <message>
         <source>Go on in the balloon lab (%1 balloons kept)</source>
         <translation>继续气球工作台（留着 %1 个气球）</translation>
     </message>
@@ -23010,8 +23046,8 @@ One undo step takes it back.</source>
         <translation>先建一张步骤图：new 名称，或 use 名称。</translation>
     </message>
     <message>
-        <source>Make every balloon of the lab Sophicfire objects: centerlines with their SubD (or NURBS) tubes, with History, colours kept</source>
-        <translation>把工作台里的气球全部变成 Sophicfire 物体：中线和它的 SubD（或 NURBS）管，带 History，颜色保留</translation>
+        <source>Make every balloon of the lab Sophicfire objects: centerlines with their SubD (or NURBS) tubes, with History, colours kept. Balloons converted before are changed in place</source>
+        <translation>把工作台里的气球全部变成 Sophicfire 物体：中线和它的 SubD（或 NURBS）管，带 History，颜色保留。以前转换过的气球在原物体上修改</translation>
     </message>
     <message>
         <source>Make from it</source>
@@ -35174,8 +35210,8 @@ Don&apos;t scale: the numbers stay, the objects are read in the new units.</sour
         <translation>至少选一个物体，再按回车。</translation>
     </message>
     <message>
-        <source>Select balloons in the view (a tube or its centerline), then use a button. Edit a centerline&apos;s points and its tube follows (History).</source>
-        <translation>在视图里选气球（管或它的中心线），再点按钮。改中心线的点，管会跟着变（History）。</translation>
+        <source>Select balloons in the view (a tube or its centerline), then use a button. To edit converted balloons again, select them and press Edit, or click them in the lab; Convert then changes the same objects.</source>
+        <translation>在视图里选气球（管或它的中心线），再点按钮。转换过的气球要再编辑：选中后按“编辑点”，或在工作台里直接点它；再“转换”时修改的还是原来的物体。</translation>
     </message>
     <message>
         <source>Select block instances to give their missing attribute keys (Enter: all instances)</source>
@@ -42402,8 +42438,8 @@ Allow it?</source>
         <translation>场景没有加模型里没有的东西。</translation>
     </message>
     <message>
-        <source>The scene the model is shown in: a built-in one, or the document&apos;s own (written by AI). Kept in the document.</source>
-        <translation>模型所在的场景：内置的，或文档自己的（AI 写的）。存在文档里。</translation>
+        <source>The scene the model is shown in: a built-in one, or one of the document&apos;s own (written by AI, or changed here). All are kept in the document.</source>
+        <translation>模型所在的场景：内置的，或文档自己的（AI 写的，或在这里改过的）。都存在文档里。</translation>
     </message>
     <message>
         <source>The schedule as CSV, or its card as PNG or SVG</source>

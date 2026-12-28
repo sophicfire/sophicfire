@@ -59,6 +59,21 @@ The tube is a SubD with round ends; the centre line is kept too, and changing it
 - `Closed=Yes` closes it into a ring.
 ::
 
+## The balloon lab: change balloons after converting
+
+::step
+`BalloonLab` (the first button of the Balloon tab) is where you make balloons with the mouse: drawing tubes, dragging points, moving, breaking and joining are all light and quick, and only Convert (Enter) makes SubD tubes and centre lines of them.
+
+Converted balloons can go back into it at any time:
+
+- select the balloons and press Edit E in the Balloon panel (or “Edit the selected balloon in the lab” at its top);
+- in the lab already, click one with Select, Edit, Move or Break;
+- to make it thicker or thinner, select it and change Radius (half the diameter) in the panel: it changes at once, and several selected change together;
+- press Enter to convert again. The same objects are changed, with their layers, names and IDs kept; a balloon deleted in the lab is removed from the model then.
+
+If you do not want the changes, choose Discard… and the objects stay as they were. Locked balloons, and ones pushed out of shape by hand, are not taken in.
+::
+
 ## Copies in sets: array, tween, mirror
 
 ::pair
@@ -137,6 +152,7 @@ Every balloon command fits on one line: `BalloonTube` followed by the points of 
 
 ::recap Recap
 - `BalloonTube` clicks points into a tube; clicked on a balloon, it attaches.
+- `BalloonLab` makes balloons with the mouse; select converted ones to put them back in and change them.
 - `BalloonArray`, `BalloonMirror`, `BalloonTween` copy in sets; `BalloonColor` colours.
 - `BalloonBreak` breaks, `BalloonJoin` joins or closes into a ring.
 - `Inflate` blows a closed outline up into a cushion-shaped SubD.

@@ -57,6 +57,22 @@ BalloonPath balloonPath(const std::vector<ON_3dPoint>& polyline, bool closed);
 
 // ---- the tube
 
+// The rings of a round tube along a path, for the tube's SubD and for the lab's drawing alike (so what Convert makes is
+// what was drawn): `step` radii apart measured along the tube's outer side, so there are more where it bends. Each its
+// centre, the way along (t) and a direction across (n), carried along without twisting; a closed path's last ring is not
+// its first again. A centerline that hardly leaves one straight piece, beside the radius, is followed as that piece.
+struct BalloonRing {
+    ON_3dPoint center;
+    ON_3dVector t, n;
+};
+struct BalloonRings {
+    std::vector<BalloonRing> rings;
+    BalloonRing middle;  // half way along
+    double way = 0;      // the length along the outer side: the path's own when straight
+    bool closed = false;
+};
+BalloonRings balloonRings(const BalloonPath& path, double radius, double step);
+
 struct BalloonTubeOptions {
     double radius = 0.18;
     bool capStart = true, capEnd = true;  // round caps (an open tube; a closed one has none)
@@ -146,6 +162,10 @@ struct BalloonAdded {
 };
 BalloonAdded addBalloonTube(Document& doc, const std::vector<ON_3dPoint>& pts, bool closed, BalloonCurve kind,
                             const BalloonTubeOptions& o, int layer = -1, std::string* why = nullptr);
+// A tube that is there made again along `centerline` with these options, in place (its id, layer, name and colour kept):
+// its centerline (its History parent) becomes this one unless null, and History is recorded with the new radius and
+// caps; a tube with no centerline of its own stays without. False with `why` when the tube cannot be made.
+bool replaceBalloonTube(Document& doc, ObjectId tube, const ON_Curve* centerline, const BalloonTubeOptions& o, std::string* why = nullptr);
 // The centerline a tube was made from (its History parent, when it is still there), else 0.
 ObjectId balloonCenterlineOf(const Document& doc, ObjectId tube);
 // The tube made from a centerline (its History child), else 0.
@@ -156,7 +176,8 @@ std::unique_ptr<ON_Curve> balloonCenterlineCurve(const Document& doc, ObjectId t
 // The tube's mark with its centerline's points as the centerline now is (it may have been edited since the tube was
 // marked); a sphere's mark as it is. Unset for anything else.
 std::optional<BalloonInfo> balloonCurrentInfo(const Document& doc, ObjectId balloon);
-// A balloon sphere (a SubD sphere, marked) added; 0 when it could not be made.
+// A balloon sphere (a SubD sphere, marked); null when it could not be made. Added to the document: 0 when not.
+std::unique_ptr<ON_Geometry> balloonSphere(const ON_3dPoint& center, double radius);
 ObjectId addBalloonSphere(Document& doc, const ON_3dPoint& center, double radius, int layer = -1);
 
 // ---- the Balloon panel's edits (docs/commands/balloon.md, 修正 2026-11-17): after the user's DONG BALLOON LAB, each
@@ -202,6 +223,7 @@ struct BalloonSettings {
     int polarAxis = 2;
     int mirrorAxis = 0;    // the mirror plane's normal
     ON_3dPoint center = ON_3dPoint::Origin;  // polar array's and mirror's centre
+    int labSelected = 0;   // the lab's balloons Radius and Curve act on now (0: the next tube's); the lab sets it
 };
 BalloonSettings& balloonSettings();
 // The panel's colour swatches (latex-balloon colours).
@@ -223,13 +245,15 @@ struct DongBalloon {
     BalloonCurve kind = BalloonCurve::CatmullRom;
     ON_Color color = ON_Color::UnsetColor;
     std::string material;
+    std::string source;  // BalloonLab's kept scene: the document's balloon this one is (its object ID), when it is one
 };
 // Reads the JSON the user's tool exports ({"balloons": [...]}, or the list alone). The file's y-up axes turned so its
 // up is DNURBS's z: (x, y, z) -> (x, -z, y). False with `why` when it is not such a file.
-bool readDongBalloons(const std::string& text, std::vector<DongBalloon>& out, std::string& why);
+// `taken`: the kept scene's list of the document's balloons the lab works on (it may have no balloons then).
+bool readDongBalloons(const std::string& text, std::vector<DongBalloon>& out, std::string& why, std::vector<std::string>* taken = nullptr);
 // The other way: a scene in the tool's JSON ({"app", "version", "balloons": [...]}, its y up), which it opens and
 // readDongBalloons reads back as it was (BalloonLab's kept scene, its export).
-std::string writeDongBalloons(const std::vector<DongBalloon>& balloons);
+std::string writeDongBalloons(const std::vector<DongBalloon>& balloons, const std::vector<std::string>& taken = {});
 // Whether a file's text looks like one (Import tells it from other JSON).
 bool looksLikeDongBalloons(const std::string& text);
 // Import of such a file: each tube its centerline and tube, each sphere a SubD sphere, colours kept (the material's

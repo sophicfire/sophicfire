@@ -1060,6 +1060,8 @@ void GlShadedRenderer::draw(const std::vector<Item>& items, const ON_Xform& clip
         std::vector<size_t> list;
         size_t points = 0;
     };
+    // 2026-12-27: up to 5,000 points each (it was 20,000): a chunk is made again whole when an item joins it, in every
+    // view, and a call saved is worth little for a larger mesh, which on its own is one buffer the views share.
     std::vector<Chunk> chunks;
     std::vector<int> chunkOf(order.size(), -1);
     if (instancingOn() && !style.backToFront) {
@@ -1068,7 +1070,7 @@ void GlShadedRenderer::draw(const std::vector<Item>& items, const ON_Xform& clip
             const Item& item = *order[k].first;
             const size_t n = item.mesh->vertices.size();
             if (batchOf[k] != -1 || item.frame || (item.sdf && dn::sdfGpuDisplay() && dn::sdfGpuWorks()) || style.alpha * item.alpha < 1 ||
-                !item.move.IsIdentity() || n > 20000 || item.mesh->normals.size() != n)
+                !item.move.IsIdentity() || n > 5000 || item.mesh->normals.size() != n)
                 continue;
             const auto look = std::make_tuple(item.pattern, item.variant, item.metre);
             auto it = open.find(look);
@@ -1280,6 +1282,21 @@ void GlShadedRenderer::draw(const std::vector<Item>& items, const ON_Xform& clip
     m_program->release();
     // Merged buffers not drawn for a while (their items changed, or went out of every view) let go.
     for (auto it = m_merged.begin(); it != m_merged.end();) it = it->second->used + 120 < m_drawNumber ? m_merged.erase(it) : std::next(it);
+    // 2026-12-27: and before that, the oldest first, once those not drawn in the last few draws come to more than 16 MB
+    // (objects added one after another by a script left every chunk of the last 120 draws on the card).
+    constexpr size_t kIdleBytes = size_t(16) << 20;
+    std::vector<std::pair<std::uint64_t, std::uint64_t>> idle;  // when it was last drawn, its key
+    size_t idleBytes = 0;
+    for (const auto& [key, m] : m_merged)
+        if (m->used + 6 < m_drawNumber) idle.push_back({m->used, key}), idleBytes += m->bytes;
+    if (idleBytes > kIdleBytes) {
+        std::sort(idle.begin(), idle.end());
+        for (const auto& [used, key] : idle) {
+            if (idleBytes <= kIdleBytes) break;
+            idleBytes -= m_merged[key]->bytes;
+            m_merged.erase(key);
+        }
+    }
 }
 
 bool& GlShadedRenderer::instancingOn()
@@ -2123,6 +2140,7 @@ struct FineWire {
     std::vector<const std::vector<ON_3dPoint>*> polylines;
     ON_3dPoint centre = ON_3dPoint::Origin;
     double size = 0;
+    size_t segments = 0;  // 2026-12-27: how many line segments they come to (where the batches are cut)
 };
 std::mutex& batchLock()
 {
@@ -2151,6 +2169,7 @@ const FineWire& fineWire(const std::shared_ptr<const std::vector<dn::WireSamples
             finePolyline(w, tol, poly);
             if (poly.size() >= 2) slot->polylines.push_back(&slot->own.emplace_back(std::move(poly)));
         }
+        for (const auto* line : slot->polylines) slot->segments += line->size() - 1;
         dn::sweepGoneAsItGrows(cache, sweptAt, [](const auto& v) { return !v || v->wire.expired(); });
     }
     return *cache[wire.get()];
@@ -2456,11 +2475,13 @@ void GlWireRenderer::draw(const std::vector<Item>& items, const ON_Xform& clip, 
         m_program->setUniformValue("fadeBelow", 0.f);
         m_program->setUniformValue("fadeFloor", 0.f);
         m_program->setUniformValue("capScale", 1.0f);
+        size_t segments = 0;  // those of the item placed last
         auto placed = [&](const Item& item, ON_3dPoint& centre, double& size) {
             std::lock_guard<std::mutex> lock(batchLock());
             const FineWire& fw = fineWire(item.wire);
             centre = fw.centre;
             size = fw.size;
+            segments = fw.segments;
             if (!item.move.IsIdentity()) {
                 centre.Transform(item.move);
                 const double sx = ON_3dVector(item.move.m_xform[0][0], item.move.m_xform[1][0], item.move.m_xform[2][0]).Length();
@@ -2474,21 +2495,32 @@ void GlWireRenderer::draw(const std::vector<Item>& items, const ON_Xform& clip, 
         ON_3dPoint start;
         double startSize = 0;
         placed(*run[0], start, startSize);
+        // 2026-12-27 (70 balloons from one script took over 2 GB): an item added to a batch makes the whole batch again,
+        // and the ones before it are still held for a few draws, so what a batch holds is bounded by its lines, not only
+        // by its items. An item of many lines ends its batch more often, for what it holds (about 32,000 segments a
+        // batch on average, 1.3 MB); plain lines as before (256 items on average).
+        constexpr size_t kBatchSegments = 32768;
+        size_t held = 0, here = segments;  // in the batch so far; the item at k's
         for (size_t k = 0; k < run.size(); ++k) {
             const std::uint64_t h = itemHash(*run[k]);
             key = mix64(key, h);
-            bool cut = k + 1 == run.size() || (h & 255) == 0 || k + 1 - from >= 4096 || run[k + 1]->clipped != run[from]->clipped;
-            if (!cut) {
+            held += here;
+            const std::uint64_t ends = std::max<std::uint64_t>(1, here / (kBatchSegments / 256));  // times in 256
+            bool cut = k + 1 == run.size() || (h & 255) < ends || held >= 4 * kBatchSegments || k + 1 - from >= 4096 ||
+                       run[k + 1]->clipped != run[from]->clipped;
+            if (k + 1 < run.size()) {
                 ON_3dPoint next;
                 double nextSize = 0;
                 placed(*run[k + 1], next, nextSize);
+                here = segments;
                 // Far, for its size, from where the batch began: a float's step there would show when zoomed in on it.
                 const double reach = 16000 * std::max(std::min(startSize, nextSize), 1e-9);
-                cut = next.DistanceTo(start) > reach;
+                cut = cut || next.DistanceTo(start) > reach;
             }
             if (!cut) continue;
             drawBatch(run, from, k + 1, mix64(key, k + 1 - from), clip, width, height, depth);
             from = k + 1;
+            held = 0;
             key = 0x2545f4914f6cdd1dULL;
             if (from < run.size()) placed(*run[from], start, startSize);
         }

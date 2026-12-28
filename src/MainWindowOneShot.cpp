@@ -102,6 +102,8 @@ bool MainWindow::oneShotClick(ViewportWidget* v, const QPointF& screen, const ON
     std::string message;
     const auto points = m_oneShot.take(r.point, q, message);
     m_runner.setCPlane(v->cplane());
+    ON_3dPoint exact = r.point;
+    cursorView(v, screen, true, exact);  // docs/commands/dim_linear.md, section 7
     oneShotGive(points, message);
     return true;
 }

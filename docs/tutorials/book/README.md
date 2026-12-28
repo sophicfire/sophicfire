@@ -62,7 +62,7 @@ Two books, each in English and Chinese, to read as PDF: [Sophicfire Guide (en)](
 - 23. [Bricks: forms built from bricks that fit](en/sophicfire-bricks.md)
   <br><sub>The Bricks tab · From a form to bricks · Plates and colours · Parts list and building steps</sub>
 - 24. [Balloons: round-ended tubes and inflating](en/sophicfire-balloon.md)
-  <br><sub>The Balloon tab · Drawing a balloon tube · Copies in sets: array, tween, mirror · Breaking and joining · Inflating</sub>
+  <br><sub>The Balloon tab · Drawing a balloon tube · The balloon lab: change balloons after converting · Copies in sets: array, tween, mirror · Breaking and joining · Inflating</sub>
 - 25. [Jewelry: rings, stones and settings](en/sophicfire-jewelry.md)
   <br><sub>The Jewelry tab · Stones: twelve cuts · Settings: prongs, bezel, seat · A ring from its parts · A whole piece in one step · Names and clasps</sub>
 - 26. [Terrain and OSM: the site first, then the building](en/sophicfire-terrain.md)
@@ -198,7 +198,7 @@ Two books, each in English and Chinese, to read as PDF: [Sophicfire Guide (en)](
 - 23. [积木：把形体搭成能拼的砖](zh/sophicfire-bricks.md)
   <br><sub>Bricks 页 · 从形体到积木 · 薄板和颜色 · 零件清单和搭建步骤</sub>
 - 24. [气球：圆头管和充气](zh/sophicfire-balloon.md)
-  <br><sub>Balloon 页 · 画一根气球管 · 成组地复制：阵列、补间、镜像 · 断开和连接 · 充气</sub>
+  <br><sub>Balloon 页 · 画一根气球管 · 气球工作台：转换之后还能再改 · 成组地复制：阵列、补间、镜像 · 断开和连接 · 充气</sub>
 - 25. [Jewelry：戒指、宝石、镶口](zh/sophicfire-jewelry.md)
   <br><sub>首饰页 · 宝石：十二种切工 · 镶口：爪、包镶、切座 · 一枚戒指：手寸、戒臂、一排石 · 一步做整件 · 名字和链扣</sub>
 - 26. [地形和 OSM：先有场地，再放房子](zh/sophicfire-terrain.md)

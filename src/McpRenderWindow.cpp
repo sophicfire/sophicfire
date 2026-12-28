@@ -206,6 +206,7 @@ QJsonObject tool()
                                                                           "Inland: environment scenes, a site round the building (sea and waves, grass, plants, weather); "
                                                                           "get_guide topic=render_window, 'Environment scenes'."}}},
                                       {"code", prop("string", QStringLiteral("open / set_scene: the scene, an ES module whose default export is setup(sf)."))},
+                                      {"own_scene", prop("integer", QStringLiteral("open / set_scene: show one of the document's own scenes again, by its number (get_scene lists them; they are kept when a built-in scene is shown)."))},
                                       {"follow", prop("boolean", QStringLiteral("camera: follow the active viewport (true) or keep the window's own camera (false)."))},
                                       {"view", prop("string", QStringLiteral("camera: show this named view (it stops following); play: start the walk there; show add/update: the stop's named view ('current': the window's camera kept as a new one)."))},
                                       {"path", prop("string", QStringLiteral("save_image (.png) / record (.mp4): the file's whole path; environment: the user's .hdr, .exr or .jpg / .png panorama ('none': no environment image)."))},
@@ -312,8 +313,17 @@ std::optional<QJsonObject> call(const Ask& ask, const QString& name, const QJson
     }
     if (op == u"get_scene") {
         const QString n = r.value(QStringLiteral("name")).toString();
+        QStringList own;
+        for (const auto& v : r.value(QStringLiteral("own_scenes")).toArray()) {
+            const QJsonObject s = v.toObject();
+            const QString from = s.value(QStringLiteral("from")).toString();
+            own << QString::number(s.value(QStringLiteral("number")).toInt()) + (from.isEmpty() ? QString() : QStringLiteral(" (from %1)").arg(from)) +
+                       (s.value(QStringLiteral("shown")).toBool() ? QStringLiteral(" (shown now)") : QString());
+        }
+        const QString kept = own.isEmpty() ? QString()
+                                           : QStringLiteral(" The document's own scenes: %1; op=set_scene own_scene=<number> shows one.").arg(own.join(QStringLiteral(", ")));
         return textResult(QStringLiteral("%1\n\n%2\n\n---- the scene's code ----\n%3")
-                              .arg(n.isEmpty() ? QStringLiteral("The document's own scene (code).") : QStringLiteral("The built-in scene %1 (its code below; write your own from it with set_scene).").arg(n),
+                              .arg((n.isEmpty() ? QStringLiteral("The document's own scene (code).") : QStringLiteral("The built-in scene %1 (its code below; write your own from it with set_scene).").arg(n)) + kept,
                                    QString::fromLatin1(kSfHelp), r.value(QStringLiteral("code")).toString()));
     }
     if (op == u"status") {

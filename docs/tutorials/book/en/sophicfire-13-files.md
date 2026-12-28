@@ -75,7 +75,7 @@ Which format for what:
 - **OBJ**: other modelling programs. A mesh, with groups by object, and a `.mtl` beside it with the colours and the materials' images.
 - **glTF** (`.glb`): renderers, web pages, AR. Meshes with colours, materials and their images, in one file.
 - **USD** (`.usda`, `.usdz`): film and animation pipelines, Apple's AR.
-- **SketchUp** (`.skp`): SketchUp 2017 and later. Flat faces stay whole, curved surfaces become small flat faces with softened edges; blocks become components, layers tags, named views scenes.
+- **SketchUp** (`.skp`): SketchUp 2017 and later. Flat faces stay whole, curved surfaces become small flat faces with softened edges; blocks become components, layers tags, named views scenes; linear dimensions become SketchUp's own, texts and leaders its texts, and radius, angle and other dimensions edges with a text.
 - **3dm**: anything that reads Rhino files. Everything is kept, NURBS exact.
 
 When a `.skp` is opened or imported, its components become blocks, its tags layers and its scenes named views. Its faces are Sketch objects, so you can go on pushing and pulling them; parts with very many faces become meshes. Textured materials keep only their average colour, and dimensions, texts and section planes are left out: the command line says how many. The `.skp` itself is never changed: `Save` writes a `.3dm`, `Export` a new `.skp`.
@@ -84,7 +84,9 @@ STEP and IGES come in with every length converted from the file's unit to the mo
 
 From an IFC file each building element becomes one object, on a layer for its storey and class, with door and window openings already cut and its properties kept as user text. An assembly in the file comes in as a group of objects, and goes out as an assembly again, with the same id.
 
-To make several objects one assembly in the IFC file you export, there are two ways:
+In an IFC file you export, building objects go out as what they are, each in its storey: walls as walls, slabs as slabs, and so with doors, windows, stairs and roofs. So do the pieces of a building made by `BuildingFromMass` or `ArchStyle`, a balcony in the storey it belongs to. A plain object has no class; to give it one, select it and type `SetUserText ifc_class IfcColumn`.
+
+To make several objects one assembly, there are two ways:
 
 - With a block: each block instance is written as an assembly, and each object of the block is one of its parts. However often you place the block, its shapes are in the file only once, which keeps the file small; instances that are scaled or mirrored get shapes of their own, and the command line says how many.
 - Without a block: select the objects and type `SetUserText ifc_assembly "Rack 1"`. Objects with the same name become the parts of an assembly called Rack 1.

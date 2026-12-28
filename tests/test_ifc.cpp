@@ -20,6 +20,7 @@
 #include "core/IfcFile.h"
 #include "core/Measure.h"
 #include "core/arch/ArchObject.h"
+#include "core/arch/MassBuilding.h"
 #include "core/nodes/Json.h"
 #include "testing.h"
 
@@ -705,6 +706,153 @@ TEST(ifc_export_every_kind_of_building_object)
     }
     std::filesystem::remove(path);
 }
+
+// A building made by rule (BuildingFromMass): each piece says which part of the building it is and which storey, and the
+// file says the same: walls, slabs, windows, stairs ... instead of proxies, a balcony in the storey it belongs to though
+// it hangs below that storey's floor.
+TEST(ifc_export_building_from_mass)
+{
+    dn::Document doc;
+    doc.setUnits(ON::LengthUnitSystem::Meters);
+    doc.setAbsoluteTolerance(0.001);
+    const ON_3dPoint corners[8] = {P(0, 0), P(27, 0), P(27, 16), P(0, 16), P(0, 0, 16.2), P(27, 0, 16.2), P(27, 16, 16.2), P(0, 16, 16.2)};
+    const std::unique_ptr<ON_Brep> box(ON_BrepBox(corners));
+    CHECK(box != nullptr);
+    doc.beginUndo("setup");
+    const dn::ObjectId mass = doc.add(*box, 0);
+    dn::arch::massbuilding::Options mo;
+    mo.function = "residential", mo.facade = "windows", mo.structure = "none", mo.storeys = 5;
+    const auto made = dn::arch::massbuilding::make(doc, {mass}, mo);
+    doc.endUndo();
+    if (!made.ok || made.storeys != 5) std::printf("  %d storeys: %s %s\n", made.storeys, made.why.c_str(), made.said.c_str());
+    if (!made.ok || made.storeys != 5) std::printf("  %d storeys: %s %s\n", made.storeys, made.why.c_str(), made.said.c_str());
+    CHECK(made.ok && made.storeys == 5);
+
+    std::vector<dn::ObjectId> pieces;
+    std::map<std::string, int> parts;
+    for (const dn::Object& o : doc.objects())
+        if (const std::string part = userText(o, "building.part"); part != "(none)") pieces.push_back(o.id), ++parts[part];
+    CHECK(parts["balcony"] > 0 && parts["slab"] == 6 && parts["wall"] == 5 && parts["glass"] == 5 && parts["stair"] == 4 && parts["core"] >= 5 && parts["partition"] > 0);
+
+    for (const char* schema : {"IFC4", "IFC2X3"}) {
+        const std::string path = scratch("dnurbs_test_mass_building.ifc");
+        dn::IfcWriteOptions o;
+        o.schema = schema;
+        const dn::IfcExportResult r = exportKept(doc, pieces, path, o);
+        if (!r.ok || !r.differences.empty()) std::printf("  %s\n", r.report.c_str());
+        CHECK(r.ok && r.checked && r.differences.empty() && r.storeys == 5 && r.elements == int(pieces.size()));
+        if (r.classes.count("IfcBuildingElementProxy")) std::printf("  %s\n", r.report.c_str());
+        CHECK(!r.classes.count("IfcBuildingElementProxy"));
+        CHECK(r.classes.count("IfcWall") && r.classes.count("IfcWindow") && r.classes.at("IfcWindow") == 5 && r.classes.count("IfcStair") && r.classes.at("IfcStair") == 4);
+        const std::string text = slurp(path);
+        CHECK(text.find(",.FLOOR.)") != std::string::npos && (text.find(".PARTITIONING.") != std::string::npos) == (std::string(schema) == "IFC4"));
+
+        dn::Document other;
+        other.setUnits(ON::LengthUnitSystem::Meters);
+        std::vector<dn::ObjectId> ids;
+        std::string report;
+        CHECK(dn::importIfc(other, path, ON_Xform::IdentityTransformation, ids, report) && ids.size() >= pieces.size());  // (a storey's windows come in one by one)
+        int wrong = 0;
+        std::set<std::string> balconies;
+        for (dn::ObjectId id : ids) {
+            const dn::Object& ob = *other.find(id);
+            const std::string part = userText(ob, "building.part"), cls = userText(ob, "ifc_class"), kind = userText(ob, "building.kind");
+            const int storey = std::atoi(userText(ob, "building.storey").c_str());
+            wrong += userText(ob, "ifc_storey") != std::to_string(std::min(storey, 4) + 1) + "F";
+            if (part == "balcony") balconies.insert(userText(ob, "ifc_storey"));
+            if (part == "slab" && kind == "floor") CHECK(cls == "IfcSlab");
+            if (part == "balcony") CHECK(cls == "IfcSlab" || cls == "IfcRailing");
+            if (part == "wall" && kind == "wall") CHECK(cls == "IfcWall");
+            if (part == "partition") CHECK(cls == "IfcWall" && userText(ob, "ifc_type") == kind);
+        }
+        CHECK(int(balconies.size()) == parts["balcony"] && !balconies.count("1F") && wrong == 0);
+        std::filesystem::remove(path);
+    }
+
+    // A class or a storey given in user text comes before what the piece says.
+    doc.beginUndo("text");
+    auto us = doc.find(pieces[0])->userStrings;
+    us.push_back({"ifc_class", "IfcFooting"}), us.push_back({"ifc_storey", "3F"});
+    doc.setObjectUserStrings(pieces[0], us);
+    doc.endUndo();
+    const std::string path = scratch("dnurbs_test_mass_building_own.ifc");
+    const dn::IfcExportResult r = exportKept(doc, pieces, path, {});
+    CHECK(r.ok && r.classes.count("IfcFooting") && r.classes.at("IfcFooting") == 1);
+    std::filesystem::remove(path);
+}
+
+// One mesh of two boxes that share an edge, turned inside out (as the members of a frame could be): two closed solids with
+// their faces outward in the file, and the volume read back is the one written.
+TEST(ifc_export_mesh_of_solids_that_touch)
+{
+    dn::Document doc;
+    doc.setUnits(ON::LengthUnitSystem::Meters);
+    ON_Mesh mesh;
+    for (int b = 0; b < 2; ++b) {
+        const double x = b * 2.0, y = b * 2.0;
+        const int at = mesh.m_V.Count();
+        for (int i = 0; i < 8; ++i) mesh.m_V.Append(ON_3fPoint(float(x + (i & 1) * 2), float(y + ((i >> 1) & 1) * 2), float((i >> 2) * 3)));
+        const int f[6][4] = {{0, 1, 3, 2}, {4, 6, 7, 5}, {0, 4, 5, 1}, {2, 3, 7, 6}, {0, 2, 6, 4}, {1, 5, 7, 3}};  // looking inward
+        for (const auto& q : f) mesh.SetQuad(mesh.m_F.Count(), at + q[0], at + q[1], at + q[2], at + q[3]);
+    }
+    const dn::ObjectId id = doc.add(mesh, 0);
+    for (const char* schema : {"IFC4", "IFC2X3"}) {
+        const std::string path = scratch("dnurbs_test_touching.ifc");
+        dn::IfcWriteOptions o;
+        o.schema = schema;
+        const dn::IfcExportResult r = exportKept(doc, {id}, path, o);
+        if (!r.ok || !r.differences.empty()) std::printf("  %s\n", r.report.c_str());
+        CHECK(r.ok && r.checked && r.differences.empty() && r.elements == 1 && near(r.volume, 24));
+        std::filesystem::remove(path);
+    }
+}
+
+// A building in a style (ArchStyle): its pieces carry their part and storey as attributes, and the model has no levels:
+// the file's storeys are the building's, each at its floor.
+namespace {
+void styledBuilding(const char* style)
+{
+    dn::Document doc;
+    doc.setUnits(ON::LengthUnitSystem::Meters);
+    doc.setAbsoluteTolerance(0.001);
+    const ON_3dPoint corners[8] = {P(0, 0), P(24, 0), P(24, 15), P(0, 15), P(0, 0, 14), P(24, 0, 14), P(24, 15, 14), P(0, 15, 14)};
+    const std::unique_ptr<ON_Brep> box(ON_BrepBox(corners));
+    dn::CommandRunner run{doc};
+    doc.setSelection({doc.add(*box, 0)});
+    run.start("ArchStyle", std::string("Style=") + style + " Typology=Keep");
+    CHECK(!run.active());
+    std::vector<dn::ObjectId> pieces;
+    int storeys = 0;
+    for (const dn::Object& o : doc.objects())
+        if (o.name.rfind("Building 1 / ", 0) == 0) pieces.push_back(o.id), storeys = std::max(storeys, std::atoi(o.name.c_str() + 13));
+    CHECK(pieces.size() > 10 && storeys >= 3);
+    const std::string path = scratch("dnurbs_test_styled_building.ifc");
+    const dn::IfcExportResult r = exportKept(doc, pieces, path, {});
+    if (!r.ok || !r.differences.empty()) std::printf("  %s\n", r.report.c_str());
+    CHECK(r.ok && r.checked && r.differences.empty() && r.levels == 0 && r.storeys >= storeys);
+    CHECK(r.classes.count("IfcWall") && r.classes.count("IfcSlab") && r.classes.count("IfcRoof"));
+    dn::Document other;
+    other.setUnits(ON::LengthUnitSystem::Meters);
+    std::vector<dn::ObjectId> ids;
+    std::string report;
+    CHECK(dn::importIfc(other, path, ON_Xform::IdentityTransformation, ids, report));
+    int wrong = 0;
+    for (dn::ObjectId id : ids) {
+        const dn::Object& ob = *other.find(id);  // "Building 1 / 2F / wall"
+        const size_t from = ob.name.find(" / ") + 3;
+        wrong += userText(ob, "ifc_storey") != ob.name.substr(from, ob.name.find(" / ", from) - from);
+    }
+    std::map<std::string, double> at;  // each storey's height, in the file
+    for (dn::ObjectId id : ids) at[userText(*other.find(id), "ifc_storey")] = std::atof(userText(*other.find(id), "ifc_storey_elevation").c_str());
+    for (int i = 2; i <= storeys; ++i) CHECK(at.at(std::to_string(i) + "F") > at.at(std::to_string(i - 1) + "F") + 2);
+    if (at.count("RF")) CHECK(at["RF"] > at.at(std::to_string(storeys) + "F") + 2);
+    if (wrong) std::printf("  %d in another storey\n%s\n", wrong, report.c_str());
+    CHECK(wrong == 0);
+    std::filesystem::remove(path);
+}
+}  // namespace
+TEST(ifc_export_styled_building) { styledBuilding("modernist"); }
+TEST(ifc_export_styled_building_roof_without_slab) { styledBuilding("classical"); }
 
 TEST(ifc_export_plain_objects)
 {

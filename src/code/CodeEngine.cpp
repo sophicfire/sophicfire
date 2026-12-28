@@ -192,7 +192,7 @@ QString familyOf(const ON_Geometry& g)
 
 QJsonObject rowOf(const Document& doc, const Object& o)
 {
-    const QJsonObject d = toQt(objectDetails(doc, o).json());
+    const QJsonObject d = toQt(objectDetails(doc, o, false).json());  // only what the row keeps
     QJsonObject r;
     static const char* const keep[] = {"id",     "kind",  "name",   "layer",  "closed", "valid",    "volume",         "area",
                                        "length", "faces", "edges",  "vertices", "degree", "control_points", "radius", "centre"};

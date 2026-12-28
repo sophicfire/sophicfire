@@ -8150,7 +8150,7 @@
     },
     {
       "name": "PointsOn",
-      "what": "Shows the control points of the selected curves, surfaces, meshes, SubDs or point clouds.",
+      "what": "Shows the control points of the selected curves, surfaces, meshes, SubDs, point clouds, dimensions or leaders.",
       "select_first": true,
       "inputs": [
         "objects (selected, then Enter)"
@@ -8162,7 +8162,7 @@
       "select": "all",
       "example": "PointsOn",
       "makes": "nothing; turns the control points on (display only, the objects themselves are unchanged)",
-      "notes": "With objects selected first it runs at once, then clears the selection so control points can be picked next. Polysurfaces show their faces' points. PointsOff turns them all off again."
+      "notes": "With objects selected first it runs at once, then clears the selection so control points can be picked next. Polysurfaces show their faces' points. A dimension shows the points it measures, the ends of its line and its number: move one and the dimension follows. PointsOff turns them all off again."
     },
     {
       "name": "PointsOff",
@@ -10741,10 +10741,20 @@
         "second dimension point",
         "dimension line location (point), or its distance from the points (number)"
       ],
-      "options": [],
+      "options": [
+        {
+          "name": "Plane",
+          "values": [
+            "Auto",
+            "Flat",
+            "Upright"
+          ],
+          "default": "Auto"
+        }
+      ],
       "example": "Dim 0,0,0 10,0,0 5,3,0",
       "makes": "1 dimension",
-      "notes": "With the default kind, horizontal, vertical or aligned is chosen from where the line is placed; when the prompt offers it, a number puts the line that far from the points. The dimension style sets text height and arrows; the new dimension is left selected. This is the command for a linear dimension: get_scene calls the object it makes DimLinear (describe_command DimLinear comes here)."
+      "notes": "With the default kind, horizontal, vertical or aligned is chosen from where the line is placed; when the prompt offers it, a number puts the line that far from the points. With a level construction plane in a view that does not look straight down (Perspective), points above the ground and points at different heights are dimensioned where they are, in the upright plane through them: 'Dim 0,100,400 600,100,400 300,100,480' stands on a wall at y 100, its line at z 480; a level edge above the ground whose line is pulled aside goes out level at its height; two points on the ground lie flat. Plane=Flat or Plane=Upright (offered with the third point) sets it. The dimension style sets text height and arrows; the new dimension is left selected. This is the command for a linear dimension: get_scene calls the object it makes DimLinear (describe_command DimLinear comes here)."
     },
     {
       "name": "DimRadius",
@@ -13012,10 +13022,20 @@
         "second dimension point",
         "dimension line location (point), or for points one above the other its distance from them (number)"
       ],
-      "options": [],
+      "options": [
+        {
+          "name": "Plane",
+          "values": [
+            "Auto",
+            "Flat",
+            "Upright"
+          ],
+          "default": "Auto"
+        }
+      ],
       "example": "Dimension 0,0,0 10,0,0 5,3,0",
       "makes": "1 dimension",
-      "notes": "The same as Dim. Placing the line above or below the points makes a horizontal dimension, to the left or right a vertical one; DimAligned measures along the slant and DimRotated at a set angle. Points off the construction plane are measured as projected onto it. The new dimension is left selected."
+      "notes": "The same as Dim. Placing the line above or below the points makes a horizontal dimension, to the left or right a vertical one; DimAligned measures along the slant and DimRotated at a set angle. In Top, Front and Right points off the construction plane are measured as projected onto it; in Perspective a width or height above the ground stands upright where the points are (see Dim). The new dimension is left selected."
     },
     {
       "name": "DimAligned",
@@ -13026,7 +13046,17 @@
         "second dimension point",
         "dimension line location (point)"
       ],
-      "options": [],
+      "options": [
+        {
+          "name": "Plane",
+          "values": [
+            "Auto",
+            "Flat",
+            "Upright"
+          ],
+          "default": "Auto"
+        }
+      ],
       "example": "DimAligned 0,0,0 10,5,0 3,6,0",
       "makes": "1 dimension",
       "notes": "The number is the true 3D distance between the two points, whatever the construction plane: 'DimAligned 0,0,0 0,0,40 10,0,20' measures a height of 40 (laid in the plane holding the two points and the third). The third point only sets how far out the dimension line stands. Dimension gives horizontal or vertical instead."
@@ -38126,7 +38156,7 @@
     },
     {
       "name": "BalloonLab",
-      "what": "Balloon modelling session: draws inflated balloon tubes through clicked points one after another (Mode=Draw), then Convert joins them; for balloon-animal and soft tube forms.",
+      "what": "Balloon modelling session: draws inflated balloon tubes through clicked points one after another (Mode=Draw), then Convert makes them SubD tubes with centerlines; for balloon-animal and soft tube forms. Started with converted balloons selected it takes them in to edit, and Convert changes those objects in place; Radius= and Curve= there (out of Mode=Draw) act on the selected balloons at once.",
       "select_first": false,
       "inputs": [
         "points of a tube (clicks or typed points); Enter ends that tube",

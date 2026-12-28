@@ -46,6 +46,126 @@ std::string documentScene(const Document& doc)
     return found && !v.empty() ? v : std::string("Studio");
 }
 
+namespace {
+struct OwnState {
+    int shownId = 0;  // 0: not said (a file from before, or a built-in scene shown)
+    std::string shownFrom;
+    std::vector<OwnScene> kept;
+};
+
+int nextId(const OwnState& s)
+{
+    int top = 0;
+    for (const OwnScene& k : s.kept) top = std::max(top, k.id);
+    return top + 1;
+}
+
+OwnState readOwn(const Document& doc)
+{
+    OwnState s;
+    if (const auto v = json::parse(documentTextValue(doc, kOwnScenesKey)); v && v->isObject()) {
+        if (const json::Value* kept = v->get("kept"); kept && kept->isArray())
+            for (const json::Value& e : kept->items) {
+                OwnScene o{int(e.num("id", 0)), e.str("from"), e.str("code"), false};
+                if (o.id > 0 && !o.code.empty()) s.kept.push_back(std::move(o));
+            }
+        if (const json::Value* shown = v->get("shown"); shown && shown->isObject()) {
+            s.shownId = int(shown->num("id", 0));
+            s.shownFrom = shown->str("from");
+        }
+    }
+    if (!builtinScene(documentScene(doc)).empty()) {
+        s.shownId = 0;
+        s.shownFrom.clear();
+    } else if (s.shownId <= 0) {
+        s.shownId = nextId(s);
+    }
+    return s;
+}
+
+std::string ownText(const OwnState& s)
+{
+    if (s.kept.empty() && s.shownId <= 1 && s.shownFrom.empty()) return {};
+    json::Value root = json::Value::object();
+    if (s.shownId > 0) {
+        json::Value o = json::Value::object();
+        o.set("id", json::Value::number(s.shownId));
+        o.set("from", json::Value::string(s.shownFrom));
+        root.set("shown", std::move(o));
+    }
+    json::Value kept = json::Value::array();
+    for (const OwnScene& k : s.kept) {
+        json::Value o = json::Value::object();
+        o.set("id", json::Value::number(k.id));
+        o.set("from", json::Value::string(k.from));
+        o.set("code", json::Value::string(k.code));
+        kept.push(std::move(o));
+    }
+    root.set("kept", std::move(kept));
+    return json::write(root);
+}
+
+void store(Document& doc, const std::string& value, const OwnState& s, const std::string& step)
+{
+    const bool own = !doc.recording();
+    if (own) doc.beginUndo(step);
+    doc.changeDocumentText(kOwnScenesKey, ownText(s), step);
+    doc.changeDocumentText(kSceneKey, value, step);
+    if (own) doc.endUndo();
+}
+}  // namespace
+
+std::vector<OwnScene> ownScenes(const Document& doc)
+{
+    OwnState s = readOwn(doc);
+    if (s.shownId > 0) s.kept.push_back({s.shownId, s.shownFrom, documentScene(doc), true});
+    std::sort(s.kept.begin(), s.kept.end(), [](const OwnScene& a, const OwnScene& b) { return a.id < b.id; });
+    return s.kept;
+}
+
+bool changeScene(Document& doc, const std::string& value, const std::string& step, const std::string& from)
+{
+    const std::string was = documentScene(doc);
+    if (was == value) return false;
+    OwnState s = readOwn(doc);
+    const bool builtin = !builtinScene(value).empty();
+    OwnScene back;
+    for (size_t i = 0; !builtin && i < s.kept.size(); ++i)
+        if (s.kept[i].code == value) {
+            back = s.kept[i];
+            back.shown = true;
+            s.kept.erase(s.kept.begin() + std::ptrdiff_t(i));
+            break;
+        }
+    const int fresh = std::max(nextId(s), s.shownId + 1);
+    // An environment scene (the site, its plants) and a three.js scene are never each other's next version.
+    const auto environment = [](const std::string& code) { return code.find("renderer = 'environment'") != std::string::npos; };
+    if (s.shownId > 0 && (builtin || back.shown || environment(was) != environment(value))) {
+        s.kept.push_back({s.shownId, s.shownFrom, was, false});
+        s.shownId = 0;
+        s.shownFrom.clear();
+    }
+    if (back.shown) {
+        s.shownId = back.id;
+        s.shownFrom = back.from;
+    } else if (!builtin && s.shownId == 0) {
+        s.shownId = fresh;
+        s.shownFrom = from;
+    }
+    store(doc, value, s, step);
+    return true;
+}
+
+bool removeOwnScene(Document& doc, const std::string& step)
+{
+    OwnState s = readOwn(doc);
+    if (s.shownId == 0) return false;
+    s.shownId = 0;
+    s.shownFrom.clear();
+    store(doc, "Studio", s, step);
+    return true;
+}
+
 std::array<double, 3> pointToPage(const ON_3dPoint& p, double s) { return {p.x * s, p.z * s, -p.y * s}; }
 
 std::array<double, 3> vectorToPage(const ON_3dVector& v)

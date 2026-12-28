@@ -445,3 +445,337 @@ TEST(balloon_lab_hummingbird)
     std::printf("  converted: %d tubes, %d spheres\n", tubes, spheres);
     CHECK(tubes == 39 && spheres == 21);
 }
+
+// ---- 修正 2026-12-27 (the user: "convert 之后就没办法再按 balloon 物体编辑了"): converted balloons worked on again.
+
+namespace {
+
+// The document's look at one balloon: where its tube is against its own mark (0: about its centerline at its radius).
+double tubeError(const dn::Document& doc, dn::ObjectId id)
+{
+    const auto i = dn::balloonCurrentInfo(doc, id);
+    if (!i || i->path.size() < 2) return 1e300;
+    const auto m = dn::cachedMesh(doc.find(id)->geometry);
+    if (!m) return 1e300;
+    const auto path = dn::balloonPath(i->path, i->closed);
+    double worst = 0;
+    for (const auto& v : m->vertices) worst = std::max(worst, std::abs(path.pointAt(path.nearest(v)).DistanceTo(v) / i->radius - 1));
+    return worst;
+}
+
+}  // namespace
+
+TEST(balloon_lab_edits_converted_in_place)
+{
+    Lab l;
+    l.type("Color=2");
+    for (auto p : {P(0, 0), P(5, 0), P(10, 0)}) l.click(p.x, p.y);
+    l.enter();
+    l.type("Convert");
+    CHECK(l.tubes().size() == 1 && l.doc.objects().size() == 2);
+    if (l.tubes().empty()) return;
+    const auto id = l.tubes()[0];
+    const auto line = dn::balloonCenterlineOf(l.doc, id);
+    const ON_UUID uuid = l.doc.find(id)->uuid;
+    // Convert leaves the tube selected: the lab started again edits it at once.
+    CHECK(l.doc.selected() == std::vector<dn::ObjectId>{id});
+    l.run.start("BalloonLab");
+    CHECK(l.mode() == "Edit" && l.shown() == 1);
+    CHECK(!l.doc.isVisible(*l.doc.find(id)) && !l.doc.isVisible(*l.doc.find(line)));  // drawn by the lab, not twice
+    CHECK(l.doc.balloonLab().empty());                                                // nothing changed: nothing to keep
+    l.dragFromTo(5, 0, 5, 3);
+    l.type("Radius=0.8");
+    l.type("ApplyStyle");
+    l.type("Convert");
+    CHECK(!l.run.active() && l.doc.balloonLab().empty());
+    CHECK(l.doc.objects().size() == 2);  // the same two objects
+    const auto* o = l.doc.find(id);
+    CHECK(o && o->uuid == uuid && l.doc.isVisible(*o) && dn::hasHistory(*o));
+    CHECK(o->color == dn::balloonSwatches()[1]);
+    CHECK(dn::balloonCenterlineOf(l.doc, id) == line);
+    const auto i = dn::balloonCurrentInfo(l.doc, id);
+    CHECK(i && std::abs(i->radius - 0.8) < 1e-9 && i->through.size() == 3 && i->through[1].DistanceTo(P(5, 3)) < 1e-6);
+    std::printf("  tube against its centerline %.4f\n", tubeError(l.doc, id));
+    CHECK(tubeError(l.doc, id) < 0.05);
+    CHECK(l.said.find("1 balloon changed in place") != std::string::npos);
+    // One undo step of the document: as it was; redone, the new one.
+    l.doc.undo();
+    const auto u = dn::balloonCurrentInfo(l.doc, id);
+    CHECK(u && std::abs(u->radius - 0.5) < 1e-9 && u->through[1].DistanceTo(P(5, 0)) < 1e-6);
+    CHECK(l.doc.objects().size() == 2);
+    l.doc.redo();
+    const auto r = dn::balloonCurrentInfo(l.doc, id);
+    CHECK(r && std::abs(r->radius - 0.8) < 1e-9);
+    // History goes on with the new radius: the centerline moved, the tube follows it.
+    l.doc.setSelection({line});
+    l.run.start("Move");
+    l.type("0,0,0");
+    l.type("0,0,7");
+    const auto h = dn::balloonCurrentInfo(l.doc, id);
+    CHECK(h && std::abs(h->radius - 0.8) < 1e-9 && std::abs(h->path[0].z - 7) < 1e-6);
+    CHECK(tubeError(l.doc, id) < 0.05);
+}
+
+// In the lab a click takes a converted balloon in, one step of the lab's undo; leaving without a change leaves nothing.
+TEST(balloon_lab_click_takes_in)
+{
+    Lab l;
+    for (double y : {0.0, 5.0, 10.0}) {
+        l.type("Draw");
+        l.click(0, y);
+        l.click(8, y);
+        l.enter();
+    }
+    l.type("Convert");
+    CHECK(l.tubes().size() == 3);
+    l.doc.clearSelection();
+    l.run.start("BalloonLab");
+    CHECK(l.shown() == 0);
+    l.type("Select");
+    l.click(4, 5);
+    CHECK(l.shown() == 1);
+    l.click(4, 10, true);
+    CHECK(l.shown() == 2);
+    l.type("Undo");
+    CHECK(l.shown() == 1);
+    int seen = 0;
+    for (auto t : l.tubes()) seen += l.doc.isVisible(*l.doc.find(t));
+    CHECK(seen == 2);
+    l.type("Undo");
+    CHECK(l.shown() == 0);
+    l.type("Redo");
+    CHECK(l.shown() == 1);
+    l.type("Leave");
+    CHECK(!l.run.active() && l.doc.balloonLab().empty());
+    CHECK(l.doc.labHidden().empty());
+    // Move takes in what it grabs; another command started meanwhile: the change is kept, the object shown as it was.
+    l.run.start("BalloonLab");
+    l.type("Move");
+    l.dragFromTo(8, 5, 8, 6);
+    CHECK(l.shown() == 1 && !l.doc.balloonLab().empty());
+    l.run.start("Line");
+    l.esc();
+    CHECK(l.doc.labHidden().empty());
+    l.run.start("BalloonLab");
+    CHECK(l.shown() == 1 && l.doc.labHidden().size() == 2);
+    l.type("Convert");
+    CHECK(l.tubes().size() == 3 && l.doc.objects().size() == 6);
+    int moved = 0;
+    for (auto t : l.tubes())
+        if (const auto i = dn::balloonCurrentInfo(l.doc, t); i && std::abs(i->through[0].y - 6) < 1e-6) ++moved;
+    CHECK(moved == 1);
+    // Locked balloons are left alone.
+    const auto first = l.tubes()[0];
+    l.doc.setState(first, false, true);
+    l.doc.clearSelection();
+    l.run.start("BalloonLab");
+    l.type("Select");
+    l.click(4, 0);
+    CHECK(l.shown() == 0);
+    l.esc();
+}
+
+// Break, Join, Delete and copies of converted balloons: the objects follow, none left behind or doubled.
+TEST(balloon_lab_converted_break_join_delete)
+{
+    Lab l;
+    for (double y : {0.0, 5.0, 10.0}) {
+        l.type("Draw");
+        l.click(0, y);
+        l.click(6, y);
+        l.click(12, y);
+        l.enter();
+    }
+    l.type("Convert");
+    const auto was = l.tubes();
+    CHECK(was.size() == 3);
+    l.doc.clearSelection();
+    l.run.start("BalloonLab");
+    l.type("Break");
+    l.click(6, 0);  // straight at a document's balloon
+    CHECK(l.shown() == 2);
+    l.type("Break");
+    l.type("Convert");
+    CHECK(l.tubes().size() == 4 && l.doc.objects().size() == 8);
+    CHECK(l.doc.find(was[0]) != nullptr);
+    for (auto t : l.tubes()) CHECK(tubeError(l.doc, t) < 0.05);
+    // The two halves joined again, the middle tube deleted, the last copied.
+    l.doc.clearSelection();
+    l.run.start("BalloonLab");
+    l.type("Select");
+    l.click(2, 0);
+    l.click(10, 0, true);
+    l.type("Join");
+    l.click(6, 5);
+    l.type("Delete");
+    CHECK(!l.doc.balloonLab().empty());
+    l.type("Leave");  // kept, deletion and all
+    CHECK(l.tubes().size() == 4);
+    l.run.start("BalloonLab");
+    l.type("Select");
+    l.click(6, 10);
+    l.type("Duplicate");
+    l.type("Convert");
+    std::printf("%s", l.said.substr(l.said.rfind("Converted")).c_str());
+    CHECK(l.tubes().size() == 3 && l.doc.objects().size() == 6);
+    CHECK(l.doc.find(was[0]) && !l.doc.find(was[1]) && l.doc.find(was[2]));
+    // Only a deletion kept: it still counts.
+    l.doc.setSelection({was[0]});
+    l.run.start("BalloonLab");
+    l.type("Delete");
+    l.type("Leave");
+    CHECK(!l.doc.balloonLab().empty() && l.tubes().size() == 3);
+    l.doc.clearSelection();
+    l.run.start("BalloonLab");
+    l.enter();
+    CHECK(!l.run.active() && l.tubes().size() == 2 && l.doc.balloonLab().empty());
+}
+
+// Spheres and tubes moved, turned or scaled as objects since come in where they are; one squashed by hand does not.
+TEST(balloon_lab_takes_moved_ones)
+{
+    Lab l;
+    l.click(0, 0);
+    l.click(6, 0);
+    l.enter();
+    l.type("Convert");
+    const auto tube = l.tubes()[0];
+    l.doc.setSelection({tube});  // the tube alone, off its centerline
+    l.run.start("Move");
+    l.type("0,0,0");
+    l.type("0,20,0");
+    const auto ball = dn::addBalloonSphere(l.doc, P(1, 2, 3), 0.5);
+    l.doc.setSelection({ball});
+    l.run.start("Move");
+    l.type("0,0,0");
+    l.type("10,0,0");
+    l.doc.setSelection({ball});
+    l.run.start("Scale");
+    l.type("11,2,3");
+    l.type("2");
+    const auto bi = dn::balloonInfo(*l.doc.find(ball)->geometry);
+    CHECK(bi && bi->center.DistanceTo(P(11, 2, 3)) < 1e-6 && std::abs(bi->radius - 1) < 1e-6);
+    l.doc.setSelection({tube, ball});
+    l.run.start("BalloonLab");
+    CHECK(l.shown() == 2 && l.mode() == "Select");
+    l.type("Nudge=Z+");
+    l.type("Convert");
+    const auto ti = dn::balloonCurrentInfo(l.doc, tube);
+    const auto si = dn::balloonInfo(*l.doc.find(ball)->geometry);
+    CHECK(ti && std::abs(ti->through[0].y - 20) < 1e-6 && ti->through[0].z > 1e-6);
+    CHECK(si && si->center.z > 3 + 1e-6 && std::abs(si->radius - 1) < 1e-6);
+    CHECK(tubeError(l.doc, tube) < 0.05);
+    if (si) CHECK(l.doc.find(ball)->geometry->BoundingBox().Center().DistanceTo(si->center) < 1e-3);
+    // Not changed and without a centerline (an imported or copied one, made by an older version): made again all the same.
+    const auto old = l.doc.find(tube)->geometry;
+    l.doc.setSelection({tube});
+    l.run.start("BalloonLab");
+    l.type("Convert");
+    CHECK(l.doc.find(tube)->geometry != old && tubeError(l.doc, tube) < 0.05);
+    // Squashed to a third: no plain sphere any more.
+    auto g = std::unique_ptr<ON_Geometry>(ON_Geometry::Cast(l.doc.find(ball)->geometry->Duplicate()));
+    g->Transform(ON_Xform::ScaleTransformation(ON_Plane(si->center, ON_3dVector::ZAxis), 1, 1, 1.0 / 3));
+    CHECK(l.doc.replace(ball, *g));
+    l.doc.setSelection({ball});
+    l.run.start("BalloonLab");
+    CHECK(l.shown() == 0);
+    CHECK(l.said.find("reshaped by hand") != std::string::npos);
+    l.esc();
+}
+
+// Drawn and converted: the same shape, also with tight bends and points close together (the user's picture).
+TEST(balloon_lab_drawn_is_converted)
+{
+    const std::vector<std::vector<ON_3dPoint>> lines = {
+        {P(0, 0), P(0.3, 0)}, {P(0, 0), P(1.2, 0.1), P(1.4, 1.3)}, {P(0, 0), P(3, 0), P(3, 0.9), P(0, 0.9)}, {P(0, 0), P(4, 3), P(8, 0, 2)}};
+    for (const auto& pts : lines) {
+        const auto c = dn::balloonCenterline(pts, false, dn::BalloonCurve::CatmullRom);
+        CHECK(c != nullptr);
+        dn::BalloonTubeOptions o;
+        o.radius = 0.8;
+        const auto made = dn::balloonTube(*c, o, 0.001);
+        CHECK(made.geometry != nullptr);
+        if (!made.geometry) continue;
+        const auto path = dn::balloonPath(*c);
+        const auto m = dn::cachedMesh(std::shared_ptr<const ON_Geometry>(ON_Geometry::Cast(made.geometry->Duplicate())));
+        const auto drawn = dn::balloonTubeMesh(path, o.radius, true, true);
+        auto furthest = [&](const dn::DisplayMesh& d) {
+            double w = 0;
+            for (const auto& v : d.vertices) w = std::max(w, path.pointAt(path.nearest(v)).DistanceTo(v) / o.radius);
+            return w;
+        };
+        const double a = furthest(*m), b = furthest(*drawn);
+        std::printf("  converted reaches %.3f radius, drawn %.3f\n", a, b);
+        CHECK(a < 1.035 && b < 1.02);
+    }
+}
+
+// 2026-12-27 (the user: a balloon's thickness could not be changed while editing it): Radius and Curve act on the
+// selected balloons at once, without Style; a spin box's steps are one undo; in Draw they are the next tube's.
+TEST(balloon_lab_radius_on_selected)
+{
+    Lab l;
+    auto radii = [&l] {
+        std::vector<double> r;
+        const auto pv = l.run.preview(ON_3dPoint::UnsetPoint);
+        for (const auto& m : pv.meshes) {
+            ON_BoundingBox b;
+            for (const auto& v : m.mesh->vertices) b.Set(v, true);
+            r.push_back(0.5 * (b.m_max.z - b.m_min.z));  // tubes lying flat
+        }
+        return r;
+    };
+    auto near = [](double a, double b) { return std::abs(a - b) < 0.03 * b; };
+    auto option = [&l](const char* name) {
+        for (const auto& o : l.run.prompt().options)
+            if (o.name == name) return o.value;
+        return std::string();
+    };
+    l.click(0, 0), l.click(5, 0), l.click(10, 0);
+    l.enter();  // made, selected, Edit
+    CHECK(l.mode() == "Edit" && dn::balloonSettings().labSelected == 1);
+    for (const char* v : {"Radius=0.6", "Radius=0.7", "Radius=0.8"}) l.type(v);
+    CHECK(radii().size() == 1 && near(radii()[0], 0.8));
+    CHECK(l.said.find("Radius 0.8 on 1 balloon.") != std::string::npos);
+    l.type("Undo");  // the three steps at once, and the panel's radius with them
+    CHECK(near(radii()[0], 0.5) && option("Radius") == "0.5");
+    l.type("Redo");
+    CHECK(near(radii()[0], 0.8) && option("Radius") == "0.8");
+    // Asked for: the value typed next.
+    l.type("Radius");
+    l.type("1");
+    CHECK(near(radii()[0], 1));
+    // In Draw the next tube's: the one made stays.
+    l.type("Draw");
+    CHECK(dn::balloonSettings().labSelected == 0);
+    l.type("Radius=0.3");
+    CHECK(near(radii()[0], 1));
+    l.click(0, 5), l.click(10, 5);
+    l.enter();
+    CHECK(radii().size() == 2 && near(radii()[0], 1) && near(radii()[1], 0.3));
+    // One clicked: its own radius is shown; two selected: both.
+    l.type("Select");
+    l.click(5, 0);
+    CHECK(option("Radius") == "1");
+    l.click(5, 5, true);
+    CHECK(dn::balloonSettings().labSelected == 2);
+    l.type("Radius=0.4");
+    CHECK(near(radii()[0], 0.4) && near(radii()[1], 0.4));
+    CHECK(l.said.find("Radius 0.4 on 2 balloons.") != std::string::npos);
+    l.type("Curve=Chordal");
+    CHECK(l.said.find("Chordal on 2 balloons.") != std::string::npos);
+    l.type("Radius=0");  // not one: nothing changes
+    CHECK(near(radii()[0], 0.4));
+    l.type("Convert");
+    CHECK(l.tubes().size() == 2 && dn::balloonSettings().labSelected == 0);
+    for (auto id : l.tubes()) {
+        const auto i = dn::balloonCurrentInfo(l.doc, id);
+        CHECK(i && std::abs(i->radius - 0.4) < 1e-9 && i->kind == dn::BalloonCurve::Chordal);
+    }
+    // Converted ones, taken in again: changed in place.
+    l.run.start("BalloonLab");
+    l.type("Radius=0.9");
+    l.type("Convert");
+    CHECK(l.tubes().size() == 2);
+    for (auto id : l.tubes()) CHECK(std::abs(dn::balloonCurrentInfo(l.doc, id)->radius - 0.9) < 1e-9);
+}

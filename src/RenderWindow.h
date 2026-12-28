@@ -51,6 +51,7 @@ public:
     struct Hooks {
         std::function<std::optional<dn::render::Camera>()> camera;  // the active viewport's camera (metres, Y up)
         std::function<void(const QString& scene)> setScene;         // the document's scene changed, one undo step
+        std::function<void()> removeScene;                          // the document's own scene shown is taken out, one undo step
         std::function<void(const QString& line)> say;               // a line on the command history
         // Card THREE-TEX: the 3dm's folder (empty: not saved), where relative image paths are found.
         std::function<QString()> docFolder;
@@ -98,6 +99,8 @@ public:
     void chosenFor(const std::vector<std::uint64_t>& ids, std::function<void(const QStringList& chosen)> done);
     // The scene the page runs now: its name (a built-in one) or empty, and its code.
     QString sceneName() const;
+    // What the scene list calls the scene shown: "Night", "Document scene", "Document scene 2 (Coast)".
+    static QString shownSceneLabel(const dn::Document& doc, bool withFrom = true);
     QString sceneCode() const;
     // Loads the document's scene again and waits for it: {"ok", "error": {"text","line","column"}}.
     QJsonObject reloadScene(int waitMs = 15000);

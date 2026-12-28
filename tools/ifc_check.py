@@ -7,7 +7,7 @@ Reads each .ifc in a folder with IfcOpenShell (an open-source IFC library, not p
 environment of its own, `pip install ifcopenshell`) and reports
   - whether the file follows the schema (attribute types, counts, and the schema's own WHERE rules),
   - how many elements of each class it finds, and the assemblies with their parts,
-  - the bodies it builds from the file: how many it could build, their volume and their box.
+  - the bodies it builds from the file: how many it could build, the closed ones' volume and their box.
 Beside a file there may be a .json with what Sophicfire's export said it wrote (the IFC tests write both when
 DNURBS_KEEP_IFC names a folder): the numbers are then compared.
 
@@ -29,6 +29,15 @@ import ifcopenshell.validate
 import numpy
 
 
+def solid(element):
+    """Whether every body of the element is closed. A pane of glass drawn as one surface holds no volume: Sophicfire
+    counts none for it, and a volume worked out from an open surface means nothing."""
+    items = [i for r in element.Representation.Representations for i in r.Items]
+    while any(i.is_a("IfcMappedItem") for i in items):
+        items = [k for i in items for k in (i.MappingSource.MappedRepresentation.Items if i.is_a("IfcMappedItem") else [i])]
+    return all(i.is_a("IfcSolidModel") or (i.is_a("IfcTessellatedFaceSet") and i.Closed) for i in items)
+
+
 def bodies(model):
     """Every body IfcOpenShell builds, in world coordinates and the file's own unit."""
     settings = ifcopenshell.geom.settings()
@@ -42,7 +51,8 @@ def bodies(model):
             verts = numpy.array(shape.geometry.verts, dtype=float).reshape(-1, 3)
             if len(verts):
                 built += 1
-                volume += abs(ifcopenshell.util.shape.get_volume(shape.geometry))
+                if solid(model.by_guid(shape.guid)):
+                    volume += abs(ifcopenshell.util.shape.get_volume(shape.geometry))
                 low = verts.min(axis=0) if low is None else numpy.minimum(low, verts.min(axis=0))
                 high = verts.max(axis=0) if high is None else numpy.maximum(high, verts.max(axis=0))
                 where[shape.guid] = [float(v) for v in verts.min(axis=0)] + [float(v) for v in verts.max(axis=0)]

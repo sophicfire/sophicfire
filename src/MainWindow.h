@@ -525,6 +525,9 @@ private:
     bool sketchEvent(QObject* watched, QEvent* event);
     std::optional<bool> sketchViewAction(const QString& op, double value);
     void sketchCursor(ViewportWidget* vp, const QPointF& screen);
+    // Prompt::wantsRay: the way the viewport looks and whether `p` is a snap's, for the command; and with
+    // Prompt::rayEnough a point on the ray where `p` is none.
+    void cursorView(ViewportWidget* vp, const QPointF& screen, bool snapped, ON_3dPoint& p, bool loose = false);
     void showSketchShortcuts();
     void refreshSoftMarks();
     void updateStrokeTool();
@@ -1061,6 +1064,7 @@ private:
     // shown while a balloon command runs, and kept (BalloonPanel, or a button of it used) until closed.
     bool runBalloonPanelCommand(const QString& name);
     void updateBalloonPanel();
+    void balloonPanelDocChanged();  // the start button follows the selection
     void buildBalloonPanel();
     QWidget* m_balloonPanel = nullptr;
     int m_balloonPanelBefore = 0;
@@ -1322,7 +1326,9 @@ private:
     // view, the model by its own LiveExport) and MCP's render_window tool.
     bool runRenderWindowCommand(const QString& text);  // false: not RenderWindow
     class RenderWindow* showRenderWindow();
-    void setRenderScene(const QString& scene);  // the document's scene (a built-in name or code), one undo step
+    // The document's scene (a built-in name or code; `from`: the built-in scene the code was made from), one undo step.
+    // The document's own scene shown before is kept (core/RenderScene.h, changeScene).
+    void setRenderScene(const QString& scene, const QString& from = {});
     // Card THREE-SHOW: a named view made from the render window's camera (page metres, Y up), one undo step; its name
     // (`name`, or the next free "View NN"), or empty.
     QString addNamedViewFromPage(const QJsonObject& camera, const QString& name = {});

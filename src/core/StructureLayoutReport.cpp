@@ -109,7 +109,7 @@ ON_Mesh memberMesh(const std::vector<Member>& members, const std::vector<Role>& 
         for (int i = 0; i + 1 < n; ++i)
             for (int j = 0; j < k; ++j) {
                 const int a = base + i * k + j, b = base + i * k + (j + 1) % k;
-                m.SetQuad(m.m_F.Count(), a, b, b + k, a + k);
+                m.SetQuad(m.m_F.Count(), a, a + k, b + k, b);  // (the profile runs clockwise seen along the line: faces outward)
             }
         // End caps (a fan; the I section's caps from its middle too, a fair look at that size).
         for (int end = 0; end < 2; ++end) {
@@ -120,8 +120,8 @@ ON_Mesh memberMesh(const std::vector<Member>& members, const std::vector<Role>& 
             m.m_V.Append(ON_3fPoint(mid / double(k)));
             for (int j = 0; j < k; ++j) {
                 const int a = first + j, b = first + (j + 1) % k;
-                if (end == 0) m.SetTriangle(m.m_F.Count(), c, b, a);
-                else m.SetTriangle(m.m_F.Count(), c, a, b);
+                if (end == 0) m.SetTriangle(m.m_F.Count(), c, a, b);
+                else m.SetTriangle(m.m_F.Count(), c, b, a);
             }
         }
     }

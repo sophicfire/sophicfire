@@ -29,7 +29,7 @@ double minAngleOf(const ON_2dPoint& a, const ON_2dPoint& b, const ON_2dPoint& c)
 
 }  // namespace
 
-EvenFlatResult evenFlatRegions(ON_Mesh& m, double minAngle)
+EvenFlatResult evenFlatRegions(ON_Mesh& m, double minAngle, const std::vector<const ON_Mesh*>& before)
 {
     EvenFlatResult res;
     if (m.FaceCount() < 6) return res;
@@ -53,6 +53,27 @@ EvenFlatResult evenFlatRegions(ON_Mesh& m, double minAngle)
         TV.push_back({f.vi[0], f.vi[1], f.vi[2]});
         if (f.IsQuad()) T.push_back({a, c, d}), TV.push_back({f.vi[0], f.vi[2], f.vi[3]});
     }
+    // Points the inputs had already (`before`): a region made of these alone was not cut this time.
+    std::vector<char> fresh(P.size(), before.empty() ? 1 : 0);
+    if (!before.empty()) {
+        std::set<std::array<double, 3>> had;
+        for (const ON_Mesh* b : before) {
+            if (!b) continue;
+            const bool bd = b->HasDoublePrecisionVertices();
+            for (int i = 0; i < b->VertexCount(); ++i) {
+                const ON_3dPoint p = bd ? b->m_dV[i] : ON_3dPoint(b->m_V[i]);
+                had.insert({p.x, p.y, p.z});
+            }
+        }
+        bool any = false;
+        for (const auto& [at, id] : place)
+            if (!had.count(at)) fresh[size_t(id)] = 1, any = true;
+        if (!any) return res;
+    }
+    // How many triangles of the whole mesh use each point (counted once, not once a region).
+    std::vector<int> usesAll(P.size(), 0);
+    for (const auto& tr : T)
+        for (int v : tr) ++usesAll[size_t(v)];
     ON_BoundingBox bb;
     for (const auto& p : P) bb.Set(p, bb.IsValid());
     const double size = std::max(bb.Diagonal().Length(), 1e-12);
@@ -108,6 +129,15 @@ EvenFlatResult evenFlatRegions(ON_Mesh& m, double minAngle)
             keep();
             continue;
         }
+        if (!before.empty()) {
+            bool cut = false;
+            for (int t : tris)
+                for (int v : T[size_t(t)]) cut = cut || fresh[size_t(v)];
+            if (!cut) {
+                keep();
+                continue;
+            }
+        }
         // In the plane's own lengths.
         ON_Plane pl(o, n);
         std::vector<ON_2dPoint> Q;
@@ -159,12 +189,8 @@ EvenFlatResult evenFlatRegions(ON_Mesh& m, double minAngle)
             std::vector<int> usesIn(nOld, 0);
             for (const auto& l : LT)
                 for (int v : l) ++usesIn[size_t(v)];
-            std::unordered_map<int, int> usesAll;
-            for (const auto& tr : T)
-                for (int v : tr)
-                    if (local.count(v)) ++usesAll[v];
             for (size_t k = 0; k < nOld && ok; ++k)
-                if (!onOutline[k] && usesIn[k] != usesAll[rep[k]]) ok = false;
+                if (!onOutline[k] && usesIn[k] != usesAll[size_t(rep[k])]) ok = false;
         }
         if (!ok || fixed.empty()) {
             keep();

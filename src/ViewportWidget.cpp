@@ -5225,7 +5225,7 @@ void ViewportWidget::mouseMoveEvent(QMouseEvent* e)
     // search and the previews it sets in every view cost a big model each move).
     if ((m_rightDown && m_rightDragged) || m_middleDown) return;
     const ON_3dPoint pt = screenToCPlane(e->position());
-    if (pt.IsValid()) emit cursorMoved(this, e->position(), pt);
+    if (pt.IsValid() || (m_skyMoves && m_skyMoves())) emit cursorMoved(this, e->position(), pt);
 }
 
 void ViewportWidget::wheelEvent(QWheelEvent* e)

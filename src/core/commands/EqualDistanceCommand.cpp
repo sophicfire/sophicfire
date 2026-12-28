@@ -678,6 +678,7 @@ private:
         std::string msg = o.output == EqualDistanceOutput::Lines    ? tr("%1 equal-distance lines, %2 apart.", std::to_string(ids.size()), at)
                           : o.output == EqualDistanceOutput::Strips ? tr("%1 strips, %2 apart.", std::to_string(ids.size()), at)
                                                                     : tr("A relief with bands %1 apart.", at);
+        if (ids.size() < made.size()) msg += " " + tr("%1 more could not be made: there are gaps there. Try a slightly different spacing.", std::to_string(made.size() - ids.size()));
         msg += " " + tr("Double-click it to edit it again.");
         return {Step::State::Done, {}, msg};
     }

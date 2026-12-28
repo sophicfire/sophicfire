@@ -6,6 +6,7 @@
 #include <cmath>
 
 #include "core/Document.h"
+#include "core/History.h"
 #include "core/Meshing.h"
 
 namespace dn {
@@ -20,6 +21,98 @@ ON_3dVector unit(ON_3dVector v, const ON_3dVector& fallback)
     return v.Unitize() ? v : fallback;
 }
 
+std::string idText(const ON_UUID& id)
+{
+    char b[64] = {};
+    return ON_UuidToString(id, b) ? b : std::string();
+}
+
+// A new balloon after another: its layers and look, but not the object that one is.
+LabBalloon after(const LabBalloon& b)
+{
+    LabBalloon n = b;
+    n.source = ON_nil_uuid;
+    return n;
+}
+
+// The document's balloon as the lab holds one; nothing with `why` when it is no balloon (any more).
+std::optional<LabBalloon> readBalloon(const Document& doc, ObjectId id, std::string* why)
+{
+    const Object* o = doc.find(id);
+    const auto info = balloonCurrentInfo(doc, id);
+    if (!o || !info) {
+        if (why) *why = "Not a balloon.";
+        return std::nullopt;
+    }
+    LabBalloon b;
+    b.sphere = info->sphere;
+    b.points = info->sphere ? std::vector<ON_3dPoint>{} : info->through;
+    b.closed = info->closed;
+    b.kind = info->kind;
+    b.capStart = info->capStart;
+    b.capEnd = info->capEnd;
+    b.center = info->center;
+    b.radius = info->radius;
+    b.color = o->color;
+    b.shown = doc.displayColor(*o);
+    b.layer = b.curveLayer = o->layer;
+    ON_wString m;
+    if (o->geometry->GetUserString(L"DNURBS.Balloon.Material", m)) {
+        const ON_String u(m);
+        b.material = static_cast<const char*>(u);
+    }
+    b.source = o->uuid;
+    if (b.sphere) {
+        // Still round and where its mark says (not squashed or sculpted since).
+        double off = 0;
+        if (const ON_SubD* s = ON_SubD::Cast(o->geometry.get())) {
+            auto it = s->VertexIterator();
+            for (const ON_SubDVertex* v = it.FirstVertex(); v; v = it.NextVertex())
+                off = std::max(off, std::abs(v->SurfacePoint().DistanceTo(b.center) - b.radius));
+        }
+        if (off > 0.1 * b.radius) {
+            if (why) *why = "This balloon was reshaped by hand; it is no longer a plain sphere.";
+            return std::nullopt;
+        }
+        return b;
+    }
+    if (b.points.size() < (b.closed ? 3u : 2u)) {
+        if (why) *why = "This tube's points could not be read.";
+        return std::nullopt;
+    }
+    if (const ObjectId c = balloonCenterlineOf(doc, id)) b.curveLayer = doc.find(c)->layer;
+    else {
+        // Away from its centerline the tube may have been edited by hand: it must still be about its own mark.
+        ON_BoundingBox want;
+        for (const ON_3dPoint& p : info->path) want.Set(p, want.IsValid());
+        const ON_3dVector r(b.radius, b.radius, b.radius);
+        const ON_BoundingBox box = o->geometry->BoundingBox();
+        ON_3dVector low = want.m_min - r - box.m_min, high = box.m_max - want.m_max - r;
+        // The caps end square across at a slant, so the tube may be a little inside the box; never far outside.
+        const double out = std::max({low.x, low.y, low.z, high.x, high.y, high.z});
+        const double in = std::min({low.x, low.y, low.z, high.x, high.y, high.z});
+        if (out > 0.4 * b.radius || in < -0.4 * b.radius) {
+            if (why) *why = "This balloon was reshaped by hand; it is no longer a plain tube.";
+            return std::nullopt;
+        }
+    }
+    return b;
+}
+
+bool same(const ON_3dPoint& a, const ON_3dPoint& b) { return a.DistanceTo(b) <= 1e-7 * (1 + a.MaximumCoordinate()); }
+bool same(const LabBalloon& a, const LabBalloon& b)
+{
+    if (a.sphere != b.sphere || a.hidden != b.hidden || a.color != b.color || a.material != b.material ||
+        std::abs(a.radius - b.radius) > 1e-7 * a.radius)
+        return false;
+    if (a.sphere) return same(a.center, b.center);
+    if (a.closed != b.closed || a.kind != b.kind || a.capStart != b.capStart || a.capEnd != b.capEnd || a.points.size() != b.points.size())
+        return false;
+    for (size_t i = 0; i < a.points.size(); ++i)
+        if (!same(a.points[i], b.points[i])) return false;
+    return true;
+}
+
 }  // namespace
 
 // ---------------------------------------------------------------- meshes
@@ -31,58 +124,14 @@ std::shared_ptr<DisplayMesh> balloonTubeMesh(const BalloonPath& path, double r, 
     if (path.pts.size() < 2 || !(L > 0) || !(r > 0)) return m;
     sides = std::max(6, sides);
     const bool closed = path.closed;
-    const int rings = std::clamp(int(std::ceil(L / (0.45 * r))) + 1, 3, 800);
-    const int n = closed ? rings - 1 : rings;  // a closed one's last ring is its first
-    std::vector<ON_3dPoint> P(static_cast<size_t>(n));
-    std::vector<ON_3dVector> T(static_cast<size_t>(n)), N(static_cast<size_t>(n));
-    for (int i = 0; i < n; ++i) {
-        const double s = L * i / (rings - 1);
-        P[size_t(i)] = path.pointAt(s);
-        T[size_t(i)] = unit(path.tangentAt(s), ON_3dVector::ZAxis);
-    }
-    // Rotation-minimising frames (double reflection).
-    ON_3dVector n0;
-    n0.PerpendicularTo(T[0]);
-    N[0] = unit(n0, ON_3dVector::XAxis);
-    for (int i = 0; i + 1 < n; ++i) {
-        const ON_3dVector v1 = P[size_t(i + 1)] - P[size_t(i)];
-        const double c1 = v1 * v1;
-        if (c1 < 1e-30) {
-            N[size_t(i + 1)] = N[size_t(i)];
-            continue;
-        }
-        const ON_3dVector rL = N[size_t(i)] - (2 / c1) * (v1 * N[size_t(i)]) * v1;
-        const ON_3dVector tL = T[size_t(i)] - (2 / c1) * (v1 * T[size_t(i)]) * v1;
-        const ON_3dVector v2 = T[size_t(i + 1)] - tL;
-        const double c2 = v2 * v2;
-        ON_3dVector ni = c2 < 1e-30 ? rL : rL - (2 / c2) * (v2 * rL) * v2;
-        ni = ni - (ni * T[size_t(i + 1)]) * T[size_t(i + 1)];
-        N[size_t(i + 1)] = unit(ni, N[size_t(i)]);
-    }
-    // A closed one: the frames' twist round the loop spread evenly, so the seam meets.
-    std::vector<double> twist(size_t(n), 0.0);
-    if (closed && n > 2) {
-        ON_3dVector last = N[size_t(n - 1)];
-        // Carried one more step to the first point.
-        const ON_3dVector v1 = P[0] - P[size_t(n - 1)];
-        const double c1 = v1 * v1;
-        if (c1 > 1e-30) {
-            const ON_3dVector rL = last - (2 / c1) * (v1 * last) * v1;
-            const ON_3dVector tL = T[size_t(n - 1)] - (2 / c1) * (v1 * T[size_t(n - 1)]) * v1;
-            const ON_3dVector v2 = T[0] - tL;
-            const double c2 = v2 * v2;
-            last = c2 < 1e-30 ? rL : rL - (2 / c2) * (v2 * rL) * v2;
-        }
-        last = unit(last - (last * T[0]) * T[0], N[0]);
-        const ON_3dVector b0 = ON_CrossProduct(T[0], N[0]);
-        const double angle = std::atan2(last * b0, last * N[0]);  // where the carried frame ends, from the first's
-        for (int i = 0; i < n; ++i) twist[size_t(i)] = -angle * i / n;
-    }
-    auto ring = [&](const ON_3dPoint& c, const ON_3dVector& t, const ON_3dVector& nn, double rad, double tw) {
+    const BalloonRings along = balloonRings(path, r, 0.45);
+    const int n = int(along.rings.size());
+    if (n < 2) return m;
+    auto ring = [&](const ON_3dPoint& c, const ON_3dVector& t, const ON_3dVector& nn, double rad) {
         const ON_3dVector b = ON_CrossProduct(t, nn);
         const int start = int(m->vertices.size());
         for (int k = 0; k < sides; ++k) {
-            const double a = 2 * kPi * k / sides + tw;
+            const double a = 2 * kPi * k / sides;
             const ON_3dVector d = std::cos(a) * nn + std::sin(a) * b;
             m->vertices.push_back(c + rad * d);
             m->normals.push_back(d);
@@ -90,7 +139,7 @@ std::shared_ptr<DisplayMesh> balloonTubeMesh(const BalloonPath& path, double r, 
         return start;
     };
     std::vector<int> starts;
-    for (int i = 0; i < n; ++i) starts.push_back(ring(P[size_t(i)], T[size_t(i)], N[size_t(i)], r, twist[size_t(i)]));
+    for (const BalloonRing& g : along.rings) starts.push_back(ring(g.center, g.t, g.n, r));
     auto band = [&](int a, int b) {  // ring a to ring b (b further along)
         for (int k = 0; k < sides; ++k) {
             const int k1 = (k + 1) % sides;
@@ -102,15 +151,14 @@ std::shared_ptr<DisplayMesh> balloonTubeMesh(const BalloonPath& path, double r, 
     // Round caps: rings up a half sphere and a pole.
     auto cap = [&](int end) {
         const bool atStart = end == 0;
-        const ON_3dPoint c = P[size_t(end)];
-        const ON_3dVector t = atStart ? -T[0] : T[size_t(n - 1)];
-        const ON_3dVector nn = N[size_t(end)];
-        const double tw = twist[size_t(end)];
+        const BalloonRing& g = along.rings[size_t(end)];
+        const ON_3dPoint c = g.center;
+        const ON_3dVector t = atStart ? -g.t : g.t;
         constexpr int kLat = 5;
         int prev = starts[size_t(end)];
         for (int j = 1; j < kLat; ++j) {
             const double phi = 0.5 * kPi * j / kLat;
-            const int cur = ring(c + r * std::sin(phi) * t, atStart ? T[0] : T[size_t(n - 1)], nn, r * std::cos(phi), tw);
+            const int cur = ring(c + r * std::sin(phi) * t, g.t, g.n, r * std::cos(phi));
             // Normals of the cap's rings point out of the sphere, not across the tube.
             for (int k = 0; k < sides; ++k) {
                 const ON_3dVector d = m->vertices[size_t(cur + k)] - c;
@@ -228,7 +276,7 @@ std::vector<int> BalloonLabScene::selectedTubes() const
 
 void BalloonLabScene::record()
 {
-    m_undo.push_back({m_items, m_selected});
+    m_undo.push_back({m_items, m_selected, m_taken});
     if (m_undo.size() > kUndoLimit) m_undo.erase(m_undo.begin());
     m_redo.clear();
 }
@@ -236,7 +284,8 @@ void BalloonLabScene::record()
 bool BalloonLabScene::undo()
 {
     if (m_undo.empty()) return false;
-    m_redo.push_back({m_items, m_selected});
+    m_redo.push_back({m_items, m_selected, m_taken});
+    m_taken = m_undo.back().taken;
     m_items = std::move(m_undo.back().items);
     m_selected = std::move(m_undo.back().selected);
     m_undo.pop_back();
@@ -247,7 +296,8 @@ bool BalloonLabScene::undo()
 bool BalloonLabScene::redo()
 {
     if (m_redo.empty()) return false;
-    m_undo.push_back({m_items, m_selected});
+    m_undo.push_back({m_items, m_selected, m_taken});
+    m_taken = m_redo.back().taken;
     m_items = std::move(m_redo.back().items);
     m_selected = std::move(m_redo.back().selected);
     m_redo.pop_back();
@@ -349,7 +399,7 @@ bool BalloonLabScene::breakAt(int id, const ON_3dPoint& near, std::string* why)
     remove(id);
     std::vector<int> made;
     for (size_t k = 0; k < pieces.size(); ++k) {
-        LabBalloon n = old;
+        LabBalloon n = k == 0 ? old : after(old);  // the first piece stays the object the tube was
         n.points = pieces[k];
         n.closed = false;
         // The cut ends round; the old ends as they were.
@@ -419,6 +469,7 @@ int BalloonLabScene::tweenSelected(int count, std::string* why)
         rows = balloonTweenPoints(*ca, *cb, a.closed, count);
         if (int(rows.size()) != count) return fail("The tubes could not be blended.");
     }
+    auto seen = [](const LabBalloon& x) { return x.color == ON_Color::UnsetColor ? x.shown : x.color; };
     auto blend = [](const ON_Color& p, const ON_Color& q, double t) {
         if (p == ON_Color::UnsetColor) return q;
         if (q == ON_Color::UnsetColor) return p;
@@ -429,9 +480,9 @@ int BalloonLabScene::tweenSelected(int count, std::string* why)
     std::vector<int> made;
     for (int k = 1; k <= count; ++k) {
         const double t = double(k) / (count + 1);
-        LabBalloon n = t <= 0.5 ? a : b;
+        LabBalloon n = after(t <= 0.5 ? a : b);
         n.radius = (1 - t) * a.radius + t * b.radius;
-        n.color = blend(a.color, b.color, t);
+        n.color = blend(seen(a), seen(b), t);
         n.hidden = false;
         if (n.sphere) n.center = (1 - t) * a.center + t * b.center;
         else {
@@ -454,7 +505,7 @@ int BalloonLabScene::copySelected(const std::vector<ON_Xform>& moves)
     std::vector<int> made;
     for (const ON_Xform& x : moves)
         for (int id : from) {
-            LabBalloon n = *find(id);
+            LabBalloon n = after(*find(id));
             n.hidden = false;
             if (n.sphere) n.center = x * n.center;
             for (ON_3dPoint& p : n.points) p = x * p;
@@ -577,6 +628,37 @@ int BalloonLabScene::styleSelected(double radius, const ON_Color& c)
     return int(m_selected.size());
 }
 
+int BalloonLabScene::radiusSelected(double radius, bool recorded)
+{
+    if (!(radius > 0)) return 0;
+    std::vector<int> ids;
+    for (int id : m_selected)
+        if (find(id)->radius != radius) ids.push_back(id);
+    if (ids.empty()) return 0;
+    if (recorded) record();
+    for (int id : ids) {
+        LabBalloon b = *find(id);
+        b.radius = radius;
+        replace(b);
+    }
+    return int(ids.size());
+}
+
+int BalloonLabScene::curveSelected(BalloonCurve kind, bool recorded)
+{
+    std::vector<int> ids;
+    for (int id : m_selected)
+        if (!find(id)->sphere && find(id)->kind != kind) ids.push_back(id);
+    if (ids.empty()) return 0;
+    if (recorded) record();
+    for (int id : ids) {
+        LabBalloon b = *find(id);
+        b.kind = kind;
+        replace(b);
+    }
+    return int(ids.size());
+}
+
 int BalloonLabScene::addSphere(const ON_3dPoint& center, double radius, const ON_Color& c)
 {
     if (!center.IsValid() || !(radius > 0)) return 0;
@@ -600,6 +682,14 @@ int BalloonLabScene::importJson(const std::string& text, std::string* why)
         return 0;
     }
     record();
+    for (DongBalloon& d : in) d.source.clear();
+    const std::vector<int> made = addRead(in);
+    select({});
+    return int(made.size());
+}
+
+std::vector<int> BalloonLabScene::addRead(const std::vector<DongBalloon>& in)
+{
     std::vector<int> made;
     for (const DongBalloon& d : in) {
         LabBalloon b;
@@ -614,11 +704,11 @@ int BalloonLabScene::importJson(const std::string& text, std::string* why)
         b.color = d.color;
         b.material = d.material;
         b.hidden = d.hidden;
+        if (!d.source.empty()) b.source = ON_UuidFromString(d.source.c_str());
         if (!b.sphere && b.points.size() < (b.closed ? 3u : 2u)) continue;
         made.push_back(add(std::move(b)));
     }
-    select({});
-    return int(made.size());
+    return made;
 }
 
 // ---------------------------------------------------------------- kept, exported
@@ -626,7 +716,10 @@ int BalloonLabScene::importJson(const std::string& text, std::string* why)
 std::string BalloonLabScene::toJson() const
 {
     std::vector<DongBalloon> out;
+    std::vector<std::string> taken;
     for (const LabBalloon& b : m_items) {
+        const bool known = !ON_UuidIsNil(b.source);
+        if (known && unchanged(b)) continue;
         DongBalloon d;
         d.sphere = b.sphere;
         d.points = b.points;
@@ -636,32 +729,115 @@ std::string BalloonLabScene::toJson() const
         d.kind = b.kind;
         d.capStart = b.capStart;
         d.capEnd = b.capEnd;
-        d.color = b.color;
+        d.color = b.color == ON_Color::UnsetColor && !known ? b.shown : b.color;
         d.material = b.material;
         d.hidden = b.hidden;
+        if (known) {
+            d.source = idText(b.source);
+            taken.push_back(d.source);
+        }
         out.push_back(std::move(d));
     }
-    return writeDongBalloons(out);
+    for (const LabBalloon* b : gone()) taken.push_back(idText(b->source));
+    return out.empty() && taken.empty() ? std::string() : writeDongBalloons(out, taken);
 }
 
 void BalloonLabScene::clear()
 {
     m_items.clear();
     m_selected.clear();
+    m_taken = std::make_shared<Taken>();
     m_undo.clear();
     m_redo.clear();
     m_cache.clear();
     ++m_revision;
 }
 
-bool BalloonLabScene::load(const std::string& json, std::string* why)
+bool BalloonLabScene::load(const std::string& json, const Document& doc, std::string* why)
 {
     clear();
     if (json.empty()) return true;
-    const int n = importJson(json, why);
-    m_undo.clear();
-    m_redo.clear();
-    return n > 0;
+    std::vector<DongBalloon> in;
+    std::vector<std::string> ids;
+    std::string w;
+    if (!readDongBalloons(json, in, w, &ids)) {
+        if (why) *why = w;
+        return false;
+    }
+    addRead(in);
+    select({});
+    // The objects these are, as they are now; one that is gone meanwhile: its balloon is a new one.
+    auto taken = std::make_shared<Taken>();
+    for (const std::string& t : ids) {
+        const Object* o = doc.findUuid(ON_UuidFromString(t.c_str()));
+        if (auto b = o ? readBalloon(doc, o->id, nullptr) : std::nullopt) taken->push_back(std::move(*b));
+    }
+    for (LabBalloon& b : m_items) {
+        if (ON_UuidIsNil(b.source)) continue;
+        const auto it = std::find_if(taken->begin(), taken->end(), [&](const LabBalloon& t) { return t.source == b.source; });
+        if (it == taken->end()) b.source = ON_nil_uuid;
+        else b.shown = it->shown, b.layer = it->layer, b.curveLayer = it->curveLayer;
+    }
+    m_taken = std::move(taken);
+    return true;
+}
+
+// ---------------------------------------------------------------- the document's balloons again
+
+bool BalloonLabScene::unchanged(const LabBalloon& b) const
+{
+    return std::any_of(m_taken->begin(), m_taken->end(), [&](const LabBalloon& t) { return t.source == b.source && same(t, b); });
+}
+
+std::vector<const LabBalloon*> BalloonLabScene::gone() const
+{
+    std::vector<const LabBalloon*> out;
+    for (const LabBalloon& t : *m_taken)
+        if (std::none_of(m_items.begin(), m_items.end(), [&](const LabBalloon& b) { return b.source == t.source; })) out.push_back(&t);
+    return out;
+}
+
+int BalloonLabScene::pending() const
+{
+    return int(gone().size()) + int(std::count_if(m_items.begin(), m_items.end(), [&](const LabBalloon& b) {
+               return ON_UuidIsNil(b.source) || !unchanged(b);
+           }));
+}
+
+std::vector<int> BalloonLabScene::takeIn(const Document& doc, const std::vector<std::uint64_t>& objects, bool rec, std::string* why)
+{
+    std::vector<int> ids;
+    auto taken = std::make_shared<Taken>(*m_taken);
+    std::vector<LabBalloon> read;
+    for (const ObjectId o : balloonsAmong(doc, objects)) {
+        const Object* ob = doc.find(o);
+        if (ob->locked) {
+            if (why) *why = "This balloon is locked.";
+            continue;
+        }
+        if (std::any_of(taken->begin(), taken->end(), [&](const LabBalloon& t) { return t.source == ob->uuid; })) continue;  // here already
+        if (auto b = readBalloon(doc, o, why)) {
+            taken->push_back(*b);
+            read.push_back(std::move(*b));
+        }
+    }
+    if (read.empty()) return ids;
+    if (rec) record();
+    m_taken = std::move(taken);
+    for (LabBalloon& b : read) ids.push_back(add(std::move(b)));
+    select(ids);
+    return ids;
+}
+
+std::vector<std::uint64_t> BalloonLabScene::takenObjects(const Document& doc) const
+{
+    std::vector<std::uint64_t> out;
+    for (const LabBalloon& t : *m_taken)
+        if (const Object* o = doc.findUuid(t.source)) {
+            out.push_back(o->id);
+            if (const ObjectId c = balloonCenterlineOf(doc, o->id)) out.push_back(c);
+        }
+    return out;
 }
 
 // ---------------------------------------------------------------- Convert
@@ -669,27 +845,58 @@ bool BalloonLabScene::load(const std::string& json, std::string* why)
 std::vector<std::uint64_t> BalloonLabScene::convert(Document& doc, bool nurbs, std::string* report) const
 {
     std::vector<std::uint64_t> ids;
-    int tubes = 0, spheres = 0, failed = 0;
+    int tubes = 0, spheres = 0, failed = 0, changedCount = 0, removed = 0;
+    // Taken in and deleted here, or joined to another: gone from the document too, with its centerline.
+    for (const LabBalloon* t : gone())
+        if (const Object* o = doc.findUuid(t->source)) {
+            const ObjectId tube = o->id, line = balloonCenterlineOf(doc, tube);
+            doc.remove(tube);
+            if (line && childrenOf(doc, {line}).empty()) doc.remove(line);
+            ++removed;
+        }
     for (const LabBalloon& b : m_items) {
         std::vector<ObjectId> made;
-        if (b.sphere) {
-            const ObjectId id = addBalloonSphere(doc, b.center, b.radius);
+        BalloonTubeOptions o;
+        o.radius = b.radius;
+        o.capStart = b.capStart;
+        o.capEnd = b.capEnd;
+        o.nurbs = nurbs;
+        const Object* was = ON_UuidIsNil(b.source) ? nullptr : doc.findUuid(b.source);
+        if (was) {
+            const ObjectId id = was->id, line = balloonCenterlineOf(doc, id);
+            const bool as = unchanged(b);
+            // A tube as it was is made again all the same: what is converted is what the lab drew.
+            bool ok = as && b.sphere;
+            if (ok) {
+            } else if (b.sphere) {
+                const auto g = balloonSphere(b.center, b.radius);
+                ok = g && doc.replace(id, *g);
+            } else {
+                o.nurbs = ON_Brep::Cast(was->geometry.get()) != nullptr;
+                const auto c = as ? nullptr : balloonCenterline(b.points, b.closed && b.points.size() >= 3, b.kind);
+                ok = (as || c) && replaceBalloonTube(doc, id, c.get(), o);
+            }
+            if (!ok) {
+                ++failed;
+                continue;
+            }
+            if (line) made.push_back(line);
+            made.push_back(id);
+            ++changedCount;
+        } else if (b.sphere) {
+            const ObjectId id = addBalloonSphere(doc, b.center, b.radius, b.layer);
             if (!id) {
                 ++failed;
                 continue;
             }
             made.push_back(id), ++spheres;
         } else {
-            BalloonTubeOptions o;
-            o.radius = b.radius;
-            o.capStart = b.capStart;
-            o.capEnd = b.capEnd;
-            o.nurbs = nurbs;
-            const BalloonAdded a = addBalloonTube(doc, b.points, b.closed && b.points.size() >= 3, b.kind, o);
+            const BalloonAdded a = addBalloonTube(doc, b.points, b.closed && b.points.size() >= 3, b.kind, o, b.layer);
             if (!a.tube) {
                 ++failed;
                 continue;
             }
+            if (b.curveLayer != b.layer) doc.setObjectLayer(a.curve, b.curveLayer);
             made = {a.curve, a.tube};
             ++tubes;
         }
@@ -699,8 +906,10 @@ std::vector<std::uint64_t> BalloonLabScene::convert(Document& doc, bool nurbs, s
                 g->SetUserString(L"DNURBS.Balloon.Material", ON_wString(b.material.c_str()));
                 doc.replace(made.back(), *g);
             }
+        const auto before = std::find_if(m_taken->begin(), m_taken->end(), [&](const LabBalloon& t) { return t.source == b.source; });
+        const bool recolour = was && before != m_taken->end() ? before->color != b.color : b.color != ON_Color::UnsetColor;
         for (ObjectId id : made) {
-            if (b.color != ON_Color::UnsetColor) doc.setObjectColor(id, b.color);
+            if (recolour) doc.setObjectColor(id, b.color);
             if (b.hidden) doc.setState(id, true, false);
             ids.push_back(id);
         }
@@ -708,6 +917,12 @@ std::vector<std::uint64_t> BalloonLabScene::convert(Document& doc, bool nurbs, s
     if (report) {
         *report = std::to_string(tubes) + (tubes == 1 ? " balloon tube" : " balloon tubes") + " (each with its centerline, History) and " +
                   std::to_string(spheres) + (spheres == 1 ? " sphere" : " spheres") + " made" + (nurbs ? " (NURBS)." : " (SubD).");
+        if (changedCount || removed) {
+            // Those that were objects already come first; the new ones only when there are some.
+            std::string r = changedCount ? std::to_string(changedCount) + (changedCount == 1 ? " balloon" : " balloons") + " changed in place" : "";
+            if (removed) r += (r.empty() ? "" : ", ") + std::to_string(removed) + " removed";
+            *report = r + (tubes + spheres ? "; " + *report : ".");
+        }
         if (failed) *report += " " + std::to_string(failed) + " could not be made.";
     }
     return ids;

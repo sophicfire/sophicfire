@@ -928,6 +928,19 @@ private:
                 else if (rep.longAfter > rep.longBefore + rep.faces / 200)
                     kept += name + std::to_string(rep.longAfter) + " of its " + std::to_string(rep.faces) + " faces came out more than six times as long as wide (" +
                             std::to_string(rep.longBefore) + " before): it has too few points where the target needs them. Remesh=Yes makes it of even triangles again on the target.";
+                if (!rep.spans.empty()) {
+                    // 2026-12-27: skins over the target's openings (ProjectMeshReport::spans): where, how wide, what to do.
+                    std::string where;
+                    for (size_t i = 0; i < rep.spans.size() && i < 12; ++i)
+                        where += (i ? "; " : "") + number(rep.spans[i].centre.x) + "," + number(rep.spans[i].centre.y) + "," + number(rep.spans[i].centre.z) +
+                                 " about " + number(rep.spans[i].across) + " across";
+                    if (rep.spans.size() > 12) where += "; and " + std::to_string(rep.spans.size() - 12) + " smaller";
+                    kept += name + "the target has " + count(long(rep.spans.size()), "opening", "openings") + " (a hole through it or a deep hollow) that the mesh has a skin over: " +
+                            where + ". Moving points cannot open a hole" +
+                            (rep.held > 0 ? ", so the skin was left where it was there (" + count(long(rep.held), "point", "points") + " not projected) instead of being pulled across the opening"
+                                          : ", and the faces there are pulled across the opening") +
+                            ". Open the mesh at each (a ball there, MeshBooleanDifference), then project again.";
+                }
                 if (rep.collapsed > 0)
                     kept += name + count(rep.collapsed, "face", "faces") + " that came out without area " + (rep.collapsed == 1 ? "was" : "were") +
                             " taken out (their points landed on one place).";

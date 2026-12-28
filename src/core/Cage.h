@@ -71,5 +71,7 @@ void cageAfterReplace(Document& doc, ObjectId id);
 
 // The cage's lines: its twelve edges (the faces of its parameter box).
 std::vector<std::vector<ON_3dPoint>> cageLines(const ON_MorphControl& m);
+// The same edges as curves (a straight one a line), for snapping to them.
+std::vector<std::unique_ptr<ON_Curve>> cageEdgeCurves(const ON_MorphControl& m);
 
 }  // namespace dn

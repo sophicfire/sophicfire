@@ -14,6 +14,10 @@
 //
 // Convert makes each balloon what BalloonTube and the import make: a centerline with its SubD (or NURBS) tube as its
 // History child, or a SubD sphere, colours kept, hidden ones hidden.
+//
+// Converted balloons are worked on again (修正 2026-12-27, the user: after Convert they could not be edited as balloons):
+// takeIn reads a document's balloon (its centerline's points, radius, caps, colour) into the lab as the balloon it was;
+// the object stays as it is until Convert, which then changes it in place (id, layer, name kept) instead of adding one.
 
 #include <map>
 #include <memory>
@@ -43,6 +47,10 @@ struct LabBalloon {
     ON_Color color = ON_Color::UnsetColor;
     std::string material;
     bool hidden = false;
+    // The document's balloon this one is (its object ID), when it was taken in; Convert changes that object.
+    ON_UUID source = ON_nil_uuid;
+    ON_Color shown = ON_Color::UnsetColor;  // how it is drawn while it has no colour of its own (its layer's)
+    int layer = -1, curveLayer = -1;        // where a copy or a cut-off piece of it goes (-1: the current layer)
 };
 
 // A round mesh for drawing (not for modelling): a tube along `path` (`sides` round), with round caps on the open ends
@@ -98,29 +106,49 @@ public:
     int showAll();
     int colorSelected(const ON_Color& c);
     int styleSelected(double radius, const ON_Color& c);  // the brush's radius and colour on the selected
+    // Their radius alone, or the tubes' curve; `record` false: part of the step before (a spin box's arrows).
+    int radiusSelected(double radius, bool record = true);
+    int curveSelected(BalloonCurve kind, bool record = true);
     int addSphere(const ON_3dPoint& center, double radius, const ON_Color& c);
     // A DONG BALLOON LAB scene read in (added to what is there).
     int importJson(const std::string& text, std::string* why = nullptr);
-    // The whole scene in the tool's JSON (kept with the document while it is not converted, the export), and back: a
-    // scene read so replaces this one, its undo and redo cleared. Empty text: an empty scene.
+    // The scene in the tool's JSON (kept with the document while it is not converted, the export), and back: a scene
+    // read so replaces this one, its undo and redo cleared. Empty text: an empty scene. Balloons taken in and not
+    // changed are left out: their objects are all there is to keep. Empty when nothing is left.
     std::string toJson() const;
-    bool load(const std::string& json, std::string* why = nullptr);
+    bool load(const std::string& json, const Document& doc, std::string* why = nullptr);
     void clear();
+
+    // ---- the document's balloons, worked on again
+    // These objects (tubes, their centerlines or spheres) taken into the lab; the lab's ids of those that are balloons
+    // still (one squashed or edited by hand since is not: `why`). With `record` it is a step of the lab's undo.
+    std::vector<int> takeIn(const Document& doc, const std::vector<std::uint64_t>& objects, bool record, std::string* why = nullptr);
+    // The objects the lab stands for now (not drawn while it runs): taken in, changed or deleted here.
+    std::vector<std::uint64_t> takenObjects(const Document& doc) const;
+    // What Convert would do that is not done yet: balloons new or changed here, and taken ones deleted here.
+    int pending() const;
     // Counts every change of the balloons (not of the selection): whether the kept copy is behind.
     int revision() const { return m_revision; }
 
-    // ---- Convert: every balloon made into DNURBS objects (in one undo step of the document's, the caller's). The ids
-    // made (centerlines, tubes and spheres); `report` says how many of each.
+    // ---- Convert: every balloon made into DNURBS objects (in one undo step of the document's, the caller's), those taken
+    // in changed in place, those of them deleted here removed. The ids made or changed (centerlines, tubes and spheres);
+    // `report` says how many of each.
     std::vector<std::uint64_t> convert(Document& doc, bool nurbs, std::string* report = nullptr) const;
 
 private:
+    using Taken = std::vector<LabBalloon>;  // each document's balloon taken in, as it was then
     struct Snapshot {
         std::vector<LabBalloon> items;
         std::vector<int> selected;
+        std::shared_ptr<const Taken> taken;
     };
+    bool unchanged(const LabBalloon& b) const;     // as it was taken in
+    std::vector<const LabBalloon*> gone() const;  // taken in and no longer here (deleted, or joined to another)
     void changed(int id);
+    std::vector<int> addRead(const std::vector<DongBalloon>& in);
     std::vector<LabBalloon> m_items;
     std::vector<int> m_selected;
+    std::shared_ptr<const Taken> m_taken = std::make_shared<Taken>();
     std::vector<Snapshot> m_undo, m_redo;
     int m_next = 1;
     int m_revision = 0;

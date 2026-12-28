@@ -89,7 +89,7 @@ export default function setup(sf) {
 }
 ```
 
-A scene written by AI shows as Document scene under ((1)). When scene code fails, the model still shows (in default light), and the error and its line number appear in ((10)) Status.
+A scene written by AI shows as Document scene under ((1)). It stays in the list when you switch to Studio, Night or another built-in scene, so you can choose it again, and it is saved with the file; a built-in scene you changed becomes an entry of its own, such as Document scene 2 (Coast). To drop one, choose it, then Remove This Scene at the end of the list. When scene code fails, the model still shows (in default light), and the error and its line number appear in ((10)) Status.
 ::
 
 ::fig {lang}/render/scene_geometry.png frame

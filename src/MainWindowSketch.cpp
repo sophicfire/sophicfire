@@ -220,6 +220,18 @@ void MainWindow::sketchCursor(ViewportWidget* vp, const QPointF& screen)
     });
 }
 
+void MainWindow::cursorView(ViewportWidget* vp, const QPointF& screen, bool snapped, ON_3dPoint& p, bool loose)
+{
+    if (!m_runner.active() || !m_runner.prompt().wantsRay) return;
+    ON_3dVector look = vp->viewRay(QPointF(vp->width() * 0.5, vp->height() * 0.5)).Direction();
+    if (!look.Unitize()) return;
+    m_runner.setCursorView(look, snapped, vp->view() != ViewportWidget::View::Perspective, loose);
+    if (p.IsValid() || !m_runner.prompt().rayEnough) return;
+    const ON_Line ray = vp->viewRay(screen);
+    ON_3dVector d = ray.Direction();
+    if (d.Unitize()) p = ray.from + std::max(1.0, vp->targetPoint().DistanceTo(ray.from)) * d;
+}
+
 void MainWindow::showSketchShortcuts()
 {
     auto* d = new QDialog(this);

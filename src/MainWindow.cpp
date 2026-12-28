@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "MainWindow.h"
 
+#include "core/DimPoints.h"
 #include "core/MaterialLibrary.h"
 #include "StartupTrace.h"  // card 56D
 #include "AboutDialog.h"  // card PROV
@@ -23,6 +24,7 @@
 #include "core/GridSnap.h"
 #include "core/commands/FilletEdgeCommand.h"
 #include "core/Cage.h"
+#include "core/ClippingPlane.h"
 
 #include "BlocksPanel.h"
 #include "AnnotationStylesPanel.h"
@@ -329,6 +331,7 @@ MainWindow::~MainWindow() { allWindows().removeAll(this); }
 
 MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(parent), m_reg(registry)
 {
+    dn::setDimensionStyleLookup([this](const ON_Annotation& a) { return &m_doc.effectiveDimStyle(a); });  // PointsOn's number
     setAcceptDrops(true);  // files dragged in from Finder (MainWindowDrop.cpp)
     // The lowest "Untitled" number no other window without a file uses.
     for (bool taken = true; taken; ++m_untitledNumber) {
@@ -513,6 +516,7 @@ MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(
         drawCutPanelDocChanged();  // card DCUT-3: the selected cutter's values
         designOptionsDocChanged();  // card 51C: the Design Options panel and the comparison window
         materialsDocChanged();  // card THREE-MAT2: the Materials panel follows the selection
+        if (!m_loading) balloonPanelDocChanged();  // the Balloon panel's start button follows the selection
         diagramViewsDocChanged();  // card 51D: live diagram views, drawn again a second after the last change
         structureDocChanged();  // card 52C: structure layouts follow their form (after a second)
         storyboardDocChanged();  // card 39X2: the storyboard window follows the file
@@ -1009,6 +1013,7 @@ QWidget* MainWindow::buildViewports()
             });
             vp->setDocument(&m_doc);
             vp->installEventFilter(this);  // Shift presses there too (see eventFilter)
+            vp->setSkyMoves([this] { return m_runner.active(); });
             connect(vp, &ViewportWidget::cursorMoved, this,
                     [this](ViewportWidget* v, const QPointF& screen, const ON_3dPoint& onPlane) {
                         const dn::PatternDrawScope patternScope(m_doc, v->patternRole());  // card 63A: the pattern view picks only pieces
@@ -1021,17 +1026,18 @@ QWidget* MainWindow::buildViewports()
                         ON_3dPoint p = snap ? snap.point : onPlane;
                         if (oneShot) p = oneShot->point;
                         else if (m_runner.active() && m_runner.prompt().constrainTo) p = constrained(v, screen, snap);
-                        else if (!snap) p = orthoed(v, screen, dragged(v, screen, p));
+                        else if (!snap && onPlane.IsValid()) p = orthoed(v, screen, dragged(v, screen, p));
                         for (auto* other : m_viewports)
                             if (!paintHeld(other))
                                 other->setSnapMarker(p, other == v && snap ? QString::fromLatin1(dn::snapName(snap.kind))
                                                                            : QString());
-                        m_coords->setText(coordsText(p, m_coords));
+                        if (p.IsValid()) m_coords->setText(coordsText(p, m_coords));
                         // The running command's preview follows the (snapped) cursor in every viewport, worked out
                         // in the plane of the viewport the cursor is in (as a click there would be).
                         const bool wantFace = m_runner.active() && m_runner.prompt().faceUnderCursor;
                         const bool wantCurve = m_runner.active() && m_runner.prompt().curveUnderCursor;
                         sketchCursor(v, screen);  // Sketch drawing's inference (docs/commands/sketch_draw_infer.md)
+                        cursorView(v, screen, snap || oneShot, p, !oneShot && snap.kind == dn::SnapKind::Near);  // Dim's plane in a Perspective view (docs/commands/dim_linear.md)
                         terrainCursor(v, screen);  // batch 15, terrain card: the brush's circle (docs/commands/terrain.md)
                         sculptCursor(v, screen);   // batch 18, sculpt card: the brush's ray (docs/commands/sculpt.md)
                         if (wantFace || wantCurve) {
@@ -1043,6 +1049,8 @@ QWidget* MainWindow::buildViewports()
                             const auto hit = facePoint(v, screen);
                             p = hit ? *hit : ON_3dPoint::UnsetPoint;
                         }
+                        // Over the sky with nothing there: no point; the preview stays as it was.
+                        if (!onPlane.IsValid() && !p.IsValid()) return;
                         const ON_Plane keep = m_runner.cplane();
                         m_runner.setCPlane(v->cplane());
                         dn::Preview preview = m_runner.preview(p);
@@ -1209,6 +1217,7 @@ QWidget* MainWindow::buildViewports()
                                 pick = *hit;
                             } else if (m_runner.prompt().constrainTo) pick = constrained(v, screen, snap);
                             else if (!snap) pick = orthoed(v, screen, dragged(v, screen, pick));
+                            cursorView(v, screen, bool(snap), pick, snap.kind == dn::SnapKind::Near);  // docs/commands/dim_linear.md, section 7
                             if (!pick.IsValid()) return;
                             m_runner.setCPlane(v->cplane());
                             m_runner.input(dn::Input::picked(pick));
@@ -4481,6 +4490,17 @@ void MainWindow::dragPoints(ViewportWidget* vp, const QPointF& start, const QPoi
                                ? std::nullopt
                                : std::optional(dn::dragConstraint(m_doc, ref.id, ref.index, m_dragFrom, dn::dragMode(), vp->cplane(),
                                                                   vp->viewPlane()));
+        // A dimension's points move in its own plane (docs/commands/dim_linear.md, section 8): one standing on a wall could
+        // not be pulled up over the ground. Not where that plane is seen edge on.
+        if (const dn::Object* o = m_doc.find(ref.id); o && dn::dragMode() == dn::DragMode::CPlane)
+            if (const auto* a = ON_Annotation::Cast(o->geometry.get())) {
+                ON_3dVector look = vp->viewRay(start).Direction();
+                if (look.Unitize() && std::abs(look * a->Plane().zaxis) > 0.05) {
+                    dn::DragConstraint c;
+                    c.plane = ON_Plane(m_dragFrom, a->Plane().xaxis, a->Plane().yaxis);
+                    m_dragConstraint = c;
+                }
+            }
         m_dragging = true;
         m_historyThrottle.reset();  // docs/commands/history.md
     }
@@ -4488,7 +4508,12 @@ void MainWindow::dragPoints(ViewportWidget* vp, const QPointF& start, const QPoi
     // cursor's movement across the construction plane.
     ON_3dVector d = vp->screenToCPlane(screen) - vp->screenToCPlane(start);
     if (m_dragConstraint) d = dn::dragMove(*m_dragConstraint, vp->viewRay(start), vp->viewRay(screen));  // DragMode
-    dn::SnapResult snap = dn::findSnap(m_doc, project, ON_2dPoint(screen.x(), screen.y()), snapSettings(vp));
+    // Not onto the lines of the cage or clipping plane whose points are dragged: they would hold the point on the frame it
+    // is pulled from.
+    std::vector<dn::ObjectId> own;
+    for (const auto& [id, idx] : m_doc.selectedPoints())
+        if (const dn::Object* o = m_doc.find(id); o && o->geometry && (dn::isCage(*o->geometry) || dn::isClippingPlane(*o->geometry) || ON_Annotation::Cast(o->geometry.get()))) own.push_back(id);
+    dn::SnapResult snap = dn::findSnap(m_doc, project, ON_2dPoint(screen.x(), screen.y()), snapSettings(vp), std::nullopt, {}, {}, own);
     if (snap && snap.point.DistanceTo(m_dragFrom) > m_doc.absoluteTolerance()) d = snap.point - m_dragFrom;
     else if (orthoActive() && !m_dragConstraint)
         d = gridSnapped(vp, dn::orthoPoint(m_dragFrom, m_dragFrom + d, vp->cplane()), m_dragFrom, false) - m_dragFrom;
@@ -4526,7 +4551,11 @@ void MainWindow::dragPoints(ViewportWidget* vp, const QPointF& start, const QPoi
                 reshaped[id] = std::shared_ptr<const ON_Geometry>(std::move(g));
             }
         showHistoryFollowing(reshaped, pv);  // children made with history follow live (docs/commands/history.md)
-        m_readout->setText(QString::fromStdString(dn::lengthText(m_doc, d.Length())));
+        std::string told = dn::lengthText(m_doc, d.Length());
+        // One dimension: what it now measures (docs/commands/dim_linear.md, section 8).
+        if (reshaped.size() == 1)
+            if (const auto* a = ON_Dimension::Cast(reshaped.begin()->second.get())) told = dn::anyDimensionDrawing(*a, m_doc.effectiveDimStyle(*a)).text;
+        m_readout->setText(QString::fromStdString(told));
         for (auto* v : m_viewports) v->setPreview(pv);
         return;
     }

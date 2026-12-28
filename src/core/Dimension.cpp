@@ -117,6 +117,10 @@ DimKind autoDirection(const ON_Plane& cplane, const ON_3dPoint& p1, const ON_3dP
         const double lo = std::min(a, b), hi = std::max(a, b);
         return v < lo ? lo - v : v > hi ? v - hi : 0.0;
     };
+    // Points level with each other (or one straight above the other) have one length only, whichever way it is pulled.
+    const double across = std::abs(x2 - x1), rise = std::abs(y2 - y1);
+    if (rise <= 1e-9 * across) return DimKind::Horizontal;
+    if (across <= 1e-9 * rise) return DimKind::Vertical;
     const double ox = outside(lx, x1, x2), oy = outside(ly, y1, y2);
     if (ox == 0 && oy == 0) return std::abs(x2 - x1) >= std::abs(y2 - y1) ? DimKind::Horizontal : DimKind::Vertical;
     return oy >= ox ? DimKind::Horizontal : DimKind::Vertical;

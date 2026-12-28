@@ -589,4 +589,12 @@ TEST(layout_solids_weight)
     std::printf("  dome grid shell: %zu members, %d solid triangles (faces)\n", r.members.size(), m.m_F.Count());
     CHECK(m.m_F.Count() > 1000 && m.m_F.Count() < 80000);
     CHECK(m.IsValid());
+    double inside = 0;  // six times the volume: the solids' faces look outward
+    auto tri = [&](int a, int b, int c) { inside += ON_TripleProduct(ON_3dVector(m.m_V[a]), ON_3dVector(m.m_V[b]), ON_3dVector(m.m_V[c])); };
+    for (int i = 0; i < m.m_F.Count(); ++i) {
+        const ON_MeshFace& f = m.m_F[i];
+        tri(f.vi[0], f.vi[1], f.vi[2]);
+        if (f.vi[3] != f.vi[2]) tri(f.vi[0], f.vi[2], f.vi[3]);
+    }
+    CHECK(inside > 0);
 }

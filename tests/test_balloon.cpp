@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Balloon modelling (batch 18, docs/commands/balloon.md, section 5): BalloonTube, BalloonBreak, BalloonJoin, History on
 // the centerline, Inflate, and the import of the user's DONG BALLOON LAB hummingbird.
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -92,6 +93,50 @@ std::pair<double, double> radiusRange(const ON_SubD& s, const std::vector<ON_3dP
         lo = std::min(lo, d), hi = std::max(hi, d);
     }
     return {lo, hi};
+}
+
+// Converted tubes keep the shape drawn (user, 2026-12-27: fine while drawing, out of shape after Convert): a short, fat
+// one, its centerline down to nothing beside its radius, is a round-ended capsule like a long one.
+struct BalloonShapeError {
+    double lo = 1e300, hi = 0;  // the surface's distance from the centerline, over the radius
+    double tilt = 0;            // degrees, the most a normal leans from pointing away from the centerline
+    int points = 0;
+};
+BalloonShapeError balloonShapeError(const ON_Curve& c, double r)
+{
+    BalloonShapeError e;
+    dn::BalloonTubeOptions o;
+    o.radius = r;
+    const auto made = dn::balloonTube(c, o, 0.001);
+    const auto* s = ON_SubD::Cast(made.geometry.get());
+    CHECK(s != nullptr);
+    if (!s) return e;
+    e.points = made.controlPoints;
+    ON_Mesh m = dn::subdSurfaceMesh(*s);
+    if (!m.HasVertexNormals()) m.ComputeVertexNormals();
+    const dn::BalloonPath path = dn::balloonPath(c);
+    for (int i = 0; i < m.m_V.Count(); ++i) {
+        const ON_3dPoint p(m.m_V[i]);
+        const ON_3dPoint q = path.pointAt(path.nearest(p));
+        e.lo = std::min(e.lo, p.DistanceTo(q) / r), e.hi = std::max(e.hi, p.DistanceTo(q) / r);
+        ON_3dVector d = p - q, n(m.m_N[i]);
+        d.Unitize(), n.Unitize();
+        e.tilt = std::max(e.tilt, std::acos(std::clamp(d * n, -1.0, 1.0)) * 180 / ON_PI);
+    }
+    return e;
+}
+
+TEST(balloon_short_tubes_keep_their_shape)
+{
+    // Straight ones, by length over radius: the user's six (0.003, 0.11, 0.45, 0.91, 0.99, 2.04) and those between.
+    const double r = 20.16;
+    for (double k : {0.003, 0.05, 0.11, 0.2, 0.3, 0.45, 0.6, 0.75, 0.89, 0.91, 0.99, 1.1, 1.3, 1.5, 1.7, 1.81, 2.04, 2.4, 2.72, 3.0, 3.61, 5.0, 10.0}) {
+        const auto c = dn::balloonCenterline({P(3, 4, 5), P(3, 4, 5) + k * r * ON_3dVector(0.8, -0.6, 0)}, false, dn::BalloonCurve::Centripetal);
+        const auto e = balloonShapeError(*c, r);
+        std::printf("  length %.3f radius: surface at %.4f .. %.4f radius, normals within %.2f deg, %d points\n", k, e.lo, e.hi, e.tilt, e.points);
+        CHECK(e.lo > 0.97 && e.hi < 1.03);
+        CHECK(e.tilt < 6);
+    }
 }
 
 // 1. BalloonTube with 4 points, Radius=1: a SubD tube, round caps, the centerline through the 4 points.

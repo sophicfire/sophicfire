@@ -35,6 +35,7 @@ struct SkpReport {
     int hidden = 0;                             // objects hidden, or on a tag that is off
     int notRead = 0;                            // dimensions, texts, section planes and guides (counted, left out)
     int skipped = 0;                            // writing: objects SketchUp has no kind for
+    int dimensions = 0, texts = 0;              // writing: dimensions and texts
     ON_BoundingBox box;                         // of everything placed, in the model's units
     std::vector<std::string> notes;             // what the user should know (differences found when read back)
 };

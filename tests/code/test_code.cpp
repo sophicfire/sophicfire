@@ -26,6 +26,7 @@
 #include "core/CommandRunner.h"
 #include "core/Document.h"
 #include "core/File3dm.h"
+#include "core/ObjectInfo.h"
 #include "core/ToolsFiles.h"
 #include "core/nodes/Evaluator.h"  // card 38A: the JavaScript script node
 #include "core/nodes/NodeFile.h"   // card 39D: the brick wall graphs
@@ -832,4 +833,29 @@ TEST(code_script_api_77h)
     const QString overview = dn::code::describeScriptApi(QString(), QString());
     CHECK(overview.contains(QStringLiteral("cannot stop to ask")) && overview.contains(QStringLiteral("dn.random(seed)")));
     CHECK(dn::code::describeScriptApi(QStringLiteral("divideLength"), QString()).contains(QStringLiteral("dn.divide(curve, count)")));
+}
+
+// 2026-12-27: a row of a run's answer is made without measuring the whole shape (0.6 s a balloon): what it shows is
+// what get_object shows, and get_object still measures.
+TEST(code_rows_leave_the_long_measuring_out)
+{
+    Session s;
+    const auto r = s.code(QStringLiteral("dn.command('SubDSphere 0,0,0 10'); dn.box([20, 0, 0], [30, 10, 10]); return 1;"));
+    if (!r.ok) std::printf("    %s\n", qPrintable(r.error));
+    CHECK(r.ok && r.made.size() == 2);
+    for (const QJsonValue& v : r.made) {
+        const QJsonObject row = v.toObject();
+        const dn::Object* o = s.doc.find(dn::ObjectId(row.value(u"id").toInteger()));
+        CHECK(o != nullptr);
+        if (!o) continue;
+        const dn::Info whole = dn::objectDetails(s.doc, *o), brief = dn::objectDetails(s.doc, *o, false);
+        const QJsonObject w = QJsonDocument::fromJson(QByteArray::fromStdString(whole.json())).object();
+        const QJsonObject b = QJsonDocument::fromJson(QByteArray::fromStdString(brief.json())).object();
+        for (const char* k : {"kind", "layer", "closed", "volume", "area", "faces", "edges", "vertices"}) {
+            if (w.contains(QLatin1String(k))) CHECK(row.value(QLatin1String(k)) == w.value(QLatin1String(k)));
+        }
+        CHECK(row.contains(u"volume") && row.contains(u"faces"));
+        CHECK(w.contains(u"openings") && !b.contains(u"openings"));
+        if (ON_SubD::Cast(o->geometry.get())) CHECK(w.contains(u"nurbs_continuity") && !b.contains(u"nurbs_continuity"));
+    }
 }

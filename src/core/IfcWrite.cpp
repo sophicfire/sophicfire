@@ -9,11 +9,13 @@
 // Written from the IFC schema's public description (buildingSMART); no other program's code was looked at.
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <ctime>
 #include <functional>
+#include <limits>
 #include <map>
 #include <set>
 #include <unordered_map>
@@ -26,6 +28,7 @@
 #include "core/SubD.h"
 #include "core/arch/ArchIntent.h"
 #include "core/arch/ArchObject.h"
+#include "core/nodes/Attributes.h"
 
 namespace dn {
 
@@ -37,6 +40,7 @@ using Loop = std::vector<int>;
 struct Body {
     bool polygons = false;  // the polysurface's own flat faces (else triangles)
     bool fromMesh = false;
+    bool apart = false;     // several closed solids that may touch: points at one place are one only within each
     bool closed = false;
     std::vector<ON_3dPoint> pts;
     std::vector<std::vector<Loop>> faces;
@@ -96,7 +100,7 @@ std::vector<Body> shells(Body&& whole)
             for (int i : l) group[size_t(root(i))] = root(f[0][0]);
     std::map<int, size_t> at;
     std::vector<Body> out;
-    std::vector<std::vector<int>> index;
+    std::vector<int> ix(whole.pts.size(), -1);  // a point is in one shell only
     for (auto& f : whole.faces) {
         const int r = root(f[0][0]);
         auto it = at.find(r);
@@ -104,10 +108,8 @@ std::vector<Body> shells(Body&& whole)
             it = at.emplace(r, out.size()).first;
             out.emplace_back();
             out.back().polygons = whole.polygons, out.back().closed = whole.closed, out.back().colour = whole.colour, out.back().fromMesh = whole.fromMesh;
-            index.emplace_back(whole.pts.size(), -1);
         }
         Body& b = out[it->second];
-        std::vector<int>& ix = index[it->second];
         for (Loop& l : f)
             for (int& i : l) {
                 if (ix[size_t(i)] < 0) ix[size_t(i)] = int(b.pts.size()), b.pts.push_back(whole.pts[size_t(i)]);
@@ -150,15 +152,28 @@ bool closedTriangles(const Body& b)
     return true;
 }
 
-// The mesh's faces as triangles, points at one place made one.
-void triangleBody(const ON_Mesh& m, Body& out)
+// The mesh's faces as triangles, points at one place made one. `apart`: only within each piece of the mesh (faces that
+// share a vertex), so that solids that touch in one mesh, the members of a frame, stay solids of their own.
+void triangleBody(const ON_Mesh& m, Body& out, bool apart = false)
 {
+    std::vector<int> piece(apart ? size_t(m.m_V.Count()) : 0);
+    for (size_t i = 0; i < piece.size(); ++i) piece[i] = int(i);
+    auto root = [&](int i) {
+        while (piece[size_t(i)] != i) i = piece[size_t(i)] = piece[size_t(piece[size_t(i)])];
+        return i;
+    };
+    if (apart)
+        for (int i = 0; i < m.m_F.Count(); ++i) {
+            const ON_MeshFace& f = m.m_F[i];
+            if (!f.IsValid(m.m_V.Count())) continue;
+            for (int k = 1; k < 4; ++k) piece[size_t(root(f.vi[k]))] = root(f.vi[0]);
+        }
     const bool dbl = m.HasDoublePrecisionVertices();
-    std::unordered_map<std::array<double, 3>, int, PointHash> at;
+    std::map<int, std::unordered_map<std::array<double, 3>, int, PointHash>> places;  // a piece -> its points
     std::vector<int> index(size_t(m.m_V.Count()), -1);
     for (int i = 0; i < m.m_V.Count(); ++i) {
         const ON_3dPoint p = dbl ? m.m_dV[i] : ON_3dPoint(m.m_V[i]);
-        const auto [it, fresh] = at.emplace(std::array<double, 3>{p.x, p.y, p.z}, int(out.pts.size()));
+        const auto [it, fresh] = places[apart ? root(i) : 0].emplace(std::array<double, 3>{p.x, p.y, p.z}, int(out.pts.size()));
         if (fresh) out.pts.push_back(p);
         index[size_t(i)] = it->second;
     }
@@ -268,14 +283,22 @@ void gather(const Document& doc, const ON_Geometry& g, const ON_Xform* xf, ON_Co
         Body body;
         body.colour = colour;
         body.fromMesh = true;
+        ON_Mesh moved;
         if (xf) {
-            ON_Mesh moved(*m);
+            moved = *m;
             moved.Transform(*xf);
             if (xf->Determinant() < 0) moved.Flip();
-            triangleBody(moved, body);
-        } else {
-            triangleBody(*m, body);
         }
+        triangleBody(xf ? moved : *m, body);
+        if (!body.closed && !body.faces.empty()) {  // several solids that touch: each closed by itself
+            Body each;
+            each.colour = colour, each.fromMesh = true;
+            triangleBody(xf ? moved : *m, each, true);
+            if (each.closed) body = std::move(each), body.apart = true;
+        }
+        if (volumeOf(body) < 0)  // a solid's faces look outward
+            for (auto& f : body.faces)
+                for (Loop& l : f) std::reverse(l.begin(), l.end());
         if (body.faces.empty()) {
             ++out.leftOut["a mesh without faces"];
             return;
@@ -576,6 +599,98 @@ std::string userText(const Object& o, const char* key)
     return {};
 }
 
+// ---- pieces of a building made by rule: BuildingFromMass and ArchStyle make one object a storey for each part of the
+// building (its slab, its walls, its glass ...) and say on it which part, which kind of it and which storey:
+// BuildingFromMass in user text (building.part ...), ArchStyle and Building Rules in attributes.
+struct BuildingMark {
+    std::string part, kind;
+    int storey = -1;       // 0 the ground storey; the roof's pieces the storey count
+    std::string run;       // the BuildingFromMass run that made it (its levels carry the same)
+    std::string building;  // which building it is a piece of
+    explicit operator bool() const { return !part.empty(); }
+};
+
+BuildingMark buildingMark(const Object& o)
+{
+    BuildingMark m;
+    auto whole = [](const std::string& t) {
+        char* end = nullptr;
+        const long v = std::strtol(t.c_str(), &end, 10);
+        return !t.empty() && end && *end == 0 && v >= 0 && v < 100000 ? int(v) : -1;
+    };
+    m.part = userText(o, "building.part");
+    if (!m.part.empty()) {
+        m.kind = userText(o, "building.kind");
+        m.storey = whole(userText(o, "building.storey"));
+        m.run = userText(o, "mass.building.run");
+        m.building = "run:" + m.run;
+        return m;
+    }
+    // The members of its structure (one mesh for each group), and its core.
+    if (const std::string role = userText(o, "struct.layout.role"); !role.empty()) {
+        if (role.rfind("solids:", 0) == 0) m.part = "structure", m.kind = lower(role.substr(7));
+        else if (role == "core") m.part = "core";
+        return m;
+    }
+    if (!o.geometry) return m;
+    const nodes::attr::AttrPtr a = nodes::attr::loadFromGeometry(*o.geometry);
+    if (!a) return m;
+    auto text = [&](const char* name) -> std::string {
+        const nodes::attr::Column* c = a->find(name);
+        if (!c || c->size() == 0) return {};
+        if (c->type == nodes::attr::AType::Text) return c->txt[0];
+        if (c->type == nodes::attr::AType::Integer) return std::to_string(c->ints[0]);
+        return {};
+    };
+    const int storey = whole(text("storey"));
+    if (storey < 0) return m;  // "part" alone may be anybody's word
+    m.part = text("part"), m.kind = text("kind"), m.storey = storey;
+    m.building = "baked:" + userText(o, "dnurbs.bake") + ":" + text("building");
+    return m;
+}
+
+// The class of such a piece, and its predefined type where the schema has one that says more ("" : none; `both`: IFC2X3
+// has it too). A null class: the piece is no building element with a class of its own (planting, the site): a proxy.
+struct MarkClass {
+    const char* cls = nullptr;
+    const char* type = "";
+    bool both = false;
+};
+
+MarkClass markClass(const BuildingMark& m)
+{
+    std::set<std::string> words;  // of its kind: "roof post", "column-south"
+    for (size_t i = 0; i < m.kind.size();) {
+        size_t j = i;
+        while (j < m.kind.size() && std::isalpha(static_cast<unsigned char>(m.kind[j]))) ++j;
+        if (j > i) words.insert(lower(m.kind.substr(i, j - i)));
+        i = j + 1;
+    }
+    auto any = [&](std::initializer_list<const char*> list) {
+        return std::any_of(list.begin(), list.end(), [&](const char* w) { return words.count(w) > 0; });
+    };
+    if (m.part == "structure") return {any({"support", "supports"}) ? "IfcColumn" : "IfcMember"};
+    if (m.part == "site" || m.part == "floor" || m.part == "unit") return {};
+    if (any({"plant", "plants", "garden", "planting"})) return {};
+    if (any({"rail", "rails", "railing", "balustrade"})) return {"IfcRailing"};
+    if (any({"column", "columns", "post", "posts", "pilaster", "pilasters"})) return {"IfcColumn"};
+    if (any({"beam", "beams", "lintel"})) return {"IfcBeam"};
+    if (any({"steps", "stair", "stairs"})) return {"IfcStair"};
+    if (any({"door", "doors"})) return {"IfcDoor"};
+    if (any({"parapet"})) return {"IfcWall", ".PARAPET."};
+    if (any({"cornice", "string", "trim"})) return {"IfcCovering"};
+    if (m.part == "slab") return {"IfcSlab", ".FLOOR.", true};
+    if (m.part == "wall") return any({"spandrel"}) ? MarkClass{"IfcPlate"} : any({"bracket"}) ? MarkClass{"IfcMember"} : MarkClass{"IfcWall"};
+    if (m.part == "core") return {"IfcWall"};
+    if (m.part == "partition") return {"IfcWall", ".PARTITIONING."};
+    if (m.part == "glass") return any({"curtain", "skin"}) ? MarkClass{"IfcCurtainWall"} : MarkClass{"IfcWindow"};
+    if (m.part == "frame") return any({"mullion"}) ? MarkClass{"IfcMember", ".MULLION."} : MarkClass{"IfcMember"};
+    if (m.part == "balcony" || m.part == "canopy") return {"IfcSlab"};
+    if (m.part == "roof") return any({"skylight"}) ? MarkClass{"IfcWindow"} : MarkClass{"IfcRoof"};
+    if (m.part == "stair") return {"IfcStair"};
+    return {};
+}
+
 }  // namespace
 
 std::string writeIfc(const Document& doc, const std::vector<ObjectId>& ids, const IfcWriteOptions& options, IfcExportResult& result)
@@ -590,6 +705,7 @@ std::string writeIfc(const Document& doc, const std::vector<ObjectId>& ids, cons
 
     // ---- the storeys: the model's levels from the lowest up
     std::vector<Storey> storeys;
+    std::map<std::string, std::string> runOfLevel;  // a level's key -> the BuildingFromMass run that made it
     for (const Object& o : doc.objects()) {
         if (arch::kindOf(o) != arch::Kind::Level) continue;
         const auto d = arch::dataOf(o);
@@ -599,6 +715,7 @@ std::string writeIfc(const Document& doc, const std::vector<ObjectId>& ids, cons
         s.elevation = d->params.num("elevation", d->pts.empty() ? 0 : d->pts[0].z);
         s.key = arch::key(o.uuid);
         s.guid = ifc::guid(o.uuid);
+        if (const std::string run = userText(o, "mass.building.run"); !run.empty()) runOfLevel[s.key] = run;
         storeys.push_back(std::move(s));
     }
     std::stable_sort(storeys.begin(), storeys.end(), [](const Storey& a, const Storey& b) { return a.elevation < b.elevation; });
@@ -606,6 +723,49 @@ std::string writeIfc(const Document& doc, const std::vector<ObjectId>& ids, cons
         if (storeys[i].name.empty()) storeys[i].name = "Level " + std::to_string(i + 1);
     const bool fromLevels = !storeys.empty();
     result.levels = int(storeys.size());
+    std::map<std::string, std::vector<int>> levelsOfRun;  // each BuildingFromMass building's own levels, the lowest first
+    for (size_t i = 0; i < storeys.size(); ++i)
+        if (auto it = runOfLevel.find(storeys[i].key); it != runOfLevel.end()) levelsOfRun[it->second].push_back(int(i));
+    // Where each storey of a building made by rule stands: the top of its floor slab; without one (a roof), the top of the
+    // walls and cores under it, or its lowest piece when that is higher.
+    std::map<ObjectId, BuildingMark> marks;
+    std::map<std::pair<std::string, int>, double> floorAt;
+    std::map<std::string, bool> roofStorey;  // whether a building's top storey is its roof: no glass, frames or stairs in it
+    {
+        std::map<std::string, std::pair<int, bool>> tops;
+        std::map<std::pair<std::string, int>, double> lowest, wallTop;
+        for (const ObjectId id : ids) {
+            const Object* o = doc.find(id);
+            if (!o || !o->geometry) continue;
+            BuildingMark m = buildingMark(*o);
+            if (!m) continue;
+            if (ON_BoundingBox box; m.storey >= 0 && o->geometry->GetBoundingBox(box, false)) {
+                const std::pair<std::string, int> at(m.building, m.storey);
+                if (m.part == "slab" && (m.kind.empty() || m.kind == "slab" || m.kind == "floor")) {
+                    auto [it, fresh] = floorAt.emplace(at, box.m_max.z);
+                    if (!fresh) it->second = std::min(it->second, box.m_max.z);
+                } else if (m.part != "balcony" && m.part != "canopy" && m.part != "site") {
+                    auto [it, fresh] = lowest.emplace(at, box.m_min.z);
+                    if (!fresh) it->second = std::min(it->second, box.m_min.z);
+                }
+                if (m.part == "core" || (m.part == "wall" && (m.kind.empty() || m.kind == "wall"))) {
+                    auto [it, fresh] = wallTop.emplace(at, box.m_max.z);
+                    if (!fresh) it->second = std::min(it->second, box.m_max.z);
+                }
+            }
+            if (m.storey >= 0) {
+                auto& [n, roof] = tops.try_emplace(m.building, -1, true).first->second;
+                if (m.storey > n) n = m.storey, roof = true;
+                if (m.storey == n && (m.part == "glass" || m.part == "frame" || m.part == "stair" || m.part == "partition")) roof = false;
+            }
+            marks.emplace(id, std::move(m));
+        }
+        for (const auto& [b, t] : tops) roofStorey[b] = t.second;
+        for (const auto& [at, z] : lowest) {
+            const auto under = wallTop.find({at.first, at.second - 1});
+            floorAt.emplace(at, under == wallTop.end() ? z : std::max(z, under->second));
+        }
+    }
 
     // ---- the elements
     Gathered all;
@@ -647,8 +807,16 @@ std::string writeIfc(const Document& doc, const std::vector<ObjectId>& ids, cons
         e.name = !source.name.empty() ? source.name : data ? data->params.str("name") : std::string();
         e.cls = userText(o, "ifc_class");
         if (e.cls.empty() && archClass(kind)) e.cls = archClass(kind);
+        MarkClass marked;  // a piece of a building made by rule says what it is
+        if (e.cls.empty() && std::strcmp(otherwise, "IfcElementAssembly") != 0) {
+            auto it = marks.find(o.id);
+            const BuildingMark m = it != marks.end() && doc.find(o.id) == &o ? it->second : buildingMark(o);
+            marked = markClass(m);
+            if (marked.cls) e.cls = marked.cls;
+            if (m) e.objectType = m.kind.empty() ? m.part : m.kind;
+        }
         if (e.cls.empty()) e.cls = otherwise;
-        e.objectType = userText(o, "ifc_type");
+        if (const std::string type = userText(o, "ifc_type"); !type.empty()) e.objectType = type;
         e.tag = userText(o, "ifc_tag");
         e.material = userText(o, "ifc_material");
         e.layer = layerFullName(doc, o.layer);
@@ -680,6 +848,7 @@ std::string writeIfc(const Document& doc, const std::vector<ObjectId>& ids, cons
             if (e.objectType.empty()) e.objectType = e.cls;
         }
         if (kind == arch::Kind::Slab && e.written == "IfcSlab") e.extra = ",.FLOOR.";
+        if (marked.cls && *marked.type && (v4 || marked.both)) e.extra = std::string(",") + marked.type;
         // A proxy has to have a name (the schema's rule HasObjectName, IFC2X3's WR1): one without is named by what it is.
         if (e.written == "IfcBuildingElementProxy" && e.name.empty()) e.name = kindWord(source.geometry.get());
 
@@ -754,6 +923,43 @@ std::string writeIfc(const Document& doc, const std::vector<ObjectId>& ids, cons
                 s.guid = guidOf("storey:" + named);
                 e.storey = int(storeys.size());
                 storeys.push_back(std::move(s));
+            }
+        }
+        if (e.storey >= 0) return;
+        // A piece of a building made by rule: the storey it is a piece of, not the one its foot happens to be in (a
+        // balcony hangs below its own floor).
+        const auto mark = marks.find(o.id);
+        if (mark == marks.end() || mark->second.storey < 0) return;
+        const BuildingMark& m = mark->second;
+        if (const auto own = levelsOfRun.find(m.run); !m.run.empty() && own != levelsOfRun.end()) {
+            e.storey = own->second[std::min(size_t(m.storey), own->second.size() - 1)];  // (the roof: the top storey)
+            return;
+        }
+        const auto floor = floorAt.find({m.building, m.storey});
+        if (floor == floorAt.end()) return;
+        const double z = snap(floor->second);
+        if (fromLevels) {  // levels of the model, not made with the building: the highest not above its floor
+            for (size_t i = 0; i < storeys.size(); ++i)
+                if (storeys[i].elevation <= z + tol) e.storey = int(i);
+            return;
+        }
+        // No levels: storeys named as the pieces are, "1F", "2F" ... "RF"; a building that stands at another height has
+        // its own, "B2 1F".
+        const auto top = floorAt.upper_bound({m.building, std::numeric_limits<int>::max()});
+        const int last = top == floorAt.begin() ? m.storey : std::prev(top)->first.second;
+        const auto roofOnly = roofStorey.find(m.building);
+        const bool roof = m.storey > 0 && m.storey == last && roofOnly != roofStorey.end() && roofOnly->second;
+        const std::string base = roof ? std::string("RF") : std::to_string(m.storey + 1) + "F";
+        for (int b = 1; e.storey < 0; ++b) {
+            const std::string name = (b == 1 ? std::string() : "B" + std::to_string(b) + " ") + base;
+            auto at = std::find_if(storeys.begin(), storeys.end(), [&](const Storey& s) { return s.name == name; });
+            if (at == storeys.end()) {
+                Storey s;
+                s.name = name, s.elevation = z, s.guid = guidOf("storey:" + name);
+                e.storey = int(storeys.size());
+                storeys.push_back(std::move(s));
+            } else if (std::abs(at->elevation - z) <= std::max(tol, 1e-9)) {
+                e.storey = int(at - storeys.begin());
             }
         }
     };
@@ -1089,12 +1295,21 @@ std::string writeIfc(const Document& doc, const std::vector<ObjectId>& ids, cons
     result.box = ON_BoundingBox();
     result.volume = 0;
     // The bodies as a shape representation (its id).
-    auto writeBodies = [&](const std::vector<Body>& bodies) -> long long {
+    auto writeBodies = [&](const std::vector<Body>& given) -> long long {
         // What the bodies are written as: triangle sets when all are triangles (IFC4), closed polygon bodies when all are
         // closed, else surface models.
         bool allTriangles = true, allClosed = true;
-        for (const Body& b : bodies) allTriangles = allTriangles && !b.polygons, allClosed = allClosed && b.closed;
+        for (const Body& b : given) allTriangles = allTriangles && !b.polygons, allClosed = allClosed && b.closed;
         const bool tessellation = v4 && allTriangles;
+        // A closed shell is one connected piece: a mesh of several solids is as many shells (a triangle set may hold them all).
+        std::vector<Body> split;
+        if (!tessellation && std::any_of(given.begin(), given.end(), [](const Body& b) { return b.apart; }))
+            for (const Body& b : given) {
+                if (!b.apart) split.push_back(b);
+                else
+                    for (Body& one : shells(Body(b))) split.push_back(std::move(one));
+            }
+        const std::vector<Body>& bodies = split.empty() ? given : split;
         std::vector<long long> items;
         for (const Body& b : bodies) {
             long long item = 0;

@@ -7,11 +7,15 @@
 #include <filesystem>
 #include <fstream>
 #include <map>
+#include <memory>
+#include <set>
 #include <string>
+#include <vector>
 
 #include <openskp/create.hpp>
 #include <openskp/parser.hpp>
 
+#include "core/Annotation.h"
 #include "core/Blocks.h"
 #include "core/Document.h"
 #include "core/Export.h"
@@ -383,6 +387,73 @@ TEST(skp_writes_solids_and_curves)
     int shown = 0;
     for (const auto& o : back.objects()) shown += !o.hidden;
     CHECK(shown == 1 && back.objects().size() == 3);
+}
+
+TEST(skp_dimensions_and_texts)
+{
+    // docs/commands/skp.md, section 10. A wall's width and height, a width between corners not level, one in inches, a radius,
+    // a leader, a text and a dot.
+    Dir t;
+    dn::Document doc;
+    const ON_Plane front(ON_3dPoint(0, 0, 0), ON_3dVector(1, 0, 0), ON_3dVector(0, 0, 1));
+    ON_3dPoint c[8];
+    for (int i = 0; i < 8; ++i) c[i] = ON_3dPoint(((i & 3) == 1 || (i & 3) == 2) ? 220 : 0, (i & 2) ? 5 : 0, i > 3 ? 160 : 0);
+    std::unique_ptr<ON_Brep> b(ON_BrepBox(c));
+    CHECK(doc.add(*b));
+    const auto width = dn::makeLinearDimension(dn::DimKind::Aligned, front, ON_3dPoint(0, 0, 160), ON_3dPoint(220, 0, 160), ON_3dPoint(100, 0, 180));
+    const auto step = dn::makeLinearDimension(dn::DimKind::Horizontal, front, ON_3dPoint(0, 0, 160), ON_3dPoint(300, 0, 100), ON_3dPoint(100, 0, 200));
+    CHECK(width && step);
+    CHECK(doc.add(*width) && doc.add(*step));
+    auto named = std::make_unique<ON_DimLinear>(*width);
+    named->SetDimensionStyleId(dn::standardAnnotationStyles()[2]->Id());  // inches, in a model in millimetres
+    CHECK(doc.add(*named));
+    CHECK(doc.add(*dn::makeRadialDimension(false, ON_Circle(front, ON_3dPoint(110, 0, 80), 30), ON_3dPoint(160, 0, 100))));
+    CHECK(doc.add(*dn::makeLeader({ON_3dPoint(0, 0, 0), ON_3dPoint(-40, 0, 30)}, front, "Oak")));
+    CHECK(doc.add(*dn::makeText("Wall A", front)));
+    const auto dot = doc.add(*dn::makeDot(ON_3dPoint(10, 0, 10), "1"));
+    CHECK(dot);
+    std::string report;
+    CHECK(dn::exportFile(doc, all(doc), t.file("d.skp"), 1, report));
+    CHECK(report.find("3 dimensions") != std::string::npos && report.find("4 texts") != std::string::npos);
+    CHECK(report.find("no kind") == std::string::npos && report.find("CHECK IT") == std::string::npos);
+    const auto m = sk::SkpFile::open(t.file("d.skp")).parse({});
+    std::vector<sk::Dimension> dims = m.root().dimensions;
+    std::set<std::string> words;
+    for (const auto& w : m.root().texts) words.insert(w.text);
+    for (const auto& [id, d] : m.definitions) {
+        dims.insert(dims.end(), d.dimensions.begin(), d.dimensions.end());
+        for (const auto& w : d.texts) words.insert(w.text);
+    }
+    CHECK(words.count("Oak") && words.count("Wall A") && words.count("1") && words.size() == 4);
+    std::multiset<int> lengths;
+    int own = 0;
+    for (const auto& d : dims) {
+        CHECK(d.a && d.b);
+        if (!d.a || !d.b) continue;
+        lengths.insert(int(std::lround(25.4 * std::hypot((*d.b)[0] - (*d.a)[0], (*d.b)[1] - (*d.a)[1], (*d.b)[2] - (*d.a)[2]))));
+        own += d.text.empty();
+        if (!d.text.empty()) CHECK(d.text[0] == '8');  // 8 21/32", as Sophicfire shows it
+    }
+    CHECK((lengths == std::multiset<int>{220, 220, 300}) && own == 2);
+    // Only a dimension: a file of its own all the same.
+    dn::Document one;
+    CHECK(one.add(*width));
+    CHECK(dn::exportFile(one, all(one), t.file("one.skp"), 1, report) && report.find("1 dimension") != std::string::npos);
+    // A model in metres: the number is the one shown there, whatever unit was drawn last.
+    dn::Document metres;
+    metres.setUnits(ON::LengthUnitSystem::Meters);
+    CHECK(metres.add(*width));
+    dn::setDimensionModelUnits(ON::LengthUnitSystem::Meters);
+    const std::string shown = dn::dimensionText(*width, dn::defaultDimStyle());
+    dn::setDimensionModelUnits(ON::LengthUnitSystem::Millimeters);
+    CHECK(dn::exportFile(metres, all(metres), t.file("m.skp"), 1, report));
+    dn::setDimensionModelUnits(ON::LengthUnitSystem::Millimeters);
+    const auto mm = sk::SkpFile::open(t.file("m.skp")).parse({});
+    CHECK(mm.root().dimensions.size() == 1);
+    if (!mm.root().dimensions.empty()) {
+        const std::string& w = mm.root().dimensions[0].text;
+        CHECK(w == shown || (w.empty() && std::abs(std::stod(shown) - 220) < 0.01));
+    }
 }
 
 TEST(skp_bad_files)

@@ -58,8 +58,11 @@ std::vector<ON_PlaneEquation> activeClippingPlanes(const Document& doc, const ON
 
 bool clippedAway(const std::vector<ON_PlaneEquation>& planes, const ON_3dPoint& p)
 {
+    // A point on the plane is kept, whatever the last digits say: a tilted plane's own frame and corners lie on it, and
+    // were cut away or not by rounding (2026-12-27: they could not be snapped to).
+    const double on = 1e-11 * (1 + p.MaximumCoordinate());
     for (const ON_PlaneEquation& e : planes)
-        if (e.ValueAt(p) > 0) return true;
+        if (e.ValueAt(p) > on) return true;
     return false;
 }
 

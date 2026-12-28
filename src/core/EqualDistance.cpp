@@ -373,6 +373,40 @@ EqualDistanceField ontoLevels(const EqualDistanceField& f, const std::vector<dou
     return g;
 }
 
+int findRoot(std::vector<int>& p, int i)
+{
+    while (p[size_t(i)] != i) i = p[size_t(i)] = p[size_t(p[size_t(i)])];
+    return i;
+}
+
+// Corners of a triangle in one place made one point, and the triangles that leaves without area taken out. A flat triangle
+// (three points on a line, where fronts meet) is cut on two of its sides at the same place; one such pair makes the whole
+// strip an invalid mesh.
+void weldCorners(Cut& c, double hair)
+{
+    std::vector<int> to;
+    for (const auto& t : c.mesh.t)
+        for (int k = 0; k < 3; ++k) {
+            int a = t[size_t(k)], b = t[size_t((k + 1) % 3)];
+            const double gap = c.mesh.v[size_t(a)].DistanceTo(c.mesh.v[size_t(b)]);
+            const bool sameLevel = c.level[size_t(a)] >= 0 && c.level[size_t(a)] == c.level[size_t(b)];
+            if (gap > 0 && !(sameLevel && gap < hair)) continue;
+            if (to.empty()) to.resize(c.mesh.v.size()), std::iota(to.begin(), to.end(), 0);
+            a = findRoot(to, a), b = findRoot(to, b);
+            if (c.level[size_t(a)] < 0) std::swap(a, b);  // the one on a level stays
+            to[size_t(b)] = a;
+        }
+    if (to.empty()) return;
+    size_t n = 0;
+    for (size_t i = 0; i < c.mesh.t.size(); ++i) {
+        auto t = c.mesh.t[i];
+        for (int& v : t) v = findRoot(to, v);
+        if (t[0] == t[1] || t[1] == t[2] || t[2] == t[0]) continue;
+        c.mesh.t[n] = t, c.band[n] = c.band[i], ++n;
+    }
+    c.mesh.t.resize(n), c.band.resize(n);
+}
+
 Cut cutAt(const EqualDistanceField& field, const std::vector<double>& levels)
 {
     const EqualDistanceField f = ontoLevels(field, levels);
@@ -438,13 +472,8 @@ Cut cutAt(const EqualDistanceField& field, const std::vector<double>& levels)
             left = nl, right = nr;
         }
     }
+    weldCorners(c, 1e-9 * f.farthest);
     return c;
-}
-
-int findRoot(std::vector<int>& p, int i)
-{
-    while (p[size_t(i)] != i) i = p[size_t(i)] = p[size_t(p[size_t(i)])];
-    return i;
 }
 
 void finish(ON_Mesh& m)

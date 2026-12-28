@@ -110,6 +110,10 @@ QString RenderWindow::builtinSceneCode(const QString& name)
     return QString::fromUtf8(f.readAll());
 }
 
+namespace {
+constexpr int kRemoveSceneRole = Qt::UserRole + 1;  // the list's last line: takes the scene shown out of the document
+}  // namespace
+
 RenderWindow::RenderWindow(dn::Document& doc, Hooks hooks, QWidget* parent)
     : QWidget(parent, kFloatAboveMain), m_doc(doc), m_hooks(std::move(hooks))
 {
@@ -176,7 +180,8 @@ RenderWindow::RenderWindow(dn::Document& doc, Hooks hooks, QWidget* parent)
     h->addWidget(new QLabel(qtr("Scene"), bar));
     m_scene = new QComboBox(bar);
     m_scene->setObjectName(QStringLiteral("renderScene"));
-    m_scene->setToolTip(qtr("The scene the model is shown in: a built-in one, or the document's own (written by AI). Kept in the document."));
+    m_scene->setSizeAdjustPolicy(QComboBox::AdjustToContents);  // "Document scene 2 (Coast)" whole
+    m_scene->setToolTip(qtr("The scene the model is shown in: a built-in one, or one of the document's own (written by AI, or changed here). All are kept in the document."));
     h->addWidget(m_scene);
     m_follow = new QCheckBox(qtr("Follow viewport"), bar);
     m_follow->setObjectName(QStringLiteral("renderFollow"));
@@ -287,6 +292,12 @@ RenderWindow::RenderWindow(dn::Document& doc, Hooks hooks, QWidget* parent)
 
     fillScenes();
     connect(m_scene, &QComboBox::activated, this, [this](int i) {
+        if (m_scene->itemData(i, kRemoveSceneRole).toBool()) {
+            if (m_hooks.removeScene) m_hooks.removeScene();
+            fillScenes();
+            slowTick();
+            return;
+        }
         const QString name = m_scene->itemData(i).toString();
         if (name.isEmpty() || name == m_sceneText) return;
         if (m_hooks.setScene) m_hooks.setScene(name);
@@ -366,19 +377,43 @@ void RenderWindow::closeEvent(QCloseEvent* e)
 
 QString RenderWindow::docScene() const { return QString::fromStdString(dn::render::documentScene(m_doc)); }
 
+namespace {
+QString ownSceneLabel(const dn::render::OwnScene& s, bool withFrom = true)
+{
+    QString t = qtr("Document scene");
+    if (s.id > 1) t += QStringLiteral(" %1").arg(s.id);
+    if (withFrom && !s.from.empty()) t += QStringLiteral(" (%1)").arg(qtr(s.from.c_str()));
+    return t;
+}
+}  // namespace
+
+QString RenderWindow::shownSceneLabel(const dn::Document& doc, bool withFrom)
+{
+    for (const dn::render::OwnScene& s : dn::render::ownScenes(doc))
+        if (s.shown) return ownSceneLabel(s, withFrom);
+    return qtr(dn::render::builtinScene(dn::render::documentScene(doc)).c_str());
+}
+
 void RenderWindow::fillScenes()
 {
-    const QString current = docScene();
-    const QString builtin = QString::fromStdString(dn::render::builtinScene(current.toStdString()));
+    const QString builtin = QString::fromStdString(dn::render::builtinScene(docScene().toStdString()));
     m_scene->blockSignals(true);
     m_scene->clear();
     for (const std::string& n : dn::render::builtinScenes()) m_scene->addItem(qtr(n.c_str()), QString::fromStdString(n));
-    if (builtin.isEmpty()) {
-        m_scene->addItem(qtr("Document scene"), current);
-        m_scene->setCurrentIndex(m_scene->count() - 1);
-    } else {
-        m_scene->setCurrentIndex(m_scene->findData(builtin));
+    // The document's own scenes, those not shown now too: a built-in one chosen does not lose them.
+    int shown = m_scene->findData(builtin);
+    const auto own = dn::render::ownScenes(m_doc);
+    if (!own.empty()) m_scene->insertSeparator(m_scene->count());
+    for (const dn::render::OwnScene& s : own) {
+        if (s.shown) shown = m_scene->count();
+        m_scene->addItem(ownSceneLabel(s), QString::fromStdString(s.code));
     }
+    if (builtin.isEmpty()) {
+        m_scene->insertSeparator(m_scene->count());
+        m_scene->addItem(qtr("Remove This Scene"));
+        m_scene->setItemData(m_scene->count() - 1, true, kRemoveSceneRole);
+    }
+    m_scene->setCurrentIndex(shown);
     m_scene->blockSignals(false);
 }
 
@@ -715,7 +750,7 @@ void RenderWindow::updateStatus(const QJsonObject& s)
 {
     m_lastStatus = s;
     QStringList parts;
-    parts << (sceneName().isEmpty() ? qtr("Document scene") : qtr(sceneName().toUtf8().constData()));
+    parts << shownSceneLabel(m_doc, false);  // short: the list beside it says the rest
     const QJsonObject loading = s.value(QStringLiteral("loading")).toObject();
     if (!loading.isEmpty())
         parts << qtr("loading %1 of %2 objects").arg(loading.value(QStringLiteral("done")).toInt()).arg(loading.value(QStringLiteral("total")).toInt());

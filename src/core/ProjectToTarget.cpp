@@ -4,6 +4,8 @@
 #include "core/ProjectToTarget.h"
 
 #include <algorithm>
+#include <functional>
+#include <array>
 #include <cmath>
 #include <map>
 #include <thread>
@@ -562,6 +564,148 @@ ON_Mesh projectMeshToTarget(const ON_Mesh& m0, const TriangleTree& target, const
         if (it == 0) {
             evenOut(0.95 / its, 1.0 / its);
             if (cancelledEven) return ON_Mesh();
+        }
+    }
+    // Skins over the target's openings (see ProjectMeshReport::spans).
+    if (rep.edge > 0 && m.m_F.Count() > 0) {
+        const int nv = m.m_V.Count();
+        const bool sameNet = !rep.remeshed && nv == m0.m_V.Count() && m.m_F.Count() == m0.m_F.Count();
+        // Edges pulled across an opening: far longer than the mesh's own, their middle well off the target.
+        std::vector<std::array<int, 2>> cand;
+        for (int f = 0; f < m.m_F.Count(); ++f) {
+            const ON_MeshFace& F = m.m_F[f];
+            const int k = F.IsQuad() ? 4 : 3;
+            for (int i = 0; i < k; ++i) {
+                const int a = F.vi[i], b = F.vi[(i + 1) % k];
+                if (a < b && m.Vertex(a).DistanceTo(m.Vertex(b)) > 2.5 * rep.edge) cand.push_back({a, b});
+            }
+        }
+        std::vector<char> across(cand.size(), 0);
+        forEach(int(cand.size()), [&](int i) {
+            const P3 a = m.Vertex(cand[size_t(i)][0]), b = m.Vertex(cand[size_t(i)][1]);
+            const double off = target.nearest(P3(0.5 * (a.x + b.x), 0.5 * (a.y + b.y), 0.5 * (a.z + b.z))).distance;
+            across[size_t(i)] = off > 0.2 * a.DistanceTo(b) && off > 0.5 * rep.edge;
+        });
+        std::vector<char> onSpan(static_cast<size_t>(nv), 0);
+        bool any = false;
+        for (size_t i = 0; i < cand.size(); ++i)
+            if (across[i]) onSpan[size_t(cand[i][0])] = onSpan[size_t(cand[i][1])] = 1, any = true;
+        if (any) {
+            // The faces with such an edge, gathered into places (faces sharing a point).
+            std::vector<int> parent(static_cast<size_t>(nv));
+            for (int i = 0; i < nv; ++i) parent[size_t(i)] = i;
+            std::function<int(int)> root = [&](int x) {
+                while (parent[size_t(x)] != x) x = parent[size_t(x)] = parent[size_t(parent[size_t(x)])];
+                return x;
+            };
+            std::vector<char> spanFace(static_cast<size_t>(m.m_F.Count()), 0);
+            for (int f = 0; f < m.m_F.Count(); ++f) {
+                const ON_MeshFace& F = m.m_F[f];
+                const int k = F.IsQuad() ? 4 : 3;
+                int n = 0;
+                for (int i = 0; i < k; ++i) n += onSpan[size_t(F.vi[i])];
+                if (n < 2) continue;
+                spanFace[size_t(f)] = 1;
+                for (int i = 1; i < k; ++i) parent[size_t(root(F.vi[i]))] = root(F.vi[0]);
+            }
+            struct Place {
+                ON_BoundingBox box;
+                int faces = 0;
+            };
+            std::map<int, Place> places;
+            for (int f = 0; f < m.m_F.Count(); ++f) {
+                if (!spanFace[size_t(f)]) continue;
+                const ON_MeshFace& F = m.m_F[f];
+                Place& pl = places[root(F.vi[0])];
+                ++pl.faces;
+                const int k = F.IsQuad() ? 4 : 3;
+                // Where the skin was (the same net), else where its faces lie now.
+                for (int i = 0; i < k; ++i) pl.box.Set(sameNet ? m0.Vertex(F.vi[i]) : m.Vertex(F.vi[i]), pl.box.IsValid());
+            }
+            for (const auto& [r, pl] : places) {
+                if (pl.faces < 4) continue;  // a sliver or two: not an opening
+                ProjectMeshReport::Span sp;
+                sp.centre = pl.box.Center();
+                sp.across = pl.box.Diagonal().MaximumCoordinate();
+                sp.faces = pl.faces;
+                rep.spans.push_back(sp);
+            }
+            std::sort(rep.spans.begin(), rep.spans.end(), [](const auto& a, const auto& b) { return a.across > b.across; });
+            if (sameNet && !rep.spans.empty()) {
+                // The skin put back where it was, and the ring round it half way, so no face is left pulled across.
+                std::vector<char> hold(static_cast<size_t>(nv), 0);
+                for (int f = 0; f < m.m_F.Count(); ++f) {
+                    if (!spanFace[size_t(f)] || places[root(m.m_F[f].vi[0])].faces < 4) continue;
+                    const ON_MeshFace& F = m.m_F[f];
+                    for (int i = 0; i < (F.IsQuad() ? 4 : 3); ++i) hold[size_t(F.vi[i])] = 2;
+                }
+                // The whole skin, not only its middle: from there outwards, every point that had nothing of the target
+                // under it (straight in along its own normal the target is much further than sideways, or not there): it
+                // could only land down the opening's wall, its faces drawn long between the cap and the wall.
+                {
+                    ON_Mesh was(m0);
+                    was.ComputeVertexNormals();
+                    std::vector<char> over(static_cast<size_t>(nv), 0);
+                    forEach(nv, [&](int i) {
+                        const P3 q = was.Vertex(i);
+                        const V3 n = V3(was.m_N[i]);
+                        if (!(n.Length() > 0)) return;
+                        const double side = target.nearest(q).distance;
+                        const double far = std::max(3 * side, 2 * rep.edge);
+                        double tIn = 0, tOut = 0;
+                        const bool in = target.ray(q, -n, tIn) && tIn <= far;
+                        const bool out = target.ray(q, n, tOut) && tOut <= far;
+                        over[size_t(i)] = !in && !out;
+                    });
+                    const std::vector<std::vector<int>> nb = neighboursOnce(m);
+                    std::vector<int> queue;
+                    for (int i = 0; i < nv; ++i)
+                        if (hold[size_t(i)]) queue.push_back(i);
+                    for (size_t h = 0; h < queue.size(); ++h)
+                        for (int j : nb[size_t(queue[h])])
+                            if (!hold[size_t(j)] && over[size_t(j)]) hold[size_t(j)] = 2, queue.push_back(j);
+                    // The places' sizes: of the whole skin.
+                    std::map<int, ON_BoundingBox> grown;
+                    std::vector<int> owner(static_cast<size_t>(nv), -1);
+                    for (int f = 0; f < m.m_F.Count(); ++f)
+                        if (spanFace[size_t(f)] && places[root(m.m_F[f].vi[0])].faces >= 4)
+                            for (int i = 0; i < (m.m_F[f].IsQuad() ? 4 : 3); ++i) owner[size_t(m.m_F[f].vi[i])] = root(m.m_F[f].vi[0]);
+                    for (size_t h = 0; h < queue.size(); ++h) {
+                        const int i = queue[h];
+                        for (int j : nb[size_t(i)])
+                            if (hold[size_t(j)] && owner[size_t(j)] < 0) owner[size_t(j)] = owner[size_t(i)];
+                        if (owner[size_t(i)] >= 0) grown[owner[size_t(i)]].Set(m0.Vertex(i), grown[owner[size_t(i)]].IsValid());
+                    }
+                    rep.spans.clear();
+                    for (const auto& [r, box] : grown) {
+                        ProjectMeshReport::Span sp;
+                        sp.centre = box.Center();
+                        sp.across = box.Diagonal().MaximumCoordinate();
+                        sp.faces = places[r].faces;
+                        rep.spans.push_back(sp);
+                    }
+                    std::sort(rep.spans.begin(), rep.spans.end(), [](const auto& a, const auto& b) { return a.across > b.across; });
+                }
+                for (int ring = 0; ring < 2; ++ring) {
+                    std::vector<char> next(hold);
+                    for (int f = 0; f < m.m_F.Count(); ++f) {
+                        const ON_MeshFace& F = m.m_F[f];
+                        const int k = F.IsQuad() ? 4 : 3;
+                        bool touches = false;
+                        for (int i = 0; i < k; ++i) touches = touches || hold[size_t(F.vi[i])];
+                        if (!touches) continue;
+                        for (int i = 0; i < k; ++i)
+                            if (!hold[size_t(F.vi[i])]) next[size_t(F.vi[i])] = ring == 0 ? 2 : 1;
+                    }
+                    hold = std::move(next);
+                }
+                for (int i = 0; i < nv; ++i) {
+                    if (!hold[size_t(i)]) continue;
+                    const P3 was = m0.Vertex(i), now = m.Vertex(i);
+                    m.SetVertex(i, hold[size_t(i)] == 2 ? was : P3(0.5 * (was.x + now.x), 0.5 * (was.y + now.y), 0.5 * (was.z + now.z)));
+                    ++rep.held;
+                }
+            }
         }
     }
     // Faces left without area (points that landed on one place: a corner of the target, or closer together than the

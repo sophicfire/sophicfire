@@ -792,7 +792,7 @@ std::string notSelectableWhy(const Document& doc, const Object& o)
     return {};
 }
 
-Info objectDetails(const Document& doc, const Object& o)
+Info objectDetails(const Document& doc, const Object& o, bool measureForm)
 {
     Info r = Info::mapOf();
     r.set("id", Info::of(double(o.id)));
@@ -854,7 +854,7 @@ Info objectDetails(const Document& doc, const Object& o)
                 r.set("sketch", Info::of(true));
                 r.set("loose_lines", Info::of(int(model->looseChains().size())));
             }
-        r.set("openings", openingsInfo(openingsOf(o.geometry)));  // card 39J2: open rims and recess mouths, counted
+        if (measureForm) r.set("openings", openingsInfo(openingsOf(o.geometry)));  // card 39J2: open rims and recess mouths, counted
     } else if (const auto* m = ON_Mesh::Cast(&g)) {
         if (isSdf(g))
             r.set("sdf", Info::of("An SDF object: its shape is a tree of SDF shapes (the SDF commands and Sdf panel edit it); "
@@ -867,7 +867,7 @@ Info objectDetails(const Document& doc, const Object& o)
         r.set("valid", Info::of(bool(m->IsValid())));
         r.set("area", Info::of(meshArea(*m)));
         if (m->IsClosed()) r.set("volume", Info::of(meshVolume(*m)));
-        if (!isSdf(g)) r.set("openings", openingsInfo(openingsOf(o.geometry)));  // card 39J2
+        if (measureForm && !isSdf(g)) r.set("openings", openingsInfo(openingsOf(o.geometry)));  // card 39J2
     } else if (const auto* s = ON_SubD::Cast(&g)) {
         // Batch 30C: "box" is the smooth surface's; the control net's (larger: its points stand off the surface) apart.
         if (ON_BoundingBox net = s->BoundingBox(); net.IsValid()) r.set("control_net_box", boxInfo(net));
@@ -882,8 +882,8 @@ Info objectDetails(const Document& doc, const Object& o)
             r.set("area", Info::of(meshArea(smooth)));
             if (s->IsSolid()) r.set("volume", Info::of(std::abs(meshVolume(smooth))));
         }
-        r.set("openings", openingsInfo(openingsOf(o.geometry)));  // card 39J2: open rims and recess mouths (cups), counted
-        addSubDQuality(o, r, tol);  // card 34C (batch 35: and the NURBS form's seams): extraordinary points, edges by kind, face groups
+        if (measureForm) r.set("openings", openingsInfo(openingsOf(o.geometry)));  // card 39J2: open rims and recess mouths (cups), counted
+        if (measureForm) addSubDQuality(o, r, tol);  // card 34C (batch 35: and the NURBS form's seams): extraordinary points, edges by kind, face groups
     } else if (const auto* p = ON_Point::Cast(&g)) {
         r.set("point", Info::of(p->point));
     } else if (const auto* pc = ON_PointCloud::Cast(&g)) {
