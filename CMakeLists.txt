@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Wendong Wang
 # SPDX-License-Identifier: MPL-2.0
 cmake_minimum_required(VERSION 3.24)
-project(DNURBS VERSION 0.5.1 LANGUAGES C CXX)
+project(DNURBS VERSION 0.6.0 LANGUAGES C CXX)
 if(WIN32)
   enable_language(RC)
 endif()
@@ -653,6 +653,7 @@ qt_add_executable(dnurbs MACOSX_BUNDLE
     src/RenderWindow.h src/RenderWindow.cpp src/RenderWebView.h src/MainWindowRenderWindow.cpp  # card THREE-RENDER: the render window
     src/McpRenderWindow.h src/McpRenderWindow.cpp  # card THREE-RENDER: MCP's render_window tool
     src/RenderShowPanel.h src/RenderShowPanel.cpp  # card THREE-SHOW: the render window's Presentation list
+    src/PresentationBoard.h src/PresentationBoard.cpp src/ShowSheetPaint.h src/ShowSheetPaint.cpp src/MainWindowPresentationBoard.cpp  # card SHOW-BOARD
     src/MainWindowStyles.cpp  # card 49F: own styles, write_style, reference_image op=style, compare_styles, ArchStyleSheet
     src/McpComponents.h src/McpComponents.cpp  # card 50A: describe_component
     src/SchedulePanel.h src/SchedulePanel.cpp src/MainWindowSchedule.cpp src/McpSchedule.h src/McpSchedule.cpp  # card 51B: the live schedule
@@ -1006,6 +1007,9 @@ target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_tracery_panel.cpp src
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_materials_panel.cpp src/MaterialsPanel.h src/MaterialsPanel.cpp)
 # Card THREE-SHOW: the render window's Presentation list (tests/panel/test_render_show_panel.cpp).
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_render_show_panel.cpp src/RenderShowPanel.h src/RenderShowPanel.cpp)
+# Card SHOW-BOARD: the Presentation Board and its PDF (tests/panel/test_presentation_board.cpp), with the program's own fonts.
+target_compile_definitions(dnurbs_panel_tests PRIVATE DNURBS_SOURCE_FONTS="${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts")
+target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_presentation_board.cpp src/PresentationBoard.h src/PresentationBoard.cpp src/ShowSheetPaint.h src/ShowSheetPaint.cpp)
 # Card SDFR-2: SDFRegion's options panel with a real SDFRegion behind it (tests/panel/test_sdf_region_panel_sdfr2.cpp).
 target_sources(dnurbs_panel_tests PRIVATE tests/panel/test_sdf_region_panel_sdfr2.cpp src/SdfRegionOptionsPanel.h src/SdfRegionOptionsPanel.cpp)
 # Batch 18, folded_shell card: FoldedShell's panel (tests/panel/test_folded_shell_panel.cpp).

@@ -3941,6 +3941,12 @@
    "source": "menu"
   },
   {
+   "id": "render.presentation_board",
+   "name": "PresentationBoard",
+   "status": "done",
+   "source": "dnurbs"
+  },
+  {
    "id": "render.record_animation",
    "name": "RecordAnimation",
    "status": "skip",

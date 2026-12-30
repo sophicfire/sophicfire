@@ -26,6 +26,8 @@
 
 namespace dn {
 
+struct BalloonLabSession;  // core/BalloonLab.h
+
 using ObjectId = std::uint64_t;  // unique within one document session; 0 means "none"
 struct ModifierStack;            // card 62A (core/Modifiers.h)
 struct PatternPiece;             // card 63A (core/Pattern.h)
@@ -606,6 +608,17 @@ public:
         m_balloonLab = std::move(json);
         if (notifyChange) notify();
     }
+    // 修正 2026-12-29 (the user: balloons could not be undone). Convert empties the lab as part of the open undo step: its
+    // undo puts `was` (the lab's balloons as they were converted) back beside what the lab has got since, and
+    // takeBalloonLabReturned() says so once (the window opens the lab again, else nothing of them would be seen).
+    void convertBalloonLab(std::string was);
+    bool takeBalloonLabReturned() { return std::exchange(m_balloonLabReturned, false); }
+    // Whether the next redo converts the lab again. Such a redo is only for the very balloons that were converted:
+    // changed since, there is nothing to redo.
+    bool redoConvertsBalloonLab() const;
+    // The lab as it was left, its undo and redo with it (core/BalloonLab.h): the next BalloonLab goes on from there.
+    const std::shared_ptr<const BalloonLabSession>& balloonLabSession() const { return m_balloonLabSession; }
+    void setBalloonLabSession(std::shared_ptr<const BalloonLabSession> s) { m_balloonLabSession = std::move(s); }
 
     // ---- batch 19, curve_guides_uv card (docs/commands/curve_guides_uv.md): guides (AddGuide), infinite construction lines
     // through `from` along `to - from`, drawn dashed in every viewport and snapped to (Near, Int, Perp). Kept in the file
@@ -858,7 +871,7 @@ public:
     // joins it: begin, end and cancel inside do nothing, so the commands a plugin runs are part of its one step.
     void holdUndo(bool on) { m_undoHeld = on; m_heldDepth = 0; }
     bool canUndo() const { return !m_undo.empty(); }
-    bool canRedo() const { return !m_redo.empty(); }
+    bool canRedo() const { return !m_redo.empty() && !redoLabChanged(); }
     std::string undoName() const { return m_undo.empty() ? std::string() : m_undo.back().name; }
     std::string redoName() const { return m_redo.empty() ? std::string() : m_redo.back().name; }
     bool undo();
@@ -960,7 +973,7 @@ public:
 
 private:
     struct Change {
-        enum class Kind { Added, Removed, Layers, NamedViews, Blocks, DimStyles, Units, Linetypes, Pages, Settings, Points, Callouts, DocText, Checkpoints } kind;
+        enum class Kind { Added, Removed, Layers, NamedViews, Blocks, DimStyles, Units, Linetypes, Pages, Settings, Points, Callouts, DocText, Checkpoints, BalloonLab } kind;
         Object object;
         // Layers: the table and current layer before and after.
         std::vector<Layer> layersBefore, layersAfter;
@@ -985,12 +998,14 @@ private:
         // Callouts (card 39I): the set before and after.
         std::shared_ptr<const CalloutSet> calloutsBefore, calloutsAfter;
         // DocText (card 39X3): one document text's key and its value before and after (empty: not set).
+        // BalloonLab (Convert): the lab's balloons before (textBefore); after it the lab is empty.
         std::string textKey;
         std::shared_ptr<const std::string> textBefore, textAfter;
         // Checkpoints (card 39X4): the storyboard's checkpoints before and after.
         std::shared_ptr<const FrameCheckpoints> checkpointsBefore, checkpointsAfter;
     };
     void applyPoints(const Change& c, bool forward);
+    bool redoLabChanged() const;  // the next redo converts the balloon lab, and its balloons are not those any more
     // Card PERF-DWG: an object by id. The objects are kept in the order they were added (ids rising) unless undo put
     // some back at the end: found by halving first, else by looking at each.
     Objects::iterator locate(ObjectId id);
@@ -1060,6 +1075,8 @@ private:
     std::map<std::string, std::vector<ObjectId>> m_hideSets;
     std::vector<LayerState> m_layerStates;
     std::string m_balloonLab;
+    bool m_balloonLabReturned = false;
+    std::shared_ptr<const BalloonLabSession> m_balloonLabSession;
     std::vector<ON_Line> m_guides;  // batch 19, curve_guides_uv card
     CalloutSet m_callouts;          // card 39I
     unsigned m_calloutsVersion = 1;

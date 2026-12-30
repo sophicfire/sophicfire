@@ -519,7 +519,13 @@ TEST(mesh_display_6_display_kinds_preview_bake)
 
 TEST(mesh_display_7_every_kind_ran_and_described)
 {
-    // Every kind this card adds ran in the tests above and has a sentence for the library.
+    // Every kind this card adds ran in the tests above and has a sentence for the library. The suite also runs in parts
+    // (DNURBS_TEST_SLICE), and a part may begin between those tests and this one: those not run here are run first.
+    if (!ran().count("colour.swatch")) mesh_display_1_colour_value();
+    if (!ran().count("colour.rgb")) mesh_display_2_colour_spaces();
+    if (!ran().count("mesh.eval")) mesh_display_4_mesh_kinds();
+    if (!ran().count("mesh.delaunay")) mesh_display_5_triangulation_kinds();
+    if (!ran().count("disp.legend")) mesh_display_6_display_kinds_preview_bake();
     int ours = 0;
     for (const NodeKind& k : nodeKinds()) {
         const bool mine = k.key.rfind("colour.", 0) == 0 || k.key.rfind("disp.", 0) == 0 ||

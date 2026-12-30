@@ -350,7 +350,6 @@ TEST(balloon_lab_kept)
     l.run.start("BalloonLab");
     CHECK(l.shown() == 2);
     CHECK(l.said.find("goes on with its 2 balloons") != std::string::npos);
-    // The lab's own undo starts afresh, but the balloons are as they were.
     l.type("Leave");
     CHECK(!l.run.active() && !l.doc.balloonLab().empty());
     l.run.start("BalloonLab");
@@ -778,4 +777,477 @@ TEST(balloon_lab_radius_on_selected)
     l.type("Convert");
     CHECK(l.tubes().size() == 2);
     for (auto id : l.tubes()) CHECK(std::abs(dn::balloonCurrentInfo(l.doc, id)->radius - 0.9) < 1e-9);
+}
+
+// 修正 2026-12-29 (the user: balloons could not be undone). The lab's undo goes on after it was left and entered again,
+// by Leave or by another command; with nothing left to undo and nothing changed, Undo leaves it.
+TEST(balloon_lab_undo_after_leaving)
+{
+    Lab l;
+    for (double y : {0.0, 4.0, 8.0}) {
+        l.type("Draw");
+        l.click(0, y);
+        l.click(6, y);
+        l.enter();
+    }
+    CHECK(l.shown() == 3);
+    l.type("Leave");
+    CHECK(!l.run.active() && dn::balloonLabUndoNext(l.doc));
+    l.run.start("BalloonLab");
+    l.type("Undo");
+    CHECK(l.shown() == 2);
+    l.type("Redo");
+    CHECK(l.shown() == 3);
+    l.type("Undo");
+    l.run.start("Point");  // another command: a step of the document's
+    CHECK(l.run.runningName() == "Point");
+    l.type("20,20,0");
+    if (l.run.active()) l.enter();
+    CHECK(l.doc.objects().size() == 1);
+    CHECK(!dn::balloonLabUndoNext(l.doc));  // the point is the last thing done
+    l.doc.undo();
+    CHECK(dn::balloonLabUndoNext(l.doc));  // then the lab's
+    l.run.start("BalloonLab");
+    CHECK(l.shown() == 2);
+    l.type("Undo");
+    CHECK(l.shown() == 1);
+    l.type("Undo");
+    CHECK(l.run.active() && l.shown() == 0);
+    l.type("Undo");  // nothing left: the lab ends
+    CHECK(!l.run.active());
+}
+
+// The lab is not gone on with when its objects were changed meanwhile: they are read again.
+TEST(balloon_lab_undo_not_stale)
+{
+    Lab l;
+    l.click(0, 0);
+    l.click(6, 0);
+    l.enter();
+    l.type("Convert");
+    const auto tubes = l.tubes();
+    CHECK(tubes.size() == 1);
+    if (tubes.empty()) return;
+    const auto line = dn::balloonCenterlineOf(l.doc, tubes[0]);
+    l.run.start("BalloonLab");
+    l.type("Radius=0.7");
+    l.type("ApplyStyle");
+    l.type("Leave");
+    CHECK(dn::balloonLabUndoNext(l.doc));
+    l.doc.setSelection({line});
+    l.run.start("Move");
+    l.type("0,0,0");
+    l.type("0,0,3");
+    CHECK(!dn::balloonLabUndoNext(l.doc));
+    l.doc.undo();
+    CHECK(dn::balloonLabUndoNext(l.doc));
+}
+
+// Undo of Convert: the objects go and the balloons are the lab's again, its undo with them; Redo converts again.
+TEST(balloon_lab_convert_undone)
+{
+    Lab l;
+    l.click(0, 0);
+    l.click(6, 0);
+    l.enter();
+    l.type("Mirror=Y");  // on the axis itself: nothing to see, so not made
+    CHECK(l.shown() == 1);
+    CHECK(l.said.find("mirror image there already") != std::string::npos);
+    l.type("Mirror=X");
+    CHECK(l.shown() == 2);
+    l.type("Convert");
+    CHECK(!l.run.active() && l.tubes().size() == 2 && l.doc.balloonLab().empty());
+    CHECK(!l.doc.takeBalloonLabReturned());
+    l.doc.undo();
+    CHECK(l.doc.objects().empty() && !l.doc.balloonLab().empty());
+    CHECK(l.doc.takeBalloonLabReturned() && !l.doc.takeBalloonLabReturned());
+    CHECK(l.doc.redoConvertsBalloonLab());
+    l.run.start("BalloonLab");
+    CHECK(l.shown() == 2);
+    l.type("Leave");
+    CHECK(l.doc.canRedo() && l.doc.redo());
+    CHECK(l.tubes().size() == 2 && l.doc.balloonLab().empty());
+    l.doc.undo();
+    CHECK(l.tubes().empty());
+    l.run.start("BalloonLab");
+    l.type("Undo");  // the mirroring
+    CHECK(l.shown() == 1);
+    CHECK(!l.doc.redoConvertsBalloonLab() && !l.doc.canRedo());  // other balloons now: converting those would lose this
+    CHECK(!l.doc.redo() && l.tubes().empty());
+    l.type("Convert");
+    CHECK(l.tubes().size() == 1);
+}
+
+// Balloons drawn after the Convert that is undone stay beside those it brings back.
+TEST(balloon_lab_convert_undone_beside_new)
+{
+    Lab l;
+    l.click(0, 0);
+    l.click(6, 0);
+    l.enter();
+    l.type("Convert");
+    l.doc.clearSelection();
+    l.run.start("BalloonLab");
+    l.type("Draw");
+    l.click(0, 9);
+    l.click(6, 9);
+    l.enter();
+    l.type("Leave");
+    CHECK(l.tubes().size() == 1);
+    l.doc.undo();
+    CHECK(l.tubes().empty());
+    l.run.start("BalloonLab");
+    CHECK(l.shown() == 2);
+}
+
+// Mirror by two points, as any drawing program mirrors: the selected balloons, or those clicked when none is.
+TEST(balloon_lab_mirror_line)
+{
+    Lab l;
+    l.type("Color=2");
+    for (auto p : {P(1, 0), P(3, 2), P(6, 1)}) l.click(p.x, p.y);
+    l.enter();
+    l.type("Mirror");
+    CHECK(l.run.prompt().text.find("Start of the mirror line") != std::string::npos);
+    CHECK(!l.run.prompt().wantsRay);  // points with the object snaps
+    l.type("0,0,0");
+    CHECK(l.run.prompt().text.find("End of the mirror line") != std::string::npos);
+    CHECK(l.run.preview(P(0, 5)).meshes.size() == 2);  // the copy, live
+    l.type("0,0,0");                                   // the same point: asked again
+    CHECK(l.run.prompt().text.find("End of the mirror line") != std::string::npos);
+    l.type("0,5,0");
+    CHECK(l.shown() == 2 && l.run.active());
+    CHECK(l.said.find("1 balloon mirrored.") != std::string::npos);
+    l.type("Undo");
+    CHECK(l.shown() == 1);
+    l.type("Redo");
+    CHECK(l.shown() == 2);
+    // None selected: clicked first. A line at 45 degrees swaps x and y.
+    l.type("SelectNone");
+    l.type("Mirror");
+    CHECK(l.run.prompt().text.find("Balloons to mirror") != std::string::npos);
+    l.enter();  // none yet: it asks on, and never converts
+    CHECK(l.run.active() && l.run.prompt().text.find("Balloons to mirror") != std::string::npos);
+    l.click(3, 2);
+    l.enter();
+    l.type("0,0,0");
+    l.type("1,1,0");
+    CHECK(l.shown() == 3);
+    // Esc ends Mirror, not the lab; Undo inside it goes back a point.
+    l.type("Mirror");
+    l.type("0,0,0");
+    l.type("Undo");
+    CHECK(l.run.prompt().text.find("Start of the mirror line") != std::string::npos);
+    l.esc();
+    CHECK(l.run.active() && l.run.prompt().text.find("irror") == std::string::npos && l.shown() == 3);
+    l.type("Convert");
+    int left = 0, swapped = 0;
+    for (auto t : l.tubes())
+        if (const auto i = dn::balloonCurrentInfo(l.doc, t); i && i->through.size() == 3) {
+            left += i->through[1].DistanceTo(P(-3, 2)) < 1e-9;
+            swapped += i->through[1].DistanceTo(P(2, 3)) < 1e-9 && i->through[2].DistanceTo(P(1, 6)) < 1e-9;
+            CHECK(l.doc.find(t)->color == dn::balloonSwatches()[1]);
+        }
+    CHECK(left == 1);
+    CHECK(swapped == 1);
+}
+
+// Mirror while a tube is being drawn: the tube is finished and mirrored.
+TEST(balloon_lab_mirror_while_drawing)
+{
+    Lab l;
+    l.click(2, 0);
+    l.click(5, 1);
+    l.type("Mirror=X");
+    CHECK(l.shown() == 2);
+    l.type("Convert");
+    CHECK(l.tubes().size() == 2);
+}
+
+// ---- Symmetry (修正 2026-12-29, the user: 镜像着创建气球，镜像着编辑)
+
+namespace {
+
+// Every balloon the lab would convert, as a set of points mirrored across x = c: whether the set is its own mirror image.
+struct Shown {
+    std::vector<dn::BalloonInfo> all;
+    explicit Shown(Lab& l)
+    {
+        l.type("Convert");
+        for (auto t : l.doc.objects())
+            if (const auto i = dn::balloonCurrentInfo(l.doc, t.id); i && !ON_Curve::Cast(t.geometry.get())) all.push_back(*i);
+    }
+    int count(const ON_3dPoint& p) const  // balloons with a point (or centre) there
+    {
+        int n = 0;
+        for (const auto& i : all)
+            n += i.sphere ? i.center.DistanceTo(p) < 1e-6
+                          : std::any_of(i.through.begin(), i.through.end(), [&](const ON_3dPoint& q) { return q.DistanceTo(p) < 1e-6; });
+        return n;
+    }
+    bool symmetric(double c = 0, double tol = 1e-6) const
+    {
+        const ON_Xform x = dn::balloonSymmetryImages(1, P(c, 0))[0];
+        return std::all_of(all.begin(), all.end(), [&](const dn::BalloonInfo& a) {
+            return std::any_of(all.begin(), all.end(), [&](const dn::BalloonInfo& b) {
+                if (a.sphere != b.sphere || a.closed != b.closed || std::abs(a.radius - b.radius) > 1e-9) return false;
+                return a.sphere ? (x * a.center).DistanceTo(b.center) < tol
+                                : !dn::balloonImageOrder(a.through, x, b.through, a.closed, tol).empty();
+            });
+        });
+    }
+};
+
+}  // namespace
+
+TEST(balloon_symmetry_names_and_images)
+{
+    CHECK(dn::balloonSymmetryName(0) == "None" && dn::balloonSymmetryName(1) == "X" && dn::balloonSymmetryName(5) == "XZ");
+    CHECK(dn::balloonSymmetryOf("xy") == 3 && dn::balloonSymmetryOf("Off") == 0 && !dn::balloonSymmetryOf("w") && !dn::balloonSymmetryOf(""));
+    CHECK(dn::balloonSymmetryImages(0, P(0, 0)).empty());
+    CHECK(dn::balloonSymmetryImages(1, P(2, 0)).size() == 1 && dn::balloonSymmetryImages(3, P(0, 0)).size() == 3 &&
+          dn::balloonSymmetryImages(7, P(0, 0)).size() == 7);
+    CHECK((dn::balloonSymmetryImages(1, P(2, 0))[0] * P(5, 1, 3)).DistanceTo(P(-1, 1, 3)) < 1e-12);
+    const auto x = dn::balloonSymmetryImages(1, P(0, 0))[0];
+    const std::vector<ON_3dPoint> arch{P(-3, 0), P(-1, 2), P(1, 2), P(3, 0)};
+    CHECK((dn::balloonImageOrder(arch, x, arch, false, 1e-6) == std::vector<int>{3, 2, 1, 0}));
+    const std::vector<ON_3dPoint> loop{P(2, 0), P(1, 2), P(-1, 2), P(-2, 0)};
+    CHECK((dn::balloonImageOrder(loop, x, loop, true, 1e-6) == std::vector<int>{3, 2, 1, 0}));
+    CHECK(dn::balloonImageOrder(arch, x, {P(-3, 0), P(-1, 2), P(1, 2), P(4, 0)}, false, 1e-6).empty());
+}
+
+// A tube drawn on one side is there on the other, live while drawn; its points, moves, radius and colour go along.
+TEST(balloon_lab_symmetry_draw_and_edit)
+{
+    Lab l;
+    l.type("Symmetry=X");
+    CHECK(l.said.find("Symmetry X (x = 0)") != std::string::npos);
+    l.click(2, 0);
+    l.click(5, 1);
+    CHECK(l.run.preview(P(5, 1)).meshes.size() == 2);  // both, while drawing
+    l.click(7, 4);
+    l.enter();
+    CHECK(l.shown() == 2);
+    CHECK(l.said.find("with its mirror image") != std::string::npos);
+    CHECK(l.mode() == "Edit");
+    l.dragFromTo(7, 4, 8, 6);
+    l.type("Radius=0.8");
+    CHECK(l.said.find("Radius 0.8 on 2 balloons") != std::string::npos);
+    l.type("Color=3");
+    l.type("Move");
+    l.dragFromTo(5, 1, 6, 3);  // the whole tube 1, 2 across: the other the mirrored way
+    l.type("Undo");
+    l.type("Undo");  // the colour, then the move: one step each for both sides
+    l.type("Redo");
+    l.type("Redo");
+    Shown s(l);
+    CHECK(s.all.size() == 2 && s.symmetric());
+    CHECK(s.count(P(9, 8)) == 1 && s.count(P(-9, 8)) == 1 && s.count(P(3, 2)) == 1 && s.count(P(-3, 2)) == 1);
+    for (const auto& i : s.all) CHECK(std::abs(i.radius - 0.8) < 1e-9);
+}
+
+// The other side is taken as well: dragging the image moves the one drawn, and moving across the plane does not tie them.
+TEST(balloon_lab_symmetry_from_the_other_side)
+{
+    Lab l;
+    l.type("Symmetry=X");
+    l.click(3, 0);
+    l.click(3, 5);
+    l.enter();
+    l.type("Select");
+    l.click(-3, 2.5);
+    l.type("Move");
+    l.dragFromTo(-3, 2.5, 1, 2.5);  // over the plane and to the other side
+    l.dragFromTo(1, 2.5, 4, 2.5);
+    Shown s(l);
+    CHECK(s.all.size() == 2 && s.symmetric());
+    CHECK(s.count(P(4, 0)) == 1 && s.count(P(-4, 0)) == 1);
+}
+
+// Both selected: they go apart or together, each once.
+TEST(balloon_lab_symmetry_both_selected)
+{
+    Lab l;
+    l.type("Symmetry=X");
+    l.click(3, 0);
+    l.click(3, 5);
+    l.enter();
+    l.type("SelectAll");
+    l.type("Move");
+    l.dragFromTo(-3, 2.5, -5, 3.5);
+    l.type("Duplicate");
+    CHECK(l.shown() == 4);
+    Shown s(l);
+    CHECK(s.all.size() == 4 && s.symmetric());
+    CHECK(s.count(P(5, 1)) == 1 && s.count(P(-5, 1)) == 1);
+}
+
+// In the middle: one balloon, not two; it stays in the middle, its two sides alike.
+TEST(balloon_lab_symmetry_middle)
+{
+    Lab l;
+    l.type("Symmetry=X");
+    l.click(0.05, 0);  // 5 pixels off: on the plane
+    l.click(-0.04, 6);
+    l.enter();
+    CHECK(l.shown() == 1);
+    l.dragFromTo(0, 6, 2, 8);  // only along the plane
+    l.type("Draw");
+    for (auto p : {P(-4, 10), P(-2, 12), P(2, 12), P(4, 10)}) l.click(p.x, p.y);
+    l.enter();
+    CHECK(l.shown() == 2);  // an arch that is its own image
+    l.dragFromTo(4, 10, 6, 9);
+    l.type("Move");
+    l.dragFromTo(2, 12, 4, 13);
+    l.type("Sphere");
+    CHECK(l.shown() == 3);
+    Shown s(l);
+    CHECK(s.all.size() == 3 && s.symmetric());
+    CHECK(s.count(P(0, 8)) == 1 && s.count(P(0, 0)) == 1);
+    CHECK(s.count(P(6, 10)) == 1 && s.count(P(-6, 10)) == 1 && s.count(P(2, 13)) == 1);
+}
+
+// Break, Join, Tween, arrays, Hide and Delete on both sides.
+TEST(balloon_lab_symmetry_tools)
+{
+    Lab l;
+    l.type("Symmetry=X");
+    l.click(3, 0);
+    l.click(13, 0);
+    l.enter();
+    l.type("Break");
+    l.click(8, 0);
+    CHECK(l.shown() == 4);
+    l.type("Break");
+    l.type("Join");  // the two pieces, still selected
+    CHECK(l.shown() == 2);
+    l.type("Rebuild=5");
+    l.type("Draw");
+    l.click(3, 6);
+    l.click(13, 6);
+    l.enter();
+    l.type("Select");
+    l.click(8, 0);
+    l.click(8, 6, true);
+    l.type("Tween=2");
+    CHECK(l.shown() == 8);
+    l.type("Hide");
+    CHECK(l.shown() == 4);
+    l.type("ShowAll");
+    l.click(8, 6);
+    l.type("Delete");
+    CHECK(l.shown() == 6);
+    // An arch cut on one side is cut on both: three pieces; in the middle: two.
+    l.type("Draw");
+    for (auto p : {P(-9, 20), P(-4, 24), P(4, 24), P(9, 20)}) l.click(p.x, p.y);
+    l.enter();
+    l.type("Break");
+    l.click(9, 20);  // too near an end is cut a little in
+    CHECK(l.shown() == 9);
+    l.type("Undo");
+    l.type("Break");
+    l.type("Break");
+    const auto mid = l.shown();
+    l.at(0, 0);
+    // Above the middle of the arch, wherever its top is.
+    for (double y = 23; y < 27 && l.shown() == mid; y += 0.2) l.click(0.3, y);
+    CHECK(l.shown() == mid + 1);
+    Shown s(l);
+    CHECK(s.symmetric(0, 0.01));
+}
+
+// Two planes: four at once. The plane elsewhere: SymmetryAt, and through the selected.
+TEST(balloon_lab_symmetry_planes)
+{
+    Lab l;
+    l.type("Symmetry=XY");
+    l.click(3, 2);
+    l.click(6, 5);
+    l.enter();
+    CHECK(l.shown() == 4);
+    l.dragFromTo(6, 5, 7, 7);
+    l.type("Undo");
+    l.type("Redo");
+    l.type("SelectNone");
+    l.type("SymmetryAt");
+    CHECK(l.said.find("Select a balloon first") != std::string::npos);
+    l.type("Symmetry=Off");
+    l.type("Draw");
+    l.click(20, 0);
+    l.click(20, 6);
+    l.enter();
+    CHECK(l.shown() == 5);
+    l.type("Symmetry=X");
+    l.type("SymmetryAt");
+    CHECK(l.said.find("(x = 20)") != std::string::npos);
+    CHECK(l.said.find("4 balloons have no mirror image here") != std::string::npos);
+    l.type("Draw");
+    l.click(23, 0);
+    l.click(24, 6);
+    l.enter();
+    CHECK(l.shown() == 7);
+    Shown s(l);
+    for (double sx : {-1., 1.})
+        for (double sy : {-1., 1.}) CHECK(s.count(P(7 * sx, 7 * sy)) == 1);
+    CHECK(s.count(P(17, 0)) == 1 && s.count(P(16, 6)) == 1 && s.count(P(20, 6)) == 1);
+}
+
+// Converted balloons: the one on the other side comes in with the one clicked, and both objects are changed in place.
+TEST(balloon_lab_symmetry_converted)
+{
+    Lab l;
+    l.type("Symmetry=X");
+    l.click(3, 0);
+    l.click(5, 4);
+    l.enter();
+    l.type("Convert");
+    const auto was = l.tubes();
+    CHECK(was.size() == 2);
+    l.doc.clearSelection();
+    l.run.start("BalloonLab");
+    l.type("Select");
+    l.click(3, 0);
+    l.type("Edit");
+    l.dragFromTo(5, 4, 7, 5);
+    l.type("Convert");
+    CHECK(l.tubes() == was);
+    int right = 0, left = 0;
+    for (auto t : l.tubes())
+        if (const auto i = dn::balloonCurrentInfo(l.doc, t))
+            for (const auto& p : i->through) right += p.DistanceTo(P(7, 5)) < 1e-6, left += p.DistanceTo(P(-7, 5)) < 1e-6;
+    CHECK(right == 1 && left == 1);
+    // BalloonTube too.
+    l.doc.clearSelection();
+    l.run.start("BalloonTube");
+    for (const char* t : {"3,9,0", "6,9,0"}) l.type(t);
+    CHECK(l.run.preview(P(8, 9)).curves.size() == 2);
+    l.enter();
+    CHECK(l.tubes().size() == 4);
+    CHECK(l.said.find("2 balloon tubes made (symmetry X") != std::string::npos);
+    CHECK(l.doc.undo() && l.tubes().size() == 2);
+}
+
+// Off again: each side alone; Mirror does not double what is there.
+TEST(balloon_lab_symmetry_off)
+{
+    Lab l;
+    l.type("Symmetry");  // None, X, Y, Z in turn
+    l.click(3, 0);
+    l.click(6, 0);
+    l.enter();
+    l.type("Mirror=X");
+    CHECK(l.shown() == 2);
+    CHECK(l.said.find("1 balloon has its mirror image there already") != std::string::npos);
+    l.type("Symmetry");
+    CHECK(dn::balloonSettings().symmetry == 2);
+    l.type("Symmetry=X");
+    l.type("Symmetry=Off");
+    l.type("Symmetry=On");  // as it was last
+    CHECK(dn::balloonSettings().symmetry == 1);
+    l.type("Symmetry=Off");
+    CHECK(l.said.find("Symmetry off.") != std::string::npos);
+    l.type("Edit");
+    l.dragFromTo(6, 0, 6, 3);
+    Shown s(l);
+    CHECK(s.count(P(6, 3)) == 1 && s.count(P(-6, 3)) == 0 && s.count(P(-6, 0)) == 1);
 }

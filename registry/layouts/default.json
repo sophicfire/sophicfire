@@ -4716,6 +4716,10 @@
      "label": "Render Window..."
     },
     {
+     "action": "render.presentation_board",
+     "label": "Presentation Board..."
+    },
+    {
      "separator": true
     },
     {

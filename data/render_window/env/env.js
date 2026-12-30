@@ -25,7 +25,7 @@ import * as THREE from 'three';
 import { Octree } from 'three/addons/math/Octree.js';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { createWalker } from '../walk.js';
-import { createStopPlayer } from '../show.js';
+import { createStopPlayer, sunOn } from '../show.js';
 import { autoChoice, autoMaterial, preset, presets, ruleMaterial, splitPanes } from '../materials.js';
 import { surfaceUv } from '../surface_uv.js';
 import { Texture } from '/app/tidewater/src/engine/gpu/Texture.js';
@@ -1033,7 +1033,7 @@ document.addEventListener('pointerlockchange', () => { if (play) post({ type: 'p
 // Sophicfire sends one stop at a time (sfHost.showGo): the camera glides, cuts or fades to it, the caption comes in,
 // something may move while it stays, the sun may go round; then (autoplay) the page asks for the next. The caption and
 // the fade are drawn on a 2D layer over the picture and go into pictures and videos.
-let show = null;   // { player, stop, fade, captionAlpha, phase, posted, walking, sunA, sunB }
+let show = null;   // { player, stop, fade, captionAlpha, phase, posted, walking, sunPath }
 let hiddenLayers = new Set();
 const capCanvas = document.createElement('canvas');
 Object.assign(capCanvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', display: 'none' });
@@ -1090,6 +1090,7 @@ function paintCaption(w, h) {
     ctx.globalAlpha = 1;
     if (show.fade > 0.001) { ctx.fillStyle = `rgba(0,0,0,${show.fade})`; ctx.fillRect(0, 0, w, h); }
 }
+function turnSun(v) { return new Vector3().fromArray(v).normalize().applyAxisAngle(new Vector3(0, 1, 0), app.turn); }
 function siteCamera(c) { return { eye: toSite(c.eye), target: toSite(c.target), fov: c.fov }; }
 function showGo(s) {
     if (play) stopPlay('show', true);
@@ -1099,10 +1100,10 @@ function showGo(s) {
     const stop = Object.assign({}, s);
     if (s.instant) stop.transition = 'cut';
     stop.camera = s.camera ? siteCamera(s.camera) : from;
-    const turn = (v) => { const t = new Vector3().fromArray(v).normalize(); return t.applyAxisAngle(new Vector3(0, 1, 0), app.turn); };
     show = { player: createStopPlayer(from, stop), stop, fade: 0, captionAlpha: 0, phase: 'move', posted: false, walking: false,
-             sunA: s.sunFrom ? turn(s.sunFrom) : null, sunB: s.sunTo ? turn(s.sunTo) : null };
-    if (show.sunA) { app.sunOverride = show.sunA.clone(); app.updateSun(); }
+             sunPath: s.sunPath && s.sunPath.length ? s.sunPath : null };
+    app.sunOverride = show.sunPath ? turnSun(show.sunPath[0]) : null;   // none: the environment's own hour again
+    app.updateSun();
     capKey = '';
     capCanvas.style.display = '';
     panel.style.display = 'none';
@@ -1117,7 +1118,7 @@ function showStep(dt) {
     show.fade = st.fade;
     show.captionAlpha = st.captionAlpha;
     show.phase = st.phase;
-    if (show.sunA && show.sunB && st.phase !== 'move') { app.sunOverride = show.sunA.clone().lerp(show.sunB, st.sunK).normalize(); app.updateSun(); }
+    if (show.sunPath && show.sunPath.length > 1 && st.phase !== 'move') { app.sunOverride = turnSun(sunOn(show.sunPath, st.sunK)); app.updateSun(); }
     paintCaption(app.engine.canvas.width, app.engine.canvas.height);
     if (show.stop.walk && st.phase !== 'move' && !show.walking) {
         show.walking = true;
@@ -1146,7 +1147,8 @@ function showState() {
     if (!show) return { on: false };
     const c = app.camera, d = c.getWorldDirection(new Vector3());
     const r = (a) => a.map((v) => Math.round(v * 1000) / 1000);
-    return { on: true, number: show.stop.number, total: show.stop.total, phase: show.phase || 'move',
+    const s = app.atmosphere.sunDir.value.clone().applyAxisAngle(new Vector3(0, 1, 0), -app.turn);   // in the page's frame, as runtime.js
+    return { on: true, sun: s.toArray().map((v) => Math.round(v * 10000) / 10000), number: show.stop.number, total: show.stop.total, phase: show.phase || 'move',
              time: Math.round(show.player.time * 100) / 100, length: Math.round(show.player.length * 100) / 100,
              walking: show.walking, fade: Math.round(show.fade * 1000) / 1000, caption: show.captionAlpha,
              camera: { eye: r(fromSite(c.position)), target: r(fromSite(c.position.clone().addScaledVector(d, 20))), fov: Math.round(c.fov * 10) / 10 } };
@@ -1836,7 +1838,7 @@ function setEyeDir(eye, dir) {
 window.addEventListener('pointerdown', (e) => {
     if (!built || play || show || e.target !== app.engine.canvas) return;
     if (site.on && e.button === 0) return;
-    const pan = site.on ? e.button === 1 : e.button === 2 || e.button === 1 || e.shiftKey;
+    const pan = site.on ? e.button === 1 || e.shiftKey : e.button === 2 || e.button === 1 || e.shiftKey;
     const c = app.camera;
     // the point to turn round and to move with: what is under the mouse, else as far ahead as the last one
     let pivot = pickAt(e);
@@ -1845,6 +1847,8 @@ window.addEventListener('pointerdown', (e) => {
     orbit.drag = { x: e.clientX, y: e.clientY, pan, depth: Math.max(0.5, pivot.clone().sub(c.position).dot(c.getWorldDirection(new Vector3()))) };
     stopFollowing();
 });
+// the middle button pans: never the browser's own middle-button scrolling (Windows)
+window.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
 window.addEventListener('pointerup', () => { orbit.drag = null; });
 window.addEventListener('pointercancel', () => { orbit.drag = null; });
 window.addEventListener('contextmenu', (e) => { if (e.target === app?.engine?.canvas) e.preventDefault(); });

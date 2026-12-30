@@ -617,7 +617,7 @@ QJsonObject MainWindow::realInputRequest(const QJsonObject& req, const QString& 
         say(QStringLiteral("[AI] %1 in %2 (real)").arg(action, vp->title()));  // i18n: as is
         activate(wp.window);
         answerOnPopup();
-        QJsonObject said{{"view", vp->title()}, {"screen", QJsonArray{at->x(), at->y()}}};
+        QJsonObject said{{"view", vp->title()}, {"screen", QJsonArray{at->x(), at->y()}}, {"global", QJsonArray{wp.global.x(), wp.global.y()}}};
         if (action == u"move") {
             mouseAt(wp, QEvent::MouseMove, Qt::NoButton, Qt::NoButton, mods);
         } else if (action == u"wheel") {
@@ -629,16 +629,16 @@ QJsonObject MainWindow::realInputRequest(const QJsonObject& req, const QString& 
             realClickAt(wp, Qt::LeftButton, mods, true);
         } else if (action == u"click" || action == u"rclick") {
             realClickAt(wp, action == u"rclick" ? Qt::RightButton : Qt::LeftButton, mods, false);
-        } else if (action == u"drag" || action == u"rdrag") {
+        } else if (action == u"drag" || action == u"rdrag" || action == u"mdrag") {
             QList<WindowPoint> points{wp};
             for (const QJsonValue& v : req.value(QStringLiteral("path")).toArray())
                 if (const auto via = placeIn(v)) points << windowPointOf(vp, *via);
             const auto to = placeIn(req.value(QStringLiteral("to")));
             if (!to) return failed(QStringLiteral("A drag needs \"to\"."));
             points << windowPointOf(vp, *to);
-            dragAlong(points, action == u"rdrag" ? Qt::RightButton : Qt::LeftButton, mods);
+            dragAlong(points, action == u"rdrag" ? Qt::RightButton : action == u"mdrag" ? Qt::MiddleButton : Qt::LeftButton, mods);
         } else {
-            return failed(QStringLiteral("action is click, rclick, dclick, move, drag, rdrag or wheel (not %1).").arg(action));
+            return failed(QStringLiteral("action is click, rclick, dclick, move, drag, rdrag, mdrag or wheel (not %1).").arg(action));
         }
         return finish(said);
     }

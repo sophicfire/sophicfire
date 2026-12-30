@@ -136,6 +136,7 @@ Further right: SmartTrack, Gumball, Auto CPlane, Record History, Filter, Rotate,
 ::tip The mouse in the viewports
 - Right-drag in the Perspective view turns the view around the model; in Top, Front and Right it pans.
 - [[Shift]] + right-drag, or a middle-drag, pans in any view.
+- [[Shift]] + right-click, without dragging, opens a menu: the one-shot snaps while a command runs, otherwise the menu of the object under the cursor.
 - The wheel zooms in and out at the cursor.
 - Double-click a viewport's name (Top, Perspective …) to fill the window with it; double-click again to get the four back.
 - Click an object to select it; click empty space to clear the selection.

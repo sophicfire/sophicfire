@@ -12,7 +12,7 @@ const TURNTABLE = false;      // true: the model turns once every sf.duration se
 const GROUND = 0xc9c2b0;      // pale sandstone paving
 const CLOUDS = 0.25;          // 0: a clear sky
 
-function makeSky(sun) {
+function makeSky() {
     const sky = new Sky();
     const u = sky.material.uniforms;
     u.turbidity.value = 3.2;
@@ -20,31 +20,24 @@ function makeSky(sun) {
     u.mieCoefficient.value = 0.004;
     u.mieDirectionalG.value = 0.82;
     u.cloudCoverage.value = CLOUDS;
-    u.sunPosition.value.copy(sun);
     return sky;
 }
 
 export default function setup(sf) {
     const { scene, renderer } = sf;
-    // The sun a little above the horizon at least, so a night-time setting still shows something.
-    const sun = sf.sun.clone();
-    if (sun.y < 0.08) sun.y = 0.08;
-    sun.normalize();
+    const sun = new THREE.Vector3();   // the sun as this scene shows it, kept with sf.sun by followSun below
 
     renderer.toneMappingExposure = 0.8;
-    const sky = makeSky(sun);      // kept round the camera and inside the far plane by the page
+    const sky = makeSky();      // kept round the camera and inside the far plane by the page
     scene.add(sf.stage(sky));
 
     // The sky's light on every surface: the same sky, small, turned into an environment map.
-    const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    const envSky = makeSky(sun);
+    const envSky = makeSky();
     envSky.material.uniforms.showSunDisc.value = 0;
     envSky.scale.setScalar(50);
     envScene.add(envSky);
-    scene.environment = pmrem.fromScene(envScene, 0, 0.1, 100).texture;
     scene.environmentIntensity = 0.3;   // the sky's blue only tints: most light is the sun's and the ground's bounce
-    pmrem.dispose();
     scene.add(new THREE.HemisphereLight(0xe4ecf4, 0xb9ab8e, 0.7));
 
     const light = new THREE.DirectionalLight(0xfff0d8, 3.4);
@@ -56,6 +49,22 @@ export default function setup(sf) {
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(sf.stage(ground));
+
+    // The sun moves with the Sun settings, a presentation's stop and the sun going round there: the light and its shadow
+    // (by `direction` above) and the sky follow at once; the light all round, slower to make, every 3 degrees and at the
+    // end.
+    const lit = new THREE.Vector3();
+    const followSun = (moving) => {
+        // a little above the horizon at least, so a very low sun still lights something
+        sun.copy(sf.sun);
+        sun.y = Math.max(sun.y, 0.08);
+        sun.normalize();
+        sky.material.uniforms.sunPosition.value.copy(sun);
+        envSky.material.uniforms.sunPosition.value.copy(sun);
+        if (!moving || sun.angleTo(lit) > 0.05) { sf.bakeEnvironment(envScene); lit.copy(sun); }
+    };
+    followSun(false);
+    sf.onSun(followSun);
 
     const place = () => {
         ground.position.set(sf.center.x, sf.bounds.min.y - sf.radius * 0.0005, sf.center.z);

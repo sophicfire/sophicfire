@@ -616,6 +616,15 @@ ICONS['render.render_window'] = (
     line('M18.2 6.7 L18.2 7.1 M21.1 9.6 L20.7 9.6 M15.3 9.6 L15.7 9.6 M20.25 7.55 L20 7.8 M16.15 7.55 L16.4 7.8', RED, 0.9))
 
 
+# ---------------------------------------------------------------- card SHOW-BOARD: the presentation's storyboard
+ICONS['render.presentation_board'] = (
+    'Presentation Board (card SHOW-BOARD): a white sheet with four picture frames in two rows, each with a line of text '
+    'under it, the first one red: a presentation laid out as a storyboard',
+    f'<rect x="1.6" y="2.6" width="20.8" height="18.8" rx="1.6" fill="{WHITE}" stroke="{INK}" stroke-width="1.2"/>' +
+    ''.join(f'<rect x="{x}" y="{y}" width="7.4" height="4.6" fill="{RED if (x, y) == (4, 5) else G2}" stroke="{INK}" stroke-width="0.9"/>' +
+            line(f'M{x} {y + 6.6} H{x + 5.4}', INK, 0.9) for y in (5, 13) for x in (4, 12.8)))
+
+
 def main():
     for cid, (desc, body) in ICONS.items():
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">\n'

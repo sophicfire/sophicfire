@@ -93,6 +93,9 @@ r.spin = [Math.hypot(s0[0], s0[2]), Math.hypot(s1[0], s1[2]), turn];
 p = createStopPlayer(A, { camera: B, transition: 'cut', hold: 4, animate: 'dolly' });
 const d1 = p.step(4).camera;
 r.dolly = [Math.hypot(...d1.eye.map((v, i) => v - B.eye[i])), Math.hypot(...B.eye)];
+// the sun along its way: equal times, unit length between two, the ends, one alone
+const way = [[1, 0, 0], [0, 1, 0], [-1, 0, 0]];
+r.sun = [sunOn(way, 0)[0], sunOn(way, 0.5)[1], sunOn(way, 1)[0], Math.hypot(...sunOn(way, 0.25)), sunOn(way, 0.25)[0] - sunOn(way, 0.25)[1], sunOn([[0, 2, 0]], 0.7)[1], sunOn(way, 9)[0]];
 r.ease = [ease(0), ease(0.5), ease(1), ease(0.25) < 0.25];
 return r;
 )JS"));
@@ -116,6 +119,7 @@ return r;
     CHECK(num("fadeEyes", 0) == 30 && num("fadeEyes", 1) == -30);
     CHECK(std::abs(num("spin", 0) - num("spin", 1)) < 1e-9 && std::abs(std::abs(num("spin", 2)) - 20 * M_PI / 180) < 1e-6);
     CHECK(std::abs(num("dolly", 0) - 0.25 * num("dolly", 1)) < 1e-6);  // a quarter of the way in
+    for (int i = 0; i < 7; ++i) CHECK(std::abs(num("sun", i) - std::array{1.0, 1.0, -1.0, 1.0, 0.0, 1.0, -1.0}[size_t(i)]) < 1e-9);
     CHECK(num("ease", 0) == 0 && num("ease", 1) == 0.5 && num("ease", 2) == 1 && o.value("ease").toArray().at(3).toBool());
 }
 

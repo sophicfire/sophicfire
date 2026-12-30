@@ -46,6 +46,87 @@ def answer_yes(sock, said, seconds=20):
     said.append('no question came')
 
 
+def real_drag(at, by, button, shift=False):
+    """The mouse itself, through Windows (SendInput's older sibling): what a hand on a mouse gives the program."""
+    import ctypes
+    u = ctypes.windll.user32
+    down, up = {'middle': (0x20, 0x40), 'right': (0x08, 0x10)}[button]
+    u.SetCursorPos(int(at[0]), int(at[1]))
+    time.sleep(0.3)
+    if shift:
+        u.keybd_event(0x10, 0, 0, 0)
+        time.sleep(0.1)
+    u.mouse_event(down, 0, 0, 0, 0)
+    time.sleep(0.2)
+    for k in range(1, 11):
+        u.SetCursorPos(int(at[0] + by[0] * k / 10), int(at[1] + by[1] * k / 10))
+        time.sleep(0.05)
+    u.mouse_event(up, 0, 0, 0, 0)
+    if shift:
+        u.keybd_event(0x10, 0, 2, 0)
+    time.sleep(0.5)
+
+
+def window_middle(title):
+    """The middle of the program's window whose title has `title`, brought to the front."""
+    import ctypes
+    from ctypes import wintypes
+    u, found = ctypes.windll.user32, []
+
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    def each(h, _):
+        name = ctypes.create_unicode_buffer(300)
+        u.GetWindowTextW(h, name, 300)
+        if u.IsWindowVisible(h) and title in name.value:
+            found.append(h)
+        return True
+    u.EnumWindows(each, 0)
+    if not found:
+        return None
+    u.SetForegroundWindow(found[0])
+    r = wintypes.RECT()
+    u.GetWindowRect(found[0], ctypes.byref(r))
+    return (r.left + r.right) // 2, (r.top + r.bottom) // 2
+
+
+def mouse_pans_views(ask):
+    """The middle button and Shift + right-drag pan the viewports (the user, 2026-12-30: on Windows neither did)."""
+    for view in ('Top', 'Perspective'):
+        def place():
+            return ask({'cmd': 'view', 'name': view, 'action': 'move', 'at': [0, 0, 0], 'real': True})
+        # The last two: a Shift + right-drag once left the view turning, and the middle button then panned nothing.
+        for button, shift in (('middle', False), ('right', True), ('right', True), ('middle', False)):
+            a = place()
+            if a.get('global'):
+                real_drag((a['global'][0] + 20, a['global'][1] + 20), (60, 30), button, shift)
+            b = place()
+            d = [y - x for x, y in zip(a.get('screen', []), b.get('screen', []))]
+            check(len(d) == 2 and abs(d[0] - 60) < 8 and abs(d[1] - 30) < 8,
+                  '%s%s-drag pans %s: %s' % ('Shift + ' if shift else '', button, view, d or json.dumps(b)[:200]))
+
+
+def mouse_pans_render_window(ask):
+    """The same in the render window's page: the camera moves and still looks the same way."""
+    ask({'cmd': 'render_window', 'op': 'set_scene', 'code':
+         "import * as THREE from 'three';\nexport default function setup(sf) {\n  sf.scene.background = new THREE.Color(0.6, 0.7, 0.8);\n"
+         "  setInterval(() => { const c = sf.camera, d = c.getWorldDirection(new THREE.Vector3());\n"
+         "    console.warn('eye ' + [...c.position.toArray(), ...d.toArray()].map((v) => v.toFixed(4)).join(' ')); }, 1000);\n}\n"}, 120)
+
+    def eye():
+        time.sleep(3)
+        log = (ask({'cmd': 'render_window', 'op': 'status'}, 60).get('status') or {}).get('log', [])
+        lines = [x['text'] for x in log if x['text'].startswith('eye ')]
+        return [float(v) for v in lines[-1].split()[1:]] if lines else []
+    at = window_middle('Render')
+    for button, shift in (('middle', False), ('right', True)):
+        a = eye()
+        if at:
+            real_drag(at, (90, 40), button, shift)
+        b = eye()
+        ok = len(a) == len(b) == 6 and max(abs(x - y) for x, y in zip(a[:3], b[:3])) > 0.001 and max(abs(x - y) for x, y in zip(a[3:], b[3:])) < 0.002
+        check(ok, '%s%s-drag pans the render window%s' % ('Shift + ' if shift else '', button, '' if ok else ': %s %s %s' % (at, a, b)))
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -168,6 +249,8 @@ def main():
                 check(bool(made), '3D text from a Windows font' + ('' if made else ': ' + js[:300]))
             run('Sphere 0,0,0 20', 'Zoom All Extents')
             time.sleep(3)
+            if name == 'en':
+                mouse_pans_views(ask)
             if name == 'en':  # the render window (WebView2): its page, a picture of it, a short video
                 r = ask({'cmd': 'render_window', 'op': 'open', 'scene': 'Studio'}, 240)
                 check(not r.get('error'), 'the render window opens' + ('' if not r.get('error') else ': ' + json.dumps(r)[:400]))
@@ -199,6 +282,7 @@ def main():
                 if size:
                     shutil.copy2(video, os.path.join(shots, 'render.mp4'))
                 check(size > 2000, 'the render window records a video (%d bytes)' % size + ('' if size else ': ' + json.dumps(r)[:400]))
+                mouse_pans_render_window(ask)
                 # Card WEBGPU: a WebGPU scene (Wind): the page comes up again for it, on WebGPU or through WebGL 2.
                 # (a machine without a graphics card is slow to bring it up: looked at again for a while)
                 wind = open(os.path.join(os.path.dirname(exe), 'render', 'render_window', 'examples', 'webgpu_wind.js'), encoding='utf-8').read()  # as packaged
@@ -269,13 +353,29 @@ def main():
                     ask({'cmd': 'view', 'action': 'camera', 'eye': eye, 'target': target, 'lens': 28})
                     time.sleep(25)
                     screen(name + '.png')  # the window itself: a picture of its own takes minutes here
+                # The mouse here too: looked at in the pictures (before: environment-sea.png).
+                at = window_middle('Render')
+                for button, shift in (('middle', False), ('right', True)):
+                    if at:
+                        real_drag(at, (250, 60), button, shift)
+                    time.sleep(25)
+                    screen('environment-%s-drag.png' % button)
                 wind = open(os.path.join(folder, 'render', 'render_window', 'examples', 'webgpu_wind.js'), encoding='utf-8').read()
                 ask({'cmd': 'render_window', 'op': 'set_scene', 'code': wind}, 240)
-                time.sleep(40)
-                st = ask({'cmd': 'render_window', 'op': 'status'}, 300).get('status') or {}
-                errors = [x['text'][:400] for x in st.get('log', []) if x.get('level') == 'error']
-                check(st.get('backend') == 'webgpu' and not errors and not st.get('sceneError'),
-                      'the Wind scene on software WebGPU' + ('' if not errors else ': %s' % errors[:4]))
+                began, st, errors, there = time.time(), {}, [], False
+                while time.time() - began < 300 and not errors and not there:   # drawn by the processor: 40 s was not always enough
+                    time.sleep(15)
+                    st = ask({'cmd': 'render_window', 'op': 'status'}, 300).get('status') or {}
+                    errors = [x['text'][:400] for x in st.get('log', []) if x.get('level') == 'error']
+                    if st.get('sceneError'):
+                        errors.append(str(st['sceneError'])[:400])
+                    there = st.get('renderer') == 'webgpu' and st.get('backend') == 'webgpu'   # an environment's page says renderer environment
+                time.sleep(15)   # and it goes on without an error
+                st = ask({'cmd': 'render_window', 'op': 'status'}, 300).get('status') or st
+                errors += [x['text'][:400] for x in st.get('log', []) if x.get('level') == 'error']
+                check(there and st.get('backend') == 'webgpu' and not errors and not st.get('sceneError'),
+                      'the Wind scene on software WebGPU (%.0f s)' % (time.time() - began)
+                      + ('' if there and not errors else ': %s %s' % (errors[:4], json.dumps(st)[:1500])))
             break
         finally:
             one.stop()

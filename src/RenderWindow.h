@@ -61,6 +61,8 @@ public:
         // render window's camera (page metres, {eye, target, up, fov, parallel, height}), its name or empty.
         std::function<void(const dn::render::Show& show, const QString& undoName)> setShow;
         std::function<QString(const QJsonObject& camera)> addView;
+        std::function<void()> openBoard;            // card SHOW-BOARD: the Presentation Board window
+        std::function<void(int stop)> stopChosen;   // a stop chosen in the Presentation list
         // Card THREE-PHYS: the objects selected in the model (they stay fixed when the menu says so); the result kept:
         // each moved object (id, page matrix 16 numbers column-major) copied, moved, on a layer (one undo step); the
         // answer is a line for the user, `why` when nothing was kept.
@@ -128,12 +130,18 @@ public:
     // showPictures: a PNG of each stop as it looks once there, with its caption, into `folder`.
     bool startShow(int from, bool fullScreen, QString* why);
     bool gotoStop(int i, QString* why);
-    void endShow();
+    void endShow(bool quiet = false);
     bool showing() const { return m_showAt >= 0; }
     int showAt() const { return m_showAt; }
     QJsonObject showState(QString* why);
     bool recordShow(const QString& path, int fps, int width, int height, QString* why, QJsonObject* info);
     QStringList showPictures(const QString& folder, int width, int height, QString* why);
+    // Card SHOW-BOARD: pictures of these stops of `show` as they look once there, without title and caption, each given
+    // to `each` (false: stop there). The window is put back as it was: its camera, Follow viewport, scene, sun, layers,
+    // the stop it stood at. Refused (`why`) while a presentation plays, a walk, physics or a recording runs.
+    bool stopPictures(const dn::render::Show& show, const std::vector<int>& stops, int width, int height,
+                      const std::function<bool(int stop, const QImage& picture)>& each, QString* why);
+    void selectStop(int i);  // in the Presentation list, when it is open
     // The page's camera now (metres, Y up).
     QJsonObject cameraNow(QString* why);
     void refreshShowPanel();
@@ -185,7 +193,7 @@ private:
     void buildPhysicsMenu();
     void setPhysicsButton(bool on);
     QJsonObject physicsCall(const QString& body, QString* why, int ms = 20000);
-    double applyStop(int i, bool instant, bool still, bool recording, QString* why);
+    double applyStop(int i, bool instant, bool still, bool recording, QString* why, const dn::render::Show* of = nullptr);
     void showMessage(const QString& event, const QString& cause);
     void say(const QString& line) { if (m_hooks.say) m_hooks.say(line); }
     QString playHelp(const QString& mode) const;
@@ -219,7 +227,7 @@ private:
     QString sceneTagNow() const;
     RenderShowPanel* m_showPanel = nullptr;
     int m_showAt = -1;            // the presentation's stop shown (-1: none)
-    bool m_showFull = false, m_showWasMaximized = false, m_showSceneChanged = false, m_showSunChanged = false;
+    bool m_showFull = false, m_showWasMaximized = false, m_showSceneChanged = false;
     QByteArray m_showGeometry;
     bool m_showAuto = true, m_showAutoNext = true;  // goes on by itself (played), or stays (a stop looked at)
     QString m_lastShow;           // the show's text the list was last filled from

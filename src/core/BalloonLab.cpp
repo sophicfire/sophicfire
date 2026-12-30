@@ -380,6 +380,185 @@ ON_BoundingBox BalloonLabScene::box(const std::vector<int>& ids) const
     return bb;
 }
 
+// ---------------------------------------------------------------- symmetry
+
+namespace {
+
+// How far off its image's place a balloon may lie and still count as it: far less than can be seen.
+double imageTol(const LabBalloon& a, const LabBalloon& b) { return 0.01 * std::min(a.radius, b.radius); }
+
+// A tube's points in an order that runs the other way: its ends' caps change places.
+bool turned(const std::vector<int>& order, bool closed) { return !closed && order.size() > 1 && order.front() > order.back(); }
+
+}  // namespace
+
+void BalloonLabScene::setSymmetry(int axes, const ON_3dPoint& center) { m_images = balloonSymmetryImages(axes, center); }
+
+void BalloonLabScene::holdPartners(bool on)
+{
+    m_hold = on;
+    m_held.clear();
+}
+
+std::vector<BalloonLabScene::Partner> BalloonLabScene::partners(int id) const
+{
+    std::vector<Partner> out;
+    const LabBalloon* a = find(id);
+    if (!a || m_images.empty()) return out;
+    if (m_hold)
+        if (const auto it = m_held.find(id); it != m_held.end()) return it->second;
+    for (int x = 0; x < int(m_images.size()); ++x) {
+        // Several may lie there (a ball in a ball): the one as thick, then the nearest; another before itself, so two on
+        // the plane at once can be pulled apart again.
+        Partner best;
+        double thick = 0, off = 0;
+        for (const LabBalloon& b : m_items) {
+            if (b.sphere != a->sphere || b.closed != a->closed || (!b.sphere && b.kind != a->kind)) continue;
+            const double tol = imageTol(*a, b);
+            Partner p{b.id, x, {}};
+            double d = 0;
+            if (a->sphere) {
+                d = (m_images[size_t(x)] * a->center).DistanceTo(b.center);
+                if (d > tol) continue;
+            } else {
+                p.order = balloonImageOrder(a->points, m_images[size_t(x)], b.points, a->closed, tol, &d);
+                if (p.order.empty()) continue;
+            }
+            const double dr = std::abs(a->radius - b.radius), eps = 1e-6 * a->radius;
+            const bool better = !best.id || dr < thick - eps ||
+                                (dr <= thick + eps && (d < off - eps || (d <= off + eps && best.id == id)));
+            if (better) best = std::move(p), thick = dr, off = d;
+        }
+        if (best.id) out.push_back(std::move(best));
+    }
+    if (m_hold) m_held[id] = out;
+    return out;
+}
+
+int BalloonLabScene::lonely() const
+{
+    return int(std::count_if(m_items.begin(), m_items.end(), [&](const LabBalloon& b) { return partners(b.id).size() < m_images.size(); }));
+}
+
+std::vector<int> BalloonLabScene::primaries(int lead) const
+{
+    std::vector<int> order = m_selected, out, done;
+    if (const auto it = std::find(order.begin(), order.end(), lead); it != order.end()) std::rotate(order.begin(), it, it + 1);
+    for (int id : order) {
+        if (std::find(done.begin(), done.end(), id) != done.end()) continue;
+        out.push_back(id);
+        done.push_back(id);
+        for (const Partner& p : partners(id)) done.push_back(p.id);
+    }
+    return out;
+}
+
+std::vector<int> BalloonLabScene::withImages(const std::vector<int>& ids) const
+{
+    std::vector<int> out = ids;
+    if (m_images.empty()) return out;
+    for (int id : ids)
+        for (const Partner& p : partners(id))
+            if (std::find(out.begin(), out.end(), p.id) == out.end()) out.push_back(p.id);
+    return out;
+}
+
+bool BalloonLabScene::present(const LabBalloon& n) const
+{
+    return std::any_of(m_items.begin(), m_items.end(), [&](const LabBalloon& b) {
+        if (b.sphere != n.sphere || b.closed != n.closed || std::abs(b.radius - n.radius) > 0.01 * n.radius) return false;
+        const double tol = imageTol(n, b);
+        return n.sphere ? n.center.DistanceTo(b.center) <= tol
+                        : !balloonImageOrder(n.points, ON_Xform::IdentityTransformation, b.points, n.closed, tol).empty();
+    });
+}
+
+void BalloonLabScene::addImages(const std::vector<int>& ids)
+{
+    for (int id : ids)
+        for (const ON_Xform& x : m_images) {
+            LabBalloon n = after(*find(id));
+            if (n.sphere) n.center = x * n.center;
+            for (ON_3dPoint& p : n.points) p = x * p;
+            if (!present(n)) add(std::move(n));
+        }
+}
+
+int BalloonLabScene::addWithImages(LabBalloon b)
+{
+    const int id = add(std::move(b));
+    addImages({id});
+    return id;
+}
+
+void BalloonLabScene::toPartners(const LabBalloon& b, const std::vector<Partner>& with)
+{
+    std::vector<int> done{b.id};
+    for (const Partner& p : with) {
+        const LabBalloon* was = find(p.id);
+        if (!was || std::find(done.begin(), done.end(), p.id) != done.end()) continue;
+        done.push_back(p.id);
+        LabBalloon n = *was;
+        const ON_Xform& x = m_images[size_t(p.image)];
+        if (n.sphere) n.center = x * b.center;
+        n.points.clear();
+        for (const ON_3dPoint& q : b.points) n.points.push_back(x * q);
+        if (turned(p.order, b.closed)) std::swap(n.capStart, n.capEnd);
+        replace(n);
+    }
+}
+
+void BalloonLabScene::movePoint(int id, int handle, const ON_3dPoint& to)
+{
+    const LabBalloon* was = find(id);
+    if (!was) return;
+    LabBalloon b = *was;
+    const auto with = partners(id);
+    // Its own image: a point on the plane stays on it, another takes its opposite along.
+    ON_3dVector sum(to);
+    int n = 1;
+    for (const Partner& p : with)
+        if (p.id == id && (handle < 0 || p.order[size_t(handle)] == handle)) sum += ON_3dVector(m_images[size_t(p.image)] * to), ++n;
+    const ON_3dPoint at = ON_3dPoint::Origin + sum / n;
+    if (handle < 0) b.center = at;
+    else {
+        b.points[size_t(handle)] = at;
+        for (const Partner& p : with)
+            if (p.id == id) b.points[size_t(p.order[size_t(handle)])] = m_images[size_t(p.image)] * at;
+    }
+    replace(b);
+    toPartners(b, with);
+}
+
+int BalloonLabScene::takePartners(const Document& doc, const std::vector<int>& ids)
+{
+    int n = 0;
+    const std::vector<int> selected = m_selected;
+    for (int id : ids) {
+        const auto have = partners(id);
+        for (int x = 0; x < int(m_images.size()); ++x) {
+            const LabBalloon* a = find(id);
+            if (!a || std::any_of(have.begin(), have.end(), [&](const Partner& p) { return p.image == x; })) continue;
+            ON_3dPoint c = m_images[size_t(x)] * box({id}).Center();
+            for (const Object& o : doc.objects()) {
+                if (!o.geometry || o.locked || !doc.isVisible(o)) continue;
+                if (o.geometry->BoundingBox().Center().DistanceTo(c) > 0.5 * a->radius || !balloonInfo(*o.geometry)) continue;
+                const auto b = readBalloon(doc, o.id, nullptr);
+                if (!b || b->sphere != a->sphere || b->closed != a->closed || (!b->sphere && b->kind != a->kind)) continue;
+                const double tol = imageTol(*a, *b);
+                if (a->sphere ? (m_images[size_t(x)] * a->center).DistanceTo(b->center) > tol
+                              : balloonImageOrder(a->points, m_images[size_t(x)], b->points, a->closed, tol).empty())
+                    continue;
+                if (takeIn(doc, {o.id}, false).empty()) continue;
+                ++n;
+                break;
+            }
+        }
+    }
+    select(selected);
+    return n;
+}
+
 // ---------------------------------------------------------------- edits
 
 bool BalloonLabScene::breakAt(int id, const ON_3dPoint& near, std::string* why)
@@ -389,23 +568,70 @@ bool BalloonLabScene::breakAt(int id, const ON_3dPoint& near, std::string* why)
         if (why) *why = "Click on a balloon tube to break it.";
         return false;
     }
-    auto curve = centerline(*b);
-    if (!curve) return false;
-    const double at = path(*b).nearest(near);
-    const auto pieces = balloonBreak(*curve, b->radius, at, why);
-    if (pieces.empty()) return false;
+    // A tube cut there; none when it cannot be.
+    auto cut = [&](const LabBalloon& t, const ON_3dPoint& at, std::string* w) {
+        std::vector<LabBalloon> out;
+        auto curve = centerline(t);
+        if (!curve) return out;
+        const auto pieces = balloonBreak(*curve, t.radius, balloonPath(*curve).nearest(at), w);
+        for (size_t k = 0; k < pieces.size(); ++k) {
+            LabBalloon n = k == 0 ? t : after(t);  // the first piece stays the object the tube was
+            n.points = pieces[k];
+            n.closed = false;
+            // The cut ends round; the old ends as they were.
+            n.capStart = t.closed || k > 0 ? true : t.capStart;
+            n.capEnd = t.closed || k + 1 < pieces.size() ? true : t.capEnd;
+            out.push_back(std::move(n));
+        }
+        return out;
+    };
     const LabBalloon old = *b;
+    const auto with = partners(id);
+    ON_3dPoint at = path(old).pointAt(path(old).nearest(near));
+    // Its own image: cut on both sides, once when that is in the middle.
+    std::vector<ON_3dPoint> also;
+    for (const Partner& p : with) {
+        if (p.id != id) continue;
+        const ON_3dPoint q = m_images[size_t(p.image)] * at;
+        if (q.DistanceTo(at) > 2.5 * old.radius) also.push_back(q);
+        else at = at + 0.5 * (q - at);
+    }
+    std::vector<LabBalloon> pieces = cut(old, at, why);
+    if (pieces.empty()) return false;
+    for (const ON_3dPoint& q : also) {
+        size_t best = 0;
+        double bestD = 1e300;
+        for (size_t k = 0; k < pieces.size(); ++k)
+            if (auto c = centerline(pieces[k])) {
+                double d = 0;
+                balloonPath(*c).nearest(q, &d);
+                if (d < bestD) bestD = d, best = k;
+            }
+        if (bestD > 0.5 * old.radius) continue;  // cut there already
+        auto two = cut(pieces[best], q, nullptr);
+        if (two.empty()) continue;
+        pieces.erase(pieces.begin() + long(best));
+        pieces.insert(pieces.begin() + long(best), two.begin(), two.end());
+    }
     record();
     remove(id);
     std::vector<int> made;
-    for (size_t k = 0; k < pieces.size(); ++k) {
-        LabBalloon n = k == 0 ? old : after(old);  // the first piece stays the object the tube was
-        n.points = pieces[k];
-        n.closed = false;
-        // The cut ends round; the old ends as they were.
-        n.capStart = old.closed || k > 0 ? true : old.capStart;
-        n.capEnd = old.closed || k + 1 < pieces.size() ? true : old.capEnd;
-        made.push_back(add(std::move(n)));
+    for (const LabBalloon& n : pieces) made.push_back(add(n));
+    std::vector<int> done{id};
+    for (const Partner& p : with) {
+        const LabBalloon* q = find(p.id);
+        if (!q || std::find(done.begin(), done.end(), p.id) != done.end()) continue;
+        done.push_back(p.id);
+        const LabBalloon was = *q;
+        remove(p.id);
+        for (size_t k = 0; k < pieces.size(); ++k) {
+            LabBalloon n = k == 0 ? was : after(was);
+            n.closed = false;
+            n.capStart = pieces[k].capStart, n.capEnd = pieces[k].capEnd;
+            n.points.clear();
+            for (const ON_3dPoint& pt : pieces[k].points) n.points.push_back(m_images[size_t(p.image)] * pt);
+            add(std::move(n));
+        }
     }
     select(made);
     return true;
@@ -429,7 +655,27 @@ bool BalloonLabScene::joinSelected(BalloonBridge bridge, std::string* why)
     n.radius = j->radius;
     n.capStart = j->capStart;
     n.capEnd = j->capEnd;
+    // With symmetry the images of the two are joined too, when both are there and are not these two themselves.
+    std::vector<std::pair<int, std::vector<int>>> sides;  // image, the tubes there
+    std::vector<int> used = tubes;
+    for (int x = 0; x < int(m_images.size()); ++x) {
+        std::vector<int> there;
+        for (int id : tubes)
+            for (const Partner& p : partners(id))
+                if (p.image == x && std::find(used.begin(), used.end(), p.id) == used.end()) there.push_back(p.id);
+        if (there.size() != tubes.size()) continue;
+        used.insert(used.end(), there.begin(), there.end());
+        sides.push_back({x, there});
+    }
     record();
+    for (auto& [x, there] : sides) {
+        LabBalloon m = *find(there[0]);
+        m.points.clear();
+        for (const ON_3dPoint& p : n.points) m.points.push_back(m_images[size_t(x)] * p);
+        m.closed = n.closed, m.kind = n.kind, m.radius = n.radius, m.capStart = n.capStart, m.capEnd = n.capEnd;
+        for (int id : there) remove(id);
+        add(std::move(m));
+    }
     for (int id : tubes) remove(id);
     select({add(std::move(n))});
     return true;
@@ -437,16 +683,20 @@ bool BalloonLabScene::joinSelected(BalloonBridge bridge, std::string* why)
 
 int BalloonLabScene::rebuildSelected(int count)
 {
-    const auto tubes = selectedTubes();
-    if (tubes.empty()) return 0;
+    if (selectedTubes().empty()) return 0;
+    const auto ids = primaries();
     record();
     int done = 0;
-    for (int id : tubes) {
+    for (int id : ids) {
         LabBalloon b = *find(id);
         auto curve = centerline(b);
         if (!curve) continue;
+        const auto with = partners(id);
         b.points = balloonRebuild(*curve, count);
-        if (b.points.size() >= 2) replace(b), ++done;
+        if (b.points.size() < 2) continue;
+        replace(b);
+        toPartners(b, with);
+        done += int(withImages({id}).size());
     }
     return done;
 }
@@ -477,6 +727,7 @@ int BalloonLabScene::tweenSelected(int count, std::string* why)
                         int(std::lround((1 - t) * p.Blue() + t * q.Blue())));
     };
     record();
+    const size_t before = m_items.size();
     std::vector<int> made;
     for (int k = 1; k <= count; ++k) {
         const double t = double(k) / (count + 1);
@@ -493,15 +744,17 @@ int BalloonLabScene::tweenSelected(int count, std::string* why)
         }
         made.push_back(add(std::move(n)));
     }
+    addImages(made);
     select(made);
-    return int(made.size());
+    return int(m_items.size() - before);
 }
 
-int BalloonLabScene::copySelected(const std::vector<ON_Xform>& moves)
+int BalloonLabScene::copySelected(const std::vector<ON_Xform>& moves, std::vector<int>* copies)
 {
     if (m_selected.empty() || moves.empty()) return 0;
+    const std::vector<int> from = primaries();  // their images' copies come as images
     record();
-    const std::vector<int> from = m_selected;
+    const size_t before = m_items.size();
     std::vector<int> made;
     for (const ON_Xform& x : moves)
         for (int id : from) {
@@ -511,7 +764,9 @@ int BalloonLabScene::copySelected(const std::vector<ON_Xform>& moves)
             for (ON_3dPoint& p : n.points) p = x * p;
             made.push_back(add(std::move(n)));
         }
-    return int(made.size());
+    addImages(made);
+    if (copies) *copies = made;
+    return int(m_items.size() - before);
 }
 
 int BalloonLabScene::arrayLinear(const ON_3dVector& step, int count)
@@ -535,45 +790,76 @@ int BalloonLabScene::arrayPolar(const ON_Line& axis, int count)
     return copySelected(moves);
 }
 
-int BalloonLabScene::mirror(const ON_Plane& plane)
+LabBalloon BalloonLabScene::mirrored(const LabBalloon& b, const ON_Plane& plane) const
 {
-    const size_t before = m_items.size();
-    const int n = copySelected({ON_Xform::MirrorTransformation(plane.plane_equation)});
-    std::vector<int> made;
-    for (size_t i = before; i < m_items.size(); ++i) made.push_back(m_items[i].id);
-    if (n) select(made);  // the tool selects the mirrored copies
+    const ON_Xform x = ON_Xform::MirrorTransformation(plane.plane_equation);
+    LabBalloon n = after(b);
+    n.hidden = false;
+    if (n.sphere) n.center = x * n.center;
+    for (ON_3dPoint& p : n.points) p = x * p;
     return n;
+}
+
+int BalloonLabScene::mirror(const ON_Plane& plane, int* same)
+{
+    if (same) *same = 0;
+    std::vector<LabBalloon> copies;
+    for (int id : m_selected) {
+        LabBalloon n = mirrored(*find(id), plane);
+        if (!present(n)) copies.push_back(std::move(n));
+        else if (same) ++*same;
+    }
+    if (copies.empty()) return 0;
+    record();
+    std::vector<int> made;
+    for (LabBalloon& n : copies) made.push_back(add(std::move(n)));
+    select(made);  // the tool selects the mirrored copies
+    return int(made.size());
 }
 
 int BalloonLabScene::duplicate(const ON_3dVector& offset)
 {
-    const size_t before = m_items.size();
-    const int n = copySelected({ON_Xform::TranslationTransformation(offset)});
     std::vector<int> made;
-    for (size_t i = before; i < m_items.size(); ++i) made.push_back(m_items[i].id);
+    const int n = copySelected({ON_Xform::TranslationTransformation(offset)}, &made);
     if (n) select(made);
     return n;
 }
 
-int BalloonLabScene::moveSelected(const ON_Xform& x, bool rec)
+int BalloonLabScene::moveSelected(const ON_Xform& x, bool rec, int lead)
 {
     if (m_selected.empty()) return 0;
     if (rec) record();
-    int n = 0;
-    for (int id : m_selected) {
+    for (int id : primaries(lead)) {
+        const auto with = partners(id);
         LabBalloon b = *find(id);
         if (b.sphere) b.center = x * b.center;
         for (ON_3dPoint& p : b.points) p = x * p;
-        replace(b), ++n;
+        // Its own image: it stays that (in the middle), whichever way it is moved.
+        const LabBalloon moved = b;
+        int n = 1;
+        ON_3dVector c(b.center);
+        std::vector<ON_3dVector> sum(b.points.begin(), b.points.end());
+        for (const Partner& p : with) {
+            if (p.id != id) continue;
+            ++n;
+            c += ON_3dVector(m_images[size_t(p.image)] * moved.center);
+            for (size_t k = 0; k < sum.size(); ++k) sum[k] += ON_3dVector(m_images[size_t(p.image)] * moved.points[size_t(p.order[k])]);
+        }
+        if (n > 1) {
+            if (b.sphere) b.center = ON_3dPoint::Origin + c / n;
+            for (size_t k = 0; k < sum.size(); ++k) b.points[k] = ON_3dPoint::Origin + sum[k] / n;
+        }
+        replace(b);
+        toPartners(b, with);
     }
-    return n;
+    return int(m_selected.size());
 }
 
 int BalloonLabScene::deleteSelected()
 {
     if (m_selected.empty()) return 0;
+    const std::vector<int> ids = withImages(m_selected);
     record();
-    const std::vector<int> ids = m_selected;
     for (int id : ids) remove(id);
     return int(ids.size());
 }
@@ -581,9 +867,10 @@ int BalloonLabScene::deleteSelected()
 int BalloonLabScene::hideSelected()
 {
     if (m_selected.empty()) return 0;
+    const std::vector<int> ids = withImages(m_selected);
     record();
     int n = 0;
-    for (int id : m_selected) {
+    for (int id : ids) {
         LabBalloon b = *find(id);
         b.hidden = true;
         replace(b), ++n;
@@ -606,33 +893,35 @@ int BalloonLabScene::showAll()
 int BalloonLabScene::colorSelected(const ON_Color& c)
 {
     if (m_selected.empty()) return 0;
+    const std::vector<int> ids = withImages(m_selected);
     record();
-    for (int id : m_selected) {
+    for (int id : ids) {
         LabBalloon b = *find(id);
         b.color = c;
         replace(b);
     }
-    return int(m_selected.size());
+    return int(ids.size());
 }
 
 int BalloonLabScene::styleSelected(double radius, const ON_Color& c)
 {
     if (m_selected.empty() || !(radius > 0)) return 0;
+    const std::vector<int> ids = withImages(m_selected);
     record();
-    for (int id : m_selected) {
+    for (int id : ids) {
         LabBalloon b = *find(id);
         b.radius = radius;
         if (c != ON_Color::UnsetColor) b.color = c;
         replace(b);
     }
-    return int(m_selected.size());
+    return int(ids.size());
 }
 
 int BalloonLabScene::radiusSelected(double radius, bool recorded)
 {
     if (!(radius > 0)) return 0;
     std::vector<int> ids;
-    for (int id : m_selected)
+    for (int id : withImages(m_selected))
         if (find(id)->radius != radius) ids.push_back(id);
     if (ids.empty()) return 0;
     if (recorded) record();
@@ -647,7 +936,7 @@ int BalloonLabScene::radiusSelected(double radius, bool recorded)
 int BalloonLabScene::curveSelected(BalloonCurve kind, bool recorded)
 {
     std::vector<int> ids;
-    for (int id : m_selected)
+    for (int id : withImages(m_selected))
         if (!find(id)->sphere && find(id)->kind != kind) ids.push_back(id);
     if (ids.empty()) return 0;
     if (recorded) record();
@@ -668,7 +957,7 @@ int BalloonLabScene::addSphere(const ON_3dPoint& center, double radius, const ON
     s.center = center;
     s.radius = radius;
     s.color = c;
-    const int id = add(std::move(s));
+    const int id = addWithImages(std::move(s));
     select({id});
     return id;
 }
@@ -802,6 +1091,22 @@ int BalloonLabScene::pending() const
     return int(gone().size()) + int(std::count_if(m_items.begin(), m_items.end(), [&](const LabBalloon& b) {
                return ON_UuidIsNil(b.source) || !unchanged(b);
            }));
+}
+
+bool BalloonLabScene::upToDate(const Document& doc) const
+{
+    return std::all_of(m_taken->begin(), m_taken->end(), [&](const LabBalloon& t) {
+        const Object* o = doc.findUuid(t.source);
+        const auto now = o ? readBalloon(doc, o->id, nullptr) : std::nullopt;
+        return now && same(t, *now);
+    });
+}
+
+bool balloonLabUndoNext(const Document& doc)
+{
+    const auto& s = doc.balloonLabSession();
+    return s && s->scene.undoCount() > 0 && !doc.balloonLab().empty() && s->json == doc.balloonLab() && s->documentSteps == doc.undoCount() &&
+           s->scene.upToDate(doc);
 }
 
 std::vector<int> BalloonLabScene::takeIn(const Document& doc, const std::vector<std::uint64_t>& objects, bool rec, std::string* why)

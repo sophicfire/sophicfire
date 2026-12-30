@@ -1344,6 +1344,19 @@ std::string writeDongBalloons(const std::vector<DongBalloon>& balloons, const st
     return out + "\n  ]\n}\n";
 }
 
+std::string joinedDongBalloons(const std::string& a, const std::string& b)
+{
+    std::vector<DongBalloon> all, more;
+    std::vector<std::string> taken, takenMore;
+    std::string why;
+    if (!readDongBalloons(a, all, why, &taken)) return b;
+    if (!readDongBalloons(b, more, why, &takenMore)) return a;
+    all.insert(all.end(), more.begin(), more.end());
+    for (std::string& t : takenMore)
+        if (std::find(taken.begin(), taken.end(), t) == taken.end()) taken.push_back(std::move(t));
+    return writeDongBalloons(all, taken);
+}
+
 bool looksLikeDongBalloons(const std::string& text)
 {
     // The tool's own export, or a list of tubes and spheres.
@@ -1550,6 +1563,75 @@ std::vector<ObjectId> balloonArrayPolar(Document& doc, const std::vector<ObjectI
             if (const ObjectId id = balloonCopy(doc, b, r)) out.push_back(id);
     }
     return out;
+}
+
+// ---------------------------------------------------------------- symmetry
+
+std::string balloonSymmetryName(int axes)
+{
+    std::string s;
+    for (int a = 0; a < 3; ++a)
+        if (axes & (1 << a)) s += char('X' + a);
+    return s.empty() ? "None" : s;
+}
+
+std::optional<int> balloonSymmetryOf(const std::string& text)
+{
+    std::string t;
+    for (char c : text) t += char(std::tolower(static_cast<unsigned char>(c)));
+    if (t == "off" || t == "none" || t == "no") return 0;
+    if (t == "on" || t == "yes") return std::max(1, balloonSettings().symmetryLast);
+    int axes = 0;
+    for (char c : t) {
+        if (c < 'x' || c > 'z') return std::nullopt;
+        axes |= 1 << (c - 'x');
+    }
+    return axes ? std::optional<int>(axes) : std::nullopt;
+}
+
+int balloonSymmetryNext(int axes) { return axes == 0 ? 1 : axes == 1 ? 2 : axes == 2 ? 4 : 0; }
+
+std::vector<ON_Xform> balloonSymmetryImages(int axes, const ON_3dPoint& center)
+{
+    std::vector<ON_Xform> out;
+    for (int m = 1; m < 8; ++m) {
+        if ((m & axes) != m) continue;
+        ON_Xform x = ON_Xform::IdentityTransformation;
+        for (int a = 0; a < 3; ++a)
+            if (m & (1 << a)) x.m_xform[a][a] = -1, x.m_xform[a][3] = 2 * center[a];
+        out.push_back(x);
+    }
+    return out;
+}
+
+std::vector<int> balloonImageOrder(const std::vector<ON_3dPoint>& a, const ON_Xform& image, const std::vector<ON_3dPoint>& b, bool closed,
+                                   double tol, double* off)
+{
+    const int n = int(a.size());
+    if (n == 0 || a.size() != b.size()) return {};
+    std::vector<ON_3dPoint> want;
+    for (const ON_3dPoint& p : a) want.push_back(image * p);
+    std::vector<int> best;
+    double bestOff = tol;
+    for (int turn : {1, -1})
+        for (int from = 0; from < (closed ? n : 1); ++from) {
+            const int s = closed ? from : turn > 0 ? 0 : n - 1;
+            double d = 0;
+            for (int k = 0; k < n && d <= bestOff; ++k) d = std::max(d, want[size_t(k)].DistanceTo(b[size_t(((s + turn * k) % n + n) % n)]));
+            if (d > bestOff || (!best.empty() && d >= bestOff)) continue;
+            bestOff = d;
+            best.resize(size_t(n));
+            for (int k = 0; k < n; ++k) best[size_t(k)] = ((s + turn * k) % n + n) % n;
+        }
+    if (off && !best.empty()) *off = bestOff;
+    return best;
+}
+
+ON_3dPoint balloonOntoSymmetry(ON_3dPoint p, int axes, const ON_3dPoint& center, double tol)
+{
+    for (int a = 0; a < 3; ++a)
+        if ((axes & (1 << a)) && std::abs(p[a] - center[a]) <= tol) p[a] = center[a];
+    return p;
 }
 
 std::vector<ObjectId> balloonMirror(Document& doc, const std::vector<ObjectId>& balloons, const ON_Plane& plane)

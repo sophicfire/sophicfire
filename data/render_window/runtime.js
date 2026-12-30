@@ -25,7 +25,7 @@ import { surfaceUv } from './surface_uv.js';
 import { Octree } from 'three/addons/math/Octree.js';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { createWalker } from './walk.js';
-import { createStopPlayer } from './show.js';
+import { createStopPlayer, sunOn } from './show.js';
 import { createPhysics, materialFor as physMaterial } from './physics.js';
 
 // ---------------------------------------------------------------- talking to Sophicfire
@@ -130,6 +130,8 @@ controls.zoomToCursor = true;
 controls.screenSpacePanning = true;
 controls.rotateSpeed = 0.8;
 renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+// The middle button pans: never the browser's own middle-button scrolling (Windows).
+renderer.domElement.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
 // A parallel view zooms by what it shows, kept in step with the distance OrbitControls changes.
 let orthoPerMetre = 0;
 // A drag in the window: the camera is the user's now; the viewport no longer moves it (the window unticks Follow).
@@ -719,11 +721,45 @@ async function syncLive() {
 // ---------------------------------------------------------------- the scene code (sf)
 let frameHooks = [];
 let modelHooks = [];
+let sunHooks = [];
 let fittedLights = [];
 let sceneObjects = [];   // what the scene added, taken away when another scene is loaded
 let sceneName = '';
 let duration = 10;
 const defaultLights = [];
+
+// The sun: `sun` is what the scene shows (sf.sun): the document's, or a presentation stop's while it is on. Every change
+// goes through setSun, so the scene's own things (a sky, a light's direction) follow by sf.onSun. `moving`: it is on its
+// way (a stop's sun going round) and more changes come with the next frames.
+const docSun = sun.clone();
+let sunMoving = false;
+function setSun(dir, moving = false) {
+    const to = dir.clone().normalize();
+    if (sun.distanceToSquared(to) < 1e-14 && moving === sunMoving) return;
+    sun.copy(to);
+    sunMoving = moving;
+    for (const f of sunHooks) { try { f(moving); } catch (e) { const w = whereOf(e); note('error', `${e.name}: ${e.message}`, w.source, w.line, w.column); } }
+    refitLights();
+}
+
+// A small scene (a sky) made into the light all round (sf.bakeEnvironment). The generator is kept for the next time, the
+// picture before is freed; an environment image chosen meanwhile stays.
+let baked = null;   // { pmrem, target }
+function bakeEnvironment(from) {
+    if (baked && scene.environment !== baked.target.texture) return false;
+    if (!baked) baked = { pmrem: new THREE.PMREMGenerator(renderer), target: null };
+    const target = baked.pmrem.fromScene(from, 0, 0.1, 100);
+    if (baked.target) baked.target.dispose();
+    baked.target = target;
+    scene.environment = target.texture;
+    return true;
+}
+function dropBaked() {
+    if (!baked) return;
+    if (baked.target) baked.target.dispose();
+    baked.pmrem.dispose();
+    baked = null;
+}
 
 async function loadEnvironment(path, o) {
     const ext = (path.match(/\.([A-Za-z0-9]+)$/) || ['', ''])[1].toLowerCase();
@@ -773,6 +809,13 @@ const sf = {
     // Returns the object, so scene.add(sf.stage(ground)) works.
     stage(o) { if (o && o.userData) o.userData.sfStage = true; return o; },
     onModel(f) { if (typeof f === 'function') { modelHooks.push(f); } },
+    // The sun moved (the Sun settings, a presentation's stop, the sun going round while a stop stays): fn(moving), sf.sun
+    // already the new one. Lights put by sf.fitShadow without a direction follow by themselves; one with a direction
+    // follows when that same Vector3 is changed here. moving: more comes with the next frames (leave slow work for the end).
+    onSun(f) { if (typeof f === 'function') sunHooks.push(f); },
+    // A small scene of its own (a Sky) drawn into scene.environment, the light all round; again when it changed. false
+    // when the light all round is something else by now (an environment image).
+    bakeEnvironment(from) { return bakeEnvironment(from); },
     // Card THREE-MAT3: draw each frame yourself (an EffectComposer: bloom ...), fn(camera); null: the usual
     // renderer.render(scene, camera). Used for the window, pictures and videos alike (the renderer is at their size).
     onRender(f) { renderHook = typeof f === 'function' ? f : null; },
@@ -889,12 +932,16 @@ function fitLight(light, options) {
         const sc = light.shadow.camera;
         const m = r * (options.margin || 1.15);
         sc.left = -m; sc.right = m; sc.top = m; sc.bottom = -m;
-        sc.near = Math.max(0.01, dist - r * 1.5); sc.far = dist + r * 1.5;
+        // far enough for where the shadows fall on the ground: a low sun throws them well behind the model
+        const deep = Math.max(r * 1.5, r + (bounds.max.y - bounds.min.y) / Math.max(dir.y, 0.05));
+        sc.near = Math.max(0.01, dist - r * 1.5); sc.far = dist + deep;
         sc.updateProjectionMatrix();
         const size = options.mapSize || 4096;
-        light.shadow.mapSize.set(size, size);
-        if (light.shadow.map) { light.shadow.map.dispose(); light.shadow.map = null; }
-        light.shadow.bias = options.bias !== undefined ? options.bias : -0.00015;
+        if (light.shadow.mapSize.x !== size || light.shadow.mapSize.y !== size) {   // (not on every step of a moving sun)
+            light.shadow.mapSize.set(size, size);
+            if (light.shadow.map) { light.shadow.map.dispose(); light.shadow.map = null; }
+        }
+        light.shadow.bias = options.bias !== undefined ? options.bias : -0.00015 * (3 * r) / (r * 1.5 + deep);   // the same length whatever the depth
         light.shadow.normalBias = options.normalBias !== undefined ? options.normalBias : (2 * m / size) * 1.5;
         light.shadow.radius = options.radius !== undefined ? options.radius : 3;
     }
@@ -931,7 +978,8 @@ function resetForScene() {
     for (const o of sceneObjects) { scene.remove(o); disposeTree(o); }
     sceneObjects = [];
     removeDefaultLights();
-    frameHooks = []; modelHooks = []; fittedLights = [];
+    frameHooks = []; modelHooks = []; sunHooks = []; fittedLights = [];
+    dropBaked();
     if (scene.environment && scene.environment.dispose) scene.environment.dispose();
     if (scene.background && scene.background.isTexture && scene.background.dispose) scene.background.dispose();
     scene.background = null; scene.environment = null; scene.fog = null;
@@ -1063,6 +1111,21 @@ function setCamera(c) {
     }
     setAspect(framing ? framing.w : window.innerWidth, framing ? framing.h : window.innerHeight);
     controls.update();
+}
+
+// The user's own camera (Follow viewport off), kept over the page loading again: a scene that draws with WebGPU after one
+// that draws with WebGL, or the other way round.
+window.addEventListener('pagehide', () => {
+    try {
+        if (follow || show) sessionStorage.removeItem('sfCamera');
+        else sessionStorage.setItem('sfCamera', JSON.stringify({ time: Date.now(), camera: window.sfHost.cameraNow() }));
+    } catch (e) { /* no storage */ }
+});
+function keptCamera() {
+    try {
+        const k = JSON.parse(sessionStorage.getItem('sfCamera') || 'null');
+        return k && k.camera && Date.now() - k.time < 60000 ? k.camera : null;
+    } catch (e) { return null; }
 }
 
 // ---------------------------------------------------------------- time and drawing
@@ -1388,7 +1451,7 @@ renderer.domElement.tabIndex = 0;
 // something may move while it stays; then (autoplay) the page asks for the next. → Space Enter PageDown or a click: next;
 // ← PageUp Backspace: back; Home: the first; Esc: the end. A stop "walk here" starts the walk once there (Enter or
 // PageDown goes on, Esc ends the walk and stays). The caption and the fade are drawn into the picture, so videos have them.
-let show = null;   // {player, stop, fade, captionAlpha, posted, walking, sunA, sunB}
+let show = null;   // {player, stop, fade, captionAlpha, posted, walking, sunPath}
 const overlay = { scene: new THREE.Scene(), cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 2), canvas: document.createElement('canvas'),
                   key: '', text: null, black: null };
 {
@@ -1491,9 +1554,8 @@ function showGo(s) {
     if (s.instant) stop.transition = 'cut';
     if (!stop.camera) stop.camera = from;   // a stop whose view is gone: the camera stays
     show = { player: createStopPlayer(from, stop), stop, fade: 0, captionAlpha: 0, posted: false, walking: false,
-             sunA: s.sunFrom ? new THREE.Vector3().fromArray(s.sunFrom).normalize() : null,
-             sunB: s.sunTo ? new THREE.Vector3().fromArray(s.sunTo).normalize() : null };
-    if (show.sunA) { sun.copy(show.sunA); refitLights(); }
+             sunPath: s.sunPath && s.sunPath.length ? s.sunPath : null };
+    setSun(show.sunPath ? new THREE.Vector3().fromArray(show.sunPath[0]) : docSun);
     overlay.key = '';
     showHelp(null);
     renderer.domElement.focus();
@@ -1508,7 +1570,7 @@ function showStep(dt) {
     show.fade = st.fade;
     show.captionAlpha = st.captionAlpha;
     show.phase = st.phase;
-    if (show.sunA && show.sunB && st.phase !== 'move') { sun.copy(show.sunA).lerp(show.sunB, st.sunK).normalize(); refitLights(); }
+    if (show.sunPath && show.sunPath.length > 1 && st.phase !== 'move') setSun(new THREE.Vector3().fromArray(sunOn(show.sunPath, st.sunK)), st.sunK < 1);
     if (show.stop.walk && st.phase !== 'move' && !show.walking) {
         // walk here: from the view's eye, looking where it looks
         show.walking = true;
@@ -1526,6 +1588,7 @@ function endShow() {
     if (!show) return;
     if (play) stopPlay('show', true);
     show = null;
+    setSun(docSun);
     showHelp(null);
     controls.enabled = true;
     controls.update();
@@ -1533,7 +1596,7 @@ function endShow() {
 function showState() {
     return show ? { on: true, number: show.stop.number, total: show.stop.total, phase: show.phase || 'move',
                     time: Math.round(show.player.time * 100) / 100, length: Math.round(show.player.length * 100) / 100,
-                    walking: show.walking, fade: Math.round(show.fade * 1000) / 1000, caption: show.captionAlpha,
+                    walking: show.walking, sun: sun.toArray().map((v) => Math.round(v * 10000) / 10000), fade: Math.round(show.fade * 1000) / 1000, caption: show.captionAlpha,
                     camera: { eye: camera.position.toArray().map((v) => Math.round(v * 1000) / 1000),
                               target: controls.target.toArray().map((v) => Math.round(v * 1000) / 1000), fov: Math.round(camera.fov * 10) / 10 } }
                 : { on: false };
@@ -2008,10 +2071,17 @@ async function idle(maxMs = 600000) {
 // ---------------------------------------------------------------- what Sophicfire calls
 window.sfHost = {
     async live() { await syncLive(); return { objects: objects.size, triangles: totalTriangles }; },
-    camera(c) { if (follow || c.force) setCamera(c); return true; },
+    camera(c) {
+        if (follow || c.force) setCamera(c);
+        else if (c.first) setCamera(keptCamera() || c);   // the page came up with Follow viewport off
+        return true;
+    },
     follow(on) { follow = !!on; return follow; },
     state(s) {
-        if (s.sun) { sun.fromArray(s.sun).normalize(); refitLights(); }
+        if (s.sun) {
+            docSun.fromArray(s.sun).normalize();
+            if (!show || !show.sunPath) setSun(docSun);   // a stop with a sun of its own keeps it; this one comes after
+        }
         if (s.views) { views.length = 0; for (const v of s.views) views.push(v); }
         // Card SCENE-GEOM: the scene's forms the model has now; when some went (an undo) the scene runs again to show them.
         if (s.sceneAdded) {
@@ -2141,7 +2211,7 @@ window.sfHost = {
     // Card THREE-PLAY.
     play(o) { startPlay(o || {}); return playState(); },
     // Card THREE-SHOW: one stop ({camera, transition, glide, hold, title, caption, number, total, animate, auto, walk,
-    // sunFrom, sunTo, instant}), the layers it hides and its ready materials; the end; where it is.
+    // sunPath, instant}), the layers it hides and its ready materials; the end; where it is.
     showGo(s) { return showGo(s); },
     showLayers(list) { return setStopLayers(list); },
     showMaterials(list) { return setStopMaterials(list); },

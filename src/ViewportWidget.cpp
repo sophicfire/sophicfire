@@ -4950,6 +4950,7 @@ void ViewportWidget::mousePressEvent(QMouseEvent* e)
     if (e->button() == Qt::RightButton) {
         m_rightDown = true;
         m_rightDragged = false;
+        m_rightShift = e->modifiers() & Qt::ShiftModifier;
     } else if (e->button() == Qt::MiddleButton) {
         m_middleDown = true;
     } else if (e->button() == Qt::LeftButton && titleRect().contains(e->position().toPoint())) {
@@ -5019,7 +5020,7 @@ void ViewportWidget::mouseReleaseEvent(QMouseEvent* e)
         m_middleDown = false;
     } else if (e->button() == Qt::RightButton && m_rightDown) {
         m_rightDown = false;
-        if (!m_rightDragged && (e->modifiers() & Qt::ShiftModifier)) emit objectMenuRequested(this, e->position());  // card 77K
+        if (!m_rightDragged && (m_rightShift || (e->modifiers() & Qt::ShiftModifier))) emit objectMenuRequested(this, e->position());  // card 77K
         else if (!m_rightDragged) emit enterPressed();
     } else if (e->button() == Qt::LeftButton && m_leftDown && m_gumballPart != dn::GumballPart::None) {
         m_leftDown = false;
@@ -5111,6 +5112,20 @@ void ViewportWidget::showTitleMenu()
 
 void ViewportWidget::mouseMoveEvent(QMouseEvent* e)
 {
+    // The button came up where this view did not hear it (a menu took the release): its drag is over. Otherwise the view
+    // went on turning with the mouse, and the middle button's pan came to nothing (the user, 2026-12-30).
+    if (!(e->buttons() & Qt::RightButton)) m_rightDown = false;
+    if (!(e->buttons() & Qt::MiddleButton)) m_middleDown = false;
+    // The same for a Control-click handled as a left one (macOS): its selection box or gumball drag is given up.
+    if (m_controlClick && e->buttons() == Qt::NoButton) {
+        m_controlClick = false;
+        cancelGumballDrag();
+        m_leftDown = m_boxing = m_toolDown = m_pointDragging = m_pointPress = false;
+        m_glyphDrag = -1;
+        m_stroking = 0;
+        m_strokePath.clear();
+        update();
+    }
     if (m_calloutMouse && m_calloutMouse(this, e, 1)) return;  // card 39I
     if (m_glyphDrag >= 0) {
         // On the plane through the grip facing this view: it keeps its depth here.

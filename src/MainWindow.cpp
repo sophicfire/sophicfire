@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
 #include "MainWindow.h"
+#include "RenderWindow.h"
 
 #include "core/DimPoints.h"
 #include "core/MaterialLibrary.h"
@@ -436,6 +437,7 @@ MainWindow::MainWindow(const Registry& registry, QWidget* parent) : QMainWindow(
         if (name == "SubDApplyLevel" || name == "SubDDisplayToggle") subdViewChanged();  // the level is Auto again (docs/commands/subd_panel_display.md)
         toolsFileCommandEnded(true);  // a command file playing goes on (docs/commands/tools_files.md)
         undoEditCommandEnded(name);   // SetRedrawOff comes back on (docs/commands/undo_edit_more.md)
+        balloonLabReturned();         // BalloonLab's Convert undone: the lab opens again (docs/commands/balloon.md)
     });
     m_runner.onPromptChanged([this] {
         // A Sculpt stroke under way: its prompt stays the same from press to release, and what follows the prompt (its line
@@ -1306,7 +1308,12 @@ QWidget* MainWindow::buildViewports()
             connect(vp, &ViewportWidget::gumballDragged, this, &MainWindow::dragGumball);
             connect(vp, &ViewportWidget::gumballClicked, this, &MainWindow::typeGumball);
             connect(vp, &ViewportWidget::objectMenuRequested, this,
-                    [this](ViewportWidget* v, const QPointF& screen) { viewportObjectMenu(v, screen); });  // card 77K
+                    [this](ViewportWidget* v, const QPointF& screen) {
+                        // Shift + right click, the button let go without a drag (a drag pans the view): while a command
+                        // runs the one-shot snap menu (card osnap_oneshot), otherwise the object's menu (card 77K).
+                        if (m_runner.active()) showOneShotMenu(v->mapToGlobal(screen).toPoint());
+                        else viewportObjectMenu(v, screen);
+                    });
             connect(vp, &ViewportWidget::enterPressed, this, [this] {
                 // A right click: Enter while a command runs; otherwise the last command again.
                 // Card NPICK-2: a Pick Points node's pick mode: the right click ended it (or ends it), never a repeat.
@@ -2648,6 +2655,7 @@ bool MainWindow::runPanelCommand(const QString& name)
     if (runArchitectureToolsCommand(name)) return true;  // card 45H: the Architecture window
     if (runImageTo3DCommand(name)) return true;  // card I3D: the Image to 3D window
     if (runRenderWindowCommand(name)) return true;  // card THREE-RENDER: the render window
+    if (runPresentationBoardCommand(name)) return true;  // card SHOW-BOARD: the Presentation Board window
     if (runStyleSheetCommand(name)) return true;  // card 49F: ArchStyleSheet
     if (runFormStyleCommand(name)) return true;  // card 61D: FormStyle alone opens the Form language window
     if (runJewelryStyleCommand(name)) return true;  // card 66A: JewelryStyle alone opens the Jewelry window
@@ -3523,7 +3531,8 @@ bool MainWindow::eventFilter(QObject* watched, QEvent* event)
     if (event->type() == QEvent::Show && m_control && m_control->answering() && !m_mcpAsking)
         // Nor the progress window of long work (roadmap 15, item 2): the request is answered when the work is done, and
         // other requests meanwhile are told what it is at (computingNow).
-        if (auto* w = qobject_cast<QWidget*>(watched); w && w->isWindow() && w != this && !isProgressWindow(w) && controlWindowKind(w)) {
+        if (auto* w = qobject_cast<QWidget*>(watched); w && w->isWindow() && w != this && !isProgressWindow(w) && controlWindowKind(w) &&
+            !(m_renderAnswering && w == m_renderWindow.data())) {
             m_aiOwns = m_runner.active();  // the command that opened it is the AI's: its window may be worked
             m_control->answerNow(QJsonObject{{"ok", true},
                                              {"opened", w->windowTitle().isEmpty() ? w->objectName() : w->windowTitle()},
@@ -3559,9 +3568,9 @@ bool MainWindow::eventFilter(QObject* watched, QEvent* event)
             return true;
         }
     }
-    if (oneShotMouse(watched, event)) return true;  // card osnap_oneshot: Shift + right click, the snap menu
     // Sketch mode's single keys and the arrow keys while drawing (docs/commands/sketch_menu_mode.md).
     if (sketchEvent(watched, event)) return true;
+    if (panelFieldUndoKey(watched, event)) return true;
     if (balloonLabEvent(watched, event)) return true;  // batch 18, balloon card: BalloonLab's mouse and keys (balloon.md)
     if (sculptEvent(watched, event)) return true;  // batch 18, sculpt card (before the terrain brushes' left drag)
     if (terrainEvent(watched, event)) return true;

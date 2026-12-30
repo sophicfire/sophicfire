@@ -71,6 +71,17 @@ Converted balloons can go back into it at any time:
 - to make it thicker or thinner, select it and change Radius (half the diameter) in the panel: it changes at once, and several selected change together;
 - press Enter to convert again. The same objects are changed, with their layers, names and IDs kept; a balloon deleted in the lab is removed from the model then.
 
+For left and right alike, switch on X under Symmetry in the panel (or press [[X]]): a red dashed frame shows the symmetry plane. From then on you work on one side only:
+
+- draw a tube and its mirror image is drawn with it; dragging points, moving, Radius, colour, Break, Join and Delete change both sides;
+- a point near the plane goes onto it, so a body in the middle is made once, and it stays in the middle when moved;
+- when the model is not at the origin, select its body and press Through selected: the plane goes through its middle;
+- Y and Z are the other two directions, and can be on together. Press again to switch it off; each side is then changed alone.
+
+With one side drawn already: select the balloons and use `Mirror` (or Across a line in the panel, under Mirror), then click the start and the end of the mirror line; the copies are shown before the second click, and [[Shift]] keeps the line straight. The panel's X, Y and Z mirror through its centre.
+
+A mistake is taken back with [[Cmd]]+[[Z]]. Undo goes on after leaving the lab and coming back; after Convert, [[Cmd]]+[[Z]] puts the balloons back into the lab.
+
 If you do not want the changes, choose Discard… and the objects stay as they were. Locked balloons, and ones pushed out of shape by hand, are not taken in.
 ::
 

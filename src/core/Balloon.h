@@ -223,9 +223,27 @@ struct BalloonSettings {
     int polarAxis = 2;
     int mirrorAxis = 0;    // the mirror plane's normal
     ON_3dPoint center = ON_3dPoint::Origin;  // polar array's and mirror's centre
+    // Symmetry (修正 2026-12-29, the user: balloons drawn and edited mirrored): bits 1 X, 2 Y, 4 Z, planes through `center`
+    // square to those axes; 0 off. BalloonLab and BalloonTube make and change both sides at once.
+    int symmetry = 0;
+    int symmetryLast = 1;  // the axes Symmetry turns on again
+    bool labCanRedo = false;  // the lab has something to redo itself; the lab sets it
     int labSelected = 0;   // the lab's balloons Radius and Curve act on now (0: the next tube's); the lab sets it
 };
 BalloonSettings& balloonSettings();
+// ---- symmetry
+// "None", "X", "YZ" ...; and back (None or Off, any of the letters X, Y, Z, On: as it was last). None: not one.
+std::string balloonSymmetryName(int axes);
+std::optional<int> balloonSymmetryOf(const std::string& text);
+int balloonSymmetryNext(int axes);  // Symmetry typed alone: None, X, Y, Z, None ...
+// The mirror images a point has across those planes, itself left out: 1, 3 or 7 of them, each its own inverse.
+std::vector<ON_Xform> balloonSymmetryImages(int axes, const ON_3dPoint& center);
+// Where the image of each of `a`'s points is among `b`'s (in b's order, turned round, or for a loop starting elsewhere):
+// the index in `b` for each. Empty when b is not a's image within `tol`; `off` gets the largest distance.
+std::vector<int> balloonImageOrder(const std::vector<ON_3dPoint>& a, const ON_Xform& image, const std::vector<ON_3dPoint>& b, bool closed,
+                                   double tol, double* off = nullptr);
+// A point close to a symmetry plane put on it (within `tol`), so a balloon can be drawn in the middle.
+ON_3dPoint balloonOntoSymmetry(ON_3dPoint p, int axes, const ON_3dPoint& center, double tol);
 // The panel's colour swatches (latex-balloon colours).
 const std::vector<ON_Color>& balloonSwatches();
 ON_3dVector balloonAxis(int axis);  // 0 X, 1 Y, 2 Z
@@ -254,6 +272,8 @@ bool readDongBalloons(const std::string& text, std::vector<DongBalloon>& out, st
 // The other way: a scene in the tool's JSON ({"app", "version", "balloons": [...]}, its y up), which it opens and
 // readDongBalloons reads back as it was (BalloonLab's kept scene, its export).
 std::string writeDongBalloons(const std::vector<DongBalloon>& balloons, const std::vector<std::string>& taken = {});
+// Two of BalloonLab's kept scenes in one, `a`'s balloons first (each balloon and each taken object of both).
+std::string joinedDongBalloons(const std::string& a, const std::string& b);
 // Whether a file's text looks like one (Import tells it from other JSON).
 bool looksLikeDongBalloons(const std::string& text);
 // Import of such a file: each tube its centerline and tube, each sphere a SubD sphere, colours kept (the material's

@@ -1606,10 +1606,11 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
             send(QEvent::MouseButtonRelease, *at, Qt::LeftButton, Qt::NoButton);
             return after({});
         }
-        // "rdrag": a drag with the right button (the view turns; the user, 2026-11-17: Sculpt took it for a stroke).
-        const Qt::MouseButton button = action == u"rclick" || action == u"rdrag" ? Qt::RightButton : Qt::LeftButton;
+        // "rdrag": a drag with the right button (the view turns; the user, 2026-11-17: Sculpt took it for a stroke);
+        // "mdrag": with the middle one (the view pans).
+        const Qt::MouseButton button = action == u"rclick" || action == u"rdrag" ? Qt::RightButton : action == u"mdrag" ? Qt::MiddleButton : Qt::LeftButton;
         send(QEvent::MouseButtonPress, *at, button, button);
-        if (action == u"drag" || action == u"rdrag") {
+        if (action == u"drag" || action == u"rdrag" || action == u"mdrag") {
             const auto to = placeOf(req.value(QStringLiteral("to")));
             if (!to) {
                 send(QEvent::MouseButtonRelease, *at, button, Qt::NoButton);

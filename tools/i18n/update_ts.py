@@ -5,7 +5,9 @@
 Usage: python3 tools/i18n/update_ts.py [--lang zh_CN] [--add table.json ...]
 
 Every text wrapped in qtr(...) / dn::tr(...) gets an entry (one context, "DNURBS"); new ones are left unfinished (shown
-in English until translated). A text no longer in the sources is kept, marked vanished, so its translation is not lost.
+in English until translated). A text not found wrapped keeps its translation and its state: many are shown through a
+variable, trArgs or the registry's data, which this scan does not see, and lrelease leaves out the ones marked vanished.
+--mark-vanished marks them all the same (look at the list before committing that).
 --add merges {"English source": "translation"} tables into the file (used when translating many texts at once). The .ts
 opens in Qt Linguist too; the build compiles it with lrelease.
 """
@@ -66,6 +68,7 @@ def write_ts(path, lang, entries):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lang', default='zh_CN')
+    ap.add_argument('--mark-vanished', action='store_true', help='mark the texts not found wrapped as vanished: they are no longer shown')
     ap.add_argument('--drop-vanished', action='store_true', help='forget translations of texts no longer in the sources')
     ap.add_argument('--add', action='append', default=[], help='a JSON table {source: translation} to merge in')
     a = ap.parse_args()
@@ -90,7 +93,7 @@ def main():
         entries[src] = (tr, kind)
     for src, (tr, kind) in old.items():
         if src not in used and tr and not a.drop_vanished:
-            entries[src] = (tr, 'vanished')
+            entries[src] = (tr, 'vanished' if a.mark_vanished else kind)
     write_ts(path, a.lang, entries)
 
     done = sum(1 for s in used if entries[s][1] == '')

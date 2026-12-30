@@ -32,7 +32,7 @@ export function between(from, to, k) {
     return { eye, target, fov: lerp(from.fov || 40, to.fov || 40, e) };
 }
 
-// One stop being shown. `stop`: {camera: {eye, target, fov}, transition, glide, hold, animate, sunFrom, sunTo}; `from`:
+// One stop being shown. `stop`: {camera: {eye, target, fov}, transition, glide, hold, animate, sunPath}; `from`:
 // the camera when it started. step(dt) gives {camera, fade (0 clear .. 1 black), sunK (0..1 through the hold, for the
 // sun), phase ("move", "hold", "done"), captionAlpha}.
 export function createStopPlayer(from, stop) {
@@ -65,6 +65,15 @@ export function createStopPlayer(from, stop) {
         step(dt) { t += Math.max(0, dt); return at(t); },
         at,
     };
+}
+
+// The way to the sun at k (0..1) of a stop's `path`: unit vectors at equal times of the day, one after another (the sun's
+// own arc over the sky). One alone: the sun stays there.
+export function sunOn(path, k) {
+    const at = Math.max(0, Math.min(1, k)) * (path.length - 1), i = Math.min(Math.floor(at), path.length - 1);
+    const d = i + 1 < path.length ? lerp3(path[i], path[i + 1], at - i) : path[i];
+    const l = len(d) || 1;
+    return [d[0] / l, d[1] / l, d[2] / l];
 }
 
 // While it stays: spin turns 20 degrees round the target, dolly walks a quarter of the way towards it.

@@ -44,7 +44,9 @@ const char* const kSfHelp =
     "sf.camera (follows the viewport while Follow viewport is on), sf.renderer (ACES tone mapping, sRGB, shadows on); sf.model, the "
     "model as a Group of meshes merged by material group (the automatic or sf.material choice; a fresh set of materials is "
     "made for each scene); sf.bounds (Box3), sf.center, sf.radius; sf.sun, a unit Vector3 toward the document's "
-    "sun (the viewport's Shadows); sf.views, the named views as {name, eye, target, up, fov}; sf.onFrame((t, dt) => ...) before each "
+    "sun (the viewport's Shadows), or a presentation stop's; sf.onSun(fn(moving)) runs fn when it changed (a scene that copies sf.sun "
+    "stays with that sun unless it copies it again there; moving: more changes follow at once), sf.bakeEnvironment(scene) draws a small scene of "
+    "a sky into scene.environment again, as Daylight does; sf.views, the named views as {name, eye, target, up, fov}; sf.onFrame((t, dt) => ...) before each "
     "frame, t from 0 to sf.duration (a video renders t exactly, frame by frame); sf.duration (seconds; a recording of other length sets it); "
     "sf.fitShadow(light, {direction, radius, mapSize, bias, normalBias}) places a DirectionalLight round the model and fits its shadow "
     "(again when the model changes); sf.spin(angle) turns the model about its vertical middle line; sf.onModel(fn) runs fn again when the "
@@ -174,10 +176,13 @@ QJsonObject tool()
                             "op=show action=list|add|update|remove|move|settings|play|goto|next|prev|state|stop|export: stops kept in the "
                             "document (one undo step each), each a named view (view=\"current\" saves the window's camera as one) with "
                             "title=, caption=, hold= seconds, transition=glide|cut|fade, glide= seconds, scene=, sun= hour (sun_to= with "
-                            "animate=sun), layer_state= (its hidden layers hidden here only), materials={what: ready material}, animate="
+                            "animate=sun; Daylight, Waterfront and the environment follow it, Studio and Night have their own lights; the answer says when the sun is down then), layer_state= (its hidden layers hidden here only), materials={what: ready material}, animate="
                             "spin|dolly|sun, walk=true (walk here); index= is 1-based; play [from=] full screen (the user: → Space or a "
                             "click next, ← back, Esc end), goto index= [seconds= to wait] in the window, export folder= (a PNG of each "
-                            "stop with its caption) and/or path=.mp4 (the whole show; Full permission, the user is asked). Physics (card THREE-PHYS, "
+                            "stop with its caption) and/or path=.mp4 (the whole show) or path=.pdf (storyboard sheets: each stop's picture with its "
+                            "title, caption and time; paper=a4|a3|16x9 per_page=3|6|9 project= section_pages=; Full permission, the user is "
+                            "asked); section= on a stop groups it with its neighbours of the same section (the user's Presentation Board shows "
+                            "them so: command PresentationBoard). Physics (card THREE-PHYS, "
                             "Rapier): op=physics action=start makes every object a solid body under gravity (its mass from its volume and a "
                             "density by what it is: concrete, steel, glass, wood, brick ...), objects that touch glued (glue= strength, 0: "
                             "loose) so they come apart only when strained; the ground and objects named or on a layer like it (site, road ...) "
@@ -209,7 +214,7 @@ QJsonObject tool()
                                       {"own_scene", prop("integer", QStringLiteral("open / set_scene: show one of the document's own scenes again, by its number (get_scene lists them; they are kept when a built-in scene is shown)."))},
                                       {"follow", prop("boolean", QStringLiteral("camera: follow the active viewport (true) or keep the window's own camera (false)."))},
                                       {"view", prop("string", QStringLiteral("camera: show this named view (it stops following); play: start the walk there; show add/update: the stop's named view ('current': the window's camera kept as a new one)."))},
-                                      {"path", prop("string", QStringLiteral("save_image (.png) / record (.mp4): the file's whole path; environment: the user's .hdr, .exr or .jpg / .png panorama ('none': no environment image)."))},
+                                      {"path", prop("string", QStringLiteral("save_image (.png) / record (.mp4) / show export (.mp4 or .pdf): the file's whole path; environment: the user's .hdr, .exr or .jpg / .png panorama ('none': no environment image)."))},
                                       {"intensity", prop("number", QStringLiteral("environment: how strong its light is (default 1)."))},
                                       {"rotation", prop("number", QStringLiteral("environment: turned about the vertical, degrees."))},
                                       {"background", prop("boolean", QStringLiteral("environment: also show the image as the background (default false)."))},
@@ -279,6 +284,12 @@ QJsonObject tool()
                                       {"autoplay", prop("boolean", QStringLiteral("show settings/add/update: goes on by itself after each stop's time (default true)."))},
                                       {"loop", prop("boolean", QStringLiteral("show settings/add/update: after the last stop, the first again."))},
                                       {"folder", prop("string", QStringLiteral("show export: a folder for a PNG of each stop."))},
+                                      {"section", prop("string", QStringLiteral("show add/update: the section the stop is in (\"Arrival\"); neighbours with the same one are together. Empty: none."))},
+                                      {"paper", QJsonObject{{"type", "string"}, {"enum", QJsonArray{"a4", "a3", "16x9"}}, {"description", "show export path=.pdf: the page, lying (default a3)."}}},
+                                      {"per_page", QJsonObject{{"type", "integer"}, {"enum", QJsonArray{3, 6, 9}}, {"description", "show export path=.pdf: stops on a page (default 6; 3 has room for long captions)."}}},
+                                      {"project", prop("string", QStringLiteral("show export path=.pdf: the name at the top (default the file's name)."))},
+                                      {"section_pages", prop("boolean", QStringLiteral("show export path=.pdf: each section starts a page (default false)."))},
+                                      {"show_transitions", prop("boolean", QStringLiteral("show export path=.pdf: also say how the camera gets there (default false)."))},
                                       {"name", prop("string", QStringLiteral("show add with view=current: the new named view's name."))},
                                       {"fps", prop("integer", QStringLiteral("record: frames per second (default 30)."))},
                                       {"selection", QJsonObject{{"type", "string"}, {"enum", QJsonArray{"selected"}},

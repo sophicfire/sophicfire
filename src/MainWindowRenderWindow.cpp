@@ -26,8 +26,11 @@
 
 #include "Language.h"
 #include "MainWindow.h"
+#include "PresentationBoard.h"
+#include "RenderShowPanel.h"
 #include "RenderWebView.h"
 #include "RenderWindow.h"
+#include <QScopedValueRollback>
 #include "ViewportWidget.h"
 #include "core/NamedItems.h"
 #include "core/MaterialLibrary.h"
@@ -64,6 +67,13 @@ QString outputPath(const QJsonObject& req, const QString& ext, QString* why)
         return {};
     }
     return path;
+}
+
+// op=show action=export path=: a .pdf (card SHOW-BOARD: the storyboard sheets) or a .mp4.
+QString showExportType(const QJsonObject& req)
+{
+    return req.value(QStringLiteral("path")).toString().trimmed().endsWith(QStringLiteral(".pdf"), Qt::CaseInsensitive) ? QStringLiteral("pdf")
+                                                                                                                       : QStringLiteral("mp4");
 }
 
 QString sceneResultText(const QJsonObject& r)
@@ -139,6 +149,9 @@ RenderWindow* MainWindow::showRenderWindow()
         h.moveObjects = [this](const QJsonArray& ids, const QJsonArray& matrix, const QString& name, QString* why) { return moveRenderObjects(ids, matrix, name, why); };
         // Card SCENE-GEOM: the scene's forms added to the model.
         h.addSceneForms = [this](const QJsonArray& forms, const QString& tag, QString* why) { return addRenderSceneForms(forms, tag, why); };
+        // Card SHOW-BOARD: the stops as a storyboard, and the one chosen there and here the same.
+        h.openBoard = [this] { showPresentationBoard(); };
+        h.stopChosen = [this](int i) { if (m_presentationBoard) m_presentationBoard->setCurrent(i); };
         m_renderWindow = new RenderWindow(m_doc, h, this);
     }
     const bool opening = !m_renderWindow->isVisible();
@@ -216,7 +229,7 @@ std::optional<QJsonObject> MainWindow::mcpRenderWindowGate(const QJsonObject& re
         QString why;
         QStringList where;
         if (req.contains(QStringLiteral("path"))) {
-            const QString path = outputPath(req, QStringLiteral("mp4"), &why);
+            const QString path = outputPath(req, showExportType(req), &why);
             if (path.isEmpty()) return failed(why);
             where << path;
         }
@@ -226,7 +239,7 @@ std::optional<QJsonObject> MainWindow::mcpRenderWindowGate(const QJsonObject& re
         m_mcpFileAsk = QStringLiteral("waiting for the user to allow in Sophicfire: %1").arg(said);
         const bool allowed = mcpAsk(qtr("AI wants to export the presentation"),
                                     qtr("An AI client connected through MCP wants to write the render window's presentation (pictures of its stops "
-                                        "and/or a video) here. Allow it?"),
+                                        "and/or a video or a PDF) here. Allow it?"),
                                     where.join(u'\n'), said);
         m_mcpFileAsk = allowed ? QStringLiteral("the user allowed: %1").arg(said) : QStringLiteral("not allowed: %1").arg(said);
         if (!allowed) return failed(mcpRefused(QStringLiteral("The user did not allow writing %1.").arg(where.join(QStringLiteral(", ")))));
@@ -334,21 +347,28 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
                              .arg(st.sun ? QStringLiteral(", sun %1 h").arg(*st.sun) : QString())
                              .arg(st.animate.empty() ? QString() : QStringLiteral(", %1").arg(QString::fromStdString(st.animate)))
                              .arg(st.walk ? QStringLiteral(", walk here") : QString());
+                if (const QString note = RenderShowPanel::sunNote(m_doc, st); !note.isEmpty()) {
+                    lines.back() += QStringLiteral(". %1").arg(note);
+                    o["sun_note"] = note;
+                    stops[int(i)] = o;
+                }
+                if (!st.section.empty()) lines.back() += QStringLiteral(", section \"%1\"").arg(QString::fromStdString(st.section));
             }
             QString text = head;
             if (!text.isEmpty()) text += u'\n';
             text += show.stops.empty() ? QStringLiteral("The presentation has no stops.")
-                                       : QStringLiteral("The presentation (%1 stops, %2%3):\n%4")
+                                       : QStringLiteral("The presentation (%1 stops, %2 s in all, %3%4):\n%5")
                                              .arg(show.stops.size())
+                                             .arg(dn::render::showSeconds(show))
                                              .arg(show.autoplay ? QStringLiteral("goes on by itself") : QStringLiteral("goes on with a key or a click"))
                                              .arg(show.loop ? QStringLiteral(", loops") : QString())
                                              .arg(lines.join(u'\n'));
-            return ok({{"stops", stops}, {"autoplay", show.autoplay}, {"loop", show.loop}, {"text", text}});
+            return ok({{"stops", stops}, {"autoplay", show.autoplay}, {"loop", show.loop}, {"seconds", dn::render::showSeconds(show)}, {"text", text}});
         };
         if (action == u"list") return listed({});
         // the stop's fields given in the request (the same names as in the list)
         QJsonObject fields;
-        for (const char* k : {"view", "title", "caption", "hold", "transition", "glide", "scene", "sun", "sun_to", "layer_state", "materials", "animate", "walk"})
+        for (const char* k : {"view", "title", "caption", "hold", "transition", "glide", "scene", "sun", "sun_to", "layer_state", "materials", "animate", "walk", "section"})
             if (req.contains(QLatin1String(k))) fields[QLatin1String(k)] = req.value(QLatin1String(k));
         auto index = [&](const char* key, int fallback) {
             const int i = req.value(QLatin1String(key)).toInt(fallback);
@@ -426,6 +446,7 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
             action != u"export")
             return failed(QStringLiteral("render_window op=show takes action=list, add, update, remove, move, settings, play, goto, next, prev, "
                                          "state, stop or export; not %1.").arg(action));
+        const QScopedValueRollback<bool> answering(m_renderAnswering, true);
         RenderWindow* rw = showRenderWindow();
         if (!rw->waitLoaded(60000)) return failed(QStringLiteral("The render window's page did not load the model within 60 s."));
         QString why;
@@ -461,12 +482,14 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
                 t.start();
                 while (t.elapsed() < qint64(std::min(wait, 60.0) * 1000)) QCoreApplication::processEvents(QEventLoop::AllEvents, 50);
             }
-            return state(QStringLiteral("Stop %1 of %2 (%3).").arg(to + 1).arg(show.stops.size()).arg(QString::fromStdString(show.stops[size_t(to)].view)));
+            const QString note = RenderShowPanel::sunNote(m_doc, show.stops[size_t(to)]);
+            return state(QStringLiteral("Stop %1 of %2 (%3).").arg(to + 1).arg(show.stops.size()).arg(QString::fromStdString(show.stops[size_t(to)].view)) +
+                         (note.isEmpty() ? QString() : QStringLiteral(" ") + note));
         }
         // export: a PNG of each stop into folder=, and/or the whole show as a video into path=
         const QString folder = req.value(QStringLiteral("folder")).toString();
         const bool video = req.contains(QStringLiteral("path"));
-        if (folder.isEmpty() && !video) return failed(QStringLiteral("export takes folder= (a PNG of each stop) and/or path= (a .mp4 of the whole show)."));
+        if (folder.isEmpty() && !video) return failed(QStringLiteral("export takes folder= (a PNG of each stop) and/or path= (a .mp4 of the whole show, or a .pdf: its storyboard sheets)."));
         QJsonObject out;
         QStringList said;
         if (!folder.isEmpty()) {
@@ -475,7 +498,27 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
             out["pictures"] = QJsonArray::fromStringList(files);
             said << QStringLiteral("%1 pictures in %2").arg(files.size()).arg(folder);
         }
-        if (video) {
+        if (video && showExportType(req) == u"pdf") {
+            const QString path = outputPath(req, QStringLiteral("pdf"), &why);
+            if (path.isEmpty()) return failed(why);
+            dn::render::SheetOptions o;
+            o.paper = req.value(QStringLiteral("paper")).toString(QStringLiteral("a3")).toLower().toStdString();
+            if (!dn::render::validPaper(o.paper)) return failed(QStringLiteral("paper is a4, a3 or 16x9 (lying)."));
+            o.perPage = req.value(QStringLiteral("per_page")).toInt(6);
+            if (!dn::render::validPerPage(o.perPage)) return failed(QStringLiteral("per_page is 3, 6 or 9."));
+            o.sectionPages = req.value(QStringLiteral("section_pages")).toBool(false);
+            o.showTransition = req.value(QStringLiteral("show_transitions")).toBool(false);
+            o.project = req.value(QStringLiteral("project")).toString(m_path.isEmpty() ? QString() : QFileInfo(m_path).completeBaseName()).toStdString();
+            QJsonObject info;
+            QString text;
+            if (!exportShowSheets(path, o, nullptr, &info, &text, &why)) return failed(why);
+            out["sheets"] = info;
+            QString line = QStringLiteral("%1 stops on %2 pages of storyboard sheets in %3").arg(info.value(QStringLiteral("stops")).toInt()).arg(info.value(QStringLiteral("pages")).toInt()).arg(path);
+            QStringList cut;
+            for (const auto& c : info.value(QStringLiteral("text_cut_at_stops")).toArray()) cut << QString::number(c.toInt());
+            if (!cut.isEmpty()) line += QStringLiteral(" (the text of stop %1 did not fit and is cut short: shorten it, or per_page=3)").arg(cut.join(QStringLiteral(", ")));
+            said << line;
+        } else if (video) {
             const QString path = outputPath(req, QStringLiteral("mp4"), &why);
             if (path.isEmpty()) return failed(why);
             QJsonObject info;
@@ -489,7 +532,10 @@ QJsonObject MainWindow::mcpRenderWindowRequest(const QJsonObject& req)
                         .arg(path)
                         .arg(info.value(QStringLiteral("render_seconds")).toDouble(), 0, 'f', 1);
         }
-        out["text"] = QStringLiteral("Exported %1.").arg(said.join(QStringLiteral(" and ")));
+        QString text = QStringLiteral("Exported %1.").arg(said.join(QStringLiteral(" and ")));
+        for (size_t i = 0; i < show.stops.size(); ++i)
+            if (const QString note = RenderShowPanel::sunNote(m_doc, show.stops[i]); !note.isEmpty()) text += QStringLiteral(" Stop %1: %2").arg(i + 1).arg(note);
+        out["text"] = text;
         return ok(out);
     }
 

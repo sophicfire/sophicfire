@@ -19,6 +19,10 @@
 // takeIn reads a document's balloon (its centerline's points, radius, caps, colour) into the lab as the balloon it was;
 // the object stays as it is until Convert, which then changes it in place (id, layer, name kept) instead of adding one.
 
+// Symmetry (修正 2026-12-29, the user: balloons are drawn and edited mirrored): with setSymmetry every edit below acts on a
+// balloon's mirror images too, which are found by where they lie (so balloons mirrored earlier, read from a file or
+// drawn by hand on both sides count). One that is its own image (a body in the middle) stays so.
+
 #include <map>
 #include <memory>
 #include <optional>
@@ -90,17 +94,42 @@ public:
     std::optional<BalloonHit> hit(const ON_Line& ray, double offset = 0) const;
     ON_BoundingBox box(const std::vector<int>& ids) const;  // visible ones; all when empty
 
+    // ---- symmetry: the planes on (bits 1 X, 2 Y, 4 Z) through `center`; 0 off.
+    void setSymmetry(int axes, const ON_3dPoint& center);
+    const std::vector<ON_Xform>& images() const { return m_images; }
+    // A balloon's images here: the balloon (itself, when it is its own image), which image, and where each of its points
+    // is in the other. Radius and colour may differ; place, curve and loop may not.
+    struct Partner {
+        int id = 0;
+        int image = 0;
+        std::vector<int> order;  // empty for a sphere
+    };
+    std::vector<Partner> partners(int id) const;
+    int lonely() const;  // balloons with an image missing here
+    // While a drag goes on partners stay who they were at its start (balloons pass over others and over the plane).
+    void holdPartners(bool on);
+    // A point of a balloon (-1: a sphere's centre) put at p, its images with it.
+    void movePoint(int id, int handle, const ON_3dPoint& p);
+    // A new balloon with its images (not those it is itself, or that are here already); its id.
+    int addWithImages(LabBalloon b);
+    // The document's balloons that are images of these, taken in too; how many.
+    int takePartners(const Document& doc, const std::vector<int>& ids);
+
     // ---- the lab's edits (each records itself; false or 0 with `why` when nothing was done)
     bool breakAt(int id, const ON_3dPoint& near, std::string* why = nullptr);  // the tube cut there (round ends both sides)
     bool joinSelected(BalloonBridge bridge, std::string* why = nullptr);       // two joined, or one closed
     int rebuildSelected(int count);
     int tweenSelected(int count, std::string* why = nullptr);
-    int copySelected(const std::vector<ON_Xform>& moves);  // a copy of each selected balloon through each transform
+    int copySelected(const std::vector<ON_Xform>& moves, std::vector<int>* made = nullptr);  // a copy of each selected balloon through each transform
     int arrayLinear(const ON_3dVector& step, int count);   // count in all
     int arrayPolar(const ON_Line& axis, int count);
-    int mirror(const ON_Plane& plane);
+    // Mirrored copies, selected. One whose copy is there already (it lies the same on both sides of the plane, or was
+    // mirrored before) is not copied; `same` counts those.
+    int mirror(const ON_Plane& plane, int* same = nullptr);
+    LabBalloon mirrored(const LabBalloon& b, const ON_Plane& plane) const;
     int duplicate(const ON_3dVector& offset);
-    int moveSelected(const ON_Xform& x, bool record = true);
+    // `lead`: the one dragged; with symmetry the others selected that are its images go the mirrored way.
+    int moveSelected(const ON_Xform& x, bool record = true, int lead = 0);
     int deleteSelected();
     int hideSelected();
     int showAll();
@@ -118,6 +147,8 @@ public:
     std::string toJson() const;
     bool load(const std::string& json, const Document& doc, std::string* why = nullptr);
     void clear();
+    // Whether the document's balloons it stands for are still as they were when taken in (none moved or changed since).
+    bool upToDate(const Document& doc) const;
 
     // ---- the document's balloons, worked on again
     // These objects (tubes, their centerlines or spheres) taken into the lab; the lab's ids of those that are balloons
@@ -160,6 +191,26 @@ private:
     };
     mutable std::map<int, Cache> m_cache;
     const Cache& cached(const LabBalloon& b) const;
+    std::vector<ON_Xform> m_images;
+    bool m_hold = false;
+    mutable std::map<int, std::vector<Partner>> m_held;
+    // Of the selected, one of each set of images (the first; `lead` before all).
+    std::vector<int> primaries(int lead = 0) const;
+    std::vector<int> withImages(const std::vector<int>& ids) const;
+    bool present(const LabBalloon& b) const;  // one lying just there
+    void addImages(const std::vector<int>& ids);
+    void toPartners(const LabBalloon& b, const std::vector<Partner>& with);  // its points mirrored to them
 };
+
+// 修正 2026-12-29 (the user: balloons could not be undone): the lab as it was left or converted, with its undo and redo,
+// kept with the document while it is open (Document::balloonLabSession). The next BalloonLab goes on with it when `json`
+// is what the document keeps and its objects are unchanged; else it reads the kept balloons, with no undo.
+struct BalloonLabSession {
+    BalloonLabScene scene;
+    std::string json;           // the scene as kept (toJson)
+    size_t documentSteps = 0;   // the document's undo steps when the lab was left: Undo right after goes on in the lab
+};
+// Undo with no command running takes back the lab's last change: it was left with one, and nothing was done since.
+bool balloonLabUndoNext(const Document& doc);
 
 }  // namespace dn

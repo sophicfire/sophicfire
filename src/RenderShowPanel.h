@@ -13,6 +13,7 @@
 class QCheckBox;
 class QComboBox;
 class QDoubleSpinBox;
+class QLabel;
 class QLineEdit;
 class QListWidget;
 class QPlainTextEdit;
@@ -30,12 +31,18 @@ public:
         std::function<void(int from)> play;             // full screen from that stop (0-based)
         std::function<void(int stop)> preview;          // that stop in the window (a double click)
         std::function<QStringList()> scenes;            // the built-in scenes' names
+        std::function<void()> openBoard;                // card SHOW-BOARD: the stops as a storyboard, in its own window
+        std::function<void(int stop)> chosen;           // the stop chosen in the list
     };
     RenderShowPanel(dn::Document& doc, Hooks hooks, QWidget* parent = nullptr);
     // The list again from the document (after an undo, a change through MCP ...); keeps the chosen row.
     void refresh();
     int current() const;
     void setCurrent(int i);
+    // What the stop's sun does otherwise than its hour says (the sun is down then, the scene has its own lights), in one
+    // sentence; empty when it does what it says or has no hour.
+    static QString sunNote(const dn::Document& doc, const dn::render::ShowStop& stop);
+    void refreshSunNote();  // (the Sun settings' day or place, or the document's scene, may have changed)
 
 private:
     void fillFields();
@@ -54,4 +61,5 @@ private:
     QPlainTextEdit* m_caption = nullptr;
     QDoubleSpinBox *m_hold = nullptr, *m_glide = nullptr, *m_sun = nullptr, *m_sunTo = nullptr;
     QCheckBox *m_sunOn = nullptr, *m_walk = nullptr;
+    QLabel* m_sunNote = nullptr;
 };

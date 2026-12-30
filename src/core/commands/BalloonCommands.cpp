@@ -171,7 +171,11 @@ public:
         pv.markers = m_pts;
         const bool closed = m_o.closed && pts.size() >= 3;
         if (pts.size() >= 2)
-            if (auto c = balloonCenterline(pts, closed, m_o.kind)) pv.curves.push_back(std::shared_ptr<const ON_Curve>(c.release()));
+            if (auto c = balloonCenterline(pts, closed, m_o.kind)) {
+                for (const auto& image : imagesOf(pts, closed))
+                    if (auto other = balloonCenterline(image, closed, m_o.kind)) pv.curves.push_back(std::shared_ptr<const ON_Curve>(other.release()));
+                pv.curves.push_back(std::shared_ptr<const ON_Curve>(c.release()));
+            }
         // The tube's outline at each point: a circle across the line.
         const BalloonPath path = balloonPath(pts, closed);
         for (const ON_3dPoint& p : pts) {
@@ -255,7 +259,8 @@ private:
         p.options = {{"Radius", valueOf("Radius")},   {"Curve", valueOf("Curve")},
                      {"Plane", valueOf("Plane")},     {"Offset", valueOf("Offset")},
                      {"SnapToBalloons", valueOf("SnapToBalloons")}, {"SnapOffset", valueOf("SnapOffset")},
-                     {"Closed", valueOf("Closed")},   {"Output", valueOf("Output")}};
+                     {"Closed", valueOf("Closed")},   {"Symmetry", valueOf("Symmetry")},
+                     {"Output", valueOf("Output")}};
         if (!m_pts.empty()) p.options.push_back({"Undo", ""});
         else p.options.push_back({"Rebuild", ""}), p.options.push_back({"FromCurves", ""});
         return p;
@@ -271,8 +276,24 @@ private:
         if (o == "SnapOffset") return num(m_o.snapOffset);
         if (o == "Closed") return yesNo(m_o.closed);
         if (o == "Output") return m_o.nurbs ? "NURBS" : "SubD";
+        if (o == "Symmetry") return balloonSymmetryName(m_o.symmetry);
         if (o == "PointCount") return std::to_string(m_o.rebuild);
         return {};
+    }
+
+    // The mirror images of a tube's points (Symmetry), without those it is itself.
+    std::vector<std::vector<ON_3dPoint>> imagesOf(const std::vector<ON_3dPoint>& pts, bool closed) const
+    {
+        std::vector<std::vector<ON_3dPoint>> all{pts};
+        const double tol = 0.01 * m_o.radius;
+        for (const ON_Xform& x : balloonSymmetryImages(m_o.symmetry, balloonSettings().center)) {
+            const bool there = std::any_of(all.begin(), all.end(), [&](const auto& have) { return !balloonImageOrder(pts, x, have, closed, tol).empty(); });
+            if (there) continue;
+            all.push_back(pts);
+            for (ON_3dPoint& p : all.back()) p = x * p;
+        }
+        all.erase(all.begin());
+        return all;
     }
 
     bool set(const std::string& key, const std::string& v, std::string& why)
@@ -311,6 +332,13 @@ private:
             else return why = "Choose SubD or NURBS.", false;
             return true;
         }
+        if (o == "Symmetry") {
+            const auto axes = balloonSymmetryOf(v);
+            if (!axes) return why = "Choose X, Y or Z, several (XY), or None.", false;
+            m_o.symmetry = *axes;
+            if (*axes) m_o.symmetryLast = *axes;
+            return true;
+        }
         if (o == "PointCount") {
             const auto n = parseNumber(v);
             if (!n || std::abs(*n - std::round(*n)) > 1e-9 || *n < 2 || *n > 128) return why = "Type a whole number from 2 to 128.", false;
@@ -323,9 +351,9 @@ private:
 
     static std::string canonical(const std::string& key)
     {
-        for (const char* o : {"Radius", "Curve", "Plane", "Offset", "SnapToBalloons", "SnapOffset", "Closed", "Output", "PointCount"})
+        for (const char* o : {"Radius", "Curve", "Plane", "Offset", "SnapToBalloons", "SnapOffset", "Closed", "Symmetry", "Output", "PointCount"})
             if (lower(key) == lower(o)) return o;
-        for (const char* o : {"Radius", "Curve", "Plane", "Offset", "SnapToBalloons", "SnapOffset", "Closed", "Output", "PointCount"})
+        for (const char* o : {"Radius", "Curve", "Plane", "Offset", "SnapToBalloons", "SnapOffset", "Closed", "Symmetry", "Output", "PointCount"})
             if (starts(o, key)) return o;
         return key;
     }
@@ -365,6 +393,7 @@ private:
             else if (o == "Output") m_o.nurbs = !m_o.nurbs;
             else if (o == "Curve") m_o.kind = BalloonCurve((int(m_o.kind) + 1) % 3);
             else if (o == "Plane") m_o.plane = (m_o.plane + 1) % 4;
+            else if (o == "Symmetry") set(o, balloonSymmetryName(balloonSymmetryNext(m_o.symmetry)), why);
             else if (o == "Radius" || o == "Offset" || o == "SnapOffset" || o == "PointCount") {
                 m_back = m_stage;
                 m_pending = o;
@@ -389,8 +418,14 @@ private:
         std::string why;
         const BalloonAdded a = addBalloonTube(ctx.doc, m_pts, closed, m_o.kind, o, -1, &why);
         if (!a.tube) return {Step::State::Cancelled, {}, why.empty() ? "The tube could not be made." : why};
-        if (const ON_Color c = balloonSettings().color; c != ON_Color::UnsetColor) balloonSetColor(ctx.doc, {a.tube}, c);  // the panel's colour, as it is now
-        ctx.doc.setSelection({a.tube});
+        std::vector<ObjectId> tubes{a.tube};
+        for (const auto& pts : imagesOf(m_pts, closed))
+            if (const BalloonAdded b = addBalloonTube(ctx.doc, pts, closed, m_o.kind, o, -1, &why); b.tube) tubes.push_back(b.tube);
+        if (const ON_Color c = balloonSettings().color; c != ON_Color::UnsetColor) balloonSetColor(ctx.doc, tubes, c);  // the panel's colour, as it is now
+        ctx.doc.setSelection(tubes);
+        if (tubes.size() > 1)
+            return {Step::State::Done, {}, std::to_string(tubes.size()) + " balloon tubes made (symmetry " + valueOf("Symmetry") + ", radius " +
+                                               num(m_o.radius) + "); their centerlines keep History."};
         return {Step::State::Done, {},
                 std::string("1 balloon tube made (") + (m_o.nurbs ? "NURBS" : count(a.controlPoints, "control point", "control points")) +
                     ", radius " + num(m_o.radius) + "); its centerline keeps History."};
@@ -456,6 +491,7 @@ private:
         BalloonSettings& r = balloonSettings();
         r.radius = m_o.radius, r.kind = m_o.kind, r.plane = m_o.plane, r.offset = m_o.offset, r.snap = m_o.snap;
         r.snapOffset = m_o.snapOffset, r.closed = m_o.closed, r.nurbs = m_o.nurbs, r.rebuild = m_o.rebuild;
+        r.symmetry = m_o.symmetry, r.symmetryLast = m_o.symmetryLast;
         return st;
     }
     BalloonSettings m_o;

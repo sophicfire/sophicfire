@@ -104,7 +104,7 @@ mark 796,480,60 1
 ::
 
 ::step {lang}/environment/site_big.jpg frame natural=0.5
-Click Site tools in the panel: a tool bar appears at the top left, with Building chosen (the blue button). The left button now belongs to the tool, so turn the view with the right button, pan with the middle one and zoom with the wheel.
+Click Site tools in the panel: a tool bar appears at the top left, with Building chosen (the blue button). The left button now belongs to the tool, so turn the view with the right button, pan with the middle one (or [[Shift]] + the right one) and zoom with the wheel.
 
 - Drag: move the building;
 - [[Shift]] and drag left or right: turn it;

@@ -9,7 +9,6 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
-#include <QMouseEvent>
 
 #include "MainWindow.h"
 #include "Language.h"
@@ -247,23 +246,4 @@ void MainWindow::showOneShotMenu(const QPoint& global)
         connect(act, &QAction::triggered, this, [this, name] { oneShotTyped(name); });
     }
     menu->popup(global);
-}
-
-bool MainWindow::oneShotMouse(QObject* watched, QEvent* event)
-{
-    // Shift + right click in a viewport: the one-shot snap menu (section 4.3); the release is eaten too, so it is not Enter.
-    auto* v = qobject_cast<ViewportWidget*>(watched);
-    if (!v || (event->type() != QEvent::MouseButtonPress && event->type() != QEvent::MouseButtonRelease)) return false;
-    auto* me = static_cast<QMouseEvent*>(event);
-    if (me->button() != Qt::RightButton) return false;
-    if (event->type() == QEvent::MouseButtonRelease) {
-        if (!m_oneShotMenuRelease) return false;
-        m_oneShotMenuRelease = false;
-        return true;
-    }
-    if (!(me->modifiers() & Qt::ShiftModifier) || (me->modifiers() & Qt::MetaModifier)) return false;
-    m_oneShotMenuRelease = true;
-    const QPoint at = me->globalPosition().toPoint();
-    showOneShotMenu(at);
-    return true;
 }

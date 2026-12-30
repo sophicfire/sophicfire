@@ -14,7 +14,7 @@ The render window shows the model in a live scene: a sky, a sun and shadows, gla
 - The ordinary scenes, Studio, Daylight, Waterfront and Night, and scenes written by AI
 - Materials: automatic ones, the Materials panel in the right sidebar, your own images
 - Walk: into the model in the first person
-- Presentation: named views strung into moving slides
+- Presentation: named views strung into moving slides; the Presentation Board to order them by their pictures, group them in sections and export a storyboard PDF
 - Physics: the model as rigid bodies; take a column away, shake it, blow on it, keep the result
 ::
 
@@ -171,12 +171,13 @@ You are a capsule with a body: walls stop you, you do not pass through them; ste
 
 ::fig {lang}/render/show_window.png frame
 Click ((8)) Presentation and the list of stops appears on the right, with the chosen stop's settings below it. The stop's title and caption are at the bottom left of the picture, its number at the bottom right.
-mark 1118,161,60 1
-mark 1029,302,24 2
-mark 1029,341,24 3
-mark 1000,442,24 4
-mark 985,584,24 5
-mark 985,700,24 6
+mark 1118,200,50 1
+mark 1029,278,24 2
+mark 1029,316,24 3
+mark 1000,443,24 4
+mark 985,586,24 5
+mark 985,702,24 6
+mark 1118,377,24 7
 ::
 
 ::step
@@ -184,7 +185,7 @@ A presentation is a row of stops; each stop is a named view plus what the render
 
 - turn the window to a good view and click ((2)) Add View: the camera now is kept as a named view and becomes a new stop (while walking, it is the walker's eyes);
 - in ((1)) the list, drag to reorder; double-click a stop to look at it in the window;
-- give each stop ((4)) a title and a caption, how long it stays, ((5)) how it gets there (Glide, Cut, Fade), a scene (the last stop at Night, say), the sun's hour, a layer state, and ((6)) what happens while it stays (A slow turn, A slow walk in, The sun going round), or Walk here.
+- give each stop ((4)) a title and a caption, how long it stays, ((5)) how it gets there (Glide, Straight cut, Fade), a scene (the last stop at Night, say), the sun's hour (Daylight, Waterfront and the three environment scenes follow it; Studio and Night have their own lights), a layer state, and ((6)) what happens while it stays (A slow turn, A slow walk in, The sun going round), or Walk here.
 
 The presentation is kept in the document; each change is one undo step.
 ::
@@ -192,7 +193,41 @@ The presentation is kept in the document; each change is one undo step.
 ::step render/show_stop.png
 Click ((3)) Play (or From Here) to play it full screen: [[→]], [[Space]] or a click for the next stop, [[←]] for the one before, [[Esc]] to end and get the window back. A glide swings round the target rather than through the building; the caption fades in once the camera has arrived. With Go on by itself ticked, each stop moves on when its time is up.
 
-To export the presentation as one PNG per stop, or the whole of it as an MP4, ask an AI (see the end of this chapter).
+To export the presentation as one PNG per stop, or the whole of it as an MP4, ask an AI (see the end of this chapter); for a storyboard you can print or send, use the Presentation Board below.
+::
+
+### The Presentation Board: order the stops by their pictures
+
+With more than a few stops, names in a list are hard to put in order. Click ((7)) Presentation Board... under the list (also Render > Presentation Board..., or type `PresentationBoard`) and each stop becomes a card with its picture. It is the same presentation as the list: change it in either place.
+
+::step
+- drag a card to another place or into another section; drag a section by ((1)) its handle to move all of it; the arrow beside it folds the section;
+- write ((2)) the section's name, ((4)) the title, the caption and ((5)) the seconds on the card itself;
+- double-click ((3)) the picture to see the stop in the render window;
+- right-click a card: Play from Here, Start a Section Here, Duplicate, Remove;
+- Add View adds what the render window shows now as a stop, Named Views... adds several at once;
+- when the model has changed, old pictures are marked Out of date: click Update Pictures.
+
+Each change is one undo step.
+::
+
+::fig {lang}/render/board.png frame
+Each row is a section; the number of stops and the length of the whole are at the top left. A card holds the picture, the stop's number and title, its caption, how the camera gets there and how long it stays.
+mark 30,91,16 1
+mark 320,91,20 2
+mark 183,214,40 3
+mark 260,317,20 4
+mark 262,470,26 5
+::
+
+### Export a storyboard PDF
+
+::fig {lang}/render/board_pdf.png frame
+Click Export PDF... at the top right of the board: choose the paper and how many stops go on a page on the left; the right shows the page as it will print, and you can turn the pages.
+::
+
+::step
+The paper is A4, A3 or 16:9, with 3, 6 or 9 stops on a page. Write a project name, choose whether times, how the camera gets there and the date are shown, and let each section start a page if you like. The text in the PDF can be selected and searched. A caption too long for its place ends in "…" and you are told which stop it is: shorten it, or put fewer stops on a page.
 ::
 
 ## Physics
@@ -222,15 +257,15 @@ A big model of more than 800 objects is cut by place into about 200 chunks, each
 ::
 
 ::ai Letting AI do it
-An AI client does everything in this chapter through MCP's `render_window` tool: open the window, write scene code (`op=set_scene`, answered with errors and line numbers), look at screenshots, give objects materials (`op=material`, the same user text the panel writes), walk (`op=play`), build and export presentations (`op=show`, `action=export` for a PNG per stop or the whole show as an MP4), and run physics (`op=physics`). Writing files (pictures, videos, exports) needs the Full permission and asks you each time. `get_guide topic=render_window` is how AI learns to write scenes.
+An AI client does everything in this chapter through MCP's `render_window` tool: open the window, write scene code (`op=set_scene`, answered with errors and line numbers), look at screenshots, give objects materials (`op=material`, the same user text the panel writes), walk (`op=play`), build and export presentations (`op=show`, `section=` to group stops, `action=export` for a PNG per stop, the whole show as an MP4 or a storyboard PDF), and run physics (`op=physics`). Writing files (pictures, videos, exports) needs the Full permission and asks you each time. `get_guide topic=render_window` is how AI learns to write scenes.
 ::
 
 ::recap Recap
 - The render window: Render > Render Window..., the AI row's button, or `RenderWindow`; it follows the model and the viewport.
 - Scenes: Studio, Daylight, Waterfront, Night, three environment scenes (chapter 36), or code written by AI; kept in the document, one undo step. When a scene adds forms the model lacks, they can be added to the model.
 - Materials are automatic first; change them in the Materials panel: 108 ready materials, Apply to Layer, your own images.
-- Walk: WASD, the mouse, Space, Shift; Esc leaves. Presentation: named views as moving slides, played full screen.
+- Walk: WASD, the mouse, Space, Shift; Esc leaves. Presentation: named views as moving slides, played full screen; the Presentation Board orders them by picture, groups them in sections and exports a storyboard PDF.
 - Physics: rigid bodies, glue, take away, wrecking ball, earthquake, wind; Keep the Result puts it on a new layer.
 ::
 
-**Try it**: Make a mass with `Box`, hand it to `BuildingFromMass` and open the render window. Give the walls a brick from the Materials panel and switch to Night to watch the windows light up; then add three stops, far away, the street corner and night, and press Play.
+**Try it**: Make a mass with `Box`, hand it to `BuildingFromMass` and open the render window. Give the walls a brick from the Materials panel and switch to Night to watch the windows light up; then add three stops, far away, the street corner and night, press Play, and export one page of storyboard from the Presentation Board.

@@ -32,6 +32,9 @@ struct FindQuery;  // batch 32C (core/ObjectDesign.h)
 struct AnalysisSetup;  // card 41F (core/AnalysisSetup.h)
 struct AnalysisExtras;  // card 42A
 }
+namespace dn::render {
+struct SheetOptions;  // card SHOW-BOARD
+}
 namespace dn::nodes {
 class Graph;  // card 72A (core/nodes/NodeGraph.h)
 }
@@ -383,7 +386,6 @@ private:
     // ---- card osnap_oneshot (docs/commands/osnap_oneshot.md): End, Mid, Between, From ... typed at a point prompt, from the
     // snap buttons, the Osnap row's right-click menu or Shift + right click in a viewport (MainWindowOneShot.cpp).
     dn::OneShotSnaps m_oneShot;
-    bool m_oneShotMenuRelease = false;  // the right button's release after Shift + right click: eaten
     bool oneShotLive() const;           // a command asks for a point and a one-shot is active
     dn::OneShotQuery oneShotQuery(const ViewportWidget* v, const QPointF& screen, const ON_3dPoint& plain) const;
     std::optional<dn::OneShotPoint> oneShotAt(const ViewportWidget* v, const QPointF& screen, const ON_3dPoint& onPlane);
@@ -397,7 +399,6 @@ private:
     void oneShotPromptChanged();
     QString oneShotSuffix() const;  // " [End]" for the prompt
     void showOneShotMenu(const QPoint& global);
-    bool oneShotMouse(QObject* watched, QEvent* event);
     // ---- docs/commands/osnap_more.md (card osnap_more): DisableOsnap, ShowOsnap, ProjectOsnap, SmartTrack, SnapTo*.
     dn::SnapSettings snapSettings(const ViewportWidget* vp) const;  // m_snap with the switches and the view's CPlane
     dn::TrackResult trackAt(const ViewportWidget* vp, const QPointF& screen) const;  // SmartTrack's guides there
@@ -864,6 +865,7 @@ private:
     std::optional<QJsonObject> mcpPlanNeedsUser(const QJsonObject& req, const QString& cmd) const;
     QString markupFolder() const;
     int m_mcpClients = 0;
+    bool m_renderAnswering = false;  // card SHOW-BOARD: render_window op=show opens the render window itself and answers when done
     bool m_mcpAsking = false;  // the gate's "allow this file command?" is open
     bool m_controlViaMcp = false;  // card 45H: the control request being answered came through the MCP service
     // ---- card PAUSEAI (MainWindowPausedAi.cpp, data/mcp/paused_domains.json): domains paused for AI clients
@@ -1073,6 +1075,8 @@ private:
     // BalloonLab (修正 2026-11-17): its presses, drags and single keys; Undo, Redo, Delete and SelAll go to it.
     bool balloonLabEvent(QObject* watched, QEvent* event);
     bool balloonLabAction(const QString& commandName);
+    void balloonLabReturned();                                    // Convert undone: the lab again (修正 2026-12-29)
+    bool panelFieldUndoKey(QObject* watched, QEvent* event);  // Undo with a panel's number field holding the keys
     void balloonLabRay(class ViewportWidget* vp, const QPointF& screen);
     bool m_labDragging = false;
     QPointF m_labPress;
@@ -1326,6 +1330,14 @@ private:
     // view, the model by its own LiveExport) and MCP's render_window tool.
     bool runRenderWindowCommand(const QString& text);  // false: not RenderWindow
     class RenderWindow* showRenderWindow();
+    // Card SHOW-BOARD (MainWindowPresentationBoard.cpp): the PresentationBoard command and its window, and the presentation
+    // as storyboard sheets. renderWindowUp: the render window, opened behind the board when it is not up.
+    bool runPresentationBoardCommand(const QString& text);  // false: not PresentationBoard
+    void showPresentationBoard();
+    class RenderWindow* renderWindowUp();
+    bool exportShowSheets(const QString& path, const dn::render::SheetOptions& options, const std::function<bool(int done, int total)>& progress,
+                          QJsonObject* info, QString* said, QString* why);
+    QPointer<class PresentationBoard> m_presentationBoard;
     // The document's scene (a built-in name or code; `from`: the built-in scene the code was made from), one undo step.
     // The document's own scene shown before is kept (core/RenderScene.h, changeScene).
     void setRenderScene(const QString& scene, const QString& from = {});

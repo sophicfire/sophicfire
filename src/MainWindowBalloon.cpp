@@ -43,6 +43,7 @@
 #include "Language.h"
 #include "ViewportWidget.h"
 #include "core/Balloon.h"
+#include "core/BalloonLab.h"
 #include "core/Inflate.h"
 
 namespace {
@@ -230,6 +231,45 @@ void MainWindow::buildBalloonPanel()
         if (t.mode) toolButtons.push_back({b, word});
     }
     box->addLayout(toolGrid);
+    // Symmetry: both sides drawn and changed together, across planes through the centre (below, with Mirror's).
+    auto* symRow = new QHBoxLayout;
+    symRow->setSpacing(3);
+    symRow->addWidget(new QLabel(qtr("Symmetry"), panel));
+    std::vector<QToolButton*> symButtons;
+    for (int a = 0; a < 3; ++a) {
+        auto* b = new QToolButton(panel);
+        const QString axis(QChar(u'X' + a));
+        b->setObjectName(QStringLiteral("balloonSymmetry%1").arg(axis));
+        b->setCheckable(true);
+        b->setText(axis);
+        b->setToolTip(qtr("Draw and edit both sides at once, mirrored across the plane through the centre square to %1. Key X: on and off", axis));
+        b->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+        connect(b, &QToolButton::clicked, this, [this, labOn, type, a] {
+            dn::BalloonSettings& st = dn::balloonSettings();
+            const int axes = st.symmetry ^ (1 << a);
+            const QString name = QString::fromStdString(dn::balloonSymmetryName(axes));
+            m_balloonPanelPinned = true;
+            if (labOn()) {
+                m_runner.typed("Symmetry=" + name.toStdString());
+                replayHover();
+            } else {
+                st.symmetry = axes;  // for the next lab or tube
+                if (axes) st.symmetryLast = axes;
+                type(QStringLiteral("Symmetry"), name);
+            }
+            if (m_balloonRefresh) m_balloonRefresh();
+        });
+        symRow->addWidget(b, 1);
+        symButtons.push_back(b);
+    }
+    auto* symAt = new QToolButton(panel);
+    symAt->setObjectName(QStringLiteral("balloonSymmetryAt"));
+    symAt->setText(qtr("Through selected"));
+    symAt->setToolTip(qtr("Put the symmetry plane through the middle of the selected balloons (a body, a head)"));
+    symAt->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+    connect(symAt, &QToolButton::clicked, this, [lab] { lab(QStringLiteral("SymmetryAt")); });
+    symRow->addWidget(symAt, 4);
+    box->addLayout(symRow);
     // Nudges (Move): the selected a step along an axis.
     auto* nudgeRow = new QGridLayout;
     nudgeRow->setSpacing(3);
@@ -529,9 +569,12 @@ void MainWindow::buildBalloonPanel()
         centre[a]->setSingleStep(0.05);
         centre[a]->setDecimals(2);
         centre[a]->setButtonSymbols(QAbstractSpinBox::NoButtons);
-        centre[a]->setToolTip(qtr("The centre's %1 (polar array and mirror)", QString(QChar(u'X' + a))));
-        connect(centre[a], qOverload<double>(&QDoubleSpinBox::valueChanged), this, [centre, &s] {
+        centre[a]->setToolTip(qtr("The centre's %1 (polar array, mirror and symmetry)", QString(QChar(u'X' + a))));
+        connect(centre[a], qOverload<double>(&QDoubleSpinBox::valueChanged), this, [this, centre, labOn, &s] {
             s.center = ON_3dPoint(centre[0]->value(), centre[1]->value(), centre[2]->value());
+            if (!s.symmetry || !labOn()) return;
+            m_runner.typed("Symmetry=" + dn::balloonSymmetryName(s.symmetry));  // its planes are there now
+            replayHover();
         });
     }
     auto readCentre = [centre, &s] { s.center = ON_3dPoint(centre[0]->value(), centre[1]->value(), centre[2]->value()); };
@@ -556,6 +599,13 @@ void MainWindow::buildBalloonPanel()
         });
         mirrors.push_back(m);
     }
+    auto* mirrorLine = new QPushButton(qtr("Across a line"), panel);
+    mirrorLine->setObjectName(QStringLiteral("balloonMirrorLine"));
+    mirrorLine->setToolTip(qtr("Mirrored copies of the selected balloons across a line: click its start and its end in a view"));
+    connect(mirrorLine, &QPushButton::clicked, this, [this, run] {
+        if (!balloonLabAction(QStringLiteral("Mirror"))) return run(QStringLiteral("Mirror"));
+        m_prompt->setFocus();
+    });
     r = 0;
     copies->addWidget(new QLabel(qtr("In-betweens"), panel), r, 0);
     copies->addWidget(tweenCount, r, 1);
@@ -583,6 +633,7 @@ void MainWindow::buildBalloonPanel()
     mirrorBox->addWidget(new QLabel(qtr("Mirror"), panel));
     copies->addLayout(mirrorBox, r, 0);
     copies->addLayout(mirrorRow, r++, 1, 1, 2);
+    copies->addWidget(mirrorLine, r++, 1, 1, 2);
 
     // ---- Inflate
     auto* inflate = group(qtr("Inflate"));
@@ -650,21 +701,27 @@ void MainWindow::buildBalloonPanel()
             for (const auto& o : m_runner.prompt().options)
                 if (o.name == "Mode") mode = o.value;
         for (auto& [b, word] : toolButtons) b->setChecked(inLab && mode == word.toStdString());
+        for (int a = 0; a < 3; ++a) symButtons[size_t(a)]->setChecked(st.symmetry & (1 << a));
         startLab->setVisible(!inLab);
         // Balloons kept from the lab (not converted): the button goes on with them.
         const std::string& kept = m_doc.balloonLab();
         int keptCount = 0;
         for (size_t at = kept.find("\"type\""); at != std::string::npos; at = kept.find("\"type\"", at + 1)) ++keptCount;
         const size_t picked = inLab ? 0 : dn::balloonsAmong(m_doc, m_doc.selected()).size();
+        symAt->setEnabled(inLab ? st.labSelected > 0 : picked > 0);
         startLab->setText(picked == 1  ? qtr("Edit the selected balloon in the lab")
                           : picked     ? qtr("Edit the %1 selected balloons in the lab", QString::number(qulonglong(picked)))
                           : keptCount  ? qtr("Go on in the balloon lab (%1 balloons kept)", QString::number(keptCount))
                                        : qtr("Start balloon lab"));
         finish->setEnabled(inLab || !running.empty());
         cancel->setEnabled(inLab || !running.empty());
-        labState->setText(inLab ? qtr("In the balloon lab (%1). Keys over a view: D E M V, B J R H, Delete, ⌘Z ⌘Y; Enter: Convert.",
-                                      QString::fromStdString(mode))
-                                : qtr("The buttons below start the lab. Copies and colours act on selected Sophicfire balloons when it is not running."));
+        // Mirror asks (its prompts have no Mode): what to do now. Another question of the lab's leaves the line as it is.
+        if (inLab && mode.empty() && m_runner.prompt().text.find("mirror") != std::string::npos)
+            labState->setText(qtr("Mirror: click the start and the end of the mirror line in a view. ⌘Z goes back a point, Esc ends it."));
+        else if (!inLab || !mode.empty())
+            labState->setText(inLab ? qtr("In the balloon lab (%1). Keys over a view: D E M V, B J R H, X symmetry, Delete, ⌘Z ⌘Y; Enter: Convert.",
+                                          QString::fromStdString(mode))
+                                    : qtr("The buttons below start the lab. Copies and colours act on selected Sophicfire balloons when it is not running."));
         {
             const QSignalBlocker b1(radius), b2(curve), b3(plane), b4(offset), b5(snap), b6(snapOffset), b7(closed), b8(output),
                 b9(rebuildCount), b10(tweenCount), b11(arrayCount), b12(arrayAxis), b13(arraySpacing), b14(polarCount), b15(polarAxis),
@@ -754,16 +811,77 @@ void MainWindow::balloonPanelDocChanged()
 
 bool MainWindow::balloonLabAction(const QString& name)
 {
+    // Undo right after the lab was left takes back its last change, in the lab again: the model's step before it is older.
+    if (!m_runner.active() && name == u"Undo" && dn::balloonLabUndoNext(m_doc)) {
+        m_doc.clearSelection();  // balloons selected would be taken in as well
+        m_runner.start("BalloonLab");
+        if (m_runner.active() && m_runner.prompt().balloonLab) m_runner.typed("Undo");
+        replayHover();
+        return true;
+    }
     if (!m_runner.active() || !m_runner.prompt().balloonLab) return false;
+    // Redo past the lab's own last change: Convert, when it was Convert that was undone.
+    if (name == u"Redo" && !dn::balloonSettings().labCanRedo && m_doc.redoConvertsBalloonLab()) {
+        m_runner.end();
+        return false;
+    }
+    // The lab's words for commands started meanwhile: Mirror and the Balloon tab's own act on its selected balloons (they
+    // ended the lab, and its balloons were no longer to be seen; the user, 2026-12-29).
     static const QHash<QString, const char*> words = {{QStringLiteral("Undo"), "Undo"},
                                                       {QStringLiteral("Redo"), "Redo"},
                                                       {QStringLiteral("Delete"), "Delete"},
                                                       {QStringLiteral("SelAll"), "SelectAll"},
-                                                      {QStringLiteral("SelNone"), "SelectNone"}};
+                                                      {QStringLiteral("SelNone"), "SelectNone"},
+                                                      {QStringLiteral("Mirror"), "Mirror"},
+                                                      {QStringLiteral("BalloonMirror"), "Mirror"},
+                                                      {QStringLiteral("BalloonTube"), "Draw"},
+                                                      {QStringLiteral("BalloonBreak"), "Break"},
+                                                      {QStringLiteral("BalloonJoin"), "Join"},
+                                                      {QStringLiteral("BalloonTween"), "Tween"},
+                                                      {QStringLiteral("BalloonArray"), "ArrayLinear"},
+                                                      {QStringLiteral("BalloonLab"), ""}};
     const auto it = words.find(name);
     if (it == words.end()) return false;
-    m_runner.typed(it.value());
+    if (*it.value()) m_runner.typed(it.value());
     replayHover();
+    return true;
+}
+
+// Undo of Convert put the balloons back into the lab: it is opened again, or they would not be seen.
+void MainWindow::balloonLabReturned()
+{
+    if (!m_doc.takeBalloonLabReturned()) return;
+    if (headless() || aiOrigin()) return say(qtr("The balloons are back in the balloon lab: BalloonLab goes on with them."));
+    QTimer::singleShot(0, this, [this] {
+        if (m_runner.active() || m_doc.balloonLab().empty()) return;
+        m_doc.clearSelection();
+        m_runner.start("BalloonLab");
+        replayHover();
+    });
+}
+
+// A number field of a panel holds the keys after its arrows or Enter were used: Undo and Redo are the model's (or the
+// lab's) then, not the field's text (it took them, and nothing was undone; the user, 2026-12-29, in the Balloon panel).
+// Text being typed keeps them.
+bool MainWindow::panelFieldUndoKey(QObject* watched, QEvent* event)
+{
+    if (event->type() != QEvent::ShortcutOverride) return false;
+    auto* w = qobject_cast<QWidget*>(watched);
+    if (!w || w->window() != this) return false;  // other windows have an undo of their own
+    auto* box = qobject_cast<QAbstractSpinBox*>(w);
+    if (!box) box = qobject_cast<QAbstractSpinBox*>(w->parentWidget());
+    auto* ke = static_cast<QKeyEvent*>(event);
+    const bool redoY = ke->key() == Qt::Key_Y && ke->modifiers() == Qt::ControlModifier;
+    if (!box || !(ke->matches(QKeySequence::Undo) || ke->matches(QKeySequence::Redo) || redoY)) return false;
+    auto* line = box->findChild<QLineEdit*>();
+    if (line && line->isModified()) {  // typed: done with once Enter made it the value
+        bool same = false;
+        if (auto* d = qobject_cast<QDoubleSpinBox*>(box)) same = std::abs(d->valueFromText(line->text()) - d->value()) < 1e-9;
+        else if (auto* i = qobject_cast<QSpinBox*>(box)) same = i->locale().toInt(i->cleanText()) == i->value();
+        if (!same) return false;
+        line->setModified(false);
+    }
+    event->ignore();  // the window's shortcut takes it
     return true;
 }
 
@@ -799,6 +917,7 @@ bool MainWindow::balloonLabEvent(QObject* watched, QEvent* event)
             case Qt::Key_J: w = "Join"; break;
             case Qt::Key_R: w = "Rebuild"; break;
             case Qt::Key_H: w = "Hide"; break;
+            case Qt::Key_X: if (m_runner.prompt().wantsRay) w = dn::balloonSettings().symmetry ? "Symmetry=Off" : "Symmetry=On"; break;  // else Mirror's X
             default: break;
             }
         } else if (mods == Qt::ShiftModifier && e->key() == Qt::Key_H) {
@@ -811,6 +930,10 @@ bool MainWindow::balloonLabEvent(QObject* watched, QEvent* event)
         return true;
     }
     if (!vp) return false;
+    if (!m_runner.prompt().wantsRay) {  // Mirror's line: points picked as in any command
+        m_labDragging = false;
+        return false;
+    }
     if (type != QEvent::MouseButtonPress && type != QEvent::MouseButtonDblClick && type != QEvent::MouseMove &&
         type != QEvent::MouseButtonRelease)
         return false;

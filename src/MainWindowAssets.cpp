@@ -190,20 +190,20 @@ QStringList MainWindow::viewportObjectMenu(ViewportWidget* v, const QPointF& scr
         say(qtr("No object under the cursor (Shift + right click on an object for its menu)."));
         return {};
     }
-    QMenu menu(this);
-    menu.setObjectName(QStringLiteral("viewportObjectMenu"));
-    QAction* save = menu.addAction(qtr("Save as Asset..."));
-    QAction* library = menu.addAction(qtr("Asset Library"));
-    QStringList entries;
-    for (QAction* a : menu.actions()) entries << a->text();
-    if (!show) return entries;
-    QAction* chosen = menu.exec(v->mapToGlobal(screen.toPoint()));
-    if (chosen == save) {
+    // Shown without waiting for it (popup, not exec), as the snap menu: it opens from the button's release.
+    auto* menu = new QMenu(this);
+    menu->setObjectName(QStringLiteral("viewportObjectMenu"));
+    menu->setAttribute(Qt::WA_DeleteOnClose);
+    connect(menu->addAction(qtr("Save as Asset...")), &QAction::triggered, this, [this, id] {
+        if (!m_doc.find(id)) return;
         if (!m_doc.isSelected(id)) m_doc.setSelection({id});
         saveSelectionAsAsset();
-    } else if (chosen == library) {
-        showAssetLibrary();
-    }
+    });
+    connect(menu->addAction(qtr("Asset Library")), &QAction::triggered, this, [this] { showAssetLibrary(); });
+    QStringList entries;
+    for (QAction* a : menu->actions()) entries << a->text();
+    if (show) menu->popup(v->mapToGlobal(screen.toPoint()));
+    else delete menu;
     return entries;
 }
 

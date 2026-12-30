@@ -19,6 +19,7 @@
 #include "Language.h"
 #include "core/Document.h"
 #include "core/NamedViews.h"
+#include "core/Shadows.h"
 
 namespace {
 QString hourText(double h)
@@ -68,6 +69,11 @@ RenderShowPanel::RenderShowPanel(dn::Document& doc, Hooks hooks, QWidget* parent
     row->addWidget(m_autoplay);
     row->addWidget(m_loop);
     v->addLayout(row);
+    auto* board = new QPushButton(qtr("Presentation Board..."), this);
+    board->setObjectName(QStringLiteral("renderShowBoard"));
+    board->setToolTip(qtr("The stops as a storyboard, a picture each: put them in order, group them in sections, write their texts, export a PDF"));
+    connect(board, &QPushButton::clicked, this, [this] { if (m_hooks.openBoard) m_hooks.openBoard(); });
+    v->addWidget(board);
 
     m_fields = new QWidget(this);
     auto* form = new QFormLayout(m_fields);
@@ -89,7 +95,7 @@ RenderShowPanel::RenderShowPanel(dn::Document& doc, Hooks hooks, QWidget* parent
     form->addRow(qtr("Stays on screen"), m_hold);
     m_transition = new QComboBox(m_fields);
     m_transition->addItem(qtr("Glide"), QStringLiteral("glide"));
-    m_transition->addItem(qtr("Cut"), QStringLiteral("cut"));
+    m_transition->addItem(qtr("Straight cut"), QStringLiteral("cut"));
     m_transition->addItem(qtr("Fade"), QStringLiteral("fade"));
     m_glide = new QDoubleSpinBox(m_fields);
     m_glide->setRange(0, 60);
@@ -122,6 +128,11 @@ RenderShowPanel::RenderShowPanel(dn::Document& doc, Hooks hooks, QWidget* parent
     m_sunTo->setDecimals(2);
     m_sunTo->setSingleStep(0.5);
     form->addRow(qtr("Sun goes to"), m_sunTo);
+    m_sunNote = new QLabel(m_fields);
+    m_sunNote->setObjectName(QStringLiteral("showSunNote"));
+    m_sunNote->setWordWrap(true);
+    m_sunNote->hide();
+    form->addRow(m_sunNote);
     m_layerState = new QComboBox(m_fields);
     m_layerState->setToolTip(qtr("A saved layer state: the layers it turns off are hidden in the render window at this stop"));
     form->addRow(qtr("Layer state"), m_layerState);
@@ -130,7 +141,10 @@ RenderShowPanel::RenderShowPanel(dn::Document& doc, Hooks hooks, QWidget* parent
     form->addRow(QString(), m_walk);
     v->addWidget(m_fields);
 
-    connect(m_list, &QListWidget::currentRowChanged, this, [this] { fillFields(); });
+    connect(m_list, &QListWidget::currentRowChanged, this, [this] {
+        fillFields();
+        if (!m_filling && current() >= 0 && m_hooks.chosen) m_hooks.chosen(current());
+    });
     connect(m_list, &QListWidget::itemDoubleClicked, this, [this] {
         if (m_hooks.preview && current() >= 0) m_hooks.preview(current());
     });
@@ -153,6 +167,7 @@ RenderShowPanel::RenderShowPanel(dn::Document& doc, Hooks hooks, QWidget* parent
         change([&](dn::render::Show& s) {
             dn::render::ShowStop st;
             st.view = name.toStdString();
+            if (at > 0 && at <= int(s.stops.size())) st.section = s.stops[size_t(at - 1)].section;
             s.stops.insert(s.stops.begin() + std::min<size_t>(size_t(at), s.stops.size()), st);
         }, qtr("Presentation: add a stop"));
         setCurrent(at);
@@ -255,6 +270,32 @@ void RenderShowPanel::fillFields()
     m_layerState->setCurrentIndex(std::max(0, m_layerState->findData(QString::fromStdString(st.layerState))));
     m_walk->setChecked(st.walk);
     m_filling = false;
+    refreshSunNote();
+}
+
+QString RenderShowPanel::sunNote(const dn::Document& doc, const dn::render::ShowStop& stop)
+{
+    if (!stop.sun) return {};
+    if (const std::string own = dn::render::sceneWithoutSun(doc, stop); !own.empty())
+        return qtr("The %1 scene has its own lights: the sun's hour changes nothing there (Daylight and Waterfront follow it).")
+            .arg(qtr(own.c_str()));
+    const dn::render::StopSun s = dn::render::stopSun(stop, dn::shadowSettings());
+    if (!s.cut) return {};
+    if (!s.up) return qtr("The sun does not come up on the Sun settings' day and place: the stop shows the sun as without an hour.");
+    const QString rise = hourText((*s.up)[0]), set = hourText((*s.up)[1]);
+    if (s.path.empty())
+        return qtr("The sun is down at %1 on the Sun settings' day (it is up from %2 to %3): the stop shows the sun as without an hour.")
+            .arg(hourText(*stop.sun), rise, set);
+    return qtr("The sun is down for part of the way (it is up from %1 to %2): here it goes from %3 to %4.")
+        .arg(rise, set, hourText(s.from), hourText(s.to));
+}
+
+void RenderShowPanel::refreshSunNote()
+{
+    const int i = current();
+    const QString note = i >= 0 && i < int(m_show.stops.size()) ? sunNote(m_doc, m_show.stops[size_t(i)]) : QString();
+    if (note != m_sunNote->text()) m_sunNote->setText(note);
+    m_sunNote->setVisible(!note.isEmpty());
 }
 
 void RenderShowPanel::fieldsChanged(const QString& undoName)

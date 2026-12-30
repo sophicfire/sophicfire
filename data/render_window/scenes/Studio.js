@@ -10,6 +10,9 @@
 //   sf.model                           a Group with the model (merged by material); sf.bounds its Box3,
 //                                      sf.center and sf.radius its middle and size
 //   sf.sun                             a unit Vector3 toward the document's sun (as the viewport's Shadows)
+//   sf.onSun(moving => ...)            called when sf.sun changed (the Sun settings, a presentation's stop); a scene that
+//                                      copies sf.sun once stays with that sun. sf.bakeEnvironment(scene) draws a sky into
+//                                      the light all round again. Both as Daylight does it
 //   sf.onFrame((t, dt) => ...)         called before each frame; t in seconds, 0 .. sf.duration, the same in videos
 //   sf.duration                        the animation's length in seconds (videos use it)
 //   sf.fitShadow(light, {direction})   puts a directional light round the model and fits its shadow to it

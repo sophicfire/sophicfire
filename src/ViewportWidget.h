@@ -611,6 +611,7 @@ private:
     bool m_middleDown = false;  // middle-button drag pans, in every view
     bool m_rightDown = false;
     bool m_rightDragged = false;
+    bool m_rightShift = false;  // Shift held as the right button went down: a click is a menu, never Enter
     QPointF m_lastMouse;
     std::unique_ptr<GlLineRenderer> m_lines;
     std::unique_ptr<GlMeshRenderer> m_meshes;

@@ -1422,6 +1422,14 @@ Delete the objects with the layers? (Undo brings them back.)</source>
         <translation>%1 分钟</translation>
     </message>
     <message>
+        <source>%1 min %2 s</source>
+        <translation>%1 分 %2 秒</translation>
+    </message>
+    <message>
+        <source>%1 more could not be made: there are gaps there. Try a slightly different spacing.</source>
+        <translation>另有 %1 个没能做出来，那里留有空缺。换一个稍微不同的间距试试。</translation>
+    </message>
+    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2022,12 +2030,20 @@ Delete the objects with the layers? (Undo brings them back.)</source>
         <translation>%1 停了：在“%2”这一步什么也没选。选上它要的东西（MCP 里用 select 工具和 get_scene 给的 id，命令开始前或等待时都可以），然后按 Enter。</translation>
     </message>
     <message>
-        <source>%1 storeys, %2 m2 of floor (%3 m2 under 2.2 m clear), %4 faces</source>
-        <translation>%1 层，楼面 %2 平方米（净高不到 2.2 米的 %3 平方米），%4 个面</translation>
+        <source>1 stop</source>
+        <translation>1 个镜头</translation>
     </message>
     <message>
-        <source>%1 more could not be made: there are gaps there. Try a slightly different spacing.</source>
-        <translation>另有 %1 个没能做出来，那里留有空缺。换一个稍微不同的间距试试。</translation>
+        <source>%1 stops</source>
+        <translation>%1 个镜头</translation>
+    </message>
+    <message>
+        <source>%1 stops on %2 pages written to %3.</source>
+        <translation>%1 个镜头，共 %2 页，已写到 %3。</translation>
+    </message>
+    <message>
+        <source>%1 storeys, %2 m2 of floor (%3 m2 under 2.2 m clear), %4 faces</source>
+        <translation>%1 层，楼面 %2 平方米（净高不到 2.2 米的 %3 平方米），%4 个面</translation>
     </message>
     <message>
         <source>%1 strands stop at faces that are not quads.</source>
@@ -3114,6 +3130,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
         <translation>10 的这个数次方</translation>
     </message>
     <message>
+        <source>16:9 screen</source>
+        <translation>16:9 屏幕</translation>
+    </message>
+    <message>
         <source>2 to the power of the number</source>
         <translation>2 的这个数次方</translation>
     </message>
@@ -3124,6 +3144,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
     <message>
         <source>3-D view</source>
         <translation>三维小视图</translation>
+    </message>
+    <message>
+        <source>3: room for long texts</source>
+        <translation>3：说明可以写长</translation>
     </message>
     <message>
         <source>3:2 rectangle</source>
@@ -3148,6 +3172,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
     <message>
         <source>5:4 rectangle</source>
         <translation>5:4 矩形</translation>
+    </message>
+    <message>
+        <source>9: the whole at a glance</source>
+        <translation>9：一眼看全</translation>
     </message>
     <message>
         <source>; a curtain wall (%1): %2 panels, %3 flat, %4 cold-bent, %5 curved or folded%6</source>
@@ -5222,6 +5250,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
         <translation>混进选中风格的第二种风格：数值按权重平均，文字取占比大的那种</translation>
     </message>
     <message>
+        <source>A second, usually finer wave on top of the first (0: none)</source>
+        <translation>叠在第一层波上的第二层波，通常更细（0：没有）</translation>
+    </message>
+    <message>
         <source>A section could not be rebuilt.</source>
         <translation>有一个截面重建不了。</translation>
     </message>
@@ -5248,6 +5280,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
     <message>
         <source>A sheet of the views in the list, in a grid under a title band</source>
         <translation>把列表里的视图排成一张图纸：网格排布，上面一条标题带</translation>
+    </message>
+    <message>
+        <source>A shell folded from strips along centerline curves: it is shaped live from them, then made as a SubD, a mesh, surfaces or lines.</source>
+        <translation>沿中心线用条带折成的壳：按中心线实时成形，再生成 SubD、网格、曲面或线。</translation>
     </message>
     <message>
         <source>A simple human reference to judge sizes by (Human Reference), our own proportions as rounded solids: Hand (185 mm, the wrist at Plane&apos;s origin, fingers along y), Finger (a ring finger a US 7 ring fits), Wrist, Ear, Bust (for necklaces), Person (1.75 m standing), Seated or Child (1.1 m), in the model&apos;s unit. Size: its overall length or height (0: standard). A ring on a finger, a person by a facade</source>
@@ -5370,8 +5406,16 @@ Delete the objects with the layers? (Undo brings them back.)</source>
         <translation>用渲染窗口现在的相机加一站（存成一个命名视图）</translation>
     </message>
     <message>
+        <source>A stop at the render window&apos;s camera now, after the chosen one (kept as a named view)</source>
+        <translation>用渲染窗口现在的视角加一个镜头，放在选中的后面（同时存成命名视图）</translation>
+    </message>
+    <message>
         <source>A storm (30 m/s) from the camera&apos;s left</source>
         <translation>从相机左侧吹来的大风（30 m/s）</translation>
+    </message>
+    <message>
+        <source>A stretched cloth held at anchors, made from a coarse mesh, a SubD or a surface. Holes, cuts and bridges are added with clicks.</source>
+        <translation>锚点拉住的一块绷紧的布，由粗网格、SubD 或曲面生成。点击就能加洞、切口和桥接。</translation>
     </message>
     <message>
         <source>A stretched elastic cloth held at anchors, from a coarse mesh, a SubD or a surface (Cells each way): it hangs in smooth hollow curves between them. Each anchor takes the place of the object nearest to it, or nearest to the point in Places; At Crossings moves that place to the nearest crossing of the coarse net; Corners holds the object&apos;s corners too; Held Edges and Holes are points near an open edge or in a face. Elasticity: how much it draws together</source>
@@ -5400,6 +5444,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
     <message>
         <source>A surface from two, three or four edge curves</source>
         <translation>由两条、三条或四条边线做的曲面</translation>
+    </message>
+    <message>
+        <source>A surface is divided into this many coarse faces each way (a mesh or a SubD keeps its own faces)</source>
+        <translation>曲面每个方向分成多少个粗面（网格和 SubD 用自己的面）</translation>
     </message>
     <message>
         <source>A surface joining an open edge of one surface to an open edge of another, G0, G1 or G2 at both (no edges given: the nearest pair); Achieved: the continuity measured</source>
@@ -5736,6 +5784,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
     <message>
         <source>A waterbomb tessellation: cells Width × Height, each with two valley diagonals and a mountain middle line (a waterbomb base), every other row offset by half; the lines between rows are chosen by Maekawa&apos;s rule</source>
         <translation>水弹纹：宽度 × 高度的格子，每格两条谷线对角线和一条山线中线（水弹基本形），隔行错开半格；行与行之间的线按前川定理自动定山谷</translation>
+    </message>
+    <message>
+        <source>A wavy strip standing on a planar curve: its bottom edge follows the curve, its top edge waves.</source>
+        <translation>立在一条平面曲线上的波浪形条带：下边沿着曲线，上边起伏。</translation>
     </message>
     <message>
         <source>A weave pattern holds 0 to 3 (A to D).</source>
@@ -6096,6 +6148,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
     <message>
         <source>Add Sophicfire to Claude Desktop</source>
         <translation>把 Sophicfire 加到 Claude 桌面版</translation>
+    </message>
+    <message>
+        <source>Add Stops</source>
+        <translation>加入镜头</translation>
     </message>
     <message>
         <source>Add Time</source>
@@ -6554,6 +6610,10 @@ Faces shown %5</source>
         <translation>还能添加、修改、删除物体和运行命令（打开、保存文件的命令除外）。</translation>
     </message>
     <message>
+        <source>Also make the two edges as curves</source>
+        <translation>同时生成两条边线</translation>
+    </message>
+    <message>
         <source>Also runs the commands that open or save files and reads and writes files; Sophicfire asks you each time.</source>
         <translation>还能运行打开、保存文件的命令和读写文件；Sophicfire 每次都会问你。</translation>
     </message>
@@ -6680,6 +6740,10 @@ Allow it?</source>
     <message>
         <source>An AI client connected through MCP wants to turn live sync on: objects written to this folder now, and again within a second whenever they change, until it is turned off. Allow it?</source>
         <translation>一个通过 MCP 连接的 AI 想打开实时同步：现在就把物体写进这个文件夹，以后每次改动，一秒内再写一次，直到关掉。允许吗？</translation>
+    </message>
+    <message>
+        <source>An AI client connected through MCP wants to write the render window&apos;s presentation (pictures of its stops and/or a video or a PDF) here. Allow it?</source>
+        <translation>通过 MCP 连接的 AI 客户端想把渲染窗口的演示（每站的图片、视频或 PDF）写到这里。允许吗？</translation>
     </message>
     <message>
         <source>An AI client connected through MCP wants to write the render window&apos;s presentation (pictures of its stops and/or a video) here. Allow it?</source>
@@ -8047,6 +8111,10 @@ Allow it?</source>
         <translation>Base 和 Target 要曲线。</translation>
     </message>
     <message>
+        <source>Base offset</source>
+        <translation>底边偏移</translation>
+    </message>
+    <message>
         <source>Base point</source>
         <translation>基准点</translation>
     </message>
@@ -8817,12 +8885,28 @@ Allow it?</source>
         <translation>桥接要两个组（Group A 和 Group B）。</translation>
     </message>
     <message>
+        <source>Bridge rows</source>
+        <translation>桥接排数</translation>
+    </message>
+    <message>
         <source>Bridge the Picked Sections</source>
         <translation>桥接选中的几节</translation>
     </message>
     <message>
+        <source>Bridge two open edges first, or pick the sections to bridge.</source>
+        <translation>先桥接两条开放的边，或选好要桥接的边段。</translation>
+    </message>
+    <message>
         <source>Bridge: %1.</source>
         <translation>桥接：%1。</translation>
+    </message>
+    <message>
+        <source>Bridged with %1 rows of faces. BridgeSegments changes how many (while it is the last change).</source>
+        <translation>已用 %1 排面桥接。BridgeSegments 改排数（要在它还是最后一步改动时）。</translation>
+    </message>
+    <message>
+        <source>Bridged with %1 rows of faces. BridgeSegments changes how many, FlipBridge joins the two edges the other way round (both while it is the last change).</source>
+        <translation>已用 %1 排面桥接。BridgeSegments 改排数，FlipBridge 把两条边反过来连（都要在它还是最后一步改动时）。</translation>
     </message>
     <message>
         <source>Bronze</source>
@@ -9580,6 +9664,10 @@ Allow it?</source>
     <message>
         <source>Cells is set before the object is picked.</source>
         <translation>Cells 要在选物件之前设。</translation>
+    </message>
+    <message>
+        <source>Cells on a surface</source>
+        <translation>曲面上的格数</translation>
     </message>
     <message>
         <source>Cen (center)</source>
@@ -10426,6 +10514,10 @@ Quit Claude Desktop (Claude &gt; Quit Claude), then press &quot;Quit, Add&quot;.
         <translation>点一个选项设为主选项：显示并参与计算；其他的藏起来，都还在</translation>
     </message>
     <message>
+        <source>Click another mesh, SubD, surface or membrane in a view (or draw one now), then press Continue (or Enter).</source>
+        <translation>在视图里再点一个网格、SubD、曲面或膜（也可以现在画一个），再点“继续”（或按 Enter）。</translation>
+    </message>
+    <message>
         <source>Click at least one start point on the object, or set Edges=Yes.</source>
         <translation>请在物件上至少点一个起点，或设 Edges=Yes。</translation>
     </message>
@@ -10502,6 +10594,10 @@ Quit Claude Desktop (Claude &gt; Quit Claude), then press &quot;Quit, Add&quot;.
         <translation>点或拖过方块把它们删掉（任何工具下右键单击都能删）</translation>
     </message>
     <message>
+        <source>Click sections next to each other on one edge, then on the other edge; click one again to let it go. Dashed lines show which ends will be joined: Join the Other Way Round swaps them. Enter bridges them; Bridge rows and Join the Other Way Round still change the bridge just made. Holes are taken whole.</source>
+        <translation>先在一条边上点相邻的几段，再在另一条边上点；再点一次取消。虚线显示哪两端会相连，“反向连接”把它们对调。按 Enter 桥接；之后“桥接排数”和“反向连接”仍能改变刚做好的桥接。洞口整个选取。</translation>
+    </message>
+    <message>
         <source>Click sections next to each other on one edge, then on the other edge; click one again to let it go. Enter bridges them. Holes are taken whole.</source>
         <translation>在一条边上点相连的几节，再到另一条边上点几节；再点一次就放开。按回车桥接。洞总是整个连。</translation>
     </message>
@@ -10528,6 +10624,10 @@ Quit Claude Desktop (Claude &gt; Quit Claude), then press &quot;Quit, Add&quot;.
     <message>
         <source>Click the curve to run the section along.</source>
         <translation>点一下断面要沿着走的曲线。</translation>
+    </message>
+    <message>
+        <source>Click the curves to start from in a view, then press Continue (or Enter).</source>
+        <translation>在视图里点作为起点的曲线，再点“继续”（或按 Enter）。</translation>
     </message>
     <message>
         <source>Click the edge of the membrane to attach. Press Enter to make the membrane</source>
@@ -11642,6 +11742,10 @@ Quit Claude Desktop (Claude &gt; Quit Claude), then press &quot;Quit, Add&quot;.
         <translation>Context Print 结尾打印</translation>
     </message>
     <message>
+        <source>Continue</source>
+        <translation>继续</translation>
+    </message>
+    <message>
         <source>Continue the Last Storyboard</source>
         <translation>接着上次的分镜</translation>
     </message>
@@ -11740,22 +11844,6 @@ Quit Claude Desktop (Claude &gt; Quit Claude), then press &quot;Quit, Add&quot;.
     <message>
         <source>Convert</source>
         <translation>转换</translation>
-    </message>
-    <message>
-        <source>The selected balloon:</source>
-        <translation>选中的气球：</translation>
-    </message>
-    <message>
-        <source>The %1 selected balloons:</source>
-        <translation>选中的 %1 个气球：</translation>
-    </message>
-    <message>
-        <source>The next tube:</source>
-        <translation>下一根管：</translation>
-    </message>
-    <message>
-        <source>From the centerline to the surface: half the diameter. With balloons selected they change at once</source>
-        <translation>从中线到表面的距离，是直径的一半。选中气球时改了马上生效</translation>
     </message>
     <message>
         <source>Convert (Enter)</source>
@@ -12417,6 +12505,10 @@ Quit Claude Desktop (Claude &gt; Quit Claude), then press &quot;Quit, Add&quot;.
     <message>
         <source>Covers a surface, polysurface or SubD with flat four-sided panels of only a few shapes: all panels of a type are the same piece, the gaps take up what it does not fit. Size 0 makes about 300 panels; U Count and V Count are for a single surface; Gap is the smallest joint wanted (below 0: a twentieth of the size). Type is each panel&apos;s shape from 0, the most used first; Outlines and Type Counts are the shapes flat and how many of each; Edge Pieces are cut by trimmed edges, each of its own shape. Panel Frame, Cover Strips and Fixings add a frame under the joints, strips over them, and the pads and clips between; a width of 0 is worked out: the least that reaches every panel. Bare Sides: panel sides the strips do not reach</source>
         <translation>用少数几种四边平板铺满曲面、多重曲面或 SubD：同一种板完全相同，配不上的误差由缝隙吸收。Size 为 0 时约 300 块板；U Count 和 V Count 只用于单张曲面；Gap 是要求的最小缝隙（小于 0：边长的二十分之一）。Type 是每块板的板型编号，从 0 开始，用得最多的在前；Outlines 和 Type Counts 是各板型的平面轮廓和数量；Edge Pieces 是被修剪边切到的板，各不相同。Panel Frame、Cover Strips、Fixings 加上板缝下的框架、板缝上的压条，以及中间的垫块和连接件；宽度为 0 时取刚好能盖住每块板的最小值。Bare Sides 是没有盖住的板边数</translation>
+    </message>
+    <message>
+        <source>Covers an object with flat panels of a few shapes, with gaps between them, coloured by type, and a list of the panels.</source>
+        <translation>用少数几种形状的平板覆盖物体，板间留缝，按类型上色，并列出板材清单。</translation>
     </message>
     <message>
         <source>Cracks</source>
@@ -14435,14 +14527,6 @@ Quit Claude Desktop (Claude &gt; Quit Claude), then press &quot;Quit, Add&quot;.
         <translation>文档里的场景</translation>
     </message>
     <message>
-        <source>Remove This Scene</source>
-        <translation>删掉这个场景</translation>
-    </message>
-    <message>
-        <source>Render Window: the scene is taken out of the document; Undo brings it back.</source>
-        <translation>渲染窗口：已从文档里删掉这个场景，撤销可以找回。</translation>
-    </message>
-    <message>
         <source>Document settings changed (%1 objects scaled).</source>
         <translation>文件设置已改（缩放了 %1 个物件）。</translation>
     </message>
@@ -14739,6 +14823,14 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
         <translation>拖动倒圆角</translation>
     </message>
     <message>
+        <source>Drag to move the whole section</source>
+        <translation>拖动可移动整场</translation>
+    </message>
+    <message>
+        <source>Drag to put it elsewhere, double-click to look at it in the render window, right-click for more</source>
+        <translation>拖动可换位置，双击在渲染窗口里看，右键有更多操作</translation>
+    </message>
+    <message>
         <source>Drag: %1</source>
         <translation>拖动：%1</translation>
     </message>
@@ -14777,6 +14869,10 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
     <message>
         <source>Draw Retopology</source>
         <translation type="vanished">画重拓扑</translation>
+    </message>
+    <message>
+        <source>Draw again the pictures that are out of date</source>
+        <translation>重新画已经旧了的画面</translation>
     </message>
     <message>
         <source>Draw again with the closed solids selected in the model now</source>
@@ -14821,6 +14917,18 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
     <message>
         <source>Drawing a generation of %1 ...</source>
         <translation>正在生成一代 %1 个……</translation>
+    </message>
+    <message>
+        <source>Drawing the pictures for the PDF...</source>
+        <translation>正在画 PDF 用的画面...</translation>
+    </message>
+    <message>
+        <source>Drawing the pictures in the render window...</source>
+        <translation>正在渲染窗口里画画面...</translation>
+    </message>
+    <message>
+        <source>Drawing...</source>
+        <translation>正在画...</translation>
     </message>
     <message>
         <source>Drawing: %1</source>
@@ -15243,12 +15351,20 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
         <translation>每次运行的结果各成一组：每次运行给一个列表的节点（等分曲线、炸开、控制点）在一个分支里跑几次时，每次的列表放进自己的分支 {路径;第几次}，所以 6 条曲线等分得到 6 组。算不出的那次留一个空项，后面的列表不会错位。</translation>
     </message>
     <message>
+        <source>Each section starts a page</source>
+        <translation>每场另起一页</translation>
+    </message>
+    <message>
         <source>Each shape drawn flat at its true size, with its number, how many and its sides</source>
         <translation>每种形状按实际大小平放画出，标编号、数量和边长</translation>
     </message>
     <message>
         <source>Each vertex moved towards the middle of its neighbours by Strength (0 to 1), Times over; open ends stay</source>
         <translation>每个顶点按 Strength（0 到 1）向相邻两点的中点移动，做 Times 次；开放的两端不动</translation>
+    </message>
+    <message>
+        <source>Each view checked becomes a stop, in this order:</source>
+        <translation>勾选的视图按这个顺序各成一个镜头：</translation>
     </message>
     <message>
         <source>Earlier in Wiring Order (%1 of %2)</source>
@@ -15548,6 +15664,10 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
         <translation>编辑部件</translation>
     </message>
     <message>
+        <source>Edit the %1 selected balloons in the lab</source>
+        <translation>在工作台里编辑选中的 %1 个气球</translation>
+    </message>
+    <message>
         <source>Edit the SDF object&apos;s parts (SDFEdit)</source>
         <translation>编辑 SDF 物体的部件（SDFEdit）</translation>
     </message>
@@ -15558,6 +15678,10 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
     <message>
         <source>Edit the block in place (BlockEdit)</source>
         <translation>就地编辑图块（BlockEdit）</translation>
+    </message>
+    <message>
+        <source>Edit the selected balloon in the lab</source>
+        <translation>在工作台里编辑选中的气球</translation>
     </message>
     <message>
         <source>Edit with TraceryGraph (use %1).</source>
@@ -15618,6 +15742,10 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
     <message>
         <source>Elasticity %</source>
         <translation>弹性 %</translation>
+    </message>
+    <message>
+        <source>Elasticity and EdgeTightness start at 0, so it keeps the shape it was given: raise Elasticity to draw it together.</source>
+        <translation>Elasticity 和 EdgeTightness 从 0 开始，所以它保持给定的形状：加大 Elasticity 就会收紧。</translation>
     </message>
     <message>
         <source>Element %1: %2</source>
@@ -15983,6 +16111,10 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
         <translation>误差</translation>
     </message>
     <message>
+        <source>Esc cancels.</source>
+        <translation>按 Esc 取消。</translation>
+    </message>
+    <message>
         <source>Euler Number</source>
         <translation>自然常数 e</translation>
     </message>
@@ -16345,6 +16477,10 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
     <message>
         <source>Export Sheet...</source>
         <translation>导出对比图纸...</translation>
+    </message>
+    <message>
+        <source>Export Storyboard PDF</source>
+        <translation>导出分镜表 PDF</translation>
     </message>
     <message>
         <source>Export With Origin</source>
@@ -18093,6 +18229,10 @@ SHA-256：%2
         <translation>原最小</translation>
     </message>
     <message>
+        <source>From Named Views...</source>
+        <translation>从命名视图加入...</translation>
+    </message>
+    <message>
         <source>From Selection</source>
         <translation>取选中物体</translation>
     </message>
@@ -18139,6 +18279,10 @@ SHA-256：%2
     <message>
         <source>From row to row (left end: the cell&apos;s size)</source>
         <translation>行与行的距离（最左：单元的大小）</translation>
+    </message>
+    <message>
+        <source>From the centerline to the surface: half the diameter. With balloons selected they change at once</source>
+        <translation>从中线到表面的距离，是直径的一半。选中气球时改了马上生效</translation>
     </message>
     <message>
         <source>From the centre to the top of the scroll</source>
@@ -18925,14 +19069,6 @@ SHA-256：%2
         <translation>自动播放</translation>
     </message>
     <message>
-        <source>Edit the selected balloon in the lab</source>
-        <translation>在工作台里编辑选中的气球</translation>
-    </message>
-    <message>
-        <source>Edit the %1 selected balloons in the lab</source>
-        <translation>在工作台里编辑选中的 %1 个气球</translation>
-    </message>
-    <message>
         <source>Go on in the balloon lab (%1 balloons kept)</source>
         <translation>继续气球工作台（留着 %1 个气球）</translation>
     </message>
@@ -19329,6 +19465,10 @@ SHA-256：%2
     <message>
         <source>Growth</source>
         <translation>生长</translation>
+    </message>
+    <message>
+        <source>Growth Ribbon</source>
+        <translation>波纹条带</translation>
     </message>
     <message>
         <source>Growth stops here; the line keeps settling</source>
@@ -19955,6 +20095,10 @@ SHA-256：%2
         <translation>点互相推开的范围</translation>
     </message>
     <message>
+        <source>How far the top edge swings to each side</source>
+        <translation>上边向两侧摆动多远</translation>
+    </message>
+    <message>
         <source>How fast a curve twists out of its bending plane at a parameter</source>
         <translation>曲线在参数处扭出其弯曲平面的快慢（挠率）</translation>
     </message>
@@ -19981,6 +20125,10 @@ SHA-256：%2
     <message>
         <source>How high an emboss stands or how deep a deboss or push goes</source>
         <translation>浮雕凸出多高，或压印、推压进去多深</translation>
+    </message>
+    <message>
+        <source>How high the strip stands on the curve</source>
+        <translation>条带立在曲线上的高度</translation>
     </message>
     <message>
         <source>How it is constructed</source>
@@ -20157,6 +20305,10 @@ SHA-256：%2
     <message>
         <source>How the brush fades towards its rim (Brush: each brush&apos;s own curve)</source>
         <translation>笔刷从中心到边缘怎样减弱（Brush：每种笔刷自己的曲线）</translation>
+    </message>
+    <message>
+        <source>How the camera gets there</source>
+        <translation>过渡方式</translation>
     </message>
     <message>
         <source>How the part joins what comes before it in its group</source>
@@ -20440,8 +20592,8 @@ SHA-256：%2
         <translation>在文字中：%&lt;DocumentText(&quot;key&quot;)&gt;%</translation>
     </message>
     <message>
-        <source>In the balloon lab (%1). Keys over a view: D E M V, B J R H, Delete, ⌘Z ⌘Y; Enter: Convert.</source>
-        <translation>正在气球工作台（%1）。鼠标在视图上时：D E M V、B J R H、Delete、⌘Z ⌘Y；回车：转换。</translation>
+        <source>In the balloon lab (%1). Keys over a view: D E M V, B J R H, X symmetry, Delete, ⌘Z ⌘Y; Enter: Convert.</source>
+        <translation>正在气球工作台（%1）。鼠标在视图上时：D E M V、B J R H、X 对称、Delete、⌘Z ⌘Y；回车：转换。</translation>
     </message>
     <message>
         <source>In the detail: pan, zoom and change the model; double-click outside the detail to go back to the page.</source>
@@ -20969,6 +21121,14 @@ SHA-256：%2
         <translation>单元盒里面有 %1 条开放边（有洞）。</translation>
     </message>
     <message>
+        <source>It is a membrane that was edited: its faces are kept as they are (ResultDensity=%1, Density=%2). Its grid is finer than it was (%3 cells): the faces no longer make up the old grid&apos;s cells of %4 by %4 all over (a face added or taken out on its own, a bridge one face wide).</source>
+        <translation>这是编辑过的膜：面保持原样（ResultDensity=%1，Density=%2）。网格比原来细（%3 格）：这些面已经不能处处拼成原来 %4×%4 的格子（单独加了或去掉了某个面，或有只有一个面宽的桥接）。</translation>
+    </message>
+    <message>
+        <source>It is a membrane that was edited: its grid is found again (%1 cells) and its faces are kept as they are (ResultDensity=%2, Density=%3).</source>
+        <translation>这是编辑过的膜：重新找到了它的网格（%1 格），面保持原样（ResultDensity=%2，Density=%3）。</translation>
+    </message>
+    <message>
         <source>It is already a closed solid (Shell hollows a solid).</source>
         <translation>它已经是封闭实体（要做空心用 Shell）。</translation>
     </message>
@@ -21187,6 +21347,10 @@ SHA-256：%2
     <message>
         <source>Join into one object</source>
         <translation>组合成一个物件</translation>
+    </message>
+    <message>
+        <source>Join the Other Way Round</source>
+        <translation>反向连接</translation>
     </message>
     <message>
         <source>Join two selected tubes, or close one into a loop</source>
@@ -22363,6 +22527,10 @@ One undo step takes it back.</source>
     <message>
         <source>Lines with the repeats taken out: a line whose two ends are within Tolerance of an earlier line&apos;s ends, either way round, is dropped (curves are compared by their ends)</source>
         <translation>去掉重复的线：两端（不论方向）都在公差以内与前面某条线的两端重合的线被去掉（曲线按端点比较）</translation>
+    </message>
+    <message>
+        <source>Lines, strips or a relief at equal distances along an object, measured from the start points you click on it.</source>
+        <translation>沿物体表面等距离地生成线、条带或浮雕，距离从你在物体上点的起点量起。</translation>
     </message>
     <message>
         <source>Linetype</source>
@@ -24287,6 +24455,34 @@ One undo step takes it back.</source>
         <translation>把选中的气球镜像复制到过中心、垂直于 %1 的平面另一边</translation>
     </message>
     <message>
+        <source>The balloons are back in the balloon lab: BalloonLab goes on with them.</source>
+        <translation>气球回到了气球工作台：用 BalloonLab 接着改。</translation>
+    </message>
+    <message>
+        <source>Draw and edit both sides at once, mirrored across the plane through the centre square to %1. Key X: on and off</source>
+        <translation>两边一起画、一起改：镜面过中心、垂直于 %1。按 X 键开关</translation>
+    </message>
+    <message>
+        <source>Through selected</source>
+        <translation>对准选中的</translation>
+    </message>
+    <message>
+        <source>Put the symmetry plane through the middle of the selected balloons (a body, a head)</source>
+        <translation>让对称面穿过选中气球的正中（比如身体、头）</translation>
+    </message>
+    <message>
+        <source>Across a line</source>
+        <translation>按直线镜像</translation>
+    </message>
+    <message>
+        <source>Mirror: click the start and the end of the mirror line in a view. ⌘Z goes back a point, Esc ends it.</source>
+        <translation>镜像：在视图里点镜像线的起点和终点。⌘Z 退回一个点，Esc 结束镜像。</translation>
+    </message>
+    <message>
+        <source>Mirrored copies of the selected balloons across a line: click its start and its end in a view</source>
+        <translation>按一条线镜像复制选中的气球：在视图里点线的起点和终点</translation>
+    </message>
+    <message>
         <source>Mirrored copies too</source>
         <translation>加镜像</translation>
     </message>
@@ -25118,6 +25314,10 @@ One undo step takes it back.</source>
     <message>
         <source>Named Views</source>
         <translation>命名视图</translation>
+    </message>
+    <message>
+        <source>Named Views...</source>
+        <translation>命名视图...</translation>
     </message>
     <message>
         <source>Named values to choose from on the node (Name=Value lines)</source>
@@ -25970,6 +26170,10 @@ One undo step takes it back.</source>
     <message>
         <source>No picture came back from the page.</source>
         <translation>页面没有送回图片。</translation>
+    </message>
+    <message>
+        <source>No picture yet: press Update Pictures</source>
+        <translation>还没有画面：点“更新画面”</translation>
     </message>
     <message>
         <source>No plane fits these points.</source>
@@ -26930,6 +27134,10 @@ One undo step takes it back.</source>
     <message>
         <source>Nothing is left.</source>
         <translation>什么也没剩下。</translation>
+    </message>
+    <message>
+        <source>Nothing is selected yet: click the object in a view first.</source>
+        <translation>还没有选中东西：先在视图里点一下物体。</translation>
     </message>
     <message>
         <source>Nothing left</source>
@@ -28419,6 +28627,10 @@ One undo step takes it back.</source>
         <translation>输出</translation>
     </message>
     <message>
+        <source>Out of date</source>
+        <translation>画面旧了</translation>
+    </message>
+    <message>
         <source>Outer</source>
         <translation>外沿</translation>
     </message>
@@ -28673,6 +28885,10 @@ One undo step takes it back.</source>
     <message>
         <source>Pads: curve %1 is not closed.</source>
         <translation>台地：第 %1 条曲线没有闭合。</translation>
+    </message>
+    <message>
+        <source>Page %1 of %2</source>
+        <translation>第 %1 页，共 %2 页</translation>
     </message>
     <message>
         <source>Page layout</source>
@@ -29301,6 +29517,10 @@ One undo step takes it back.</source>
     <message>
         <source>Physics is not on in the render window (action=start first).</source>
         <translation>渲染窗口里物理没有开（先 action=start）。</translation>
+    </message>
+    <message>
+        <source>Physics is on in the render window: end it first.</source>
+        <translation>渲染窗口里正在做物理模拟：请先结束。</translation>
     </message>
     <message>
         <source>Physics off.</source>
@@ -30049,6 +30269,10 @@ One undo step takes it back.</source>
     <message>
         <source>Play a node graph</source>
         <translation>运行一个节点图</translation>
+    </message>
+    <message>
+        <source>Play from Here</source>
+        <translation>从这里播放</translation>
     </message>
     <message>
         <source>Play is linked to another node: change it there.</source>
@@ -30879,12 +31103,28 @@ A solid&apos;s points are not picked directly: SolidPtOn shows the corners of a 
         <translation>演示</translation>
     </message>
     <message>
+        <source>Presentation Board</source>
+        <translation>演示分镜</translation>
+    </message>
+    <message>
+        <source>Presentation Board...</source>
+        <translation>演示分镜...</translation>
+    </message>
+    <message>
         <source>Presentation ended.</source>
         <translation>演示结束。</translation>
     </message>
     <message>
         <source>Presentation: add a stop</source>
         <translation>演示：加一站</translation>
+    </message>
+    <message>
+        <source>Presentation: add stops from named views</source>
+        <translation>演示：从命名视图加入镜头</translation>
+    </message>
+    <message>
+        <source>Presentation: duplicate a stop</source>
+        <translation>演示：复制一个镜头</translation>
     </message>
     <message>
         <source>Presentation: edit a stop</source>
@@ -30899,6 +31139,14 @@ A solid&apos;s points are not picked directly: SolidPtOn shows the corners of a 
         <translation>演示：循环</translation>
     </message>
     <message>
+        <source>Presentation: move a section</source>
+        <translation>演示：移动一场</translation>
+    </message>
+    <message>
+        <source>Presentation: name a section</source>
+        <translation>演示：给一场命名</translation>
+    </message>
+    <message>
         <source>Presentation: remove a stop</source>
         <translation>演示：删除一站</translation>
     </message>
@@ -30907,8 +31155,20 @@ A solid&apos;s points are not picked directly: SolidPtOn shows the corners of a 
         <translation>演示：调整顺序</translation>
     </message>
     <message>
+        <source>Presentation: start a section</source>
+        <translation>演示：开始新的一场</translation>
+    </message>
+    <message>
         <source>Presentation: stop %1 of %2%3.</source>
         <translation>演示：第 %1 站，共 %2 站%3。</translation>
+    </message>
+    <message>
+        <source>PresentationBoard: the Presentation Board is not opened in a program run without windows.</source>
+        <translation>PresentationBoard：程序不带窗口运行时不打开演示分镜。</translation>
+    </message>
+    <message>
+        <source>PresentationBoard: the presentation&apos;s stops as a storyboard. Add View, drag to order, Export PDF are in its window.</source>
+        <translation>PresentationBoard：把演示的镜头排成分镜。加入视图、拖动排序、导出 PDF 都在它的窗口里。</translation>
     </message>
     <message>
         <source>Preserve boundary</source>
@@ -31325,6 +31585,10 @@ A solid&apos;s points are not picked directly: SolidPtOn shows the corners of a 
     <message>
         <source>Project Point</source>
         <translation>投影点</translation>
+    </message>
+    <message>
+        <source>Project name</source>
+        <translation>项目名</translation>
     </message>
     <message>
         <source>Project to Plane</source>
@@ -32730,6 +32994,10 @@ A solid&apos;s points are not picked directly: SolidPtOn shows the corners of a 
         <translation>去掉选中</translation>
     </message>
     <message>
+        <source>Remove This Scene</source>
+        <translation>删掉这个场景</translation>
+    </message>
+    <message>
         <source>Remove from Library</source>
         <translation>从资产库移除</translation>
     </message>
@@ -32876,6 +33144,10 @@ A solid&apos;s points are not picked directly: SolidPtOn shows the corners of a 
     <message>
         <source>Render Window: the page&apos;s messages</source>
         <translation>渲染窗口：页面的消息</translation>
+    </message>
+    <message>
+        <source>Render Window: the scene is taken out of the document; Undo brings it back.</source>
+        <translation>渲染窗口：已从文档里删掉这个场景，撤销可以找回。</translation>
     </message>
     <message>
         <source>Render one picture at a size you choose and save it as PNG</source>
@@ -33713,6 +33985,10 @@ Your models, their objects and files are not changed. This window then opens aga
     <message>
         <source>Rows of cells</source>
         <translation>几行单元</translation>
+    </message>
+    <message>
+        <source>Rows of faces across the bridge&apos;s gap. 0: as many as keep its faces about square. Also changes the bridge just made</source>
+        <translation>桥接的空隙里排几排面。0：按面大致接近方形来定。也会改变刚做好的桥接</translation>
     </message>
     <message>
         <source>Rows pitch places notes by their pitch: use it with Voids notes (a rest has no pitch).</source>
@@ -34894,6 +35170,14 @@ Don&apos;t scale: the numbers stay, the objects are read in the new units.</sour
         <translation>第二参考点</translation>
     </message>
     <message>
+        <source>Second wave length</source>
+        <translation>第二层波长</translation>
+    </message>
+    <message>
+        <source>Second wave size</source>
+        <translation>第二层波幅</translation>
+    </message>
+    <message>
         <source>Secondary</source>
         <translation>乘积矩</translation>
     </message>
@@ -34908,6 +35192,10 @@ Don&apos;t scale: the numbers stay, the objects are read in the new units.</sour
     <message>
         <source>Section</source>
         <translation>截面</translation>
+    </message>
+    <message>
+        <source>Section %1</source>
+        <translation>第 %1 场</translation>
     </message>
     <message>
         <source>Section (a cut line)</source>
@@ -34932,6 +35220,10 @@ Don&apos;t scale: the numbers stay, the objects are read in the new units.</sour
     <message>
         <source>Section is one of round_tube, square_tube, rect_tube, i_beam, timber_rect, timber_lath, concrete_rect, plate, cable.</source>
         <translation>截面是 round_tube、square_tube、rect_tube、i_beam、timber_rect、timber_lath、concrete_rect、plate、cable 之一。</translation>
+    </message>
+    <message>
+        <source>Section name</source>
+        <translation>场的名字</translation>
     </message>
     <message>
         <source>Section origin: the wall at the bottom (Enter: the construction plane&apos;s origin)</source>
@@ -36124,6 +36416,10 @@ Faces shown %5</source>
         <translation>显示每个节点用了多久：色条下一条按它占整张图用时多少着色的带，右上角写用时（子网写里面的合计）。颜色淡的是上一趟的。箭头列出最慢的节点</translation>
     </message>
     <message>
+        <source>Show in Render Window</source>
+        <translation>在渲染窗口里看</translation>
+    </message>
+    <message>
         <source>Show it as the background</source>
         <translation>同时作为背景显示</translation>
     </message>
@@ -36142,6 +36438,10 @@ Faces shown %5</source>
     <message>
         <source>Show or hide the node library</source>
         <translation>显示或隐藏节点库</translation>
+    </message>
+    <message>
+        <source>Show or hide this section&apos;s stops</source>
+        <translation>展开或收起这一场的镜头</translation>
     </message>
     <message>
         <source>Show shadows</source>
@@ -37065,6 +37365,10 @@ Faces shown %5</source>
         <translation>部分物件无法进行此变换（基于圆的曲面上有修剪过的面）：请先 Rebuild。</translation>
     </message>
     <message>
+        <source>Some objects were left as they are: transformed so, they would not be valid.</source>
+        <translation>有些物体保持原样：这样变换后它们会失效。</translation>
+    </message>
+    <message>
         <source>Some of the names given are not on this shape (%1); pick the parts again.</source>
         <translation>给的名字有的不在这个形状上（%1）；请重新点选。</translation>
     </message>
@@ -37075,6 +37379,10 @@ Faces shown %5</source>
     <message>
         <source>Some panels with more than four corners were not flat: their surfaces are flattened.</source>
         <translation>有些四个角以上的嵌板不平：它们的曲面压平了。</translation>
+    </message>
+    <message>
+        <source>Someone is walking in the render window: end the walk (Esc) first.</source>
+        <translation>渲染窗口里正在漫游：请先按 Esc 结束。</translation>
     </message>
     <message>
         <source>Sophicfire 0.0.1: an open-source NURBS modeler (interface skeleton stage)</source>
@@ -37695,6 +38003,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>起点切向</translation>
     </message>
     <message>
+        <source>Start a Section Here</source>
+        <translation>从这里开始新的一场</translation>
+    </message>
+    <message>
         <source>Start again from the seed curve, with the settings as they are now</source>
         <translation>按现在的设置，从种子曲线重新开始长</translation>
     </message>
@@ -37819,6 +38131,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>起点</translation>
     </message>
     <message>
+        <source>Starts here</source>
+        <translation>从这里开始</translation>
+    </message>
+    <message>
         <source>Starts the command %1.</source>
         <translation>运行命令 %1。</translation>
     </message>
@@ -37831,12 +38147,20 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>状态</translation>
     </message>
     <message>
+        <source>Straight cut</source>
+        <translation>直接切换</translation>
+    </message>
+    <message>
         <source>Stays</source>
         <translation>拉索</translation>
     </message>
     <message>
         <source>Stays on screen</source>
         <translation>停留</translation>
+    </message>
+    <message>
+        <source>Stays on screen this long, once the camera is there</source>
+        <translation>镜头到位后停留的时间</translation>
     </message>
     <message>
         <source>Steady</source>
@@ -37865,6 +38189,26 @@ Its other settings stay as they are, and the file as it is now is kept beside it
     <message>
         <source>Step %1 of %2: %3 bricks: %4</source>
         <translation>第 %1 步，共 %2 步：%3 块：%4</translation>
+    </message>
+    <message>
+        <source>Step 1 of 2: click a coarse mesh, a SubD or an untrimmed surface in a view, then press Continue (or Enter).</source>
+        <translation>第 1 步，共 2 步：在视图里点一个粗网格、SubD 或未修剪的曲面，再点“继续”（或按 Enter）。</translation>
+    </message>
+    <message>
+        <source>Step 1 of 2: click a planar curve in a view. The ribbon is drawn on it at once.</source>
+        <translation>第 1 步，共 2 步：在视图里点一条平面曲线，条带马上画在上面。</translation>
+    </message>
+    <message>
+        <source>Step 1 of 2: click a surface, polysurface or SubD in a view, then press Continue (or Enter).</source>
+        <translation>第 1 步，共 2 步：在视图里点一个曲面、多重曲面或 SubD，再点“继续”（或按 Enter）。</translation>
+    </message>
+    <message>
+        <source>Step 1 of 2: click a surface, polysurface, SubD or mesh in a view, then press Continue (or Enter).</source>
+        <translation>第 1 步，共 2 步：在视图里点一个曲面、多重曲面、SubD 或网格，再点“继续”（或按 Enter）。</translation>
+    </message>
+    <message>
+        <source>Step 1 of 2: click the centerline curves in a view (lines or polylines in one plane), then press Continue (or Enter).</source>
+        <translation>第 1 步，共 2 步：在视图里点中心线（同一平面里的直线或多段线），再点“继续”（或按 Enter）。</translation>
     </message>
     <message>
         <source>Step Length</source>
@@ -38007,6 +38351,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>停止</translation>
     </message>
     <message>
+        <source>Stop %1 removed (its named view stays); Undo brings it back.</source>
+        <translation>第 %1 个镜头已移除（命名视图还在）；撤销可恢复。</translation>
+    </message>
+    <message>
         <source>Stop Animation</source>
         <translation>停止动画</translation>
     </message>
@@ -38053,6 +38401,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
     <message>
         <source>Stopped after %1 ms: the nodes not done yet keep their last results.</source>
         <translation>%1 毫秒后停了：还没算的节点保留上次的结果。</translation>
+    </message>
+    <message>
+        <source>Stopped after %1 of %2 pictures.</source>
+        <translation>已停止，画了 %1 张，共 %2 张。</translation>
     </message>
     <message>
         <source>Stopped after %1 of %2 runs: at this rate Sophicfire would use about %3 MB, above the limit of %4 MB; what this node made is dropped. %5</source>
@@ -38127,6 +38479,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>停了：算得比一个节点能用的时间长（%1 秒，节点限制）。</translation>
     </message>
     <message>
+        <source>Stopped: no PDF was written.</source>
+        <translation>已停止：没有写出 PDF。</translation>
+    </message>
+    <message>
         <source>Stopped: no clipping drawing made.</source>
         <translation>已停止：没有生成剖面图。</translation>
     </message>
@@ -38141,6 +38497,18 @@ Its other settings stay as they are, and the file as it is now is kept beside it
     <message>
         <source>Stops as t:#rrggbb, separated by &apos;;&apos;:</source>
         <translation>色标写成 t:#rrggbb，用“;”隔开：</translation>
+    </message>
+    <message>
+        <source>Stops from Named Views</source>
+        <translation>从命名视图加入镜头</translation>
+    </message>
+    <message>
+        <source>Stops from named views the model already has</source>
+        <translation>用模型里已有的命名视图加入镜头</translation>
+    </message>
+    <message>
+        <source>Stops on a page</source>
+        <translation>每页格数</translation>
     </message>
     <message>
         <source>Stops the solver where it is.</source>
@@ -39802,6 +40170,14 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>茅草</translation>
     </message>
     <message>
+        <source>The %1 scene has its own lights: the sun&apos;s hour changes nothing there (Daylight and Waterfront follow it).</source>
+        <translation>“%1”场景用自己的灯光，太阳时刻在那里不起作用（日光、水岸会跟着变）。</translation>
+    </message>
+    <message>
+        <source>The %1 selected balloons:</source>
+        <translation>选中的 %1 个气球：</translation>
+    </message>
+    <message>
         <source>The 3dm bytes are not geometry.</source>
         <translation>这些 3dm 字节不是几何。</translation>
     </message>
@@ -40178,6 +40554,14 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>分组之间的边界保留为结果的边</translation>
     </message>
     <message>
+        <source>The bottom and the top edge as curves of their own, beside the surface</source>
+        <translation>除曲面外，把下边和上边也各做成一条曲线</translation>
+    </message>
+    <message>
+        <source>The bottom edge moved sideways off the curve</source>
+        <translation>下边从曲线向侧面移开的距离</translation>
+    </message>
+    <message>
         <source>The boundary bends inwards: its convex hull is used.</source>
         <translation>边界有向内凹的地方：改用它的凸包。</translation>
     </message>
@@ -40302,8 +40686,8 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>过三角形三个角的圆的圆心；线从各边中点连到它</translation>
     </message>
     <message>
-        <source>The centre&apos;s %1 (polar array and mirror)</source>
-        <translation>中心的 %1（径向复制和镜像用）</translation>
+        <source>The centre&apos;s %1 (polar array, mirror and symmetry)</source>
+        <translation>中心的 %1（径向复制、镜像和对称用）</translation>
     </message>
     <message>
         <source>The centres are too close for this radius.</source>
@@ -41234,6 +41618,14 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>曲线在两个参数之间的长度</translation>
     </message>
     <message>
+        <source>The length of one wave along the curve</source>
+        <translation>沿曲线一个波的长度</translation>
+    </message>
+    <message>
+        <source>The length of one wave of the second</source>
+        <translation>第二层波一个波的长度</translation>
+    </message>
+    <message>
         <source>The light must not run along the plane.</source>
         <translation>光线不能和平面平行。</translation>
     </message>
@@ -41526,6 +41918,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>模型有地理位置</translation>
     </message>
     <message>
+        <source>The model has no named views yet: turn the render window&apos;s view and press Add View.</source>
+        <translation>模型里还没有命名视图：在渲染窗口里摆好视角，再点“加入视图”。</translation>
+    </message>
+    <message>
         <source>The model has not been saved yet: save it first.</source>
         <translation>模型还没有存储过：先存储。</translation>
     </message>
@@ -41660,6 +42056,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
     <message>
         <source>The next cut&apos;s settings. Apply starts drawing.</source>
         <translation>下一次切割的设置。点应用开始绘制。</translation>
+    </message>
+    <message>
+        <source>The next tube:</source>
+        <translation>下一根管：</translation>
     </message>
     <message>
         <source>The node %1 inside (%2) has no input &quot;%3&quot;.</source>
@@ -42002,6 +42402,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>把显示的图并排存成一张 PNG（FormStyle Sheet=a,b Export=file.svg 重新做成 SVG 或 PDF）</translation>
     </message>
     <message>
+        <source>The pictures were not drawn: %1</source>
+        <translation>画面没有画出来：%1</translation>
+    </message>
+    <message>
         <source>The piece runs past the Curve&apos;s end; the events beyond it sit at its end (Beat Length 0 fits the piece to the curve).</source>
         <translation>曲子比曲线长；超出的事件放在曲线末端（每拍长度为 0 时整首曲子正好铺满曲线）。</translation>
     </message>
@@ -42242,6 +42646,10 @@ Allow it?</source>
         <translation>演示还没有任何一站。</translation>
     </message>
     <message>
+        <source>The presentation is playing: end it (Esc) first.</source>
+        <translation>演示正在播放：请先按 Esc 结束。</translation>
+    </message>
+    <message>
         <source>The product of two matrices (rows of A times columns of B)</source>
         <translation>两个矩阵相乘（A 的行乘 B 的列）</translation>
     </message>
@@ -42314,12 +42722,20 @@ Allow it?</source>
         <translation>渲染窗口没能启动 Microsoft Edge WebView2（错误 %1）。</translation>
     </message>
     <message>
+        <source>The render window is busy with a video or other pictures.</source>
+        <translation>渲染窗口正在录视频或画别的画面。</translation>
+    </message>
+    <message>
         <source>The render window needs Microsoft Edge WebView2 Runtime, which this copy of Windows does not have: install it from Microsoft&apos;s website, then start Sophicfire again.</source>
         <translation>渲染窗口需要 Microsoft Edge WebView2 Runtime，这台 Windows 上没有：请从微软网站安装，然后重新打开 Sophicfire。</translation>
     </message>
     <message>
         <source>The render window needs the system web view: on Mac now, on Windows later.</source>
         <translation>渲染窗口要用系统的网页视图：现在 Mac 上可以用，Windows 以后再做。</translation>
+    </message>
+    <message>
+        <source>The render window&apos;s camera could not be kept as a named view.</source>
+        <translation>渲染窗口的视角没能存成命名视图。</translation>
     </message>
     <message>
         <source>The render window&apos;s page did not answer within %1 s.</source>
@@ -42348,6 +42764,10 @@ Allow it?</source>
     <message>
         <source>The result was not a valid closed solid.</source>
         <translation>结果不是有效的封闭实体。</translation>
+    </message>
+    <message>
+        <source>The ribbon follows the sliders. Click another curve to move it there. Enter or Done makes it, Esc cancels.</source>
+        <translation>条带跟着滑块变。点另一条曲线就移到那条上。按 Enter 或点“完成”生成，Esc 取消。</translation>
     </message>
     <message>
         <source>The ring&apos;s inner edge</source>
@@ -42484,6 +42904,10 @@ Allow it?</source>
     <message>
         <source>The selected annotations take their style&apos;s settings again</source>
         <translation>所选注释重新采用其样式的设置</translation>
+    </message>
+    <message>
+        <source>The selected balloon:</source>
+        <translation>选中的气球：</translation>
     </message>
     <message>
         <source>The selected buildings (polysurfaces, extrusions, meshes, SubDs) are analysed and drawn as masses.</source>
@@ -42818,8 +43242,16 @@ Allow it?</source>
         <translation>起点已经盖住整个物件，没有距离可分。</translation>
     </message>
     <message>
+        <source>The stops as a storyboard, a picture each: put them in order, group them in sections, write their texts, export a PDF</source>
+        <translation>把镜头排成分镜，每个一张画面：排序、分场、写说明、导出 PDF</translation>
+    </message>
+    <message>
         <source>The stops in order: drag to reorder, double-click to look at one in the window</source>
         <translation>按顺序的各站：拖动调整顺序，双击在窗口里看这一站</translation>
+    </message>
+    <message>
+        <source>The storyboard as sheets to send or print: pictures with their texts and times</source>
+        <translation>把分镜导出成可以发送或打印的分镜表：画面、说明和时长</translation>
     </message>
     <message>
         <source>The straight line that fits X and Y best (least squares)</source>
@@ -42850,6 +43282,10 @@ Allow it?</source>
         <translation>读不了子网里面的图：%1</translation>
     </message>
     <message>
+        <source>The sun does not come up on the Sun settings&apos; day and place: the stop shows the sun as without an hour.</source>
+        <translation>按太阳设置的日期和地点，这一天太阳不升起：这一站的太阳和没设时刻时一样。</translation>
+    </message>
+    <message>
         <source>The sun going round</source>
         <translation>太阳转动</translation>
     </message>
@@ -42860,6 +43296,14 @@ Allow it?</source>
     <message>
         <source>The sun is below the horizon: no shadows.</source>
         <translation>太阳在地平线以下：没有阴影。</translation>
+    </message>
+    <message>
+        <source>The sun is down at %1 on the Sun settings&apos; day (it is up from %2 to %3): the stop shows the sun as without an hour.</source>
+        <translation>按太阳设置的日期，%1 太阳在地平线下（%2 到 %3 在地平线上）：这一站的太阳和没设时刻时一样。</translation>
+    </message>
+    <message>
+        <source>The sun is down for part of the way (it is up from %1 to %2): here it goes from %3 to %4.</source>
+        <translation>这段时间里太阳有一部分在地平线下（%1 到 %2 在地平线上）：这里从 %3 走到 %4。</translation>
     </message>
     <message>
         <source>The sun&apos;s hour (14.5 is 14:30), on the Sun settings&apos; day and place</source>
@@ -42988,6 +43432,10 @@ Allow it?</source>
     <message>
         <source>The text is longer than the curve: letters past its end sit at the end.</source>
         <translation>文字比曲线长：超出的字母都放在曲线末端。</translation>
+    </message>
+    <message>
+        <source>The text of stop %1 did not fit and ends with …: shorten it, or put fewer stops on a page.</source>
+        <translation>第 %1 个镜头的说明放不下，末尾用 … 截短了：请写短一些，或减少每页格数。</translation>
     </message>
     <message>
         <source>The thickened solid could not be brought back.</source>
@@ -43442,6 +43890,10 @@ Allow it?</source>
         <translation>没有可读的模型。</translation>
     </message>
     <message>
+        <source>There is no named view %1</source>
+        <translation>找不到视图 %1</translation>
+    </message>
+    <message>
         <source>There is no named view %1 in the model; give Location and Target to make one.</source>
         <translation>模型里没有命名视图 %1；给位置和目标就做一个。</translation>
     </message>
@@ -43524,6 +43976,10 @@ Allow it?</source>
     <message>
         <source>These three sides do not make a triangle.</source>
         <translation>这三条边组不成三角形。</translation>
+    </message>
+    <message>
+        <source>These two edges are of one cloth: they join this way round only (the other would twist it so that it has no two sides).</source>
+        <translation>这两条边属于同一块布：只能这样连（反过来连会把布扭成分不出正反面）。</translation>
     </message>
     <message>
         <source>These values do not make a triangle.</source>
@@ -44052,6 +44508,10 @@ Allow it?</source>
     <message>
         <source>Time zone</source>
         <translation>时区</translation>
+    </message>
+    <message>
+        <source>Time of each stop</source>
+        <translation>每个镜头的时长</translation>
     </message>
     <message>
         <source>Timeline</source>
@@ -44682,6 +45142,10 @@ Allow it?</source>
     <message>
         <source>Turn the SDF object into a mesh (SDFToMesh)</source>
         <translation>把 SDF 物体转成网格（SDFToMesh）</translation>
+    </message>
+    <message>
+        <source>Turn the view in the render window to what you want to show first, then press Add View: that is the first stop.</source>
+        <translation>在渲染窗口里摆好视角，点“加入视图”，就是第一个镜头。</translation>
     </message>
     <message>
         <source>Turned a quarter</source>
@@ -45481,6 +45945,14 @@ Allow it?</source>
         <translation>更新</translation>
     </message>
     <message>
+        <source>Update Pictures</source>
+        <translation>更新画面</translation>
+    </message>
+    <message>
+        <source>Update Pictures (%1)</source>
+        <translation>更新画面（%1）</translation>
+    </message>
+    <message>
         <source>Update Saved Node</source>
         <translation>更新我的节点</translation>
     </message>
@@ -46106,6 +46578,14 @@ Allow it?</source>
         <translation>波浪肋</translation>
     </message>
     <message>
+        <source>Wave length</source>
+        <translation>波长</translation>
+    </message>
+    <message>
+        <source>Wave size</source>
+        <translation>波幅</translation>
+    </message>
+    <message>
         <source>Wavelength</source>
         <translation>波长</translation>
     </message>
@@ -46328,6 +46808,10 @@ Allow it?</source>
     <message>
         <source>What to cut from the metal for each gem (GemCutter): its girdle grown by Clearance mm from Above mm over the table, a seat down the pavilion, a hole of HoleRatio of the girdle Through mm below the culet</source>
         <translation>每颗石头在金属上要开的刀具（GemCutter）：腰线放大 Clearance 毫米，从台面上 Above 毫米开始，顺亭部做石座，底尖下 Through 毫米开一个腰线 HoleRatio 大的孔</translation>
+    </message>
+    <message>
+        <source>What to see here</source>
+        <translation>这里看什么</translation>
     </message>
     <message>
         <source>Wheel</source>
@@ -46597,6 +47081,10 @@ Allow it?</source>
     <message>
         <source>Whether two values are the same</source>
         <translation>两个值是否相同</translation>
+    </message>
+    <message>
+        <source>Which end of one edge goes to which end of the other, swapped: for the sections picked (the dashed lines show it) or for the bridge just made</source>
+        <translation>把一条边的哪一端连到另一条边的哪一端对调：对选中的边段有效（虚线会显示），也对刚做好的桥接有效</translation>
     </message>
     <message>
         <source>Which faces touch each face, the edges round each face and the faces along each edge, one branch each</source>
@@ -49434,186 +49922,6 @@ print(dnurbs.state())</translation>
     <message>
         <source>大寒日 (8–16 h)</source>
         <translation>大寒日（8–16 时）</translation>
-    </message>
-    <message>
-        <source>Nothing is selected yet: click the object in a view first.</source>
-        <translation>还没有选中东西：先在视图里点一下物体。</translation>
-    </message>
-    <message>
-        <source>Lines, strips or a relief at equal distances along an object, measured from the start points you click on it.</source>
-        <translation>沿物体表面等距离地生成线、条带或浮雕，距离从你在物体上点的起点量起。</translation>
-    </message>
-    <message>
-        <source>Step 1 of 2: click a surface, polysurface, SubD or mesh in a view, then press Continue (or Enter).</source>
-        <translation>第 1 步，共 2 步：在视图里点一个曲面、多重曲面、SubD 或网格，再点“继续”（或按 Enter）。</translation>
-    </message>
-    <message>
-        <source>Continue</source>
-        <translation>继续</translation>
-    </message>
-    <message>
-        <source>Click the curves to start from in a view, then press Continue (or Enter).</source>
-        <translation>在视图里点作为起点的曲线，再点“继续”（或按 Enter）。</translation>
-    </message>
-    <message>
-        <source>Esc cancels.</source>
-        <translation>按 Esc 取消。</translation>
-    </message>
-    <message>
-        <source>Growth Ribbon</source>
-        <translation>波纹条带</translation>
-    </message>
-    <message>
-        <source>A wavy strip standing on a planar curve: its bottom edge follows the curve, its top edge waves.</source>
-        <translation>立在一条平面曲线上的波浪形条带：下边沿着曲线，上边起伏。</translation>
-    </message>
-    <message>
-        <source>How high the strip stands on the curve</source>
-        <translation>条带立在曲线上的高度</translation>
-    </message>
-    <message>
-        <source>Wave size</source>
-        <translation>波幅</translation>
-    </message>
-    <message>
-        <source>How far the top edge swings to each side</source>
-        <translation>上边向两侧摆动多远</translation>
-    </message>
-    <message>
-        <source>Wave length</source>
-        <translation>波长</translation>
-    </message>
-    <message>
-        <source>The length of one wave along the curve</source>
-        <translation>沿曲线一个波的长度</translation>
-    </message>
-    <message>
-        <source>Second wave size</source>
-        <translation>第二层波幅</translation>
-    </message>
-    <message>
-        <source>A second, usually finer wave on top of the first (0: none)</source>
-        <translation>叠在第一层波上的第二层波，通常更细（0：没有）</translation>
-    </message>
-    <message>
-        <source>Second wave length</source>
-        <translation>第二层波长</translation>
-    </message>
-    <message>
-        <source>The length of one wave of the second</source>
-        <translation>第二层波一个波的长度</translation>
-    </message>
-    <message>
-        <source>Base offset</source>
-        <translation>底边偏移</translation>
-    </message>
-    <message>
-        <source>The bottom edge moved sideways off the curve</source>
-        <translation>下边从曲线向侧面移开的距离</translation>
-    </message>
-    <message>
-        <source>Also make the two edges as curves</source>
-        <translation>同时生成两条边线</translation>
-    </message>
-    <message>
-        <source>The bottom and the top edge as curves of their own, beside the surface</source>
-        <translation>除曲面外，把下边和上边也各做成一条曲线</translation>
-    </message>
-    <message>
-        <source>Step 1 of 2: click a planar curve in a view. The ribbon is drawn on it at once.</source>
-        <translation>第 1 步，共 2 步：在视图里点一条平面曲线，条带马上画在上面。</translation>
-    </message>
-    <message>
-        <source>The ribbon follows the sliders. Click another curve to move it there. Enter or Done makes it, Esc cancels.</source>
-        <translation>条带跟着滑块变。点另一条曲线就移到那条上。按 Enter 或点“完成”生成，Esc 取消。</translation>
-    </message>
-    <message>
-        <source>Some objects were left as they are: transformed so, they would not be valid.</source>
-        <translation>有些物体保持原样：这样变换后它们会失效。</translation>
-    </message>
-    <message>
-        <source>A shell folded from strips along centerline curves: it is shaped live from them, then made as a SubD, a mesh, surfaces or lines.</source>
-        <translation>沿中心线用条带折成的壳：按中心线实时成形，再生成 SubD、网格、曲面或线。</translation>
-    </message>
-    <message>
-        <source>Step 1 of 2: click the centerline curves in a view (lines or polylines in one plane), then press Continue (or Enter).</source>
-        <translation>第 1 步，共 2 步：在视图里点中心线（同一平面里的直线或多段线），再点“继续”（或按 Enter）。</translation>
-    </message>
-    <message>
-        <source>A stretched cloth held at anchors, made from a coarse mesh, a SubD or a surface. Holes, cuts and bridges are added with clicks.</source>
-        <translation>锚点拉住的一块绷紧的布，由粗网格、SubD 或曲面生成。点击就能加洞、切口和桥接。</translation>
-    </message>
-    <message>
-        <source>Step 1 of 2: click a coarse mesh, a SubD or an untrimmed surface in a view, then press Continue (or Enter).</source>
-        <translation>第 1 步，共 2 步：在视图里点一个粗网格、SubD 或未修剪的曲面，再点“继续”（或按 Enter）。</translation>
-    </message>
-    <message>
-        <source>Click another mesh, SubD, surface or membrane in a view (or draw one now), then press Continue (or Enter).</source>
-        <translation>在视图里再点一个网格、SubD、曲面或膜（也可以现在画一个），再点“继续”（或按 Enter）。</translation>
-    </message>
-    <message>
-        <source>Cells on a surface</source>
-        <translation>曲面上的格数</translation>
-    </message>
-    <message>
-        <source>A surface is divided into this many coarse faces each way (a mesh or a SubD keeps its own faces)</source>
-        <translation>曲面每个方向分成多少个粗面（网格和 SubD 用自己的面）</translation>
-    </message>
-    <message>
-        <source>Bridge rows</source>
-        <translation>桥接排数</translation>
-    </message>
-    <message>
-        <source>Rows of faces across the bridge&apos;s gap. 0: as many as keep its faces about square. Also changes the bridge just made</source>
-        <translation>桥接的空隙里排几排面。0：按面大致接近方形来定。也会改变刚做好的桥接</translation>
-    </message>
-    <message>
-        <source>Join the Other Way Round</source>
-        <translation>反向连接</translation>
-    </message>
-    <message>
-        <source>Which end of one edge goes to which end of the other, swapped: for the sections picked (the dashed lines show it) or for the bridge just made</source>
-        <translation>把一条边的哪一端连到另一条边的哪一端对调：对选中的边段有效（虚线会显示），也对刚做好的桥接有效</translation>
-    </message>
-    <message>
-        <source>Click sections next to each other on one edge, then on the other edge; click one again to let it go. Dashed lines show which ends will be joined: Join the Other Way Round swaps them. Enter bridges them; Bridge rows and Join the Other Way Round still change the bridge just made. Holes are taken whole.</source>
-        <translation>先在一条边上点相邻的几段，再在另一条边上点；再点一次取消。虚线显示哪两端会相连，“反向连接”把它们对调。按 Enter 桥接；之后“桥接排数”和“反向连接”仍能改变刚做好的桥接。洞口整个选取。</translation>
-    </message>
-    <message>
-        <source>It is a membrane that was edited: its grid is found again (%1 cells) and its faces are kept as they are (ResultDensity=%2, Density=%3).</source>
-        <translation>这是编辑过的膜：重新找到了它的网格（%1 格），面保持原样（ResultDensity=%2，Density=%3）。</translation>
-    </message>
-    <message>
-        <source>It is a membrane that was edited: its faces are kept as they are (ResultDensity=%1, Density=%2). Its grid is finer than it was (%3 cells): the faces no longer make up the old grid&apos;s cells of %4 by %4 all over (a face added or taken out on its own, a bridge one face wide).</source>
-        <translation>这是编辑过的膜：面保持原样（ResultDensity=%1，Density=%2）。网格比原来细（%3 格）：这些面已经不能处处拼成原来 %4×%4 的格子（单独加了或去掉了某个面，或有只有一个面宽的桥接）。</translation>
-    </message>
-    <message>
-        <source>Elasticity and EdgeTightness start at 0, so it keeps the shape it was given: raise Elasticity to draw it together.</source>
-        <translation>Elasticity 和 EdgeTightness 从 0 开始，所以它保持给定的形状：加大 Elasticity 就会收紧。</translation>
-    </message>
-    <message>
-        <source>Bridged with %1 rows of faces. BridgeSegments changes how many, FlipBridge joins the two edges the other way round (both while it is the last change).</source>
-        <translation>已用 %1 排面桥接。BridgeSegments 改排数，FlipBridge 把两条边反过来连（都要在它还是最后一步改动时）。</translation>
-    </message>
-    <message>
-        <source>Bridged with %1 rows of faces. BridgeSegments changes how many (while it is the last change).</source>
-        <translation>已用 %1 排面桥接。BridgeSegments 改排数（要在它还是最后一步改动时）。</translation>
-    </message>
-    <message>
-        <source>These two edges are of one cloth: they join this way round only (the other would twist it so that it has no two sides).</source>
-        <translation>这两条边属于同一块布：只能这样连（反过来连会把布扭成分不出正反面）。</translation>
-    </message>
-    <message>
-        <source>Bridge two open edges first, or pick the sections to bridge.</source>
-        <translation>先桥接两条开放的边，或选好要桥接的边段。</translation>
-    </message>
-    <message>
-        <source>Covers an object with flat panels of a few shapes, with gaps between them, coloured by type, and a list of the panels.</source>
-        <translation>用少数几种形状的平板覆盖物体，板间留缝，按类型上色，并列出板材清单。</translation>
-    </message>
-    <message>
-        <source>Step 1 of 2: click a surface, polysurface or SubD in a view, then press Continue (or Enter).</source>
-        <translation>第 1 步，共 2 步：在视图里点一个曲面、多重曲面或 SubD，再点“继续”（或按 Enter）。</translation>
     </message>
 </context>
 </TS>

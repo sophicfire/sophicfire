@@ -7,6 +7,31 @@ Each stable release of Sophicfire has a section here, in Chinese and English; th
 `tools/release/notes.py` (`docs/commands/release.md`). Semantic versioning: fixes raise the third number, new features
 the second, changes that break files or plug-ins the first.
 
+## 0.6.0 - 2026-12-30
+
+### 中文
+
+- **演示分镜：** Render 菜单多了“演示分镜...”（`PresentationBoard`），把渲染窗口的演示排成分镜：每个镜头一张画面，标题、说明和时长直接在上面写；拖动换位置，可以分场，整场一起移动。模型改过以后，旧画面会标出来，点“更新画面”重画。
+- **分镜表 PDF：** 演示可以导出成 PDF 发给别人看：A4、A3 或 16:9，每页 3、6 或 9 格，导出前能预览。文字可以选中和搜索。
+- **演示里的太阳：** 日光、水岸场景里，每一站的太阳时刻和“太阳在走”现在起作用了：影子、天空和水面的反光跟着变，视频里也一样；太阳按当天真实的路线走。改太阳设置时，这两个场景也马上跟着变。太阳落山的时刻，或用了自带灯光的场景（摄影棚、夜景），会在旁边说明。
+- **气球的撤销：** 在 Balloon 面板里改过数字之后，⌘Z 能撤销了（以前被数字框吃掉）；离开气球工作台再回来，或刚离开就按 ⌘Z，都能接着撤销；撤销“转换”时，气球回到工作台继续改，不再丢失。
+- **气球的对称：** Balloon 面板多了“对称”X / Y / Z（按 X 键开关）：画一边，另一边同时出来；拖点、移动、改粗细和颜色、断开、连接、删除，两边一起变；正中的气球保持在正中。对称面可以“对准选中的”气球。
+- **气球的镜像：** 在气球工作台里可以直接用 `Mirror`：点一条线的起点和终点，镜像副本会先预览。以前会结束工作台，气球从视图里消失。Balloon 页的断开、连接、补间、阵列按钮在工作台里也能用了。
+- **Shift + 右键平移：** 在视图里按住 Shift 和右键拖动，现在能平移了；以前一按下就弹出捕捉菜单，之后视图会自己跟着鼠标转，按住中键（滚轮）拖动也平移不了，这个也修好了。Shift + 右键单击才弹菜单：命令进行中是一次性捕捉，平时是光标下物体的菜单。环境场景的 Site tools 打开时，Shift + 右键拖动也是平移。
+- **渲染窗口的视角：** 关掉“跟随视口”以后，换到用 WebGPU 画的场景（或换回来），视角留在原处；以前会跳到很远，模型只剩一个小点。
+- **中文界面：** 演示里“停留”以前显示成“拉索”，“直接切换”显示成“剪切”，已改正。
+
+### English
+
+- **Presentation Board:** Render > Presentation Board... (`PresentationBoard`) lays the render window's presentation out as a storyboard: a picture for each stop, with its title, caption and time written right on it; drag to reorder, group stops in sections and move a whole section. Pictures that no longer match the model are marked, and Update Pictures draws them again.
+- **Storyboard PDF:** a presentation can be exported as a PDF to send: A4, A3 or 16:9, 3, 6 or 9 stops on a page, with a preview first. Its text can be selected and searched.
+- **The sun in a presentation:** in the Daylight and Waterfront scenes a stop's sun hour and The sun going round now work: the shadows, the sky and the glitter on the water follow, in videos too, along the sun's real path that day. Changing the Sun settings moves the sun in these scenes at once. An hour with the sun down, or a scene with lights of its own (Studio, Night), is said beside it.
+- **Undoing balloons:** Cmd+Z works after changing a number in the Balloon panel (the number field used to swallow it); undo goes on after leaving the balloon lab and coming back, or pressed right after leaving it; undoing Convert puts the balloons back into the lab instead of losing them.
+- **Balloon symmetry:** the Balloon panel has Symmetry X, Y and Z (key X: on and off): draw one side and the other is drawn with it; dragging points, moving, radius, colour, Break, Join and Delete change both; a balloon in the middle stays in the middle. Through selected puts the plane through the middle of a balloon.
+- **Mirroring balloons:** `Mirror` works inside the balloon lab: click the start and the end of a line, with the mirrored copies previewed. It used to end the lab, and the balloons went from the view. The Balloon tab's Break, Join, Tween and Array buttons work inside the lab too.
+- **Shift + right-drag pans:** dragging with Shift and the right button pans a view again; it used to open the snap menu as soon as the button went down, and after that the view turned with the mouse and the middle button (the wheel) no longer panned. A Shift + right-click without a drag opens the menu: the one-shot snaps while a command runs, otherwise the menu of the object under the cursor. With Site tools open in an environment scene, Shift + right-drag pans too.
+- **The render window's camera:** with Follow viewport off, changing to a scene drawn with WebGPU (or back) keeps the camera where it is; it used to jump far away, the model a dot.
+
 ## 0.5.1 - 2026-12-29
 
 ### 中文

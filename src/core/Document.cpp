@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "Document.h"
 #include "core/GenRecord.h"
+#include "core/Balloon.h"
 
 #include "core/Cage.h"
 #include "core/CacheRegistry.h"  // card MEM1
@@ -455,6 +456,8 @@ void Document::reset(std::vector<Layer> layers, int currentLayer)
     m_hideSets.clear();  // card B-A: Hide A / Show A ...
     m_layerStates.clear();
     m_balloonLab.clear();  // BalloonLab's balloons (docs/commands/balloon.md)
+    m_balloonLabSession.reset();
+    m_balloonLabReturned = false;
     m_labHidden.clear();
     m_nodeGraph.clear();  // batch 21, nodes card
     m_guides.clear();  // batch 19, curve_guides_uv card
@@ -570,6 +573,33 @@ void Document::setCallouts(CalloutSet s)
     m_callouts = std::move(s);
     ++m_calloutsVersion;
     notify();
+}
+
+// 修正 2026-12-29 (docs/commands/balloon.md).
+void Document::convertBalloonLab(std::string was)
+{
+    if (m_recording && !m_replaying && !was.empty()) {
+        Change c{Change::Kind::BalloonLab};
+        c.textBefore = std::make_shared<const std::string>(std::move(was));
+        m_current.changes.push_back(std::move(c));
+    }
+    m_balloonLab.clear();
+    notify();
+}
+
+bool Document::redoConvertsBalloonLab() const
+{
+    if (m_redo.empty()) return false;
+    const auto& changes = m_redo.back().changes;
+    return std::any_of(changes.begin(), changes.end(), [](const Change& c) { return c.kind == Change::Kind::BalloonLab; }) && !redoLabChanged();
+}
+
+bool Document::redoLabChanged() const
+{
+    if (m_redo.empty()) return false;
+    for (const Change& c : m_redo.back().changes)
+        if (c.kind == Change::Kind::BalloonLab && *c.textBefore != m_balloonLab) return true;
+    return false;
 }
 
 void Document::changeCallouts(CalloutSet s, const std::string& step)
@@ -1882,6 +1912,10 @@ void Document::revert(const UndoStep& step)
             m_callouts = *it->calloutsBefore;
             ++m_calloutsVersion;
             notify();
+        } else if (it->kind == Change::Kind::BalloonLab) {
+            m_balloonLab = m_balloonLab.empty() ? *it->textBefore : joinedDongBalloons(*it->textBefore, m_balloonLab);
+            m_balloonLabReturned = true;
+            notify();
         } else if (it->kind == Change::Kind::Points) {  // batch 18, sculpt card
             applyPoints(*it, false);
         } else if (it->kind == Change::Kind::Added) remove(it->object.id);
@@ -1931,6 +1965,10 @@ void Document::reapply(const UndoStep& step)
         } else if (c.kind == Change::Kind::Callouts) {  // card 39I
             m_callouts = *c.calloutsAfter;
             ++m_calloutsVersion;
+            notify();
+        } else if (c.kind == Change::Kind::BalloonLab) {
+            m_balloonLab.clear();
+            m_balloonLabReturned = false;
             notify();
         } else if (c.kind == Change::Kind::Points) {  // batch 18, sculpt card
             applyPoints(c, true);
@@ -2015,6 +2053,10 @@ bool Document::undo()
 bool Document::redo()
 {
     if (m_recording || m_redo.empty()) return false;
+    if (redoLabChanged()) {  // the balloons it converted are other ones now: converting would lose those changes
+        std::vector<UndoStep>().swap(m_redo);
+        return false;
+    }
     UndoStep step = std::move(m_redo.back());
     m_redo.pop_back();
     m_lastResult.clear();

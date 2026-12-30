@@ -47,7 +47,7 @@ function rippleNormals(size = 256) {
     return tex;
 }
 
-function makeSky(sun) {
+function makeSky() {
     const sky = new Sky();
     const u = sky.material.uniforms;
     u.turbidity.value = 4;
@@ -55,29 +55,23 @@ function makeSky(sun) {
     u.mieCoefficient.value = 0.005;
     u.mieDirectionalG.value = 0.85;
     u.cloudCoverage.value = 0.3;
-    u.sunPosition.value.copy(sun);
     return sky;
 }
 
 export default function setup(sf) {
     const { scene, renderer } = sf;
-    const sun = sf.sun.clone();
-    if (sun.y < 0.08) sun.y = 0.08;
-    sun.normalize();
+    const sun = new THREE.Vector3();   // the sun as this scene shows it, kept with sf.sun by followSun below
 
     renderer.toneMappingExposure = 0.5;
-    const sky = makeSky(sun);
+    const sky = makeSky();
     scene.add(sf.stage(sky));
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    const envSky = makeSky(sun);
+    const envSky = makeSky();
     envSky.material.uniforms.showSunDisc.value = 0;
     envSky.scale.setScalar(50);
     envScene.add(envSky);
-    scene.environment = pmrem.fromScene(envScene, 0, 0.1, 100).texture;
     scene.environmentIntensity = 0.6;
-    pmrem.dispose();
 
     const light = new THREE.DirectionalLight(0xfff0d8, 3.0);
     light.castShadow = true;
@@ -86,7 +80,7 @@ export default function setup(sf) {
 
     const water = new Water(new THREE.PlaneGeometry(1, 1), {
         textureWidth: 1024, textureHeight: 1024, waterNormals: rippleNormals(),
-        sunDirection: sun.clone(), sunColor: 0xffffff, waterColor: WATER, distortionScale: 1.4, fog: false,
+        sunDirection: new THREE.Vector3(), sunColor: 0xffffff, waterColor: WATER, distortionScale: 1.4, fog: false,
     });
     water.rotation.x = -Math.PI / 2;
     scene.add(sf.stage(water));
@@ -98,6 +92,23 @@ export default function setup(sf) {
         quay.receiveShadow = true;
         scene.add(sf.stage(quay));
     }
+
+    // The sun moves with the Sun settings, a presentation's stop and the sun going round there: the light and its shadow
+    // (by `direction` above), the sky and the glitter on the water follow at once; the light all round, slower to make,
+    // every 3 degrees and at the end.
+    const lit = new THREE.Vector3();
+    const followSun = (moving) => {
+        // a little above the horizon at least, so a very low sun still lights something
+        sun.copy(sf.sun);
+        sun.y = Math.max(sun.y, 0.08);
+        sun.normalize();
+        sky.material.uniforms.sunPosition.value.copy(sun);
+        envSky.material.uniforms.sunPosition.value.copy(sun);
+        water.material.uniforms.sunDirection.value.copy(sun);
+        if (!moving || sun.angleTo(lit) > 0.05) { sf.bakeEnvironment(envScene); lit.copy(sun); }
+    };
+    followSun(false);
+    sf.onSun(followSun);
 
     const place = () => {
         const b = sf.bounds, r = sf.radius;

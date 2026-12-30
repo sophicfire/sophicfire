@@ -284,6 +284,8 @@ RenderWindow::RenderWindow(dn::Document& doc, Hooks hooks, QWidget* parent)
         if (!gotoStop(i, &why)) say(why);
     };
     sh.scenes = [] { return builtinScenes(); };
+    sh.openBoard = [this] { if (m_hooks.openBoard) m_hooks.openBoard(); };
+    sh.chosen = [this](int i) { if (m_hooks.stopChosen) m_hooks.stopChosen(i); };
     m_showPanel = new RenderShowPanel(m_doc, sh, this);
     m_showPanel->hide();
     body->addWidget(m_showPanel);
@@ -496,6 +498,7 @@ void RenderWindow::slowTick()
             m_lastShow = j;
             m_showPanel->refresh();
         }
+        m_showPanel->refreshSunNote();
     }
     if (!m_ready) return;
     if (docScene() != m_sceneText && !m_recording) loadScene();
@@ -677,7 +680,17 @@ void RenderWindow::pageUp()
     m_liveCall = m_liveAgain = m_statusCall = false;
     m_lastCamera.clear();
     m_lastState.clear();
-    if (!m_follow->isChecked()) m_view->call(QStringLiteral("return sfHost.follow(false);"), [](const QString&, const QString&) {});
+    if (!m_follow->isChecked()) {
+        m_view->call(QStringLiteral("return sfHost.follow(false);"), [](const QString&, const QString&) {});
+        // `first`: a page that comes up with Follow viewport off starts from the camera the page before it had, or from
+        // the viewport's: the page's own first camera has nothing to do with this model's size or place.
+        if (const auto c = m_hooks.camera ? m_hooks.camera() : std::nullopt) {
+            QJsonObject o = QJsonDocument::fromJson(QByteArray::fromStdString(dn::render::cameraJson(*c))).object();
+            o[QStringLiteral("first")] = true;
+            m_view->call(QStringLiteral("return sfHost.camera(%1);").arg(QString::fromUtf8(QJsonDocument(o).toJson(QJsonDocument::Compact))),
+                         [](const QString&, const QString&) {});
+        }
+    }
     sendState(true);
     sendCamera(true);
     pushLive();
@@ -1174,14 +1187,6 @@ void RenderWindow::recordDialog()
 
 // ---------------------------------------------------------------- card THREE-SHOW: the presentation
 namespace {
-// The page's sun at `hours` on the Sun settings' day and place; nothing when the sun is down then.
-std::optional<std::array<double, 3>> pageSunAt(double hours)
-{
-    dn::ShadowSettings s = dn::shadowSettings();
-    s.hours = hours;
-    if (const auto d = dn::sunDirection(s)) return dn::render::vectorToPage(*d);
-    return std::nullopt;
-}
 QJsonArray triple(const std::array<double, 3>& a) { return QJsonArray{a[0], a[1], a[2]}; }
 }  // namespace
 
@@ -1217,9 +1222,10 @@ QJsonObject RenderWindow::cameraNow(QString* why)
 // One stop put on: the scene it wants, the sun, the layers it hides, its materials, then the camera's way there.
 // `instant`: a cut whatever its transition; `still`: as it looks once there with its caption (pictures);
 // `recording`: no autoplay and no walking. Its length in seconds (the way there and the time it stays).
-double RenderWindow::applyStop(int i, bool instant, bool still, bool recording, QString* why)
+// `of`: the show it is a stop of (stopPictures: as it was when asked, without its texts); none: the document's.
+double RenderWindow::applyStop(int i, bool instant, bool still, bool recording, QString* why, const dn::render::Show* of)
 {
-    const dn::render::Show show = dn::render::documentShow(m_doc);
+    const dn::render::Show show = of ? *of : dn::render::documentShow(m_doc);
     if (i < 0 || i >= int(show.stops.size())) {
         if (why) *why = qtr("The presentation has no stop %1 (it has %2).").arg(i + 1).arg(show.stops.size());
         return -1;
@@ -1236,19 +1242,13 @@ double RenderWindow::applyStop(int i, bool instant, bool still, bool recording, 
         const int version = ++m_sceneVersion;
         callSync(QStringLiteral("return await sfHost.scene(%1);").arg(version), &json, nullptr, 30000);
     }
-    // the sun
+    // the sun: its way while the stop is on; without one the page shows the document's (or the environment's own hour)
     QJsonObject go;
-    if (st.sun) {
-        if (const auto a = pageSunAt(*st.sun)) {
-            go["sunFrom"] = triple(*a);
-            m_showSunChanged = true;
-            if (st.animate == "sun" && st.sunTo)
-                if (const auto b = pageSunAt(*st.sunTo)) go["sunTo"] = triple(*b);
-        }
-    } else if (m_showSunChanged) {
-        m_showSunChanged = false;
-        sendState(true);
-    }
+    QJsonArray sunPath;
+    for (const auto& d : dn::render::stopSun(st, dn::shadowSettings()).path) sunPath.append(triple(d));
+    if (!sunPath.isEmpty()) go["sunPath"] = sunPath;
+    if (const QString note = RenderShowPanel::sunNote(m_doc, st); !note.isEmpty())
+        m_log << QStringLiteral("presentation stop %1: %2").arg(i + 1).arg(note);
     // the layers its layer state turns off, hidden in the page only
     QJsonArray hidden;
     if (!st.layerState.empty()) {
@@ -1274,7 +1274,7 @@ double RenderWindow::applyStop(int i, bool instant, bool still, bool recording, 
     go["title"] = QString::fromStdString(st.title);
     go["caption"] = QString::fromStdString(st.caption);
     go["number"] = i + 1;
-    go["total"] = int(show.stops.size());
+    go["total"] = of ? 1 : int(show.stops.size());  // 1: no "2 / 5" in the picture
     go["animate"] = QString::fromStdString(st.animate);
     go["auto"] = show.autoplay && m_showAuto && !recording && !still;
     go["walk"] = st.walk && !recording && !still;
@@ -1286,7 +1286,7 @@ double RenderWindow::applyStop(int i, bool instant, bool still, bool recording, 
     m_follow->blockSignals(true);
     m_follow->setChecked(false);
     m_follow->blockSignals(false);
-    if (m_showPanel) m_showPanel->setCurrent(i);
+    if (m_showPanel && !of) m_showPanel->setCurrent(i);
     return (st.transition == "cut" || instant ? 0.0 : st.glide) + st.hold;
 }
 
@@ -1322,6 +1322,7 @@ bool RenderWindow::startShow(int from, bool fullScreen, QString* why)
     m_view->focusPage();
     say(qtr("Presentation: stop %1 of %2%3.").arg(m_showAt + 1).arg(show.stops.size())
             .arg(fullScreen ? qtr(" (full screen: → Space or a click: next, ←: back, Esc: end)") : QString()));
+    if (const QString note = RenderShowPanel::sunNote(m_doc, show.stops[size_t(m_showAt)]); !note.isEmpty()) say(note);
     return true;
 }
 
@@ -1336,7 +1337,7 @@ bool RenderWindow::gotoStop(int i, QString* why)
     return applyStop(i, false, false, false, why) >= 0;
 }
 
-void RenderWindow::endShow()
+void RenderWindow::endShow(bool quiet)
 {
     const bool was = m_showAt >= 0 || m_showFull;
     m_showAt = -1;
@@ -1347,10 +1348,6 @@ void RenderWindow::endShow()
         m_showSceneChanged = false;
         loadScene();
     }
-    if (m_showSunChanged) {
-        m_showSunChanged = false;
-        sendState(true);
-    }
     if (m_showFull) {
         m_showFull = false;
         showNormal();
@@ -1359,7 +1356,7 @@ void RenderWindow::endShow()
         m_bar->show();
         if (m_showButton && m_showButton->isChecked() && m_showPanel) m_showPanel->show();
     }
-    if (was) say(qtr("Presentation ended."));
+    if (was && !quiet) say(qtr("Presentation ended."));
 }
 
 void RenderWindow::showMessage(const QString& event, const QString& cause)
@@ -1493,6 +1490,84 @@ QStringList RenderWindow::showPictures(const QString& folder, int width, int hei
     }
     endShow();
     return out;
+}
+
+void RenderWindow::selectStop(int i)
+{
+    if (m_showPanel && m_showPanel->isVisible() && m_showPanel->current() != i) m_showPanel->setCurrent(i);
+}
+
+bool RenderWindow::stopPictures(const dn::render::Show& show, const std::vector<int>& stops, int width, int height,
+                                const std::function<bool(int stop, const QImage& picture)>& each, QString* why)
+{
+    auto no = [&](const QString& text) {
+        if (why) *why = text;
+        return false;
+    };
+    if (!available()) return no(RenderWebView::unavailableText());
+    if (!waitLoaded(60000)) return no(qtr("The render window's page is not up."));
+    if (m_recording) return no(qtr("The render window is busy with a video or other pictures."));
+    if (playing()) return no(qtr("Someone is walking in the render window: end the walk (Esc) first."));
+    if (m_physOn) return no(qtr("Physics is on in the render window: end it first."));
+    if (m_showAt >= 0 && (m_showFull || m_showAuto)) return no(qtr("The presentation is playing: end it (Esc) first."));
+    const QPointer<RenderWindow> self(this);
+    // the model's last changes reach the page first
+    QElapsedTimer t;
+    t.start();
+    while (self && (t.elapsed() < 500 || (m_liveCall && t.elapsed() < 60000))) QCoreApplication::processEvents(QEventLoop::AllEvents, 30);
+    if (!self) return false;
+    dn::render::Show plain = show;
+    for (auto& s : plain.stops) {
+        s.title.clear();
+        s.caption.clear();
+    }
+    const int stoodAt = m_showAt;
+    const bool followed = m_follow->isChecked();
+    const QJsonObject camera = cameraNow(nullptr);
+    if (!self) return false;
+    m_recording = true;  // no model, camera, scene or status sent meanwhile
+    m_cancelRecord = false;
+    m_record->setEnabled(false);
+    m_save->setEnabled(false);
+    m_play->setEnabled(false);
+    m_showButton->setEnabled(false);
+    if (m_showPanel) m_showPanel->setEnabled(false);
+    bool ok = true;
+    for (const int i : stops) {
+        if (applyStop(i, true, true, true, why, &plain) < 0) ok = false;
+        if (!self) return false;
+        const QImage img = ok ? picture(width, height, why) : QImage();
+        if (!self) return false;
+        ok = ok && !img.isNull();
+        if (ok && m_cancelRecord) ok = no(qtr("Cancelled."));
+        if (ok && !each(i, img)) ok = no(qtr("Cancelled."));
+        if (!self) return false;
+        if (!ok) break;
+    }
+    // everything back: the scene waited for, so that the camera set after it stays
+    const bool scene = m_showSceneChanged;
+    m_showSceneChanged = false;
+    m_recording = false;
+    endShow(true);
+    if (self && scene) reloadScene(30000);
+    if (!self) return false;
+    if (stoodAt >= 0 && stoodAt < int(dn::render::documentShow(m_doc).stops.size())) {
+        m_showAuto = false;
+        applyStop(stoodAt, true, false, false, nullptr);
+    } else if (followed) {
+        setFollow(true);
+    } else if (!camera.isEmpty()) {
+        QJsonObject c = camera;
+        c["force"] = true;
+        callSync(QStringLiteral("return sfHost.camera(%1);").arg(QString::fromUtf8(QJsonDocument(c).toJson(QJsonDocument::Compact))), nullptr, nullptr, 5000);
+    }
+    if (!self) return false;
+    m_record->setEnabled(true);
+    m_save->setEnabled(true);
+    m_play->setEnabled(true);
+    m_showButton->setEnabled(true);
+    if (m_showPanel) m_showPanel->setEnabled(true);
+    return ok;
 }
 
 // ---------------------------------------------------------------- physics (card THREE-PHYS)

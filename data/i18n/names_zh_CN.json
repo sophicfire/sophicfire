@@ -2186,5 +2186,7 @@
  "Sophicfire": "Sophicfire",
  "Work an SDF shape into surfaces, solids, SubD or meshes only where a field says (the rest stays exactly)": "只在场指定的地方把 SDF 形状融进曲面、实体、SubD 或网格（其余部分原样不动）",
  "Render Window...": "渲染窗口...",
- "RenderWindow": "渲染窗口"
+ "RenderWindow": "渲染窗口",
+ "Presentation Board...": "演示分镜...",
+ "PresentationBoard": "演示分镜"
 }

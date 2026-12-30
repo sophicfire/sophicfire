@@ -38156,7 +38156,7 @@
     },
     {
       "name": "BalloonLab",
-      "what": "Balloon modelling session: draws inflated balloon tubes through clicked points one after another (Mode=Draw), then Convert makes them SubD tubes with centerlines; for balloon-animal and soft tube forms. Started with converted balloons selected it takes them in to edit, and Convert changes those objects in place; Radius= and Curve= there (out of Mode=Draw) act on the selected balloons at once.",
+      "what": "Balloon modelling session: draws inflated balloon tubes through clicked points one after another (Mode=Draw), then Convert makes them SubD tubes with centerlines; for balloon-animal and soft tube forms. Started with converted balloons selected it takes them in to edit, and Convert changes those objects in place; Radius= and Curve= there (out of Mode=Draw) act on the selected balloons at once. Mirror there (Mirror=X, Y or Z through the panel's centre, or Mirror then two points of a line) copies the selected balloons; Symmetry=X (Y, Z, XY ..., None) draws and edits both sides at once, mirrored across the plane through SymmetryAt=x,y,z (the origin at first); draw one side only, a balloon on the plane is made once. Undo and Redo typed there are the lab's own, and undoing Convert puts the balloons back into the lab.",
       "select_first": false,
       "inputs": [
         "points of a tube (clicks or typed points); Enter ends that tube",
@@ -38258,7 +38258,7 @@
     },
     {
       "name": "BalloonTube",
-      "what": "Draws one inflated balloon tube (a closed SubD round a smooth centreline) through points you give.",
+      "what": "Draws one inflated balloon tube (a closed SubD round a smooth centreline) through points you give. Symmetry=X (Y, Z, XY ..., None; remembered) makes its mirror image with it.",
       "select_first": false,
       "inputs": [
         "start point",
