@@ -789,7 +789,8 @@ bool applyFlowForm(const FormSpec& spec, const Request& rq, const Region& plan, 
             const double h = i == nb / 2 ? H : H * (1 - var * (0.25 + 0.3 * U01(rng)));
             const int corners = U01(rng) < 0.5 ? 4 : 5;
             const double ang = (U01(rng) - 0.5) * var * 50 * kPi / 180;
-            const double tw = turn * (U01(rng) < 0.5 ? -1 : 1) * (0.6 + 0.4 * U01(rng)) * kPi / 180;
+            const double way = U01(rng) < 0.5 ? -1 : 1, much = 0.6 + 0.4 * U01(rng);
+            const double tw = turn * way * much * kPi / 180;
             const double flare = 0.18 + 0.3 * var * U01(rng);
             const double slope = (U01(rng) - 0.5) * 0.9 * var;
             const double bulge = 0.03 + 0.08 * billow * (0.5 + U01(rng));
@@ -954,7 +955,10 @@ bool applyFlowForm(const FormSpec& spec, const Request& rq, const Region& plan, 
             const ON_2dVector d = U * std::cos(a) + V * std::sin(a), nrm = perp(d);
             const double wdt = (0.16 + 0.2 * U01(rng)) * 2 * box.hv;
             const double len = 2 * box.hu * (0.7 + 0.45 * U01(rng)) * (1 + over);
-            const Pt mid = box.c + V * ((2 * U01(rng) - 1) * 0.6 * box.hv) + U * ((2 * U01(rng) - 1) * 0.3 * box.hu);
+            // One random number a line (or a variable): which part of a sum is worked out first differs between systems, and
+            // the blades of one seed made another building on Linux.
+            const double midV = (2 * U01(rng) - 1) * 0.6 * box.hv, midU = (2 * U01(rng) - 1) * 0.3 * box.hu;
+            const Pt mid = box.c + V * midV + U * midU;
             // Acute ends: each end cut on a slant, so a blade ends in a point on one side.
             double k0 = std::tan((25 + 35 * U01(rng)) * kPi / 180), k1 = std::tan((25 + 35 * U01(rng)) * kPi / 180);
             if ((k0 + k1) * wdt > 0.8 * len) {
@@ -968,7 +972,8 @@ bool applyFlowForm(const FormSpec& spec, const Request& rq, const Region& plan, 
             const double h = i == 0 ? H : H * (1 - var * 0.55 * U01(rng));
             // Card 59D2: lifted blades each at their own height (two feet in one plane kept the union from closing).
             const double lift = i > 0 && U01(rng) < 0.3 * var ? (0.3 + 0.025 * i) * H : 0;
-            const double tilt = tiltMax * (0.4 + 0.6 * U01(rng)) * (U01(rng) < 0.5 ? -1 : 1);
+            const double lean = 0.4 + 0.6 * U01(rng), leanWay = U01(rng) < 0.5 ? -1 : 1;
+            const double tilt = tiltMax * lean * leanWay;
             const double slope = (2 * U01(rng) - 1) * 0.35 * var * h / len;  // the top tilts along the blade
             ON_3dPoint P[8];
             for (int t = 0; t < 4; ++t) {

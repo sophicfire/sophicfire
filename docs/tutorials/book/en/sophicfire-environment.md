@@ -46,6 +46,7 @@ Environment scenes ask far more of the graphics card than the other scenes.
 
 - Mac: macOS 26 or later, Apple silicon.
 - Windows: Windows 10 or 11, a graphics card with Direct3D 12, its driver and Microsoft Edge WebView2 up to date.
+- Linux: not yet (no render window).
 
 Two cards have been tried: a GeForce RTX 2080 Ti runs at about 60 frames per second; a Quadro M2200 (a laptop card from 2017) at about 12, enough to look and save pictures, but turning the view and editing are sluggish. Integrated graphics have not been tried and will probably be slow too. When a scene cannot open, the middle of the window says why; Studio, Daylight and the other ordinary scenes ask for much less.
 ::

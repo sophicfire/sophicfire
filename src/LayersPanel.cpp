@@ -79,6 +79,30 @@ QIcon padlock(bool locked)
     return QIcon(pm);
 }
 
+// The On column's bulb: the system's emoji on the Mac and Windows. On Linux the emoji font may be missing, or be one
+// that is not drawn here (the column was then empty), so the bulb is drawn.
+#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+constexpr bool kDrawnBulb = false;
+#else
+constexpr bool kDrawnBulb = true;
+#endif
+QIcon bulb(bool on)
+{
+    const qreal r = 2;
+    QPixmap pm(int(14 * r), int(14 * r));
+    pm.setDevicePixelRatio(r);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    p.setPen(QPen(on ? QColor(150, 105, 10) : QColor(175, 178, 184), 1.1));
+    p.setBrush(on ? QBrush(QColor(255, 205, 60)) : QBrush(Qt::NoBrush));
+    p.drawEllipse(QRectF(2.5, 0.8, 9, 9));
+    p.setPen(QPen(on ? QColor(90, 92, 98) : QColor(175, 178, 184), 1.3));
+    p.drawLine(QPointF(5, 11.2), QPointF(9, 11.2));
+    p.drawLine(QPointF(5.7, 13), QPointF(8.3, 13));
+    return QIcon(pm);
+}
+
 }  // namespace
 
 LayersPanel::LayersPanel(dn::Document& doc, std::function<void(const QString&)> say, QWidget* parent)
@@ -435,7 +459,9 @@ void LayersPanel::rebuild()
         it->setText(Name, text(l.name));
         it->setFlags(it->flags() | Qt::ItemIsEditable);
         it->setText(Current, i == m_doc.currentLayer() ? QStringLiteral("✓") : QString());
-        it->setText(On, l.visible ? QStringLiteral("💡") : QStringLiteral("○"));
+        if (kDrawnBulb) it->setIcon(On, bulb(l.visible));
+        else it->setText(On, l.visible ? QStringLiteral("💡") : QStringLiteral("○"));
+        it->setData(On, Qt::UserRole, l.visible);
         it->setIcon(Lock, padlock(l.locked));
         it->setData(Lock, Qt::UserRole, l.locked);
         it->setIcon(Colour, swatch(l.color));

@@ -784,8 +784,8 @@ std::vector<NodeKind> freeformKinds()
             const long long caps = integerOf(a.in[3]);
             std::vector<std::pair<ON_3dPoint, double>> radii;
             const ON_Interval dom = c->Domain();
-            const Data& ts = a.in[1];
-            const Data& rs = a.in[2];
+            const Data ts = withoutEmpty(a, 1, "Parameters");
+            const Data rs = withoutEmpty(a, 2, "Radii");
             for (size_t i = 0; i < std::max(ts.size(), rs.size()); ++i) {
                 const double t = ts.empty() ? 0 : *ts[std::min(i, ts.size() - 1)].asNumber();
                 const double r = rs.empty() ? 1 : *rs[std::min(i, rs.size() - 1)].asNumber();

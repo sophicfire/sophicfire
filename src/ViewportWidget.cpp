@@ -2652,6 +2652,7 @@ std::uint64_t ViewportWidget::objectKey(const dn::Object& o, bool sel) const
     h = mix(h, std::uint64_t(std::int64_t(o.layer)) * 1000003u + std::uint64_t(std::int64_t(o.linetype)));
     h = mix(h, bitsKey(o.printWidth) ^ static_cast<unsigned int>(o.printColor));
     h = mix(h, textKey(o.displayMode));
+    h = mix(h, o.drawOrder < 0 ? 1 : o.drawOrder > 0 ? 2 : 3);  // Item::order
     for (const auto& [k, v] : o.userStrings) h = mix(h, textKey(k) ^ (textKey(v) << 1));
     return h;
 }
@@ -2672,7 +2673,10 @@ void ViewportWidget::drawObjects(LineBatch& lines) const
     if (keepable && m_objectsFrame.key == viewKey && m_objectsFrame.changes == m_doc->changeCount()) {
         for (const ObjectsFrameEntry& e : m_objectsFrame.entries) {
             if (e.again) {
+                const size_t from = m_wireOut->size();
                 drawObject(lines, *e.object, e.sel, nullptr);
+                if (const int at = e.sel ? 2 : e.object->drawOrder < 0 ? -1 : e.object->drawOrder > 0 ? 1 : 0)
+                    for (size_t i = from; i < m_wireOut->size(); ++i) (*m_wireOut)[i].order = at;
                 continue;
             }
             m_wireOut->insert(m_wireOut->end(), e.kept->items.begin(), e.kept->items.end());
@@ -2692,9 +2696,17 @@ void ViewportWidget::drawObjects(LineBatch& lines) const
         return ON_Curve::Cast(g) || ON_InstanceRef::Cast(g) || ON_Annotation::Cast(g) || ON_Hatch::Cast(g) || ON_Point::Cast(g) ||
                ON_TextDot::Cast(g);
     };
+    // 2026-12-30: where a wireframe view's lines go that do not go by depth (GlWireRenderer::Item::order).
+    auto order = [&](const dn::Object& o, bool sel, size_t from) {
+        const int at = sel ? 2 : o.drawOrder < 0 ? -1 : o.drawOrder > 0 ? 1 : 0;
+        if (m_wireOut && at)
+            for (size_t i = from; i < m_wireOut->size(); ++i) (*m_wireOut)[i].order = at;
+    };
     auto draw = [&](const dn::Object& o, bool sel) {
         if (!keepable) {
+            const size_t from = m_wireOut ? m_wireOut->size() : 0;
             drawObject(lines, o, sel, nullptr);
+            order(o, sel, from);
             return;
         }
         ObjectsFrameEntry e;
@@ -2726,6 +2738,7 @@ void ViewportWidget::drawObjects(LineBatch& lines) const
         const unsigned screen = m_screenDraws;
         const int outline = m_outlineOnlyMeshes;
         drawObject(lines, o, sel, nullptr);
+        order(o, sel, from);
         kept.made = true;
         kept.key = key;
         kept.again = m_screenDraws != screen || !keptKind(o);
@@ -2748,7 +2761,11 @@ void ViewportWidget::drawObjects(LineBatch& lines) const
             if (m_live.active && m_liveIds.count(o.id)) {
                 // Dragged by the gumball: drawn where it is going (selected); a copy leaves the original, unselected.
                 if (pass == 0 && m_live.copy) drawObject(lines, o, false, nullptr);
-                if (pass == 1) drawObject(lines, o, true, &m_live.xf);
+                if (pass == 1) {
+                    const size_t from = m_wireOut ? m_wireOut->size() : 0;
+                    drawObject(lines, o, true, &m_live.xf);
+                    order(o, true, from);
+                }
                 continue;
             }
             if (sel != (pass == 1)) continue;
@@ -4090,9 +4107,32 @@ void ViewportWidget::paintScene()
             d.orthoShift = m_depth ? 2e-3f : 0.f;
         }
         if (m_depth) d.hide = m_lineHide;  // card 77M
-        if (d.hide.places) glDisable(GL_DEPTH_TEST);
-        m_wires->draw(wires, clipMatrix(true), width(), height(), d);
-        if (d.hide.places) glEnable(GL_DEPTH_TEST);
+        if (!m_depth) {
+            // 2026-12-30 (a user's report: an arch's ribs gone in the Top view's Wireframe, there in Shaded): a wireframe view's
+            // lines hide each other by depth too, so dense lines further away, drawn later, no longer cover those in front.
+            // Lines in one plane stay in draw order; what was sent back or brought to the front, and what is selected,
+            // stays under or over the rest (docs/commands/draw_order.md).
+            const auto mid = std::stable_partition(wires.begin(), wires.end(), [](const GlWireRenderer::Item& i) { return i.order < 0; });
+            const auto top = std::stable_partition(mid, wires.end(), [](const GlWireRenderer::Item& i) { return i.order == 0; });
+            std::vector<GlWireRenderer::Item> over(std::make_move_iterator(top), std::make_move_iterator(wires.end()));
+            std::vector<GlWireRenderer::Item> between(std::make_move_iterator(mid), std::make_move_iterator(top));
+            wires.erase(mid, wires.end());
+            if (!wires.empty()) m_wires->draw(wires, clipMatrix(true), width(), height(), d);
+            if (!between.empty()) {
+                GlWireRenderer::Depth by = d;
+                by.on = true;
+                glClear(GL_DEPTH_BUFFER_BIT);  // pictures are under the lines, not among them
+                glEnable(GL_DEPTH_TEST);
+                glDepthFunc(GL_LEQUAL);
+                m_wires->draw(between, clipMatrix(true), width(), height(), by);
+                glDisable(GL_DEPTH_TEST);
+            }
+            if (!over.empty()) m_wires->draw(over, clipMatrix(true), width(), height(), d);
+        } else {
+            if (d.hide.places) glDisable(GL_DEPTH_TEST);
+            m_wires->draw(wires, clipMatrix(true), width(), height(), d);
+            if (d.hide.places) glEnable(GL_DEPTH_TEST);
+        }
         if (m_depth && facesShown() && !facesHide()) {
             // X-Ray and Ghosted: the lines behind faces too, fainter.
             glDepthFunc(GL_GREATER);

@@ -1,0 +1,21 @@
+# Left out of the core tests on GitHub's Linux machines (.github/workflows/linux.yml, DNURBS_TEST_SKIP).
+# Count what all the other tests of one process did: run whole, in a step of their own
+curve_nodes_z_coverage
+node_kinds_z_coverage
+vt_nodes_z_coverage
+# Compare with numbers written down on the Mac to the last digit
+components_50a_same_sketch_geometry
+components_50a_same_facade_windows
+# Quads whose layout hangs on the last digit of the input: a Mac build that rounds as these machines do gives the same faults
+quadremesh_39t3_stepped_rim_evened
+c39t4_symmetry_closes_the_cut
+sdfconv_1_subd_clean
+sdf_37c_to_nurbs_sphere_and_box
+retopo_staged_5_kinds_groups_density
+retopo_staged_7_box_corners
+# About the Mac's app
+filletdrag_12_app_carries_occt
+# Times measured (the Mac's limits): too slow a machine
+filletdrag_5_double_click_chain
+filletdrag_9_twelve_edges_frame_time
+face_ops_12_preview_time

@@ -450,8 +450,8 @@ std::array<Loop, 4> sideHubDiamond(Cage& c, double hs, double hz, double z, doub
         // A half-hub: from the side (its port) in to depth 2 hs.
         const ON_3dPoint centre = sidePoint(s, 0.5, z, hs);
         const double turn = std::atan2(sideIn(s).y, sideIn(s).x);  // its +x face looks into the box
-        std::initializer_list<int> open = innerOpen ? std::initializer_list<int>{0, 1, 2, 3} : std::initializer_list<int>{1, 2, 3};
-        hubs[size_t(s)] = c.hub(centre, hs, hs, hz, open, turn);
+        // (Two calls: a list kept in a variable points at numbers already gone. Found by the Linux tests, 2026-12-31.)
+        hubs[size_t(s)] = innerOpen ? c.hub(centre, hs, hs, hz, {0, 1, 2, 3}, turn) : c.hub(centre, hs, hs, hz, {1, 2, 3}, turn);
         inner[size_t(s)] = hubs[size_t(s)][0];
         // Its outer face (towards the side) is the port: left open; its points lie on the side.
     }

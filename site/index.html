@@ -47,7 +47,7 @@
         <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12 L12 6 M7 6 H12 V11"/></svg>
       </a>
     </div>
-    <p class="sys">macOS 26 or later (Apple silicon) · Windows 10 or 11 (64-bit) · MPL-2.0</p>
+    <p class="sys">macOS 26 or later (Apple silicon) · Windows 10 or 11 (64-bit) · Linux (64-bit, Ubuntu 24.04 or as recent) · MPL-2.0</p>
   </div>
 </div>
 
@@ -201,7 +201,7 @@
         <li>Exchange with other programs has gaps: STEP and IGES carry no meshes, and a SubD goes out as NURBS surfaces; a few kinds of IFC shapes can't be read; USD comes in without animation, cameras or lights; FBX is not supported.</li>
         <li>A single reference image lacks information, so modelling from one image can't be exact. An AI can compare its work with a reference model and correct it over several rounds; from one picture, aim for likeness first, then accuracy.</li>
         <li>A few commands have been tried only in part: Print to PDF only, ImportOSM from a local file only, and the writing in ExportLinkedBlocks by a unit test only.</li>
-        <li>macOS 26 or later (Apple silicon), and Windows 10 or 11 (64-bit, graphics with OpenGL 4.1; the environment scenes need a Direct3D 12 graphics card). The Windows version is new: it is not signed yet and does not look for updates itself.</li>
+        <li>macOS 26 or later (Apple silicon), and Windows 10 or 11 (64-bit, graphics with OpenGL 4.1; the environment scenes need a Direct3D 12 graphics card). New in 0.6.1: Linux (64-bit, Ubuntu 24.04 or another distribution as recent), so far without the render window. The Windows and Linux versions are not signed and do not look for updates themselves.</li>
       </ul>
     </div>
   </div>
@@ -253,6 +253,14 @@
         <a class="btn" href="https://github.com/sophicfire/sophicfire/releases/latest">
           <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
           Latest release (.exe / .zip)
+        </a>
+      </div>
+      <div class="card">
+        <h3>Linux</h3>
+        <p>64-bit (x86-64), Ubuntu 24.04 or another distribution as recent, graphics with OpenGL 4.1. Unpack the <code>.tar.xz</code> anywhere and start <code>Sophicfire</code> in it; <code>add-to-menu.sh</code> puts it in the applications menu. The render window is not in the Linux version yet.</p>
+        <a class="btn" href="https://github.com/sophicfire/sophicfire/releases/latest">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
+          Latest release (.tar.xz)
         </a>
       </div>
     </div>

@@ -1931,7 +1931,8 @@ ON_Mesh closedMesh(const ON_Brep& b, const MeshSettings& set, int* unrecovered, 
                         advanceA = norm(L[sa[i + 1]].uv).DistanceTo(norm(ringUV(sb[j]))) < norm(L[sa[i]].uv).DistanceTo(norm(ringUV(sb[j + 1])));
                     const int gj = gvert(ring[sb[j]].first, ring[sb[j]].second);
                     if (advanceA) {
-                        tri(bvert(&L[sa[i]]), bvert(&L[sa[i + 1]]), gj);
+                        const int from = bvert(&L[sa[i]]), to = bvert(&L[sa[i + 1]]);  // points made in this order on every system
+                        tri(from, to, gj);
                         ++i;
                     } else {
                         tri(bvert(&L[sa[i]]), gvert(ring[sb[j + 1]].first, ring[sb[j + 1]].second), gj);

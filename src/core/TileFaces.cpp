@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
 // TileFaces: cages, cells, the morph, the tiling and the tile library (TileFaces.h; docs/commands/subd_nodes_tiles.md).
+#include "core/SupportFolder.h"
 #include "core/TileFaces.h"
 
 #include <algorithm>
@@ -921,9 +922,8 @@ std::string settingsTilesFolder()
 {
     namespace fs = std::filesystem;
     if (const char* s = std::getenv("DNURBS_SETTINGS_DIR"); s && *s) return (fs::path(s) / "tiles").string();
-    if (const char* h = std::getenv("HOME"); h && *h)
-        return (fs::path(h) / "Library" / "Application Support" / "Sophicfire" / "tiles").string();
-    return {};
+    const std::string support = supportFolder();
+    return support.empty() ? std::string() : (fs::path(support) / "Sophicfire" / "tiles").string();
 }
 
 std::mutex& folderMutex()

@@ -21,6 +21,15 @@ public:
         setExpanding(false);
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
+    // The least room beside a name: kLeastRoom, or more where the style would cut the name.
+    int leastRoom() const
+    {
+#ifdef Q_OS_MACOS
+        return kLeastRoom;
+#else
+        return std::max(kLeastRoom, style()->pixelMetric(QStyle::PM_TabBarTabHSpace, nullptr, this) + 4);  // the styles of Windows and Linux keep this much of a tab from its name, and cut the name
+#endif
+    }
     QSize minimumSizeHint() const override { return {200, QTabBar::minimumSizeHint().height()}; }
 
 protected:
@@ -33,11 +42,7 @@ protected:
             names += nameWidth(i);
         }
         if (all <= width() || count() == 0) return own;
-        int least = kLeastRoom;
-#ifdef Q_OS_WIN
-        least = style()->pixelMetric(QStyle::PM_TabBarTabHSpace, nullptr, this) + 4;  // Windows' styles keep this much of a tab from its name, and cut the name
-#endif
-        const int room = std::max(least, (width() - names) / count());
+        const int room = std::max(leastRoom(), (width() - names) / count());
         return {std::min(own.width(), nameWidth(index) + room), own.height()};
     }
     QSize minimumTabSizeHint(int index) const override { return tabSizeHint(index); }

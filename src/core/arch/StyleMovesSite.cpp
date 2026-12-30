@@ -498,7 +498,8 @@ Did postField(const MoveContext& c, Work& w, std::vector<std::string>& notes)
             for (int r = 0; r < rows; ++r)
                 for (int k = 0; k < cols; ++k) {
                     const double a = cols > 1 ? -hu + 2 * hu * k / (cols - 1) : 0, v = rows > 1 ? -hv + 2 * hv * r / (rows - 1) : 0;
-                    Pt p = bx.c + bx.u * (a + jitter * J(rng)) + g.v * (v + jitter * J(rng));
+                    const double pu = a + jitter * J(rng), pv = v + jitter * J(rng);  // in this order on every system
+                    Pt p = bx.c + bx.u * pu + g.v * pv;
                     if (!insidePlan(s.plan, p)) continue;
                     bool inCore = false;
                     for (const ON_BoundingBox& cb : cores)
@@ -530,7 +531,10 @@ Did postField(const MoveContext& c, Work& w, std::vector<std::string>& notes)
     const Pt o = s.mid + s.n * (gap + jitter) + s.t * (off - wide / 2);
     auto* b = ON_Brep::New();
     for (int r = 0; r < rows; ++r)
-        for (int k = 0; k < cols; ++k) post(*b, o + s.t * (k * sp + jitter * J(rng)) + s.n * (r * sp + jitter * J(rng)), g.z0, g.z0 + height);
+        for (int k = 0; k < cols; ++k) {
+            const double along = k * sp + jitter * J(rng), out = r * sp + jitter * J(rng);  // in this order on every system
+            post(*b, o + s.t * along + s.n * out, g.z0, g.z0 + height);
+        }
     add(w, bld::Part::Site, 0, "site_post", b);
     w.site.push_back({"posts", o + s.t * (wide / 2) + s.n * (deep / 2), s.n, 0, wide / 2, deep / 2, g.z0});
     refreshGround(w, false, g.margin / m);

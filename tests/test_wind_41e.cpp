@@ -129,7 +129,7 @@ struct LongRuns {
     LongRuns()
     {
         RunLimits l = old;
-        l.seconds = 290;
+        l.seconds = 1200;  // the cloud's machines have two processors for it
         setRunLimits(l);
     }
     ~LongRuns() { setRunLimits(old); }

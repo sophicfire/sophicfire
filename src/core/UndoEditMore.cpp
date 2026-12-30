@@ -366,7 +366,10 @@ bool saveGeometryOnly(const Document& doc, const std::string& path, std::string*
     out.setHatchPatterns(doc.hatchPatterns());
     out.setDimStyles(doc.dimStyles());
     out.setBlocks(doc.blocks());
-    for (const Object& o : doc.objects()) out.restore(o);
+    for (Object o : doc.objects()) {
+        o.fileLook.reset();  // the geometry only: no materials
+        out.restore(o);
+    }
     return write3dm(out, path, error);
 }
 

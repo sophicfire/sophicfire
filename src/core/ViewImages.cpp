@@ -547,7 +547,9 @@ MeshRepairReport meshRepairReport(const ON_Mesh& mesh)
         return a;
     };
     const ON_BoundingBox box = mesh.BoundingBox();
-    const double tiny = std::max(1e-24, 1e-14 * box.Diagonal().LengthSquared());
+    // 2026-12-30 (a user's report): a length against a length. It was the square of an area against the square of a length,
+    // so small sound faces were said to have no area in centimetres and not in millimetres.
+    r.degenerateHeight = 1e-7 * box.Diagonal().Length();
     for (int f = 0; f < r.faces; ++f) {
         const ON_MeshFace& face = mesh.m_F[f];
         const int count = face.IsTriangle() ? 3 : 4;
@@ -557,8 +559,12 @@ MeshRepairReport meshRepairReport(const ON_Mesh& mesh)
         std::sort(sorted.begin(), sorted.end());
         const bool repeats = std::adjacent_find(sorted.begin(), sorted.end()) != sorted.end();
         const ON_3dPoint a = mesh.Vertex(face.vi[0]), b = mesh.Vertex(face.vi[1]), c = mesh.Vertex(face.vi[2]), d = mesh.Vertex(face.vi[count - 1]);
-        const double area2 = ON_CrossProduct(c - a, count == 4 ? d - b : b - a).LengthSquared();
-        if (repeats || !(area2 > tiny)) ++r.degenerateFaces;
+        const double area2 = ON_CrossProduct(c - a, count == 4 ? d - b : b - a).Length();
+        const double longest = std::max({a.DistanceTo(b), b.DistanceTo(c), c.DistanceTo(d), d.DistanceTo(a)});
+        if (repeats || !(area2 > r.degenerateHeight * longest)) {
+            if (!r.degenerateFaces++) r.firstDegenerate = a;
+            if (r.degenerateList.size() < 100) r.degenerateList.push_back(f);
+        }
         else if (!seen.insert(sorted).second) ++r.duplicateFaces;
         for (size_t k = 1; k < tv.size(); ++k) parent[size_t(root(tv[k]))] = root(tv[0]);
     }

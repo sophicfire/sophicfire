@@ -223,7 +223,7 @@ std::vector<NodeKind> pointKinds()
             const std::string mask = words(a.in[1]);
             if (mask.empty() || mask.size() > 3 || mask.find_first_not_of("xyzXYZ") != std::string::npos)
                 return error = tr("Mask is one to three of x, y and z (such as xyz or xy)."), false;
-            const Data& n = a.in[0];
+            const Data n = withoutEmpty(a, 0, "Numbers");
             const size_t m = mask.size();
             for (size_t i = 0; i + m <= n.size(); i += m) {
                 double c[3] = {0, 0, 0};

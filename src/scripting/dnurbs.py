@@ -16,6 +16,7 @@ DNURBS_CONTROL_SOCKET set. Standard library only. What a script can do is what t
 import json
 import os
 import socket
+import sys
 import time
 
 __all__ = ["DnurbsError", "request", "command", "state", "scene", "history", "escape"]
@@ -28,8 +29,13 @@ class DnurbsError(RuntimeError):
 def _socket_path():
     path = os.environ.get("DNURBS_CONTROL_SOCKET")
     if not path:
-        path = "Sophicfire-control-" + os.environ.get("USERNAME", "") if os.name == "nt" else os.path.expanduser(
-            "~/Library/Application Support/Sophicfire/control.sock")
+        if os.name == "nt":
+            path = "Sophicfire-control-" + os.environ.get("USERNAME", "")
+        elif sys.platform == "darwin":
+            path = os.path.expanduser("~/Library/Application Support/Sophicfire/control.sock")
+        else:
+            data = os.environ.get("XDG_DATA_HOME", "")
+            path = os.path.join(data if data.startswith("/") else os.path.expanduser("~/.local/share"), "Sophicfire/control.sock")
     return path
 
 

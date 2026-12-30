@@ -22,6 +22,7 @@
 #include "core/Storyboard.h"  // card 39X4
 #include "core/TraceryDoc.h"  // card 47A
 #include "core/arch/ComponentType.h"  // card 50A
+#include "core/FileLook.h"  // 2026-12-30: materials and images of files from elsewhere
 #include "core/Provenance.h"  // card PROV: the writer stamp
 
 #include <algorithm>
@@ -142,6 +143,7 @@ bool write3dm(const Document& doc, const std::string& pathUtf8, std::string* err
         const std::string v = documentTextValue(doc, k, &found);
         if (found && !v.empty()) model.SetDocumentUserString(wide(k), wide(v));
     }
+    const FileLookWriter looks(doc, model);  // the materials, images and render settings the file came with
     writeDocSettings(doc, model);  // card document_settings: tolerances, display mesh, location ...
 
     // The four viewports (docs/commands/clipping_planes.md), when a clipping plane names them: their views under their ids,
@@ -219,6 +221,7 @@ bool write3dm(const Document& doc, const std::string& pathUtf8, std::string* err
             // Print width and colour (docs/commands/files_print.md): Rhino's plot weight (0 default, -1 no print) and colour.
             edit->SetPlotWeight(l.printWidth);
             if (l.printColor != ON_Color::UnsetColor) edit->SetPlotColor(l.printColor);
+            if (const int m = looks.index(l.material); m >= 0) edit->SetRenderMaterialIndex(m);
         }
     }
     // Layers hidden in a detail only (docs/commands/layouts_details.md): off in that detail's viewport, as Rhino keeps it.
@@ -311,6 +314,7 @@ bool write3dm(const Document& doc, const std::string& pathUtf8, std::string* err
                 attrs.SetLinetypeSource(ON::object_linetype_source::linetype_from_object);
                 attrs.m_linetype_index = lt;
             }
+            looks.toAttributes(m.object.fileLook.get(), attrs);
             attrs.SetMode(ON::object_mode::idef_object);
             // Card 75F (F01): a member hidden (a DXF entity marked invisible) stays hidden: the attributes' visible flag
             // (the mode says it is a definition's object, so it cannot say hidden too).
@@ -350,6 +354,7 @@ bool write3dm(const Document& doc, const std::string& pathUtf8, std::string* err
             attrs.SetLinetypeSource(ON::object_linetype_source::linetype_from_object);
             attrs.m_linetype_index = lt;
         }
+        looks.toAttributes(o.fileLook.get(), attrs);
         if (o.hidden) attrs.SetMode(ON::object_mode::hidden_object);
         else if (o.locked) attrs.SetMode(ON::object_mode::locked_object);
         attrs.m_display_order = o.drawOrder;
@@ -510,6 +515,7 @@ bool loadModel(Document& doc, ONX_Model& model, const std::string& pathUtf8, int
         layers.push_back({utf8(l->Name()), l->Color(), l->PersistentVisibility(), l->PersistentLocking()});
         layers.back().printWidth = l->PlotWeight();  // print width and colour (docs/commands/files_print.md)
         if (l->PlotColor() != ON_Color::UnsetColor && l->PlotColor() != l->Color()) layers.back().printColor = l->PlotColor();
+        layers.back().material = fileMaterialId(model, l->RenderMaterialIndex());
         layerLinetypes.push_back(l->LinetypeIndex());
     }
     // Sublayers (docs/commands/layers_panel.md): the layer each sits in.
@@ -539,6 +545,11 @@ bool loadModel(Document& doc, ONX_Model& model, const std::string& pathUtf8, int
     for (size_t i = 0; i < layers.size(); ++i)
         if (auto m = linetypeMap.find(layerLinetypes[i]); m != linetypeMap.end()) layers[i].linetype = m->second;
     doc.reset(std::move(layers), current);
+    doc.setFileAssets(readFileAssets(model));
+    auto lookOf = [&](const ON_3dmObjectAttributes& a, int layer) {
+        const bool byLayer = layer >= 0 && layer < int(doc.layers().size()) && ON_UuidIsNotNil(doc.layers()[size_t(layer)].material);
+        return lookFromAttributes(model, a, byLayer, doc.fileAssets());
+    };
     {
         ON_wString states;
         if (model.GetDocumentUserString(wide(kLayerStatesKey), states)) doc.layerStates() = decodeLayerStates(utf8(states));
@@ -732,6 +743,7 @@ bool loadModel(Document& doc, ONX_Model& model, const std::string& pathUtf8, int
                 const ON_Plane frame = a->ObjectFrame(ON_COMPONENT_INDEX());
                 if (frame.IsValid()) m.object.frame = frame;
                 m.object.name = utf8(a->Name());
+                m.object.fileLook = lookOf(*a, m.object.layer);
                 m.object.hidden = !a->IsVisible();  // card 75F (F01)
                 m.colorByParent = a->ColorSource() == ON::object_color_source::color_from_parent;
                 if (a->ColorSource() == ON::object_color_source::color_from_object) m.object.color = a->m_color;
@@ -807,6 +819,8 @@ bool loadModel(Document& doc, ONX_Model& model, const std::string& pathUtf8, int
             doc.setGroups(id, gs);
         }
         if (a) doc.setObjectUuid(id, a->m_uuid);
+        if (a)
+            if (auto look = lookOf(*a, it == layerMap.end() ? 0 : it->second)) doc.setObjectFileLook(id, look);
         if (a && !a->Name().IsEmpty()) doc.setObjectName(id, utf8(a->Name()));
         if (a && a->ColorSource() == ON::object_color_source::color_from_object) doc.setObjectColor(id, a->m_color);
         if (a && a->LinetypeSource() == ON::object_linetype_source::linetype_from_object)

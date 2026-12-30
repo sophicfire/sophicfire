@@ -144,7 +144,7 @@ td.us { font-weight: 600; }
 
 /* Download */
 
-.dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px; }
 .dl .card p { color: var(--muted); font-size: 15.5px; }
 .dl .card .btn { margin-top: 6px; }
 .pdfs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }

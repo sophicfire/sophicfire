@@ -411,7 +411,8 @@ std::vector<std::array<ON_2dPoint, 2>> substrate(const std::vector<ON_2dPoint>& 
         if (int(cracks.size()) < seeds) {
             start = ON_2dPoint{lo.x + unit(rng) * (hi.x - lo.x), lo.y + unit(rng) * (hi.y - lo.y)};
             if (!insidePolygon(border, start)) continue;
-            ang = pick() + (unit(rng) * 2 - 1) * deviationDegrees;
+            ang = pick();  // one random number a line: which part of a sum is worked out first differs between systems
+            ang += (unit(rng) * 2 - 1) * deviationDegrees;
         } else {
             parent = int(unit(rng) * double(cracks.size())) % int(cracks.size());
             const auto& c = cracks[size_t(parent)];
@@ -419,7 +420,9 @@ std::vector<std::array<ON_2dPoint, 2>> substrate(const std::vector<ON_2dPoint>& 
             start = c[0] + s * (c[1] - c[0]);
             const ON_2dVector dir = c[1] - c[0];
             const double base = std::atan2(dir.y, dir.x) * 180 / ON_PI;
-            ang = base + (unit(rng) < 0.5 ? 1 : -1) * pick() + (unit(rng) * 2 - 1) * deviationDegrees;
+            const double side = unit(rng) < 0.5 ? 1 : -1;
+            ang = base + side * pick();
+            ang += (unit(rng) * 2 - 1) * deviationDegrees;
         }
         const double a = ang * ON_PI / 180;
         const ON_2dVector d(std::cos(a), std::sin(a));

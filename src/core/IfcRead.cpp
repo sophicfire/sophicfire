@@ -850,7 +850,9 @@ struct Model {
             const auto& outer = poly.loops[0];
             if (outer.size() < 3) continue;
             if (poly.loops.size() == 1 && outer.size() <= 4) {
-                w.face(w.add(outer[0]), w.add(outer[1]), w.add(outer[2]), outer.size() == 4 ? w.add(outer[3]) : -1);
+                // (the points made in the face's order on every system)
+                const int a = w.add(outer[0]), b = w.add(outer[1]), c = w.add(outer[2]);
+                w.face(a, b, c, outer.size() == 4 ? w.add(outer[3]) : -1);
                 continue;
             }
             if (poly.loops.size() > 1) {  // holes: through the flat face's own mesh
@@ -858,9 +860,10 @@ struct Model {
                     MeshSettings s;
                     s.maxDeviation = tol;
                     const DisplayMesh dm = meshBrep(*face, s);
-                    for (const auto& q : dm.faces)
-                        w.face(w.add(dm.vertices[size_t(q[0])]), w.add(dm.vertices[size_t(q[1])]), w.add(dm.vertices[size_t(q[2])]),
-                               q[3] == q[2] ? -1 : w.add(dm.vertices[size_t(q[3])]));
+                    for (const auto& q : dm.faces) {
+                        const int a = w.add(dm.vertices[size_t(q[0])]), b = w.add(dm.vertices[size_t(q[1])]), c = w.add(dm.vertices[size_t(q[2])]);
+                        w.face(a, b, c, q[3] == q[2] ? -1 : w.add(dm.vertices[size_t(q[3])]));
+                    }
                     continue;
                 }
             }
@@ -873,7 +876,10 @@ struct Model {
                 plane.ClosestPointTo(p, &s, &t);
                 flat.emplace_back(s, t);
             }
-            for (const auto& t : triangles(flat)) w.face(w.add(outer[size_t(t[0])]), w.add(outer[size_t(t[1])]), w.add(outer[size_t(t[2])]));
+            for (const auto& t : triangles(flat)) {
+                const int a = w.add(outer[size_t(t[0])]), b = w.add(outer[size_t(t[1])]), c = w.add(outer[size_t(t[2])]);
+                w.face(a, b, c);
+            }
         }
         if (mesh->m_F.Count() == 0) return nullptr;
         finish(*mesh);

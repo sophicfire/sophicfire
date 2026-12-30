@@ -342,7 +342,7 @@ std::vector<NodeKind> makeSetsKinds()
         for (const char* n : {"A", "B", "C", "D"}) k.inputs.push_back(maybe(whole(n, Type::Any)));
         k.outputs = {out("Result", Type::Any)};
         k.run = [](RunArgs& a, std::string& error) {
-            const Data& p = a.in[0];
+            const Data p = withoutEmpty(a, 0, "Pattern");
             size_t n = p.size();
             for (size_t s = 1; s < a.in.size(); ++s) n = std::max(n, a.in[s].size());
             if (p.empty()) return true;
@@ -364,7 +364,7 @@ std::vector<NodeKind> makeSetsKinds()
         k.inputs = {whole("List", Type::Any), whole("Pattern", Type::Integer, {Value::integer(0), Value::integer(1)})};
         k.outputs = {out("Output 0", Type::Any), out("Output 1", Type::Any), out("Output 2", Type::Any), out("Output 3", Type::Any)};
         k.run = [](RunArgs& a, std::string& error) {
-            const Data& p = a.in[1];
+            const Data p = withoutEmpty(a, 1, "Pattern");
             if (p.empty()) return true;
             for (size_t i = 0; i < a.in[0].size(); ++i) {
                 const long long s = *p[i % p.size()].asInteger();
@@ -551,7 +551,7 @@ std::vector<NodeKind> makeSetsKinds()
         k.inputs = {whole("Data", Type::Any), whole("Stack", Type::Integer, integer(2))};
         k.outputs = {out("Data", Type::Any)};
         k.run = [](RunArgs& a, std::string& error) {
-            const Data& s = a.in[1];
+            const Data s = withoutEmpty(a, 1, "Stack");  // an empty one crashed (found by the Linux tests)
             if (s.empty()) return true;
             for (size_t i = 0; i < a.in[0].size(); ++i) {
                 const long long n = *s[i % s.size()].asInteger();

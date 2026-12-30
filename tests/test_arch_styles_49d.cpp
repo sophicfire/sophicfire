@@ -286,6 +286,13 @@ TEST(arch_styles_49d_modern_components)
     {
         const bld::Building B = styledMass("deconstructivism", slab);
         CHECK(count(B, bld::Part::Frame, "metal", 1) > 0);
+        if (count(B, bld::Part::Frame, "metal", 1) == 0 || std::getenv("DN49D_SAY")) {
+            std::map<std::string, int> have;
+            for (const auto& p : B.pieces)
+                ++have["storey " + std::to_string(p.storey) + " " + bld::partName(p.part) + " " + p.kind + (p.brep && p.brep->m_F.Count() ? "" : " (nothing)")];
+            for (const auto& [what, n] : have) std::printf("    %s: %d\n", what.c_str(), n);
+            for (const auto& w : B.warnings) std::printf("    warning %s\n", w.c_str());
+        }
     }
     // a style without modern components is as before: neutral has no ledges, trusses or screens
     {

@@ -43,7 +43,7 @@
 #include "core/nodes/ModelRefs.h"  // card 46D
 #include "core/nodes/NodeKinds.h"
 #include "testing.h"
-#ifdef __APPLE__
+#if defined(__APPLE__) || defined(__linux__)
 #include <mach-o/dyld.h>
 #endif
 #ifdef DNURBS_GUIDES_WITH_OCCT
@@ -606,7 +606,7 @@ TEST(command_guides_2_examples_run)
     // rely on: they run in a fresh copy of this program instead (in dnurbs_occt_tests this test runs last).
     if (!std::getenv("DNURBS_GUIDES_CHILD")) {
         std::string exe;
-#ifdef __APPLE__
+#if defined(__APPLE__) || defined(__linux__)
         char path[4096];
         uint32_t size = sizeof(path);
         if (_NSGetExecutablePath(path, &size) == 0) exe = path;
@@ -778,7 +778,7 @@ TEST(modeling_guide_2_examples_run)
     // As command_guides_2: in a fresh copy of this program (the examples change options commands remember).
     if (!std::getenv("DNURBS_GUIDES_CHILD")) {
         std::string exe;
-#ifdef __APPLE__
+#if defined(__APPLE__) || defined(__linux__)
         char path[4096];
         uint32_t size = sizeof(path);
         if (_NSGetExecutablePath(path, &size) == 0) exe = path;

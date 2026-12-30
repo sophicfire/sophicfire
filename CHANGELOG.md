@@ -7,6 +7,34 @@ Each stable release of Sophicfire has a section here, in Chinese and English; th
 `tools/release/notes.py` (`docs/commands/release.md`). Semantic versioning: fixes raise the third number, new features
 the second, changes that break files or plug-ins the first.
 
+## 0.6.1 - 2026-12-31
+
+### 中文
+
+- **Linux 版：** 第一次有 Linux 版：64 位，Ubuntu 24.04 或同样新的发行版。解开 `.tar.xz`，运行里面的 `Sophicfire`；建模、节点、AI 控制和文件格式都和别的系统一样，暂时没有渲染窗口，也不会自己检查更新。
+- **材质和贴图：** 打开带材质的 `.3dm` 再保存，材质、内嵌的图片和贴图位置都留着，复制、粘贴、导入也跟着物体走；以前一存就没了。这些材质只是保留，在 Sophicfire 里还看不到。
+- **线框视图：** 俯视等视图的线框里，下面的线不再盖住上面的线；以前桥面的线会把拱肋挡掉大半。用绘制顺序命令排过的，仍按排好的来。
+- **打开文件：** 打开后，各个视图直接显示整个模型；以前模型离原点远或很大时，正交视图可能只看到网格。
+- **零面积面：** `printable` 检查和 `MeshRepair` 判断零面积面，换单位结果也一样；以前同一个网格，厘米报 11 个，毫米一个没有。真有的话，会说是哪几个面、在哪里、按多小算。
+- **大模型不再卡住：** 保存、自动保存和 AI 的检查改在后台做，所有窗口照常响应；以前一个 37 万面的网格，保存停约 4 秒，检查停近半分钟。保存超过半秒时，本窗口会显示“正在保存”。
+- **自动保存：** 新的一份写完整了才替换上一份，写到一半出错也不会丢掉上一份。
+- **壁厚：** 壁厚分析和检查快了好几倍，读数不变。
+- **随机形体：** 同一个种子在 Mac、Windows、Linux 上建出同一个结果；以前斜板交叉的建筑、散布的天窗和立柱、裂纹等，换个系统可能不一样。
+- **节点：** Stack Data、Sift Pattern、Pick and Choose、Numbers to Points、Pipe Variable 的输入里有空项时不再崩溃，空项略过并提示。
+
+### English
+
+- **Linux:** the first Linux version: 64-bit, Ubuntu 24.04 or another distribution as recent. Unpack the `.tar.xz` and start `Sophicfire` in it. Modeling, nodes, AI control and file formats are the same as on the other systems; there is no render window yet, and it does not look for updates itself.
+- **Materials and textures:** opening a `.3dm` with materials and saving it keeps the materials, the embedded images and where the textures lie, and they go along when objects are copied, pasted or imported; saving used to drop them. They are kept only: Sophicfire does not show them yet.
+- **Wireframe:** in Top and the other views, lines underneath no longer cover the lines above them; a bridge's deck used to hide most of its arch ribs. Where the draw order commands were used, their order still holds.
+- **Opening a file:** every view shows the whole model at once; with a model far from the origin, or a large one, the parallel views could show nothing but the grid.
+- **Faces with no area:** the `printable` check and `MeshRepair` find the same ones in every unit; the same mesh used to have 11 in centimetres and none in millimetres. When there are some, the check says which faces, where, and how small counts.
+- **Large models no longer freeze the windows:** saving, autosaving and an AI client's checks work in the background and every window goes on answering; with a mesh of 370,000 faces, saving used to stop them for about 4 seconds and a check for nearly half a minute. When saving takes more than half a second, its window says so.
+- **Autosave:** a new autosave replaces the last one only when it is written whole, so one that fails half way loses nothing.
+- **Wall thickness:** the analysis and the checks are several times faster, with the same readings.
+- **Random forms:** the same seed makes the same result on the Mac, Windows and Linux; buildings of crossing blades, scattered skylights and posts, cracks and the like could differ from one system to another.
+- **Nodes:** Stack Data, Sift Pattern, Pick and Choose, Numbers to Points and Pipe Variable no longer crash when an input holds an empty item; it is left out, with a warning.
+
 ## 0.6.0 - 2026-12-30
 
 ### 中文

@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
 #include "Document.h"
+#include "core/FileLook.h"
 #include "core/GenRecord.h"
 #include "core/Balloon.h"
 
@@ -387,6 +388,7 @@ bool Document::replace(ObjectId id, const ON_Geometry& geometry, const ON_Xform*
     it->geometry.reset(geo);
     it->broken = !valid;
     if (xf) it->frame = transformedFrame(it->frame, *xf);
+    if (xf) it->fileLook = movedLook(it->fileLook, *xf);  // its texture mappings go with it
     const std::shared_ptr<const ModifierStack> stackBefore = it->modifiers;  // card 62B: for the other reference copies
     if (it->modifiers) {  // card 62A: a transform takes the stack along; the base edited goes to the base; else baked
         it->modifiers = stackAfterReplace(*it->modifiers, *geo, xf, m_absTol);
@@ -459,6 +461,7 @@ void Document::reset(std::vector<Layer> layers, int currentLayer)
     m_balloonLabSession.reset();
     m_balloonLabReturned = false;
     m_labHidden.clear();
+    m_fileAssets.reset();  // core/FileLook.h
     m_nodeGraph.clear();  // batch 21, nodes card
     m_guides.clear();  // batch 19, curve_guides_uv card
     m_callouts = CalloutSet();  // card 39I
@@ -1315,6 +1318,17 @@ bool Document::setObjectHyperlink(ObjectId id, const std::string& url, const std
     record(Change::Kind::Removed, *it);
     it->url = url;
     it->urlTag = tag;
+    record(Change::Kind::Added, *it);
+    notify();
+    return true;
+}
+
+bool Document::setObjectFileLook(ObjectId id, const std::shared_ptr<const FileLook>& look, const ON_Xform* xf)
+{
+    auto it = locate(id);
+    if (it == m_objects.end() || it->fileLook == look) return false;
+    record(Change::Kind::Removed, *it);
+    it->fileLook = xf ? movedLook(look, *xf) : look;
     record(Change::Kind::Added, *it);
     notify();
     return true;

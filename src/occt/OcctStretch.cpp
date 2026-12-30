@@ -219,6 +219,25 @@ bool childUse(pid_t pid, double& seconds, double& bytes)
     seconds = tick * double(t.pti_total_user + t.pti_total_system);
     bytes = double(ri.ri_phys_footprint);
     return true;
+#elif defined(__linux__)
+    char line[1024] = {};
+    std::FILE* f = std::fopen(("/proc/" + std::to_string(pid) + "/stat").c_str(), "r");
+    if (!f) return false;
+    const bool got = std::fgets(line, sizeof line, f) != nullptr;
+    std::fclose(f);
+    const char* p = got ? std::strrchr(line, ')') : nullptr;
+    unsigned long user = 0, sys = 0;
+    if (!p || std::sscanf(p + 1, " %*c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %lu %lu", &user, &sys) != 2) return false;
+    f = std::fopen(("/proc/" + std::to_string(pid) + "/smaps_rollup").c_str(), "r");
+    if (!f) return false;
+    double kb = -1;
+    while (kb < 0 && std::fgets(line, sizeof line, f))
+        if (std::sscanf(line, "Private_Dirty: %lf kB", &kb) != 1) kb = -1;
+    std::fclose(f);
+    if (kb < 0) return false;
+    seconds = double(user + sys) / double(sysconf(_SC_CLK_TCK));
+    bytes = kb * 1024;
+    return true;
 #else
     (void)pid, (void)seconds, (void)bytes;
     return false;

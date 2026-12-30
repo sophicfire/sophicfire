@@ -346,7 +346,9 @@ std::string applyTransform(Document& doc, const std::vector<ObjectId>& objects, 
             const int linetype = o->linetype;                      // (o may move when the copy is added)
             const std::string name = o->name;
             const ON_Color color = o->color;
+            const auto look = o->fileLook;
             if (ObjectId c = doc.add(*g, o->layer, &frame, o->broken)) {  // a broken one's copy is broken too: kept
+                doc.setObjectFileLook(c, look, &xf);
                 doc.copyAttributes(c, linetype, name, color);
                 copies.push_back(c);
                 made.push_back({id, c});

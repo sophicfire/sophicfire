@@ -421,7 +421,9 @@ size_t applyGumball(Document& doc, const ON_Xform& xf, bool copy)
             const int linetype = o->linetype;
             const std::string name = o->name;
             const ON_Color color = o->color;
+            const auto look = o->fileLook;
             if (ObjectId c = doc.add(*g, o->layer, &frame)) {
+                doc.setObjectFileLook(c, look, &xf);
                 doc.copyAttributes(c, linetype, name, color);
                 copies.push_back(c);
                 made.push_back({id, c});

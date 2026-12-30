@@ -16,8 +16,13 @@ no files and uses no network. The same version made `third_party/three/build-es2
   - the archive's sha512, as the npm registry gives it:
     `tQd/1efJuzPC6rCFwEvLtci/xNFcTZknmXs98FYDfGE4wP9ClFV98nyKrzJKVPMhdDnjzLhdUyMX4PsQAPjwIw==`
   - the program's sha256: `b868c8d988ffe76006c03c91f856312c312e42e2f3932a6bb56d7f4a1790c8b3`
-- other platforms (`darwin-x64`, `linux-x64`: the folder names `CodeTranspile.cpp` looks for) are not here
-  yet; without the program only ES2016 scripts run, and a newer one's error says so.
+- `linux-x64/esbuild`: not kept here; the Linux build (.github/workflows/linux.yml) takes it from
+  `https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.21.5.tgz` (`package/bin/esbuild`) and checks it
+  - the archive's sha512, as the npm registry gives it:
+    `1rYdTpyv03iycF1+BhzrzQJCdOuAOtaqHTWJZCWvijKD2N5Xu0TtVC8/+1faWqcP9iBCWOmjmhoH94dH82BxPQ==`
+  - the program's sha256: `b567f467fdac92c606717c86ea5cd1d6c30145c616776c0f2ff5429ad48586ba`
+- other platforms (`darwin-x64`): not here; without the program only ES2016 scripts run, and a newer one's error says so.
 
 The Mac app carries it in `Contents/Resources/esbuild/esbuild` (CMakeLists.txt); a release signs it with the app. The Windows
 package carries it in `esbuild/esbuild.exe` beside the program (tools/release/package_windows.py, which checks the sha256).
+The Linux one carries it in `esbuild/esbuild` (tools/release/package_linux.py, the same check).

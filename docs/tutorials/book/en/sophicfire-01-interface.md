@@ -81,8 +81,8 @@ Three keys do most of the steering:
 - [[Esc]] cancels the command that is running.
 - `Undo` ([[Cmd]]+[[Z]]) takes back the last command; `Redo` puts it back.
 
-::tip Keys on the Mac and on Windows
-This book gives the Mac's keys first and the Windows keys in brackets: Cmd (⌘) on the Mac is Ctrl on Windows, and Option (⌥) is Alt. Keys without brackets are the same on both, such as [[Shift]], [[Space]], [[Esc]] and [[Tab]]. [[Enter]] is marked return on some Mac keyboards. The pictures were taken on a Mac; the windows and menus on Windows are much the same.
+::tip Keys on the Mac, on Windows and on Linux
+This book gives the Mac's keys first and the Windows keys in brackets: Cmd (⌘) on the Mac is Ctrl on Windows, and Option (⌥) is Alt; on Linux the keys are the same as on Windows. Keys without brackets are the same everywhere, such as [[Shift]], [[Space]], [[Esc]] and [[Tab]]. [[Enter]] is marked return on some Mac keyboards. The pictures were taken on a Mac; the windows and menus on Windows and Linux are much the same.
 ::
 
 ## Changing what you just made

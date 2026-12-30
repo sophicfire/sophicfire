@@ -111,7 +111,7 @@ Sophicfire 从一开始就按这个要求设计。衡量每一项工作只问一
 - 和别的软件交换文件还有缺口：STEP 和 IGES 不带网格，SubD 写成 NURBS 曲面；IFC 里少数几种形状读不了；USD 不读动画、相机和灯光；还不支持 FBX。
 - 一张参考图本身就信息不全，AI 照一张图做不可能完全准。有参考模型时，AI 可以边比较边改，做上几轮；只有一张图时，先求像、再求准。
 - 有几个命令只试了一部分：打印只试了输出 PDF，导入 OSM 只读了本地文件，导出链接图块的写文件部分只有单元测试。
-- 支持 macOS 26 或更新（Apple 芯片），以及 64 位 Windows 10、11（显卡要支持 OpenGL 4.1；环境场景要支持 Direct3D 12 的显卡）。Windows 版还新：没有签名，也不会自己检查更新。
+- 支持 macOS 26 或更新（Apple 芯片），以及 64 位 Windows 10、11（显卡要支持 OpenGL 4.1；环境场景要支持 Direct3D 12 的显卡）。0.6.1 起有 Linux 版（64 位，Ubuntu 24.04 或同样新的发行版），暂时没有渲染窗口。Windows 版和 Linux 版没有签名，也不会自己检查更新。
 
 ## 为什么说它是“基础设施”
 
@@ -131,7 +131,7 @@ AI 怎么理解用户、怎么读参考图、怎么找资料，主要是 AI 自�
 
 ## 下载
 
-安装包在 [Releases](https://github.com/sophicfire/sophicfire/releases) 页面，Mac（macOS 26 或更新、Apple 芯片）：打开 `.dmg`，把 Sophicfire 拖进“应用程序”。Windows（64 位 Windows 10 或 11）：运行 `.exe` 安装，或者解开 `.zip` 直接打开 `Sophicfire.exe`；Windows 版还没有签名，第一次打开会弹出提示，点“更多信息”，再点“仍要运行”。接上 AI 客户端的方法见 [mcp.md](docs/mcp.md)。
+安装包在 [Releases](https://github.com/sophicfire/sophicfire/releases) 页面，Mac（macOS 26 或更新、Apple 芯片）：打开 `.dmg`，把 Sophicfire 拖进“应用程序”。Windows（64 位 Windows 10 或 11）：运行 `.exe` 安装，或者解开 `.zip` 直接打开 `Sophicfire.exe`；Windows 版还没有签名，第一次打开会弹出提示，点“更多信息”，再点“仍要运行”。Linux（64 位，Ubuntu 24.04 或同样新的发行版）：把 `.tar.xz` 解开放到任何地方，运行里面的 `Sophicfire`；运行 `add-to-menu.sh` 可以把它放进应用菜单。接上 AI 客户端的方法见 [mcp.md](docs/mcp.md)。
 
 ## 构建和运行
 

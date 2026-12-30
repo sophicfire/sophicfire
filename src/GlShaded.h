@@ -275,6 +275,9 @@ public:
         float fadeBelow = 0, fadeFloor = 0.2f;
         bool caps = true;
         float owner = 0;  // card 77M: as GlShadedRenderer::Item::owner (a curve: 0)
+        // 2026-12-30: a wireframe view: 0 by depth among the others; below or above 0: under or over them whatever the
+        // depth (sent to the back, brought to the front, selected).
+        int order = 0;
     };
     // How depth is lifted for lines lying on faces (as ViewportWidget::depthOf with m_lineLift).
     struct Depth {

@@ -103,6 +103,11 @@ struct MeshRepairReport {
     int nakedEdges = 0;         // edges with one face (holes, open borders)
     int nonManifoldEdges = 0;   // edges with three or more faces
     int degenerateFaces = 0;    // faces with no area or a vertex twice
+    // 2026-12-30: which (the first 100), where the first is, and what counts as no area: a height across the longest side
+    // of at most this, in model units (a ten-millionth of the mesh's size, so the same faces in every unit).
+    std::vector<int> degenerateList;
+    ON_3dPoint firstDegenerate = ON_3dPoint::UnsetPoint;
+    double degenerateHeight = 0;
     int duplicateFaces = 0;     // faces on the same vertices as an earlier one
     int pieces = 0;             // parts not joined to each other
     bool normalsAgree = true;   // neighbouring faces turned the same way

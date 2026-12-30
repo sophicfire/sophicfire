@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Wendong Wang
 // SPDX-License-Identifier: MPL-2.0
-// Card THREE-RENDER (docs/commands/render_window.md): the render window's web view where there is none yet (Windows,
-// Linux): one line instead of the page; no video. The Mac's is RenderWebViewMac.mm.
+// Card THREE-RENDER (docs/commands/render_window.md): the render window's web view where there is none yet (Linux, and
+// Windows built without WebView2): one line instead of the page; no video. The Mac's is RenderWebViewMac.mm.
 #include "RenderWebView.h"
 
 #include <QLabel>
@@ -18,7 +18,7 @@ RenderWebView::~RenderWebView() = default;
 
 bool RenderWebView::available() { return false; }
 
-QString RenderWebView::unavailableText() { return qtr("The render window needs the system web view: on Mac now, on Windows later."); }
+QString RenderWebView::unavailableText() { return qtr("The render window is not in this build of Sophicfire: it is on Mac and Windows."); }
 
 QWidget* RenderWebView::widget(QWidget* parent)
 {

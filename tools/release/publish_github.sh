@@ -11,7 +11,7 @@
 #   1. Checks: dist/<version>/Sophicfire-<version>.dmg exists, stapler validate passes, its .sha256 matches,
 #      dist/<version>/notes-<version>.md exists (notes.py), the working tree is clean and HEAD is on main.
 #   2. gh release create v<version> --target <HEAD's commit> --title "Sophicfire <version>" --notes-file <notes>
-#      <dmg> <dmg>.sha256 and the four tutorial PDFs   -- this also makes the tag v<version> on GitHub, on that commit. Stable only: never
+#      <dmg> <dmg>.sha256, the Windows and Linux packages and the four tutorial PDFs   -- this also makes the tag v<version> on GitHub, on that commit. Stable only: never
 #      --prerelease, never --draft.
 #      With Sparkle in the app, appcast.xml goes with it (appcast.py: the owner's EdDSA key signs it; installed copies
 #      read it at releases/latest/download/appcast.xml).
@@ -66,6 +66,12 @@ done
 (cd "$DIST" && shasum -a 256 "Sophicfire-$VERSION-windows-x64.exe" "Sophicfire-$VERSION-windows-x64.zip" > "Sophicfire-$VERSION-windows-x64.sha256")
 WIN+=("$DIST/Sophicfire-$VERSION-windows-x64.sha256")
 
+# Linux (docs/commands/linux.md): the package and its checksum, from the cloud build of this same commit.
+LIN="Sophicfire-$VERSION-linux-x86_64.tar.xz"
+[ -f "$DIST/$LIN" ] || { echo "no $DIST/$LIN (the linux workflow's package)" >&2; exit 1; }
+(cd "$DIST" && shasum -a 256 "$LIN" > "$LIN.sha256")
+LINUX=("$DIST/$LIN" "$DIST/$LIN.sha256")
+
 EXTRA=()
 if [ -d "$DIST/Sophicfire.app/Contents/Frameworks/Sparkle.framework" ]; then
   REPO="$(gh repo view ${GH_REPO:+"$GH_REPO"} --json nameWithOwner --jq .nameWithOwner)"
@@ -77,5 +83,5 @@ if [ -d "$DIST/Sophicfire.app/Contents/Frameworks/Sparkle.framework" ]; then
 fi
 
 gh release create "v$VERSION" --target "$COMMIT" --title "Sophicfire $VERSION" \
-  --notes-file "$NOTES" "$DMG" "$DMG.sha256" "${WIN[@]}" "${BOOKS[@]}" ${EXTRA[@]+"${EXTRA[@]}"}
+  --notes-file "$NOTES" "$DMG" "$DMG.sha256" "${WIN[@]}" "${LINUX[@]}" "${BOOKS[@]}" ${EXTRA[@]+"${EXTRA[@]}"}
 gh release view "v$VERSION" --json url --jq .url

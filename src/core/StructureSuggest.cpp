@@ -1374,7 +1374,8 @@ Result suggest(const Request& rq, const Library& lib)
                 for (int c = 0; c < 3; ++c) s[c] = lead(size_t(t.v[size_t(c)]));
                 if (s[0] < 0 && s[1] < 0 && s[2] < 0) continue;
                 if (s[0] >= 0 && s[1] >= 0 && s[2] >= 0) {
-                    reg.mesh.SetTriangle(reg.mesh.m_F.Count(), vert(size_t(t.v[0])), vert(size_t(t.v[1])), vert(size_t(t.v[2])));
+                    const int v0 = vert(size_t(t.v[0])), v1 = vert(size_t(t.v[1])), v2 = vert(size_t(t.v[2]));  // made in this order on every system
+                    reg.mesh.SetTriangle(reg.mesh.m_F.Count(), v0, v1, v2);
                     continue;
                 }
                 // Clipped along s = 0: the polygon of the part where s >= 0 (three or four corners).

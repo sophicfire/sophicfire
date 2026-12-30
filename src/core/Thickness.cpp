@@ -3,10 +3,12 @@
 #include "Thickness.h"
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <limits>
 #include <map>
 #include <mutex>
+#include <thread>
 
 #include "core/CurvatureAnalysis.h"
 #include "core/DraftAngle.h"
@@ -153,19 +155,19 @@ struct Bvh {
         return p.DistanceTo(t.a + (vb * den) * ab + (vc * den) * ac);
     }
 
-    // The distance from p to the nearest triangle (stops looking once nothing can be nearer than `enough`).
-    double nearest(const ON_3dPoint& p, double enough = 0) const
+    // Whether some triangle is nearer to p than `limit`. (2026-12-30: this alone is asked, not the distance: from the
+    // middle of a ball every triangle is as far as the others, and looking for the nearest went through them all.)
+    bool nearerThan(const ON_3dPoint& p, double limit) const
     {
-        double best = std::numeric_limits<double>::infinity();
-        if (nodes.empty()) return best;
+        if (nodes.empty()) return false;
         int stack[64], top = 0;
         stack[top++] = 0;
         while (top) {
             const Node& n = nodes[size_t(stack[--top])];
-            if (boxDistance(n.box, p) >= best) continue;
+            if (boxDistance(n.box, p) >= limit) continue;
             if (n.left < 0) {
-                for (int i = n.first; i < n.first + n.count; ++i) best = std::min(best, triangleDistance(p, tris[size_t(order[size_t(i)])]));
-                if (best <= enough) return best;
+                for (int i = n.first; i < n.first + n.count; ++i)
+                    if (triangleDistance(p, tris[size_t(order[size_t(i)])]) < limit) return true;
             } else if (top + 2 <= 64) {
                 // The nearer child last (looked at first).
                 const double dl = boxDistance(nodes[size_t(n.left)].box, p), dr = boxDistance(nodes[size_t(n.right)].box, p);
@@ -173,7 +175,7 @@ struct Bvh {
                 stack[top++] = dl < dr ? n.left : n.right;
             }
         }
-        return best;
+        return false;
     }
 };
 
@@ -286,26 +288,40 @@ std::shared_ptr<const ThicknessMesh> cachedThicknessMesh(const std::shared_ptr<c
     const ON_BoundingBox box = g->BoundingBox();
     const double skip = 1e-7 * std::max(box.Diagonal().Length(), 1e-9);
     out->thickness.assign(n, std::numeric_limits<double>::quiet_NaN());
-    std::vector<size_t> along;  // rays that ran along a wall (batch 35, below)
+    // 2026-12-30: on the cores there are but one (a 370 000 face mesh took half a minute on one); each vertex on its own, so the
+    // readings are the same.
+    const size_t workers = n < 4000 ? 1 : std::clamp<size_t>(std::max(std::thread::hardware_concurrency(), 2u) - 1, 1, 8);
+    std::vector<char> ranAlong(n, 0);  // rays that ran along a wall (batch 35, below)
     // A ray that leaves at a slant (more than 75 degrees off the far side's normal) is not across a wall: it runs along
     // the object, as from a point on an open rim's edge down past the curved or flat side it meets there (a bowl's rim
     // read 0.003, a box's rim 0.33). Those points get no reading.
     constexpr double kSquarely = 0.26;
-    for (size_t i = 0; i < n; ++i) {
-        ON_3dVector d = -mesh.normals[i];  // into the object
-        if (!d.Unitize()) continue;
-        double facing = 0;
-        double t = bvh.cast(mesh.vertices[i], d, skip, &facing);
-        if (!std::isfinite(t)) t = bvh.cast(mesh.vertices[i], -d, skip, &facing), d = -d;  // a face turned the other way
-        if (!std::isfinite(t) || facing < kSquarely) continue;
-        out->thickness[i] = t;
-        // Batch 35 (34F issue 5): a ray across a wall has the wall's middle half its length from either side; one that
-        // ran along a wall instead (from a thin shell's narrow rim face lengthwise through the shell) passes close to
-        // the surface half way: its middle nearer the surface than an eighth of its length. Marked here; dropped below
-        // when it is also far longer than the walls round it.
-        const ON_3dPoint mid = mesh.vertices[i] + (0.5 * t) * d;
-        if (bvh.nearest(mid, 0.125 * t) < 0.125 * t) along.push_back(i);
-    }
+    std::atomic<size_t> next{0};
+    auto cast = [&] {
+        for (size_t from; (from = next.fetch_add(512)) < n;)
+            for (size_t i = from; i < std::min(n, from + 512); ++i) {
+                ON_3dVector d = -mesh.normals[i];  // into the object
+                if (!d.Unitize()) continue;
+                double facing = 0;
+                double t = bvh.cast(mesh.vertices[i], d, skip, &facing);
+                if (!std::isfinite(t)) t = bvh.cast(mesh.vertices[i], -d, skip, &facing), d = -d;  // a face turned the other way
+                if (!std::isfinite(t) || facing < kSquarely) continue;
+                out->thickness[i] = t;
+                // Batch 35 (34F issue 5): a ray across a wall has the wall's middle half its length from either side; one that
+                // ran along a wall instead (from a thin shell's narrow rim face lengthwise through the shell) passes close to
+                // the surface half way: its middle nearer the surface than an eighth of its length. Marked here; dropped below
+                // when it is also far longer than the walls round it.
+                const ON_3dPoint mid = mesh.vertices[i] + (0.5 * t) * d;
+                if (bvh.nearerThan(mid, 0.125 * t)) ranAlong[i] = 1;
+            }
+    };
+    std::vector<std::thread> others;
+    for (size_t w = 1; w < workers; ++w) others.emplace_back(cast);
+    cast();
+    for (std::thread& t : others) t.join();
+    std::vector<size_t> along;
+    for (size_t i = 0; i < n; ++i)
+        if (ranAlong[i]) along.push_back(i);
     // Those along a wall and more than twice the median reading get none (a 250 shell read 24099 at its rims). Short
     // ones stay: a solid's wall read right at its edge (the ray in the side face) is still the wall.
     if (!along.empty()) {

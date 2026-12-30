@@ -103,6 +103,11 @@ VolumeLatticeResult volumeLattice(const ON_Mesh& solid, const VolumeLatticeOptio
         if (x == y) return;
         if (seen.insert({std::min(x, y), std::max(x, y)}).second) struts.push_back({x, y});
     };
+    // The strut from one point to another, the first one's node made first on every system.
+    auto strut = [&](int k0, size_t i0, int k1, size_t i1) {
+        const int x = node(k0, i0), y = node(k1, i1);
+        add(x, y);
+    };
     const PolyEdges E = polyEdges(r.skin);
     const bool cross = o.pattern == LatticeCell::Crossed || o.pattern == LatticeCell::Octet;
     const bool pyramid = o.pattern == LatticeCell::Pyramid || o.pattern == LatticeCell::Octet;
@@ -114,18 +119,18 @@ VolumeLatticeResult volumeLattice(const ON_Mesh& solid, const VolumeLatticeOptio
             if (!ok[size_t(k)][size_t(i)] || !ok[size_t(k)][size_t(j)]) continue;
             // Columns that came together near the middle: no strut between them.
             if (k > 0 && at[size_t(k)][size_t(i)].DistanceTo(at[size_t(k)][size_t(j)]) < 0.2 * cellK) continue;
-            add(node(k, size_t(i)), node(k, size_t(j)));
+            strut(k, size_t(i), k, size_t(j));
             any = true;
         }
         if (any) made = k;
         if (k == layers) break;
         for (size_t i = 0; i < nv; ++i)
-            if (ok[size_t(k)][i] && ok[size_t(k) + 1][i] && (o.pattern == LatticeCell::Vertical || cross)) add(node(k, i), node(k + 1, i));
+            if (ok[size_t(k)][i] && ok[size_t(k) + 1][i] && (o.pattern == LatticeCell::Vertical || cross)) strut(k, i, k + 1, i);
         if (cross)
             for (const auto& [i, j] : E.ends)
                 if (ok[size_t(k)][size_t(i)] && ok[size_t(k)][size_t(j)] && ok[size_t(k) + 1][size_t(i)] && ok[size_t(k) + 1][size_t(j)]) {
-                    add(node(k, size_t(i)), node(k + 1, size_t(j)));
-                    add(node(k, size_t(j)), node(k + 1, size_t(i)));
+                    strut(k, size_t(i), k + 1, size_t(j));
+                    strut(k, size_t(j), k + 1, size_t(i));
                 }
         if (pyramid)
             for (const auto& f : r.skin.f) {

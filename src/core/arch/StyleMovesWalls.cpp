@@ -23,7 +23,7 @@ namespace {
 using dn::form::MoveContext;
 using dn::form::MoveKind;
 
-std::mt19937 rngFor(int seed, int a, int b = 0) { return std::mt19937(unsigned(seed * 7919 + a * 104729 + b * 1299709 + 17)); }
+std::mt19937 rngFor(int seed, int a, int b = 0) { return std::mt19937(unsigned(seed) * 7919u + unsigned(a) * 104729u + unsigned(b) * 1299709u + 17u); }
 double uniform(std::mt19937& g, double lo, double hi) { return lo + (hi - lo) * dn::UniformReal(0, 1)(g); }
 
 ON_2dVector facingOf(const Work& w) { return w.in ? w.in->facing : ON_2dVector(0, 0); }

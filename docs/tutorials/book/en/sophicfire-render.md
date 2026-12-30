@@ -57,8 +57,8 @@ The toolbar, left to right:
 Turning the view works as in the viewports: drag with the left or right button to turn, Shift or the middle button to pan, the wheel zooms towards the cursor. Pictures and videos are drawn frame by frame, not at the live frame rate, so a slow window does not spoil them.
 ::
 
-::tip Mac and Windows
-The render window uses the system's own web view: WebKit on the Mac, Microsoft Edge WebView2 on Windows (part of Windows 10 and 11; where it is missing, the window says to install it from Microsoft's website). For photo-like renderings there is also AI Render (chapter 33).
+::tip Mac, Windows and Linux
+The render window uses the system's own web view: WebKit on the Mac, Microsoft Edge WebView2 on Windows (part of Windows 10 and 11; where it is missing, the window says to install it from Microsoft's website). The Linux version has no render window yet. For photo-like renderings there is also AI Render (chapter 33).
 ::
 
 ## Scenes

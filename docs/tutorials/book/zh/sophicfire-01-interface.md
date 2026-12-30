@@ -81,8 +81,8 @@ Box 0,0,0 40,30,0 20
 - [[Esc]]：取消正在运行的命令。
 - `Undo`（[[Cmd]]+[[Z]]）撤销上一条命令，`Redo` 恢复。
 
-::tip Mac 和 Windows 的按键
-本书先写 Mac 的按键，括号里是 Windows 的：Mac 的 Cmd（⌘）在 Windows 上是 Ctrl，Option（⌥）在 Windows 上是 Alt。没有括号的键两边一样，比如 [[Shift]]、[[Space]]、[[Esc]]、[[Tab]]。[[Enter]] 在有些 Mac 键盘上标着 return。截图是在 Mac 上截的，Windows 版的窗口和菜单基本相同。
+::tip Mac、Windows 和 Linux 的按键
+本书先写 Mac 的按键，括号里是 Windows 的：Mac 的 Cmd（⌘）在 Windows 上是 Ctrl，Option（⌥）在 Windows 上是 Alt；Linux 的按键和 Windows 一样。没有括号的键都一样，比如 [[Shift]]、[[Space]]、[[Esc]]、[[Tab]]。[[Enter]] 在有些 Mac 键盘上标着 return。截图是在 Mac 上截的，Windows 版和 Linux 版的窗口和菜单基本相同。
 ::
 
 ## 改刚做完的东西

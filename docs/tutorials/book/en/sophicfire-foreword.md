@@ -88,7 +88,7 @@ Saying this matters more than listing strengths:
 - Exchange with other programs has gaps: STEP and IGES carry no meshes, and a SubD goes out as NURBS surfaces; a few kinds of IFC shapes can't be read; USD comes in without animation, cameras or lights; FBX is not supported.
 - A single reference image lacks information, so modelling from one image can't be exact. An AI can compare its work with a reference model and correct it over several rounds; from one picture, aim for likeness first, then accuracy.
 - A few commands have been tried only in part: Print to PDF only, ImportOSM from a local file only, and the writing in ExportLinkedBlocks by a unit test only.
-- The Mac version needs macOS 26 or later (Apple silicon), the Windows version Windows 10 or 11 (64-bit). Shortcuts are given for the Mac first, with the Windows keys in brackets.
+- The Mac version needs macOS 26 or later (Apple silicon), the Windows version Windows 10 or 11 (64-bit), the Linux version Ubuntu 24.04 or another distribution as recent (64-bit). Shortcuts are given for the Mac first, with the Windows and Linux keys in brackets.
 
 ## Why "infrastructure"
 

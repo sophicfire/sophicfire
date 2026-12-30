@@ -21,8 +21,10 @@
 
 #ifdef Q_OS_WIN
 #include "core/WinPosix.h"
-#else
+#elif defined(Q_OS_MACOS)
 #include <mach/mach.h>
+#else
+#include "core/Interrupt.h"
 #endif
 
 #include "DiagramPaint.h"
@@ -38,6 +40,8 @@ double residentMegabytes()
 {
 #ifdef Q_OS_WIN
     return dn::winposix::residentBytes() / (1024.0 * 1024.0);
+#elif defined(Q_OS_LINUX)
+    return dn::processMemoryMB();
 #else
     mach_task_basic_info info{};
     mach_msg_type_number_t count = MACH_TASK_BASIC_INFO_COUNT;

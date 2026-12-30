@@ -429,6 +429,14 @@ TEST(formopt_split_line_on_the_bent_bar_comes_back)
 #ifdef __APPLE__
         rusage_info_v2 use{};
         if (proc_pid_rusage(pid, RUSAGE_INFO_V2, reinterpret_cast<rusage_info_t*>(&use)) == 0) most = std::max(most, double(use.ri_phys_footprint));
+#elif defined(__linux__)
+        if (std::FILE* f = std::fopen(("/proc/" + std::to_string(pid) + "/smaps_rollup").c_str(), "r")) {  // what it wrote itself
+            char line[256];
+            double kb = 0;
+            while (std::fgets(line, sizeof line, f))
+                if (std::sscanf(line, "Private_Dirty: %lf kB", &kb) == 1) most = std::max(most, kb * 1024);
+            std::fclose(f);
+        }
 #endif
         if (seconds() > kSeconds || most > kBytes) {
             kill(pid, SIGKILL);  // this test's own child, by its id

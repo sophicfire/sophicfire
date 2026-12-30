@@ -1,0 +1,202 @@
+# Copyright (c) 2026 Wendong Wang
+# SPDX-License-Identifier: MPL-2.0
+# The Linux build (docs/commands/linux.md): started by hand, or by a push to a linux/ branch. Built once; the tests run on
+# several machines at once.
+name: linux
+on:
+  workflow_dispatch:
+  push:
+    branches: ['linux/**']
+permissions:
+  contents: read
+  actions: write  # the compiler's old caches cleared
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  QT_VERSION: 6.8.3
+  OCCT_VERSION: 7.9.3
+  # What the programs need of the system, beside Qt and OCCT. The fonts: a Latin one with Helvetica's widths and a Chinese one.
+  RUN_PACKAGES: >-
+    libtbb12 libgl1 libegl1 libopengl0 libglx-mesa0 libgl1-mesa-dri libfontconfig1 libfreetype6 libdbus-1-3 libxkbcommon0
+    libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0
+    libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libcups2t64 xvfb fonts-liberation fonts-noto-cjk
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: recursive, fetch-depth: 1}
+      - name: Packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ninja-build ccache lld libtbb-dev libgl-dev libegl-dev libopengl-dev libfontconfig-dev libxkbcommon-dev $RUN_PACKAGES > /dev/null
+          g++ --version | head -1; cmake --version | head -1; nproc; free -g | head -2
+      - id: deps
+        uses: actions/cache/restore@v4
+        with: {path: ~/deps, key: "linux-deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-1"}
+      # OCCT from its own unchanged source, as on Windows: only the parts used, without its viewers and picture formats.
+      - name: Qt and OCCT (once; kept in the cache)
+        if: steps.deps.outputs.cache-hit != 'true'
+        run: |
+          pipx install aqtinstall > /dev/null
+          aqt install-qt linux desktop $QT_VERSION linux_gcc_64 -O ~/deps/qt
+          curl -sSfL -o occt-src.tar.gz https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V7_9_3.tar.gz
+          mkdir -p ~/occt-src && tar -xzf occt-src.tar.gz -C ~/occt-src --strip-components=1 && rm occt-src.tar.gz
+          cmake -S ~/occt-src -B ~/occt-build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DINSTALL_DIR=$HOME/deps/occt -DBUILD_LIBRARY_TYPE=Shared -DBUILD_MODULE_FoundationClasses=OFF \
+            -DBUILD_MODULE_ModelingData=OFF -DBUILD_MODULE_ModelingAlgorithms=OFF -DBUILD_MODULE_Visualization=OFF \
+            -DBUILD_MODULE_ApplicationFramework=OFF -DBUILD_MODULE_DataExchange=OFF -DBUILD_MODULE_DETools=OFF \
+            -DBUILD_MODULE_Draw=OFF -DBUILD_DOC_Overview=OFF \
+            "-DBUILD_ADDITIONAL_TOOLKITS=TKFillet TKOffset TKBool TKPrim TKDE TKXSBase TKDESTEP TKDEIGES TKXCAF TKLCAF TKCDF" \
+            -DUSE_TBB=ON -DUSE_XLIB=OFF -DUSE_FREETYPE=OFF -DUSE_FREEIMAGE=OFF -DUSE_FFMPEG=OFF -DUSE_OPENVR=OFF -DUSE_TK=OFF \
+            -DUSE_OPENGL=OFF -DUSE_GLES2=OFF -DUSE_RAPIDJSON=OFF -DUSE_DRACO=OFF -DUSE_VTK=OFF
+          cmake --build ~/occt-build > occt-build.log 2>&1 || { grep -E "error|FAILED" occt-build.log | head -40; tail -5 occt-build.log; exit 1; }
+          cmake --install ~/occt-build > /dev/null
+          cp ~/occt-src/LICENSE_LGPL_21.txt ~/occt-src/OCCT_LGPL_EXCEPTION.txt ~/deps/occt/
+          find ~/deps/occt -name 'OpenCASCADEConfig.cmake' -o -name 'libTK*.so'
+      - if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: {path: ~/deps, key: "linux-deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-1"}
+      - name: esbuild (third_party/esbuild/README.md)
+        run: |
+          curl -sSfL -o esbuild.tgz https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.21.5.tgz
+          [ "$(openssl dgst -sha512 -binary esbuild.tgz | base64 -w0)" = "1rYdTpyv03iycF1+BhzrzQJCdOuAOtaqHTWJZCWvijKD2N5Xu0TtVC8/+1faWqcP9iBCWOmjmhoH94dH82BxPQ==" ]
+          mkdir -p third_party/esbuild/linux-x64 && tar -xzf esbuild.tgz -C third_party/esbuild/linux-x64 --strip-components=2 package/bin/esbuild
+          rm esbuild.tgz; sha256sum third_party/esbuild/linux-x64/esbuild
+      - uses: actions/cache/restore@v4
+        with: {path: ~/.ccache, key: "linux-ccache-${{ github.run_id }}", restore-keys: linux-ccache-}
+      - name: Configure and build
+        run: |
+          export CCACHE_DIR=~/.ccache CCACHE_MAXSIZE=2G CCACHE_BASEDIR=$PWD
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_PREFIX_PATH=$HOME/deps/qt/$QT_VERSION/gcc_64 \
+            -DOpenCASCADE_DIR=$(dirname $(find ~/deps/occt -name OpenCASCADEConfig.cmake)) | tail -25
+          rc=0
+          cmake --build build -- -k 0 > build.log 2>&1 || rc=$?
+          ccache --show-stats
+          exit $rc
+      - if: always()
+        run: |
+          [ -f build.log ] || exit 0
+          grep -E "error:|undefined reference|undefined symbol|ld: error|fatal error|FAILED:|Killed" build.log | sort | uniq -c | sort -rn | head -200 || true
+          tail -5 build.log
+          ls -la build/Sophicfire build/*_tests || true
+      - if: always()
+        uses: actions/cache/save@v4
+        with: {path: ~/.ccache, key: "linux-ccache-${{ github.run_id }}"}
+      - if: always()
+        continue-on-error: true
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh cache list -R "$GITHUB_REPOSITORY" --key linux-ccache- --sort created_at --order desc --limit 100 --json id --jq '.[1:][].id' |
+            while read -r id; do gh cache delete "$id" -R "$GITHUB_REPOSITORY"; done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: linux-build-log, path: build.log, retention-days: 2, if-no-files-found: ignore}
+      # The tests' machines take the whole build folder but what only the compiler made.
+      - run: |
+          find build \( -name '*.o' -o -name '*.a' -o -name '*_autogen' -prune \) -exec rm -rf {} +
+          strip --strip-debug $(find build -maxdepth 1 -type f -perm -u+x)
+          set -o pipefail
+          tar -cf - build third_party/esbuild/linux-x64 | zstd -T0 -q > built.tar.zst; ls -la built.tar.zst; df -h . | tail -1
+          zstd -tq built.tar.zst
+      - uses: actions/upload-artifact@v4
+        with: {name: linux-built, path: built.tar.zst, retention-days: 2, compression-level: 0}
+  # The package, then tried as a user's copy on a bare Ubuntu with only what a desktop has (no Qt, OCCT or TBB there).
+  package:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: recursive, fetch-depth: 1}
+      - uses: actions/cache/restore@v4
+        with: {path: ~/deps, key: "linux-deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-1", fail-on-cache-miss: true}
+      - uses: actions/download-artifact@v4
+        with: {name: linux-built}
+      # One download came in cut short without the step failing (2026-12-31): looked at, and fetched once more.
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          zstd -tq built.tar.zst && exit 0
+          ls -la built.tar.zst; df -h . | tail -1; rm built.tar.zst
+          gh run download ${{ github.run_id }} -R "$GITHUB_REPOSITORY" -n linux-built
+          zstd -tq built.tar.zst
+      - name: Package
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends patchelf $RUN_PACKAGES > /dev/null
+          tar --zstd -xf built.tar.zst
+          rm built.tar.zst
+          python3 tools/release/package_linux.py --build build --qt ~/deps/qt/$QT_VERSION/gcc_64 --occt ~/deps/occt --out dist
+      - uses: actions/upload-artifact@v4
+        with: {name: linux-package, path: "dist/Sophicfire-*linux-x86_64.*", retention-days: 2, compression-level: 0}
+      - name: Try the package
+        run: |
+          mkdir -p shots
+          docker run --rm -v $PWD:/w -w /w ubuntu:24.04 bash -c '
+            export DEBIAN_FRONTEND=noninteractive LIBGL_ALWAYS_SOFTWARE=1 LANG=C.UTF-8
+            apt-get update -qq && apt-get install -y -qq --no-install-recommends libgl1 libegl1 libopengl0 libglx-mesa0 libgl1-mesa-dri \
+              libfontconfig1 libfreetype6 libdbus-1-3 libglib2.0-0t64 libgssapi-krb5-2 libx11-xcb1 python3 xvfb xauth imagemagick \
+              fonts-liberation fonts-noto-cjk > /dev/null
+            for p in dist/Sophicfire-*-linux-x86_64.tar.xz; do
+              xvfb-run -a -s "-screen 0 1920x1200x24" python3 tools/release/smoke_test_linux.py $p --shots shots/few-fonts || exit 1
+              apt-get install -y -qq --no-install-recommends fonts-ubuntu fonts-dejavu-core fonts-noto-color-emoji > /dev/null  # as a desktop has
+              xvfb-run -a -s "-screen 0 1920x1200x24" python3 tools/release/smoke_test_linux.py $p --shots shots/desktop || exit 1
+            done'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: linux-shots, path: shots, retention-days: 2, if-no-files-found: ignore}
+  tests:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [core 0/4, core 1/4, core 2/4, core 3/4, others]
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: recursive, fetch-depth: 1}
+      - uses: actions/cache/restore@v4
+        with: {path: ~/deps, key: "linux-deps-qt${{ env.QT_VERSION }}-occt${{ env.OCCT_VERSION }}-1", fail-on-cache-miss: true}
+      - uses: actions/download-artifact@v4
+        with: {name: linux-built}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends $RUN_PACKAGES > /dev/null
+          tar --zstd -xf built.tar.zst
+          rm built.tar.zst; find build -name '*.ninja' -delete; nproc; fc-match Helvetica
+      - name: Core
+        if: startsWith(matrix.part, 'core')
+        run: python3 tests/windows/run_tests.py build/dnurbs_tests --skip tests/linux/skip.txt --jobs 2 --quiet-limit 1200 --limit 8000 --share $(echo "${{ matrix.part }}" | cut -d' ' -f2)
+      - name: The tests that count what others did, each kind in one process
+        if: matrix.part == 'others'
+        run: |
+          rc=0
+          for kind in curve_nodes node_kinds vt_nodes; do
+            grep -ohE "^TEST\\(${kind}_\w+" tests/*.cpp | sed 's/TEST(//' > names.txt
+            DNURBS_TEST_NAMES=$PWD/names.txt build/dnurbs_tests > ${kind}_tests.log 2>&1 || rc=1
+            grep "FAIL" ${kind}_tests.log | sort | uniq -c | head; tail -1 ${kind}_tests.log
+          done
+          exit $rc
+      - name: OCCT and scripts
+        if: "!cancelled() && matrix.part == 'others'"
+        run: |
+          rc=0
+          python3 tests/windows/run_tests.py build/dnurbs_occt_tests --skip tests/linux/skip.txt --jobs 2 --quiet-limit 1200 --limit 4000 || rc=1
+          DNURBS_CODE_TRACE=1 timeout 1500 build/dnurbs_code_tests > dnurbs_code_tests.log 2>&1 || rc=1
+          grep -a "FAIL" dnurbs_code_tests.log | head -60 || true; tail -n 8 dnurbs_code_tests.log
+          exit $rc
+      - name: The app, its windows and the other tests, on a screen in memory
+        if: "!cancelled() && matrix.part == 'others'"
+        run: |
+          export QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s "-screen 0 1920x1200x24" ctest --test-dir build --output-on-failure --timeout 900 -E '^(core|occt|code)$' > ctest_tests.log 2>&1 || rc=1
+          grep -aE "^ *[0-9]+/[0-9]+ Test|FAIL|tests passed" ctest_tests.log | head -150
+          exit ${rc:-0}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "linux-logs-${{ strategy.job-index }}", path: "*_tests.log", retention-days: 2, if-no-files-found: ignore}

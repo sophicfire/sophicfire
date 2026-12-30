@@ -237,6 +237,7 @@ Step ArrayCommand::make(CommandContext& ctx)
         const std::string name = o->name;
         const ON_Color color = o->color;
         const ON_Plane frame0 = o->frame;
+        const auto look = o->fileLook;
         std::size_t k = 0;
         for (const ON_Xform& xf : transforms(ctx, id, std::nullopt)) {
             ++k;
@@ -244,6 +245,7 @@ Step ArrayCommand::make(CommandContext& ctx)
             if (!g) continue;
             const ON_Plane frame = transformedFrame(frame0, xf);
             if (ObjectId c = ctx.doc.add(*g, layer, &frame)) {
+                ctx.doc.setObjectFileLook(c, look, &xf);
                 ctx.doc.copyAttributes(c, linetype, name, color);
                 carryStack(ctx.doc, id, c, xf, m_reference);  // card 62B: its own stack, or shared (Reference=Yes)
                 all.push_back(c);

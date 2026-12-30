@@ -566,6 +566,10 @@ TEST(maths_sets_lists)
         CHECK(o.count("List") == 4);
     }
     CHECK(One("sets.stack").set("Data", Ts({"a", "b", "c"})).set("Stack", Is({1, 2})).list("Data") == "a b b c");
+    // An empty item among the numbers (an upstream run that gave nothing) is left out: it crashed (2026-12-31).
+    CHECK(One("sets.stack").set("Data", Ts({"a", "b", "c"})).set("Stack", {Value{}, Value::integer(1), Value::integer(2)}).list("Data") == "a b b c");
+    CHECK(One("sets.sift").set("List", Ns({1, 2})).set("Pattern", {Value{}, Value::integer(1)}).error().empty());
+    CHECK(One("sets.pickchoose").set("Pattern", {Value::integer(0), Value{}}).set("A", Ns({1})).error().empty());
 }
 
 TEST(maths_sets_sets_text)

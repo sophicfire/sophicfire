@@ -168,7 +168,9 @@ void MoveCommand::apply(CommandContext& ctx, const ON_3dVector& d)
             const int linetype = o->linetype;
             const std::string name = o->name;
             const ON_Color color = o->color;
+            const auto look = o->fileLook;
             if (ObjectId c = ctx.doc.add(*moved, o->layer, &frame, o->broken)) {  // a broken one's copy: kept, marked
+                ctx.doc.setObjectFileLook(c, look, &xf);
                 ctx.doc.copyAttributes(c, linetype, name, color);
                 carryStack(ctx.doc, id, c, xf, m_reference);  // card 62B: its own stack, or shared (Reference=Yes)
                 m_copies.push_back(c);

@@ -57,8 +57,8 @@ mark 1163,17,16 10
 在窗口里转视角和视口里一样：左键或右键拖动转，Shift 或中键拖动平移，滚轮朝鼠标所在的地方缩放。存图和录视频都是一帧一帧画的，不看实时帧率，所以窗口卡一点也不影响结果。
 ::
 
-::tip Mac 和 Windows
-渲染窗口用的是系统自带的网页视图：Mac 上是 WebKit，Windows 上是 Microsoft Edge WebView2（Windows 10 和 11 自带；没有的话，窗口里会提示去微软网站安装）。照片级的效果图另有“AI 出图”（第 33 章）。
+::tip Mac、Windows 和 Linux
+渲染窗口用的是系统自带的网页视图：Mac 上是 WebKit，Windows 上是 Microsoft Edge WebView2（Windows 10 和 11 自带；没有的话，窗口里会提示去微软网站安装）。Linux 版暂时没有渲染窗口。照片级的效果图另有“AI 出图”（第 33 章）。
 ::
 
 ## 场景

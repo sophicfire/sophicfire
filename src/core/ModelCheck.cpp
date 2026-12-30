@@ -1139,10 +1139,22 @@ Info runChecks(const Document& doc, const CheckRequest& req)
                                                          "ShrinkWrap makes a closed manifold mesh round it)"
                                         : !oriented ? "faces turned different ways (UnifyMeshNormals)"
                                         : !outward ? "normals point in (Flip)" : "consistent, facing out");
-                    if (rep.degenerateFaces)
+                    if (rep.degenerateFaces) {
+                        // 2026-12-30 (a user's report): which faces, and what counts as no area.
+                        std::string which;
+                        const size_t shown = std::min<size_t>(rep.degenerateList.size(), 12);
+                        for (size_t i = 0; i < shown; ++i) which += (i ? ", " : "") + std::to_string(rep.degenerateList[i]);
+                        if (rep.degenerateFaces > int(shown)) which += " ...";
                         item("degenerate_faces", false,
-                             std::to_string(rep.degenerateFaces) + (rep.degenerateFaces == 1 ? " face has" : " faces have") +
-                                 " no area (CullDegenerateMeshFaces)");
+                             std::to_string(rep.degenerateFaces) + (rep.degenerateFaces == 1 ? " face has" : " faces have") + " no area: face " +
+                                 which + " (counted from 0), the first at " + fmt(rep.firstDegenerate) +
+                                 "; no area: a corner twice, or a height across the longest side of at most " + fmt(rep.degenerateHeight) +
+                                 " (CullDegenerateMeshFaces)");
+                        Info faces = Info::listOf({});
+                        for (int f : rep.degenerateList) faces.list.push_back(Info::of(double(f)));
+                        r.set("degenerate_face_ids", std::move(faces));
+                        r.set("degenerate_height", Info::of(rep.degenerateHeight));
+                    }
                 } else {
                     item("normals", closed, closed ? "a closed SubD: consistent" : "not checked: the SubD is open");
                 }

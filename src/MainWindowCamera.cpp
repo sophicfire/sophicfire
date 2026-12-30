@@ -15,6 +15,7 @@
 #include "ViewportWidget.h"
 #include "core/CameraMath.h"
 #include "core/DynamicSymmetry.h"
+#include "core/Framing.h"
 #include "core/GridSnap.h"
 #include "core/NamedViews.h"
 #include "core/ObjectInfo.h"
@@ -363,10 +364,20 @@ void MainWindow::restoreViewportCameras()
         // Its grid from the file's view (docs/commands/grid_snap.md); the standard one when the file has none for it.
         vp->setGrid(v.m_vp.ViewportId() == ON_nil_uuid ? dn::GridSettings{} : dn::gridFromView(v));
         vp->setViewBitmap(dn::viewBitmapOf(v));  // batch 19: its background bitmap (docs/commands/views_windows.md)
-        if (v.m_vp.ViewportId() == ON_nil_uuid || !v.m_vp.IsValidCamera()) continue;  // the file has no view for it
+        // 2026-12-30 (a user's report: a bridge out of the parallel views after opening its file again): a view the file has
+        // no camera for shows the whole model, and so do the parallel views, unless the file has them locked.
+        auto wholeModel = [&] {
+            if (const ON_BoundingBox box = dn::zoomBox(m_doc, false); box.IsValid()) vp->zoomTo(box);
+        };
         vp->setLocked(false);
-        // The saved camera on a Perspective viewport (its lens, two-point perspective, tilt); parallel views keep theirs.
-        if (vp->view() == ViewportWidget::View::Perspective && v.m_vp.IsPerspectiveProjection()) vp->applyNamedView(v, false);
+        if (v.m_vp.ViewportId() == ON_nil_uuid || !v.m_vp.IsValidCamera()) {
+            wholeModel();
+            continue;
+        }
+        // The saved camera on a Perspective viewport (its lens, two-point perspective, tilt).
+        const bool perspective = vp->view() == ViewportWidget::View::Perspective;
+        if (perspective == v.m_vp.IsPerspectiveProjection() && (perspective || v.m_bLockedProjection)) vp->applyNamedView(v, false);
+        else wholeModel();
         vp->setLocked(v.m_bLockedProjection);
     }
     if (activeViewport()) m_runner.setCPlane(activeViewport()->cplane());

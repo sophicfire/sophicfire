@@ -47,7 +47,7 @@
         <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12 L12 6 M7 6 H12 V11"/></svg>
       </a>
     </div>
-    <p class="sys">macOS 26 或更新（Apple 芯片） · 64 位 Windows 10、11 · MPL-2.0</p>
+    <p class="sys">macOS 26 或更新（Apple 芯片） · 64 位 Windows 10、11 · 64 位 Linux（Ubuntu 24.04 或同样新的） · MPL-2.0</p>
   </div>
 </div>
 
@@ -201,7 +201,7 @@
         <li>和别的软件交换文件还有缺口：STEP 和 IGES 不带网格，SubD 写成 NURBS 曲面；IFC 里少数几种形状读不了；USD 不读动画、相机和灯光；还不支持 FBX。</li>
         <li>一张参考图本身就信息不全，AI 照一张图做不可能完全准。有参考模型时，AI 可以边比较边改，做上几轮；只有一张图时，先求像、再求准。</li>
         <li>有几个命令只试了一部分：打印只试了输出 PDF，导入 OSM 只读了本地文件，导出链接图块的写文件部分只有单元测试。</li>
-        <li>支持 macOS 26 或更新（Apple 芯片），以及 64 位 Windows 10、11（显卡要支持 OpenGL 4.1；环境场景要支持 Direct3D 12 的显卡）。Windows 版还新：没有签名，也不会自己检查更新。</li>
+        <li>支持 macOS 26 或更新（Apple 芯片），以及 64 位 Windows 10、11（显卡要支持 OpenGL 4.1；环境场景要支持 Direct3D 12 的显卡）。0.6.1 起有 Linux 版（64 位，Ubuntu 24.04 或同样新的发行版），暂时没有渲染窗口。Windows 版和 Linux 版没有签名，也不会自己检查更新。</li>
       </ul>
     </div>
   </div>
@@ -253,6 +253,14 @@
         <a class="btn" href="https://github.com/sophicfire/sophicfire/releases/latest">
           <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
           最新版本（.exe / .zip）
+        </a>
+      </div>
+      <div class="card">
+        <h3>Linux</h3>
+        <p>64 位（x86-64），Ubuntu 24.04 或同样新的发行版，显卡要支持 OpenGL 4.1。把 <code>.tar.xz</code> 解开放到任何地方，运行里面的 <code>Sophicfire</code>；运行 <code>add-to-menu.sh</code> 可以把它放进应用菜单。Linux 版暂时没有渲染窗口。</p>
+        <a class="btn" href="https://github.com/sophicfire/sophicfire/releases/latest">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 V11 M5.5 7.5 L9 11 L12.5 7.5 M3 14.5 H15"/></svg>
+          最新版本（.tar.xz）
         </a>
       </div>
     </div>

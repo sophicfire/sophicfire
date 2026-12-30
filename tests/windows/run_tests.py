@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Wendong Wang
 # SPDX-License-Identifier: MPL-2.0
-"""All tests of one test program on Windows, in several processes: python tests/windows/run_tests.py build/dnurbs_tests.exe
+"""All tests of one test program on Windows or Linux, in several processes: python tests/windows/run_tests.py build/dnurbs_tests.exe
 [--jobs 3] [--quiet-limit 150] [--limit 1500]. A test that crashes, or says nothing for too long, is written down and the rest goes on
 after it; after --limit seconds in all, it stops and says which were not run. The whole output goes to <program>.log beside the
 current folder, part by part; the failures and their lines to the screen at once, the slowest tests at the end."""
@@ -37,6 +37,7 @@ def main():
     ap.add_argument('--quiet-limit', type=float, default=150)
     ap.add_argument('--skip', help='a file with names of tests to leave out')
     ap.add_argument('--limit', type=float, default=1500)
+    ap.add_argument('--share', default='0/1', help='only every nth part: 1/4 is the second of four machines')
     a = ap.parse_args()
     if a.skip:
         os.environ['DNURBS_TEST_SKIP'] = os.path.abspath(a.skip)
@@ -44,6 +45,8 @@ def main():
     count = int(subprocess.run([a.exe, '--count'], capture_output=True, text=True, check=True).stdout.split()[-1])
     size = 25
     parts = [(i, min(i + size, count)) for i in range(0, count, size)]
+    mine, machines = (int(x) for x in a.share.split('/'))
+    parts = parts[mine::machines]
     lock, bad, passed, took, unrun = threading.Lock(), [], [0], [], []
     began = time.time()
     log = open(name + '.log', 'w', encoding='utf-8')

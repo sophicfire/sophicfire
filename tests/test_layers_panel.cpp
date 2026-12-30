@@ -334,11 +334,11 @@ int main(int argc, char** argv)
 
     // Off and on again; the current layer cannot be turned off.
     panel.clicked(2, LayersPanel::On);
-    CHECK(!doc.layers()[2].visible && row(t, 2)->text(LayersPanel::On) == "○");
+    CHECK(!doc.layers()[2].visible && !row(t, 2)->data(LayersPanel::On, Qt::UserRole).toBool());
     panel.clicked(0, LayersPanel::On);
     CHECK(doc.layers()[0].visible && said.contains("current"));
     doc.undo();
-    CHECK(doc.layers()[2].visible && row(t, 2)->text(LayersPanel::On) == "💡");
+    CHECK(doc.layers()[2].visible && row(t, 2)->data(LayersPanel::On, Qt::UserRole).toBool());
 
     // Locked; made current (in bold, ticked, and the old one not).
     panel.clicked(3, LayersPanel::Lock);

@@ -1069,7 +1069,8 @@ void mShards(Ctx& c, const Json& op)
         // Tipped at an odd angle, turned, set down overlapping the ones before.
         ON_Xform tilt;
         // (one random number a line: which argument of a call is worked out first differs between systems)
-        const double tiltBy = (8 + 16 * U(rng)) * kPi / 180 * (U(rng) < 0.5 ? -1 : 1);
+        const double tiltMuch = (8 + 16 * U(rng)) * kPi / 180, tiltWay = U(rng) < 0.5 ? -1 : 1;
+        const double tiltBy = tiltMuch * tiltWay;
         const ON_3dVector tiltAxis{std::cos(5 * U(rng)), std::sin(5 * U(rng)), 0};
         tilt.Rotation(tiltBy, tiltAxis, P3(0, 0, 0));
         b->Transform(tilt);

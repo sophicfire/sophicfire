@@ -5,6 +5,9 @@
 #include "AppPlaces.h"
 #include "McpBridge.h"
 #include <QCommandLineParser>
+#include <QFontDatabase>
+#include <QFontInfo>
+#include <QIcon>
 #include <QMessageBox>
 #include <QSettings>
 #include <QStyleHints>
@@ -90,12 +93,15 @@ int main(int argc, char** argv)
     if (quiet) qputenv("QT_MAC_DISABLE_FOREGROUND_APPLICATION_TRANSFORM", "1");
     // Card 60D (docs/commands/batch60_ai_reliability.md): headless, no window on screen and no Dock icon. On the Mac and Windows Qt's
     // offscreen platform has no OpenGL (the viewports could not draw, so no screenshots): the usual platform there, with
-    // every window kept off the screen (MainWindowHeadless.cpp); elsewhere the offscreen platform.
+    // every window kept off the screen (MainWindowHeadless.cpp).
     // DNURBS_HEADLESS_PLATFORM names one to use instead (offscreen on the Mac: no pictures, less memory).
-    if (headless && !qEnvironmentVariableIsSet("QT_QPA_PLATFORM")) {
-        if (qEnvironmentVariableIsSet("DNURBS_HEADLESS_PLATFORM")) qputenv("QT_QPA_PLATFORM", qgetenv("DNURBS_HEADLESS_PLATFORM"));
+    // Linux: X11 where there is one (on a Wayland desktop through XWayland: panels and windows are put at places of their own,
+    // which Wayland does not let a program do), and as on the Mac when headless; with no screen at all, offscreen.
+    if (!qEnvironmentVariableIsSet("QT_QPA_PLATFORM")) {
+        if (headless && qEnvironmentVariableIsSet("DNURBS_HEADLESS_PLATFORM")) qputenv("QT_QPA_PLATFORM", qgetenv("DNURBS_HEADLESS_PLATFORM"));
 #if !defined(Q_OS_MACOS) && !defined(Q_OS_WIN)
-        else qputenv("QT_QPA_PLATFORM", "offscreen");
+        else if (!qEnvironmentVariableIsEmpty("DISPLAY")) qputenv("QT_QPA_PLATFORM", "xcb");
+        else if (headless) qputenv("QT_QPA_PLATFORM", "offscreen");
 #endif
     }
     QApplication app(argc, argv);
@@ -114,6 +120,20 @@ int main(int argc, char** argv)
     dn::initOpenNurbs();
     QApplication::setApplicationName(QStringLiteral("Sophicfire"));
     QApplication::setOrganizationName(QStringLiteral("Sophicfire"));
+#ifdef Q_OS_LINUX  // the Mac and Windows take the icon from the program itself
+    QApplication::setWindowIcon(QIcon(QStringLiteral(":/legal/app-icon.svg")));
+    QGuiApplication::setDesktopFileName(QStringLiteral("sophicfire"));
+    // Where the desktop names no font and fontconfig falls on a typewriter face, one of the usual interface fonts instead.
+    if (QFont ui = QApplication::font(); QFontInfo(ui).fixedPitch()) {
+        const QStringList have = QFontDatabase::families();
+        for (const char* name : {"Ubuntu Sans", "Ubuntu", "Noto Sans", "Cantarell", "DejaVu Sans", "Liberation Sans", "Noto Sans CJK SC"})
+            if (have.contains(QLatin1String(name))) {
+                ui.setFamily(QLatin1String(name));
+                QApplication::setFont(ui);
+                break;
+            }
+    }
+#endif
     QApplication::setApplicationVersion(QStringLiteral(DNURBS_APP_VERSION));  // card RELEASE: project() in CMakeLists.txt
     // DNURBS_SETTINGS_DIR: the app's settings kept in an ini file in that folder instead of the system's preferences
     // (a second copy run for checks leaves the everyday settings alone).

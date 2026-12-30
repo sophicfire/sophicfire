@@ -61,7 +61,11 @@ double peakMb()
 {
     rusage u{};
     getrusage(RUSAGE_SELF, &u);
+#ifdef __linux__
+    return double(u.ru_maxrss) / 1024.0;  // kilobytes there
+#else
     return double(u.ru_maxrss) / (1024.0 * 1024.0);  // bytes on macOS
+#endif
 }
 
 // What the process holds now (the footprint Activity Monitor shows) and its resident size, in MB.

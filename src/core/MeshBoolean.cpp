@@ -899,7 +899,10 @@ public:
         auto addEdge = [&](int a, int b) {
             if (a != b) edges.insert({std::min(a, b), std::max(a, b)});
         };
-        for (size_t i = 0; i < boundary.size(); ++i) addEdge(loc(boundary[i]), loc(boundary[(i + 1) % boundary.size()]));
+        for (size_t i = 0; i < boundary.size(); ++i) {
+            const int a = loc(boundary[i]), b = loc(boundary[(i + 1) % boundary.size()]);  // numbered in this order on every system
+            addEdge(a, b);
+        }
         for (auto [p, q] : inner) loc(p), loc(q);
         // A cut passing through another point of this triangle is split there.
         for (auto [p, q] : inner) {

@@ -46,6 +46,7 @@ environment/walk.jpg | 漫游：站在房子前面，眼高 1.6 m
 
 - Mac：macOS 26 或更新，Apple 芯片。
 - Windows：Windows 10 或 11，支持 Direct3D 12 的显卡，显卡驱动和 Microsoft Edge WebView2 保持最新。
+- Linux：暂时不行（没有渲染窗口）。
 
 实测过的两块显卡：GeForce RTX 2080 Ti 约 60 帧每秒；Quadro M2200（2017 年的笔记本显卡）约 12 帧每秒，能看、能存图，但转动视角和编辑会卡。集成显卡没有测过，估计也会卡。打不开时，窗口中间会写明原因；这时可以改用摄影棚、日光等普通场景，它们的要求低得多。
 ::

@@ -512,6 +512,7 @@ void addDocumentObjects(Document& doc, const Document& src, const ON_Xform& xf, 
         if (!id) continue;
         if (!o.name.empty()) doc.setObjectName(id, o.name);
         if (o.color != ON_Color::UnsetColor) doc.setObjectColor(id, o.color);
+        if (o.fileLook) doc.setObjectFileLook(id, o.fileLook, &xf);  // the file's material (core/FileLook.h)
         if (o.printWidth != 0) doc.setObjectPrintWidth(id, o.printWidth);  // docs/commands/files_print.md
         if (o.printColor != ON_Color::UnsetColor) doc.setObjectPrintColor(id, o.printColor);
         if (o.meshPrecision) doc.setObjectMeshPrecision(id, o.meshPrecision);  // docs/commands/render_leftovers.md

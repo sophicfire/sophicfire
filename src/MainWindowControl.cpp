@@ -621,7 +621,7 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
     if (const QJsonObject computing = computingNow(); !computing.isEmpty()) {
         if (cmd == u"key") {
             const auto key = keyNamed(req.value(QStringLiteral("key")).toString());
-            if (key && *key == Qt::Key_Escape) {
+            if (key && *key == Qt::Key_Escape && !m_workingInBackground) {
                 m_stopComputing = true;
                 return done({{"computing", computing},
                              {"stopping", QStringLiteral("%1: asked to stop. It stops at its next step, most often within a few seconds, and ends as cancelled with the "
@@ -632,7 +632,10 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
         static const QStringList reads = {QStringLiteral("state"), QStringLiteral("scene"), QStringLiteral("object"), QStringLiteral("history"),
                                           QStringLiteral("revision"), QStringLiteral("memory"), QStringLiteral("hello")};
         if (!reads.contains(cmd))
-            return fail(QStringLiteral("%1: nothing can be run, typed, picked or changed until it has finished. get_state shows 'computing' "
+            return fail(m_workingInBackground
+                            ? QStringLiteral("%1: nothing can be run, typed, picked or changed until it has finished (it cannot be stopped). get_state "
+                                             "shows 'computing' while it works and no 'computing' once it is done.").arg(computingWords(computing))
+                            : QStringLiteral("%1: nothing can be run, typed, picked or changed until it has finished. get_state shows 'computing' "
                                        "(what, percent, seconds) while it works and no 'computing' once it is done; send_input key=Escape stops it.")
                             .arg(computingWords(computing)));
     }
@@ -800,7 +803,7 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
         // Roadmap 15, item 2: the command is computing, not waiting at that prompt.
         if (const QJsonObject computing = computingNow(); !computing.isEmpty()) {
             o["computing"] = computing;
-            o["prompt"] = computingWords(computing) + QStringLiteral(": not waiting for input. send_input key=Escape stops it.");
+            o["prompt"] = computingWords(computing) + (m_workingInBackground ? QStringLiteral(": not waiting for input.") : QStringLiteral(": not waiting for input. send_input key=Escape stops it."));
         }
         o["objects"] = int(m_doc.objects().size());
         o["selected"] = int(m_doc.selected().size());
@@ -1862,7 +1865,11 @@ QJsonObject MainWindow::handleControlRequest(const QJsonObject& req)
             if (!why.isEmpty()) return fail(why);
             q.likenessOut = std::make_shared<dn::LikenessResult>();
         }
-        QJsonObject r = jsonOf(dn::runChecks(m_doc, q));
+        // 2026-12-30: off the main thread, on a copy: a large mesh's walls took half a minute with every window standing still.
+        dn::Info answer;
+        const std::shared_ptr<const dn::Document> copy = documentCopy();
+        workInBackground(qtr("Checking the model"), [&] { answer = dn::runChecks(*copy, q); });
+        QJsonObject r = jsonOf(answer);
         if (r.contains(QStringLiteral("error"))) return fail(r.value(QStringLiteral("error")).toString());
         if (q.likenessOut) {
             const QJsonObject lo = req.value(QStringLiteral("likeness")).toObject();

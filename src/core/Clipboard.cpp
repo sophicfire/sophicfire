@@ -54,6 +54,7 @@ std::string objectsToBytes(const Document& doc, const std::vector<ObjectId>& ids
         const ObjectId nid = clip.add(*o->geometry, layerNamed(clip, l), &o->frame);
         if (!nid) continue;
         if (!o->groups.empty()) clip.setGroups(nid, o->groups);
+        clip.setObjectFileLook(nid, o->fileLook);
         added.push_back({id, nid});
     }
     if (added.empty()) return {};
@@ -100,6 +101,7 @@ std::vector<ObjectId> objectsFromBytes(Document& doc, const std::string& bytes)
     for (const Object& o : clip.objects()) {
         const ObjectId id = doc.add(*o.geometry, layerNamed(doc, clip.layers()[size_t(o.layer)]), &o.frame);
         if (!id) continue;
+        doc.setObjectFileLook(id, o.fileLook);
         if (!o.groups.empty()) {
             std::vector<GroupRef> gs;
             for (const GroupRef& g : o.groups) gs.push_back(newGroup(g.id));

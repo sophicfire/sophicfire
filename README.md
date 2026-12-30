@@ -111,7 +111,7 @@ Saying this matters more than listing strengths:
 - Exchange with other programs has gaps: STEP and IGES carry no meshes, and a SubD goes out as NURBS surfaces; a few kinds of IFC shapes can't be read; USD comes in without animation, cameras or lights; FBX is not supported.
 - A single reference image lacks information, so modelling from one image can't be exact. An AI can compare its work with a reference model and correct it over several rounds; from one picture, aim for likeness first, then accuracy.
 - A few commands have been tried only in part: Print to PDF only, ImportOSM from a local file only, and the writing in ExportLinkedBlocks by a unit test only.
-- macOS 26 or later (Apple silicon), and Windows 10 or 11 (64-bit, graphics with OpenGL 4.1; the environment scenes need a Direct3D 12 graphics card). The Windows version is new: it is not signed yet and does not look for updates itself.
+- macOS 26 or later (Apple silicon), and Windows 10 or 11 (64-bit, graphics with OpenGL 4.1; the environment scenes need a Direct3D 12 graphics card). New in 0.6.1: Linux (64-bit, Ubuntu 24.04 or another distribution as recent), so far without the render window. The Windows and Linux versions are not signed and do not look for updates themselves.
 
 ## Why "infrastructure"
 
@@ -131,7 +131,7 @@ How AI understands people, reads references and finds material is mainly the AI'
 
 ## Download
 
-Installers are on the [Releases](https://github.com/sophicfire/sophicfire/releases) page; for macOS (26 or later, Apple silicon) open the `.dmg` and drag Sophicfire into Applications. For Windows (10 or 11, 64-bit) run the `.exe`, or unpack the `.zip` and start `Sophicfire.exe`; the Windows version is not signed yet, so Windows warns the first time: choose "More info", then "Run anyway". To connect an AI client, see [mcp.md](docs/mcp.md).
+Installers are on the [Releases](https://github.com/sophicfire/sophicfire/releases) page; for macOS (26 or later, Apple silicon) open the `.dmg` and drag Sophicfire into Applications. For Windows (10 or 11, 64-bit) run the `.exe`, or unpack the `.zip` and start `Sophicfire.exe`; the Windows version is not signed yet, so Windows warns the first time: choose "More info", then "Run anyway". For Linux (64-bit, Ubuntu 24.04 or as recent) unpack the `.tar.xz` anywhere and start `Sophicfire` in it; `add-to-menu.sh` puts it in the applications menu. To connect an AI client, see [mcp.md](docs/mcp.md).
 
 ## Build and run
 

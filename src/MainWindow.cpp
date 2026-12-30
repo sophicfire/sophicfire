@@ -882,9 +882,9 @@ QWidget* MainWindow::buildToolbarArea()
 QWidget* MainWindow::buildSidebar()
 {
     auto* side = new QWidget(this);
-    // Where the scroll bar takes room of its own (Windows; on the Mac it lies over the tools), that room is added.
+    // Where the scroll bar takes room of its own (Windows, Linux; on the Mac it lies over the tools), that room is added.
     int more = 0;
-#ifdef Q_OS_WIN
+#ifndef Q_OS_MACOS
     more = style()->pixelMetric(QStyle::PM_ScrollBarExtent);
 #endif
     side->setMinimumWidth(70 + more);
@@ -3175,7 +3175,13 @@ bool MainWindow::saveTo(const QString& path)
     }
     // Card THREE-TEX: the images' paths from the file's folder, so a project moved with its images still finds them.
     dn::matlib::updateRelativePaths(m_doc, QFileInfo(path).absolutePath().toStdString());
-    if (!dn::write3dm(m_doc, path.toStdString(), &error)) {
+    watchModelFile(QString());  // our own write is not a change outside DNURBS; watched again below
+    const std::shared_ptr<const dn::Document> copy = documentCopy();
+    const unsigned long changes = m_doc.changeCount();
+    bool ok = false;
+    workInBackground(qtr("Saving %1", QFileInfo(path).fileName()), [&] { ok = dn::write3dm(*copy, path.toStdString(), &error); });
+    if (!ok) {
+        watchModelFile(m_path);
         alert(QStringLiteral("saveFailed"), qtr("Could not save %1: %2").arg(path, QString::fromStdString(error)));
         return false;
     }
@@ -3185,6 +3191,7 @@ bool MainWindow::saveTo(const QString& path)
         recent::add(path);
     }
     setCurrentFile(path);
+    if (m_doc.changeCount() != changes) setWindowModified(true);  // changed while it was written (a graph still computing): not in the file
     say(qtr("Saved %1").arg(QFileInfo(path).fileName()));
     watchModelFile(path);  // docs/commands/panels_named.md: our own write is not a change outside DNURBS
     return true;
@@ -3493,6 +3500,10 @@ void MainWindow::closeEvent(QCloseEvent* event)
     if (headless()) {  // card 60D: nobody to ask; unsaved changes kept in the recovery file
         headlessQuit(QStringLiteral("its window closed"));
         event->accept();
+        return;
+    }
+    if (m_workingInBackground) {  // its file is being written, or a check still reads it
+        event->ignore();
         return;
     }
     if (!maybeSave()) {

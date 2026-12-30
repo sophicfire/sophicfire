@@ -11,6 +11,7 @@
 #include <sys/sysctl.h>
 #elif defined(__linux__)
 #include <cstdio>
+#include <malloc.h>
 #include <unistd.h>
 #elif defined(_WIN32)
 #include <malloc.h>
@@ -115,6 +116,8 @@ void releaseFreeMemory()
 {
 #if defined(__APPLE__)
     malloc_zone_pressure_relief(nullptr, 0);
+#elif defined(__GLIBC__)
+    malloc_trim(0);
 #elif defined(_WIN32)
     _heapmin();
 #endif

@@ -181,7 +181,7 @@ Step CurveFitCommand::input(CommandContext& ctx, const Input& in)
     if (in.kind != Input::Kind::Enter) return cont(prompt(), m_fair ? "Press Enter to fair, or change the options." : "Press Enter to refit, or change the options.");
     const std::string said = refresh(ctx);
     if (m_done.empty()) return {Step::State::Cancelled, {}, said};
-    (m_fair ? s_fair : s_fit) = {m_fair || m_tol != ctx.doc.absoluteTolerance() ? m_tol : 0, m_degree, m_keep, m_delete};
+    (m_fair ? s_fair : s_fit) = Remembered{m_fair || m_tol != ctx.doc.absoluteTolerance() ? m_tol : 0, m_degree, m_keep, m_delete};
     std::vector<ObjectId> made;
     for (size_t i = 0; i < m_done.size(); ++i) {
         if (m_delete) {

@@ -48,7 +48,8 @@ DNURBS must have Tools > Allow AI Control turned on. Standard library only.
   dnurbs_ctl.py scene
   dnurbs_ctl.py bench [-n 30]                  time a frame while the Perspective view turns (turned back after)
 
-The socket: --socket, else $DNURBS_CONTROL_SOCKET, else ~/Library/Application Support/Sophicfire/control.sock.
+The socket: --socket, else $DNURBS_CONTROL_SOCKET, else ~/Library/Application Support/Sophicfire/control.sock
+(Linux: ~/.local/share/Sophicfire/control.sock).
 """
 import argparse
 import base64
@@ -57,7 +58,9 @@ import os
 import socket
 import sys
 
-DEFAULT = os.path.expanduser("~/Library/Application Support/Sophicfire/control.sock")
+DATA = os.environ.get("XDG_DATA_HOME", "")
+DEFAULT = (os.path.expanduser("~/Library/Application Support") if sys.platform == "darwin" else
+           DATA if DATA.startswith("/") else os.path.expanduser("~/.local/share")) + "/Sophicfire/control.sock"
 
 
 def ask(path, request, timeout=60):

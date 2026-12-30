@@ -289,7 +289,8 @@ Did makeLanterns(Work& w, const Ask& q, std::vector<std::string>& notes)
             dn::UniformReal U(-1, 1);
             std::vector<Pt> cand;
             for (int t = 0; t < 400 && cand.size() < 120; ++t) {
-                const Pt p = box.c + box.u * (U(rng) * box.hu) + ON_2dVector(-box.u.y, box.u.x) * (U(rng) * box.hv);
+                const double du = U(rng) * box.hu, dv = U(rng) * box.hv;  // in this order on every system
+                const Pt p = box.c + box.u * du + ON_2dVector(-box.u.y, box.u.x) * dv;
                 rl::Rect r{p, box.u, hu, hv};
                 if (fitsIn(plan, r, margin)) cand.push_back(p);
             }

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Wendong Wang
 # SPDX-License-Identifier: MPL-2.0
 cmake_minimum_required(VERSION 3.24)
-project(DNURBS VERSION 0.6.0 LANGUAGES C CXX)
+project(DNURBS VERSION 0.6.1 LANGUAGES C CXX)
 if(WIN32)
   enable_language(RC)
 endif()
@@ -36,6 +36,14 @@ else()
   set(DNURBS_WARNINGS /W4)
 endif()
 
+# Linux (docs/commands/linux.md): GCC and GNU's library.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  set(DNURBS_LINUX TRUE)
+  set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+  add_compile_options(-fno-strict-aliasing)  # as on Windows
+  add_link_options("LINKER:--disable-new-dtags")  # the OCCT libraries find each other through the program's own search path
+endif()
+
 # Qt is linked dynamically (LGPL). Only LGPL modules are used.
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Widgets Svg OpenGL OpenGLWidgets Network PrintSupport LinguistTools Qml)  # Qml: card 37F's QJSEngine
 
@@ -43,6 +51,9 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Widgets Svg OpenGL OpenGLWidge
 add_subdirectory(third_party/opennurbs EXCLUDE_FROM_ALL SYSTEM)
 if(WIN32)  # clang takes an enum of -1 as an error where Microsoft's own compiler does not
   target_compile_options(opennurbsStatic PRIVATE -Wno-c++11-narrowing -w)
+endif()
+if(DNURBS_LINUX)  # openNURBS and its zlib need each other: these two of openNURBS's are taken before zlib is read
+  target_link_options(opennurbsStatic INTERFACE "LINKER:-u,zcalloc" "LINKER:-u,zcfree")
 endif()
 # ON_Surface::IsSphere reads one number past the end of its list (a loop up to and with the last span, its neighbour over
 # the spans alone): our own copy of that one file with the loop put right, made in the build folder. The submodule stays as
@@ -696,6 +707,7 @@ qt_add_executable(dnurbs MACOSX_BUNDLE
     src/SmoothDialog.h src/SmoothDialog.cpp
     src/ReduceDialog.h src/ReduceDialog.cpp
     src/QuadRemeshDialog.h src/QuadRemeshDialog.cpp
+    src/MainWindowBackground.cpp
     src/MainWindowProgress.cpp
     src/MainWindowViewsWindows.cpp src/ViewsWindowsPanels.h src/ViewsWindowsPanels.cpp  # batch 19, views_windows card
     src/MainWindowDrop.cpp  # 2026-11-22: files dragged in from Finder
@@ -1306,7 +1318,7 @@ endif()
 set(cs_dir "${CMAKE_CURRENT_BINARY_DIR}/generated/app")
 set(cs_json "${cs_dir}/command_schema.json")
 file(MAKE_DIRECTORY "${cs_dir}" "${CMAKE_CURRENT_BINARY_DIR}/generated/schema_work" "${CMAKE_CURRENT_BINARY_DIR}/generated/schema_settings")
-if(WIN32)  # no fork to walk them in: the Mac's copy (data/command_schema/README.md)
+if(NOT APPLE)  # Windows has no fork to walk them in; everywhere the same: the Mac's copy (data/command_schema/README.md)
 add_custom_command(OUTPUT "${cs_json}"
   COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/data/command_schema/command_schema.json" "${cs_json}"
   DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/data/command_schema/command_schema.json"
@@ -1348,6 +1360,16 @@ if(WIN32)
         target_compile_options(${dn_target} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/FI${CMAKE_CURRENT_SOURCE_DIR}/tests/windows/unistd.h>")
         target_link_options(${dn_target} PRIVATE /MAP)  # names for a crash's places (tests/windows/run_tests.py)
       endif()
+    endif()
+  endforeach()
+endif()
+# Linux: the few things of the Mac's that some tests include (where the program is, its memory), and where a crash was.
+if(DNURBS_LINUX)
+  get_property(dn_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+  foreach(dn_target IN LISTS dn_targets)
+    if(dn_target MATCHES "_tests$")
+      target_include_directories(${dn_target} PRIVATE src tests/linux)
+      target_link_options(${dn_target} PRIVATE -rdynamic)  # names for a crash's places (tests/linux/crash.h)
     endif()
   endforeach()
 endif()

@@ -23,9 +23,12 @@
 
 #ifdef Q_OS_WIN
 #include "core/WinPosix.h"
-#else
+#elif defined(Q_OS_MACOS)
 #include <malloc/malloc.h>  // card MEM1
 #include <mach/mach.h>
+#else
+#include <malloc.h>
+#include "core/Interrupt.h"
 #endif
 #include <limits>
 #include <unordered_set>
@@ -210,6 +213,11 @@ QJsonObject MainWindow::memoryReport(bool release)
 #ifdef Q_OS_WIN
     out["rss_mb"] = dn::winposix::residentBytes() / 1048576.0;
     out["footprint_mb"] = dn::winposix::privateBytes() / 1048576.0;
+#elif defined(Q_OS_LINUX)
+    out["rss_mb"] = out["footprint_mb"] = dn::processMemoryMB();
+    const struct mallinfo2 heap = mallinfo2();
+    out["malloc_in_use_mb"] = double(heap.uordblks + heap.hblkhd) / 1048576.0;
+    out["malloc_allocated_mb"] = double(heap.arena + heap.hblkhd) / 1048576.0;
 #else
     mach_task_basic_info_data_t basic{};
     mach_msg_type_number_t count = MACH_TASK_BASIC_INFO_COUNT;

@@ -841,7 +841,8 @@ TEST(fixes_77p_inset_limit_and_typed)
     CHECK(s.run.active() && s.heard("less than 2") && s.net(id).faces.size() == 6);
     s.run.typed("1.5");
     CHECK(!s.run.active() && s.net(id).faces.size() == 10);
-    CHECK(std::any_of(s.net(id).pts.begin(), s.net(id).pts.end(), [](const ON_3dPoint& p) { return p.DistanceTo(ON_3dPoint(1.5, 1.5, 4)) < 1e-9; }));
+    const dn::SubDNet inset = s.net(id);
+    CHECK(std::any_of(inset.pts.begin(), inset.pts.end(), [](const ON_3dPoint& p) { return p.DistanceTo(ON_3dPoint(1.5, 1.5, 4)) < 1e-9; }));
     CHECK(s.doc.undo());
     pickFaces(s, id, {1});
     s.run.start("Inset", "2.5");

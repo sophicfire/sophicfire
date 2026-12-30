@@ -11,6 +11,8 @@
 #include "timing.h"  // card 56A: ownTempFolder
 #ifdef _WIN32
 #include "windows/crash.h"
+#elif defined(__linux__)
+#include "linux/crash.h"
 #endif
 
 int main(int argc, char** argv)
@@ -21,6 +23,8 @@ int main(int argc, char** argv)
     if (argc > 1 && std::string(argv[1]) == "--count") return std::printf("%zu\n", testing::tests().size()), 0;
 #ifdef _WIN32
     SetUnhandledExceptionFilter(testing::onCrash);
+#elif defined(__linux__)
+    if (std::getenv("DNURBS_TEST_SAY")) testing::sayCrashes();
 #endif
     const std::filesystem::path ownTmp = testing::ownTempFolder();
     dn::initOpenNurbs();

@@ -174,6 +174,12 @@ private:
     // Long work's progress (QuadRemesh, ShrinkWrap; MainWindowProgress.cpp): false when Cancel was pressed.
     bool showProgress(const std::string& what, double fraction);
     QProgressDialog* m_progress = nullptr;
+    // 2026-12-30 (MainWindowBackground.cpp): `work` done on a thread of its own while the windows go on answering (this
+    // one behind a busy window once it has taken half a second); returns when it is done. `work` reads only what it is
+    // given: a copy of the document, not m_doc.
+    void workInBackground(const QString& what, const std::function<void()>& work);
+    std::shared_ptr<const dn::Document> documentCopy() const;  // for it (what the node editor still holds back put in first)
+    bool m_workingInBackground = false;
     // Roadmap 15, item 2 (docs/commands/long_commands.md): a request of an AI client that comes while a command
     // computes is read inside the progress window's own turn of the event loop. computingNow() is then what the work
     // is at (command, what, percent, seconds), else empty; computingWords() the same as a sentence's
@@ -1195,12 +1201,14 @@ private:
     void settingsImported();
     void alert(const QString& id, const QString& text);
     void autosaveTick();
-    bool autosaveNow();
+    void autosaveNow();  // written on a thread of its own; the last autosave stays until the new one is whole
+    void autosaveWritten(const struct AutosaveJob& job, const QString& title);
     void finishAutosave();  // the model saved or closed: its autosave removed
     QPointer<class DocumentPropertiesDialog> m_docProps;
     QPointer<class SettingsDialog> m_settingsDialog;
     class QTimer* m_autosaveTimer = nullptr;
     QString m_autosavePath;
+    std::shared_ptr<struct AutosaveJob> m_autosaveJob;  // the one being written
     QDateTime m_autosaveSince;  // when the changes not yet autosaved began
     bool m_autosaveDue = false;
     int m_autosaveNumber = 0;

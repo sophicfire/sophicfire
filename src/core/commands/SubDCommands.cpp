@@ -38,6 +38,11 @@ ON_Mesh sketchNet(const SketchModel& m)
         vid[v] = i;
         return i;
     };
+    // (the points made in the face's order on every system: which argument of a call is worked out first differs)
+    auto triangle = [&](int a, int b, int c) {
+        const auto ia = at(a), ib = at(b), ic = at(c);
+        net.SetTriangle(net.FaceCount(), ia, ib, ic);
+    };
     std::vector<std::vector<unsigned int>> ngons;
     bool holed = false;
     for (int f = 0; f < int(m.faces().size()); ++f) {
@@ -51,11 +56,12 @@ ON_Mesh sketchNet(const SketchModel& m)
         const size_t n = o.size();
         if (n < 3) continue;
         if (n == 3) {
-            net.SetTriangle(net.FaceCount(), at(o[0]), at(o[1]), at(o[2]));
+            triangle(o[0], o[1], o[2]);
             continue;
         }
         if (n == 4) {
-            net.SetQuad(net.FaceCount(), at(o[0]), at(o[1]), at(o[2]), at(o[3]));
+            const auto i0 = at(o[0]), i1 = at(o[1]), i2 = at(o[2]), i3 = at(o[3]);
+            net.SetQuad(net.FaceCount(), i0, i1, i2, i3);
             continue;
         }
         // Ears cut off in the face's plane (the loop is counter-clockwise there).
@@ -83,7 +89,7 @@ ON_Mesh sketchNet(const SketchModel& m)
                 }
                 if (inside) continue;
                 made.push_back(unsigned(net.FaceCount()));
-                net.SetTriangle(net.FaceCount(), at(o[a]), at(o[b]), at(o[c]));
+                triangle(o[a], o[b], o[c]);
                 left.erase(left.begin() + std::ptrdiff_t(k));
                 cut = true;
             }
@@ -91,12 +97,12 @@ ON_Mesh sketchNet(const SketchModel& m)
                 // Points in a line along an edge (a face split where others meet it): the straight corner taken.
                 const size_t a = left[left.size() - 1], b = left[0], c = left[1];
                 made.push_back(unsigned(net.FaceCount()));
-                net.SetTriangle(net.FaceCount(), at(o[a]), at(o[b]), at(o[c]));
+                triangle(o[a], o[b], o[c]);
                 left.erase(left.begin());
             }
         }
         made.push_back(unsigned(net.FaceCount()));
-        net.SetTriangle(net.FaceCount(), at(o[left[0]]), at(o[left[1]]), at(o[left[2]]));
+        triangle(o[left[0]], o[left[1]], o[left[2]]);
         ngons.push_back(made);
     }
     if (holed)

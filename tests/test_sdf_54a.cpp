@@ -258,7 +258,7 @@ TEST(sdf_54a_many_parts_speed)
     // The field skips parts that cannot reach a point: the values stay exactly the plain ones.
     dn::SdfField f(t);
     double worst = 0;
-    for (int i = 0; i < 4000; ++i) {
+    for (long long i = 0; i < 4000; ++i) {  // (int overflowed, and the loop never ended on Linux)
         const ON_3dPoint p(-8 + 0.0187 * ((i * 7919) % 4000), -8 + 0.0163 * ((i * 104729) % 4000), -6 + 0.0041 * ((i * 1299709) % 4000));
         worst = std::max(worst, std::abs(f.distance(p) - dn::sdfDistance(t, p)));
     }

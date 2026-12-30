@@ -195,6 +195,7 @@ int duplicateLayer(Document& doc, int layer, bool objects, int* copied)
             const ObjectId c = doc.add(*original.geometry, copyOf[original.layer], &original.frame, original.broken);
             if (!c) continue;
             doc.copyAttributes(c, original.linetype, original.name, original.color);
+            doc.setObjectFileLook(c, original.fileLook);
             if (original.drawOrder) doc.setObjectDrawOrder(c, original.drawOrder);
             if (original.hidden || original.locked) doc.setState(c, original.hidden, original.locked);
             made.push_back({id, c});

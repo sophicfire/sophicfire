@@ -1419,22 +1419,25 @@ MoveExpansion plates(const MoveContext& c)
         const int rule = i % 5;
         std::unique_ptr<ON_Brep> b;
         if (rule == 0) {
-            const ON_3dPoint p = o + UL * (len * rnd(0.0, 0.15)) + UW * (wid * rnd(0.05, 0.2));
-            b = boxBrep(p, UL * (len * rnd(0.55, 0.8)), UW * (wid * rnd(0.5, 0.75)), Z * t);
+            // (one random number a variable: which part of a sum or a call is worked out first differs between systems)
+            const double l0 = rnd(0.0, 0.15), w0 = rnd(0.05, 0.2), l1 = rnd(0.55, 0.8), w1 = rnd(0.5, 0.75);
+            b = boxBrep(o + UL * (len * l0) + UW * (wid * w0), UL * (len * l1), UW * (wid * w1), Z * t);
             said.push_back("lying");
         } else if (rule == 1) {
-            const ON_3dPoint p = o + UL * (len * rnd(0.2, 0.35)) + UW * (wid * rnd(0.35, 0.55));
-            b = boxBrep(p, UL * (len * rnd(0.45, 0.65)), UW * t, Z * (hgt * rnd(0.55, 0.8)));
+            const double l0 = rnd(0.2, 0.35), w0 = rnd(0.35, 0.55), l1 = rnd(0.45, 0.65), h1 = rnd(0.55, 0.8);
+            b = boxBrep(o + UL * (len * l0) + UW * (wid * w0), UL * (len * l1), UW * t, Z * (hgt * h1));
             said.push_back("standing");
         } else if (rule == 2) {
             const double ang = rnd(28, 40) * ON_PI / 180;
-            const ON_3dPoint p = o + UL * (len * rnd(0.0, 0.15)) + UW * (wid * rnd(0.15, 0.3));
+            const double l0 = rnd(0.0, 0.15), w0 = rnd(0.15, 0.3), l1 = rnd(0.35, 0.5), h1 = rnd(0.6, 0.85);
+            const ON_3dPoint p = o + UL * (len * l0) + UW * (wid * w0);
             const ON_3dVector up = std::cos(ang) * Z + std::sin(ang) * UW;
-            b = boxBrep(p, UL * (len * rnd(0.35, 0.5)), up * (hgt * rnd(0.6, 0.85)), ON_CrossProduct(UL, up) * t);
+            b = boxBrep(p, UL * (len * l1), up * (hgt * h1), ON_CrossProduct(UL, up) * t);
             said.push_back("leaning");
         } else if (rule == 3) {
             const ON_3dPoint p = o + UL * (len * rnd(0.05, 0.2)) + UW * (wid * 0.45);
-            ON_3dVector dir = UL * (len * rnd(0.75, 0.95)) + Z * (hgt * rnd(0.7, 0.95)) + UW * (wid * rnd(-0.2, 0.2));
+            const double l1 = rnd(0.75, 0.95), h1 = rnd(0.7, 0.95), w1 = rnd(-0.2, 0.2);
+            ON_3dVector dir = UL * (len * l1) + Z * (hgt * h1) + UW * (wid * w1);
             ON_3dVector side = ON_CrossProduct(dir, Z);
             side.Unitize();
             ON_3dVector up = ON_CrossProduct(side, dir);
@@ -1442,8 +1445,8 @@ MoveExpansion plates(const MoveContext& c)
             b = boxBrep(p - side * (0.9 * t) - up * (0.9 * t), dir, side * (1.8 * t), up * (1.8 * t));
             said.push_back("beam");
         } else {
-            const ON_3dPoint p = o + UL * (len * rnd(0.6, 0.8)) + UW * (wid * rnd(0.1, 0.3));
-            b = boxBrep(p, UL * t, UW * (wid * rnd(0.4, 0.65)), Z * (hgt * rnd(0.3, 0.5)));
+            const double l0 = rnd(0.6, 0.8), w0 = rnd(0.1, 0.3), w1 = rnd(0.4, 0.65), h1 = rnd(0.3, 0.5);
+            b = boxBrep(o + UL * (len * l0) + UW * (wid * w0), UL * t, UW * (wid * w1), Z * (hgt * h1));
             said.push_back("upright");
         }
         if (b) parts.push_back(std::move(b));

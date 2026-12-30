@@ -2030,10 +2030,6 @@ Delete the objects with the layers? (Undo brings them back.)</source>
         <translation>%1 停了：在“%2”这一步什么也没选。选上它要的东西（MCP 里用 select 工具和 get_scene 给的 id，命令开始前或等待时都可以），然后按 Enter。</translation>
     </message>
     <message>
-        <source>1 stop</source>
-        <translation>1 个镜头</translation>
-    </message>
-    <message>
         <source>%1 stops</source>
         <translation>%1 个镜头</translation>
     </message>
@@ -3112,6 +3108,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
     <message>
         <source>1 slab made.</source>
         <translation>生成 1 块楼板。</translation>
+    </message>
+    <message>
+        <source>1 stop</source>
+        <translation>1 个镜头</translation>
     </message>
     <message>
         <source>1 wall made.</source>
@@ -6056,6 +6056,10 @@ Delete the objects with the layers? (Undo brings them back.)</source>
     <message>
         <source>Across</source>
         <translation>横向个数</translation>
+    </message>
+    <message>
+        <source>Across a line</source>
+        <translation>按直线镜像</translation>
     </message>
     <message>
         <source>Across each inner edge of a mesh the faces fold at most Max Fold degrees, so they never fold over each other</source>
@@ -10014,6 +10018,10 @@ Allow it?</source>
     <message>
         <source>Check: %1 new objects are not valid</source>
         <translation>Check：%1 个新物件无效</translation>
+    </message>
+    <message>
+        <source>Checking the model</source>
+        <translation>正在检查模型</translation>
     </message>
     <message>
         <source>Checking walls, prongs, stones, the band and sprues for casting (card 66E)...</source>
@@ -14877,6 +14885,10 @@ Or type a distance in a number box and press Enter. Close the window to finish.<
     <message>
         <source>Draw again with the closed solids selected in the model now</source>
         <translation>用模型里现在选中的封闭实体重新画</translation>
+    </message>
+    <message>
+        <source>Draw and edit both sides at once, mirrored across the plane through the centre square to %1. Key X: on and off</source>
+        <translation>两边一起画、一起改：镜面过中心、垂直于 %1。按 X 键开关</translation>
     </message>
     <message>
         <source>Draw on the photo, or let the AI read it first. Hidden parts (the far legs, the back) are filled in by symmetry: no need to draw them.</source>
@@ -24447,40 +24459,20 @@ One undo step takes it back.</source>
         <translation>镜面不锈钢</translation>
     </message>
     <message>
-        <source>Mirrored along the surface</source>
-        <translation>沿曲面镜像</translation>
-    </message>
-    <message>
-        <source>Mirrored copies of the selected balloons, across the plane through the centre square to %1</source>
-        <translation>把选中的气球镜像复制到过中心、垂直于 %1 的平面另一边</translation>
-    </message>
-    <message>
-        <source>The balloons are back in the balloon lab: BalloonLab goes on with them.</source>
-        <translation>气球回到了气球工作台：用 BalloonLab 接着改。</translation>
-    </message>
-    <message>
-        <source>Draw and edit both sides at once, mirrored across the plane through the centre square to %1. Key X: on and off</source>
-        <translation>两边一起画、一起改：镜面过中心、垂直于 %1。按 X 键开关</translation>
-    </message>
-    <message>
-        <source>Through selected</source>
-        <translation>对准选中的</translation>
-    </message>
-    <message>
-        <source>Put the symmetry plane through the middle of the selected balloons (a body, a head)</source>
-        <translation>让对称面穿过选中气球的正中（比如身体、头）</translation>
-    </message>
-    <message>
-        <source>Across a line</source>
-        <translation>按直线镜像</translation>
-    </message>
-    <message>
         <source>Mirror: click the start and the end of the mirror line in a view. ⌘Z goes back a point, Esc ends it.</source>
         <translation>镜像：在视图里点镜像线的起点和终点。⌘Z 退回一个点，Esc 结束镜像。</translation>
     </message>
     <message>
+        <source>Mirrored along the surface</source>
+        <translation>沿曲面镜像</translation>
+    </message>
+    <message>
         <source>Mirrored copies of the selected balloons across a line: click its start and its end in a view</source>
         <translation>按一条线镜像复制选中的气球：在视图里点线的起点和终点</translation>
+    </message>
+    <message>
+        <source>Mirrored copies of the selected balloons, across the plane through the centre square to %1</source>
+        <translation>把选中的气球镜像复制到过中心、垂直于 %1 的平面另一边</translation>
     </message>
     <message>
         <source>Mirrored copies too</source>
@@ -31777,6 +31769,10 @@ A solid&apos;s points are not picked directly: SolidPtOn shows the corners of a 
         <translation>把选中的物体放进点选的选项</translation>
     </message>
     <message>
+        <source>Put the symmetry plane through the middle of the selected balloons (a body, a head)</source>
+        <translation>让对称面穿过选中气球的正中（比如身体、头）</translation>
+    </message>
+    <message>
         <source>Put this analysis&apos;s node graph in the node editor (Pick from Model nodes for the buildings) to tune it there.</source>
         <translation>把这次分析的节点图放进节点编辑器（建筑用“从模型拾取”节点），在那里细调。</translation>
     </message>
@@ -34721,6 +34717,10 @@ Your models, their objects and files are not changed. This window then opens aga
     <message>
         <source>Save…</source>
         <translation>保存…</translation>
+    </message>
+    <message>
+        <source>Saving %1</source>
+        <translation>正在保存 %1</translation>
     </message>
     <message>
         <source>Saving assets needs the main window.</source>
@@ -38147,10 +38147,6 @@ Its other settings stay as they are, and the file as it is now is kept beside it
         <translation>状态</translation>
     </message>
     <message>
-        <source>Straight cut</source>
-        <translation>直接切换</translation>
-    </message>
-    <message>
         <source>Stays</source>
         <translation>拉索</translation>
     </message>
@@ -38653,6 +38649,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
     <message>
         <source>Straight Skeleton</source>
         <translation>直骨架</translation>
+    </message>
+    <message>
+        <source>Straight cut</source>
+        <translation>直接切换</translation>
     </message>
     <message>
         <source>Straightest Geodesics</source>
@@ -40492,6 +40492,10 @@ Its other settings stay as they are, and the file as it is now is kept beside it
     <message>
         <source>The axonometric looks the way the active viewport does</source>
         <translation>轴测按当前视口的方向看</translation>
+    </message>
+    <message>
+        <source>The balloons are back in the balloon lab: BalloonLab goes on with them.</source>
+        <translation>气球回到了气球工作台：用 BalloonLab 接着改。</translation>
     </message>
     <message>
         <source>The bands&apos; cross-section</source>
@@ -42730,8 +42734,8 @@ Allow it?</source>
         <translation>渲染窗口需要 Microsoft Edge WebView2 Runtime，这台 Windows 上没有：请从微软网站安装，然后重新打开 Sophicfire。</translation>
     </message>
     <message>
-        <source>The render window needs the system web view: on Mac now, on Windows later.</source>
-        <translation>渲染窗口要用系统的网页视图：现在 Mac 上可以用，Windows 以后再做。</translation>
+        <source>The render window is not in this build of Sophicfire: it is on Mac and Windows.</source>
+        <translation>这个版本的 Sophicfire 没有渲染窗口：Mac 版和 Windows 版有。</translation>
     </message>
     <message>
         <source>The render window&apos;s camera could not be kept as a named view.</source>
@@ -44334,6 +44338,10 @@ Allow it?</source>
         <translation>下穿</translation>
     </message>
     <message>
+        <source>Through selected</source>
+        <translation>对准选中的</translation>
+    </message>
+    <message>
         <source>Through the points: the curve passes every point clicked</source>
         <translation>过点：曲线经过每个点到的点</translation>
     </message>
@@ -44494,6 +44502,10 @@ Allow it?</source>
         <translation>时区</translation>
     </message>
     <message>
+        <source>Time of each stop</source>
+        <translation>每个镜头的时长</translation>
+    </message>
+    <message>
         <source>Time one node may take:</source>
         <translation>一个节点最长的时间：</translation>
     </message>
@@ -44508,10 +44520,6 @@ Allow it?</source>
     <message>
         <source>Time zone</source>
         <translation>时区</translation>
-    </message>
-    <message>
-        <source>Time of each stop</source>
-        <translation>每个镜头的时长</translation>
     </message>
     <message>
         <source>Timeline</source>

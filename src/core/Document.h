@@ -31,6 +31,8 @@ struct BalloonLabSession;  // core/BalloonLab.h
 using ObjectId = std::uint64_t;  // unique within one document session; 0 means "none"
 struct ModifierStack;            // card 62A (core/Modifiers.h)
 struct PatternPiece;             // card 63A (core/Pattern.h)
+struct FileAssets;               // 2026-12-30 (core/FileLook.h)
+struct FileLook;
 
 struct Layer {
     std::string name;  // UTF-8
@@ -43,10 +45,11 @@ struct Layer {
     // the default 0.18 mm, below 0: not printed); colour (UnsetColor: the layer's display colour).
     double printWidth = 0;
     ON_Color printColor = ON_Color::UnsetColor;
+    ON_UUID material = ON_nil_uuid;  // the material the file gave it, in Document::fileAssets() (core/FileLook.h)
     bool operator==(const Layer& o) const
     {
         return name == o.name && color == o.color && visible == o.visible && locked == o.locked && parent == o.parent &&
-               linetype == o.linetype && printWidth == o.printWidth && printColor == o.printColor;
+               linetype == o.linetype && printWidth == o.printWidth && printColor == o.printColor && material == o.material;
     }
 };
 
@@ -175,6 +178,9 @@ struct Object {
     // Card 63A (core/Pattern.h): a pattern piece's data (null: not a piece): its name, properties, segments, seams kept on
     // it and its 3D placement. Kept by undo; saved in the 3dm as DNURBS's own user data (PatternData).
     std::shared_ptr<const PatternPiece> pattern;
+    // 2026-12-30 (core/FileLook.h): the material and texture mappings a 3dm file from elsewhere gave it (null: none), kept
+    // to be written back; not drawn.
+    std::shared_ptr<const FileLook> fileLook;
 };
 
 // The model's objects in order. Not a vector: adding one leaves the others where they are in memory, so the address of
@@ -369,6 +375,11 @@ public:
     bool setObjectUserStrings(ObjectId id, std::vector<std::pair<std::string, std::string>> strings);
     // Hyperlink (docs/commands/scripting_extensions.md): undoable; empty url for none.
     bool setObjectHyperlink(ObjectId id, const std::string& url, const std::string& description);
+    // 2026-12-30 (core/FileLook.h): the file's material and mappings on an object (`xf`: it is a copy moved so), and the
+    // file's tables they are in.
+    bool setObjectFileLook(ObjectId id, const std::shared_ptr<const FileLook>& look, const ON_Xform* xf = nullptr);
+    const std::shared_ptr<const FileAssets>& fileAssets() const { return m_fileAssets; }
+    void setFileAssets(std::shared_ptr<const FileAssets> a) { m_fileAssets = std::move(a); }
     // SetObjectDisplayMode (docs/commands/display_modes_more.md): undoable; empty for the viewport's mode.
     bool setObjectDisplayMode(ObjectId id, const std::string& mode);
     // Batch 32C: an object's tags (lower-cased, trimmed, each once; undoable), its faces' labels (an empty label takes
@@ -1103,6 +1114,7 @@ private:
     mutable PendingText m_nodeGraphPending;
     std::vector<ON_UUID> m_viewportIds;
     std::vector<ON_3dmView> m_viewportViews;
+    std::shared_ptr<const FileAssets> m_fileAssets;  // core/FileLook.h
     Reveal m_reveal = Reveal::None;
     std::set<ObjectId> m_selected;
     std::map<ObjectId, std::pair<long, long>> m_order;  // when each was selected: (sequence, batch)

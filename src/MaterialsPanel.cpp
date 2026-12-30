@@ -667,7 +667,7 @@ QImage MaterialsPanel::patternImage(const QString& kind, int size)
             const double r = kind == u"speckle" ? 0.6 + 1.6 * rnd() : 2 + 5 * rnd();
             p.setPen(Qt::NoPen);
             p.setBrush(QColor(g, g, g));
-            p.drawEllipse(QPointF(rnd() * n, rnd() * n), r, r);
+            p.drawEllipse(QPointF{rnd() * n, rnd() * n}, r, r);
         }
         if (dots) {
             p.setPen(Qt::NoPen);

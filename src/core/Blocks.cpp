@@ -97,6 +97,7 @@ ObjectId addMember(Document& doc, const BlockMember& m, const ON_Xform& xf, cons
     if (parent && m.colorByParent) color = parent->color;  // the instance's own colour, or its layer's (unset)
     if (parent && m.linetypeByParent) linetype = parent->linetype;
     doc.copyAttributes(id, linetype, m.object.name, color);
+    doc.setObjectFileLook(id, m.object.fileLook, &xf);
     return id;
 }
 

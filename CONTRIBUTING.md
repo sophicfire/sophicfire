@@ -9,7 +9,7 @@ Thank you for wanting to improve Sophicfire. The source code is open, and everyo
 - **Bug reports.** Open an [issue](https://github.com/sophicfire/sophicfire/issues): what you did, what you expected, what happened, your system and the version of Sophicfire. A small file that shows the problem helps most.
 - **Files that come in or go out wrong** (STEP, IGES, IFC, USD, SketchUp and others), if you may share them. An issue is public, so attach nothing confidential.
 - **Ideas.** Say what you want to do and why, rather than how it should be coded.
-- **Tests on your machine:** what works and what doesn't on your graphics card or your version of Windows or macOS.
+- **Tests on your machine:** what works and what doesn't on your graphics card or your version of Windows, macOS or Linux.
 
 If you have found the cause of a bug, describe it in words. The fix is written here.
 

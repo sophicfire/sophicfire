@@ -98,11 +98,11 @@ int renderSetup41f(const QString& out, double unitsPerMetre, double hour)
     for (const auto& p : c.problems) std::printf("  %s\n", p.c_str());
     for (const QString& ext : {QStringLiteral("svg"), QStringLiteral("pdf"), QStringLiteral("png")}) {
         QString w;
-        if (!writeDiagramFile(sh, out + u"/analysis41f." + ext, &w)) std::printf("%s: %s\n", qPrintable(ext), qPrintable(w));
+        if (!writeDiagramFile(sh, out + QStringLiteral("/analysis41f.") + ext, &w)) std::printf("%s: %s\n", qPrintable(ext), qPrintable(w));
     }
     const QImage all = diagramImage(sh, 2);
     for (const auto& t : sh.tiles)
-        all.copy(int(t.x * 2), int(t.y * 2), int(t.w * 2), int(t.h * 2)).save(out + u"/analysis41f_" + QString::number(t.index + 1) + u".png");
+        all.copy(int(t.x * 2), int(t.y * 2), int(t.w * 2), int(t.h * 2)).save(out + QStringLiteral("/analysis41f_") + QString::number(t.index + 1) + QStringLiteral(".png"));
     std::filesystem::remove_all(user);
     unloadNativePacks();
     return c.ok() && sh.tiles.size() == 4 ? 0 : 1;
@@ -165,7 +165,7 @@ int renderEstate42a(const QString& out, int quality, bool heat)
     }
     const QImage all = diagramImage(sh, 2);
     for (const auto& t : sh.tiles)
-        all.copy(int(t.x * 2), int(t.y * 2), int(t.w * 2), int(t.h * 2)).save(out + u'/' + name + u'_' + QString::number(t.index + 1) + u".png");
+        all.copy(int(t.x * 2), int(t.y * 2), int(t.w * 2), int(t.h * 2)).save(out + u'/' + name + u'_' + QString::number(t.index + 1) + QStringLiteral(".png"));
     if (FILE* f = std::fopen((out + u'/' + name + QStringLiteral("_table.tsv")).toLocal8Bit().constData(), "w")) {
         std::fputs(sunlightTable(ag.extras->sunlight).c_str(), f);
         std::fclose(f);
@@ -353,7 +353,7 @@ int main(int argc, char** argv)
         // One PNG per sheet.
         const QImage all = diagramImage(sh, 2);
         for (const auto& t : sh.tiles)
-            all.copy(int(t.x * 2), int(t.y * 2), int(t.w * 2), int(t.h * 2)).save(out + u'/' + name + u'_' + QString::number(t.index + 1) + u".png");
+            all.copy(int(t.x * 2), int(t.y * 2), int(t.w * 2), int(t.h * 2)).save(out + u'/' + name + u'_' + QString::number(t.index + 1) + QStringLiteral(".png"));
         return all;
     };
     const QImage a = write(QStringLiteral("analysis"), rq);
@@ -375,7 +375,7 @@ int main(int argc, char** argv)
         p.drawText(pad, 48, QStringLiteral("Diagram grammar (41D)"));
         p.drawText(2 * pad + a.width(), 48, QStringLiteral("Plain heat maps"));
         p.end();
-        c.save(out + u"/compare.png");
+        c.save(out + QStringLiteral("/compare.png"));
     }
     std::filesystem::remove_all(user);
     unloadNativePacks();

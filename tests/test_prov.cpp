@@ -8,7 +8,7 @@
 #include <sstream>
 #include <string>
 
-#if defined(__APPLE__)
+#if defined(__APPLE__) || defined(__linux__)
 #include <mach-o/dyld.h>
 #endif
 
@@ -75,7 +75,7 @@ TEST(prov_record)
         CHECK(has(rec, part));
     CHECK(has(rec, "build=" + id) && has(rec, hash));
     CHECK(has(pv::fileDetails(), pv::writer()) && has(pv::fileDetails(), id) && has(pv::fileDetails(), pv::copyright()));
-#if defined(__APPLE__)
+#if defined(__APPLE__) || defined(__linux__)
     // In the program file itself, as one string (what `strings` finds in a copy).
     char exe[4096];
     uint32_t size = sizeof exe;

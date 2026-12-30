@@ -8,10 +8,13 @@
 #include "MainWindow.h"
 #include "Language.h"
 
+#include <filesystem>
+
 #include <QApplication>
 #include <QDir>
 #include <QLocale>
 #include <QStatusBar>
+#include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QGuiApplication>
@@ -19,6 +22,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
+#include <QThread>
 #include <QTimer>
 #include <QWindow>
 
@@ -229,33 +233,96 @@ void MainWindow::locationToShadows()
 void MainWindow::autosaveTick()
 {
     if (headless()) return;  // card 60D: its changes go to the recovery file on quit, not to the user's autosave folder
-    if (!opt::autosaveOn() || !m_autosaveDue || !isWindowModified()) return;
+    if (!opt::autosaveOn() || !m_autosaveDue || !isWindowModified() || m_autosaveJob || m_workingInBackground) return;
     if (m_autosaveSince.secsTo(QDateTime::currentDateTime()) < 60 * opt::autosaveMinutes()) return;
     autosaveNow();
 }
 
-bool MainWindow::autosaveNow()
+// 2026-12-30: written from a copy of the document on a thread of its own (every window stood still for seconds on a large
+// model), under a temporary name, put in the last autosave's place when whole.
+struct AutosaveJob {
+    QString part;
+    bool ok = false;
+    std::string error;
+    std::unique_ptr<QThread> thread;
+};
+
+namespace {
+QList<std::shared_ptr<AutosaveJob>>& autosaveJobs()
+{
+    static auto* jobs = new QList<std::shared_ptr<AutosaveJob>>;
+    return *jobs;
+}
+}  // namespace
+
+std::shared_ptr<const dn::Document> MainWindow::documentCopy() const
+{
+    m_doc.nodeGraph();
+    return std::make_shared<const dn::Document>(m_doc);
+}
+
+void MainWindow::autosaveNow()
 {
     const QString title = windowTitle().remove(QStringLiteral("[*]"));
     if (m_autosavePath.isEmpty()) m_autosavePath = opt::autosavePath(title, m_autosaveNumber);
     QDir().mkpath(QFileInfo(m_autosavePath).path());
-    std::string error;
     {
         std::vector<ON_3dmView> views;  // the viewports' views go with it, as Save writes them
         for (auto* v : m_viewports) views.push_back(v->namedView(v->title()));
         m_doc.setViewportViews(std::move(views));
     }
     m_autosaveDue = false;
-    if (!dn::write3dm(m_doc, m_autosavePath.toStdString(), &error) || !opt::writeAutosaveInfo(m_autosavePath, m_path, title)) {
+    auto job = std::make_shared<AutosaveJob>();
+    job->part = m_autosavePath + QStringLiteral(".part");
+    job->thread.reset(QThread::create([raw = job.get(), copy = documentCopy()] {
+        raw->ok = dn::write3dm(*copy, raw->part.toStdString(), &raw->error);
+    }));
+    job->thread->setStackSize(16 << 20);
+    static const bool atQuit = [] {
+        connect(qApp, &QCoreApplication::aboutToQuit, qApp, [] {
+            for (const auto& j : autosaveJobs()) j->thread->wait(), QFile::remove(j->part);
+        });
+        return true;
+    }();
+    Q_UNUSED(atQuit);
+    m_autosaveJob = job;
+    autosaveJobs().append(job);
+    // On the main thread, also when the window is gone by then.
+    connect(job->thread.get(), &QThread::finished, qApp, [self = QPointer<MainWindow>(this), weak = std::weak_ptr<AutosaveJob>(job), title] {
+        const std::shared_ptr<AutosaveJob> j = weak.lock();
+        if (!j) return;
+        j->thread->wait();
+        autosaveJobs().removeAll(j);
+        if (!self || self->m_autosaveJob != j) {  // saved or closed meanwhile (finishAutosave): not needed
+            QFile::remove(j->part);
+            return;
+        }
+        self->m_autosaveJob.reset();
+        self->autosaveWritten(*j, title);
+    });
+    job->thread->start(QThread::LowPriority);
+}
+
+void MainWindow::autosaveWritten(const AutosaveJob& job, const QString& title)
+{
+    std::string error = job.error;
+    bool ok = job.ok;
+    if (ok) {
+        std::error_code ec;  // replaces the last one in one step
+        std::filesystem::rename(std::filesystem::path(job.part.toStdU16String()), std::filesystem::path(m_autosavePath.toStdU16String()), ec);
+        if (ec) ok = false, error = ec.message();
+    }
+    if (!ok) QFile::remove(job.part);
+    if (!ok || !opt::writeAutosaveInfo(m_autosavePath, m_path, title)) {
         alert(QStringLiteral("autosaveFailed"), qtr("Autosave: cannot write %1: %2", m_autosavePath, QString::fromStdString(error)));
-        return false;
+        return;
     }
     statusBar()->showMessage(qtr("Autosaved %1", title), 4000);
-    return true;
 }
 
 void MainWindow::finishAutosave()
 {
+    m_autosaveJob.reset();  // one still being written is dropped when done
     opt::removeAutosave(m_autosavePath);
     m_autosavePath.clear();
     m_autosaveDue = false;
